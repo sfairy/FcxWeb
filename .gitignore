@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/data/db/ism.db
+/data/sessionon
+/data/historyData.db
+/shutdown.bat
