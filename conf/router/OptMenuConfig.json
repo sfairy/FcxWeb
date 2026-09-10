@@ -295,6 +295,37 @@
                 ]
             },
             {
+                "router": "CustomReport"
+            },
+            {
+                "router": "CustomReportDesigner",
+                "invisible": true
+            },
+            {
+                "router": "CustomReportPreview",
+                "invisible": true
+            },
+			{
+                "router": "Maintenance",
+                "children": [
+                    {
+                        "router": "MaintenancePlan"
+                    },
+                    {
+                        "router": "MaintenanceRepair"
+                    },
+                    {
+                        "router": "MaintenanceWorkOrder"
+                    },
+                    {
+                        "router": "MaintenanceMyWorkOrder"
+                    },
+                    {
+                        "router": "MaintenanceDeviceArchive"
+                    }
+                ]
+            },
+            {
                 "router": "Network",
                 "children": [
                     {

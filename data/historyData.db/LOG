@@ -174,6 +174,7 @@
 20:13:58.416548 version@stat F·[] S·0B[] Sc·[]
 20:13:58.430793 db@janitor F·2 G·0
 20:13:58.430793 db@open done T·29.9945ms
+<<<<<<< HEAD
 =============== Sep 10, 2026 (+08) ===============
 10:12:02.871776 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
 10:12:02.877854 version@stat F·[] S·0B[] Sc·[]
@@ -185,3 +186,23 @@
 10:12:02.893836 db@open done T·15.4752ms
 10:12:16.742925 db@close closing
 10:12:16.744859 db@close done T·1.9339ms
+=======
+>>>>>>> 0dfe8c3082bfd62fcd63236bd8e35dc1e8358ceb
+=============== Sep 26, 2026 (+08) ===============
+11:31:47.164522 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+11:31:47.184227 version@stat F·[] S·0B[] Sc·[]
+11:31:47.185228 db@open opening
+11:31:47.186227 journal@recovery F·1
+11:31:47.188247 journal@recovery recovering @39
+11:31:47.197724 version@stat F·[] S·0B[] Sc·[]
+11:31:47.204970 db@janitor F·2 G·0
+11:31:47.204970 db@open done T·19.7418ms
+=============== Sep 26, 2026 (+08) ===============
+11:33:09.686353 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+11:33:09.691940 version@stat F·[] S·0B[] Sc·[]
+11:33:09.692172 db@open opening
+11:33:09.692821 journal@recovery F·1
+11:33:09.694835 journal@recovery recovering @41
+11:33:09.702342 version@stat F·[] S·0B[] Sc·[]
+11:33:09.707984 db@janitor F·2 G·0
+11:33:09.708968 db@open done T·15.5192ms
