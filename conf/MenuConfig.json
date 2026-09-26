@@ -221,6 +221,12 @@
                         "router": "videoList"
                     },
                     {
+                        "router": "videoAnalysis"
+                    },
+                    {
+                        "router": "videoAlarms"
+                    },
+                    {
                         "router": "GB28281List"
                     }
                 ]
@@ -247,6 +253,9 @@
             },
             {
                 "router": "ISMScripts"
+            },
+            {
+                "router": "AIGenerate"
             },
             {
                 "router": "DataPush",
@@ -373,6 +382,9 @@
                     },
                     {
                         "router": "SystemParams"
+                    },
+                    {
+                        "router": "AIConfig"
                     },
                     {
                         "router": "AccessToken"

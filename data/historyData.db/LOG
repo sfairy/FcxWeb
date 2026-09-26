@@ -206,3 +206,13 @@
 11:33:09.702342 version@stat F·[] S·0B[] Sc·[]
 11:33:09.707984 db@janitor F·2 G·0
 11:33:09.708968 db@open done T·15.5192ms
+=============== Oct 22, 2026 (+08) ===============
+20:45:58.813466 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+20:45:58.819156 version@stat F·[] S·0B[] Sc·[]
+20:45:58.819156 db@open opening
+20:45:58.819698 journal@recovery F·1
+20:45:58.820977 journal@recovery recovering @43
+20:45:58.828426 version@stat F·[] S·0B[] Sc·[]
+20:45:58.834480 db@janitor F·2 G·0
+20:45:58.835086 db@open done T·15.9292ms
+20:48:29.328717 db@close closing
