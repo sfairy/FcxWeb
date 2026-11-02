@@ -211,6 +211,9 @@
 			{
                 "router": "DigitalTwin"
             },
+			{
+                "router": "AIGenerate"
+            },
             {
                 "router": "VideoManager",
                 "children": [
@@ -253,9 +256,6 @@
             },
             {
                 "router": "ISMScripts"
-            },
-            {
-                "router": "AIGenerate"
             },
             {
                 "router": "DataPush",

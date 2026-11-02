@@ -36,8 +36,8 @@
 ### Step 1：确定脚本类型
 | 模式标识 | 判断依据 | 关键要求 |
 |---------|---------|---------|
-| `compare` | 工作台注入了 sourceA/sourceB/dataA/dataB | 必须使用注入变量，最后 result={...} |
-| `custom` | 用户自行描述功能需求 | 无 result 要求（除非用户明确说"结论"） |
+| `compare` | 工作台注入了 sourceA/sourceB/dataA/dataB | 必须使用注入变量，并用 `return {...}` 显式返回比较结论（禁止赋给名为 `result` 的变量） |
+| `custom` | 用户自行描述功能需求 | 如需向调用方返回结果，用 `return {...}` 或让脚本最后一行是映射表达式；否则用 `Print(...)` 输出 |
 
 ### Step 2：提取所有操作点
 - 列出用户需求中提到的每一个：读设备、写设备、调接口、查数据库、语音播报、跳转页面……
@@ -55,7 +55,7 @@
 - 每个模块必须先 import 再使用，import 语句放在脚本顶部
 
 ### Step 5：验证语法合法性
-- ❌ 检查是否使用了被禁止的语法（func, package, ===, let, const, 箭头函数, await……）
+- ❌ 检查是否使用了被禁止的语法（func, package, ===, let, const, while, 箭头函数, await……）
 - ❌ 检查是否有无限循环
 - ❌ 检查字符串拼接是否用 + 而非模板字符串
 - ❌ 检查 nil 判断是否用 == nil 而非 === null
@@ -153,7 +153,17 @@ for k, v in mapVar {
 ```
 - 循环控制：break（跳出）、continue（下一次迭代）
 - ❌ 禁止没有退出条件的循环（如 `for true { }`）
-- 需要短暂等待用 time.Sleep，不要用空循环
+- 需要短暂等待用 `time.Sleep(d)`，单位**是纳秒**（1 秒 = `1000000000` 纳秒 = `time.Second`）。
+  - ✅ 推荐用 `time` 包提供的常量，避免裸写纳秒魔法数字导致时长错乱（注意：`t.Sleep(5000000000)` 实际是 **5 秒**，不是 1 秒）：
+    ```anko
+    t = import("time")
+    t.Sleep(t.Second * 1)         // 1 秒（t.Second 即 time.Second 常量，*1 可强调单位）
+    t.Sleep(5 * t.Second)         // 5 秒（等价于易错的 t.Sleep(5000000000)）
+    t.Sleep(t.Millisecond * 500)  // 0.5 秒
+    ```
+  - ⚠️ `time.Sleep` 在 AI 沙箱里是**同步阻塞**的；若在循环里用大延时（如每次 5 秒 × 多次），脚本要等很久才返回 `_result`，应避免。
+- ❌ 不要用空循环（如 `for true { break }`）代替等待
+- ❌ **Anko 没有 `while` 关键字**。条件循环只能写成 `for 条件 { ... }`（见上方"条件循环"示例）。写 `while (...)` 会直接触发解析错误，脚本无法运行。
 
 ### 3.7 自增/复合赋值
 ```
@@ -256,7 +266,7 @@ try {
 ### 5.1 标准模块
 | 模块 | 导入示例 | 主要功能 |
 |------|---------|---------|
-| `time` | `t = import("time")` | t.Now(), t.Sleep(纳秒), t.Format(...), t.Parse(...) |
+| `time` | `t = import("time")` | t.Now(), t.Sleep(纳秒，推荐用 t.Second/t.Millisecond 常量如 t.Sleep(t.Second * 1)), t.Format(...), t.Parse(...) |
 | `strings` | `s = import("strings")` | s.Contains, s.HasPrefix, s.HasSuffix, s.Index, s.Replace, s.Split, s.Join, s.ToLower, s.ToUpper, s.TrimSpace, s.Trim |
 | `strconv` | `sc = import("strconv")` | sc.Atoi, sc.Itoa, sc.FormatFloat, sc.ParseFloat, sc.FormatInt, sc.ParseInt |
 | `math` | `m = import("math")` | m.Abs, m.Ceil, m.Floor, m.Round, m.Max, m.Min, m.Pow, m.Sqrt, m.Sin, m.Cos |
@@ -340,7 +350,7 @@ opts.SetClientID("ism-script")
 client = m.NewClient(opts)
 token = client.Connect()
 t = import("time")
-t.Sleep(2000000000)   // 等待2秒连接
+t.Sleep(2 * t.Second)   // 等待2秒连接
 if client.IsConnected() {
     client.Publish("device/status", 0, false, "hello")
     Print("MQTT消息已发布")
@@ -359,7 +369,7 @@ for count < 10 {
         Print("温度:", val)
     }
     count++
-    t.Sleep(1000000000)  // 等1秒
+    t.Sleep(t.Second * 1)  // 等1秒
 }
 Print("采集完成")
 ```
@@ -382,12 +392,12 @@ if dataA != nil && dataB != nil {
             diffValue = -diffValue
         }
         diffs += "数据不一致: " + sourceA + "=" + toString(dataA) + ", " + sourceB + "=" + toString(dataB)
-        result = {"ok": false, "message": "数据不一致", "diff": diffValue, "details": diffs}
+        return {"ok": false, "message": "数据不一致", "diff": diffValue, "details": diffs}
     } else {
-        result = {"ok": true, "message": "数据一致", "diff": 0, "details": []}
+        return {"ok": true, "message": "数据一致", "diff": 0, "details": []}
     }
 } else {
-    result = {"ok": false, "message": "数据不完整", "diff": -1, "details": diffs}
+    return {"ok": false, "message": "数据不完整", "diff": -1, "details": diffs}
 }
 ```
 
@@ -478,3 +488,22 @@ if val == nil {
     SetDeviceData("设备A->报警", 1)
 }
 ```
+
+### 8.1 脚本返回值的规范（必读）
+
+ISM 脚本运行环境用 Anko VM 执行，**脚本的返回值 = 最后一个被求值的表达式的值**，由 AI 沙箱捕获为 `_result` 字段返回给调用方。环境**不会读取任何名为 `result` 的变量**。
+
+- ✅ 推荐：用 `return {...}` 显式返回结果（顶层 `return` 在此环境中可用）。
+  ```anko
+  if numSamples > 0 {
+      return {"avgTemp": total / numSamples}
+  }
+  return {"error": "未采集到温度数据"}
+  ```
+- ✅ 也可以：让脚本最后一行直接是一个映射/表达式（不要跟任何多余语句）。
+- ❌ 禁止：只把结果赋给 `result` 变量而不返回。
+  ```anko
+  // 错误：result 是普通变量，引擎不会读取；若 if/else 之后多出一行 Print()，_result 会被冲成空
+  result = {"error": "未采集到温度数据"}
+  ```
+- ⚠️ 注意：`Print(...)`、`SetDeviceData(...)` 等语句的返回值是 `nil`。**不要**在返回结果的表达式之后追加 `Print` 之类的语句，否则会覆盖返回值。需要日志时，把 `Print` 放在 `return` 之前或 `if` 分支内部。

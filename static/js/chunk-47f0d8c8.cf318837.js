@@ -80,11 +80,11 @@ i.push(e)})),this.frontDataZ=i}},handleExport:function(){var e=this;return Objec
 /* unused harmony export REPORT_DATE_FORMAT */
 /* unused harmony export REPORT_DATE_TIME_FORMAT */
 /* harmony export (binding) */a.d(t,"d",(function(){return u})),
-/* harmony export (binding) */a.d(t,"c",(function(){return l})),
-/* harmony export (binding) */a.d(t,"b",(function(){return p})),
-/* harmony export (binding) */a.d(t,"a",(function(){return d}));
-/* harmony import */var r=a("c1df"),n=a.n(r),c=a("cadb"),i="YYYY-MM-DD",s="YYYY-MM-DD HH:mm:ss";
-/* harmony import */function o(){return n()(Object(c.a)(Date.now(),i),i,!0)}function u(){return n()(Object(c.a)(Date.now(),s),s,!0)}function l(e){var t=null==e?o():n()(e);return t.isValid()?[t.clone().startOf("isoWeek").format(i),t.clone().endOf("isoWeek").format(i)]:[]}function p(e){var t=null==e?o():n()(e);return t.isValid()?[t.clone().subtract(1,"day").startOf("day"),t.clone().endOf("day")]:[]}function d(e){if(!Array.isArray(e)||2!==e.length)return[];var t=n()(e[0]),a=n()(e[1]);return t.isValid()&&a.isValid()?[t.format(s),a.format(s)]:[]}
+/* harmony export (binding) */a.d(t,"c",(function(){return p})),
+/* harmony export (binding) */a.d(t,"b",(function(){return d})),
+/* harmony export (binding) */a.d(t,"a",(function(){return m}));
+/* harmony import */var r=a("7f45"),n=a.n(r),c=a("cadb"),i="YYYY-MM-DD",s="YYYY-MM-DD HH:mm:ss";
+/* harmony import */function o(){return n.a.tz(Object(c.e)()).startOf("day")}function u(){return n.a.tz(Object(c.e)())}function l(e){var t=Object(c.e)();return n.a.isMoment(e)?n.a.tz([e.year(),e.month(),e.date(),e.hour(),e.minute(),e.second(),e.millisecond()],t):e instanceof Date?n.a.tz([e.getFullYear(),e.getMonth(),e.getDate(),e.getHours(),e.getMinutes(),e.getSeconds(),e.getMilliseconds()],t):n.a.tz(e,[s,i],!0,t)}function p(e){var t=null==e?o():l(e);return t.isValid()?[t.clone().startOf("isoWeek").format(i),t.clone().endOf("isoWeek").format(i)]:[]}function d(e){var t=null==e?o():l(e);return t.isValid()?[t.clone().subtract(1,"day").startOf("day"),t.clone().endOf("day")]:[]}function m(e){if(!Array.isArray(e)||2!==e.length)return[];var t=l(e[0]),a=l(e[1]);return t.isValid()&&a.isValid()?[t.format(s),a.format(s)]:[]}
 /***/},
 /***/b876:
 /***/function(e,t,a){

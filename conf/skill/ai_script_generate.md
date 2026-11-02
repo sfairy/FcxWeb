@@ -22,6 +22,7 @@
 - [ ] 每个操作点对应的 ISM API 函数是哪个？
 - [ ] 用户是否指定了具体的设备名/数据点名？（是 → 原样使用；否 → 用占位示意 + TODO）
 - [ ] 用户是否说了"结论""比较""判断"等关键词？（是 → compare 模式；否 → custom 模式）
+- [ ] 若为 compare 模式：脚本必须使用系统注入的 sourceA/sourceB（设备点位名字符串）与 dataA/dataB（运行时注入的数值），**禁止调用 GetDeviceData**；最终结果用 `return {...}` 显式返回（引擎不读取 `result` 变量）。
 
 ### 2. 数据类型确认
 - [ ] 读到的数据可能是什么类型？（数值/字符串/布尔/数组/nil）
@@ -55,7 +56,7 @@
 | 当A点值>阈值时写B点 | 读A → 判nil → 判条件 → 写B | GetDeviceData, SetDeviceData |
 | 当A点值>阈值时语音播报 | 读A → 判条件 → 播报 | GetDeviceData, ISMSpeeker |
 | 当A点值>阈值时跳转页面 | 读A → 判条件 → 跳转 | GetDeviceData, ISMGoAppPage |
-| A点和B点比较 | 读A → 读B → 判nil → 计算差值 → 给result | GetDeviceData |
+| A点和B点比较（compare 工作台） | 用注入的 sourceA/sourceB/dataA/dataB 判nil → 计算差值 → `return {...}` 返回 | 仅用注入变量（禁止 GetDeviceData） |
 | 定时循环采集多设备 | for+count限制 → GetModuleDevice → 遍历 | GetModuleDevice, GetDeviceData, time.Sleep |
 | 调用外部API获取数据写入设备 | try-catch → RequestRESTApi → 判码 → 写设备 | RequestRESTApi, SetDeviceData |
 | 读取外部数据库并联动 | try-catch → GetRemoteDbData → 遍历 → 写设备 | GetRemoteDbData, SetDeviceData |
@@ -140,7 +141,7 @@ for device in devices {
             Print(device.Name, " 轴承温度过高:", temp, "℃")
         }
     }
-    t.Sleep(500000000)
+    t.Sleep(t.Millisecond * 500)  // 0.5 秒
 }
 Print("巡检完成，异常设备数:", abnormal)
 ```
@@ -189,9 +190,9 @@ func myFunc(x) {
 }
 result = myFunc(5)
 
-// ✅ 正确 - 直接在顶层写逻辑
+// ✅ 正确 - 直接在顶层写逻辑，需要返回结果用 return，否则用 Print 输出
 x = 5
-result = x + 1
+Print("结果:", x + 1)
 ```
 
 ### 4.2 JavaScript语法（禁止）
@@ -208,7 +209,7 @@ x = 5
 y = "hello"
 if x == 5 { }
 t = import("time")
-t.Sleep(1000000000)
+t.Sleep(t.Second * 1)  // 1 秒
 try { code, resp = RequestRESTApi(url, "GET", "", "") } catch e { }
 ```
 
@@ -236,6 +237,11 @@ count = 0
 for count < 100 {
     val = GetDeviceData("设备->温度")
     count++
+}
+
+// ❌ 错误 - Anko 没有 while 关键字，条件循环必须用 for 条件 { }
+while val < 100 {
+    val = GetDeviceData("设备->温度")
 }
 ```
 

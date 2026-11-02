@@ -432,7 +432,7 @@ opts.SetClientID("ism-script")
 client = m.NewClient(opts)
 token = client.Connect()
 time = import("time")
-time.Sleep(2000000000)
+time.Sleep(2 * time.Second)
 if client.IsConnected() {
     client.Publish("device/status", 0, false, "hello")
 } else {
@@ -441,10 +441,11 @@ if client.IsConnected() {
 ```
 
 ## 7.6 脚本模式与命名规则（AI 生成场景适用）
-- compare（比较脚本工作台）：只使用注入的 sourceA、sourceB、dataA、dataB，不要臆造设备名或数据点；最后必须 result = {"ok": true/false, "message": "结论", "diff": 数值, "details": []}。
-- custom（自定义联动/计算脚本）：除非用户明确要求输出结论，禁止给 result 赋值；用户明确要结论时只写 result = {"ok":..., "message":"..."} 这样的简单结构。
+- compare（比较脚本工作台）：只使用注入的 sourceA、sourceB、dataA、dataB，不要臆造设备名或数据点；用 `return {"ok": true/false, "message": "结论", "diff": 数值, "details": []}` 显式返回（不要用 `result = {...}`，引擎不读取该变量）。
+- custom（自定义联动/计算脚本）：除非用户明确要求输出结论，一般用 `Print(...)` 输出；用户明确要结论时用 `return {"ok":..., "message":"..."}` 这样的简单结构返回。
 - 设备点位命名：提供了"本项目可用数据点"清单时，取值/写入函数第一个参数必须原样使用清单中的"设备名->数据点名"字符串，禁止改写/缩写/拼接/编造；清单里没有的按用户原文填写并在行尾加 // TODO: 请确认设备数据点名称。
 - 缺失能力处理：需要的模块/函数不存在时禁止臆造，先用注释说明平台暂不支持，再用最接近的现有能力实现（外部 HTTP 用 RequestRESTApi 或 net/http，外部数据库用 GetRemoteDbData，设备读写用 GetDeviceData/SetDeviceData）。
+- 延时单位：Anko 的 `time.Sleep(d)` 单位是纳秒（不是秒）；1 秒必须写成 `time.Sleep(time.Second * 1)` 或 `time.Sleep(time.Second)`，禁止裸写纳秒魔法数字（如 `time.Sleep(1000000000)`）。`time.Second` 即 `time.Duration` 的 1 秒常量。
 
 # 八、排查指南
 

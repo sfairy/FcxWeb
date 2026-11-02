@@ -44,11 +44,11 @@ Object(p.a)(luckysheet.getluckysheetfile(),this.exportName)},LoadReportTemplete:
 /* unused harmony export REPORT_DATE_FORMAT */
 /* unused harmony export REPORT_DATE_TIME_FORMAT */
 /* harmony export (binding) */a.d(t,"d",(function(){return c})),
-/* harmony export (binding) */a.d(t,"c",(function(){return d})),
-/* harmony export (binding) */a.d(t,"b",(function(){return m})),
-/* harmony export (binding) */a.d(t,"a",(function(){return p}));
-/* harmony import */var o=a("c1df"),i=a.n(o),s=a("cadb"),n="YYYY-MM-DD",r="YYYY-MM-DD HH:mm:ss";
-/* harmony import */function l(){return i()(Object(s.a)(Date.now(),n),n,!0)}function c(){return i()(Object(s.a)(Date.now(),r),r,!0)}function d(e){var t=null==e?l():i()(e);return t.isValid()?[t.clone().startOf("isoWeek").format(n),t.clone().endOf("isoWeek").format(n)]:[]}function m(e){var t=null==e?l():i()(e);return t.isValid()?[t.clone().subtract(1,"day").startOf("day"),t.clone().endOf("day")]:[]}function p(e){if(!Array.isArray(e)||2!==e.length)return[];var t=i()(e[0]),a=i()(e[1]);return t.isValid()&&a.isValid()?[t.format(r),a.format(r)]:[]}
+/* harmony export (binding) */a.d(t,"c",(function(){return m})),
+/* harmony export (binding) */a.d(t,"b",(function(){return p})),
+/* harmony export (binding) */a.d(t,"a",(function(){return u}));
+/* harmony import */var o=a("7f45"),i=a.n(o),s=a("cadb"),n="YYYY-MM-DD",r="YYYY-MM-DD HH:mm:ss";
+/* harmony import */function l(){return i.a.tz(Object(s.e)()).startOf("day")}function c(){return i.a.tz(Object(s.e)())}function d(e){var t=Object(s.e)();return i.a.isMoment(e)?i.a.tz([e.year(),e.month(),e.date(),e.hour(),e.minute(),e.second(),e.millisecond()],t):e instanceof Date?i.a.tz([e.getFullYear(),e.getMonth(),e.getDate(),e.getHours(),e.getMinutes(),e.getSeconds(),e.getMilliseconds()],t):i.a.tz(e,[r,n],!0,t)}function m(e){var t=null==e?l():d(e);return t.isValid()?[t.clone().startOf("isoWeek").format(n),t.clone().endOf("isoWeek").format(n)]:[]}function p(e){var t=null==e?l():d(e);return t.isValid()?[t.clone().subtract(1,"day").startOf("day"),t.clone().endOf("day")]:[]}function u(e){if(!Array.isArray(e)||2!==e.length)return[];var t=d(e[0]),a=d(e[1]);return t.isValid()&&a.isValid()?[t.format(r),a.format(r)]:[]}
 /***/},
 /***/"7fd9f":
 /***/function(e,t,a){"use strict";
