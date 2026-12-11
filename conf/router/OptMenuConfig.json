@@ -255,9 +255,6 @@
                 "router": "AIGenerate"
             },
             {
-                "router": "ScriptCompare"
-            },
-            {
                 "router": "DataPush",
                 "children": [
                     {
