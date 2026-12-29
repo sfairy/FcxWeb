@@ -1,0 +1,97 @@
+{
+  "templateId": "tpl-production-board",
+  "templateName": "生产进度看板",
+  "description": "面向 MES 场景的工单进度、产量趋势、良品率与产线产量排行看板",
+  "schema": {
+    "type": "page",
+    "title": "生产进度看板",
+    "className": "ism-dashboard",
+    "style": {
+      "background": "#07111d"
+    },
+    "body": [
+      {
+        "type": "service",
+        "source": "$$",
+        "body": [
+          {
+            "type": "tpl",
+            "tpl": "<div style='font-size:26px;font-weight:700;color:#1ec8ff;text-align:center;padding:12px 0'>生产进度看板</div>"
+          }
+        ]
+      },
+      {
+        "type": "service",
+        "source": "$$",
+        "body": [
+          {
+            "type": "each",
+            "name": "metrics",
+            "variable": "m",
+            "items": {
+              "type": "mapper",
+              "source": "$$"
+            }
+          }
+        ]
+      },
+      {
+        "type": "service",
+        "source": "$$",
+        "body": {
+          "type": "cards",
+          "columnsCount": 4,
+          "source": "${metrics}",
+          "card": {
+            "body": {
+              "type": "property",
+              "title": "{{指标1名称}}",
+              "items": [
+                {
+                  "label": "数值",
+                  "value": "{{指标1数值}}"
+                },
+                {
+                  "label": "单位",
+                  "value": "{{指标1单位}}"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "type": "service",
+        "source": "$$",
+        "body": {
+          "type": "cards",
+          "columnsCount": 2,
+          "source": "${charts}",
+          "card": {
+            "body": [
+              {
+                "type": "mapping",
+                "source": "$$",
+                "table": {
+                  "title": "产量趋势主图",
+                  "columns": [
+                    {
+                      "name": "name",
+                      "label": "维度"
+                    },
+                    {
+                      "name": "value",
+                      "label": "值"
+                    }
+                  ],
+                  "hideQuickEditBtn": true,
+                  "hideItemRowNumBtn": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

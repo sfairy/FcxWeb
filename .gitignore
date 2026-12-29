@@ -365,3 +365,9 @@ FodyWeavers.xsd
 /data/sessionon
 /data/historyData.db
 /shutdown.bat
+
+/frontend/dist/
+/frontend/node_modules/
+
+# 原项目（仅本地保留，不纳入仓库管理）
+/原项目/

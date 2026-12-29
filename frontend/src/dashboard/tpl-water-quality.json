@@ -1,0 +1,97 @@
+{
+  "templateId": "tpl-water-quality",
+  "templateName": "水质监测系统大屏",
+  "description": "面向水务与污水处理的 PH、浊度、COD、氨氮指标与达标率监测",
+  "schema": {
+    "type": "page",
+    "title": "水质监测系统大屏",
+    "className": "ism-dashboard",
+    "style": {
+      "background": "#07111d"
+    },
+    "body": [
+      {
+        "type": "service",
+        "source": "$$",
+        "body": [
+          {
+            "type": "tpl",
+            "tpl": "<div style='font-size:26px;font-weight:700;color:#1ec8ff;text-align:center;padding:12px 0'>水质监测系统大屏</div>"
+          }
+        ]
+      },
+      {
+        "type": "service",
+        "source": "$$",
+        "body": [
+          {
+            "type": "each",
+            "name": "metrics",
+            "variable": "m",
+            "items": {
+              "type": "mapper",
+              "source": "$$"
+            }
+          }
+        ]
+      },
+      {
+        "type": "service",
+        "source": "$$",
+        "body": {
+          "type": "cards",
+          "columnsCount": 4,
+          "source": "${metrics}",
+          "card": {
+            "body": {
+              "type": "property",
+              "title": "{{指标1名称}}",
+              "items": [
+                {
+                  "label": "数值",
+                  "value": "{{指标1数值}}"
+                },
+                {
+                  "label": "单位",
+                  "value": "{{指标1单位}}"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "type": "service",
+        "source": "$$",
+        "body": {
+          "type": "cards",
+          "columnsCount": 2,
+          "source": "${charts}",
+          "card": {
+            "body": [
+              {
+                "type": "mapping",
+                "source": "$$",
+                "table": {
+                  "title": "水质趋势主图",
+                  "columns": [
+                    {
+                      "name": "name",
+                      "label": "维度"
+                    },
+                    {
+                      "name": "value",
+                      "label": "值"
+                    }
+                  ],
+                  "hideQuickEditBtn": true,
+                  "hideItemRowNumBtn": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
