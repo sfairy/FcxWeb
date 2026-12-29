@@ -1,0 +1,33 @@
+{
+ "ui_texts": [
+  "布局需要 columns",
+  "布局需要 rowFields",
+  "布局需要 buckets",
+  "不支持的布局",
+  "布局需要 cards"
+ ],
+ "cjk_pure": [
+  "不支持的布局",
+  "布局需要"
+ ],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [],
+ "i18n_keys": [],
+ "i18n_ns": [],
+ "pascal_tokens": [],
+ "screaming_tokens": [
+  "AVERAGE",
+  "COUNT",
+  "COUNTA"
+ ],
+ "apis": [],
+ "route_refs": [],
+ "components": [],
+ "self_chunk_id": "chunk-2d2293e8",
+ "plain_len": 18241,
+ "file": "chunk-2d2293e8.979f9c77.js.gz",
+ "is_shell": false,
+ "css": null
+}

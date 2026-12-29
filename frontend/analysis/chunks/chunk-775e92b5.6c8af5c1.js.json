@@ -1,0 +1,71 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "SystemUpgrade",
+   33
+  ],
+  [
+   "dataModel",
+   1
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "AuthRemainingTimeDays",
+  "AuthRemainingTimeHours",
+  "AuthRemainingTimeMinutes",
+  "BeginUpgrade",
+  "DebugEnable",
+  "GetSystemParams",
+  "IsAuthLimit",
+  "IsAuthTimeLimit",
+  "IsBete",
+  "OnlineUpgrade",
+  "RemoteVersionDes",
+  "SystemLogo",
+  "SystemParams"
+ ],
+ "screaming_tokens": [
+  "LOCALUPGRADE"
+ ],
+ "apis": [],
+ "route_refs": [],
+ "components": [
+  "a-avatar",
+  "a-button",
+  "a-card",
+  "a-icon",
+  "a-list",
+  "a-list-item",
+  "a-list-item-meta",
+  "a-spin",
+  "a-upload"
+ ],
+ "self_chunk_id": "chunk-775e92b5",
+ "plain_len": 18127,
+ "file": "chunk-775e92b5.6c8af5c1.js.gz",
+ "is_shell": false,
+ "css": "chunk-775e92b5.8b75f69d.css",
+ "css_stats": {
+  "selector_count": 1,
+  "class_count": 1,
+  "id_count": 0,
+  "bytes": 50,
+  "feature_hits": {
+   "表单": 1
+  },
+  "top_classes": [
+   "ant-form-item"
+  ]
+ }
+}

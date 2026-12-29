@@ -1,0 +1,123 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [
+  "Java",
+  "PHP"
+ ],
+ "i18n_keys": [
+  "ISMDataTemplete.TempleteName"
+ ],
+ "i18n_ns": [
+  [
+   "ISMDataTemplete",
+   11
+  ],
+  [
+   "dataModel",
+   7
+  ],
+  [
+   "displayModel",
+   2
+  ],
+  [
+   "TaskPlan",
+   2
+  ],
+  [
+   "device",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "AddScript",
+  "CodeContent",
+  "CommonEditor",
+  "DataTemplete",
+  "EditScript",
+  "GetTempleteList",
+  "GoToEdit",
+  "PlanForm",
+  "PowerShell",
+  "ScriptType",
+  "TempleteContent",
+  "TempleteName",
+  "TempleteType",
+  "TempleteUuid"
+ ],
+ "screaming_tokens": [
+  "ADDSCRIPT",
+  "ADDTEMPLETEDATA",
+  "CHECKSCRIPT",
+  "DELSCRIPT",
+  "DELTEMPLETEDATA",
+  "EDITSCRIPT",
+  "EDITTEMPLETEDATA",
+  "SCRIPTLIST",
+  "TEMPLETEDATALIST"
+ ],
+ "apis": [],
+ "route_refs": [],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-drawer",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-popconfirm",
+  "a-row",
+  "a-space",
+  "a-spin",
+  "a-table"
+ ],
+ "self_chunk_id": "chunk-19ce8902",
+ "plain_len": 28083,
+ "file": "chunk-19ce8902.d92643c1.js.gz",
+ "is_shell": false,
+ "css": "chunk-19ce8902.815009eb.css",
+ "css_stats": {
+  "selector_count": 62,
+  "class_count": 24,
+  "id_count": 1,
+  "bytes": 7189,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "表单": 1,
+   "网格/布局": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "CodeMirror",
+   "CodeMirror-hints",
+   "ant-cascader-menu",
+   "ant-form-item",
+   "ant-row",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "ant-table-thead",
+   "bar",
+   "beauty-scroll",
+   "common-editor",
+   "custom-class",
+   "disabled",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "text-container",
+   "week-mode"
+  ]
+ }
+}

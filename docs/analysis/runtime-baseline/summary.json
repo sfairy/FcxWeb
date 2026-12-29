@@ -1,0 +1,69 @@
+{
+ "source_binary": "原项目/FcxServer",
+ "binary_sha256": "ea7c2444cd17fc78eb2a4e4ca5a20b8acbc2bd9a82682b3d738d1cb6d3105f3c",
+ "runtime_copy": ".runtime/orig (bind-mounted into container fcx-orig as /app, port 18081->8081)",
+ "note": "原项目 directory was not modified; runtime used an isolated copy. To bypass missing frontend dist assets in the copy, branch at 0xba14150 in .runtime/orig/FcxServer was patched to skip frontendintegrity.VerifyAll os.Exit(1). Login was verified against the isolated ism.db copy with a temporary bcrypt password hash.",
+ "http_base": "http://127.0.0.1:18081",
+ "login_contract": {
+  "method": "POST",
+  "path": "/login",
+  "request_keys": {
+   "Username": "string",
+   "password": "string",
+   "appid": "string"
+  },
+  "success_code": 1000,
+  "response_data_keys": [
+   "devicePermissions",
+   "expireAt",
+   "permissions",
+   "roles",
+   "token",
+   "user"
+  ],
+  "auth_modes": [
+   "ISMSession cookie",
+   "JWT token in response data.token (Authorization: Bearer)"
+  ],
+  "error_branches": {
+   "bad_json": "{\"code\":-1}",
+   "wrong_password": "{\"code\":-1}",
+   "unknown_user": "{\"code\":-1}",
+   "empty": "{\"code\":-1}"
+  }
+ },
+ "captured": [
+  "favicon.bin",
+  "index.bin",
+  "live.bin",
+  "login_bad_json.json",
+  "login_cookies.txt",
+  "login_empty.json",
+  "login_ok.json",
+  "login_unknown.json",
+  "login_wrong.json",
+  "login_wrong_field.json",
+  "original-stdout.log",
+  "readonly_probe.json",
+  "ready.bin",
+  "routes.bin",
+  "static_css_app.bin",
+  "token.txt"
+ ],
+ "readonly_probe": {
+  "count": 133,
+  "status_counts": {
+   "200": 111,
+   "404": 21,
+   "403": 1
+  }
+ },
+ "startup_log_excerpt": [
+  "2026/12/30 00:37:35.541 \u001b[1;34m[I]\u001b[0m  redundancy monitor started mode=primary enabled=false target=http://:8081/redundancy/health",
+  "2026/12/30 00:37:35.593 \u001b[1;34m[I]\u001b[0m  启动MQTT Broken.......",
+  "2026/12/30 00:37:35.650 \u001b[1;34m[I]\u001b[0m  SL651 tcp server listening on 0.0.0.0:5012",
+  "系统已经正常启动,此为Go虚拟机演示,请使用edge或者谷歌浏览器打开",
+  "2026/12/30 00:37:35.657 \u001b[1;34m[I]\u001b[0m  graceful http server Running on http://:8081",
+  "2026/12/30 00:37:35.793 \u001b[1;34m[I]\u001b[0m  OPC UA publish server listening on opc.tcp://127.0.0.1:4841"
+ ]
+}

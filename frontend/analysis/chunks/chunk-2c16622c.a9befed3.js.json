@@ -1,0 +1,97 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "customReport",
+   67
+  ],
+  [
+   "query",
+   3
+  ]
+ ],
+ "pascal_tokens": [
+  "CustomReportExternalControls",
+  "CustomReportPreview",
+  "ReportQueryControls"
+ ],
+ "screaming_tokens": [],
+ "apis": [],
+ "route_refs": [
+  "/CustomReport"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-date-picker",
+  "a-dropdown",
+  "a-empty",
+  "a-icon",
+  "a-input",
+  "a-input-number",
+  "a-menu",
+  "a-menu-item",
+  "a-modal",
+  "a-select",
+  "a-select-option",
+  "a-switch",
+  "a-table"
+ ],
+ "self_chunk_id": "chunk-2c16622c",
+ "plain_len": 90271,
+ "file": "chunk-2c16622c.a9befed3.js.gz",
+ "is_shell": false,
+ "css": "chunk-2c16622c.e1cd65f8.css",
+ "css_stats": {
+  "selector_count": 54,
+  "class_count": 33,
+  "id_count": 12,
+  "bytes": 5969,
+  "feature_hits": {
+   "网格/布局": 1,
+   "描述列表": 1,
+   "搜索/筛选": 6
+  },
+  "top_classes": [
+   "ant-select",
+   "ant-select-selection--single",
+   "ant-select-selection__rendered",
+   "cell-line",
+   "detail-preview-band",
+   "empty-cell",
+   "preview-aggregate-control",
+   "preview-aggregation",
+   "preview-band",
+   "preview-filters",
+   "preview-footer-band",
+   "preview-header-band",
+   "preview-page",
+   "preview-parameter",
+   "preview-parameter-control",
+   "preview-parameter-label",
+   "preview-parameters",
+   "preview-parameters-grid",
+   "preview-parameters-title",
+   "preview-query-status",
+   "preview-table",
+   "preview-toolbar",
+   "preview-toolbar-divider",
+   "print-workbook-table",
+   "query-modal-actions",
+   "query-modal-footer",
+   "report-cell",
+   "report-preview",
+   "report-sheet",
+   "univer-preview",
+   "univer-preview-container",
+   "univer-preview-overlay",
+   "univer-preview-stage"
+  ]
+ }
+}

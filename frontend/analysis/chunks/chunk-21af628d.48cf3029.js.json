@@ -1,0 +1,87 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "comli",
+   37
+  ],
+  [
+   "dataModel",
+   20
+  ],
+  [
+   "form",
+   19
+  ],
+  [
+   "fins",
+   2
+  ]
+ ],
+ "pascal_tokens": [
+  "AlarmClearMessage",
+  "AlarmMessage",
+  "ReadOnly",
+  "ReadWrite",
+  "RecordDataCharge",
+  "RecordType",
+  "WriteOnly"
+ ],
+ "screaming_tokens": [
+  "DOUBLE",
+  "FLOAT",
+  "INT16",
+  "INT32",
+  "INT64",
+  "STRING",
+  "UINT16",
+  "UINT32",
+  "UINT64"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/COMLIModel"
+ ],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-divider",
+  "a-drawer",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-input-number",
+  "a-popconfirm",
+  "a-row",
+  "a-select",
+  "a-select-option",
+  "a-space",
+  "a-table",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-21af628d",
+ "plain_len": 41632,
+ "file": "chunk-21af628d.48cf3029.js.gz",
+ "is_shell": false,
+ "css": "chunk-21af628d.77da36cf.css",
+ "css_stats": {
+  "selector_count": 4,
+  "class_count": 4,
+  "id_count": 2,
+  "bytes": 271,
+  "feature_hits": {},
+  "top_classes": [
+   "footer",
+   "full",
+   "operator",
+   "save"
+  ]
+ }
+}

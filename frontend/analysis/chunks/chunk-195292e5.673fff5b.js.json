@@ -1,0 +1,142 @@
+{
+ "ui_texts": [
+  "模板参数名称无效或重复",
+  "条件格式样式必须是开关值",
+  "请选择包含工作表的 Univer 报表模板",
+  "条件格式选项必须是开关值",
+  "条件格式颜色必须是六位十六进制颜色",
+  "模板条件格式规则无效",
+  "报表模板不能超过 8 MB",
+  "格式无效",
+  "报表模板必须是对象",
+  "模板版本号无效",
+  "必须是数组",
+  "模板",
+  "模板图表定义无效",
+  "模板工作表顺序无效",
+  "模板必须是对象",
+  "模板单元格格式无效"
+ ],
+ "cjk_pure": [
+  "六进制颜色",
+  "必须是数组",
+  "报表模板",
+  "报表模板不能超过",
+  "报表模板必须是对象",
+  "条件格式样式必须是开关值",
+  "条件格式选项必须是开关值",
+  "条件格式颜色必须是六位十",
+  "格式无效",
+  "模板",
+  "模板单元格格式无效",
+  "模板参数名称无效或重复",
+  "模板图表定义无效",
+  "模板工作表顺序无效",
+  "模板必须是对象",
+  "模板条件格式规则无效",
+  "模板版本号无效",
+  "请选择包含工作表的"
+ ],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [
+  "3"
+ ],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "customReport",
+   223
+  ],
+  [
+   "draft",
+   12
+  ],
+  [
+   "eventDraft",
+   8
+  ],
+  [
+   "retention",
+   4
+  ]
+ ],
+ "pascal_tokens": [
+  "CustomReportDataSourceManager",
+  "CustomReportRuntimePanel"
+ ],
+ "screaming_tokens": [],
+ "apis": [],
+ "route_refs": [],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-checkbox",
+  "a-col",
+  "a-date-picker",
+  "a-empty",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-input-number",
+  "a-input-password",
+  "a-modal",
+  "a-popconfirm",
+  "a-radio-button",
+  "a-radio-group",
+  "a-row",
+  "a-select",
+  "a-select-option",
+  "a-switch",
+  "a-tab-pane",
+  "a-table",
+  "a-tabs",
+  "a-tag",
+  "a-textarea",
+  "a-tooltip"
+ ],
+ "self_chunk_id": "chunk-195292e5",
+ "plain_len": 126336,
+ "file": "chunk-195292e5.673fff5b.js.gz",
+ "is_shell": false,
+ "css": "chunk-195292e5.5134827d.css",
+ "css_stats": {
+  "selector_count": 33,
+  "class_count": 24,
+  "id_count": 3,
+  "bytes": 3933,
+  "feature_hits": {
+   "表单": 4,
+   "卡片/面板": 3,
+   "网格/布局": 2
+  },
+  "top_classes": [
+   "ant-alert-message",
+   "ant-btn",
+   "ant-checkbox-wrapper",
+   "ant-form-item",
+   "ant-input",
+   "panel-actions",
+   "panel-toolbar",
+   "retention-archive-input",
+   "retention-day-input",
+   "retention-field",
+   "retention-form",
+   "retention-label",
+   "retention-row",
+   "retention-unit",
+   "run-error",
+   "run-parameter-form",
+   "runtime-mail-hint",
+   "source-form",
+   "source-form-footer",
+   "source-form-grid",
+   "source-form-grid-3",
+   "source-manager-toolbar",
+   "test-error",
+   "test-success"
+  ]
+ }
+}

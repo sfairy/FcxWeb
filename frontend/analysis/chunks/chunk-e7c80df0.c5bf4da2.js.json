@@ -1,0 +1,117 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "show",
+  "decorator"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.DataFormat",
+  "dataModel.TimeOut",
+  "dataModel.modbusModel.ModbusType",
+  "dataModel.modbusModel.SerialBaud",
+  "dataModel.modbusModel.SerialConnection",
+  "dataModel.modbusModel.SerialPortDataBit",
+  "dataModel.modbusModel.SerialPortFlow",
+  "dataModel.modbusModel.SerialPortStopBit",
+  "dataModel.modbusModel.SerialPortVerifyBit",
+  "dataModel.modbusModel.connection",
+  "dataModel.modelDec",
+  "dataModel.modelName",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   34
+  ],
+  [
+   "device",
+   6
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "BaudList",
+  "BigEndian",
+  "DataFormat",
+  "DisplayType",
+  "GetDisplayPage",
+  "IpAddress",
+  "LittleEndian",
+  "ModbusModelAdd",
+  "ModbusSerialMode",
+  "ModbusType",
+  "PageId",
+  "PageName",
+  "PageType",
+  "SerialDataBitList",
+  "SerialFlowList",
+  "SerialPort",
+  "SerialPortBaud",
+  "SerialPortDataBit",
+  "SerialPortFlow",
+  "SerialPortStopBit",
+  "SerialPortVerifyBit",
+  "SerialStopBitList",
+  "SerialVerifyList"
+ ],
+ "screaming_tokens": [
+  "ASCII",
+  "COMLIST",
+  "MODBUSMODELADD",
+  "MODBUSMODELDEL",
+  "MODBUSMODELEDIT",
+  "MODBUSMODELGROUPADD",
+  "MODBUSMODELGROUPDEL",
+  "MODBUSMODELGROUPEDIT",
+  "MODBUSMODELGROUPLIST",
+  "MODBUSMODELLIST",
+  "MODBUSMODELREGISTERADDRESSADD",
+  "MODBUSMODELREGISTERADDRESSDEL",
+  "MODBUSMODELREGISTERADDRESSEDIT",
+  "MODBUSMODELREGISTERADDRESSLIST"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/ModbusModel"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-textarea",
+  "a-tooltip"
+ ],
+ "self_chunk_id": "chunk-e7c80df0",
+ "plain_len": 35040,
+ "file": "chunk-e7c80df0.c5bf4da2.js.gz",
+ "is_shell": false,
+ "css": "chunk-e7c80df0.040c2b46.css",
+ "css_stats": {
+  "selector_count": 1,
+  "class_count": 1,
+  "id_count": 0,
+  "bytes": 50,
+  "feature_hits": {
+   "表单": 1
+  },
+  "top_classes": [
+   "ant-form-item"
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "dataModel",
+   12
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "BacnetAdd"
+ ],
+ "screaming_tokens": [
+  "BACNETMODELADD",
+  "BACNETMODELDEL",
+  "BACNETMODELEDIT",
+  "BACNETMODELLIST",
+  "BACNETMODELNODEIDADD",
+  "BACNETMODELNODEIDDEL",
+  "BACNETMODELNODEIDEDIT",
+  "BACNETMODELNODEIDLIST"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/BACnetAdd"
+ ],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-icon",
+  "a-popconfirm",
+  "a-space",
+  "a-spin",
+  "a-table"
+ ],
+ "self_chunk_id": "chunk-bc524b0c",
+ "plain_len": 16627,
+ "file": "chunk-bc524b0c.c04927d6.js.gz",
+ "is_shell": false,
+ "css": "chunk-bc524b0c.b4f3de6e.css",
+ "css_stats": {
+  "selector_count": 31,
+  "class_count": 17,
+  "id_count": 1,
+  "bytes": 2896,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-cascader-menu",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "ant-table-thead",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}

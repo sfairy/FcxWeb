@@ -1,0 +1,90 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "UserAdd",
+  "decorator"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "account.settings.basic.Role",
+  "account.settings.security.NewPassword"
+ ],
+ "i18n_ns": [
+  [
+   "account",
+   20
+  ],
+  [
+   "dataModel",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "AddUser",
+  "ConfirmPassword",
+  "EditForm",
+  "NewPassword",
+  "RoleId",
+  "RoleList",
+  "RoleName",
+  "SystemRolesList",
+  "UserAdd",
+  "UserName"
+ ],
+ "screaming_tokens": [],
+ "apis": [],
+ "route_refs": [
+  "/Setting/UserManager"
+ ],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-input-password",
+  "a-row",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-4f8e5e61",
+ "plain_len": 16765,
+ "file": "chunk-4f8e5e61.8545d7fa.js.gz",
+ "is_shell": false,
+ "css": "chunk-4f8e5e61.6e1b98f2.css",
+ "css_stats": {
+  "selector_count": 31,
+  "class_count": 17,
+  "id_count": 3,
+  "bytes": 4029,
+  "feature_hits": {
+   "表单": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-cascader-menu",
+   "ant-form-item",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-upload-preview",
+   "avatar-upload-wrapper",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "mask",
+   "nprogress-custom-parent",
+   "peg",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "upload-icon",
+   "week-mode"
+  ]
+ }
+}

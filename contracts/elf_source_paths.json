@@ -1,0 +1,3123 @@
+{
+ "source": "ELF binary raw string scan + pclntab/DWARF",
+ "raw_count": 462,
+ "pclntab_files": 399,
+ "anomalies": [
+  {
+   "raw_path": "ISMServer/license..go",
+   "normalized_path": "ISMServer/license..go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.AllDataInterfaceServer.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.IEC104InterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.ModbusRTUInterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.ModbusTcpInterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.MqttPushInterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.UrlInterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.UrlPushInterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212.HJ212TcpServer.go",
+   "normalized_path": "ISMServer/protocol/HJ212.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212.HJ212TcpServerHandler.go",
+   "normalized_path": "ISMServer/protocol/HJ212.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/S7.SimS7GatherStart.go",
+   "normalized_path": "ISMServer/protocol/S7.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/bacnet.BacnetGatherStart.go",
+   "normalized_path": "ISMServer/protocol/bacnet.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188.Cjt188GatherStart.go",
+   "normalized_path": "ISMServer/protocol/cjt188.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188.Cjt188TcpServer.go",
+   "normalized_path": "ISMServer/protocol/cjt188.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/comli.COMLIGatherStart.go",
+   "normalized_path": "ISMServer/protocol/comli.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/dlt645.DLT645GatherStart.go",
+   "normalized_path": "ISMServer/protocol/dlt645.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/dlt645.Dlt645TcpServer.go",
+   "normalized_path": "ISMServer/protocol/dlt645.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/ethernetip.EthernetIPGatherStart.go",
+   "normalized_path": "ISMServer/protocol/ethernetip.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/fins.FinsGatherStart.go",
+   "normalized_path": "ISMServer/protocol/fins.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/transport.StartSip.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/transport.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/useragent.NewService.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/useragent.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media.NewHLSManager.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/sip.NewClientTransaction.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/sip.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/sip.NewTransport.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/sip.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/iec104.Iec104GatherStart.go",
+   "normalized_path": "ISMServer/protocol/iec104.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/iec61850.Iec61850GatherStart.go",
+   "normalized_path": "ISMServer/protocol/iec61850.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/modbus.ModbusGatherStart.go",
+   "normalized_path": "ISMServer/protocol/modbus.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/modbus.ModbusTcpServer.go",
+   "normalized_path": "ISMServer/protocol/modbus.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/mqtt.clearMqttRealData.go",
+   "normalized_path": "ISMServer/protocol/mqtt.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/netnode.NetNodeTcpClient.go",
+   "normalized_path": "ISMServer/protocol/netnode.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/netnode.NetNodeTcpServer.go",
+   "normalized_path": "ISMServer/protocol/netnode.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/opcua.OpcuaGatherStart.go",
+   "normalized_path": "ISMServer/protocol/opcua.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/sl651.SL651TcpServer.go",
+   "normalized_path": "ISMServer/protocol/sl651.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/sl651.sl651ServeListener.go",
+   "normalized_path": "ISMServer/protocol/sl651.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/snmp.SnmpServer.go",
+   "normalized_path": "ISMServer/protocol/snmp.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoServer.Server.go",
+   "normalized_path": "ISMServer/protocol/videoServer.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis.NewMultiAnalyzerWithDetections.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis.newFFmpegDecoder.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/websocket.WSSendOrdered.go",
+   "normalized_path": "ISMServer/protocol/websocket.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/websocket.dispatchFlowRuntimeData.go",
+   "normalized_path": "ISMServer/protocol/websocket.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/routers..go",
+   "normalized_path": "ISMServer/routers..go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/CustomReport.CustomReportPthread.go",
+   "normalized_path": "ISMServer/task/CustomReport.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript.ISMScriptMailPthread.go",
+   "normalized_path": "ISMServer/task/ISMScript.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript.StartSysScript.go",
+   "normalized_path": "ISMServer/task/ISMScript.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript/func.ISMGoAppPage.go",
+   "normalized_path": "ISMServer/task/ISMScript/func.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript/func.ISMSpeeker.go",
+   "normalized_path": "ISMServer/task/ISMScript/func.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript/func.setDeviceData.go",
+   "normalized_path": "ISMServer/task/ISMScript/func.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/TaskPlan.setDeviceData.go",
+   "normalized_path": "ISMServer/task/TaskPlan.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/alarm.DealWithAlarm.go",
+   "normalized_path": "ISMServer/task/alarm.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/alarm.SendAlarmNotice.go",
+   "normalized_path": "ISMServer/task/alarm.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/alarm.SendSms.go",
+   "normalized_path": "ISMServer/task/alarm.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/alarm.SendVoice.go",
+   "normalized_path": "ISMServer/task/alarm.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/alarm.SendWeChatMessage.go",
+   "normalized_path": "ISMServer/task/alarm.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/historydata.replaceClickHouseWriteConnection.go",
+   "normalized_path": "ISMServer/task/historydata.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/historydata.replacePostgresWriteConnection.go",
+   "normalized_path": "ISMServer/task/historydata.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/historydata.replaceTDengineWriteConnection.go",
+   "normalized_path": "ISMServer/task/historydata.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/staticData.PushStaticDataTask.go",
+   "normalized_path": "ISMServer/task/staticData.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  }
+ ],
+ "paths": [
+  {
+   "raw_path": "ISMServer/controllers/BacnetCtl.go",
+   "normalized_path": "ISMServer/controllers/BacnetCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/COMLICtl.go",
+   "normalized_path": "ISMServer/controllers/COMLICtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/CustomData.go",
+   "normalized_path": "ISMServer/controllers/CustomData.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/DeviceRestFul.go",
+   "normalized_path": "ISMServer/controllers/DeviceRestFul.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/EthernetIPCtl.go",
+   "normalized_path": "ISMServer/controllers/EthernetIPCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/FinsCtl.go",
+   "normalized_path": "ISMServer/controllers/FinsCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/HJ212Ctl.go",
+   "normalized_path": "ISMServer/controllers/HJ212Ctl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/IEC61850Ctl.go",
+   "normalized_path": "ISMServer/controllers/IEC61850Ctl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/ISMNetwork.go",
+   "normalized_path": "ISMServer/controllers/ISMNetwork.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/ISMScripts.go",
+   "normalized_path": "ISMServer/controllers/ISMScripts.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/ModbusDataPushCtl.go",
+   "normalized_path": "ISMServer/controllers/ModbusDataPushCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/MqttCtl.go",
+   "normalized_path": "ISMServer/controllers/MqttCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/OpcuaCtl.go",
+   "normalized_path": "ISMServer/controllers/OpcuaCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/SSEControl.go",
+   "normalized_path": "ISMServer/controllers/SSEControl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/SimS7Ctl.go",
+   "normalized_path": "ISMServer/controllers/SimS7Ctl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/SystemDataInterface.go",
+   "normalized_path": "ISMServer/controllers/SystemDataInterface.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/SystemDataTemplete.go",
+   "normalized_path": "ISMServer/controllers/SystemDataTemplete.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/SystemParamsCtl.go",
+   "normalized_path": "ISMServer/controllers/SystemParamsCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/VirtualDeviceCtl.go",
+   "normalized_path": "ISMServer/controllers/VirtualDeviceCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/aiConfig.go",
+   "normalized_path": "ISMServer/controllers/aiConfig.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/aiGenCtl.go",
+   "normalized_path": "ISMServer/controllers/aiGenCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/aiHelpCtl.go",
+   "normalized_path": "ISMServer/controllers/aiHelpCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/aiModels.go",
+   "normalized_path": "ISMServer/controllers/aiModels.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/aiQualityScorer.go",
+   "normalized_path": "ISMServer/controllers/aiQualityScorer.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/aiReportCtl.go",
+   "normalized_path": "ISMServer/controllers/aiReportCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/aiTemplateLoader.go",
+   "normalized_path": "ISMServer/controllers/aiTemplateLoader.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/aiTemplateMatcher.go",
+   "normalized_path": "ISMServer/controllers/aiTemplateMatcher.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/aihelpprompt/index.go",
+   "normalized_path": "ISMServer/controllers/aihelpprompt/index.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/alarmCtl.go",
+   "normalized_path": "ISMServer/controllers/alarmCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/alarmNoticeCtl.go",
+   "normalized_path": "ISMServer/controllers/alarmNoticeCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/authLicense.go",
+   "normalized_path": "ISMServer/controllers/authLicense.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/cjt188DeviceCtl.go",
+   "normalized_path": "ISMServer/controllers/cjt188DeviceCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/customReportCtl.go",
+   "normalized_path": "ISMServer/controllers/customReportCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/customReportRuntimeCtl.go",
+   "normalized_path": "ISMServer/controllers/customReportRuntimeCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/dataRecipeCtl.go",
+   "normalized_path": "ISMServer/controllers/dataRecipeCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/dbOpt.go",
+   "normalized_path": "ISMServer/controllers/dbOpt.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/default.go",
+   "normalized_path": "ISMServer/controllers/default.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/deviceLibraryCtl.go",
+   "normalized_path": "ISMServer/controllers/deviceLibraryCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/device_permission.go",
+   "normalized_path": "ISMServer/controllers/device_permission.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/displayModelCtl.go",
+   "normalized_path": "ISMServer/controllers/displayModelCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/dlt645DeviceCtl.go",
+   "normalized_path": "ISMServer/controllers/dlt645DeviceCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/flowCtl.go",
+   "normalized_path": "ISMServer/controllers/flowCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/gb28181ChannelAnalysisCtl.go",
+   "normalized_path": "ISMServer/controllers/gb28181ChannelAnalysisCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/gb28181ServerCtl.go",
+   "normalized_path": "ISMServer/controllers/gb28181ServerCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/iec104Ctl.go",
+   "normalized_path": "ISMServer/controllers/iec104Ctl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/iec104DataPushCtl.go",
+   "normalized_path": "ISMServer/controllers/iec104DataPushCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/journalCtl.go",
+   "normalized_path": "ISMServer/controllers/journalCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/maintenanceCtl.go",
+   "normalized_path": "ISMServer/controllers/maintenanceCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/memdbCtl.go",
+   "normalized_path": "ISMServer/controllers/memdbCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/modbusDeviceModelCtl.go",
+   "normalized_path": "ISMServer/controllers/modbusDeviceModelCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/pluginCtl.go",
+   "normalized_path": "ISMServer/controllers/pluginCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/projectCtl.go",
+   "normalized_path": "ISMServer/controllers/projectCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/projectHistory.go",
+   "normalized_path": "ISMServer/controllers/projectHistory.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/projectMenuCtl.go",
+   "normalized_path": "ISMServer/controllers/projectMenuCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/projectPackage.go",
+   "normalized_path": "ISMServer/controllers/projectPackage.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/projectRuntime.go",
+   "normalized_path": "ISMServer/controllers/projectRuntime.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/redundancyCtl.go",
+   "normalized_path": "ISMServer/controllers/redundancyCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/reportTempleteCtl.go",
+   "normalized_path": "ISMServer/controllers/reportTempleteCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/reportingAlarm.go",
+   "normalized_path": "ISMServer/controllers/reportingAlarm.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/role_menu_permission.go",
+   "normalized_path": "ISMServer/controllers/role_menu_permission.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/sl651Ctl.go",
+   "normalized_path": "ISMServer/controllers/sl651Ctl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/snmpDeviceModelCtl.go",
+   "normalized_path": "ISMServer/controllers/snmpDeviceModelCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/sqlReportTempleteCtl.go",
+   "normalized_path": "ISMServer/controllers/sqlReportTempleteCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/staticDataCtl.go",
+   "normalized_path": "ISMServer/controllers/staticDataCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/system.go",
+   "normalized_path": "ISMServer/controllers/system.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/systemImageCtl.go",
+   "normalized_path": "ISMServer/controllers/systemImageCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/taskPlanCtl.go",
+   "normalized_path": "ISMServer/controllers/taskPlanCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/userCtl.go",
+   "normalized_path": "ISMServer/controllers/userCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/videoAnalysisCtl.go",
+   "normalized_path": "ISMServer/controllers/videoAnalysisCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/videoAnalysisRknn.go",
+   "normalized_path": "ISMServer/controllers/videoAnalysisRknn.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/videoCtl.go",
+   "normalized_path": "ISMServer/controllers/videoCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/controllers/webComponentCtl.go",
+   "normalized_path": "ISMServer/controllers/webComponentCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/flow/devicewriter/writer.go",
+   "normalized_path": "ISMServer/flow/devicewriter/writer.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/flow/manager/manager.go",
+   "normalized_path": "ISMServer/flow/manager/manager.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/flow/poc/advanced_data.go",
+   "normalized_path": "ISMServer/flow/poc/advanced_data.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/flow/poc/advanced_forms.go",
+   "normalized_path": "ISMServer/flow/poc/advanced_forms.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/flow/poc/advanced_output.go",
+   "normalized_path": "ISMServer/flow/poc/advanced_output.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/flow/poc/advanced_transform.go",
+   "normalized_path": "ISMServer/flow/poc/advanced_transform.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/flow/poc/data_aggregate.go",
+   "normalized_path": "ISMServer/flow/poc/data_aggregate.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/flow/poc/data_nodes.go",
+   "normalized_path": "ISMServer/flow/poc/data_nodes.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/flow/poc/device_input.go",
+   "normalized_path": "ISMServer/flow/poc/device_input.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/flow/poc/device_output.go",
+   "normalized_path": "ISMServer/flow/poc/device_output.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/flow/poc/engine.go",
+   "normalized_path": "ISMServer/flow/poc/engine.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/license..go",
+   "normalized_path": "ISMServer/license..go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/license/licenseAuth.go",
+   "normalized_path": "ISMServer/license/licenseAuth.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/middleware/jwt.go",
+   "normalized_path": "ISMServer/middleware/jwt.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/middleware/queue.go",
+   "normalized_path": "ISMServer/middleware/queue.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/CustomDataModel.go",
+   "normalized_path": "ISMServer/models/CustomDataModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/FinsModel.go",
+   "normalized_path": "ISMServer/models/FinsModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/IEC61850DeviceModel.go",
+   "normalized_path": "ISMServer/models/IEC61850DeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/ISMNetworkModel.go",
+   "normalized_path": "ISMServer/models/ISMNetworkModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/ISMScriptModel.go",
+   "normalized_path": "ISMServer/models/ISMScriptModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/ModbusTcpDataPushModel.go",
+   "normalized_path": "ISMServer/models/ModbusTcpDataPushModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/SimS7Model.go",
+   "normalized_path": "ISMServer/models/SimS7Model.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/StaticDataModel.go",
+   "normalized_path": "ISMServer/models/StaticDataModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/VirtualDeviceModel.go",
+   "normalized_path": "ISMServer/models/VirtualDeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/alarmModel.go",
+   "normalized_path": "ISMServer/models/alarmModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/alarmNoticeModel.go",
+   "normalized_path": "ISMServer/models/alarmNoticeModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/bacnetDeviceModel.go",
+   "normalized_path": "ISMServer/models/bacnetDeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/cjt188DeviceModel.go",
+   "normalized_path": "ISMServer/models/cjt188DeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/comliModel.go",
+   "normalized_path": "ISMServer/models/comliModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/dataRecipeModel.go",
+   "normalized_path": "ISMServer/models/dataRecipeModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/dataRecipeRuntimeModel.go",
+   "normalized_path": "ISMServer/models/dataRecipeRuntimeModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/db.go",
+   "normalized_path": "ISMServer/models/db.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/deviceLibraryModel.go",
+   "normalized_path": "ISMServer/models/deviceLibraryModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/deviceRESTFulModel.go",
+   "normalized_path": "ISMServer/models/deviceRESTFulModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/displayModel.go",
+   "normalized_path": "ISMServer/models/displayModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/dlt645DeviceModel.go",
+   "normalized_path": "ISMServer/models/dlt645DeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/dnp3DeviceModel.go",
+   "normalized_path": "ISMServer/models/dnp3DeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/ethernetipModel.go",
+   "normalized_path": "ISMServer/models/ethernetipModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/flowModel.go",
+   "normalized_path": "ISMServer/models/flowModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/gb28181ChannelAnalysisModel.go",
+   "normalized_path": "ISMServer/models/gb28181ChannelAnalysisModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/hj212DeviceModel.go",
+   "normalized_path": "ISMServer/models/hj212DeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/iec104DataPushModel.go",
+   "normalized_path": "ISMServer/models/iec104DataPushModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/iec104DeviceModel.go",
+   "normalized_path": "ISMServer/models/iec104DeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/journalModel.go",
+   "normalized_path": "ISMServer/models/journalModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/maintenanceModel.go",
+   "normalized_path": "ISMServer/models/maintenanceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/modbusDeviceModel.go",
+   "normalized_path": "ISMServer/models/modbusDeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/mqttDeviceModel.go",
+   "normalized_path": "ISMServer/models/mqttDeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/opcuaDeviceModel.go",
+   "normalized_path": "ISMServer/models/opcuaDeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/projectMenuModel.go",
+   "normalized_path": "ISMServer/models/projectMenuModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/projectModel.go",
+   "normalized_path": "ISMServer/models/projectModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/report.go",
+   "normalized_path": "ISMServer/models/report.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/reportQueryScheme.go",
+   "normalized_path": "ISMServer/models/reportQueryScheme.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/reportTempleteModel.go",
+   "normalized_path": "ISMServer/models/reportTempleteModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/report_yearly.go",
+   "normalized_path": "ISMServer/models/report_yearly.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/report_yearly_influx.go",
+   "normalized_path": "ISMServer/models/report_yearly_influx.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/report_yearly_sql.go",
+   "normalized_path": "ISMServer/models/report_yearly_sql.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/runtimeLogModel.go",
+   "normalized_path": "ISMServer/models/runtimeLogModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/sl651DeviceModel.go",
+   "normalized_path": "ISMServer/models/sl651DeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/snmpDeviceModel.go",
+   "normalized_path": "ISMServer/models/snmpDeviceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/sqlReportTempleteModel.go",
+   "normalized_path": "ISMServer/models/sqlReportTempleteModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/systemDataInterfaceModel.go",
+   "normalized_path": "ISMServer/models/systemDataInterfaceModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/systemDataModel.go",
+   "normalized_path": "ISMServer/models/systemDataModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/systemDataTempleteModel.go",
+   "normalized_path": "ISMServer/models/systemDataTempleteModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/systemImageModel.go",
+   "normalized_path": "ISMServer/models/systemImageModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/systemModel.go",
+   "normalized_path": "ISMServer/models/systemModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/taskPlanModel.go",
+   "normalized_path": "ISMServer/models/taskPlanModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/user.go",
+   "normalized_path": "ISMServer/models/user.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/videoAlarmModel.go",
+   "normalized_path": "ISMServer/models/videoAlarmModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/models/videoModel.go",
+   "normalized_path": "ISMServer/models/videoModel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.AllDataInterfaceServer.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.IEC104InterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.ModbusRTUInterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.ModbusTcpInterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.MqttPushInterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.UrlInterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface.UrlPushInterfaceStart.go",
+   "normalized_path": "ISMServer/protocol/DataInterface.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface/IEC104Debug.go",
+   "normalized_path": "ISMServer/protocol/DataInterface/IEC104Debug.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface/IEC104Interface.go",
+   "normalized_path": "ISMServer/protocol/DataInterface/IEC104Interface.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface/ModbusRTUInterface.go",
+   "normalized_path": "ISMServer/protocol/DataInterface/ModbusRTUInterface.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface/ModbusTcpInterface.go",
+   "normalized_path": "ISMServer/protocol/DataInterface/ModbusTcpInterface.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface/MqttPushInterface.go",
+   "normalized_path": "ISMServer/protocol/DataInterface/MqttPushInterface.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface/StartAllInterface.go",
+   "normalized_path": "ISMServer/protocol/DataInterface/StartAllInterface.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface/urlInterface.go",
+   "normalized_path": "ISMServer/protocol/DataInterface/urlInterface.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/DataInterface/urlPushInterface.go",
+   "normalized_path": "ISMServer/protocol/DataInterface/urlPushInterface.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212.HJ212TcpServer.go",
+   "normalized_path": "ISMServer/protocol/HJ212.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212.HJ212TcpServerHandler.go",
+   "normalized_path": "ISMServer/protocol/HJ212.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/HJ212Protocol.go",
+   "normalized_path": "ISMServer/protocol/HJ212/HJ212Protocol.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/HJ212Pthread.go",
+   "normalized_path": "ISMServer/protocol/HJ212/HJ212Pthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/HJ212TcpServer.go",
+   "normalized_path": "ISMServer/protocol/HJ212/HJ212TcpServer.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/protocol/checkout.go",
+   "normalized_path": "ISMServer/protocol/HJ212/protocol/checkout.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/protocol/consts.go",
+   "normalized_path": "ISMServer/protocol/HJ212/protocol/consts.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/protocol/header.go",
+   "normalized_path": "ISMServer/protocol/HJ212/protocol/header.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/protocol/hj212_2011.go",
+   "normalized_path": "ISMServer/protocol/HJ212/protocol/hj212_2011.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/protocol/hj212_2031.go",
+   "normalized_path": "ISMServer/protocol/HJ212/protocol/hj212_2031.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/protocol/hj212_2051.go",
+   "normalized_path": "ISMServer/protocol/HJ212/protocol/hj212_2051.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/protocol/hj212_2061.go",
+   "normalized_path": "ISMServer/protocol/HJ212/protocol/hj212_2061.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/protocol/hj212_9014.go",
+   "normalized_path": "ISMServer/protocol/HJ212/protocol/hj212_9014.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/protocol/message.go",
+   "normalized_path": "ISMServer/protocol/HJ212/protocol/message.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/HJ212/protocol/register.go",
+   "normalized_path": "ISMServer/protocol/HJ212/protocol/register.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/MqttBroken/mqttbroken.go",
+   "normalized_path": "ISMServer/protocol/MqttBroken/mqttbroken.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/S7.SimS7GatherStart.go",
+   "normalized_path": "ISMServer/protocol/S7.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/S7/S7Protocal.go",
+   "normalized_path": "ISMServer/protocol/S7/S7Protocal.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/S7/S7Pthread.go",
+   "normalized_path": "ISMServer/protocol/S7/S7Pthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/S7/s7_batch.go",
+   "normalized_path": "ISMServer/protocol/S7/s7_batch.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/S7/write_guard.go",
+   "normalized_path": "ISMServer/protocol/S7/write_guard.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/bacnet.BacnetGatherStart.go",
+   "normalized_path": "ISMServer/protocol/bacnet.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/bacnet/bacnetProtocol.go",
+   "normalized_path": "ISMServer/protocol/bacnet/bacnetProtocol.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/bacnet/bacnetPthread.go",
+   "normalized_path": "ISMServer/protocol/bacnet/bacnetPthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/bacnet/present_value.go",
+   "normalized_path": "ISMServer/protocol/bacnet/present_value.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188.Cjt188GatherStart.go",
+   "normalized_path": "ISMServer/protocol/cjt188.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188.Cjt188TcpServer.go",
+   "normalized_path": "ISMServer/protocol/cjt188.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188Protocol.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188Protocol.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188Pthread.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188Pthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188TcpServer.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188TcpServer.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/client.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/client.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/client_option.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/client_option.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/control.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/control.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/decode.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/decode.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/exception.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/exception.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/log.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/log.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/packet_stream.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/packet_stream.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/prefix.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/prefix.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/protocol.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/protocol.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/read.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/read.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/rtuClient.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/rtuClient.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/serial.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/serial.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/tcpclient.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/tcpclient.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/cjt188/cjt188pack/tcpserver.go",
+   "normalized_path": "ISMServer/protocol/cjt188/cjt188pack/tcpserver.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/comli.COMLIGatherStart.go",
+   "normalized_path": "ISMServer/protocol/comli.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/comli/client.go",
+   "normalized_path": "ISMServer/protocol/comli/client.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/comli/config.go",
+   "normalized_path": "ISMServer/protocol/comli/config.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/comli/conversion.go",
+   "normalized_path": "ISMServer/protocol/comli/conversion.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/comli/frame.go",
+   "normalized_path": "ISMServer/protocol/comli/frame.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/comli/gather.go",
+   "normalized_path": "ISMServer/protocol/comli/gather.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/comli/transport_serial.go",
+   "normalized_path": "ISMServer/protocol/comli/transport_serial.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/comli/transport_tcp.go",
+   "normalized_path": "ISMServer/protocol/comli/transport_tcp.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/comli/value.go",
+   "normalized_path": "ISMServer/protocol/comli/value.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/commFunc/commFunc.go",
+   "normalized_path": "ISMServer/protocol/commFunc/commFunc.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/common.go",
+   "normalized_path": "ISMServer/protocol/common.go",
+   "anomaly": false,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/common/common.go",
+   "normalized_path": "ISMServer/protocol/common/common.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/common/controlnotice.go",
+   "normalized_path": "ISMServer/protocol/common/controlnotice.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/common/engineering_value.go",
+   "normalized_path": "ISMServer/protocol/common/engineering_value.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/common/influx_history.go",
+   "normalized_path": "ISMServer/protocol/common/influx_history.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/common/realtime_version.go",
+   "normalized_path": "ISMServer/protocol/common/realtime_version.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/common/timed_history_encoding.go",
+   "normalized_path": "ISMServer/protocol/common/timed_history_encoding.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/dlt645.DLT645GatherStart.go",
+   "normalized_path": "ISMServer/protocol/dlt645.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/dlt645.Dlt645TcpServer.go",
+   "normalized_path": "ISMServer/protocol/dlt645.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/dlt645/dlt645Protocol.go",
+   "normalized_path": "ISMServer/protocol/dlt645/dlt645Protocol.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/dlt645/dlt645Pthread.go",
+   "normalized_path": "ISMServer/protocol/dlt645/dlt645Pthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/dlt645/dlt645TcpServer.go",
+   "normalized_path": "ISMServer/protocol/dlt645/dlt645TcpServer.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/dnp3/dnp3Protocol.go",
+   "normalized_path": "ISMServer/protocol/dnp3/dnp3Protocol.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/dnp3/dnp3Pthread.go",
+   "normalized_path": "ISMServer/protocol/dnp3/dnp3Pthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/enter.go",
+   "normalized_path": "ISMServer/protocol/enter.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/ethernetip.EthernetIPGatherStart.go",
+   "normalized_path": "ISMServer/protocol/ethernetip.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/ethernetip/client.go",
+   "normalized_path": "ISMServer/protocol/ethernetip/client.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/ethernetip/conversion.go",
+   "normalized_path": "ISMServer/protocol/ethernetip/conversion.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/ethernetip/gather.go",
+   "normalized_path": "ISMServer/protocol/ethernetip/gather.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/fins.FinsGatherStart.go",
+   "normalized_path": "ISMServer/protocol/fins.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/fins/client.go",
+   "normalized_path": "ISMServer/protocol/fins/client.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/fins/codec.go",
+   "normalized_path": "ISMServer/protocol/fins/codec.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/fins/config.go",
+   "normalized_path": "ISMServer/protocol/fins/config.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/fins/conversion.go",
+   "normalized_path": "ISMServer/protocol/fins/conversion.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/fins/gather.go",
+   "normalized_path": "ISMServer/protocol/fins/gather.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/fins/transport_tcp.go",
+   "normalized_path": "ISMServer/protocol/fins/transport_tcp.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/fins/transport_udp.go",
+   "normalized_path": "ISMServer/protocol/fins/transport_udp.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/fins/value.go",
+   "normalized_path": "ISMServer/protocol/fins/value.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/gb28281client.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/gb28281client.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/alarm/alarm.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/alarm/alarm.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/catalog/catalog.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/catalog/catalog.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/config/config.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/config/config.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/diag/diag.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/diag/diag.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/diag/file.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/diag/file.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/invite/diag_helper.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/invite/diag_helper.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/invite/invite.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/invite/invite.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/manscdp/xml.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/manscdp/xml.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/record/record.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/record/record.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/reg/auth.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/reg/auth.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/reg/reg.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/reg/reg.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/streams/packet/common.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/streams/packet/common.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/streams/packet/ps_enc.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/streams/packet/ps_enc.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/streams/packet/rtcp.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/streams/packet/rtcp.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/streams/packet/rtpenc.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/streams/packet/rtpenc.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/streams/packet/rtprecv.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/streams/packet/rtprecv.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/subscribe/subscribe.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/subscribe/subscribe.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/transport.StartSip.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/transport.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/transport/transport.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/transport/transport.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/useragent.NewService.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/useragent.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/internal/useragent/ua.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/internal/useragent/ua.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Client/manager.go",
+   "normalized_path": "ISMServer/protocol/gb28281Client/manager.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/analysis/convert.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/analysis/convert.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/analysis/manager.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/analysis/manager.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/analysis/session.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/analysis/session.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/analysis_bridge.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/analysis_bridge.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/config/config.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/config/config.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/device/registry.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/device/registry.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/events.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/events.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/gb28281server.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/gb28281server.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/manscdp/xml.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/manscdp/xml.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media.NewHLSManager.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/flv.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/flv.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/hls.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/hls.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/hub.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/hub.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/jitter.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/jitter.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/outputs.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/outputs.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/ps_demux.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/ps_demux.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/ps_enc.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/ps_enc.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/receiver.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/receiver.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/relay.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/relay.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/rtmp.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/rtmp.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/token.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/token.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/record/store.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/record/store.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/audio.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/audio.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/cascade.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/cascade.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/health.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/health.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/invite.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/invite.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/manscdp.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/manscdp.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/persist.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/persist.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/playback.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/playback.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/ptz.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/ptz.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/register.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/register.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/sdp.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/sdp.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/server.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/server.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/trace.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/trace.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/sip.NewClientTransaction.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/sip.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/sip.NewTransport.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/sip.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/sip/digest.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/sip/digest.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/sip/msg.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/sip/msg.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/sip/transaction.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/sip/transaction.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/sip/transport.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/sip/transport.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/iec104.Iec104GatherStart.go",
+   "normalized_path": "ISMServer/protocol/iec104.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/iec104/iec104Protocol.go",
+   "normalized_path": "ISMServer/protocol/iec104/iec104Protocol.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/iec104/iec104Pthread.go",
+   "normalized_path": "ISMServer/protocol/iec104/iec104Pthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/iec104/write_command.go",
+   "normalized_path": "ISMServer/protocol/iec104/write_command.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/iec61850.Iec61850GatherStart.go",
+   "normalized_path": "ISMServer/protocol/iec61850.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/iec61850/iec61850Protocol.go",
+   "normalized_path": "ISMServer/protocol/iec61850/iec61850Protocol.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/iec61850/iec61850Pthread.go",
+   "normalized_path": "ISMServer/protocol/iec61850/iec61850Pthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/iec61850/write_feedback.go",
+   "normalized_path": "ISMServer/protocol/iec61850/write_feedback.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/lifecycle/lifecycle.go",
+   "normalized_path": "ISMServer/protocol/lifecycle/lifecycle.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/modbus.ModbusGatherStart.func4.go",
+   "normalized_path": "ISMServer/protocol/modbus.ModbusGatherStart.func4.go",
+   "anomaly": false,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/modbus.ModbusGatherStart.go",
+   "normalized_path": "ISMServer/protocol/modbus.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/modbus.ModbusTcpServer.go",
+   "normalized_path": "ISMServer/protocol/modbus.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/modbus/connection_guard.go",
+   "normalized_path": "ISMServer/protocol/modbus/connection_guard.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/modbus/modbusProtocol.go",
+   "normalized_path": "ISMServer/protocol/modbus/modbusProtocol.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/modbus/modbusPthread.go",
+   "normalized_path": "ISMServer/protocol/modbus/modbusPthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/modbus/modbusTcpServer.go",
+   "normalized_path": "ISMServer/protocol/modbus/modbusTcpServer.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/modbus/readback.go",
+   "normalized_path": "ISMServer/protocol/modbus/readback.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/modbus/write_value.go",
+   "normalized_path": "ISMServer/protocol/modbus/write_value.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/mqtt.clearMqttRealData.go",
+   "normalized_path": "ISMServer/protocol/mqtt.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/mqtt.init.func1.go",
+   "normalized_path": "ISMServer/protocol/mqtt.init.func1.go",
+   "anomaly": false,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/mqtt/mqttClient.go",
+   "normalized_path": "ISMServer/protocol/mqtt/mqttClient.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/mqtt/write_value.go",
+   "normalized_path": "ISMServer/protocol/mqtt/write_value.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/netnode.NetNodeTcpClient.go",
+   "normalized_path": "ISMServer/protocol/netnode.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/netnode.NetNodeTcpServer.go",
+   "normalized_path": "ISMServer/protocol/netnode.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/netnode/netnodeClientPthread.go",
+   "normalized_path": "ISMServer/protocol/netnode/netnodeClientPthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/netnode/netnodeServerPthread.go",
+   "normalized_path": "ISMServer/protocol/netnode/netnodeServerPthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/netnode/netnodeserver.go",
+   "normalized_path": "ISMServer/protocol/netnode/netnodeserver.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/opcua.OpcuaGatherStart.go",
+   "normalized_path": "ISMServer/protocol/opcua.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/opcua/opcuaProtocol.go",
+   "normalized_path": "ISMServer/protocol/opcua/opcuaProtocol.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/opcua/opcuaPthread.go",
+   "normalized_path": "ISMServer/protocol/opcua/opcuaPthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/opcua/write_ack.go",
+   "normalized_path": "ISMServer/protocol/opcua/write_ack.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/opcuapub/server.go",
+   "normalized_path": "ISMServer/protocol/opcuapub/server.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/plugs/bridge.go",
+   "normalized_path": "ISMServer/protocol/plugs/bridge.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/plugs/callbacks.go",
+   "normalized_path": "ISMServer/protocol/plugs/callbacks.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/plugs/gather.go",
+   "normalized_path": "ISMServer/protocol/plugs/gather.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/plugs/host.go",
+   "normalized_path": "ISMServer/protocol/plugs/host.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/plugs/manager.go",
+   "normalized_path": "ISMServer/protocol/plugs/manager.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/sl651.SL651TcpServer.go",
+   "normalized_path": "ISMServer/protocol/sl651.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/sl651.sl651ServeListener.go",
+   "normalized_path": "ISMServer/protocol/sl651.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/sl651/codec.go",
+   "normalized_path": "ISMServer/protocol/sl651/codec.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/sl651/elements.go",
+   "normalized_path": "ISMServer/protocol/sl651/elements.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/sl651/gather.go",
+   "normalized_path": "ISMServer/protocol/sl651/gather.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/sl651/parser.go",
+   "normalized_path": "ISMServer/protocol/sl651/parser.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/sl651/server.go",
+   "normalized_path": "ISMServer/protocol/sl651/server.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/snmp.SnmpServer.go",
+   "normalized_path": "ISMServer/protocol/snmp.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/snmp/snmpCtl.go",
+   "normalized_path": "ISMServer/protocol/snmp/snmpCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/snmp/snmpserver.go",
+   "normalized_path": "ISMServer/protocol/snmp/snmpserver.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/snmp/write_ack.go",
+   "normalized_path": "ISMServer/protocol/snmp/write_ack.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/systemData/SystemSelfData.go",
+   "normalized_path": "ISMServer/protocol/systemData/SystemSelfData.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/systemData/alarm_statistics.go",
+   "normalized_path": "ISMServer/protocol/systemData/alarm_statistics.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/transcode/transcoder.go",
+   "normalized_path": "ISMServer/protocol/transcode/transcoder.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoServer.Server.go",
+   "normalized_path": "ISMServer/protocol/videoServer.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoServer/config.go",
+   "normalized_path": "ISMServer/protocol/videoServer/config.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoServer/local_camera.go",
+   "normalized_path": "ISMServer/protocol/videoServer/local_camera.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoServer/localcamera/selector.go",
+   "normalized_path": "ISMServer/protocol/videoServer/localcamera/selector.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoServer/localcamera/source.go",
+   "normalized_path": "ISMServer/protocol/videoServer/localcamera/source.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoServer/localcamera/source_linux.go",
+   "normalized_path": "ISMServer/protocol/videoServer/localcamera/source_linux.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoServer/localcamera/v4l2_format_64.go",
+   "normalized_path": "ISMServer/protocol/videoServer/localcamera/v4l2_format_64.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoServer/localcamera/vp8_encoder.go",
+   "normalized_path": "ISMServer/protocol/videoServer/localcamera/vp8_encoder.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoServer/videoServer.go",
+   "normalized_path": "ISMServer/protocol/videoServer/videoServer.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoServer/videoServerCtl.go",
+   "normalized_path": "ISMServer/protocol/videoServer/videoServerCtl.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis.NewMultiAnalyzerWithDetections.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis.newFFmpegDecoder.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/analyzer.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/analyzer.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/factory.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/factory.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/ffmpeg.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/ffmpeg.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/framequeue.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/framequeue.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/onnxruntime.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/onnxruntime.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/preprocess.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/preprocess.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/report/reporter.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/report/reporter.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/rknn_offline.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/rknn_offline.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/rknn_stub.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/rknn_stub.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/rknnupload/rknnupload.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/rknnupload/rknnupload.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/snapshot.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/snapshot.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/state.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/state.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/types.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/types.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/websocket.WSSendOrdered.go",
+   "normalized_path": "ISMServer/protocol/websocket.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/websocket.dispatchFlowRuntimeData.go",
+   "normalized_path": "ISMServer/protocol/websocket.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/websocket/websocket.go",
+   "normalized_path": "ISMServer/protocol/websocket/websocket.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/recipe/audit.go",
+   "normalized_path": "ISMServer/recipe/audit.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/recipe/audit_verify.go",
+   "normalized_path": "ISMServer/recipe/audit_verify.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/recipe/domain.go",
+   "normalized_path": "ISMServer/recipe/domain.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/recipe/excel.go",
+   "normalized_path": "ISMServer/recipe/excel.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/recipe/executor.go",
+   "normalized_path": "ISMServer/recipe/executor.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/recipe/gorm_repository.go",
+   "normalized_path": "ISMServer/recipe/gorm_repository.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/recipe/openapi.go",
+   "normalized_path": "ISMServer/recipe/openapi.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/redundancy/config.go",
+   "normalized_path": "ISMServer/redundancy/config.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/redundancy/manager.go",
+   "normalized_path": "ISMServer/redundancy/manager.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/redundancy/provider.go",
+   "normalized_path": "ISMServer/redundancy/provider.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/application/publication.go",
+   "normalized_path": "ISMServer/reporting/application/publication.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/application/template.go",
+   "normalized_path": "ISMServer/reporting/application/template.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/data/dataset.go",
+   "normalized_path": "ISMServer/reporting/data/dataset.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/data/fill.go",
+   "normalized_path": "ISMServer/reporting/data/fill.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/external/datasource.go",
+   "normalized_path": "ISMServer/reporting/external/datasource.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/external/influx.go",
+   "normalized_path": "ISMServer/reporting/external/influx.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/external/sqlquery.go",
+   "normalized_path": "ISMServer/reporting/external/sqlquery.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/partition/partition.go",
+   "normalized_path": "ISMServer/reporting/partition/partition.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/provider.go",
+   "normalized_path": "ISMServer/reporting/provider.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/runtime/query.go",
+   "normalized_path": "ISMServer/reporting/runtime/query.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/runtime/runtime.go",
+   "normalized_path": "ISMServer/reporting/runtime/runtime.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/runtime/workbook.go",
+   "normalized_path": "ISMServer/reporting/runtime/workbook.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/schema.go",
+   "normalized_path": "ISMServer/reporting/schema.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/reporting/store/gorm_template.go",
+   "normalized_path": "ISMServer/reporting/store/gorm_template.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/routers..go",
+   "normalized_path": "ISMServer/routers..go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/routers/api_permission.go",
+   "normalized_path": "ISMServer/routers/api_permission.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/routers/router.go",
+   "normalized_path": "ISMServer/routers/router.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/runstate/state.go",
+   "normalized_path": "ISMServer/runstate/state.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/security/devicecert/devicecert.go",
+   "normalized_path": "ISMServer/security/devicecert/devicecert.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/CustomReport.CustomReportPthread.go",
+   "normalized_path": "ISMServer/task/CustomReport.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/CustomReport/scheduler.go",
+   "normalized_path": "ISMServer/task/CustomReport/scheduler.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/DealWithCustomData.CustomDataTask.func2.go",
+   "normalized_path": "ISMServer/task/DealWithCustomData.CustomDataTask.func2.go",
+   "anomaly": false,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/DealWithCustomData/customDataDealTithPthread.go",
+   "normalized_path": "ISMServer/task/DealWithCustomData/customDataDealTithPthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/DealWithCustomData/customDataManPthread.go",
+   "normalized_path": "ISMServer/task/DealWithCustomData/customDataManPthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript.ISMScriptMailPthread.go",
+   "normalized_path": "ISMServer/task/ISMScript.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript.StartSysScript.go",
+   "normalized_path": "ISMServer/task/ISMScript.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript/ISMScript.go",
+   "normalized_path": "ISMServer/task/ISMScript/ISMScript.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript/execScript.go",
+   "normalized_path": "ISMServer/task/ISMScript/execScript.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript/func.ISMGoAppPage.go",
+   "normalized_path": "ISMServer/task/ISMScript/func.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript/func.ISMSpeeker.go",
+   "normalized_path": "ISMServer/task/ISMScript/func.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript/func.setDeviceData.go",
+   "normalized_path": "ISMServer/task/ISMScript/func.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/ISMScript/func/deviceData.go",
+   "normalized_path": "ISMServer/task/ISMScript/func/deviceData.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/Maintenance/maintenance.go",
+   "normalized_path": "ISMServer/task/Maintenance/maintenance.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/RealData/dealWithRealData.go",
+   "normalized_path": "ISMServer/task/RealData/dealWithRealData.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/RecipeSchedule/scheduler.go",
+   "normalized_path": "ISMServer/task/RecipeSchedule/scheduler.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/SyncData/SyncDataToMem.go",
+   "normalized_path": "ISMServer/task/SyncData/SyncDataToMem.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/SystemConfigFile/checkAllConfigfiles.go",
+   "normalized_path": "ISMServer/task/SystemConfigFile/checkAllConfigfiles.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/TaskPlan.setDeviceData.go",
+   "normalized_path": "ISMServer/task/TaskPlan.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/TaskPlan/taskJobPthread.go",
+   "normalized_path": "ISMServer/task/TaskPlan/taskJobPthread.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/TaskPlan/taskplan.go",
+   "normalized_path": "ISMServer/task/TaskPlan/taskplan.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/alarm.DealWithAlarm.go",
+   "normalized_path": "ISMServer/task/alarm.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/alarm.SendAlarmNotice.go",
+   "normalized_path": "ISMServer/task/alarm.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/alarm.SendSms.go",
+   "normalized_path": "ISMServer/task/alarm.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/alarm.SendVoice.go",
+   "normalized_path": "ISMServer/task/alarm.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/alarm.SendWeChatMessage.go",
+   "normalized_path": "ISMServer/task/alarm.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/alarm/aliyunSms.go",
+   "normalized_path": "ISMServer/task/alarm/aliyunSms.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/alarm/dealWithAlarm.go",
+   "normalized_path": "ISMServer/task/alarm/dealWithAlarm.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/alarm/dealWithAlarmLink.go",
+   "normalized_path": "ISMServer/task/alarm/dealWithAlarmLink.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/alarm/dealWithVideoAlarm.go",
+   "normalized_path": "ISMServer/task/alarm/dealWithVideoAlarm.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/alarm/ding.go",
+   "normalized_path": "ISMServer/task/alarm/ding.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/alarm/gbVideoAlarm.go",
+   "normalized_path": "ISMServer/task/alarm/gbVideoAlarm.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/alarm/ihuyiVioc.go",
+   "normalized_path": "ISMServer/task/alarm/ihuyiVioc.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/alarm/weChat.go",
+   "normalized_path": "ISMServer/task/alarm/weChat.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/enter.go",
+   "normalized_path": "ISMServer/task/enter.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/historydata.replaceClickHouseWriteConnection.go",
+   "normalized_path": "ISMServer/task/historydata.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/historydata.replacePostgresWriteConnection.go",
+   "normalized_path": "ISMServer/task/historydata.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/historydata.replaceTDengineWriteConnection.go",
+   "normalized_path": "ISMServer/task/historydata.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/historydata/dealWithHistoryData.go",
+   "normalized_path": "ISMServer/task/historydata/dealWithHistoryData.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/historydata/history_scan_cursor.go",
+   "normalized_path": "ISMServer/task/historydata/history_scan_cursor.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/lifecycle/lifecycle.go",
+   "normalized_path": "ISMServer/task/lifecycle/lifecycle.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/staticData.PushStaticDataTask.go",
+   "normalized_path": "ISMServer/task/staticData.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/staticData/pushStaticData.go",
+   "normalized_path": "ISMServer/task/staticData/pushStaticData.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/triggerAlarm.dealWithTriggerAlarm.func1.go",
+   "normalized_path": "ISMServer/task/triggerAlarm.dealWithTriggerAlarm.func1.go",
+   "anomaly": false,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/task/triggerAlarm/trigger.go",
+   "normalized_path": "ISMServer/task/triggerAlarm/trigger.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/task/triggerAlarm/triggerAlarmClass.go",
+   "normalized_path": "ISMServer/task/triggerAlarm/triggerAlarmClass.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/utils/SSE.init.0.go",
+   "normalized_path": "ISMServer/utils/SSE.init.0.go",
+   "anomaly": false,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/utils/SSE/sseConnManager.go",
+   "normalized_path": "ISMServer/utils/SSE/sseConnManager.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/utils/errmsg/errmsg.go",
+   "normalized_path": "ISMServer/utils/errmsg/errmsg.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/utils/frontendintegrity/frontendintegrity.go",
+   "normalized_path": "ISMServer/utils/frontendintegrity/frontendintegrity.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/utils/ismtime/timezone.go",
+   "normalized_path": "ISMServer/utils/ismtime/timezone.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/utils/panicdump/panicdump.go",
+   "normalized_path": "ISMServer/utils/panicdump/panicdump.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/utils/runtimeevent/runtimeevent.go",
+   "normalized_path": "ISMServer/utils/runtimeevent/runtimeevent.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  }
+ ]
+}

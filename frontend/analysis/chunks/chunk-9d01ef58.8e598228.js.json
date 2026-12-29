@@ -1,0 +1,112 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "OPCUAModelDetail"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.modelDec",
+  "dataModel.modelName",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   8
+  ],
+  [
+   "device",
+   5
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "CertificatePath",
+  "CertificatePrivateKey",
+  "DisplayType",
+  "GetDisplayPage",
+  "PageId",
+  "PageName",
+  "PageType",
+  "SecurityModes",
+  "SecurityPolicy"
+ ],
+ "screaming_tokens": [
+  "DELETEMIBS",
+  "GETMIBS",
+  "IEC61850MODELADD",
+  "IEC61850MODELDEL",
+  "IEC61850MODELEDIT",
+  "IEC61850MODELLIST",
+  "IEC61850MODELNODEIDADD",
+  "IEC61850MODELNODEIDDEL",
+  "IEC61850MODELNODEIDEDIT",
+  "IEC61850MODELNODEIDLIST",
+  "MODELDATAEDIT",
+  "SAVEMIB",
+  "SNMPMODELADD",
+  "SNMPMODELDELETE",
+  "SNMPMODELEDIT",
+  "SNMPMODELLIST",
+  "SNMPMODELSINGLE"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/IEC61850Model"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-9d01ef58",
+ "plain_len": 28535,
+ "file": "chunk-9d01ef58.8e598228.js.gz",
+ "is_shell": false,
+ "css": "chunk-9d01ef58.8aa15f67.css",
+ "css_stats": {
+  "selector_count": 31,
+  "class_count": 18,
+  "id_count": 1,
+  "bytes": 3443,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "表单": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-cascader-menu",
+   "ant-form-item",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "editable-row-operations",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}

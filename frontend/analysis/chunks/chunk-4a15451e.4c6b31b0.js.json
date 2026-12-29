@@ -1,0 +1,83 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.modelDec",
+  "dataModel.modelName",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   7
+  ],
+  [
+   "device",
+   6
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "CertificatePath",
+  "CertificatePrivateKey",
+  "DisplayType",
+  "GetDisplayPage",
+  "PageId",
+  "PageName",
+  "PageType",
+  "SecurityModes",
+  "SecurityPolicy"
+ ],
+ "screaming_tokens": [
+  "HJ212MODELADD",
+  "HJ212MODELDEL",
+  "HJ212MODELEDIT",
+  "HJ212MODELLIST",
+  "HJ212MODELNODEIDADD",
+  "HJ212MODELNODEIDDEL",
+  "HJ212MODELNODEIDEDIT",
+  "HJ212MODELNODEIDLIST",
+  "HJ212TEMPLETEIDLIST"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/HJ212Model"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-4a15451e",
+ "plain_len": 19148,
+ "file": "chunk-4a15451e.4c6b31b0.js.gz",
+ "is_shell": false,
+ "css": "chunk-4a15451e.8e24e5e9.css",
+ "css_stats": {
+  "selector_count": 1,
+  "class_count": 1,
+  "id_count": 0,
+  "bytes": 50,
+  "feature_hits": {
+   "表单": 1
+  },
+  "top_classes": [
+   "ant-form-item"
+  ]
+ }
+}

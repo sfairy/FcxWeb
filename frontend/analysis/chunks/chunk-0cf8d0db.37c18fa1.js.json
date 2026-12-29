@@ -1,0 +1,132 @@
+{
+ "ui_texts": [
+  "未完成工单",
+  "待处理报修",
+  "逾期计划",
+  "我的工单",
+  "维保报修",
+  "工单管理",
+  "维保计划",
+  "启用计划"
+ ],
+ "cjk_pure": [
+  "启用计划",
+  "工单管理",
+  "待处理报修",
+  "我的工单",
+  "未完成工单",
+  "维保报修",
+  "维保计划",
+  "逾期计划"
+ ],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "MaintenancePage"
+ ],
+ "labels": [],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "maintenance",
+   101
+  ],
+  [
+   "form",
+   22
+  ]
+ ],
+ "pascal_tokens": [
+  "MaintenancePage"
+ ],
+ "screaming_tokens": [
+  "MAINTENANCEARCHIVEADD",
+  "MAINTENANCEARCHIVEDELETE",
+  "MAINTENANCEARCHIVEEDIT",
+  "MAINTENANCEARCHIVELIST",
+  "MAINTENANCEMYWORKORDEREDIT",
+  "MAINTENANCEMYWORKORDERLIST",
+  "MAINTENANCEOPTIONS",
+  "MAINTENANCEPLANADD",
+  "MAINTENANCEPLANDELETE",
+  "MAINTENANCEPLANEDIT",
+  "MAINTENANCEPLANLIST",
+  "MAINTENANCEREPAIRADD",
+  "MAINTENANCEREPAIRCREATEORDER",
+  "MAINTENANCEREPAIRDELETE",
+  "MAINTENANCEREPAIRLIST",
+  "MAINTENANCESTATS",
+  "MAINTENANCEWORKORDERDELETE",
+  "MAINTENANCEWORKORDEREDIT",
+  "MAINTENANCEWORKORDERLIST"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/MaintenanceDeviceArchive",
+  "/MaintenanceMyWorkOrder",
+  "/MaintenancePlan",
+  "/MaintenanceRepair",
+  "/MaintenanceWorkOrder"
+ ],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-checkbox",
+  "a-date-picker",
+  "a-drawer",
+  "a-form-model",
+  "a-form-model-item",
+  "a-icon",
+  "a-input",
+  "a-input-number",
+  "a-input-search",
+  "a-modal",
+  "a-popconfirm",
+  "a-radio",
+  "a-radio-group",
+  "a-select",
+  "a-select-option",
+  "a-table",
+  "a-tag",
+  "a-textarea",
+  "a-tooltip",
+  "a-tree-select",
+  "a-upload"
+ ],
+ "self_chunk_id": "chunk-0cf8d0db",
+ "plain_len": 81133,
+ "file": "chunk-0cf8d0db.37c18fa1.js.gz",
+ "is_shell": false,
+ "css": "chunk-0cf8d0db.8f4da256.css",
+ "css_stats": {
+  "selector_count": 22,
+  "class_count": 20,
+  "id_count": 7,
+  "bytes": 2480,
+  "feature_hits": {
+   "搜索/筛选": 1
+  },
+  "top_classes": [
+   "ant-btn",
+   "ant-input-number",
+   "ant-select",
+   "danger-link",
+   "is-open_orders",
+   "is-overdue_plans",
+   "is-pending_repairs",
+   "maintenance-drawer-footer",
+   "maintenance-summary",
+   "maintenance-summary-item",
+   "maintenance-summary-label",
+   "maintenance-summary-value",
+   "maintenance-toolbar",
+   "maintenance-unit-control",
+   "repair-description-counter",
+   "repair-image-item",
+   "repair-image-remove",
+   "repair-upload-entry",
+   "repair-upload-list",
+   "repair-upload-tip"
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [],
+ "i18n_keys": [
+  "ethernetip.required"
+ ],
+ "i18n_ns": [
+  [
+   "ethernetip",
+   12
+  ]
+ ],
+ "pascal_tokens": [],
+ "screaming_tokens": [],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/EthernetIPModel"
+ ],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-empty",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-ae9c44ec",
+ "plain_len": 12573,
+ "file": "chunk-ae9c44ec.87150e40.js.gz",
+ "is_shell": false,
+ "css": "chunk-ae9c44ec.a292f10d.css",
+ "css_stats": {
+  "selector_count": 1,
+  "class_count": 1,
+  "id_count": 0,
+  "bytes": 44,
+  "feature_hits": {},
+  "top_classes": [
+   "secondary"
+  ]
+ }
+}

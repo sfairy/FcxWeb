@@ -1,0 +1,134 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "StaticModel",
+  "decorator"
+ ],
+ "labels": [
+  "dataModel.static.DataUnit"
+ ],
+ "i18n_keys": [
+  "dataModel.AlarmLevel",
+  "dataModel.DataAddCount",
+  "dataModel.dataRecordChargeValue",
+  "dataModel.dataRecordType",
+  "dataModel.editData.AlarmClearMessage",
+  "dataModel.editData.AlarmMessage",
+  "dataModel.editData.dataAlarm",
+  "dataModel.editData.dataRecord",
+  "dataModel.editData.dataRecordTime",
+  "dataModel.static.DataDec",
+  "dataModel.static.DataDefaultValue",
+  "dataModel.static.DataDeviceType",
+  "dataModel.static.DataName",
+  "dataModel.static.DataType",
+  "dataModel.static.DataUnit"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   78
+  ],
+  [
+   "readData",
+   2
+  ],
+  [
+   "configComponent",
+   1
+  ],
+  [
+   "monitor",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "AlarmClearMessage",
+  "AlarmLevel",
+  "AlarmMessage",
+  "DataAddCount",
+  "DataDefaultValue",
+  "DataDescription",
+  "DataDeviceType",
+  "DataRecord",
+  "DataRecordType",
+  "DataType",
+  "DataTypeList",
+  "DataUnit",
+  "DisplayType",
+  "GoToEdit",
+  "RecordDataCharge",
+  "RecordInterval",
+  "RecordType",
+  "StaticModel"
+ ],
+ "screaming_tokens": [
+  "ADDSTATICDATA",
+  "DELSTATICDATA",
+  "EDITSTATICDATA",
+  "GETSTATICDATALIST"
+ ],
+ "apis": [],
+ "route_refs": [],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-input-number",
+  "a-modal",
+  "a-popconfirm",
+  "a-select",
+  "a-select-option",
+  "a-space",
+  "a-spin",
+  "a-table",
+  "a-textarea",
+  "a-tooltip"
+ ],
+ "self_chunk_id": "chunk-0f1374f1",
+ "plain_len": 55012,
+ "file": "chunk-0f1374f1.7f442e1e.js.gz",
+ "is_shell": false,
+ "css": "chunk-0f1374f1.a2978797.css",
+ "css_stats": {
+  "selector_count": 58,
+  "class_count": 21,
+  "id_count": 2,
+  "bytes": 6922,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "表单": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-cascader-menu",
+   "ant-form-item",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "ant-table-thead",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "fold",
+   "m-count",
+   "m-textarea",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "textarea-wrapper",
+   "week-mode"
+  ]
+ }
+}

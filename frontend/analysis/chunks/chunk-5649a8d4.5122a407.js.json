@@ -1,0 +1,94 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "decorator"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.Port",
+  "dataModel.gatherNumber",
+  "dataModel.modelDec",
+  "dataModel.modelName",
+  "dataModel.snmpAuthAlgorithm",
+  "dataModel.snmpPrivacyAlgorithm",
+  "dataModel.snmpPrivacyPassword",
+  "dataModel.snmpReadComm",
+  "dataModel.snmpSecurityLevel",
+  "dataModel.snmpUserName",
+  "dataModel.snmpUserPassword",
+  "dataModel.snmpVersion",
+  "dataModel.snmpWriteComm",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   41
+  ],
+  [
+   "device",
+   4
+  ]
+ ],
+ "pascal_tokens": [
+  "BasicForm",
+  "DisplayType",
+  "GetDisplayPage",
+  "PageId",
+  "PageName",
+  "PageType"
+ ],
+ "screaming_tokens": [
+  "AES192",
+  "AES256",
+  "DELETEMIBS",
+  "GETMIBS",
+  "MODELDATAEDIT",
+  "SAVEMIB",
+  "SNMPMODELADD",
+  "SNMPMODELDELETE",
+  "SNMPMODELEDIT",
+  "SNMPMODELLIST",
+  "SNMPMODELSINGLE"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/SnmpModel"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-5649a8d4",
+ "plain_len": 29671,
+ "file": "chunk-5649a8d4.5122a407.js.gz",
+ "is_shell": false,
+ "css": "chunk-5649a8d4.4ba3eab7.css",
+ "css_stats": {
+  "selector_count": 4,
+  "class_count": 3,
+  "id_count": 0,
+  "bytes": 302,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "表单": 1
+  },
+  "top_classes": [
+   "ant-form-item",
+   "ant-table-tbody",
+   "ant-table-thead"
+  ]
+ }
+}

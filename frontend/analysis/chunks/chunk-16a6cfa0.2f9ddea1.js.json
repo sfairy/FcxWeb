@@ -1,0 +1,144 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "ModbusModelImport",
+  "decorator"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.DataFormat",
+  "dataModel.TimeOut",
+  "dataModel.modbusModel.SerialBaud",
+  "dataModel.modbusModel.SerialConnection",
+  "dataModel.modbusModel.SerialPortDataBit",
+  "dataModel.modbusModel.SerialPortFlow",
+  "dataModel.modbusModel.SerialPortStopBit",
+  "dataModel.modbusModel.SerialPortVerifyBit",
+  "dataModel.modbusModel.connection",
+  "dataModel.modelDec",
+  "dataModel.modelName",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   35
+  ],
+  [
+   "device",
+   6
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "BaudList",
+  "BigEndian",
+  "DataFormat",
+  "DisplayType",
+  "GetDisplayPage",
+  "IpAddress",
+  "LittleEndian",
+  "ModbusModelImport",
+  "ModbusSerialMode",
+  "ModbusType",
+  "PageId",
+  "PageName",
+  "PageType",
+  "SerialDataBitList",
+  "SerialFlowList",
+  "SerialPort",
+  "SerialPortBaud",
+  "SerialPortDataBit",
+  "SerialPortFlow",
+  "SerialPortStopBit",
+  "SerialPortVerifyBit",
+  "SerialStopBitList",
+  "SerialVerifyList"
+ ],
+ "screaming_tokens": [
+  "ASCII",
+  "COMLIST",
+  "DELETEMIBS",
+  "GETMIBS",
+  "MODBUSMODELADD",
+  "MODBUSMODELDEL",
+  "MODBUSMODELEDIT",
+  "MODBUSMODELGROUPADD",
+  "MODBUSMODELGROUPDEL",
+  "MODBUSMODELGROUPEDIT",
+  "MODBUSMODELGROUPLIST",
+  "MODBUSMODELLIST",
+  "MODBUSMODELREGISTERADDRESSADD",
+  "MODBUSMODELREGISTERADDRESSDEL",
+  "MODBUSMODELREGISTERADDRESSEDIT",
+  "MODBUSMODELREGISTERADDRESSLIST",
+  "MODELDATAEDIT",
+  "SAVEMIB",
+  "SNMPMODELADD",
+  "SNMPMODELDELETE",
+  "SNMPMODELEDIT",
+  "SNMPMODELLIST",
+  "SNMPMODELSINGLE"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/CJT188Model"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-textarea",
+  "a-tooltip"
+ ],
+ "self_chunk_id": "chunk-16a6cfa0",
+ "plain_len": 43388,
+ "file": "chunk-16a6cfa0.2f9ddea1.js.gz",
+ "is_shell": false,
+ "css": "chunk-16a6cfa0.d6592376.css",
+ "css_stats": {
+  "selector_count": 31,
+  "class_count": 18,
+  "id_count": 1,
+  "bytes": 3443,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "表单": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-cascader-menu",
+   "ant-form-item",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "editable-row-operations",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}

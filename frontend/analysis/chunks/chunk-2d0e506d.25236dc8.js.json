@@ -1,0 +1,30 @@
+{
+ "ui_texts": [
+  "报表工作簿为空",
+  "报表没有可导出的工作表"
+ ],
+ "cjk_pure": [
+  "报表工作簿为空",
+  "报表没有可导出的工作表"
+ ],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [],
+ "i18n_keys": [],
+ "i18n_ns": [],
+ "pascal_tokens": [],
+ "screaming_tokens": [
+  "FF1F2937",
+  "FFD9DFE8",
+  "FFEAF3FB"
+ ],
+ "apis": [],
+ "route_refs": [],
+ "components": [],
+ "self_chunk_id": "chunk-2d0e506d",
+ "plain_len": 41476,
+ "file": "chunk-2d0e506d.25236dc8.js.gz",
+ "is_shell": false,
+ "css": null
+}

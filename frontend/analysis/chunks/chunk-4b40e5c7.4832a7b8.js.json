@@ -1,0 +1,97 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "auth"
+ ],
+ "labels": [],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "ethernetip",
+   29
+  ],
+  [
+   "dataModel",
+   20
+  ],
+  [
+   "form",
+   13
+  ],
+  [
+   "fins",
+   5
+  ]
+ ],
+ "pascal_tokens": [
+  "AlarmClearMessage",
+  "AlarmMessage",
+  "ControllerTag",
+  "ReadOnly",
+  "ReadWrite",
+  "RecordDataCharge",
+  "RecordType",
+  "WriteOnly"
+ ],
+ "screaming_tokens": [
+  "DOUBLE",
+  "DWORD",
+  "FLOAT",
+  "INT16",
+  "INT32",
+  "INT64",
+  "LREAL",
+  "LWORD",
+  "STRING",
+  "UDINT",
+  "UINT16",
+  "UINT32",
+  "UINT64",
+  "UINT8",
+  "ULINT",
+  "USINT"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/EthernetIPModel"
+ ],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-divider",
+  "a-drawer",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-input-number",
+  "a-popconfirm",
+  "a-row",
+  "a-select",
+  "a-select-option",
+  "a-space",
+  "a-table",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-4b40e5c7",
+ "plain_len": 38297,
+ "file": "chunk-4b40e5c7.4832a7b8.js.gz",
+ "is_shell": false,
+ "css": "chunk-4b40e5c7.ab0b75f5.css",
+ "css_stats": {
+  "selector_count": 4,
+  "class_count": 4,
+  "id_count": 2,
+  "bytes": 303,
+  "feature_hits": {},
+  "top_classes": [
+   "drawer-footer",
+   "footer-action",
+   "full-width",
+   "operator"
+  ]
+ }
+}

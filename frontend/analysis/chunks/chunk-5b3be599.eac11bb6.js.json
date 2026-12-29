@@ -1,0 +1,207 @@
+{
+ "ui_texts": [
+  "定时存储",
+  "模型类型(勿修改)",
+  "变化存储",
+  "即时存储",
+  "数据名称",
+  "数据类型",
+  "读写权限",
+  "数据单位",
+  "转换表达式",
+  "是否告警",
+  "告警等级",
+  "告警显示信息",
+  "告警消除信息",
+  "是否存储",
+  "存储类型(变化存储、定时存储、即时存储)",
+  "定时时间",
+  "变化值",
+  "描述",
+  "数据ID(勿修改，留空即可新增)",
+  "提示",
+  "次要",
+  "重要",
+  "严重",
+  "致命"
+ ],
+ "cjk_pure": [
+  "严重",
+  "勿修改",
+  "即时存储",
+  "变化值",
+  "变化存储",
+  "告警显示信息",
+  "告警消除信息",
+  "告警等级",
+  "存储类型",
+  "定时存储",
+  "定时时间",
+  "描述",
+  "提示",
+  "数据",
+  "数据单位",
+  "数据名称",
+  "数据类型",
+  "是否告警",
+  "是否存储",
+  "模型类型",
+  "次要",
+  "留空即可新增",
+  "致命",
+  "读写权限",
+  "转换表达式",
+  "重要"
+ ],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "VirtualDeviceDataList",
+  "show",
+  "decorator"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.AlarmLevel",
+  "dataModel.dataRecordChargeValue",
+  "dataModel.dataRecordType",
+  "dataModel.editData.AlarmClearMessage",
+  "dataModel.editData.AlarmMessage",
+  "dataModel.editData.dataAlarm",
+  "dataModel.editData.dataRecord",
+  "dataModel.editData.dataRecordTime",
+  "dataModel.editData.dataUnit",
+  "dataModel.modbusModel.ConversionExpression",
+  "dataModel.opcuaModel.NodeIDAccessLevel",
+  "dataModel.opcuaModel.NodeIDDataType",
+  "dataModel.opcuaModel.NodeIDDec",
+  "dataModel.opcuaModel.NodeIDPath",
+  "device.deviceNameVal"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   67
+  ],
+  [
+   "component",
+   3
+  ],
+  [
+   "readData",
+   2
+  ],
+  [
+   "device",
+   2
+  ],
+  [
+   "loginPage",
+   1
+  ],
+  [
+   "SystemUpgrade",
+   1
+  ],
+  [
+   "status",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "AddNodeId",
+  "AlarmClearMessage",
+  "AlarmLevel",
+  "AlarmMessage",
+  "ConversionExpression",
+  "DataRecordType",
+  "DataType",
+  "EditForm",
+  "ReadOnly",
+  "ReadWrite",
+  "RecordDataCharge",
+  "RecordType",
+  "RegisterForm",
+  "RegisterMessageShowLoad",
+  "RegisterVisible",
+  "ShowRegisterLoading",
+  "VirtualDeviceDataList",
+  "VirtualDeviceDataModel",
+  "WriteOnly"
+ ],
+ "screaming_tokens": [
+  "LOCALUPGATEDATAMODEL",
+  "VIRTUALDEVICEMODELADD",
+  "VIRTUALDEVICEMODELDATAADD",
+  "VIRTUALDEVICEMODELDATADEL",
+  "VIRTUALDEVICEMODELDATAEDIT",
+  "VIRTUALDEVICEMODELDATALIST",
+  "VIRTUALDEVICEMODELDEL",
+  "VIRTUALDEVICEMODELEDIT",
+  "VIRTUALDEVICEMODELLIST"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/VirtualDevice"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-drawer",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-input-number",
+  "a-popconfirm",
+  "a-row",
+  "a-select",
+  "a-select-option",
+  "a-space",
+  "a-spin",
+  "a-table",
+  "a-textarea",
+  "a-tooltip",
+  "a-upload"
+ ],
+ "self_chunk_id": "chunk-5b3be599",
+ "plain_len": 54530,
+ "file": "chunk-5b3be599.eac11bb6.js.gz",
+ "is_shell": false,
+ "css": "chunk-5b3be599.a5983148.css",
+ "css_stats": {
+  "selector_count": 37,
+  "class_count": 20,
+  "id_count": 2,
+  "bytes": 3479,
+  "feature_hits": {
+   "表格/CRUD": 3,
+   "表单": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "DataType",
+   "ant-cascader-menu",
+   "ant-form-item",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "ant-table-thead",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "editable-row-operations",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "decorator"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.gatherNumber",
+  "dataModel.modelDec",
+  "dataModel.modelName",
+  "dataModel.opcuaModel.Authentication",
+  "dataModel.opcuaModel.AuthenticationPassword",
+  "dataModel.opcuaModel.AuthenticationUser",
+  "dataModel.opcuaModel.CertificatePath",
+  "dataModel.opcuaModel.CertificatePrivateKey",
+  "dataModel.opcuaModel.SecurityModes",
+  "dataModel.opcuaModel.SecurityPolicy",
+  "dataModel.opcuaModel.connection",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   43
+  ],
+  [
+   "device",
+   4
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "AuthenticationPassword",
+  "AuthenticationUser",
+  "CertificatePath",
+  "CertificatePrivateKey",
+  "DisplayType",
+  "GetDisplayPage",
+  "PageId",
+  "PageName",
+  "PageType",
+  "SecurityModes",
+  "SecurityPolicy"
+ ],
+ "screaming_tokens": [
+  "DELETEMIBS",
+  "GETMIBS",
+  "MODELDATAEDIT",
+  "OPCUAMODELADD",
+  "OPCUAMODELDEL",
+  "OPCUAMODELEDIT",
+  "OPCUAMODELLIST",
+  "OPCUAMODELNODEIDADD",
+  "OPCUAMODELNODEIDDEL",
+  "OPCUAMODELNODEIDEDIT",
+  "OPCUAMODELNODEIDLIST",
+  "SAVEMIB",
+  "SNMPMODELADD",
+  "SNMPMODELDELETE",
+  "SNMPMODELEDIT",
+  "SNMPMODELLIST",
+  "SNMPMODELSINGLE"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/OPCUAModel"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-79d1e12c",
+ "plain_len": 39278,
+ "file": "chunk-79d1e12c.692ade72.js.gz",
+ "is_shell": false,
+ "css": "chunk-79d1e12c.9315fac3.css",
+ "css_stats": {
+  "selector_count": 31,
+  "class_count": 18,
+  "id_count": 1,
+  "bytes": 3443,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "表单": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-cascader-menu",
+   "ant-form-item",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "editable-row-operations",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}

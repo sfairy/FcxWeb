@@ -1,0 +1,75 @@
+{
+ "ui_texts": [
+  "级联平台"
+ ],
+ "cjk_pure": [
+  "级联平台"
+ ],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "SystemParams",
+   77
+  ],
+  [
+   "gb28181Server",
+   45
+  ],
+  [
+   "AlarmTips",
+   3
+  ],
+  [
+   "NetWork",
+   2
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [],
+ "screaming_tokens": [],
+ "apis": [],
+ "route_refs": [],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-divider",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-input-number",
+  "a-row",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-switch",
+  "a-tab-pane",
+  "a-tabs",
+  "a-tag"
+ ],
+ "self_chunk_id": "chunk-61158677",
+ "plain_len": 49335,
+ "file": "chunk-61158677.cd375028.js.gz",
+ "is_shell": false,
+ "css": "chunk-61158677.c9d6cdbc.css",
+ "css_stats": {
+  "selector_count": 2,
+  "class_count": 2,
+  "id_count": 0,
+  "bytes": 134,
+  "feature_hits": {
+   "表单": 1
+  },
+  "top_classes": [
+   "ant-form-item",
+   "gb28181-form"
+  ]
+ }
+}

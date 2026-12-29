@@ -1,0 +1,124 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "model"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.modelDec",
+  "dataModel.modelName",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   12
+  ],
+  [
+   "device",
+   4
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "CertificatePath",
+  "CertificatePrivateKey",
+  "CodeContent",
+  "CommonEditor",
+  "DisplayType",
+  "GetDisplayPage",
+  "MqttModelDetail",
+  "MqttSetDataFormat",
+  "PageId",
+  "PageName",
+  "PageType",
+  "PowerShell",
+  "SecurityModes",
+  "SecurityPolicy",
+  "SetValue"
+ ],
+ "screaming_tokens": [
+  "DELETEMIBS",
+  "GETMIBS",
+  "MODELDATAEDIT",
+  "MQTTMODELADD",
+  "MQTTMODELDEL",
+  "MQTTMODELEDIT",
+  "MQTTMODELLIST",
+  "MQTTMODELNODEIDADD",
+  "MQTTMODELNODEIDDEL",
+  "MQTTMODELNODEIDEDIT",
+  "MQTTMODELNODEIDLIST",
+  "SAVEMIB",
+  "SNMPMODELADD",
+  "SNMPMODELDELETE",
+  "SNMPMODELEDIT",
+  "SNMPMODELLIST",
+  "SNMPMODELSINGLE"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/MqttModel"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-textarea",
+  "a-tooltip"
+ ],
+ "self_chunk_id": "chunk-3b168c95",
+ "plain_len": 34674,
+ "file": "chunk-3b168c95.d5397536.js.gz",
+ "is_shell": false,
+ "css": "chunk-3b168c95.cc64de27.css",
+ "css_stats": {
+  "selector_count": 59,
+  "class_count": 22,
+  "id_count": 1,
+  "bytes": 6807,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "表单": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "CodeMirror",
+   "CodeMirror-hints",
+   "ant-cascader-menu",
+   "ant-form-item",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "bar",
+   "beauty-scroll",
+   "common-editor",
+   "custom-class",
+   "disabled",
+   "editable-row-operations",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}

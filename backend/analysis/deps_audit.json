@@ -1,0 +1,94 @@
+{
+  "_note": "依赖策略合规审计：用户要求第三方库直接 import，不得反编译/反混淆/手写重实现。证据来源：backend/analysis/deps.txt（原 FcxServer.exe 完整模块清单）、/tmp/gomodpaths.txt（二进制 strings 提取的模块路径引用计数）、逐目录 import 扫描。判定依据：目录内 import 仅含标准库 + ISMServer/* 即视为『手写重实现』。",
+
+  "go": {
+    "should_import": [
+      { "lib": "github.com/thinkgos/gomodbus/v2", "version": "v2.2.2", "used_by": "backend/protocol/modbus", "current_status": "reimplemented_locally", "loc_reimplemented": 1711, "evidence": "protocol/modbus/*.go 仅 import encoding/binary,math,sync；connection_guard.go 手写 CRC16(0xA001) 查表与寄存器编解码。二进制含 thinkgos/gomodbus 300 次符号引用。" },
+      { "lib": "github.com/gopcua/opcua", "version": "v0.8.0", "used_by": "backend/protocol/opcua", "current_status": "reimplemented_locally", "loc_reimplemented": 1038, "evidence": "protocol/opcua/opcua_wire.go 手写 BER 编码 + crypto/x509 自签证书；二进制 gopcua/opcua 763 次引用。" },
+      { "lib": "github.com/awcullen/opcua", "version": "v1.4.0", "used_by": "backend/protocol/opcua", "current_status": "reimplemented_locally", "loc_reimplemented": 1038, "evidence": "与 gopcua 并存（replace 关系），同目录 1038 LOC 全手写。" },
+      { "lib": "github.com/robinson/gos7", "version": "v0.0.0-20211020181838-a2b780484319", "used_by": "backend/protocol/S7", "current_status": "reimplemented_locally", "loc_reimplemented": 1328, "evidence": "protocol/S7/s7_wire.go 手写 S7comm/TPKT/COTP + PDU 读写。" },
+      { "lib": "github.com/jifanchn/go-libiec61850", "version": "v0.0.0-20240119032213-16ef8153b049", "used_by": "backend/protocol/iec61850", "current_status": "reimplemented_locally", "loc_reimplemented": 563, "evidence": "iec61850Protocol.go / iec61850Pthread.go 手写 MMS 报文；二进制 262 次引用。" },
+      { "lib": "github.com/wendy512/iec104", "version": "v1.0.3", "used_by": "backend/protocol/iec104", "current_status": "reimplemented_locally", "loc_reimplemented": 1760, "evidence": "iec104Wire.go 手写 APCI/ASDU 编解码。" },
+      { "lib": "github.com/yobol/go-iec104", "version": "v0.0.0-20230215113130-b41a573dcbc8", "used_by": "backend/protocol/iec104", "current_status": "reimplemented_locally", "loc_reimplemented": 1760, "evidence": "同上，含 SetLogger 符号引用。" },
+      { "lib": "github.com/zcx1218029121/go645", "version": "v0.0.0-20220429022812-8722e7e42298", "used_by": "backend/protocol/dlt645", "current_status": "reimplemented_locally", "loc_reimplemented": 1085, "evidence": "dlt645pack.go 手写 DL/T645-2007 帧（0x68 起始 + 0x33 校验 + DI 编解码）。" },
+      { "lib": "github.com/chen-Leo/bacnet", "version": "v0.1.0", "used_by": "backend/protocol/bacnet", "current_status": "reimplemented_locally", "loc_reimplemented": 447, "evidence": "bacnetProtocol.go 手写 BACnet/APDU + NPDU；错误串『unsupported BACnet point type』来自原库语义。" },
+      { "lib": "go.bug.st/serial", "version": "v1.6.4", "used_by": "backend/protocol/cjt188/cjt188pack, protocol/comli, protocol/modbus", "current_status": "reimplemented_locally", "loc_reimplemented": 313, "evidence": "cjt188pack/serial.go 用 net.Pipe 伪装 net.Conn 代替真实串口；comli/transport_serial.go 仅 io.Reader/Writer 抽象；无任何 tty/COM 打开逻辑。三库（bug.st/tarm/goburrow）均缺失。" },
+      { "lib": "github.com/tarm/serial", "version": "v0.0.0-20180830185346-98f6abe2eb07", "used_by": "backend/protocol/cjt188/cjt188pack", "current_status": "missing", "loc_reimplemented": 0, "evidence": "串口备选实现，二进制 5 次引用。" },
+      { "lib": "github.com/goburrow/serial", "version": "v0.1.0", "used_by": "backend/protocol/cjt188/cjt188pack", "current_status": "missing", "loc_reimplemented": 0, "evidence": "串口备选实现，二进制 6 次引用。" },
+      { "lib": "github.com/deepch/vdk", "version": "v0.0.27", "used_by": "backend/protocol/videoanalysis, protocol/gb28281Server/media, protocol/videoServer", "current_status": "reimplemented_locally", "loc_reimplemented": 5136, "evidence": "videoanalysis/analyzer.go 的 ffmpegDecoder 只把包压入 pending 队列并调 decodePacketToFrame（纯 Go 裸流猜测），无 exec/pipe/cgo；gb28281Server/media/ps_demux.go+ps_enc.go(2790 LOC) 手写 PS/FLV/RTMP/HLS/WebRTC 复用。二进制 deepch/vdk 829 次引用。" },
+      { "lib": "github.com/yalue/onnxruntime_go", "version": "v1.36.0", "used_by": "backend/protocol/videoanalysis/onnxruntime.go, rknn_stub.go, protocol/videoServer/localcamera", "current_status": "reimplemented_locally", "loc_reimplemented": 164, "evidence": "onnxruntime.go 只有 struct + prepareInputNCHW/decodeYOLOOutput 纯算术，无 cgo 绑定；rknn_stub.go 的 initializeRuntime 仅探测路径不 dlopen。二进制含 334 次 onnxruntime_go 符号（NewTensor/NewEmptyTensor/GetTensorElementDataType/_Ctype_ulonglong 等）与 libonnxruntime.so.1.30.0 / libonnxruntime_aarch64.so.1.30.0 字符串。" },
+      { "lib": "github.com/jakecoffman/cron", "version": "v0.0.0-20190106200828-7e2009c226a5", "used_by": "backend/task/TaskPlan", "current_status": "reimplemented_locally", "loc_reimplemented": 555, "evidence": "taskplan.go 手写 cron 解析（taskplan_test.go 用 allMinutes 0-59 集合自测），无 cron 库。二进制 jakecoffman/cron 17 次引用（含 cron.parseIntOrName）。" },
+      { "lib": "github.com/mattn/anko", "version": "v0.1.9", "used_by": "backend/task/ISMScript, backend/protocol/commFunc", "current_status": "reimplemented_locally", "loc_reimplemented": 303, "evidence": "ISMScript/*.go 全为 // 逆向还原 空函数体；commFunc/commFunc.go 改用 go/ast+go/parser 静态解析 Go 脚本源文件冒充脚本引擎。原库 anko 在二进制有 416 次引用。原项目另有 static/…/lua(gopher-lua) 与 sys_script 目录。" },
+      { "lib": "github.com/Knetic/govaluate", "version": "v3.0.1-0.20171022003610-9aa49832a739+incompatible", "used_by": "backend/reporting/runtime, backend/task/triggerAlarm, backend/task/DealWithCustomData", "current_status": "reimplemented_locally", "loc_reimplemented": 1348, "evidence": "reporting/runtime/query.go(1042) + triggerAlarm(306) 手写表达式求值，无 govaluate import。" },
+      { "lib": "github.com/ivahaev/go-xlsx-templater", "version": "v0.0.0-20200217104802-1394ee35aab8", "used_by": "backend/reporting/runtime/workbook.go, backend/recipe/excel.go", "current_status": "reimplemented_locally", "loc_reimplemented": 539, "evidence": "workbook.go 自定义 workbook/workbookCell 结构但无 zip/xml 写出；recipe/excel.go 注释明写『不依赖第三方 xlsx 库，按 CSV 兼容的分隔文本行处理』。原库另有 tealeg/xlsx v1.0.5(129 次引用) 与 xuri/excelize/v2(1660 次引用) 在依赖图中。" },
+      { "lib": "github.com/ClickHouse/clickhouse-go/v2", "version": "v2.10.1", "used_by": "backend/task/historydata/dealWithHistoryData.go", "current_status": "reimplemented_locally", "loc_reimplemented": 1210, "evidence": "historydata 注释明写『TDengine/ClickHouse 无驱动降级 sqlite』，writeClickHouseHistoryData 只落 sqlite。ClickHouse/ch-go 在依赖图有 4801 次引用。" },
+      { "lib": "github.com/taosdata/driver-go/v3", "version": "v3.5.0", "used_by": "backend/task/historydata/dealWithHistoryData.go", "current_status": "reimplemented_locally", "loc_reimplemented": 1210, "evidence": "同上，writeTDengineHistoryData 降级 sqlite。" },
+      { "lib": "github.com/influxdata/influxdb-client-go/v2", "version": "v2.13.0", "used_by": "backend/reporting/external/influx.go, backend/task/historydata", "current_status": "reimplemented_locally", "loc_reimplemented": 138, "evidence": "influx.go 手拼 /query URL + HTTP，未用官方 client（依赖图有 1146 次引用）。" },
+      { "lib": "github.com/shirou/gopsutil/v3", "version": "v3.23.12", "used_by": "系统信息（原二进制含 cpu/percent 等字符串）", "current_status": "missing", "loc_reimplemented": 0, "evidence": "backend 内无任何 CPU/内存/磁盘采集实现，controllers/system.go 也无对应逻辑；gopsutil 系列在依赖图 265+ 次引用。" },
+      { "lib": "github.com/rulego/rulego", "version": "v0.36.0", "used_by": "backend/flow", "current_status": "reimplemented_locally", "loc_reimplemented": 2560, "evidence": "flow/poc/*.go 手写 engine.go + nodes；原库 rulego(2663)+rulego-components(1694)+rulego-components-iot(435)+rulego-components-ai(833)+streamsql(3488) 均为实际依赖。" },
+      { "lib": "github.com/xormplus/xorm", "version": "v0.0.0-20210822100304-4e1d4fcc1e67", "used_by": "backend/models", "current_status": "reimplemented_locally", "loc_reimplemented": 15019, "evidence": "models/db.go 只用 gorm.io/driver/sqlite + gorm；xormplus/xorm(818)+xormplus/builder(91) 在依赖图中，另有 replace 的 ./dmgorm2。历史库为 DM/TDengine/ClickHouse 时需 xorm。" },
+      { "lib": "github.com/bytedance/sonic", "version": "v1.15.2", "used_by": "全局 JSON 序列化", "current_status": "missing", "loc_reimplemented": 0, "evidence": "全项目用 encoding/json；sonic v1.15.2 在 replaces.txt。" },
+      { "lib": "github.com/fsnotify/fsnotify", "version": "v1.8.0", "used_by": "配置热加载", "current_status": "missing", "loc_reimplemented": 0, "evidence": "原二进制含『fsnotify: watcher already closed』字符串；当前无文件监听。" }
+    ],
+    "already_ok": [
+      { "lib": "github.com/beego/beego/v2", "version": "v2.1.0", "used_by": "backend/routers, backend/controllers" },
+      { "lib": "gorm.io/gorm + gorm.io/driver/sqlite", "used_by": "backend/models, backend/protocol/common" },
+      { "lib": "github.com/golang-jwt/jwt/v5", "used_by": "backend/middleware" },
+      { "lib": "github.com/prometheus/client_golang", "used_by": "backend/" },
+      { "lib": "github.com/sirupsen/logrus", "used_by": "backend/" },
+      { "lib": "github.com/tjfoc/gmsm", "used_by": "backend/security (sm4)" },
+      { "lib": "go.opentelemetry.io/otel + /metric", "used_by": "backend/" },
+      { "lib": "golang.org/x/crypto", "used_by": "backend/ (bcrypt)" },
+      { "lib": "gopkg.in/ini.v1", "used_by": "backend/config, protocol/opcuapub" },
+      { "lib": "github.com/xuri/excelize/v2", "version": "v2.6.1", "used_by": "未使用；原二进制 xlsx 相关字符串含 Go XLSX/sheet/font/fill，属原 xlsx 写出栈（tealeg/xlsx + excelize 并存）" }
+    ],
+    "no_violation": [
+      { "dir": "backend/protocol/cjt188", "loc": 2477, "note": "CJT188 无对应 replace 库；cjt188pack 是该协议自研栈（唯一问题仅 serial.go 的串口部分）" },
+      { "dir": "backend/protocol/comli", "loc": 1452, "note": "COMLI 自研协议，无第三方库" },
+      { "dir": "backend/protocol/ethernetip", "loc": 912, "note": "无 replace 库（二进制有 xiegeo/modbusone，非 EtherNet-IP）" },
+      { "dir": "backend/protocol/fins", "loc": 1944, "note": "欧姆龙 FINS 自研" },
+      { "dir": "backend/protocol/HJ212", "loc": 1084, "note": "HJ212 自研" },
+      { "dir": "backend/protocol/sl651", "loc": 650, "note": "SL651 自研" },
+      { "dir": "backend/protocol/snmp", "loc": 1107, "note": "原库使用 net/snmp 标准库路径" },
+      { "dir": "backend/protocol/dnp3", "loc": 92, "note": "走本机 HTTP 适配网关" },
+      { "dir": "backend/protocol/netnode, DataInterface, plugs, systemData, lifecycle, commFunc(除脚本部分)", "note": "自研" },
+      { "dir": "backend/protocol/gb28281Server/sip + gb28281Client", "loc": 5622, "note": "GB28181/SIP 自研栈；原项目未 replace 对应库。但 media/ 子树与 MonibucaServer.exe 冲突，见 native_binaries" }
+    ]
+  },
+
+  "frontend": {
+    "should_install": [
+      { "lib": "ant-design-vue", "evidence": "原项目/static/css/app.aed4d3e0.css 及多个 chunk css 含大量 ant-* 类（ant-alert/ant-affix/ant-advanced-search-form/ant-action-down…）" },
+      { "lib": "luckysheet", "evidence": "原项目/views/index.html 直接 <script src=\"static/luckysheet/luckysheet.umd.js\">（3.1MB umd）+ plugins/js/plugin.js" },
+      { "lib": "jessibuca", "evidence": "index.html <script src=\"static/jessibuca/jessibuca.js\">（231KB）+ decoder.wasm，Web 视频播放器" },
+      { "lib": "amis", "evidence": "index.html <script src=\"static/amis/sdk/sdk.js\">（4.4MB）；static/amis/package.json version=6.1.0，SDK 分发形态" },
+      { "lib": "flv.js 或 hls.js（播放器组件）", "evidence": "static/player/player-lib.min.js + player-component.min.js + crossdomain.xml" },
+      { "lib": "opentype.js", "evidence": "index.html <script src=\"static/js/opentype.min.js\">（字体解析，配合 ISM/ 3D 资源）" },
+      { "lib": "three.js（3D 场景）", "evidence": "static/ism3d/skyboxes + static/ISM/{Blender,Conduit,cool,ElectricMachinery,Fan,HVAC} 资产" }
+    ],
+    "present": ["vue@2.6.14", "vue-router@3.5.4", "vuex@3.6.2", "axios@0.21.4", "core-js", "@vue/cli-service", "sass"],
+    "notes": "原前端为 webpack 分 chunk 产物（static/js/chunk-*.js.gz 数百个 + vendor.95dcf79f.js），不可反混淆。应直接 npm install 上述库并以 SDK/CDN 形态引用 vendor 资源（luckysheet/jessibuca/amis 均为 UMD/SDK，可从原项目 static/ 原样拷贝而非重建）。node_modules 中当前未安装 ant-design-vue / echarts / luckysheet。CSS 中未发现 echarts 类名。"
+  },
+
+  "native_binaries": [
+    { "file": "原项目/vendorBin/ffmpeg.exe", "purpose": "外部转码/解码进程", "current_wiring": "rewritten", "detail": "videoanalysis/analyzer.go 的 ffmpegDecoder 声明 cmd *os.File 与 stderr chan 但从不 exec；videoServer/config.go 有 exec.LookPath(\"ffmpeg\") 探测（正确方向）。deepch/vdk 才是原项目的解码路径。" },
+    { "file": "原项目/vendorBin/MonibucaServer.exe", "purpose": "m7s 流媒体网关（conf/MonibucaServer.yaml：:18080 API、gb28181 插件 invitemode/位置订阅）", "current_wiring": "rewritten", "detail": "protocol/gb28281Server/media/ 手写 2790 LOC 的 PS demux/enc、FLV、HLS、RTMP、WebRTC、WS relay，未 spawn/连接 MonibucaServer.exe。应为 exec + 配置 yaml + 其 HTTP/RTSP 接口。" },
+    { "file": "原项目/vendorBin/libonnxruntime.so.1.30.0", "purpose": "ONNX Runtime Linux x86_64 共享库", "current_wiring": "missing", "detail": "factory.go 拼 vendorBin/<arch>/libonnxruntime.so（路径带 arch 子目录，与原项目 vendorBin 平铺不符），且无 cgo/dlopen；应 import github.com/yalue/onnxruntime_go 并设 ONNXRUNTIME_LIBRARY_PATH。" },
+    { "file": "原项目/vendorBin/libonnxruntime_aarch64.so.1.30.0", "purpose": "ONNX Runtime Linux aarch64", "current_wiring": "missing", "detail": "同上；该文件名在二进制字符串中出现，是原项目按架构分发的证据。" },
+    { "file": "原项目/vendorBin/onnxruntime.dll", "purpose": "ONNX Runtime Windows", "current_wiring": "missing", "detail": "同上。" },
+    { "file": "原项目/vendorBin/.m7s/", "purpose": "m7s 运行目录", "current_wiring": "missing" },
+    { "file": "原项目/yolomodels/yolov8n-face.onnx", "purpose": "默认人脸检测模型（videoServer/config.go:771 ModelPath=yolomodels/yolov8n-face.onnx, Engine=onnx）", "current_wiring": "missing", "detail": "当前 backend 无 yolomodels 目录，仅 config.go 引用路径字符串。" },
+    { "file": "原项目/conf/gb28181Server.json", "purpose": "GB28181 SIP 服务配置（sipPort 5060、serverId、级联 cascade、record）", "current_wiring": "partial", "detail": "protocol/gb28281Server/config 有对应结构，但未读取该文件。" },
+    { "file": "cgo 存根（非 vendorBin）", "purpose": "protocol/transcode/transcoder.go 的 _Cfunc_ism_h264_transcoder_*、protocol/plugs/bridge.go 的 _Cfunc_plug_*、protocol/videoServer/localcamera/selector.go 的 _Cfunc_ism_mf_*、vp8_encoder.go 的 _Cfunc_ism_vp8_encoder_*", "current_wiring": "rewritten", "detail": "全部为 Go 空函数冒充 cgo 边界。二进制符号 _cgoexp_021c3366fdb6_plug_go_log/plug_go_query/plug_go_set_value 证实 plugs 走真实 C 共享库（插件宿主 .so/.dll，非 vendorBin 内文件）；ism_mf_*（Media Foundation 摄像头采集）与 ism_vp8_encoder_*（libvpx VP8 编码）为项目自带 C 静态/动态库，其源码不在反编译范围，只能保留 cgo 绑定或删除。" }
+  ],
+
+  "summary": {
+    "handwritten_violations": 26,
+    "missing_imports": 4,
+    "total_go_loc": 100990,
+    "violating_loc": 36809,
+    "violating_loc_pct_of_total": 36.4,
+    "protocol_loc_no_third_party_lib": 43063,
+    "key_finding": "backend 全部 533 个 go 文件中，第三方 import 仅 17 个不同包（gorm/beego/ini/gmsm/prometheus/otel/jwt/logrus/crypto/sqlite driver），replace 的 25 个库 0 引入；所有工业协议栈（Modbus/OPC-UA/S7/IEC104/IEC61850/DLT645/BACnet）与视频栈（vdk/onnxruntime/ffmpeg/Monibuca）均为纯手写，直接违反『第三方库直接导入』要求。"
+  }
+}

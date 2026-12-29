@@ -1,0 +1,128 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "decorator"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.DataFormat",
+  "dataModel.modelDec",
+  "dataModel.modelName",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   14
+  ],
+  [
+   "device",
+   4
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "BigEndian",
+  "DataFormat",
+  "DisplayType",
+  "GetDisplayPage",
+  "IpAddress",
+  "LittleEndian",
+  "ModbusModelImport",
+  "ModbusType",
+  "PageId",
+  "PageName",
+  "PageType",
+  "SerialPort",
+  "SerialPortBaud",
+  "SerialPortDataBit",
+  "SerialPortFlow",
+  "SerialPortStopBit",
+  "SerialPortVerifyBit"
+ ],
+ "screaming_tokens": [
+  "COMLIST",
+  "DELETEMIBS",
+  "GETMIBS",
+  "MODBUSMODELADD",
+  "MODBUSMODELDEL",
+  "MODBUSMODELEDIT",
+  "MODBUSMODELGROUPADD",
+  "MODBUSMODELGROUPDEL",
+  "MODBUSMODELGROUPEDIT",
+  "MODBUSMODELGROUPLIST",
+  "MODBUSMODELLIST",
+  "MODBUSMODELREGISTERADDRESSADD",
+  "MODBUSMODELREGISTERADDRESSDEL",
+  "MODBUSMODELREGISTERADDRESSEDIT",
+  "MODBUSMODELREGISTERADDRESSLIST",
+  "MODELDATAEDIT",
+  "SAVEMIB",
+  "SNMPMODELADD",
+  "SNMPMODELDELETE",
+  "SNMPMODELEDIT",
+  "SNMPMODELLIST",
+  "SNMPMODELSINGLE"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/SiemensS7Model"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-textarea",
+  "a-tooltip"
+ ],
+ "self_chunk_id": "chunk-08618c7d",
+ "plain_len": 41283,
+ "file": "chunk-08618c7d.7284c778.js.gz",
+ "is_shell": false,
+ "css": "chunk-08618c7d.abae661e.css",
+ "css_stats": {
+  "selector_count": 31,
+  "class_count": 18,
+  "id_count": 1,
+  "bytes": 3443,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "表单": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-cascader-menu",
+   "ant-form-item",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "editable-row-operations",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}

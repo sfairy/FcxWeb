@@ -1,0 +1,171 @@
+{
+ "ui_texts": [
+  "的时间段和",
+  "的时间段最大值",
+  "的时间段平均值",
+  "的时间段最小值",
+  "的时间段差值",
+  "的时间段数量"
+ ],
+ "cjk_pure": [
+  "的时间段和",
+  "的时间段差值",
+  "的时间段平均值",
+  "的时间段数量",
+  "的时间段最大值",
+  "的时间段最小值"
+ ],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "show"
+ ],
+ "labels": [
+  "component.deviceDataModel.deviceData",
+  "luckysheetContent"
+ ],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "component",
+   11
+  ],
+  [
+   "diyReport",
+   10
+  ],
+  [
+   "diyReportTemplete",
+   4
+  ],
+  [
+   "readData",
+   3
+  ],
+  [
+   "reporting",
+   2
+  ],
+  [
+   "device",
+   1
+  ],
+  [
+   "dataModel",
+   1
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "AlarmDataTree",
+  "DeviceHistoryDataModel",
+  "DeviceName",
+  "DeviceType",
+  "FromList",
+  "GetDataModelData",
+  "GetDeviceModelDataList",
+  "GetSystemData",
+  "InsertData",
+  "InsertVar",
+  "IsDevice",
+  "LoadReportTemplete",
+  "SaveReportTemplete",
+  "SelectDateRange",
+  "SelectDevice",
+  "SelectTreeDevice"
+ ],
+ "screaming_tokens": [
+  "DELETEMIBS",
+  "GETMIBS",
+  "MODELDATAEDIT",
+  "SAVEMIB",
+  "SNMPMODELADD",
+  "SNMPMODELDELETE",
+  "SNMPMODELEDIT",
+  "SNMPMODELLIST",
+  "SNMPMODELSINGLE"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/Reporting/DiyReportTemplete"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-directory-tree",
+  "a-divider",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-layout",
+  "a-layout-content",
+  "a-layout-sider",
+  "a-modal",
+  "a-row",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-table"
+ ],
+ "self_chunk_id": "chunk-a981a9d4",
+ "plain_len": 48796,
+ "file": "chunk-a981a9d4.968a099b.js.gz",
+ "is_shell": false,
+ "css": "chunk-a981a9d4.c8acd39d.css",
+ "css_stats": {
+  "selector_count": 74,
+  "class_count": 35,
+  "id_count": 4,
+  "bytes": 8310,
+  "feature_hits": {
+   "表格/CRUD": 3,
+   "卡片/面板": 3,
+   "弹窗/抽屉": 1,
+   "网格/布局": 2,
+   "搜索/筛选": 3
+  },
+  "top_classes": [
+   "ant-card-body",
+   "ant-cascader-menu",
+   "ant-divider-horizontal",
+   "ant-modal-body",
+   "ant-select-dropdown",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-row",
+   "ant-table-tbody",
+   "ant-table-thead",
+   "bar",
+   "beauty-scroll",
+   "clickRowStyle",
+   "code-box",
+   "code-box-actions",
+   "code-box-meta",
+   "datagrid-field-td",
+   "datagrid-header",
+   "demo-description",
+   "dialog-button",
+   "disabled",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "plus-icon-enter",
+   "plus-icon-enter-active",
+   "plus-icon-enter-to",
+   "plus-icon-leave-active",
+   "plus-icon-leave-to",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "decorator"
+ ],
+ "labels": [
+  "IP",
+  "dataModel.modelTableIndex",
+  "Mask"
+ ],
+ "i18n_keys": [
+  "NetWork.SystemNetwork.GateWay",
+  "NetWork.SystemNetwork.NetMAC"
+ ],
+ "i18n_ns": [
+  [
+   "NetWork",
+   25
+  ],
+  [
+   "dataModel",
+   2
+  ],
+  [
+   "record",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "DelList",
+  "GateWay",
+  "GetSystemNetwork",
+  "MacAddress",
+  "NetForm",
+  "NetList",
+  "NetName",
+  "RebootSystemFunc",
+  "SaveNetwork"
+ ],
+ "screaming_tokens": [],
+ "apis": [],
+ "route_refs": [],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-menu",
+  "a-menu-item",
+  "a-popconfirm",
+  "a-row",
+  "a-spin",
+  "a-table"
+ ],
+ "self_chunk_id": "chunk-29cd85f2",
+ "plain_len": 17053,
+ "file": "chunk-29cd85f2.89531bfb.js.gz",
+ "is_shell": false,
+ "css": "chunk-29cd85f2.ecfac0eb.css",
+ "css_stats": {
+  "selector_count": 33,
+  "class_count": 20,
+  "id_count": 2,
+  "bytes": 4175,
+  "feature_hits": {
+   "表格/CRUD": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "account-settings-info-left",
+   "account-settings-info-main",
+   "account-settings-info-right",
+   "account-settings-info-title",
+   "account-settings-info-view",
+   "ant-cascader-menu",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "editable-add-btn",
+   "mobile",
+   "nprogress-custom-parent",
+   "page-header-index-wide",
+   "peg",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}

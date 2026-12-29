@@ -1,0 +1,132 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "file"
+ ],
+ "labels": [
+  "configComponent.video.TableVideoName",
+  "SystemParams.GB28181Server.GBVideoParentDevice"
+ ],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "configComponent",
+   22
+  ],
+  [
+   "component",
+   7
+  ],
+  [
+   "SystemParams",
+   4
+  ],
+  [
+   "networkVideo",
+   2
+  ],
+  [
+   "alarm",
+   1
+  ],
+  [
+   "displayConfig",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "AddForm",
+  "AddVideoAction",
+  "DeviceName",
+  "LocalVideoList",
+  "RegisterTime",
+  "RtspUrl",
+  "SystemVideoModel",
+  "TableVideoIndex",
+  "UpdateTime",
+  "UpdatedAt",
+  "VideoServer"
+ ],
+ "screaming_tokens": [
+  "GETGB28181VIDEOLIST",
+  "GETVIDEOSTATUS",
+  "HISTORYIMAGESLIST",
+  "HISTORYVIDEOLIST",
+  "LOCALCAMERAADD",
+  "LOCALCAMERALIST",
+  "PTZCONTROL",
+  "SETVIDEOSTOPORSTART",
+  "SNAPHISTORYIMAGESLIST",
+  "SYSTEMIMAGEDEL",
+  "SYSTEMIMAGELIST",
+  "SYSTEMIMAGEUPLOAD",
+  "VIDEOADD",
+  "VIDEOANALYSISCHANNELMODELS",
+  "VIDEOANALYSISMODELDELETE",
+  "VIDEOANALYSISMODELENABLE",
+  "VIDEOANALYSISMODELLIST",
+  "VIDEOANALYSISMODELSETTINGS",
+  "VIDEOANALYSISMODELUPLOAD",
+  "VIDEODEL",
+  "VIDEOEDIT",
+  "VIDEOLIST",
+  "VIDEORECORDSETTING"
+ ],
+ "apis": [],
+ "route_refs": [],
+ "components": [
+  "a-button",
+  "a-divider",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-input-search",
+  "a-list",
+  "a-list-item",
+  "a-list-item-meta",
+  "a-modal",
+  "a-progress",
+  "a-radio",
+  "a-radio-group",
+  "a-table",
+  "a-upload"
+ ],
+ "self_chunk_id": "chunk-399678a0",
+ "plain_len": 54791,
+ "file": "chunk-399678a0.e2f45f61.js.gz",
+ "is_shell": false,
+ "css": "chunk-399678a0.ce0e418c.css",
+ "css_stats": {
+  "selector_count": 29,
+  "class_count": 17,
+  "id_count": 1,
+  "bytes": 3768,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-cascader-menu",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "ant-table-thead",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "gb-video-toolbar",
+   "nprogress-custom-parent",
+   "peg",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "upload-progress",
+   "upload-progress-name",
+   "week-mode"
+  ]
+ }
+}

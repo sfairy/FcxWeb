@@ -1,0 +1,52 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "decorator"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "fins.invalidPoint",
+  "fins.required"
+ ],
+ "i18n_ns": [
+  [
+   "fins",
+   16
+  ]
+ ],
+ "pascal_tokens": [
+  "FinsModelDetail"
+ ],
+ "screaming_tokens": [],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/FinsModel"
+ ],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-empty",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-c5df8dae",
+ "plain_len": 12997,
+ "file": "chunk-c5df8dae.7ae79fa3.js.gz",
+ "is_shell": false,
+ "css": "chunk-c5df8dae.4f4e4888.css",
+ "css_stats": {
+  "selector_count": 1,
+  "class_count": 1,
+  "id_count": 0,
+  "bytes": 44,
+  "feature_hits": {},
+  "top_classes": [
+   "secondary"
+  ]
+ }
+}

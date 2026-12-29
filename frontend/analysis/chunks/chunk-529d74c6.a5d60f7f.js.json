@@ -1,0 +1,117 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "auth"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "displayModel3D.ModelDescription",
+  "displayModel3D.ModelName"
+ ],
+ "i18n_ns": [
+  [
+   "displayModel3D",
+   36
+  ],
+  [
+   "device",
+   2
+  ],
+  [
+   "component",
+   2
+  ],
+  [
+   "configComponent",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "AddModelForm",
+  "AddModelUser",
+  "DelModelUser",
+  "DisplayImage",
+  "DisplayType",
+  "GetDisplayModelUser",
+  "ShowModelUser",
+  "SystemUserList",
+  "UserList",
+  "VueHoverMask"
+ ],
+ "screaming_tokens": [
+  "DISPLAYIMAGEUPLOAD"
+ ],
+ "apis": [],
+ "route_refs": [],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-card-meta",
+  "a-dropdown",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-list",
+  "a-list-item",
+  "a-menu",
+  "a-menu-item",
+  "a-modal",
+  "a-row",
+  "a-textarea",
+  "a-transfer",
+  "a-upload"
+ ],
+ "self_chunk_id": "chunk-529d74c6",
+ "plain_len": 26863,
+ "file": "chunk-529d74c6.a5d60f7f.js.gz",
+ "is_shell": false,
+ "css": "chunk-529d74c6.1ed15d12.css",
+ "css_stats": {
+  "selector_count": 53,
+  "class_count": 32,
+  "id_count": 9,
+  "bytes": 7967,
+  "feature_hits": {
+   "卡片/面板": 8,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-card-actions",
+   "ant-card-body",
+   "ant-card-extra",
+   "ant-card-head",
+   "ant-card-head-title",
+   "ant-card-meta-description",
+   "ant-card-meta-detail",
+   "ant-card-meta-title",
+   "ant-cascader-menu",
+   "ant-list-item",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "bar",
+   "beauty-scroll",
+   "digital-twin-action",
+   "digital-twin-action-muted",
+   "digital-twin-card",
+   "digital-twin-cover",
+   "digital-twin-list-card",
+   "digital-twin-page",
+   "digital-twin-upload-icon",
+   "digital-twin-upload-mask",
+   "digital-twin-upload-text",
+   "disabled",
+   "nprogress-custom-parent",
+   "peg",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "vue-hover-mask",
+   "vue-hover-mask_action",
+   "week-mode"
+  ]
+ }
+}

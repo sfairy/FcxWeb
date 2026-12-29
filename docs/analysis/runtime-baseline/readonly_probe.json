@@ -1,0 +1,933 @@
+[
+ {
+  "pattern": "/routes",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/live",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/ready",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/redundancy/health",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/redundancy/status",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/redundancy/config",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/monitortree",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/ping",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/getRealData",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/getRealDataByUuid",
+  "status": 200,
+  "len": 54,
+  "ctype": "",
+  "sample": "\u001f�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU�2404�Q*JM�qI,IT��+�ɩ�\u0002\u0004\u0000\u0000��\u0003�r�\u001e\u0000\u0000\u0000"
+ },
+ {
+  "pattern": "/GetRealDataByName",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/plugin/list",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/plugin/status",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/systemImageList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/Comlist",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/opcuaServerConfig",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/getVideoStatus",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/getVideoList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/livestream",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/ws/livestream/?:suuid",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetGB28181VideoList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetGB28181HistoryVideoList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetAlarmHistoryList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetVideoAlarmHistoryList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetDataHistoryList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetReportQuerySchemeList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetDataHistoryReport",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetDiyDataHistoryList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetCurrentAlarmList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/AlarmShieldList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetAlarmTriggerList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetUserInfo",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/SystemUserList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/SystemRolesList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetSystemFonts",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetSystemAnalysis",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetSystemNetworkInfo",
+  "status": 200,
+  "len": 730,
+  "ctype": "application/json; charset=utf-8",
+  "sample": "{\"code\":0,\"list\":[{\"Name\":\"tunl0\",\"MacAddress\":\"\",\"GateWay\":\"\",\"IPv4\":null,\"IPv6\":null},{\"Name\":\"gre0\",\"MacAddress\":\"\",\"GateWay\":\"\",\"IPv4\":null,\"IPv6\":null},{\"Name\":\"gretap0\",\"MacA"
+ },
+ {
+  "pattern": "/AiScriptDataSources",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/AiReportGenerate",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/ProjectList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/ProjectMenuGet",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/ProjectMenuGetPool",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetStaticDataList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetCustomDataList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetJournal",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetAlarmNotice",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetTablesList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetDbConfig",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetSystemData",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetCustomPel",
+  "status": 200,
+  "len": 48,
+  "ctype": "",
+  "sample": "\u001f�\b\u0000\u0000\u0000\u0000\u0000\u0000��VJ�OIU��5�Q��,.Q��+�ɩ�\u0002\u0004\u0000\u0000��\u0001�iE\u0018\u0000\u0000\u0000"
+ },
+ {
+  "pattern": "/GetSystemParams",
+  "status": 200,
+  "len": 237,
+  "ctype": "application/json; charset=utf-8",
+  "sample": "{\"list\":{\"WSPort\":10215,\"WSAddress\":\"local\",\"IsLicense\":false,\"IsOEM\":true,\"DefaultLang\":\"CN\",\"UserData\":null,\"IsAuthTimeLimit\":false,\"IsAuthLimit\":false,\"AuthRemainingTimeDays\":0,"
+ },
+ {
+  "pattern": "/GetSystemParamsList",
+  "status": 200,
+  "len": 102,
+  "ctype": "application/json; charset=utf-8",
+  "sample": "{\"code\":0,\"list\":{\"WSPort\":10215,\"WSAddress\":\"local\",\"DefaultLang\":\"CN\",\"Httpport\":\"\"},\"msg\":\"成功\"}"
+ },
+ {
+  "pattern": "/GetAIConfig",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetPhysicalIDCheck",
+  "status": 200,
+  "len": 35,
+  "ctype": "application/json; charset=utf-8",
+  "sample": "{\"code\":-1,\"id\":\"8F00B204E9800998\"}"
+ },
+ {
+  "pattern": "/GetRESTFulDataList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetS7DataList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetFinsDataList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetEthernetIPDataList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetCOMLIDataList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetSL651DataList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetTaskPlanList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/DataRecipe/List",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/DataRecipe/Get",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/DataRecipe/Executions",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/DataRecipe/Versions",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/DataRecipe/GetVersion",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/DataRecipe/Rollback",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/DataRecipe/GetExecution",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/DataRecipe/Template",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/DataRecipe/Approve",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/DataRecipe/Approvals",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/DataRecipe/VerifyChain",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/DataRecipe/Schedules",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/FlowList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/Maintenance/Plan/List",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/Maintenance/Repair/List",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/Maintenance/WorkOrder/List",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/Maintenance/MyWorkOrder/List",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/FlowGet",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetReportTemplete",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetSQLReportTemplete",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetScriptList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetMemData",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetConnectOut",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetInConnectList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetNodeConfig",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetChartDataHistoryList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetTrendChartData",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetTrendChartDataByDate",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetHistoryHour",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetHistoryDayDifferenceReport",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetHistoryDiyDifferenceReport",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetHistoryWeeklyDifferenceReport",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetHistoryMonthDifferenceReport",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetHistoryYearDifferenceReport",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/Templates",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/Template",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/Template/:uuid/Versions",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/Template/:uuid/Version/:versionUuid",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/Template/:uuid",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/DataSources",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/DataSource",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/CustomReport/DataSource/:uuid",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/CustomReport/DataSource/Tables",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/DataSource/Columns",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/DataSource/Values",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/DataSource/SQLPreview",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/CustomReport/Groups",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/Group",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/CustomReport/Group/:uuid",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/CustomReport/Events",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/Event",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/CustomReport/Event/:uuid",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/CustomReport/Retention",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/ArchiveDirs",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/Schemes",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/CustomReport/Scheme",
+  "status": 404,
+  "len": 2000,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "\n<!DOCTYPE html>\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\t\t<title>Not Found</title>\n\t\t<style type=\"text/css\">\n\t\t\t* {\n\t\t\t\tmarg"
+ },
+ {
+  "pattern": "/GetSystemWebData",
+  "status": 200,
+  "len": 261,
+  "ctype": "application/json; charset=utf-8",
+  "sample": "{\"result\":{\"CheckType\":\"1\",\"NTPCheckTime\":\"1440\",\"NTPPort\":\"123\",\"NTPServer\":\"time.windows.com\",\"TimeZone\":\"Asia/Shanghai\",\"enablehttps\":false,\"httpport\":8081,\"httpscertfile\":\"\",\"h"
+ },
+ {
+  "pattern": "/GetSystemMqttData",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetSystemModbusData",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetSystemHistoryConfig",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetGB28181Data",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetGB28181Status",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetGB28181ServerData",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetGB28181ServerStatus",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetGB28181ServerHealth",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GB28181ChannelAnalysisList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetSystemDataTemplete",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/GetSystemDataInterfaceList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/SystemExecSQLQuery",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/IEC104PushDataList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/ModbusTcpPushDataList",
+  "status": 200,
+  "len": 8547,
+  "ctype": "text/html; charset=utf-8",
+  "sample": "<!DOCTYPE html><html lang=\"en\" class=\"beauty-scroll\"><head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"><meta name=\"referrer\" content=\"never\"><meta na"
+ },
+ {
+  "pattern": "/SSEPushData",
+  "status": 403,
+  "len": 10,
+  "ctype": "text/plain; charset=utf-8",
+  "sample": "Forbidden\n"
+ }
+]

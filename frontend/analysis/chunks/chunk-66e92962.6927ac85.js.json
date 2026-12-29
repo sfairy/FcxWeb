@@ -1,0 +1,85 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "show",
+  "decorator"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.modelDec",
+  "dataModel.modelName",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   8
+  ],
+  [
+   "device",
+   5
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "CertificatePath",
+  "CertificatePrivateKey",
+  "DisplayType",
+  "GetDisplayPage",
+  "PageId",
+  "PageName",
+  "PageType",
+  "SecurityModes",
+  "SecurityPolicy"
+ ],
+ "screaming_tokens": [
+  "IEC61850MODELADD",
+  "IEC61850MODELDEL",
+  "IEC61850MODELEDIT",
+  "IEC61850MODELLIST",
+  "IEC61850MODELNODEIDADD",
+  "IEC61850MODELNODEIDDEL",
+  "IEC61850MODELNODEIDEDIT",
+  "IEC61850MODELNODEIDLIST"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/IEC61850Model"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-66e92962",
+ "plain_len": 18507,
+ "file": "chunk-66e92962.6927ac85.js.gz",
+ "is_shell": false,
+ "css": "chunk-66e92962.2407c32b.css",
+ "css_stats": {
+  "selector_count": 1,
+  "class_count": 1,
+  "id_count": 0,
+  "bytes": 50,
+  "feature_hits": {
+   "表单": 1
+  },
+  "top_classes": [
+   "ant-form-item"
+  ]
+ }
+}

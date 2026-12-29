@@ -1,0 +1,132 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "decorator"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.AlarmLevel",
+  "dataModel.dataRecordChargeValue",
+  "dataModel.dataRecordType",
+  "dataModel.editData.AlarmClearMessage",
+  "dataModel.editData.AlarmMessage",
+  "dataModel.editData.dataAlarm",
+  "dataModel.editData.dataRecord",
+  "dataModel.editData.dataRecordTime",
+  "dataModel.editData.dataUnit",
+  "dataModel.modbusModel.ConversionExpression",
+  "dataModel.opcuaModel.NodeIDAccessLevel",
+  "dataModel.opcuaModel.NodeIDDataType",
+  "dataModel.opcuaModel.NodeIDDec",
+  "dataModel.opcuaModel.NodeIDPath",
+  "device.deviceNameVal"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   59
+  ],
+  [
+   "component",
+   3
+  ],
+  [
+   "device",
+   2
+  ],
+  [
+   "loginPage",
+   1
+  ],
+  [
+   "status",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "AddNodeId",
+  "AlarmClearMessage",
+  "AlarmLevel",
+  "AlarmMessage",
+  "ConversionExpression",
+  "DataRecordType",
+  "DataType",
+  "EditForm",
+  "ReadOnly",
+  "ReadWrite",
+  "RecordDataCharge",
+  "RecordType",
+  "RegisterForm",
+  "RegisterMessageShowLoad",
+  "RegisterVisible",
+  "ShowRegisterLoading",
+  "WriteOnly"
+ ],
+ "screaming_tokens": [],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/RestFulModel"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-drawer",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-input-number",
+  "a-popconfirm",
+  "a-row",
+  "a-select",
+  "a-select-option",
+  "a-space",
+  "a-spin",
+  "a-table",
+  "a-textarea",
+  "a-tooltip"
+ ],
+ "self_chunk_id": "chunk-5ec96e96",
+ "plain_len": 45216,
+ "file": "chunk-5ec96e96.78c0312d.js.gz",
+ "is_shell": false,
+ "css": "chunk-5ec96e96.a5983148.css",
+ "css_stats": {
+  "selector_count": 37,
+  "class_count": 20,
+  "id_count": 2,
+  "bytes": 3479,
+  "feature_hits": {
+   "表格/CRUD": 3,
+   "表单": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "DataType",
+   "ant-cascader-menu",
+   "ant-form-item",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "ant-table-thead",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "editable-row-operations",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [],
+ "i18n_keys": [
+  "dataModel.modelDec",
+  "dataModel.modelName",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   7
+  ],
+  [
+   "device",
+   5
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "BaudList",
+  "DisplayType",
+  "GetDisplayPage",
+  "ModbusModelAdd",
+  "ModbusSerialMode",
+  "PageId",
+  "PageName",
+  "PageType",
+  "SerialDataBitList",
+  "SerialFlowList",
+  "SerialStopBitList",
+  "SerialVerifyList"
+ ],
+ "screaming_tokens": [
+  "ASCII",
+  "COMLIST",
+  "MODBUSMODELADD",
+  "MODBUSMODELDEL",
+  "MODBUSMODELEDIT",
+  "MODBUSMODELGROUPADD",
+  "MODBUSMODELGROUPDEL",
+  "MODBUSMODELGROUPEDIT",
+  "MODBUSMODELGROUPLIST",
+  "MODBUSMODELLIST",
+  "MODBUSMODELREGISTERADDRESSADD",
+  "MODBUSMODELREGISTERADDRESSDEL",
+  "MODBUSMODELREGISTERADDRESSEDIT",
+  "MODBUSMODELREGISTERADDRESSLIST"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/IEC104Model"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-select",
+  "a-select-option",
+  "a-spin",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-1a261b2e",
+ "plain_len": 22849,
+ "file": "chunk-1a261b2e.10411643.js.gz",
+ "is_shell": false,
+ "css": "chunk-1a261b2e.5103cea4.css",
+ "css_stats": {
+  "selector_count": 1,
+  "class_count": 1,
+  "id_count": 0,
+  "bytes": 50,
+  "feature_hits": {
+   "表单": 1
+  },
+  "top_classes": [
+   "ant-form-item"
+  ]
+ }
+}

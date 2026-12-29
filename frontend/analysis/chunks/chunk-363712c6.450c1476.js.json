@@ -1,0 +1,110 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "decorator"
+ ],
+ "labels": [
+  "dataModel.modelTableOpt"
+ ],
+ "i18n_keys": [
+  "dataModel.static.DataDec",
+  "dataModel.static.DataName",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   28
+  ],
+  [
+   "device",
+   4
+  ],
+  [
+   "loginPage",
+   3
+  ]
+ ],
+ "pascal_tokens": [
+  "AddVisible",
+  "DisplayType",
+  "EditUuid",
+  "GetDisplayPage",
+  "GoToEdit",
+  "IsEdit",
+  "PageId",
+  "PageName",
+  "PageType",
+  "VirtualDeviceModel"
+ ],
+ "screaming_tokens": [
+  "VIRTUALDEVICEMODELADD",
+  "VIRTUALDEVICEMODELDATAADD",
+  "VIRTUALDEVICEMODELDATADEL",
+  "VIRTUALDEVICEMODELDATAEDIT",
+  "VIRTUALDEVICEMODELDATALIST",
+  "VIRTUALDEVICEMODELDEL",
+  "VIRTUALDEVICEMODELEDIT",
+  "VIRTUALDEVICEMODELLIST"
+ ],
+ "apis": [],
+ "route_refs": [],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-modal",
+  "a-popconfirm",
+  "a-select",
+  "a-select-option",
+  "a-space",
+  "a-spin",
+  "a-table",
+  "a-textarea"
+ ],
+ "self_chunk_id": "chunk-363712c6",
+ "plain_len": 29102,
+ "file": "chunk-363712c6.450c1476.js.gz",
+ "is_shell": false,
+ "css": "chunk-363712c6.ecbfb14e.css",
+ "css_stats": {
+  "selector_count": 57,
+  "class_count": 20,
+  "id_count": 2,
+  "bytes": 6189,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-cascader-menu",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "ant-table-thead",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "fold",
+   "m-count",
+   "m-textarea",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "textarea-wrapper",
+   "week-mode"
+  ]
+ }
+}

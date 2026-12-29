@@ -1,0 +1,161 @@
+{
+ "ui_texts": [
+  "数据点表模板",
+  "数据名称",
+  "功能码",
+  "寄存器地址",
+  "绑定数据",
+  "类型",
+  "模版数据ID(勿修改)"
+ ],
+ "cjk_pure": [
+  "功能码",
+  "勿修改",
+  "寄存器地址",
+  "数据名称",
+  "数据点表模板",
+  "模版数据",
+  "类型",
+  "绑定数据"
+ ],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "decorator"
+ ],
+ "labels": [],
+ "i18n_keys": [
+  "ISMDataTemplete.TempleteBandData",
+  "dataModel.editData.dataType",
+  "dataModel.modbusModel.RegisterAddr",
+  "dataModel.modbusModel.RegisterFunction",
+  "dataModel.opcuaModel.NodeIDDec",
+  "device.deviceNameVal"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   36
+  ],
+  [
+   "component",
+   3
+  ],
+  [
+   "device",
+   2
+  ],
+  [
+   "ISMDataTemplete",
+   2
+  ],
+  [
+   "status",
+   1
+  ],
+  [
+   "loginPage",
+   1
+  ],
+  [
+   "displayConfig",
+   1
+  ],
+  [
+   "SystemUpgrade",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "AddNodeId",
+  "BandData",
+  "ByteOrder",
+  "DataCategoryYaoTiaoType",
+  "DataRecordType",
+  "DataType",
+  "DeviceName",
+  "EditForm",
+  "FunctionCode",
+  "ModbusTcpPushData",
+  "NodeIdList",
+  "RegisterAddr",
+  "RegisterForm",
+  "RegisterFunction",
+  "RegisterMessageShowLoad",
+  "RegisterVisible",
+  "SelectDataCategory",
+  "ShowDeviceDataModel",
+  "ShowRegisterLoading",
+  "TempleteBandData"
+ ],
+ "screaming_tokens": [
+  "LOCALUPGATEDATAMODBUSTCPDATA",
+  "MODBUSTCPDATAPUSHADD",
+  "MODBUSTCPDATAPUSHDEL",
+  "MODBUSTCPDATAPUSHEDIT",
+  "MODBUSTCPDATAPUSHLIST"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DataPush/ModbusDataTemplete"
+ ],
+ "components": [
+  "a-alert",
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-drawer",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-popconfirm",
+  "a-row",
+  "a-select",
+  "a-select-option",
+  "a-space",
+  "a-spin",
+  "a-table",
+  "a-textarea",
+  "a-tooltip",
+  "a-upload"
+ ],
+ "self_chunk_id": "chunk-4b4cd997",
+ "plain_len": 32659,
+ "file": "chunk-4b4cd997.651d6f21.js.gz",
+ "is_shell": false,
+ "css": "chunk-4b4cd997.a5983148.css",
+ "css_stats": {
+  "selector_count": 37,
+  "class_count": 20,
+  "id_count": 2,
+  "bytes": 3479,
+  "feature_hits": {
+   "表格/CRUD": 3,
+   "表单": 1,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "DataType",
+   "ant-cascader-menu",
+   "ant-form-item",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "ant-table-thead",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "editable-row-operations",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}

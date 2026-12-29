@@ -1,0 +1,70 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "PageHeader"
+ ],
+ "labels": [],
+ "i18n_keys": [],
+ "i18n_ns": [],
+ "pascal_tokens": [
+  "PageHeader",
+  "PageLayout",
+  "PageToggleTransition",
+  "PageView"
+ ],
+ "screaming_tokens": [],
+ "apis": [],
+ "route_refs": [],
+ "components": [
+  "a-avatar",
+  "a-breadcrumb",
+  "a-breadcrumb-item",
+  "a-icon"
+ ],
+ "self_chunk_id": "chunk-25b22cee",
+ "plain_len": 13199,
+ "file": "chunk-25b22cee.8cbcfc44.js.gz",
+ "is_shell": false,
+ "css": "chunk-25b22cee.c445466b.css",
+ "css_stats": {
+  "selector_count": 87,
+  "class_count": 27,
+  "id_count": 2,
+  "bytes": 9993,
+  "feature_hits": {
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-cascader-menu",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "avatar",
+   "bar",
+   "beauty-scroll",
+   "breadcrumb",
+   "content",
+   "detail",
+   "disabled",
+   "extra",
+   "extraImg",
+   "fixed",
+   "head",
+   "link",
+   "main",
+   "nprogress-custom-parent",
+   "page-content",
+   "page-header",
+   "page-header-wide",
+   "peg",
+   "row",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "title",
+   "week-mode"
+  ]
+ }
+}

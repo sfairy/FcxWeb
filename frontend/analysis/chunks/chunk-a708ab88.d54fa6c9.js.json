@@ -1,0 +1,240 @@
+{
+ "ui_texts": [
+  "位HEX，留空则不校验",
+  "默认1",
+  "位遥测站地址，留空则接收所有站码"
+ ],
+ "cjk_pure": [
+  "位遥测站地址",
+  "留空则不校验",
+  "留空则接收所有站码",
+  "默认"
+ ],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [
+  "decorator",
+  "auth"
+ ],
+ "labels": [
+  "monitor.nodeIndex",
+  "dataModel.modelTableOpt",
+  "text"
+ ],
+ "i18n_keys": [
+  "dataModel.DLT645Model.BeforeCode",
+  "dataModel.DLT645Model.ConnectAddress",
+  "dataModel.DLT645Model.OperatorCode",
+  "dataModel.DLT645Model.Password",
+  "dataModel.FailedTimes",
+  "dataModel.IEC104Model.DeviceAddress",
+  "dataModel.Interval",
+  "dataModel.SimS7Model.ClientID",
+  "dataModel.SimS7Model.Rack",
+  "dataModel.SimS7Model.Slot",
+  "dataModel.TimeOut",
+  "dataModel.modbusModel.IpAddress",
+  "dataModel.modbusModel.Port",
+  "dataModel.offlineClear",
+  "dataModel.offlineClearDefault",
+  "device.DeviceAddress",
+  "device.HJ212DeviceSN",
+  "device.HJ212PW",
+  "device.IEC61850EndPoint",
+  "device.OPCUAEndPoint",
+  "device.RegisterPack",
+  "device.SL651StationCode",
+  "device.ZoneName",
+  "device.deviceAgentEnd",
+  "device.deviceConfigurationModelName",
+  "device.deviceConfigurationPageName",
+  "device.deviceDec",
+  "device.deviceModelName",
+  "device.deviceNameVal",
+  "device.packTime",
+  "ethernetip.required",
+  "fins.required",
+  "monitor.DeviceFlag",
+  "monitor.DeviceType",
+  "monitor.ZoneName"
+ ],
+ "i18n_ns": [
+  [
+   "dataModel",
+   73
+  ],
+  [
+   "device",
+   69
+  ],
+  [
+   "monitor",
+   42
+  ],
+  [
+   "comli",
+   22
+  ],
+  [
+   "fins",
+   13
+  ],
+  [
+   "ethernetip",
+   7
+  ],
+  [
+   "status",
+   6
+  ],
+  [
+   "SystemParams",
+   4
+  ],
+  [
+   "displayModel",
+   2
+  ],
+  [
+   "component",
+   2
+  ]
+ ],
+ "pascal_tokens": [
+  "BeforeCode",
+  "CenterAddr",
+  "ConnectAddress",
+  "CopyCount",
+  "CopyDeviceType",
+  "CopyHandleOk",
+  "CopyNumber",
+  "CopyType",
+  "CopyUuid",
+  "CopyVisible",
+  "DeviceAddress",
+  "DeviceFlag",
+  "DeviceType",
+  "DisplayType",
+  "FinsMaxReadWords",
+  "FinsMaxWriteWords",
+  "FinsPort",
+  "FinsRetry",
+  "FinsTimeout",
+  "FinsTransport",
+  "GetDisplayPage",
+  "IpAddress",
+  "IsEnable",
+  "OpcuaExtraData",
+  "OperatorCode",
+  "PageId",
+  "PageName",
+  "PageType",
+  "RegisterPack",
+  "RegisterPackByte",
+  "SelectDevice",
+  "SetDeviceEnable",
+  "SimS7",
+  "StationCode",
+  "TestConnect",
+  "TreeBox",
+  "Value2Bytes"
+ ],
+ "screaming_tokens": [
+  "CJT188",
+  "COMLIIP",
+  "COMLIST",
+  "CRC16",
+  "DELETEMIBS",
+  "DLT645",
+  "GETMIBS",
+  "HJ212",
+  "HJ212PW",
+  "IEC104",
+  "IEC61850",
+  "MODBUSMODELADD",
+  "MODBUSMODELDEL",
+  "MODBUSMODELEDIT",
+  "MODBUSMODELGROUPADD",
+  "MODBUSMODELGROUPDEL",
+  "MODBUSMODELGROUPEDIT",
+  "MODBUSMODELGROUPLIST",
+  "MODBUSMODELLIST",
+  "MODBUSMODELREGISTERADDRESSADD",
+  "MODBUSMODELREGISTERADDRESSDEL",
+  "MODBUSMODELREGISTERADDRESSEDIT",
+  "MODBUSMODELREGISTERADDRESSLIST",
+  "MODELDATAEDIT",
+  "SAVEMIB",
+  "SL651",
+  "SNMPMODELADD",
+  "SNMPMODELDELETE",
+  "SNMPMODELEDIT",
+  "SNMPMODELLIST",
+  "SNMPMODELSINGLE"
+ ],
+ "apis": [],
+ "route_refs": [],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-directory-tree",
+  "a-divider",
+  "a-drawer",
+  "a-form",
+  "a-form-item",
+  "a-icon",
+  "a-input",
+  "a-input-number",
+  "a-input-search",
+  "a-layout",
+  "a-layout-content",
+  "a-layout-sider",
+  "a-modal",
+  "a-popconfirm",
+  "a-row",
+  "a-select",
+  "a-select-option",
+  "a-space",
+  "a-table",
+  "a-textarea",
+  "a-tree-select"
+ ],
+ "self_chunk_id": "chunk-a708ab88",
+ "plain_len": 238376,
+ "file": "chunk-a708ab88.d54fa6c9.js.gz",
+ "is_shell": false,
+ "css": "chunk-a708ab88.811e2a7c.css",
+ "css_stats": {
+  "selector_count": 22,
+  "class_count": 17,
+  "id_count": 6,
+  "bytes": 2107,
+  "feature_hits": {
+   "表格/CRUD": 3,
+   "表单": 1,
+   "卡片/面板": 2,
+   "树/树形": 2,
+   "网格/布局": 1
+  },
+  "top_classes": [
+   "TreeBox",
+   "ant-card-body",
+   "ant-checkbox-wrapper",
+   "ant-form-item",
+   "ant-row",
+   "ant-table-selection-column",
+   "ant-table-tbody",
+   "ant-table-thead",
+   "f-row",
+   "fold",
+   "logo",
+   "operator",
+   "search",
+   "spin-content",
+   "textbox",
+   "tree-node-selected",
+   "tree-title"
+  ]
+ }
+}

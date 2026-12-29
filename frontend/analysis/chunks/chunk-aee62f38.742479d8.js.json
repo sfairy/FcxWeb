@@ -1,0 +1,88 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [
+  "E"
+ ],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "fins",
+   57
+  ],
+  [
+   "dataModel",
+   22
+  ],
+  [
+   "form",
+   21
+  ]
+ ],
+ "pascal_tokens": [
+  "AlarmClearMessage",
+  "AlarmMessage",
+  "FinsModelData",
+  "ReadOnly",
+  "ReadWrite",
+  "RecordDataCharge",
+  "RecordType",
+  "WriteOnly"
+ ],
+ "screaming_tokens": [
+  "DWORD",
+  "LREAL",
+  "LWORD",
+  "STRING",
+  "UDINT",
+  "ULINT",
+  "USINT",
+  "WCHAR",
+  "WSTRING"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/FinsModel"
+ ],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-col",
+  "a-divider",
+  "a-drawer",
+  "a-form",
+  "a-form-item",
+  "a-input",
+  "a-input-number",
+  "a-popconfirm",
+  "a-row",
+  "a-select",
+  "a-select-option",
+  "a-space",
+  "a-table",
+  "a-textarea",
+  "a-tooltip",
+  "a-upload"
+ ],
+ "self_chunk_id": "chunk-aee62f38",
+ "plain_len": 58046,
+ "file": "chunk-aee62f38.742479d8.js.gz",
+ "is_shell": false,
+ "css": "chunk-aee62f38.5eeea210.css",
+ "css_stats": {
+  "selector_count": 4,
+  "class_count": 4,
+  "id_count": 2,
+  "bytes": 303,
+  "feature_hits": {},
+  "top_classes": [
+   "drawer-footer",
+   "footer-action",
+   "full-width",
+   "operator"
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "ui_texts": [],
+ "cjk_pure": [],
+ "amis_types": [],
+ "action_types": [],
+ "field_names": [],
+ "labels": [
+  "dataModel.modelName"
+ ],
+ "i18n_keys": [],
+ "i18n_ns": [
+  [
+   "dataModel",
+   19
+  ],
+  [
+   "loginPage",
+   1
+  ]
+ ],
+ "pascal_tokens": [
+  "OpcuaModelList"
+ ],
+ "screaming_tokens": [
+  "OPCUAMODELADD",
+  "OPCUAMODELDEL",
+  "OPCUAMODELEDIT",
+  "OPCUAMODELLIST",
+  "OPCUAMODELNODEIDADD",
+  "OPCUAMODELNODEIDDEL",
+  "OPCUAMODELNODEIDEDIT",
+  "OPCUAMODELNODEIDLIST"
+ ],
+ "apis": [],
+ "route_refs": [
+  "/DeviceModel/OpcuaAdd"
+ ],
+ "components": [
+  "a-button",
+  "a-card",
+  "a-icon",
+  "a-popconfirm",
+  "a-space",
+  "a-spin",
+  "a-table"
+ ],
+ "self_chunk_id": "chunk-45eff2f4",
+ "plain_len": 18278,
+ "file": "chunk-45eff2f4.157dfc22.js.gz",
+ "is_shell": false,
+ "css": "chunk-45eff2f4.b4f3de6e.css",
+ "css_stats": {
+  "selector_count": 31,
+  "class_count": 17,
+  "id_count": 1,
+  "bytes": 2896,
+  "feature_hits": {
+   "表格/CRUD": 2,
+   "搜索/筛选": 2
+  },
+  "top_classes": [
+   "ant-cascader-menu",
+   "ant-select-dropdown-menu",
+   "ant-select-tree",
+   "ant-table-tbody",
+   "ant-table-thead",
+   "bar",
+   "beauty-scroll",
+   "disabled",
+   "fold",
+   "nprogress-custom-parent",
+   "operator",
+   "peg",
+   "search",
+   "spinner",
+   "spinner-icon",
+   "split-right",
+   "week-mode"
+  ]
+ }
+}
