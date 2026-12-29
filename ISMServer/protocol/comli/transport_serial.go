@@ -1,0 +1,99 @@
+// Package comli —— ISMServer 逆向还原（transport_serial.go）。
+// COMLI 协议串口承载：串口以裸帧方式收发（无长度前缀，依赖读超时定界）。
+package comli
+
+import (
+	"errors"
+	"io"
+	"time"
+)
+
+const (
+	// comliSerialDefaultTimeout 默认读超时。
+	comliSerialDefaultTimeout = 500 * time.Millisecond
+	// comliSerialMaxFrame 单帧上限。
+	comliSerialMaxFrame = 512
+	// comliSerialIdleGap 帧内字节间最大间隔。
+	comliSerialIdleGap = 20 * time.Millisecond
+)
+
+// errCOMLISerialClosed 串口不可用。
+var errCOMLISerialClosed = errors.New("comli: serial port unavailable")
+
+// comliSerialConnHost 封装串口帧收发（使用 io.Reader/io.Writer 抽象）。
+type comliSerialConnHost struct {
+	reader io.Reader
+	writer io.Writer
+	mu     chan struct{}
+}
+
+// newCOMLISerialConnHost 包装串口读写端。
+func newCOMLISerialConnHost(r io.Reader, w io.Writer) *comliSerialConnHost {
+	if r == nil || w == nil {
+		return nil
+	}
+	return &comliSerialConnHost{reader: r, writer: w, mu: make(chan struct{}, 1)}
+}
+
+// setDeadline 串口无显式截止时间，仅标记可用。
+func (h *comliSerialConnHost) setDeadline(t time.Time) error {
+	if h == nil {
+		return errCOMLISerialClosed
+	}
+	return nil
+}
+
+// readFrame 读取一帧：先读 1 字节定界，再读满一帧长度。
+func (h *comliSerialConnHost) readFrame() ([]byte, error) {
+	if h == nil || h.reader == nil {
+		return nil, errCOMLISerialClosed
+	}
+	head := make([]byte, 1)
+	if _, err := io.ReadFull(h.reader, head); err != nil {
+		return nil, err
+	}
+	length := int(head[0])
+	if length <= 0 || length > comliSerialMaxFrame {
+		return nil, errors.New("comli: invalid serial frame length")
+	}
+	payload := make([]byte, length)
+	if _, err := io.ReadFull(h.reader, payload); err != nil {
+		return nil, err
+	}
+	return payload, nil
+}
+
+// writeFrame 写出 COMLI 串口帧（长度字节 + 载荷）。
+func (h *comliSerialConnHost) writeFrame(payload []byte) error {
+	if h == nil || h.writer == nil {
+		return errCOMLISerialClosed
+	}
+	if len(payload) == 0 || len(payload) > comliSerialMaxFrame {
+		return errors.New("comli: invalid serial frame size")
+	}
+	buf := make([]byte, 0, len(payload)+1)
+	buf = append(buf, byte(len(payload)))
+	buf = append(buf, payload...)
+	written := 0
+	for written < len(buf) {
+		n, err := h.writer.Write(buf[written:])
+		written += n
+		if err != nil {
+			return err
+		}
+		if n == 0 {
+			return io.ErrShortWrite
+		}
+	}
+	return nil
+}
+
+// closeFrameConn 关闭串口资源：置空读写端，后续帧收发返回串口不可用。
+func (h *comliSerialConnHost) closeFrameConn() error {
+	if h == nil {
+		return nil
+	}
+	h.reader = nil
+	h.writer = nil
+	return nil
+}

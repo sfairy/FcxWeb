@@ -1,0 +1,220 @@
+// Package dlt645 —— ISMServer 逆向还原（dlt645runtime.go）。
+//
+// 依据 analysis/symbols.json：包级提供采集通道、客户端注册表、实时缓存与
+// 报警/历史事件投递，以及定时记录周期。
+package dlt645
+
+import (
+	"os"
+	"strings"
+	"sync"
+	"time"
+)
+
+// init 在包加载时确认输出目标可用（stderr 缺失时降级为 no-op）。
+func init() {
+	if stdLogger.Writer() == nil {
+		stdLogger.SetOutput(os.Stderr)
+	}
+}
+
+var (
+	clientMu    sync.RWMutex
+	clientTbl   = map[string]*dlt645Client{}
+	realMu      sync.RWMutex
+	realTbl     = map[string]float64{}
+	gatherMu    sync.Mutex
+	gatherCh    = make(chan struct{}, 1)
+	chanClosed  bool
+	histMu      sync.Mutex
+	histPending = map[string][]float64{}
+	alarmMu     sync.Mutex
+	alarmState  = map[string]bool{}
+)
+
+// DLT645CloseChan 关闭采集通知通道，终止采集循环。
+func DLT645CloseChan() {
+	gatherMu.Lock()
+	defer gatherMu.Unlock()
+	if chanClosed || gatherCh == nil {
+		return
+	}
+	close(gatherCh)
+	gatherCh = nil
+	chanClosed = true
+}
+
+// DLT645GatherStart 触发一轮 DL/T645 采集。
+func DLT645GatherStart() {
+	gatherMu.Lock()
+	ch := gatherCh
+	gatherMu.Unlock()
+	if ch == nil {
+		return
+	}
+	select {
+	case ch <- struct{}{}:
+	default:
+	}
+}
+
+// resetDLT645Chan 重建采集通道。
+func resetDLT645Chan() {
+	gatherMu.Lock()
+	defer gatherMu.Unlock()
+	gatherCh = make(chan struct{}, 1)
+	chanClosed = false
+}
+
+// isChanClose 判断采集通道是否已关闭。
+func isChanClose() bool {
+	gatherMu.Lock()
+	ch := gatherCh
+	gatherMu.Unlock()
+	if ch == nil {
+		return true
+	}
+	select {
+	case <-ch:
+		return true
+	default:
+		return false
+	}
+}
+
+// waitForGather 阻塞等待采集信号，超时返回 false。
+func waitForGather(timeout time.Duration) bool {
+	gatherMu.Lock()
+	ch := gatherCh
+	gatherMu.Unlock()
+	if ch == nil {
+		return false
+	}
+	timer := time.NewTimer(timeout)
+	defer timer.Stop()
+	select {
+	case <-ch:
+		return true
+	case <-timer.C:
+		return false
+	}
+}
+
+// storeDlt645Client 注册一个会话客户端。
+func storeDlt645Client(name string, cl *dlt645Client) {
+	clientMu.Lock()
+	clientTbl[name] = cl
+	clientMu.Unlock()
+}
+
+// loadDlt645Client 取出一个会话客户端。
+func loadDlt645Client(name string) (*dlt645Client, bool) {
+	clientMu.RLock()
+	defer clientMu.RUnlock()
+	cl, ok := clientTbl[name]
+	return cl, ok
+}
+
+// deleteDlt645Client 移除一个会话客户端。
+func deleteDlt645Client(name string) {
+	clientMu.Lock()
+	delete(clientTbl, name)
+	clientMu.Unlock()
+}
+
+// storeDlt645ClientMutex 以互斥方式注册客户端（用于初始化阶段）。
+func storeDlt645ClientMutex(name string, cl *dlt645Client) {
+	clientMu.Lock()
+	clientTbl[name] = cl
+	clientMu.Unlock()
+}
+
+// loadDlt645ClientMutex 以互斥方式取出客户端。
+func loadDlt645ClientMutex(name string) (*dlt645Client, bool) {
+	clientMu.Lock()
+	defer clientMu.Unlock()
+	cl, ok := clientTbl[name]
+	return cl, ok
+}
+
+// storeDlt645Real 写入一条实时数据。
+func storeDlt645Real(key string, v float64) {
+	realMu.Lock()
+	realTbl[key] = v
+	realMu.Unlock()
+}
+
+// loadDlt645Real 读取一条实时数据。
+func loadDlt645Real(key string) (float64, bool) {
+	realMu.RLock()
+	defer realMu.RUnlock()
+	v, ok := realTbl[key]
+	return v, ok
+}
+
+// cleanupDlt645Global 清理包级全局资源。
+func cleanupDlt645Global() {
+	clientMu.Lock()
+	clientTbl = map[string]*dlt645Client{}
+	clientMu.Unlock()
+	realMu.Lock()
+	realTbl = map[string]float64{}
+	realMu.Unlock()
+	alarmMu.Lock()
+	alarmState = map[string]bool{}
+	alarmMu.Unlock()
+	histMu.Lock()
+	histPending = map[string][]float64{}
+	histMu.Unlock()
+}
+
+// dlt645AlarmEvent 投递一条报警事件（按沿触发去重）。
+func dlt645AlarmEvent(device, key string, active bool, value float64) {
+	id := device + "|" + key
+	alarmMu.Lock()
+	prev, had := alarmState[id]
+	alarmState[id] = active
+	alarmMu.Unlock()
+	if had && prev == active {
+		return
+	}
+	stdLogger.Printf("dlt645 alarm %s %s active=%v value=%.3f", device, key, active, value)
+}
+
+// appendDlt645History 缓存一条历史数据，供定时批量落库。
+func appendDlt645History(device, key string, t time.Time, v float64) {
+	id := device + "|" + key
+	histMu.Lock()
+	if histPending == nil {
+		histPending = map[string][]float64{}
+	}
+	histPending[id] = append(histPending[id], v)
+	histMu.Unlock()
+	_ = t
+}
+
+// dlt645RuntimeEvent 记录一条运行时事件。
+func dlt645RuntimeEvent(kind, device string, err error) {
+	stdLogger.Printf("dlt645 runtime %s device=%s err=%v", kind, device, err)
+}
+
+// Dlt645ModelReConnect 重连指定设备（清理会话并置离线，等待下轮采集重建）。
+func Dlt645ModelReConnect(name string) bool {
+	clientMu.Lock()
+	cl, ok := clientTbl[name]
+	clientMu.Unlock()
+	if !ok {
+		return false
+	}
+	if strings.TrimSpace(cl.Addr) == "" && strings.TrimSpace(cl.Conn) == "" {
+		return false
+	}
+	deleteDlt645Client(name)
+	stdLogger.Printf("dlt645 reconnect requested for %s", name)
+	return true
+}
+
+// getDLT645TimedRecordDuration 返回定时历史记录周期，缺省 5 分钟。
+func getDLT645TimedRecordDuration() time.Duration {
+	return 5 * time.Minute
+}

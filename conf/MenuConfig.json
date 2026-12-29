@@ -186,6 +186,18 @@
                         "router": "HJ212Detail"
                     },
                     {
+                        "router": "SL651Model"
+                    },
+                    {
+                        "router": "SL651ModelAdd"
+                    },
+                    {
+                        "router": "SL651ModelData"
+                    },
+                    {
+                        "router": "SL651ModelDetail"
+                    },
+                    {
                         "router": "VirtualDevice"
                     },
                     {
@@ -230,7 +242,10 @@
                         "router": "videoAlarms"
                     },
                     {
-                        "router": "GB28281List"
+                        "router": "GB28181Server"
+                    },
+                    {
+                        "router": "GB28181Device"
                     }
                 ]
             },
@@ -381,10 +396,16 @@
                         "router": "RoleManager"
                     },
                     {
+                        "router": "MenuManager"
+                    },
+                    {
                         "router": "AlarmTipsSetting"
                     },
                     {
                         "router": "SystemParams"
+                    },
+                    {
+                        "router": "PluginManager"
                     },
                     {
                         "router": "AIConfig"

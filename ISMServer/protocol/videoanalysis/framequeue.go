@@ -1,0 +1,14 @@
+// Package videoanalysis —— ISMServer 逆向还原（framequeue.go）。
+package videoanalysis
+
+import "sync"
+
+// packetQueue 有界包队列，满时丢弃最旧包（保延迟优先）
+type packetQueue struct {
+	mu     sync.Mutex
+	cond   *sync.Cond
+	items  []Packet
+	depth  int
+	closed bool
+	codec  string
+}

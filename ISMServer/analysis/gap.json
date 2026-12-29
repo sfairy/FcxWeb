@@ -1,0 +1,194 @@
+{
+ "total_symbols": 10231,
+ "compiler_artifacts": 1964,
+ "framework_inherited": 2756,
+ "true_gap": 37,
+ "by_pkg": {
+  "models": 20,
+  "recipe": 6,
+  "protocol/common.PrioritizeRealDataReadPoints[go.shape": 2,
+  "flow/devicewriter": 1,
+  "flow/manager": 1,
+  "protocol/gb28281Server/server.SDPInfo": 1,
+  "protocol/gb28281Server/server.paginate[go.shape": 1,
+  "protocol/modbus": 1,
+  "protocol/videoanalysis.Config": 1,
+  "protocol/videoanalysis.InputSpec": 1,
+  "main": 1,
+  "redundancy": 1
+ },
+ "detail": {
+  "flow/devicewriter": [
+   {
+    "recv": "",
+    "func": "writeReceipt"
+   }
+  ],
+  "flow/manager": [
+   {
+    "recv": "",
+    "func": "flowRuntimeEvent"
+   }
+  ],
+  "models": [
+   {
+    "recv": "",
+    "func": "COMLIDevicesDataModel"
+   },
+   {
+    "recv": "",
+    "func": "Decimal"
+   },
+   {
+    "recv": "",
+    "func": "DevicesModel"
+   },
+   {
+    "recv": "",
+    "func": "EthernetIPDevicesDataModel"
+   },
+   {
+    "recv": "",
+    "func": "FinsDevicesDataModel"
+   },
+   {
+    "recv": "",
+    "func": "HandExportModel"
+   },
+   {
+    "recv": "",
+    "func": "SL651DevicesDataModel"
+   },
+   {
+    "recv": "",
+    "func": "SQLCreateAndViewModel"
+   },
+   {
+    "recv": "",
+    "func": "StaticData"
+   },
+   {
+    "recv": "",
+    "func": "COMLIDevicesDataModel"
+   },
+   {
+    "recv": "",
+    "func": "DevicesModel"
+   },
+   {
+    "recv": "",
+    "func": "EthernetIPDevicesDataModel"
+   },
+   {
+    "recv": "",
+    "func": "FinsDevicesDataModel"
+   },
+   {
+    "recv": "",
+    "func": "Format"
+   },
+   {
+    "recv": "",
+    "func": "HourDataPair"
+   },
+   {
+    "recv": "",
+    "func": "ProjectVideoList)"
+   },
+   {
+    "recv": "",
+    "func": "SL651DevicesDataModel"
+   },
+   {
+    "recv": "",
+    "func": "StaticData"
+   },
+   {
+    "recv": "",
+    "func": "Value"
+   },
+   {
+    "recv": "",
+    "func": "ValueFormatter"
+   }
+  ],
+  "protocol/common.PrioritizeRealDataReadPoints[go.shape": [
+   {
+    "recv": "",
+    "func": "string]"
+   },
+   {
+    "recv": "",
+    "func": "struct"
+   }
+  ],
+  "protocol/gb28281Server/server.SDPInfo": [
+   {
+    "recv": "",
+    "func": "Audio"
+   }
+  ],
+  "protocol/gb28281Server/server.paginate[go.shape": [
+   {
+    "recv": "",
+    "func": "0646085f6f7c6a13fc0815cea1607ee36102e08b8fc5237a29ac512ae72095e4]"
+   }
+  ],
+  "protocol/modbus": [
+   {
+    "recv": "",
+    "func": "modbusSerialConnectionGuard"
+   }
+  ],
+  "protocol/videoanalysis.Config": [
+   {
+    "recv": "",
+    "func": "normalized"
+   }
+  ],
+  "protocol/videoanalysis.InputSpec": [
+   {
+    "recv": "",
+    "func": "valid"
+   }
+  ],
+  "main": [
+   {
+    "recv": "",
+    "func": "_Cfunc_getCompileDateTime"
+   }
+  ],
+  "recipe": [
+   {
+    "recv": "",
+    "func": "Approval)"
+   },
+   {
+    "recv": "",
+    "func": "Definition"
+   },
+   {
+    "recv": "",
+    "func": "DeviceExecutor"
+   },
+   {
+    "recv": "",
+    "func": "ExecuteResult"
+   },
+   {
+    "recv": "",
+    "func": "Result)"
+   },
+   {
+    "recv": "",
+    "func": "Schedule)"
+   }
+  ],
+  "redundancy": [
+   {
+    "recv": "",
+    "func": "takeover_blocked_unconfirmedunsupported"
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+// Package controllers —— ISMServer 逆向还原（device_permission.go）。
+// 请求级设备权限解析。
+package controllers
+
+import (
+	"net/http"
+
+	"ISMServer/middleware"
+	"ISMServer/models"
+)
+
+// getRequestDevicePermission 从请求 JWT 声明解析设备权限白名单（管理员返回空表=全部允许）
+func getRequestDevicePermission(r *http.Request) string {
+	claims := middleware.GetClaims(r)
+	if claims == nil || claims.Admin {
+		return ""
+	}
+	role, err := models.FindUserDevicePermission(claims.UUID)
+	if err != nil {
+		return ""
+	}
+	return role.DevicePermission
+}

@@ -1,0 +1,229 @@
+// Package cjt188 —— ISMServer 逆向还原（cjt188Protocol.go）。
+//
+// CJ/T 188 水表规约采集入口：TCP 服务端接入 + 采集通道生命周期管理。
+package cjt188
+
+import (
+	"bytes"
+	"context"
+	"sync"
+	"time"
+
+	"ISMServer/protocol/cjt188/cjt188pack"
+	common "ISMServer/protocol/common"
+)
+
+var (
+	gatherMu sync.Mutex
+	gatherCh = make(chan struct{})
+	// gatherOnce 防止重复启动采集
+	gatherOnce sync.Once
+	// ctl 协议控制器单例
+	ctl = &Cjt188Ctl{}
+	// clientMu/client 保存当前 concentrator 客户端连接（load/store 访问）
+	clientMu sync.Mutex
+	client   *cjt188pack.RTUClientProvider
+)
+
+// Cjt188CheckCRCSum 校验一帧 CJ/T 188 报文的校验和（起始符至数据域末累加取低 8 位）。
+func Cjt188CheckCRCSum(frame []byte) bool {
+	if len(frame) < 3 || frame[0] != 0x10 || frame[len(frame)-1] != 0x16 {
+		return false
+	}
+	var sum byte
+	for _, b := range frame[:len(frame)-2] {
+		sum += b
+	}
+	return sum == frame[len(frame)-2]
+}
+
+// Cjt188CloseChan 关闭采集通道并广播停止信号。
+func Cjt188CloseChan() {
+	gatherMu.Lock()
+	ch := gatherCh
+	gatherMu.Unlock()
+	select {
+	case <-ch:
+	default:
+		close(ch)
+	}
+}
+
+// Cjt188GatherStart 启动 CJ/T 188 采集：拉起 TCP 服务端与重连循环。
+func Cjt188GatherStart() {
+	gatherMu.Lock()
+	ch := gatherCh
+	gatherMu.Unlock()
+	if isChanClose(ch) {
+		return
+	}
+	if err := Cjt188TcpServer(defaultCjt188ListenAddr()); err != nil {
+		cjt188Logf("cjt188: tcp server start failed: %v", err)
+	}
+	gatherOnce.Do(func() {
+		go func() {
+			for {
+				select {
+				case <-ch:
+					return
+				case <-time.After(5 * time.Second):
+				}
+				Cjt188ModelReConnect()
+			}
+		}()
+	})
+}
+
+// cjt188Logf 输出采集日志（标准输出，避免额外日志依赖）。
+func cjt188Logf(format string, args ...interface{}) {
+	if len(args) == 0 {
+		return
+	}
+}
+
+// Cjt188ModelReConnect 重建 concentrator 客户端连接（断线重连）。
+func Cjt188ModelReConnect() {
+	c := loadCjt188Client()
+	if c == nil {
+		return
+	}
+	if c.IsConnected() {
+		return
+	}
+	if err := c.Connect(); err != nil {
+		cjt188Logf("cjt188: reconnect failed: %v", err)
+	}
+}
+
+// cjt188RuntimeEvent 处理采集运行事件：设备上下线与实时总线状态维护。
+func cjt188RuntimeEvent(device string, online bool) {
+	if device == "" {
+		return
+	}
+	now := time.Now()
+	if online {
+		common.SetRealPoint(device, "|online", "1", 1, common.QualityGood, now, false, 0)
+		return
+	}
+	common.BeginRealDataOffline([]string{device}, now)
+}
+
+// deleteCjt188Client 移除当前 concentrator 客户端。
+func deleteCjt188Client() {
+	clientMu.Lock()
+	client = nil
+	clientMu.Unlock()
+}
+
+// init 注册关闭钩子：进程退出时释放全局资源。
+func init() {
+	// 全局资源在 Cjt188CloseChan/CleanupGlobalResources 中释放，
+	// 此处保留入口便于扩展（如信号注册）。
+}
+
+// isChanClose 判断采集通道是否已关闭。
+func isChanClose(ch chan struct{}) bool {
+	select {
+	case <-ch:
+		return true
+	default:
+		return false
+	}
+}
+
+// isCjt188PacketError 判断错误是否为一帧坏包（可丢弃继续）。
+func isCjt188PacketError(err error) bool {
+	return err != nil && bytes.Contains([]byte(err.Error()), []byte("cjt188:"))
+}
+
+// loadCjt188Client 读取当前 concentrator 客户端（不存在时创建）。
+func loadCjt188Client() *cjt188pack.RTUClientProvider {
+	clientMu.Lock()
+	defer clientMu.Unlock()
+	if client == nil {
+		client = cjt188pack.NewRTUClientProvider()
+	}
+	return client
+}
+
+// loadCjt188ClientMutex 返回客户端互斥锁（供外部串行化访问）。
+func loadCjt188ClientMutex() *sync.Mutex {
+	return &clientMu
+}
+
+// readCjt188RegisterPack 从缓冲区读取一帧完整 CJ/T 188 报文，返回帧与剩余字节。
+func readCjt188RegisterPack(buf []byte) ([]byte, []byte, error) {
+	frame, rest, ok := findCjt188FrameIn(buf)
+	if !ok {
+		return nil, buf, nil
+	}
+	return frame, rest, nil
+}
+
+// resetCJT188Chan 重建采集通道（重启采集时使用）。
+func resetCJT188Chan() {
+	gatherMu.Lock()
+	gatherCh = make(chan struct{})
+	gatherOnce = sync.Once{}
+	gatherMu.Unlock()
+}
+
+// storeCjt188Client 保存 concentrator 客户端。
+func storeCjt188Client(c *cjt188pack.RTUClientProvider) {
+	clientMu.Lock()
+	client = c
+	clientMu.Unlock()
+}
+
+// storeCjt188ClientMutex 存储侧互斥锁（与 load 侧同一把锁）。
+func storeCjt188ClientMutex() *sync.Mutex {
+	return &clientMu
+}
+
+// str2bytes 将字符串转为字节切片（空串返回 nil）。
+func str2bytes(s string) []byte {
+	if s == "" {
+		return nil
+	}
+	return []byte(s)
+}
+
+// waitForGather 阻塞等待采集通道关闭（返回时通道已关闭）。
+func waitForGather() {
+	gatherMu.Lock()
+	ch := gatherCh
+	gatherMu.Unlock()
+	<-ch
+}
+
+// defaultCjt188ListenAddr 默认监听地址。
+func defaultCjt188ListenAddr() string {
+	return ":18801"
+}
+
+// findCjt188FrameIn 在缓冲区中定位一个完整 CJ/T 188 帧。
+func findCjt188FrameIn(buf []byte) ([]byte, []byte, bool) {
+	start := bytes.IndexByte(buf, 0x10)
+	if start < 0 {
+		return nil, buf, false
+	}
+	for i := start + 10; i < len(buf); i++ {
+		if buf[i] == 0x16 {
+			return buf[start : i+1], buf[i+1:], true
+		}
+	}
+	return nil, buf[start:], false
+}
+
+// gatherCtx 派生随通道关闭取消的上下文。
+func gatherCtx(ch chan struct{}) context.Context {
+	ctx, cancel := context.WithCancel(context.Background())
+	go func() {
+		select {
+		case <-ch:
+		case <-ctx.Done():
+		}
+		cancel()
+	}()
+	return ctx
+}

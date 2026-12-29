@@ -1,0 +1,129 @@
+// Package cjt188 —— ISMServer 逆向还原（cjt188TcpServer.go）。
+//
+// CJ/T 188 over TCP 服务端接入：concentrator 主动连接，按表号维度维护链路。
+package cjt188
+
+import (
+	"errors"
+	"fmt"
+	"net"
+	"sync"
+	"time"
+
+	"ISMServer/protocol/cjt188/cjt188pack"
+	common "ISMServer/protocol/common"
+)
+
+var (
+	tcpMu       sync.Mutex
+	tcpListener net.Listener
+	tcpConns    = map[string]net.Conn{}
+)
+
+// Cjt188TcpServer 启动 CJ/T 188 TCP 接入服务端。
+func Cjt188TcpServer(addr string) error {
+	tcpMu.Lock()
+	if tcpListener != nil {
+		tcpMu.Unlock()
+		return errors.New("cjt188: tcp server already started")
+	}
+	lc, err := net.Listen("tcp", addr)
+	if err != nil {
+		tcpMu.Unlock()
+		return err
+	}
+	tcpListener = lc
+	tcpMu.Unlock()
+	go Cjt188TcpServerHandler(lc)
+	return nil
+}
+
+// Cjt188TcpServerHandler 接受连接并逐条处理上行帧。
+func Cjt188TcpServerHandler(l net.Listener) {
+	defer func() {
+		tcpMu.Lock()
+		if tcpListener != nil {
+			_ = tcpListener.Close()
+			tcpListener = nil
+		}
+		tcpMu.Unlock()
+	}()
+	for {
+		nc, err := l.Accept()
+		if err != nil {
+			return
+		}
+		go cjt188ServeConn(nc)
+	}
+}
+
+// cjt188ServeConn 处理一条 concentrator 连接：按帧解析并上报实时数据。
+func cjt188ServeConn(nc net.Conn) {
+	defer nc.Close()
+	buf := make([]byte, 0, 256)
+	tmp := make([]byte, 512)
+	for {
+		_ = nc.SetReadDeadline(time.Now().Add(120 * time.Second))
+		n, err := nc.Read(tmp)
+		if n > 0 {
+			buf = append(buf, tmp[:n]...)
+			for {
+				frame, rest, ferr := readCjt188RegisterPack(buf)
+				if ferr != nil || len(rest) == len(buf) {
+					break
+				}
+				buf = rest
+				p, derr := cjt188pack.Decode(frame)
+				if derr != nil {
+					continue
+				}
+				cjt188OnFrame(nc.RemoteAddr().String(), p)
+			}
+		}
+		if err != nil {
+			return
+		}
+	}
+}
+
+// cjt188OnFrame 处理一帧解析结果：读应答数据写入实时总线。
+func cjt188OnFrame(peer string, p *cjt188pack.Protocol) {
+	items, derr := cjt188pack.DecodeData(p.Data)
+	if derr != nil || len(items) == 0 {
+		return
+	}
+	dev := peer
+	for _, it := range items {
+		v := it.GetFloat64ValueUnsigned()
+		common.SetRealPoint(dev, it.GetDataTypeStr(), formatCjt188Value(v), v, common.QualityGood, time.Now(), false, 0)
+	}
+	cjt188RuntimeEvent(dev, true)
+}
+
+// formatCjt188Value 将数值格式化为字符串（保留 3 位小数）。
+func formatCjt188Value(v float64) string {
+	return fmt.Sprintf("%.3f", v)
+}
+
+// getCjt188TcpServerConn 获取某表号当前链路。
+func getCjt188TcpServerConn(meterID string) (net.Conn, bool) {
+	tcpMu.Lock()
+	defer tcpMu.Unlock()
+	if c, ok := tcpConns[meterID]; ok {
+		return c, true
+	}
+	return nil, false
+}
+
+// replaceCjt188TcpServerConn 替换某表号链路（重复接入时保新弃旧）。
+func replaceCjt188TcpServerConn(meterID string, nc net.Conn) {
+	tcpMu.Lock()
+	if tcpConns == nil {
+		tcpConns = map[string]net.Conn{}
+	}
+	if old, ok := tcpConns[meterID]; ok && old != nil {
+		_ = old.Close()
+	}
+	tcpConns[meterID] = nc
+	tcpMu.Unlock()
+}

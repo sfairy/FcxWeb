@@ -1,0 +1,83 @@
+// Package comli —— ISMServer 逆向还原（gather.go）。
+package comli
+
+import (
+	"sync"
+	"time"
+
+	"ISMServer/models"
+)
+
+// comliGatherOnce 保证采集循环只启动一次。
+var comliGatherOnce sync.Once
+
+// COMLIGatherStart 启动 COMLI 采集：拉起逐设备采集线程。
+func COMLIGatherStart() {
+	comliGatherOnce.Do(func() {
+		go runCOMLIGather()
+	})
+}
+
+// runCOMLIGather 采集主循环。
+func runCOMLIGather() {
+	ticker := time.NewTicker(comliGatherInterval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-comliCloseSignal:
+			comliClientMu.Lock()
+			clients := make([]*Client, 0, len(comliClients))
+			for _, c := range comliClients {
+				clients = append(clients, c)
+			}
+			comliClients = map[string]*Client{}
+			comliClientMu.Unlock()
+			for _, c := range clients {
+				_ = c.Close()
+			}
+			return
+		case <-ticker.C:
+			startEnabledCOMLIDevices()
+		}
+	}
+}
+
+// startEnabledCOMLIDevices 加载 COMLI 设备并逐台拉起采集线程（无地址列走本机回环占位）。
+func startEnabledCOMLIDevices() {
+	db := models.DB
+	if db == nil {
+		return
+	}
+	var points []models.ComliDevicesDataModel
+	if err := db.Find(&points).Error; err != nil || len(points) == 0 {
+		return
+	}
+	groups := map[int][]COMLINode{}
+	for _, p := range points {
+		groups[p.Station] = append(groups[p.Station], COMLINode{
+			Station: p.Station,
+			Table:   "comli",
+			Offset:  p.Address,
+			Count:   comliNodeCount(p),
+		})
+	}
+	for station, nodes := range groups {
+		key := itoaSigned(int16(station))
+		comliClientMu.Lock()
+		_, running := comliClients[key]
+		comliClients[key] = NewClient("127.0.0.1:502")
+		comliClientMu.Unlock()
+		if running {
+			continue
+		}
+		go runCOMLIDevice(key, "127.0.0.1:502", nodes, comliCloseSignal)
+	}
+}
+
+// comliNodeCount 节点寄存器数量：按字符串长度折算字数，缺省 1。
+func comliNodeCount(p models.ComliDevicesDataModel) int {
+	if p.StringLength > 0 {
+		return (p.StringLength + 1) / 2
+	}
+	return 1
+}

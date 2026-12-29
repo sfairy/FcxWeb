@@ -1,0 +1,2557 @@
+{
+ "total_funcs": 7508,
+ "real": 7147,
+ "comment_only": 361,
+ "pure_return": 0,
+ "fake_handler": 0,
+ "stubs": 361,
+ "stub_rate": 0.0481,
+ "by_pkg": {
+  "controllers": {
+   "real": 2594,
+   "total": 2598,
+   "comment_only": 4
+  },
+  "models": {
+   "real": 1116,
+   "total": 1116
+  },
+  "protocol/gb28281Server": {
+   "comment_only": 73,
+   "total": 599,
+   "real": 526
+  },
+  "protocol/gb28281Client": {
+   "real": 222,
+   "total": 257,
+   "comment_only": 35
+  },
+  "protocol/cjt188": {
+   "real": 169,
+   "total": 170,
+   "comment_only": 1
+  },
+  "protocol/videoServer": {
+   "real": 127,
+   "total": 146,
+   "comment_only": 19
+  },
+  "protocol/videoanalysis": {
+   "real": 124,
+   "total": 137,
+   "comment_only": 13
+  },
+  "protocol/common": {
+   "real": 132,
+   "total": 132
+  },
+  "protocol/fins": {
+   "real": 130,
+   "total": 130
+  },
+  "protocol/modbus": {
+   "real": 117,
+   "total": 117
+  },
+  "reporting/runtime": {
+   "real": 89,
+   "total": 108,
+   "comment_only": 19
+  },
+  "protocol/DataInterface": {
+   "real": 108,
+   "total": 108
+  },
+  "recipe": {
+   "real": 104,
+   "total": 104
+  },
+  "protocol/comli": {
+   "real": 90,
+   "total": 90
+  },
+  "task/historydata": {
+   "real": 89,
+   "total": 89
+  },
+  "protocol/iec104": {
+   "real": 77,
+   "total": 77
+  },
+  "protocol/dlt645": {
+   "real": 67,
+   "total": 67
+  },
+  "protocol/S7": {
+   "real": 66,
+   "total": 66
+  },
+  "protocol/websocket": {
+   "real": 65,
+   "total": 65
+  },
+  "protocol/ethernetip": {
+   "real": 63,
+   "total": 63
+  },
+  "protocol/plugs": {
+   "real": 63,
+   "total": 63
+  },
+  "task/alarm": {
+   "comment_only": 1,
+   "total": 60,
+   "real": 59
+  },
+  "protocol/HJ212": {
+   "real": 59,
+   "total": 59
+  },
+  "protocol/netnode": {
+   "real": 52,
+   "total": 54,
+   "comment_only": 2
+  },
+  "protocol/opcuapub": {
+   "real": 54,
+   "total": 54
+  },
+  "flow/poc": {
+   "real": 52,
+   "total": 54,
+   "comment_only": 2
+  },
+  "reporting/external": {
+   "comment_only": 53,
+   "total": 53
+  },
+  "protocol/MqttBroken": {
+   "real": 39,
+   "total": 53,
+   "comment_only": 14
+  },
+  "protocol/opcua": {
+   "real": 51,
+   "total": 51
+  },
+  "protocol/snmp": {
+   "real": 45,
+   "total": 45
+  },
+  "flow/manager": {
+   "real": 44,
+   "total": 44
+  },
+  "protocol/sl651": {
+   "real": 39,
+   "total": 39
+  },
+  "task/ISMScript": {
+   "comment_only": 39,
+   "total": 39
+  },
+  "protocol/mqtt": {
+   "real": 38,
+   "total": 38
+  },
+  "flow/devicewriter": {
+   "real": 33,
+   "total": 33
+  },
+  "reporting": {
+   "real": 30,
+   "total": 30
+  },
+  "redundancy": {
+   "real": 29,
+   "total": 30,
+   "comment_only": 1
+  },
+  "task/TaskPlan": {
+   "real": 29,
+   "total": 29
+  },
+  "utils/runtimeevent": {
+   "real": 28,
+   "total": 28
+  },
+  "task/CustomReport": {
+   "comment_only": 27,
+   "total": 27
+  },
+  "task/DealWithCustomData": {
+   "real": 25,
+   "total": 25
+  },
+  "middleware": {
+   "real": 22,
+   "total": 22
+  },
+  "protocol/commFunc": {
+   "real": 22,
+   "total": 22
+  },
+  "security/devicecert": {
+   "real": 21,
+   "total": 21
+  },
+  "protocol/iec61850": {
+   "comment_only": 13,
+   "total": 21,
+   "real": 8
+  },
+  "controllers/aihelpprompt": {
+   "real": 20,
+   "total": 21,
+   "comment_only": 1
+  },
+  "reporting/data": {
+   "real": 19,
+   "total": 19
+  },
+  "routers": {
+   "real": 18,
+   "total": 18
+  },
+  "protocol/bacnet": {
+   "comment_only": 8,
+   "total": 17,
+   "real": 9
+  },
+  "license": {
+   "real": 16,
+   "total": 16
+  },
+  "config": {
+   "real": 16,
+   "total": 16
+  },
+  "task/triggerAlarm": {
+   "real": 16,
+   "total": 16
+  },
+  "utils/frontendintegrity": {
+   "real": 13,
+   "total": 13
+  },
+  "task/RecipeSchedule": {
+   "real": 13,
+   "total": 13
+  },
+  "task/Maintenance": {
+   "comment_only": 11,
+   "total": 11
+  },
+  "utils/SSE": {
+   "real": 9,
+   "total": 9
+  },
+  "task": {
+   "comment_only": 5,
+   "total": 8,
+   "real": 3
+  },
+  "task/staticData": {
+   "real": 8,
+   "total": 8
+  },
+  "task/RealData": {
+   "real": 8,
+   "total": 8
+  },
+  "main.go": {
+   "real": 7,
+   "total": 7
+  },
+  "reporting/application": {
+   "comment_only": 4,
+   "total": 7,
+   "real": 3
+  },
+  "runstate": {
+   "real": 7,
+   "total": 7
+  },
+  "protocol/transcode": {
+   "real": 4,
+   "total": 7,
+   "comment_only": 3
+  },
+  "reporting/store": {
+   "comment_only": 3,
+   "total": 6,
+   "real": 3
+  },
+  "protocol": {
+   "comment_only": 6,
+   "total": 6
+  },
+  "protocol/lifecycle": {
+   "real": 6,
+   "total": 6
+  },
+  "task/lifecycle": {
+   "real": 6,
+   "total": 6
+  },
+  "global": {
+   "real": 6,
+   "total": 6
+  },
+  "protocol/dnp3": {
+   "real": 5,
+   "total": 5
+  },
+  "protocol/systemData": {
+   "real": 4,
+   "total": 5,
+   "comment_only": 1
+  },
+  "utils/ismtime": {
+   "real": 4,
+   "total": 4
+  },
+  "task/SyncData": {
+   "real": 3,
+   "total": 3
+  },
+  "utils/panicdump": {
+   "real": 2,
+   "total": 2
+  },
+  "utils/errmsg": {
+   "real": 2,
+   "total": 2
+  },
+  "task/SystemConfigFile": {
+   "comment_only": 2,
+   "total": 2
+  },
+  "reporting/partition": {
+   "comment_only": 1,
+   "total": 1
+  }
+ },
+ "detail": {
+  "reporting/runtime": [
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 4,
+    "func": "applyWorkbookConditionalRules",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 8,
+    "func": "evaluateWorkbookSnapshotFormulas",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 12,
+    "func": "expandWorkbookSheet",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 16,
+    "func": "materializeWorkbookDeltas",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 20,
+    "func": "normalizeWorkbookValue",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 24,
+    "func": "prepareWorkbookSnapshot",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 28,
+    "func": "renderWorkbookCell",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 32,
+    "func": "resolveWorkbookField",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 36,
+    "func": "workbookAlignment",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 40,
+    "func": "workbookBorder",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 44,
+    "func": "workbookCellText",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 48,
+    "func": "workbookColor",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 52,
+    "func": "workbookOutputMatrix",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 56,
+    "func": "workbookSheetOrder",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 60,
+    "func": "workbookStyle",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 64,
+    "func": "writeWorkbookCharts",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 68,
+    "func": "writeWorkbookImages",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 72,
+    "func": "writeWorkbookSheet",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/runtime/workbook.go",
+    "line": 76,
+    "func": "writeWorkbookXLSX",
+    "kind": "comment_only"
+   }
+  ],
+  "reporting/application": [
+   {
+    "file": "reporting/application/template.go",
+    "line": 13,
+    "func": "NewTemplateService",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/application/publication.go",
+    "line": 24,
+    "func": "NewPublicationService",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/application/publication.go",
+    "line": 28,
+    "func": "normalizeName",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/application/publication.go",
+    "line": 32,
+    "func": "normalizeStatus",
+    "kind": "comment_only"
+   }
+  ],
+  "reporting/external": [
+   {
+    "file": "reporting/external/influx.go",
+    "line": 4,
+    "func": "RunInfluxQL",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 8,
+    "func": "bindInfluxQLTokens",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 12,
+    "func": "buildInfluxPreviewQuery",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 18,
+    "func": "influxFieldType",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 22,
+    "func": "influxFieldTypeName",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 26,
+    "func": "influxHistoryClient",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 30,
+    "func": "influxSQLIdentifier",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 34,
+    "func": "influxSQLString",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 38,
+    "func": "influxURL",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 42,
+    "func": "influxVersion",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 46,
+    "func": "listInfluxColumns",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 50,
+    "func": "listInfluxMeasurements",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 54,
+    "func": "listInfluxValues",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 58,
+    "func": "newInfluxClient",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 62,
+    "func": "previewInflux",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 66,
+    "func": "previewInflux3",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 70,
+    "func": "queryInflux",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 74,
+    "func": "queryInflux3",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/influx.go",
+    "line": 78,
+    "func": "testInflux",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 4,
+    "func": "FromModel",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 8,
+    "func": "ListColumns",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 12,
+    "func": "ListTables",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 16,
+    "func": "ListValues",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 20,
+    "func": "Open",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 24,
+    "func": "Preview",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 28,
+    "func": "RunFlux",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 32,
+    "func": "RunSQL",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 36,
+    "func": "SupportedDrivers",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 40,
+    "func": "Test",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 45,
+    "func": "ValidateConfig",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 49,
+    "func": "ValidateReadOnlySQL",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 53,
+    "func": "bindFluxTokens",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 57,
+    "func": "bindSQLTokens",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 61,
+    "func": "buildPreviewQuery",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 67,
+    "func": "columnsQuery",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 73,
+    "func": "dsnFor",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 77,
+    "func": "fluxContainsFilter",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 81,
+    "func": "fluxString",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 85,
+    "func": "fluxStringList",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 89,
+    "func": "inferColumnType",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 93,
+    "func": "inferColumns",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 97,
+    "func": "init",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 102,
+    "func": "listTaosTables",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 106,
+    "func": "normalizeType",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 110,
+    "func": "placeholder",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 114,
+    "func": "quoteIdentifier",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 118,
+    "func": "scanValues",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 122,
+    "func": "sqlTokenReplace",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 126,
+    "func": "stringValue",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 130,
+    "func": "tablesQuery",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 136,
+    "func": "uniqueIdentifiers",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 140,
+    "func": "validateIdentifier",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/external/datasource.go",
+    "line": 144,
+    "func": "validateSourceIdentifier",
+    "kind": "comment_only"
+   }
+  ],
+  "reporting/partition": [
+   {
+    "file": "reporting/partition/partition.go",
+    "line": 4,
+    "func": "HistoryTables",
+    "kind": "comment_only"
+   }
+  ],
+  "reporting/store": [
+   {
+    "file": "reporting/store/gorm_template.go",
+    "line": 17,
+    "func": "NewGormTemplateRepository",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/store/gorm_template.go",
+    "line": 21,
+    "func": "toApplicationTemplate",
+    "kind": "comment_only"
+   },
+   {
+    "file": "reporting/store/gorm_template.go",
+    "line": 25,
+    "func": "toApplicationVersion",
+    "kind": "comment_only"
+   }
+  ],
+  "redundancy": [
+   {
+    "file": "redundancy/config.go",
+    "line": 46,
+    "func": "init",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol": [
+   {
+    "file": "protocol/bacnet.BacnetGatherStart.go",
+    "line": 4,
+    "func": "ProtocolsClose",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/bacnet.BacnetGatherStart.go",
+    "line": 9,
+    "func": "startProtocol",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/bacnet.BacnetGatherStart.go",
+    "line": 13,
+    "func": "startProtocolInfrastructure",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/bacnet.BacnetGatherStart.go",
+    "line": 17,
+    "func": "stopProtocolWorkers",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/bacnet.BacnetGatherStart.go",
+    "line": 21,
+    "func": "watchProtocolRole",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/websocket.WSSendOrdered.go",
+    "line": 4,
+    "func": "ProtocolsServer",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol/iec61850": [
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 27,
+    "func": "IEC61850CloseChan",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 31,
+    "func": "Iec61850GatherStart",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 36,
+    "func": "iec61850ControlObjectReference",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 40,
+    "func": "iec61850EncodeWriteValue",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 44,
+    "func": "iec61850EngineeringReadValue",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 48,
+    "func": "iec61850FunctionalConstraintFromFunType",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 52,
+    "func": "iec61850OperationLock",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 56,
+    "func": "iec61850RuntimeEvent",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 60,
+    "func": "iec61850SettingGroupReference",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 64,
+    "func": "isChanClose",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 69,
+    "func": "readIEC61850Feedback",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 73,
+    "func": "resetIEC61850Chan",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/iec61850/iec61850Protocol.go",
+    "line": 77,
+    "func": "waitForGather",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol/netnode": [
+   {
+    "file": "protocol/netnode/netnodeClientPthread.go",
+    "line": 295,
+    "func": "netnodeClientRuntimeEvent",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/netnode/netnodeserver.go",
+    "line": 27,
+    "func": "netnodeServerRuntimeEvent",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol/bacnet": [
+   {
+    "file": "protocol/bacnet/present_value.go",
+    "line": 4,
+    "func": "bacnetEncodePresentValue",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/bacnet/present_value.go",
+    "line": 8,
+    "func": "bacnetPresentValueObject",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/bacnet/present_value.go",
+    "line": 12,
+    "func": "bacnetReadPresentValue",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/bacnet/bacnetProtocol.go",
+    "line": 4,
+    "func": "BacnetCloseChan",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/bacnet/bacnetProtocol.go",
+    "line": 8,
+    "func": "BacnetGatherStart",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/bacnet/bacnetProtocol.go",
+    "line": 13,
+    "func": "bacnetRuntimeEvent",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/bacnet/bacnetProtocol.go",
+    "line": 17,
+    "func": "resetBacnetChan",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/bacnet/bacnetProtocol.go",
+    "line": 21,
+    "func": "waitForGather",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol/gb28281Client": [
+   {
+    "file": "protocol/gb28281Client/gb28281client.go",
+    "line": 4,
+    "func": "GetGB28181Status",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/gb28281client.go",
+    "line": 8,
+    "func": "RaiseAlarm",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/gb28281client.go",
+    "line": 12,
+    "func": "Reload",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/gb28281client.go",
+    "line": 18,
+    "func": "Start",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/gb28281client.go",
+    "line": 23,
+    "func": "Stop",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/gb28281client.go",
+    "line": 28,
+    "func": "configSig",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/gb28281client.go",
+    "line": 32,
+    "func": "init",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/gb28281client.go",
+    "line": 37,
+    "func": "initLogger",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/gb28281client.go",
+    "line": 41,
+    "func": "injectProvider",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/gb28281client.go",
+    "line": 45,
+    "func": "itoa",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/gb28281client.go",
+    "line": 49,
+    "func": "signalWake",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/useragent/ua.go",
+    "line": 149,
+    "func": "transmitAll",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/diag/diag.go",
+    "line": 19,
+    "func": "Enabled",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/diag/diag.go",
+    "line": 23,
+    "func": "Hex",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/diag/diag.go",
+    "line": 27,
+    "func": "IsKeepalive",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/diag/diag.go",
+    "line": 31,
+    "func": "NewDiagWriter",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/diag/diag.go",
+    "line": 35,
+    "func": "SIPBrief",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/diag/diag.go",
+    "line": 39,
+    "func": "addrBrief",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/diag/diag.go",
+    "line": 43,
+    "func": "itoa",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/transport/transport.go",
+    "line": 26,
+    "func": "StartSip",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/transport/transport.go",
+    "line": 30,
+    "func": "logSIP",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/transport/transport.go",
+    "line": 34,
+    "func": "recv",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/transport/transport.go",
+    "line": 38,
+    "func": "send",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/record/record.go",
+    "line": 148,
+    "func": "MakeRecordInfoResponse",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/record/record.go",
+    "line": 152,
+    "func": "ParsePlaybackControl",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/record/record.go",
+    "line": 156,
+    "func": "ParseRecordInfoQuery",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/record/record.go",
+    "line": 162,
+    "func": "isCompleteMP4",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/record/record.go",
+    "line": 166,
+    "func": "isoTime",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/record/record.go",
+    "line": 170,
+    "func": "normalize",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/config/config.go",
+    "line": 45,
+    "func": "FindGBChannelByCode",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/config/config.go",
+    "line": 49,
+    "func": "LoadGBChannels",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/config/config.go",
+    "line": 53,
+    "func": "ParseJsonConfig",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/config/config.go",
+    "line": 57,
+    "func": "SetGBProvider",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/manscdp/xml.go",
+    "line": 4,
+    "func": "Decode",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Client/internal/alarm/alarm.go",
+    "line": 6,
+    "func": "MakeAlarmNotify",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol/cjt188": [
+   {
+    "file": "protocol/cjt188/cjt188Protocol.go",
+    "line": 119,
+    "func": "init",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol/transcode": [
+   {
+    "file": "protocol/transcode/transcoder.go",
+    "line": 61,
+    "func": "_Cfunc_ism_h264_transcoder_free",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/transcode/transcoder.go",
+    "line": 65,
+    "func": "_Cfunc_ism_h264_transcoder_new",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/transcode/transcoder.go",
+    "line": 71,
+    "func": "_Cfunc_ism_h264_transcoder_transcode",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol/videoanalysis": [
+   {
+    "file": "protocol/videoanalysis/report/reporter.go",
+    "line": 125,
+    "func": "AlarmModelID",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/report/reporter.go",
+    "line": 129,
+    "func": "snapshotRoute",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
+    "line": 4,
+    "func": "ExtractPackage",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
+    "line": 8,
+    "func": "InferChipFromName",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
+    "line": 12,
+    "func": "ManifestClassNames",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
+    "line": 16,
+    "func": "ParseClassNamesForm",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
+    "line": 20,
+    "func": "ParseManifest",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
+    "line": 24,
+    "func": "WriteLimitedFile",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
+    "line": 28,
+    "func": "anyToInts",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
+    "line": 32,
+    "func": "anyToString",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
+    "line": 36,
+    "func": "parseMetadata",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
+    "line": 40,
+    "func": "readZipEntryLimited",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
+    "line": 44,
+    "func": "yamlNames",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol/MqttBroken": [
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 197,
+    "func": "OnACLCheck",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 210,
+    "func": "OnSessionEstablished",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 277,
+    "func": "OnPacketRead",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 280,
+    "func": "OnPacketProcessed",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 283,
+    "func": "OnPacketSent",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 294,
+    "func": "OnPacketIDExhausted",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 297,
+    "func": "OnPublish",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 300,
+    "func": "OnPublished",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 303,
+    "func": "OnPublishDropped",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 319,
+    "func": "OnSubscribed",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 342,
+    "func": "OnUnsubscribed",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 345,
+    "func": "OnQosPublish",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 362,
+    "func": "OnQosDropped",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/MqttBroken/hook.go",
+    "line": 375,
+    "func": "OnRetainPublished",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol/videoServer": [
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 43,
+    "func": "ListDevices",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 47,
+    "func": "LookupDevice",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 51,
+    "func": "OpenDevice",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 55,
+    "func": "ResolveSelector",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 59,
+    "func": "SelectorFor",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 63,
+    "func": "_Cfunc_GoString",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 67,
+    "func": "_Cfunc_GoStringN",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 71,
+    "func": "_Cfunc__CMalloc",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 75,
+    "func": "_Cfunc_free",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 79,
+    "func": "_Cfunc_ism_mf_close",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 84,
+    "func": "_Cfunc_ism_mf_list_devices",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 88,
+    "func": "_Cfunc_ism_mf_open",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 92,
+    "func": "_Cfunc_ism_mf_read",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 98,
+    "func": "_cgo_cmalloc",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 102,
+    "func": "platformListDevices",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/selector.go",
+    "line": 106,
+    "func": "platformOpenDevice",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/vp8_encoder.go",
+    "line": 45,
+    "func": "_Cfunc_ism_vp8_encoder_encode",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/vp8_encoder.go",
+    "line": 51,
+    "func": "_Cfunc_ism_vp8_encoder_free",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/videoServer/localcamera/vp8_encoder.go",
+    "line": 55,
+    "func": "_Cfunc_ism_vp8_encoder_new",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol/gb28281Server": [
+   {
+    "file": "protocol/gb28281Server/events.go",
+    "line": 4,
+    "func": "AlarmEvents",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 4,
+    "func": "ActiveAnalysisChannels",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 8,
+    "func": "AdvancedControl",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 12,
+    "func": "ControlPlayback",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 16,
+    "func": "DeviceCatalog",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 20,
+    "func": "DeviceStatusPage",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 24,
+    "func": "Health",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 28,
+    "func": "Instance",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 32,
+    "func": "LastStartError",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 36,
+    "func": "LatestPosition",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 40,
+    "func": "LoadConfig",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 44,
+    "func": "OutputProtocols",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 48,
+    "func": "PTZControl",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 52,
+    "func": "PTZPositions",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 56,
+    "func": "PTZPreciseControl",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 60,
+    "func": "Playback",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 64,
+    "func": "Positions",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 68,
+    "func": "PushTalkAudio",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 72,
+    "func": "QueryPTZPosition",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 76,
+    "func": "RefreshAnalysis",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 81,
+    "func": "Reload",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 87,
+    "func": "ResolveChannelID",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 91,
+    "func": "SaveConfig",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 95,
+    "func": "ServeFLV",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 99,
+    "func": "ServeHLS",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 103,
+    "func": "ServeRecordFLV",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 107,
+    "func": "ServeWSFLV",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 111,
+    "func": "ServeWebRTC",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 115,
+    "func": "SignStreamURL",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 119,
+    "func": "Start",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 124,
+    "func": "StartTalk",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 128,
+    "func": "Stop",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 133,
+    "func": "StopTalk",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 137,
+    "func": "StreamURL",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 141,
+    "func": "SubscribeEvent",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 145,
+    "func": "SubscribePTZPosition",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 149,
+    "func": "UnregisterDevice",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 153,
+    "func": "attachBusinessHooks",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 157,
+    "func": "checkPlayToken",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 161,
+    "func": "gb28181AlarmCleared",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 165,
+    "func": "gb28181AlarmDataUUID",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 169,
+    "func": "gb28181AlarmLevel",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 173,
+    "func": "gb28181CancelAlarmAutoClear",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 177,
+    "func": "gb28181DeviceRows",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 181,
+    "func": "gb28181RowMatches",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 185,
+    "func": "gb28181ScheduleAlarmAutoClear",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 189,
+    "func": "gb28181Targets",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 193,
+    "func": "handleGB28181Alarm",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 197,
+    "func": "handleGB28181PTZPosition",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 201,
+    "func": "handleGB28181Position",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 205,
+    "func": "init",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 210,
+    "func": "loadChannelAnalysisConfigs",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 214,
+    "func": "parseGB28181Time",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 218,
+    "func": "pushGB28181PlatformAlarm",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 222,
+    "func": "pushGB28181StatusAlarm",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 226,
+    "func": "reconcileGB28181AlarmStateOnStart",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 231,
+    "func": "setStartErr",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 235,
+    "func": "startAnalysisForServer",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 239,
+    "func": "updateGB28181DevicePosition",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 243,
+    "func": "validGB28181Coordinate",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/analysis_bridge.go",
+    "line": 247,
+    "func": "waitStream",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/server/cascade.go",
+    "line": 371,
+    "func": "pushDeviceInfoLocked",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/server/cascade.go",
+    "line": 387,
+    "func": "stopRelay",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/manscdp/xml.go",
+    "line": 4,
+    "func": "Decode",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/manscdp/xml.go",
+    "line": 10,
+    "func": "DecodeEnvelope",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/manscdp/xml.go",
+    "line": 14,
+    "func": "Encode",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/manscdp/xml.go",
+    "line": 20,
+    "func": "EncodeAlarmNotify",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/manscdp/xml.go",
+    "line": 26,
+    "func": "EncodePositionNotify",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/manscdp/xml.go",
+    "line": 32,
+    "func": "ParseAlarmNotify",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/manscdp/xml.go",
+    "line": 38,
+    "func": "ParsePTZPosition",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/manscdp/xml.go",
+    "line": 42,
+    "func": "ParsePositionNotify",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/manscdp/xml.go",
+    "line": 48,
+    "func": "firstRawValue",
+    "kind": "comment_only"
+   },
+   {
+    "file": "protocol/gb28281Server/manscdp/xml.go",
+    "line": 52,
+    "func": "parseNotifyLeaves",
+    "kind": "comment_only"
+   }
+  ],
+  "protocol/systemData": [
+   {
+    "file": "protocol/systemData/alarm_statistics.go",
+    "line": 41,
+    "func": "init",
+    "kind": "comment_only"
+   }
+  ],
+  "task": [
+   {
+    "file": "task/TaskPlan.setDeviceData.go",
+    "line": 4,
+    "func": "StartTask",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/TaskPlan.setDeviceData.go",
+    "line": 8,
+    "func": "TasksServer",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/TaskPlan.setDeviceData.go",
+    "line": 12,
+    "func": "startTask",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/TaskPlan.setDeviceData.go",
+    "line": 16,
+    "func": "watchTaskRole",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/alarm.DealWithAlarm.go",
+    "line": 4,
+    "func": "runPublishedFlows",
+    "kind": "comment_only"
+   }
+  ],
+  "task/ISMScript": [
+   {
+    "file": "task/ISMScript/execScript.go",
+    "line": 4,
+    "func": "ExecScript",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/execScript.go",
+    "line": 8,
+    "func": "isChanClose",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/ISMScript.go",
+    "line": 6,
+    "func": "ISMScriptMailPthread",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/ISMScript.go",
+    "line": 12,
+    "func": "ScriptCloseChan",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/ISMScript.go",
+    "line": 16,
+    "func": "StartSysScript",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/ISMScript.go",
+    "line": 20,
+    "func": "getAllScript",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 4,
+    "func": "BitGet",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 10,
+    "func": "BitGetForProject",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 14,
+    "func": "BitSet",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 20,
+    "func": "BitSetForProject",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 24,
+    "func": "ExecCommand",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 28,
+    "func": "GetDeviceData",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 32,
+    "func": "GetDeviceDataForProject",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 36,
+    "func": "GetDeviceRealData",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 40,
+    "func": "GetDeviceRealDataForProject",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 44,
+    "func": "GetLocalHistoryData",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 48,
+    "func": "GetModuleDeviceList",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 52,
+    "func": "GetModuleDeviceListForProject",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 56,
+    "func": "GetRemoteDbData",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 60,
+    "func": "ISMGoAppPage",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 64,
+    "func": "ISMSpeeker",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 68,
+    "func": "RecordVideo",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 72,
+    "func": "RequestRESTApi",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 76,
+    "func": "SaveDeviceData",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 80,
+    "func": "SaveDeviceDataForProject",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 84,
+    "func": "SetDeviceData",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 88,
+    "func": "SetDeviceDataForProject",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 92,
+    "func": "SnapImage",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 96,
+    "func": "bitGet",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 102,
+    "func": "bitSet",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 108,
+    "func": "getDeviceData",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 112,
+    "func": "init",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 117,
+    "func": "isRetryableRealDataUpdateError",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 121,
+    "func": "publishControlNotice",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 125,
+    "func": "saveDeviceData",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 129,
+    "func": "sciToNormalWithPrecision",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 133,
+    "func": "scopedScriptDeviceValue",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 137,
+    "func": "setDeviceData",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/ISMScript/func/deviceData.go",
+    "line": 141,
+    "func": "updateDeviceRealDataValue",
+    "kind": "comment_only"
+   }
+  ],
+  "task/SystemConfigFile": [
+   {
+    "file": "task/SystemConfigFile/checkAllConfigfiles.go",
+    "line": 4,
+    "func": "CheckAllConfigFiles",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/SystemConfigFile/checkAllConfigfiles.go",
+    "line": 8,
+    "func": "checkAndCreateConfigFile",
+    "kind": "comment_only"
+   }
+  ],
+  "task/Maintenance": [
+   {
+    "file": "task/Maintenance/maintenance.go",
+    "line": 4,
+    "func": "MaintenancePthread",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/Maintenance/maintenance.go",
+    "line": 10,
+    "func": "addMaintenanceUnit",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/Maintenance/maintenance.go",
+    "line": 14,
+    "func": "createPlanOrder",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/Maintenance/maintenance.go",
+    "line": 18,
+    "func": "dispatchMaintenancePlans",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/Maintenance/maintenance.go",
+    "line": 22,
+    "func": "dispatchPlan",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/Maintenance/maintenance.go",
+    "line": 26,
+    "func": "maintenanceCycle",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/Maintenance/maintenance.go",
+    "line": 30,
+    "func": "normalizeMaintenanceUnit",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/Maintenance/maintenance.go",
+    "line": 34,
+    "func": "parsePlanDate",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/Maintenance/maintenance.go",
+    "line": 38,
+    "func": "parseStringList",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/Maintenance/maintenance.go",
+    "line": 42,
+    "func": "planDevices",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/Maintenance/maintenance.go",
+    "line": 46,
+    "func": "uniqueStrings",
+    "kind": "comment_only"
+   }
+  ],
+  "task/CustomReport": [
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 8,
+    "func": "CustomReportPthread",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 14,
+    "func": "Register",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 18,
+    "func": "Remove",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 22,
+    "func": "ValidateEvent",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 26,
+    "func": "archiveOutput",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 30,
+    "func": "cleanupExpired",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 34,
+    "func": "cleanupProjectArchives",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 38,
+    "func": "cleanupProjectFillRecords",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 42,
+    "func": "cleanupProjectOutputs",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 46,
+    "func": "cloneFillRow",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 50,
+    "func": "createRun",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 55,
+    "func": "createRunWithID",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 59,
+    "func": "eventFillTarget",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 65,
+    "func": "eventFormats",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 69,
+    "func": "eventParameters",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 73,
+    "func": "fillRecordKeyValue",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 77,
+    "func": "fillReportOutput",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 81,
+    "func": "managedArchivePath",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 85,
+    "func": "managedOutputPath",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 89,
+    "func": "parseFillRecordTime",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 93,
+    "func": "persistFillRows",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 97,
+    "func": "registerAll",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 101,
+    "func": "registerEvent",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 105,
+    "func": "retentionLoop",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 109,
+    "func": "safeProjectPath",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 113,
+    "func": "sendEventMail",
+    "kind": "comment_only"
+   },
+   {
+    "file": "task/CustomReport/scheduler.go",
+    "line": 117,
+    "func": "validateSchedule",
+    "kind": "comment_only"
+   }
+  ],
+  "task/alarm": [
+   {
+    "file": "task/alarm/dealWithAlarm.go",
+    "line": 26,
+    "func": "AlarmNoticeScriptDefine",
+    "kind": "comment_only"
+   }
+  ],
+  "controllers": [
+   {
+    "file": "controllers/ISMScripts.go",
+    "line": 4,
+    "func": "CallAiScriptGenerateAPI",
+    "kind": "comment_only"
+   },
+   {
+    "file": "controllers/ISMScripts.go",
+    "line": 8,
+    "func": "ExecuteISMScript",
+    "kind": "comment_only"
+   },
+   {
+    "file": "controllers/ISMScripts.go",
+    "line": 12,
+    "func": "normalizeGeneratedScript",
+    "kind": "comment_only"
+   },
+   {
+    "file": "controllers/projectRuntime.go",
+    "line": 4,
+    "func": "refreshImportedProjectRuntime",
+    "kind": "comment_only"
+   }
+  ],
+  "controllers/aihelpprompt": [
+   {
+    "file": "controllers/aihelpprompt/index.go",
+    "line": 247,
+    "func": "init",
+    "kind": "comment_only"
+   }
+  ],
+  "flow/poc": [
+   {
+    "file": "flow/poc/device_output.go",
+    "line": 6,
+    "func": "deviceOutputPath",
+    "kind": "comment_only"
+   },
+   {
+    "file": "flow/poc/device_output.go",
+    "line": 10,
+    "func": "resolveDeviceOutputValue",
+    "kind": "comment_only"
+   }
+  ]
+ }
+}

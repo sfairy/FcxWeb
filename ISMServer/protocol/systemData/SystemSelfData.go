@@ -1,0 +1,35 @@
+// Package systemData —— ISMServer 逆向还原（SystemSelfData.go）。
+package systemData
+
+import (
+	"strconv"
+	"time"
+
+	"ISMServer/models"
+	"ISMServer/protocol/common"
+)
+
+// MakeSystemDataPthread 系统自身数据线程：周期采集运行指标写实时总线。
+func MakeSystemDataPthread() {
+	ticker := time.NewTicker(time.Minute)
+	defer ticker.Stop()
+	for range ticker.C {
+		if db := models.DB; db != nil {
+			var rows []models.SystemDataModel
+			if err := db.Find(&rows).Error; err == nil {
+				for _, row := range rows {
+					common.SetRealPoint("system", row.Uuid, row.Value, parseFloatSafe(row.Value), common.QualityGood, time.Now(), true, time.Minute)
+				}
+			}
+		}
+	}
+}
+
+// parseFloatSafe 解析浮点，失败返回 0。
+func parseFloatSafe(s string) float64 {
+	v, err := strconv.ParseFloat(s, 64)
+	if err != nil {
+		return 0
+	}
+	return v
+}
