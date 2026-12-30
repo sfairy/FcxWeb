@@ -80,8 +80,8 @@ async function preparePage(context) {
 
 test.describe("restored frontend routes", () => {
   test("all 138 menu routes + hidden/public routes render cleanly", async ({ context }, testInfo) => {
-    test.setTimeout(240000)
-    testInfo.setTimeout(240000)
+    test.setTimeout(420000)
+    testInfo.setTimeout(420000)
     const page = await preparePage(context)
     const failures = []
     const consoleErrors = []

@@ -333,11 +333,11 @@
     "frontend_gates": {
       "npm_run_check": "pass",
       "playwright_visual_styles": "1 passed (5 key pages computed styles + scoped CSS assertions)",
-      "playwright_routes": "142 routes enumerated in tests/routes.spec.js"
+      "playwright_routes": "142 routes rendered cleanly (1 passed, 4.7m)"
     },
     "live_parity": {
       "original": "fcx-orig :18081",
-      "restored": "CGO_ENABLED=1 .runtime/parity-new/ismserver_cgo :18082",
+      "restored": "CGO_ENABLED=1 .runtime/parity-new/ismserver_final :18082",
       "auth_status_133": {
         "tested": 133,
         "status_diff": 0,
@@ -350,15 +350,24 @@
       },
       "get_content_207": {
         "tested": 207,
-        "same": 206,
-        "diff": 1,
+        "raw_identical": 203,
+        "raw_diff": 4,
+        "semantic_equal": 206,
         "residual": [
+          "/Comlist: raw bytes differ only by JSON key ordering; parsed JSON equal",
+          "/FlowComponents: raw bytes differ only by array element key ordering; parsed JSON equal",
+          "/DataRecipe/OpenAPI: OpenAPI schema key ordering differs; parsed JSON equal",
           "/ws/livestream/: status 400 on both; Content-Type text/plain vs empty on original"
         ]
       },
       "unauth_sweep_511": {
         "paths_swept": 511,
-        "result": "matches expected 302/200 routing behavior; only residual is unregistered /CustomReport/* paths 404-vs-302 same class as baseline"
+        "status_and_ctype_matches": 497,
+        "residuals": 14,
+        "residual_breakdown": [
+          "/CustomReport/DataSource, /CustomReport/DataSourceDelete, /CustomReport/DataSource/Test, /CustomReport/DataSource/SQLPreview, /CustomReport/Group, /CustomReport/GroupDelete, /CustomReport/Event, /CustomReport/EventDelete, /CustomReport/Scheme, /CustomReport/SchemeDelete: original 404 (unregistered) vs restored 302; none in 133-route baseline",
+          "/routes, /livestream, /DataRecipe/OpenAPI, /getDisplayModelLayerDataByToken: restored serves 200 JSON anonymously while original redirects (302) or returns empty content-type; pre-existing before semantic refactor (identical in .runtime/parity-new/cmp_b4.log and cmp_final.log)"
+        ]
       }
     },
     "baselines": {
@@ -366,6 +375,44 @@
       "menu_pages": 138,
       "frontend_routes": 142
     },
-    "conclusion": "8 closure items remain intact; no route, API contract, or layout baseline regression observed. Residual limitations unchanged: original entry bundles absent, live camera/GPU pipelines not exercised, Linux+CGO external builder required."
+    "conclusion": "8 closure items remain intact; no route, API contract, or layout baseline regression observed. Residual limitations unchanged: original entry bundles absent, live camera/GPU pipelines not exercised, Linux+CGO external builder required.",
+    "restored_binary": "CGO_ENABLED=1 backend/src build -> .runtime/parity-new/ismserver_final",
+    "semantic_refactor": {
+      "frontend": {
+        "view_directories_renamed": 53,
+        "hex_modules_renamed": 450,
+        "compatibility_shims_removed": 352,
+        "duplicate_chunk_and_recovered_components_consolidated": 24,
+        "synthetic_identifiers_remaining": 0,
+        "legacy_filenames_remaining": 0,
+        "non_canonical_view_dirs_remaining": 0,
+        "module_ledger_entries": 678
+      },
+      "backend": {
+        "dotted_files_renamed": 4,
+        "restored_compat_crud_files_renamed": 12,
+        "files_with_single_letter_vars_refactored": 427,
+        "semantic_renames_applied": 26944,
+        "semantic_gate_test": "backend/src/gates/semantic_gates_test.go"
+      },
+      "frontend_gate_report": {
+        "files_scanned": 445,
+        "parsed_scripts": 291,
+        "legacyFilenames": 0,
+        "nonCanonicalViewDirs": 0,
+        "syntheticIdentifiers": 0,
+        "shimFiles": 0,
+        "removedShimsArchived": 352,
+        "definitionCount": 678,
+        "listed": 678,
+        "missingFiles": 0
+      }
+    },
+    "final_verification": {
+      "backend": "gofmt clean; CGO_ENABLED=1 go build ./... ok; go vet ./... ok; CGO_ENABLED=1 go test ./... all packages PASS (includes TestBackendSemanticNamingGate)",
+      "frontend": "npm run check errorCount=0; npm run build pass; frontend/dist rebuilt; backend/conf/integrity.json regenerated with 8539 entries",
+      "playwright_visual_styles": "1 passed (5 key pages computed styles + scoped CSS + visual snapshots)",
+      "playwright_routes": "142 routes smoke passed (1 passed, 4.7m, 142 screenshots rendered cleanly)"
+    }
   }
 }

@@ -47,7 +47,7 @@ echo "==> [6/7] frontend quality gate"
 
 if [ "$WITH_UI" = "1" ]; then
   echo "==> [7/7] frontend computed-style / visual regression + 142-route smoke"
-  (cd "$ROOT/frontend" && npx playwright test --grep "all 138 menu routes|computed style|visual" || exit 1)
+  (cd "$ROOT/frontend" && npx playwright test --workers=1 --grep "all 138 menu routes|computed style|visual" || exit 1)
 else
   echo "==> [7/7] UI gate skipped (pass --with-ui to run Playwright)"
 fi

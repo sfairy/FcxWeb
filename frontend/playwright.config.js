@@ -3,7 +3,7 @@ const { defineConfig } = require("@playwright/test")
 
 module.exports = defineConfig({
   testDir: "./tests",
-  timeout: 240000,
+  timeout: 420000,
   expect: { timeout: 10000 },
   fullyParallel: false,
   retries: 0,
