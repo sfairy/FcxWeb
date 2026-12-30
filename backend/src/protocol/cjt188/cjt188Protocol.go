@@ -6,9 +6,11 @@ package cjt188
 import (
 	"bytes"
 	"context"
+	"strings"
 	"sync"
 	"time"
 
+	"ISMServer/models"
 	"ISMServer/protocol/cjt188/cjt188pack"
 	common "ISMServer/protocol/common"
 )
@@ -37,7 +39,7 @@ func Cjt188CheckCRCSum(frame []byte) bool {
 	return sum == frame[len(frame)-2]
 }
 
-// Cjt188CloseChan 关闭采集通道并广播停止信号。
+// Cjt188CloseChan 关闭采集通道并停止 TCP 接入服务端。
 func Cjt188CloseChan() {
 	gatherMu.Lock()
 	ch := gatherCh
@@ -47,28 +49,34 @@ func Cjt188CloseChan() {
 	default:
 		close(ch)
 	}
+	Cjt188TcpServerStop()
 }
 
-// Cjt188GatherStart 启动 CJ/T 188 采集：拉起 TCP 服务端与重连循环。
+// Cjt188GatherStart 启动 CJ/T 188 采集：拉起 TCP 服务端与设备采集/重连循环。
 func Cjt188GatherStart() {
 	gatherMu.Lock()
+	if isChanClose(gatherCh) {
+		gatherCh = make(chan struct{})
+		gatherOnce = sync.Once{}
+	}
 	ch := gatherCh
 	gatherMu.Unlock()
-	if isChanClose(ch) {
-		return
-	}
-	if err := Cjt188TcpServer(defaultCjt188ListenAddr()); err != nil {
+	if err := Cjt188TcpServer(defaultCjt188ListenAddr()); err != nil && !strings.Contains(err.Error(), "already started") {
 		cjt188Logf("cjt188: tcp server start failed: %v", err)
 	}
 	gatherOnce.Do(func() {
 		go func() {
+			ctl.InitDeviceInfo()
+			ticker := time.NewTicker(5 * time.Second)
+			defer ticker.Stop()
 			for {
 				select {
 				case <-ch:
 					return
-				case <-time.After(5 * time.Second):
+				case <-ticker.C:
 				}
 				Cjt188ModelReConnect()
+				cjt188PollDevices()
 			}
 		}()
 	})
@@ -230,4 +238,49 @@ func gatherCtx(ch chan struct{}) context.Context {
 		cancel()
 	}()
 	return ctx
+}
+
+// cjt188PollDevices 从 cjt188_devices_data_model 同步设备点表并刷新采集状态。
+func cjt188PollDevices() {
+	if models.DB == nil {
+		return
+	}
+	var rows []*models.Cjt188DevicesDataModel
+	if err := models.DB.Find(&rows).Error; err != nil {
+		return
+	}
+	ctl.mu.Lock()
+	defer ctl.mu.Unlock()
+	if ctl.Devices == nil {
+		ctl.Devices = map[string]*Cjt188DeviceInfo{}
+	}
+	for _, row := range rows {
+		if row == nil {
+			continue
+		}
+		key := strings.TrimSpace(row.Muid)
+		if key == "" {
+			key = strings.TrimSpace(row.Uuid)
+		}
+		if key == "" {
+			continue
+		}
+		dev := ctl.Devices[key]
+		if dev == nil {
+			dev = &Cjt188DeviceInfo{MeterID: key, Addr: key}
+			ctl.Devices[key] = dev
+		}
+		if row.DataIdentification != "" {
+			found := false
+			for _, p := range dev.Points {
+				if p == row.DataIdentification {
+					found = true
+					break
+				}
+			}
+			if !found {
+				dev.Points = append(dev.Points, row.DataIdentification)
+			}
+		}
+	}
 }

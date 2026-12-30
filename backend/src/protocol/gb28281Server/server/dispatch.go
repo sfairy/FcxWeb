@@ -327,7 +327,6 @@ func (s *Server) maintainLoop(ctx context.Context) {
 // checkKeepaliveTimeouts 心跳超时判定与下线通知。
 func (s *Server) checkKeepaliveTimeouts() []string {
 	s.mu.Lock()
-	defer s.mu.Unlock()
 	gap := time.Duration(maxInt(s.cfg.KeepaliveGap, 1)*30) * time.Second
 	var offlined []string
 	for id, d := range s.devices {
@@ -335,9 +334,13 @@ func (s *Server) checkKeepaliveTimeouts() []string {
 			d.Registered = false
 			d.Online = false
 			offlined = append(offlined, id)
-			if s.hooks != nil && s.hooks.DeviceOnline != nil {
-				s.hooks.DeviceOnline(id, false)
-			}
+		}
+	}
+	hooks := s.hooks
+	s.mu.Unlock()
+	if hooks != nil && hooks.DeviceOnline != nil {
+		for _, id := range offlined {
+			hooks.DeviceOnline(id, false)
 		}
 	}
 	return offlined

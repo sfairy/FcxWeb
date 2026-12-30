@@ -20,6 +20,22 @@ var (
 	tcpConns    = map[string]net.Conn{}
 )
 
+// Cjt188TcpServerStop 关闭 CJ/T 188 TCP 接入服务端及全部 concentrator 链路。
+func Cjt188TcpServerStop() {
+	tcpMu.Lock()
+	if tcpListener != nil {
+		_ = tcpListener.Close()
+		tcpListener = nil
+	}
+	for k, c := range tcpConns {
+		if c != nil {
+			_ = c.Close()
+		}
+		delete(tcpConns, k)
+	}
+	tcpMu.Unlock()
+}
+
 // Cjt188TcpServer 启动 CJ/T 188 TCP 接入服务端。
 func Cjt188TcpServer(addr string) error {
 	tcpMu.Lock()

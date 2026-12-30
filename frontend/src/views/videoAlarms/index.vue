@@ -68,7 +68,7 @@ export default {
       dataSource: [],
       deviceList: [],
       videoDevices: [],
-      dateRange: [local258()().startOf("day"), local258()().endOf("day")],
+      dateRange: [local258.a().startOf("day"), local258.a().endOf("day")],
       previewVisible: false,
       previewUrl: "",
       previewTitle: "",
@@ -169,11 +169,11 @@ export default {
     },
     resetQuery: function () {
       this.deviceList = [];
-      this.dateRange = [local258()().startOf("day"), local258()().endOf("day")];
+      this.dateRange = [local258.a().startOf("day"), local258.a().endOf("day")];
       this.queryAlarms();
     },
     formatTime: function (param301) {
-      return param301 ? local258()(param301).format("YYYY-MM-DD HH:mm:ss") : "-";
+      return param301 ? local258.a(param301).format("YYYY-MM-DD HH:mm:ss") : "-";
     },
     translateClass: function (param303) {
       return module_262.b(param303, this.$i18n.locale);

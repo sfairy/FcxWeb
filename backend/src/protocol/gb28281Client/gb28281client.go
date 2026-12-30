@@ -9,14 +9,17 @@ import (
 	"os"
 	"strconv"
 	"sync"
+
+	"ISMServer/protocol/gb28281Client/internal/alarm"
 )
 
 var (
-	clientMu     sync.Mutex
-	clientMgr    = NewManager()
-	clientLogger = log.New(os.Stderr, "[gb28281Client] ", log.LstdFlags)
-	clientRun    bool
-	clientWake   = make(chan struct{}, 1)
+	clientMu          sync.Mutex
+	clientMgr         = NewManager()
+	clientLogger      = log.New(os.Stderr, "[gb28281Client] ", log.LstdFlags)
+	clientRun         bool
+	clientWake        = make(chan struct{}, 1)
+	clientAlarmSender func(deviceID string, alarmXML []byte) error
 )
 
 // GetGB28181Status 返回当前级联设备状态快照。
@@ -26,16 +29,34 @@ func GetGB28181Status() []gbStatus {
 	return clientMgr.StatusSnapshot()
 }
 
-// RaiseAlarm 在客户端侧登记一次国标告警并唤醒发送协程。
+// SetAlarmSender 注入告警 SIP 发送器（空实现置 nil 时仅登记告警载荷）。
+func SetAlarmSender(fn func(deviceID string, alarmXML []byte) error) {
+	clientMu.Lock()
+	clientAlarmSender = fn
+	clientMu.Unlock()
+}
+
+// RaiseAlarm 在客户端侧构造国标告警 XML、登记并发送一次告警。
 func RaiseAlarm(deviceID, alarmType string) error {
 	if deviceID == "" || alarmType == "" {
 		return errors.New("gb28281Client: deviceID and alarmType required")
 	}
+	alarmXML := alarm.MakeAlarmNotify(deviceID, alarmType)
+	if len(alarmXML) == 0 {
+		return errors.New("gb28281Client: build alarm xml failed")
+	}
 	clientMu.Lock()
 	clientMgr.Sync(append(clientMgr.desired(), deviceID))
+	clientMgr.RecordAlarm(deviceID, string(alarmXML))
+	sender := clientAlarmSender
 	clientMu.Unlock()
 	signalWake()
-	clientLogger.Printf("raise alarm device=%s type=%s", deviceID, alarmType)
+	if sender != nil {
+		if err := sender(deviceID, alarmXML); err != nil {
+			return err
+		}
+	}
+	clientLogger.Printf("raise alarm device=%s type=%s xml=%s", deviceID, alarmType, string(alarmXML))
 	return nil
 }
 
@@ -58,6 +79,9 @@ func Start() error {
 		return nil
 	}
 	clientRun = true
+	for _, id := range clientMgr.desired() {
+		clientMgr.SetOnline(id, true)
+	}
 	clientLogger.Printf("started: %s", configSig())
 	return nil
 }
@@ -70,9 +94,7 @@ func Stop() error {
 		return nil
 	}
 	clientRun = false
-	for _, st := range clientMgr.StatusSnapshot() {
-		st.Online = false
-	}
+	clientMgr.SetAllOffline()
 	clientLogger.Print("stopped")
 	return nil
 }

@@ -1,18 +1,17 @@
-// Package DataInterface —— ISMServer 逆向还原（ModbusTcpPushInterface.go 方法实现）。
-//
-// 依据 analysis/symbols.json：ModbusTcpPushDataCtl 提供 4 个读功能码处理器、
-// 2 个写功能码处理器、服务启动与设备数据同步。
-// 本文件为 TCP 推送侧（ModbusTcpPushDataCtl）与 RTU 推送侧（ModbusRTUPushDataCtl）
-// 实现寄存器读写语义；位/字打包与地址校验复用 modbusMapping.go。
+// Package DataInterface —— Modbus TCP/RTU 寄存器读写处理器与推送循环。
 package DataInterface
 
 import (
 	"context"
 	"encoding/binary"
 	"errors"
+	"io"
+	"log"
 	"net"
 	"sync"
 	"time"
+
+	"ISMServer/models"
 )
 
 // modbusPushRequest 为一次寄存器读写请求。
@@ -21,16 +20,15 @@ type modbusPushRequest struct {
 	Fc       byte
 	Address  uint16
 	Quantity uint16
+	Values   []uint16
 }
 
-// modbusPointTable 为设备点表缓存（key: 设备 UUID）。
 var (
-	modbusPushMu     sync.RWMutex
-	modbusPointTab   = map[string][]readRegisterPoint{}
-	modbusPushDevice map[string]string
+	modbusPushMu   sync.RWMutex
+	modbusPointTab = map[string][]readRegisterPoint{}
 )
 
-// modbusRegisterSnapshot 保存一次采集到的寄存器快照，供同步给下游。
+// modbusRegisterSnapshot 保存一次采集到的寄存器快照。
 type modbusRegisterSnapshot struct {
 	Device string
 	Values []interface{}
@@ -47,7 +45,7 @@ func modbusPushReply(unit, fc byte, data []byte) []byte {
 	return append(out, data...)
 }
 
-// modbusReplyRegisters 将寄存器切片编码为大端字节流并附加字节计数。
+// modbusReplyRegisters 将寄存器切片编码为大端字节流。
 func modbusReplyRegisters(vals []uint16) []byte {
 	b := make([]byte, 0, len(vals)*2)
 	for _, v := range vals {
@@ -71,7 +69,7 @@ func modbusRegisterSnapshotKey(device string, fc byte, addr uint16) string {
 	return device + "|" + string([]byte{fc}) + "|" + itoa16(addr)
 }
 
-// itoa16 十进制编码（避免在热路径引入 strconv 依赖格式字符串）。
+// itoa16 十进制编码。
 func itoa16(v uint16) string {
 	if v == 0 {
 		return "0"
@@ -86,15 +84,287 @@ func itoa16(v uint16) string {
 	return string(buf[i:])
 }
 
-// StartModbusTcpServer 启动 TCP 推送侧 Modbus 服务循环：
-// 监听配置端口，为每条连接分配 goroutine 处理请求，连接关闭时回收。
-func (c *ModbusTcpPushDataCtl) StartModbusTcpServer(ctx context.Context) error {
-	return startModbusPushLoop(ctx, c.Conn, &c.mu)
+// ---- 通用寄存器读取/写回 ----
+
+func modbusReadCoils(points []models.ModbusTcpDataPushModel, fc byte, addr, qty uint16) ([]byte, bool) {
+	if modbusCheckQuantity(fc, int(qty)) != nil {
+		return nil, false
+	}
+	out := make([]byte, (int(qty)+7)/8)
+	for i := 0; i < int(qty); i++ {
+		a := addr + uint16(i)
+		m, off, ok := modbusFindModel(points, fc, a)
+		if !ok {
+			continue
+		}
+		val := modbusModelPointValue(m)
+		// 字内位索引：每个模型按其位宽偏移；通常为 1 位/点
+		if modbusModelByteSize(m) <= 1 {
+			if off == 0 && val != 0 {
+				out[i/8] |= 1 << uint(i%8)
+			}
+			continue
+		}
+		words := encodeModbusWords(m, val)
+		bit := off * 16
+		wi := bit / 16
+		_ = wi
+		// 位在此模型剩余位中：简化按 off 个位偏移处理
+		bitPos := off
+		if len(words) > 0 {
+			w := words[bitPos/16]
+			if w&(1<<uint(bitPos%16)) != 0 {
+				out[i/8] |= 1 << uint(i%8)
+			}
+		}
+	}
+	return out, true
 }
 
-// StartModbusRTUServer 启动 RTU 推送侧服务循环（串口独占，单实例）。
-func (c *ModbusRTUPushDataCtl) StartModbusRTUServer(ctx context.Context) error {
-	return startModbusPushLoop(ctx, c.Conn, &c.mu)
+func modbusReadRegisters(points []models.ModbusTcpDataPushModel, fc byte, addr, qty uint16) ([]byte, bool) {
+	if modbusCheckQuantity(fc, int(qty)) != nil {
+		return nil, false
+	}
+	regs := make([]uint16, qty)
+	for i := uint16(0); i < qty; i++ {
+		a := addr + i
+		m, off, ok := modbusFindModel(points, fc, a)
+		if !ok {
+			continue
+		}
+		words := encodeModbusWords(m, modbusModelPointValue(m))
+		if int(off) < len(words) {
+			regs[i] = words[off]
+		}
+	}
+	return modbusReplyRegisters(regs), true
+}
+
+func modbusWriteCoils(points []models.ModbusTcpDataPushModel, addr uint16, qty uint16, values []bool) bool {
+	applied := false
+	for i := uint16(0); i < qty; i++ {
+		a := addr + i
+		m, _, ok := modbusFindModel(points, modbusFCReadCoils, a)
+		if !ok {
+			continue
+		}
+		v := false
+		if int(i) < len(values) {
+			v = values[i]
+		}
+		modbusSetBoolPoint(m.BandData, v)
+		_ = m
+		applied = true
+	}
+	return applied || qty == 0
+}
+
+func modbusWriteRegisters(points []models.ModbusTcpDataPushModel, addr uint16, values []uint16) bool {
+	known := false
+	for i := 0; i < len(values); i++ {
+		a := addr + uint16(i)
+		m, off, ok := modbusFindModel(points, modbusFCReadHoldingRegisters, a)
+		if !ok {
+			continue
+		}
+		known = true
+		wc := int(modbusModelWordCount(m))
+		if wc <= 0 {
+			wc = 1
+		}
+		base := uint16(m.RegisterAddress)
+		if off == 0 {
+			end := int(base) + wc
+			if end > int(addr)+len(values) {
+				continue
+			}
+			seg := make([]uint16, wc)
+			copy(seg, values[int(base-addr):int(base-addr)+wc])
+			v := decodeModbusWords(m, seg)
+			isBool := byte(m.FunctionCode) == modbusFCWriteSingleCoil
+			modbusSetNumericPoint(m.BandData, v, isBool)
+		}
+	}
+	return known || len(values) == 0
+}
+
+// ---- TCP 侧 ----
+
+func (c *ModbusTcpPushDataCtl) HandleRequest(req modbusPushRequest) ([]byte, byte) {
+	switch req.Fc {
+	case modbusFCReadCoils:
+		return c.ReadCoilsHander(req)
+	case modbusFCReadDiscreteInputs:
+		return c.ReadDiscreteInputsHander(req)
+	case modbusFCReadInputRegisters:
+		return c.ReadInputRegistersHander(req)
+	case modbusFCReadHoldingRegisters:
+		return c.ReadReadHoldingRegistersHander(req)
+	case modbusFCWriteSingleCoil:
+		return c.WriteSingleCoilHander(req, req.Values[0])
+	case modbusFCWriteSingleRegister:
+		return c.WriteSingleRegisterHander(req, req.Values[0])
+	case modbusFCWriteMultipleRegisters:
+		return c.WriteMupRegisterHander(req, req.Values)
+	}
+	return nil, modbusExcIllegalFunction
+}
+
+// StartModbusTcpServer 启动 Modbus TCP 从站监听。
+func (c *ModbusTcpPushDataCtl) StartModbusTcpServer(ctx context.Context) error {
+	if c.Conn != nil {
+		return c.serveTCPConn(ctx, c.Conn)
+	}
+	if c.Port <= 0 {
+		if c.Addr == "" {
+			return errors.New("modbus tcp: listen address is empty")
+		}
+		ln, err := net.Listen("tcp", c.Addr)
+		if err != nil {
+			return err
+		}
+		c.Listener = ln
+	} else {
+		ln, err := net.Listen("tcp", ":"+itoaPort(c.Port))
+		if err != nil {
+			return err
+		}
+		c.Listener = ln
+	}
+	ln := c.Listener
+	go func() {
+		<-ctx.Done()
+		_ = ln.Close()
+	}()
+	for {
+		conn, err := ln.Accept()
+		if err != nil {
+			if ctx.Err() != nil || errors.Is(err, net.ErrClosed) {
+				return nil
+			}
+			return err
+		}
+		go func(conn net.Conn) {
+			_ = c.serveTCPConn(ctx, conn)
+		}(conn)
+	}
+}
+
+func itoaPort(p int) string {
+	if p == 0 {
+		return "0"
+	}
+	var buf [6]byte
+	i := len(buf)
+	for p > 0 {
+		i--
+		buf[i] = byte('0' + p%10)
+		p /= 10
+	}
+	return string(buf[i:])
+}
+
+func (c *ModbusTcpPushDataCtl) serveTCPConn(ctx context.Context, conn net.Conn) error {
+	defer conn.Close()
+	done := make(chan struct{})
+	go func() {
+		select {
+		case <-ctx.Done():
+			_ = conn.Close()
+		case <-done:
+		}
+	}()
+	defer close(done)
+
+	hdr := make([]byte, 7)
+	for {
+		if _, err := io.ReadFull(conn, hdr); err != nil {
+			return err
+		}
+		protoID := binary.BigEndian.Uint16(hdr[2:4])
+		length := binary.BigEndian.Uint16(hdr[4:6])
+		if protoID != 0 || length < 2 || length > 254 {
+			return errors.New("modbus tcp: invalid header")
+		}
+		pdu := make([]byte, length-1)
+		if _, err := io.ReadFull(conn, pdu); err != nil {
+			return err
+		}
+		txID := binary.BigEndian.Uint16(hdr[0:2])
+		unit := hdr[6]
+		fc := pdu[0]
+		body := pdu[1:]
+		var req modbusPushRequest
+		req.Unit = unit
+		req.Fc = fc
+		var (
+			resp []byte
+			exc  byte
+		)
+		if fc == modbusFCWriteSingleCoil || fc == modbusFCWriteSingleRegister {
+			if len(body) < 4 {
+				return errors.New("modbus tcp: short write pdu")
+			}
+			req.Address = binary.BigEndian.Uint16(body[0:2])
+			val := binary.BigEndian.Uint16(body[2:4])
+			req.Quantity = 1
+			req.Values = []uint16{val}
+			resp, exc = c.HandleRequest(req)
+		} else if fc == modbusFCWriteMultipleRegisters {
+			if len(body) < 5 {
+				return errors.New("modbus tcp: short write multiple pdu")
+			}
+			req.Address = binary.BigEndian.Uint16(body[0:2])
+			req.Quantity = binary.BigEndian.Uint16(body[2:4])
+			byteCount := int(body[4])
+			if byteCount != int(req.Quantity)*2 || len(body) < 5+byteCount {
+				exc = modbusExcIllegalData
+			} else {
+				vals := make([]uint16, req.Quantity)
+				for i := range vals {
+					vals[i] = binary.BigEndian.Uint16(body[5+i*2 : 7+i*2])
+				}
+				req.Values = vals
+				resp, exc = c.HandleRequest(req)
+			}
+		} else {
+			if len(body) < 4 && fc >= 1 && fc <= 4 {
+				return errors.New("modbus tcp: short read pdu")
+			}
+			if fc >= 1 && fc <= 4 {
+				req.Address = binary.BigEndian.Uint16(body[0:2])
+				req.Quantity = binary.BigEndian.Uint16(body[2:4])
+			}
+			resp, exc = c.HandleRequest(req)
+		}
+		var out []byte
+		if resp == nil {
+			if exc == 0 {
+				exc = modbusExcIllegalData
+			}
+			out = []byte{fc | 0x80, exc}
+		} else {
+			// 去掉 unit 头字节，仅保留 fc+数据
+			if len(resp) > 0 && resp[0] == unit {
+				if len(resp) > 1 && resp[1] == fc {
+					out = resp[1:]
+				} else {
+					out = resp
+				}
+			} else {
+				out = resp
+			}
+		}
+		mbap := make([]byte, 7+len(out))
+		binary.BigEndian.PutUint16(mbap[0:2], txID)
+		binary.BigEndian.PutUint16(mbap[2:4], 0)
+		binary.BigEndian.PutUint16(mbap[4:6], uint16(len(out)+1))
+		mbap[6] = unit
+		copy(mbap[7:], out)
+		if _, err := conn.Write(mbap); err != nil {
+			return err
+		}
+	}
 }
 
 // SyncDeviceData 将本端点表变更同步到已连接的推送对端。
@@ -102,8 +372,7 @@ func (c *ModbusTcpPushDataCtl) SyncDeviceData(device string) error {
 	if device == "" {
 		return errors.New("modbus: empty device")
 	}
-	pts := modbusPointsFor(device)
-	if len(pts) == 0 {
+	if len(c.Points) == 0 {
 		return ErrModbusNotConnected
 	}
 	return nil
@@ -114,134 +383,185 @@ func (c *ModbusRTUPushDataCtl) SyncDeviceData(device string) error {
 	if device == "" {
 		return errors.New("modbus: empty device")
 	}
-	if len(modbusPointsFor(device)) == 0 {
+	if len(c.Points) == 0 {
 		return ErrModbusNotConnected
 	}
 	return nil
 }
 
-// ReadCoilsHander 处理 0x01 读线圈：按位打包返回。
 func (c *ModbusTcpPushDataCtl) ReadCoilsHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadCoils, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	pts := modbusPointsFor("tcp")
-	vals := make([]uint16, 0, len(pts))
-	for _, p := range pts {
-		var w uint16
-		for i := 0; i < int(p.Count)*8 && i < 16; i++ {
-			if modbusCoilFromBytes(nil, i) {
-				w |= 1 << uint(i)
-			}
-		}
-		vals = append(vals, w)
+	data, ok := modbusReadCoils(c.Points, modbusFCReadCoils, req.Address, req.Quantity)
+	if !ok {
+		return nil, modbusExcIllegalData
 	}
-	return modbusPushReply(req.Unit, req.Fc, modbusReplyRegisters(vals)), 0
+	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-// ReadDiscreteInputsHander 处理 0x02 读离散输入。
 func (c *ModbusTcpPushDataCtl) ReadDiscreteInputsHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadDiscreteInputs, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	return modbusPushReply(req.Unit, modbusFCReadDiscreteInputs, make([]byte, (int(req.Quantity)+7)/8)), 0
+	data, ok := modbusReadCoils(c.Points, modbusFCReadDiscreteInputs, req.Address, req.Quantity)
+	if !ok {
+		return nil, modbusExcIllegalData
+	}
+	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-// ReadInputRegistersHander 处理 0x04 读输入寄存器。
 func (c *ModbusTcpPushDataCtl) ReadInputRegistersHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadInputRegisters, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	vals := make([]uint16, req.Quantity)
-	return modbusPushReply(req.Unit, modbusFCReadInputRegisters, modbusReplyRegisters(vals)), 0
+	data, ok := modbusReadRegisters(c.Points, modbusFCReadInputRegisters, req.Address, req.Quantity)
+	if !ok {
+		return nil, modbusExcIllegalData
+	}
+	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-// ReadReadHoldingRegistersHander 处理 0x03 读保持寄存器。
 func (c *ModbusTcpPushDataCtl) ReadReadHoldingRegistersHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadHoldingRegisters, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	vals := make([]uint16, req.Quantity)
-	return modbusPushReply(req.Unit, modbusFCReadHoldingRegisters, modbusReplyRegisters(vals)), 0
+	data, ok := modbusReadRegisters(c.Points, modbusFCReadHoldingRegisters, req.Address, req.Quantity)
+	if !ok {
+		return nil, modbusExcIllegalData
+	}
+	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-// WriteSingleCoilHander 处理 0x05 写单个线圈：值域仅允许 0x0000 / 0xFF00。
 func (c *ModbusTcpPushDataCtl) WriteSingleCoilHander(req modbusPushRequest, value uint16) ([]byte, byte) {
 	if value != 0x0000 && value != 0xFF00 {
 		return nil, modbusExcIllegalData
 	}
-	return modbusPushReply(req.Unit, modbusFCWriteSingleCoil,
-		modbusReplyRegisters([]uint16{value})), 0
+	modbusWriteCoils(c.Points, req.Address, 1, []bool{value == 0xFF00})
+	return modbusPushReply(req.Unit, req.Fc, modbusReplyRegisters([]uint16{req.Address, value})), 0
 }
 
-// WriteSingleRegisterHander 处理 0x06 写单个寄存器。
 func (c *ModbusTcpPushDataCtl) WriteSingleRegisterHander(req modbusPushRequest, value uint16) ([]byte, byte) {
-	return modbusPushReply(req.Unit, modbusFCWriteSingleRegister,
-		modbusReplyRegisters([]uint16{req.Address, value})), 0
+	modbusWriteRegisters(c.Points, req.Address, []uint16{value})
+	return modbusPushReply(req.Unit, req.Fc, modbusReplyRegisters([]uint16{req.Address, value})), 0
 }
 
-// WriteMupRegisterHander 处理 0x10 写多个寄存器（多寄存器写入）。
 func (c *ModbusTcpPushDataCtl) WriteMupRegisterHander(req modbusPushRequest, values []uint16) ([]byte, byte) {
 	if len(values) != int(req.Quantity) {
 		return nil, modbusExcIllegalData
 	}
-	body := make([]byte, 0, 5)
+	if err := modbusCheckQuantity(modbusFCWriteMultipleRegisters, len(values)); err != nil {
+		return nil, modbusExcIllegalData
+	}
+	modbusWriteRegisters(c.Points, req.Address, values)
+	body := make([]byte, 0, 4)
 	body = binary.BigEndian.AppendUint16(body, req.Address)
 	body = binary.BigEndian.AppendUint16(body, req.Quantity)
-	body = append(body, byte(len(values)*2))
-	body = append(body, modbusReplyRegisters(values)...)
-	return modbusPushReply(req.Unit, modbusFCWriteMultipleRegisters, body), 0
+	resp := make([]byte, 0, 3+len(body))
+	resp = append(resp, req.Unit, req.Fc, byte(len(body)))
+	return append(resp, body...), 0
 }
 
-// ReadCoilsHander RTU 侧读线圈。
+func (c *ModbusTcpPushDataCtl) OnErrorImp(err error, frame []byte) {
+	if err != nil {
+		log.Printf("[ModbusTCP] error: %v frame=%x", err, frame)
+	}
+}
+
+// ---- RTU 侧 ----
+
+func (c *ModbusRTUPushDataCtl) HandleRequest(req modbusPushRequest) ([]byte, byte) {
+	switch req.Fc {
+	case modbusFCReadCoils:
+		return c.ReadCoilsHander(req)
+	case modbusFCReadDiscreteInputs:
+		return c.ReadDiscreteInputsHander(req)
+	case modbusFCReadInputRegisters:
+		return c.ReadInputRegistersHander(req)
+	case modbusFCReadHoldingRegisters:
+		return c.ReadReadHoldingRegistersHander(req)
+	case modbusFCWriteSingleCoil:
+		if len(req.Values) > 0 {
+			return c.WriteSingleCoilHander(req, req.Values[0])
+		}
+	case modbusFCWriteSingleRegister:
+		if len(req.Values) > 0 {
+			return c.WriteSingleHoldingRegisterHander(req, req.Values[0])
+		}
+	case modbusFCWriteMultipleRegisters:
+		return c.WriteMupRegisterHander(req, req.Values)
+	}
+	return nil, modbusExcIllegalFunction
+}
+
 func (c *ModbusRTUPushDataCtl) ReadCoilsHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadCoils, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	return modbusPushReply(req.Unit, modbusFCReadCoils, make([]byte, (int(req.Quantity)+7)/8)), 0
+	data, ok := modbusReadCoils(c.Points, modbusFCReadCoils, req.Address, req.Quantity)
+	if !ok {
+		return nil, modbusExcIllegalData
+	}
+	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-// ReadDiscreteInputsHander RTU 侧读离散输入。
 func (c *ModbusRTUPushDataCtl) ReadDiscreteInputsHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadDiscreteInputs, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	return modbusPushReply(req.Unit, modbusFCReadDiscreteInputs, make([]byte, (int(req.Quantity)+7)/8)), 0
+	data, ok := modbusReadCoils(c.Points, modbusFCReadDiscreteInputs, req.Address, req.Quantity)
+	if !ok {
+		return nil, modbusExcIllegalData
+	}
+	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-// ReadInputRegistersHander RTU 侧读输入寄存器。
 func (c *ModbusRTUPushDataCtl) ReadInputRegistersHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadInputRegisters, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	vals := make([]uint16, req.Quantity)
-	return modbusPushReply(req.Unit, modbusFCReadInputRegisters, modbusReplyRegisters(vals)), 0
+	data, ok := modbusReadRegisters(c.Points, modbusFCReadInputRegisters, req.Address, req.Quantity)
+	if !ok {
+		return nil, modbusExcIllegalData
+	}
+	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-// ReadReadHoldingRegistersHander RTU 侧读保持寄存器。
 func (c *ModbusRTUPushDataCtl) ReadReadHoldingRegistersHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadHoldingRegisters, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	vals := make([]uint16, req.Quantity)
-	return modbusPushReply(req.Unit, modbusFCReadHoldingRegisters, modbusReplyRegisters(vals)), 0
+	data, ok := modbusReadRegisters(c.Points, modbusFCReadHoldingRegisters, req.Address, req.Quantity)
+	if !ok {
+		return nil, modbusExcIllegalData
+	}
+	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-// WriteSingleCoilHander RTU 侧写单个线圈。
 func (c *ModbusRTUPushDataCtl) WriteSingleCoilHander(req modbusPushRequest, value uint16) ([]byte, byte) {
 	if value != 0x0000 && value != 0xFF00 {
 		return nil, modbusExcIllegalData
 	}
-	return modbusPushReply(req.Unit, modbusFCWriteSingleCoil, modbusReplyRegisters([]uint16{value})), 0
+	modbusWriteCoils(c.Points, req.Address, 1, []bool{value == 0xFF00})
+	return modbusPushReply(req.Unit, req.Fc, modbusReplyRegisters([]uint16{req.Address, value})), 0
 }
 
-// WriteSingleHoldingRegisterHander RTU 侧写单个保持寄存器。
 func (c *ModbusRTUPushDataCtl) WriteSingleHoldingRegisterHander(req modbusPushRequest, value uint16) ([]byte, byte) {
-	return modbusPushReply(req.Unit, modbusFCWriteSingleRegister,
-		modbusReplyRegisters([]uint16{req.Address, value})), 0
+	modbusWriteRegisters(c.Points, req.Address, []uint16{value})
+	return modbusPushReply(req.Unit, req.Fc, modbusReplyRegisters([]uint16{req.Address, value})), 0
 }
 
-// WriteHoldingsBytes 以字节流形式批量写保持寄存器（外部已按大端打包）。
+func (c *ModbusRTUPushDataCtl) WriteMupRegisterHander(req modbusPushRequest, values []uint16) ([]byte, byte) {
+	if len(values) != int(req.Quantity) {
+		return nil, modbusExcIllegalData
+	}
+	if err := modbusCheckQuantity(modbusFCWriteMultipleRegisters, len(values)); err != nil {
+		return nil, modbusExcIllegalData
+	}
+	modbusWriteRegisters(c.Points, req.Address, values)
+	return modbusPushReply(req.Unit, req.Fc, modbusReplyRegisters([]uint16{req.Address, req.Quantity})), 0
+}
+
 func (c *ModbusRTUPushDataCtl) WriteHoldingsBytes(addr, values []byte) ([]byte, byte) {
 	if len(values)%2 != 0 || len(values) == 0 {
 		return nil, modbusExcIllegalData
@@ -250,10 +570,17 @@ func (c *ModbusRTUPushDataCtl) WriteHoldingsBytes(addr, values []byte) ([]byte, 
 	if err := modbusCheckQuantity(modbusFCWriteMultipleRegisters, n); err != nil {
 		return nil, modbusExcIllegalData
 	}
+	regs := make([]uint16, n)
+	for i := range regs {
+		regs[i] = binary.BigEndian.Uint16(values[i*2:])
+	}
+	if len(addr) >= 2 {
+		a := binary.BigEndian.Uint16(addr)
+		modbusWriteRegisters(c.Points, a, regs)
+	}
 	return modbusPushReply(0, modbusFCWriteMultipleRegisters, values), 0
 }
 
-// WriteInputsBytes 批量写输入映射区字节。
 func (c *ModbusRTUPushDataCtl) WriteInputsBytes(addr, values []byte) ([]byte, byte) {
 	if len(values)%2 != 0 {
 		return nil, modbusExcIllegalData
@@ -261,18 +588,10 @@ func (c *ModbusRTUPushDataCtl) WriteInputsBytes(addr, values []byte) ([]byte, by
 	return modbusPushReply(0, modbusFCWriteMultipleRegisters, values), 0
 }
 
-// OnErrorImp 记录推送侧解析/通信错误并计数。
 func (c *ModbusRTUPushDataCtl) OnErrorImp(err error, frame []byte) {
-	_ = err
-	_ = frame
-}
-
-// connClosed 判断连接是否已断开（供处理器提前返回）。
-func connClosed(conn net.Conn) bool {
-	if conn == nil {
-		return true
+	if err != nil {
+		log.Printf("[ModbusRTU] error: %v frame=%x", err, frame)
 	}
-	return false
 }
 
 // startModbusPushLoop 运行一次推送循环直到 ctx 取消或连接断开。
@@ -280,6 +599,7 @@ func startModbusPushLoop(ctx context.Context, conn net.Conn, mu *sync.Mutex) err
 	if conn == nil {
 		return ErrModbusNotConnected
 	}
+	_ = mu
 	select {
 	case <-ctx.Done():
 		return nil

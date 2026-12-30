@@ -54,8 +54,11 @@ var mqttClientConns = map[string]net.Conn{}
 
 // mqttCloseSignal MQTT 采集关闭通道。
 var (
-	mqttCloseMu     sync.Mutex
-	mqttCloseSignal = make(chan struct{})
+	mqttCloseMu      sync.Mutex
+	mqttCloseSignal  = make(chan struct{})
+	mqttStartedMu    sync.Mutex
+	mqttStartedDevs  = map[string]bool{}
+	mqttSupervisorOn bool
 )
 
 // mqttPubDataContext MQTT 发布上下文。
@@ -168,7 +171,7 @@ func encodeMqttConnect(clientID string) []byte {
 	variable = append(variable, 0x02, 0x00) // clean session + QoS0
 	variable = append(variable, byte(mqttKeepAliveSeconds>>8), byte(mqttKeepAliveSeconds))
 	variable = append(variable, encodeMqttString(clientID)...)
-	return encodeMqttPacket(mqttCmdConnect, variable)
+	return encodeMqttPacket(mqttCmdConnect<<4, variable)
 }
 
 // encodeMqttPublish 组装 PUBLISH 报文。
@@ -242,12 +245,15 @@ func decodeMqttRemainingLength(buf []byte) (int, int, error) {
 // MqttCloseChan 触发 MQTT 采集关闭。
 func MqttCloseChan() {
 	mqttCloseMu.Lock()
-	defer mqttCloseMu.Unlock()
 	select {
 	case <-mqttCloseSignal:
 	default:
 		close(mqttCloseSignal)
 	}
+	mqttCloseMu.Unlock()
+	mqttStartedMu.Lock()
+	mqttStartedDevs = map[string]bool{}
+	mqttStartedMu.Unlock()
 }
 
 // isMqttChanClosed 判断 MQTT 关闭通道是否已有信号。
@@ -289,18 +295,70 @@ func MqttDisconnect(clientID string) {
 
 // MqttGatherStart 启动 MQTT 采集：拉起订阅消息处理线程。
 func MqttGatherStart() {
-	if isMqttChanClosed() {
+	mqttCloseMu.Lock()
+	select {
+	case <-mqttCloseSignal:
+		mqttCloseSignal = make(chan struct{})
+	default:
+	}
+	mqttCloseMu.Unlock()
+
+	mqttStartedMu.Lock()
+	if mqttSupervisorOn {
+		mqttStartedMu.Unlock()
 		return
 	}
-	db := models.DB
-	if db == nil {
+	mqttSupervisorOn = true
+	mqttStartedDevs = map[string]bool{}
+	mqttStartedMu.Unlock()
+
+	go mqttGatherSupervisor()
+}
+
+// mqttGatherSupervisor 周期扫描 mqtt_devices_data_model，按设备启动订阅线程。
+func mqttGatherSupervisor() {
+	defer func() {
+		mqttStartedMu.Lock()
+		mqttSupervisorOn = false
+		mqttStartedMu.Unlock()
+	}()
+	mqttScanDevices()
+	ticker := time.NewTicker(5 * time.Second)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-mqttCloseSignal:
+			return
+		case <-ticker.C:
+			mqttScanDevices()
+		}
+	}
+}
+
+// mqttScanDevices 扫描设备表并拉起尚未启动的订阅循环。
+func mqttScanDevices() {
+	if isMqttChanClosed() || models.DB == nil {
 		return
 	}
 	var devices []models.MqttDevicesDataModel
-	if err := db.Find(&devices).Error; err != nil || len(devices) == 0 {
+	if err := models.DB.Find(&devices).Error; err != nil || len(devices) == 0 {
 		return
 	}
 	for _, device := range devices {
+		key := device.Uuid
+		if key == "" {
+			key = device.Identifier
+		}
+		if key == "" {
+			continue
+		}
+		mqttStartedMu.Lock()
+		if mqttStartedDevs[key] {
+			mqttStartedMu.Unlock()
+			continue
+		}
+		mqttStartedDevs[key] = true
+		mqttStartedMu.Unlock()
 		ctl := &MqttCtl{
 			realData: map[string]string{},
 			topicCh:  make(chan mqttMessage, 64),

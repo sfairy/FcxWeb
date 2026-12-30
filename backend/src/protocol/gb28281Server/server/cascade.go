@@ -228,7 +228,16 @@ func (c *CascadeClient) handleResponse(msg *sipMessage) {
 			c.server.devices[c.deviceID] = d
 		}
 		d.Registered = true
+		d.Online = true
+		d.LastKeepalive = time.Now()
+		if d.Channels == nil {
+			d.Channels = map[string]*ChannelInfo{}
+		}
 		c.server.mu.Unlock()
+		go func() {
+			_ = c.pushCatalogIfChanged(c.deviceID + ":" + "online")
+			_ = c.pushDeviceInfo(&DeviceInfo{ID: c.deviceID, Name: c.displayName()})
+		}()
 	}
 }
 
@@ -318,18 +327,33 @@ func (c *CascadeClient) ForwardDeviceControlEx(cmd, cmdType string) error {
 	return c.sendParentMessage("MESSAGE", "sip:"+c.parentID+":"+c.parentAddr, body)
 }
 
-// HandleQuery 处理上级平台查询（目录/设备状态等）。
+// HandleQuery 处理上级平台查询（目录/设备信息/设备状态等）。
 func (c *CascadeClient) HandleQuery(msg *sipMessage, peer net.Addr) {
-	root := envXMLRoot(msg.Body)
-	c.server.mu.RLock()
-	_ = c.catalogItems(nil)
-	c.server.mu.RUnlock()
-	switch root {
-	case "DeviceList":
+	body := msg.Body
+	cmdType := ""
+	if i := strings.Index(body, "<CmdType>"); i >= 0 {
+		rest := body[i+len("<CmdType>"):]
+		if j := strings.Index(rest, "</CmdType>"); j >= 0 {
+			cmdType = strings.TrimSpace(rest[:j])
+		}
+	}
+	switch {
+	case cmdType == "Catalog" || strings.Contains(body, "<DeviceList"):
 		c.server.mu.RLock()
 		chans := c.catalogItems(nil)
 		c.server.mu.RUnlock()
 		c.sendParentResponse(msg, peer, 200, "OK", catalogXML(c.cascadeDeviceID(), newCatalogSN(), chans))
+	case cmdType == "DeviceInfo":
+		c.server.mu.RLock()
+		d := c.server.devices[c.deviceID]
+		c.server.mu.RUnlock()
+		resp := `<?xml version="1.0"?><Response><CmdType>DeviceInfo</CmdType><SN>` + newCatalogSN() +
+			`</SN><DeviceID>` + escapeXML(c.deviceID) + `</DeviceID><DeviceName>` + escapeXML(c.displayName()) +
+			`</DeviceName><Manufacturer>` + escapeXML(c.displayManufacturer()) + `</Manufacturer><Result>OK</Result></Response>`
+		if d != nil && d.Name != "" {
+			resp = strings.Replace(resp, escapeXML(c.displayName()), escapeXML(d.Name), 1)
+		}
+		c.sendParentResponse(msg, peer, 200, "OK", resp)
 	default:
 		c.sendParentResponse(msg, peer, 200, "OK", "")
 	}
@@ -369,7 +393,14 @@ func (c *CascadeClient) pushDeviceInfo(d *DeviceInfo) error {
 }
 
 func (c *CascadeClient) pushDeviceInfoLocked(d *DeviceInfo) error {
-	return nil
+	if d == nil || strings.TrimSpace(d.ID) == "" {
+		return nil
+	}
+	body := `<?xml version="1.0"?><Response><CmdType>DeviceInfo</CmdType><SN>` + newCatalogSN() +
+		`</SN><DeviceID>` + escapeXML(d.ID) + `</DeviceID><DeviceName>` + escapeXML(d.Name) +
+		`</DeviceName><Manufacturer>` + escapeXML(c.displayManufacturer()) + `</Manufacturer>` +
+		`<Model>ISMServer</Model><Firmware></Firmware><Result>OK</Result></Response>`
+	return c.sendParentMessage("MESSAGE", "sip:"+c.parentID+":"+c.parentAddr, body)
 }
 
 // pushDeviceInfoWithRetry 带重试的设备信息推送。

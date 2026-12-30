@@ -1718,7 +1718,7 @@ export default {
               return param533.prev = 0, param533.next = 3, module_29.d();
             case 3:
               local530 = param533.sent;
-              vm527.components = local530.data.data || [];
+              vm527.components = Array.isArray(local530 && local530.data && local530.data.data) ? local530.data.data : [];
               vm527.catalogCategories.some(function (param535) {
                 return param535.category === vm527.selectedCategory;
               }) || (vm527.selectedCategory = vm527.catalogCategories[0] && vm527.catalogCategories[0].category || "other");
@@ -1745,7 +1745,7 @@ export default {
               return vm537.loading = true, param543.prev = 1, param543.next = 4, module_29.e();
             case 4:
               local540 = param543.sent;
-              vm537.flows = local540.data.data || [];
+              vm537.flows = Array.isArray(local540 && local540.data && local540.data.data) ? local540.data.data : [];
             case 6:
               return param543.prev = 6, vm537.loading = false, param543.finish(6);
             case 9:

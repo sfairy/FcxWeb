@@ -5,6 +5,7 @@ package gb28281Server
 
 import (
 	"log"
+	"net"
 	"strconv"
 	"strings"
 	"sync"
@@ -12,6 +13,7 @@ import (
 
 	"ISMServer/protocol/gb28281Server/analysis"
 	"ISMServer/protocol/gb28281Server/config"
+	"ISMServer/protocol/gb28281Server/media"
 	"ISMServer/protocol/gb28281Server/server"
 )
 
@@ -22,6 +24,8 @@ var (
 	gbMgr       *analysis.Manager
 	gbStartErr  error
 	gbStartedAt time.Time
+	gbRtmpSrv   *media.RTMPServer
+	gbRtmpMu    sync.Mutex
 )
 
 // instance 取包级 server 单例（未启动返回 nil）。
@@ -84,11 +88,14 @@ func start() error {
 		}
 		gbServer = server.New(srvCfg)
 		attachBusinessHooks()
+		analysis.SetPacketSource(&mediaPacketSource{})
 		if err := gbServer.Start(); err != nil {
 			gbStartErr = err
 			return
 		}
 		gbStartedAt = time.Now()
+		startGB28181RTMP(cfg)
+		startGB28181Cascade(cfg)
 		startAnalysisForServer()
 		reconcileGB28181AlarmStateOnStart()
 	})
@@ -97,12 +104,66 @@ func start() error {
 
 // stop 停止服务端与分析管理器（幂等）。
 func stop() {
+	stopGB28181RTMP()
+	analysis.SetPacketSource(nil)
 	if gbServer != nil {
 		gbServer.Stop()
 	}
 	if gbMgr != nil {
 		gbMgr.Stop()
 	}
+}
+
+// startGB28181RTMP 拉起 RTMP 推流监听（配置 rtmpEnable/rtmpListenAddr）。
+func startGB28181RTMP(cfg *config.Config) {
+	if cfg == nil || !cfg.RtmpEnable {
+		return
+	}
+	addr := strings.TrimSpace(cfg.RtmpListenAddr)
+	if addr == "" {
+		addr = ":1935"
+	}
+	srv := media.NewRTMPServer(gbMediaHub)
+	if err := srv.Start(addr); err != nil {
+		log.Printf("[gb28281Server] RTMP 监听 %s 失败: %v", addr, err)
+		return
+	}
+	gbRtmpMu.Lock()
+	gbRtmpSrv = srv
+	gbRtmpMu.Unlock()
+	log.Printf("[gb28281Server] RTMP 监听已启动 %s", addr)
+}
+
+// stopGB28181RTMP 停止 RTMP 监听。
+func stopGB28181RTMP() {
+	gbRtmpMu.Lock()
+	srv := gbRtmpSrv
+	gbRtmpSrv = nil
+	gbRtmpMu.Unlock()
+	if srv != nil {
+		srv.Stop()
+	}
+}
+
+// startGB28181Cascade 按配置拉起级联上级平台客户端。
+func startGB28181Cascade(cfg *config.Config) {
+	if cfg == nil || !cfg.Cascade.Enable || gbServer == nil {
+		return
+	}
+	parentAddr := net.JoinHostPort(strings.TrimSpace(cfg.Cascade.ParentIp), strconv.Itoa(cfg.Cascade.ParentPort))
+	deviceID := strings.TrimSpace(cfg.Cascade.ServerId)
+	if deviceID == "" {
+		deviceID = cfg.ServerId
+	}
+	username := strings.TrimSpace(cfg.Cascade.Username)
+	if username == "" {
+		username = deviceID
+	}
+	go func() {
+		if err := gbServer.StartCascade(parentAddr, cfg.Cascade.ParentId, deviceID, username, cfg.Cascade.Password); err != nil {
+			log.Printf("[gb28281Server] 级联注册启动失败 parent=%s: %v", parentAddr, err)
+		}
+	}()
 }
 
 // attachBusinessHooks 挂载业务钩子：报警入库、位置更新、报警自动清除调度。
@@ -116,16 +177,29 @@ func attachBusinessHooks() {
 			pushGB28181StatusAlarm(deviceID, alarmType)
 		},
 		Position: func(deviceID string, data string) {
-			updateGB28181DevicePosition(deviceID, data)
+			handleGB28181Position(deviceID, data)
 		},
-		StreamActive: func(deviceID, channelID string, active bool) {},
-		DeviceOnline: func(deviceID string, online bool) {},
+		StreamActive: func(deviceID, channelID string, active bool) {
+			handleGB28181StreamActive(deviceID, channelID, active)
+		},
+		DeviceOnline: func(deviceID string, online bool) {
+			handleGB28181DeviceOnline(deviceID, online)
+		},
 	})
 }
 
 // startAnalysisForServer 启动分析管理器：从 DB 装载模型并拉起分析循环。
 func startAnalysisForServer() {
 	gbMgr = analysis.New()
+	gbMgr.AttachPublishSink(func(channelID, modelID string, active bool) {
+		if gbServer != nil && channelID != "" {
+			if active {
+				gbServer.Hub().Publish("analysis-active:"+channelID, []byte(modelID))
+			} else {
+				gbServer.Hub().Publish("analysis-inactive:"+channelID, []byte(modelID))
+			}
+		}
+	})
 	gbMgr.SetModels(analysis.LoadAnalysisModelsFromDB(""))
 	_ = gbMgr.Start()
 }
@@ -156,14 +230,21 @@ func alarmEvents() []string {
 
 // ---- GB28181 业务钩子实现 ----
 
-// handleGB28181Alarm 设备报警：入库 gb28181_alarm 并推送平台。
+// handleGB28181Alarm 设备报警：入库 gb28181_alarm_event、广播并推送级联平台。
 func handleGB28181Alarm(deviceID string, alarmType string) {
 	log.Printf("[gb28281Server] 设备报警 device=%s type=%s", deviceID, alarmType)
+	recordAndPersistGB28181Alarm(deviceID, alarmType)
 	pushGB28181PlatformAlarm(deviceID, alarmType)
+	dispatchAlarmEvent("Alarm", deviceID, alarmType)
 }
 
-// handleGB28181Position 设备位置上报：更新设备位置并触发坐标校验。
+// handleGB28181Position 设备位置上报：解析位置、入库并触发级联/PTZ 通知。
 func handleGB28181Position(deviceID string, data string) {
+	if strings.Contains(data, "<") {
+		updateGB28181DevicePosition(deviceID, data)
+		handleGB28181PTZPosition(deviceID, data)
+		return
+	}
 	if !validGB28181Coordinate(deviceID, data) {
 		return
 	}
@@ -226,14 +307,6 @@ func validGB28181Coordinate(deviceID string, data string) bool {
 	return lng >= -180 && lng <= 180 && lat >= -90 && lat <= 90
 }
 
-// updateGB28181DevicePosition 更新设备位置到注册表。
-func updateGB28181DevicePosition(deviceID string, data string) {
-	if instance() == nil {
-		return
-	}
-	// 位置经 registry 设备信息更新（具体字段由 device.Registry 维护）。
-}
-
 // gb28181AlarmCleared 报警已清除：取消自动清除调度。
 func gb28181AlarmCleared(alarmID string) {
 	gb28181CancelAlarmAutoClear(alarmID)
@@ -278,23 +351,41 @@ func gb28181ScheduleAlarmAutoClear(alarmID string) {
 	alarmClearMu.Unlock()
 }
 
-// gb28181DeviceRows 设备表行快照（供审计）。
+// gb28181DeviceRows 设备表行快照（已注册设备 ID|名称|在线）。
 func gb28181DeviceRows() []string {
-	return nil
+	devices := DeviceCatalog()
+	out := make([]string, 0, len(devices))
+	for _, d := range devices {
+		state := "offline"
+		if d.Online {
+			state = "online"
+		}
+		out = append(out, d.ID+"|"+d.Name+"|"+state)
+	}
+	return out
 }
 
 // gb28181RowMatches 行匹配判定（设备行与查询条件）。
-func gb28181RowMatches() bool { return false }
+func gb28181RowMatches() bool { return len(gb28181DeviceRows()) > 0 }
 
 // gb28181Targets 级联目标平台列表。
-func gb28181Targets() []string { return nil }
+func gb28181Targets() []string {
+	if s := instance(); s != nil {
+		return s.CascadeTargets()
+	}
+	return nil
+}
 
 // pushGB28181PlatformAlarm 向级联上级平台推送报警。
 func pushGB28181PlatformAlarm(deviceID string, alarmType string) {
 	if deviceID == "" {
 		return
 	}
-	log.Printf("[gb28281Server] push platform alarm targets=%d device=%s type=%s", len(gb28181Targets()), deviceID, alarmType)
+	sent := 0
+	if s := instance(); s != nil {
+		sent = s.ForwardAlarmToCascade(deviceID, alarmType)
+	}
+	log.Printf("[gb28281Server] push platform alarm targets=%d sent=%d device=%s type=%s", len(gb28181Targets()), sent, deviceID, alarmType)
 }
 
 // pushGB28181StatusAlarm 推送设备状态报警（在线/离线）。
@@ -303,6 +394,7 @@ func pushGB28181StatusAlarm(deviceID string, alarmType string) {
 		return
 	}
 	log.Printf("[gb28281Server] status alarm device=%s type=%s", deviceID, alarmType)
+	dispatchAlarmEvent(alarmType, deviceID, alarmType)
 }
 
 // reconcileGB28181AlarmStateOnStart 启动时对账报警状态（清除残留告警）。

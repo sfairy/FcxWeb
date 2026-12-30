@@ -20,6 +20,7 @@ Vue.component("ChartPanel", ChartPanel)
 Vue.component("VideoPlayer", VideoPlayer)
 Vue.component("LuckysheetPanel", LuckysheetPanel)
 Vue.component("ThreeViewer", ThreeViewer)
+Vue.prototype.$EventBus = new Vue()
 Vue.config.productionTip = false
 
 new Vue({

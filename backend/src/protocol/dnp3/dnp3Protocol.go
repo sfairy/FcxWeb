@@ -2,6 +2,7 @@
 package dnp3
 
 import (
+	"net"
 	"sync"
 )
 
@@ -12,6 +13,17 @@ func DNP3CloseChan() {
 	dnp3ChanMu.Lock()
 	dnp3ChanClosed = true
 	dnp3ChanMu.Unlock()
+	dnp3RunGuard.Lock()
+	if dnp3RunGuard.ln != nil {
+		_ = dnp3RunGuard.ln.Close()
+		dnp3RunGuard.ln = nil
+	}
+	for c := range dnp3RunGuard.conns {
+		_ = c.Close()
+	}
+	dnp3RunGuard.conns = map[net.Conn]struct{}{}
+	dnp3RunGuard.started = false
+	dnp3RunGuard.Unlock()
 }
 
 func isDNP3ChanClose() bool {

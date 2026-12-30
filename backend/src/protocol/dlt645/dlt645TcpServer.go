@@ -20,6 +20,22 @@ var (
 	tcpCloseOnce sync.Once
 )
 
+// stopDlt645TcpServer 关闭 DL/T645 TCP 服务端及全部分组链路。
+func stopDlt645TcpServer() {
+	tcpMu.Lock()
+	if tcpListener != nil {
+		_ = tcpListener.Close()
+		tcpListener = nil
+	}
+	for k, c := range tcpConns {
+		if c != nil {
+			_ = c.Close()
+		}
+		delete(tcpConns, k)
+	}
+	tcpMu.Unlock()
+}
+
 // Dlt645TcpServer 启动 DL/T645 TCP 服务端（分组链路接入）。
 func Dlt645TcpServer(addr string) error {
 	tcpMu.Lock()

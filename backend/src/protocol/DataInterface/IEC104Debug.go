@@ -10,24 +10,6 @@ import (
 	"time"
 )
 
-// IEC104Ctl 为 IEC 60870-5-104 数据推送接口控制器。
-// Seq 为发送方向的活动序列号（APDU 内 3 字节控制域的低 15 位）。
-type IEC104Ctl struct {
-	mu       sync.Mutex
-	Seq      uint16
-	Addr     string
-	Conn     net.Conn
-	PointMap map[string]iec104Point
-	Typed    map[string]iec104TypeInfo
-}
-
-// UrlPushCtl 为 URL 推送接口控制器。
-type UrlPushCtl struct {
-	mu        sync.Mutex
-	Endpoints []string
-	Batch     int
-}
-
 // iec104DebugConnect 为 IEC104 调试用连接，包装底层 net.Conn 并缓存最近一条 ASDU。
 type iec104DebugConnect struct {
 	mu       sync.Mutex

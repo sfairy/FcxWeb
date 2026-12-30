@@ -132,3 +132,54 @@ func positionXML(deviceID, data string) string {
 		`</MobilePosition>`, escapeXML(deviceID),
 		formalTimeRange(time.Now()), escapeXML(data))
 }
+
+// CatalogDevice 目录响应中的一条设备/通道项。
+type CatalogDevice struct {
+	ID       string
+	Name     string
+	Parental string
+	Status   string
+}
+
+// parseCatalogXML 解析 Catalog 响应/Notify XML，返回设备编号与通道列表。
+func parseCatalogXML(body string) (string, []*ChannelInfo, error) {
+	type xmlDevice struct {
+		ID       string `xml:"ID"`
+		Name     string `xml:"Name"`
+		Parental string `xml:"Parental"`
+		Status   string `xml:"Status"`
+	}
+	type xmlDeviceList struct {
+		Devices []xmlDevice `xml:"Device"`
+	}
+	var doc struct {
+		DeviceID   string        `xml:"DeviceID"`
+		DeviceList xmlDeviceList `xml:"DeviceList"`
+	}
+	if err := xml.Unmarshal([]byte(body), &doc); err != nil {
+		return "", nil, err
+	}
+	deviceID := strings.TrimSpace(doc.DeviceID)
+	chans := make([]*ChannelInfo, 0, len(doc.DeviceList.Devices))
+	for _, d := range doc.DeviceList.Devices {
+		id := strings.TrimSpace(d.ID)
+		if id == "" {
+			continue
+		}
+		parent := strings.TrimSpace(d.Parental)
+		if parent == "" {
+			parent = deviceID
+		}
+		status := strings.TrimSpace(d.Status)
+		if status == "" {
+			status = "ON"
+		}
+		chans = append(chans, &ChannelInfo{
+			ID:       id,
+			Name:     strings.TrimSpace(d.Name),
+			DeviceID: parent,
+			Status:   status,
+		})
+	}
+	return deviceID, chans, nil
+}

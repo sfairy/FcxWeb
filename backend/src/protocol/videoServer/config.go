@@ -281,6 +281,9 @@ func (c *ConfigST) GetVideoState(uuid string) int {
 	if !ok {
 		return VideoStateClosed
 	}
+	if st.State != 0 {
+		return st.State
+	}
 	return st.VideoStat
 }
 
@@ -831,27 +834,15 @@ func closeAnalysisRunners(uuid string) {
 	}
 }
 
-// defaultFFmpegPath 返回默认 ffmpeg 可执行文件路径，按平台探测。
+// defaultFFmpegPath 返回默认 ffmpeg 可执行文件路径，按平台探测（复用 native 资产解析与平台格式校验）。
 func defaultFFmpegPath() string {
-	names := []string{"ffmpeg"}
+	if ff := native.NewFFmpeg("."); ff != nil && ff.BinPath != "" {
+		return ff.BinPath
+	}
 	if runtimeGOOS() == "windows" {
-		names = []string{"ffmpeg.exe"}
+		return "ffmpeg.exe"
 	}
-	for _, n := range names {
-		if p, err := execLookPath(n); err == nil {
-			return p
-		}
-	}
-	if p := native.ResolveVendorBin(".", names[0]); p != "" {
-		if st, err := os.Stat(p); err == nil && !st.IsDir() {
-			return p
-		}
-	}
-	local := filepath.Join("static", "ffmpeg", names[0])
-	if st, err := os.Stat(local); err == nil && !st.IsDir() {
-		return local
-	}
-	return names[0]
+	return "ffmpeg"
 }
 
 // streamURLFor 按流标识返回对外播放地址。

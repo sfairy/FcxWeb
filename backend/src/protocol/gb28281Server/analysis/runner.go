@@ -1,8 +1,6 @@
 // Package analysis —— ISMServer 逆向还原（执行器与模型加载）。
 // 依据 analysis/symbols.json 中 protocol/gb28281Server/analysis 包级符号：
 // 默认执行器装配 defaultLoadRunners 与 videoanalysis 包的对接实现。
-// 函数体为推断实现（二进制确证函数名）：Runner 通过 videoanalysis.Analyzer
-// 完成解码-推理-规则判定链路。
 package analysis
 
 import (
@@ -11,65 +9,270 @@ import (
 	"os"
 	"strings"
 
+	"ISMServer/models"
 	"ISMServer/protocol/videoanalysis"
 )
 
-// LoadAnalysisModelsFromDB 依据 analysis/symbols.json 中 models.ProjectVideoList
-// 的 analysis_models 字段（JSON）装配启用模型清单。此处提供纯解析入口，
-// 由上层（gb28281Server 装配层）在启动时调用并注入 Manager。
+// analysisModelJSON 分析模型配置项（project_video_list.analysis_models /
+// gb28181_channel_analysis.models 的 JSON 项；兼容仅模型 ID 的字符串数组）。
+type analysisModelJSON struct {
+	ID        string   `json:"id"`
+	UUID      string   `json:"uuid"`
+	Name      string   `json:"name"`
+	Engine    string   `json:"engine"`
+	ModelPath string   `json:"model_path"`
+	Classes   string   `json:"classes"`
+	Threshold float64  `json:"threshold"`
+	Rules     string   `json:"rules"`
+	ChannelID string   `json:"channel_id"`
+	Channels  []string `json:"channels"`
+	Interval  int      `json:"interval"`
+	Enabled   *bool    `json:"enabled"`
+}
+
+// LoadAnalysisModelsFromDB 装载启用的分析模型清单：
+//   - raw 非空：解析传入的 JSON（同 analysis_models 格式）；
+//   - raw 为空：从 DB 读取 gb28181_channel_analysis（通道级）与
+//     project_video_list.analysis_models（通道级，按 gb_code 落通道）。
 func LoadAnalysisModelsFromDB(raw string) []ModelSpec {
+	raw = strings.TrimSpace(raw)
+	if raw != "" {
+		return parseAnalysisModels(raw, "")
+	}
+	out := make([]ModelSpec, 0, 8)
+	seen := map[string]bool{}
+	add := func(list []ModelSpec, channel string) {
+		for _, m := range list {
+			if channel != "" {
+				m.ChannelIDs = []string{channel}
+			}
+			if strings.TrimSpace(m.ID) == "" || len(m.ChannelIDs) == 0 {
+				continue
+			}
+			for _, ch := range m.ChannelIDs {
+				key := m.ID + "|" + ch
+				if seen[key] {
+					continue
+				}
+				seen[key] = true
+				cp := m
+				cp.ChannelIDs = []string{ch}
+				out = append(out, cp)
+			}
+		}
+	}
+	db := models.EnsureDB()
+	if db == nil {
+		return out
+	}
+	var channelConfigs []models.Gb28181ChannelAnalysis
+	if err := db.Where("enabled = ? AND models IS NOT NULL AND models <> ''", true).
+		Find(&channelConfigs).Error; err == nil {
+		for _, cfg := range channelConfigs {
+			if strings.TrimSpace(cfg.ChannelId) == "" {
+				continue
+			}
+			for _, m := range parseAnalysisModels(cfg.Models, cfg.ChannelId) {
+				m.DeviceID = cfg.DeviceId
+				m.DeviceName = cfg.ChannelName
+				m.ProjectUUID = cfg.ProjectUuid
+				add([]ModelSpec{m}, cfg.ChannelId)
+			}
+		}
+	}
+	var videos []models.ProjectVideoList
+	if err := db.Where("analysis_models IS NOT NULL AND analysis_models <> '' AND analysis_models <> '[]'").
+		Find(&videos).Error; err == nil {
+		for _, v := range videos {
+			if strings.TrimSpace(v.GbCode) == "" {
+				continue
+			}
+			for _, m := range parseAnalysisModels(v.AnalysisModels, v.GbCode) {
+				m.DeviceID = v.GbCode
+				m.DeviceName = v.Name
+				m.ProjectUUID = v.ProjectUuid
+				add([]ModelSpec{m}, v.GbCode)
+			}
+		}
+	}
+	if len(out) == 0 && strings.TrimSpace(os.Getenv("ISM_ANALYSIS_MODELS")) != "" {
+		return parseAnalysisModels(os.Getenv("ISM_ANALYSIS_MODELS"), "")
+	}
+	return out
+}
+
+// parseAnalysisModels 解析 JSON 模型数组（兼容字符串 ID 数组）。
+func parseAnalysisModels(raw string, channel string) []ModelSpec {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
 		return nil
 	}
-	var items []struct {
-		ID        string   `json:"id"`
-		Name      string   `json:"name"`
-		Engine    string   `json:"engine"`
-		ChannelID string   `json:"channel_id"`
-		Channels  []string `json:"channels"`
-		Interval  int      `json:"interval"`
-		Enabled   bool     `json:"enabled"`
-		ModelPath string   `json:"model_path"`
-	}
-	if err := json.Unmarshal([]byte(raw), &items); err != nil {
+	var mixed []json.RawMessage
+	if err := json.Unmarshal([]byte(raw), &mixed); err != nil {
 		return nil
 	}
-	out := make([]ModelSpec, 0, len(items))
-	for _, it := range items {
-		if !it.Enabled || strings.TrimSpace(it.ID) == "" {
+	out := make([]ModelSpec, 0, len(mixed))
+	for _, item := range mixed {
+		var id string
+		if err := json.Unmarshal(item, &id); err == nil {
+			id = strings.TrimSpace(id)
+			if id == "" {
+				continue
+			}
+			chans := nonEmptyChannels(nil, channel)
+			if len(chans) == 0 {
+				continue
+			}
+			out = append(out, ModelSpec{ID: id, Name: id, ChannelIDs: chans})
 			continue
 		}
-		chans := it.Channels
-		if it.ChannelID != "" {
-			chans = append(chans, it.ChannelID)
+		var it analysisModelJSON
+		if err := json.Unmarshal(item, &it); err != nil {
+			continue
 		}
+		id = strings.TrimSpace(it.ID)
+		if id == "" {
+			id = strings.TrimSpace(it.UUID)
+		}
+		if id == "" {
+			continue
+		}
+		if it.Enabled != nil && !*it.Enabled {
+			continue
+		}
+		chans := make([]string, 0, len(it.Channels)+2)
+		for _, c := range it.Channels {
+			if strings.TrimSpace(c) != "" {
+				chans = append(chans, strings.TrimSpace(c))
+			}
+		}
+		if strings.TrimSpace(it.ChannelID) != "" {
+			chans = append(chans, strings.TrimSpace(it.ChannelID))
+		}
+		if channel != "" {
+			chans = append(chans, channel)
+		}
+		chans = uniqueStrings(chans)
 		if len(chans) == 0 {
 			continue
 		}
+		name := it.Name
+		if name == "" {
+			name = id
+		}
 		out = append(out, ModelSpec{
-			ID:         it.ID,
-			Name:       it.Name,
+			ID:         id,
+			Name:       name,
 			Engine:     videoanalysis.NormalizeEngine(it.Engine),
 			ChannelIDs: chans,
 			Interval:   it.Interval,
+			ModelPath:  it.ModelPath,
+			Classes:    it.Classes,
+			Threshold:  it.Threshold,
+			Rules:      it.Rules,
 		})
 	}
 	return out
 }
 
-// analysisRunner 基于 videoanalysis.Analyzer 的分析执行器。
-// 推断实现（二进制确证接口 Runner）：Run 按模型规格创建分析器，
-// 保持阻塞直至上下文取消。
-type analysisRunner struct {
-	spec ModelSpec
+func nonEmptyChannels(chans []string, extra string) []string {
+	out := make([]string, 0, len(chans)+1)
+	for _, c := range chans {
+		if strings.TrimSpace(c) != "" {
+			out = append(out, strings.TrimSpace(c))
+		}
+	}
+	if strings.TrimSpace(extra) != "" {
+		out = append(out, strings.TrimSpace(extra))
+	}
+	return uniqueStrings(out)
 }
 
-// Run 启动一路分析会话：构建分析器配置并阻塞运行，
-// 上下文取消时关闭分析器。码流由上层通过包队列注入。
+func uniqueStrings(in []string) []string {
+	seen := make(map[string]bool, len(in))
+	out := make([]string, 0, len(in))
+	for _, s := range in {
+		if s == "" || seen[s] {
+			continue
+		}
+		seen[s] = true
+		out = append(out, s)
+	}
+	return out
+}
+
+// analysisRunner 基于 videoanalysis.Analyzer 的分析执行器。
+type analysisRunner struct{}
+
+// Run 启动一路分析会话：创建 videoanalysis.Analyzer，注入码流包并阻塞运行，
+// 上下文取消时关闭分析器。码流由 PacketSource（GB28181 媒体 Hub）提供。
 func (r analysisRunner) Run(ctx context.Context, spec ModelSpec) error {
-	<-ctx.Done()
-	return nil
+	channel := firstChannel(spec.ChannelIDs)
+	cfg := analysisConfigFor(spec, channel)
+	cfg.ModelPath = spec.ModelPath
+	cfg.Classes = splitModelClasses(spec.Classes)
+	if spec.Threshold > 0 {
+		cfg.Threshold = spec.Threshold
+	}
+	cfg.DeviceID = spec.DeviceID
+	cfg.Device = spec.DeviceID
+	cfg.DeviceName = spec.DeviceName
+	cfg.ProjectUUID = spec.ProjectUUID
+	if cfg.Rules == nil {
+		cfg.Rules = []videoanalysis.AnalysisRule{}
+	}
+
+	analyzer := videoanalysis.NewMultiAnalyzer(cfg)
+	if analyzer == nil {
+		<-ctx.Done()
+		return nil
+	}
+	defer analyzer.Close()
+
+	src := currentPacketSource()
+	if src == nil {
+		<-ctx.Done()
+		return nil
+	}
+	packets, cancel, err := src.SubscribePackets(ctx, channel, spec.DeviceID)
+	if cancel != nil {
+		defer cancel()
+	}
+	if err != nil || packets == nil {
+		<-ctx.Done()
+		return nil
+	}
+	for {
+		select {
+		case <-ctx.Done():
+			return nil
+		case p, ok := <-packets:
+			if !ok {
+				return nil
+			}
+			analyzer.Submit(p)
+		}
+	}
+}
+
+// splitModelClasses 把类别配置（JSON 数组或逗号分隔串）拆成字符串切片。
+func splitModelClasses(raw string) []string {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return nil
+	}
+	var list []string
+	if err := json.Unmarshal([]byte(raw), &list); err == nil {
+		return list
+	}
+	parts := strings.Split(raw, ",")
+	out := make([]string, 0, len(parts))
+	for _, p := range parts {
+		if p = strings.TrimSpace(p); p != "" {
+			out = append(out, p)
+		}
+	}
+	return out
 }
 
 // analysisConfigFor 由模型规格生成 videoanalysis 分析配置。
@@ -84,16 +287,14 @@ func analysisConfigFor(model ModelSpec, channel string) videoanalysis.AnalysisCo
 		Interval:  interval,
 		Enabled:   true,
 		Codec:     "h264",
+		Classes:   splitModelClasses(model.Classes),
+		Threshold: model.Threshold,
+		DeviceID:  model.DeviceID,
+		Device:    model.DeviceID,
 	}
 }
 
-// defaultLoadRunners 返回内置分析执行器装配函数：
-// 依据环境变量 ISM_ANALYSIS_MODELS（JSON 描述，同 LoadAnalysisModelsFromDB 入参）
-// 与 ffmpeg 路径可用性决定执行器集合。当前二进制行为：无外部模型配置时返回空集合。
+// defaultLoadRunners 返回内置分析执行器装配函数。
 func defaultLoadRunners() []Runner {
-	if strings.TrimSpace(os.Getenv("ISM_ANALYSIS_MODELS")) == "" {
-		return nil
-	}
-	// 有模型配置时返回真实分析执行器，由 Manager.reconcile 按 (模型,通道) 建立会话。
 	return []Runner{analysisRunner{}}
 }

@@ -54,26 +54,28 @@ func SnmpServer() {
 		gatherGuard.Unlock()
 	}()
 
+	ctl := &SnmpCtl{}
+	if err := ctl.InitDeviceSnmpInfo(deviceAddress()); err != nil {
+		global.GetLogger().Warnf("snmp server: 点表初始化失败: %v", err)
+	}
+	// 立即采集一轮后再进入周期循环，保证启动后尽快刷新实时点。
 	go func() {
-		// gowrap2：告警/历史落库与采集同周期串行，避免并发写点表。
-		ctl := &SnmpCtl{}
-		if err := ctl.InitDeviceSnmpInfo(deviceAddress()); err != nil {
-			global.GetLogger().Warnf("snmp server: 点表初始化失败: %v", err)
-			return
-		}
-		ticker := time.NewTicker(gatherTick)
-		defer ticker.Stop()
-		for {
-			select {
-			case <-ctx.Done():
-				return
-			case <-ticker.C:
-				_ = ctl.GatherSnmpOids(ctx)
-				_ = ctl.DealWithSnmpCtlAlarmData()
-				_ = ctl.DealWithSnmpHistoryData()
-			}
-		}
+		_ = ctl.GatherSnmpOids(ctx)
+		_ = ctl.DealWithSnmpCtlAlarmData()
+		_ = ctl.DealWithSnmpHistoryData()
 	}()
+	ticker := time.NewTicker(gatherTick)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			_ = ctl.GatherSnmpOids(ctx)
+			_ = ctl.DealWithSnmpCtlAlarmData()
+			_ = ctl.DealWithSnmpHistoryData()
+		}
+	}
 }
 
 // deviceAddress 返回当前 SNMP 目标设备地址（缺省本机回环，供联调）。

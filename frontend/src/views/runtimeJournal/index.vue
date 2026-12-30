@@ -353,7 +353,7 @@ export default {
       rollingTimeRange: true,
       refreshTimer: null,
       filters: {
-        timeRange: [local12()().subtract(24, "hours"), local12()()],
+        timeRange: [local12.a().subtract(24, "hours"), local12.a()],
         level: "",
         module: "",
         deviceUUIDs: [],
@@ -624,7 +624,7 @@ export default {
     },
     refreshRollingTimeRange: function () {
       if (this.rollingTimeRange) {
-        var local215 = local12()();
+        var local215 = local12.a();
         this.filters.timeRange = [local215.clone().subtract(24, "hours"), local215];
       }
     },
@@ -697,7 +697,7 @@ export default {
                   errorDetail: param251.errorDetail || "",
                   context: vm219.formatContext(param251.contextJson)
                 };
-              }), local222 = {}, module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(local222, vm219.$t("runtimeLog.lastSeenAt"), "lastSeenAt"), vm219.$t("runtimeLog.firstSeenAt"), "firstSeenAt"), vm219.$t("runtimeLog.resolvedAt"), "resolvedAt"), vm219.$t("runtimeLog.level"), "level"), vm219.$t("runtimeLog.module"), "module"), vm219.$t("runtimeLog.message"), "message"), vm219.$t("runtimeLog.eventCode"), "eventCode"), vm219.$t("runtimeLog.device"), "deviceName"), vm219.$t("runtimeLog.deviceUuid"), "deviceUuid"), vm219.$t("runtimeLog.remoteAddress"), "remoteAddress"), local232 = module_8.a(module_8.a(module_8.a(module_8.a(local222, vm219.$t("runtimeLog.occurrenceCount"), "occurrenceCount"), vm219.$t("runtimeLog.status"), "status"), vm219.$t("runtimeLog.errorDetail"), "errorDetail"), vm219.$t("runtimeLog.context"), "context"), param245.next = 31, module_15.a(local231, local232, "".concat(vm219.$t("runtimeLog.exportFileName"), "-").concat(local12()().format("YYYYMMDD-HHmmss")));
+              }), local222 = {}, module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(module_8.a(local222, vm219.$t("runtimeLog.lastSeenAt"), "lastSeenAt"), vm219.$t("runtimeLog.firstSeenAt"), "firstSeenAt"), vm219.$t("runtimeLog.resolvedAt"), "resolvedAt"), vm219.$t("runtimeLog.level"), "level"), vm219.$t("runtimeLog.module"), "module"), vm219.$t("runtimeLog.message"), "message"), vm219.$t("runtimeLog.eventCode"), "eventCode"), vm219.$t("runtimeLog.device"), "deviceName"), vm219.$t("runtimeLog.deviceUuid"), "deviceUuid"), vm219.$t("runtimeLog.remoteAddress"), "remoteAddress"), local232 = module_8.a(module_8.a(module_8.a(module_8.a(local222, vm219.$t("runtimeLog.occurrenceCount"), "occurrenceCount"), vm219.$t("runtimeLog.status"), "status"), vm219.$t("runtimeLog.errorDetail"), "errorDetail"), vm219.$t("runtimeLog.context"), "context"), param245.next = 31, module_15.a(local231, local232, "".concat(vm219.$t("runtimeLog.exportFileName"), "-").concat(local12.a().format("YYYYMMDD-HHmmss")));
             case 31:
               param245.next = 36;
               break;
@@ -782,7 +782,7 @@ export default {
       return "active" === param275 ? this.$t("runtimeLog.active") : this.$t("runtimeLog.resolved");
     },
     formatTime: function (param277) {
-      return param277 ? local12()(param277).format("YYYY-MM-DD HH:mm:ss") : "-";
+      return param277 ? local12.a(param277).format("YYYY-MM-DD HH:mm:ss") : "-";
     },
     formatContext: function (param279) {
       var local280 = this.parseContext(param279);

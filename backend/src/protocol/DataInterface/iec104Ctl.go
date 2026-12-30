@@ -1,254 +1,434 @@
-// Package DataInterface —— ISMServer 逆向还原（IEC104Debug.go 方法实现）。
-//
-// 依据 analysis/symbols.json：IEC104Ctl 提供 ASDU 分发处理、点表查询、
-// 调试通道读写与总召/计数器请求处理；iec104DebugConnect 为调试通道连接包装。
 package DataInterface
 
 import (
 	"context"
-	"errors"
+	"fmt"
 	"net"
+	"strconv"
+	"strings"
+	"sync"
 	"time"
+
+	"ISMServer/models"
+	"ISMServer/protocol/common"
+
+	"github.com/wendy512/go-iecp5/asdu"
+	"github.com/wendy512/iec104/server"
 )
 
-// ErrIEC104Closed 表示 IEC104 通道已关闭。
-var ErrIEC104Closed = errors.New("iec104: channel closed")
-
-// iec104RequestCtx 为一次调试请求的上下文（traceRequest 返回）。
-type iec104RequestCtx struct {
-	IOA      uint32
-	TypeID   uint8
-	Cause    uint8
-	TraceID  string
-	Deadline time.Time
+// IEC104Point 是 IEC104 推送模型中的单个信息对象（IOA 与实时点位键的映射）。
+type IEC104Point struct {
+	Model models.Iec104DataPushModel
+	IOA   uint16
+	Key   string
 }
 
-// StartIEC104Server 启动 IEC104 服务循环，直到 ctx 取消。
-func (c *IEC104Ctl) StartIEC104Server(ctx context.Context) error {
-	if c == nil {
-		return ErrIEC104Closed
+// IEC104Ctl 管理一个 IEC104 从站（服务端）实例。
+// Seq 为发送方向的活动序列号（APDU 内 3 字节控制域的低 15 位）。
+type IEC104Ctl struct {
+	mu       sync.RWMutex
+	Seq      uint16
+	PointMap map[string]iec104Point
+	Typed    map[string]iec104TypeInfo
+
+	Addr       string // 兼容 host:port 指定监听地址
+	Port       int
+	CommonAddr uint16
+
+	InterfaceUUID string
+	InterfaceName string
+	ProjectUUID   string
+
+	IEC104Server *server.Server
+	Conn         net.Conn
+	conns        map[asdu.Connect]struct{}
+
+	points []IEC104Point
+
+	cancel context.CancelFunc
+	wg     sync.WaitGroup
+}
+
+func newIEC104Ctl(conf iec104Data, points []models.Iec104DataPushModel) *IEC104Ctl {
+	ctl := &IEC104Ctl{
+		Port:          int(conf.Port),
+		CommonAddr:    uint16(conf.Addr),
+		InterfaceUUID: conf.InterfaceUUID,
+		InterfaceName: conf.InterfaceName,
+		ProjectUUID:   conf.ProjectUUID,
+		conns:         make(map[asdu.Connect]struct{}),
 	}
+	if ctl.CommonAddr == 0 {
+		ctl.CommonAddr = 1
+	}
+	for _, m := range points {
+		ctl.points = append(ctl.points, IEC104Point{
+			Model: m,
+			IOA:   uint16(m.DataPoint),
+			Key:   m.BandData,
+		})
+	}
+	return ctl
+}
+
+// Start 启动 IEC104 服务端，阻塞直到 ctx 取消。
+func (c *IEC104Ctl) Start(ctx context.Context) error {
+	var settings *server.Settings
+	if c.Port > 0 {
+		settings = server.NewSettings()
+		settings.Host = "0.0.0.0"
+		settings.Port = c.Port
+	} else if c.Addr != "" {
+		host, portStr, err := net.SplitHostPort(c.Addr)
+		if err != nil {
+			return err
+		}
+		port, err := strconv.Atoi(portStr)
+		if err != nil {
+			return err
+		}
+		settings = server.NewSettings()
+		settings.Host = host
+		settings.Port = port
+		c.Port = port
+	} else {
+		return fmt.Errorf("iec104 listen address is empty")
+	}
+
+	srv := server.New(settings, c)
 	c.mu.Lock()
-	addr := c.Addr
+	c.IEC104Server = srv
 	c.mu.Unlock()
-	if addr == "" {
-		return ErrIEC104Closed
-	}
-	return nil
-}
 
-// IEC104DataMutation 处理一次数据变化上报（变化触发，COT=周期/突发）。
-func (c *IEC104Ctl) IEC104DataMutation(key string, v float64) error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	p, ok := c.PointMap[key]
-	if !ok {
-		return ErrIEC104Closed
-	}
-	return c.sendValue('I', p, iec104TIMeasured, iec104COTPeriodic, v)
-}
-
-// OnASDU 分发一条已解析的 ASDU 到对应的处理器。
-func (c *IEC104Ctl) OnASDU(a *iec104ASDU) error {
-	if a == nil {
-		return errIEC104ShortAPDU
-	}
-	switch a.TypeID {
-	case iec104TIMSingle:
-		return c.OnRead(a)
-	case iec104TIClockSync:
-		return c.OnClockSync(a)
-	case iec104TICounter:
-		return c.OnCounterInterrogation(a)
-	case iec104TIRdtField:
-		return c.OnInterrogation(a)
-	default:
-		return c.OnRead(a)
-	}
-}
-
-// OnRead 处理读命令（M_SP_NA_1 / 读单个信息体）。
-func (c *IEC104Ctl) OnRead(a *iec104ASDU) error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	p := c.pointByIOA(a.IOA)
-	if p == nil {
-		return ErrIEC104Closed
-	}
-	return c.sendValue('I', *p, a.TypeID, iec104COTResponse, 0)
-}
-
-// OnClockSync 处理时钟同步命令（C_CS_NA_1）：本端不回写系统时钟，仅确认。
-func (c *IEC104Ctl) OnClockSync(a *iec104ASDU) error {
-	if a == nil || len(a.Body) < 7 {
-		return errIEC104ShortAPDU
-	}
-	return c.sendASDUReply('U', 0, iec104TIClockSync, iec104COTActivationTerm, a.IOA, nil)
-}
-
-// OnCounterInterrogation 处理读计数器命令（C_ICNA_1）。
-func (c *IEC104Ctl) OnCounterInterrogation(a *iec104ASDU) error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	p := c.pointByIOA(a.IOA)
-	if p == nil {
-		return ErrIEC104Closed
-	}
-	return c.sendValue('I', *p, a.TypeID, iec104COTResponse, 0)
-}
-
-// OnDelayAcquisition 处理延时采集（背景扫描，COT=背景扫描）。
-func (c *IEC104Ctl) OnDelayAcquisition(keys []string) error {
-	for _, k := range keys {
+	srv.SetOnConnectionHandler(func(conn asdu.Connect) {
 		c.mu.Lock()
-		p, ok := c.PointMap[k]
+		c.conns[conn] = struct{}{}
+		c.Conn = conn.UnderlyingConn()
 		c.mu.Unlock()
-		if !ok {
-			continue
+	})
+	srv.SetConnectionLostHandler(func(conn asdu.Connect) {
+		c.mu.Lock()
+		delete(c.conns, conn)
+		if c.Conn == conn.UnderlyingConn() {
+			c.Conn = nil
 		}
-		if err := c.sendValue('I', p, iec104TIMeasured, iec104COTBackground, 0); err != nil {
-			return err
+		c.mu.Unlock()
+	})
+
+	srv.Start()
+
+	ctx, cancel := context.WithCancel(ctx)
+	c.mu.Lock()
+	c.cancel = cancel
+	c.mu.Unlock()
+
+	c.wg.Add(1)
+	go func() {
+		defer c.wg.Done()
+		ticker := time.NewTicker(time.Second)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-ticker.C:
+				c.pushSpontaneousChange()
+			}
 		}
+	}()
+
+	<-ctx.Done()
+	srv.Stop()
+	c.mu.Lock()
+	for conn := range c.conns {
+		delete(c.conns, conn)
 	}
+	c.Conn = nil
+	c.mu.Unlock()
+	c.wg.Wait()
 	return nil
 }
 
-// OnInterrogation 处理总召（C_RD_NA_1，请求标志）。
-func (c *IEC104Ctl) OnInterrogation(a *iec104ASDU) error {
+// Stop 停止 IEC104 服务端。
+func (c *IEC104Ctl) Stop() {
 	c.mu.Lock()
-	defer c.mu.Unlock()
-	for _, p := range c.PointMap {
-		if err := c.sendValue('I', p, iec104TIMeasured, iec104COTRequest, 0); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// OnResetProcess 处理复位进程命令（C_SC_NA_1 归一化数据处理）。
-func (c *IEC104Ctl) OnResetProcess() error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.Seq = 0
-	return nil
-}
-
-// hasSetpointPoint 判断点表中是否存在设定点。
-func (c *IEC104Ctl) hasSetpointPoint(key string) bool {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	_, ok := c.PointMap[key]
-	return ok
-}
-
-// readDebugValue 读取调试通道的实时值（未映射时返回 0）。
-func (c *IEC104Ctl) readDebugValue(key string) (float64, error) {
-	c.mu.Lock()
-	_, ok := c.PointMap[key]
+	cancel := c.cancel
 	c.mu.Unlock()
-	if !ok {
-		return 0, ErrIEC104Closed
+	if cancel != nil {
+		cancel()
 	}
-	return 0, nil
 }
 
-// writeDebugValue 向调试通道对应的点写入值。
-func (c *IEC104Ctl) writeDebugValue(key string, v float64) error {
-	c.mu.Lock()
-	p, ok := c.PointMap[key]
-	c.mu.Unlock()
-	if !ok {
-		return ErrIEC104Closed
+func (c *IEC104Ctl) connections() []asdu.Connect {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	out := make([]asdu.Connect, 0, len(c.conns))
+	for conn := range c.conns {
+		out = append(out, conn)
 	}
-	return c.sendValue('I', p, iec104TIMeasured, iec104COTActivation, v)
-}
-
-// traceRequest 为一次请求生成追踪上下文（超时 5s）。
-func (c *IEC104Ctl) traceRequest(a *iec104ASDU) iec104RequestCtx {
-	rc := iec104RequestCtx{Deadline: time.Now().Add(5 * time.Second)}
-	if a != nil {
-		rc.IOA, rc.TypeID, rc.Cause = a.IOA, a.TypeID, a.Cause
-	}
-	return rc
-}
-
-// pointByIOA 按信息体地址查点（调用方需持锁）。
-func (c *IEC104Ctl) pointByIOA(ioa uint32) *iec104Point {
-	for i := range c.PointMap {
-		if c.PointMap[i].IOA == ioa {
-			p := c.PointMap[i]
-			return &p
-		}
-	}
-	return nil
-}
-
-// sendValue 编码并发送一个测量值信息体。
-func (c *IEC104Ctl) sendValue(kind byte, p iec104Point, typeID, cause uint8, v float64) error {
-	ti := iec104TypeInfo{Kind: 3}
-	c.mu.Lock()
-	if t, ok := c.Typed[p.PointKey]; ok {
-		ti = t
-	}
-	c.Seq++
-	seq := c.Seq
-	c.mu.Unlock()
-	asdu := iec104EncodeASDU(typeID, 1, cause, 0, 1, p.IOA, iec104EncodeValue(v, ti))
-	return c.writeFrame(iec104EncodeAPDU(kind, seq, seq, 0, asdu))
-}
-
-// sendASDUReply 发送一个仅含头部的确认帧。
-func (c *IEC104Ctl) sendASDUReply(kind byte, ufmt byte, typeID, cause uint8, ioa uint32, body []byte) error {
-	c.mu.Lock()
-	seq := c.Seq
-	c.mu.Unlock()
-	asdu := iec104EncodeASDU(typeID, 1, cause, 0, 1, ioa, body)
-	return c.writeFrame(iec104EncodeAPDU(kind, seq, seq, ufmt, asdu))
-}
-
-// writeFrame 写出已编码报文。
-func (c *IEC104Ctl) writeFrame(b []byte) error {
-	c.mu.Lock()
-	conn := c.Conn
-	c.mu.Unlock()
-	if conn == nil {
-		return ErrIEC104Closed
-	}
-	_, err := conn.Write(b)
-	return err
-}
-
-// Params 返回调试连接的参数快照（远端地址与最近截止时间）。
-func (dc *iec104DebugConnect) Params() (string, time.Time) {
-	dc.mu.Lock()
-	defer dc.mu.Unlock()
-	return dc.Addr, dc.Deadline
-}
-
-// Send 向底层连接写入一条原始报文。
-func (dc *iec104DebugConnect) Send(b []byte) (int, error) {
-	dc.mu.Lock()
-	conn := dc.conn
-	dc.last = b
-	dc.mu.Unlock()
-	if conn == nil {
-		return 0, ErrIEC104Closed
-	}
-	return conn.Write(b)
-}
-
-// UnderlyingConn 返回被包装的底层连接。
-func (dc *iec104DebugConnect) UnderlyingConn() net.Conn {
-	dc.mu.Lock()
-	defer dc.mu.Unlock()
-	return dc.conn
-}
-
-// packet 返回最近一次收到/发送的原始报文副本。
-func (dc *iec104DebugConnect) packet() []byte {
-	dc.mu.Lock()
-	defer dc.mu.Unlock()
-	out := make([]byte, len(dc.last))
-	copy(out, dc.last)
 	return out
+}
+
+// pointsByCategory 返回指定数据类别的点位集合。DataCategory: 1=遥信 2=遥测 3=电能 4=遥控 5=遥调。
+func (c *IEC104Ctl) pointsByCategory(cat int) []IEC104Point {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	var out []IEC104Point
+	for _, p := range c.points {
+		if p.Model.DataCategory == cat {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+func pointFloat(key string) float64 {
+	v, _, ok := resolvePointNumeric(key)
+	if !ok {
+		return 0
+	}
+	return v
+}
+
+func pointBool(key string) bool {
+	v, raw, ok := resolvePointNumeric(key)
+	if !ok {
+		return false
+	}
+	if strings.EqualFold(strings.TrimSpace(raw), "true") {
+		return true
+	}
+	return v != 0
+}
+
+func (c *IEC104Ctl) sendInterrogationData(conn asdu.Connect, cause asdu.Cause) {
+	// 遥信 M_SP_NA_1
+	if pts := c.pointsByCategory(1); len(pts) > 0 {
+		infos := make([]asdu.SinglePointInfo, 0, len(pts))
+		for _, p := range pts {
+			infos = append(infos, asdu.SinglePointInfo{
+				Ioa:   asdu.InfoObjAddr(p.IOA),
+				Value: pointBool(p.Key),
+				Qds:   asdu.QDSGood,
+			})
+		}
+		_ = asdu.Single(conn, false, asdu.CauseOfTransmission{Cause: cause}, asdu.CommonAddr(c.CommonAddr), infos...)
+	}
+	// 遥测 M_ME_NC_1
+	if pts := c.pointsByCategory(2); len(pts) > 0 {
+		infos := make([]asdu.MeasuredValueFloatInfo, 0, len(pts))
+		for _, p := range pts {
+			infos = append(infos, asdu.MeasuredValueFloatInfo{
+				Ioa:   asdu.InfoObjAddr(p.IOA),
+				Value: float32(pointFloat(p.Key)),
+				Qds:   asdu.QDSGood,
+			})
+		}
+		_ = asdu.MeasuredValueFloat(conn, false, asdu.CauseOfTransmission{Cause: cause}, asdu.CommonAddr(c.CommonAddr), infos...)
+	}
+	// 电能/累计量 M_IT_NA_1
+	if pts := c.pointsByCategory(3); len(pts) > 0 {
+		infos := make([]asdu.BinaryCounterReadingInfo, 0, len(pts))
+		for _, p := range pts {
+			infos = append(infos, asdu.BinaryCounterReadingInfo{
+				Ioa: asdu.InfoObjAddr(p.IOA),
+				Value: asdu.BinaryCounterReading{
+					CounterReading: int32(pointFloat(p.Key)),
+				},
+			})
+		}
+		_ = asdu.IntegratedTotals(conn, false, asdu.CauseOfTransmission{Cause: cause}, asdu.CommonAddr(c.CommonAddr), infos...)
+	}
+}
+
+// sendCategory push data of one category to a single connection.
+func (c *IEC104Ctl) sendCategory(conn asdu.Connect, cat int, cause asdu.Cause) {
+	switch cat {
+	case 1:
+		if pts := c.pointsByCategory(1); len(pts) > 0 {
+			infos := make([]asdu.SinglePointInfo, 0, len(pts))
+			for _, p := range pts {
+				infos = append(infos, asdu.SinglePointInfo{Ioa: asdu.InfoObjAddr(p.IOA), Value: pointBool(p.Key), Qds: asdu.QDSGood})
+			}
+			_ = asdu.Single(conn, false, asdu.CauseOfTransmission{Cause: cause}, asdu.CommonAddr(c.CommonAddr), infos...)
+		}
+	case 2:
+		if pts := c.pointsByCategory(2); len(pts) > 0 {
+			infos := make([]asdu.MeasuredValueFloatInfo, 0, len(pts))
+			for _, p := range pts {
+				infos = append(infos, asdu.MeasuredValueFloatInfo{Ioa: asdu.InfoObjAddr(p.IOA), Value: float32(pointFloat(p.Key)), Qds: asdu.QDSGood})
+			}
+			_ = asdu.MeasuredValueFloat(conn, false, asdu.CauseOfTransmission{Cause: cause}, asdu.CommonAddr(c.CommonAddr), infos...)
+		}
+	case 3:
+		if pts := c.pointsByCategory(3); len(pts) > 0 {
+			infos := make([]asdu.BinaryCounterReadingInfo, 0, len(pts))
+			for _, p := range pts {
+				infos = append(infos, asdu.BinaryCounterReadingInfo{Ioa: asdu.InfoObjAddr(p.IOA), Value: asdu.BinaryCounterReading{CounterReading: int32(pointFloat(p.Key))}})
+			}
+			_ = asdu.IntegratedTotals(conn, false, asdu.CauseOfTransmission{Cause: cause}, asdu.CommonAddr(c.CommonAddr), infos...)
+		}
+	}
+}
+
+// lastValues tracks last pushed value per point for spontaneous change push.
+var iec104LastMu sync.Mutex
+var iec104LastValues = map[string]string{}
+
+func (c *IEC104Ctl) pushSpontaneousChange() {
+	conns := c.connections()
+	if len(conns) == 0 {
+		return
+	}
+	for _, cat := range []int{1, 2, 3} {
+		pts := c.pointsByCategory(cat)
+		changed := false
+		for _, p := range pts {
+			raw, _, ok := resolvePointNumeric(p.Key)
+			cur := fmt.Sprintf("%v", raw)
+			if !ok {
+				cur = ""
+			}
+			key := c.InterfaceUUID + "|" + strconv.Itoa(p.Model.DataCategory) + "|" + strconv.Itoa(int(p.IOA))
+			iec104LastMu.Lock()
+			prev, seen := iec104LastValues[key]
+			if seen && prev == cur {
+				iec104LastMu.Unlock()
+				continue
+			}
+			if !seen {
+				iec104LastValues[key] = cur
+				iec104LastMu.Unlock()
+				continue // 首次仅建立基线，避免连接瞬间刷屏
+			}
+			iec104LastValues[key] = cur
+			iec104LastMu.Unlock()
+			changed = true
+		}
+		if changed {
+			for _, conn := range conns {
+				c.sendCategory(conn, cat, asdu.Spontaneous)
+			}
+		}
+	}
+	_ = time.Now()
+}
+
+// ---- asdu.CommandHandler 实现 ----
+
+func (c *IEC104Ctl) OnInterrogation(conn asdu.Connect, a *asdu.ASDU, qoi asdu.QualifierOfInterrogation) error {
+	c.sendInterrogationData(conn, asdu.InterrogatedByStation)
+	_ = conn.Send(a.Reply(asdu.ActivationTerm, a.CommonAddr))
+	return nil
+}
+
+func (c *IEC104Ctl) OnCounterInterrogation(conn asdu.Connect, a *asdu.ASDU, qcc asdu.QualifierCountCall) error {
+	c.sendCategory(conn, 3, asdu.RequestByGeneralCounter)
+	_ = conn.Send(a.Reply(asdu.ActivationTerm, a.CommonAddr))
+	return nil
+}
+
+func (c *IEC104Ctl) OnRead(conn asdu.Connect, a *asdu.ASDU, ioa asdu.InfoObjAddr) error {
+	for _, p := range c.points {
+		if asdu.InfoObjAddr(p.IOA) == ioa {
+			c.sendCategory(conn, p.Model.DataCategory, asdu.Request)
+			break
+		}
+	}
+	return nil
+}
+
+func (c *IEC104Ctl) OnClockSync(conn asdu.Connect, a *asdu.ASDU, t time.Time) error {
+	return asdu.ClockSynchronizationCmd(conn, asdu.CauseOfTransmission{Cause: asdu.ActivationCon}, a.CommonAddr, t)
+}
+
+func (c *IEC104Ctl) OnResetProcess(conn asdu.Connect, a *asdu.ASDU, qrp asdu.QualifierOfResetProcessCmd) error {
+	return a.SendReplyMirror(conn, asdu.ActivationCon)
+}
+
+func (c *IEC104Ctl) OnDelayAcquisition(conn asdu.Connect, a *asdu.ASDU, msec uint16) error {
+	return a.SendReplyMirror(conn, asdu.ActivationCon)
+}
+
+func (c *IEC104Ctl) findPoint(ioa asdu.InfoObjAddr) (IEC104Point, bool) {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	for _, p := range c.points {
+		if asdu.InfoObjAddr(p.IOA) == ioa {
+			return p, true
+		}
+	}
+	return IEC104Point{}, false
+}
+
+func writePointValue(pointKey string, value string) {
+	if pointKey == "" {
+		return
+	}
+	f := float64(0)
+	if strings.EqualFold(value, "true") {
+		f = 1
+	} else if strings.EqualFold(value, "false") {
+		f = 0
+	} else if _, err := fmt.Sscanf(value, "%g", &f); err != nil {
+		f = 0
+	}
+	common.SetRealPoint("", pointKey, value, f, common.QualityGood, time.Now(), false, 0)
+}
+
+func (c *IEC104Ctl) OnASDU(conn asdu.Connect, a *asdu.ASDU) error {
+	if a == nil {
+		return nil
+	}
+	// 控制方向激活命令都应答 ACT_CON
+	reply := func() error {
+		return a.SendReplyMirror(conn, asdu.ActivationCon)
+	}
+	switch a.Type {
+	case asdu.C_SC_NA_1, asdu.C_SC_TA_1:
+		cmd := a.GetSingleCmd()
+		if p, ok := c.findPoint(cmd.Ioa); ok {
+			if cmd.Value {
+				writePointValue(p.Key, "true")
+			} else {
+				writePointValue(p.Key, "false")
+			}
+		}
+		return reply()
+	case asdu.C_DC_NA_1, asdu.C_DC_TA_1:
+		cmd := a.GetDoubleCmd()
+		if p, ok := c.findPoint(cmd.Ioa); ok {
+			if cmd.Value == asdu.DCOOn {
+				writePointValue(p.Key, "true")
+			} else {
+				writePointValue(p.Key, "false")
+			}
+		}
+		return reply()
+	case asdu.C_RC_NA_1, asdu.C_RC_TA_1:
+		cmd := a.GetStepCmd()
+		if p, ok := c.findPoint(cmd.Ioa); ok {
+			writePointValue(p.Key, strconv.Itoa(int(cmd.Value)))
+		}
+		return reply()
+	case asdu.C_SE_NA_1, asdu.C_SE_TA_1:
+		cmd := a.GetSetpointNormalCmd()
+		if p, ok := c.findPoint(cmd.Ioa); ok {
+			writePointValue(p.Key, strconv.FormatFloat(float64(cmd.Value)/32767.0, 'f', -1, 64))
+		}
+		return reply()
+	case asdu.C_SE_NB_1, asdu.C_SE_TB_1:
+		cmd := a.GetSetpointCmdScaled()
+		if p, ok := c.findPoint(cmd.Ioa); ok {
+			writePointValue(p.Key, strconv.Itoa(int(cmd.Value)))
+		}
+		return reply()
+	case asdu.C_SE_NC_1, asdu.C_SE_TC_1:
+		cmd := a.GetSetpointFloatCmd()
+		if p, ok := c.findPoint(cmd.Ioa); ok {
+			writePointValue(p.Key, strconv.FormatFloat(float64(cmd.Value), 'f', -1, 64))
+		}
+		return reply()
+	}
+	return nil
 }

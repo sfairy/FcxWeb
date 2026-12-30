@@ -370,11 +370,29 @@ func (c *VideoController) SetVideoStopOrStart() {
 		return
 	}
 	start, _ := c.GetBool("start", true)
+	v, err := c.videoFind(c.GetString("id"), uuid)
+	if err != nil {
+		c.videoFail(err)
+		return
+	}
+	uuid = v.Uuid
 	cfg := videoServer.Config()
 	if start {
-		cfg.UpdateState(uuid, videoServer.VideoStateRunning)
+		if err := videoServer.StartVideoChannel(v.Uuid, v.Name, v.StreamUrl, v.GbCodec, v.ProjectUuid); err != nil {
+			cfg.UpdateState(uuid, videoServer.VideoStateError)
+			c.videoFail(err)
+			return
+		}
+		if v.IsRecord == 1 {
+			if ctl := videoServer.ActiveVideoChannel(uuid); ctl != nil {
+				_ = ctl.BegenRecord("mp4")
+			}
+		}
 	} else {
-		cfg.UpdateState(uuid, videoServer.VideoStateClosed)
+		if err := videoServer.StopVideoChannel(uuid); err != nil {
+			c.videoFail(err)
+			return
+		}
 	}
 	c.videoOK(map[string]interface{}{"uuid": uuid, "state": cfg.GetVideoState(uuid)})
 }
@@ -387,7 +405,24 @@ func (c *VideoController) SnapRTSPStreamToJpg() {
 		return
 	}
 	dir := filepath.Join(c.videoRecordRoot(), "snap")
-	path, err := videoanalysis.SaveSnapshot(dir, uuid, nil, nil)
+	var path string
+	var err error
+	if ctl := videoServer.ActiveVideoChannel(uuid); ctl != nil {
+		path, err = ctl.CaptureSnapshot(dir)
+	} else {
+		var streamURL string
+		if db := models.EnsureDB(); db != nil {
+			var v models.ProjectVideoList
+			if qerr := db.Where("uuid = ?", uuid).First(&v).Error; qerr == nil {
+				streamURL = v.StreamUrl
+			}
+		}
+		if strings.TrimSpace(streamURL) == "" {
+			err = videoanalysis.ErrNoFrame
+		} else {
+			path, err = videoServer.SnapStreamToImage(streamURL, dir, uuid)
+		}
+	}
 	if err != nil {
 		c.videoFail(err)
 		return

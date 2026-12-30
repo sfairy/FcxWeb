@@ -28,6 +28,20 @@ type ModelSpec struct {
 	Interval int
 	// FFmpegPath 可选 ffmpeg 路径
 	FFmpegPath string
+	// ModelPath 模型文件路径
+	ModelPath string
+	// Classes 类别名（逗号分隔或 JSON 数组）
+	Classes string
+	// Threshold 置信度阈值
+	Threshold float64
+	// Rules 规则配置 JSON
+	Rules string
+	// DeviceID 设备编号
+	DeviceID string
+	// DeviceName 设备名称
+	DeviceName string
+	// ProjectUUID 项目编号
+	ProjectUUID string
 }
 
 // Runner 分析执行器接口。
@@ -181,7 +195,15 @@ func (m *Manager) reconcile() {
 		if _, ok := m.sessions[key]; ok {
 			continue
 		}
-		s := newSession(key, model, runners)
+		parts := strings.SplitN(key, "|", 2)
+		channel := ""
+		if len(parts) == 2 {
+			channel = parts[1]
+		}
+		modelID := model.ID
+		s := newSession(key, model, channel, runners, func(active bool) {
+			m.Notify(channel, modelID, active)
+		})
 		m.sessions[key] = s
 		s.start()
 	}

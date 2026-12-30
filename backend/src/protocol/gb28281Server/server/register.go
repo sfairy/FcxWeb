@@ -56,6 +56,7 @@ func (s *Server) handleRegister(msg *sipMessage, peer net.Addr) {
 	}
 	s.mu.Lock()
 	d, ok := s.devices[username]
+	wasOnline := ok && d.Online
 	if !ok {
 		d = &DeviceInfo{ID: username, Name: username, Account: username,
 			Addr: hostFor(peer.String()), Registered: true, Channels: map[string]*ChannelInfo{}}
@@ -65,11 +66,12 @@ func (s *Server) handleRegister(msg *sipMessage, peer net.Addr) {
 	d.LastKeepalive = time.Now()
 	d.Online = true
 	d.Addr = hostFor(peer.String())
+	hooks := s.hooks
 	s.mu.Unlock()
 	s.reply(msg, peer, 200, "OK")
 	s.hub.Publish("register:"+username, []byte("1"))
-	if s.hooks != nil && s.hooks.DeviceOnline != nil && !ok {
-		s.hooks.DeviceOnline(username, true)
+	if hooks != nil && hooks.DeviceOnline != nil && !wasOnline {
+		hooks.DeviceOnline(username, true)
 	}
 }
 
@@ -94,9 +96,54 @@ func (s *Server) handleSubscribe(msg *sipMessage, peer net.Addr) {
 	s.replyEx(msg, peer, 200, "OK", map[string]string{"Subscription-State": "active"})
 }
 
-// processCatalogNotify 处理目录通知/订阅推送。
+// processCatalogNotify 处理目录通知/订阅推送：解析 DeviceList 更新设备通道表。
 func (s *Server) processCatalogNotify(msg *sipMessage, peer net.Addr) {
 	s.reply(msg, peer, 200, "OK")
+	deviceID, chans, err := parseCatalogXML(msg.Body)
+	if err != nil {
+		return
+	}
+	from := sipUser(msg.get("From"))
+	if deviceID == "" {
+		deviceID = from
+	}
+	if deviceID == "" {
+		return
+	}
+	s.mu.Lock()
+	d, ok := s.devices[deviceID]
+	wasOnline := ok && d.Online
+	if !ok {
+		d = &DeviceInfo{ID: deviceID, Name: deviceID, Addr: hostFor(peer.String()), Channels: map[string]*ChannelInfo{}}
+		s.devices[deviceID] = d
+	}
+	if d.Channels == nil {
+		d.Channels = map[string]*ChannelInfo{}
+	}
+	for _, ch := range chans {
+		if ch == nil || ch.ID == "" {
+			continue
+		}
+		if ch.DeviceID == "" {
+			ch.DeviceID = deviceID
+		}
+		d.Channels[ch.ID] = ch
+	}
+	d.Registered = true
+	d.Online = true
+	d.LastKeepalive = time.Now()
+	hooks := s.hooks
+	s.mu.Unlock()
+	if hooks != nil && hooks.DeviceOnline != nil && !wasOnline {
+		hooks.DeviceOnline(deviceID, true)
+	}
+	payload := []byte(deviceID)
+	s.hub.Publish("catalog:"+deviceID, payload)
+	for _, c := range s.cascadeClients() {
+		if c != nil && c.deviceID == deviceID {
+			_ = c.pushCatalogIfChanged(deviceID + ":" + itoa(len(chans)))
+		}
+	}
 }
 
 // getChallenge 返回当前有效的 Digest Challenge nonce，超时则重新生成。

@@ -1,58 +1,76 @@
-// Package DataInterface —— ISMServer 逆向还原（IEC104Interface.go）。
 package DataInterface
 
 import (
 	"context"
+	"log"
 	"sync"
+	"time"
 )
 
-// iec104IfMu / iec104IfCh 为 IEC104 数据接口通道：CloseChan 关闭、
-// resetIEC104InterfaceChan 重建，接口协程以 <-ch 感知关闭。
 var (
-	iec104IfMu sync.Mutex
-	iec104IfCh = make(chan struct{})
+	iec104IfMu           sync.Mutex
+	iec104IfCh           = make(chan struct{})
+	iec104ChanMu         sync.Mutex
+	GIEC104InterfaceChan = make(chan struct{})
+	IEC104Wg             sync.WaitGroup
 )
-
-func IEC104InterfaceCloseChan() {
-	iec104IfMu.Lock()
-	defer iec104IfMu.Unlock()
-	select {
-	case <-iec104IfCh:
-	default:
-		close(iec104IfCh)
-	}
-}
-
-func IEC104InterfaceStart() {
-	iec104IfMu.Lock()
-	ch := iec104IfCh
-	iec104IfMu.Unlock()
-	// 上一次关闭信号残留时重建通道，避免启动即退出。
-	if isIEC104ChanClose() {
-		resetIEC104InterfaceChan()
-		iec104IfMu.Lock()
-		ch = iec104IfCh
-		iec104IfMu.Unlock()
-	}
-	c := &IEC104Ctl{}
-	go func() {
-		select {
-		case <-ch:
-		}
-	}()
-	go func() {
-		dc := &iec104DebugConnect{Addr: c.Addr, Deadline: iec104DeadlineAfter(5e9)}
-		_, _ = dc.Params()
-		select {
-		case <-ch:
-		}
-	}()
-	// 启动 IEC104 数据接口服务循环，失败即退出。
-	_ = c.StartIEC104Server(context.Background())
-}
 
 func resetIEC104InterfaceChan() {
-	iec104IfMu.Lock()
-	defer iec104IfMu.Unlock()
-	iec104IfCh = make(chan struct{})
+	iec104ChanMu.Lock()
+	GIEC104InterfaceChan = make(chan struct{})
+	iec104ChanMu.Unlock()
+}
+
+func getIEC104InterfaceChan() chan struct{} {
+	iec104ChanMu.Lock()
+	defer iec104ChanMu.Unlock()
+	return GIEC104InterfaceChan
+}
+
+// IEC104InterfaceStart 读取 interface_type=4 的接口配置，装配点位并启动 IEC104 从站。
+func IEC104InterfaceStart() {
+	defer IEC104Wg.Done()
+	for {
+		ch := getIEC104InterfaceChan()
+		rows := loadInterfaceRows(4)
+		if len(rows) == 0 {
+			select {
+			case <-ch:
+				return
+			case <-time.After(time.Second):
+				continue
+			}
+		}
+
+		ctx, cancel := context.WithCancel(context.Background())
+		var wg sync.WaitGroup
+		for _, row := range rows {
+			var conf iec104Data
+			if err := parseFlexibleStringJSON(row.InterfaceContent, &conf); err != nil {
+				log.Printf("[IEC104] parse config failed: %s %v", row.InterfaceUuid, err)
+				continue
+			}
+			conf.InterfaceUUID = row.InterfaceUuid
+			conf.InterfaceName = row.InterfaceName
+			conf.ProjectUUID = row.ProjectUuid
+			muids := splitCSV(row.InterfaceDataUuid)
+			points := loadIEC104Points(muids)
+			ctl := newIEC104Ctl(conf, points)
+			log.Printf("[IEC104] interface %s start port=%d addr=%d points=%d", row.InterfaceName, ctl.Port, ctl.CommonAddr, len(points))
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				if err := ctl.Start(ctx); err != nil {
+					log.Printf("[IEC104] server stopped: %v", err)
+				}
+			}()
+		}
+
+		select {
+		case <-ch:
+			cancel()
+			wg.Wait()
+			return
+		}
+	}
 }

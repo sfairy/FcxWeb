@@ -92,13 +92,14 @@ func (s *Server) releaseOtherLiveSessions(deviceID, channelID, keep string) {
 
 // stopSession 停止并清理一路会话。
 func (s *Server) stopSession(key string) {
-	if ls, ok := s.registry.Get(key); ok {
+	ls, ok := s.registry.Get(key)
+	if ok {
 		s.cancelCtx(ls)
 	}
 	s.registry.Delete(key)
 	s.cancelStreamStop(key)
-	if s.hooks != nil && s.hooks.StreamActive != nil {
-		s.hooks.StreamActive("", "", false)
+	if ok && s.hooks != nil && s.hooks.StreamActive != nil {
+		s.hooks.StreamActive(ls.DeviceID, ls.ChannelID, false)
 	}
 	s.hub.Publish("stream-stop:"+key, []byte("1"))
 }

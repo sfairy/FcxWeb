@@ -7,18 +7,26 @@ import (
 	"sync"
 	"time"
 
+	"ISMServer/protocol/HJ212"
 	"ISMServer/protocol/MqttBroken"
 	"ISMServer/protocol/bacnet"
+	"ISMServer/protocol/cjt188"
 	"ISMServer/protocol/comli"
+	"ISMServer/protocol/dlt645"
+	"ISMServer/protocol/dnp3"
 	"ISMServer/protocol/ethernetip"
 	"ISMServer/protocol/fins"
 	"ISMServer/protocol/gb28281Server"
+	"ISMServer/protocol/iec104"
 	"ISMServer/protocol/iec61850"
 	"ISMServer/protocol/modbus"
+	"ISMServer/protocol/mqtt"
 	"ISMServer/protocol/netnode"
 	"ISMServer/protocol/opcua"
+	"ISMServer/protocol/opcuapub"
 	"ISMServer/protocol/plugs"
 	"ISMServer/protocol/sl651"
+	"ISMServer/protocol/snmp"
 	"ISMServer/protocol/websocket"
 	"ISMServer/runstate"
 )
@@ -52,6 +60,14 @@ func startProtocolInfrastructure() {
 	safeProtocolGo("plugs.PlugsGatherStart", plugs.PlugsGatherStart)
 	safeProtocolGo("sl651.SL651TcpServer", sl651.SL651TcpServer)
 	safeProtocolGo("fins.FinsGatherStart", fins.FinsGatherStart)
+	safeProtocolGo("mqtt.MqttGatherStart", mqtt.MqttGatherStart)
+	safeProtocolGo("HJ212.HJ212GatherStart", HJ212.HJ212GatherStart)
+	safeProtocolGo("cjt188.Cjt188GatherStart", cjt188.Cjt188GatherStart)
+	safeProtocolGo("dlt645.DLT645GatherStart", dlt645.DLT645GatherStart)
+	safeProtocolGo("snmp.SnmpServer", snmp.SnmpServer)
+	safeProtocolGo("iec104.Iec104GatherStart", iec104.Iec104GatherStart)
+	safeProtocolGo("dnp3.DNP3GatherStart", dnp3.DNP3GatherStart)
+	safeProtocolGo("opcuapub.StartServer", opcuapub.StartServer)
 	// GB28181 SIP 服务端（B2 批次接线）：conf/gb28181Server.json 存在且 enable=true
 	// 时监听 UDP:5060（contracts/routes.json non_http_services 登记）；
 	// start() 经 sync.Once 幂等，与控制器 GB28181ServerAdvancedControl 的
@@ -81,6 +97,14 @@ func stopProtocolWorkers() {
 	modbus.ModbusCloseChan()
 	opcua.OpcuaCloseChan()
 	netnode.NodeClientCloseChan()
+	mqtt.MqttCloseChan()
+	HJ212.HJ212CloseChan()
+	cjt188.Cjt188CloseChan()
+	dlt645.DLT645CloseChan()
+	snmp.SnmpCloseChan()
+	iec104.IEC104CloseChan()
+	dnp3.DNP3CloseChan()
+	opcuapub.StopServer()
 }
 
 // watchProtocolRole 监视主备角色：切换时重启协议采集（备机接管后重新拉起）。

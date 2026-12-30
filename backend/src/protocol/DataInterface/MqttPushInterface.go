@@ -3,13 +3,16 @@ package DataInterface
 
 import (
 	"context"
+	"log"
 	"sync"
+	"time"
 )
 
 // mqttIfMu / mqttIfCh 为 MQTT 推送数据接口通道。
 var (
 	mqttIfMu sync.Mutex
 	mqttIfCh = make(chan struct{})
+	MqttWg   sync.WaitGroup
 )
 
 func MqttPushInterfaceCloseChan() {
@@ -22,36 +25,80 @@ func MqttPushInterfaceCloseChan() {
 	}
 }
 
+// MqttPushInterfaceStart 读取 interface_type=3 配置，逐个建立 MQTT 推送会话。
 func MqttPushInterfaceStart() {
-	mqttIfMu.Lock()
-	ch := mqttIfCh
-	mqttIfMu.Unlock()
-	// 上一次关闭信号残留时重建通道，避免启动即退出。
-	if isMqttPushChanClose() {
-		resetMqttPushInterfaceChan()
+	for {
 		mqttIfMu.Lock()
-		ch = mqttIfCh
+		ch := mqttIfCh
 		mqttIfMu.Unlock()
-	}
-	c := &MqttPushCtl{}
-	go func() {
+		if isMqttPushChanClose() {
+			resetMqttPushInterfaceChan()
+			mqttIfMu.Lock()
+			ch = mqttIfCh
+			mqttIfMu.Unlock()
+		}
+
+		rows := loadInterfaceRows(3)
+		if len(rows) == 0 {
+			select {
+			case <-ch:
+				return
+			case <-time.After(time.Second):
+				continue
+			}
+		}
+
+		ctx, cancel := context.WithCancel(context.Background())
+		var wg sync.WaitGroup
+		for _, row := range rows {
+			var conf mqttPushData
+			if err := parseFlexibleStringJSON(row.InterfaceContent, &conf); err != nil {
+				log.Printf("[MQTT] parse config failed: %s %v", row.InterfaceUuid, err)
+				continue
+			}
+			conf.InterfaceUUID = row.InterfaceUuid
+			conf.InterfaceName = row.InterfaceName
+			conf.ProjectUUID = row.ProjectUuid
+			conf.Subjects = splitCSV(conf.Subject)
+			conf.Templates = loadTemplates(splitCSV(row.InterfaceDataUuid))
+			ctl := &MqttPushCtl{
+				Host:          conf.Host,
+				Port:          conf.Port.String(),
+				ClientID:      conf.ID,
+				User:          conf.User,
+				Password:      conf.Password,
+				Interval:      durationFromIntervalMs(int(conf.Interval)),
+				Subjects:      conf.Subjects,
+				Templates:     conf.Templates,
+				InterfaceUUID: row.InterfaceUuid,
+				InterfaceName: row.InterfaceName,
+			}
+			log.Printf("[MQTT] interface %s start broker=%s:%s topics=%d tpl=%d", row.InterfaceName, conf.Host, conf.Port, len(conf.Subjects), len(conf.Templates))
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				if err := ctl.MqttClientConnect(ctx); err != nil {
+					log.Printf("[MQTT] connect failed: %v", err)
+					return
+				}
+				_ = ctl.MqttPushPthread(ctx)
+			}()
+		}
+
 		select {
 		case <-ch:
+			cancel()
+			wg.Wait()
+			return
 		}
-	}()
-	// 启动 MQTT 推送数据接口：先连接 Broker，再运行推送线程，失败即退出。
-	_ = c.MqttClientConnect(context.Background())
-	_ = c.MqttPushPthread(context.Background())
+	}
 }
 
 // isMqttPushChanClose 报告 MQTT 推送接口通道是否已关闭。
 func isMqttPushChanClose() bool {
-	select {
-	case <-mqttIfCh:
-		return true
-	default:
-		return false
-	}
+	mqttIfMu.Lock()
+	defer mqttIfMu.Unlock()
+	return isChanClose(mqttIfCh)
 }
 
 // mqttPushRuntimeEvent 上报一次 MQTT 推送运行事件（通道关闭时清理状态）。
@@ -59,9 +106,17 @@ func mqttPushRuntimeEvent() {
 	if !isMqttPushChanClose() {
 		return
 	}
-	c := &MqttPushCtl{}
-	c.onConnectionLost(ErrMqttPushClosed)
+	mqttPushRuntimeStateMu.Lock()
+	if mqttPushRuntimeCtl != nil {
+		mqttPushRuntimeCtl.onConnectionLost(ErrMqttPushClosed)
+	}
+	mqttPushRuntimeStateMu.Unlock()
 }
+
+var (
+	mqttPushRuntimeStateMu sync.Mutex
+	mqttPushRuntimeCtl     *MqttPushCtl
+)
 
 func resetMqttPushInterfaceChan() {
 	mqttIfMu.Lock()

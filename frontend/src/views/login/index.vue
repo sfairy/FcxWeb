@@ -142,7 +142,7 @@ export default {
           vm54.logging = true;
           var local58 = vm54,
             local59 = vm54.form.getFieldValue("name"),
-            local60 = local17()(vm54.form.getFieldValue("password")),
+            local60 = local17.a(vm54.form.getFieldValue("password")),
             local61 = vm54.form.getFieldValue("autologin");
           local61 && (localStorage.setItem("autologin", local61), localStorage.setItem("User", local59), localStorage.setItem("Password", local60));
           module_12.m(local59, local60).then(vm54.afterLogin).catch(function () {

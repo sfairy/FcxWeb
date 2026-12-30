@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"sync"
 	"time"
 )
@@ -26,9 +27,14 @@ func NewMonibuca(baseDir, config string) *Monibuca {
 }
 
 func (m *Monibuca) binary() string {
-	for _, name := range []string{"MonibucaServer", "MonibucaServer.exe"} {
+	names := []string{"MonibucaServer", "MonibucaServer.exe"}
+	if runtime.GOOS != "windows" {
+		// 原始包仅交付 Windows PE 版本；Linux/macOS 不得尝试执行 PE 文件。
+		names = []string{"MonibucaServer"}
+	}
+	for _, name := range names {
 		p := ResolveVendorBin(m.BaseDir, name)
-		if st, err := os.Stat(p); err == nil && !st.IsDir() {
+		if st, err := os.Stat(p); err == nil && !st.IsDir() && binaryCompatibleWithHost(p) {
 			return p
 		}
 	}

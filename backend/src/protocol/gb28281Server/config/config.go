@@ -65,22 +65,41 @@ func (c *CascadeConfig) DisplayManufacturer() string {
 
 // Config GB28181 服务端配置。
 type Config struct {
-	Enable         bool          `json:"enable"`
-	SipIp          string        `json:"sipIp"`
-	SipPort        int           `json:"sipPort"`
-	ServerId       string        `json:"serverId"`
-	Realm          string        `json:"realm"`
-	Username       string        `json:"username"`
-	Password       string        `json:"password"`
-	MediaIp        string        `json:"mediaIp"`
-	MediaPortStart int           `json:"mediaPortStart"`
-	MediaPortEnd   int           `json:"mediaPortEnd"`
-	RecordEnable   bool          `json:"recordEnable"`
-	RecordPath     string        `json:"recordPath"`
-	Cascade        CascadeConfig `json:"cascade"`
-	SipTransport   string        `json:"sipTransport"`
-	SipVersion     string        `json:"sipVersion"`
-	AudioEnable    bool          `json:"audioEnable"`
+	Enable          bool          `json:"enable"`
+	SipIp           string        `json:"sipIp"`
+	SipPort         int           `json:"sipPort"`
+	ServerId        string        `json:"serverId"`
+	Realm           string        `json:"realm"`
+	Username        string        `json:"username"`
+	Password        string        `json:"password"`
+	MediaIp         string        `json:"mediaIp"`
+	MediaPortStart  int           `json:"mediaPortStart"`
+	MediaPortEnd    int           `json:"mediaPortEnd"`
+	RecordEnable    bool          `json:"recordEnable"`
+	RecordPath      string        `json:"recordPath"`
+	Cascade         CascadeConfig `json:"cascade"`
+	SipTransport    string        `json:"sipTransport"`
+	SipVersion      string        `json:"sipVersion"`
+	AudioEnable     bool          `json:"audioEnable"`
+	InviteMode      string        `json:"inviteMode"`
+	RegisterExpire  int           `json:"registerExpire"`
+	KeepaliveFactor int           `json:"keepaliveFactor"`
+	HttpFlvPrefix   string        `json:"httpFlvPrefix"`
+	RtmpEnable      bool          `json:"rtmpEnable"`
+	RtmpListenAddr  string        `json:"rtmpListenAddr"`
+	WsEnable        bool          `json:"wsEnable"`
+	HlsEnable       bool          `json:"hlsEnable"`
+	WebrtcEnable    bool          `json:"webrtcEnable"`
+	HlsListAddr     string        `json:"hlsListAddr"`
+	WsListenAddr    string        `json:"wsListenAddr"`
+	PlayTokenTTL    int           `json:"playTokenTTL"`
+	PersistPath     string        `json:"persistPath"`
+	TraceEnable     bool          `json:"traceEnable"`
+	TracePath       string        `json:"tracePath"`
+	GopCache        bool          `json:"gopCache"`
+	ReplayGuard     bool          `json:"replayGuard"`
+	MediaTransport  string        `json:"mediaTransport"`
+	MediaTcpSetup   string        `json:"mediaTcpSetup"`
 }
 
 // EffectiveMediaIP 返回流媒体对外 IP：显式配置优先，缺省按 SIP 监听地址推导
@@ -165,19 +184,29 @@ func defaultConfigPath() string { return filepath.Join(confDir, gbConfigFile) }
 // DefaultConfig 返回缺省配置：未加载到文件时使用。
 func DefaultConfig() *Config {
 	return &Config{
-		Enable:         true,
-		SipIp:          "0.0.0.0",
-		SipPort:        5060,
-		Realm:          "4403000000",
-		Username:       "34020000000000000001",
-		Password:       "admin123",
-		MediaIp:        "",
-		MediaPortStart: 30000,
-		MediaPortEnd:   30500,
-		RecordEnable:   true,
-		RecordPath:     "data/record",
-		SipTransport:   "UDP",
-		SipVersion:     "2.0",
+		Enable:          true,
+		SipIp:           "0.0.0.0",
+		SipPort:         5060,
+		Realm:           "4403000000",
+		Username:        "34020000000000000001",
+		Password:        "admin123",
+		MediaIp:         "",
+		MediaPortStart:  30000,
+		MediaPortEnd:    30500,
+		RecordEnable:    true,
+		RecordPath:      "data/record",
+		SipTransport:    "UDP",
+		SipVersion:      "2.0",
+		AudioEnable:     true,
+		InviteMode:      "ondemand",
+		RegisterExpire:  3600,
+		KeepaliveFactor: 3,
+		HttpFlvPrefix:   "/gb28181/hdl/",
+		RtmpEnable:      true,
+		RtmpListenAddr:  ":1935",
+		WsEnable:        true,
+		HlsEnable:       true,
+		WebrtcEnable:    true,
 		Cascade: CascadeConfig{
 			CatalogCycle: 60,
 		},
@@ -185,31 +214,46 @@ func DefaultConfig() *Config {
 }
 
 var (
-	loadOnce sync.Once
-	loaded   *Config
-	loadErr  error
+	loadMu  sync.Mutex
+	loaded  *Config
+	loadErr error
 )
 
-// LoadConfig 加载并缓存 conf/gb28181Server.json；文件缺失时返回缺省配置。
+// LoadConfig 加载 conf/gb28181Server.json；文件缺失时返回缺省配置。
+// 每次读取文件以保证 SaveConfig 后热重载生效。
 func LoadConfig() (*Config, error) {
-	loadOnce.Do(func() {
-		b, err := os.ReadFile(defaultConfigPath())
-		if err != nil {
-			if os.IsNotExist(err) {
-				loaded = DefaultConfig()
-				return
-			}
-			loadErr = err
-			return
+	loadMu.Lock()
+	defer loadMu.Unlock()
+	b, err := os.ReadFile(defaultConfigPath())
+	if err != nil {
+		if os.IsNotExist(err) {
+			loaded = DefaultConfig()
+			loadErr = nil
+			return loaded, nil
 		}
-		cfg := &Config{}
-		if err := json.Unmarshal(b, cfg); err != nil {
-			loadErr = err
-			return
-		}
-		loaded = cfg
-	})
-	return loaded, loadErr
+		loadErr = err
+		return loaded, loadErr
+	}
+	cfg := DefaultConfig()
+	if err := json.Unmarshal(b, cfg); err != nil {
+		loadErr = err
+		return loaded, loadErr
+	}
+	if strings.TrimSpace(cfg.RtmpListenAddr) == "" {
+		cfg.RtmpListenAddr = ":1935"
+	}
+	if cfg.Cascade.CatalogCycle <= 0 {
+		cfg.Cascade.CatalogCycle = 60
+	}
+	if cfg.RegisterExpire <= 0 {
+		cfg.RegisterExpire = 3600
+	}
+	if cfg.KeepaliveFactor <= 0 {
+		cfg.KeepaliveFactor = 3
+	}
+	loaded = cfg
+	loadErr = nil
+	return loaded, nil
 }
 
 // SaveConfig 原子写回配置文件。

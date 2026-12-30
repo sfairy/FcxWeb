@@ -265,7 +265,7 @@ export default {
           var vm66 = this,
             record67 = {
               uuid: local65.uuid,
-              password: local11()(this.exportOptions.password),
+              password: local11.a(this.exportOptions.password),
               includeHistory: this.exportOptions.includeHistory,
               includeAlarms: this.exportOptions.includeAlarms,
               includeJournals: this.exportOptions.includeJournals

@@ -603,7 +603,7 @@ export default {
             var local125 = parseInt(local123[local124]);
             !isNaN(local125) && local125 >= 0 && local125 <= 6 && vm120.TaskExecPlan.push(local125);
           }
-          local121 = local6()(local122[2] + ":" + local122[1] + ":" + local122[0], "HH:mm:ss");
+          local121 = local6.a(local122[2] + ":" + local122[1] + ":" + local122[0], "HH:mm:ss");
         }
       }
       if (vm120.TaskContent = param119.TaskContent, vm120.TaskContent == 5) try {
@@ -656,7 +656,7 @@ export default {
             record144.data.CronExpression = vm141.PlanForm.getFieldValue("TaskTime");
             record144.data.TaskType = 1;
           } else {
-            var local145 = local6()(vm141.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
+            var local145 = local6.a(vm141.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
             if ((local145 = local145.split(":")).length != 3) return;
             var local146 = local145[2] + " " + local145[1] + " " + local145[0] + " * *";
             vm141.TaskExecPlan.length == 0 ? local146 += " ?" : local146 = local146 + " " + vm141.TaskExecPlan.join(",");
@@ -704,7 +704,7 @@ export default {
             record160.CronExpression = vm157.PlanForm.getFieldValue("TaskTime");
             record160.TaskType = 1;
           } else {
-            var local161 = local6()(vm157.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
+            var local161 = local6.a(vm157.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
             if ((local161 = local161.split(":")).length != 3) return;
             var local162 = local161[2] + " " + local161[1] + " " + local161[0] + " * *";
             vm157.TaskExecPlan.length == 0 ? local162 += " ?" : local162 = local162 + " " + vm157.TaskExecPlan.join(",");

@@ -409,8 +409,8 @@ var record72 = {
         this.EditForm.validateFields(function (param189) {
           if (!param189) {
             var record190 = {
-              oldPassword: local81()(vm185.EditForm.getFieldValue("OldPassword")),
-              newPassword: local81()(vm185.EditForm.getFieldValue("ConfirmPassword"))
+              oldPassword: local81.a(vm185.EditForm.getFieldValue("OldPassword")),
+              newPassword: local81.a(vm185.EditForm.getFieldValue("ConfirmPassword"))
             };
             vm186.messageShowLoad = true;
             module_75.g(record190).then(function (param193) {

@@ -97,7 +97,7 @@ export default {
           vm70.logging = true;
           var local74 = vm70,
             local75 = vm70.form.getFieldValue("name"),
-            local76 = local35()(vm70.form.getFieldValue("password"));
+            local76 = local35.a(vm70.form.getFieldValue("password"));
           localStorage.setItem("phoneUser", local75);
           localStorage.setItem("phonePassword", local76);
           module_31.m(local75, local76).then(vm70.afterLogin).catch(function () {

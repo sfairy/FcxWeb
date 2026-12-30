@@ -33,6 +33,7 @@ import (
 	"ISMServer/config"
 	"ISMServer/license"
 	"ISMServer/models"
+	"ISMServer/native"
 	"ISMServer/runstate"
 	"ISMServer/security/devicecert"
 	"ISMServer/task"
@@ -405,6 +406,18 @@ func Main() {
 
 	// 后台任务总线（采集调度/报警处理/历史落库/协议接口，内部全部协程化）
 	task.StartAllInterface()
+
+	// 外部媒体服务：按 vendorBin 资产与平台条件拉起 MonibucaServer，退出时停止。
+	// 资产缺失或平台不匹配（原包 MonibucaServer 仅 Windows）仅告警，不阻断 HTTP 服务。
+	mediaCtx, mediaCancel := context.WithCancel(context.Background())
+	defer mediaCancel()
+	mediaServer := native.NewMonibuca(".", filepath.Join("conf", "MonibucaServer.yaml"))
+	if err := mediaServer.Start(mediaCtx); err != nil {
+		log.Printf("[media] MonibucaServer 未启动: %v", err)
+	} else {
+		log.Printf("[media] MonibucaServer 已启动")
+		defer func() { _ = mediaServer.Stop() }()
+	}
 
 	// 调试服务器
 	debugServer()

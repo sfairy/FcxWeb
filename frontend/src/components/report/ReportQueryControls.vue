@@ -203,19 +203,19 @@ export default {
       return fn2172(this.value.dataUuids || this.value.dataUuidsText);
     },
     rangePickerValue: function () {
-      var local2207 = this.value.startTime ? local2170()(this.value.startTime) : null,
-        local2208 = this.value.endTime ? local2170()(this.value.endTime) : null;
+      var local2207 = this.value.startTime ? local2170.a(this.value.startTime) : null,
+        local2208 = this.value.endTime ? local2170.a(this.value.endTime) : null;
       return local2207 && local2208 && local2207.isValid() && local2208.isValid() ? [local2207, local2208] : [];
     },
     periodDateValue: function () {
-      var local2211 = this.value.periodDate ? local2170()(this.value.periodDate) : local2170()();
+      var local2211 = this.value.periodDate ? local2170.a(this.value.periodDate) : local2170.a();
       return local2211.isValid() ? local2211 : null;
     },
     shiftStartValue: function () {
-      return this.value.shift && this.value.shift.start ? local2170()(this.value.shift.start, "HH:mm") : null;
+      return this.value.shift && this.value.shift.start ? local2170.a(this.value.shift.start, "HH:mm") : null;
     },
     shiftEndValue: function () {
-      return this.value.shift && this.value.shift.end ? local2170()(this.value.shift.end, "HH:mm") : null;
+      return this.value.shift && this.value.shift.end ? local2170.a(this.value.shift.end, "HH:mm") : null;
     }
   },
   watch: {
@@ -356,7 +356,7 @@ export default {
         startTime: "custom" === param2271 ? this.value.startTime : "",
         endTime: "custom" === param2271 ? this.value.endTime : ""
       });else {
-        var local2272 = local2170()();
+        var local2272 = local2170.a();
         this.emitValue({
           range: param2271,
           startTime: local2272.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
@@ -377,7 +377,7 @@ export default {
       });
     },
     changePeriodType: function (param2285) {
-      var local2286 = local2170()();
+      var local2286 = local2170.a();
       "custom" !== param2285 || this.value.startTime ? this.emitValue({
         periodType: param2285,
         periodDate: this.value.periodDate || local2286.format("YYYY-MM-DD"),

@@ -640,7 +640,7 @@ export default {
     },
     durationOf: function (param109) {
       if (!param109) return "-";
-      var local110 = local15()(param109);
+      var local110 = local15.a(param109);
       if (!local110.isValid()) return "-";
       var local111 = Math.max(0, Math.floor((this.nowTick - local110.valueOf()) / 60000));
       if (local111 < 1) return this.zh ? "刚刚" : "just now";
@@ -677,7 +677,7 @@ export default {
     },
     isCleared: function (param125) {
       if (!param125 || !param125.ClearTime) return false;
-      var local126 = local15()(param125.ClearTime);
+      var local126 = local15.a(param125.ClearTime);
       return !!local126.isValid() && local126.year() > 2007;
     },
     statusOf: function (param129) {

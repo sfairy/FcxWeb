@@ -84,8 +84,13 @@ func finishHistoryDataBatch(batch []*HistoryDataRecord) error {
 		}
 		if influxClient != nil {
 			if err := influxClient.WritePoint("history",
-				map[string]string{"device_uuid": rec.DeviceUUID, "data_uuid": rec.DataUUID},
-				map[string]string{"value": rec.DataValue}, rec.RecordTime); err != nil {
+				map[string]string{"device_uuid": rec.DeviceUUID, "data_uuid": rec.DataUUID, "project_uuid": rec.ProjectUUID},
+				map[string]string{
+					"value":       rec.DataValue,
+					"device_name": rec.DeviceName,
+					"data_name":   rec.DataName,
+					"data_unit":   rec.DataUnit,
+				}, rec.RecordTime); err != nil {
 				log.Printf("[common] influx 双写失败: %v", err)
 			}
 		}

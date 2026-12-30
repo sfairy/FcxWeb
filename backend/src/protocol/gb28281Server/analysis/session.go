@@ -24,6 +24,10 @@ type session struct {
 	key  string
 	spec sessionSpec
 
+	model   ModelSpec
+	runners []Runner
+	notify  func(active bool)
+
 	cancel   context.CancelFunc
 	done     chan struct{}
 	started  bool
@@ -31,22 +35,25 @@ type session struct {
 }
 
 // newSession 创建会话；runnerIdx 为选中的执行器下标。
-func newSession(key string, model ModelSpec, runners []Runner) *session {
+func newSession(key string, model ModelSpec, channel string, runners []Runner, notify func(active bool)) *session {
 	idx := 0
 	if len(runners) > 0 {
-		idx = hashIndex(model.ID, len(runners))
+		idx = hashIndex(model.ID+channel, len(runners))
 	}
 	return &session{
 		key: key,
 		spec: sessionSpec{
 			key:      key,
 			modelID:  model.ID,
-			channel:  firstChannel(model.ChannelIDs),
+			channel:  channel,
 			engine:   model.Engine,
 			interval: model.Interval,
 			runner:   idx,
 		},
-		done: make(chan struct{}),
+		model:   model,
+		runners: runners,
+		notify:  notify,
+		done:    make(chan struct{}),
 	}
 }
 
@@ -73,7 +80,6 @@ func (s *session) stop() {
 		if s.cancel != nil {
 			s.cancel()
 		}
-		s.sleep(defaultSessionDepth)
 		close(s.done)
 	})
 }
@@ -83,27 +89,60 @@ func (s *session) run(ctx context.Context) {
 		if r := recover(); r != nil {
 			s.logWarning(fmt.Sprintf("session %s panic: %v", s.key, r))
 		}
+		if s.notify != nil {
+			s.notify(false)
+		}
 		if s.cancel != nil {
 			s.cancel()
 		}
 	}()
-	s.consume(ctx)
+	if s.notify != nil {
+		s.notify(true)
+	}
+	if len(s.runners) == 0 {
+		<-ctx.Done()
+		return
+	}
+	idx := s.spec.runner
+	if idx < 0 || idx >= len(s.runners) || s.runners[idx] == nil {
+		idx = 0
+	}
+	spec := s.model
+	if s.spec.channel != "" {
+		spec.ChannelIDs = []string{s.spec.channel}
+	}
+	s.consume(ctx, s.runners[idx], spec)
 }
 
-// consume 消费循环：按间隔抽帧送入执行器，退出时通知管理器。
-func (s *session) consume(ctx context.Context) {
-	interval := time.Duration(s.spec.interval) * time.Millisecond
-	if interval <= 0 {
-		interval = time.Second
+// consume 驱动真实分析执行器，直到上下文取消或执行器返回。
+func (s *session) consume(ctx context.Context, runner Runner, spec ModelSpec) {
+	if runner == nil {
+		<-ctx.Done()
+		return
 	}
-	ticker := time.NewTicker(interval)
-	defer ticker.Stop()
+	errCh := make(chan error, 1)
+	go func() {
+		defer func() {
+			if r := recover(); r != nil {
+				s.logWarning(fmt.Sprintf("session %s runner panic: %v", s.key, r))
+			}
+			close(errCh)
+		}()
+		if err := runner.Run(ctx, spec); err != nil {
+			s.logWarning(fmt.Sprintf("session %s runner exit: %v", s.key, err))
+		}
+	}()
 	for {
 		select {
 		case <-ctx.Done():
+			s.sleep(defaultSessionDepth)
 			return
-		case <-ticker.C:
-			s.logInfo(fmt.Sprintf("session %s tick engine=%s", s.key, s.spec.engine))
+		case <-s.done:
+			return
+		case _, ok := <-errCh:
+			if !ok {
+				return
+			}
 		}
 	}
 }

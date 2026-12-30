@@ -46,11 +46,11 @@
                       </template>
                       <template #filterDropdown="slotProps">
                         <div style="padding: 8px">
-                          <a-input :placeholder="'Search '.concat(value244.dataIndex)" :value="value241[0]" v-ant-ref="function(event251){return searchInput=event251;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(event253) => (value240(event253.target.value?[event253.target.value]:[]))" @pressEnter="() => (handleSearch(value241,value242,dataIndex))">
+                          <a-input :placeholder="'Search '.concat(slotProps.column.dataIndex)" :value="(slotProps.selectedKeys || [])[0]" v-ant-ref="function(event251){return searchInput=event251;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(event253) => (slotProps.setSelectedKeys([event253.target.value]))" @pressEnter="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
                           </a-input>
-                          <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(value241,value242,dataIndex))">
+                          <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
                             {{ " "+$t("readData.Search")+" " }}</a-button>
-                            <a-button size="small" style="width: 90px" @click="() => (handleReset(value243))">
+                            <a-button size="small" style="width: 90px" @click="() => (handleReset(slotProps.clearFilters))">
                               {{ " "+$t("readData.Reset")+" " }}</a-button>
                             </div>
                           </template>
@@ -59,7 +59,7 @@
                             </a-icon>
                           </template>
                           <template #oidName="slotProps">
-                            <template v-if="searchText&&searchedColumn===slotMeta.dataIndex">
+                            <template v-if="searchText&&searchedColumn==='oidName'">
                               <span>
                                 <template v-for="(event265, event266) in slotProps.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
                                   <template v-if="event265.toLowerCase()===searchText.toLowerCase()">

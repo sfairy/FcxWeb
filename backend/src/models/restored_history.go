@@ -360,10 +360,44 @@ func (s *influxHistoryStore) Name() string { return "influx" }
 func (s *influxHistoryStore) querySeries(q *historyQuery) ([]HistoryRow, error) {
 	q = q.normalize()
 	if s.remote == nil {
-		return nil, nil
+		s.remote = newInfluxRemote()
+	}
+	if s.remote == nil {
+		return nil, errHistoryRemoteConfig
+	}
+	if hr, ok := s.remote.(interface {
+		queryHistory(*historyQuery) ([]HistoryRow, error)
+	}); ok {
+		rows, err := hr.queryHistory(q)
+		if err != nil {
+			return nil, err
+		}
+		return fillInfluxHistoryNames(rows, q), nil
 	}
 	stmt := buildInfluxHistoryQuery(q)
-	return s.remote.Query(stmt)
+	rows, err := s.remote.Query(stmt)
+	if err != nil {
+		return nil, err
+	}
+	return fillInfluxHistoryNames(rows, q), nil
+}
+
+// newInfluxHistoryStore 构造带真实远端客户端的 InfluxDB 历史后端。
+func newInfluxHistoryStore() historyStore {
+	return &influxHistoryStore{version: "v2", remote: newInfluxRemote()}
+}
+
+// fillInfluxHistoryNames 远端行缺少设备/点名时用查询条件回填。
+func fillInfluxHistoryNames(rows []HistoryRow, q *historyQuery) []HistoryRow {
+	for i := range rows {
+		if rows[i].DeviceName == "" && q.DeviceUuid != "" {
+			rows[i].DeviceName = q.DeviceUuid
+		}
+		if rows[i].DataName == "" && q.DataUuid != "" {
+			rows[i].DataName = q.DataUuid
+		}
+	}
+	return rows
 }
 
 // QuerySeries 实现 historyStore
@@ -405,11 +439,11 @@ func (s *influxHistoryStore) QueryDifference(q *differenceQuery) (HistoryDiffere
 func newHistoryStore(dataSource string) historyStore {
 	switch strings.ToLower(strings.TrimSpace(dataSource)) {
 	case "influx", "influxdb":
-		return &influxHistoryStore{version: "v2"}
-	case "clickhouse":
-		return &historyLocalStore{backend: "clickhouse", dialect: "clickhouse"}
-	case "mysql":
-		return &historyLocalStore{backend: "mysql", dialect: "mysql"}
+		return newInfluxHistoryStore()
+	case "clickhouse", "ck":
+		return newClickHouseHistoryStore()
+	case "mysql", "mysqldb":
+		return newMysqlHistoryStore()
 	default:
 		return &historyLocalStore{backend: "ts", dialect: "ts"}
 	}
@@ -959,7 +993,7 @@ func GetChartDataHistoryList(q *historyQuery) (*HistoryChartSeries, error) {
 
 // GetChartDataInfluxHistoryList InfluxDB 图表曲线
 func GetChartDataInfluxHistoryList(q *historyQuery) (*HistoryChartSeries, error) {
-	return historyChartDataOf(&influxHistoryStore{version: "v2"}, q)
+	return historyChartDataOf(newInfluxHistoryStore(), q)
 }
 
 // GetChartDataClickHouseHistoryList ClickHouse 图表曲线
@@ -990,7 +1024,7 @@ func GetDataHistoryList(q *historyQuery) ([]HistoryRow, error) {
 
 // GetDataInfluxHistoryList InfluxDB 原始数据列表
 func GetDataInfluxHistoryList(q *historyQuery) ([]HistoryRow, error) {
-	return historyRowsOf(&influxHistoryStore{version: "v2"}, q)
+	return historyRowsOf(newInfluxHistoryStore(), q)
 }
 
 // GetDataClickHouseHistoryList ClickHouse 原始数据列表
@@ -1010,7 +1044,7 @@ func GetDiyDataHistoryList(q *historyQuery) ([]HistoryRow, error) {
 
 // GetDiyDataInfluxHistoryList InfluxDB 自定义点数据列表
 func GetDiyDataInfluxHistoryList(q *historyQuery) ([]HistoryRow, error) {
-	return historyRowsOf(&influxHistoryStore{version: "v2"}, q)
+	return historyRowsOf(newInfluxHistoryStore(), q)
 }
 
 // GetDiyDataClickHouseHistoryList ClickHouse 自定义点数据列表
@@ -1037,7 +1071,7 @@ func GetTsHourDataBatch(q *historyQuery) ([]HourDataBucket, error) {
 
 // GetInfluxHourDataBatch InfluxDB 小时批
 func GetInfluxHourDataBatch(q *historyQuery) ([]HourDataBucket, error) {
-	return hourDataBatchOf(&influxHistoryStore{version: "v2"}, q)
+	return hourDataBatchOf(newInfluxHistoryStore(), q)
 }
 
 // GetClickHouseHourDataBatch ClickHouse 小时批
@@ -1069,7 +1103,7 @@ func GetTsWeeklyDifferenceDataBatch(q *historyQuery) (HistoryDifferenceResult, e
 
 // GetInfluxWeeklyDifferenceDataBatch InfluxDB 周差分批
 func GetInfluxWeeklyDifferenceDataBatch(q *historyQuery) (HistoryDifferenceResult, error) {
-	return weeklyDifferenceOf(&influxHistoryStore{version: "v2"}, q)
+	return weeklyDifferenceOf(newInfluxHistoryStore(), q)
 }
 
 // GetClickHouseWeeklyDifferenceDataBatch ClickHouse 周差分批
@@ -1089,7 +1123,7 @@ func GetTsMonthlyDifferenceDataBatch(q *historyQuery) (HistoryDifferenceResult, 
 
 // GetInfluxMonthlyDifferenceDataBatch InfluxDB 月差分批
 func GetInfluxMonthlyDifferenceDataBatch(q *historyQuery) (HistoryDifferenceResult, error) {
-	return monthlyDifferenceOf(&influxHistoryStore{version: "v2"}, q)
+	return monthlyDifferenceOf(newInfluxHistoryStore(), q)
 }
 
 // GetClickHouseMonthlyDifferenceDataBatch ClickHouse 月差分批
@@ -1114,7 +1148,7 @@ func GetTsDifferenceDataBatch(q *historyQuery) (HistoryDifferenceResult, error) 
 
 // GetInfluxDifferenceDataBatch InfluxDB 差分批
 func GetInfluxDifferenceDataBatch(q *historyQuery) (HistoryDifferenceResult, error) {
-	return differenceDataOf(&influxHistoryStore{version: "v2"}, q)
+	return differenceDataOf(newInfluxHistoryStore(), q)
 }
 
 // GetClickHouseDifferenceDataBatch ClickHouse 差分批
@@ -1139,7 +1173,7 @@ func GetTsDiyDifferenceDataBatch(q *historyQuery) (HistoryDifferenceResult, erro
 
 // GetInfluxDiyDifferenceDataBatch InfluxDB 自定义差分批
 func GetInfluxDiyDifferenceDataBatch(q *historyQuery) (HistoryDifferenceResult, error) {
-	return diyDifferenceDataOf(&influxHistoryStore{version: "v2"}, q)
+	return diyDifferenceDataOf(newInfluxHistoryStore(), q)
 }
 
 // GetClickHouseDiyDifferenceDataBatch ClickHouse 自定义差分批
@@ -1164,7 +1198,7 @@ func GetTsTrendChartData(q *historyQuery) ([]TrendChartPoint, error) {
 
 // GetInfluxTrendChartData InfluxDB 趋势图
 func GetInfluxTrendChartData(q *historyQuery) ([]TrendChartPoint, error) {
-	return trendDataOf(&influxHistoryStore{version: "v2"}, q)
+	return trendDataOf(newInfluxHistoryStore(), q)
 }
 
 // GetClickHouseTrendChartData ClickHouse 趋势图

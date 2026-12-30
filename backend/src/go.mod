@@ -10,7 +10,9 @@ require (
 	github.com/bytedance/sonic v1.15.2
 	github.com/chen-Leo/bacnet v0.1.0
 	github.com/deepch/vdk v0.0.27
+	github.com/eclipse/paho.mqtt.golang v1.4.3
 	github.com/fsnotify/fsnotify v1.8.0
+	github.com/go-sql-driver/mysql v1.8.1
 	github.com/goburrow/serial v0.1.0
 	github.com/golang-jwt/jwt/v5 v5.2.2
 	github.com/gopcua/opcua v0.8.0
@@ -29,6 +31,7 @@ require (
 	github.com/tealeg/xlsx v1.0.5
 	github.com/thinkgos/gomodbus/v2 v2.2.2
 	github.com/tjfoc/gmsm v1.4.1
+	github.com/wendy512/go-iecp5 v1.2.3
 	github.com/wendy512/iec104 v1.0.3
 	github.com/xormplus/xorm v0.0.0-20210822100304-4e1d4fcc1e67
 	github.com/yalue/onnxruntime_go v1.36.0
@@ -67,16 +70,16 @@ require (
 	github.com/djherbis/buffer v1.2.0 // indirect
 	github.com/dlclark/regexp2 v1.7.0 // indirect
 	github.com/dop251/goja v0.0.0-20231024180952-594410467bc6 // indirect
-	github.com/eclipse/paho.mqtt.golang v1.4.3 // indirect
 	github.com/expr-lang/expr v1.17.8 // indirect
 	github.com/fatih/structs v1.1.0 // indirect
+	github.com/gammazero/deque v1.0.0 // indirect
+	github.com/gammazero/workerpool v1.1.3 // indirect
 	github.com/go-faster/city v1.0.1 // indirect
 	github.com/go-faster/errors v0.6.1 // indirect
 	github.com/go-logr/logr v1.4.3 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/go-ole/go-ole v1.2.6 // indirect
 	github.com/go-sourcemap/sourcemap v2.1.3+incompatible // indirect
-	github.com/go-sql-driver/mysql v1.8.1 // indirect
 	github.com/gofrs/uuid/v5 v5.0.0 // indirect
 	github.com/golang/snappy v0.0.4 // indirect
 	github.com/google/pprof v0.0.0-20230309165930-d61513b1440d // indirect
@@ -118,7 +121,6 @@ require (
 	github.com/tklauser/go-sysconf v0.3.12 // indirect
 	github.com/tklauser/numcpus v0.6.1 // indirect
 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
-	github.com/wendy512/go-iecp5 v1.2.3 // indirect
 	github.com/xormplus/builder v0.0.0-20200331055651-240ff40009be // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect

@@ -540,8 +540,8 @@ export default {
       fn32().then(function (param155) {
         if (param155.data.code == 0) {
           for (var local156 = 0; local156 < param155.data.list.length; local156++) {
-            param155.data.list[local156].CreatedAt = local37()(param155.data.list[local156].CreatedAt).format("YYYY-MM-DD HH:mm:ss");
-            param155.data.list[local156].UpdatedAt = local37()(param155.data.list[local156].UpdatedAt).format("YYYY-MM-DD HH:mm:ss");
+            param155.data.list[local156].CreatedAt = local37.a(param155.data.list[local156].CreatedAt).format("YYYY-MM-DD HH:mm:ss");
+            param155.data.list[local156].UpdatedAt = local37.a(param155.data.list[local156].UpdatedAt).format("YYYY-MM-DD HH:mm:ss");
           }
           vm153.dataSource = param155.data.list;
         }

@@ -44,18 +44,19 @@ func initGatherChan() chan struct{} {
 // IEC104CloseChan 关闭采集通知通道，终止采集循环。
 func IEC104CloseChan() {
 	gatherGuard.Lock()
-	defer gatherGuard.Unlock()
-	if gatherGuard.closed || gatherGuard.ch == nil {
-		return
+	if !gatherGuard.closed && gatherGuard.ch != nil {
+		close(gatherGuard.ch)
+		gatherGuard.ch = nil
+		gatherGuard.closed = true
 	}
-	close(gatherGuard.ch)
-	gatherGuard.ch = nil
-	gatherGuard.closed = true
+	gatherGuard.Unlock()
+	stopIEC104Server()
 }
 
 // Iec104GatherStart 触发一轮 IEC104 采集（信号非阻塞投递）。
 func Iec104GatherStart() {
 	ch := initGatherChan()
+	startIEC104Server()
 	select {
 	case ch <- struct{}{}:
 	default:

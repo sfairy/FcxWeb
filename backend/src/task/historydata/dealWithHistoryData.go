@@ -410,13 +410,20 @@ func writeTDengineHistoryData(batch *historyBatch) error {
 	}
 	defer db.Close()
 	_ = taosRestful.TDengineDriver{}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := db.PingContext(ctx); err != nil {
+		log.Printf("[historydata] TDengine 探测失败: %v，%d 条历史降级内置 sqlite", err, len(batch.records))
+		return insertHistoryData(batch.records)
+	}
+	_, _ = db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS devices_history_data_list (record_time TIMESTAMP, project_uuid NCHAR(64), device_uuid NCHAR(64), device_name NCHAR(128), data_uuid NCHAR(64), data_name NCHAR(128), data_value NCHAR(64), data_unit NCHAR(32))`)
 	written := 0
 	for _, rec := range batch.records {
 		if rec == nil {
 			continue
 		}
-		if _, err := db.Exec("INSERT INTO devices_history_data_list (device_uuid, data_uuid, data_value, record_time) VALUES (?, ?, ?, ?)",
-			rec.DeviceUUID, rec.DataUUID, rec.DataValue, rec.RecordTime); err != nil {
+		if _, err := db.ExecContext(ctx, `INSERT INTO devices_history_data_list (record_time, project_uuid, device_uuid, device_name, data_uuid, data_name, data_value, data_unit) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+			rec.RecordTime, rec.ProjectUUID, rec.DeviceUUID, rec.DeviceName, rec.DataUUID, rec.DataName, rec.DataValue, rec.DataUnit); err != nil {
 			log.Printf("[historydata] TDengine 写入失败: %v", err)
 			break
 		}
@@ -444,7 +451,14 @@ func writeClickHouseHistoryData(batch *historyBatch) error {
 		return insertHistoryData(batch.records)
 	}
 	defer conn.Close()
-	b, err := conn.PrepareBatch(context.Background(), "INSERT INTO devices_history_data_list (device_uuid, data_uuid, data_value, record_time)")
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := conn.Ping(ctx); err != nil {
+		log.Printf("[historydata] ClickHouse 探测失败: %v，%d 条历史降级内置 sqlite", err, len(batch.records))
+		return insertHistoryData(batch.records)
+	}
+	_ = conn.Exec(ctx, `CREATE TABLE IF NOT EXISTS devices_history_data_list (record_time DateTime, project_uuid String, device_uuid String, device_name String, data_uuid String, data_name String, data_value String, data_unit String) ENGINE = MergeTree ORDER BY (device_uuid, data_uuid, record_time)`)
+	b, err := conn.PrepareBatch(ctx, "INSERT INTO devices_history_data_list (record_time, project_uuid, device_uuid, device_name, data_uuid, data_name, data_value, data_unit)")
 	if err != nil {
 		log.Printf("[historydata] ClickHouse prepare 失败: %v，%d 条历史降级内置 sqlite", err, len(batch.records))
 		return insertHistoryData(batch.records)
@@ -454,13 +468,18 @@ func writeClickHouseHistoryData(batch *historyBatch) error {
 		if rec == nil {
 			continue
 		}
-		if err := b.Append(rec.DeviceUUID, rec.DataUUID, rec.DataValue, rec.RecordTime); err != nil {
-			log.Printf("[historydata] ClickHouse append 失败: %v", err)
+		if err := b.Append(rec.RecordTime, rec.ProjectUUID, rec.DeviceUUID, rec.DeviceName, rec.DataUUID, rec.DataName, rec.DataValue, rec.DataUnit); err != nil {
+			log.Printf("[historydata] ClickHouse append 失败: %v，%d 条历史降级内置 sqlite", err, len(batch.records))
+			written = -1
 			break
 		}
 		written++
 	}
-	if written < len(batch.records) || b.Send() != nil {
+	if written < 0 {
+		return insertHistoryData(batch.records)
+	}
+	if err := b.Send(); err != nil {
+		log.Printf("[historydata] ClickHouse 提交失败: %v，%d 条历史降级内置 sqlite", err, len(batch.records))
 		return insertHistoryData(batch.records)
 	}
 	return nil
@@ -503,8 +522,13 @@ func writeInfluxHistoryData(batch *historyBatch) error {
 		if rec == nil {
 			continue
 		}
-		tags := map[string]string{"device_uuid": rec.DeviceUUID, "data_uuid": rec.DataUUID}
-		fields := map[string]string{"value": rec.DataValue}
+		tags := map[string]string{"device_uuid": rec.DeviceUUID, "data_uuid": rec.DataUUID, "project_uuid": rec.ProjectUUID}
+		fields := map[string]string{
+			"value":       rec.DataValue,
+			"device_name": rec.DeviceName,
+			"data_name":   rec.DataName,
+			"data_unit":   rec.DataUnit,
+		}
 		if err := client.WritePoint("history", tags, fields, rec.RecordTime); err != nil {
 			if firstErr == nil {
 				firstErr = err

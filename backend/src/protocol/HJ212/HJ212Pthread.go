@@ -14,7 +14,9 @@ import (
 	"sync"
 	"time"
 
+	"ISMServer/models"
 	hj "ISMServer/protocol/HJ212/protocol"
+	common "ISMServer/protocol/common"
 )
 
 // HJ212Ctl 为 HJ212 协议控制器。
@@ -40,12 +42,41 @@ type HJ212DeviceInfo struct {
 // ErrHJ212NoDevice 表示未找到设备。
 var ErrHJ212NoDevice = errors.New("hj212: device not found")
 
-// InitDeviceInfo 从配置装载 HJ212 现场机点表。
+// InitDeviceInfo 从 hj212_devices_data_model 装载 HJ212 现场机点表。
 func (c *HJ212Ctl) InitDeviceInfo() error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if c.Devices == nil {
 		c.Devices = map[string]*HJ212DeviceInfo{}
+	}
+	db := models.DB
+	if db == nil {
+		return nil
+	}
+	var rows []*models.Hj212DevicesDataModel
+	if err := db.Find(&rows).Error; err != nil {
+		return err
+	}
+	for _, row := range rows {
+		if row == nil {
+			continue
+		}
+		mn := strings.TrimSpace(row.EncodeId)
+		if mn == "" {
+			mn = strings.TrimSpace(row.Muid)
+		}
+		if mn == "" {
+			continue
+		}
+		dev := c.Devices[mn]
+		if dev == nil {
+			dev = &HJ212DeviceInfo{MN: mn, ST: "21", CN: "2011", Flag: "7", PW: c.PW}
+			if dev.PW == "" {
+				dev.PW = "200000"
+			}
+			c.Devices[mn] = dev
+		}
+		dev.Points = append(dev.Points, row.Uuid)
 	}
 	return nil
 }
@@ -68,7 +99,9 @@ func (c *HJ212Ctl) HJ212DevicePthread(ctx context.Context, dev *HJ212DeviceInfo)
 			return
 		case <-time.After(time.Second):
 		}
-		return
+		c.mu.Lock()
+		dev.LastAt = time.Now()
+		c.mu.Unlock()
 	}
 }
 
@@ -145,12 +178,12 @@ func (c *HJ212Ctl) ParseCN2051Message(m *hj.Message) error {
 	if c.RealData == nil {
 		c.RealData = map[string]float64{}
 	}
+	now := time.Now()
 	for _, d := range p.Rtdata {
-		var v float64
-		if _, err := parseFloatValue(d.Value); err == nil {
-			v = parseFloatValueOr(d.Value, 0)
-		}
-		c.RealData[m.Header.MN+"|"+d.PolluteCode] = v
+		v := parseFloatValueOr(d.Value, 0)
+		key := m.Header.MN + "|" + d.PolluteCode
+		c.RealData[key] = v
+		common.SetRealPoint(m.Header.MN, d.PolluteCode, d.Value, v, common.QualityGood, now, false, 0)
 	}
 	return nil
 }

@@ -241,7 +241,7 @@ export default {
       }]],
       SelectDateType: "Day",
       SelectDevice: [],
-      SelectDateRange: local66()().format("YYYY-MM-DD"),
+      SelectDateRange: local66.a().format("YYYY-MM-DD"),
       DiyDateValue: module_67.b(),
       SelectAlarmData: [],
       messageShowLoad: false,
@@ -320,7 +320,7 @@ export default {
     },
     chargeDateType: function (param135) {
       var local136 = param135.target.value;
-      this.SelectDateRange = "Day" == local136 ? local66()().format("YYYY-MM-DD") : "Weekly" == local136 ? module_67.c() : "Month" == local136 ? local66()().format("YYYY-MM") : [local66()().add(-1, "day"), local66()()];
+      this.SelectDateRange = "Day" == local136 ? local66.a().format("YYYY-MM-DD") : "Weekly" == local136 ? module_67.c() : "Month" == local136 ? local66.a().format("YYYY-MM") : [local66.a().add(-1, "day"), local66.a()];
     },
     handleExport: function () {
       var vm139 = this;

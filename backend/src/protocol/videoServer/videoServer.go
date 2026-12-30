@@ -3,6 +3,7 @@ package videoServer
 
 import (
 	"ISMServer/protocol/videoServer/localcamera"
+	"errors"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -38,6 +39,7 @@ type VideoCtl struct {
 	frames    uint64
 	bytes     uint64
 	analyzer  AnalyzerSink
+	lastFrame []byte
 	eventCh   chan AlarmEvent
 	lifecycle *sync.WaitGroup
 	done      chan struct{}
@@ -155,10 +157,15 @@ func (v *VideoCtl) Close() error {
 	rec := v.recorder
 	idx := v.index
 	sink := v.analyzer
+	ch := v.eventCh
 	v.recorder = nil
 	v.index = nil
 	v.analyzer = nil
+	v.eventCh = nil
 	v.mu.Unlock()
+	if ch != nil {
+		close(ch)
+	}
 
 	if rec != nil {
 		_ = rec.Close()
@@ -187,8 +194,12 @@ func (v *VideoCtl) InitVideoDevice(uuid, name, url string) error {
 	v.UUID = uuid
 	v.Name = name
 	v.URL = url
-	if v.codec() == "" {
-		v.Codec = "h264"
+	if v.Codec == "" {
+		if c := codecFromURL(v.URL); c != "" {
+			v.Codec = c
+		} else {
+			v.Codec = "h264"
+		}
 	}
 	if v.eventCh == nil {
 		v.eventCh = make(chan AlarmEvent, 16)
@@ -200,6 +211,10 @@ func (v *VideoCtl) InitVideoDevice(uuid, name, url string) error {
 	v.mu.Unlock()
 
 	ctlMu.Lock()
+	if existing, ok := ctlByUUID[uuid]; ok && existing != nil && !existing.isClosed() {
+		ctlMu.Unlock()
+		return nil
+	}
 	ctlByUUID[uuid] = v
 	ctlByName[name] = v
 	ctlMu.Unlock()
@@ -208,6 +223,76 @@ func (v *VideoCtl) InitVideoDevice(uuid, name, url string) error {
 	v.lifecycle.Add(1)
 	go v.VideoGatherPthread()
 	return nil
+}
+
+// StartVideoChannel 启动一路视频通道采集：注册控制块并拉起采集线程。
+func StartVideoChannel(uuid, name, url, codec, project string) error {
+	if strings.TrimSpace(uuid) == "" {
+		return errors.New("video uuid required")
+	}
+	if strings.TrimSpace(url) == "" {
+		return ErrNoStream
+	}
+	ctlMu.Lock()
+	existing := ctlByUUID[uuid]
+	ctlMu.Unlock()
+	if existing != nil && !existing.isClosed() {
+		return nil
+	}
+	vc := &VideoCtl{
+		UUID:      uuid,
+		Name:      name,
+		URL:       url,
+		Codec:     codec,
+		Project:   project,
+		done:      make(chan struct{}),
+		lifecycle: &sync.WaitGroup{},
+		eventCh:   make(chan AlarmEvent, 16),
+	}
+	if err := vc.InitVideoDevice(uuid, name, url); err != nil {
+		return err
+	}
+	Config().UpdateState(uuid, VideoStateRunning)
+	Config().UpdatePthreadState(uuid, 1)
+	return nil
+}
+
+// StopVideoChannel 停止一路视频通道采集并释放控制块。
+func StopVideoChannel(uuid string) error {
+	ctlMu.Lock()
+	vc := ctlByUUID[uuid]
+	ctlMu.Unlock()
+	if vc != nil {
+		_ = vc.EndRecord()
+		_ = vc.Close()
+	}
+	Config().UpdateState(uuid, VideoStateClosed)
+	Config().UpdatePthreadState(uuid, 0)
+	return nil
+}
+
+// ActiveVideoChannel 返回正在运行的视频控制块（不存在或已关闭返回 nil）。
+func ActiveVideoChannel(uuid string) *VideoCtl {
+	ctlMu.Lock()
+	vc := ctlByUUID[uuid]
+	ctlMu.Unlock()
+	if vc == nil || vc.isClosed() {
+		return nil
+	}
+	return vc
+}
+
+// ActiveVideoChannels 返回全部运行中的视频通道 UUID 列表。
+func ActiveVideoChannels() []string {
+	ctlMu.Lock()
+	defer ctlMu.Unlock()
+	out := make([]string, 0, len(ctlByUUID))
+	for uuid, vc := range ctlByUUID {
+		if vc != nil && !vc.isClosed() {
+			out = append(out, uuid)
+		}
+	}
+	return out
 }
 
 // codec 返回当前编码，未设置时按 URL 推断。
@@ -555,6 +640,11 @@ func (v *VideoCtl) localCameraGather(cam LocalCamera, frames int) error {
 		default:
 		}
 		payload := localCameraFrame(cam, i)
+		if len(payload) > 0 {
+			v.mu.Lock()
+			v.lastFrame = append(v.lastFrame[:0], payload...)
+			v.mu.Unlock()
+		}
 		pts := int64(i) * 40
 		if _, err := v.RecordWrite(payload, pts, pts, i%30 == 0); err != nil {
 			lastErr = err
@@ -593,11 +683,63 @@ func (v *VideoCtl) VideoGatherPthread() {
 	defer v.lifecycle.Done()
 	defer Config().UpdatePthreadState(v.UUID, VideoStateClosed)
 	v.mu.Lock()
-	streamURL := strings.ToLower(strings.TrimSpace(v.URL))
+	rawURL := strings.TrimSpace(v.URL)
+	streamURL := strings.ToLower(rawURL)
 	v.mu.Unlock()
 	if strings.HasPrefix(streamURL, "rtsp://") {
-		_ = v.rtspGather()
-		return
+		delay := time.Second
+		for {
+			v.mu.Lock()
+			closed := v.closed
+			v.mu.Unlock()
+			if closed {
+				return
+			}
+			if err := v.rtspGather(); err == nil {
+				return
+			}
+			Config().UpdatePthreadState(v.UUID, VideoStateError)
+			select {
+			case <-closeChan:
+				return
+			case <-v.done:
+				return
+			case <-time.After(delay):
+			}
+			if delay < 30*time.Second {
+				delay *= 2
+			}
+		}
+	}
+	if strings.HasPrefix(streamURL, "localcam://") {
+		cam, ok := parseLocalCameraURL(rawURL)
+		if !ok {
+			if key := strings.TrimPrefix(rawURL, "localcam://"); key != "" {
+				cam, ok = LookupLocalCamera(key)
+			}
+		}
+		if !ok {
+			Config().UpdatePthreadState(v.UUID, VideoStateError)
+			return
+		}
+		ticker := time.NewTicker(40 * time.Millisecond)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-closeChan:
+				return
+			case <-v.done:
+				return
+			case <-ticker.C:
+				v.mu.Lock()
+				closed := v.closed
+				v.mu.Unlock()
+				if closed {
+					return
+				}
+				_ = v.localCameraGather(cam, 1)
+			}
+		}
 	}
 	ticker := time.NewTicker(40 * time.Millisecond)
 	defer ticker.Stop()

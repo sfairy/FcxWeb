@@ -1,13 +1,23 @@
-// External webpack module a06e (id referenced by recovered chunks; definition absent from all 149 chunks).
-// Evidence: docs/analysis/module-destinations.json records sourceMeta.chunk = "external" and no
-// frontend/analysis/deobf/chunk-*.js defines it; frontend-modules.json lists it under external_modules.
-// Its definition lives in the entry bundles static/js/app.d566ded2.js / static/js/vendor.95dcf79f.js
-// (referenced by 原项目/views/index.html), which are not present under 原项目/static/js.
-// Statically imported by 3 source files (e.g. views/application/index.vue, views/menuManager/index.vue, views/project/index.vue); deleting it breaks the build.
-export function a(data) { return { data: { code: 1000, list: Array.isArray(data) ? data : [], data } }; }
-export function b() { return { data: { code: 1000, data: {} } }; }
-export function c() { return { data: { code: 1000, list: [], data: {} } }; }
-export function d() { return { data: { code: 1000, list: [], data: {} } }; }
-export function e() { return { data: { code: 1000, list: [], data: {} } }; }
-export function f() { return { data: { code: 1000, list: [], data: {} } }; }
+// Project API module restored from recovered call sites (views/project, views/application, views/menuManager).
+import * as request from "@/api/services/b775";
+import * as ROUTES from "@/constants/routes";
+
+export function a(data) {
+  return request.g(ROUTES.EXPORTPROJECT, request.b.POST, data, { responseType: "blob" });
+}
+export function b(formData) {
+  return request.g(ROUTES.IMPORTPROJECT, request.b.POST, formData);
+}
+export function c(data) {
+  return request.g(ROUTES.PROJECTADD, request.b.POST, data);
+}
+export function d(data) {
+  return request.g(ROUTES.PROJECTDEL, request.b.POST, data);
+}
+export function e(data) {
+  return request.g(ROUTES.PROJECTEDIT, request.b.POST, data);
+}
+export function f() {
+  return request.g(ROUTES.PROJECTLIST, request.b.POST, {});
+}
 export default { a, b, c, d, e, f };

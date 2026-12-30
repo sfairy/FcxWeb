@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"os/exec"
+	"runtime"
 	"time"
 )
 
@@ -15,19 +16,52 @@ type FFmpeg struct {
 	Timeout time.Duration
 }
 
-// NewFFmpeg locates vendorBin/ffmpeg(.exe) relative to baseDir (or PATH).
+// binaryCompatibleWithHost 拒绝明显属于其他平台的二进制（ELF 只在 Linux 运行，
+// PE 只在 Windows 运行，Mach-O 只在 macOS 运行）；未知/脚本格式放行便于测试与自定义封装。
+func binaryCompatibleWithHost(path string) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+	var head [4]byte
+	n, _ := f.Read(head[:])
+	if n < 4 {
+		return false
+	}
+	isELF := head[0] == 0x7f && head[1] == 'E' && head[2] == 'L' && head[3] == 'F'
+	isPE := head[0] == 'M' && head[1] == 'Z'
+	isMachO := (head[0] == 0xfe && head[1] == 0xed && head[2] == 0xfa) ||
+		(head[0] == 0xcf && head[1] == 0xfa && head[2] == 0xed && head[3] == 0xfe) ||
+		(head[0] == 0xca && head[1] == 0xfe && head[2] == 0xba && head[3] == 0xbe)
+	switch runtime.GOOS {
+	case "linux":
+		return !isPE && !isMachO
+	case "windows":
+		return !isELF && !isMachO
+	case "darwin":
+		return !isELF && !isPE
+	default:
+		return !isELF && !isPE && !isMachO
+	}
+}
+
+// NewFFmpeg locates a host-compatible vendorBin/ffmpeg(.exe) relative to baseDir (or PATH).
 func NewFFmpeg(baseDir string) *FFmpeg {
-	bundled := ResolveVendorBin(baseDir, "ffmpeg")
-	if st, err := os.Stat(bundled); err != nil || st.IsDir() {
-		bundled = ResolveVendorBin(baseDir, "ffmpeg.exe")
+	names := []string{"ffmpeg"}
+	if runtime.GOOS == "windows" {
+		names = []string{"ffmpeg.exe", "ffmpeg"}
 	}
-	if st, err := os.Stat(bundled); err == nil && !st.IsDir() {
-		return &FFmpeg{BinPath: bundled, Timeout: 60 * time.Second}
+	for _, name := range names {
+		bundled := ResolveVendorBin(baseDir, name)
+		if st, err := os.Stat(bundled); err == nil && !st.IsDir() && binaryCompatibleWithHost(bundled) {
+			return &FFmpeg{BinPath: bundled, Timeout: 60 * time.Second}
+		}
 	}
-	if p, err := exec.LookPath("ffmpeg"); err == nil {
+	if p, err := exec.LookPath("ffmpeg"); err == nil && binaryCompatibleWithHost(p) {
 		return &FFmpeg{BinPath: p, Timeout: 60 * time.Second}
 	}
-	return &FFmpeg{BinPath: bundled, Timeout: 60 * time.Second}
+	return &FFmpeg{BinPath: "", Timeout: 60 * time.Second}
 }
 
 func (f *FFmpeg) run(ctx context.Context, args ...string) ([]byte, error) {
@@ -38,6 +72,9 @@ func (f *FFmpeg) run(ctx context.Context, args ...string) ([]byte, error) {
 		if _, lerr := exec.LookPath(f.BinPath); lerr != nil {
 			return nil, errors.New("native: ffmpeg binary not found: " + f.BinPath)
 		}
+	}
+	if !binaryCompatibleWithHost(f.BinPath) {
+		return nil, errors.New("native: ffmpeg binary incompatible with host platform: " + f.BinPath)
 	}
 	if f.Timeout > 0 {
 		var cancel context.CancelFunc

@@ -3,8 +3,18 @@ package DataInterface
 
 import (
 	"context"
+	"encoding/binary"
+	"errors"
+	"io"
+	"log"
 	"net"
+	"strings"
 	"sync"
+	"time"
+
+	"ISMServer/models"
+
+	"github.com/tarm/serial"
 )
 
 // ModbusRTUPushDataCtl 为 RTU 推送侧控制器：串口独占访问由 mu 串行化。
@@ -16,14 +26,26 @@ type ModbusRTUPushDataCtl struct {
 	Device   string
 	LastErr  error
 	ErrCount uint64
+
+	DataBit       int
+	StopBit       int
+	VerifyBit     string
+	UnitID        uint8
+	SlaveAddr     int
+	InterfaceUUID string
+	InterfaceName string
+	ProjectUUID   string
+	Points        []models.ModbusTcpDataPushModel
 }
 
 // modbusRTUIfMu / modbusRTUIfCh 为 Modbus RTU 数据接口通道。
 var (
 	modbusRTUIfMu sync.Mutex
 	modbusRTUIfCh = make(chan struct{})
+	rTUWg         sync.WaitGroup
 )
 
+// ModbusRTUInterfaceCloseChan 关闭 Modbus RTU 接口通道。
 func ModbusRTUInterfaceCloseChan() {
 	modbusRTUIfMu.Lock()
 	defer modbusRTUIfMu.Unlock()
@@ -34,45 +56,79 @@ func ModbusRTUInterfaceCloseChan() {
 	}
 }
 
+// ModbusRTUInterfaceStart 读取 interface_type=6 配置并启动 Modbus RTU 从站。
 func ModbusRTUInterfaceStart() {
-	modbusRTUIfMu.Lock()
-	ch := modbusRTUIfCh
-	modbusRTUIfMu.Unlock()
-	// 上一次关闭信号残留时重建通道，避免启动即退出。
-	if isModbusRTUChanClose() {
-		resetModbusRTUInterfaceChan()
+	for {
 		modbusRTUIfMu.Lock()
-		ch = modbusRTUIfCh
+		ch := modbusRTUIfCh
 		modbusRTUIfMu.Unlock()
-	}
-	c := &ModbusRTUPushDataCtl{}
-	go func() {
+		if isChanClose(ch) {
+			resetModbusRTUInterfaceChan()
+			modbusRTUIfMu.Lock()
+			ch = modbusRTUIfCh
+			modbusRTUIfMu.Unlock()
+		}
+
+		rows := loadInterfaceRows(6)
+		if len(rows) == 0 {
+			select {
+			case <-ch:
+				return
+			case <-time.After(time.Second):
+				continue
+			}
+		}
+
+		ctx, cancel := context.WithCancel(context.Background())
+		var wg sync.WaitGroup
+		for _, row := range rows {
+			var conf modbusrtuData
+			if err := parseFlexibleStringJSON(row.InterfaceContent, &conf); err != nil {
+				log.Printf("[ModbusRTU] parse config failed: %s %v", row.InterfaceUuid, err)
+				continue
+			}
+			ctl := &ModbusRTUPushDataCtl{
+				Port:          conf.SerialPort,
+				Baud:          uint32(conf.SerialPortBaud),
+				DataBit:       int(conf.SerialPortDataBit),
+				StopBit:       int(conf.SerialPortStopBit),
+				VerifyBit:     conf.SerialPortVerifyBit.String(),
+				SlaveAddr:     int(conf.Addr),
+				UnitID:        uint8(conf.Addr),
+				InterfaceUUID: row.InterfaceUuid,
+				InterfaceName: row.InterfaceName,
+				ProjectUUID:   row.ProjectUuid,
+				Points:        loadModbusTcpPoints(splitCSV(row.InterfaceDataUuid)),
+			}
+			log.Printf("[ModbusRTU] interface %s start port=%s baud=%d points=%d", row.InterfaceName, ctl.Port, ctl.Baud, len(ctl.Points))
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				_ = ctl.StartModbusRTUServer(ctx)
+			}()
+		}
+
 		select {
 		case <-ch:
+			cancel()
+			wg.Wait()
+			return
 		}
-	}()
-	// 启动 Modbus RTU 数据接口服务循环，失败即退出。
-	_ = c.StartModbusRTUServer(context.Background())
+	}
 }
 
-// modbusRTUIfCh 已关闭则 true（RTU 通道收到关闭信号）。
+// isModbusRTUChanClose 报告 Modbus RTU 通道是否关闭。
 func isModbusRTUChanClose() bool {
-	select {
-	case <-modbusRTUIfCh:
-		return true
-	default:
-		return false
-	}
+	modbusRTUIfMu.Lock()
+	defer modbusRTUIfMu.Unlock()
+	return isChanClose(modbusRTUIfCh)
 }
 
-// isModbusTcpChanClose 报告 Modbus TCP 接口通道是否已关闭。
+// isModbusTcpChanClose 报告 Modbus TCP 通道是否关闭。
 func isModbusTcpChanClose() bool {
-	select {
-	case <-modbusTcpIfCh:
-		return true
-	default:
-		return false
-	}
+	modbusTcpIfMu.Lock()
+	defer modbusTcpIfMu.Unlock()
+	return isChanClose(modbusTcpIfCh)
 }
 
 func resetModbusRTUInterfaceChan() {
@@ -89,4 +145,254 @@ type ModbusTcpPushDataCtl struct {
 	Device   string
 	LastErr  error
 	ErrCount uint64
+
+	Port          int
+	UnitID        uint8
+	SlaveAddr     int
+	InterfaceUUID string
+	InterfaceName string
+	ProjectUUID   string
+	Listener      net.Listener
+	Points        []models.ModbusTcpDataPushModel
 }
+
+// ---- RTU 编解码与从站服务 ----
+
+func modbusCRC16(data []byte) uint16 {
+	var crc uint16 = 0xFFFF
+	for _, b := range data {
+		crc ^= uint16(b)
+		for i := 0; i < 8; i++ {
+			if crc&1 != 0 {
+				crc = (crc >> 1) ^ 0xA001
+			} else {
+				crc >>= 1
+			}
+		}
+	}
+	return crc
+}
+
+func modbusAppendCRC(frame []byte) []byte {
+	crc := modbusCRC16(frame)
+	return append(frame, byte(crc), byte(crc>>8))
+}
+
+func modbusRTURequestLength(buf []byte) int {
+	if len(buf) < 2 {
+		return 0
+	}
+	fc := buf[1]
+	switch fc {
+	case modbusFCReadCoils, modbusFCReadDiscreteInputs, modbusFCReadHoldingRegisters, modbusFCReadInputRegisters,
+		modbusFCWriteSingleCoil, modbusFCWriteSingleRegister:
+		return 8
+	case modbusFCWriteMultipleRegisters:
+		if len(buf) < 7 {
+			return 0
+		}
+		byteCount := int(buf[6])
+		if byteCount <= 0 || byteCount > 250 {
+			return -1
+		}
+		return 7 + byteCount + 2
+	default:
+		return 8
+	}
+}
+
+func modbusParseRTUFrame(frame []byte) (unit uint8, fc byte, data []byte, ok bool) {
+	if len(frame) < 4 {
+		return 0, 0, nil, false
+	}
+	crc := binary.LittleEndian.Uint16(frame[len(frame)-2:])
+	if modbusCRC16(frame[:len(frame)-2]) != crc {
+		return 0, 0, nil, false
+	}
+	return frame[0], frame[1], frame[2 : len(frame)-2], true
+}
+
+// StartModbusRTUServer 启动 RTU 从站；优先使用注入的 Conn（测试/复用连接），否则打开串口。
+func (c *ModbusRTUPushDataCtl) StartModbusRTUServer(ctx context.Context) error {
+	if c.Conn != nil {
+		return c.serveRTUConn(ctx, c.Conn)
+	}
+	if c.Port == "" {
+		return errors.New("modbus rtu: serial port is empty")
+	}
+	baud := int(c.Baud)
+	if baud == 0 {
+		baud = 9600
+	}
+	size := byte(c.DataBit)
+	if size == 0 {
+		size = 8
+	}
+	stopBits := serial.Stop1
+	if c.StopBit == 2 {
+		stopBits = serial.Stop2
+	}
+	parity := serial.ParityNone
+	switch strings.ToUpper(strings.TrimSpace(c.VerifyBit)) {
+	case "O", "ODD", "1":
+		parity = serial.ParityOdd
+	case "E", "EVEN", "2":
+		parity = serial.ParityEven
+	}
+	sp, err := serial.OpenPort(&serial.Config{
+		Name:        c.Port,
+		Baud:        baud,
+		Size:        size,
+		Parity:      parity,
+		StopBits:    stopBits,
+		ReadTimeout: 200 * time.Millisecond,
+	})
+	if err != nil {
+		c.mu.Lock()
+		c.LastErr = err
+		c.ErrCount++
+		c.mu.Unlock()
+		log.Printf("[ModbusRTU] open %s failed: %v", c.Port, err)
+		return err
+	}
+	defer sp.Close()
+
+	c.mu.Lock()
+	if c.Conn == nil {
+		// 使用包装让串口满足 net.Conn 语义的读写
+		c.Conn = &serialNetConn{port: sp}
+	}
+	conn := c.Conn
+	c.mu.Unlock()
+
+	err = c.serveRTUConn(ctx, conn)
+	if err != nil && !errors.Is(err, net.ErrClosed) && !errors.Is(err, io.EOF) {
+		c.mu.Lock()
+		c.LastErr = err
+		c.ErrCount++
+		c.mu.Unlock()
+	}
+	return err
+}
+
+func (c *ModbusRTUPushDataCtl) serveRTUConn(ctx context.Context, conn net.Conn) error {
+	go func() {
+		<-ctx.Done()
+		_ = conn.Close()
+	}()
+	buf := make([]byte, 0, 512)
+	tmp := make([]byte, 256)
+	for {
+		if ctx.Err() != nil {
+			return nil
+		}
+		n, err := conn.Read(tmp)
+		if n > 0 {
+			buf = append(buf, tmp[:n]...)
+			for len(buf) >= 8 {
+				need := modbusRTURequestLength(buf)
+				if need < 0 {
+					buf = buf[1:]
+					continue
+				}
+				if need == 0 || len(buf) < need {
+					break
+				}
+				frame := append([]byte(nil), buf[:need]...)
+				unit, fc, data, ok := modbusParseRTUFrame(frame)
+				if !ok {
+					buf = buf[1:]
+					continue
+				}
+				buf = buf[need:]
+				resp := c.handleRTUFrame(unit, fc, data)
+				if len(resp) > 0 {
+					resp = modbusAppendCRC(resp)
+					if _, werr := conn.Write(resp); werr != nil {
+						return werr
+					}
+				}
+			}
+			if len(buf) > 1024 {
+				buf = buf[len(buf)-512:]
+			}
+		}
+		if err != nil {
+			if ne, ok := err.(net.Error); ok && ne.Timeout() {
+				continue
+			}
+			if errors.Is(err, io.EOF) && len(buf) == 0 {
+				return nil
+			}
+			return err
+		}
+	}
+}
+
+func (c *ModbusRTUPushDataCtl) handleRTUFrame(unit, fc byte, data []byte) []byte {
+	if len(data) < 4 {
+		return nil
+	}
+	addr := binary.BigEndian.Uint16(data[0:2])
+	qty := binary.BigEndian.Uint16(data[2:4])
+	req := modbusPushRequest{Unit: unit, Fc: fc, Address: addr, Quantity: qty}
+	var (
+		resp []byte
+		exc  byte
+	)
+	switch fc {
+	case modbusFCReadCoils:
+		resp, exc = c.ReadCoilsHander(req)
+	case modbusFCReadDiscreteInputs:
+		resp, exc = c.ReadDiscreteInputsHander(req)
+	case modbusFCReadInputRegisters:
+		resp, exc = c.ReadInputRegistersHander(req)
+	case modbusFCReadHoldingRegisters:
+		resp, exc = c.ReadReadHoldingRegistersHander(req)
+	case modbusFCWriteSingleCoil:
+		resp, exc = c.WriteSingleCoilHander(req, qty)
+	case modbusFCWriteSingleRegister:
+		resp, exc = c.WriteSingleHoldingRegisterHander(req, qty)
+	case modbusFCWriteMultipleRegisters:
+		if len(data) < 5 {
+			return nil
+		}
+		byteCount := int(data[4])
+		if byteCount != int(qty)*2 || len(data) < 5+byteCount {
+			return modbusBuildException(fc, modbusExcIllegalData)
+		}
+		values := make([]uint16, qty)
+		for i := 0; i < int(qty); i++ {
+			values[i] = binary.BigEndian.Uint16(data[5+i*2 : 7+i*2])
+		}
+		resp, exc = c.WriteMupRegisterHander(req, values)
+	default:
+		exc = modbusExcIllegalFunction
+	}
+	if resp == nil {
+		if exc == 0 {
+			exc = modbusExcIllegalData
+		}
+		return []byte{unit, fc | 0x80, exc}
+	}
+	return resp
+}
+
+// serialNetConn 为 tarm/serial 提供 net.Conn 适配。
+type serialNetConn struct {
+	port *serial.Port
+}
+
+func (s *serialNetConn) Read(p []byte) (int, error)         { return s.port.Read(p) }
+func (s *serialNetConn) Write(p []byte) (int, error)        { return s.port.Write(p) }
+func (s *serialNetConn) Close() error                       { return s.port.Close() }
+func (s *serialNetConn) LocalAddr() net.Addr                { return serialAddr("local") }
+func (s *serialNetConn) RemoteAddr() net.Addr               { return serialAddr("remote") }
+func (s *serialNetConn) SetDeadline(t time.Time) error      { return nil }
+func (s *serialNetConn) SetReadDeadline(t time.Time) error  { return nil }
+func (s *serialNetConn) SetWriteDeadline(t time.Time) error { return nil }
+
+type serialAddr string
+
+func (a serialAddr) Network() string { return "serial" }
+func (a serialAddr) String() string  { return string(a) }

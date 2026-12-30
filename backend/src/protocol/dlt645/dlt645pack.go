@@ -13,12 +13,13 @@ package dlt645
 
 import (
 	"bytes"
-
 	"errors"
 	"fmt"
-	"github.com/zcx1218029121/go645"
 	"net"
+	"strings"
 	"time"
+
+	"github.com/zcx1218029121/go645"
 )
 
 // 帧定界与控制码。
@@ -251,11 +252,18 @@ func dlt645OpenConn(cl *dlt645Client) error {
 	return nil
 }
 
-// dlt645Dial 按分组/地址建立 TCP 连接；地址为空时视为复用本地链路。
+// dlt645Dial 按分组/地址建立 TCP 连接；group 为 host:port 时优先作为端点。
 func dlt645Dial(group, addr string) (net.Conn, error) {
-	target := addr
-	if target == "" {
+	target := ""
+	if isDLT645Endpoint(group) {
 		target = group
+	} else if isDLT645Endpoint(addr) {
+		target = addr
+	} else {
+		target = addr
+		if target == "" {
+			target = group
+		}
 	}
 	if target == "" {
 		return nil, errors.New("dlt645: no endpoint")
@@ -265,4 +273,16 @@ func dlt645Dial(group, addr string) (net.Conn, error) {
 		return nil, err
 	}
 	return nc, nil
+}
+
+// isDLT645Endpoint 判断字符串是否形如 host:port。
+func isDLT645Endpoint(s string) bool {
+	s = strings.TrimSpace(s)
+	if !strings.Contains(s, ":") {
+		return false
+	}
+	if _, _, err := net.SplitHostPort(s); err == nil {
+		return true
+	}
+	return strings.HasPrefix(s, ":")
 }

@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strings"
 	"sync"
 	"time"
 
@@ -23,7 +24,7 @@ var (
 	gatherOnce sync.Once
 )
 
-// HJ212CloseChan 关闭采集通道并广播停止信号。
+// HJ212CloseChan 关闭采集通道并停止 TCP 服务端。
 func HJ212CloseChan() {
 	gatherMu.Lock()
 	ch := gatherCh
@@ -33,6 +34,7 @@ func HJ212CloseChan() {
 	default:
 		close(ch)
 	}
+	HJ212TcpServerStop()
 }
 
 // isChanClose 判断通道是否已关闭。
@@ -51,6 +53,13 @@ func isChanClose() bool {
 // resetHJ212Chan 重建采集通道（重启采集时使用）。
 func resetHJ212Chan() {
 	gatherMu.Lock()
+	if gatherCh != nil {
+		select {
+		case <-gatherCh:
+		default:
+			close(gatherCh)
+		}
+	}
 	gatherCh = make(chan struct{})
 	gatherOnce = sync.Once{}
 	gatherMu.Unlock()
@@ -58,25 +67,35 @@ func resetHJ212Chan() {
 
 // HJ212GatherStart 启动 HJ212 采集：拉起 TCP 服务端与逐设备采集线程。
 func HJ212GatherStart() {
+	if isChanClose() {
+		resetHJ212Chan()
+	}
 	gatherMu.Lock()
 	ch := gatherCh
 	gatherMu.Unlock()
-	if isChanClose() {
-		return
-	}
 	// 启动 TCP 接入服务端
-	if err := HJ212TcpServer(defaultHJ212ListenAddr()); err != nil {
+	if err := HJ212TcpServer(defaultHJ212ListenAddr()); err != nil && !strings.Contains(err.Error(), "already started") {
 		hj212Logf("hj212: tcp server start failed: %v", err)
 	}
-	// 逐设备拉起采集线程
+	// 逐设备拉起采集线程（DB 未配置设备时仍保留缺省线程，等待现场机接入）
 	gatherOnce.Do(func() {
 		go func() {
 			ctl := DefaultHJ212Ctl()
 			if err := ctl.InitDeviceInfo(); err != nil {
 				hj212Logf("hj212: init device info failed: %v", err)
 			}
-			for i := 0; i < defaultHJ212Workers; i++ {
-				go ctl.HJ212DevicePthread(gatherCtx(ch), &HJ212DeviceInfo{MN: "dev", PW: defaultHJ212Password()})
+			ctx := gatherCtx(ch)
+			ctl.mu.Lock()
+			devs := make([]*HJ212DeviceInfo, 0, len(ctl.Devices))
+			for _, d := range ctl.Devices {
+				devs = append(devs, d)
+			}
+			ctl.mu.Unlock()
+			if len(devs) == 0 {
+				devs = []*HJ212DeviceInfo{{MN: "dev", PW: defaultHJ212Password()}}
+			}
+			for _, d := range devs {
+				go ctl.HJ212DevicePthread(ctx, d)
 			}
 		}()
 	})

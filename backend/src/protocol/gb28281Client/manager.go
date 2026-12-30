@@ -4,14 +4,17 @@ package gb28281Client
 import (
 	"sort"
 	"sync"
+	"time"
 )
 
 // gbStatus 单台设备的 GB28181 状态。
 type gbStatus struct {
-	DeviceID string
-	ServerID string
-	Online   bool
-	Channels []string
+	DeviceID  string
+	ServerID  string
+	Online    bool
+	Channels  []string
+	LastAlarm string
+	AlarmAt   time.Time
 }
 
 // Manager 管理一组 GB28181 设备客户端的期望态与实际态。
@@ -54,11 +57,46 @@ func (m *Manager) Sync(desired []string) []string {
 	}
 	sort.Strings(removed)
 	for _, id := range desired {
-		if _, ok := m.channels[id]; !ok {
-			m.channels[id] = gbStatus{DeviceID: id}
+		if existing, ok := m.channels[id]; ok {
+			existing.DeviceID = id
+			m.channels[id] = existing
+			continue
 		}
+		m.channels[id] = gbStatus{DeviceID: id}
 	}
 	return removed
+}
+
+// RecordAlarm 登记设备告警载荷并将其标记为在线。
+func (m *Manager) RecordAlarm(deviceID, alarmXML string) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	st := m.channels[deviceID]
+	st.DeviceID = deviceID
+	st.Online = true
+	st.LastAlarm = alarmXML
+	st.AlarmAt = time.Now()
+	m.channels[deviceID] = st
+}
+
+// SetOnline 更新指定设备的在线状态。
+func (m *Manager) SetOnline(deviceID string, online bool) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	st := m.channels[deviceID]
+	st.DeviceID = deviceID
+	st.Online = online
+	m.channels[deviceID] = st
+}
+
+// SetAllOffline 清空全部设备的在线状态。
+func (m *Manager) SetAllOffline() {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	for id, st := range m.channels {
+		st.Online = false
+		m.channels[id] = st
+	}
 }
 
 // desired 由 Manager 内部维护的状态推导当前期望设备 ID 列表（升序）。

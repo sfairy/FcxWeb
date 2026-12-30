@@ -1,10 +1,39 @@
 // Package analysis —— ISMServer 逆向还原（Manager/Runner 扩展，manager_bridge.go 等价物）。
-// 说明：分析包的 manager.go/session.go 已还原同名函数，本文件仅补充
-// 供上层装配使用的桥接入口（模型装载、回调注入），不重复声明已有符号。
 package analysis
 
+import (
+	"context"
+	"sync"
+
+	"ISMServer/protocol/videoanalysis"
+)
+
+// PacketSource 码流包来源（由 GB28181 服务端装配层注入媒体 Hub 订阅）。
+type PacketSource interface {
+	// SubscribePackets 订阅指定通道的分析码流包；返回包通道与取消函数。
+	SubscribePackets(ctx context.Context, channelID, deviceID string) (<-chan videoanalysis.Packet, func(), error)
+}
+
+var (
+	packetSourceMu sync.RWMutex
+	packetSource   PacketSource
+)
+
+// SetPacketSource 注入全局码流包来源（nil 表示清除）。
+func SetPacketSource(src PacketSource) {
+	packetSourceMu.Lock()
+	packetSource = src
+	packetSourceMu.Unlock()
+}
+
+func currentPacketSource() PacketSource {
+	packetSourceMu.RLock()
+	defer packetSourceMu.RUnlock()
+	return packetSource
+}
+
 // AttachPublishSink 注入活跃通道发布回调（上层用于把分析活跃状态推给
-// 报警/联动模块）。二进制确证 Manager 含 publishSink 字段（推断实现经此注入）。
+// 报警/联动模块）。
 func (m *Manager) AttachPublishSink(sink func(channelID, modelID string, active bool)) {
 	m.activeMu.Lock()
 	m.publishSink = sink

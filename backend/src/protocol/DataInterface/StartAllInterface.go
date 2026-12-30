@@ -1,15 +1,26 @@
 // Package DataInterface —— ISMServer 逆向还原。
-// 依据: analysis/symbols.json（pclntab 符号）、analysis/schema.sql（ism.db）
 package DataInterface
 
-// StartAllInterface 顺序启动全部数据接口服务：
-// IEC104 调试/接口、Modbus RTU/TCP 接口、MQTT 推送接口、URL 推送接口。
+import "sync"
+
+// StartAllInterface 并发启动全部数据接口服务：
+// IEC104/Modbus TCP/RTU/MQTT 推送/URL 接入/URL 推送。
 func StartAllInterface() {
-	AllDataInterfaceServer()
-	IEC104InterfaceStart()
-	ModbusRTUInterfaceStart()
-	ModbusTcpInterfaceStart()
-	MqttPushInterfaceStart()
-	UrlInterfaceStart()
-	UrlPushInterfaceStart()
+	var wg sync.WaitGroup
+	workers := []func(){
+		IEC104InterfaceStart,
+		ModbusTcpInterfaceStart,
+		ModbusRTUInterfaceStart,
+		MqttPushInterfaceStart,
+		UrlInterfaceStart,
+		UrlPushInterfaceStart,
+	}
+	for _, start := range workers {
+		wg.Add(1)
+		go func(f func()) {
+			defer wg.Done()
+			f()
+		}(start)
+	}
+	wg.Wait()
 }

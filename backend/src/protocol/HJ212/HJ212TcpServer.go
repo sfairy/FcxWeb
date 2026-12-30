@@ -35,6 +35,22 @@ func hj212ConnKey(mn string) string {
 	return mn
 }
 
+// HJ212TcpServerStop 关闭 HJ212 TCP 接入服务端及全部现场机链路。
+func HJ212TcpServerStop() {
+	tcpMu.Lock()
+	if tcpListener != nil {
+		_ = tcpListener.Close()
+		tcpListener = nil
+	}
+	for k, c := range tcpConns {
+		if c != nil {
+			_ = c.Close()
+		}
+		delete(tcpConns, k)
+	}
+	tcpMu.Unlock()
+}
+
 // HJ212TcpServer 启动 HJ212 TCP 接入服务端（addr 为监听地址）。
 func HJ212TcpServer(addr string) error {
 	tcpMu.Lock()

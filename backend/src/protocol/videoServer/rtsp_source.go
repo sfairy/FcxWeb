@@ -59,6 +59,9 @@ func (v *VideoCtl) rtspGather() error {
 			idx++
 			pts = idx * 40
 		}
+		v.mu.Lock()
+		v.lastFrame = append(v.lastFrame[:0], pkt.Data...)
+		v.mu.Unlock()
 		if _, err := v.RecordWrite(pkt.Data, pts, pts, pkt.IsKeyFrame); err != nil {
 			return err
 		}

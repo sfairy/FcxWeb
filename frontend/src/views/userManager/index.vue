@@ -115,7 +115,7 @@ export default {
         if (!param43) {
           var record44 = {
             Username: vm39.EditForm.getFieldValue("UserName"),
-            password: local14()(vm39.EditForm.getFieldValue("NewPassword")),
+            password: local14.a(vm39.EditForm.getFieldValue("NewPassword")),
             name: vm39.EditForm.getFieldValue("name"),
             phone: vm39.EditForm.getFieldValue("phone"),
             email: vm39.EditForm.getFieldValue("email"),

@@ -714,7 +714,7 @@ var handler675 = function () {
     return {
       range: "last24h",
       periodType: "day",
-      periodDate: local666()().format("YYYY-MM-DD"),
+      periodDate: local666.a().format("YYYY-MM-DD"),
       periodOffset: 0,
       shiftName: "day",
       shift: {
@@ -1075,7 +1075,7 @@ export default {
       datasetOptions: {
         range: "last24h",
         periodType: "day",
-        periodDate: local666()().format("YYYY-MM-DD"),
+        periodDate: local666.a().format("YYYY-MM-DD"),
         shiftName: "day",
         shift: {
           start: "08:00",

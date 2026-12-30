@@ -26,12 +26,13 @@ func appConfSection() (*ini.Section, error) {
 
 // publishNode 一个已发布的 OPC UA 节点。
 type publishNode struct {
-	mu       sync.RWMutex
-	name     string
-	nodeID   string
-	dataType string
-	value    any
-	ts       time.Time
+	mu        sync.RWMutex
+	name      string
+	nodeID    string
+	sourceKey string
+	dataType  string
+	value     any
+	ts        time.Time
 }
 
 // readCurrentValue 直接返回节点当前缓存值。
@@ -88,31 +89,27 @@ func RefreshPublishedNodes() {
 	}
 	publishedMu.RUnlock()
 	for _, n := range nodes {
-		v, ok := snapshot[n.nodeID]
-		if !ok {
+		v, found := snapshot[n.sourceKey]
+		if !found {
+			v, found = snapshot[n.nodeID]
+		}
+		if !found {
 			continue
 		}
 		updatePublishedNodeValue(n, v.Value, n.dataType)
 	}
 }
 
-// StartServer 启动 OPC UA 发布订阅服务：刷新节点并周期推送（降级为日志心跳）。
+// StartServer 启动 OPC UA 发布订阅服务：按配置加载点表并监听 OPC UA 端口。
 func StartServer() {
-	go func() {
-		RefreshPublishedNodes()
-		ticker := time.NewTicker(time.Second)
-		defer ticker.Stop()
-		for range ticker.C {
-			RefreshPublishedNodes()
-		}
-	}()
+	startOpcuaServer()
 }
 
 // buildAddressSpace 组装发布节点地址空间：nodeID → publishNode。
 func buildAddressSpace(items []publishedItem) map[string]*publishNode {
 	out := make(map[string]*publishNode, len(items))
 	for _, item := range items {
-		node := &publishNode{name: sanitizeName(item.Name), nodeID: item.NodeID, dataType: strictPublishedDataType(item.DataType)}
+		node := &publishNode{name: sanitizeName(item.Name), nodeID: item.NodeID, sourceKey: item.NodeID, dataType: strictPublishedDataType(item.DataType)}
 		out[item.NodeID] = node
 	}
 	return out

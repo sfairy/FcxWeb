@@ -26,31 +26,41 @@ var (
 	gatherMu    sync.Mutex
 	gatherCh    = make(chan struct{}, 1)
 	chanClosed  bool
+	gatherRun   bool
 	histMu      sync.Mutex
 	histPending = map[string][]float64{}
 	alarmMu     sync.Mutex
 	alarmState  = map[string]bool{}
 )
 
-// DLT645CloseChan 关闭采集通知通道，终止采集循环。
+// DLT645CloseChan 关闭采集通知通道并停止 TCP 服务端，终止采集循环。
 func DLT645CloseChan() {
 	gatherMu.Lock()
-	defer gatherMu.Unlock()
-	if chanClosed || gatherCh == nil {
-		return
+	if !chanClosed && gatherCh != nil {
+		close(gatherCh)
+		gatherCh = nil
+		chanClosed = true
 	}
-	close(gatherCh)
-	gatherCh = nil
-	chanClosed = true
+	gatherRun = false
+	gatherMu.Unlock()
+	stopDlt645TcpServer()
 }
 
-// DLT645GatherStart 触发一轮 DL/T645 采集。
+// DLT645GatherStart 启动 DL/T645 采集运行时并唤醒一轮采集。
 func DLT645GatherStart() {
 	gatherMu.Lock()
+	if gatherCh == nil || chanClosed {
+		gatherCh = make(chan struct{}, 1)
+		chanClosed = false
+	}
 	ch := gatherCh
+	start := !gatherRun
+	if start {
+		gatherRun = true
+	}
 	gatherMu.Unlock()
-	if ch == nil {
-		return
+	if start {
+		go dlt645GatherLoop(ch)
 	}
 	select {
 	case ch <- struct{}{}:
@@ -62,24 +72,20 @@ func DLT645GatherStart() {
 func resetDLT645Chan() {
 	gatherMu.Lock()
 	defer gatherMu.Unlock()
+	if gatherCh != nil && !chanClosed {
+		close(gatherCh)
+	}
 	gatherCh = make(chan struct{}, 1)
 	chanClosed = false
+	gatherRun = false
 }
 
 // isChanClose 判断采集通道是否已关闭。
 func isChanClose() bool {
 	gatherMu.Lock()
-	ch := gatherCh
+	closed := chanClosed || gatherCh == nil
 	gatherMu.Unlock()
-	if ch == nil {
-		return true
-	}
-	select {
-	case <-ch:
-		return true
-	default:
-		return false
-	}
+	return closed
 }
 
 // waitForGather 阻塞等待采集信号，超时返回 false。
