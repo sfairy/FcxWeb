@@ -1,11 +1,11 @@
 <template>
-<div :class="{&quot;standalone-help&quot;:standaloneHelp}" class="help-page">
+<div :class="{'standalone-help':standaloneHelp}" class="help-page">
   <header class="help-header">
     <a-button icon="arrow-left" @click="closeHelp">
       {{ $t("FlowHelp.back") }}</a-button>
       <strong>
         {{ $t("FlowHelp.title") }}</strong>
-        <a-input allow-clear="" :placeholder="$t(&quot;FlowHelp.search&quot;)" v-model="keyword" class="help-search">
+        <a-input allow-clear="" :placeholder="$t('FlowHelp.search')" v-model="keyword" class="help-search">
           <a-icon slot="prefix" type="search">
           </a-icon>
         </a-input>
@@ -13,7 +13,7 @@
       <div class="help-body">
         <nav class="help-nav">
           <template v-for="event145 in groups">
-            <div :key="&quot;&quot;.concat(event145.category,&quot;-title&quot;)" class="nav-title">
+            <div :key="''.concat(event145.category,'-title')" class="nav-title">
               {{ categoryName(event145.category) }}</div>
               <template v-for="event147 in event145.components">
                 <button :key="event147.type" :class="{active:selected&&selected.type===event147.type}" class="nav-item" @click="(event149) => { selected=event147; }">
@@ -25,7 +25,7 @@
               <template v-if="groups.length">
               </template>
               <template v-else>
-                <a-empty :description="$t(&quot;FlowHelp.noComponents&quot;)">
+                <a-empty :description="$t('FlowHelp.noComponents')">
                 </a-empty>
               </template>
             </nav>
@@ -75,7 +75,7 @@
                                               <template #label="slotProps">
                                                 {{ fieldText(slotIndex,"label") }}</template>
                                                 <template #required="slotProps">
-                                                  <a-tag :color="slotProps?&quot;red&quot;:&quot;default&quot;">
+                                                  <a-tag :color="slotProps?'red':'default'">
                                                     {{ slotProps?$t("FlowHelp.required"):$t("FlowHelp.optional") }}
                                                   </a-tag>
                                                 </template>
@@ -84,7 +84,7 @@
                                                 </a-table>
                                               </template>
                                               <template v-else>
-                                                <a-alert :message="$t(&quot;FlowHelp.noParameters&quot;)" type="info" show-icon="">
+                                                <a-alert :message="$t('FlowHelp.noParameters')" type="info" show-icon="">
                                                 </a-alert>
                                               </template>
                                             </section>
@@ -139,14 +139,14 @@
                                                                       <section>
                                                                         <h2>
                                                                           {{ $t("FlowHelp.notes") }}</h2>
-                                                                          <a-alert :message="docFor(selected).note" :type="selected.unsafe?&quot;warning&quot;:&quot;info&quot;" show-icon="">
+                                                                          <a-alert :message="docFor(selected).note" :type="selected.unsafe?'warning':'info'" show-icon="">
                                                                           </a-alert>
                                                                         </section>
                                                                       </main>
                                                                     </template>
                                                                     <template v-else>
                                                                       <main class="help-detail">
-                                                                        <a-empty :description="$t(&quot;FlowHelp.selectComponent&quot;)">
+                                                                        <a-empty :description="$t('FlowHelp.selectComponent')">
                                                                         </a-empty>
                                                                       </main>
                                                                     </template>

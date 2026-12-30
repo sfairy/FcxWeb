@@ -6,7 +6,7 @@ import os, json, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TPL_DIR = os.path.join(ROOT, "..", "conf", "skill", "templates")
-OUT_DIR = os.path.join(ROOT, "src", "dashboard")
+OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard-tpl")
 
 # 模板组件 shape → amis 呈现方式。仪表盘/列表类映射为 metric/table，
 # 装饰/边框类忽略，文本类映射为标题条。

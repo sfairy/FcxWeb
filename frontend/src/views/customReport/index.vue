@@ -2,8 +2,8 @@
 <div class="report-designer report-workbench">
   <div class="designer-topbar">
     <div class="designer-brand">
-      <a-tooltip :title="$t(&quot;customReport.designerBack&quot;)">
-        <a-button icon="left" :aria-label="$t(&quot;customReport.designerBack&quot;)" class="designer-back" @click="backToList">
+      <a-tooltip :title="$t('customReport.designerBack')">
+        <a-button icon="left" :aria-label="$t('customReport.designerBack')" class="designer-back" @click="backToList">
         </a-button>
       </a-tooltip>
       <div class="designer-title">
@@ -14,7 +14,7 @@
           </span>
         </div>
       </div>
-      <nav :aria-label="$t(&quot;customReport.designerAriaDesignMenu&quot;)" class="designer-menus">
+      <nav :aria-label="$t('customReport.designerAriaDesignMenu')" class="designer-menus">
         <a-dropdown placement="bottomLeft">
           <a-button type="link">
             {{ $t("customReport.designerFileMenu") }}
@@ -140,20 +140,20 @@
                                                 {{ $t("customReport.designerPublish") }}</a-button>
                                               </div>
                                             </div>
-                                            <div :style="designerPaneStyle" ref="&quot;designerBody&quot;" class="designer-body">
+                                            <div :style="designerPaneStyle" ref="designerBody" class="designer-body">
                                               <aside v-show="!leftPanelCollapsed" class="report-explorer">
                                                 <div :title="datasetLabel" class="explorer-dataset">
                                                   <span class="explorer-dataset-name">
                                                     <a-icon type="database">
                                                     </a-icon>
                                                     {{ datasetLabel }}</span>
-                                                    <a-tooltip :title="$t(&quot;customReport.designerCollapseFieldPanel&quot;)">
-                                                      <a-button type="link" size="small" icon="left" :aria-label="$t(&quot;customReport.designerCollapseFieldPanel&quot;)" @click="(event1471) => (togglePanel(&quot;left&quot;))">
+                                                    <a-tooltip :title="$t('customReport.designerCollapseFieldPanel')">
+                                                      <a-button type="link" size="small" icon="left" :aria-label="$t('customReport.designerCollapseFieldPanel')" @click="(event1471) => (togglePanel('left'))">
                                                       </a-button>
                                                     </a-tooltip>
                                                   </div>
                                                   <a-tabs size="small" default-active-key="fields" class="explorer-tabs">
-                                                    <a-tab-pane key="fields" :tab="$t(&quot;customReport.designerFieldsTab&quot;)">
+                                                    <a-tab-pane key="fields" :tab="$t('customReport.designerFieldsTab')">
                                                       <div class="explorer-object">
                                                         <div class="side-heading field-heading">
                                                           <span>
@@ -161,14 +161,14 @@
                                                             <small>
                                                               {{ fields.length }}</small>
                                                             </span>
-                                                            <a-button type="link" size="small" icon="reload" :title="$t(&quot;customReport.designerRefreshFields&quot;)" :loading="fieldsLoading" @click="loadFields">
+                                                            <a-button type="link" size="small" icon="reload" :title="$t('customReport.designerRefreshFields')" :loading="fieldsLoading" @click="loadFields">
                                                             </a-button>
                                                           </div>
-                                                          <a-input-search size="small" :placeholder="$t(&quot;customReport.designerSearchFields&quot;)" allow-clear="" v-model="fieldSearch" class="field-search">
+                                                          <a-input-search size="small" :placeholder="$t('customReport.designerSearchFields')" allow-clear="" v-model="fieldSearch" class="field-search">
                                                           </a-input-search>
                                                           <a-spin :spinning="fieldsLoading">
                                                             <template v-for="event1475 in filteredFields">
-                                                              <div :key="event1475.name" :title="$t(&quot;customReport.designerInsertToCell&quot;)" class="resource-field" @click="(event1477) => (insertField(event1475))">
+                                                              <div :key="event1475.name" :title="$t('customReport.designerInsertToCell')" class="resource-field" @click="(event1477) => (insertField(event1475))">
                                                                 <a-icon type="plus-circle">
                                                                 </a-icon>
                                                                 <span>
@@ -178,13 +178,13 @@
                                                               <template v-if="filteredFields.length">
                                                               </template>
                                                               <template v-else>
-                                                                <a-empty :description="fields.length?$t(&quot;customReport.designerNoMatchingFields&quot;):$t(&quot;customReport.designerNoFields&quot;)">
+                                                                <a-empty :description="fields.length?$t('customReport.designerNoMatchingFields'):$t('customReport.designerNoFields')">
                                                                 </a-empty>
                                                               </template>
                                                             </a-spin>
                                                           </div>
                                                         </a-tab-pane>
-                                                        <a-tab-pane key="formulas" :tab="$t(&quot;customReport.designerFormulasTab&quot;)">
+                                                        <a-tab-pane key="formulas" :tab="$t('customReport.designerFormulasTab')">
                                                           <div class="formula-tools">
                                                             <a-select size="small" show-search="" :filter-option="filterCatalogOption" :default-active-first-option="false" v-model="formulaDraft">
                                                             </a-select>
@@ -199,7 +199,7 @@
                                                                     {{ selectedFormulaSyntax }}</code>
                                                                     <p class="formula-doc-desc">
                                                                       {{ selectedFormulaDoc.desc }}</p>
-                                                                      <template v-if="selectedFormulaDoc.group===$t(&quot;customReport.designerFormulaGroupStat&quot;)">
+                                                                      <template v-if="selectedFormulaDoc.group===$t('customReport.designerFormulaGroupStat')">
                                                                         <p class="formula-doc-note">
                                                                           {{ $t("customReport.designerFormulaAggNote",{row:detailRowNumber}) }}
                                                                         </p>
@@ -217,14 +217,14 @@
                                                               </a-tabs>
                                                             </aside>
                                                             <template v-if="leftPanelCollapsed">
-                                                              <button type="button" :title="$t(&quot;customReport.designerExpandFieldPanel&quot;)" :aria-label="$t(&quot;customReport.designerExpandFieldPanel&quot;)" class="collapsed-panel-toggle collapsed-panel-toggle-left" @click="(event1485) => (togglePanel(&quot;left&quot;))">
+                                                              <button type="button" :title="$t('customReport.designerExpandFieldPanel')" :aria-label="$t('customReport.designerExpandFieldPanel')" class="collapsed-panel-toggle collapsed-panel-toggle-left" @click="(event1485) => (togglePanel('left'))">
                                                                 <a-icon type="right">
                                                                 </a-icon>
                                                               </button>
                                                             </template>
                                                             <template v-else>
                                                             </template>
-                                                            <div role="separator" aria-orientation="vertical" :title="$t(&quot;customReport.designerDragFieldPanel&quot;)" v-show="!leftPanelCollapsed" class="panel-resizer panel-resizer-left" @mousedown="(event1487) => (startPanelResize(&quot;left&quot;,event1487))">
+                                                            <div role="separator" aria-orientation="vertical" :title="$t('customReport.designerDragFieldPanel')" v-show="!leftPanelCollapsed" class="panel-resizer panel-resizer-left" @mousedown="(event1487) => (startPanelResize('left',event1487))">
                                                             </div>
                                                             <main class="designer-center">
                                                               <section class="editor-panel">
@@ -233,17 +233,17 @@
                                                                     <a-icon type="table">
                                                                     </a-icon>
                                                                     {{ $t("customReport.designerSheetCaption") }}</div>
-                                                                    <div :aria-label="$t(&quot;customReport.designerAriaFreezePane&quot;)" class="sheet-tools">
-                                                                      <a-tooltip :title="$t(&quot;customReport.designerFreezeRows&quot;)">
-                                                                        <a-button size="small" icon="vertical-align-top" :aria-label="$t(&quot;customReport.designerFreezeRows&quot;)" @click="freezeRows">
+                                                                    <div :aria-label="$t('customReport.designerAriaFreezePane')" class="sheet-tools">
+                                                                      <a-tooltip :title="$t('customReport.designerFreezeRows')">
+                                                                        <a-button size="small" icon="vertical-align-top" :aria-label="$t('customReport.designerFreezeRows')" @click="freezeRows">
                                                                         </a-button>
                                                                       </a-tooltip>
-                                                                      <a-tooltip :title="$t(&quot;customReport.designerFreezeColumns&quot;)">
-                                                                        <a-button size="small" icon="column-width" :aria-label="$t(&quot;customReport.designerFreezeColumns&quot;)" @click="freezeColumns">
+                                                                      <a-tooltip :title="$t('customReport.designerFreezeColumns')">
+                                                                        <a-button size="small" icon="column-width" :aria-label="$t('customReport.designerFreezeColumns')" @click="freezeColumns">
                                                                         </a-button>
                                                                       </a-tooltip>
-                                                                      <a-tooltip :title="$t(&quot;customReport.designerCancelFreeze&quot;)">
-                                                                        <a-button size="small" icon="unlock" :aria-label="$t(&quot;customReport.designerCancelFreeze&quot;)" @click="cancelFreeze">
+                                                                      <a-tooltip :title="$t('customReport.designerCancelFreeze')">
+                                                                        <a-button size="small" icon="unlock" :aria-label="$t('customReport.designerCancelFreeze')" @click="cancelFreeze">
                                                                         </a-button>
                                                                       </a-tooltip>
                                                                     </div>
@@ -260,35 +260,35 @@
                                                                         </div>
                                                                       </template>
                                                                       <div class="editor-stage">
-                                                                        <div ref="&quot;univerContainer&quot;" class="univer-container">
+                                                                        <div ref="univerContainer" class="univer-container">
                                                                         </div>
-                                                                        <div ref="&quot;chartOverlayContainer&quot;" class="chart-overlay-host">
+                                                                        <div ref="chartOverlayContainer" class="chart-overlay-host">
                                                                         </div>
                                                                       </div>
                                                                     </div>
                                                                   </section>
                                                                 </main>
-                                                                <div role="separator" aria-orientation="vertical" :title="$t(&quot;customReport.designerDragPropsPanel&quot;)" v-show="!rightPanelCollapsed" class="panel-resizer panel-resizer-right" @mousedown="(event1489) => (startPanelResize(&quot;right&quot;,event1489))">
+                                                                <div role="separator" aria-orientation="vertical" :title="$t('customReport.designerDragPropsPanel')" v-show="!rightPanelCollapsed" class="panel-resizer panel-resizer-right" @mousedown="(event1489) => (startPanelResize('right',event1489))">
                                                                 </div>
                                                                 <template v-if="rightPanelCollapsed">
-                                                                  <button type="button" :title="$t(&quot;customReport.designerExpandPropsPanel&quot;)" :aria-label="$t(&quot;customReport.designerExpandPropsPanel&quot;)" class="collapsed-panel-toggle collapsed-panel-toggle-right" @click="(event1491) => (togglePanel(&quot;right&quot;))">
+                                                                  <button type="button" :title="$t('customReport.designerExpandPropsPanel')" :aria-label="$t('customReport.designerExpandPropsPanel')" class="collapsed-panel-toggle collapsed-panel-toggle-right" @click="(event1491) => (togglePanel('right'))">
                                                                     <a-icon type="left">
                                                                     </a-icon>
                                                                   </button>
                                                                 </template>
                                                                 <template v-else>
                                                                 </template>
-                                                                <aside v-show="!rightPanelCollapsed" ref="&quot;properties&quot;" class="report-properties">
+                                                                <aside v-show="!rightPanelCollapsed" ref="properties" class="report-properties">
                                                                   <div class="side-heading">
                                                                     <span>
                                                                       {{ $t("customReport.designerProperties") }}</span>
-                                                                      <a-tooltip :title="$t(&quot;customReport.designerCollapsePropsPanel&quot;)">
-                                                                        <a-button type="link" size="small" icon="right" :aria-label="$t(&quot;customReport.designerCollapsePropsPanel&quot;)" @click="(event1493) => (togglePanel(&quot;right&quot;))">
+                                                                      <a-tooltip :title="$t('customReport.designerCollapsePropsPanel')">
+                                                                        <a-button type="link" size="small" icon="right" :aria-label="$t('customReport.designerCollapsePropsPanel')" @click="(event1493) => (togglePanel('right'))">
                                                                         </a-button>
                                                                       </a-tooltip>
                                                                     </div>
                                                                     <a-tabs size="small" :active-key="propertyTab" @change="(event1495) => { propertyTab=event1495; }">
-                                                                      <a-tab-pane key="charts" :tab="$t(&quot;customReport.designerChartsTab&quot;)">
+                                                                      <a-tab-pane key="charts" :tab="$t('customReport.designerChartsTab')">
                                                                         <div class="chart-tools">
                                                                           <div class="chart-tools-controls">
                                                                             <a-select size="small" v-model="chartDraft.type" class="chart-type-select">
@@ -301,15 +301,15 @@
                                                                                     <a-select-option value="scatter">
                                                                                       {{ $t("customReport.designerChartTypeScatter") }}</a-select-option>
                                                                                     </a-select>
-                                                                                    <a-input size="small" :placeholder="$t(&quot;customReport.designerChartTitle&quot;)" v-model="chartDraft.title" class="chart-title-input">
+                                                                                    <a-input size="small" :placeholder="$t('customReport.designerChartTitle')" v-model="chartDraft.title" class="chart-title-input">
                                                                                     </a-input>
-                                                                                    <a-select size="small" :placeholder="$t(&quot;customReport.designerChartCategoryField&quot;)" v-model="chartDraft.categoryField" class="chart-category-select">
+                                                                                    <a-select size="small" :placeholder="$t('customReport.designerChartCategoryField')" v-model="chartDraft.categoryField" class="chart-category-select">
                                                                                     </a-select>
-                                                                                    <a-select mode="multiple" size="small" :placeholder="$t(&quot;customReport.designerChartValueField&quot;)" v-model="chartDraft.valueFields" class="chart-values-select">
+                                                                                    <a-select mode="multiple" size="small" :placeholder="$t('customReport.designerChartValueField')" v-model="chartDraft.valueFields" class="chart-values-select">
                                                                                     </a-select>
                                                                                     <a-checkbox v-model="chartDraft.showLabels">
                                                                                       {{ $t("customReport.designerChartShowLabels") }}</a-checkbox>
-                                                                                      <a-button size="small" type="primary" :icon="selectedChartId?&quot;edit&quot;:&quot;plus&quot;" @click="insertChart">
+                                                                                      <a-button size="small" type="primary" :icon="selectedChartId?'edit':'plus'" @click="insertChart">
                                                                                         {{ " "+(selectedChartId?$t("customReport.designerChartUpdate"):$t("customReport.designerChartInsert"))+" " }}
                                                                                       </a-button>
                                                                                       <template v-if="selectedChartId">
@@ -327,28 +327,28 @@
                                                                                       </template>
                                                                                     </div>
                                                                                   </a-tab-pane>
-                                                                                  <a-tab-pane key="report" :tab="$t(&quot;customReport.designerReportTab&quot;)">
+                                                                                  <a-tab-pane key="report" :tab="$t('customReport.designerReportTab')">
                                                                                     <a-form layout="vertical" class="property-form">
-                                                                                      <a-form-item :label="$t(&quot;customReport.designerReportName&quot;)" required="">
+                                                                                      <a-form-item :label="$t('customReport.designerReportName')" required="">
                                                                                         <a-input size="small" v-model="report.name">
                                                                                         </a-input>
                                                                                       </a-form-item>
-                                                                                      <a-form-item :label="$t(&quot;customReport.designerStatusLabel&quot;)">
-                                                                                        <a-tag :color="&quot;published&quot;===report.status?&quot;green&quot;:&quot;orange&quot;">
+                                                                                      <a-form-item :label="$t('customReport.designerStatusLabel')">
+                                                                                        <a-tag :color="'published'===report.status?'green':'orange'">
                                                                                           {{ " "+("published"===report.status?$t("customReport.designerPublished"):$t("customReport.designerDraft"))+" " }}
                                                                                         </a-tag>
                                                                                       </a-form-item>
-                                                                                      <a-form-item :label="$t(&quot;customReport.designerReportDesc&quot;)">
+                                                                                      <a-form-item :label="$t('customReport.designerReportDesc')">
                                                                                         <a-textarea rows="3" v-model="report.description">
                                                                                         </a-textarea>
                                                                                       </a-form-item>
-                                                                                      <a-form-item :label="$t(&quot;customReport.designerReportGroup&quot;)">
-                                                                                        <a-select allow-clear="" size="small" :placeholder="$t(&quot;customReport.designerNoGroup&quot;)" v-model="report.groupUuid">
+                                                                                      <a-form-item :label="$t('customReport.designerReportGroup')">
+                                                                                        <a-select allow-clear="" size="small" :placeholder="$t('customReport.designerNoGroup')" v-model="report.groupUuid">
                                                                                         </a-select>
                                                                                       </a-form-item>
                                                                                     </a-form>
                                                                                   </a-tab-pane>
-                                                                                  <a-tab-pane key="parameters" :tab="$t(&quot;customReport.designerParamsTab&quot;)">
+                                                                                  <a-tab-pane key="parameters" :tab="$t('customReport.designerParamsTab')">
                                                                                     <div class="parameter-editor">
                                                                                       <div class="parameter-editor-toolbar">
                                                                                         <span>
@@ -361,12 +361,12 @@
                                                                                             </div>
                                                                                           </template>
                                                                                           <template v-else>
-                                                                                            <a-empty :description="$t(&quot;customReport.designerParamsNone&quot;)">
+                                                                                            <a-empty :description="$t('customReport.designerParamsNone')">
                                                                                             </a-empty>
                                                                                           </template>
                                                                                         </div>
                                                                                       </a-tab-pane>
-                                                                                      <a-tab-pane key="conditions" :tab="$t(&quot;customReport.designerConditionsTab&quot;)">
+                                                                                      <a-tab-pane key="conditions" :tab="$t('customReport.designerConditionsTab')">
                                                                                         <div class="parameter-editor">
                                                                                           <div class="parameter-editor-toolbar">
                                                                                             <span>
@@ -379,14 +379,14 @@
                                                                                                 </div>
                                                                                               </template>
                                                                                               <template v-else>
-                                                                                                <a-empty :description="$t(&quot;customReport.designerConditionsNone&quot;)">
+                                                                                                <a-empty :description="$t('customReport.designerConditionsNone')">
                                                                                                 </a-empty>
                                                                                               </template>
                                                                                             </div>
                                                                                           </a-tab-pane>
-                                                                                          <a-tab-pane key="runtime" :tab="$t(&quot;customReport.designerRuntimeTab&quot;)">
+                                                                                          <a-tab-pane key="runtime" :tab="$t('customReport.designerRuntimeTab')">
                                                                                             <a-form layout="vertical" class="property-form">
-                                                                                              <a-form-item :label="$t(&quot;customReport.designerAutoRefresh&quot;)">
+                                                                                              <a-form-item :label="$t('customReport.designerAutoRefresh')">
                                                                                                 <div class="runtime-refresh-control">
                                                                                                   <a-switch size="small" v-model="runtimeOptions.autoRefresh">
                                                                                                   </a-switch>
@@ -400,9 +400,9 @@
                                                                                                   </a-form-item>
                                                                                                 </a-form>
                                                                                               </a-tab-pane>
-                                                                                              <a-tab-pane key="print" :tab="$t(&quot;customReport.designerPrintTab&quot;)">
+                                                                                              <a-tab-pane key="print" :tab="$t('customReport.designerPrintTab')">
                                                                                                 <a-form layout="vertical" class="property-form">
-                                                                                                  <a-form-item :label="$t(&quot;customReport.designerPaperSize&quot;)">
+                                                                                                  <a-form-item :label="$t('customReport.designerPaperSize')">
                                                                                                     <a-select size="small" v-model="printOptions.paperSize">
                                                                                                       <a-select-option value="A4">
                                                                                                         A4</a-select-option>
@@ -418,7 +418,7 @@
                                                                                                                   Letter</a-select-option>
                                                                                                                 </a-select>
                                                                                                               </a-form-item>
-                                                                                                              <a-form-item :label="$t(&quot;customReport.designerPrintOrientation&quot;)">
+                                                                                                              <a-form-item :label="$t('customReport.designerPrintOrientation')">
                                                                                                                 <a-radio-group size="small" v-model="printOptions.orientation">
                                                                                                                   <a-radio-button value="portrait">
                                                                                                                     {{ $t("customReport.designerOrientationPortrait") }}</a-radio-button>
@@ -428,13 +428,13 @@
                                                                                                                   </a-form-item>
                                                                                                                   <a-checkbox v-model="printOptions.repeatHeader">
                                                                                                                     {{ $t("customReport.designerRepeatHeader") }}</a-checkbox>
-                                                                                                                    <a-input-number size="small" min="0" max="10000" :placeholder="$t(&quot;customReport.designerRowsPerPage&quot;)" v-model="printOptions.rowsPerPage">
+                                                                                                                    <a-input-number size="small" min="0" max="10000" :placeholder="$t('customReport.designerRowsPerPage')" v-model="printOptions.rowsPerPage">
                                                                                                                     </a-input-number>
-                                                                                                                    <a-form-item :label="$t(&quot;customReport.designerPageHeader&quot;)">
+                                                                                                                    <a-form-item :label="$t('customReport.designerPageHeader')">
                                                                                                                       <a-input size="small" v-model="printOptions.headerText">
                                                                                                                       </a-input>
                                                                                                                     </a-form-item>
-                                                                                                                    <a-form-item :label="$t(&quot;customReport.designerPageFooter&quot;)">
+                                                                                                                    <a-form-item :label="$t('customReport.designerPageFooter')">
                                                                                                                       <a-input size="small" v-model="printOptions.footerText">
                                                                                                                       </a-input>
                                                                                                                     </a-form-item>
@@ -443,7 +443,7 @@
                                                                                                               </a-tabs>
                                                                                                             </aside>
                                                                                                           </div>
-                                                                                                          <a-modal :title="$t(&quot;customReport.designerDatasetTitle&quot;)" width="min(1080px, calc(100vw - 32px))" footer="" wrap-class-name="custom-report-dialog custom-report-query-modal" v-model="showDataSourcePanel">
+                                                                                                          <a-modal :title="$t('customReport.designerDatasetTitle')" width="min(1080px, calc(100vw - 32px))" footer="" wrap-class-name="custom-report-dialog custom-report-query-modal" v-model="showDataSourcePanel">
                                                                                                             <section class="source-panel">
                                                                                                               <header class="source-head">
                                                                                                                 <div class="source-head-main">
@@ -456,7 +456,7 @@
                                                                                                                   <div class="scheme-controls">
                                                                                                                     <span class="scheme-label">
                                                                                                                       {{ $t("customReport.designerQueryScheme") }}</span>
-                                                                                                                      <a-select allow-clear="" :loading="schemesLoading" :placeholder="$t(&quot;customReport.designerSchemeSelect&quot;)" v-model="selectedSchemeUuid" @change="applyScheme">
+                                                                                                                      <a-select allow-clear="" :loading="schemesLoading" :placeholder="$t('customReport.designerSchemeSelect')" v-model="selectedSchemeUuid" @change="applyScheme">
                                                                                                                       </a-select>
                                                                                                                       <a-button icon="save" @click="openSchemeSave">
                                                                                                                         {{ $t("customReport.designerSchemeSave") }}</a-button>
@@ -495,7 +495,7 @@
                                                                                                                                 <div class="summary-control">
                                                                                                                                   <label>
                                                                                                                                     {{ $t("customReport.designerGroupBy") }}</label>
-                                                                                                                                    <a-select :disabled="&quot;none&quot;===datasetOptions.aggregate" v-model="datasetOptions.groupBy" @change="loadPreviewRows">
+                                                                                                                                    <a-select :disabled="'none'===datasetOptions.aggregate" v-model="datasetOptions.groupBy" @change="loadPreviewRows">
                                                                                                                                       <a-select-option value="none">
                                                                                                                                         {{ $t("customReport.designerGroupNone") }}</a-select-option>
                                                                                                                                         <a-select-option value="device">
@@ -535,7 +535,7 @@
                                                                                                                                                                 <div class="summary-control">
                                                                                                                                                                   <label>
                                                                                                                                                                     {{ $t("customReport.designerAggregateField") }}</label>
-                                                                                                                                                                    <a-select :disabled="&quot;none&quot;===datasetOptions.aggregate||&quot;count&quot;===datasetOptions.aggregate" v-model="datasetOptions.aggregateField" @change="loadPreviewRows">
+                                                                                                                                                                    <a-select :disabled="'none'===datasetOptions.aggregate||'count'===datasetOptions.aggregate" v-model="datasetOptions.aggregateField" @change="loadPreviewRows">
                                                                                                                                                                     </a-select>
                                                                                                                                                                   </div>
                                                                                                                                                                 </div>
@@ -549,7 +549,7 @@
                                                                                                                                                               <template v-if="previewComplete">
                                                                                                                                                               </template>
                                                                                                                                                               <template v-else>
-                                                                                                                                                                <a-alert type="warning" :message="$t(&quot;customReport.designerPreviewLimited&quot;)" show-icon="">
+                                                                                                                                                                <a-alert type="warning" :message="$t('customReport.designerPreviewLimited')" show-icon="">
                                                                                                                                                                 </a-alert>
                                                                                                                                                               </template>
                                                                                                                                                             </template>
@@ -565,37 +565,37 @@
                                                                                                                                                                   </div>
                                                                                                                                                                 </div>
                                                                                                                                                               </a-modal>
-                                                                                                                                                              <a-modal :title="$t(&quot;customReport.designerSchemeSaveTitle&quot;)" :confirm-loading="schemeSaving" wrap-class-name="custom-report-dialog" v-model="schemeSaveVisible" @ok="saveScheme">
+                                                                                                                                                              <a-modal :title="$t('customReport.designerSchemeSaveTitle')" :confirm-loading="schemeSaving" wrap-class-name="custom-report-dialog" v-model="schemeSaveVisible" @ok="saveScheme">
                                                                                                                                                                 <a-form layout="vertical">
-                                                                                                                                                                  <a-form-item :label="$t(&quot;customReport.designerSchemeName&quot;)" required="">
-                                                                                                                                                                    <a-input :placeholder="$t(&quot;customReport.designerSchemeNamePlaceholder&quot;)" v-model="schemeName" @pressEnter="saveScheme">
+                                                                                                                                                                  <a-form-item :label="$t('customReport.designerSchemeName')" required="">
+                                                                                                                                                                    <a-input :placeholder="$t('customReport.designerSchemeNamePlaceholder')" v-model="schemeName" @pressEnter="saveScheme">
                                                                                                                                                                     </a-input>
                                                                                                                                                                   </a-form-item>
                                                                                                                                                                 </a-form>
                                                                                                                                                               </a-modal>
-                                                                                                                                                              <input type="file" accept=".xlsx" ref="&quot;importInput&quot;" class="hidden-file-input" @change="importTemplate"/>
-                                                                                                                                                              <input type="file" accept=".json,application/json" ref="&quot;jsonInput&quot;" class="hidden-file-input" @change="importSchemaJson"/>
-                                                                                                                                                              <input type="file" accept="image/png,image/jpeg,image/gif" ref="&quot;imageInput&quot;" class="hidden-file-input" @change="insertImageFile"/>
-                                                                                                                                                              <custom-report-data-source-manager ref="&quot;dataSourceManager&quot;" @changed="onDataSourcesChanged">
+                                                                                                                                                              <input type="file" accept=".xlsx" ref="importInput" class="hidden-file-input" @change="importTemplate"/>
+                                                                                                                                                              <input type="file" accept=".json,application/json" ref="jsonInput" class="hidden-file-input" @change="importSchemaJson"/>
+                                                                                                                                                              <input type="file" accept="image/png,image/jpeg,image/gif" ref="imageInput" class="hidden-file-input" @change="insertImageFile"/>
+                                                                                                                                                              <custom-report-data-source-manager ref="dataSourceManager" @changed="onDataSourcesChanged">
                                                                                                                                                               </custom-report-data-source-manager>
-                                                                                                                                                              <custom-report-runtime-panel ref="&quot;runtimePanel&quot;" @changed="loadDatasets">
+                                                                                                                                                              <custom-report-runtime-panel ref="runtimePanel" @changed="loadDatasets">
                                                                                                                                                               </custom-report-runtime-panel>
-                                                                                                                                                              <a-modal :title="$t(&quot;customReport.designerVersionsTitle&quot;)" footer="" width="min(680px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="versionsVisible">
+                                                                                                                                                              <a-modal :title="$t('customReport.designerVersionsTitle')" footer="" width="min(680px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="versionsVisible">
                                                                                                                                                                 <a-table size="small" row-key="uuid" :columns="versionColumns" :data-source="versions" :loading="versionsLoading" :pagination="{pageSize:6}">
                                                                                                                                                                   <template #publishedAt="slotProps">
                                                                                                                                                                     {{ formatDate(slotProps) }}</template>
                                                                                                                                                                     <template #versionActions="slotProps">
-                                                                                                                                                                      <a-popconfirm :title="$t(&quot;customReport.designerVersionRestoreConfirm&quot;)" @confirm="(event1619) => (restoreVersion(slotProps))">
+                                                                                                                                                                      <a-popconfirm :title="$t('customReport.designerVersionRestoreConfirm')" @confirm="(event1619) => (restoreVersion(slotProps))">
                                                                                                                                                                         <a-button type="link" icon="rollback">
                                                                                                                                                                           {{ $t("customReport.designerVersionRestore") }}</a-button>
                                                                                                                                                                         </a-popconfirm>
                                                                                                                                                                       </template>
                                                                                                                                                                     </a-table>
                                                                                                                                                                   </a-modal>
-                                                                                                                                                                  <a-modal :title="$t(&quot;customReport.designerAiPromptTitle&quot;)" width="min(720px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" footer="" :mask-closable="!aiLoading" v-model="aiPromptVisible">
-                                                                                                                                                                    <a-alert type="info" show-icon="" :message="$t(&quot;customReport.designerAiPromptTip&quot;)" class="ai-prompt-tip">
+                                                                                                                                                                  <a-modal :title="$t('customReport.designerAiPromptTitle')" width="min(720px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" footer="" :mask-closable="!aiLoading" v-model="aiPromptVisible">
+                                                                                                                                                                    <a-alert type="info" show-icon="" :message="$t('customReport.designerAiPromptTip')" class="ai-prompt-tip">
                                                                                                                                                                     </a-alert>
-                                                                                                                                                                    <a-textarea rows="4" :disabled="aiLoading" :placeholder="$t(&quot;customReport.designerAiPromptPlaceholder&quot;)" v-model="aiPrompt" @pressEnter="onAiPromptEnter" @paste.native="(event1623) => (onAiPaste.apply(null,arguments))">
+                                                                                                                                                                    <a-textarea rows="4" :disabled="aiLoading" :placeholder="$t('customReport.designerAiPromptPlaceholder')" v-model="aiPrompt" @pressEnter="onAiPromptEnter" @paste.native="(event1623) => (onAiPaste.apply(null,arguments))">
                                                                                                                                                                     </a-textarea>
                                                                                                                                                                     <template v-if="aiPendingImages.length">
                                                                                                                                                                       <div class="ai-pending-images">
@@ -610,7 +610,7 @@
                                                                                                                                                                           {{ aiContextText }}</span>
                                                                                                                                                                         </div>
                                                                                                                                                                         <div class="ai-actions">
-                                                                                                                                                                          <a-tooltip :title="&quot;上传参考图片（最多 &quot;+maxImages+&quot; 张，单张 ≤ 4MB）&quot;">
+                                                                                                                                                                          <a-tooltip :title="'上传参考图片（最多 '+maxImages+' 张，单张 ≤ 4MB）'">
                                                                                                                                                                             <a-button icon="picture" :disabled="aiLoading||aiPendingImages.length>=maxImages" @click="aiPickImage">
                                                                                                                                                                               上传图片</a-button>
                                                                                                                                                                             </a-tooltip>
@@ -631,7 +631,7 @@
                                                                                                                                                                                 </template>
                                                                                                                                                                                 <template v-else>
                                                                                                                                                                                 </template>
-                                                                                                                                                                                <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple="" ref="&quot;aiImageInput&quot;" class="hidden-file-input" @change="onAiImagePicked"/>
+                                                                                                                                                                                <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple="" ref="aiImageInput" class="hidden-file-input" @change="onAiImagePicked"/>
                                                                                                                                                                                 <template v-if="aiPlan">
                                                                                                                                                                                   <a-divider orientation="left" class="ai-divider">
                                                                                                                                                                                     {{ $t("customReport.designerAiResult") }}</a-divider>

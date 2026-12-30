@@ -24,19 +24,19 @@
                   <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
                   </a-alert>
                   <a-form-item>
-                    <a-input autocomplete="autocomplete" size="large" v-decorator="[&quot;name&quot;,{rules:[{required:true,message:$t(&quot;loginPage.logonUserTips&quot;),whitespace:true}]}]" class="form-control">
+                    <a-input autocomplete="autocomplete" size="large" v-decorator="['name',{rules:[{required:true,message:$t('loginPage.logonUserTips'),whitespace:true}]}]" class="form-control">
                       <a-icon slot="prefix" type="user" style="position: absolute; top: -5px; right: -15px; color: #13c2c2; font-size: 20px">
                       </a-icon>
                     </a-input>
                   </a-form-item>
                   <a-form-item style="margin-bottom: 5px">
-                    <a-input size="large" autocomplete="autocomplete" type="password" v-decorator="[&quot;password&quot;,{rules:[{required:true,message:$t(&quot;loginPage.logonPasswordTips&quot;),whitespace:true}]}]" class="form-control">
+                    <a-input size="large" autocomplete="autocomplete" type="password" v-decorator="['password',{rules:[{required:true,message:$t('loginPage.logonPasswordTips'),whitespace:true}]}]" class="form-control">
                       <a-icon slot="prefix" type="lock" size="large" style="position: absolute; top: -5px; right: -15px; color: #13c2c2; font-size: 20px">
                       </a-icon>
                     </a-input>
                   </a-form-item>
                   <a-form-item style="margin-bottom: 5px">
-                    <a-checkbox v-decorator="[&quot;autologin&quot;]" style="float: left">
+                    <a-checkbox v-decorator="['autologin']" style="float: left">
                       {{ $t("loginPage.AutoLogin") }}</a-checkbox>
                     </a-form-item>
                     <a-form-item>

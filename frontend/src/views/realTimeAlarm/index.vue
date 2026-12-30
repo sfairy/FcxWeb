@@ -26,9 +26,9 @@
           <div class="aw-stats">
           </div>
           <div class="aw-filter">
-            <a-tree-select show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:&quot;360px&quot;,overflow:&quot;auto&quot;}" :tree-data="deviceTreeData" :replace-fields="{value:&quot;key&quot;,title:&quot;text&quot;}" :placeholder="ui.deviceList" tree-default-expand-all="" v-model="SelectDevice" style="width: 190px" @change="onFilterChange">
+            <a-tree-select show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'360px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="ui.deviceList" tree-default-expand-all="" v-model="SelectDevice" style="width: 190px" @change="onFilterChange">
             </a-tree-select>
-            <a-select allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[&quot;,&quot;]" :placeholder="ui.dataList" v-model="SelectAlarmData" style="width: 190px" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
+            <a-select allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" :placeholder="ui.dataList" v-model="SelectAlarmData" style="width: 190px" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
             </a-select>
             <a-select :placeholder="ui.allLevel" allowClear="" v-model="levelFilter" style="width: 120px">
               <a-select-option value="4">
@@ -102,13 +102,13 @@
                                                                     <td>
                                                                       {{ durationOf(event259.HappenTime) }}</td>
                                                                       <td>
-                                                                        <span :class="{done:&quot;done&quot;===statusOf(event259)}" class="aw-stt">
+                                                                        <span :class="{done:'done'===statusOf(event259)}" class="aw-stt">
                                                                           <i>
                                                                           </i>
                                                                           {{ statusText(event259) }}</span>
                                                                         </td>
                                                                         <td>
-                                                                          <template v-if="&quot;done&quot;!==statusOf(event259)">
+                                                                          <template v-if="'done'!==statusOf(event259)">
                                                                             <a @click="(event265) => (event265.stopPropagation(),quickClear(event259,event265))">
                                                                               {{ ui.ack }}</a>
                                                                             </template>
@@ -118,7 +118,7 @@
                                                                               </template>
                                                                               <a-divider type="vertical">
                                                                               </a-divider>
-                                                                              <a-popconfirm :title="$t(&quot;alarm.current.AlarmMaskTips&quot;)" @confirm="(event269) => (ShieldAlarm(event259,1))">
+                                                                              <a-popconfirm :title="$t('alarm.current.AlarmMaskTips')" @confirm="(event269) => (ShieldAlarm(event259,1))">
                                                                                 <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                                                 </a-icon>
                                                                                 <a @click="(event271) => { event271.stopPropagation(); }">
@@ -262,7 +262,7 @@
                                                                                                                       </div>
                                                                                                                     </div>
                                                                                                                     <div class="aw-det-foot">
-                                                                                                                      <a-button :class="{&quot;aw-btn-done&quot;:&quot;done&quot;===statusOf(selectedAlarm)}" :disabled="&quot;done&quot;===statusOf(selectedAlarm)" class="aw-btn aw-btn-ok" @click="(event281) => (ClearAlarm(selectedAlarm))">
+                                                                                                                      <a-button :class="{'aw-btn-done':'done'===statusOf(selectedAlarm)}" :disabled="'done'===statusOf(selectedAlarm)" class="aw-btn aw-btn-ok" @click="(event281) => (ClearAlarm(selectedAlarm))">
                                                                                                                         <a-icon type="check">
                                                                                                                         </a-icon>
                                                                                                                         {{ "done"===statusOf(selectedAlarm)?ui.acked:ui.ackFull }}</a-button>
@@ -274,7 +274,7 @@
                                                                                                                           </template>
                                                                                                                           <template v-else>
                                                                                                                           </template>
-                                                                                                                          <a-popconfirm :title="$t(&quot;alarm.current.AlarmMaskTips&quot;)" @confirm="(event285) => (ShieldAlarm(selectedAlarm,1))">
+                                                                                                                          <a-popconfirm :title="$t('alarm.current.AlarmMaskTips')" @confirm="(event285) => (ShieldAlarm(selectedAlarm,1))">
                                                                                                                             <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                                                                                             </a-icon>
                                                                                                                             <a-button class="aw-btn">

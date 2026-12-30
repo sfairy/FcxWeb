@@ -1,7 +1,9 @@
-// Recovered webpack module afd8 from chunk-e8e26c4a.
-// Explicit recovery for webpack module afd8 (chunk chunk-e8e26c4a).
-// Evidence: the original module carries no callable exports or is a side-effect-only shim.
-// It is materialized as a named, harmless compatibility module rather than an empty object.
+// Recovered webpack module afd8 from chunk-e8e26c4a.85dd795d.js.
+// Evidence: chunk-e8e26c4a.85dd795d.js defines "afd8" as an empty factory body — no exports, no statements.
+// The original module is a no-op, so there is nothing to restore; the exports below are
+// a placeholder surface only (registered in docs/analysis/shim-whitelist.json).
+// No source file statically imports this module; retained for the 678-module ledger in scripts/check-quality.js.
+
 export const moduleId = "afd8";
 export const chunk = "chunk-e8e26c4a";
 export function isCompatibilityModule() { return true; }

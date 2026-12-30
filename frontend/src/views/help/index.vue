@@ -1,5 +1,5 @@
 <template>
-<div :style="{height:height+&quot;px&quot;,width:width+&quot;px&quot;}">
+<div :style="{height:height+'px',width:width+'px'}">
   <iframe src="https://www.yuque.com/jiahangseng-qsywc/zzwr7r" width="100%" height="100%" frameborder="0" scrolling="yes">
   </iframe>
 </div>

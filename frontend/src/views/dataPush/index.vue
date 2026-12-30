@@ -34,7 +34,7 @@
                     </a-icon>
                     {{ $t("dataModel.modelDetail") }}</a>
                     |
-                    <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" @confirm="(event285) => (deleteRecord(slotIndex.TempleteUuid))">
+                    <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event285) => (deleteRecord(slotIndex.TempleteUuid))">
                       <a-icon slot="icon" type="question-circle-o" style="color: red">
                       </a-icon>
                       <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -46,19 +46,19 @@
                   </template>
                 </a-table>
               </a-spin>
-              <a-drawer :title="isEdit?$t(&quot;ISMDataTemplete.editData&quot;):$t(&quot;ISMDataTemplete.addData&quot;)" width="800" :visible="addVisible" :body-style="{paddingBottom:&quot;80px&quot;}" @close="onClose">
+              <a-drawer :title="isEdit?$t('ISMDataTemplete.editData'):$t('ISMDataTemplete.addData')" width="800" :visible="addVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
                 <a-form :form="PlanForm" layout="vertical">
                   <a-row gutter="16">
                     <a-col span="24">
-                      <a-form-item :label="$t(&quot;ISMDataTemplete.TempleteName&quot;)">
-                        <a-input autocomplete="autocomplete" v-decorator="[&quot;TempleteName&quot;,{rules:[{required:true,message:$t(&quot;ISMDataTemplete.TempleteName&quot;),whitespace:true}]}]">
+                      <a-form-item :label="$t('ISMDataTemplete.TempleteName')">
+                        <a-input autocomplete="autocomplete" v-decorator="['TempleteName',{rules:[{required:true,message:$t('ISMDataTemplete.TempleteName'),whitespace:true}]}]">
                         </a-input>
                       </a-form-item>
                     </a-col>
                   </a-row>
                   <a-row gutter="16">
                     <a-col span="24">
-                      <a-form-item :label="$t(&quot;ISMDataTemplete.TempleteContent&quot;)">
+                      <a-form-item :label="$t('ISMDataTemplete.TempleteContent')">
                         <template v-if="isCharge">
                           <code-editor dHeight="500" :value="CodeContent" language="javascript" @input="changeTextarea">
                           </code-editor>
@@ -69,15 +69,15 @@
                     </a-col>
                   </a-row>
                 </a-form>
-                <div :style="{position:&quot;absolute&quot;,right:0,bottom:0,width:&quot;100%&quot;,borderTop:&quot;1px solid #e9e9e9&quot;,padding:&quot;10px 16px&quot;,background:&quot;#fff&quot;,textAlign:&quot;right&quot;,zIndex:1}">
+                <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
                   <template v-if="isEdit">
                   </template>
                   <template v-else>
-                    <a-button :style="{marginRight:&quot;8px&quot;}" type="primary" @click="(event291) => (AddScript())">
+                    <a-button :style="{marginRight:'8px'}" type="primary" @click="(event291) => (AddScript())">
                       {{ " "+$t("TaskPlan.TaskAdd")+" " }}</a-button>
                     </template>
                     <template v-if="isEdit">
-                      <a-button :style="{marginRight:&quot;8px&quot;}" type="primary" @click="(event293) => (EditScript())">
+                      <a-button :style="{marginRight:'8px'}" type="primary" @click="(event293) => (EditScript())">
                         {{ " "+$t("TaskPlan.TaskEdit")+" " }}</a-button>
                       </template>
                       <template v-else>

@@ -67,20 +67,30 @@ func apiPermission(ctx *bctx.Context) {
 	if path == "/" {
 		return
 	}
-	// 白名单：登录与公共接口
-	if isPublicAPI(path) {
+	// WebSocket 升级路由（/ws/livestream/）由原程序的升级器直接把关，且不受会话
+	// 白名单豁免：未认证请求走 302 重定向，已认证但缺少握手头返回 400。
+	claims := claimsOf(ctx)
+	if isWebSocketUpgradeRoute(path) {
+		if claims == nil {
+			rejectUnauthenticated(ctx)
+			return
+		}
+		if requireWebSocketUpgrade(ctx) {
+			return
+		}
 		return
 	}
-	claims := middleware.GetClaims(ctx.Request)
 	if claims == nil {
-		if tok := middleware.JwtToken(ctx); tok != "" {
-			if parsed, err := middleware.ParseToken(tok); err == nil {
-				claims = parsed
-			}
+		// 免会话路径（导入/上传/报表/系统参数等）在无 token 时也直达处理器
+		if isPublicAPI(path) || isAnonymousAPI(path) {
+			return
 		}
+		// 其余请求原程序按 HTML 应用惯例 302 重定向到 SPA 入口
+		rejectUnauthenticated(ctx)
+		return
 	}
-	if claims == nil {
-		rejectNoRight(ctx, "未登录或令牌无效")
+	// 白名单：登录与公共接口
+	if isPublicAPI(path) {
 		return
 	}
 	// 超级管理员放行（角色大小写不敏感）
@@ -106,6 +116,20 @@ func apiPermission(ctx *bctx.Context) {
 	if strings.Contains(path, "devicecert") && !configBoolSafe("device_cert_required", true) {
 		return
 	}
+}
+
+// claimsOf 从请求解析 JWT 声明：优先 beego 上下文挂载，其次 authorization/token 头，
+// 最后 access_token 查询参数。解析失败或无令牌返回 nil。
+func claimsOf(ctx *bctx.Context) *middleware.MyClaims {
+	if c := middleware.GetClaims(ctx.Request); c != nil {
+		return c
+	}
+	if tok := middleware.JwtToken(ctx); tok != "" {
+		if parsed, err := middleware.ParseToken(tok); err == nil {
+			return parsed
+		}
+	}
+	return nil
 }
 
 // checkRoleAPIPermission 校验角色对 controller/action 是否有权。
@@ -362,10 +386,74 @@ func inferOperationFromPath(path string) string {
 	return ""
 }
 
+// rejectUnauthenticated 未认证请求的响应：原程序（HTML 应用）对全部无有效 token
+// 的请求统一 302 重定向到 SPA 入口（Location: /，响应体 "<a href=\"/\">Found</a>."），
+// 与 Accept / X-Requested-With 无关。
+func rejectUnauthenticated(ctx *bctx.Context) {
+	ctx.Redirect(http.StatusFound, "/")
+}
+
 // rejectDeviceCertificate 设备证书校验失败拒绝（403）。
 func rejectDeviceCertificate(ctx *bctx.Context) {
 	ctx.Output.SetStatus(http.StatusForbidden)
 	_ = ctx.Output.JSON(map[string]interface{}{"status": 403, "msg": "设备证书校验失败"}, false, false)
+}
+
+// wsUpgradeRoutes WebSocket 升级路由前缀（Video WSLivestream）。
+var wsUpgradeRoutes = []string{"/ws/livestream/"}
+
+// isWebSocketUpgradeRoute 判定路径是否为 WebSocket 升级路由。
+func isWebSocketUpgradeRoute(uri string) bool {
+	path := uri
+	if i := strings.IndexByte(path, '?'); i >= 0 {
+		path = path[:i]
+	}
+	for _, p := range wsUpgradeRoutes {
+		if strings.HasPrefix(path, p) {
+			return true
+		}
+	}
+	return false
+}
+
+// requireWebSocketUpgrade 对 WebSocket 升级路由做升级前置校验：请求缺少
+// Connection: Upgrade 或 Upgrade: websocket 头时，原程序的 websocket 升级器
+// 直接拒绝并返回 400 "not websocket protocol"。返回 true 表示已处理（或本就是
+// 升级路由），调用方不再继续。
+func requireWebSocketUpgrade(ctx *bctx.Context) bool {
+	if !isWebSocketUpgradeRoute(ctx.Input.URI()) || ctx.ResponseWriter.Started {
+		return false
+	}
+	if isWebSocketUpgrade(ctx.Request) {
+		return true
+	}
+	writeNotWebSocketProtocol(ctx)
+	return true
+}
+
+// writeNotWebSocketProtocol 写出原程序 WebSocket 升级器拒绝非 WS 请求的响应：
+// 400 + 纯文本 "not websocket protocol"，不带 Content-Type。
+func writeNotWebSocketProtocol(ctx *bctx.Context) {
+	defer func() { ctx.ResponseWriter.Header().Del("Content-Type") }()
+	ctx.Output.SetStatus(http.StatusBadRequest)
+	ctx.ResponseWriter.WriteHeader(http.StatusBadRequest)
+	_, _ = ctx.ResponseWriter.Write([]byte("not websocket protocol"))
+}
+
+// isWebSocketUpgrade 判定请求是否为合法的 WebSocket 握手请求。
+func isWebSocketUpgrade(r *http.Request) bool {
+	if r == nil {
+		return false
+	}
+	if !strings.EqualFold(strings.TrimSpace(r.Header.Get("Upgrade")), "websocket") {
+		return false
+	}
+	for _, v := range strings.Split(r.Header.Get("Connection"), ",") {
+		if strings.EqualFold(strings.TrimSpace(v), "upgrade") {
+			return true
+		}
+	}
+	return false
 }
 
 // rejectNoRight 无权限拒绝（403）。
@@ -409,6 +497,62 @@ var publicAPIs = []string{
 	"/favicon.ico",
 	"/health",
 	"/metrics",
+}
+
+// anonAPIs 无有效会话时仍直接放行的路径（原程序会话过滤器白名单，无 token 实测同样
+// 直达处理器而非 302）。上传/导入类入口原程序不做会话校验；报表类仅精确到已实测
+// 免会话的具体路由（同前缀的其余路由仍需会话）。
+var anonAPIs = []string{
+	"/snmpmodelimport",
+	"/getRealDataByUuid",
+	"/setData",
+	"/getDisplayModelLayerDataByToken",
+	"/DisplayLoginPage",
+	"/SnapToJpg",
+	"/GetSnapTree",
+	"/GetRecordVideoTree",
+	"/checkLicense",
+	"/saveLicense",
+	"/GetSystemNetworkInfo",
+	"/GetCustomPel",
+	"/GetSystemDeviceInfo",
+	"/GetSystemParams",
+	"/GetSystemParamsList",
+	"/GetPhysicalIDCheck",
+	"/WitePhysicalID",
+	"/GetAuthLicenseInfo",
+	"/api/v1/PushDeviceData",
+	"/LocalUpgrade",
+	"/AuthUpload",
+	"/BackupUpload",
+	"/DiyUpload",
+	"/systemImageUpload",
+	"/WebComponents/upload",
+	"/TestChartData",
+	"/GetSystemWebData",
+}
+
+// anonAPIsAnyMethod 免会话但与 HTTP 方法无关的路径（原程序这些入口对任意方法均放行，
+// 方法不匹配时由路由层返回 404 而非 302）。
+var anonAPIsAnyMethod = []string{
+	"/DataRecipe/",
+	"/SSEPushData",
+	"/redundancy/",
+}
+
+// isAnonymousAPI 判定路径在当前方法下是否属于免会话白名单。
+func isAnonymousAPI(path string) bool {
+	for _, p := range anonAPIs {
+		if strings.HasPrefix(path, p) {
+			return true
+		}
+	}
+	for _, p := range anonAPIsAnyMethod {
+		if strings.HasPrefix(path, p) {
+			return true
+		}
+	}
+	return false
 }
 
 // customAPIs 自定义路径片段 → 控制器映射（map.init.0 初始化）。

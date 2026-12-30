@@ -1,37 +1,37 @@
 <template>
-<a-card :body-style="{padding:&quot;24px 32px&quot;}" :bordered="false">
+<a-card :body-style="{padding:'24px 32px'}" :bordered="false">
   <a-form :form="form" @submit="onSubmit">
     <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
     </a-alert>
-    <a-form-item :label="$t(&quot;dataModel.static.DataName&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-      <a-input autocomplete="autocomplete" v-decorator="[&quot;name&quot;,{rules:[{required:true,message:$t(&quot;dataModel.static.DataName&quot;),whitespace:true}]}]">
+    <a-form-item :label="$t('dataModel.static.DataName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+      <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,message:$t('dataModel.static.DataName'),whitespace:true}]}]">
       </a-input>
     </a-form-item>
-    <a-form-item :label="$t(&quot;dataModel.static.DataType&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-      <a-select autocomplete="autocomplete" v-decorator="[&quot;DataType&quot;,{initialValue:&quot;1&quot;,rules:[{required:true,message:$t(&quot;dataModel.static.DataType&quot;),whitespace:true}]}]">
+    <a-form-item :label="$t('dataModel.static.DataType')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+      <a-select autocomplete="autocomplete" v-decorator="['DataType',{initialValue:'1',rules:[{required:true,message:$t('dataModel.static.DataType'),whitespace:true}]}]">
       </a-select>
     </a-form-item>
     <a-form-item :labelCol="{span:7}" :wrapperCol="{span:10}">
       <span slot="label">
         {{ " "+$t("dataModel.static.DataDeviceType")+"\xA0 " }}
-        <a-tooltip :title="$t(&quot;dataModel.static.DataDevicePublicTips&quot;)">
+        <a-tooltip :title="$t('dataModel.static.DataDevicePublicTips')">
           <a-icon type="question-circle-o">
           </a-icon>
         </a-tooltip>
       </span>
-      <a-select autocomplete="autocomplete" v-decorator="[&quot;DataDeviceType&quot;,{initialValue:&quot;158&quot;,rules:[{required:true,message:$t(&quot;dataModel.static.DataDeviceType&quot;),whitespace:true}]}]">
+      <a-select autocomplete="autocomplete" v-decorator="['DataDeviceType',{initialValue:'158',rules:[{required:true,message:$t('dataModel.static.DataDeviceType'),whitespace:true}]}]">
       </a-select>
     </a-form-item>
-    <a-form-item :label="$t(&quot;dataModel.static.DataDefaultValue&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-      <a-input autocomplete="autocomplete" v-decorator="[&quot;DataDefaultValue&quot;,{rules:[{required:true,message:$t(&quot;dataModel.static.DataDefaultValue&quot;),whitespace:true,initialValue:162}]}]">
+    <a-form-item :label="$t('dataModel.static.DataDefaultValue')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+      <a-input autocomplete="autocomplete" v-decorator="['DataDefaultValue',{rules:[{required:true,message:$t('dataModel.static.DataDefaultValue'),whitespace:true,initialValue:162}]}]">
       </a-input>
     </a-form-item>
-    <a-form-item :label="$t(&quot;dataModel.static.DataUnit&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-      <a-input autocomplete="autocomplete" v-decorator="[&quot;DataUnit&quot;,{rules:[{required:true,message:$t(&quot;dataModel.static.DataUnit&quot;),whitespace:true}]}]">
+    <a-form-item :label="$t('dataModel.static.DataUnit')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+      <a-input autocomplete="autocomplete" v-decorator="['DataUnit',{rules:[{required:true,message:$t('dataModel.static.DataUnit'),whitespace:true}]}]">
       </a-input>
     </a-form-item>
-    <a-form-item :label="$t(&quot;dataModel.static.DataDec&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-      <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="[&quot;description&quot;,{rules:[{required:true,message:$t(&quot;dataModel.static.DataDec&quot;)}]}]">
+    <a-form-item :label="$t('dataModel.static.DataDec')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+      <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['description',{rules:[{required:true,message:$t('dataModel.static.DataDec')}]}]">
       </Mtextarea>
     </a-form-item>
     <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">

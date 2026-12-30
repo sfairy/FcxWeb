@@ -1,22 +1,22 @@
 <template>
-<a-card :title="$t(&quot;sl651.modelList&quot;)">
+<a-card :title="$t('sl651.modelList')">
   <a-space class="operator">
-    <a-button type="primary" icon="plus" v-auth="`add`" @click="(event41) => ($router.push(&quot;/DeviceModel/SL651ModelAdd&quot;))">
+    <a-button type="primary" icon="plus" v-auth="`add`" @click="(event41) => ($router.push('/DeviceModel/SL651ModelAdd'))">
       {{ $t("sl651.addModel") }}</a-button>
       <a-button icon="sync" :loading="loading" @click="load">
         {{ $t("sl651.refresh") }}</a-button>
       </a-space>
       <a-table rowKey="uuid" :loading="loading" :data-source="rows" :columns="columns" :pagination="{pageSize:15,showSizeChanger:true}">
         <template #action="slotProps">
-          <router-link :to="&quot;/DeviceModel/SL651ModelDetail/&quot;.concat(slotIndex.uuid)" v-auth="`edit`">
+          <router-link :to="'/DeviceModel/SL651ModelDetail/'.concat(slotIndex.uuid)" v-auth="`edit`">
             {{ $t("sl651.edit") }}</router-link>
             <a-divider type="vertical">
             </a-divider>
-            <router-link :to="&quot;/DeviceModel/SL651ModelData/&quot;.concat(slotIndex.uuid)">
+            <router-link :to="'/DeviceModel/SL651ModelData/'.concat(slotIndex.uuid)">
               {{ $t("sl651.points") }}</router-link>
               <a-divider type="vertical">
               </a-divider>
-              <a-popconfirm :title="$t(&quot;sl651.confirmModelDelete&quot;)" v-auth="`delete`" @confirm="(event47) => (remove(slotIndex.uuid))">
+              <a-popconfirm :title="$t('sl651.confirmModelDelete')" v-auth="`delete`" @confirm="(event47) => (remove(slotIndex.uuid))">
                 <a>
                   {{ $t("sl651.delete") }}</a>
                 </a-popconfirm>

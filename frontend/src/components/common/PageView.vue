@@ -8,7 +8,7 @@
   <template v-else>
   </template>
   <page-toggle-transition :disabled="animate.disabled" :animate="animate.name" :direction="animate.direction">
-    <router-view ref="&quot;page&quot;">
+    <router-view ref="page">
     </router-view>
   </page-toggle-transition>
 </page-layout>

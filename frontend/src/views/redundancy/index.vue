@@ -11,7 +11,7 @@
           <h2>
             {{ $t("redundancy.modeSection") }}</h2>
             <div class="section-content">
-              <a-form-model-item :label="$t(&quot;redundancy.mode&quot;)" prop="mode">
+              <a-form-model-item :label="$t('redundancy.mode')" prop="mode">
                 <a-select v-model="form.mode">
                   <a-select-option value="primary">
                     {{ $t("redundancy.primaryServer") }}</a-select-option>
@@ -19,22 +19,22 @@
                       {{ $t("redundancy.backupServer") }}</a-select-option>
                     </a-select>
                   </a-form-model-item>
-                  <a-form-model-item :label="$t(&quot;redundancy.failoverTimeout&quot;)" prop="failover_timeout_ms">
+                  <a-form-model-item :label="$t('redundancy.failoverTimeout')" prop="failover_timeout_ms">
                     <a-input-number min="1000" step="1000" v-model="form.failover_timeout_ms">
                     </a-input-number>
                   </a-form-model-item>
-                  <a-form-model-item :label="$t(&quot;redundancy.connectionWait&quot;)" prop="connection_wait_ms">
+                  <a-form-model-item :label="$t('redundancy.connectionWait')" prop="connection_wait_ms">
                     <a-input-number min="1000" step="1000" v-model="form.connection_wait_ms">
                     </a-input-number>
                   </a-form-model-item>
                 </div>
               </div>
-              <template v-if="&quot;primary&quot;===form.mode">
+              <template v-if="'primary'===form.mode">
                 <div class="settings-section">
                   <h2>
                     {{ $t("redundancy.primaryConfig") }}</h2>
                     <div class="section-content inline-action">
-                      <a-form-model-item :label="$t(&quot;redundancy.recoveryMode&quot;)" prop="recovery_mode">
+                      <a-form-model-item :label="$t('redundancy.recoveryMode')" prop="recovery_mode">
                         <a-select v-model="form.recovery_mode">
                           <a-select-option value="auto">
                             {{ $t("redundancy.automatic") }}</a-select-option>
@@ -42,7 +42,7 @@
                               {{ $t("redundancy.manual") }}</a-select-option>
                             </a-select>
                           </a-form-model-item>
-                          <a-button :disabled="&quot;manual&quot;!==form.recovery_mode" :loading="switching" class="switch-button" @click="switchRole">
+                          <a-button :disabled="'manual'!==form.recovery_mode" :loading="switching" class="switch-button" @click="switchRole">
                             {{ " "+$t("redundancy.switchover")+" " }}</a-button>
                           </div>
                         </div>
@@ -52,27 +52,27 @@
                           <h2>
                             {{ $t("redundancy.backupConfig") }}</h2>
                             <div class="section-content">
-                              <a-form-model-item :label="$t(&quot;redundancy.primaryAddress&quot;)" prop="primary_address">
-                                <a-input :placeholder="$t(&quot;redundancy.addressPlaceholder&quot;)" v-model="form.primary_address">
+                              <a-form-model-item :label="$t('redundancy.primaryAddress')" prop="primary_address">
+                                <a-input :placeholder="$t('redundancy.addressPlaceholder')" v-model="form.primary_address">
                                 </a-input>
                               </a-form-model-item>
-                              <a-form-model-item :label="$t(&quot;redundancy.primaryPort&quot;)" prop="primary_port">
+                              <a-form-model-item :label="$t('redundancy.primaryPort')" prop="primary_port">
                                 <a-input-number min="1" max="65535" v-model="form.primary_port">
                                 </a-input-number>
                               </a-form-model-item>
-                              <a-form-model-item :label="$t(&quot;redundancy.heartbeatInterval&quot;)" prop="heartbeat_interval_ms">
+                              <a-form-model-item :label="$t('redundancy.heartbeatInterval')" prop="heartbeat_interval_ms">
                                 <a-input-number min="100" step="100" v-model="form.heartbeat_interval_ms">
                                 </a-input-number>
                               </a-form-model-item>
-                              <a-form-model-item :label="$t(&quot;redundancy.heartbeatTimeout&quot;)" prop="heartbeat_timeout_ms">
+                              <a-form-model-item :label="$t('redundancy.heartbeatTimeout')" prop="heartbeat_timeout_ms">
                                 <a-input-number min="100" step="100" v-model="form.heartbeat_timeout_ms">
                                 </a-input-number>
                               </a-form-model-item>
-                              <a-form-model-item :label="$t(&quot;redundancy.failureLimit&quot;)" prop="heartbeat_failure_limit">
+                              <a-form-model-item :label="$t('redundancy.failureLimit')" prop="heartbeat_failure_limit">
                                 <a-input-number min="1" v-model="form.heartbeat_failure_limit">
                                 </a-input-number>
                               </a-form-model-item>
-                              <a-form-model-item :label="$t(&quot;redundancy.httpTimeout&quot;)" prop="http_connection_timeout_ms">
+                              <a-form-model-item :label="$t('redundancy.httpTimeout')" prop="http_connection_timeout_ms">
                                 <a-input-number min="100" step="100" v-model="form.http_connection_timeout_ms">
                                 </a-input-number>
                               </a-form-model-item>

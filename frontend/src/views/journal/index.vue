@@ -6,7 +6,7 @@
         <div class="filter-item">
           <label>
             {{ $t("runtimeLog.timeRange") }}</label>
-            <a-range-picker :show-time="{format:&quot;HH:mm:ss&quot;}" format="YYYY-MM-DD HH:mm:ss" :allow-clear="false" v-model="filters.timeRange" style="width: 100%" @change="markTimeRangeCustom">
+            <a-range-picker :show-time="{format:'HH:mm:ss'}" format="YYYY-MM-DD HH:mm:ss" :allow-clear="false" v-model="filters.timeRange" style="width: 100%" @change="markTimeRangeCustom">
             </a-range-picker>
           </div>
         </a-col>
@@ -60,7 +60,7 @@
                                     <div class="filter-item">
                                       <label>
                                         {{ $t("runtimeLog.deviceSelect") }}</label>
-                                        <a-tree-select :tree-data="deviceTreeData" tree-checkable="" max-tag-count="3" show-search="" tree-node-filter-prop="title" :replace-fields="{value:&quot;key&quot;,title:&quot;text&quot;}" :dropdown-style="{maxHeight:&quot;400px&quot;,overflow:&quot;auto&quot;}" :placeholder="$t(&quot;runtimeLog.devicePlaceholder&quot;)" allow-clear="" v-model="filters.deviceUUIDs" style="width: 100%" @change="onDeviceTreeCheck">
+                                        <a-tree-select :tree-data="deviceTreeData" tree-checkable="" max-tag-count="3" show-search="" tree-node-filter-prop="title" :replace-fields="{value:'key',title:'text'}" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :placeholder="$t('runtimeLog.devicePlaceholder')" allow-clear="" v-model="filters.deviceUUIDs" style="width: 100%" @change="onDeviceTreeCheck">
                                         </a-tree-select>
                                       </div>
                                     </a-col>
@@ -68,7 +68,7 @@
                                       <div class="filter-item">
                                         <label>
                                           {{ $t("runtimeLog.keyword") }}</label>
-                                          <a-input :placeholder="$t(&quot;runtimeLog.keywordPlaceholder&quot;)" allow-clear="" v-model="filters.keyword" style="width: 100%" @pressEnter="query">
+                                          <a-input :placeholder="$t('runtimeLog.keywordPlaceholder')" allow-clear="" v-model="filters.keyword" style="width: 100%" @pressEnter="query">
                                           </a-input>
                                         </div>
                                       </a-col>
@@ -109,7 +109,7 @@
                                                         <span>
                                                           {{ $t("runtimeLog.autoRefresh") }}</span>
                                                         </span>
-                                                        <a-tooltip :title="$t(&quot;runtimeLog.refresh&quot;)">
+                                                        <a-tooltip :title="$t('runtimeLog.refresh')">
                                                           <a-button :loading="loading" class="icon-button" @click="load">
                                                             <a-icon type="reload">
                                                             </a-icon>
@@ -154,7 +154,7 @@
                                                             <template #lastSeenAt="slotProps">
                                                               {{ " "+formatTime(slotProps)+" " }}</template>
                                                               <template #status="slotProps">
-                                                                <a-badge :status="&quot;active&quot;===slotProps?&quot;error&quot;:&quot;success&quot;" :text="statusLabel(slotProps)">
+                                                                <a-badge :status="'active'===slotProps?'error':'success'" :text="statusLabel(slotProps)">
                                                                 </a-badge>
                                                               </template>
                                                               <template #actions="slotProps">
@@ -162,38 +162,38 @@
                                                                   {{ " "+$t("runtimeLog.details")+" " }}</a-button>
                                                                 </template>
                                                               </a-table>
-                                                              <a-drawer :title="$t(&quot;runtimeLog.detailTitle&quot;)" :width="drawerWidth" :visible="drawerVisible" @close="(event331) => { drawerVisible=false; }">
+                                                              <a-drawer :title="$t('runtimeLog.detailTitle')" :width="drawerWidth" :visible="drawerVisible" @close="(event331) => { drawerVisible=false; }">
                                                                 <template v-if="selected">
                                                                   <a-descriptions column="1" bordered="" size="small">
-                                                                    <a-descriptions-item :label="$t(&quot;runtimeLog.eventCode&quot;)">
+                                                                    <a-descriptions-item :label="$t('runtimeLog.eventCode')">
                                                                       {{ selected.eventCode }}</a-descriptions-item>
-                                                                      <a-descriptions-item :label="$t(&quot;runtimeLog.message&quot;)">
+                                                                      <a-descriptions-item :label="$t('runtimeLog.message')">
                                                                         {{ eventMessage(selected) }}</a-descriptions-item>
-                                                                        <a-descriptions-item :label="$t(&quot;runtimeLog.level&quot;)">
+                                                                        <a-descriptions-item :label="$t('runtimeLog.level')">
                                                                           {{ levelLabel(selected.level) }}</a-descriptions-item>
-                                                                          <a-descriptions-item :label="$t(&quot;runtimeLog.module&quot;)">
+                                                                          <a-descriptions-item :label="$t('runtimeLog.module')">
                                                                             {{ selected.module }}</a-descriptions-item>
-                                                                            <a-descriptions-item :label="$t(&quot;runtimeLog.status&quot;)">
+                                                                            <a-descriptions-item :label="$t('runtimeLog.status')">
                                                                               {{ statusLabel(selected.status) }}</a-descriptions-item>
-                                                                              <a-descriptions-item :label="$t(&quot;runtimeLog.occurrenceCount&quot;)">
+                                                                              <a-descriptions-item :label="$t('runtimeLog.occurrenceCount')">
                                                                                 {{ selected.occurrenceCount }}</a-descriptions-item>
-                                                                                <a-descriptions-item :label="$t(&quot;runtimeLog.firstSeenAt&quot;)">
+                                                                                <a-descriptions-item :label="$t('runtimeLog.firstSeenAt')">
                                                                                   {{ formatTime(selected.firstSeenAt) }}</a-descriptions-item>
-                                                                                  <a-descriptions-item :label="$t(&quot;runtimeLog.lastSeenAt&quot;)">
+                                                                                  <a-descriptions-item :label="$t('runtimeLog.lastSeenAt')">
                                                                                     {{ formatTime(selected.lastSeenAt) }}</a-descriptions-item>
-                                                                                    <a-descriptions-item :label="$t(&quot;runtimeLog.resolvedAt&quot;)">
+                                                                                    <a-descriptions-item :label="$t('runtimeLog.resolvedAt')">
                                                                                       {{ formatTime(selected.resolvedAt) }}</a-descriptions-item>
-                                                                                      <a-descriptions-item :label="$t(&quot;runtimeLog.device&quot;)">
+                                                                                      <a-descriptions-item :label="$t('runtimeLog.device')">
                                                                                         {{ selected.deviceName||"-" }}</a-descriptions-item>
-                                                                                        <a-descriptions-item :label="$t(&quot;runtimeLog.deviceUuid&quot;)">
+                                                                                        <a-descriptions-item :label="$t('runtimeLog.deviceUuid')">
                                                                                           {{ selected.deviceUuid||"-" }}</a-descriptions-item>
-                                                                                          <a-descriptions-item :label="$t(&quot;runtimeLog.remoteAddress&quot;)">
+                                                                                          <a-descriptions-item :label="$t('runtimeLog.remoteAddress')">
                                                                                             {{ selected.remoteAddress||"-" }}</a-descriptions-item>
-                                                                                            <a-descriptions-item :label="$t(&quot;runtimeLog.errorDetail&quot;)">
+                                                                                            <a-descriptions-item :label="$t('runtimeLog.errorDetail')">
                                                                                               <span class="detail-text">
                                                                                                 {{ selected.errorDetail||"-" }}</span>
                                                                                               </a-descriptions-item>
-                                                                                              <a-descriptions-item :label="$t(&quot;runtimeLog.context&quot;)">
+                                                                                              <a-descriptions-item :label="$t('runtimeLog.context')">
                                                                                                 <pre class="detail-code">
                                                                                                   {{ formatContext(selected.contextJson) }}</pre>
                                                                                                 </a-descriptions-item>

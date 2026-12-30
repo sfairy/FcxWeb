@@ -1,89 +1,103 @@
 {
- "total_funcs": 7490,
- "real": 7331,
- "comment_only": 159,
+ "total_funcs": 6496,
+ "real": 6458,
+ "comment_only": 38,
  "pure_return": 0,
  "fake_handler": 0,
- "stubs": 159,
- "stub_rate": 0.0212,
+ "stubs": 38,
+ "stub_rate": 0.0058,
  "by_pkg": {
-  "controllers": {
-   "real": 2594,
-   "total": 2598,
-   "comment_only": 4
-  },
   "models": {
-   "real": 1116,
-   "total": 1116
+   "real": 1164,
+   "total": 1164
   },
-  "protocol/gb28281Server": {
-   "comment_only": 19,
-   "total": 566,
-   "real": 547
-  },
-  "protocol/gb28281Client": {
-   "real": 222,
-   "total": 257,
-   "comment_only": 35
-  },
-  "protocol/cjt188": {
-   "real": 169,
-   "total": 170,
+  "controllers": {
+   "real": 1066,
+   "total": 1067,
    "comment_only": 1
   },
+  "protocol/gb28281Server": {
+   "real": 673,
+   "total": 677,
+   "comment_only": 4
+  },
+  "protocol/gb28281Client": {
+   "real": 272,
+   "total": 275,
+   "comment_only": 3
+  },
+  "protocol/cjt188": {
+   "real": 223,
+   "total": 233,
+   "comment_only": 10
+  },
   "protocol/videoServer": {
-   "real": 127,
-   "total": 146,
-   "comment_only": 19
+   "real": 163,
+   "total": 166,
+   "comment_only": 3
   },
   "protocol/videoanalysis": {
-   "real": 124,
-   "total": 137,
-   "comment_only": 13
+   "real": 153,
+   "total": 153
   },
   "protocol/common": {
-   "real": 132,
-   "total": 132
+   "real": 136,
+   "total": 139,
+   "comment_only": 3
   },
   "protocol/fins": {
-   "real": 130,
-   "total": 130
+   "real": 131,
+   "total": 131
   },
   "protocol/modbus": {
+   "real": 120,
+   "total": 120
+  },
+  "reporting/runtime": {
    "real": 117,
    "total": 117
   },
-  "reporting/runtime": {
-   "real": 113,
-   "total": 113
-  },
   "protocol/DataInterface": {
+   "real": 110,
+   "total": 110
+  },
+  "recipe": {
    "real": 108,
    "total": 108
   },
-  "recipe": {
-   "real": 104,
-   "total": 104
-  },
   "protocol/comli": {
-   "real": 90,
-   "total": 90
+   "real": 93,
+   "total": 93
   },
   "task/historydata": {
-   "real": 89,
-   "total": 89
+   "real": 91,
+   "total": 92,
+   "comment_only": 1
   },
   "protocol/iec104": {
-   "real": 77,
-   "total": 77
+   "real": 85,
+   "total": 85
   },
-  "protocol/dlt645": {
-   "real": 67,
-   "total": 67
+  "native": {
+   "real": 75,
+   "total": 80,
+   "comment_only": 5
   },
   "protocol/S7": {
-   "real": 66,
-   "total": 66
+   "real": 69,
+   "total": 69
+  },
+  "protocol/HJ212": {
+   "real": 69,
+   "total": 69
+  },
+  "protocol/opcuapub": {
+   "real": 69,
+   "total": 69
+  },
+  "protocol/dlt645": {
+   "real": 68,
+   "total": 68
   },
   "protocol/websocket": {
    "real": 65,
@@ -98,100 +112,104 @@
    "total": 63
   },
   "task/alarm": {
-   "real": 60,
-   "total": 60
-  },
-  "protocol/HJ212": {
-   "real": 59,
-   "total": 59
+   "real": 63,
+   "total": 63
   },
   "protocol/netnode": {
-   "real": 54,
-   "total": 54
-  },
-  "protocol/opcuapub": {
-   "real": 54,
-   "total": 54
-  },
-  "flow/poc": {
-   "real": 52,
-   "total": 54,
-   "comment_only": 2
-  },
-  "protocol/MqttBroken": {
-   "real": 52,
-   "total": 53,
+   "real": 57,
+   "total": 58,
    "comment_only": 1
   },
   "protocol/opcua": {
+   "real": 58,
+   "total": 58
+  },
+  "flow/poc": {
+   "real": 58,
+   "total": 58
+  },
+  "protocol/MqttBroken": {
+   "real": 55,
+   "total": 56,
+   "comment_only": 1
+  },
+  "flow/manager": {
    "real": 51,
    "total": 51
   },
-  "protocol/snmp": {
-   "real": 45,
-   "total": 45
-  },
-  "flow/manager": {
-   "real": 44,
-   "total": 44
-  },
   "reporting/external": {
-   "real": 43,
-   "total": 43
+   "real": 50,
+   "total": 50
+  },
+  "protocol/snmp": {
+   "real": 47,
+   "total": 47
   },
   "task/ISMScript": {
-   "comment_only": 11,
-   "total": 41,
-   "real": 30
+   "real": 39,
+   "total": 43,
+   "comment_only": 4
   },
   "protocol/sl651": {
-   "real": 39,
-   "total": 39
+   "real": 40,
+   "total": 40
   },
   "protocol/mqtt": {
    "real": 38,
    "total": 38
   },
-  "flow/devicewriter": {
-   "real": 33,
-   "total": 33
+  "task/CustomReport": {
+   "real": 37,
+   "total": 37
   },
   "reporting": {
+   "real": 34,
+   "total": 34
+  },
+  "flow/devicewriter": {
+   "real": 34,
+   "total": 34
+  },
+  "task/TaskPlan": {
+   "real": 32,
+   "total": 32
+  },
+  "redundancy": {
+   "real": 31,
+   "total": 31
+  },
+  "utils/runtimeevent": {
    "real": 30,
    "total": 30
   },
-  "redundancy": {
-   "real": 29,
-   "total": 30,
-   "comment_only": 1
-  },
-  "task/TaskPlan": {
-   "real": 29,
-   "total": 29
-  },
-  "utils/runtimeevent": {
-   "real": 28,
-   "total": 28
-  },
-  "task/CustomReport": {
-   "comment_only": 27,
-   "total": 27
-  },
   "protocol/iec61850": {
-   "real": 26,
-   "total": 26
+   "real": 30,
+   "total": 30
   },
   "protocol/bacnet": {
-   "real": 25,
-   "total": 25
+   "real": 30,
+   "total": 30
   },
   "task/DealWithCustomData": {
-   "real": 25,
-   "total": 25
+   "real": 27,
+   "total": 27
+  },
+  "routers": {
+   "real": 23,
+   "total": 23
   },
   "middleware": {
    "real": 22,
-   "total": 22
+   "total": 23,
+   "comment_only": 1
+  },
+  "config": {
+   "real": 23,
+   "total": 23
+  },
+  "controllers/aihelpprompt": {
+   "real": 23,
+   "total": 23
   },
   "protocol/commFunc": {
    "real": 22,
@@ -201,30 +219,21 @@
    "real": 21,
    "total": 21
   },
-  "controllers/aihelpprompt": {
-   "real": 20,
-   "total": 21,
-   "comment_only": 1
-  },
   "reporting/data": {
    "real": 19,
    "total": 19
   },
-  "routers": {
-   "real": 18,
-   "total": 18
-  },
   "license": {
-   "real": 16,
-   "total": 16
-  },
-  "config": {
-   "real": 16,
-   "total": 16
+   "real": 17,
+   "total": 17
   },
   "task/triggerAlarm": {
    "real": 16,
    "total": 16
+  },
+  "internal/app": {
+   "real": 14,
+   "total": 14
   },
   "utils/frontendintegrity": {
    "real": 13,
@@ -235,20 +244,36 @@
    "total": 13
   },
   "task/Maintenance": {
-   "comment_only": 11,
-   "total": 11
+   "real": 13,
+   "total": 13
   },
-  "main.go": {
+  "global": {
+   "real": 13,
+   "total": 13
+  },
+  "utils/SSE": {
    "real": 10,
    "total": 10
   },
-  "utils/SSE": {
+  "runstate": {
    "real": 9,
    "total": 9
   },
   "task": {
    "real": 9,
    "total": 9
+  },
+  "reporting/application": {
+   "real": 8,
+   "total": 8
+  },
+  "protocol/lifecycle": {
+   "real": 8,
+   "total": 8
+  },
+  "task/lifecycle": {
+   "real": 8,
+   "total": 8
   },
   "task/staticData": {
    "real": 8,
@@ -258,40 +283,21 @@
    "real": 8,
    "total": 8
   },
-  "reporting/application": {
-   "comment_only": 4,
-   "total": 7,
-   "real": 3
-  },
-  "runstate": {
-   "real": 7,
-   "total": 7
-  },
   "protocol": {
    "real": 7,
    "total": 7
   },
-  "protocol/transcode": {
-   "real": 4,
-   "total": 7,
-   "comment_only": 3
-  },
   "reporting/store": {
-   "comment_only": 3,
-   "total": 6,
-   "real": 3
-  },
-  "protocol/lifecycle": {
    "real": 6,
    "total": 6
   },
-  "task/lifecycle": {
+  "protocol/transcode": {
    "real": 6,
    "total": 6
   },
-  "global": {
-   "real": 6,
-   "total": 6
+  "utils/ismtime": {
+   "real": 5,
+   "total": 5
   },
   "protocol/dnp3": {
    "real": 5,
@@ -302,13 +308,21 @@
    "total": 5,
    "comment_only": 1
   },
-  "utils/ismtime": {
+  "task/SystemConfigFile": {
    "real": 4,
    "total": 4
+  },
+  "tools/auditscan": {
+   "real": 3,
+   "total": 3
   },
   "task/SyncData": {
    "real": 3,
    "total": 3
+  },
+  "main.go": {
+   "real": 2,
+   "total": 2
   },
   "utils/panicdump": {
    "real": 2,
@@ -318,285 +332,79 @@
    "real": 2,
    "total": 2
   },
-  "task/SystemConfigFile": {
-   "comment_only": 2,
-   "total": 2
+  "cmd/ismserver": {
+   "real": 1,
+   "total": 1
   },
   "reporting/partition": {
-   "comment_only": 1,
+   "real": 1,
    "total": 1
   }
  },
  "detail": {
-  "reporting/application": [
+  "middleware": [
    {
-    "file": "reporting/application/template.go",
-    "line": 13,
-    "func": "NewTemplateService",
-    "kind": "comment_only"
-   },
-   {
-    "file": "reporting/application/publication.go",
-    "line": 24,
-    "func": "NewPublicationService",
-    "kind": "comment_only"
-   },
-   {
-    "file": "reporting/application/publication.go",
-    "line": 28,
-    "func": "normalizeName",
-    "kind": "comment_only"
-   },
-   {
-    "file": "reporting/application/publication.go",
-    "line": 32,
-    "func": "normalizeStatus",
+    "file": "src/middleware/jwt.go",
+    "line": 176,
+    "func": "VerifyAudience",
     "kind": "comment_only"
    }
   ],
-  "reporting/partition": [
+  "native": [
    {
-    "file": "reporting/partition/partition.go",
-    "line": 4,
-    "func": "HistoryTables",
-    "kind": "comment_only"
-   }
-  ],
-  "reporting/store": [
-   {
-    "file": "reporting/store/gorm_template.go",
-    "line": 17,
-    "func": "NewGormTemplateRepository",
-    "kind": "comment_only"
-   },
-   {
-    "file": "reporting/store/gorm_template.go",
+    "file": "src/native/native_stub.go",
     "line": 21,
-    "func": "toApplicationTemplate",
+    "func": "ID",
     "kind": "comment_only"
    },
    {
-    "file": "reporting/store/gorm_template.go",
-    "line": 25,
-    "func": "toApplicationVersion",
+    "file": "src/native/native_stub.go",
+    "line": 22,
+    "func": "Describe",
+    "kind": "comment_only"
+   },
+   {
+    "file": "src/native/onnx_runtime_stub.go",
+    "line": 14,
+    "func": "SetOnnxRuntimeLibrary",
+    "kind": "comment_only"
+   },
+   {
+    "file": "src/native/onnx_runtime_stub.go",
+    "line": 22,
+    "func": "InputShape",
+    "kind": "comment_only"
+   },
+   {
+    "file": "src/native/onnx_runtime_stub.go",
+    "line": 30,
+    "func": "Destroy",
     "kind": "comment_only"
    }
   ],
-  "redundancy": [
+  "protocol/netnode": [
    {
-    "file": "redundancy/config.go",
-    "line": 46,
-    "func": "init",
+    "file": "src/protocol/netnode/netnodeClientPthread.go",
+    "line": 168,
+    "func": "isClientChanClose",
     "kind": "comment_only"
    }
   ],
   "protocol/gb28281Client": [
    {
-    "file": "protocol/gb28281Client/gb28281client.go",
-    "line": 4,
-    "func": "GetGB28181Status",
+    "file": "src/protocol/gb28281Client/internal/useragent/sigusr1_windows.go",
+    "line": 9,
+    "func": "Signal",
     "kind": "comment_only"
    },
    {
-    "file": "protocol/gb28281Client/gb28281client.go",
-    "line": 8,
-    "func": "RaiseAlarm",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/gb28281client.go",
-    "line": 12,
-    "func": "Reload",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/gb28281client.go",
-    "line": 18,
-    "func": "Start",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/gb28281client.go",
-    "line": 23,
-    "func": "Stop",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/gb28281client.go",
-    "line": 28,
-    "func": "configSig",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/gb28281client.go",
-    "line": 32,
-    "func": "init",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/gb28281client.go",
-    "line": 37,
-    "func": "initLogger",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/gb28281client.go",
-    "line": 41,
-    "func": "injectProvider",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/gb28281client.go",
-    "line": 45,
-    "func": "itoa",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/gb28281client.go",
-    "line": 49,
-    "func": "signalWake",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/useragent/ua.go",
-    "line": 149,
-    "func": "transmitAll",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/diag/diag.go",
-    "line": 19,
-    "func": "Enabled",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/diag/diag.go",
-    "line": 23,
-    "func": "Hex",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/diag/diag.go",
-    "line": 27,
-    "func": "IsKeepalive",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/diag/diag.go",
-    "line": 31,
-    "func": "NewDiagWriter",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/diag/diag.go",
-    "line": 35,
-    "func": "SIPBrief",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/diag/diag.go",
-    "line": 39,
-    "func": "addrBrief",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/diag/diag.go",
-    "line": 43,
-    "func": "itoa",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/transport/transport.go",
-    "line": 26,
-    "func": "StartSip",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/transport/transport.go",
-    "line": 30,
-    "func": "logSIP",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/transport/transport.go",
-    "line": 34,
-    "func": "recv",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/transport/transport.go",
-    "line": 38,
-    "func": "send",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/record/record.go",
-    "line": 148,
-    "func": "MakeRecordInfoResponse",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/record/record.go",
-    "line": 152,
-    "func": "ParsePlaybackControl",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/record/record.go",
-    "line": 156,
-    "func": "ParseRecordInfoQuery",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/record/record.go",
-    "line": 162,
-    "func": "isCompleteMP4",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/record/record.go",
-    "line": 166,
-    "func": "isoTime",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/record/record.go",
-    "line": 170,
-    "func": "normalize",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/config/config.go",
-    "line": 45,
-    "func": "FindGBChannelByCode",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/config/config.go",
-    "line": 49,
-    "func": "LoadGBChannels",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/config/config.go",
-    "line": 53,
-    "func": "ParseJsonConfig",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/config/config.go",
-    "line": 57,
-    "func": "SetGBProvider",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Client/internal/manscdp/xml.go",
+    "file": "src/protocol/gb28281Client/internal/manscdp/xml.go",
     "line": 4,
     "func": "Decode",
     "kind": "comment_only"
    },
    {
-    "file": "protocol/gb28281Client/internal/alarm/alarm.go",
+    "file": "src/protocol/gb28281Client/internal/alarm/alarm.go",
     "line": 6,
     "func": "MakeAlarmNotify",
     "kind": "comment_only"
@@ -604,115 +412,89 @@
   ],
   "protocol/cjt188": [
    {
-    "file": "protocol/cjt188/cjt188Protocol.go",
-    "line": 119,
-    "func": "init",
-    "kind": "comment_only"
-   }
-  ],
-  "protocol/transcode": [
-   {
-    "file": "protocol/transcode/transcoder.go",
-    "line": 61,
-    "func": "_Cfunc_ism_h264_transcoder_free",
+    "file": "src/protocol/cjt188/cjt188pack/protocol.go",
+    "line": 81,
+    "func": "GetLen",
     "kind": "comment_only"
    },
    {
-    "file": "protocol/transcode/transcoder.go",
-    "line": 65,
-    "func": "_Cfunc_ism_h264_transcoder_new",
+    "file": "src/protocol/cjt188/cjt188pack/protocol.go",
+    "line": 84,
+    "func": "Encode",
     "kind": "comment_only"
    },
    {
-    "file": "protocol/transcode/transcoder.go",
+    "file": "src/protocol/cjt188/cjt188pack/serial.go",
+    "line": 50,
+    "func": "LocalAddr",
+    "kind": "comment_only"
+   },
+   {
+    "file": "src/protocol/cjt188/cjt188pack/serial.go",
+    "line": 51,
+    "func": "RemoteAddr",
+    "kind": "comment_only"
+   },
+   {
+    "file": "src/protocol/cjt188/cjt188pack/serial.go",
+    "line": 59,
+    "func": "SetWriteDeadline",
+    "kind": "comment_only"
+   },
+   {
+    "file": "src/protocol/cjt188/cjt188pack/serial.go",
     "line": 71,
-    "func": "_Cfunc_ism_h264_transcoder_transcode",
+    "func": "LocalAddr",
+    "kind": "comment_only"
+   },
+   {
+    "file": "src/protocol/cjt188/cjt188pack/serial.go",
+    "line": 72,
+    "func": "RemoteAddr",
+    "kind": "comment_only"
+   },
+   {
+    "file": "src/protocol/cjt188/cjt188pack/serial.go",
+    "line": 73,
+    "func": "SetDeadline",
+    "kind": "comment_only"
+   },
+   {
+    "file": "src/protocol/cjt188/cjt188pack/serial.go",
+    "line": 74,
+    "func": "SetReadDeadline",
+    "kind": "comment_only"
+   },
+   {
+    "file": "src/protocol/cjt188/cjt188pack/serial.go",
+    "line": 75,
+    "func": "SetWriteDeadline",
     "kind": "comment_only"
    }
   ],
-  "protocol/videoanalysis": [
+  "protocol/common": [
    {
-    "file": "protocol/videoanalysis/report/reporter.go",
-    "line": 125,
-    "func": "AlarmModelID",
+    "file": "src/protocol/common/historybuffer.go",
+    "line": 205,
+    "func": "releaseHistoryJSONEncoder",
     "kind": "comment_only"
    },
    {
-    "file": "protocol/videoanalysis/report/reporter.go",
-    "line": 129,
-    "func": "snapshotRoute",
+    "file": "src/protocol/common/influx_history.go",
+    "line": 76,
+    "func": "Close",
     "kind": "comment_only"
    },
    {
-    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
-    "line": 4,
-    "func": "ExtractPackage",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
-    "line": 8,
-    "func": "InferChipFromName",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
-    "line": 12,
-    "func": "ManifestClassNames",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
-    "line": 16,
-    "func": "ParseClassNamesForm",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
-    "line": 20,
-    "func": "ParseManifest",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
-    "line": 24,
-    "func": "WriteLimitedFile",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
-    "line": 28,
-    "func": "anyToInts",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
-    "line": 32,
-    "func": "anyToString",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
-    "line": 36,
-    "func": "parseMetadata",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
-    "line": 40,
-    "func": "readZipEntryLimited",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoanalysis/rknnupload/rknnupload.go",
-    "line": 44,
-    "func": "yamlNames",
+    "file": "src/protocol/common/influx_history.go",
+    "line": 79,
+    "func": "Close",
     "kind": "comment_only"
    }
   ],
   "protocol/MqttBroken": [
    {
-    "file": "protocol/MqttBroken/hook.go",
+    "file": "src/protocol/MqttBroken/hook.go",
     "line": 198,
     "func": "OnACLCheck",
     "kind": "comment_only"
@@ -720,603 +502,97 @@
   ],
   "protocol/videoServer": [
    {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 43,
-    "func": "ListDevices",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 47,
-    "func": "LookupDevice",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 51,
-    "func": "OpenDevice",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 55,
-    "func": "ResolveSelector",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 59,
-    "func": "SelectorFor",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 63,
-    "func": "_Cfunc_GoString",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 67,
-    "func": "_Cfunc_GoStringN",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 71,
-    "func": "_Cfunc__CMalloc",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 75,
-    "func": "_Cfunc_free",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 79,
-    "func": "_Cfunc_ism_mf_close",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 84,
-    "func": "_Cfunc_ism_mf_list_devices",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 88,
-    "func": "_Cfunc_ism_mf_open",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 92,
-    "func": "_Cfunc_ism_mf_read",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 98,
-    "func": "_cgo_cmalloc",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 102,
-    "func": "platformListDevices",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/selector.go",
-    "line": 106,
-    "func": "platformOpenDevice",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/videoServer/localcamera/vp8_encoder.go",
+    "file": "src/protocol/videoServer/localcamera/vp8_encoder.go",
     "line": 45,
     "func": "_Cfunc_ism_vp8_encoder_encode",
     "kind": "comment_only"
    },
    {
-    "file": "protocol/videoServer/localcamera/vp8_encoder.go",
-    "line": 51,
-    "func": "_Cfunc_ism_vp8_encoder_free",
+    "file": "src/protocol/videoServer/localcamera/vp8_encoder.go",
+    "line": 60,
+    "func": "_Cfunc_ism_vp8_encoder_new",
     "kind": "comment_only"
    },
    {
-    "file": "protocol/videoServer/localcamera/vp8_encoder.go",
-    "line": 55,
-    "func": "_Cfunc_ism_vp8_encoder_new",
+    "file": "src/protocol/videoServer/localcamera/source_other.go",
+    "line": 19,
+    "func": "platformListDevicesImpl",
     "kind": "comment_only"
    }
   ],
   "protocol/gb28281Server": [
    {
-    "file": "protocol/gb28281Server/events.go",
-    "line": 4,
-    "func": "AlarmEvents",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/analysis_bridge.go",
-    "line": 176,
-    "func": "handleGB28181PTZPosition",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/analysis_bridge.go",
-    "line": 218,
-    "func": "gb28181CancelAlarmAutoClear",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/analysis_bridge.go",
-    "line": 223,
-    "func": "gb28181ScheduleAlarmAutoClear",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/analysis_bridge.go",
-    "line": 228,
+    "file": "src/protocol/gb28281Server/analysis_bridge.go",
+    "line": 282,
     "func": "gb28181DeviceRows",
     "kind": "comment_only"
    },
    {
-    "file": "protocol/gb28281Server/analysis_bridge.go",
-    "line": 244,
-    "func": "pushGB28181StatusAlarm",
+    "file": "src/protocol/gb28281Server/analysis_bridge.go",
+    "line": 287,
+    "func": "gb28181RowMatches",
     "kind": "comment_only"
    },
    {
-    "file": "protocol/gb28281Server/analysis_bridge.go",
-    "line": 249,
-    "func": "reconcileGB28181AlarmStateOnStart",
+    "file": "src/protocol/gb28281Server/analysis_bridge.go",
+    "line": 290,
+    "func": "gb28181Targets",
     "kind": "comment_only"
    },
    {
-    "file": "protocol/gb28281Server/server/cascade.go",
+    "file": "src/protocol/gb28281Server/server/cascade.go",
     "line": 371,
     "func": "pushDeviceInfoLocked",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/server/cascade.go",
-    "line": 387,
-    "func": "stopRelay",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/manscdp/xml.go",
-    "line": 4,
-    "func": "Decode",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/manscdp/xml.go",
-    "line": 10,
-    "func": "DecodeEnvelope",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/manscdp/xml.go",
-    "line": 14,
-    "func": "Encode",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/manscdp/xml.go",
-    "line": 20,
-    "func": "EncodeAlarmNotify",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/manscdp/xml.go",
-    "line": 26,
-    "func": "EncodePositionNotify",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/manscdp/xml.go",
-    "line": 32,
-    "func": "ParseAlarmNotify",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/manscdp/xml.go",
-    "line": 38,
-    "func": "ParsePTZPosition",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/manscdp/xml.go",
-    "line": 42,
-    "func": "ParsePositionNotify",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/manscdp/xml.go",
-    "line": 48,
-    "func": "firstRawValue",
-    "kind": "comment_only"
-   },
-   {
-    "file": "protocol/gb28281Server/manscdp/xml.go",
-    "line": 52,
-    "func": "parseNotifyLeaves",
     "kind": "comment_only"
    }
   ],
   "protocol/systemData": [
    {
-    "file": "protocol/systemData/alarm_statistics.go",
+    "file": "src/protocol/systemData/alarm_statistics.go",
     "line": 41,
     "func": "init",
     "kind": "comment_only"
    }
   ],
+  "task/historydata": [
+   {
+    "file": "src/task/historydata/dealWithHistoryData.go",
+    "line": 865,
+    "func": "clickHouseWritePoolSize",
+    "kind": "comment_only"
+   }
+  ],
   "task/ISMScript": [
    {
-    "file": "task/ISMScript/execScript.go",
-    "line": 4,
-    "func": "ExecScript",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/ISMScript/execScript.go",
-    "line": 8,
-    "func": "isChanClose",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/ISMScript/ISMScript.go",
-    "line": 6,
-    "func": "ISMScriptMailPthread",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/ISMScript/ISMScript.go",
-    "line": 12,
-    "func": "ScriptCloseChan",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/ISMScript/ISMScript.go",
-    "line": 16,
-    "func": "StartSysScript",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/ISMScript/ISMScript.go",
-    "line": 20,
-    "func": "getAllScript",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/ISMScript/func/deviceData.go",
+    "file": "src/task/ISMScript/func/deviceData.go",
     "line": 170,
     "func": "ISMGoAppPage",
     "kind": "comment_only"
    },
    {
-    "file": "task/ISMScript/func/deviceData.go",
+    "file": "src/task/ISMScript/func/deviceData.go",
     "line": 175,
     "func": "ISMSpeeker",
     "kind": "comment_only"
    },
    {
-    "file": "task/ISMScript/func/deviceData.go",
+    "file": "src/task/ISMScript/func/deviceData.go",
     "line": 180,
     "func": "RecordVideo",
     "kind": "comment_only"
    },
    {
-    "file": "task/ISMScript/func/deviceData.go",
+    "file": "src/task/ISMScript/func/deviceData.go",
     "line": 185,
     "func": "SnapImage",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/ISMScript/func/deviceData.go",
-    "line": 270,
-    "func": "init",
-    "kind": "comment_only"
-   }
-  ],
-  "task/SystemConfigFile": [
-   {
-    "file": "task/SystemConfigFile/checkAllConfigfiles.go",
-    "line": 4,
-    "func": "CheckAllConfigFiles",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/SystemConfigFile/checkAllConfigfiles.go",
-    "line": 8,
-    "func": "checkAndCreateConfigFile",
-    "kind": "comment_only"
-   }
-  ],
-  "task/Maintenance": [
-   {
-    "file": "task/Maintenance/maintenance.go",
-    "line": 4,
-    "func": "MaintenancePthread",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/Maintenance/maintenance.go",
-    "line": 10,
-    "func": "addMaintenanceUnit",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/Maintenance/maintenance.go",
-    "line": 14,
-    "func": "createPlanOrder",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/Maintenance/maintenance.go",
-    "line": 18,
-    "func": "dispatchMaintenancePlans",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/Maintenance/maintenance.go",
-    "line": 22,
-    "func": "dispatchPlan",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/Maintenance/maintenance.go",
-    "line": 26,
-    "func": "maintenanceCycle",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/Maintenance/maintenance.go",
-    "line": 30,
-    "func": "normalizeMaintenanceUnit",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/Maintenance/maintenance.go",
-    "line": 34,
-    "func": "parsePlanDate",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/Maintenance/maintenance.go",
-    "line": 38,
-    "func": "parseStringList",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/Maintenance/maintenance.go",
-    "line": 42,
-    "func": "planDevices",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/Maintenance/maintenance.go",
-    "line": 46,
-    "func": "uniqueStrings",
-    "kind": "comment_only"
-   }
-  ],
-  "task/CustomReport": [
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 8,
-    "func": "CustomReportPthread",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 14,
-    "func": "Register",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 18,
-    "func": "Remove",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 22,
-    "func": "ValidateEvent",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 26,
-    "func": "archiveOutput",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 30,
-    "func": "cleanupExpired",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 34,
-    "func": "cleanupProjectArchives",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 38,
-    "func": "cleanupProjectFillRecords",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 42,
-    "func": "cleanupProjectOutputs",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 46,
-    "func": "cloneFillRow",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 50,
-    "func": "createRun",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 55,
-    "func": "createRunWithID",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 59,
-    "func": "eventFillTarget",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 65,
-    "func": "eventFormats",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 69,
-    "func": "eventParameters",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 73,
-    "func": "fillRecordKeyValue",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 77,
-    "func": "fillReportOutput",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 81,
-    "func": "managedArchivePath",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 85,
-    "func": "managedOutputPath",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 89,
-    "func": "parseFillRecordTime",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 93,
-    "func": "persistFillRows",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 97,
-    "func": "registerAll",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 101,
-    "func": "registerEvent",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 105,
-    "func": "retentionLoop",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 109,
-    "func": "safeProjectPath",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 113,
-    "func": "sendEventMail",
-    "kind": "comment_only"
-   },
-   {
-    "file": "task/CustomReport/scheduler.go",
-    "line": 117,
-    "func": "validateSchedule",
     "kind": "comment_only"
    }
   ],
   "controllers": [
    {
-    "file": "controllers/ISMScripts.go",
-    "line": 4,
-    "func": "CallAiScriptGenerateAPI",
-    "kind": "comment_only"
-   },
-   {
-    "file": "controllers/ISMScripts.go",
-    "line": 8,
-    "func": "ExecuteISMScript",
-    "kind": "comment_only"
-   },
-   {
-    "file": "controllers/ISMScripts.go",
-    "line": 12,
-    "func": "normalizeGeneratedScript",
-    "kind": "comment_only"
-   },
-   {
-    "file": "controllers/projectRuntime.go",
-    "line": 4,
-    "func": "refreshImportedProjectRuntime",
-    "kind": "comment_only"
-   }
-  ],
-  "controllers/aihelpprompt": [
-   {
-    "file": "controllers/aihelpprompt/index.go",
-    "line": 247,
-    "func": "init",
-    "kind": "comment_only"
-   }
-  ],
-  "flow/poc": [
-   {
-    "file": "flow/poc/device_output.go",
-    "line": 6,
-    "func": "deviceOutputPath",
-    "kind": "comment_only"
-   },
-   {
-    "file": "flow/poc/device_output.go",
-    "line": 10,
-    "func": "resolveDeviceOutputValue",
+    "file": "src/controllers/sqlReportTempleteCtl.go",
+    "line": 35,
+    "func": "Flush",
     "kind": "comment_only"
    }
   ]

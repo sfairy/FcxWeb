@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-12-30T09:19:25.570Z",
+  "method": {
+    "runner": "/private/tmp/e2e-runs/chunked-runner.js (temp, outside repo)",
+    "browser": "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    "baseUrl": "http://127.0.0.1:4173",
+    "chunkSize": 12,
+    "chunks": 12,
+    "reason": "playwright.config.js requires bundled chromium whose CDN download is network-blocked; single shared page across 142 routes crashes the browser mid-run",
+    "repoFilesModified": []
+  },
+  "result": {
+    "totalRoutes": 142,
+    "executed": 142,
+    "passed": 142,
+    "failed": 0,
+    "crashes": []
+  },
+  "assertionParityWithSpec": "identical: HTTP ok; #app non-empty innerText; no unexpected redirect (/root->/dashboard); not /404 for non-404 routes; no naked i18n key; styleSheets>0 && cssRules>0; no pageerror",
+  "e2_dashboard_onlineDonut": {
+    "verdict": "PASS",
+    "component": "views/dashboard/index.vue ($options.name=\"Analysis\")",
+    "refIsUndefined": false,
+    "refIsNull": false,
+    "refIsSameDomNode": true,
+    "refTag": "DIV",
+    "refClass": "ds-donut",
+    "mounted": true,
+    "echartsInitialized": true,
+    "echartsInstanceId": "ec_1798622280303",
+    "echartsViewOnlineExists": true,
+    "echartsDisposed": false,
+    "echartsSeriesCount": 1,
+    "pageErrors": [],
+    "note": "ref is a real mounted DOM node and ECharts initialised on it (instance id + live echartsViewOnline). Canvas paints 0 px because all API responses are mocked empty (onlineRatePct=0 -> series data [0]); scoped-CSS attribute data-v-d872e492 is absent on rendered nodes because index.vue uses global <style src=...>, so .ds-donut sizes to 1172x0. Both are cosmetic/empty-data artifacts, not the Task-7 undefined-ref bug."
+  },
+  "notes": {
+    "consoleErrorsObserved": "24 of 142 routes emitted console.error entries; none were uncaught pageerrors, so the spec-level assertion still passes"
+  }
+}

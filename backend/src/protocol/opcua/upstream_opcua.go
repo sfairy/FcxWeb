@@ -73,7 +73,7 @@ func upstreamReadNodes(name string, pts []opcuaPoint) ([]float64, error) {
 	}
 	out := make([]float64, 0, len(resp.Results))
 	for _, r := range resp.Results {
-		if r == nil || r.Value == nil || r.Value.Value == nil {
+		if r == nil || r.Value == nil || r.Value.Value() == nil || r.Status != ua.StatusOK {
 			out = append(out, 0)
 			continue
 		}

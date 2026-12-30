@@ -16,22 +16,22 @@
                 </template>
               </template>
               <template #serial="slotProps">
-                {{ " "+(slotItem+1)+" " }}</template>
+                {{ " "+(slotProps.index+1)+" " }}</template>
                 <template #snmpVersion="slotProps">
                   <div style="margin-left: 10px">
-                    <template v-if="3==slotProps">
+                    <template v-if="3==slotProps.text">
                       <span>
                         V3</span>
                       </template>
                       <template v-else>
                       </template>
-                      <template v-if="2==slotProps">
+                      <template v-if="2==slotProps.text">
                         <span>
                           V2</span>
                         </template>
                         <template v-else>
                         </template>
-                        <template v-if="1==slotProps">
+                        <template v-if="1==slotProps.text">
                           <span>
                             V1</span>
                           </template>
@@ -41,17 +41,17 @@
                       </template>
                       <template #action="slotProps">
                         <div>
-                          <router-link :to="&quot;/DeviceModel/SnmpDetail/&quot;.concat(slotIndex.key,&quot;/1&quot;)" style="color: #13C2C2">
+                          <router-link :to="'/DeviceModel/SnmpDetail/'.concat(slotIndex.key,'/1')" style="color: #13C2C2">
                             <a-icon type="edit">
                             </a-icon>
                             {{ $t("dataModel.modelDetail") }}</router-link>
                             |
-                            <router-link :to="&quot;/DeviceModel/SnmpDetail/&quot;.concat(slotIndex.key,&quot;/2&quot;)" style="color: darkorange">
+                            <router-link :to="'/DeviceModel/SnmpDetail/'.concat(slotIndex.key,'/2')" style="color: darkorange">
                               <a-icon type="import">
                               </a-icon>
                               {{ $t("dataModel.MibManger") }}</router-link>
                               |
-                              <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" @confirm="(event63) => (deleteRecord(slotIndex.key))">
+                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event63) => (deleteRecord(slotIndex.key))">
                                 <a-icon slot="icon" type="question-circle-o" style="color: red">
                                 </a-icon>
                                 <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">

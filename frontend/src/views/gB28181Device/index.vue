@@ -1,6 +1,6 @@
 <template>
 <div>
-  <a-modal footer="" :width="isMobile?&quot;300px&quot;:&quot;1000px&quot;" :title="$t(&quot;configComponent.video.ModelTitle&quot;)" on-ok="handleOk" v-model="visible" v-drag-modal="">
+  <a-modal footer="" :width="isMobile?'300px':'1000px'" :title="$t('configComponent.video.ModelTitle')" on-ok="handleOk" v-model="visible" v-drag-modal="">
     <div style="padding: 10px">
       <template v-if="isMobile">
       </template>
@@ -39,12 +39,12 @@
                         </template>
                         <template #Status="slotProps">
                           <span>
-                            <template v-if="1==slotProps">
+                            <template v-if="1==slotProps.text">
                               <div style="color: #74f808">
                                 {{ " "+$t("configComponent.video.VideoOnline")+" " }}</div>
                               </template>
                               <template v-else>
-                                <template v-if="0==slotProps">
+                                <template v-if="0==slotProps.text">
                                   <div style="color: #ea1111">
                                     {{ " "+$t("configComponent.video.VideoOffline")+" " }}</div>
                                   </template>
@@ -75,7 +75,7 @@
                             <template v-if="isMobile">
                             </template>
                             <template v-else>
-                              <a-input-search :placeholder="$t(&quot;SystemParams.GB28181Server.GBVideoSearch&quot;)" allow-clear="" v-model="gbKeyword" style="width: 240px; margin-right: 8px" @search="onGBSearch">
+                              <a-input-search :placeholder="$t('SystemParams.GB28181Server.GBVideoSearch')" allow-clear="" v-model="gbKeyword" style="width: 240px; margin-right: 8px" @search="onGBSearch">
                               </a-input-search>
                             </template>
                             <template v-if="isMobile">
@@ -112,7 +112,7 @@
                                           <template #gbDevice="slotProps">
                                             {{ slotIndex.DeviceName||slotIndex.ParentID }}</template>
                                             <template #gbStatus="slotProps">
-                                              <span :style="{color:slotIndex.Online?&quot;#74f808&quot;:&quot;#ea1111&quot;}">
+                                              <span :style="{color:slotIndex.Online?'#74f808':'#ea1111'}">
                                                 {{ " "+(slotIndex.Online?$t("configComponent.video.VideoOnline"):$t("configComponent.video.VideoOffline"))+" " }}
                                               </span>
                                             </template>
@@ -137,11 +137,11 @@
                                       <template v-else>
                                         <div>
                                           <a-form :label-col="{span:3}" :wrapper-col="{span:20}">
-                                            <a-form-item :label="$t(&quot;configComponent.video.TableVideoName&quot;)">
+                                            <a-form-item :label="$t('configComponent.video.TableVideoName')">
                                               <a-input :default-value="networkVideo.name" v-model="networkVideo.name">
                                               </a-input>
                                             </a-form-item>
-                                            <a-form-item :label="$t(&quot;configComponent.video.NetworkVideoUrl&quot;)">
+                                            <a-form-item :label="$t('configComponent.video.NetworkVideoUrl')">
                                               <a-input :default-value="networkVideo.url" v-model="networkVideo.url">
                                               </a-input>
                                             </a-form-item>

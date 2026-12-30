@@ -1,7 +1,7 @@
 <template>
-<a-layout :class="[&quot;admin-layout&quot;,&quot;beauty-scroll&quot;]">
+<a-layout :class="['admin-layout','beauty-scroll']">
   <a-layout class="admin-layout-main beauty-scroll">
-    <project-header :class="[{&quot;fixed-tabs&quot;:fixedTabs,&quot;fixed-header&quot;:fixedHeader,&quot;multi-page&quot;:multiPage}]" :style="headerStyle" :menuData="headMenuData">
+    <project-header :class="[{'fixed-tabs':fixedTabs,'fixed-header':fixedHeader,'multi-page':multiPage}]" :style="headerStyle" :menuData="headMenuData">
     </project-header>
     <a-layout-content class="admin-layout-content" style="min-height: 100vh; margin: 10px 0px 20px 15px">
       <div style="position: relative">

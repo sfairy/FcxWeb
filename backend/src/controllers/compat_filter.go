@@ -53,6 +53,8 @@ type emptyStatusResponse struct {
 }
 
 // legacyEmptyStatus 空请求下原程序返回空响应体（或纯状态码）的路由。
+// /ws/livestream/ 的 400 "not websocket protocol" 由 routers 的升级前置校验返回
+// （带业务参数的请求也需拒绝，不能只覆盖空请求形态）。
 var legacyEmptyStatus = map[string]emptyStatusResponse{
 	"/GetAuthLicenseInfo":      {http.StatusOK, ""},
 	"/GetChartDataHistoryList": {http.StatusOK, ""},
@@ -64,5 +66,4 @@ var legacyEmptyStatus = map[string]emptyStatusResponse{
 	"/SSEPushData":             {http.StatusForbidden, "text/plain"},
 	"/SetUserPassword":         {http.StatusInternalServerError, ""},
 	"/WebComponents/asset":     {http.StatusForbidden, ""},
-	"/ws/livestream/":          {http.StatusBadRequest, ""},
 }

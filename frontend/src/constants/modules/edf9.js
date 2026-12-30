@@ -1,7 +1,9 @@
-// Recovered webpack module edf9 from chunk-9d01ef58.
-// Explicit recovery for webpack module edf9 (chunk chunk-9d01ef58).
-// Evidence: the original module carries no callable exports or is a side-effect-only shim.
-// It is materialized as a named, harmless compatibility module rather than an empty object.
+// Recovered webpack module edf9 from chunk-9d01ef58.8e598228.js.
+// Evidence: chunk-9d01ef58.8e598228.js defines "edf9" as an empty factory body — no exports, no statements.
+// The original module is a no-op, so there is nothing to restore; the exports below are
+// a placeholder surface only (registered in docs/analysis/shim-whitelist.json).
+// No source file statically imports this module; retained for the 678-module ledger in scripts/check-quality.js.
+
 export const moduleId = "edf9";
 export const chunk = "chunk-9d01ef58";
 export function isCompatibilityModule() { return true; }

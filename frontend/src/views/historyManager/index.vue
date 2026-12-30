@@ -1,11 +1,11 @@
 <template>
 <div class="page-header-index-wide">
-  <a-card :style="{height:&quot;100%&quot;}" :bordered="false" :bodyStyle="{padding:&quot;16px&quot;,height:&quot;100%&quot;}">
+  <a-card :style="{height:'100%'}" :bordered="false" :bodyStyle="{padding:'16px',height:'100%'}">
     <a-tabs default-active-key="3">
-      <a-tab-pane key="1" :tab="$t(&quot;DbBack.DbConfig&quot;)">
-        <a-spin :tip="$t(&quot;DbBack.Loading&quot;)" :spinning="messageShowLoad">
+      <a-tab-pane key="1" :tab="$t('DbBack.DbConfig')">
+        <a-spin :tip="$t('DbBack.Loading')" :spinning="messageShowLoad">
           <a-form :label-col="{span:5}" :wrapper-col="{span:12}">
-            <a-form-item :label="$t(&quot;DbBack.DbType&quot;)">
+            <a-form-item :label="$t('DbBack.DbType')">
               <a-select v-model="DbType" @select="chargeDb">
                 <a-select-option value="1">
                   {{ " "+$t("DbBack.BuiltIn")+" " }}</a-select-option>
@@ -21,19 +21,19 @@
                       </a-form-item>
                       <template v-if="2==DbType">
                         <div>
-                          <a-form-item :label="$t(&quot;DbBack.DbServer&quot;)">
+                          <a-form-item :label="$t('DbBack.DbServer')">
                             <a-input v-model="td.TDengineHost">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;DbBack.DbServerPort&quot;)">
+                          <a-form-item :label="$t('DbBack.DbServerPort')">
                             <a-input v-model="td.TDenginePort">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;DbBack.DbUserName&quot;)">
+                          <a-form-item :label="$t('DbBack.DbUserName')">
                             <a-input v-model="td.TDengineUserName">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;DbBack.DbPassword&quot;)">
+                          <a-form-item :label="$t('DbBack.DbPassword')">
                             <a-input v-model="td.TDenginePassWord">
                             </a-input>
                           </a-form-item>
@@ -43,31 +43,31 @@
                       </template>
                       <template v-if="3==DbType">
                         <div>
-                          <a-form-item :label="$t(&quot;DbBack.DbServer&quot;)">
+                          <a-form-item :label="$t('DbBack.DbServer')">
                             <a-input v-model="ChickHouse.ChickHouseHost">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;DbBack.DbServerPort&quot;)">
+                          <a-form-item :label="$t('DbBack.DbServerPort')">
                             <a-input v-model="ChickHouse.ChickHousePort">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;DbBack.DbName&quot;)">
+                          <a-form-item :label="$t('DbBack.DbName')">
                             <a-input v-model="ChickHouse.ChickHouseDataBase">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;DbBack.DbUserName&quot;)">
+                          <a-form-item :label="$t('DbBack.DbUserName')">
                             <a-input v-model="ChickHouse.ChickHouseUserName">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;DbBack.DbPassword&quot;)">
+                          <a-form-item :label="$t('DbBack.DbPassword')">
                             <a-input v-model="ChickHouse.ChickHousePassWord">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;DbBack.ConnOutTime&quot;)">
+                          <a-form-item :label="$t('DbBack.ConnOutTime')">
                             <a-input v-model="ChickHouse.ChickHouseConnectTimeout">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;DbBack.ReadOutTime&quot;)">
+                          <a-form-item :label="$t('DbBack.ReadOutTime')">
                             <a-input v-model="ChickHouse.ChickHouseReadTimeout">
                             </a-input>
                           </a-form-item>
@@ -85,23 +85,23 @@
                                   InfluxDB 3.x</a-select-option>
                                 </a-select>
                               </a-form-item>
-                              <a-form-item :label="$t(&quot;DbBack.InfluxdbUrl&quot;)">
+                              <a-form-item :label="$t('DbBack.InfluxdbUrl')">
                                 <a-input v-model="Influxdb.InfluxdbUrl">
                                 </a-input>
                               </a-form-item>
-                              <a-form-item :label="$t(&quot;DbBack.InfluxdbToken&quot;)">
+                              <a-form-item :label="$t('DbBack.InfluxdbToken')">
                                 <a-input v-model="Influxdb.InfluxdbToken">
                                 </a-input>
                               </a-form-item>
                               <template v-if="2==Influxdb.InfluxdbVersion">
-                                <a-form-item :label="$t(&quot;DbBack.InfluxdbOrg&quot;)">
+                                <a-form-item :label="$t('DbBack.InfluxdbOrg')">
                                   <a-input v-model="Influxdb.InfluxdbOrg">
                                   </a-input>
                                 </a-form-item>
                               </template>
                               <template v-else>
                               </template>
-                              <a-form-item :label="3==Influxdb.InfluxdbVersion?&quot;InfluxDB Database&quot;:$t(&quot;DbBack.InfluxdbBucket&quot;)">
+                              <a-form-item :label="3==Influxdb.InfluxdbVersion?'InfluxDB Database':$t('DbBack.InfluxdbBucket')">
                                 <a-input v-model="Influxdb.InfluxdbBucket">
                                 </a-input>
                               </a-form-item>
@@ -111,23 +111,23 @@
                           </template>
                           <template v-if="5==DbType">
                             <div>
-                              <a-form-item :label="$t(&quot;DbBack.DbServer&quot;)">
+                              <a-form-item :label="$t('DbBack.DbServer')">
                                 <a-input v-model="pg.PGHost">
                                 </a-input>
                               </a-form-item>
-                              <a-form-item :label="$t(&quot;DbBack.DbServerPort&quot;)">
+                              <a-form-item :label="$t('DbBack.DbServerPort')">
                                 <a-input v-model="pg.PGPort">
                                 </a-input>
                               </a-form-item>
-                              <a-form-item :label="$t(&quot;DbBack.DbName&quot;)">
+                              <a-form-item :label="$t('DbBack.DbName')">
                                 <a-input v-model="pg.PGDbName">
                                 </a-input>
                               </a-form-item>
-                              <a-form-item :label="$t(&quot;DbBack.DbUserName&quot;)">
+                              <a-form-item :label="$t('DbBack.DbUserName')">
                                 <a-input v-model="pg.PGUser">
                                 </a-input>
                               </a-form-item>
-                              <a-form-item :label="$t(&quot;DbBack.DbPassword&quot;)">
+                              <a-form-item :label="$t('DbBack.DbPassword')">
                                 <a-input type="password" v-model="pg.PGPassWord">
                                 </a-input>
                               </a-form-item>
@@ -142,15 +142,15 @@
                           </a-form>
                         </a-spin>
                       </a-tab-pane>
-                      <a-tab-pane key="2" :tab="$t(&quot;DbBack.Partition&quot;)">
-                        <a-spin :tip="$t(&quot;DbBack.Loading&quot;)" :spinning="messageShowLoad">
+                      <a-tab-pane key="2" :tab="$t('DbBack.Partition')">
+                        <a-spin :tip="$t('DbBack.Loading')" :spinning="messageShowLoad">
                           <a-form :label-col="{span:5}" :wrapper-col="{span:12}">
-                            <a-form-item :label="$t(&quot;DbBack.OneWriteNumbers&quot;)">
+                            <a-form-item :label="$t('DbBack.OneWriteNumbers')">
                               <a-input v-model="OnceWriteHistoryCounts">
                               </a-input>
                             </a-form-item>
                             <template v-if="1==DbType||5==DbType">
-                              <a-form-item :label="$t(&quot;DbBack.PartitionType&quot;)">
+                              <a-form-item :label="$t('DbBack.PartitionType')">
                                 <a-select v-model="PartitionType">
                                   <a-select-option value="0">
                                     {{ " "+$t("DbBack.PartitionNo")+" " }}</a-select-option>

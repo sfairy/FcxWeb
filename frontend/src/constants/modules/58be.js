@@ -1,7 +1,9 @@
-// Recovered webpack module 58be from chunk-25b22cee.
-// Explicit recovery for webpack module 58be (chunk chunk-25b22cee).
-// Evidence: the original module carries no callable exports or is a side-effect-only shim.
-// It is materialized as a named, harmless compatibility module rather than an empty object.
+// Recovered webpack module 58be from chunk-25b22cee.8cbcfc44.js.
+// Evidence: chunk-25b22cee.8cbcfc44.js defines "58be" as a bare __webpack_require__("74d6") call — a side-effect-only
+// module with no exports. the target module 74d6 in chunk-25b22cee is itself an empty factory body, so the original contributes nothing at runtime.
+// Nothing is lost by keeping a placeholder surface here (docs/analysis/shim-whitelist.json).
+// Statically imported by 1 file(s); deleting it breaks the build.
+
 export const moduleId = "58be";
 export const chunk = "chunk-25b22cee";
 export function isCompatibilityModule() { return true; }

@@ -8,26 +8,26 @@
             {{ " "+$t("ISMNode.General")+" " }}</span>
             <template v-if="1==tabKey">
               <a-form :form="GeneralFrom" layout="vertical" style="margin: 0">
-                <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t(&quot;ISMNode.NodeName&quot;)">
-                  <a-input autocomplete="autocomplete" v-decorator="[&quot;ISMNodeName&quot;,{rules:[{required:true,message:$t(&quot;ISMNode.NodeName&quot;),whitespace:true}]}]">
+                <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.NodeName')">
+                  <a-input autocomplete="autocomplete" v-decorator="['ISMNodeName',{rules:[{required:true,message:$t('ISMNode.NodeName'),whitespace:true}]}]">
                   </a-input>
                 </a-form-item>
-                <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t(&quot;ISMNode.NodePort&quot;)">
-                  <a-input autocomplete="autocomplete" v-decorator="[&quot;ISMNodePort&quot;,{rules:[{required:true,message:$t(&quot;ISMNode.NodePort&quot;),whitespace:true}]}]">
+                <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.NodePort')">
+                  <a-input autocomplete="autocomplete" v-decorator="['ISMNodePort',{rules:[{required:true,message:$t('ISMNode.NodePort'),whitespace:true}]}]">
                   </a-input>
                 </a-form-item>
                 <a-divider orientation="left">
                   {{ $t("ISMNode.NodeInConfig") }}</a-divider>
-                  <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t(&quot;ISMNode.pingHeart&quot;)">
-                    <a-input autocomplete="autocomplete" v-decorator="[&quot;pingHeart&quot;,{rules:[{required:true,message:$t(&quot;ISMNode.pingHeart&quot;),whitespace:true}]}]">
+                  <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.pingHeart')">
+                    <a-input autocomplete="autocomplete" v-decorator="['pingHeart',{rules:[{required:true,message:$t('ISMNode.pingHeart'),whitespace:true}]}]">
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t(&quot;ISMNode.pingOutTime&quot;)">
-                    <a-input autocomplete="autocomplete" v-decorator="[&quot;pingOutTime&quot;,{rules:[{required:true,message:$t(&quot;ISMNode.pingOutTime&quot;),whitespace:true}]}]">
+                  <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.pingOutTime')">
+                    <a-input autocomplete="autocomplete" v-decorator="['pingOutTime',{rules:[{required:true,message:$t('ISMNode.pingOutTime'),whitespace:true}]}]">
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t(&quot;ISMNode.pingOutTimeCount&quot;)">
-                    <a-input autocomplete="autocomplete" v-decorator="[&quot;pingOutTimeCount&quot;,{rules:[{required:true,message:$t(&quot;ISMNode.pingOutTimeCount&quot;),whitespace:true}]}]">
+                  <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.pingOutTimeCount')">
+                    <a-input autocomplete="autocomplete" v-decorator="['pingOutTimeCount',{rules:[{required:true,message:$t('ISMNode.pingOutTimeCount'),whitespace:true}]}]">
                     </a-input>
                   </a-form-item>
                   <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" style="margin-left: 100px">
@@ -96,7 +96,7 @@
                                               </a>
                                             </template>
                                             |
-                                            <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" v-auth="`delete`" @confirm="(event239) => (DelConnectOut(slotIndex))">
+                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth="`delete`" @confirm="(event239) => (DelConnectOut(slotIndex))">
                                               <a-icon slot="icon" type="question-circle-o" style="color: red">
                                               </a-icon>
                                               <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -168,7 +168,7 @@
                                                               </a>
                                                             </template>
                                                             |
-                                                            <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" v-auth="`delete`" @confirm="(event259) => (DelConnectOut(slotIndex))">
+                                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth="`delete`" @confirm="(event259) => (DelConnectOut(slotIndex))">
                                                               <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                               </a-icon>
                                                               <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -188,58 +188,58 @@
                                               </a-tabs>
                                             </a-spin>
                                           </a-card>
-                                          <a-modal :title="$t(&quot;ISMNode.OutConnect&quot;)" v-model="ModelVisible" @ok="AddConnectOut">
+                                          <a-modal :title="$t('ISMNode.OutConnect')" v-model="ModelVisible" @ok="AddConnectOut">
                                             <a-form :form="form" :label-col="{span:7}" :wrapper-col="{span:15}">
-                                              <a-form-item :label="$t(&quot;ISMNode.OutConnectName&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;OutConnectName&quot;,{rules:[{required:true,message:$t(&quot;ISMNode.OutConnectName&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.OutConnectName')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['OutConnectName',{rules:[{required:true,message:$t('ISMNode.OutConnectName'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
-                                              <a-form-item :label="$t(&quot;ISMNode.IpAddress&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;IpAddress&quot;,{rules:[{required:true,message:$t(&quot;ISMNode.IpAddress&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.IpAddress')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['IpAddress',{rules:[{required:true,message:$t('ISMNode.IpAddress'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
-                                              <a-form-item :label="$t(&quot;ISMNode.ConnectPort&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;ConnectPort&quot;,{initialValue:&quot;8066&quot;,rules:[{required:true,message:$t(&quot;ISMNode.ConnectPort&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.ConnectPort')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['ConnectPort',{initialValue:'8066',rules:[{required:true,message:$t('ISMNode.ConnectPort'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
-                                              <a-form-item :label="$t(&quot;ISMNode.pingHeart&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;pingHeart&quot;,{initialValue:&quot;1000&quot;,rules:[{required:true,message:$t(&quot;ISMNode.pingHeart&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.pingHeart')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['pingHeart',{initialValue:'1000',rules:[{required:true,message:$t('ISMNode.pingHeart'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
-                                              <a-form-item :label="$t(&quot;ISMNode.pingOutTime&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;pingOutTime&quot;,{initialValue:&quot;3000&quot;,rules:[{required:true,message:$t(&quot;ISMNode.pingOutTime&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.pingOutTime')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['pingOutTime',{initialValue:'3000',rules:[{required:true,message:$t('ISMNode.pingOutTime'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
-                                              <a-form-item :label="$t(&quot;ISMNode.pingOutTimeCount&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;pingOutTimeCount&quot;,{initialValue:&quot;3&quot;,rules:[{required:true,message:$t(&quot;ISMNode.pingOutTimeCount&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.pingOutTimeCount')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['pingOutTimeCount',{initialValue:'3',rules:[{required:true,message:$t('ISMNode.pingOutTimeCount'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
                                             </a-form>
                                           </a-modal>
-                                          <a-modal :title="$t(&quot;ISMNode.OutConnect&quot;)" v-model="ModelEditVisible" @ok="EditConnectOut">
+                                          <a-modal :title="$t('ISMNode.OutConnect')" v-model="ModelEditVisible" @ok="EditConnectOut">
                                             <a-form :form="editform" :label-col="{span:7}" :wrapper-col="{span:15}">
-                                              <a-form-item :label="$t(&quot;ISMNode.OutConnectName&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;OutConnectName&quot;,{rules:[{required:true,message:$t(&quot;ISMNode.OutConnectName&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.OutConnectName')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['OutConnectName',{rules:[{required:true,message:$t('ISMNode.OutConnectName'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
-                                              <a-form-item :label="$t(&quot;ISMNode.IpAddress&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;IpAddress&quot;,{rules:[{required:true,message:$t(&quot;ISMNode.IpAddress&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.IpAddress')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['IpAddress',{rules:[{required:true,message:$t('ISMNode.IpAddress'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
-                                              <a-form-item :label="$t(&quot;ISMNode.ConnectPort&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;ConnectPort&quot;,{initialValue:&quot;8066&quot;,rules:[{required:true,message:$t(&quot;ISMNode.ConnectPort&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.ConnectPort')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['ConnectPort',{initialValue:'8066',rules:[{required:true,message:$t('ISMNode.ConnectPort'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
-                                              <a-form-item :label="$t(&quot;ISMNode.pingHeart&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;pingHeart&quot;,{initialValue:&quot;1000&quot;,rules:[{required:true,message:$t(&quot;ISMNode.pingHeart&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.pingHeart')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['pingHeart',{initialValue:'1000',rules:[{required:true,message:$t('ISMNode.pingHeart'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
-                                              <a-form-item :label="$t(&quot;ISMNode.pingOutTime&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;pingOutTime&quot;,{initialValue:&quot;3000&quot;,rules:[{required:true,message:$t(&quot;ISMNode.pingOutTime&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.pingOutTime')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['pingOutTime',{initialValue:'3000',rules:[{required:true,message:$t('ISMNode.pingOutTime'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
-                                              <a-form-item :label="$t(&quot;ISMNode.pingOutTimeCount&quot;)">
-                                                <a-input autocomplete="autocomplete" v-decorator="[&quot;pingOutTimeCount&quot;,{initialValue:&quot;3&quot;,rules:[{required:true,message:$t(&quot;ISMNode.pingOutTimeCount&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('ISMNode.pingOutTimeCount')">
+                                                <a-input autocomplete="autocomplete" v-decorator="['pingOutTimeCount',{initialValue:'3',rules:[{required:true,message:$t('ISMNode.pingOutTimeCount'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
                                             </a-form>

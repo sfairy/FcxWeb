@@ -1,7 +1,9 @@
-// Recovered webpack module c4be from chunk-2a594189.
-// Explicit recovery for webpack module c4be (chunk chunk-2a594189).
-// Evidence: the original module carries no callable exports or is a side-effect-only shim.
-// It is materialized as a named, harmless compatibility module rather than an empty object.
+// Recovered webpack module c4be from chunk-2a594189.aaccbcfa.js.
+// Evidence: chunk-2a594189.aaccbcfa.js defines "c4be" as a bare __webpack_require__("fef1") call — a side-effect-only
+// module with no exports. the target module fef1 in chunk-2a594189 is itself an empty factory body, so the original contributes nothing at runtime.
+// Nothing is lost by keeping a placeholder surface here (docs/analysis/shim-whitelist.json).
+// Statically imported by 1 file(s); deleting it breaks the build.
+
 export const moduleId = "c4be";
 export const chunk = "chunk-2a594189";
 export function isCompatibilityModule() { return true; }

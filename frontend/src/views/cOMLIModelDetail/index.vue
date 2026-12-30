@@ -1,13 +1,13 @@
 <template>
-<a-card :title="$t(&quot;comli.editModel&quot;)" :loading="loading">
+<a-card :title="$t('comli.editModel')" :loading="loading">
   <template v-if="current">
     <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:14}" @submit="submit">
-      <a-form-item :label="$t(&quot;comli.name&quot;)">
-        <a-input maxlength="250" v-decorator="[&quot;name&quot;,{rules:[{required:true,whitespace:true,message:$t(&quot;comli.required&quot;)},{max:250}]}]">
+      <a-form-item :label="$t('comli.name')">
+        <a-input maxlength="250" v-decorator="['name',{rules:[{required:true,whitespace:true,message:$t('comli.required')},{max:250}]}]">
         </a-input>
       </a-form-item>
-      <a-form-item :label="$t(&quot;comli.description&quot;)">
-        <a-textarea rows="4" maxlength="250" v-decorator="[&quot;dec&quot;,{rules:[{required:true,whitespace:true,message:$t(&quot;comli.required&quot;)},{max:250}]}]">
+      <a-form-item :label="$t('comli.description')">
+        <a-textarea rows="4" maxlength="250" v-decorator="['dec',{rules:[{required:true,whitespace:true,message:$t('comli.required')},{max:250}]}]">
         </a-textarea>
       </a-form-item>
       <a-form-item :wrapper-col="{span:14,offset:5}">
@@ -22,7 +22,7 @@
         <template v-if="loading">
         </template>
         <template v-else>
-          <a-empty :description="$t(&quot;comli.notFound&quot;)">
+          <a-empty :description="$t('comli.notFound')">
           </a-empty>
         </template>
       </template>

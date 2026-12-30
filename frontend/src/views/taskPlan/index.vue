@@ -59,7 +59,7 @@
                           </a-icon>
                           {{ $t("dataModel.modelDetail") }}</a>
                           |
-                          <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" @confirm="(event219) => (deleteRecord(slotIndex.TaskUuid))">
+                          <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event219) => (deleteRecord(slotIndex.TaskUuid))">
                             <a-icon slot="icon" type="question-circle-o" style="color: red">
                             </a-icon>
                             <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -71,23 +71,23 @@
                         </template>
                       </a-table>
                     </a-spin>
-                    <a-drawer :title="isEdit?$t(&quot;TaskPlan.TaskEdit&quot;):$t(&quot;TaskPlan.AddTaskTitle&quot;)" width="720" zIndex="900" :visible="addVisible" :body-style="{paddingBottom:&quot;80px&quot;}" @close="onClose">
+                    <a-drawer :title="isEdit?$t('TaskPlan.TaskEdit'):$t('TaskPlan.AddTaskTitle')" width="720" zIndex="900" :visible="addVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
                       <a-form :form="PlanForm" layout="vertical">
                         <a-row gutter="16">
                           <a-col span="12">
-                            <a-form-item :label="$t(&quot;TaskPlan.TaskName&quot;)">
-                              <a-input autocomplete="autocomplete" v-decorator="[&quot;TaskName&quot;,{rules:[{required:true,message:$t(&quot;TaskPlan.TaskName&quot;),whitespace:true}]}]">
+                            <a-form-item :label="$t('TaskPlan.TaskName')">
+                              <a-input autocomplete="autocomplete" v-decorator="['TaskName',{rules:[{required:true,message:$t('TaskPlan.TaskName'),whitespace:true}]}]">
                               </a-input>
                             </a-form-item>
                           </a-col>
                           <a-col span="12">
-                            <a-form-item :label="$t(&quot;TaskPlan.TaskContent&quot;)">
-                              <a-select autocomplete="autocomplete" v-decorator="[&quot;TaskContent&quot;,{rules:[{required:true,type:&quot;number&quot;,message:$t(&quot;TaskPlan.TaskContent&quot;),whitespace:true}]}]" @change="ChargeTaskContent">
+                            <a-form-item :label="$t('TaskPlan.TaskContent')">
+                              <a-select autocomplete="autocomplete" v-decorator="['TaskContent',{rules:[{required:true,type:'number',message:$t('TaskPlan.TaskContent'),whitespace:true}]}]" @change="ChargeTaskContent">
                               </a-select>
                             </a-form-item>
                           </a-col>
                         </a-row>
-                        <a-form-item :label="$t(&quot;TaskPlan.TaskExecPlan&quot;)">
+                        <a-form-item :label="$t('TaskPlan.TaskExecPlan')">
                           <a-row gutter="16">
                             <a-col span="12">
                               <a-select mode="multiple" :allowClear="true" v-model="TaskExecPlan" class="task-exec-plan-select">
@@ -98,14 +98,14 @@
                                 <a-tooltip>
                                   <template>
                                     {{ " "+$t("TaskPlan.CronExplain")+" " }}</template>
-                                    <a-input v-decorator="[&quot;TaskTime&quot;,{rules:[{required:true,message:$t(&quot;TaskPlan.TaskExecPlan&quot;)}]}]" style="width: 100%">
+                                    <a-input v-decorator="['TaskTime',{rules:[{required:true,message:$t('TaskPlan.TaskExecPlan')}]}]" style="width: 100%">
                                     </a-input>
                                   </a-tooltip>
                                 </a-col>
                               </template>
                               <template v-else>
                                 <a-col span="12">
-                                  <a-time-picker v-decorator="[&quot;TaskTime&quot;,{rules:[{required:true,message:$t(&quot;TaskPlan.TaskExecPlan&quot;)}]}]" style="width: 100%">
+                                  <a-time-picker v-decorator="['TaskTime',{rules:[{required:true,message:$t('TaskPlan.TaskExecPlan')}]}]" style="width: 100%">
                                   </a-time-picker>
                                 </a-col>
                               </template>
@@ -114,8 +114,8 @@
                           <template v-if="3==TaskContent||4==TaskContent">
                             <a-row gutter="16">
                               <a-col span="12">
-                                <a-form-item :label="$t(&quot;TaskPlan.HistoryKeepDay&quot;)">
-                                  <a-input autocomplete="autocomplete" v-decorator="[&quot;HistoryKeepDay&quot;,{rules:[{required:true,message:$t(&quot;TaskPlan.HistoryKeepDay&quot;),whitespace:true}]}]">
+                                <a-form-item :label="$t('TaskPlan.HistoryKeepDay')">
+                                  <a-input autocomplete="autocomplete" v-decorator="['HistoryKeepDay',{rules:[{required:true,message:$t('TaskPlan.HistoryKeepDay'),whitespace:true}]}]">
                                   </a-input>
                                 </a-form-item>
                               </a-col>
@@ -130,7 +130,7 @@
                                 <template v-for="(event235, event236) in SetDeviceList">
                                   <a-col :key="event236" span="24">
                                     <a-col span="12">
-                                      <a-form-item :label="$t(&quot;dataModel.CustomData.DataFrom&quot;)">
+                                      <a-form-item :label="$t('dataModel.CustomData.DataFrom')">
                                         <a-input v-model="item.dataName">
                                           <a-tooltip slot="addonAfter" placement="top">
                                             <template>
@@ -144,13 +144,13 @@
                                         </a-form-item>
                                       </a-col>
                                       <a-col span="10">
-                                        <a-form-item :label="$t(&quot;TaskPlan.SetValue&quot;)">
+                                        <a-form-item :label="$t('TaskPlan.SetValue')">
                                           <a-input autocomplete="autocomplete" v-model="item.Value">
                                           </a-input>
                                         </a-form-item>
                                       </a-col>
                                       <a-col span="2">
-                                        <a-form-item :label="$t(&quot;tableCommon.operation&quot;)">
+                                        <a-form-item :label="$t('tableCommon.operation')">
                                           <icon-font type="icon-shanchu" style="margin-top: 5px; font-size: 20px" @click="(event245) => (DelDeviceList(event236))">
                                           </icon-font>
                                         </a-form-item>
@@ -164,7 +164,7 @@
                               <template v-if="5==TaskContent">
                                 <a-row gutter="16">
                                   <a-col span="12">
-                                    <a-form-item :label="$t(&quot;TaskPlan.ReportTemplete&quot;)">
+                                    <a-form-item :label="$t('TaskPlan.ReportTemplete')">
                                       <a-select mode="multiple" :allowClear="true" v-model="reportTemplete">
                                       </a-select>
                                     </a-form-item>
@@ -176,7 +176,7 @@
                               <template v-if="6==TaskContent">
                                 <a-row gutter="16">
                                   <a-col span="12">
-                                    <a-form-item :label="$t(&quot;TaskPlan.scriptList&quot;)">
+                                    <a-form-item :label="$t('TaskPlan.scriptList')">
                                       <a-select mode="multiple" :allowClear="true" v-model="scriptListSave">
                                       </a-select>
                                     </a-form-item>
@@ -188,14 +188,14 @@
                               <template v-if="7==TaskContent">
                                 <a-row gutter="16">
                                   <a-col span="12">
-                                    <a-form-item :label="$t(&quot;TaskPlan.CheckVideoSize&quot;)">
-                                      <a-input autocomplete="autocomplete" v-decorator="[&quot;CheckVideoSize&quot;,{rules:[{required:true,message:$t(&quot;TaskPlan.CheckVideoSize&quot;),whitespace:true}]}]">
+                                    <a-form-item :label="$t('TaskPlan.CheckVideoSize')">
+                                      <a-input autocomplete="autocomplete" v-decorator="['CheckVideoSize',{rules:[{required:true,message:$t('TaskPlan.CheckVideoSize'),whitespace:true}]}]">
                                       </a-input>
                                     </a-form-item>
                                   </a-col>
                                   <a-col span="12">
-                                    <a-form-item :label="$t(&quot;TaskPlan.KeepVideoDays&quot;)">
-                                      <a-input autocomplete="autocomplete" v-decorator="[&quot;KeepVideoDays&quot;,{rules:[{required:true,message:$t(&quot;TaskPlan.KeepVideoDays&quot;),whitespace:true}]}]">
+                                    <a-form-item :label="$t('TaskPlan.KeepVideoDays')">
+                                      <a-input autocomplete="autocomplete" v-decorator="['KeepVideoDays',{rules:[{required:true,message:$t('TaskPlan.KeepVideoDays'),whitespace:true}]}]">
                                       </a-input>
                                     </a-form-item>
                                   </a-col>
@@ -206,7 +206,7 @@
                               <template v-if="9==TaskContent">
                                 <a-row gutter="16">
                                   <a-col span="12">
-                                    <a-form-item :label="$t(&quot;TaskPlan.SQLReportTemplate&quot;)">
+                                    <a-form-item :label="$t('TaskPlan.SQLReportTemplate')">
                                       <a-select mode="multiple" :allowClear="true" v-model="SQLReportTemplate">
                                       </a-select>
                                     </a-form-item>
@@ -217,22 +217,22 @@
                               </template>
                               <a-row gutter="16">
                                 <a-col span="24">
-                                  <a-form-item :label="$t(&quot;dataModel.modelDec&quot;)">
-                                    <a-textarea autocomplete="autocomplete" v-decorator="[&quot;Description&quot;,{rules:[{required:true,message:$t(&quot;dataModel.modelDec&quot;),whitespace:true}]}]">
+                                  <a-form-item :label="$t('dataModel.modelDec')">
+                                    <a-textarea autocomplete="autocomplete" v-decorator="['Description',{rules:[{required:true,message:$t('dataModel.modelDec'),whitespace:true}]}]">
                                     </a-textarea>
                                   </a-form-item>
                                 </a-col>
                               </a-row>
                             </a-form>
-                            <div :style="{position:&quot;absolute&quot;,right:0,bottom:0,width:&quot;100%&quot;,borderTop:&quot;1px solid #e9e9e9&quot;,padding:&quot;10px 16px&quot;,background:&quot;#fff&quot;,textAlign:&quot;right&quot;,zIndex:1}">
+                            <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
                               <template v-if="isEdit">
                               </template>
                               <template v-else>
-                                <a-button :style="{marginRight:&quot;8px&quot;}" type="primary" @click="(event265) => (AddTaskPlan())">
+                                <a-button :style="{marginRight:'8px'}" type="primary" @click="(event265) => (AddTaskPlan())">
                                   {{ " "+$t("TaskPlan.TaskAdd")+" " }}</a-button>
                                 </template>
                                 <template v-if="isEdit">
-                                  <a-button :style="{marginRight:&quot;8px&quot;}" type="primary" @click="(event267) => (EditTaskPlan())">
+                                  <a-button :style="{marginRight:'8px'}" type="primary" @click="(event267) => (EditTaskPlan())">
                                     {{ " "+$t("TaskPlan.TaskEdit")+" " }}</a-button>
                                   </template>
                                   <template v-else>
@@ -241,7 +241,7 @@
                                     {{ " "+$t("device.CancelButton")+" " }}</a-button>
                                   </div>
                                 </a-drawer>
-                                <device-data-model ref="&quot;deviceDataModel&quot;" @onSelectDataModel="onSelectData">
+                                <device-data-model ref="deviceDataModel" @onSelectDataModel="onSelectData">
                                 </device-data-model>
                               </a-card>
 </template>

@@ -15,15 +15,15 @@
               </template>
             </template>
             <template #no="slotProps">
-              {{ " "+(slotItem+1)+" " }}</template>
+              {{ " "+(slotProps.index+1)+" " }}</template>
               <template #OPCUAConnectType="slotProps">
                 <div>
-                  <template v-if="1==slotProps">
+                  <template v-if="1==slotProps.text">
                     <span>
                       {{ " "+$t("dataModel.opcuaModel.connectionTcp") }}</span>
                     </template>
                     <template v-else>
-                      <template v-if="2==slotProps">
+                      <template v-if="2==slotProps.text">
                         <span>
                           {{ " "+$t("dataModel.opcuaModel.connectionHttps") }}</span>
                         </template>
@@ -34,18 +34,18 @@
                   </template>
                   <template #OPCUAAuthModes="slotProps">
                     <div>
-                      <template v-if="1==slotProps">
+                      <template v-if="1==slotProps.text">
                         <span>
                           {{ " "+$t("dataModel.opcuaModel.AuthenticationAnonymous") }}</span>
                         </template>
                         <template v-else>
-                          <template v-if="2==slotProps">
+                          <template v-if="2==slotProps.text">
                             <span>
                               {{ " "+$t("dataModel.opcuaModel.AuthenticationUserPassword") }}
                             </span>
                           </template>
                           <template v-else>
-                            <template v-if="3==slotProps">
+                            <template v-if="3==slotProps.text">
                               <span>
                                 {{ " "+$t("dataModel.opcuaModel.AuthenticationCertificate") }}
                               </span>
@@ -63,12 +63,12 @@
                           </a-icon>
                           {{ $t("dataModel.modelDetail") }}</router-link>
                           |
-                          <router-link :to="&quot;/DeviceModel/VirtualDeviceData/&quot;.concat(slotIndex.key)" style="color: darkorange">
+                          <router-link :to="'/DeviceModel/VirtualDeviceData/'.concat(slotIndex.key)" style="color: darkorange">
                             <a-icon type="unordered-list">
                             </a-icon>
                             {{ $t("dataModel.opcuaModel.NodeIDConfig") }}</router-link>
                             |
-                            <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" @confirm="(event233) => (deleteRecord(slotIndex.key))">
+                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event233) => (deleteRecord(slotIndex.key))">
                               <a-icon slot="icon" type="question-circle-o" style="color: red">
                               </a-icon>
                               <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -80,24 +80,24 @@
                           </template>
                         </a-table>
                       </a-spin>
-                      <a-modal :title="IsEdit?$t(&quot;dataModel.RESTFulData.EditModel&quot;):$t(&quot;dataModel.RESTFulData.AddModel&quot;)" v-model="AddVisible" @ok="onAddSubmit">
+                      <a-modal :title="IsEdit?$t('dataModel.RESTFulData.EditModel'):$t('dataModel.RESTFulData.AddModel')" v-model="AddVisible" @ok="onAddSubmit">
                         <a-form :form="RESTFulForm" :label-col="{span:6}" :wrapper-col="{span:15}">
                           <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
                           </a-alert>
-                          <a-form-item :label="$t(&quot;dataModel.RESTFulData.ModelName&quot;)">
-                            <a-input autocomplete="autocomplete" v-decorator="[&quot;name&quot;,{rules:[{required:true,message:$t(&quot;dataModel.static.DataName&quot;),whitespace:true}]}]">
+                          <a-form-item :label="$t('dataModel.RESTFulData.ModelName')">
+                            <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,message:$t('dataModel.static.DataName'),whitespace:true}]}]">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;device.deviceConfigurationModelName&quot;)">
-                            <a-select v-decorator="[&quot;configurationModel&quot;,{rules:[{required:false,message:$t(&quot;device.deviceConfigurationModelName&quot;)}]}]" @select="GetDisplayPage">
+                          <a-form-item :label="$t('device.deviceConfigurationModelName')">
+                            <a-select v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
                             </a-select>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;device.deviceConfigurationPageName&quot;)">
-                            <a-select v-decorator="[&quot;configurationPageUUID&quot;,{rules:[{required:false,message:$t(&quot;device.deviceConfigurationPageName&quot;)}]}]">
+                          <a-form-item :label="$t('device.deviceConfigurationPageName')">
+                            <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
                             </a-select>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;dataModel.static.DataDec&quot;)">
-                            <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="[&quot;description&quot;,{rules:[{required:true,message:$t(&quot;dataModel.static.DataDec&quot;)}]}]">
+                          <a-form-item :label="$t('dataModel.static.DataDec')">
+                            <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['description',{rules:[{required:true,message:$t('dataModel.static.DataDec')}]}]">
                             </Mtextarea>
                           </a-form-item>
                         </a-form>

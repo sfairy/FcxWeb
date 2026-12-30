@@ -1,7 +1,9 @@
-// Recovered webpack module 5edd from chunk-6d812022.
-// Explicit recovery for webpack module 5edd (chunk chunk-6d812022).
-// Evidence: the original module carries no callable exports or is a side-effect-only shim.
-// It is materialized as a named, harmless compatibility module rather than an empty object.
+// Recovered webpack module 5edd from chunk-6d812022.039e8dcc.js.
+// Evidence: chunk-6d812022.039e8dcc.js defines "5edd" as an empty factory body — no exports, no statements.
+// The original module is a no-op, so there is nothing to restore; the exports below are
+// a placeholder surface only (registered in docs/analysis/shim-whitelist.json).
+// No source file statically imports this module; retained for the 678-module ledger in scripts/check-quality.js.
+
 export const moduleId = "5edd";
 export const chunk = "chunk-6d812022";
 export function isCompatibilityModule() { return true; }

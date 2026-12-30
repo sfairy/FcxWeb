@@ -1,5 +1,9 @@
-// Recovered external module 913d (mapped from original bundle evidence).
-// Extracted shared module 913d
+// External webpack module 913d (id referenced by recovered chunks; definition absent from all 149 chunks).
+// Evidence: docs/analysis/module-destinations.json records sourceMeta.chunk = "external" and no
+// frontend/analysis/deobf/chunk-*.js defines it; frontend-modules.json lists it under external_modules.
+// Its definition lives in the entry bundles static/js/app.d566ded2.js / static/js/vendor.95dcf79f.js
+// (referenced by 原项目/views/index.html), which are not present under 原项目/static/js.
+// Statically imported by 3 source files (e.g. views/customReport/index.vue, views/customReportDesigner/index.vue, views/customReportPreview/index.vue); deleting it breaks the build.
 import * as module_2320 from "@/utils/modules/2909";
 import * as module_2321 from "@/utils/modules/ade3";
 import * as module_2322 from "@/utils/runtime/c7eb";

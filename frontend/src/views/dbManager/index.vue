@@ -1,12 +1,12 @@
 <template>
 <div class="page-header-index-wide">
-  <a-card :style="{height:&quot;100%&quot;}" :bordered="false" :bodyStyle="{padding:&quot;16px&quot;,height:&quot;100%&quot;}">
+  <a-card :style="{height:'100%'}" :bordered="false" :bodyStyle="{padding:'16px',height:'100%'}">
     <a-tabs default-active-key="3" @change="callback">
-      <a-tab-pane key="3" :tab="$t(&quot;DbBack.DbConfig&quot;)">
-        <a-spin :tip="$t(&quot;DbBack.Loading&quot;)" :spinning="messageShowLoad">
+      <a-tab-pane key="3" :tab="$t('DbBack.DbConfig')">
+        <a-spin :tip="$t('DbBack.Loading')" :spinning="messageShowLoad">
           <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:12}">
-            <a-form-item :label="$t(&quot;DbBack.DbType&quot;)">
-              <a-select v-decorator="[&quot;DbType&quot;,{rules:[{required:true,message:$t(&quot;DbBack.DbType&quot;)}]}]" @select="chargeDb">
+            <a-form-item :label="$t('DbBack.DbType')">
+              <a-select v-decorator="['DbType',{rules:[{required:true,message:$t('DbBack.DbType')}]}]" @select="chargeDb">
                 <a-select-option value="1">
                   Sqlite3</a-select-option>
                   <a-select-option value="0">
@@ -17,28 +17,28 @@
                   </a-form-item>
                   <template v-if="0==DbType||3==DbType">
                     <div>
-                      <a-form-item :label="$t(&quot;DbBack.DbServer&quot;)">
-                        <a-input v-decorator="[&quot;DbServer&quot;,{rules:[{required:true,message:$t(&quot;DbBack.DbServer&quot;)}]}]">
+                      <a-form-item :label="$t('DbBack.DbServer')">
+                        <a-input v-decorator="['DbServer',{rules:[{required:true,message:$t('DbBack.DbServer')}]}]">
                         </a-input>
                       </a-form-item>
-                      <a-form-item :label="$t(&quot;DbBack.DbServerPort&quot;)">
-                        <a-input v-decorator="[&quot;DbServerPort&quot;,{rules:[{required:true,message:$t(&quot;DbBack.DbServerPort&quot;)}]}]">
+                      <a-form-item :label="$t('DbBack.DbServerPort')">
+                        <a-input v-decorator="['DbServerPort',{rules:[{required:true,message:$t('DbBack.DbServerPort')}]}]">
                         </a-input>
                       </a-form-item>
                       <template v-if="0==DbType">
-                        <a-form-item :label="$t(&quot;DbBack.DbName&quot;)">
-                          <a-input v-decorator="[&quot;DbName&quot;,{rules:[{required:true,message:$t(&quot;DbBack.DbName&quot;)}]}]">
+                        <a-form-item :label="$t('DbBack.DbName')">
+                          <a-input v-decorator="['DbName',{rules:[{required:true,message:$t('DbBack.DbName')}]}]">
                           </a-input>
                         </a-form-item>
                       </template>
                       <template v-else>
                       </template>
-                      <a-form-item :label="$t(&quot;DbBack.DbUserName&quot;)">
-                        <a-input v-decorator="[&quot;DbUserName&quot;,{rules:[{required:true,message:$t(&quot;DbBack.DbUserName&quot;)}]}]">
+                      <a-form-item :label="$t('DbBack.DbUserName')">
+                        <a-input v-decorator="['DbUserName',{rules:[{required:true,message:$t('DbBack.DbUserName')}]}]">
                         </a-input>
                       </a-form-item>
-                      <a-form-item :label="$t(&quot;DbBack.DbPassword&quot;)">
-                        <a-input type="password" v-decorator="[&quot;DbPassword&quot;,{rules:[{required:true,message:$t(&quot;DbBack.DbPassword&quot;)}]}]">
+                      <a-form-item :label="$t('DbBack.DbPassword')">
+                        <a-input type="password" v-decorator="['DbPassword',{rules:[{required:true,message:$t('DbBack.DbPassword')}]}]">
                         </a-input>
                       </a-form-item>
                     </div>
@@ -53,8 +53,8 @@
                 </a-spin>
               </a-tab-pane>
               <template v-if="3!=DbType">
-                <a-tab-pane key="1" :tab="$t(&quot;DbBack.Backups&quot;)">
-                  <a-spin :tip="$t(&quot;DbBack.BackingUp&quot;)" :spinning="messageShowLoad">
+                <a-tab-pane key="1" :tab="$t('DbBack.Backups')">
+                  <a-spin :tip="$t('DbBack.BackingUp')" :spinning="messageShowLoad">
                     <a-checkbox-group v-model="GetTables" style="margin-bottom: 10px" @change="onChange">
                       <a-row>
                       </a-row>
@@ -69,14 +69,14 @@
                   <template v-else>
                   </template>
                   <template v-if="3!=DbType">
-                    <a-tab-pane key="2" :tab="$t(&quot;DbBack.Restore&quot;)">
+                    <a-tab-pane key="2" :tab="$t('DbBack.Restore')">
                       <a-upload name="file" :multiple="false" :action="localUpgradeUrl" :showUploadList="false" :beforeUpload="beforeUpload" @change="localUpgradeCharge">
                         <a-button type="default">
                           <a-icon type="upload">
                           </a-icon>
                           {{ " "+$t("DbBack.BackupUpload")+" " }}</a-button>
                         </a-upload>
-                        <a-spin :tip="$t(&quot;DbBack.Restoring&quot;)" :spinning="messageShowLoad">
+                        <a-spin :tip="$t('DbBack.Restoring')" :spinning="messageShowLoad">
                           <a-table rowKey="FileName" :pagination="pagination" :columns="columns" :data-source="BackupList">
                             <template v-for="(event193, event194) in columns">
                               <template>

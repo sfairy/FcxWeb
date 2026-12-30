@@ -2,17 +2,17 @@
 <a-card>
   <div>
     <a-form layout="horizontal">
-      <div :class="advanced?null:&quot;fold&quot;">
+      <div :class="advanced?null:'fold'">
         <a-row>
           <a-col md="8" sm="24">
-            <a-form-item :label="$t(&quot;reporting.AlarmHistory.DeviceList&quot;)" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-              <a-tree-select show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:&quot;400px&quot;,overflow:&quot;auto&quot;}" :tree-data="deviceTreeData" :replace-fields="{value:&quot;key&quot;,title:&quot;text&quot;}" :placeholder="$t(&quot;reporting.AlarmHistory.DeviceList&quot;)" tree-default-expand-all="" v-model="SelectDevice" style="width: 100%" @change="SelectTreeDevice">
+            <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
+              <a-tree-select show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice" style="width: 100%" @change="SelectTreeDevice">
               </a-tree-select>
             </a-form-item>
           </a-col>
           <a-col md="8" sm="24">
-            <a-form-item :label="$t(&quot;reporting.AlarmHistory.DataList&quot;)" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-              <a-select allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[&quot;,&quot;]" v-model="SelectAlarmData" style="width: 100%" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
+            <a-form-item :label="$t('reporting.AlarmHistory.DataList')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
+              <a-select allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" v-model="SelectAlarmData" style="width: 100%" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
               </a-select>
             </a-form-item>
           </a-col>
@@ -46,30 +46,30 @@
               </template>
               <template #AlarmLevel="slotProps">
                 <span>
-                  <template v-if="0==slotProps">
+                  <template v-if="0==slotProps.text">
                     <a-tag style="background-color: #0099FF">
                       {{ " "+$t("dataModel.alarm.Tips")+" " }}</a-tag>
                     </template>
                     <template v-else>
                     </template>
-                    <template v-if="1==slotProps">
+                    <template v-if="1==slotProps.text">
                       <a-tag style="background-color: #0099FF">
                         {{ " "+$t("dataModel.alarm.Minor")+" " }}</a-tag>
                       </template>
                       <template v-else>
                       </template>
-                      <template v-if="2==slotProps">
+                      <template v-if="2==slotProps.text">
                         <a-tag style="background-color: yellow">
                           {{ " "+$t("dataModel.alarm.Importance")+" " }}</a-tag>
                         </template>
                         <template v-else>
                         </template>
-                        <template v-if="3==slotProps">
+                        <template v-if="3==slotProps.text">
                           <a-tag style="background-color: orange">
                             {{ " "+$t("dataModel.alarm.Urgency")+" " }}</a-tag>
                           </template>
                           <template v-else>
-                            <template v-if="4==slotProps">
+                            <template v-if="4==slotProps.text">
                               <a-tag style="background-color: red">
                                 {{ " "+$t("dataModel.alarm.Deadly")+" " }}</a-tag>
                               </template>
@@ -80,7 +80,7 @@
                         </template>
                         <template #action="slotProps">
                           <div>
-                            <a-popconfirm :title="$t(&quot;alarm.current.RestoreTips&quot;)" @confirm="(event113) => (ShieldAlarm(slotIndex,0))">
+                            <a-popconfirm :title="$t('alarm.current.RestoreTips')" @confirm="(event113) => (ShieldAlarm(slotIndex,0))">
                               <a-icon slot="icon" type="question-circle-o" style="color: red">
                               </a-icon>
                               <a>

@@ -56,7 +56,7 @@
                     </a-form-item>
                     <a-form-item label="模型 Model">
                       <div class="model-selector">
-                        <a-select show-search="" option-filter-prop="children" :placeholder="modelOptions.length?&quot;请选择模型&quot;:&quot;请先获取模型列表&quot;" :not-found-content="modelLoading?&quot;正在获取模型列表…&quot;:&quot;没有匹配的模型&quot;" v-model="form.model">
+                        <a-select show-search="" option-filter-prop="children" :placeholder="modelOptions.length?'请选择模型':'请先获取模型列表'" :not-found-content="modelLoading?'正在获取模型列表…':'没有匹配的模型'" v-model="form.model">
                         </a-select>
                         <a-button :loading="modelLoading" :disabled="!form.baseUrl||!form.apiKey" @click="fetchModels">
                           获取模型列表</a-button>

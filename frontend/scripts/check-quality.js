@@ -180,43 +180,78 @@ for (const line of routeLines) {
 stats.routes = { routeCount, chunkCssChecked, chunkCssMissing }
 const allChunkCss = fs.readdirSync(path.join(SRC, "styles/chunks")).filter((f) => f.endsWith(".css"))
 stats.chunkCssFiles = allChunkCss.length
+// NOTE: chunk-CSS file *count* is not a pass/fail gate — webpack chunking is non-deterministic
+// (same build alternates between 151/152 files). CSS health is asserted in section 9.6 via
+// dist/index.html reference integrity instead.
 
-// 6. API URL parity against backend route contract.
+// 6. UI<->API contract parity: every page->API edge in contracts/ui_routes.json must resolve to a
+//    backend route in contracts/routes.json, and every backend route it resolves to must carry the
+//    page back in routes[].frontend_chunks (the reverse edge). Built by tools/reverse/gen_ui_api_map.py.
 const contracts = JSON.parse(read(path.join(ROOT, "../contracts/routes.json")))
-const contractPatterns = contracts.routes.map((r) => {
-  const p = r.path || r.pattern
-  const clean = p.split("?")[0]
-  const regex = new RegExp("^" + clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/:[A-Za-z0-9_]+/g, "[^/]+") + "$")
-  return { raw: clean, regex }
-})
+const uiContracts = JSON.parse(read(path.join(ROOT, "../contracts/ui_routes.json")))
+const contractByPath = new Map(contracts.routes.map((r) => [r.path || r.pattern, r]))
+const contractPaths = new Set(contractByPath.keys())
+
+// 6.1 forward edge: pages[].apis are backend route paths, every one must exist in the backend table.
+const missingApiEdges = []
+let apiEdges = 0
+const pagesWithoutApi = []
+for (const page of uiContracts.pages) {
+  const apis = page.apis || []
+  if (!apis.length) pagesWithoutApi.push(page.path)
+  for (const api of apis) {
+    apiEdges++
+    if (!contractPaths.has(api)) missingApiEdges.push(`${page.path} -> ${api}`)
+  }
+}
+
+// 6.2 reverse edge: each route referenced by a page must list that page back in frontend_chunks.
+//     frontend_chunks stores the router path (may carry :param? segments), while pages[].path is
+//     the parameter-stripped menu path, so compare against the router path recorded by the mapper.
+const chunkDrift = []
+for (const page of uiContracts.pages) {
+  for (const api of page.apis || []) {
+    const route = contractByPath.get(api)
+    const chunks = (route && route.frontend_chunks) || []
+    const owners = new Set(chunks)
+    if (owners.has(page.path) || owners.has((page.api_match || {}).router_path)) continue
+    chunkDrift.push(`${api} !< ${page.path}`)
+  }
+}
+const routesWithChunks = contracts.routes.filter((r) => (r.frontend_chunks || []).length).length
+
+// 6.3 const parity: every referenced route constant must still resolve to a backend route.
+const routeConstDefs = [...read(path.join(SRC, "constants/routes.js"))
+  .matchAll(/export const (\w+)\s*=\s*["'`]([^"'`]+)["'`]/g)].map((m) => ({ name: m[1], value: m[2] }))
 const matchRoute = (url) => {
   const cleanUrl = String(url).split("?")[0].split("#")[0]
-  if (contractPatterns.some((c) => c.raw === cleanUrl || c.regex.test(cleanUrl))) return true
-  return false
+  if (contractPaths.has(cleanUrl)) return true
+  return contracts.routes.some((r) => {
+    const clean = (r.path || r.pattern).split("?")[0]
+    return new RegExp("^" + clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/:[A-Za-z0-9_]+/g, "[^/]+") + "$")
+      .test(cleanUrl)
+  })
 }
-const routeConstPath = path.join(SRC, "constants/routes.js")
-const routeConstText = read(routeConstPath)
-const routeConstDefs = [...routeConstText.matchAll(/export const (\w+)\s*=\s*["'`]([^"'`]+)["'`]/g)].map((m) => ({ name: m[1], value: m[2] }))
-const constValues = routeConstDefs.map((c) => c.value)
 const nonRouteCode = codeFiles
   .filter((f) => !f.endsWith(`${path.sep}constants${path.sep}routes.js`) && !f.includes(`${path.sep}locales${path.sep}`))
   .map((f) => read(f))
   .join("\n")
 const referencedConstNames = new Set(
-  routeConstDefs
-    .map((c) => c.name)
-    .filter((name) => new RegExp(`\\b${name}\\b`).test(nonRouteCode))
-)
+  routeConstDefs.map((c) => c.name).filter((name) => new RegExp(`\\b${name}\\b`).test(nonRouteCode)))
 const matchedAsPrefix = (url) => {
   const cleanUrl = String(url).split("?")[0].split("#")[0].replace(/\/+$/, "")
-  return contractPatterns.some((c) => {
-    const idx = c.raw.indexOf("/:")
-    return idx > 0 && c.raw.slice(0, idx) === cleanUrl
+  return contracts.routes.some((r) => {
+    const raw = (r.path || r.pattern).split("?")[0]
+    const idx = raw.indexOf("/:")
+    return idx > 0 && raw.slice(0, idx) === cleanUrl
   })
 }
+// Declared in the contract as not present in the backend route table; kept as an explicit allow-list
+// so a genuinely dead constant stays visible instead of silently widening the gate.
+const knownUnmatchedConsts = new Set(JSON.parse(read(path.join(ROOT, "../contracts/ui_routes.json")).unmatched_route_constants || "[]"))
 const unmatchedConsts = routeConstDefs
   .filter((c) => referencedConstNames.has(c.name))
-  .filter((c) => !matchRoute(c.value) && !matchedAsPrefix(c.value))
+  .filter((c) => !matchRoute(c.value) && !matchedAsPrefix(c.value) && !knownUnmatchedConsts.has(c.name))
   .map((c) => `${c.name}=${c.value}`)
 let literalApis = 0
 const unmatchedLiterals = []
@@ -234,7 +269,22 @@ for (const f of codeFiles) {
     if (!matchRoute(url)) unmatchedLiterals.push(`${rel}: ${url}`)
   }
 }
-stats.api = { routeConstants: constValues.length, referencedConstants: referencedConstNames.size, unmatchedConstants: unmatchedConsts.length, literalApis, unmatchedLiterals: unmatchedLiterals.length }
+stats.api = {
+  routeConstants: routeConstDefs.length,
+  referencedConstants: referencedConstNames.size,
+  unmatchedConstants: unmatchedConsts.length,
+  literalApis,
+  unmatchedLiterals: unmatchedLiterals.length,
+  pageApiEdges: apiEdges,
+  pagesWithApi: uiContracts.pages.length - pagesWithoutApi.length,
+  pagesWithoutApi: pagesWithoutApi.length,
+  routesWithFrontendChunks: routesWithChunks,
+  missingApiEdges: missingApiEdges.length,
+  chunkDrift: chunkDrift.length,
+}
+if (missingApiEdges.length) fail(`page apis missing from backend routes: ${missingApiEdges.slice(0, 10).join(", ")}`)
+if (chunkDrift.length) fail(`backend routes missing reverse frontend_chunks: ${chunkDrift.slice(0, 10).join(", ")}`)
+if (apiEdges < 500) fail(`ui<->api mapping regressed: only ${apiEdges} page->api edges (expected >= 500)`)
 if (unmatchedConsts.length) fail(`unmatched route constants: ${unmatchedConsts.slice(0, 10).join(", ")}`)
 if (unmatchedLiterals.length) fail(`unmatched literal api urls: ${unmatchedLiterals.slice(0, 10).join(" | ")}`)
 
@@ -277,6 +327,120 @@ for (const f of compFiles) {
   }
 }
 stats.components = { total: compFiles.length, dead: deadComponents }
+
+// 9. Anti-obfuscation residue + shim registry integrity + dist CSS reference integrity (Task 14 gate).
+// 9.1 ref="&quot;NAME&quot;" — compiles to ref:"\"NAME\"", $refs.NAME always undefined. Must be 0.
+// 9.2 v-if="N==slotProps" — deobf artifact; must be 0. Legit `v-slot="slotProps"` destructuring is untouched.
+// 9.3 Template-region `&quot;` residue (template = text before first `<script`), split dynamic/static.
+//     Dynamic-bound attrs must be 0; static-attr hits must be in the exact file:line whitelist below.
+const QUOT_ENTITY_WHITELIST = new Set([
+  "views/aIConfig/index.vue:92", // 4x static placeholder: literal text {&quot;key&quot;:&quot;value&quot;} decoded by compiler
+  "views/customReportPreview/index.vue:265" // script region: replace(/"/g, "&quot;") HTML-escape helper
+])
+let refEntityCount = 0
+let slotPropsIfCount = 0
+let slotItemIdentCount = 0
+let entityTotal = 0
+let entityDynamic = 0
+let entityWhitelisted = 0
+let entityUnexpected = 0
+const entityExamples = []
+for (const f of codeFiles) {
+  const rel = path.relative(SRC, f).split(path.sep).join("/")
+  if (rel.startsWith("locales/")) continue
+  const text = read(f)
+  const lines = text.split("\n")
+  const refEntity = text.match(/ref="&quot;[A-Za-z0-9_$]+&quot;"/g)
+  if (refEntity) {
+    refEntityCount += refEntity.length
+    fail(`ref=&quot; residue in ${rel} (${refEntity.length}x)`)
+  }
+  const slotPropsIf = text.match(/\bv-if="\d+==slotProps"/g)
+  if (slotPropsIf) {
+    slotPropsIfCount += slotPropsIf.length
+    fail(`v-if="N==slotProps" residue in ${rel} (${slotPropsIf.length}x)`)
+  }
+  const slotItem = text.match(/\bslotItem\b/g)
+  if (slotItem) {
+    slotItemIdentCount += slotItem.length
+    fail(`undeclared slotItem identifier in ${rel} (${slotItem.length}x)`)
+  }
+  // &quot; by template/script region (region boundary = first `<script` occurrence), exact file:line whitelist
+  const scriptIdx = text.search(/<script/)
+  const lineStarts = []
+  let acc = 0
+  for (const line of lines) { lineStarts.push(acc); acc += line.length + 1 }
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]
+    const n = (line.match(/&quot;/g) || []).length
+    if (!n) continue
+    entityTotal += n
+    const inTemplate = scriptIdx < 0 ? true : lineStarts[i] < scriptIdx
+    const key = `${rel}:${i + 1}`
+    if (QUOT_ENTITY_WHITELIST.has(key)) {
+      entityWhitelisted += n
+    } else if (inTemplate && /=\s*"&quot;/.test(line)) {
+      entityDynamic += n
+      entityUnexpected += n
+      if (entityExamples.length < 10) entityExamples.push(`${key} (dynamic, ${n}x)`)
+    } else {
+      entityUnexpected += n
+      if (entityExamples.length < 10) entityExamples.push(`${key} (static non-whitelisted, ${n}x)`)
+    }
+  }
+}
+if (entityUnexpected) fail(`unexpected template &quot; residue: ${entityExamples.join(", ")}`)
+// 9.5 Shim registry integrity: every compatibility-shim file under constants/modules & utils/modules
+// (marker: exports isCompatibilityModule, or header declares itself a "compatibility shim")
+// must be listed in shim-whitelist.json.
+const whitelistPath = path.join(ROOT, "../docs/analysis/shim-whitelist.json")
+let shimStats = { shimFiles: 0, unregistered: 0 }
+if (!fs.existsSync(whitelistPath)) {
+  fail("missing docs/analysis/shim-whitelist.json")
+} else {
+  const whitelist = JSON.parse(read(whitelistPath))
+  const registered = new Set([...(whitelist.constants || []), ...(whitelist.utils || [])].map((e) => e.moduleId))
+  const unregistered = []
+  let shimFiles = 0
+  for (const dir of ["constants/modules", "utils/modules"]) {
+    const base = path.join(SRC, dir)
+    if (!fs.existsSync(base)) continue
+    for (const f of walk(base).filter((x) => x.endsWith(".js"))) {
+      const text = read(f)
+      if (!text.includes("isCompatibilityModule") && !text.includes("compatibility shim")) continue
+      shimFiles++
+      const moduleId = path.basename(f, ".js")
+      if (!registered.has(moduleId)) unregistered.push(moduleId)
+    }
+  }
+  shimStats = { shimFiles, unregistered: unregistered.length, unregisteredIds: unregistered }
+  if (unregistered.length) fail(`shim modules not in shim-whitelist.json: ${unregistered.join(", ")}`)
+}
+// 9.6 Dist CSS reference integrity: every CSS href in dist/index.html must exist on disk (replaces the flaky "≥152 chunk CSS files" heuristic).
+const distIndex = path.join(ROOT, "dist/index.html")
+let cssStats = { referenced: 0, missing: 0, totalBytes: 0 }
+if (!fs.existsSync(distIndex)) {
+  console.log("note: dist/index.html not found — skipped dist CSS reference integrity check")
+} else {
+  const html = read(distIndex)
+  const hrefs = [...new Set([...html.matchAll(/href="([^"]+\.css)"/g)].map((m) => m[1]))]
+  let cssMissing = 0
+  let totalBytes = 0
+  for (const href of hrefs) {
+    const file = path.join(ROOT, "dist" + href)
+    if (!fs.existsSync(file)) { cssMissing++; fail(`dist/index.html references missing CSS: ${href}`) }
+    else totalBytes += fs.statSync(file).size
+  }
+  cssStats = { referenced: hrefs.length, missing: cssMissing, totalBytes }
+}
+stats.deobfResidue = {
+  refEntity: refEntityCount,
+  slotPropsIf: slotPropsIfCount,
+  slotItem: slotItemIdentCount,
+  entityQuot: { total: entityTotal, dynamic: entityDynamic, whitelisted: entityWhitelisted, unexpected: entityUnexpected, whitelistEntries: QUOT_ENTITY_WHITELIST.size }
+}
+stats.shimRegistry = shimStats
+stats.distCss = cssStats
 
 console.log(JSON.stringify({ ok: errors.length === 0, errors: errors.slice(0, 30), errorCount: errors.length, stats }, null, 2))
 process.exit(errors.length ? 1 : 0)

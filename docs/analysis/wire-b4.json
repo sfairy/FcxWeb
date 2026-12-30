@@ -1,0 +1,116 @@
+{
+  "batch": "B4",
+  "title": "业务模型 / 任务 / 报表接线：B4 簇分类与任务总线最小接线",
+  "date": "2026-12-30",
+  "scope": {
+    "cluster_basis": "/tmp/categories.json（1918 交集基线）中 B4_业务模型与任务 簇：models/controllers/reporting/task/recipe/flow/utils",
+    "b4_zero_ref_total": 868,
+    "b4_should_wire": 675,
+    "b4_keep_dead_non_restored": 181,
+    "b4_false_positive": 12,
+    "task_brief_estimate": "任务书 911 = should_wire 675 + keep_dead 181 + false_positive 12 + 少量口径差（868 vs 856 差额 12 为 false_positive 计入方式差异）",
+    "packages": {
+      "models": 259,
+      "controllers": 183,
+      "reporting": 82,
+      "task": 77,
+      "flow": 33,
+      "recipe": 25,
+      "utils": 16
+    }
+  },
+  "classification": {
+    "A_wired": 5,
+    "B_pure_lib_or_upstream_missing": 466,
+    "C_parallel_implementations": 205,
+    "D_not_restored_or_no_ledger": 193,
+    "criteria": {
+      "A": "原 ELF gap_ledger 存在同名顶层任务符号（restored），函数为幂等/自守护周期任务入口，与 enter.go 已接任务同族，注册即生效且不改 HTTP 行为",
+      "B": "被上层调用但上层（dispatchControllerAction 通用 CRUD / handleXxx 内联实现）未接的纯函数与辅助链；接线等于伪造上层逻辑，超出接线边界",
+      "C": "models/controllers 平行实现（CheckLogin/User/Token/项目用户/设备绑定/DisplayModel/协议 Model CRUD 等），已有等价实现在 controllers 且通过 133 条 parity；接线等于回退已验证基线",
+      "D": "gap_ledger 非 restored（keep_dead 181：compiler_artifact/type_misread/truncated_name）+ ledger 无对应符号 34 个（含 flow/manager 未挂接的管理面 API、recipe GormRepository 调度侧仓储方法、utils/SSE 推送辅助）"
+    },
+    "by_pkg_note": {
+      "models": "259 全部 C（含任务书点名的 CheckLogin/GetSystemUserForDeviceBinding/CreateAPIToken，均在 crud_extra.go/user.go，与 controllers 内联实现平行）",
+      "controllers": "183 全部 B（aiHelp*/customReport*/maintenance*/projectPackage/LVGLRuntime 等为 dispatchControllerAction 通用路径的平行辅助链）",
+      "reporting": "82 全部 B（整个 reporting 包无外部调用方，运行时报表走 controllers 内联 SQL；接线需伪造 controller→reporting 装配层）",
+      "task": "77 中 5 接 A；其余为包内被调辅助（historydata 写库链/triggerAlarm 判定辅助/ISMScript func 注册库）或 C/D",
+      "flow": "33：manager 管理面 API（TriggerDefinitionDebug/QueueDeviceData/StopAll 等 11 个 no-ledger）待专项；其余为 devicewriter/monitor 内部辅助",
+      "recipe": "25：GormRepository 调度侧方法（ListSchedules/CreateExecution 等）与 executor 辅助，随 RecipeSchedule 真机执行链专项",
+      "utils": "16：runtimeevent 日志回调链与 SSE 推送辅助，随上层专项"
+    }
+  },
+  "wired": [
+    {
+      "function": "alarm.DealWithVideoAlarm",
+      "file_line": "task/alarm/dealWithVideoAlarm.go:15",
+      "call_site": "task/enter.go StartAllInterface 第 4 步（safeGo alarm.DealWithVideoAlarm，与 DealWithAlarm 同区）",
+      "route_mapping": "无直接路由；数据面任务，消费 gb28181_alarm_event → video_alarm_records（/GetVideoAlarmHistoryList 路由读该表）",
+      "ledger": "restored: ISMServer/task/alarm.DealWithVideoAlarm",
+      "side_effect": "幂等只读扫描 + 有事件才入库/通知；无事件零写入零日志"
+    },
+    {
+      "function": "triggerAlarm.AlarmTriggerTask",
+      "file_line": "task/triggerAlarm/trigger.go:37",
+      "call_site": "task/enter.go StartAllInterface 第 4 步（safeGo triggerAlarm.AlarmTriggerTask，ctx + alarmdealwithdelaytime 周期，默认 5s）",
+      "route_mapping": "无直接路由；数据面任务，alarm_trigger 表（/GetAlarmTriggerList/AlarmTriggerAdd 等路由维护）→ 越限判定写 devices_alarm_list",
+      "ledger": "restored: ISMServer/task/triggerAlarm.AlarmTriggerTask",
+      "side_effect": "InitTriggerAlarmInfo 失败（无 DB）直接 return；evaluateTrigger 仅越限时插入，与已接 alarm.DealWithAlarm 同判定语义"
+    },
+    {
+      "function": "DealWithCustomData.CustomDataTask",
+      "file_line": "task/DealWithCustomData/customDataDealTithPthread.go:55",
+      "call_site": "task/enter.go StartAllInterface 第 8.1 步（safeGo DealWithCustomData.CustomDataTask，入口内部 sync.Once + go）",
+      "route_mapping": "无直接路由；数据面任务，custom_data 表驱动（/CustomData 系列路由维护定义），实时总线变更点 → 计算 → device_real_data 回写",
+      "ledger": "restored: ISMServer/task/DealWithCustomData.CustomDataTask",
+      "side_effect": "订阅实时总线（common.SubscribeRealData），无变更点零写入；customdatadealwithdelaytime=100ms 与原 conf 一致"
+    },
+    {
+      "function": "staticData.PushStaticDataTask",
+      "file_line": "task/staticData/pushStaticData.go:63",
+      "call_site": "task/enter.go StartAllInterface 第 8.1 步（safeGo go staticData.PushStaticDataTask）",
+      "route_mapping": "无直接路由；数据面任务，static_data 表（/StaticDataList 等路由维护）周期快照进内存",
+      "ledger": "restored: ISMServer/task/staticData.PushStaticDataTask",
+      "side_effect": "只读 DB + 内存快照推送，无 HTTP/端口副作用；staticdatadealwithdelaytime=1000ms 与原 conf 一致"
+    },
+    {
+      "function": "RecipeSchedule.RecipeSchedulePthread",
+      "file_line": "task/RecipeSchedule/scheduler.go:153",
+      "call_site": "task/enter.go StartAllInterface 第 8.1 步（safeGo go RecipeSchedule.RecipeSchedulePthread）",
+      "route_mapping": "无直接路由；数据面任务，data_recipe_schedule 表（/DataRecipe/*Schedule 路由维护）cron 到点生成执行记录",
+      "ledger": "restored: ISMServer/task/RecipeSchedule.RecipeSchedulePthread",
+      "side_effect": "data_recipe_schedule 无启用行时 jobRegistry 为空、协程自然退出，零 DB 写入零日志"
+    }
+  ],
+  "wiring_style": "沿用 B1 的 safeGo(name, fn) recover 隔离包装，在 task/enter.go StartAllInterface 内按现有编号分区注册（第 4 步报警区 + 新增 8.1 数据任务区）；不新增抽象、不加 build tag",
+  "not_wired_notable": {
+    "models.CheckLogin 等 C 类约 20 个": "任务书红线：登录/用户/Token 平行实现，133 条 parity 已验证 controllers 内联路径，不接",
+    "controllers 183 个": "dispatchControllerAction 通用 CRUD 已覆盖对应路由（compat_templates.go 有固定响应契约），接内联辅助会改变已 parity 响应结构",
+    "reporting 82 个": "整包无调用方；原程序报表查询走 controllers 内联 SQL + models 报表函数（report_yearly*.go 亦在 C 类平行集），装配 reporting 注册表属新功能非接线",
+    "flow/manager 管理面 11 个": "TriggerDefinitionDebug/QueueDeviceData/StopAll 等 no-ledger 符号，需先有 manager 挂接层（runPublishedFlows 已存在但无调用方），属后续专项",
+    "utils/runtimeevent 链": "RegisterCallbacks/LogInfoThrottled 等为日志事件库，调用方在 controllers SSE/系统日志路径，随该路径专项"
+  },
+  "verification": {
+    "static": {
+      "go_build": "通过",
+      "go_vet": "通过",
+      "go_test": "44 PASS / 0 FAIL / 0 SKIP（go test -count=1 -v ./... 统计 --- PASS 44）",
+      "go_test_parity_subset": "controllers TestParityNoFakeSuccessResponses PASS",
+      "gofmt": "无差异（gofmt -l 输出为空）"
+    },
+    "parity_133": "orig/new 单次会话（18081 对 18082）状态码分布完全一致 {200:110, 404:21, 400:1, 403:1}，status_diff=0",
+    "parity_207": "same=203 diff=4；4 条与 B1/B3 完全一致且均为既有口径差异（/Comlist、/DataRecipe/OpenAPI 脚本 brief() 误判，/ws/livestream/ 仅 Content-Type 头差异，/FlowComponents 既有转义差异）。本批接线未引入新差异",
+    "runtime_session": "CGO_ENABLED=1 构建 .runtime/parity-new/ismserver_b4，经 run_b4_session.sh 单次会话完成 启动→就绪等待→133 条重放→207 条比对→停止；启动日志 21 行，无新增 panic/error/失败行（无 recipe/customdata/static 相关日志，因库内无启用数据，符合零数据环境预期）",
+    "build_artifact": "/Users/sfairy/项目/FcxWeb/.runtime/parity-new/ismserver_b4",
+    "session_script": "/Users/sfairy/项目/FcxWeb/.runtime/parity-new/run_b4_session.sh"
+  },
+  "changed_files": [
+    "backend/src/task/enter.go"
+  ],
+  "followup_specialists": [
+    "flow/manager 挂接层：runPublishedFlows（restored）+ manager.StartPublished 接入报警/发布链路，随后 TriggerDefinitionDebug 等 11 个管理面 API 可随 handleFlow 专项接入",
+    "recipe 执行链：GormRepository 调度侧方法（CreateExecution/MarkScheduleRun 等）应被 RecipeSchedule runScheduleJob 复用替代内联落库，需与真机执行语义一并专项",
+    "utils/runtimeevent + SSE 推送链：RegisterCallbacks 挂到系统日志路径",
+    "reporting 装配层：若需要 reporting 包生效，需在 controllers 报表路由处做 provider 注册与查询路由，属新功能级改动，超出死函数接线边界"
+  ]
+}

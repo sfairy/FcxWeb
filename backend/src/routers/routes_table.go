@@ -2,9 +2,9 @@
 package routers
 
 type routeEntry struct {
-	Path string
+	Path       string
 	Controller string
-	Mapping string
+	Mapping    string
 }
 
 var originalRoutes = []routeEntry{

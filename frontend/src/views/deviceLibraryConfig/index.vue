@@ -1,5 +1,5 @@
 <template>
-<div :class="{&quot;gb-talk-panel-compact&quot;:compact}" class="gb-talk-panel">
+<div :class="{'gb-talk-panel-compact':compact}" class="gb-talk-panel">
   <div class="gb-talk-toolbar">
     <strong>
       {{ $t("SystemParams.GB28181Server.TalkControl") }}</strong>
@@ -19,7 +19,7 @@
                 <a-button size="small" type="primary" :loading="starting" @click="startTalk">
                   {{ " "+$t("SystemParams.GB28181Server.TalkStart")+" " }}</a-button>
                 </template>
-                <span :class="{&quot;gb-talk-state-active&quot;:active}" class="gb-talk-state">
+                <span :class="{'gb-talk-state-active':active}" class="gb-talk-state">
                   {{ " "+(active?$t("SystemParams.GB28181Server.TalkActive"):$t("SystemParams.GB28181Server.TalkIdle"))+" " }}
                 </span>
               </div>

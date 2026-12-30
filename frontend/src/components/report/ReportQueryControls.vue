@@ -1,31 +1,31 @@
 <template>
-<div :class="[&quot;history&quot;===dataset||&quot;realtime&quot;===dataset||String(dataset).startsWith(&quot;fill:&quot;)?&quot;is-standard-dataset&quot;:&quot;is-other-dataset&quot;,&quot;history&quot;===dataset?&quot;has-sampling&quot;:&quot;&quot;]" class="report-query-controls">
+<div :class="['history'===dataset||'realtime'===dataset||String(dataset).startsWith('fill:')?'is-standard-dataset':'is-other-dataset','history'===dataset?'has-sampling':'']" class="report-query-controls">
   <template v-if="isExternal">
   </template>
   <template v-else>
     <div class="query-control query-device">
       <label>
         {{ $t("customReport.queryDevice") }}</label>
-        <a-tree-select :value="deviceUuids" :tree-data="deviceTree" :replace-fields="{value:&quot;key&quot;,title:&quot;text&quot;,children:&quot;children&quot;}" tree-checkable="" tree-default-expand-all="" show-search="" tree-node-filter-prop="title" allow-clear="" max-tag-count="1" :dropdown-style="{maxHeight:&quot;360px&quot;,overflow:&quot;auto&quot;}" :loading="devicesLoading" :placeholder="$t(&quot;customReport.queryDevicePlaceholder&quot;)" @change="changeDevices">
+        <a-tree-select :value="deviceUuids" :tree-data="deviceTree" :replace-fields="{value:'key',title:'text',children:'children'}" tree-checkable="" tree-default-expand-all="" show-search="" tree-node-filter-prop="title" allow-clear="" max-tag-count="1" :dropdown-style="{maxHeight:'360px',overflow:'auto'}" :loading="devicesLoading" :placeholder="$t('customReport.queryDevicePlaceholder')" @change="changeDevices">
         </a-tree-select>
       </div>
     </template>
-    <template v-if="&quot;history&quot;===dataset||&quot;realtime&quot;===dataset||String(dataset).startsWith(&quot;fill:&quot;)">
+    <template v-if="'history'===dataset||'realtime'===dataset||String(dataset).startsWith('fill:')">
       <div class="query-control query-data">
         <label>
           {{ $t("customReport.queryDataPoint") }}</label>
-          <a-select :value="dataUuids" mode="multiple" show-search="" option-filter-prop="children" allow-clear="" max-tag-count="1" :loading="pointsLoading" :disabled="!deviceUuids.length" :placeholder="$t(&quot;customReport.queryDataPointPlaceholder&quot;)" @change="changeDataPoints">
+          <a-select :value="dataUuids" mode="multiple" show-search="" option-filter-prop="children" allow-clear="" max-tag-count="1" :loading="pointsLoading" :disabled="!deviceUuids.length" :placeholder="$t('customReport.queryDataPointPlaceholder')" @change="changeDataPoints">
           </a-select>
         </div>
       </template>
       <template v-else>
       </template>
-      <template v-if="&quot;realtime&quot;!==dataset">
+      <template v-if="'realtime'!==dataset">
         <div class="query-control query-range">
           <label>
             {{ $t("customReport.queryPeriod") }}</label>
             <div class="period-controls">
-              <a-select :value="value.periodType||&quot;day&quot;" @change="changePeriodType">
+              <a-select :value="value.periodType||'day'" @change="changePeriodType">
                 <a-select-option value="shift">
                   {{ $t("customReport.periodShift") }}</a-select-option>
                   <a-select-option value="day">
@@ -41,8 +41,8 @@
                             <a-select-option value="custom">
                               {{ $t("customReport.periodCustom") }}</a-select-option>
                             </a-select>
-                            <template v-if="&quot;shift&quot;===value.periodType">
-                              <a-select :value="value.shiftName||&quot;day&quot;" @change="changeShift">
+                            <template v-if="'shift'===value.periodType">
+                              <a-select :value="value.shiftName||'day'" @change="changeShift">
                                 <a-select-option value="day">
                                   {{ $t("customReport.shiftDay") }}</a-select-option>
                                   <a-select-option value="night">
@@ -53,24 +53,24 @@
                                   </template>
                                   <template v-else>
                                   </template>
-                                  <template v-if="&quot;shift&quot;!==value.periodType&&value.periodType&&&quot;day&quot;!==value.periodType">
-                                    <template v-if="&quot;week&quot;===value.periodType">
-                                      <a-week-picker :value="periodDateValue" :format="$t(&quot;customReport.dateFormatWeek&quot;)" @change="changePeriodDate">
+                                  <template v-if="'shift'!==value.periodType&&value.periodType&&'day'!==value.periodType">
+                                    <template v-if="'week'===value.periodType">
+                                      <a-week-picker :value="periodDateValue" :format="$t('customReport.dateFormatWeek')" @change="changePeriodDate">
                                       </a-week-picker>
                                     </template>
                                     <template v-else>
-                                      <template v-if="&quot;month&quot;===value.periodType||&quot;quarter&quot;===value.periodType">
-                                        <a-month-picker :value="periodDateValue" :format="&quot;quarter&quot;===value.periodType?$t(&quot;customReport.dateFormatQuarter&quot;):&quot;YYYY-MM&quot;" @change="changePeriodDate">
+                                      <template v-if="'month'===value.periodType||'quarter'===value.periodType">
+                                        <a-month-picker :value="periodDateValue" :format="'quarter'===value.periodType?$t('customReport.dateFormatQuarter'):'YYYY-MM'" @change="changePeriodDate">
                                         </a-month-picker>
                                       </template>
                                       <template v-else>
-                                        <template v-if="&quot;year&quot;===value.periodType">
+                                        <template v-if="'year'===value.periodType">
                                           <a-date-picker :value="periodDateValue" :open="yearPickerOpen" mode="year" format="YYYY" @openChange="(event2309) => { yearPickerOpen=event2309; }" @panelChange="changeYear">
                                           </a-date-picker>
                                         </template>
                                         <template v-else>
-                                          <template v-if="&quot;custom&quot;===value.periodType">
-                                            <a-range-picker :value="rangePickerValue" :show-time="{format:&quot;HH:mm:ss&quot;}" format="YYYY-MM-DD HH:mm:ss" @change="changeCustomRange">
+                                          <template v-if="'custom'===value.periodType">
+                                            <a-range-picker :value="rangePickerValue" :show-time="{format:'HH:mm:ss'}" format="YYYY-MM-DD HH:mm:ss" @change="changeCustomRange">
                                             </a-range-picker>
                                           </template>
                                           <template v-else>
@@ -83,16 +83,16 @@
                                     <a-date-picker :value="periodDateValue" format="YYYY-MM-DD" @change="changePeriodDate">
                                     </a-date-picker>
                                   </template>
-                                  <template v-if="&quot;shift&quot;===value.periodType&&&quot;custom&quot;===value.shiftName">
-                                    <a-time-picker :value="shiftStartValue" format="HH:mm" @change="(event2311) => (changeShiftTime(&quot;start&quot;,event2311))">
+                                  <template v-if="'shift'===value.periodType&&'custom'===value.shiftName">
+                                    <a-time-picker :value="shiftStartValue" format="HH:mm" @change="(event2311) => (changeShiftTime('start',event2311))">
                                     </a-time-picker>
-                                    <a-time-picker :value="shiftEndValue" format="HH:mm" @change="(event2313) => (changeShiftTime(&quot;end&quot;,event2313))">
+                                    <a-time-picker :value="shiftEndValue" format="HH:mm" @change="(event2313) => (changeShiftTime('end',event2313))">
                                     </a-time-picker>
                                   </template>
                                   <template v-else>
                                   </template>
-                                  <template v-if="&quot;custom&quot;!==value.periodType">
-                                    <a-select :value="Number(value.periodOffset)||0" :aria-label="$t(&quot;customReport.periodOffset&quot;)" @change="(event2315) => (emitValue({periodOffset:event2315}))">
+                                  <template v-if="'custom'!==value.periodType">
+                                    <a-select :value="Number(value.periodOffset)||0" :aria-label="$t('customReport.periodOffset')" @change="(event2315) => (emitValue({periodOffset:event2315}))">
                                       <a-select-option value="0">
                                         {{ $t("customReport.periodCurrentPeriod") }}</a-select-option>
                                         <a-select-option :value="-1">
@@ -116,14 +116,14 @@
                                 <div class="query-control query-limit">
                                   <label>
                                     {{ $t("customReport.queryLimit") }}</label>
-                                    <a-input-number :value="Number(value.limit)||200" :disabled="Boolean(value.aggregate&&&quot;none&quot;!==value.aggregate)" min="1" max="1000" @change="changeLimit">
+                                    <a-input-number :value="Number(value.limit)||200" :disabled="Boolean(value.aggregate&&'none'!==value.aggregate)" min="1" max="1000" @change="changeLimit">
                                     </a-input-number>
                                   </div>
-                                  <template v-if="&quot;history&quot;===dataset">
+                                  <template v-if="'history'===dataset">
                                     <div class="query-control query-sampling">
                                       <label>
                                         {{ $t("customReport.propertySampleInterval") }}</label>
-                                        <a-input-number :value="Number(value.sampleIntervalSeconds)||0" min="0" max="86400" :disabled="Boolean(value.aggregate&&&quot;none&quot;!==value.aggregate)" @change="changeSampleInterval">
+                                        <a-input-number :value="Number(value.sampleIntervalSeconds)||0" min="0" max="86400" :disabled="Boolean(value.aggregate&&'none'!==value.aggregate)" @change="changeSampleInterval">
                                         </a-input-number>
                                       </div>
                                     </template>

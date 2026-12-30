@@ -1,0 +1,32 @@
+{
+  "batch": "B1",
+  "title": "协议采集入口接线",
+  "date": "2026-12-30",
+  "wired": [
+    {"entry": "protocol.ProtocolsServer", "file": "task/enter.go", "line": 86, "evidence": "原程序日志确证各协议服务启动（COMLI/SL651/plugs/FINS/EtherNet-IP collector started）；原符号表中 ProtocolsServer/startProtocol/startProtocolInfrastructure 为死代码（主程序从未调用），本批在 task.StartAllInterface 接入"},
+    {"entry": "ethernetip.EthernetIPGatherStart", "file": "protocol/bacnet.BacnetGatherStart.go", "line": 40, "evidence": "原日志 EtherNet/IP collector started (plc_driver)，无配置时安全 return"},
+    {"entry": "comli.COMLIGatherStart", "file": "protocol/bacnet.BacnetGatherStart.go", "line": 41, "evidence": "原日志 COMLI 服务启动行，无设备配置安全 return"},
+    {"entry": "plugs.PlugsGatherStart", "file": "protocol/bacnet.BacnetGatherStart.go", "line": 42, "evidence": "原日志 [plugs] manager started, 0 plugin(s) configured (ABI v5, notify+query)"},
+    {"entry": "sl651.SL651TcpServer", "file": "protocol/bacnet.BacnetGatherStart.go", "line": 43, "evidence": "contracts/routes.json non_http_services 登记 SL651 TCP 5012；监听地址由 7100 修正为 0.0.0.0:5012 并补启动日志行"},
+    {"entry": "fins.FinsGatherStart", "file": "protocol/bacnet.BacnetGatherStart.go", "line": 44, "evidence": "Task 5 评估安全（无配置时 models.DB 为 nil 直接 return）；原日志有 FINS采集重载 佐证"}
+  ],
+  "bugfixes": [
+    {"file": "protocol/plugs/manager.go", "issue": "GetManager→loadRegistry 持 manager.mu 再调 resolveFile 重复加锁（非重入互斥锁）导致死锁；Delete 同样隐患", "fix": "新增 resolveFileLocked 无锁版，持锁路径改用之"},
+    {"file": "protocol/sl651/server.go", "issue": "SL651TcpServer 无启动日志且监听端口 7100 与原程序不符", "fix": "补 fmt.Printf 启动行，端口修正为 0.0.0.0:5012"}
+  ],
+  "skipped": [
+    {"entry": "cjt188.Cjt188GatherStart", "reason": "无日志确证"},
+    {"entry": "hj212.HJ212GatherStart", "reason": "无日志确证"},
+    {"entry": "dlt645.DLT645GatherStart", "reason": "无日志确证"},
+    {"entry": "s7.SimS7GatherStart", "reason": "无日志确证"},
+    {"entry": "iec104.Iec104GatherStart", "reason": "无日志确证（DataInterface.StartAllInterface 已另行覆盖 IEC104 路径）"},
+    {"entry": "mqtt.MqttGatherStart", "reason": "无日志确证；mqtt 包依赖需另行评估"},
+    {"entry": "MqttBroken 钩子", "reason": "按任务要求不动（bridgeConnection 已部分接线）"}
+  ],
+  "verification": {
+    "static": "go build/vet 通过，gofmt 无差异，go test 44 PASS / 0 FAIL / 0 SKIP",
+    "parity_133": "orig/new 状态码分布完全一致 {200:110, 404:21, 400:1, 403:1}，status_diff=0（原程序同刻分布亦为 110，任务口径 111 与当前原程序实测不符）",
+    "parity_207": "same=203 diff=4；逐条核实 4 条均为既有比对脚本口径/环境差异，与本批接线无关：/Comlist 与 /DataRecipe/OpenAPI 字节级相同（脚本 brief() 对 json-list 误判）；/ws/livestream/ 字节相同仅 Content-Type 头差异；/FlowComponents 为 compat_templates.go 既有转义差异（HEAD 已存在）",
+    "new_start_logs": ["[plugs] manager started, 0 plugin(s) configured (ABI v5, notify+query)", "[I]  SL651 tcp server listening on 0.0.0.0:5012"]
+  }
+}

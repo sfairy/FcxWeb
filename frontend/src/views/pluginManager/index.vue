@@ -90,7 +90,7 @@
                                 <template #size="slotProps">
                                   {{ " "+formatSize(slotIndex.size)+" " }}</template>
                                   <template #active="slotProps">
-                                    <a-tag :color="slotIndex.file===activeVersionRecord.activeFile?&quot;green&quot;:&quot;default&quot;">
+                                    <a-tag :color="slotIndex.file===activeVersionRecord.activeFile?'green':'default'">
                                       {{ " "+(slotIndex.file===activeVersionRecord.activeFile?"当前活动":"历史")+" " }}
                                     </a-tag>
                                   </template>

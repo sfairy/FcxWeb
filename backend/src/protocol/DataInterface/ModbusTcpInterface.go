@@ -26,6 +26,13 @@ func ModbusTcpInterfaceStart() {
 	modbusTcpIfMu.Lock()
 	ch := modbusTcpIfCh
 	modbusTcpIfMu.Unlock()
+	// 上一次关闭信号残留时重建通道，避免启动即退出。
+	if isModbusTcpChanClose() {
+		resetModbusTcpInterfaceChan()
+		modbusTcpIfMu.Lock()
+		ch = modbusTcpIfCh
+		modbusTcpIfMu.Unlock()
+	}
 	c := &ModbusTcpPushDataCtl{}
 	go func() {
 		select {

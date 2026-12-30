@@ -1,5 +1,5 @@
 <template>
-<div :id="id" ref="&quot;videoDiv&quot;">
+<div :id="id" ref="videoDiv">
   <a-layout>
     <template v-if="fullScreen">
     </template>
@@ -15,7 +15,7 @@
                 <a-radio-button value="sixth">
                   {{ " "+$t("VideoManager.sixth")+" " }}</a-radio-button>
                   <a-radio-button value="full" @click="toggleScreen">
-                    <a-icon :type="fullScreen?&quot;fullscreen-exit&quot;:&quot;fullscreen&quot;" class="action">
+                    <a-icon :type="fullScreen?'fullscreen-exit':'fullscreen'" class="action">
                     </a-icon>
                     <template v-if="fullScreen">
                       <span>
@@ -39,9 +39,9 @@
                       <template #renderItem="slotProps">
                         <a-list-item>
                           <a-card :style="videoStyle" class="video-cell-card">
-                            <LivePlayer :key="slotIndex+&quot;-&quot;+(slotProps.url||&quot;empty&quot;)" :custom-buttons="$t(&quot;VideoManager.Intercom&quot;)" :video-url="slotProps.url" :video-title="slotProps.Name" :alt="VideoTitle+$t(&quot;configComponent.video.VideoOfflineTips&quot;)" aspect="fullscreen" fluent="" autoplay="" live="" stretch="">
+                            <LivePlayer :key="slotIndex+'-'+(slotProps.url||'empty')" :custom-buttons="$t('VideoManager.Intercom')" :video-url="slotProps.url" :video-title="slotProps.Name" :alt="VideoTitle+$t('configComponent.video.VideoOfflineTips')" aspect="fullscreen" fluent="" autoplay="" live="" stretch="">
                               <template v-if="slotProps.uuid&&slotProps.analysisWidth&&slotProps.analysisHeight">
-                                <svg :viewBox="&quot;0 0 &quot;+slotProps.analysisWidth+&quot; &quot;+slotProps.analysisHeight" preserveAspectRatio="none" aria-hidden="true" class="detection-overlay">
+                                <svg :viewBox="'0 0 '+slotProps.analysisWidth+' '+slotProps.analysisHeight" preserveAspectRatio="none" aria-hidden="true" class="detection-overlay">
                                 </svg>
                               </template>
                               <template v-else>
@@ -57,7 +57,7 @@
                         </a-list>
                       </a-card>
                     </a-layout-content>
-                    <system-video-model :networkVideo="videoComponentData" ref="&quot;systemVideoModel&quot;" @onSelectVideo="onSelectVideo">
+                    <system-video-model :networkVideo="videoComponentData" ref="systemVideoModel" @onSelectVideo="onSelectVideo">
                     </system-video-model>
                   </a-layout>
                 </div>

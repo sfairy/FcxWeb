@@ -3,7 +3,7 @@
   <template v-if="isExternal">
     <section class="external-controls">
       <div class="external-mode-row">
-        <a-radio-group :value="sqlMode?&quot;sql&quot;:&quot;table&quot;" size="small" @change="changeMode">
+        <a-radio-group :value="sqlMode?'sql':'table'" size="small" @change="changeMode">
           <a-radio-button value="table">
             {{ $t("customReport.externalDataTable") }}</a-radio-button>
             <a-radio-button value="sql">
@@ -20,7 +20,7 @@
               <div class="external-control">
                 <label>
                   {{ $t("customReport.externalSqlLabel") }}</label>
-                  <a-textarea :value="value.externalSql" rows="7" :placeholder="$t(&quot;customReport.externalSqlPlaceholder&quot;)" @input="changeSQL">
+                  <a-textarea :value="value.externalSql" rows="7" :placeholder="$t('customReport.externalSqlPlaceholder')" @input="changeSQL">
                   </a-textarea>
                 </div>
                 <div class="sql-toolbar">
@@ -30,7 +30,7 @@
                       {{ $t("customReport.externalParseFieldsHint") }}</span>
                     </div>
                     <template v-if="sqlMessage">
-                      <div :class="&quot;success&quot;===sqlState?&quot;sql-success&quot;:&quot;sql-error&quot;">
+                      <div :class="'success'===sqlState?'sql-success':'sql-error'">
                         {{ sqlMessage }}</div>
                       </template>
                       <template v-else>
@@ -41,13 +41,13 @@
                         <div class="external-control">
                           <label>
                             {{ $t("customReport.externalDataTable") }}</label>
-                            <a-select :value="value.externalTable||void 0" :loading="tablesLoading" show-search="" option-filter-prop="children" :placeholder="$t(&quot;customReport.externalSelectTable&quot;)" @change="changeTable">
+                            <a-select :value="value.externalTable||void 0" :loading="tablesLoading" show-search="" option-filter-prop="children" :placeholder="$t('customReport.externalSelectTable')" @change="changeTable">
                             </a-select>
                           </div>
                           <div class="external-control external-columns">
                             <label>
                               {{ $t("customReport.externalReportFields") }}</label>
-                              <a-select :value="value.externalColumns||[]" mode="multiple" :loading="columnsLoading" show-search="" option-filter-prop="children" max-tag-count="3" :placeholder="$t(&quot;customReport.externalSelectColumns&quot;)" @change="changeColumns">
+                              <a-select :value="value.externalColumns||[]" mode="multiple" :loading="columnsLoading" show-search="" option-filter-prop="children" max-tag-count="3" :placeholder="$t('customReport.externalSelectColumns')" @change="changeColumns">
                               </a-select>
                             </div>
                           </div>
@@ -56,19 +56,19 @@
                               <div class="external-control">
                                 <label>
                                   {{ $t("customReport.externalTimeColumn") }}</label>
-                                  <a-select :value="value.externalTimeColumn||void 0" allow-clear="" :placeholder="$t(&quot;customReport.externalNoTimeFilter&quot;)" @change="(event2511) => (changeMapping(&quot;externalTimeColumn&quot;,event2511))">
+                                  <a-select :value="value.externalTimeColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoTimeFilter')" @change="(event2511) => (changeMapping('externalTimeColumn',event2511))">
                                   </a-select>
                                 </div>
                                 <div class="external-control">
                                   <label>
                                     {{ $t("customReport.externalDeviceColumn") }}</label>
-                                    <a-select :value="value.externalDeviceColumn||void 0" allow-clear="" :placeholder="$t(&quot;customReport.externalNoDeviceFilter&quot;)" @change="(event2515) => (changeMapping(&quot;externalDeviceColumn&quot;,event2515))">
+                                    <a-select :value="value.externalDeviceColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoDeviceFilter')" @change="(event2515) => (changeMapping('externalDeviceColumn',event2515))">
                                     </a-select>
                                   </div>
                                   <div class="external-control">
                                     <label>
                                       {{ $t("customReport.externalDataColumn") }}</label>
-                                      <a-select :value="value.externalDataColumn||void 0" allow-clear="" :placeholder="$t(&quot;customReport.externalNoDataFilter&quot;)" @change="(event2519) => (changeMapping(&quot;externalDataColumn&quot;,event2519))">
+                                      <a-select :value="value.externalDataColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoDataFilter')" @change="(event2519) => (changeMapping('externalDataColumn',event2519))">
                                       </a-select>
                                     </div>
                                   </div>
@@ -81,7 +81,7 @@
                                       <div class="external-control">
                                         <label>
                                           {{ $t("customReport.externalDeviceFilterValue") }}</label>
-                                          <a-select :value="value.deviceUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="deviceValuesLoading" max-tag-count="2" :placeholder="$t(&quot;customReport.externalAllDevices&quot;)" @change="(event2523) => (changeValues(&quot;deviceUuids&quot;,event2523))">
+                                          <a-select :value="value.deviceUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="deviceValuesLoading" max-tag-count="2" :placeholder="$t('customReport.externalAllDevices')" @change="(event2523) => (changeValues('deviceUuids',event2523))">
                                           </a-select>
                                         </div>
                                       </template>
@@ -91,7 +91,7 @@
                                         <div class="external-control">
                                           <label>
                                             {{ $t("customReport.externalDataFilterValue") }}</label>
-                                            <a-select :value="value.dataUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="dataValuesLoading" max-tag-count="2" :placeholder="$t(&quot;customReport.externalAllDataPoints&quot;)" @change="(event2527) => (changeValues(&quot;dataUuids&quot;,event2527))">
+                                            <a-select :value="value.dataUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="dataValuesLoading" max-tag-count="2" :placeholder="$t('customReport.externalAllDataPoints')" @change="(event2527) => (changeValues('dataUuids',event2527))">
                                             </a-select>
                                           </div>
                                         </template>

@@ -1,0 +1,120 @@
+{
+  "task": "Task 19 静态资产完整性校验",
+  "generatedAt": "2026-12-30",
+  "baselineManifest": {
+    "path": "原项目/conf/integrity.json",
+    "md5": "5f2045493707b699c1c9de0682d7fc4b",
+    "version": 2,
+    "algorithm": "md5",
+    "generatedAt": "2026-12-29T14:09:51.000Z",
+    "count": 8499
+  },
+  "gitStatus": {
+    "command": "git status --short 原项目/",
+    "output": "",
+    "caveat": "原项目/ 被 .gitignore:373 忽略且 git ls-files 为 0 条，git status 为空不代表零改动；MD5 才是有效证据。",
+    "md5IsAuthoritative": true
+  },
+  "comparisons": [
+    {
+      "group": "a) 原项目/static",
+      "manifest": "原项目/conf/integrity.json",
+      "base": "原项目/static",
+      "manifestEntries": 8499,
+      "diskFiles": 8216,
+      "matched": 8216,
+      "mismatched": 0,
+      "missing": 283,
+      "extra": 0,
+      "verdict": "原项目未被修改：磁盘上存在的清单项 100% MD5 一致，0 不匹配，0 多余。"
+    },
+    {
+      "group": "b) frontend/public/static",
+      "manifest": "原项目/conf/integrity.json",
+      "base": "frontend/public/static",
+      "manifestEntries": 8499,
+      "diskFiles": 8217,
+      "matched": 8216,
+      "mismatched": 0,
+      "missing": 283,
+      "extra": 1,
+      "extraDetail": ["js/opentype.min.js"],
+      "verdict": "与 a 组逐字节一致（link-static.js 的 cpSync 递归复制忠实）；唯一差异是 Vite publicDir 注入的 js/opentype.min.js，属构建期新增、清单外。"
+    },
+    {
+      "group": "c) frontend/dist/static",
+      "manifest": "原项目/conf/integrity.json",
+      "base": "frontend/dist/static",
+      "manifestEntries": 8499,
+      "diskFiles": 8214,
+      "matched": 8213,
+      "mismatched": 0,
+      "missing": 286,
+      "extra": 1,
+      "extraDetail": ["js/opentype.min.js"],
+      "verdict": "与 b 组一致，仅少了 3 个 .DS_Store（public 与 dist 的唯一差异）；无路径映射差异、无 gzip 解压差异。"
+    },
+    {
+      "group": "d) backend/conf/integrity.json vs frontend/dist",
+      "manifest": "backend/conf/integrity.json",
+      "base": "frontend/dist",
+      "manifestEntries": 8544,
+      "diskFiles": 8540,
+      "matched": 8273,
+      "mismatched": 0,
+      "missing": 271,
+      "extra": 267,
+      "missingPrefix": "assets/ (Vite chunk CSS)",
+      "extraPrefix": "assets/ 266 + index.html 1",
+      "verdict": "这是后端测试声明要用的部署根清单（generatedAt 2026-12-30T03:45:43Z，比原项目清单新）。static/ 子集 8214 项全部匹配；缺失/多余全在 assets/ 下——即 manifest 生成后 frontend/dist 被重新构建，Vite 的 chunk 内容哈希变了。因 checkKey 对缺失文件放行，VerifyAll 不会因此失败。"
+    }
+  ],
+  "missingAttribution": {
+    "total": 283,
+    "distribution": { "ISM/dist": 282, "根 .DS_Store": 1 },
+    "categories": [
+      {
+        "category": "清单条目在磁盘上完全不存在（非路径映射、非 gzip）",
+        "count": 282,
+        "paths": "ISM/dist/assets/js/*.js (141) + ISM/dist/assets/css/*.css (140) + ISM/dist/index.html (1)",
+        "evidence": "全仓 find -name 'app.e3214154.css' / 'chunk-00685210.5354d8b3.css' 均无结果；原项目/static/ISM/ 下根本没有 dist 目录；backend/conf/integrity.json 的 static 子集也不含 ISM/dist。",
+        "attribution": "原项目清单生成时（2026-12-29T14:09:51Z）ISM 子应用曾输出过 dist/assets 产物，随后被清理/未随包交付。属清单侧陈旧条目，不是静态资产被篡改或丢失内容。"
+      },
+      {
+        "category": ".DS_Store 噪声条目",
+        "count": 1,
+        "paths": ".DS_Store",
+        "attribution": "macOS 目录元数据，磁盘上已被清理，无功能影响。"
+      }
+    ],
+    "gzipNote": "原项目/static/js 下 150 个文件中 149 个是 .js.gz；清单 js/ 151 条里 149 条本身就以 .gz 结尾（另有 js/iconfont/iconfont.js 与 js/.DS_Store）。即清单登记的就是 .gz 本体，无 .js/.js.gz 双份映射问题，三组比对不存在 gzip 解压差异。",
+    "pathMappingNote": "dist/static 与原项目 static 层级完全相同，不存在 dist 多一层或少 js/ 的情况。"
+  },
+  "realContentDifferences": {
+    "blocking": false,
+    "count": 0,
+    "statement": "三组比对的不匹配数均为 0，不存在任何真实内容差异。"
+  },
+  "backendTest": {
+    "command": "cd backend/src && GOPROXY=https://goproxy.cn,direct go test ./utils/frontendintegrity/ -v",
+    "result": "PASS (ok ISMServer/utils/frontendintegrity 0.776s)",
+    "actualExecution": "SKIPPED",
+    "skipReason": "frontend/dist not built: stat /Users/sfairy/项目/frontend/dist: no such file or directory",
+    "bug": {
+      "file": "backend/src/utils/frontendintegrity/frontendintegrity_test.go",
+      "line": 14,
+      "code": "filepath.Join(\"..\",\"..\",\"..\",\"..\",\"..\")  // 5 层",
+      "detail": "测试以 go test 运行目录（包目录 backend/src/utils/frontendintegrity）为基准上溯 5 层得到 /Users/sfairy/项目，少了 backend/src 下的一层，正确应为 4 层 = /Users/sfairy/项目/FcxWeb。",
+      "effect": "os.Stat(distRoot) 恒失败 → t.Skipf，断言（hasStatic/hasAssets、VerifyAll、VerifyRequest）从未执行。测试绿灯是假阳性。",
+      "verified": "按 4 层路径手工复算：清单 8544、匹配 8273、不匹配 0、缺失 271（全在 assets/）——即使修正路径也不会 FATAL。",
+      "scope": "本任务为只读验证，未修改该测试文件。"
+    },
+    "validatedPaths": {
+      "manifest": "backend/conf/integrity.json",
+      "root": "frontend/dist（仓库根下）",
+      "note": "校验的是部署根 dist（覆盖 static/ 与 assets/ 前缀），而非 原项目/static，也不是 frontend/public/static。"
+    }
+  },
+  "coverageLedgerNote": "docs/analysis/coverage-ledger.json 的 assets.file_count=8530 与清单 8499 的差值属清单外文件；实测 frontend/dist/static 磁盘 8214 项 + 注入 1 项。该字段与 integrity.json 的 8499 不是同一口径，不参与本任务判定。",
+  "conclusion": "静态资产完整对齐。原项目/static 相对清单 0 不匹配（8216/8216），frontend/public/static 与 frontend/dist/static 与其逐字节一致，三组均无真实内容差异，无阻塞问题。283 个清单条目在磁盘上不存在，全部归因于原项目自带的陈旧 ISM/dist 条目与 .DS_Store 噪声，非本次还原引入。唯一需要向上反馈的缺陷是 backend frontendintegrity 测试的 .. 层级 off-by-one 导致静默 SKIP。"
+}

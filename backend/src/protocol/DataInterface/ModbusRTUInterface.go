@@ -38,6 +38,13 @@ func ModbusRTUInterfaceStart() {
 	modbusRTUIfMu.Lock()
 	ch := modbusRTUIfCh
 	modbusRTUIfMu.Unlock()
+	// 上一次关闭信号残留时重建通道，避免启动即退出。
+	if isModbusRTUChanClose() {
+		resetModbusRTUInterfaceChan()
+		modbusRTUIfMu.Lock()
+		ch = modbusRTUIfCh
+		modbusRTUIfMu.Unlock()
+	}
 	c := &ModbusRTUPushDataCtl{}
 	go func() {
 		select {

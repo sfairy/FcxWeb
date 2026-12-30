@@ -1,14 +1,14 @@
 <template>
-<a-modal :title="$t(&quot;customReport.runtimeTitle&quot;)" footer="" width="min(920px, calc(100vw - 24px))" wrap-class-name="custom-report-dialog" v-model="visible">
+<a-modal :title="$t('customReport.runtimeTitle')" footer="" width="min(920px, calc(100vw - 24px))" wrap-class-name="custom-report-dialog" v-model="visible">
   <a-tabs size="small" v-model="activeTab">
-    <a-tab-pane key="events" :tab="$t(&quot;customReport.runtimeTabEvents&quot;)">
+    <a-tab-pane key="events" :tab="$t('customReport.runtimeTabEvents')">
       <div class="panel-toolbar">
         <span>
           {{ $t("customReport.runtimeEventsHint") }}</span>
           <a-button type="primary" icon="plus" @click="openEvent">
             {{ $t("customReport.runtimeNewEvent") }}</a-button>
           </div>
-          <a-alert type="info" show-icon="" :message="$t(&quot;customReport.runtimeMailHint&quot;)" class="runtime-mail-hint">
+          <a-alert type="info" show-icon="" :message="$t('customReport.runtimeMailHint')" class="runtime-mail-hint">
           </a-alert>
           <a-table size="small" row-key="uuid" :columns="eventColumns" :data-source="events" :loading="eventsLoading" :pagination="{pageSize:6}">
             <template #enabled="slotProps">
@@ -19,7 +19,7 @@
               <span style="display: inline-flex; gap: 8px; align-items: center">
                 <a-button type="link" icon="edit" @click="(event501) => (editEvent(slotIndex))">
                   {{ $t("customReport.edit") }}</a-button>
-                  <a-popconfirm :title="$t(&quot;customReport.runtimeDeleteConfirm&quot;)" @confirm="(event503) => (removeEvent(slotIndex))">
+                  <a-popconfirm :title="$t('customReport.runtimeDeleteConfirm')" @confirm="(event503) => (removeEvent(slotIndex))">
                     <a-button type="link" danger="" icon="delete">
                       {{ $t("customReport.delete") }}</a-button>
                     </a-popconfirm>
@@ -27,7 +27,7 @@
                 </template>
               </a-table>
             </a-tab-pane>
-            <a-tab-pane key="runs" :tab="$t(&quot;customReport.runtimeTabRuns&quot;)">
+            <a-tab-pane key="runs" :tab="$t('customReport.runtimeTabRuns')">
               <div class="panel-toolbar">
                 <span>
                   {{ $t("customReport.runtimeRunsCount",{total:runsPagination.total}) }}
@@ -59,13 +59,13 @@
                               </template>
                             </template>
                             <template #error="slotProps">
-                              <a-tooltip :title="slotProps?String(slotProps):&quot;&quot;">
+                              <a-tooltip :title="slotProps?String(slotProps):''">
                                 <span class="run-error">
                                   {{ slotProps?friendlyError(slotProps,"-"):"-" }}</span>
                                 </a-tooltip>
                               </template>
                               <template #actions="slotProps">
-                                <template v-if="&quot;failed&quot;===slotIndex.status">
+                                <template v-if="'failed'===slotIndex.status">
                                   <a-button type="link" icon="reload" @click="(event525) => (retry(slotIndex))">
                                     {{ $t("customReport.runtimeRetry") }}</a-button>
                                   </template>
@@ -74,7 +74,7 @@
                                 </template>
                               </a-table>
                             </a-tab-pane>
-                            <a-tab-pane key="retention" :tab="$t(&quot;customReport.runtimeTabRetention&quot;)">
+                            <a-tab-pane key="retention" :tab="$t('customReport.runtimeTabRetention')">
                               <div class="retention-form">
                                 <div class="retention-row">
                                   <div class="retention-field">
@@ -111,27 +111,27 @@
                                               </div>
                                             </a-tab-pane>
                                           </a-tabs>
-                                          <a-modal :title="$t(&quot;customReport.runtimeRunParams&quot;)" width="min(520px, calc(100vw - 24px))" wrap-class-name="custom-report-dialog" v-model="runParameterVisible" @ok="(event535) => { runParameterVisible=false; }">
+                                          <a-modal :title="$t('customReport.runtimeRunParams')" width="min(520px, calc(100vw - 24px))" wrap-class-name="custom-report-dialog" v-model="runParameterVisible" @ok="(event535) => { runParameterVisible=false; }">
                                             <a-form layout="vertical" class="run-parameter-form">
                                               <template v-for="event539 in runParameterDefinitions">
                                                 <a-form-item :key="event539.name" :label="event539.label||event539.name" :required="event539.required">
                                                   <template v-if="Array.isArray(event539.options)&&event539.options.length">
-                                                    <a-select :mode="&quot;multiselect&quot;===String(event539.type||&quot;&quot;).toLowerCase()?&quot;multiple&quot;:void 0" allow-clear="" v-model="runParameterValues[parameter.name]">
+                                                    <a-select :mode="'multiselect'===String(event539.type||'').toLowerCase()?'multiple':void 0" allow-clear="" v-model="runParameterValues[parameter.name]">
                                                     </a-select>
                                                   </template>
                                                   <template v-else>
-                                                    <template v-if="&quot;boolean&quot;===String(event539.type||&quot;&quot;).toLowerCase()">
+                                                    <template v-if="'boolean'===String(event539.type||'').toLowerCase()">
                                                       <a-switch v-model="runParameterValues[parameter.name]">
                                                       </a-switch>
                                                     </template>
                                                     <template v-else>
-                                                      <template v-if="&quot;number&quot;===String(event539.type||&quot;&quot;).toLowerCase()">
+                                                      <template v-if="'number'===String(event539.type||'').toLowerCase()">
                                                         <a-input-number v-model="runParameterValues[parameter.name]" style="width: 100%">
                                                         </a-input-number>
                                                       </template>
                                                       <template v-else>
-                                                        <template v-if="[&quot;date&quot;,&quot;datetime&quot;].includes(String(event539.type||&quot;&quot;).toLowerCase())">
-                                                          <a-date-picker :show-time="&quot;datetime&quot;===event539.type" :value-format="&quot;datetime&quot;===event539.type?&quot;YYYY-MM-DD HH:mm:ss&quot;:&quot;YYYY-MM-DD&quot;" v-model="runParameterValues[parameter.name]" style="width: 100%">
+                                                        <template v-if="['date','datetime'].includes(String(event539.type||'').toLowerCase())">
+                                                          <a-date-picker :show-time="'datetime'===event539.type" :value-format="'datetime'===event539.type?'YYYY-MM-DD HH:mm:ss':'YYYY-MM-DD'" v-model="runParameterValues[parameter.name]" style="width: 100%">
                                                           </a-date-picker>
                                                         </template>
                                                         <template v-else>
@@ -146,25 +146,25 @@
                                               <a-form-item>
                                                 <template>
                                                   {{ $t("customReport.runtimeAdvJson")+" " }}
-                                                  <a-icon type="question-circle" :title="$t(&quot;customReport.runtimeViewDetail&quot;)" class="json-help-trigger" @click="(event553) => (openJsonHelp(&quot;run&quot;))">
+                                                  <a-icon type="question-circle" :title="$t('customReport.runtimeViewDetail')" class="json-help-trigger" @click="(event553) => (openJsonHelp('run'))">
                                                   </a-icon>
                                                 </template>
-                                                <a-textarea rows="3" :placeholder="$t(&quot;customReport.runtimeAdvJsonPlaceholder&quot;)" v-model="runParametersText">
+                                                <a-textarea rows="3" :placeholder="$t('customReport.runtimeAdvJsonPlaceholder')" v-model="runParametersText">
                                                 </a-textarea>
                                               </a-form-item>
                                             </a-form>
                                           </a-modal>
-                                          <a-modal :title="editingEvent?$t(&quot;customReport.runtimeEditEvent&quot;):$t(&quot;customReport.runtimeNewEvent&quot;)" :confirm-loading="eventSaving" width="min(640px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="eventVisible" @ok="saveEvent">
+                                          <a-modal :title="editingEvent?$t('customReport.runtimeEditEvent'):$t('customReport.runtimeNewEvent')" :confirm-loading="eventSaving" width="min(640px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="eventVisible" @ok="saveEvent">
                                             <a-form layout="vertical" class="event-form">
                                               <a-row gutter="12">
                                                 <a-col span="14">
-                                                  <a-form-item :label="$t(&quot;customReport.runtimeEventName&quot;)" required="">
+                                                  <a-form-item :label="$t('customReport.runtimeEventName')" required="">
                                                     <a-input v-model="eventDraft.name">
                                                     </a-input>
                                                   </a-form-item>
                                                 </a-col>
                                                 <a-col span="10">
-                                                  <a-form-item :label="$t(&quot;customReport.runtimeEventType&quot;)">
+                                                  <a-form-item :label="$t('customReport.runtimeEventType')">
                                                     <a-radio-group v-model="eventDraft.eventType" class="event-type-group">
                                                       <a-radio-button value="output">
                                                         {{ $t("customReport.runtimeEventTypeOutput") }}</a-radio-button>
@@ -176,7 +176,7 @@
                                                   </a-row>
                                                   <a-row gutter="12">
                                                     <a-col span="8">
-                                                      <a-form-item :label="$t(&quot;customReport.runtimeScheduleMode&quot;)">
+                                                      <a-form-item :label="$t('customReport.runtimeScheduleMode')">
                                                         <a-select v-model="scheduleMode">
                                                           <a-select-option value="daily">
                                                             {{ $t("customReport.runtimeScheduleDaily") }}</a-select-option>
@@ -192,18 +192,18 @@
                                                                 </a-form-item>
                                                               </a-col>
                                                               <a-col span="16">
-                                                                <template v-if="&quot;daily&quot;===scheduleMode">
-                                                                  <a-form-item :label="$t(&quot;customReport.runtimeScheduleTime&quot;)">
+                                                                <template v-if="'daily'===scheduleMode">
+                                                                  <a-form-item :label="$t('customReport.runtimeScheduleTime')">
                                                                     <a-input placeholder="08:00" v-model="scheduleTime">
                                                                     </a-input>
                                                                   </a-form-item>
                                                                 </template>
                                                                 <template v-else>
-                                                                  <template v-if="&quot;weekly&quot;===scheduleMode">
-                                                                    <a-form-item :label="$t(&quot;customReport.runtimeScheduleTime&quot;)">
+                                                                  <template v-if="'weekly'===scheduleMode">
+                                                                    <a-form-item :label="$t('customReport.runtimeScheduleTime')">
                                                                       <a-row gutter="8">
                                                                         <a-col span="13">
-                                                                          <a-select mode="multiple" :placeholder="$t(&quot;customReport.runtimeScheduleWeekdays&quot;)" v-model="scheduleWeekdays">
+                                                                          <a-select mode="multiple" :placeholder="$t('customReport.runtimeScheduleWeekdays')" v-model="scheduleWeekdays">
                                                                           </a-select>
                                                                         </a-col>
                                                                         <a-col span="11">
@@ -214,8 +214,8 @@
                                                                     </a-form-item>
                                                                   </template>
                                                                   <template v-else>
-                                                                    <template v-if="&quot;monthly&quot;===scheduleMode">
-                                                                      <a-form-item :label="$t(&quot;customReport.runtimeScheduleTime&quot;)">
+                                                                    <template v-if="'monthly'===scheduleMode">
+                                                                      <a-form-item :label="$t('customReport.runtimeScheduleTime')">
                                                                         <a-row gutter="8">
                                                                           <a-col span="11">
                                                                             <a-select show-search="" option-filter-prop="children" v-model="scheduleMonthDay">
@@ -229,15 +229,15 @@
                                                                       </a-form-item>
                                                                     </template>
                                                                     <template v-else>
-                                                                      <template v-if="&quot;interval&quot;===scheduleMode">
-                                                                        <a-form-item :label="$t(&quot;customReport.runtimeIntervalSeconds&quot;)">
+                                                                      <template v-if="'interval'===scheduleMode">
+                                                                        <a-form-item :label="$t('customReport.runtimeIntervalSeconds')">
                                                                           <a-input-number min="1" max="31536000" v-model="eventDraft.intervalSeconds" style="width: 100%">
                                                                           </a-input-number>
                                                                         </a-form-item>
                                                                       </template>
                                                                       <template v-else>
-                                                                        <a-form-item :label="$t(&quot;customReport.runtimeCronExpression&quot;)">
-                                                                          <a-input :placeholder="$t(&quot;customReport.runtimeCronPlaceholder&quot;)" v-model="eventDraft.cronExpression">
+                                                                        <a-form-item :label="$t('customReport.runtimeCronExpression')">
+                                                                          <a-input :placeholder="$t('customReport.runtimeCronPlaceholder')" v-model="eventDraft.cronExpression">
                                                                           </a-input>
                                                                         </a-form-item>
                                                                       </template>
@@ -250,13 +250,13 @@
                                                               {{ $t("customReport.runtimeScheduleHint") }}</div>
                                                               <a-row gutter="12">
                                                                 <a-col span="14">
-                                                                  <a-form-item :label="$t(&quot;customReport.runtimeTimeZone&quot;)">
-                                                                    <a-select show-search="" allow-clear="" option-filter-prop="children" :dropdown-match-select-width="false" :placeholder="$t(&quot;customReport.runtimeTimeZonePlaceholder&quot;)" v-model="eventDraft.timeZone">
+                                                                  <a-form-item :label="$t('customReport.runtimeTimeZone')">
+                                                                    <a-select show-search="" allow-clear="" option-filter-prop="children" :dropdown-match-select-width="false" :placeholder="$t('customReport.runtimeTimeZonePlaceholder')" v-model="eventDraft.timeZone">
                                                                     </a-select>
                                                                   </a-form-item>
                                                                 </a-col>
                                                                 <a-col span="10">
-                                                                  <a-form-item :label="$t(&quot;customReport.runtimePeriod&quot;)">
+                                                                  <a-form-item :label="$t('customReport.runtimePeriod')">
                                                                     <a-select :dropdown-match-select-width="false" v-model="eventPeriodOffset">
                                                                       <a-select-option value="0">
                                                                         {{ $t("customReport.runtimePeriodCurrent") }}</a-select-option>
@@ -275,7 +275,7 @@
                                                                   </a-row>
                                                                   <div class="event-form-hint">
                                                                     {{ $t("customReport.runtimePeriodHint") }}</div>
-                                                                    <a-form-item :label="$t(&quot;customReport.runtimeOutputFormat&quot;)">
+                                                                    <a-form-item :label="$t('customReport.runtimeOutputFormat')">
                                                                       <a-select mode="multiple" v-model="eventFormats">
                                                                         <a-select-option value="xlsx">
                                                                           Excel</a-select-option>
@@ -289,17 +289,17 @@
                                                                                   PDF</a-select-option>
                                                                                 </a-select>
                                                                               </a-form-item>
-                                                                              <template v-if="&quot;output&quot;===eventDraft.eventType">
-                                                                                <a-form-item :label="$t(&quot;customReport.runtimeRecipients&quot;)">
-                                                                                  <a-input :placeholder="$t(&quot;customReport.runtimeRecipientsPlaceholder&quot;)" v-model="eventDraft.recipients">
+                                                                              <template v-if="'output'===eventDraft.eventType">
+                                                                                <a-form-item :label="$t('customReport.runtimeRecipients')">
+                                                                                  <a-input :placeholder="$t('customReport.runtimeRecipientsPlaceholder')" v-model="eventDraft.recipients">
                                                                                   </a-input>
                                                                                 </a-form-item>
                                                                               </template>
                                                                               <template v-else>
                                                                               </template>
-                                                                              <template v-if="&quot;fill&quot;===eventDraft.eventType">
-                                                                                <a-form-item :label="$t(&quot;customReport.runtimeFillOutputFile&quot;)" required="">
-                                                                                  <a-input :placeholder="$t(&quot;customReport.runtimeFillOutputFileHint&quot;)" v-model="fillTargetPath">
+                                                                              <template v-if="'fill'===eventDraft.eventType">
+                                                                                <a-form-item :label="$t('customReport.runtimeFillOutputFile')" required="">
+                                                                                  <a-input :placeholder="$t('customReport.runtimeFillOutputFileHint')" v-model="fillTargetPath">
                                                                                   </a-input>
                                                                                 </a-form-item>
                                                                               </template>
@@ -308,19 +308,19 @@
                                                                               <a-form-item>
                                                                                 <template>
                                                                                   {{ $t("customReport.runtimeEventConfigJson")+" " }}
-                                                                                  <a-icon type="question-circle" :title="$t(&quot;customReport.runtimeViewDetail&quot;)" class="json-help-trigger" @click="(event595) => (openJsonHelp(&quot;event&quot;))">
+                                                                                  <a-icon type="question-circle" :title="$t('customReport.runtimeViewDetail')" class="json-help-trigger" @click="(event595) => (openJsonHelp('event'))">
                                                                                   </a-icon>
                                                                                 </template>
-                                                                                <a-textarea rows="3" :placeholder="$t(&quot;customReport.runtimeEventConfigPlaceholder&quot;)" v-model="eventDraft.config">
+                                                                                <a-textarea rows="3" :placeholder="$t('customReport.runtimeEventConfigPlaceholder')" v-model="eventDraft.config">
                                                                                 </a-textarea>
                                                                               </a-form-item>
                                                                               <a-checkbox v-model="eventDraft.enabled">
                                                                                 {{ $t("customReport.runtimeEnable") }}</a-checkbox>
                                                                               </a-form>
                                                                             </a-modal>
-                                                                            <a-modal :title="$t(&quot;event&quot;===jsonHelpTarget?&quot;customReport.runtimeJsonHelpTitleEvent&quot;:&quot;customReport.runtimeJsonHelpTitleRun&quot;)" footer="" width="min(640px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="jsonHelpVisible">
+                                                                            <a-modal :title="$t('event'===jsonHelpTarget?'customReport.runtimeJsonHelpTitleEvent':'customReport.runtimeJsonHelpTitleRun')" footer="" width="min(640px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="jsonHelpVisible">
                                                                               <div class="json-help-body">
-                                                                                <template v-if="&quot;event&quot;===jsonHelpTarget">
+                                                                                <template v-if="'event'===jsonHelpTarget">
                                                                                   <h4>
                                                                                     {{ $t("customReport.runtimeJsonPurpose") }}</h4>
                                                                                     <p>
@@ -416,7 +416,7 @@
                                                                                                                                                     </template>
                                                                                                                                                     <template v-else>
                                                                                                                                                     </template>
-                                                                                                                                                    <template v-if="void 0!==parameterDefault(event603)&&&quot;&quot;!==parameterDefault(event603)">
+                                                                                                                                                    <template v-if="void 0!==parameterDefault(event603)&&''!==parameterDefault(event603)">
                                                                                                                                                       {{ "；"+$t("customReport.runtimeJsonDefault")+parameterDefault(event603) }}
                                                                                                                                                     </template>
                                                                                                                                                     <template v-else>

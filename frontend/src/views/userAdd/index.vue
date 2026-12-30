@@ -11,7 +11,7 @@
             <a-radio value="ios">
               iOS</a-radio>
             </a-radio-group>
-            <template v-if="&quot;android&quot;===bindingPlatform||&quot;ios&quot;===bindingPlatform">
+            <template v-if="'android'===bindingPlatform||'ios'===bindingPlatform">
               <p class="platform-hint">
                 移动端证书包由 App 自动导入，不需要在系统设置中安装证书。</p>
               </template>
@@ -26,7 +26,7 @@
                   <a-button type="default" icon="sync" :loading="refIconLoading" @click="(event75) => (refresh())">
                     {{ $t("dataModel.refModel") }}</a-button>
                   </a-space>
-                  <a-spin :spinning="messageShowLoad" :tip="$t(&quot;account.settings.basic.loading&quot;)" style="padding: 1px">
+                  <a-spin :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')" style="padding: 1px">
                     <a-table rowKey="ID" :pagination="pagination" :columns="columns" :data-source="UserList">
                       <template v-for="(event95, event96) in columns">
                         <template>
@@ -36,19 +36,19 @@
                         </template>
                         <template #role="slotProps">
                           <div>
-                            <template v-if="&quot;Operator&quot;==slotProps">
+                            <template v-if="'Operator'==slotProps">
                               <span>
                                 {{ $t("account.settings.UserList.RoleOperator") }}</span>
                               </template>
                               <template v-else>
                               </template>
-                              <template v-if="&quot;User&quot;==slotProps">
+                              <template v-if="'User'==slotProps">
                                 <span>
                                   {{ $t("account.settings.UserList.RoleUser") }}</span>
                                 </template>
                                 <template v-else>
                                 </template>
-                                <template v-if="&quot;Operator&quot;!=slotProps&&&quot;User&quot;!=slotProps">
+                                <template v-if="'Operator'!=slotProps&&'User'!=slotProps">
                                   <span>
                                     {{ slotProps }}</span>
                                   </template>
@@ -89,7 +89,7 @@
                                               </template>
                                               <template v-else>
                                               </template>
-                                              <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" @confirm="(event93) => (UserDel(slotIndex))">
+                                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event93) => (UserDel(slotIndex))">
                                                 <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                 </a-icon>
                                                 <a-button type="link" size="small" icon="delete" class="danger-action">

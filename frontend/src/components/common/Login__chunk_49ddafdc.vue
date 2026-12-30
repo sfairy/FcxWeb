@@ -19,14 +19,14 @@
                 <a-form :form="form" @submit="onSubmit">
                   <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
                   </a-alert>
-                  <a-form-item :label="$t(&quot;loginPage.MachineCode&quot;)">
+                  <a-form-item :label="$t('loginPage.MachineCode')">
                     <a-input :value="ProtectedID" autocomplete="autocomplete" size="large" class="form-control">
                       <a-icon slot="prefix" type="code" style="position: absolute; top: -5px; right: -15px; color: #13c2c2; font-size: 20px">
                       </a-icon>
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label="$t(&quot;loginPage.LicenseCode&quot;)" style="margin-bottom: 5px">
-                    <a-textarea size="large" :auto-size="{minRows:3,maxRows:5}" autocomplete="autocomplete" v-decorator="[&quot;license&quot;,{rules:[{required:true,message:$t(&quot;loginPage.LicenseCodePlaceholder&quot;),whitespace:true}]}]" class="form-control">
+                  <a-form-item :label="$t('loginPage.LicenseCode')" style="margin-bottom: 5px">
+                    <a-textarea size="large" :auto-size="{minRows:3,maxRows:5}" autocomplete="autocomplete" v-decorator="['license',{rules:[{required:true,message:$t('loginPage.LicenseCodePlaceholder'),whitespace:true}]}]" class="form-control">
                       <a-icon slot="prefix" type="lock" size="large" style="position: absolute; top: -5px; right: -15px; color: #13c2c2; font-size: 20px">
                       </a-icon>
                     </a-textarea>

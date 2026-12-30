@@ -1,6 +1,6 @@
 <template>
 <div id="WaterMarkShow" class="ds-page">
-  <a-spin :tip="$t(&quot;dashBoard.loading&quot;)" size="large" :spinning="OptLoading">
+  <a-spin :tip="$t('dashBoard.loading')" size="large" :spinning="OptLoading">
     <div class="ds-inner">
       <header class="ds-head">
         <div class="ds-head-main">
@@ -33,7 +33,7 @@
                       </div>
                       <div class="ds-card-b">
                         <div class="ds-donut-wrap">
-                          <div ref="&quot;onlineDonut&quot;" class="ds-donut">
+                          <div ref="onlineDonut" class="ds-donut">
                           </div>
                           <div class="ds-donut-c">
                             <b>
@@ -65,7 +65,7 @@
                                     <span>
                                       CPU</span>
                                       <div class="ds-res-bar">
-                                        <i :style="{width:cpuPercent+&quot;%&quot;}">
+                                        <i :style="{width:cpuPercent+'%'}">
                                         </i>
                                       </div>
                                       <b>
@@ -75,7 +75,7 @@
                                         <span>
                                           {{ $t("dashBoard.MemoryShort") }}</span>
                                           <div class="ds-res-bar">
-                                            <i :style="{width:memPercent+&quot;%&quot;}" class="g">
+                                            <i :style="{width:memPercent+'%'}" class="g">
                                             </i>
                                           </div>
                                           <b>
@@ -85,7 +85,7 @@
                                             <span>
                                               {{ $t("dashBoard.Disk") }}</span>
                                               <div class="ds-res-bar">
-                                                <i :style="{width:diskPercent+&quot;%&quot;}" class="o">
+                                                <i :style="{width:diskPercent+'%'}" class="o">
                                                 </i>
                                               </div>
                                               <b>
@@ -102,7 +102,7 @@
                                                 {{ L.sampleHint }}</span>
                                               </div>
                                               <div class="ds-card-b ds-chart-wrap">
-                                                <div ref="&quot;trendChart&quot;" class="ds-trend">
+                                                <div ref="trendChart" class="ds-trend">
                                                 </div>
                                                 <div class="ds-lg2">
                                                   <span>
@@ -169,7 +169,7 @@
                                                                     {{ $t("dashBoard.RuntimeInfo") }}</b>
                                                                     <span>
                                                                       {{ (runtimeOpen?L.collapse:L.expand)+" " }}
-                                                                      <a-icon :type="runtimeOpen?&quot;up&quot;:&quot;down&quot;">
+                                                                      <a-icon :type="runtimeOpen?'up':'down'">
                                                                       </a-icon>
                                                                     </span>
                                                                   </div>

@@ -1,10 +1,10 @@
 <template>
 <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
   <div class="page-header-index-wide">
-    <a-card :style="{height:&quot;100%&quot;}" :bordered="false" :bodyStyle="{padding:&quot;16px 0&quot;,height:&quot;100%&quot;}">
+    <a-card :style="{height:'100%'}" :bordered="false" :bodyStyle="{padding:'16px 0',height:'100%'}">
       <div :class="{mobile:isMobile}" class="account-settings-info-main">
         <div class="account-settings-info-left">
-          <a-menu :class="[&quot;avatar-menu&quot;]" :style="{border:&quot;0&quot;,width:isMobile?&quot;560px&quot;:&quot;auto&quot;}" :mode="isMobile?&quot;horizontal&quot;:&quot;inline&quot;" type="inner">
+          <a-menu :class="['avatar-menu']" :style="{border:'0',width:isMobile?'560px':'auto'}" :mode="isMobile?'horizontal':'inline'" type="inner">
           </a-menu>
         </div>
         <div class="account-settings-info-right">
@@ -12,19 +12,19 @@
             <a-row gutter="16" type="flex" justify="center">
               <a-col :order="isMobile?2:1" md="24" lg="16">
                 <a-form :form="NetForm" layout="vertical">
-                  <a-form-item :label="$t(&quot;NetWork.SystemNetwork.NetName&quot;)">
-                    <a-input disabled="" v-decorator="[&quot;NetName&quot;,{rules:[{required:true}]}]">
+                  <a-form-item :label="$t('NetWork.SystemNetwork.NetName')">
+                    <a-input disabled="" v-decorator="['NetName',{rules:[{required:true}]}]">
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label="$t(&quot;NetWork.SystemNetwork.NetMAC&quot;)">
-                    <a-input :placeholder="$t(&quot;NetWork.SystemNetwork.NetMAC&quot;)" v-decorator="[&quot;NetMAC&quot;,{rules:[{required:true,message:$t(&quot;NetWork.SystemNetwork.NetMAC&quot;)}]}]">
+                  <a-form-item :label="$t('NetWork.SystemNetwork.NetMAC')">
+                    <a-input :placeholder="$t('NetWork.SystemNetwork.NetMAC')" v-decorator="['NetMAC',{rules:[{required:true,message:$t('NetWork.SystemNetwork.NetMAC')}]}]">
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label="$t(&quot;NetWork.SystemNetwork.GateWay&quot;)">
-                    <a-input :placeholder="$t(&quot;NetWork.SystemNetwork.GateWay&quot;)" v-decorator="[&quot;GateWay&quot;,{rules:[{required:true,message:$t(&quot;NetWork.SystemNetwork.GateWay&quot;)}]}]">
+                  <a-form-item :label="$t('NetWork.SystemNetwork.GateWay')">
+                    <a-input :placeholder="$t('NetWork.SystemNetwork.GateWay')" v-decorator="['GateWay',{rules:[{required:true,message:$t('NetWork.SystemNetwork.GateWay')}]}]">
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label="$t(&quot;NetWork.SystemNetwork.IP&quot;)">
+                  <a-form-item :label="$t('NetWork.SystemNetwork.IP')">
                     <a-button v-auth="`add`" class="editable-add-btn" @click="handleAdd">
                       {{ " "+$t("NetWork.SystemNetwork.Add")+" " }}</a-button>
                       <a-table :columns="columns" :data-source="IPList" :pagination="false" :rowKey="function(event75,event76){return event76;}" bordered="">
@@ -47,7 +47,7 @@
                           <template #operation="slotProps">
                             <div class="editable-row-operations">
                               <span>
-                                <a-popconfirm :title="$t(&quot;NetWork.SystemNetwork.SureDel&quot;)" v-auth="`delete`" @confirm="() => (DelList(slotItem))">
+                                <a-popconfirm :title="$t('NetWork.SystemNetwork.SureDel')" v-auth="`delete`" @confirm="() => (DelList(slotProps.index))">
                                   <a>
                                     {{ $t("NetWork.SystemNetwork.Del") }}</a>
                                   </a-popconfirm>

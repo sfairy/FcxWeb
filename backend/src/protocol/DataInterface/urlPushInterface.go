@@ -15,6 +15,13 @@ func UrlPushInterfaceStart() {
 	urlPushIfMu.Lock()
 	ch := urlPushIfCh
 	urlPushIfMu.Unlock()
+	// 上一次关闭信号残留时重建通道，避免启动即退出。
+	if isChanClose(ch) {
+		resetURLPushInterfaceChan()
+		urlPushIfMu.Lock()
+		ch = urlPushIfCh
+		urlPushIfMu.Unlock()
+	}
 	go func() {
 		<-ch
 	}()

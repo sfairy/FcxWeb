@@ -1,6 +1,6 @@
 <template>
 <div className="common-editor">
-  <textarea v-model="value" ref="&quot;textarea&quot;" @input="(event53) => { event53.target.composing||(value=event53.target.value); }">
+  <textarea v-model="value" ref="textarea" @input="(event53) => { event53.target.composing||(value=event53.target.value); }">
   </textarea>
 </div>
 </template>

@@ -1,13 +1,13 @@
 <template>
-<a-card :title="$t(&quot;ethernetip.editModel&quot;)" :loading="loading">
+<a-card :title="$t('ethernetip.editModel')" :loading="loading">
   <template v-if="current">
     <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:14}" @submit="submit">
-      <a-form-item :label="$t(&quot;ethernetip.name&quot;)">
-        <a-input maxlength="250" v-decorator="[&quot;name&quot;,{rules:[{required:true,whitespace:true,message:$t(&quot;ethernetip.required&quot;)},{max:250}]}]">
+      <a-form-item :label="$t('ethernetip.name')">
+        <a-input maxlength="250" v-decorator="['name',{rules:[{required:true,whitespace:true,message:$t('ethernetip.required')},{max:250}]}]">
         </a-input>
       </a-form-item>
-      <a-form-item :label="$t(&quot;ethernetip.description&quot;)">
-        <a-textarea rows="4" maxlength="250" v-decorator="[&quot;dec&quot;,{rules:[{required:true,whitespace:true,message:$t(&quot;ethernetip.required&quot;)},{max:250}]}]">
+      <a-form-item :label="$t('ethernetip.description')">
+        <a-textarea rows="4" maxlength="250" v-decorator="['dec',{rules:[{required:true,whitespace:true,message:$t('ethernetip.required')},{max:250}]}]">
         </a-textarea>
       </a-form-item>
       <a-form-item :wrapper-col="{span:14,offset:5}">
@@ -22,7 +22,7 @@
         <template v-if="loading">
         </template>
         <template v-else>
-          <a-empty :description="$t(&quot;ethernetip.notFound&quot;)">
+          <a-empty :description="$t('ethernetip.notFound')">
           </a-empty>
         </template>
       </template>

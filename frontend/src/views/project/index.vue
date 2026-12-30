@@ -2,13 +2,13 @@
 <project-layout>
   <a-row>
     <a-col xl="24" lg="24" md="24" sm="24" xs="24" style="padding: 0px">
-      <a-card :loading="loading" :bordered="false" :title="$t(&quot;project.MyProject&quot;)" class="project-list" style="padding: 0px; min-height: 400px">
+      <a-card :loading="loading" :bordered="false" :title="$t('project.MyProject')" class="project-list" style="padding: 0px; min-height: 400px">
         <a slot="extra">
           <a-button type="primary" style="width: 132px; height: 30px; font-size: 15px; font-weight: 500" @click="openAddProject">
             {{ " "+$t("project.AddProject")+" " }}</a-button>
             <a-button type="primary" :loading="importingProject" style="width: 132px; height: 30px; font-size: 15px; margin-left: 20px; font-weight: 500" @click="selectImportProject">
               {{ " "+$t("project.ImportProject")+" " }}</a-button>
-              <input type="file" accept=".proj" ref="&quot;projectImportInput&quot;" style="display: none" @change="ImportProject"/>
+              <input type="file" accept=".proj" ref="projectImportInput" style="display: none" @change="ImportProject"/>
             </a>
             <a-row>
               <template v-if="projects.length>0">
@@ -25,7 +25,7 @@
                 </template>
               </a-row>
             </a-card>
-            <a-card :bordered="true" :title="$t(&quot;project.ProjectHelp&quot;)" style="margin-top: 20px">
+            <a-card :bordered="true" :title="$t('project.ProjectHelp')" style="margin-top: 20px">
               <a-steps type="navigation" current="4" direction="horizontal">
                 <a-step status="finish">
                   <template>
@@ -61,7 +61,7 @@
                                 </a-card>
                               </a-col>
                             </a-row>
-                            <a-modal lg="" :title="isEditStatus?$t(&quot;project.EditProject&quot;):$t(&quot;project.AddProject&quot;)" v-model="projectVisible">
+                            <a-modal lg="" :title="isEditStatus?$t('project.EditProject'):$t('project.AddProject')" v-model="projectVisible">
                               <template>
                                 <a-button type="primary" @click="doAddProject">
                                   {{ " "+$t("displayModel.ModelSure")+" " }}</a-button>
@@ -69,25 +69,25 @@
                                     {{ " "+$t("displayModel.ModelCancel")+" " }}</a-button>
                                   </template>
                                   <a-form :form="AddModelForm" :label-col="{span:5}" :wrapper-col="{span:16}">
-                                    <a-form-item :label="$t(&quot;project.ProjectName&quot;)">
-                                      <a-input v-decorator="[&quot;ProjectName&quot;,{rules:[{required:true,message:$t(&quot;project.ProjectName&quot;)}]}]">
+                                    <a-form-item :label="$t('project.ProjectName')">
+                                      <a-input v-decorator="['ProjectName',{rules:[{required:true,message:$t('project.ProjectName')}]}]">
                                       </a-input>
                                     </a-form-item>
-                                    <a-form-item :label="$t(&quot;project.ProjectIndustry&quot;)">
-                                      <a-select :getPopupContainer="function(event155){return event155.parentNode||document.body;}" :allowClear="true" :dropdownStyle="{maxHeight:&quot;500px&quot;,overflow:&quot;auto&quot;}" :dropdownMenuStyle="{height:&quot;100%&quot;,maxHeight:&quot;500px&quot;,overflow:&quot;auto&quot;}" v-decorator="[&quot;ProjectIndustry&quot;,{rules:[{required:true,message:$t(&quot;project.ProjectIndustry&quot;)}]}]" style="width: 100%; height: 100%">
+                                    <a-form-item :label="$t('project.ProjectIndustry')">
+                                      <a-select :getPopupContainer="function(event155){return event155.parentNode||document.body;}" :allowClear="true" :dropdownStyle="{maxHeight:'500px',overflow:'auto'}" :dropdownMenuStyle="{height:'100%',maxHeight:'500px',overflow:'auto'}" v-decorator="['ProjectIndustry',{rules:[{required:true,message:$t('project.ProjectIndustry')}]}]" style="width: 100%; height: 100%">
                                       </a-select>
                                     </a-form-item>
-                                    <a-form-item :label="$t(&quot;project.ProjectDescription&quot;)">
-                                      <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="[&quot;description&quot;,{rules:[{required:true,message:$t(&quot;project.ProjectDescription&quot;)}]}]">
+                                    <a-form-item :label="$t('project.ProjectDescription')">
+                                      <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['description',{rules:[{required:true,message:$t('project.ProjectDescription')}]}]">
                                       </Mtextarea>
                                     </a-form-item>
                                   </a-form>
                                 </a-modal>
-                                <a-modal :title="$t(&quot;project.ExportProjectTitle&quot;)" :confirmLoading="exportingProject" v-model="exportVisible" @ok="ExportProject" @cancel="closeExportProject">
+                                <a-modal :title="$t('project.ExportProjectTitle')" :confirmLoading="exportingProject" v-model="exportVisible" @ok="ExportProject" @cancel="closeExportProject">
                                   <div class="export-password-row">
                                     <span class="export-password-label">
                                       {{ $t("project.ExportPassword") }}</span>
-                                      <a-input-password :placeholder="$t(&quot;project.ExportPasswordPlaceholder&quot;)" v-model="exportOptions.password" class="export-password-input">
+                                      <a-input-password :placeholder="$t('project.ExportPasswordPlaceholder')" v-model="exportOptions.password" class="export-password-input">
                                       </a-input-password>
                                     </div>
                                     <a-checkbox v-model="exportOptions.includeHistory">

@@ -4,36 +4,36 @@
     <a-form :form="form" @submit="onSubmit">
       <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
       </a-alert>
-      <a-form-item :label="$t(&quot;dataModel.modelName&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-input autocomplete="autocomplete" v-decorator="[&quot;name&quot;,{rules:[{required:true,message:$t(&quot;dataModel.modelName&quot;),whitespace:true}]}]">
+      <a-form-item :label="$t('dataModel.modelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,message:$t('dataModel.modelName'),whitespace:true}]}]">
         </a-input>
       </a-form-item>
-      <a-form-item :label="$t(&quot;dataModel.modelDec&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-textarea autocomplete="autocomplete" v-decorator="[&quot;dec&quot;,{rules:[{required:true,message:$t(&quot;dataModel.modelDec&quot;),whitespace:true}]}]">
+      <a-form-item :label="$t('dataModel.modelDec')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-textarea autocomplete="autocomplete" v-decorator="['dec',{rules:[{required:true,message:$t('dataModel.modelDec'),whitespace:true}]}]">
         </a-textarea>
       </a-form-item>
-      <a-form-item :label="$t(&quot;device.deviceConfigurationModelName&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-select v-decorator="[&quot;configurationModel&quot;,{rules:[{required:false,message:$t(&quot;device.deviceConfigurationModelName&quot;)}]}]" @select="GetDisplayPage">
+      <a-form-item :label="$t('device.deviceConfigurationModelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-select v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
         </a-select>
       </a-form-item>
-      <a-form-item :label="$t(&quot;device.deviceConfigurationPageName&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-select v-decorator="[&quot;configurationPageUUID&quot;,{rules:[{required:false,message:$t(&quot;device.deviceConfigurationPageName&quot;)}]}]">
+      <a-form-item :label="$t('device.deviceConfigurationPageName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
         </a-select>
       </a-form-item>
-      <a-form-item :label="$t(&quot;dataModel.gatherNumber&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-input autocomplete="autocomplete" v-decorator="[&quot;gatherNumber&quot;,{rules:[{required:true,message:$t(&quot;dataModel.gatherNumber&quot;),whitespace:true}]}]">
+      <a-form-item :label="$t('dataModel.gatherNumber')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-input autocomplete="autocomplete" v-decorator="['gatherNumber',{rules:[{required:true,message:$t('dataModel.gatherNumber'),whitespace:true}]}]">
         </a-input>
       </a-form-item>
-      <a-form-item :label="$t(&quot;dataModel.opcuaModel.connection&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-select autocomplete="autocomplete" v-decorator="[&quot;opcuaConnectType&quot;,{rules:[{required:true,message:$t(&quot;dataModel.opcuaModel.connection&quot;),whitespace:true}]}]" @change="handleConnectionSelectChange">
+      <a-form-item :label="$t('dataModel.opcuaModel.connection')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-select autocomplete="autocomplete" v-decorator="['opcuaConnectType',{rules:[{required:true,message:$t('dataModel.opcuaModel.connection'),whitespace:true}]}]" @change="handleConnectionSelectChange">
           <a-select-option value="1">
             {{ $t("dataModel.opcuaModel.connectionTcp") }}</a-select-option>
             <a-select-option value="2">
               {{ $t("dataModel.opcuaModel.connectionHttps") }}</a-select-option>
             </a-select>
           </a-form-item>
-          <a-form-item :label="$t(&quot;dataModel.opcuaModel.SecurityPolicy&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-            <a-select autocomplete="autocomplete" v-decorator="[&quot;SecurityPolicy&quot;,{rules:[{required:true,message:$t(&quot;dataModel.opcuaModel.SecurityPolicy&quot;),whitespace:true}]}]" @change="handleSecurityPolicyChange">
+          <a-form-item :label="$t('dataModel.opcuaModel.SecurityPolicy')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+            <a-select autocomplete="autocomplete" v-decorator="['SecurityPolicy',{rules:[{required:true,message:$t('dataModel.opcuaModel.SecurityPolicy'),whitespace:true}]}]" @change="handleSecurityPolicyChange">
               <a-select-option value="1">
                 {{ $t("dataModel.opcuaModel.SecurityPolicyNone") }}</a-select-option>
                 <a-select-option value="2">
@@ -51,8 +51,8 @@
                     </a-select-option>
                   </a-select>
                 </a-form-item>
-                <a-form-item :label="$t(&quot;dataModel.opcuaModel.SecurityModes&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                  <a-select autocomplete="autocomplete" v-decorator="[&quot;SecurityModes&quot;,{rules:[{required:true,message:$t(&quot;dataModel.opcuaModel.SecurityModes&quot;),whitespace:true}]}]" @change="handleSecurityModesChange">
+                <a-form-item :label="$t('dataModel.opcuaModel.SecurityModes')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                  <a-select autocomplete="autocomplete" v-decorator="['SecurityModes',{rules:[{required:true,message:$t('dataModel.opcuaModel.SecurityModes'),whitespace:true}]}]" @change="handleSecurityModesChange">
                     <a-select-option value="1">
                       {{ $t("dataModel.opcuaModel.SecurityModesNone") }}</a-select-option>
                       <a-select-option value="2">
@@ -61,8 +61,8 @@
                           {{ $t("dataModel.opcuaModel.SecurityModesSignAndEncrypt") }}</a-select-option>
                         </a-select>
                       </a-form-item>
-                      <a-form-item :label="$t(&quot;dataModel.opcuaModel.Authentication&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                        <a-select autocomplete="autocomplete" v-decorator="[&quot;Authentication&quot;,{rules:[{required:true,message:$t(&quot;dataModel.opcuaModel.Authentication&quot;),whitespace:true}]}]" @change="handleAuthenticationChange">
+                      <a-form-item :label="$t('dataModel.opcuaModel.Authentication')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                        <a-select autocomplete="autocomplete" v-decorator="['Authentication',{rules:[{required:true,message:$t('dataModel.opcuaModel.Authentication'),whitespace:true}]}]" @change="handleAuthenticationChange">
                           <a-select-option value="1">
                             {{ $t("dataModel.opcuaModel.AuthenticationAnonymous") }}</a-select-option>
                             <a-select-option value="2">
@@ -73,12 +73,12 @@
                             </a-form-item>
                             <template v-if="2==Authentication">
                               <div>
-                                <a-form-item :label="$t(&quot;dataModel.opcuaModel.AuthenticationUser&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                                  <a-input v-decorator="[&quot;AuthenticationUser&quot;,{rules:[{required:true,message:$t(&quot;dataModel.opcuaModel.AuthenticationUser&quot;),whitespace:true}]}]">
+                                <a-form-item :label="$t('dataModel.opcuaModel.AuthenticationUser')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                  <a-input v-decorator="['AuthenticationUser',{rules:[{required:true,message:$t('dataModel.opcuaModel.AuthenticationUser'),whitespace:true}]}]">
                                   </a-input>
                                 </a-form-item>
-                                <a-form-item :label="$t(&quot;dataModel.opcuaModel.AuthenticationPassword&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                                  <a-input v-decorator="[&quot;AuthenticationPassword&quot;,{rules:[{required:true,message:$t(&quot;dataModel.opcuaModel.AuthenticationPassword&quot;),whitespace:true}]}]">
+                                <a-form-item :label="$t('dataModel.opcuaModel.AuthenticationPassword')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                  <a-input v-decorator="['AuthenticationPassword',{rules:[{required:true,message:$t('dataModel.opcuaModel.AuthenticationPassword'),whitespace:true}]}]">
                                   </a-input>
                                 </a-form-item>
                               </div>
@@ -86,12 +86,12 @@
                             <template v-else>
                               <template v-if="3==Authentication">
                                 <div>
-                                  <a-form-item :label="$t(&quot;dataModel.opcuaModel.CertificatePath&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                                    <a-input v-model="CertificatePath" v-decorator="[&quot;CertificatePath&quot;,{rules:[{required:true,message:$t(&quot;dataModel.opcuaModel.CertificatePath&quot;),whitespace:true}]}]">
+                                  <a-form-item :label="$t('dataModel.opcuaModel.CertificatePath')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                    <a-input v-model="CertificatePath" v-decorator="['CertificatePath',{rules:[{required:true,message:$t('dataModel.opcuaModel.CertificatePath'),whitespace:true}]}]">
                                     </a-input>
                                   </a-form-item>
-                                  <a-form-item :label="$t(&quot;dataModel.opcuaModel.CertificatePrivateKey&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                                    <a-input v-model="CertificatePrivateKey" v-decorator="[&quot;CertificatePrivateKey&quot;,{rules:[{required:true,message:$t(&quot;dataModel.opcuaModel.CertificatePrivateKey&quot;),whitespace:true}]}]">
+                                  <a-form-item :label="$t('dataModel.opcuaModel.CertificatePrivateKey')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                    <a-input v-model="CertificatePrivateKey" v-decorator="['CertificatePrivateKey',{rules:[{required:true,message:$t('dataModel.opcuaModel.CertificatePrivateKey'),whitespace:true}]}]">
                                     </a-input>
                                   </a-form-item>
                                 </div>

@@ -2,7 +2,7 @@
 <div class="TreeBox" style="padding: 5px; height: 85vh; overflow-y: auto">
   <a-input-search placeholder="Search" style="margin-bottom: 8px" @change="onTreeChange">
   </a-input-search>
-  <a-directory-tree :tree-data="treeData" :expanded-keys="expandedKeys" :auto-expand-parent="autoExpandParent" :replace-fields="{value:&quot;key&quot;,title:&quot;text&quot;}" @expand="onExpand" @select="onSelect">
+  <a-directory-tree :tree-data="treeData" :expanded-keys="expandedKeys" :auto-expand-parent="autoExpandParent" :replace-fields="{value:'key',title:'text'}" @expand="onExpand" @select="onSelect">
     <template #title="slotProps">
       {{ " "+value216+" " }}
       <template v-if="value216.indexOf(searchValue)>-1">

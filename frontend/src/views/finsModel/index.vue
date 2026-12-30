@@ -1,5 +1,5 @@
 <template>
-<a-card :title="$t(&quot;fins.modelList&quot;)">
+<a-card :title="$t('fins.modelList')">
   <a-space class="operator">
     <a-button type="primary" icon="plus" v-auth="`add`" @click="addModel">
       {{ " "+$t("fins.addModel")+" " }}</a-button>
@@ -8,15 +8,15 @@
       </a-space>
       <a-table rowKey="uuid" :loading="loading" :data-source="rows" :columns="columns" :pagination="pagination">
         <template #action="slotProps">
-          <router-link :to="&quot;/DeviceModel/FinsModelDetail/&quot;.concat(slotIndex.uuid)" v-auth="`edit`">
+          <router-link :to="'/DeviceModel/FinsModelDetail/'.concat(slotIndex.uuid)" v-auth="`edit`">
             {{ $t("fins.edit") }}</router-link>
             <a-divider type="vertical">
             </a-divider>
-            <router-link :to="&quot;/DeviceModel/FinsModelData/&quot;.concat(slotIndex.uuid)">
+            <router-link :to="'/DeviceModel/FinsModelData/'.concat(slotIndex.uuid)">
               {{ $t("fins.points") }}</router-link>
               <a-divider type="vertical">
               </a-divider>
-              <a-popconfirm :title="$t(&quot;fins.confirmModelDelete&quot;)" v-auth="`delete`" @confirm="(event113) => (remove(slotIndex.uuid))">
+              <a-popconfirm :title="$t('fins.confirmModelDelete')" v-auth="`delete`" @confirm="(event113) => (remove(slotIndex.uuid))">
                 <a>
                   {{ $t("fins.delete") }}</a>
                 </a-popconfirm>

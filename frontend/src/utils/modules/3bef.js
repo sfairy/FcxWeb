@@ -1,5 +1,9 @@
-// Recovered external module 3bef (mapped from original bundle evidence).
-// Extracted shared module 3bef
+// External webpack module 3bef (id referenced by recovered chunks; definition absent from all 149 chunks).
+// Evidence: docs/analysis/module-destinations.json records sourceMeta.chunk = "external" and no
+// frontend/analysis/deobf/chunk-*.js defines it; frontend-modules.json lists it under external_modules.
+// Its definition lives in the entry bundles static/js/app.d566ded2.js / static/js/vendor.95dcf79f.js
+// (referenced by 原项目/views/index.html), which are not present under 原项目/static/js.
+// Statically imported by 3 source files (e.g. components/report/CustomReportList.vue, views/customReport/index.vue, views/customReportDesigner/index.vue); deleting it breaks the build.
 import * as module_152 from "@/utils/modules/53ca";
 import * as module_153 from "@/utils/modules/2909";
 import * as module_154 from "@/utils/runtime/c7eb";

@@ -1,17 +1,17 @@
 <template>
-<a-card :title="$t(&quot;sl651.editModel&quot;)" :loading="loading">
+<a-card :title="$t('sl651.editModel')" :loading="loading">
   <template v-if="current">
     <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:14}" @submit="submit">
-      <a-form-item :label="$t(&quot;sl651.name&quot;)">
-        <a-input maxlength="250" v-decorator="[&quot;name&quot;,{rules:[{required:true,whitespace:true,message:$t(&quot;sl651.required&quot;)}]}]">
+      <a-form-item :label="$t('sl651.name')">
+        <a-input maxlength="250" v-decorator="['name',{rules:[{required:true,whitespace:true,message:$t('sl651.required')}]}]">
         </a-input>
       </a-form-item>
-      <a-form-item :label="$t(&quot;sl651.description&quot;)">
-        <a-textarea rows="4" maxlength="250" v-decorator="[&quot;dec&quot;,{rules:[{required:true,whitespace:true,message:$t(&quot;sl651.required&quot;)}]}]">
+      <a-form-item :label="$t('sl651.description')">
+        <a-textarea rows="4" maxlength="250" v-decorator="['dec',{rules:[{required:true,whitespace:true,message:$t('sl651.required')}]}]">
         </a-textarea>
       </a-form-item>
-      <a-form-item :label="$t(&quot;sl651.mode&quot;)">
-        <a-select v-decorator="[&quot;SL651Mode&quot;,{initialValue:&quot;M2&quot;}]">
+      <a-form-item :label="$t('sl651.mode')">
+        <a-select v-decorator="['SL651Mode',{initialValue:'M2'}]">
           <a-select-option value="M1">
             M1</a-select-option>
             <a-select-option value="M2">
@@ -34,7 +34,7 @@
                 <template v-if="loading">
                 </template>
                 <template v-else>
-                  <a-empty :description="$t(&quot;sl651.notFound&quot;)">
+                  <a-empty :description="$t('sl651.notFound')">
                   </a-empty>
                 </template>
               </template>

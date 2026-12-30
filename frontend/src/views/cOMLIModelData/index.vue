@@ -1,5 +1,5 @@
 <template>
-<a-card :title="$t(&quot;comli.pointList&quot;)">
+<a-card :title="$t('comli.pointList')">
   <a-space class="operator">
     <a-button type="primary" icon="plus" v-auth="`add`" @click="(event149) => (open())">
       {{ $t("comli.addPoint") }}</a-button>
@@ -18,23 +18,23 @@
                   {{ $t("comli.edit") }}</a>
                   <a-divider type="vertical">
                   </a-divider>
-                  <a-popconfirm :title="$t(&quot;comli.confirmPointDelete&quot;)" v-auth="`delete`" @confirm="(event163) => (remove(slotIndex.uuid))">
+                  <a-popconfirm :title="$t('comli.confirmPointDelete')" v-auth="`delete`" @confirm="(event163) => (remove(slotIndex.uuid))">
                     <a>
                       {{ $t("comli.delete") }}</a>
                     </a-popconfirm>
                   </template>
                 </a-table>
-                <a-drawer :visible="visible" :title="editing?$t(&quot;comli.editPoint&quot;):$t(&quot;comli.addPoint&quot;)" :width="drawerWidth" :body-style="{paddingBottom:&quot;72px&quot;}" @close="close">
+                <a-drawer :visible="visible" :title="editing?$t('comli.editPoint'):$t('comli.addPoint')" :width="drawerWidth" :body-style="{paddingBottom:'72px'}" @close="close">
                   <a-form layout="vertical">
                     <a-row gutter="16">
                       <a-col xs="24" sm="12">
-                        <a-form-item :label="$t(&quot;comli.name&quot;)">
+                        <a-form-item :label="$t('comli.name')">
                           <a-input maxlength="250" v-model="form.name">
                           </a-input>
                         </a-form-item>
                       </a-col>
                       <a-col xs="24" sm="12">
-                        <a-form-item :label="$t(&quot;comli.station&quot;)">
+                        <a-form-item :label="$t('comli.station')">
                           <a-input-number min="1" max="247" v-model="form.station" class="full">
                           </a-input-number>
                         </a-form-item>
@@ -42,7 +42,7 @@
                     </a-row>
                     <a-row gutter="16">
                       <a-col xs="24" sm="12">
-                        <a-form-item :label="$t(&quot;comli.area&quot;)">
+                        <a-form-item :label="$t('comli.area')">
                           <a-select v-model="form.area" @change="areaChanged">
                             <a-select-option value="0">
                               {{ $t("comli.area0") }}</a-select-option>
@@ -52,7 +52,7 @@
                             </a-form-item>
                           </a-col>
                           <a-col xs="24" sm="12">
-                            <a-form-item :label="$t(&quot;comli.address&quot;)">
+                            <a-form-item :label="$t('comli.address')">
                               <a-input-number min="0" :max="0===form.area?16383:3071" v-model="form.address" class="full">
                               </a-input-number>
                             </a-form-item>
@@ -60,14 +60,14 @@
                         </a-row>
                         <a-row gutter="16">
                           <a-col xs="24" sm="12">
-                            <a-form-item :label="$t(&quot;comli.dataType&quot;)">
+                            <a-form-item :label="$t('comli.dataType')">
                               <a-select v-model="form.type" @change="typeChanged">
                               </a-select>
                             </a-form-item>
                           </a-col>
-                          <template v-if="1===form.area&&&quot;BIT&quot;===form.type">
+                          <template v-if="1===form.area&&'BIT'===form.type">
                             <a-col xs="24" sm="12">
-                              <a-form-item :label="$t(&quot;comli.bit&quot;)">
+                              <a-form-item :label="$t('comli.bit')">
                                 <a-input-number min="0" max="15" v-model="form.bit" class="full">
                                 </a-input-number>
                               </a-form-item>
@@ -76,7 +76,7 @@
                           <template v-else>
                             <template v-if="numericType">
                               <a-col xs="24" sm="12">
-                                <a-form-item :label="$t(&quot;comli.endian&quot;)">
+                                <a-form-item :label="$t('comli.endian')">
                                   <a-select v-model="form.endian">
                                   </a-select>
                                 </a-form-item>
@@ -86,16 +86,16 @@
                             </template>
                           </template>
                         </a-row>
-                        <template v-if="&quot;STRING&quot;===form.type">
+                        <template v-if="'STRING'===form.type">
                           <a-row gutter="16">
                             <a-col xs="24" sm="12">
-                              <a-form-item :label="$t(&quot;comli.stringLength&quot;)">
+                              <a-form-item :label="$t('comli.stringLength')">
                                 <a-input-number min="1" max="250" v-model="form.stringLength" class="full">
                                 </a-input-number>
                               </a-form-item>
                             </a-col>
                             <a-col xs="24" sm="12">
-                              <a-form-item :label="$t(&quot;comli.stringMode&quot;)">
+                              <a-form-item :label="$t('comli.stringMode')">
                                 <a-select v-model="form.stringMode">
                                 </a-select>
                               </a-form-item>
@@ -106,8 +106,8 @@
                         </template>
                         <a-row gutter="16">
                           <a-col xs="24" sm="12">
-                            <a-form-item :label="$t(&quot;comli.auth&quot;)">
-                              <a-select :disabled="1===form.area&&&quot;BIT&quot;===form.type" v-model="form.auth">
+                            <a-form-item :label="$t('comli.auth')">
+                              <a-select :disabled="1===form.area&&'BIT'===form.type" v-model="form.auth">
                                 <a-select-option value="ReadOnly">
                                   {{ $t("comli.readOnly") }}</a-select-option>
                                   <a-select-option value="ReadWrite">
@@ -118,7 +118,7 @@
                                   </a-form-item>
                                 </a-col>
                                 <a-col xs="24" sm="12">
-                                  <a-form-item :label="$t(&quot;comli.unit&quot;)">
+                                  <a-form-item :label="$t('comli.unit')">
                                     <a-input maxlength="250" v-model="form.unit">
                                     </a-input>
                                   </a-form-item>
@@ -127,8 +127,8 @@
                               <template v-if="numericType">
                                 <a-row gutter="16">
                                   <a-col span="24">
-                                    <a-form-item :label="$t(&quot;fins.conversion&quot;)">
-                                      <a-input maxlength="250" :placeholder="$t(&quot;fins.conversionPlaceholder&quot;)" v-model="form.conversionExpression">
+                                    <a-form-item :label="$t('fins.conversion')">
+                                      <a-input maxlength="250" :placeholder="$t('fins.conversionPlaceholder')" v-model="form.conversionExpression">
                                       </a-input>
                                     </a-form-item>
                                   </a-col>
@@ -138,7 +138,7 @@
                               </template>
                               <a-row gutter="16">
                                 <a-col xs="24" sm="12">
-                                  <a-form-item :label="$t(&quot;dataModel.editData.dataAlarm&quot;)">
+                                  <a-form-item :label="$t('dataModel.editData.dataAlarm')">
                                     <a-select v-model="alarmStatus">
                                       <a-select-option value="1">
                                         {{ $t("dataModel.editData.dataAlarmYes") }}</a-select-option>
@@ -148,7 +148,7 @@
                                       </a-form-item>
                                     </a-col>
                                     <a-col xs="24" sm="12">
-                                      <a-form-item :label="$t(&quot;dataModel.editData.dataRecord&quot;)">
+                                      <a-form-item :label="$t('dataModel.editData.dataRecord')">
                                         <a-select v-model="recordStatus">
                                           <a-select-option value="1">
                                             {{ $t("dataModel.editData.dataAlarmYes") }}</a-select-option>
@@ -161,7 +161,7 @@
                                       <template v-if="alarmStatus">
                                         <a-row gutter="16">
                                           <a-col xs="24" sm="12">
-                                            <a-form-item :label="$t(&quot;dataModel.AlarmLevel&quot;)">
+                                            <a-form-item :label="$t('dataModel.AlarmLevel')">
                                               <a-select v-model="form.alarmLevel">
                                                 <a-select-option value="0">
                                                   {{ $t("dataModel.alarm.Tips") }}</a-select-option>
@@ -177,13 +177,13 @@
                                                       </a-form-item>
                                                     </a-col>
                                                     <a-col xs="24" sm="12">
-                                                      <a-form-item :label="$t(&quot;dataModel.editData.AlarmMessage&quot;)">
+                                                      <a-form-item :label="$t('dataModel.editData.AlarmMessage')">
                                                         <a-input maxlength="250" v-model="form.AlarmMessage">
                                                         </a-input>
                                                       </a-form-item>
                                                     </a-col>
                                                     <a-col span="24">
-                                                      <a-form-item :label="$t(&quot;dataModel.editData.AlarmClearMessage&quot;)">
+                                                      <a-form-item :label="$t('dataModel.editData.AlarmClearMessage')">
                                                         <a-input maxlength="250" v-model="form.AlarmClearMessage">
                                                         </a-input>
                                                       </a-form-item>
@@ -195,7 +195,7 @@
                                                 <template v-if="recordStatus">
                                                   <a-row gutter="16">
                                                     <a-col xs="24" sm="12">
-                                                      <a-form-item :label="$t(&quot;dataModel.dataRecordType&quot;)">
+                                                      <a-form-item :label="$t('dataModel.dataRecordType')">
                                                         <a-select v-model="form.RecordType">
                                                           <a-select-option value="1">
                                                             {{ $t("dataModel.dataRecordTimely") }}</a-select-option>
@@ -210,7 +210,7 @@
                                                             </a-col>
                                                             <template v-if="0===form.RecordType||3===form.RecordType">
                                                               <a-col xs="24" sm="12">
-                                                                <a-form-item :label="0===form.RecordType?$t(&quot;dataModel.dataRecordChargeValue&quot;):$t(&quot;dataModel.dataRecordChangeRateValue&quot;)">
+                                                                <a-form-item :label="0===form.RecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
                                                                   <a-input maxlength="250" v-model="form.RecordDataCharge">
                                                                   </a-input>
                                                                 </a-form-item>
@@ -220,7 +220,7 @@
                                                             </template>
                                                             <template v-if="1===form.RecordType">
                                                               <a-col xs="24" sm="12">
-                                                                <a-form-item :label="$t(&quot;dataModel.editData.dataRecordTime&quot;)">
+                                                                <a-form-item :label="$t('dataModel.editData.dataRecordTime')">
                                                                   <a-input-number min="1" v-model="form.recordInterval" class="full">
                                                                   </a-input-number>
                                                                 </a-form-item>
@@ -232,7 +232,7 @@
                                                         </template>
                                                         <template v-else>
                                                         </template>
-                                                        <a-form-item :label="$t(&quot;comli.description&quot;)">
+                                                        <a-form-item :label="$t('comli.description')">
                                                           <a-textarea rows="3" maxlength="250" v-model="form.Description">
                                                           </a-textarea>
                                                         </a-form-item>

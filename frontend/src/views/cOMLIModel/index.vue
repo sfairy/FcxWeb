@@ -1,22 +1,22 @@
 <template>
-<a-card :title="$t(&quot;comli.modelList&quot;)">
+<a-card :title="$t('comli.modelList')">
   <a-space class="operator">
-    <a-button type="primary" icon="plus" v-auth="`add`" @click="(event41) => ($router.push(&quot;/DeviceModel/COMLIModelAdd&quot;))">
+    <a-button type="primary" icon="plus" v-auth="`add`" @click="(event41) => ($router.push('/DeviceModel/COMLIModelAdd'))">
       {{ $t("comli.addModel") }}</a-button>
       <a-button icon="sync" :loading="loading" @click="load">
         {{ $t("comli.refresh") }}</a-button>
       </a-space>
       <a-table rowKey="uuid" :loading="loading" :data-source="rows" :columns="columns" :pagination="{pageSize:15,showSizeChanger:true}">
         <template #action="slotProps">
-          <router-link :to="&quot;/DeviceModel/COMLIModelDetail/&quot;.concat(slotIndex.uuid)" v-auth="`edit`">
+          <router-link :to="'/DeviceModel/COMLIModelDetail/'.concat(slotIndex.uuid)" v-auth="`edit`">
             {{ $t("comli.edit") }}</router-link>
             <a-divider type="vertical">
             </a-divider>
-            <router-link :to="&quot;/DeviceModel/COMLIModelData/&quot;.concat(slotIndex.uuid)">
+            <router-link :to="'/DeviceModel/COMLIModelData/'.concat(slotIndex.uuid)">
               {{ $t("comli.points") }}</router-link>
               <a-divider type="vertical">
               </a-divider>
-              <a-popconfirm :title="$t(&quot;comli.confirmModelDelete&quot;)" v-auth="`delete`" @confirm="(event47) => (remove(slotIndex.uuid))">
+              <a-popconfirm :title="$t('comli.confirmModelDelete')" v-auth="`delete`" @confirm="(event47) => (remove(slotIndex.uuid))">
                 <a>
                   {{ $t("comli.delete") }}</a>
                 </a-popconfirm>

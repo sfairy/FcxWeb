@@ -1,7 +1,9 @@
-// Recovered webpack module 5908 from chunk-25b22cee.
-// Explicit recovery for webpack module 5908 (chunk chunk-25b22cee).
-// Evidence: the original module carries no callable exports or is a side-effect-only shim.
-// It is materialized as a named, harmless compatibility module rather than an empty object.
+// Recovered webpack module 5908 from chunk-25b22cee.8cbcfc44.js.
+// Evidence: chunk-25b22cee.8cbcfc44.js defines "5908" as an empty factory body — no exports, no statements.
+// The original module is a no-op, so there is nothing to restore; the exports below are
+// a placeholder surface only (registered in docs/analysis/shim-whitelist.json).
+// No source file statically imports this module; retained for the 678-module ledger in scripts/check-quality.js.
+
 export const moduleId = "5908";
 export const chunk = "chunk-25b22cee";
 export function isCompatibilityModule() { return true; }

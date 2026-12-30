@@ -1736,10 +1736,112 @@ func handleISMSystem(r *actionRequest) {
 		respondOK(r.c, map[string]interface{}{"certificates": list, "action": r.action})
 	case strings.Contains(a, "time"):
 		respondOK(r.c, map[string]interface{}{"time": time.Now(), "timezone": getSystemTimeZone(), "config": readJSONFile(filepath.Join("conf", "systimeconfig.conf"), nil)})
+	case r.action == "ExecSysScript":
+		handleSysScriptExec(r)
+	case r.action == "GetSystemData":
+		handleSystemDataList(r)
+	case r.action == "UpdateDataModel":
+		handleSystemDataModelUpdate(r)
 	default:
 		handleGenericAction(r)
 	}
 	_ = db
+}
+
+// handleSysScriptExec 执行系统脚本（ISMSystem.ExecSysScript）。
+// 原 ELF 中该函数独立实现（controllers.(*ISMSystem).ExecSysScript）；此处复用
+// ISM 脚本引擎 models.ExecuteISMScript，脚本来源优先取请求参数，其次取
+// ism_script 表中已登记且未禁用的系统脚本。
+func handleSysScriptExec(r *actionRequest) {
+	script := r.str("script", "script_content", "content", "script_name", "name")
+	if strings.TrimSpace(script) == "" {
+		if name := r.str("script_uuid", "uuid", "id"); name != "" {
+			var row map[string]interface{}
+			_ = r.db().Table("ism_script").Where("script_uuid = ?", name).Take(&row).Error
+			script = fmt.Sprint(row["script_content"])
+			if script == "" || script == "<nil>" {
+				script = fmt.Sprint(row["content"])
+			}
+		}
+	}
+	if strings.TrimSpace(script) == "" || script == "<nil>" {
+		respondErr(r.c, "缺少脚本内容")
+		return
+	}
+	res, err := ExecuteISMScript(r.projectUUID(), script, map[string]interface{}{
+		"controller": r.controller,
+		"action":     r.action,
+		"user_uuid":  r.userUUID(),
+	})
+	if err != nil {
+		respondErr(r.c, err.Error())
+		return
+	}
+	respondOK(r.c, map[string]interface{}{
+		"output": res.Result, "result": res.Result, "logs": res.Logs, "success": res.Success,
+		"duration_ms": res.DurationMs, "controller": r.controller, "action": r.action,
+	})
+}
+
+// handleSystemDataList 查询系统数据模型点表（ISMSystem.GetSystemData）。
+// 依据：models.GetSystemDataList / ListSystemDataModel（system_data_model 表）。
+func handleSystemDataList(r *actionRequest) {
+	page := r.intVal(1, "page", "pageNo", "pageNum")
+	size := r.intVal(20, "size", "pageSize")
+	filters := map[string]interface{}{}
+	if v := r.str("muid", "uuid", "model_uuid"); v != "" {
+		filters["uuid"] = v
+	}
+	if v := r.str("name", "keyword"); v != "" {
+		filters["name"] = "~" + v
+	}
+	if pu := r.projectUUID(); pu != "" {
+		filters["project_uuid"] = pu
+	}
+	list, total, err := models.ListSystemDataModel(page, size, filters)
+	if err != nil {
+		respondErr(r.c, err.Error())
+		return
+	}
+	rows := make([]map[string]interface{}, 0, len(list))
+	for _, x := range list {
+		rows = append(rows, map[string]interface{}{
+			"id": x.ID, "name": x.Name, "uuid": x.Uuid, "auth": x.Auth, "type": x.Type,
+			"data_unit": x.DataUnit, "conversion_expression": x.ConversionExpression,
+			"is_alarm": x.IsAlarm, "alarm_level": x.AlarmLevel, "alarm_message": x.AlarmMessage,
+			"alarm_clear_message": x.AlarmClearMessage, "is_record": x.IsRecord,
+			"record_type": x.RecordType, "record_interval": x.RecordInterval,
+			"record_data_charge": x.RecordDataCharge, "value": x.Value,
+			"project_uuid": x.ProjectUuid,
+		})
+	}
+	respondList(r.c, rows, total)
+}
+
+// handleSystemDataModelUpdate 批量更新系统数据模型（ISMSystem.UpdateDataModel）。
+// 依据：models.SystemDataModel.Update()（按主键全量保存）与
+// controllers.(*ModbusTcpDataPushController).UpdateModbusTcpDataModel 同族实现模式。
+func handleSystemDataModelUpdate(r *actionRequest) {
+	var list []*models.SystemDataModel
+	if err := json.Unmarshal(r.c.Ctx.Input.RequestBody, &list); err != nil || len(list) == 0 {
+		// 原程序该分支直接序列化内部结构体（无 json tag），键名为首字母大写的 "Code"
+		respondJSON(r.c, 200, map[string]interface{}{"Code": -1})
+		return
+	}
+	for _, x := range list {
+		if x == nil {
+			respondErr(r.c, "数据模型含空记录")
+			return
+		}
+		if x.ProjectUuid == "" {
+			x.ProjectUuid = r.projectUUID()
+		}
+		if err := x.Update(); err != nil {
+			respondErr(r.c, err.Error())
+			return
+		}
+	}
+	respondOK(r.c, map[string]interface{}{"updated": len(list)})
 }
 
 func handleSystemRoles(r *actionRequest) {

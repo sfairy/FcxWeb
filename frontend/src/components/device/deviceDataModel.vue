@@ -1,24 +1,24 @@
 <template>
-<div ref="&quot;dataModel&quot;">
-  <a-modal :visible="dataModelDialog" :zIndex="modalZIndex||void 0" width="800px" :bodyStyle="{&quot;min-height&quot;:&quot;500px&quot;}" footer="" :title="$t(&quot;component.deviceDataModel.title&quot;)" v-drag-modal="" @cancel="(event341) => { dataModelDialog=false; }">
+<div ref="dataModel">
+  <a-modal :visible="dataModelDialog" :zIndex="modalZIndex||void 0" width="800px" :bodyStyle="{'min-height':'500px'}" footer="" :title="$t('component.deviceDataModel.title')" v-drag-modal="" @cancel="(event341) => { dataModelDialog=false; }">
     <div style="margin: 6px">
-      <a-card size="small" :title="$t(&quot;component.deviceDataModel.DataFrom&quot;)">
+      <a-card size="small" :title="$t('component.deviceDataModel.DataFrom')">
         <a-form layout="inline" :label-col="{span:8}" :wrapper-col="{span:16}">
-          <a-form-item :label="$t(&quot;component.deviceDataModel.DataFrom&quot;)">
-            <a-select :dropdownStyle="{&quot;z-index&quot;:9999999}" style="width: 200px" @change="changeDataFromType">
+          <a-form-item :label="$t('component.deviceDataModel.DataFrom')">
+            <a-select :dropdownStyle="{'z-index':9999999}" style="width: 200px" @change="changeDataFromType">
             </a-select>
           </a-form-item>
           <template v-if="2==fromType">
-            <a-form-item :label="$t(&quot;displayConfig.Properties.ComponentBandDevice&quot;)">
-              <a-tree-select show-search="" tree-node-filter-prop="title" :dropdown-style="{&quot;z-index&quot;:9999999,maxHeight:&quot;400px&quot;,overflow:&quot;auto&quot;}" :tree-data="deviceTreeData" :replace-fields="{value:&quot;key&quot;,title:&quot;text&quot;}" placeholder="Please select" tree-default-expand-all="" style="width: 200px" @select="SelectDevice">
+            <a-form-item :label="$t('displayConfig.Properties.ComponentBandDevice')">
+              <a-tree-select show-search="" tree-node-filter-prop="title" :dropdown-style="{'z-index':9999999,maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" placeholder="Please select" tree-default-expand-all="" style="width: 200px" @select="SelectDevice">
               </a-tree-select>
             </a-form-item>
           </template>
           <template v-else>
           </template>
           <template v-if="1==fromType">
-            <a-form-item :label="$t(&quot;component.deviceDataModel.selectDeviceType&quot;)">
-              <a-select :dropdownStyle="{&quot;z-index&quot;:9999999}" style="width: 230px" @change="changeDeviceType">
+            <a-form-item :label="$t('component.deviceDataModel.selectDeviceType')">
+              <a-select :dropdownStyle="{'z-index':9999999}" style="width: 230px" @change="changeDeviceType">
               </a-select>
             </a-form-item>
           </template>
@@ -31,16 +31,16 @@
       <div style="margin: 6px; z-index: 9001">
         <a-layout>
           <template v-if="1==fromType&&6!=DeviceType&&7!=DeviceType">
-            <a-layout-sider :bodyStyle="{padding:&quot;2px&quot;}" :panelStyle="{width:&quot;200px&quot;,minWidth:&quot;100px&quot;}" style="background: #fff">
-              <a-card size="small" :hoverable="true" :title="$t(&quot;component.deviceDataModel.DataModelList&quot;)" style="max-height: 400px">
-                <a-directory-tree :treeData="modelList" :replace-fields="{key:&quot;uuid&quot;,title:&quot;text&quot;}" style="max-height: 340px; overflow-y: auto" @select="changeDeviceModel">
+            <a-layout-sider :bodyStyle="{padding:'2px'}" :panelStyle="{width:'200px',minWidth:'100px'}" style="background: #fff">
+              <a-card size="small" :hoverable="true" :title="$t('component.deviceDataModel.DataModelList')" style="max-height: 400px">
+                <a-directory-tree :treeData="modelList" :replace-fields="{key:'uuid',title:'text'}" style="max-height: 340px; overflow-y: auto" @select="changeDeviceModel">
                 </a-directory-tree>
               </a-card>
             </a-layout-sider>
           </template>
           <template v-else>
           </template>
-          <a-layout-content :bodyStyle="{padding:&quot;2px&quot;,&quot;min-height&quot;:&quot;300px&quot;}" :panelStyle="{width:1==fromType&&6!=DeviceType&&7!=DeviceType?&quot;500px&quot;:&quot;700px&quot;,height:&quot;100%&quot;,minWidth:&quot;100px&quot;}" style="background: #fff">
+          <a-layout-content :bodyStyle="{padding:'2px','min-height':'300px'}" :panelStyle="{width:1==fromType&&6!=DeviceType&&7!=DeviceType?'500px':'700px',height:'100%',minWidth:'100px'}" style="background: #fff">
             <a-table row-key="uuid" :customRow="rowClick" :columns="columns" size="small" :rowClassName="setRowClassName" :data-source="dataSource" :pagination="pagination" :scroll="{y:340,x:0}">
               <template v-for="(event383, event384) in columns">
                 <template>
@@ -52,7 +52,7 @@
                   {{ " "+$t(slotProps)+" " }}</template>
                   <template #filterDropdown="slotProps">
                     <div style="padding: 8px">
-                      <a-input :placeholder="&quot;Search &quot;.concat(value358.dataIndex)" :value="value355[0]" v-ant-ref="function(event365){return searchInput=event365;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(event367) => (value354(event367.target.value?[event367.target.value]:[]))" @pressEnter="() => (handleSearch(value355,value356,dataIndex))">
+                      <a-input :placeholder="'Search '.concat(value358.dataIndex)" :value="value355[0]" v-ant-ref="function(event365){return searchInput=event365;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(event367) => (value354(event367.target.value?[event367.target.value]:[]))" @pressEnter="() => (handleSearch(value355,value356,dataIndex))">
                       </a-input>
                       <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(value355,value356,dataIndex))">
                         {{ " "+$t("readData.Search")+" " }}</a-button>
@@ -61,13 +61,13 @@
                         </div>
                       </template>
                       <template #filterIcon="slotProps">
-                        <a-icon :style="{color:slotProps?&quot;#108ee9&quot;:void 0}" type="search">
+                        <a-icon :style="{color:slotProps?'#108ee9':void 0}" type="search">
                         </a-icon>
                       </template>
                       <template #customRender="slotProps">
                         <template v-if="searchText&&searchedColumn===slotMeta.dataIndex">
                           <span>
-                            <template v-for="(event379, event380) in slotProps.toString().split(new RegExp(&quot;(?<=&quot;.concat(searchText,&quot;)|(?=&quot;).concat(searchText,&quot;)&quot;),&quot;i&quot;))">
+                            <template v-for="(event379, event380) in slotProps.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
                               <template v-if="event379.toLowerCase()===searchText.toLowerCase()">
                                 <mark :key="event380" class="highlight">
                                   {{ $t(event379) }}</mark>

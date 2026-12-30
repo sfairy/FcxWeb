@@ -14,21 +14,27 @@
 package task
 
 import (
+	"context"
 	"log"
 
 	"ISMServer/config"
+	"ISMServer/protocol"
 	"ISMServer/protocol/DataInterface"
 	"ISMServer/protocol/common"
 	"ISMServer/task/CustomReport"
+	"ISMServer/task/DealWithCustomData"
 	"ISMServer/task/ISMScript"
 	"ISMServer/task/Maintenance"
 	"ISMServer/task/RealData"
+	"ISMServer/task/RecipeSchedule"
 	"ISMServer/task/SyncData"
 	"ISMServer/task/SystemConfigFile"
 	"ISMServer/task/TaskPlan"
 	"ISMServer/task/alarm"
 	"ISMServer/task/historydata"
 	"ISMServer/task/lifecycle"
+	"ISMServer/task/staticData"
+	"ISMServer/task/triggerAlarm"
 )
 
 // StartAllInterface 启动全部运行期任务（main 启动时调用一次，幂等）。
@@ -64,6 +70,14 @@ func StartAllInterface() {
 		interval := alarmDealIntervalSec()
 		go alarm.DealWithAlarm("", interval)
 	})
+	safeGo("alarm.DealWithVideoAlarm", func() {
+		go alarm.DealWithVideoAlarm()
+	})
+	safeGo("triggerAlarm.AlarmTriggerTask", func() {
+		ctx, cancel := context.WithCancel(context.Background())
+		defer cancel()
+		triggerAlarm.AlarmTriggerTask(ctx, "", alarmDealIntervalSec())
+	})
 
 	// 5. 历史数据落库（内部自带协程与幂等保护）
 	safeGo("historydata.DealWithHistoryData", func() {
@@ -80,6 +94,10 @@ func StartAllInterface() {
 		DataInterface.StartAllInterface()
 	})
 
+	// 7.1 协议采集基础设施（modbus/iec61850/bacnet/opcua/MqttBroken/
+	// comli/sl651/plugs/ethernetip/fins 等，内部幂等且逐协议 recover 隔离）
+	safeGo("protocol.ProtocolsServer", protocol.ProtocolsServer)
+
 	// 8. 自定义报表、保养计划、ISMScript、系统配置检查
 	safeGo("SystemConfigFile.CheckAllConfigFiles", func() {
 		SystemConfigFile.CheckAllConfigFiles()
@@ -92,6 +110,18 @@ func StartAllInterface() {
 	})
 	safeGo("ISMScript.StartSysScript", func() {
 		ISMScript.StartSysScript()
+	})
+
+	// 8.1 自定义数据、静态数据快照、配方调度（与 B1 采集入口同理：
+	// 原 ELF 符号表含同名顶层任务符号，入口幂等/自守护）
+	safeGo("DealWithCustomData.CustomDataTask", func() {
+		DealWithCustomData.CustomDataTask()
+	})
+	safeGo("staticData.PushStaticDataTask", func() {
+		go staticData.PushStaticDataTask()
+	})
+	safeGo("RecipeSchedule.RegisterRecipeSchedule", func() {
+		go RecipeSchedule.RecipeSchedulePthread()
 	})
 
 	// 9. 生命周期放行：任务协程 WaitActive 通过后开始调度

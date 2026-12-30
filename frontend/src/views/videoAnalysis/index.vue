@@ -23,32 +23,32 @@
                 <h3>
                   {{ $t("VideoAI.modelDetails") }}</h3>
                   <a-descriptions size="small" column="2">
-                    <a-descriptions-item :label="$t(&quot;VideoAI.modelName&quot;)">
+                    <a-descriptions-item :label="$t('VideoAI.modelName')">
                       {{ lastAnalyzedModel.name }}</a-descriptions-item>
-                      <a-descriptions-item :label="$t(&quot;VideoAI.fileName&quot;)">
+                      <a-descriptions-item :label="$t('VideoAI.fileName')">
                         {{ lastAnalyzedModel.fileName }}</a-descriptions-item>
-                        <a-descriptions-item :label="$t(&quot;VideoAI.outputFormat&quot;)">
+                        <a-descriptions-item :label="$t('VideoAI.outputFormat')">
                           {{ lastAnalyzedModel.outputFormat||"-" }}</a-descriptions-item>
-                          <a-descriptions-item :label="$t(&quot;VideoAI.engine&quot;)">
+                          <a-descriptions-item :label="$t('VideoAI.engine')">
                             {{ formatEngine(lastAnalyzedModel) }}</a-descriptions-item>
-                            <a-descriptions-item :label="$t(&quot;VideoAI.chip&quot;)">
+                            <a-descriptions-item :label="$t('VideoAI.chip')">
                               {{ lastAnalyzedModel.chip||"-" }}</a-descriptions-item>
-                              <a-descriptions-item :label="$t(&quot;VideoAI.classCount&quot;)">
+                              <a-descriptions-item :label="$t('VideoAI.classCount')">
                                 {{ lastAnalyzedModel.classCount||0 }}</a-descriptions-item>
-                                <a-descriptions-item :label="$t(&quot;VideoAI.confidence&quot;)">
+                                <a-descriptions-item :label="$t('VideoAI.confidence')">
                                   {{ lastAnalyzedModel.confidence }}</a-descriptions-item>
-                                  <a-descriptions-item :label="$t(&quot;VideoAI.alarmPush&quot;)">
+                                  <a-descriptions-item :label="$t('VideoAI.alarmPush')">
                                     {{ $t(lastAnalyzedModel.allowAlerts?"VideoAI.pushAlarm":"VideoAI.noPushAlarm") }}
                                   </a-descriptions-item>
-                                  <a-descriptions-item :label="$t(&quot;VideoAI.inputName&quot;)">
+                                  <a-descriptions-item :label="$t('VideoAI.inputName')">
                                     {{ lastAnalyzedModel.inputName||"-" }}</a-descriptions-item>
-                                    <a-descriptions-item :label="$t(&quot;VideoAI.inputShape&quot;)">
+                                    <a-descriptions-item :label="$t('VideoAI.inputShape')">
                                       {{ formatShape(lastAnalyzedModel.inputShape) }}</a-descriptions-item>
-                                      <a-descriptions-item :label="$t(&quot;VideoAI.outputName&quot;)">
+                                      <a-descriptions-item :label="$t('VideoAI.outputName')">
                                         {{ lastAnalyzedModel.outputName||"-" }}</a-descriptions-item>
-                                        <a-descriptions-item :label="$t(&quot;VideoAI.outputShape&quot;)">
+                                        <a-descriptions-item :label="$t('VideoAI.outputShape')">
                                           {{ formatShape(lastAnalyzedModel.outputShape) }}</a-descriptions-item>
-                                          <a-descriptions-item :label="$t(&quot;VideoAI.classNames&quot;)" span="2">
+                                          <a-descriptions-item :label="$t('VideoAI.classNames')" span="2">
                                             {{ " "+((lastAnalyzedModel.classNames||[]).join(", ")||"-")+" " }}
                                           </a-descriptions-item>
                                         </a-descriptions>
@@ -62,7 +62,7 @@
                                       </template>
                                       <template v-else>
                                       </template>
-                                      <a-table row-key="name" :columns="modelColumns" :data-source="uploadedModels" :loading="loadingModels" :pagination="{pageSize:10,showSizeChanger:true}" :locale="{emptyText:$t(&quot;VideoAI.noUploadedModels&quot;)}" class="model-table">
+                                      <a-table row-key="name" :columns="modelColumns" :data-source="uploadedModels" :loading="loadingModels" :pagination="{pageSize:10,showSizeChanger:true}" :locale="{emptyText:$t('VideoAI.noUploadedModels')}" class="model-table">
                                         <template v-for="(event411, event412) in modelColumns">
                                           <template>
                                             <span :key="event412">
@@ -76,7 +76,7 @@
                                               <template #outputShape="slotProps">
                                                 {{ formatShape(slotProps) }}</template>
                                                 <template #classNames="slotProps">
-                                                  <a-tooltip :title="(slotProps||[]).join(&quot;, &quot;)||&quot;-&quot;">
+                                                  <a-tooltip :title="(slotProps||[]).join(', ')||'-'">
                                                     <span class="model-class-names">
                                                       {{ (slotProps||[]).join(", ")||"-" }}</span>
                                                     </a-tooltip>
@@ -101,27 +101,27 @@
                                                         <div class="model-actions">
                                                           <a-button type="primary" size="small" icon="save" :loading="slotIndex.savingSettings" @click="(event407) => (saveAIModelSettings(slotIndex))">
                                                             {{ $t("VideoAI.saveSettings") }}</a-button>
-                                                            <a-popconfirm :title="$t(&quot;VideoAI.deleteConfirm&quot;)" @confirm="(event409) => (deleteAIModel(slotIndex))">
+                                                            <a-popconfirm :title="$t('VideoAI.deleteConfirm')" @confirm="(event409) => (deleteAIModel(slotIndex))">
                                                               <a-button type="danger" size="small" icon="delete" :loading="slotIndex.deleting" :disabled="slotIndex.deleting||slotIndex.savingSettings" v-auth="`delete`">
                                                                 {{ $t("VideoAI.delete") }}</a-button>
                                                               </a-popconfirm>
                                                             </div>
                                                           </template>
                                                         </a-table>
-                                                        <a-modal :visible="rknnModalVisible" :title="$t(&quot;VideoAI.rknnRawTitle&quot;)" :confirm-loading="uploadingModel" :mask-closable="false" @ok="confirmRKNNUpload" @cancel="cancelRKNNUpload">
+                                                        <a-modal :visible="rknnModalVisible" :title="$t('VideoAI.rknnRawTitle')" :confirm-loading="uploadingModel" :mask-closable="false" @ok="confirmRKNNUpload" @cancel="cancelRKNNUpload">
                                                           <p class="rknn-file-name">
                                                             {{ rknnPendingFile?rknnPendingFile.name:"" }}</p>
                                                             <a-form layout="vertical">
-                                                              <a-form-item :label="$t(&quot;VideoAI.modelName&quot;)">
+                                                              <a-form-item :label="$t('VideoAI.modelName')">
                                                                 <a-input v-model="rknnForm.name">
                                                                 </a-input>
                                                               </a-form-item>
-                                                              <a-form-item :label="$t(&quot;VideoAI.rknnClassNames&quot;)">
-                                                                <a-textarea rows="3" :placeholder="$t(&quot;VideoAI.rknnClassNamesPlaceholder&quot;)" v-model="rknnForm.classNames">
+                                                              <a-form-item :label="$t('VideoAI.rknnClassNames')">
+                                                                <a-textarea rows="3" :placeholder="$t('VideoAI.rknnClassNamesPlaceholder')" v-model="rknnForm.classNames">
                                                                 </a-textarea>
                                                               </a-form-item>
-                                                              <a-form-item :label="$t(&quot;VideoAI.rknnChip&quot;)">
-                                                                <a-input :placeholder="$t(&quot;VideoAI.rknnChipPlaceholder&quot;)" v-model="rknnForm.chip">
+                                                              <a-form-item :label="$t('VideoAI.rknnChip')">
+                                                                <a-input :placeholder="$t('VideoAI.rknnChipPlaceholder')" v-model="rknnForm.chip">
                                                                 </a-input>
                                                               </a-form-item>
                                                             </a-form>

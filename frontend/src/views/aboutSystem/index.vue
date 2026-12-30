@@ -1,5 +1,5 @@
 <template>
-<a-card :title="$t(&quot;SystemUpgrade.about&quot;)" :headStyle="{&quot;font-size&quot;:&quot;20px&quot;,&quot;font-weight&quot;:600}">
+<a-card :title="$t('SystemUpgrade.about')" :headStyle="{'font-size':'20px','font-weight':600}">
   <a-list item-layout="horizontal">
     <a-list-item>
       <a-list-item-meta :description="currentVersionDes">

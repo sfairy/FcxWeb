@@ -1,7 +1,7 @@
 <template>
 <div class="report-preview">
   <div class="preview-toolbar">
-    <a-button icon="arrow-left" @click="(event663) => ($router.push(&quot;/CustomReport&quot;))">
+    <a-button icon="arrow-left" @click="(event663) => ($router.push('/CustomReport'))">
       {{ $t("customReport.back") }}</a-button>
       <strong>
         {{ report.name||$t("customReport.previewTitle") }}</strong>
@@ -12,7 +12,7 @@
             <span aria-hidden="true" class="preview-toolbar-divider">
             </span>
             <template v-if="isUniverSchema">
-              <a-button :icon="runtimeEditing?&quot;lock&quot;:&quot;edit&quot;" @click="toggleRuntimeEditing">
+              <a-button :icon="runtimeEditing?'lock':'edit'" @click="toggleRuntimeEditing">
                 {{ " "+(runtimeEditing?$t("customReport.previewFinishAdjust"):$t("customReport.previewAdjustLayout"))+" " }}
               </a-button>
             </template>
@@ -44,7 +44,7 @@
                       <a-button icon="printer" :disabled="!canOutput" @click="printReport">
                         {{ $t("customReport.previewPrint") }}</a-button>
                       </div>
-                      <a-modal :title="$t(&quot;customReport.menuData&quot;)" width="min(980px, calc(100vw - 32px))" footer="" wrap-class-name="custom-report-dialog" v-model="showQueryModal" @cancel="cancelQueryDialog">
+                      <a-modal :title="$t('customReport.menuData')" width="min(980px, calc(100vw - 32px))" footer="" wrap-class-name="custom-report-dialog" v-model="showQueryModal" @cancel="cancelQueryDialog">
                         <template v-if="parameterDefinitions.length">
                           <div class="preview-parameters">
                             <div class="preview-parameters-title">
@@ -70,7 +70,7 @@
                               <div class="preview-aggregate-control">
                                 <label>
                                   {{ $t("customReport.previewGroupBy") }}</label>
-                                  <a-select size="small" :disabled="&quot;none&quot;===query.aggregate" v-model="query.groupBy">
+                                  <a-select size="small" :disabled="'none'===query.aggregate" v-model="query.groupBy">
                                     <a-select-option value="none">
                                       {{ $t("customReport.groupByNone") }}</a-select-option>
                                       <a-select-option value="device">
@@ -110,7 +110,7 @@
                                                               <div class="preview-aggregate-control">
                                                                 <label>
                                                                   {{ $t("customReport.previewAggregateField") }}</label>
-                                                                  <a-select size="small" :disabled="&quot;none&quot;===query.aggregate||&quot;count&quot;===query.aggregate" v-model="query.aggregateField">
+                                                                  <a-select size="small" :disabled="'none'===query.aggregate||'count'===query.aggregate" v-model="query.aggregateField">
                                                                   </a-select>
                                                                 </div>
                                                               </div>
@@ -128,7 +128,7 @@
                                                                     </div>
                                                                   </div>
                                                                 </a-modal>
-                                                                <div :aria-live="loading?&quot;off&quot;:&quot;polite&quot;" class="preview-query-status">
+                                                                <div :aria-live="loading?'off':'polite'" class="preview-query-status">
                                                                   {{ " "+queryStatus+" " }}</div>
                                                                   <template v-if="queryError">
                                                                     <a-alert type="error" show-icon="" :message="queryError" class="preview-result-alert">
@@ -136,12 +136,12 @@
                                                                   </template>
                                                                   <template v-else>
                                                                     <template v-if="queryTruncated">
-                                                                      <a-alert type="warning" show-icon="" :message="$t(&quot;customReport.previewQueryTruncated&quot;)" class="preview-result-alert">
+                                                                      <a-alert type="warning" show-icon="" :message="$t('customReport.previewQueryTruncated')" class="preview-result-alert">
                                                                       </a-alert>
                                                                     </template>
                                                                     <template v-else>
                                                                       <template v-if="queryDirty">
-                                                                        <a-alert type="info" show-icon="" :message="$t(&quot;customReport.previewQueryDirty&quot;)" class="preview-result-alert">
+                                                                        <a-alert type="info" show-icon="" :message="$t('customReport.previewQueryDirty')" class="preview-result-alert">
                                                                         </a-alert>
                                                                       </template>
                                                                       <template v-else>
@@ -184,7 +184,7 @@
                                                                                 </table>
                                                                               </template>
                                                                               <template v-else>
-                                                                                <a-empty :description="$t(&quot;customReport.previewNoDetailFields&quot;)">
+                                                                                <a-empty :description="$t('customReport.previewNoDetailFields')">
                                                                                 </a-empty>
                                                                               </template>
                                                                             </section>
@@ -199,15 +199,15 @@
                                                                               <template v-if="isUniverSchema">
                                                                                 <section class="univer-preview">
                                                                                   <div class="univer-preview-stage">
-                                                                                    <div ref="&quot;univerPreviewContainer&quot;" class="univer-preview-container">
+                                                                                    <div ref="univerPreviewContainer" class="univer-preview-container">
                                                                                     </div>
-                                                                                    <div ref="&quot;univerPreviewOverlay&quot;" class="univer-preview-overlay">
+                                                                                    <div ref="univerPreviewOverlay" class="univer-preview-overlay">
                                                                                     </div>
                                                                                   </div>
                                                                                   <template v-if="univerReady||loading">
                                                                                   </template>
                                                                                   <template v-else>
-                                                                                    <a-empty :description="$t(&quot;customReport.previewNoContent&quot;)">
+                                                                                    <a-empty :description="$t('customReport.previewNoContent')">
                                                                                     </a-empty>
                                                                                   </template>
                                                                                 </section>
@@ -227,7 +227,7 @@
                                                                                   <template v-if="staticCells.length">
                                                                                   </template>
                                                                                   <template v-else>
-                                                                                    <a-empty :description="$t(&quot;customReport.previewNoContent&quot;)">
+                                                                                    <a-empty :description="$t('customReport.previewNoContent')">
                                                                                     </a-empty>
                                                                                   </template>
                                                                                 </template>

@@ -30,24 +30,24 @@
                     </template>
                   </template>
                   <template #FunctionCode="slotProps">
-                    <template v-if="1==slotProps">
+                    <template v-if="1==slotProps.text">
                       <span>
                         {{ " 01 "+$t("dataModel.modbusModel.FunctionReadCoils") }}</span>
                       </template>
                       <template v-else>
-                        <template v-if="2==slotProps">
+                        <template v-if="2==slotProps.text">
                           <span>
                             {{ " 02 "+$t("dataModel.modbusModel.FunctionReadDisCrete") }}
                           </span>
                         </template>
                         <template v-else>
-                          <template v-if="3==slotProps">
+                          <template v-if="3==slotProps.text">
                             <span>
                               {{ " 03 "+$t("dataModel.modbusModel.FunctionReadHoldingRegisters") }}
                             </span>
                           </template>
                           <template v-else>
-                            <template v-if="4==slotProps">
+                            <template v-if="4==slotProps.text">
                               <span>
                                 {{ " 04 "+$t("dataModel.modbusModel.FunctionReadInputRegisters") }}
                               </span>
@@ -59,22 +59,22 @@
                       </template>
                     </template>
                     <template #NodeIDDataType="slotProps">
-                      <template v-if="&quot;Short&quot;==slotProps">
+                      <template v-if="'Short'==slotProps">
                         <span>
                           Signed</span>
                         </template>
                         <template v-else>
-                          <template v-if="&quot;Unsigned short&quot;==slotProps">
+                          <template v-if="'Unsigned short'==slotProps">
                             <span>
                               Unsigned</span>
                             </template>
                             <template v-else>
-                              <template v-if="&quot;Long&quot;==slotProps">
+                              <template v-if="'Long'==slotProps">
                                 <span>
                                   Long</span>
                                 </template>
                                 <template v-else>
-                                  <template v-if="&quot;Float&quot;==slotProps">
+                                  <template v-if="'Float'==slotProps">
                                     <span>
                                       Float</span>
                                     </template>
@@ -92,7 +92,7 @@
                                     </a-icon>
                                     {{ " "+$t("dataModel.opcuaModel.NodeIDEdit") }}</a>
                                   </span>
-                                  <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" @confirm="(event175) => (deleteRecord(slotIndex.uuid,slotIndex.muid))">
+                                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event175) => (deleteRecord(slotIndex.uuid,slotIndex.muid))">
                                     <a-icon slot="icon" type="question-circle-o" style="color: red">
                                     </a-icon>
                                     <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -105,27 +105,27 @@
                               </a-table>
                             </a-spin>
                           </a-card>
-                          <a-drawer :title="isEdit?$t(&quot;dataModel.opcuaModel.EditNodeID&quot;):$t(&quot;dataModel.opcuaModel.AddNodeID&quot;)" width="720" zIndex="100" :visible="RegisterVisible" :body-style="{paddingBottom:&quot;80px&quot;}" @close="onClose">
+                          <a-drawer :title="isEdit?$t('dataModel.opcuaModel.EditNodeID'):$t('dataModel.opcuaModel.AddNodeID')" width="720" zIndex="100" :visible="RegisterVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
                             <a-spin :spinning="ShowRegisterLoading" tip="Loading..." style="padding: 1px">
                               <a-form :form="RegisterForm" layout="vertical" @submit="AddNodeId">
                                 <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
                                 </a-alert>
                                 <a-row gutter="16">
                                   <a-col span="12">
-                                    <a-form-item :label="$t(&quot;dataModel.opcuaModel.NodeIDName&quot;)">
-                                      <a-input autocomplete="autocomplete" v-decorator="[&quot;NodeIDName&quot;,{rules:[{required:true,validator:isValidateTxtNonSpec,message:$t(&quot;device.deviceNameVal&quot;),whitespace:true}]}]">
+                                    <a-form-item :label="$t('dataModel.opcuaModel.NodeIDName')">
+                                      <a-input autocomplete="autocomplete" v-decorator="['NodeIDName',{rules:[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal'),whitespace:true}]}]">
                                       </a-input>
                                     </a-form-item>
                                   </a-col>
                                   <a-col span="12">
-                                    <a-form-item :label="$t(&quot;dataModel.modbusModel.RegisterAddr&quot;)">
-                                      <a-input autocomplete="autocomplete" v-decorator="[&quot;RegisterAddr&quot;,{rules:[{required:true,message:$t(&quot;dataModel.modbusModel.RegisterAddr&quot;),whitespace:true}]}]">
+                                    <a-form-item :label="$t('dataModel.modbusModel.RegisterAddr')">
+                                      <a-input autocomplete="autocomplete" v-decorator="['RegisterAddr',{rules:[{required:true,message:$t('dataModel.modbusModel.RegisterAddr'),whitespace:true}]}]">
                                       </a-input>
                                     </a-form-item>
                                   </a-col>
                                   <a-col span="12">
-                                    <a-form-item :label="$t(&quot;dataModel.modbusModel.RegisterFunction&quot;)">
-                                      <a-select autocomplete="autocomplete" v-decorator="[&quot;RegisterFunction&quot;,{initialValue:&quot;1&quot;,rules:[{required:true,message:$t(&quot;dataModel.modbusModel.RegisterFunction&quot;),whitespace:true}]}]" class="DataType">
+                                    <a-form-item :label="$t('dataModel.modbusModel.RegisterFunction')">
+                                      <a-select autocomplete="autocomplete" v-decorator="['RegisterFunction',{initialValue:'1',rules:[{required:true,message:$t('dataModel.modbusModel.RegisterFunction'),whitespace:true}]}]" class="DataType">
                                         <a-select-option value="1">
                                           {{ " 01 "+$t("dataModel.modbusModel.FunctionReadCoils")+" " }}
                                         </a-select-option>
@@ -142,8 +142,8 @@
                                     </a-form-item>
                                   </a-col>
                                   <a-col span="12">
-                                    <a-form-item :label="$t(&quot;dataModel.editData.dataType&quot;)">
-                                      <a-select autocomplete="autocomplete" v-decorator="[&quot;dataType&quot;,{rules:[{required:true,message:$t(&quot;dataModel.editData.dataType&quot;)}]}]" @change="changeDataType">
+                                    <a-form-item :label="$t('dataModel.editData.dataType')">
+                                      <a-select autocomplete="autocomplete" v-decorator="['dataType',{rules:[{required:true,message:$t('dataModel.editData.dataType')}]}]" @change="changeDataType">
                                         <a-select-option value="Short">
                                           Signed</a-select-option>
                                           <a-select-option value="Unsigned short">
@@ -156,8 +156,8 @@
                                             </a-form-item>
                                           </a-col>
                                           <a-col span="12">
-                                            <a-form-item :label="$t(&quot;ISMDataTemplete.TempleteBandData&quot;)">
-                                              <a-input v-decorator="[&quot;TempleteBandData&quot;,{rules:[{required:true,message:$t(&quot;ISMDataTemplete.TempleteBandData&quot;),whitespace:true}]}]">
+                                            <a-form-item :label="$t('ISMDataTemplete.TempleteBandData')">
+                                              <a-input v-decorator="['TempleteBandData',{rules:[{required:true,message:$t('ISMDataTemplete.TempleteBandData'),whitespace:true}]}]">
                                                 <a-tooltip slot="addonAfter" placement="top">
                                                   <template>
                                                     <span>
@@ -172,28 +172,28 @@
                                           </a-row>
                                           <a-row gutter="16">
                                             <a-col span="24">
-                                              <a-form-item :label="$t(&quot;dataModel.opcuaModel.NodeIDDec&quot;)">
-                                                <a-textarea autocomplete="autocomplete" v-decorator="[&quot;NodeIDDec&quot;,{rules:[{required:false,message:$t(&quot;dataModel.opcuaModel.NodeIDDec&quot;),whitespace:true}]}]">
+                                              <a-form-item :label="$t('dataModel.opcuaModel.NodeIDDec')">
+                                                <a-textarea autocomplete="autocomplete" v-decorator="['NodeIDDec',{rules:[{required:false,message:$t('dataModel.opcuaModel.NodeIDDec'),whitespace:true}]}]">
                                                 </a-textarea>
                                               </a-form-item>
                                             </a-col>
                                           </a-row>
                                         </a-form>
                                       </a-spin>
-                                      <div :style="{position:&quot;absolute&quot;,right:0,bottom:0,width:&quot;100%&quot;,borderTop:&quot;1px solid #e9e9e9&quot;,padding:&quot;10px 16px&quot;,background:&quot;#fff&quot;,textAlign:&quot;right&quot;,zIndex:1}">
+                                      <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
                                         <template v-if="isEdit">
-                                          <a-button key="submit" :style="{marginRight:&quot;8px&quot;}" type="primary" @click="save">
+                                          <a-button key="submit" :style="{marginRight:'8px'}" type="primary" @click="save">
                                             {{ " "+$t("component.deviceDataModel.Edit")+" " }}</a-button>
                                           </template>
                                           <template v-else>
-                                            <a-button key="submit" :style="{marginRight:&quot;8px&quot;}" type="primary" @click="AddNodeId">
+                                            <a-button key="submit" :style="{marginRight:'8px'}" type="primary" @click="AddNodeId">
                                               {{ " "+$t("component.deviceDataModel.submit")+" " }}</a-button>
                                             </template>
                                             <a-button key="back" @click="(event183) => { RegisterVisible=false; }">
                                               {{ " "+$t("component.deviceDataModel.cancel")+" " }}</a-button>
                                             </div>
                                           </a-drawer>
-                                          <device-data-model ref="&quot;deviceDataModel&quot;" style="z-index: 999999999" @onSelectDataModel="onSelectData">
+                                          <device-data-model ref="deviceDataModel" style="z-index: 999999999" @onSelectDataModel="onSelectData">
                                           </device-data-model>
                                         </div>
 </template>

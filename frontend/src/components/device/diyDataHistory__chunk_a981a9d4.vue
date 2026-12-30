@@ -11,7 +11,7 @@
           </a-col>
           <a-col span="12">
             <div style="margin-left: 10px; margin-top: 10px; margin-bottom: 10px; margin-right: 10px">
-              <a-alert :message="$t(&quot;diyReportTemplete.TempleteTips&quot;)" type="info" show-icon="">
+              <a-alert :message="$t('diyReportTemplete.TempleteTips')" type="info" show-icon="">
               </a-alert>
             </div>
           </a-col>
@@ -21,7 +21,7 @@
           </div>
           <div v-show="isMaskShow" style="position: absolute; z-index: 1000000; left: 0px; top: 0px; bottom: 0px; right: 0px; background: rgba(255, 255, 255, 0.8); text-align: center; font-size: 40px; align-items: center; justify-content: center; display: flex">
             Downloading</div>
-            <device-history-data-model ref="&quot;deviceHistoryDataModel&quot;" @onSelectDataModel="onSelectData">
+            <device-history-data-model ref="deviceHistoryDataModel" @onSelectDataModel="onSelectData">
             </device-history-data-model>
           </div>
         </a-card>

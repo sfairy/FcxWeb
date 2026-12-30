@@ -1,5 +1,5 @@
 <template>
-<exception-page :style="&quot;min-height: &quot;.concat(minHeight)" home-route="/login" type="404">
+<exception-page :style="'min-height: '.concat(minHeight)" home-route="/login" type="404">
 </exception-page>
 </template>
 

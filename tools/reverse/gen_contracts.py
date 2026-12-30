@@ -592,6 +592,11 @@ dump('docs/analysis/coverage-ledger.json', {
         'note': 'verified=false means symbol/route/page contract exists but full behavioral parity tests are pending (P4-P6).',
     },
 })
+# verified 三态分级 / gaps 分解 / unmatched_ui_pages 归因：由 enrich 脚本按可核对证据覆写，
+# 使 gen_contracts.py 重跑幂等（enrich 是纯函数式覆写，不依赖 ledger 已有状态）。
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                             'enrich_coverage_ledger.py')], check=True)
 # routes_table.go：由 contracts/routes.json 生成（545 条，包含 / Main）
 def go_quote(s):
     return json.dumps(s, ensure_ascii=False)

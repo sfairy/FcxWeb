@@ -1,7 +1,9 @@
-// Recovered webpack module ecab from chunk-034569a9.
-// Explicit recovery for webpack module ecab (chunk chunk-034569a9).
-// Evidence: the original module carries no callable exports or is a side-effect-only shim.
-// It is materialized as a named, harmless compatibility module rather than an empty object.
+// Recovered webpack module ecab from chunk-034569a9.77f0fff0.js.
+// Evidence: chunk-034569a9.77f0fff0.js defines "ecab" as an empty factory body — no exports, no statements.
+// The original module is a no-op, so there is nothing to restore; the exports below are
+// a placeholder surface only (registered in docs/analysis/shim-whitelist.json).
+// No source file statically imports this module; retained for the 678-module ledger in scripts/check-quality.js.
+
 export const moduleId = "ecab";
 export const chunk = "chunk-034569a9";
 export function isCompatibilityModule() { return true; }

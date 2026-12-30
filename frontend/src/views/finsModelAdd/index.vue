@@ -1,12 +1,12 @@
 <template>
-<a-card :title="$t(&quot;fins.addModel&quot;)" :loading="loading">
+<a-card :title="$t('fins.addModel')" :loading="loading">
   <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:14}" @submit="submit">
-    <a-form-item :label="$t(&quot;fins.modelName&quot;)">
-      <a-input maxlength="250" v-decorator="[&quot;name&quot;,{rules:[{required:true,whitespace:true,message:$t(&quot;fins.required&quot;)},{max:250,message:$t(&quot;fins.invalidPoint&quot;)}]}]">
+    <a-form-item :label="$t('fins.modelName')">
+      <a-input maxlength="250" v-decorator="['name',{rules:[{required:true,whitespace:true,message:$t('fins.required')},{max:250,message:$t('fins.invalidPoint')}]}]">
       </a-input>
     </a-form-item>
-    <a-form-item :label="$t(&quot;fins.modelDescription&quot;)">
-      <a-textarea rows="4" maxlength="250" v-decorator="[&quot;dec&quot;,{rules:[{required:true,whitespace:true,message:$t(&quot;fins.required&quot;)},{max:250,message:$t(&quot;fins.invalidPoint&quot;)}]}]">
+    <a-form-item :label="$t('fins.modelDescription')">
+      <a-textarea rows="4" maxlength="250" v-decorator="['dec',{rules:[{required:true,whitespace:true,message:$t('fins.required')},{max:250,message:$t('fins.invalidPoint')}]}]">
       </a-textarea>
     </a-form-item>
     <a-form-item :wrapper-col="{span:14,offset:5}">

@@ -1,35 +1,35 @@
 <template>
 <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
-  <a-card :body-style="{padding:&quot;24px 32px&quot;}" :bordered="false">
+  <a-card :body-style="{padding:'24px 32px'}" :bordered="false">
     <a-form :form="form" @submit="onSubmit">
       <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
       </a-alert>
-      <a-form-item :label="$t(&quot;dataModel.modelName&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-input autocomplete="autocomplete" v-decorator="[&quot;name&quot;,{rules:[{required:true,message:$t(&quot;dataModel.modelName&quot;),whitespace:true}]}]">
+      <a-form-item :label="$t('dataModel.modelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,message:$t('dataModel.modelName'),whitespace:true}]}]">
         </a-input>
       </a-form-item>
-      <a-form-item :label="$t(&quot;dataModel.modelDec&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-textarea autocomplete="autocomplete" v-decorator="[&quot;dec&quot;,{rules:[{required:true,message:$t(&quot;dataModel.modelDec&quot;),whitespace:true}]}]">
+      <a-form-item :label="$t('dataModel.modelDec')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-textarea autocomplete="autocomplete" v-decorator="['dec',{rules:[{required:true,message:$t('dataModel.modelDec'),whitespace:true}]}]">
         </a-textarea>
       </a-form-item>
-      <a-form-item :label="$t(&quot;device.deviceConfigurationModelName&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-select v-decorator="[&quot;configurationModel&quot;,{rules:[{required:false,message:$t(&quot;device.deviceConfigurationModelName&quot;)}]}]" @select="GetDisplayPage">
+      <a-form-item :label="$t('device.deviceConfigurationModelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-select v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
         </a-select>
       </a-form-item>
-      <a-form-item :label="$t(&quot;device.deviceConfigurationPageName&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-select v-decorator="[&quot;configurationPageUUID&quot;,{rules:[{required:false,message:$t(&quot;device.deviceConfigurationPageName&quot;)}]}]">
+      <a-form-item :label="$t('device.deviceConfigurationPageName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
         </a-select>
       </a-form-item>
-      <a-form-item :label="$t(&quot;dataModel.Port&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-input autocomplete="autocomplete" v-decorator="[&quot;port&quot;,{rules:[{required:true,message:$t(&quot;dataModel.Port&quot;),whitespace:true,initialValue:162}]}]">
+      <a-form-item :label="$t('dataModel.Port')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-input autocomplete="autocomplete" v-decorator="['port',{rules:[{required:true,message:$t('dataModel.Port'),whitespace:true,initialValue:162}]}]">
         </a-input>
       </a-form-item>
-      <a-form-item :label="$t(&quot;dataModel.gatherNumber&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-input autocomplete="autocomplete" v-decorator="[&quot;gatherNumber&quot;,{rules:[{required:true,message:$t(&quot;dataModel.gatherNumber&quot;),whitespace:true}]}]">
+      <a-form-item :label="$t('dataModel.gatherNumber')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-input autocomplete="autocomplete" v-decorator="['gatherNumber',{rules:[{required:true,message:$t('dataModel.gatherNumber'),whitespace:true}]}]">
         </a-input>
       </a-form-item>
-      <a-form-item :label="$t(&quot;dataModel.snmpVersion&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-select autocomplete="autocomplete" v-decorator="[&quot;version&quot;,{rules:[{required:true,message:$t(&quot;dataModel.snmpVersion&quot;),whitespace:true}]}]" @change="handleSelectChange">
+      <a-form-item :label="$t('dataModel.snmpVersion')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-select autocomplete="autocomplete" v-decorator="['version',{rules:[{required:true,message:$t('dataModel.snmpVersion'),whitespace:true}]}]" @change="handleSelectChange">
           <a-select-option value="1">
             V1</a-select-option>
             <a-select-option value="2">
@@ -40,12 +40,12 @@
             </a-form-item>
             <template v-if="3!==version">
               <div>
-                <a-form-item :label="$t(&quot;dataModel.snmpWriteComm&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                  <a-input autocomplete="autocomplete" v-decorator="[&quot;writecomm&quot;,{rules:[{required:true,message:$t(&quot;dataModel.snmpWriteComm&quot;),whitespace:true}]}]">
+                <a-form-item :label="$t('dataModel.snmpWriteComm')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                  <a-input autocomplete="autocomplete" v-decorator="['writecomm',{rules:[{required:true,message:$t('dataModel.snmpWriteComm'),whitespace:true}]}]">
                   </a-input>
                 </a-form-item>
-                <a-form-item :label="$t(&quot;dataModel.snmpReadComm&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                  <a-input autocomplete="autocomplete" v-decorator="[&quot;readcomm&quot;,{rules:[{required:true,message:$t(&quot;dataModel.snmpReadComm&quot;),whitespace:true}]}]">
+                <a-form-item :label="$t('dataModel.snmpReadComm')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                  <a-input autocomplete="autocomplete" v-decorator="['readcomm',{rules:[{required:true,message:$t('dataModel.snmpReadComm'),whitespace:true}]}]">
                   </a-input>
                 </a-form-item>
               </div>
@@ -54,8 +54,8 @@
             </template>
             <template v-if="3===version">
               <div>
-                <a-form-item :label="$t(&quot;dataModel.snmpSecurityLevel&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                  <a-select autocomplete="autocomplete" v-decorator="[&quot;snmpSecurityLevel&quot;,{rules:[{required:true,message:$t(&quot;dataModel.snmpSecurityLevel&quot;),whitespace:true}]}]" @change="securityLevelSelectChange">
+                <a-form-item :label="$t('dataModel.snmpSecurityLevel')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                  <a-select autocomplete="autocomplete" v-decorator="['snmpSecurityLevel',{rules:[{required:true,message:$t('dataModel.snmpSecurityLevel'),whitespace:true}]}]" @change="securityLevelSelectChange">
                     <a-select-option value="1">
                       {{ $t("dataModel.snmpLevelNoAuthNoPrivacy") }}</a-select-option>
                       <a-select-option value="2">
@@ -65,16 +65,16 @@
                         </a-select>
                       </a-form-item>
                       <template v-if="2==securityLevel||3==securityLevel">
-                        <a-form-item :label="$t(&quot;dataModel.snmpUserName&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                          <a-input autocomplete="autocomplete" v-decorator="[&quot;snmpUserName&quot;,{rules:[{required:true,message:$t(&quot;dataModel.snmpUserName&quot;),whitespace:true}]}]">
+                        <a-form-item :label="$t('dataModel.snmpUserName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                          <a-input autocomplete="autocomplete" v-decorator="['snmpUserName',{rules:[{required:true,message:$t('dataModel.snmpUserName'),whitespace:true}]}]">
                           </a-input>
                         </a-form-item>
                       </template>
                       <template v-else>
                       </template>
                       <template v-if="2==securityLevel||3==securityLevel">
-                        <a-form-item :label="$t(&quot;dataModel.snmpAuthAlgorithm&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                          <a-select autocomplete="autocomplete" v-decorator="[&quot;snmpAuthAlgorithm&quot;,{rules:[{required:true,message:$t(&quot;dataModel.snmpAuthAlgorithm&quot;),whitespace:true}]}]">
+                        <a-form-item :label="$t('dataModel.snmpAuthAlgorithm')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                          <a-select autocomplete="autocomplete" v-decorator="['snmpAuthAlgorithm',{rules:[{required:true,message:$t('dataModel.snmpAuthAlgorithm'),whitespace:true}]}]">
                             <a-select-option value="1">
                               MD5</a-select-option>
                               <a-select-option value="2">
@@ -85,16 +85,16 @@
                           <template v-else>
                           </template>
                           <template v-if="2==securityLevel||3==securityLevel">
-                            <a-form-item :label="$t(&quot;dataModel.snmpUserPassword&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                              <a-input autocomplete="autocomplete" v-decorator="[&quot;snmpUserPassword&quot;,{rules:[{required:true,message:$t(&quot;dataModel.snmpUserPassword&quot;),whitespace:true}]}]">
+                            <a-form-item :label="$t('dataModel.snmpUserPassword')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                              <a-input autocomplete="autocomplete" v-decorator="['snmpUserPassword',{rules:[{required:true,message:$t('dataModel.snmpUserPassword'),whitespace:true}]}]">
                               </a-input>
                             </a-form-item>
                           </template>
                           <template v-else>
                           </template>
                           <template v-if="3==securityLevel">
-                            <a-form-item :label="$t(&quot;dataModel.snmpPrivacyAlgorithm&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                              <a-select autocomplete="autocomplete" v-decorator="[&quot;snmpPrivacyAlgorithm&quot;,{rules:[{required:true,message:$t(&quot;dataModel.snmpPrivacyAlgorithm&quot;),whitespace:true}]}]">
+                            <a-form-item :label="$t('dataModel.snmpPrivacyAlgorithm')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                              <a-select autocomplete="autocomplete" v-decorator="['snmpPrivacyAlgorithm',{rules:[{required:true,message:$t('dataModel.snmpPrivacyAlgorithm'),whitespace:true}]}]">
                                 <a-select-option value="1">
                                   DES</a-select-option>
                                   <a-select-option value="2">
@@ -109,8 +109,8 @@
                                   <template v-else>
                                   </template>
                                   <template v-if="3==securityLevel">
-                                    <a-form-item :label="$t(&quot;dataModel.snmpPrivacyPassword&quot;)" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                                      <a-input autocomplete="autocomplete" v-decorator="[&quot;snmpPrivacyPassword&quot;,{rules:[{required:true,message:$t(&quot;dataModel.snmpPrivacyPassword&quot;),whitespace:true}]}]">
+                                    <a-form-item :label="$t('dataModel.snmpPrivacyPassword')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                      <a-input autocomplete="autocomplete" v-decorator="['snmpPrivacyPassword',{rules:[{required:true,message:$t('dataModel.snmpPrivacyPassword'),whitespace:true}]}]">
                                       </a-input>
                                     </a-form-item>
                                   </template>

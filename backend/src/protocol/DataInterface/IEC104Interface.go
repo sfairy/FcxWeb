@@ -27,6 +27,13 @@ func IEC104InterfaceStart() {
 	iec104IfMu.Lock()
 	ch := iec104IfCh
 	iec104IfMu.Unlock()
+	// 上一次关闭信号残留时重建通道，避免启动即退出。
+	if isIEC104ChanClose() {
+		resetIEC104InterfaceChan()
+		iec104IfMu.Lock()
+		ch = iec104IfCh
+		iec104IfMu.Unlock()
+	}
 	c := &IEC104Ctl{}
 	go func() {
 		select {

@@ -1,6 +1,6 @@
 <template>
 <a-card>
-  <a-button type="primary" @click="(event263) => { addVisible=true,textAreValue=&quot;&quot;,SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
+  <a-button type="primary" @click="(event263) => { addVisible=true,textAreValue='',SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
     {{ " "+$t("configComponent.video.AddVideo")+" " }}</a-button>
     <a-divider type="vertical">
     </a-divider>
@@ -16,12 +16,12 @@
             </template>
             <template #Status="slotProps">
               <span>
-                <template v-if="1==slotProps">
+                <template v-if="1==slotProps.text">
                   <div style="color: #74f808">
                     {{ " "+$t("configComponent.video.VideoOnline")+" " }}</div>
                   </template>
                   <template v-else>
-                    <template v-if="0==slotProps">
+                    <template v-if="0==slotProps.text">
                       <div style="color: #ea1111">
                         {{ " "+$t("configComponent.video.VideoOffline")+" " }}</div>
                       </template>
@@ -40,7 +40,7 @@
                       </a-button>
                       <a-divider type="vertical">
                       </a-divider>
-                      <a-upload name="file" :multiple="false" :action="upFileUrl+&quot;/&quot;+slotIndex.Uuid" :showUploadList="false" @change="localUpgradeCharge">
+                      <a-upload name="file" :multiple="false" :action="upFileUrl+'/'+slotIndex.Uuid" :showUploadList="false" @change="localUpgradeCharge">
                         <a-button type="link">
                           <icon-font type="icon-SQLjiaoben">
                           </icon-font>
@@ -64,7 +64,7 @@
                             </a-button>
                             <a-divider type="vertical">
                             </a-divider>
-                            <a-popconfirm :disabled="IsExport" :title="$t(&quot;configComponent.video.DelVideoConfirm&quot;)" :ok-text="$t(&quot;component.systemImageModel.delImageYes&quot;)" :cancel-text="$t(&quot;component.systemImageModel.delImageNo&quot;)" @confirm="(event279) => (DelSQLTemplateAction(slotIndex.Uuid))">
+                            <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(event279) => (DelSQLTemplateAction(slotIndex.Uuid))">
                               <a-icon slot="icon" type="question-circle-o" style="color: red">
                               </a-icon>
                               <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -76,31 +76,31 @@
                           </template>
                         </a-table>
                       </div>
-                      <a-modal :title="$t(&quot;configComponent.video.AddVideo&quot;)" v-model="addVisible" @ok="SQLAddTemplateAction">
+                      <a-modal :title="$t('configComponent.video.AddVideo')" v-model="addVisible" @ok="SQLAddTemplateAction">
                         <a-form :form="AddForm" :label-col="{span:4}" :wrapper-col="{span:19}">
-                          <a-form-item :label="$t(&quot;diyReportTemplete.Name&quot;)">
-                            <a-input v-decorator="[&quot;Name&quot;,{rules:[{required:true}]}]">
+                          <a-form-item :label="$t('diyReportTemplete.Name')">
+                            <a-input v-decorator="['Name',{rules:[{required:true}]}]">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;diyReportTemplete.Describe&quot;)">
-                            <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="[&quot;Describe&quot;,{rules:[{required:true,message:$t(&quot;diyReportTemplete.Describe&quot;)}]}]">
+                          <a-form-item :label="$t('diyReportTemplete.Describe')">
+                            <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]">
                             </Mtextarea>
                           </a-form-item>
                         </a-form>
                       </a-modal>
-                      <a-modal :title="$t(&quot;configComponent.video.AddVideo&quot;)" v-model="editVisible" @ok="EditSQLTemplateAction">
+                      <a-modal :title="$t('configComponent.video.AddVideo')" v-model="editVisible" @ok="EditSQLTemplateAction">
                         <a-form :form="EditForm" :label-col="{span:4}" :wrapper-col="{span:19}">
-                          <a-form-item :label="$t(&quot;diyReportTemplete.Name&quot;)">
-                            <a-input v-decorator="[&quot;Name&quot;,{rules:[{required:true}]}]">
+                          <a-form-item :label="$t('diyReportTemplete.Name')">
+                            <a-input v-decorator="['Name',{rules:[{required:true}]}]">
                             </a-input>
                           </a-form-item>
-                          <a-form-item :label="$t(&quot;diyReportTemplete.Describe&quot;)">
-                            <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="[&quot;Describe&quot;,{rules:[{required:true,message:$t(&quot;diyReportTemplete.Describe&quot;)}]}]">
+                          <a-form-item :label="$t('diyReportTemplete.Describe')">
+                            <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]">
                             </Mtextarea>
                           </a-form-item>
                         </a-form>
                       </a-modal>
-                      <a-modal :visible="sqlVisible" :title="$t(&quot;displayConfig.Properties.CodeEditDig&quot;)" width="600" height="800" :destroyOnClose="true" :maskClosable="false" :maskStyle="{}" :mask="false" @cancel="(event293) => { sqlVisible=false; }" @ok="EditSQLTemplateQuery">
+                      <a-modal :visible="sqlVisible" :title="$t('displayConfig.Properties.CodeEditDig')" width="600" height="800" :destroyOnClose="true" :maskClosable="false" :maskStyle="{}" :mask="false" @cancel="(event293) => { sqlVisible=false; }" @ok="EditSQLTemplateQuery">
                         <div>
                           <template v-if="sqlVisible">
                             <code-editor :value="codePopUpValue" language="javascript" @input="changeCodeTextarea">

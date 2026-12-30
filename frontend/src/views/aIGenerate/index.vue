@@ -1,5 +1,5 @@
 <template>
-<div class="ai-generate-page" @keydown="(event733) => (!event733.type.indexOf(&quot;key&quot;)&&_k(event733.keyCode,&quot;enter&quot;,13,event733.key,&quot;Enter&quot;)?null:event733.ctrlKey?onPrimaryAction.apply(null,arguments):null)">
+<div class="ai-generate-page" @keydown="(event733) => (!event733.type.indexOf('key')&&_k(event733.keyCode,'enter',13,event733.key,'Enter')?null:event733.ctrlKey?onPrimaryAction.apply(null,arguments):null)">
   <div class="ag-body">
     <section class="ag-panel ag-left">
       <header class="ag-panel-head">
@@ -14,13 +14,13 @@
             <div class="ag-field-head">
               <label>
                 {{ isAnalysis?"分析需求":"需求描述" }}</label>
-                <span :class="{&quot;is-warn&quot;:charCount>500}" class="ag-count">
+                <span :class="{'is-warn':charCount>500}" class="ag-count">
                   {{ charCount+" / 500" }}</span>
                 </div>
                 <a-textarea :rows="isAnalysis?3:7" maxlength="500" :placeholder="placeholder" v-model="prompt" class="ag-textarea">
                 </a-textarea>
               </div>
-              <template v-if="&quot;flow&quot;===kind">
+              <template v-if="'flow'===kind">
                 <a-alert type="info" show-icon="" message="流程提示词写清触发方式、设备/点位、条件、处理、输出动作、异常分支、延迟/重试和告警恢复。未明确的设备与点位会使用待替换 UUID。" class="ag-alert flow-prompt-hint">
                 </a-alert>
               </template>
@@ -34,7 +34,7 @@
                       <span class="ag-count">
                         {{ selectedDevices.length+" 台" }}</span>
                       </div>
-                      <a-select mode="multiple" :value="selectedDevices" :loading="devicesLoading" max-tag-count="1" allow-clear="" placeholder="选择设备" :not-found-content="devicesLoading?&quot;加载中…&quot;:&quot;暂无设备&quot;" class="ag-select" @change="onDevicesChange">
+                      <a-select mode="multiple" :value="selectedDevices" :loading="devicesLoading" max-tag-count="1" allow-clear="" placeholder="选择设备" :not-found-content="devicesLoading?'加载中…':'暂无设备'" class="ag-select" @change="onDevicesChange">
                       </a-select>
                     </div>
                     <div class="ag-field">
@@ -44,7 +44,7 @@
                           <span class="ag-count">
                             {{ selectedPoints.length+" 个" }}</span>
                           </div>
-                          <a-select mode="multiple" :value="selectedPoints" :loading="pointsLoading" :disabled="!selectedDevices.length" max-tag-count="1" allow-clear="" :placeholder="selectedDevices.length?&quot;仅列出已开启记录的数据点&quot;:&quot;请先选择设备&quot;" :not-found-content="pointsLoading?&quot;加载中…&quot;:&quot;该设备没有开启记录的数据点&quot;" class="ag-select" @change="onPointsChange">
+                          <a-select mode="multiple" :value="selectedPoints" :loading="pointsLoading" :disabled="!selectedDevices.length" max-tag-count="1" allow-clear="" :placeholder="selectedDevices.length?'仅列出已开启记录的数据点':'请先选择设备'" :not-found-content="pointsLoading?'加载中…':'该设备没有开启记录的数据点'" class="ag-select" @change="onPointsChange">
                           </a-select>
                         </div>
                         <div class="ag-field">
@@ -215,13 +215,13 @@
                                                                               <template v-else>
                                                                               </template>
                                                                               <template v-if="clampedCount||droppedCount">
-                                                                                <a-alert type="warning" show-icon="" :message="&quot;已自动修正 &quot;+clampedCount+&quot; 个越界组件&quot;+(droppedCount?&quot;，忽略 &quot;+droppedCount+&quot; 个无效组件&quot;:&quot;&quot;)" class="ag-alert">
+                                                                                <a-alert type="warning" show-icon="" :message="'已自动修正 '+clampedCount+' 个越界组件'+(droppedCount?'，忽略 '+droppedCount+' 个无效组件':'')" class="ag-alert">
                                                                                 </a-alert>
                                                                               </template>
                                                                               <template v-else>
                                                                               </template>
-                                                                              <template v-if="&quot;flow&quot;===kind&&parsedFlow">
-                                                                                <a-alert :type="flowWarnings.length?&quot;warning&quot;:&quot;success&quot;" show-icon="" :message="flowSummaryMessage" :description="flowWarnings.length?flowWarnings.join(&quot;；&quot;):&quot;流程结构、节点引用和连线引用已通过检查，可保存为草稿。&quot;" class="ag-alert">
+                                                                              <template v-if="'flow'===kind&&parsedFlow">
+                                                                                <a-alert :type="flowWarnings.length?'warning':'success'" show-icon="" :message="flowSummaryMessage" :description="flowWarnings.length?flowWarnings.join('；'):'流程结构、节点引用和连线引用已通过检查，可保存为草稿。'" class="ag-alert">
                                                                                 </a-alert>
                                                                               </template>
                                                                               <template v-else>
@@ -239,38 +239,38 @@
                                                                                   <template v-else>
                                                                                     <template v-if="displayResult">
                                                                                       <div class="ag-result-actions">
-                                                                                        <template v-if="&quot;2d&quot;===kind">
+                                                                                        <template v-if="'2d'===kind">
                                                                                           <a-button type="primary" @click="apply2D">
                                                                                             新建并打开 2D 组态</a-button>
                                                                                           </template>
                                                                                           <template v-else>
                                                                                           </template>
-                                                                                          <template v-if="&quot;2d&quot;===kind&&canExport2D">
+                                                                                          <template v-if="'2d'===kind&&canExport2D">
                                                                                             <a-button @click="export2DJson">
                                                                                               导出加密 JSON</a-button>
                                                                                             </template>
                                                                                             <template v-else>
                                                                                             </template>
-                                                                                            <template v-if="&quot;3d&quot;===kind">
+                                                                                            <template v-if="'3d'===kind">
                                                                                               <a-button type="primary" @click="apply3D">
                                                                                                 新建并打开 3D 组态</a-button>
                                                                                               </template>
                                                                                               <template v-else>
                                                                                               </template>
-                                                                                              <template v-if="&quot;script&quot;===kind">
+                                                                                              <template v-if="'script'===kind">
                                                                                                 <a-button type="primary" @click="saveScript">
                                                                                                   保存到脚本库</a-button>
                                                                                                 </template>
                                                                                                 <template v-else>
                                                                                                 </template>
-                                                                                                <template v-if="&quot;flow&quot;===kind">
+                                                                                                <template v-if="'flow'===kind">
                                                                                                   <a-button type="primary" :disabled="!parsedFlow" :loading="applyingFlow" @click="applyFlow">
                                                                                                     保存流程草稿并打开设计器</a-button>
                                                                                                   </template>
                                                                                                   <template v-else>
                                                                                                   </template>
-                                                                                                  <template v-if="&quot;flow&quot;===kind">
-                                                                                                    <a-button @click="(event769) => ($router.push(&quot;/FlowManager&quot;))">
+                                                                                                  <template v-if="'flow'===kind">
+                                                                                                    <a-button @click="(event769) => ($router.push('/FlowManager'))">
                                                                                                       打开流程列表</a-button>
                                                                                                     </template>
                                                                                                     <template v-else>
@@ -294,7 +294,7 @@
                                                                                                     </template>
                                                                                                   </div>
                                                                                                 </template>
-                                                                                                <input type="file" accept=".json" ref="&quot;importFileElem&quot;" style="display: none" @change="import2DJson"/>
+                                                                                                <input type="file" accept=".json" ref="importFileElem" style="display: none" @change="import2DJson"/>
                                                                                               </section>
                                                                                             </div>
                                                                                           </div>

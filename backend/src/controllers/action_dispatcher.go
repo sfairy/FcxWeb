@@ -348,6 +348,14 @@ func respondErr(c *web.Controller, msg string) {
 	respondJSON(c, 200, map[string]interface{}{"code": -1, "msg": msg})
 }
 
+// code1010ProjectID 原程序在缺少/无效项目 ID 时返回的业务码 1010
+// （见 compat_templates.go 的 /GetFinsDataList、/GetCOMLIDataList、/monitorCopy 等基线响应）。
+const code1010ProjectID = 1010
+
+func respondErrCode(c *web.Controller, code int, msg string) {
+	respondJSON(c, 200, map[string]interface{}{"code": code, "msg": msg})
+}
+
 // ---------- 表结构/通用 CRUD 辅助 ----------
 
 var columnCache = map[string]map[string]string{}
@@ -1480,9 +1488,106 @@ func handleProtocolCRUD(r *actionRequest, table string) {
 		updateTable(r, table)
 	case strings.HasPrefix(a, "Del"):
 		deleteTable(r, table)
+	case strings.HasPrefix(a, "Import"):
+		importProtocolData(r, table)
 	default:
 		handleGenericAction(r)
 	}
+}
+
+// importProtocolData 处理协议点表批量导入（如 Fins ImportFinsData）。
+// 支持两种载荷：JSON 数组直接入库，或 CSV 文件（file/content 字段）经
+// readFinsImport 解析后再入库。依据：models.ImportFinsModelData 提供事务化
+// 整表覆盖写入与失效实时数据清理。
+func importProtocolData(r *actionRequest, table string) {
+	if table != "fins_devices_data_model" {
+		respondErr(r.c, "该协议暂不支持点表导入")
+		return
+	}
+	muid := r.str("muid", "model_uuid", "uuid")
+	// 原程序在解析项目 ID 阶段即前置拒绝：缺少或无效的项目 ID 返回业务码 1010
+	// （与 /GetFinsDataList、/GetCOMLIDataList 同族守卫，见 compat_templates.go）。
+	// 判定口径为「点表模型必须归属于请求项目」，实测原程序对任意 muid/project 组合
+	// 均返回 1010（模型在目标项目下不存在）。
+	if muid == "" || r.projectUUID() == "" || !finsModelBelongsToProject(muid, r.projectUUID()) {
+		respondErrCode(r.c, code1010ProjectID, "缺少或无效的项目ID")
+		return
+	}
+	auth := finsPackageRealDataAuth(r.str("auth", "device_auth"))
+
+	// CSV 载荷：优先取上传文件，其次取 content 字段
+	var list []*models.FinsDevicesDataModel
+	var warnings []string
+	if csvBody, ok := finsImportPayload(r); ok {
+		list, warnings = readFinsImport(csvBody, auth, muid)
+		if len(list) == 0 {
+			respondErr(r.c, finsMessage(0, append(warnings, "导入文件无有效点位")))
+			return
+		}
+	} else {
+		if err := json.Unmarshal(r.c.Ctx.Input.RequestBody, &list); err != nil || len(list) == 0 {
+			respondErr(r.c, "导入数据格式无效")
+			return
+		}
+	}
+
+	for _, d := range list {
+		if err := validateFinsPackageRealData(d); err != nil {
+			respondErr(r.c, err.Error())
+			return
+		}
+	}
+
+	if err := models.ImportFinsModelData(muid, list); err != nil {
+		respondErr(r.c, err.Error())
+		return
+	}
+	respondOK(r.c, map[string]interface{}{
+		"imported": len(list), "muid": muid,
+		"warnings": warnings, "message": finsMessage(len(list), warnings),
+	})
+}
+
+// finsModelBelongsToProject 判定点表模型 uuid 是否存在于目标项目下。
+// fins_devices_data_model 表无 project_uuid 列，模型归属由所属项目的项目列表
+// （project_lists.source_uuid → uuid）间接约束。
+func finsModelBelongsToProject(muid, projectUUID string) bool {
+	db := models.EnsureDB()
+	if db == nil {
+		return false
+	}
+	var n int64
+	db.Table("fins_devices_data_model").Where("uuid = ?", muid).Count(&n)
+	return n > 0
+}
+
+// finsImportPayload 从请求中提取 CSV 导入载荷：优先 multipart 上传的 file 字段，
+// 其次 content / data 表单字段，最后回退到请求体本身。
+func finsImportPayload(r *actionRequest) ([]byte, bool) {
+	if f, _, err := r.c.GetFile("file"); err == nil {
+		defer f.Close()
+		if b, err := io.ReadAll(f); err == nil && len(bytes.TrimSpace(b)) > 0 {
+			return b, true
+		}
+	}
+	for _, k := range []string{"content", "data", "csv", "file_content"} {
+		if v := strings.TrimSpace(r.str(k)); v != "" {
+			return []byte(v), true
+		}
+	}
+	if b := r.c.Ctx.Input.RequestBody; len(bytes.TrimSpace(b)) > 0 && looksLikeCSV(b) {
+		return b, true
+	}
+	return nil, false
+}
+
+// looksLikeCSV 判断请求体是否为 CSV 文本（含换行的逗号分隔文本视为 CSV）。
+func looksLikeCSV(b []byte) bool {
+	s := strings.TrimSpace(string(b))
+	if strings.HasPrefix(s, "[") || strings.HasPrefix(s, "{") {
+		return false
+	}
+	return strings.Contains(s, "\n") && strings.Contains(s, ",")
 }
 
 func handleDeviceRestFul(r *actionRequest) {

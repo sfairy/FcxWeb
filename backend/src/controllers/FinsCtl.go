@@ -141,9 +141,6 @@ func finsMessage(imported int, warnings []string) string {
 	return msg
 }
 
-// finsPackageRealDataType 返回 Fins 实时数据点的类型标识
-func finsPackageRealDataType() string { return "fins" }
-
 // finsPackageRealDataAuth 返回 Fins 实时数据校验所需的鉴权标识（项目内设备 auth 前缀）
 func finsPackageRealDataAuth(auth string) string {
 	auth = strings.TrimSpace(auth)

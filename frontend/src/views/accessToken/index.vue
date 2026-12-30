@@ -6,7 +6,7 @@
       <a-button type="default" icon="sync" :loading="refIconLoading" @click="(event51) => (refresh())">
         {{ $t("dataModel.refModel") }}</a-button>
       </a-space>
-      <a-spin :spinning="messageShowLoad" :tip="$t(&quot;account.settings.basic.loading&quot;)" style="padding: 1px">
+      <a-spin :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')" style="padding: 1px">
         <a-table rowKey="ID" :pagination="pagination" :columns="columns" :data-source="TokenList">
           <template v-for="(event61, event62) in columns">
             <template>
@@ -20,7 +20,7 @@
               </template>
               <template #action="slotProps">
                 <div>
-                  <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" @confirm="(event59) => (TokenDel(slotIndex))">
+                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event59) => (TokenDel(slotIndex))">
                     <a-icon slot="icon" type="question-circle-o" style="color: red">
                     </a-icon>
                     <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">

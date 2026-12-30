@@ -16,17 +16,17 @@
             </template>
             <template #action="slotProps">
               <div>
-                <router-link :to="&quot;/DeviceModel/CJT188ModelDetail/&quot;.concat(slotIndex.key)" style="color: #13C2C2">
+                <router-link :to="'/DeviceModel/CJT188ModelDetail/'.concat(slotIndex.key)" style="color: #13C2C2">
                   <a-icon type="edit">
                   </a-icon>
                   {{ $t("dataModel.modelDetail") }}</router-link>
                   |
-                  <router-link :to="&quot;/DeviceModel/CJT188ModelData/&quot;.concat(slotIndex.key)" style="color: darkorange">
+                  <router-link :to="'/DeviceModel/CJT188ModelData/'.concat(slotIndex.key)" style="color: darkorange">
                     <a-icon type="import">
                     </a-icon>
                     {{ $t("dataModel.DLT645Model.DataList") }}</router-link>
                     |
-                    <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" @confirm="(event53) => (deleteRecord(slotIndex.key))">
+                    <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event53) => (deleteRecord(slotIndex.key))">
                       <a-icon slot="icon" type="question-circle-o" style="color: red">
                       </a-icon>
                       <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">

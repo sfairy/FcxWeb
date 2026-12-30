@@ -6,7 +6,7 @@
       <a-button type="default" icon="sync" :loading="refIconLoading" @click="(event225) => (refresh())">
         {{ $t("dataModel.refModel") }}</a-button>
       </a-space>
-      <a-spin :spinning="messageShowLoad" :tip="$t(&quot;account.settings.basic.loading&quot;)" style="padding: 1px">
+      <a-spin :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')" style="padding: 1px">
         <a-table rowKey="RoleId" :pagination="pagination" :columns="columns" :data-source="roleList">
           <template v-for="(event241, event242) in columns">
             <template>
@@ -40,7 +40,7 @@
                         {{ $t("account.settings.roleManager.edit") }}</a>
                         <a-divider type="vertical">
                         </a-divider>
-                        <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" @confirm="(event239) => (RoleDel(slotIndex))">
+                        <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event239) => (RoleDel(slotIndex))">
                           <a-icon slot="icon" type="question-circle-o" style="color: red">
                           </a-icon>
                           <a style="color: #eb2f96">
@@ -52,30 +52,30 @@
                       </template>
                     </a-table>
                   </a-spin>
-                  <a-modal :title="isEdit?$t(&quot;account.settings.roleManager.editRole&quot;):$t(&quot;account.settings.roleManager.addRole&quot;)" :visible="roleModalVisible" :confirm-loading="submitLoading" @ok="handleRoleSubmit" @cancel="(event245) => { roleModalVisible=false; }">
+                  <a-modal :title="isEdit?$t('account.settings.roleManager.editRole'):$t('account.settings.roleManager.addRole')" :visible="roleModalVisible" :confirm-loading="submitLoading" @ok="handleRoleSubmit" @cancel="(event245) => { roleModalVisible=false; }">
                     <a-form :form="roleForm" layout="vertical">
-                      <a-form-item :label="$t(&quot;account.settings.roleManager.roleId&quot;)">
-                        <a-input :disabled="isEdit" :placeholder="$t(&quot;account.settings.roleManager.roleIdPlaceholder&quot;)" v-decorator="[&quot;RoleId&quot;,{rules:[{required:true,message:$t(&quot;account.settings.roleManager.roleIdRequired&quot;)}]}]">
+                      <a-form-item :label="$t('account.settings.roleManager.roleId')">
+                        <a-input :disabled="isEdit" :placeholder="$t('account.settings.roleManager.roleIdPlaceholder')" v-decorator="['RoleId',{rules:[{required:true,message:$t('account.settings.roleManager.roleIdRequired')}]}]">
                         </a-input>
                       </a-form-item>
-                      <a-form-item :label="$t(&quot;account.settings.roleManager.roleName&quot;)">
-                        <a-input :placeholder="$t(&quot;account.settings.roleManager.roleNamePlaceholder&quot;)" v-decorator="[&quot;RoleName&quot;,{rules:[{required:true,message:$t(&quot;account.settings.roleManager.roleNameRequired&quot;)}]}]">
+                      <a-form-item :label="$t('account.settings.roleManager.roleName')">
+                        <a-input :placeholder="$t('account.settings.roleManager.roleNamePlaceholder')" v-decorator="['RoleName',{rules:[{required:true,message:$t('account.settings.roleManager.roleNameRequired')}]}]">
                         </a-input>
                       </a-form-item>
-                      <a-form-item :label="$t(&quot;account.settings.roleManager.roleDesc&quot;)">
-                        <a-textarea :placeholder="$t(&quot;account.settings.roleManager.roleDescPlaceholder&quot;)" :auto-size="{minRows:2,maxRows:4}" v-decorator="[&quot;Description&quot;]">
+                      <a-form-item :label="$t('account.settings.roleManager.roleDesc')">
+                        <a-textarea :placeholder="$t('account.settings.roleManager.roleDescPlaceholder')" :auto-size="{minRows:2,maxRows:4}" v-decorator="['Description']">
                         </a-textarea>
                       </a-form-item>
                     </a-form>
                   </a-modal>
-                  <a-modal :title="$t(&quot;account.settings.roleManager.permissionConfig&quot;)+&quot; - &quot;+currentRole.RoleName" :visible="permissionModalVisible" width="760px" :bodyStyle="{height:&quot;620px&quot;,overflow:&quot;hidden&quot;}" :confirm-loading="submitLoading" @ok="handlePermissionSubmit" @cancel="(event247) => { permissionModalVisible=false; }">
+                  <a-modal :title="$t('account.settings.roleManager.permissionConfig')+' - '+currentRole.RoleName" :visible="permissionModalVisible" width="760px" :bodyStyle="{height:'620px',overflow:'hidden'}" :confirm-loading="submitLoading" @ok="handlePermissionSubmit" @cancel="(event247) => { permissionModalVisible=false; }">
                     <a-spin :spinning="permissionLoading">
                       <div class="permission-block">
                         <div class="permission-title">
                           {{ $t("account.settings.roleManager.menuPermission") }}</div>
                           <div class="menu-permission-panel">
                             <div class="menu-tree-pane">
-                              <a-tree :selectedKeys="selectedMenuKey?[selectedMenuKey]:[]" checkable="" :tree-data="permissionTree" :replaceFields="{title:&quot;displayLabel&quot;,key:&quot;value&quot;,children:&quot;children&quot;}" v-model="checkedKeys" @select="handleMenuSelect" @check="handleMenuCheck">
+                              <a-tree :selectedKeys="selectedMenuKey?[selectedMenuKey]:[]" checkable="" :tree-data="permissionTree" :replaceFields="{title:'displayLabel',key:'value',children:'children'}" v-model="checkedKeys" @select="handleMenuSelect" @check="handleMenuCheck">
                               </a-tree>
                             </div>
                             <div class="menu-operation-pane">
@@ -92,7 +92,7 @@
                                     </div>
                                   </template>
                                   <template v-else>
-                                    <a-empty :description="$t(&quot;account.settings.roleManager.menuPermission&quot;)">
+                                    <a-empty :description="$t('account.settings.roleManager.menuPermission')">
                                     </a-empty>
                                   </template>
                                 </div>
@@ -100,7 +100,7 @@
                             </div>
                           </a-spin>
                         </a-modal>
-                        <a-modal :title="$t(&quot;account.settings.roleManager.devicePermissionConfig&quot;)+&quot; - &quot;+currentRole.RoleName" :visible="devicePermissionModalVisible" width="680px" :bodyStyle="{height:&quot;520px&quot;,overflow:&quot;hidden&quot;}" :confirm-loading="devicePermissionSubmitLoading" @ok="handleDevicePermissionSubmit" @cancel="(event253) => { devicePermissionModalVisible=false; }">
+                        <a-modal :title="$t('account.settings.roleManager.devicePermissionConfig')+' - '+currentRole.RoleName" :visible="devicePermissionModalVisible" width="680px" :bodyStyle="{height:'520px',overflow:'hidden'}" :confirm-loading="devicePermissionSubmitLoading" @ok="handleDevicePermissionSubmit" @cancel="(event253) => { devicePermissionModalVisible=false; }">
                           <a-spin :spinning="devicePermissionLoading">
                             <div class="permission-block device-permission-block">
                               <div class="permission-title">
@@ -108,7 +108,7 @@
                                 <div class="device-permission-tip">
                                   {{ $t("account.settings.roleManager.devicePermissionTip") }}</div>
                                   <div class="device-tree-pane">
-                                    <a-tree checkable="" :tree-data="devicePermissionTree" :replaceFields="{title:&quot;text&quot;,key:&quot;key&quot;,children:&quot;children&quot;}" :selectable="false" v-model="checkedDeviceKeys" @check="handleDeviceCheck">
+                                    <a-tree checkable="" :tree-data="devicePermissionTree" :replaceFields="{title:'text',key:'key',children:'children'}" :selectable="false" v-model="checkedDeviceKeys" @check="handleDeviceCheck">
                                     </a-tree>
                                   </div>
                                 </div>

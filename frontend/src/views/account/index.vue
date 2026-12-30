@@ -1,15 +1,15 @@
 <template>
 <div class="page-header-index-wide">
-  <a-card :style="{height:&quot;100%&quot;}" :bordered="false" :bodyStyle="{padding:&quot;16px 0&quot;,height:&quot;100%&quot;}">
+  <a-card :style="{height:'100%'}" :bordered="false" :bodyStyle="{padding:'16px 0',height:'100%'}">
     <div :class="{mobile:isMobile}" class="account-settings-info-main">
       <div class="account-settings-info-left">
-        <a-menu :class="[&quot;avatar-menu&quot;]" :style="{border:&quot;0&quot;,width:isMobile?&quot;560px&quot;:&quot;auto&quot;}" :mode="isMobile?&quot;horizontal&quot;:&quot;inline&quot;" :selectedKeys="selectedKeys" type="inner">
-          <a-menu-item key="/account/settings/basic" :class="&quot;basic&quot;==openKeys?&quot;ant-menu-item ant-menu-item-selected&quot;:&quot;&quot;" @click="(event275) => (onOpenChange(&quot;basic&quot;))">
+        <a-menu :class="['avatar-menu']" :style="{border:'0',width:isMobile?'560px':'auto'}" :mode="isMobile?'horizontal':'inline'" :selectedKeys="selectedKeys" type="inner">
+          <a-menu-item key="/account/settings/basic" :class="'basic'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(event275) => (onOpenChange('basic'))">
             {{ " "+$t("account.settings.menuMap.basic")+" " }}</a-menu-item>
-            <a-menu-item key="/account/settings/security" :class="&quot;security&quot;==openKeys?&quot;ant-menu-item ant-menu-item-selected&quot;:&quot;&quot;" @click="(event277) => (onOpenChange(&quot;security&quot;))">
+            <a-menu-item key="/account/settings/security" :class="'security'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(event277) => (onOpenChange('security'))">
               {{ " "+$t("account.settings.menuMap.security")+" " }}</a-menu-item>
               <template v-if="isAdmin">
-                <a-menu-item key="/account/settings/device" :class="&quot;device&quot;==openKeys?&quot;ant-menu-item ant-menu-item-selected&quot;:&quot;&quot;" @click="(event279) => (onOpenChange(&quot;device&quot;))">
+                <a-menu-item key="/account/settings/device" :class="'device'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(event279) => (onOpenChange('device'))">
                   设备安全</a-menu-item>
                 </template>
                 <template v-else>
@@ -17,19 +17,19 @@
               </a-menu>
             </div>
             <div class="account-settings-info-right">
-              <template v-if="&quot;basic&quot;==openKeys">
+              <template v-if="'basic'==openKeys">
                 <basic-setting>
                 </basic-setting>
               </template>
               <template v-else>
               </template>
-              <template v-if="&quot;security&quot;==openKeys">
+              <template v-if="'security'==openKeys">
                 <security-setting>
                 </security-setting>
               </template>
               <template v-else>
               </template>
-              <template v-if="&quot;device&quot;==openKeys">
+              <template v-if="'device'==openKeys">
                 <device-security>
                 </device-security>
               </template>

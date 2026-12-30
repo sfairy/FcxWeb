@@ -1,5 +1,5 @@
 <template>
-<a-card :title="$t(&quot;ethernetip.pointList&quot;)">
+<a-card :title="$t('ethernetip.pointList')">
   <a-space class="operator">
     <a-button type="primary" icon="plus" v-auth="`add`" @click="openNew">
       {{ $t("ethernetip.addPoint") }}</a-button>
@@ -18,37 +18,37 @@
                   {{ $t("ethernetip.edit") }}</a>
                   <a-divider type="vertical">
                   </a-divider>
-                  <a-popconfirm :title="$t(&quot;ethernetip.confirmPointDelete&quot;)" v-auth="`delete`" @confirm="(event163) => (remove(slotIndex.uuid))">
+                  <a-popconfirm :title="$t('ethernetip.confirmPointDelete')" v-auth="`delete`" @confirm="(event163) => (remove(slotIndex.uuid))">
                     <a>
                       {{ $t("ethernetip.delete") }}</a>
                     </a-popconfirm>
                   </template>
                 </a-table>
-                <a-drawer :visible="visible" :title="editing?$t(&quot;ethernetip.editPoint&quot;):$t(&quot;ethernetip.addPoint&quot;)" width="720" :body-style="{paddingBottom:&quot;80px&quot;}" @close="close">
+                <a-drawer :visible="visible" :title="editing?$t('ethernetip.editPoint'):$t('ethernetip.addPoint')" width="720" :body-style="{paddingBottom:'80px'}" @close="close">
                   <a-form layout="vertical">
                     <a-row gutter="16">
                       <a-col span="12">
-                        <a-form-item :label="$t(&quot;ethernetip.name&quot;)" :validate-status="errors.name?&quot;error&quot;:&quot;&quot;" :help="errors.name">
+                        <a-form-item :label="$t('ethernetip.name')" :validate-status="errors.name?'error':''" :help="errors.name">
                           <a-input maxlength="250" v-model="form.name">
                           </a-input>
                         </a-form-item>
                       </a-col>
                       <a-col span="12">
-                        <a-form-item :label="$t(&quot;ethernetip.tagName&quot;)" :validate-status="errors.tagName?&quot;error&quot;:&quot;&quot;" :help="errors.tagName">
-                          <a-input maxlength="250" :placeholder="&quot;BIT&quot;===form.type?&quot;Program:Main.Status.3&quot;:&quot;ControllerTag&quot;" v-model="form.tagName">
+                        <a-form-item :label="$t('ethernetip.tagName')" :validate-status="errors.tagName?'error':''" :help="errors.tagName">
+                          <a-input maxlength="250" :placeholder="'BIT'===form.type?'Program:Main.Status.3':'ControllerTag'" v-model="form.tagName">
                           </a-input>
                         </a-form-item>
                       </a-col>
                     </a-row>
                     <a-row gutter="16">
                       <a-col span="12">
-                        <a-form-item :label="$t(&quot;ethernetip.dataType&quot;)" :validate-status="errors.type?&quot;error&quot;:&quot;&quot;" :help="errors.type">
+                        <a-form-item :label="$t('ethernetip.dataType')" :validate-status="errors.type?'error':''" :help="errors.type">
                           <a-select v-model="form.type" @change="changeDataType">
                           </a-select>
                         </a-form-item>
                       </a-col>
                       <a-col span="12">
-                        <a-form-item :label="$t(&quot;ethernetip.auth&quot;)" :validate-status="errors.auth?&quot;error&quot;:&quot;&quot;" :help="errors.auth">
+                        <a-form-item :label="$t('ethernetip.auth')" :validate-status="errors.auth?'error':''" :help="errors.auth">
                           <a-select v-model="form.auth">
                             <a-select-option value="ReadOnly">
                               {{ $t("ethernetip.readOnly") }}</a-select-option>
@@ -62,15 +62,15 @@
                           </a-row>
                           <a-row gutter="16">
                             <a-col span="12">
-                              <a-form-item :label="$t(&quot;ethernetip.unit&quot;)" :validate-status="errors.unit?&quot;error&quot;:&quot;&quot;" :help="errors.unit">
+                              <a-form-item :label="$t('ethernetip.unit')" :validate-status="errors.unit?'error':''" :help="errors.unit">
                                 <a-input maxlength="250" v-model="form.unit">
                                 </a-input>
                               </a-form-item>
                             </a-col>
                             <template v-if="numericTypes.includes(form.type)">
                               <a-col span="12">
-                                <a-form-item :label="$t(&quot;fins.conversion&quot;)" :validate-status="errors.conversionExpression?&quot;error&quot;:&quot;&quot;" :help="errors.conversionExpression">
-                                  <a-input maxlength="250" :placeholder="$t(&quot;fins.conversionPlaceholder&quot;)" v-model="form.conversionExpression">
+                                <a-form-item :label="$t('fins.conversion')" :validate-status="errors.conversionExpression?'error':''" :help="errors.conversionExpression">
+                                  <a-input maxlength="250" :placeholder="$t('fins.conversionPlaceholder')" v-model="form.conversionExpression">
                                   </a-input>
                                 </a-form-item>
                               </a-col>
@@ -80,7 +80,7 @@
                           </a-row>
                           <a-row gutter="16">
                             <a-col span="12">
-                              <a-form-item :label="$t(&quot;dataModel.editData.dataAlarm&quot;)">
+                              <a-form-item :label="$t('dataModel.editData.dataAlarm')">
                                 <a-select v-model="alarmStatus" @change="alarmCharge">
                                   <a-select-option value="1">
                                     {{ $t("dataModel.editData.dataAlarmYes") }}</a-select-option>
@@ -90,7 +90,7 @@
                                   </a-form-item>
                                 </a-col>
                                 <a-col span="12">
-                                  <a-form-item :label="$t(&quot;dataModel.editData.dataRecord&quot;)">
+                                  <a-form-item :label="$t('dataModel.editData.dataRecord')">
                                     <a-select v-model="recordStatus" @change="recordCharge">
                                       <a-select-option value="1">
                                         {{ $t("dataModel.editData.dataAlarmYes") }}</a-select-option>
@@ -103,7 +103,7 @@
                                   <template v-if="alarmStatus">
                                     <a-row gutter="16">
                                       <a-col span="12">
-                                        <a-form-item :label="$t(&quot;dataModel.AlarmLevel&quot;)" :validate-status="errors.alarmLevel?&quot;error&quot;:&quot;&quot;" :help="errors.alarmLevel">
+                                        <a-form-item :label="$t('dataModel.AlarmLevel')" :validate-status="errors.alarmLevel?'error':''" :help="errors.alarmLevel">
                                           <a-select v-model="form.alarmLevel">
                                             <a-select-option value="0">
                                               {{ $t("dataModel.alarm.Tips") }}</a-select-option>
@@ -119,13 +119,13 @@
                                                   </a-form-item>
                                                 </a-col>
                                                 <a-col span="12">
-                                                  <a-form-item :label="$t(&quot;dataModel.editData.AlarmMessage&quot;)" :validate-status="errors.AlarmMessage?&quot;error&quot;:&quot;&quot;" :help="errors.AlarmMessage">
+                                                  <a-form-item :label="$t('dataModel.editData.AlarmMessage')" :validate-status="errors.AlarmMessage?'error':''" :help="errors.AlarmMessage">
                                                     <a-input maxlength="250" v-model="form.AlarmMessage">
                                                     </a-input>
                                                   </a-form-item>
                                                 </a-col>
                                                 <a-col span="12">
-                                                  <a-form-item :label="$t(&quot;dataModel.editData.AlarmClearMessage&quot;)" :validate-status="errors.AlarmClearMessage?&quot;error&quot;:&quot;&quot;" :help="errors.AlarmClearMessage">
+                                                  <a-form-item :label="$t('dataModel.editData.AlarmClearMessage')" :validate-status="errors.AlarmClearMessage?'error':''" :help="errors.AlarmClearMessage">
                                                     <a-input maxlength="250" v-model="form.AlarmClearMessage">
                                                     </a-input>
                                                   </a-form-item>
@@ -137,7 +137,7 @@
                                             <template v-if="recordStatus">
                                               <a-row gutter="16">
                                                 <a-col span="12">
-                                                  <a-form-item :label="$t(&quot;dataModel.dataRecordType&quot;)" :validate-status="errors.RecordType?&quot;error&quot;:&quot;&quot;" :help="errors.RecordType">
+                                                  <a-form-item :label="$t('dataModel.dataRecordType')" :validate-status="errors.RecordType?'error':''" :help="errors.RecordType">
                                                     <a-select v-model="form.RecordType">
                                                       <a-select-option value="1">
                                                         {{ $t("dataModel.dataRecordTimely") }}</a-select-option>
@@ -152,7 +152,7 @@
                                                         </a-col>
                                                         <template v-if="0===form.RecordType||3===form.RecordType">
                                                           <a-col span="12">
-                                                            <a-form-item :label="0===form.RecordType?$t(&quot;dataModel.dataRecordChargeValue&quot;):$t(&quot;dataModel.dataRecordChangeRateValue&quot;)" :validate-status="errors.RecordDataCharge?&quot;error&quot;:&quot;&quot;" :help="errors.RecordDataCharge">
+                                                            <a-form-item :label="0===form.RecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')" :validate-status="errors.RecordDataCharge?'error':''" :help="errors.RecordDataCharge">
                                                               <a-input maxlength="250" v-model="form.RecordDataCharge">
                                                               </a-input>
                                                             </a-form-item>
@@ -162,7 +162,7 @@
                                                         </template>
                                                         <template v-if="1===form.RecordType">
                                                           <a-col span="12">
-                                                            <a-form-item :label="$t(&quot;dataModel.editData.dataRecordTime&quot;)" :validate-status="errors.recordInterval?&quot;error&quot;:&quot;&quot;" :help="errors.recordInterval">
+                                                            <a-form-item :label="$t('dataModel.editData.dataRecordTime')" :validate-status="errors.recordInterval?'error':''" :help="errors.recordInterval">
                                                               <a-input-number min="1" v-model="form.recordInterval" class="full-width">
                                                               </a-input-number>
                                                             </a-form-item>
@@ -174,7 +174,7 @@
                                                     </template>
                                                     <template v-else>
                                                     </template>
-                                                    <a-form-item :label="$t(&quot;ethernetip.description&quot;)" :validate-status="errors.Description?&quot;error&quot;:&quot;&quot;" :help="errors.Description">
+                                                    <a-form-item :label="$t('ethernetip.description')" :validate-status="errors.Description?'error':''" :help="errors.Description">
                                                       <a-textarea rows="3" maxlength="250" v-model="form.Description">
                                                       </a-textarea>
                                                     </a-form-item>

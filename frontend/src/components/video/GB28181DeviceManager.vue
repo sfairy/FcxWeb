@@ -27,7 +27,7 @@
                     <div class="gb-metric-label">
                       {{ $t("SystemParams.GB28181Server.Status") }}</div>
                       <div class="gb-metric-value">
-                        <a-tag :color="status.running?&quot;green&quot;:&quot;red&quot;">
+                        <a-tag :color="status.running?'green':'red'">
                           {{ " "+(status.running?$t("SystemParams.GB28181Server.Running"):$t("SystemParams.GB28181Server.Stopped"))+" " }}
                         </a-tag>
                         <template v-if="!status.running&&status.lastError">
@@ -91,7 +91,7 @@
                                   </a-radio-group>
                                 </div>
                                 <div class="gb-device-list">
-                                  <div :class="{&quot;gb-device-item-active&quot;:!selectedDeviceId}" class="gb-device-item gb-device-item-all" @click="(event441) => (selectDevice(&quot;&quot;))">
+                                  <div :class="{'gb-device-item-active':!selectedDeviceId}" class="gb-device-item gb-device-item-all" @click="(event441) => (selectDevice(''))">
                                     <span class="gb-device-item-title">
                                       {{ $t("SystemParams.GB28181Server.AllDevices") }}</span>
                                       <span class="gb-device-item-count">
@@ -99,9 +99,9 @@
                                       </span>
                                     </div>
                                     <template v-for="event443 in pagedDevices">
-                                      <div :key="event443.deviceId" :class="{&quot;gb-device-item-active&quot;:selectedDeviceId===event443.deviceId}" class="gb-device-item" @click="(event445) => (selectDevice(event443.deviceId))">
+                                      <div :key="event443.deviceId" :class="{'gb-device-item-active':selectedDeviceId===event443.deviceId}" class="gb-device-item" @click="(event445) => (selectDevice(event443.deviceId))">
                                         <div class="gb-device-item-head">
-                                          <span :class="event443.online?&quot;gb-status-dot-online&quot;:&quot;gb-status-dot-offline&quot;" class="gb-status-dot">
+                                          <span :class="event443.online?'gb-status-dot-online':'gb-status-dot-offline'" class="gb-status-dot">
                                           </span>
                                           <span :title="event443.deviceId" class="gb-device-item-code">
                                             {{ event443.deviceId }}</span>
@@ -124,7 +124,7 @@
                                                     {{ $t("SystemParams.GB28181Server.EditToDeviceLibrary") }}</a>
                                                     <a-divider type="vertical">
                                                     </a-divider>
-                                                    <a-popconfirm :title="$t(&quot;SystemParams.GB28181Server.UnregisterConfirm&quot;)" @confirm="(event451) => (unregister(event443))">
+                                                    <a-popconfirm :title="$t('SystemParams.GB28181Server.UnregisterConfirm')" @confirm="(event451) => (unregister(event443))">
                                                       <a style="color: #f5222d">
                                                         {{ $t("SystemParams.GB28181Server.Unregister") }}</a>
                                                       </a-popconfirm>
@@ -140,7 +140,7 @@
                                               </template>
                                             </div>
                                             <div class="gb-pane-pager">
-                                              <a-pagination size="small" :current="devicePage" :page-size="devicePageSize" :total="filteredDevices.length" :show-size-changer="true" :page-size-options="[&quot;20&quot;,&quot;50&quot;,&quot;100&quot;]" :show-total="showTotal($t(&quot;SystemParams.GB28181Server.TotalDevices&quot;))" @change="onDevicePageChange" @showSizeChange="onDevicePageChange">
+                                              <a-pagination size="small" :current="devicePage" :page-size="devicePageSize" :total="filteredDevices.length" :show-size-changer="true" :page-size-options="['20','50','100']" :show-total="showTotal($t('SystemParams.GB28181Server.TotalDevices'))" @change="onDevicePageChange" @showSizeChange="onDevicePageChange">
                                               </a-pagination>
                                             </div>
                                           </div>
@@ -158,7 +158,7 @@
                                                     {{ $t("SystemParams.GB28181Server.TotalChannels")+": "+channelTotal }}
                                                   </span>
                                                   <template v-if="selectedDeviceId">
-                                                    <a @click="(event453) => (selectDevice(&quot;&quot;))">
+                                                    <a @click="(event453) => (selectDevice(''))">
                                                       {{ $t("SystemParams.GB28181Server.AllDevices") }}</a>
                                                     </template>
                                                     <template v-else>
@@ -206,7 +206,7 @@
                                                                 </template>
                                                               </a-table>
                                                               <div class="gb-table-pager">
-                                                                <a-pagination size="small" :current="channelPage" :page-size="channelPageSize" :total="channelTotal" :show-size-changer="true" :page-size-options="[&quot;20&quot;,&quot;50&quot;,&quot;100&quot;]" :show-total="showTotal($t(&quot;SystemParams.GB28181Server.TotalChannels&quot;))" @change="onChannelPageChange" @showSizeChange="onChannelPageChange">
+                                                                <a-pagination size="small" :current="channelPage" :page-size="channelPageSize" :total="channelTotal" :show-size-changer="true" :page-size-options="['20','50','100']" :show-total="showTotal($t('SystemParams.GB28181Server.TotalChannels'))" @change="onChannelPageChange" @showSizeChange="onChannelPageChange">
                                                                 </a-pagination>
                                                               </div>
                                                             </div>
@@ -233,12 +233,12 @@
                                                                     </LivePlayer>
                                                                   </template>
                                                                   <template v-else>
-                                                                    <template v-if="playerUrl&&&quot;hls&quot;===playerProtocol">
+                                                                    <template v-if="playerUrl&&'hls'===playerProtocol">
                                                                       <GB28181HLSPlayer :key="playerUrl" :play-url="playerUrl" :video-title="playerTitle" @error="onPlayerError" @play="onPlayerPlay">
                                                                       </GB28181HLSPlayer>
                                                                     </template>
                                                                     <template v-else>
-                                                                      <template v-if="playerUrl&&&quot;webrtc&quot;===playerProtocol">
+                                                                      <template v-if="playerUrl&&'webrtc'===playerProtocol">
                                                                         <GB28181WebRTCPlayer :key="playerUrl" :offer-url="playerUrl" :video-title="playerTitle" @error="onPlayerError" @play="onPlayerPlay">
                                                                         </GB28181WebRTCPlayer>
                                                                       </template>
@@ -246,7 +246,7 @@
                                                                       </template>
                                                                     </template>
                                                                   </template>
-                                                                  <template v-if="&quot;rtmp&quot;===playerProtocol">
+                                                                  <template v-if="'rtmp'===playerProtocol">
                                                                     <div class="gb-player-error">
                                                                       <div>
                                                                         {{ $t("SystemParams.GB28181Server.RTMPExternalTip") }}</div>
@@ -337,11 +337,11 @@
                                                                                                                         </template>
                                                                                                                       </div>
                                                                                                                       <div class="gb-ptz-inputs">
-                                                                                                                        <a-input-number size="small" :placeholder="$t(&quot;SystemParams.GB28181Server.PTPanAngle&quot;)" v-model="ptzPrecise.pan" style="width: 115px">
+                                                                                                                        <a-input-number size="small" :placeholder="$t('SystemParams.GB28181Server.PTPanAngle')" v-model="ptzPrecise.pan" style="width: 115px">
                                                                                                                         </a-input-number>
-                                                                                                                        <a-input-number size="small" :placeholder="$t(&quot;SystemParams.GB28181Server.PTTiltAngle&quot;)" v-model="ptzPrecise.tilt" style="width: 115px">
+                                                                                                                        <a-input-number size="small" :placeholder="$t('SystemParams.GB28181Server.PTTiltAngle')" v-model="ptzPrecise.tilt" style="width: 115px">
                                                                                                                         </a-input-number>
-                                                                                                                        <a-input-number size="small" :placeholder="$t(&quot;SystemParams.GB28181Server.PTZZoomMultiple&quot;)" v-model="ptzPrecise.zoom" style="width: 115px">
+                                                                                                                        <a-input-number size="small" :placeholder="$t('SystemParams.GB28181Server.PTZZoomMultiple')" v-model="ptzPrecise.zoom" style="width: 115px">
                                                                                                                         </a-input-number>
                                                                                                                         <a-button size="small" type="primary" :loading="ptzSubmitting" @click="submitPTZPrecise">
                                                                                                                           {{ " "+$t("SystemParams.GB28181Server.PTZPreciseGo")+" " }}</a-button>
@@ -356,9 +356,9 @@
                                                                                                                   <template v-else>
                                                                                                                   </template>
                                                                                                                 </a-modal>
-                                                                                                                <a-modal :title="$t(&quot;SystemParams.GB28181Server.EventCenter&quot;)" width="1000" footer="" :destroyOnClose="true" v-model="eventVisible">
+                                                                                                                <a-modal :title="$t('SystemParams.GB28181Server.EventCenter')" width="1000" footer="" :destroyOnClose="true" v-model="eventVisible">
                                                                                                                   <div class="gb-event-toolbar">
-                                                                                                                    <a-select size="small" allow-clear="" :placeholder="$t(&quot;SystemParams.GB28181Server.AllDevices&quot;)" v-model="eventDeviceId" style="width: 260px">
+                                                                                                                    <a-select size="small" allow-clear="" :placeholder="$t('SystemParams.GB28181Server.AllDevices')" v-model="eventDeviceId" style="width: 260px">
                                                                                                                     </a-select>
                                                                                                                     <a-select size="small" v-model="eventType" style="width: 160px">
                                                                                                                       <a-select-option value="MobilePosition">
@@ -382,13 +382,13 @@
                                                                                                                           <template v-else>
                                                                                                                           </template>
                                                                                                                           <a-tabs size="small" v-model="eventTab">
-                                                                                                                            <a-tab-pane key="alarm" :tab="$t(&quot;SystemParams.GB28181Server.AlarmChannel&quot;)">
+                                                                                                                            <a-tab-pane key="alarm" :tab="$t('SystemParams.GB28181Server.AlarmChannel')">
                                                                                                                               <a-table row-key="ID" size="small" :columns="alarmEventColumns" :data-source="alarmEvents" :pagination="{pageSize:10}" :loading="eventLoading">
                                                                                                                                 <template #happenTime="slotProps">
                                                                                                                                   {{ formatTime(slotProps) }}</template>
                                                                                                                                 </a-table>
                                                                                                                               </a-tab-pane>
-                                                                                                                              <a-tab-pane key="position" :tab="$t(&quot;SystemParams.GB28181Server.PositionReport&quot;)">
+                                                                                                                              <a-tab-pane key="position" :tab="$t('SystemParams.GB28181Server.PositionReport')">
                                                                                                                                 <a-table row-key="ID" size="small" :columns="positionColumns" :data-source="positionEvents" :pagination="{pageSize:10}" :loading="eventLoading">
                                                                                                                                   <template #happenTime="slotProps">
                                                                                                                                     {{ formatTime(slotProps) }}</template>
@@ -397,7 +397,7 @@
                                                                                                                               </a-tabs>
                                                                                                                             </a-modal>
                                                                                                                             <a-modal :title="channelAnalysisTitle" width="560" :mask-closable="false" :destroyOnClose="true" v-model="channelAnalysisVisible" @cancel="closeChannelAnalysis">
-                                                                                                                              <a-alert type="info" show-icon="" :message="$t(&quot;SystemParams.GB28181Server.ChannelAnalysisHint&quot;)" style="margin-bottom: 12px">
+                                                                                                                              <a-alert type="info" show-icon="" :message="$t('SystemParams.GB28181Server.ChannelAnalysisHint')" style="margin-bottom: 12px">
                                                                                                                               </a-alert>
                                                                                                                               <a-spin :spinning="channelAnalysisLoading">
                                                                                                                                 <div class="gb-analysis-row">
@@ -436,7 +436,7 @@
                                                                                                                                     </a-spin>
                                                                                                                                     <template>
                                                                                                                                       <template v-if="channelAnalysisConfigured">
-                                                                                                                                        <a-popconfirm :title="$t(&quot;SystemParams.GB28181Server.ChannelAnalysisDeleteConfirm&quot;)" @confirm="deleteChannelAnalysis">
+                                                                                                                                        <a-popconfirm :title="$t('SystemParams.GB28181Server.ChannelAnalysisDeleteConfirm')" @confirm="deleteChannelAnalysis">
                                                                                                                                           <a-button type="danger" :loading="channelAnalysisSaving" style="float: left">
                                                                                                                                             {{ " "+$t("SystemParams.GB28181Server.ChannelAnalysisClear")+" " }}
                                                                                                                                           </a-button>

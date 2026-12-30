@@ -46,7 +46,7 @@
                       </template>
                       <template #filterDropdown="slotProps">
                         <div style="padding: 8px">
-                          <a-input :placeholder="&quot;Search &quot;.concat(value244.dataIndex)" :value="value241[0]" v-ant-ref="function(event251){return searchInput=event251;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(event253) => (value240(event253.target.value?[event253.target.value]:[]))" @pressEnter="() => (handleSearch(value241,value242,dataIndex))">
+                          <a-input :placeholder="'Search '.concat(value244.dataIndex)" :value="value241[0]" v-ant-ref="function(event251){return searchInput=event251;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(event253) => (value240(event253.target.value?[event253.target.value]:[]))" @pressEnter="() => (handleSearch(value241,value242,dataIndex))">
                           </a-input>
                           <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(value241,value242,dataIndex))">
                             {{ " "+$t("readData.Search")+" " }}</a-button>
@@ -55,13 +55,13 @@
                             </div>
                           </template>
                           <template #filterIcon="slotProps">
-                            <a-icon :style="{color:slotProps?&quot;#108ee9&quot;:void 0}" type="search">
+                            <a-icon :style="{color:slotProps?'#108ee9':void 0}" type="search">
                             </a-icon>
                           </template>
                           <template #oidName="slotProps">
                             <template v-if="searchText&&searchedColumn===slotMeta.dataIndex">
                               <span>
-                                <template v-for="(event265, event266) in slotProps.toString().split(new RegExp(&quot;(?<=&quot;.concat(searchText,&quot;)|(?=&quot;).concat(searchText,&quot;)&quot;),&quot;i&quot;))">
+                                <template v-for="(event265, event266) in slotProps.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
                                   <template v-if="event265.toLowerCase()===searchText.toLowerCase()">
                                     <mark :key="event266" class="highlight">
                                       {{ $t(event265) }}</mark>
@@ -88,24 +88,24 @@
                               </a-spin>
                               <div>
                                 <a-spin size="large" :spinning="ShowRegisterLoading" tip="Loading..." style="z-index: 9999; margin-top: -600px">
-                                  <a-drawer :title="isEditRegisterTrue?$t(&quot;dataModel.EditDataModel&quot;):$t(&quot;dataModel.modbusModel.add&quot;)" width="720" :visible="editVisible" :body-style="{paddingBottom:&quot;80px&quot;}" @close="onClose">
+                                  <a-drawer :title="isEditRegisterTrue?$t('dataModel.EditDataModel'):$t('dataModel.modbusModel.add')" width="720" :visible="editVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
                                     <a-form :form="EditForm" layout="vertical">
                                       <a-row gutter="16">
                                         <a-col span="10">
-                                          <a-form-item :label="$t(&quot;dataModel.editData.dataName&quot;)">
-                                            <a-input v-decorator="[&quot;name&quot;,{rules:[{required:true,validator:isValidateTxtNonSpec,message:$t(&quot;device.deviceNameVal&quot;)}]}]">
+                                          <a-form-item :label="$t('dataModel.editData.dataName')">
+                                            <a-input v-decorator="['name',{rules:[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal')}]}]">
                                             </a-input>
                                           </a-form-item>
                                         </a-col>
                                         <a-col span="6">
-                                          <a-form-item :label="$t(&quot;dataModel.modbusModel.RegisterAddr&quot;)">
-                                            <a-input v-decorator="[&quot;registerAddress&quot;,{rules:[{required:true,message:$t(&quot;dataModel.modbusModel.RegisterAddr&quot;)}]}]">
+                                          <a-form-item :label="$t('dataModel.modbusModel.RegisterAddr')">
+                                            <a-input v-decorator="['registerAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.RegisterAddr')}]}]">
                                             </a-input>
                                           </a-form-item>
                                         </a-col>
                                         <a-col span="8">
-                                          <a-form-item :label="$t(&quot;dataModel.editData.dataType&quot;)">
-                                            <a-select autocomplete="autocomplete" v-decorator="[&quot;dataType&quot;,{rules:[{required:true,message:$t(&quot;dataModel.editData.dataType&quot;)}]}]" @change="changeDataType">
+                                          <a-form-item :label="$t('dataModel.editData.dataType')">
+                                            <a-select autocomplete="autocomplete" v-decorator="['dataType',{rules:[{required:true,message:$t('dataModel.editData.dataType')}]}]" @change="changeDataType">
                                               <a-select-option value="Short">
                                                 Signed</a-select-option>
                                                 <a-select-option value="Unsigned short">
@@ -123,10 +123,10 @@
                                                     </a-col>
                                                   </a-row>
                                                   <a-row gutter="16">
-                                                    <template v-if="&quot;Long&quot;==dataType||&quot;Float&quot;==dataType">
+                                                    <template v-if="'Long'==dataType||'Float'==dataType">
                                                       <a-col span="12">
-                                                        <a-form-item :label="$t(&quot;dataModel.editData.DataOrder&quot;)">
-                                                          <a-select autocomplete="autocomplete" v-decorator="[&quot;ByteOrder&quot;,{rules:[{required:false,message:$t(&quot;dataModel.editData.DataOrder&quot;)}]}]">
+                                                        <a-form-item :label="$t('dataModel.editData.DataOrder')">
+                                                          <a-select autocomplete="autocomplete" v-decorator="['ByteOrder',{rules:[{required:false,message:$t('dataModel.editData.DataOrder')}]}]">
                                                             <a-select-option value="ABCD">
                                                               ABCD</a-select-option>
                                                               <a-select-option value="CDAB">
@@ -137,18 +137,18 @@
                                                                     DCBA</a-select-option>
                                                                   </a-select>
                                                                 </a-form-item>
-                                                                <a-form-item :label="$t(&quot;dataModel.editData.floatCount&quot;)">
-                                                                  <a-input autocomplete="autocomplete" v-decorator="[&quot;FloatAccuracy&quot;,{rules:[{required:false,message:$t(&quot;dataModel.editData.floatCount&quot;)}],initialValue:&quot;2&quot;}]">
+                                                                <a-form-item :label="$t('dataModel.editData.floatCount')">
+                                                                  <a-input autocomplete="autocomplete" v-decorator="['FloatAccuracy',{rules:[{required:false,message:$t('dataModel.editData.floatCount')}],initialValue:'2'}]">
                                                                   </a-input>
                                                                 </a-form-item>
                                                               </a-col>
                                                             </template>
                                                             <template v-else>
                                                             </template>
-                                                            <template v-if="&quot;Long64&quot;==dataType||&quot;Float64&quot;==dataType">
+                                                            <template v-if="'Long64'==dataType||'Float64'==dataType">
                                                               <a-col span="12">
-                                                                <a-form-item :label="$t(&quot;dataModel.editData.DataOrder&quot;)">
-                                                                  <a-select autocomplete="autocomplete" v-decorator="[&quot;ByteOrder&quot;,{rules:[{required:false,message:$t(&quot;dataModel.editData.DataOrder&quot;)}]}]">
+                                                                <a-form-item :label="$t('dataModel.editData.DataOrder')">
+                                                                  <a-select autocomplete="autocomplete" v-decorator="['ByteOrder',{rules:[{required:false,message:$t('dataModel.editData.DataOrder')}]}]">
                                                                     <a-select-option value="ABCDEFGH">
                                                                       ABCDEFGH</a-select-option>
                                                                       <a-select-option value="GHEFCDAB">
@@ -159,8 +159,8 @@
                                                                             HGFEDCBA</a-select-option>
                                                                           </a-select>
                                                                         </a-form-item>
-                                                                        <a-form-item :label="$t(&quot;dataModel.editData.floatCount&quot;)">
-                                                                          <a-input autocomplete="autocomplete" v-decorator="[&quot;FloatAccuracy&quot;,{rules:[{required:false,message:$t(&quot;dataModel.editData.floatCount&quot;)}],initialValue:&quot;2&quot;}]">
+                                                                        <a-form-item :label="$t('dataModel.editData.floatCount')">
+                                                                          <a-input autocomplete="autocomplete" v-decorator="['FloatAccuracy',{rules:[{required:false,message:$t('dataModel.editData.floatCount')}],initialValue:'2'}]">
                                                                           </a-input>
                                                                         </a-form-item>
                                                                       </a-col>
@@ -168,20 +168,20 @@
                                                                     <template v-else>
                                                                     </template>
                                                                     <a-col span="12">
-                                                                      <a-form-item :label="$t(&quot;dataModel.modbusModel.ConversionExpression&quot;)">
+                                                                      <a-form-item :label="$t('dataModel.modbusModel.ConversionExpression')">
                                                                         <a-tooltip placement="top">
                                                                           <template>
                                                                             <span>
                                                                               {{ $t("dataModel.modbusModel.ConversionExpressionTips") }}</span>
                                                                             </template>
-                                                                            <a-input autocomplete="autocomplete" v-decorator="[&quot;ConversionExpression&quot;,{rules:[{required:false,message:$t(&quot;dataModel.modbusModel.ConversionExpression&quot;)}]}]">
+                                                                            <a-input autocomplete="autocomplete" v-decorator="['ConversionExpression',{rules:[{required:false,message:$t('dataModel.modbusModel.ConversionExpression')}]}]">
                                                                             </a-input>
                                                                           </a-tooltip>
                                                                         </a-form-item>
                                                                       </a-col>
                                                                       <a-col span="12">
-                                                                        <a-form-item :label="$t(&quot;dataModel.editData.dataAuth&quot;)">
-                                                                          <a-select autocomplete="autocomplete" v-decorator="[&quot;dataAuth&quot;,{rules:[{required:true,message:$t(&quot;dataModel.editData.dataAuth&quot;)}]}]">
+                                                                        <a-form-item :label="$t('dataModel.editData.dataAuth')">
+                                                                          <a-select autocomplete="autocomplete" v-decorator="['dataAuth',{rules:[{required:true,message:$t('dataModel.editData.dataAuth')}]}]">
                                                                             <a-select-option value="ReadOnly">
                                                                               ReadOnly</a-select-option>
                                                                               <a-select-option value="ReadWrite">
@@ -190,19 +190,19 @@
                                                                             </a-form-item>
                                                                           </a-col>
                                                                           <a-col span="12">
-                                                                            <a-form-item :label="$t(&quot;dataModel.editData.dataUnit&quot;)">
-                                                                              <a-input autocomplete="autocomplete" v-decorator="[&quot;dataUnit&quot;,{rules:[{required:false,message:$t(&quot;dataModel.editData.dataUnit&quot;)}]}]">
+                                                                            <a-form-item :label="$t('dataModel.editData.dataUnit')">
+                                                                              <a-input autocomplete="autocomplete" v-decorator="['dataUnit',{rules:[{required:false,message:$t('dataModel.editData.dataUnit')}]}]">
                                                                               </a-input>
                                                                             </a-form-item>
                                                                           </a-col>
                                                                           <a-col span="12">
-                                                                            <a-form-item :label="$t(&quot;dataModel.editData.dataAlarm&quot;)">
+                                                                            <a-form-item :label="$t('dataModel.editData.dataAlarm')">
                                                                               <a-tooltip placement="top">
                                                                                 <template>
                                                                                   <span>
                                                                                     {{ $t("dataModel.editData.dataAlarmTips") }}</span>
                                                                                   </template>
-                                                                                  <a-select autocomplete="autocomplete" v-decorator="[&quot;dataAlarm&quot;,{rules:[{required:true,message:$t(&quot;dataModel.editData.dataAlarm&quot;)}]}]" @change="alarmCharge">
+                                                                                  <a-select autocomplete="autocomplete" v-decorator="['dataAlarm',{rules:[{required:true,message:$t('dataModel.editData.dataAlarm')}]}]" @change="alarmCharge">
                                                                                     <a-select-option value="1">
                                                                                       {{ $t("dataModel.editData.dataAlarmYes") }}</a-select-option>
                                                                                       <a-select-option value="0">
@@ -214,8 +214,8 @@
                                                                                 <template v-if="alarmStatus">
                                                                                   <div>
                                                                                     <a-col span="12">
-                                                                                      <a-form-item :label="$t(&quot;dataModel.AlarmLevel&quot;)">
-                                                                                        <a-select autocomplete="autocomplete" v-decorator="[&quot;AlarmLevel&quot;,{rules:[{required:true,message:$t(&quot;dataModel.AlarmLevel&quot;)}]}]">
+                                                                                      <a-form-item :label="$t('dataModel.AlarmLevel')">
+                                                                                        <a-select autocomplete="autocomplete" v-decorator="['AlarmLevel',{rules:[{required:true,message:$t('dataModel.AlarmLevel')}]}]">
                                                                                           <a-select-option value="0">
                                                                                             {{ $t("dataModel.alarm.Tips") }}</a-select-option>
                                                                                             <a-select-option value="1">
@@ -230,14 +230,14 @@
                                                                                                 </a-form-item>
                                                                                               </a-col>
                                                                                               <a-col span="12">
-                                                                                                <a-form-item :label="$t(&quot;dataModel.editData.AlarmMessage&quot;)">
-                                                                                                  <a-input autocomplete="autocomplete" v-decorator="[&quot;AlarmMessage&quot;,{rules:[{required:true,message:$t(&quot;dataModel.editData.AlarmMessage&quot;)}]}]">
+                                                                                                <a-form-item :label="$t('dataModel.editData.AlarmMessage')">
+                                                                                                  <a-input autocomplete="autocomplete" v-decorator="['AlarmMessage',{rules:[{required:true,message:$t('dataModel.editData.AlarmMessage')}]}]">
                                                                                                   </a-input>
                                                                                                 </a-form-item>
                                                                                               </a-col>
                                                                                               <a-col span="12">
-                                                                                                <a-form-item :label="$t(&quot;dataModel.editData.AlarmClearMessage&quot;)">
-                                                                                                  <a-input autocomplete="autocomplete" v-decorator="[&quot;AlarmClearMessage&quot;,{rules:[{required:false,message:$t(&quot;dataModel.editData.AlarmClearMessage&quot;)}]}]">
+                                                                                                <a-form-item :label="$t('dataModel.editData.AlarmClearMessage')">
+                                                                                                  <a-input autocomplete="autocomplete" v-decorator="['AlarmClearMessage',{rules:[{required:false,message:$t('dataModel.editData.AlarmClearMessage')}]}]">
                                                                                                   </a-input>
                                                                                                 </a-form-item>
                                                                                               </a-col>
@@ -246,8 +246,8 @@
                                                                                           <template v-else>
                                                                                             <div>
                                                                                               <a-col span="12">
-                                                                                                <a-form-item :label="$t(&quot;dataModel.editData.dataRecord&quot;)">
-                                                                                                  <a-select autocomplete="autocomplete" v-decorator="[&quot;dataRecord&quot;,{rules:[{required:true,message:$t(&quot;dataModel.editData.dataRecord&quot;)}]}]" @change="recordCharge">
+                                                                                                <a-form-item :label="$t('dataModel.editData.dataRecord')">
+                                                                                                  <a-select autocomplete="autocomplete" v-decorator="['dataRecord',{rules:[{required:true,message:$t('dataModel.editData.dataRecord')}]}]" @change="recordCharge">
                                                                                                     <a-select-option value="1" selectd="">
                                                                                                       {{ $t("dataModel.editData.dataAlarmYes") }}</a-select-option>
                                                                                                       <a-select-option value="0">
@@ -257,8 +257,8 @@
                                                                                                   </a-col>
                                                                                                   <template v-if="recordStatus">
                                                                                                     <a-col span="12">
-                                                                                                      <a-form-item :label="$t(&quot;dataModel.dataRecordType&quot;)">
-                                                                                                        <a-select autocomplete="autocomplete" v-decorator="[&quot;dataRecordType&quot;,{rules:[{required:true,message:$t(&quot;dataModel.dataRecordType&quot;)}],initialValue:&quot;0&quot;}]" @change="chargeDataRecordType">
+                                                                                                      <a-form-item :label="$t('dataModel.dataRecordType')">
+                                                                                                        <a-select autocomplete="autocomplete" v-decorator="['dataRecordType',{rules:[{required:true,message:$t('dataModel.dataRecordType')}],initialValue:'0'}]" @change="chargeDataRecordType">
                                                                                                           <a-select-option value="1">
                                                                                                             {{ $t("dataModel.dataRecordTimely") }}</a-select-option>
                                                                                                             <a-select-option value="0">
@@ -279,16 +279,16 @@
                                                                                                             </template>
                                                                                                             <template v-else>
                                                                                                               <a-col span="12">
-                                                                                                                <a-form-item :label="0==DataRecordType?$t(&quot;dataModel.dataRecordChargeValue&quot;):$t(&quot;dataModel.dataRecordChangeRateValue&quot;)">
-                                                                                                                  <a-input min="1" autocomplete="autocomplete" v-decorator="[&quot;dataRecordChargeValue&quot;,{rules:[{required:true,message:$t(&quot;dataModel.dataRecordChargeValue&quot;)}]}]" style="width: 100%">
+                                                                                                                <a-form-item :label="0==DataRecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
+                                                                                                                  <a-input min="1" autocomplete="autocomplete" v-decorator="['dataRecordChargeValue',{rules:[{required:true,message:$t('dataModel.dataRecordChargeValue')}]}]" style="width: 100%">
                                                                                                                   </a-input>
                                                                                                                 </a-form-item>
                                                                                                               </a-col>
                                                                                                             </template>
                                                                                                             <template v-if="recordStatus&&1==DataRecordType">
                                                                                                               <a-col span="12">
-                                                                                                                <a-form-item :label="$t(&quot;dataModel.editData.dataRecordTime&quot;)">
-                                                                                                                  <a-input-number min="1" autocomplete="autocomplete" v-decorator="[&quot;dataRecordTime&quot;,{rules:[{required:true,message:$t(&quot;dataModel.editData.dataRecordTime&quot;)}]}]" style="width: 100%">
+                                                                                                                <a-form-item :label="$t('dataModel.editData.dataRecordTime')">
+                                                                                                                  <a-input-number min="1" autocomplete="autocomplete" v-decorator="['dataRecordTime',{rules:[{required:true,message:$t('dataModel.editData.dataRecordTime')}]}]" style="width: 100%">
                                                                                                                   </a-input-number>
                                                                                                                 </a-form-item>
                                                                                                               </a-col>
@@ -297,8 +297,8 @@
                                                                                                             </template>
                                                                                                             <template v-if="recordStatus&&4==DataRecordType">
                                                                                                               <a-col span="12">
-                                                                                                                <a-form-item :label="$t(&quot;dataModel.dataRecordExactlyInterval&quot;)">
-                                                                                                                  <a-select autocomplete="autocomplete" v-decorator="[&quot;dataRecordExactlyInterval&quot;,{rules:[{required:true,message:$t(&quot;dataModel.dataRecordExactlyInterval&quot;)}],initialValue:&quot;5&quot;}]">
+                                                                                                                <a-form-item :label="$t('dataModel.dataRecordExactlyInterval')">
+                                                                                                                  <a-select autocomplete="autocomplete" v-decorator="['dataRecordExactlyInterval',{rules:[{required:true,message:$t('dataModel.dataRecordExactlyInterval')}],initialValue:'5'}]">
                                                                                                                     <a-select-option value="1">
                                                                                                                       {{ $t("dataModel.dataRecordExactly5") }}</a-select-option>
                                                                                                                       <a-select-option value="2">
@@ -319,8 +319,8 @@
                                                                                                                   </template>
                                                                                                                 </a-row>
                                                                                                               </a-form>
-                                                                                                              <div :style="{position:&quot;absolute&quot;,right:0,bottom:0,width:&quot;100%&quot;,borderTop:&quot;1px solid #e9e9e9&quot;,padding:&quot;10px 16px&quot;,background:&quot;#fff&quot;,textAlign:&quot;right&quot;,zIndex:1}">
-                                                                                                                <a-button :style="{marginRight:&quot;8px&quot;}" type="primary" @click="(event277) => (save())">
+                                                                                                              <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
+                                                                                                                <a-button :style="{marginRight:'8px'}" type="primary" @click="(event277) => (save())">
                                                                                                                   {{ " "+(isEditRegisterTrue?$t("device.EditButton"):$t("dataModel.modbusModel.add"))+" " }}
                                                                                                                 </a-button>
                                                                                                                 <a-button @click="onClose">
@@ -352,25 +352,25 @@
                                                                                                                       </template>
                                                                                                                     </template>
                                                                                                                     <template #function="slotProps">
-                                                                                                                      <template v-if="1==slotProps">
+                                                                                                                      <template v-if="1==slotProps.text">
                                                                                                                         <span>
                                                                                                                           {{ " 0"+slotProps+" "+$t("dataModel.modbusModel.FunctionReadCoils") }}
                                                                                                                         </span>
                                                                                                                       </template>
                                                                                                                       <template v-else>
-                                                                                                                        <template v-if="2==slotProps">
+                                                                                                                        <template v-if="2==slotProps.text">
                                                                                                                           <span>
                                                                                                                             {{ " 0"+slotProps+" "+$t("dataModel.modbusModel.FunctionReadDisCrete") }}
                                                                                                                           </span>
                                                                                                                         </template>
                                                                                                                         <template v-else>
-                                                                                                                          <template v-if="3==slotProps">
+                                                                                                                          <template v-if="3==slotProps.text">
                                                                                                                             <span>
                                                                                                                               {{ " 0"+slotProps+" "+$t("dataModel.modbusModel.FunctionReadHoldingRegisters") }}
                                                                                                                             </span>
                                                                                                                           </template>
                                                                                                                           <template v-else>
-                                                                                                                            <template v-if="4==slotProps">
+                                                                                                                            <template v-if="4==slotProps.text">
                                                                                                                               <span>
                                                                                                                                 {{ " 0"+slotProps+" "+$t("dataModel.modbusModel.FunctionReadInputRegisters") }}
                                                                                                                               </span>
@@ -399,7 +399,7 @@
                                                                                                                             </span>
                                                                                                                             <a-divider type="vertical">
                                                                                                                             </a-divider>
-                                                                                                                            <a-popconfirm :title="$t(&quot;dataModel.deleteConfirm&quot;)" @confirm="(event289) => (deleteRegisterGroupRecord(slotIndex.uuid))">
+                                                                                                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event289) => (deleteRegisterGroupRecord(slotIndex.uuid))">
                                                                                                                               <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                                                                                               </a-icon>
                                                                                                                               <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -415,7 +415,7 @@
                                                                                                                   </template>
                                                                                                                   <template v-else>
                                                                                                                   </template>
-                                                                                                                  <a-modal size="large" :bodyStyle="{width:&quot;800px&quot;,height:&quot;210px&quot;}" :title="isEditTrue?$t(&quot;dataModel.modbusModel.EditRegisterGroup&quot;):$t(&quot;dataModel.modbusModel.RegisterGroup&quot;)" on-ok="handleOk" v-model="RegisterVisible">
+                                                                                                                  <a-modal size="large" :bodyStyle="{width:'800px',height:'210px'}" :title="isEditTrue?$t('dataModel.modbusModel.EditRegisterGroup'):$t('dataModel.modbusModel.RegisterGroup')" on-ok="handleOk" v-model="RegisterVisible">
                                                                                                                     <template>
                                                                                                                       <div>
                                                                                                                         <a-button key="submit" type="primary" @click="addRegisterGroup">
@@ -427,12 +427,12 @@
                                                                                                                         <a-form :form="RegisterForm" layout="vertical" @submit="addRegisterGroup">
                                                                                                                           <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
                                                                                                                           </a-alert>
-                                                                                                                          <a-form-item :label="$t(&quot;dataModel.modbusModel.RegisterGroupName&quot;)" :labelCol="{span:4}" :wrapperCol="{span:10}">
-                                                                                                                            <a-input autocomplete="autocomplete" v-decorator="[&quot;RegisterGroupName&quot;,{rules:[{required:true,message:$t(&quot;dataModel.modbusModel.RegisterGroupName&quot;),whitespace:true}]}]">
+                                                                                                                          <a-form-item :label="$t('dataModel.modbusModel.RegisterGroupName')" :labelCol="{span:4}" :wrapperCol="{span:10}">
+                                                                                                                            <a-input autocomplete="autocomplete" v-decorator="['RegisterGroupName',{rules:[{required:true,message:$t('dataModel.modbusModel.RegisterGroupName'),whitespace:true}]}]">
                                                                                                                             </a-input>
                                                                                                                           </a-form-item>
-                                                                                                                          <a-form-item :label="$t(&quot;dataModel.modbusModel.RegisterFunction&quot;)" :labelCol="{span:4}" :wrapperCol="{span:10}">
-                                                                                                                            <a-select v-decorator="[&quot;RegisterFunction&quot;,{rules:[{required:true,message:$t(&quot;dataModel.modbusModel.RegisterFunction&quot;),whitespace:true}]}]">
+                                                                                                                          <a-form-item :label="$t('dataModel.modbusModel.RegisterFunction')" :labelCol="{span:4}" :wrapperCol="{span:10}">
+                                                                                                                            <a-select v-decorator="['RegisterFunction',{rules:[{required:true,message:$t('dataModel.modbusModel.RegisterFunction'),whitespace:true}]}]">
                                                                                                                               <a-select-option value="1">
                                                                                                                                 {{ " 01 "+$t("dataModel.modbusModel.FunctionReadCoils")+" " }}
                                                                                                                               </a-select-option>
@@ -447,12 +447,12 @@
                                                                                                                               </a-select-option>
                                                                                                                             </a-select>
                                                                                                                           </a-form-item>
-                                                                                                                          <a-form-item :label="$t(&quot;dataModel.modbusModel.RegisterStartAddress&quot;)" :labelCol="{span:4}" :wrapperCol="{span:10}">
-                                                                                                                            <a-input autocomplete="autocomplete" v-decorator="[&quot;RegisterStartAddress&quot;,{rules:[{required:true,message:$t(&quot;dataModel.modbusModel.RegisterStartAddress&quot;),whitespace:true}]}]">
+                                                                                                                          <a-form-item :label="$t('dataModel.modbusModel.RegisterStartAddress')" :labelCol="{span:4}" :wrapperCol="{span:10}">
+                                                                                                                            <a-input autocomplete="autocomplete" v-decorator="['RegisterStartAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.RegisterStartAddress'),whitespace:true}]}]">
                                                                                                                             </a-input>
                                                                                                                           </a-form-item>
-                                                                                                                          <a-form-item :label="$t(&quot;dataModel.modbusModel.RegisterCount&quot;)" :labelCol="{span:4}" :wrapperCol="{span:10}">
-                                                                                                                            <a-input autocomplete="autocomplete" v-decorator="[&quot;RegisterCount&quot;,{rules:[{required:true,message:$t(&quot;dataModel.modbusModel.RegisterCount&quot;),whitespace:true}]}]">
+                                                                                                                          <a-form-item :label="$t('dataModel.modbusModel.RegisterCount')" :labelCol="{span:4}" :wrapperCol="{span:10}">
+                                                                                                                            <a-input autocomplete="autocomplete" v-decorator="['RegisterCount',{rules:[{required:true,message:$t('dataModel.modbusModel.RegisterCount'),whitespace:true}]}]">
                                                                                                                             </a-input>
                                                                                                                           </a-form-item>
                                                                                                                         </a-form>

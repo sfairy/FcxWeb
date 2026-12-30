@@ -1,6 +1,6 @@
 <template>
 <div>
-  <a-modal :title="$t(&quot;customReport.dataSourceManager&quot;)" footer="" width="min(820px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="visible" @cancel="close">
+  <a-modal :title="$t('customReport.dataSourceManager')" footer="" width="min(820px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="visible" @cancel="close">
     <div class="source-manager-toolbar">
       <span>
         {{ $t("customReport.dataSourceDesc") }}</span>
@@ -9,7 +9,7 @@
         </div>
         <a-table size="small" row-key="uuid" :columns="columns" :data-source="sources" :loading="loading" :pagination="{pageSize:6}">
           <template>
-            <a-empty :description="$t(&quot;customReport.dataSourceEmpty&quot;)">
+            <a-empty :description="$t('customReport.dataSourceEmpty')">
             </a-empty>
           </template>
           <template #driver="slotProps">
@@ -19,40 +19,40 @@
                 {{ endpoint(slotIndex) }}</span>
               </template>
               <template #enabled="slotProps">
-                <a-tag :color="slotProps?&quot;green&quot;:&quot;default&quot;">
+                <a-tag :color="slotProps?'green':'default'">
                   {{ slotProps?$t("customReport.dataSourceEnabled"):$t("customReport.dataSourceDisabled") }}
                 </a-tag>
               </template>
               <template #actions="slotProps">
                 <a-button type="link" icon="edit" @click="(event719) => (openEdit(slotIndex))">
                   {{ $t("customReport.edit") }}</a-button>
-                  <a-popconfirm :title="$t(&quot;customReport.dataSourceDeleteConfirm&quot;,{name:slotIndex.name})" @confirm="(event721) => (remove(slotIndex))">
+                  <a-popconfirm :title="$t('customReport.dataSourceDeleteConfirm',{name:slotIndex.name})" @confirm="(event721) => (remove(slotIndex))">
                     <a-button type="link" danger="" icon="delete">
                       {{ $t("customReport.delete") }}</a-button>
                     </a-popconfirm>
                   </template>
                 </a-table>
               </a-modal>
-              <a-modal :title="editingUuid?$t(&quot;customReport.dataSourceEdit&quot;):$t(&quot;customReport.dataSourceNew&quot;)" :confirm-loading="saving" width="min(680px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="formVisible" @ok="save" @cancel="resetDraft">
+              <a-modal :title="editingUuid?$t('customReport.dataSourceEdit'):$t('customReport.dataSourceNew')" :confirm-loading="saving" width="min(680px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="formVisible" @ok="save" @cancel="resetDraft">
                 <a-form layout="vertical" class="source-form">
                   <div class="source-form-grid">
-                    <a-form-item :label="$t(&quot;customReport.dataSourceName&quot;)" required="">
-                      <a-input :placeholder="$t(&quot;customReport.dataSourceNamePlaceholder&quot;)" v-model="draft.name">
+                    <a-form-item :label="$t('customReport.dataSourceName')" required="">
+                      <a-input :placeholder="$t('customReport.dataSourceNamePlaceholder')" v-model="draft.name">
                       </a-input>
                     </a-form-item>
-                    <a-form-item :label="$t(&quot;customReport.dataSourceType&quot;)" required="">
+                    <a-form-item :label="$t('customReport.dataSourceType')" required="">
                       <a-select v-model="draft.driver" @change="changeDriver">
                       </a-select>
                     </a-form-item>
                   </div>
-                  <template v-if="&quot;sqlite&quot;===draft.driver">
-                    <a-form-item :label="$t(&quot;customReport.dataSourceFilePath&quot;)" required="">
-                      <a-input :placeholder="$t(&quot;customReport.dataSourceFilePathPlaceholder&quot;)" v-model="draft.filePath">
+                  <template v-if="'sqlite'===draft.driver">
+                    <a-form-item :label="$t('customReport.dataSourceFilePath')" required="">
+                      <a-input :placeholder="$t('customReport.dataSourceFilePathPlaceholder')" v-model="draft.filePath">
                       </a-input>
                     </a-form-item>
                   </template>
                   <template v-else>
-                    <template v-if="&quot;influxdb&quot;===draft.driver">
+                    <template v-if="'influxdb'===draft.driver">
                       <a-form-item label="InfluxDB version">
                         <a-select v-model="draft.version">
                           <a-select-option value="2">
@@ -62,22 +62,22 @@
                             </a-select>
                           </a-form-item>
                           <div class="source-form-grid">
-                            <a-form-item :label="$t(&quot;customReport.dataSourceHost&quot;)" required="">
-                              <a-input :placeholder="$t(&quot;customReport.dataSourceHostPlaceholder&quot;)" v-model="draft.host">
+                            <a-form-item :label="$t('customReport.dataSourceHost')" required="">
+                              <a-input :placeholder="$t('customReport.dataSourceHostPlaceholder')" v-model="draft.host">
                               </a-input>
                             </a-form-item>
-                            <a-form-item :label="$t(&quot;customReport.dataSourcePort&quot;)">
+                            <a-form-item :label="$t('customReport.dataSourcePort')">
                               <a-input :placeholder="defaultPort(draft.driver,draft.version)" v-model="draft.port">
                               </a-input>
                             </a-form-item>
                           </div>
                           <div class="source-form-grid">
-                            <a-form-item :label="&quot;3&quot;===draft.version?&quot;Database&quot;:$t(&quot;customReport.dataSourceBucket&quot;)" required="">
+                            <a-form-item :label="'3'===draft.version?'Database':$t('customReport.dataSourceBucket')" required="">
                               <a-input v-model="draft.database">
                               </a-input>
                             </a-form-item>
-                            <template v-if="&quot;3&quot;!==draft.version">
-                              <a-form-item :label="$t(&quot;customReport.dataSourceOrg&quot;)" required="">
+                            <template v-if="'3'!==draft.version">
+                              <a-form-item :label="$t('customReport.dataSourceOrg')" required="">
                                 <a-input v-model="draft.schema">
                                 </a-input>
                               </a-form-item>
@@ -85,41 +85,41 @@
                             <template v-else>
                             </template>
                           </div>
-                          <a-form-item :label="$t(&quot;customReport.dataSourceToken&quot;)" required="">
-                            <a-input-password :placeholder="editingUuid?$t(&quot;customReport.dataSourcePasswordKeep&quot;):$t(&quot;customReport.dataSourceTokenPlaceholder&quot;)" v-model="draft.password">
+                          <a-form-item :label="$t('customReport.dataSourceToken')" required="">
+                            <a-input-password :placeholder="editingUuid?$t('customReport.dataSourcePasswordKeep'):$t('customReport.dataSourceTokenPlaceholder')" v-model="draft.password">
                             </a-input-password>
                           </a-form-item>
                         </template>
                         <template v-else>
                           <div class="source-form-grid source-form-grid-3">
-                            <a-form-item :label="$t(&quot;customReport.dataSourceHost&quot;)" required="">
-                              <a-input :placeholder="$t(&quot;customReport.dataSourceHostPlaceholderDB&quot;)" v-model="draft.host">
+                            <a-form-item :label="$t('customReport.dataSourceHost')" required="">
+                              <a-input :placeholder="$t('customReport.dataSourceHostPlaceholderDB')" v-model="draft.host">
                               </a-input>
                             </a-form-item>
-                            <a-form-item :label="&quot;taos&quot;===draft.driver?$t(&quot;customReport.dataSourceWsPort&quot;):$t(&quot;customReport.dataSourcePort&quot;)">
+                            <a-form-item :label="'taos'===draft.driver?$t('customReport.dataSourceWsPort'):$t('customReport.dataSourcePort')">
                               <a-input :placeholder="defaultPort(draft.driver)" v-model="draft.port">
                               </a-input>
                             </a-form-item>
-                            <a-form-item :label="$t(&quot;customReport.dataSourceDatabase&quot;)" required="">
+                            <a-form-item :label="$t('customReport.dataSourceDatabase')" required="">
                               <a-input v-model="draft.database">
                               </a-input>
                             </a-form-item>
                           </div>
-                          <div :class="{&quot;source-form-grid-3&quot;:&quot;clickhouse&quot;!==draft.driver}" class="source-form-grid">
-                            <template v-if="&quot;clickhouse&quot;!==draft.driver">
-                              <a-form-item :label="$t(&quot;customReport.dataSourceSchema&quot;)">
+                          <div :class="{'source-form-grid-3':'clickhouse'!==draft.driver}" class="source-form-grid">
+                            <template v-if="'clickhouse'!==draft.driver">
+                              <a-form-item :label="$t('customReport.dataSourceSchema')">
                                 <a-input v-model="draft.schema">
                                 </a-input>
                               </a-form-item>
                             </template>
                             <template v-else>
                             </template>
-                            <a-form-item :label="$t(&quot;customReport.dataSourceUsername&quot;)">
+                            <a-form-item :label="$t('customReport.dataSourceUsername')">
                               <a-input v-model="draft.username">
                               </a-input>
                             </a-form-item>
-                            <a-form-item :label="$t(&quot;customReport.dataSourcePassword&quot;)">
-                              <a-input-password :placeholder="editingUuid?$t(&quot;customReport.dataSourcePasswordKeep&quot;):&quot;&quot;" v-model="draft.password">
+                            <a-form-item :label="$t('customReport.dataSourcePassword')">
+                              <a-input-password :placeholder="editingUuid?$t('customReport.dataSourcePasswordKeep'):''" v-model="draft.password">
                               </a-input-password>
                             </a-form-item>
                           </div>
@@ -129,7 +129,7 @@
                         {{ $t("customReport.dataSourceEnable") }}</a-checkbox>
                       </a-form>
                       <div class="source-form-footer">
-                        <span :class="&quot;success&quot;===testState?&quot;test-success&quot;:&quot;test-error&quot;">
+                        <span :class="'success'===testState?'test-success':'test-error'">
                           {{ testMessage }}</span>
                           <a-button icon="api" :loading="testing" @click="testConnection">
                             {{ $t("customReport.dataSourceTestConnection") }}</a-button>

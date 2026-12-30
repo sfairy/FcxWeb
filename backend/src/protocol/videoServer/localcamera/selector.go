@@ -5,7 +5,6 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"unsafe"
 )
 
 // VP8CodecData 描述一路 VP8 编码帧的尺寸信息（供推流管线读取分辨率）。
@@ -107,39 +106,6 @@ func SelectorFor(id string) string {
 	}
 	return ""
 }
-
-// C 字符串互操作辅助（纯 Go 实现，避免本地摄像头链路引入 cgo）。
-func goString(p *byte) string {
-	if p == nil {
-		return ""
-	}
-	var out []byte
-	for i := 0; i < 1<<20; i++ {
-		c := *(*byte)(unsafe.Add(unsafe.Pointer(p), i))
-		if c == 0 {
-			break
-		}
-		out = append(out, c)
-	}
-	return string(out)
-}
-
-func goStringN(p *byte, n int) string {
-	if p == nil || n <= 0 {
-		return ""
-	}
-	return string(unsafe.Slice(p, n))
-}
-
-func cMalloc(n int) unsafe.Pointer {
-	if n <= 0 {
-		n = 1
-	}
-	b := make([]byte, n)
-	return unsafe.Pointer(&b[0])
-}
-
-func cFree(p unsafe.Pointer) { _ = p }
 
 // stableID 将设备路径归一化为稳定设备标识（去掉 /dev/ 前缀并将分隔符转为下划线）。
 func stableID(path string) string {

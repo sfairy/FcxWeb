@@ -26,6 +26,13 @@ func MqttPushInterfaceStart() {
 	mqttIfMu.Lock()
 	ch := mqttIfCh
 	mqttIfMu.Unlock()
+	// 上一次关闭信号残留时重建通道，避免启动即退出。
+	if isMqttPushChanClose() {
+		resetMqttPushInterfaceChan()
+		mqttIfMu.Lock()
+		ch = mqttIfCh
+		mqttIfMu.Unlock()
+	}
 	c := &MqttPushCtl{}
 	go func() {
 		select {

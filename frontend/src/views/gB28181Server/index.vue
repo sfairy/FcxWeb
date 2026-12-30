@@ -6,43 +6,43 @@
         <span slot="tab">
           {{ $t("SystemParams.GB28181Server.TabBasic") }}</span>
           <a-form layout="vertical" class="gb28181-form">
-            <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.Enable&quot;)">
-              <a-switch :checked-children="$t(&quot;AlarmTips.WEBSpeech.Enable&quot;)" :un-checked-children="$t(&quot;AlarmTips.WEBSpeech.Disable&quot;)" v-model="gb28181Server.enable">
+            <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.Enable')">
+              <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-model="gb28181Server.enable">
               </a-switch>
             </a-form-item>
-            <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.EnableTip&quot;)">
+            <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.EnableTip')">
               <span style="color: #999">
                 {{ $t("SystemParams.GB28181Server.EnableTipDesc") }}</span>
               </a-form-item>
-              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.SIPIP&quot;)">
+              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.SIPIP')">
                 <a-input v-model="gb28181Server.sipIp">
                 </a-input>
               </a-form-item>
-              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.SIPPort&quot;)">
+              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.SIPPort')">
                 <a-input-number min="1" max="65535" v-model="gb28181Server.sipPort" style="width: 100%">
                 </a-input-number>
               </a-form-item>
-              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.ServerID&quot;)">
-                <a-input :placeholder="$t(&quot;SystemParams.GB28181Server.ServerIDTip&quot;)" v-model="gb28181Server.serverId">
+              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.ServerID')">
+                <a-input :placeholder="$t('SystemParams.GB28181Server.ServerIDTip')" v-model="gb28181Server.serverId">
                 </a-input>
               </a-form-item>
-              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.Realm&quot;)">
-                <a-input :placeholder="$t(&quot;SystemParams.GB28181Server.RealmTip&quot;)" v-model="gb28181Server.realm">
+              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.Realm')">
+                <a-input :placeholder="$t('SystemParams.GB28181Server.RealmTip')" v-model="gb28181Server.realm">
                 </a-input>
               </a-form-item>
-              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.UserName&quot;)">
+              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.UserName')">
                 <a-input v-model="gb28181Server.username">
                 </a-input>
               </a-form-item>
-              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.Password&quot;)">
+              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.Password')">
                 <a-input type="password" v-model="gb28181Server.password">
                 </a-input>
               </a-form-item>
-              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.RegisterExpire&quot;)">
+              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RegisterExpire')">
                 <a-input-number min="60" v-model="gb28181Server.registerExpire" style="width: 100%">
                 </a-input-number>
               </a-form-item>
-              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.KeepaliveFactor&quot;)">
+              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.KeepaliveFactor')">
                 <a-input-number min="1" max="10" v-model="gb28181Server.keepaliveFactor" style="width: 100%">
                 </a-input-number>
               </a-form-item>
@@ -52,11 +52,11 @@
             <span slot="tab">
               {{ $t("SystemParams.GB28181Server.TabMedia") }}</span>
               <a-form layout="vertical" class="gb28181-form">
-                <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.MediaIP&quot;)">
-                  <a-input :placeholder="$t(&quot;SystemParams.GB28181Server.MediaIPTip&quot;)" v-model="gb28181Server.mediaIp">
+                <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.MediaIP')">
+                  <a-input :placeholder="$t('SystemParams.GB28181Server.MediaIPTip')" v-model="gb28181Server.mediaIp">
                   </a-input>
                 </a-form-item>
-                <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.MediaPortRange&quot;)">
+                <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.MediaPortRange')">
                   <a-row gutter="8">
                     <a-col span="11">
                       <a-input-number min="1" max="65535" v-model="gb28181Server.mediaPortStart" style="width: 100%">
@@ -70,7 +70,7 @@
                       </a-col>
                     </a-row>
                   </a-form-item>
-                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.InviteMode&quot;)">
+                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.InviteMode')">
                     <a-select v-model="gb28181Server.inviteMode">
                       <a-select-option value="ondemand">
                         {{ $t("SystemParams.GB28181Server.InviteOnDemand") }}</a-select-option>
@@ -78,15 +78,15 @@
                           {{ $t("SystemParams.GB28181Server.InviteAuto") }}</a-select-option>
                         </a-select>
                       </a-form-item>
-                      <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.HTTPFLVPrefix&quot;)">
+                      <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.HTTPFLVPrefix')">
                         <a-input v-model="gb28181Server.httpFlvPrefix">
                         </a-input>
                       </a-form-item>
-                      <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.RecordEnable&quot;)">
+                      <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RecordEnable')">
                         <a-switch v-model="gb28181Server.recordEnable">
                         </a-switch>
                       </a-form-item>
-                      <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.RecordPath&quot;)">
+                      <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RecordPath')">
                         <a-input v-model="gb28181Server.recordPath">
                         </a-input>
                       </a-form-item>
@@ -96,7 +96,7 @@
                     <span slot="tab">
                       {{ $t("SystemParams.GB28181Server.TabCompat") }}</span>
                       <a-form layout="vertical" class="gb28181-form">
-                        <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.SIPTransport&quot;)">
+                        <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.SIPTransport')">
                           <a-select v-model="gb28181Server.sipTransport">
                             <a-select-option value="both">
                               UDP + TCP</a-select-option>
@@ -106,7 +106,7 @@
                                   TCP</a-select-option>
                                 </a-select>
                               </a-form-item>
-                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.SIPVersion&quot;)">
+                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.SIPVersion')">
                                 <a-select v-model="gb28181Server.sipVersion">
                                   <a-select-option value="auto">
                                     Auto</a-select-option>
@@ -116,15 +116,15 @@
                                         GB/T 28181-2022</a-select-option>
                                       </a-select>
                                     </a-form-item>
-                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.ReplayGuard&quot;)">
+                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.ReplayGuard')">
                                       <a-switch v-model="gb28181Server.replayGuard">
                                       </a-switch>
                                     </a-form-item>
-                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.AllowIPs&quot;)">
-                                      <a-input :placeholder="$t(&quot;SystemParams.GB28181Server.AllowIPsTip&quot;)" v-model="allowIpsText">
+                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.AllowIPs')">
+                                      <a-input :placeholder="$t('SystemParams.GB28181Server.AllowIPsTip')" v-model="allowIpsText">
                                       </a-input>
                                     </a-form-item>
-                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.MediaTransport&quot;)">
+                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.MediaTransport')">
                                       <a-select v-model="gb28181Server.mediaTransport">
                                         <a-select-option value="AUTO">
                                           AUTO</a-select-option>
@@ -136,11 +136,11 @@
                                                 TCP-ACTIVE</a-select-option>
                                               </a-select>
                                             </a-form-item>
-                                            <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.AudioEnable&quot;)">
+                                            <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.AudioEnable')">
                                               <a-switch v-model="gb28181Server.audioEnable">
                                               </a-switch>
                                             </a-form-item>
-                                            <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.GOPCache&quot;)">
+                                            <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.GOPCache')">
                                               <a-switch v-model="gb28181Server.gopCache">
                                               </a-switch>
                                             </a-form-item>
@@ -150,33 +150,33 @@
                                           <span slot="tab">
                                             {{ $t("SystemParams.GB28181Server.TabOutputs") }}</span>
                                             <a-form layout="vertical" class="gb28181-form">
-                                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.WSEnable&quot;)">
+                                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.WSEnable')">
                                                 <a-switch v-model="gb28181Server.wsEnable">
                                                 </a-switch>
                                               </a-form-item>
-                                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.HLOSEnable&quot;)">
+                                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.HLOSEnable')">
                                                 <a-switch v-model="gb28181Server.hlosEnable">
                                                 </a-switch>
                                               </a-form-item>
-                                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.RTMPEnable&quot;)">
+                                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RTMPEnable')">
                                                 <a-switch v-model="gb28181Server.rtmpEnable">
                                                 </a-switch>
                                               </a-form-item>
-                                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.WebRTCEnable&quot;)">
+                                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.WebRTCEnable')">
                                                 <a-switch v-model="gb28181Server.webrtcEnable">
                                                 </a-switch>
                                               </a-form-item>
-                                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.RTMPListenAddr&quot;)">
+                                              <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RTMPListenAddr')">
                                                 <a-input placeholder=":1935" v-model="gb28181Server.rtmpListenAddr">
                                                 </a-input>
                                               </a-form-item>
                                               <a-divider orientation="left">
                                                 {{ $t("SystemParams.GB28181Server.GroupToken") }}</a-divider>
-                                                <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.PlayTokenTTL&quot;)">
+                                                <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.PlayTokenTTL')">
                                                   <a-input-number min="0" v-model="gb28181Server.playTokenTTL" style="width: 100%">
                                                   </a-input-number>
                                                 </a-form-item>
-                                                <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.PlayTokenSecret&quot;)">
+                                                <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.PlayTokenSecret')">
                                                   <a-input type="password" v-model="gb28181Server.playTokenSecret">
                                                   </a-input>
                                                 </a-form-item>
@@ -186,23 +186,23 @@
                                               <span slot="tab">
                                                 {{ $t("SystemParams.GB28181Server.TabOps") }}</span>
                                                 <a-form layout="vertical" class="gb28181-form">
-                                                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.PersistPath&quot;)">
+                                                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.PersistPath')">
                                                     <a-input v-model="gb28181Server.persistPath">
                                                     </a-input>
                                                   </a-form-item>
-                                                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.TraceEnable&quot;)">
+                                                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.TraceEnable')">
                                                     <a-switch v-model="gb28181Server.traceEnable">
                                                     </a-switch>
                                                   </a-form-item>
-                                                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.RecordPlan&quot;)">
+                                                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RecordPlan')">
                                                     <a-switch v-model="gb28181Server.recordPlan">
                                                     </a-switch>
                                                   </a-form-item>
-                                                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.RecordRetainDay&quot;)">
+                                                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RecordRetainDay')">
                                                     <a-input-number min="1" v-model="gb28181Server.recordRetainDay" style="width: 100%">
                                                     </a-input-number>
                                                   </a-form-item>
-                                                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.ControlAckWait&quot;)">
+                                                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.ControlAckWait')">
                                                     <a-input-number min="1" v-model="gb28181Server.controlAckWait" style="width: 100%">
                                                     </a-input-number>
                                                   </a-form-item>
@@ -212,26 +212,26 @@
                                                 <span slot="tab">
                                                   {{ $t("SystemParams.GB28181Server.TabCascade") }}</span>
                                                   <a-form layout="vertical" class="gb28181-form">
-                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.CascadeEnable&quot;)">
+                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.CascadeEnable')">
                                                       <a-switch v-model="gb28181Server.cascade.enable">
                                                       </a-switch>
                                                     </a-form-item>
-                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.CascadeName&quot;)">
-                                                      <a-input :placeholder="$t(&quot;SystemParams.GB28181Server.CascadeNameTip&quot;)" v-model="gb28181Server.cascade.name">
+                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.CascadeName')">
+                                                      <a-input :placeholder="$t('SystemParams.GB28181Server.CascadeNameTip')" v-model="gb28181Server.cascade.name">
                                                       </a-input>
                                                     </a-form-item>
-                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.CascadeManufacturer&quot;)">
-                                                      <a-input :placeholder="$t(&quot;SystemParams.GB28181Server.CascadeManufacturerTip&quot;)" v-model="gb28181Server.cascade.manufacturer">
+                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.CascadeManufacturer')">
+                                                      <a-input :placeholder="$t('SystemParams.GB28181Server.CascadeManufacturerTip')" v-model="gb28181Server.cascade.manufacturer">
                                                       </a-input>
                                                     </a-form-item>
-                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.ParentID&quot;)">
-                                                      <a-input :placeholder="$t(&quot;SystemParams.GB28181Server.TwentyDigits&quot;)" v-model="gb28181Server.cascade.parentId">
+                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.ParentID')">
+                                                      <a-input :placeholder="$t('SystemParams.GB28181Server.TwentyDigits')" v-model="gb28181Server.cascade.parentId">
                                                       </a-input>
                                                     </a-form-item>
-                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.ParentAddr&quot;)">
+                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.ParentAddr')">
                                                       <a-row gutter="8">
                                                         <a-col span="16">
-                                                          <a-input :placeholder="$t(&quot;SystemParams.GB28181Server.ParentIPTip&quot;)" v-model="gb28181Server.cascade.parentIp">
+                                                          <a-input :placeholder="$t('SystemParams.GB28181Server.ParentIPTip')" v-model="gb28181Server.cascade.parentIp">
                                                           </a-input>
                                                         </a-col>
                                                         <a-col span="8">
@@ -240,23 +240,23 @@
                                                         </a-col>
                                                       </a-row>
                                                     </a-form-item>
-                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.CascadeServerID&quot;)">
-                                                      <a-input :placeholder="$t(&quot;SystemParams.GB28181Server.TwentyDigits&quot;)" v-model="gb28181Server.cascade.serverId">
+                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.CascadeServerID')">
+                                                      <a-input :placeholder="$t('SystemParams.GB28181Server.TwentyDigits')" v-model="gb28181Server.cascade.serverId">
                                                       </a-input>
                                                     </a-form-item>
-                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.CascadeRealm&quot;)">
-                                                      <a-input :placeholder="$t(&quot;SystemParams.GB28181Server.TenDigits&quot;)" v-model="gb28181Server.cascade.realm">
+                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.CascadeRealm')">
+                                                      <a-input :placeholder="$t('SystemParams.GB28181Server.TenDigits')" v-model="gb28181Server.cascade.realm">
                                                       </a-input>
                                                     </a-form-item>
-                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.CascadeUserName&quot;)">
+                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.CascadeUserName')">
                                                       <a-input v-model="gb28181Server.cascade.username">
                                                       </a-input>
                                                     </a-form-item>
-                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.CascadePassword&quot;)">
+                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.CascadePassword')">
                                                       <a-input type="password" v-model="gb28181Server.cascade.password">
                                                       </a-input>
                                                     </a-form-item>
-                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t(&quot;SystemParams.GB28181Server.CatalogCycle&quot;)">
+                                                    <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.CatalogCycle')">
                                                       <a-input-number min="10" v-model="gb28181Server.cascade.catalogCycle" style="width: 100%">
                                                       </a-input-number>
                                                     </a-form-item>
@@ -267,8 +267,8 @@
                                                     {{ $t("SystemParams.GB28181Server.TabStatus") }}</span>
                                                     <div class="gb28181-form">
                                                       <a-form layout="vertical">
-                                                        <a-form-item :label-col="labelCol" :wrapper-col="{span:20}" :label="$t(&quot;SystemParams.GB28181Server.Status&quot;)">
-                                                          <a-tag :color="gbServerStatus.running?&quot;green&quot;:&quot;red&quot;">
+                                                        <a-form-item :label-col="labelCol" :wrapper-col="{span:20}" :label="$t('SystemParams.GB28181Server.Status')">
+                                                          <a-tag :color="gbServerStatus.running?'green':'red'">
                                                             {{ " "+(gbServerStatus.running?$t("SystemParams.GB28181Server.Running"):$t("SystemParams.GB28181Server.Stopped"))+" " }}
                                                           </a-tag>
                                                           <span style="margin-left: 12px">

@@ -8,7 +8,7 @@
           {{ $t("customReport.reportListDesc") }}</span>
         </div>
         <div class="report-list-actions">
-          <a-input-search :placeholder="$t(&quot;customReport.searchReport&quot;)" allow-clear="" v-model="search" class="report-search">
+          <a-input-search :placeholder="$t('customReport.searchReport')" allow-clear="" v-model="search" class="report-search">
           </a-input-search>
           <a-button icon="folder" @click="(event223) => ($refs.groupManager.open())">
             {{ $t("customReport.groups") }}</a-button>
@@ -20,7 +20,7 @@
             </div>
             <div class="report-list-meta">
               <div class="report-filter-row">
-                <a-select allow-clear="" :placeholder="$t(&quot;customReport.allGroups&quot;)" v-model="groupUuid" class="group-filter">
+                <a-select allow-clear="" :placeholder="$t('customReport.allGroups')" v-model="groupUuid" class="group-filter">
                 </a-select>
                 <span class="muted">
                   {{ $t("customReport.recordCount",{total:filteredReports.length}) }}
@@ -44,29 +44,29 @@
                   </span>
                 </div>
               </div>
-              <a-table :columns="columns" :data-source="filteredReports" :loading="loading" row-key="uuid" :pagination="{pageSize:12,showSizeChanger:true,pageSizeOptions:[&quot;12&quot;,&quot;24&quot;,&quot;48&quot;]}" :scroll="{x:1080}" class="report-list-table">
+              <a-table :columns="columns" :data-source="filteredReports" :loading="loading" row-key="uuid" :pagination="{pageSize:12,showSizeChanger:true,pageSizeOptions:['12','24','48']}" :scroll="{x:1080}" class="report-list-table">
                 <template #status="slotProps">
-                  <a-tag :color="&quot;published&quot;===slotProps?&quot;green&quot;:&quot;orange&quot;">
+                  <a-tag :color="'published'===slotProps?'green':'orange'">
                     {{ "published"===slotProps?$t("customReport.statusPublished"):$t("customReport.statusDraft") }}
                   </a-tag>
                 </template>
                 <template #updated="slotProps">
                   {{ formatDate(slotProps) }}</template>
                   <template #actions="slotProps">
-                    <router-link :to="{path:&quot;/CustomReportDesigner/&quot;.concat(slotIndex.uuid)}" target="_blank" rel="noopener noreferrer" class="report-design-link">
+                    <router-link :to="{path:'/CustomReportDesigner/'.concat(slotIndex.uuid)}" target="_blank" rel="noopener noreferrer" class="report-design-link">
                       <a-icon type="edit">
                       </a-icon>
                       {{ $t("customReport.actionDesign") }}</router-link>
                       <a-button type="link" icon="eye" @click="(event239) => (preview(slotIndex))">
                         {{ $t("customReport.actionPreview") }}</a-button>
-                        <template v-if="&quot;published&quot;===slotIndex.status&&slotIndex.publishedVersion">
+                        <template v-if="'published'===slotIndex.status&&slotIndex.publishedVersion">
                           <a-button type="link" icon="play-circle" @click="(event241) => (run(slotIndex))">
                             {{ " "+$t("customReport.actionRun")+" " }}</a-button>
                           </template>
                           <template v-else>
                           </template>
-                          <a-dropdown :trigger="[&quot;click&quot;]">
-                            <a-button type="link" icon="ellipsis" :title="$t(&quot;customReport.actionMore&quot;)" :aria-label="$t(&quot;customReport.actionMore&quot;)">
+                          <a-dropdown :trigger="['click']">
+                            <a-button type="link" icon="ellipsis" :title="$t('customReport.actionMore')" :aria-label="$t('customReport.actionMore')">
                             </a-button>
                             <a-menu slot="overlay">
                               <a-menu-item key="runtime" @click="(event243) => (openRuntime(slotIndex))">
@@ -79,46 +79,46 @@
                                   {{ $t("customReport.reportVersions") }}</a-menu-item>
                                 </a-menu>
                               </a-dropdown>
-                              <a-popconfirm :title="$t(&quot;customReport.confirmDelete&quot;)" @confirm="(event247) => (remove(slotIndex))">
+                              <a-popconfirm :title="$t('customReport.confirmDelete')" @confirm="(event247) => (remove(slotIndex))">
                                 <a-button type="link" danger="" icon="delete">
                                   {{ $t("customReport.actionDelete") }}</a-button>
                                 </a-popconfirm>
                               </template>
                             </a-table>
-                            <a-modal :title="$t(&quot;customReport.reportVersions&quot;)" footer="" width="min(640px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="versionsVisible">
+                            <a-modal :title="$t('customReport.reportVersions')" footer="" width="min(640px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="versionsVisible">
                               <a-table size="small" row-key="uuid" :columns="versionColumns" :data-source="versions" :loading="versionsLoading" :pagination="{pageSize:6}">
                                 <template #publishedAt="slotProps">
                                   {{ formatDate(slotProps) }}</template>
                                   <template #versionStatus="slotProps">
-                                    <a-tag :color="slotIndex.version===selectedReport.publishedVersion?&quot;green&quot;:&quot;default&quot;">
+                                    <a-tag :color="slotIndex.version===selectedReport.publishedVersion?'green':'default'">
                                       {{ " "+(slotIndex.version===selectedReport.publishedVersion?$t("customReport.currentPublished"):$t("customReport.historicalVersions"))+" " }}
                                     </a-tag>
                                   </template>
                                   <template #versionActions="slotProps">
-                                    <a-popconfirm :title="$t(&quot;customReport.restoreConfirm&quot;)" @confirm="(event259) => (restoreVersion(slotProps))">
+                                    <a-popconfirm :title="$t('customReport.restoreConfirm')" @confirm="(event259) => (restoreVersion(slotProps))">
                                       <a-button type="link" :loading="restoringUuid===slotProps.uuid" icon="rollback">
                                         {{ $t("customReport.restoreVersion") }}</a-button>
                                       </a-popconfirm>
                                     </template>
                                   </a-table>
                                 </a-modal>
-                                <a-modal :title="$t(&quot;customReport.modalCreateReport&quot;)" :confirm-loading="creating" width="min(520px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="createVisible" @ok="create">
+                                <a-modal :title="$t('customReport.modalCreateReport')" :confirm-loading="creating" width="min(520px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="createVisible" @ok="create">
                                   <a-form layout="vertical">
-                                    <a-form-item :label="$t(&quot;customReport.reportName&quot;)" required="">
-                                      <a-input :placeholder="$t(&quot;customReport.reportNamePlaceholder&quot;)" v-model="draft.name" ref="&quot;nameInput&quot;" @pressEnter="create">
+                                    <a-form-item :label="$t('customReport.reportName')" required="">
+                                      <a-input :placeholder="$t('customReport.reportNamePlaceholder')" v-model="draft.name" ref="nameInput" @pressEnter="create">
                                       </a-input>
                                     </a-form-item>
-                                    <a-form-item :label="$t(&quot;customReport.description&quot;)">
-                                      <a-textarea rows="3" :placeholder="$t(&quot;customReport.reportDescPlaceholder&quot;)" v-model="draft.description">
+                                    <a-form-item :label="$t('customReport.description')">
+                                      <a-textarea rows="3" :placeholder="$t('customReport.reportDescPlaceholder')" v-model="draft.description">
                                       </a-textarea>
                                     </a-form-item>
                                   </a-form>
                                 </a-modal>
-                                <custom-report-data-source-manager ref="&quot;dataSourceManager&quot;">
+                                <custom-report-data-source-manager ref="dataSourceManager">
                                 </custom-report-data-source-manager>
-                                <custom-report-group-manager ref="&quot;groupManager&quot;" @changed="load">
+                                <custom-report-group-manager ref="groupManager" @changed="load">
                                 </custom-report-group-manager>
-                                <custom-report-runtime-panel ref="&quot;runtimePanel&quot;">
+                                <custom-report-runtime-panel ref="runtimePanel">
                                 </custom-report-runtime-panel>
                               </div>
 </template>

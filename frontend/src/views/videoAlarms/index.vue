@@ -1,9 +1,9 @@
 <template>
 <a-card class="video-alarm-page">
   <div class="video-alarm-filters">
-    <a-select show-search="" allow-clear="" mode="multiple" option-filter-prop="children" :placeholder="$t(&quot;VideoAlarm.deviceList&quot;)" v-model="deviceList" class="video-alarm-device-select">
+    <a-select show-search="" allow-clear="" mode="multiple" option-filter-prop="children" :placeholder="$t('VideoAlarm.deviceList')" v-model="deviceList" class="video-alarm-device-select">
     </a-select>
-    <a-range-picker show-time="" format="YYYY-MM-DD HH:mm:ss" :placeholder="[$t(&quot;VideoAlarm.startTime&quot;),$t(&quot;VideoAlarm.endTime&quot;)]" v-model="dateRange" class="video-alarm-date-range">
+    <a-range-picker show-time="" format="YYYY-MM-DD HH:mm:ss" :placeholder="[$t('VideoAlarm.startTime'),$t('VideoAlarm.endTime')]" v-model="dateRange" class="video-alarm-date-range">
     </a-range-picker>
     <a-button type="primary" icon="search" :loading="loading" @click="queryAlarms">
       {{ " "+$t("VideoAlarm.query")+" " }}</a-button>
@@ -23,8 +23,8 @@
                 {{ " "+formatTime(slotProps)+" " }}</template>
                 <template #ImagePath="slotProps">
                   <template v-if="slotProps">
-                    <button type="button" :title="$t(&quot;VideoAlarm.preview&quot;)" class="video-alarm-thumbnail-button" @click="(event339) => (openPreview(slotProps,slotIndex))">
-                      <img :src="resolveImageUrl(slotProps)" :alt="slotIndex.DeviceName||&quot;&quot;" class="video-alarm-thumbnail"/>
+                    <button type="button" :title="$t('VideoAlarm.preview')" class="video-alarm-thumbnail-button" @click="(event339) => (openPreview(slotProps,slotIndex))">
+                      <img :src="resolveImageUrl(slotProps)" :alt="slotIndex.DeviceName||''" class="video-alarm-thumbnail"/>
                       <a-icon type="zoom-in" class="video-alarm-thumbnail-icon">
                       </a-icon>
                     </button>

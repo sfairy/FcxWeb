@@ -58,6 +58,7 @@ func GetManager() *PluginManager {
 	pluginManagerOnce.Do(func() {
 		manager := &PluginManager{}
 		manager.loadRegistry()
+		bridgeLogf("manager started, %d plugin(s) configured (ABI v5, notify+query)", len(manager.registry.Plugins))
 		pluginManagerSingleton = manager
 	})
 	return pluginManagerSingleton
@@ -80,7 +81,7 @@ type PluginManager struct {
 func (manager *PluginManager) loadRegistry() {
 	manager.mu.Lock()
 	defer manager.mu.Unlock()
-	path := manager.resolveFile(pluginRegistryFile)
+	path := manager.resolveFileLocked(pluginRegistryFile)
 	data, err := os.ReadFile(path)
 	if err != nil {
 		manager.registry = pluginRegistry{Version: 1}
@@ -112,8 +113,13 @@ func (manager *PluginManager) saveRegistry() error {
 // resolveFile 将相对名解析为插件目录下的绝对路径。
 func (manager *PluginManager) resolveFile(name string) string {
 	manager.mu.Lock()
+	defer manager.mu.Unlock()
+	return manager.resolveFileLocked(name)
+}
+
+// resolveFileLocked 无锁版路径解析，调用方必须已持有 manager.mu。
+func (manager *PluginManager) resolveFileLocked(name string) string {
 	dir := manager.dir
-	manager.mu.Unlock()
 	if dir == "" {
 		dir = pluginRegistryRootDir()
 	}
@@ -178,7 +184,7 @@ func (manager *PluginManager) Delete(pluginID string) error {
 		manager.mu.Unlock()
 		return errPluginNotFound
 	}
-	file := manager.resolveFile(manager.registry.Plugins[index].File)
+	file := manager.resolveFileLocked(manager.registry.Plugins[index].File)
 	manager.registry.Plugins = append(manager.registry.Plugins[:index], manager.registry.Plugins[index+1:]...)
 	manager.mu.Unlock()
 	if err := manager.saveRegistry(); err != nil {

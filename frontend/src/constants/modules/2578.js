@@ -1,7 +1,9 @@
-// Recovered webpack module 2578 from chunk-195292e5.
-// Explicit recovery for webpack module 2578 (chunk chunk-195292e5).
-// Evidence: the original module carries no callable exports or is a side-effect-only shim.
-// It is materialized as a named, harmless compatibility module rather than an empty object.
+// Recovered webpack module 2578 from chunk-195292e5.673fff5b.js.
+// Evidence: chunk-195292e5.673fff5b.js defines "2578" as a bare __webpack_require__("1ac2") call — a side-effect-only
+// module with no exports. the target module 1ac2 in chunk-195292e5 is itself an empty factory body, so the original contributes nothing at runtime.
+// Nothing is lost by keeping a placeholder surface here (docs/analysis/shim-whitelist.json).
+// Statically imported by 1 file(s); deleting it breaks the build.
+
 export const moduleId = "2578";
 export const chunk = "chunk-195292e5";
 export function isCompatibilityModule() { return true; }
