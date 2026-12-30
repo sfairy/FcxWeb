@@ -5,7 +5,7 @@ import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
 import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import typeofValue from "@babel/runtime/helpers/esm/typeof";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as exceljsModule from "@/constants/modules/exceljs";
+import exceljsModule from "exceljs";
 var excelTemplateImporterModule = {
   importExcelTemplate: importExcelTemplate2
 };

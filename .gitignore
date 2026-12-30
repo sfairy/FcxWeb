@@ -367,6 +367,8 @@ FodyWeavers.xsd
 /shutdown.bat
 
 /frontend/dist/
+/dist/frontend/
+/dist/backend/
 /frontend/node_modules/
 
 # 原项目（仅本地保留，不纳入仓库管理）

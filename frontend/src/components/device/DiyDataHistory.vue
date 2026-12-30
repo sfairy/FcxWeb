@@ -110,18 +110,17 @@ import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
 import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
 import * as monitorApi from "@/api/services/monitorApi.js";
 import * as dataHistoryApi from "@/api/services/dataHistoryApi.js";
-import * as moment2 from "@/constants/modules/moment.js";
+import moment2 from "moment";
 import * as dateTime from "@/utils/modules/dateTime.js";
 import * as dateRangeUtils from "@/utils/modules/dateRangeUtils.js";
 import * as excelToLucky from "@/utils/modules/excelToLucky.js";
 import * as dateFormat from "@/utils/modules/dateFormat.js";
-import * as excelWorkbookExporter from "@/constants/modules/excelWorkbookExporter.js";
+import * as excelWorkbookExporter from "@/utils/modules/excelWorkbookExporter.js";
 import * as externalAssetLoader from "@/utils/modules/externalAssetLoader.js";
 import * as reportTemplateApi from "@/api/services/reportTemplateApi.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
-import * as i18n2 from "@/constants/modules/i18n.js";
-import * as i18nModule from "@/constants/modules/i18n.js";
-const computedValue = interopDefault(moment2);
+import i18nModule from "@/locales";
+const computedValue = moment2;
 const computedValue2 = interopDefault(excelToLucky);
 var componentOptions = {
     name: "deviceDataModel",
@@ -577,4 +576,4 @@ export default {
     }
   }
 };</script>
-<style src="@/styles/chunks/chunk-20b54bf8.css"></style>
+<style src="@legacy-styles/chunks/chunk-20b54bf8.css"></style>

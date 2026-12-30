@@ -129,7 +129,7 @@ import CustomReportDataSourceManagerComponent from "@/components/report/CustomRe
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as customReportApi from "@/api/services/customReportApi.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
-import IndexComponent from "@/views/reporting/index.vue";
+import IndexComponent from "@/views/reporting.vue";
 import * as reportTemplateWorkbook from "@/utils/modules/reportTemplateWorkbook.js";
 function sortResult(forEachValue) {
   var resultRecord = {},
@@ -844,4 +844,4 @@ export default {
     }
   }
 };</script>
-<style src="@/styles/chunks/chunk-55eb2f5a.css"></style>
+<style src="@legacy-styles/chunks/chunk-55eb2f5a.css"></style>

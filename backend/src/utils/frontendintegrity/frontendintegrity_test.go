@@ -30,9 +30,9 @@ func projectRoot(t *testing.T) string {
 func TestManifestCoversDeployRoot(t *testing.T) {
 	root := projectRoot(t)
 	manifestPath := filepath.Join(root, "backend", "conf", "integrity.json")
-	distRoot := filepath.Join(root, "frontend", "dist")
+	distRoot := filepath.Join(root, "dist", "frontend")
 	if _, err := os.Stat(distRoot); err != nil {
-		t.Skipf("frontend/dist not built: %v", err)
+		t.Skipf("dist/frontend not built: %v", err)
 	}
 	value, err := NewFromFile(manifestPath, distRoot)
 	if err != nil {

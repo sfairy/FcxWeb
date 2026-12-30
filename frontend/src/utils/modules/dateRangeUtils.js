@@ -1,9 +1,8 @@
 // Recovered webpack module 7278 from chunk-df2dd9fc.
-import { interopDefault } from "@/utils/runtime";
 // Extracted shared module 7278
-import * as momentTimezone2 from "@/constants/modules/momentTimezone";
+import momentTimezone2 from "moment-timezone";
 import * as dateTime from "@/utils/modules/dateTime";
-const computedValue = interopDefault(momentTimezone2.momentTimezone !== undefined ? momentTimezone2.momentTimezone : momentTimezone2.default !== undefined ? momentTimezone2.default : momentTimezone2);
+const computedValue = momentTimezone2;
 var textValue = "YYYY-MM-DD",
   textValue2 = "YYYY-MM-DD HH:mm:ss";
 function tzResult() {

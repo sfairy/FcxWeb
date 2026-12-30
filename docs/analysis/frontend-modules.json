@@ -92,7 +92,7 @@
       "chunk": "chunk-07743724",
       "sourceFile": "chunk-07743724.f754d7db.js",
       "type": "page",
-      "recoveredPath": "views/sl651ModelAdd/index.vue",
+      "recoveredPath": "views/sl651ModelAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SL651Model"
@@ -123,7 +123,7 @@
       "chunk": "chunk-ba6231fc",
       "sourceFile": "chunk-ba6231fc.6f65dc20.js",
       "type": "constants",
-      "recoveredPath": "constants/modules/excelWorkbookExporter.js",
+      "recoveredPath": "utils/modules/excelWorkbookExporter.js",
       "references": [
         "components/device/deviceDataModel.vue",
         "components/device/deviceHistoryDataModel.vue"
@@ -221,7 +221,7 @@
       "chunk": "chunk-2d9e4e94",
       "sourceFile": "chunk-2d9e4e94.410fbe37.js",
       "type": "page",
-      "recoveredPath": "views/sl651Model/index.vue",
+      "recoveredPath": "views/sl651Model.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SL651ModelAdd"
@@ -245,7 +245,7 @@
       "chunk": "chunk-529d74c6",
       "sourceFile": "chunk-529d74c6.a5d60f7f.js",
       "type": "page",
-      "recoveredPath": "views/digitalTwin/index.vue",
+      "recoveredPath": "views/digitalTwin.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -281,7 +281,7 @@
       "chunk": "chunk-5df0c647",
       "sourceFile": "chunk-5df0c647.91a84855.js",
       "type": "page",
-      "recoveredPath": "views/restfulModel/index.vue",
+      "recoveredPath": "views/restfulModel.vue",
       "references": [],
       "routes": [],
       "status": "recovered",
@@ -395,7 +395,7 @@
       "chunk": "chunk-cc2f2818",
       "sourceFile": "chunk-cc2f2818.1df1edfb.js",
       "type": "page",
-      "recoveredPath": "views/menuManager/index.vue",
+      "recoveredPath": "views/menuManager.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -417,7 +417,7 @@
       "chunk": "chunk-aee4c028",
       "sourceFile": "chunk-aee4c028.f16562d5.js",
       "type": "page",
-      "recoveredPath": "views/comliModel/index.vue",
+      "recoveredPath": "views/comliModel.vue",
       "references": [],
       "routes": [
         "/DeviceModel/COMLIModelAdd"
@@ -502,7 +502,7 @@
       "chunk": "chunk-2fae5662",
       "sourceFile": "chunk-2fae5662.a15450d3.js",
       "type": "page",
-      "recoveredPath": "views/dlt645ModelData/index.vue",
+      "recoveredPath": "views/dlt645ModelData.vue",
       "references": [],
       "routes": [
         "/DeviceModel/CJT188Model"
@@ -515,7 +515,7 @@
       "chunk": "chunk-e30b6dbe",
       "sourceFile": "chunk-e30b6dbe.ba27795d.js",
       "type": "page",
-      "recoveredPath": "views/project/index.vue",
+      "recoveredPath": "views/project.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -525,7 +525,7 @@
       "chunk": "chunk-c5df8dae",
       "sourceFile": "chunk-c5df8dae.7ae79fa3.js",
       "type": "page",
-      "recoveredPath": "views/finsModelDetail/index.vue",
+      "recoveredPath": "views/finsModelDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/FinsModel"
@@ -591,7 +591,7 @@
       "chunk": "chunk-6a3298eb",
       "sourceFile": "chunk-6a3298eb.77f73175.js",
       "type": "constants",
-      "recoveredPath": "constants/modules/localizationMessages.js",
+      "recoveredPath": "locales/localizationMessages.js",
       "references": [
         "views/journal/index.vue",
         "views/runtimeJournal/index.vue"
@@ -605,7 +605,7 @@
       "chunk": "chunk-526c571c",
       "sourceFile": "chunk-526c571c.c1d8f9b4.js",
       "type": "page",
-      "recoveredPath": "views/modbusRegister/index.vue",
+      "recoveredPath": "views/modbusRegister.vue",
       "references": [],
       "routes": [
         "/DeviceModel/ModbusModel"
@@ -617,7 +617,7 @@
       "chunk": "chunk-5b3be599",
       "sourceFile": "chunk-5b3be599.eac11bb6.js",
       "type": "page",
-      "recoveredPath": "views/virtualDeviceData/index.vue",
+      "recoveredPath": "views/virtualDeviceData.vue",
       "references": [],
       "routes": [
         "/DeviceModel/VirtualDevice"
@@ -838,7 +838,7 @@
       "chunk": "chunk-6a3298eb",
       "sourceFile": "chunk-6a3298eb.77f73175.js",
       "type": "page",
-      "recoveredPath": "views/runtimeJournal/index.vue",
+      "recoveredPath": "views/runtimeJournal.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -848,7 +848,7 @@
       "chunk": "chunk-cbfe987c",
       "sourceFile": "chunk-cbfe987c.22f0c119.js",
       "type": "page",
-      "recoveredPath": "views/s7DataList/index.vue",
+      "recoveredPath": "views/s7DataList.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SiemensS7Model"
@@ -1114,7 +1114,7 @@
       "chunk": "chunk-d230a7cc",
       "sourceFile": "chunk-d230a7cc.6f4b9fe2.js",
       "type": "page",
-      "recoveredPath": "views/modbusDetail/index.vue",
+      "recoveredPath": "views/modbusDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/ModbusModel"
@@ -1219,7 +1219,7 @@
       "chunk": "chunk-9688f356",
       "sourceFile": "chunk-9688f356.82a70ad7.js",
       "type": "page",
-      "recoveredPath": "views/iec104Model/index.vue",
+      "recoveredPath": "views/iec104Model.vue",
       "references": [],
       "routes": [
         "/DeviceModel/IEC104ModelAdd"
@@ -1295,7 +1295,7 @@
       "chunk": "chunk-2f1178a7",
       "sourceFile": "chunk-2f1178a7.9c61160a.js",
       "type": "page",
-      "recoveredPath": "views/snmpModel/index.vue",
+      "recoveredPath": "views/snmpModel.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SnmpAdd"
@@ -1468,7 +1468,7 @@
       "chunk": "chunk-2a594189",
       "sourceFile": "chunk-2a594189.aaccbcfa.js",
       "type": "page",
-      "recoveredPath": "views/iec61850Nodeid/index.vue",
+      "recoveredPath": "views/iec61850Nodeid.vue",
       "references": [],
       "routes": [
         "/DeviceModel/IEC61850Model"
@@ -1609,7 +1609,7 @@
       "chunk": "chunk-459c19b3",
       "sourceFile": "chunk-459c19b3.45ee6cdd.js",
       "type": "page",
-      "recoveredPath": "views/accessToken/index.vue",
+      "recoveredPath": "views/accessToken.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -1619,7 +1619,7 @@
       "chunk": "chunk-ecf3f2d0",
       "sourceFile": "chunk-ecf3f2d0.782d4d63.js",
       "type": "page",
-      "recoveredPath": "views/taskPlan/index.vue",
+      "recoveredPath": "views/taskPlan.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -1642,7 +1642,7 @@
       "chunk": "chunk-08638ec8",
       "sourceFile": "chunk-08638ec8.bad5500b.js",
       "type": "page",
-      "recoveredPath": "views/staticDataDetail/index.vue",
+      "recoveredPath": "views/staticDataDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SystemData"
@@ -1693,7 +1693,7 @@
       "chunk": "chunk-a7235d20",
       "sourceFile": "chunk-a7235d20.9b4c5c02.js",
       "type": "page",
-      "recoveredPath": "views/dlt645ModelDetail/index.vue",
+      "recoveredPath": "views/dlt645ModelDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/DLT645Model"
@@ -1746,7 +1746,7 @@
       "chunk": "chunk-39bd376d",
       "sourceFile": "chunk-39bd376d.c569ecfa.js",
       "type": "page",
-      "recoveredPath": "views/dlt645ModelAdd/index.vue",
+      "recoveredPath": "views/dlt645ModelAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/DLT645Model"
@@ -1791,7 +1791,7 @@
       "chunk": "chunk-0f1374f1",
       "sourceFile": "chunk-0f1374f1.7f442e1e.js",
       "type": "page",
-      "recoveredPath": "views/systemData/index.vue",
+      "recoveredPath": "views/systemData.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -1801,7 +1801,7 @@
       "chunk": "chunk-7a570b72",
       "sourceFile": "chunk-7a570b72.d5acda05.js",
       "type": "page",
-      "recoveredPath": "views/ismScripts/index.vue",
+      "recoveredPath": "views/ismScripts.vue",
       "references": [],
       "routes": [],
       "status": "recovered",
@@ -2018,7 +2018,7 @@
       "chunk": "chunk-6acfd16a",
       "sourceFile": "chunk-6acfd16a.6c77d986.js",
       "type": "page",
-      "recoveredPath": "views/alarmStrategy/index.vue",
+      "recoveredPath": "views/alarmStrategy.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -2056,7 +2056,7 @@
       "chunk": "chunk-195292e5",
       "sourceFile": "chunk-195292e5.673fff5b.js",
       "type": "page",
-      "recoveredPath": "views/reporting/index.vue",
+      "recoveredPath": "views/reporting.vue",
       "references": [
         "components/report/CustomReportGroupManager.vue",
         "views/customReport/index.vue",
@@ -2115,7 +2115,7 @@
       "chunk": "chunk-51b25308",
       "sourceFile": "chunk-51b25308.8ff61c44.js",
       "type": "page",
-      "recoveredPath": "views/error403/index.vue",
+      "recoveredPath": "views/error403.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -2217,7 +2217,7 @@
       "chunk": "chunk-0fd68811",
       "sourceFile": "chunk-0fd68811.377b11f3.js",
       "type": "page",
-      "recoveredPath": "views/cjt188Model/index.vue",
+      "recoveredPath": "views/cjt188Model.vue",
       "references": [],
       "routes": [
         "/DeviceModel/CJT188ModelAdd"
@@ -2241,7 +2241,7 @@
       "chunk": "chunk-e95054a0",
       "sourceFile": "chunk-e95054a0.70b5435c.js",
       "type": "page",
-      "recoveredPath": "views/modelTrigger/index.vue",
+      "recoveredPath": "views/modelTrigger.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -2301,7 +2301,7 @@
       "chunk": "chunk-08048f9e",
       "sourceFile": "chunk-08048f9e.3750c601.js",
       "type": "page",
-      "recoveredPath": "views/comliModelDetail/index.vue",
+      "recoveredPath": "views/comliModelDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/COMLIModel"
@@ -2493,7 +2493,7 @@
       "chunk": "chunk-61158677",
       "sourceFile": "chunk-61158677.cd375028.js",
       "type": "page",
-      "recoveredPath": "views/gb28181Server/index.vue",
+      "recoveredPath": "views/gb28181Server.vue",
       "references": [],
       "routes": [],
       "status": "recovered",
@@ -2504,7 +2504,7 @@
       "chunk": "chunk-6cefdac7",
       "sourceFile": "chunk-6cefdac7.c57cbe65.js",
       "type": "page",
-      "recoveredPath": "views/snmpDetail/index.vue",
+      "recoveredPath": "views/snmpDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SnmpModel"
@@ -2529,7 +2529,7 @@
       "chunk": "chunk-3b168c95",
       "sourceFile": "chunk-3b168c95.d5397536.js",
       "type": "page",
-      "recoveredPath": "views/mqttDetail/index.vue",
+      "recoveredPath": "views/mqttDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/MqttModel"
@@ -2541,7 +2541,7 @@
       "chunk": "chunk-a077461a",
       "sourceFile": "chunk-a077461a.e41b9cbe.js",
       "type": "page",
-      "recoveredPath": "views/dlt645Model/index.vue",
+      "recoveredPath": "views/dlt645Model.vue",
       "references": [],
       "routes": [
         "/DeviceModel/DLT645ModelAdd"
@@ -2674,7 +2674,7 @@
       "chunk": "chunk-7ba2c7b0",
       "sourceFile": "chunk-7ba2c7b0.156df4b6.js",
       "type": "page",
-      "recoveredPath": "views/database/index.vue",
+      "recoveredPath": "views/database.vue",
       "references": [],
       "routes": [],
       "status": "recovered",
@@ -3462,7 +3462,7 @@
       "chunk": "chunk-16a6cfa0",
       "sourceFile": "chunk-16a6cfa0.2f9ddea1.js",
       "type": "page",
-      "recoveredPath": "views/cjt188ModelDetail/index.vue",
+      "recoveredPath": "views/cjt188ModelDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/CJT188Model"
@@ -3488,7 +3488,7 @@
       "chunk": "chunk-0cd8bb5a",
       "sourceFile": "chunk-0cd8bb5a.4ae172a2.js",
       "type": "page",
-      "recoveredPath": "views/systemParams/index.vue",
+      "recoveredPath": "views/systemParams.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -3561,7 +3561,7 @@
       "chunk": "chunk-5a871558",
       "sourceFile": "chunk-5a871558.f9e529fb.js",
       "type": "page",
-      "recoveredPath": "views/redundancy/index.vue",
+      "recoveredPath": "views/redundancy.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -3597,7 +3597,7 @@
       "chunk": "chunk-3d171b74",
       "sourceFile": "chunk-3d171b74.4de3a270.js",
       "type": "page",
-      "recoveredPath": "views/ethernetIpModel/index.vue",
+      "recoveredPath": "views/ethernetIpModel.vue",
       "references": [],
       "routes": [
         "/DeviceModel/EthernetIPModelAdd"
@@ -3670,7 +3670,7 @@
       "chunk": "chunk-939d2f42",
       "sourceFile": "chunk-939d2f42.60d1b0c4.js",
       "type": "page",
-      "recoveredPath": "views/iec104DataTemplate/index.vue",
+      "recoveredPath": "views/iec104DataTemplate.vue",
       "references": [],
       "routes": [],
       "status": "recovered",
@@ -3878,7 +3878,7 @@
       "chunk": "chunk-2efa0fff",
       "sourceFile": "chunk-2efa0fff.12b79627.js",
       "type": "page",
-      "recoveredPath": "views/flowManager/index.vue",
+      "recoveredPath": "views/flowManager.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -4541,7 +4541,7 @@
       "chunk": "chunk-66e92962",
       "sourceFile": "chunk-66e92962.6927ac85.js",
       "type": "page",
-      "recoveredPath": "views/iec61850Add/index.vue",
+      "recoveredPath": "views/iec61850Add.vue",
       "references": [],
       "routes": [
         "/DeviceModel/IEC61850Model"
@@ -4598,7 +4598,7 @@
       "chunk": "chunk-49ea1512",
       "sourceFile": "chunk-49ea1512.3fb7cf06.js",
       "type": "page",
-      "recoveredPath": "views/hj212Detail/index.vue",
+      "recoveredPath": "views/hj212Detail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/HJ212Model"
@@ -4695,7 +4695,7 @@
       "chunk": "chunk-21f27fea",
       "sourceFile": "chunk-21f27fea.25a30cc9.js",
       "type": "constants",
-      "recoveredPath": "constants/modules/sm4Crypto.js",
+      "recoveredPath": "utils/modules/sm4Crypto.js",
       "references": [
         "views/aiGenerate/index.vue"
       ],
@@ -4752,7 +4752,7 @@
       "chunk": "chunk-21f27fea",
       "sourceFile": "chunk-21f27fea.25a30cc9.js",
       "type": "page",
-      "recoveredPath": "views/aiGenerate/index.vue",
+      "recoveredPath": "views/aiGenerate.vue",
       "references": [],
       "routes": [
         "/FlowManager",
@@ -4841,7 +4841,7 @@
       "chunk": "chunk-2d946314",
       "sourceFile": "chunk-2d946314.91de2fa4.js",
       "type": "page",
-      "recoveredPath": "views/pluginManager/index.vue",
+      "recoveredPath": "views/pluginManager.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -4894,7 +4894,7 @@
       "chunk": "chunk-4a15451e",
       "sourceFile": "chunk-4a15451e.4c6b31b0.js",
       "type": "page",
-      "recoveredPath": "views/hj212Add/index.vue",
+      "recoveredPath": "views/hj212Add.vue",
       "references": [],
       "routes": [
         "/DeviceModel/HJ212Model"
@@ -4950,7 +4950,7 @@
       "chunk": "chunk-4a0d9eb2",
       "sourceFile": "chunk-4a0d9eb2.41095f6a.js",
       "type": "page",
-      "recoveredPath": "views/alarmHistory/index.vue",
+      "recoveredPath": "views/alarmHistory.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -4960,7 +4960,7 @@
       "chunk": "chunk-363712c6",
       "sourceFile": "chunk-363712c6.450c1476.js",
       "type": "page",
-      "recoveredPath": "views/virtualDevice/index.vue",
+      "recoveredPath": "views/virtualDevice.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -5230,7 +5230,7 @@
       "chunk": "chunk-2c16622c",
       "sourceFile": "chunk-2c16622c.a9befed3.js",
       "type": "page",
-      "recoveredPath": "views/customReportPreview/index.vue",
+      "recoveredPath": "views/customReportPreview.vue",
       "references": [],
       "routes": [
         "/CustomReport"
@@ -5255,7 +5255,7 @@
       "chunk": "chunk-4647540c",
       "sourceFile": "chunk-4647540c.647dc0b1.js",
       "type": "page",
-      "recoveredPath": "views/roleManager/index.vue",
+      "recoveredPath": "views/roleManager.vue",
       "references": [],
       "routes": [
         "/AIGenerate",
@@ -5405,7 +5405,7 @@
       "chunk": "chunk-0cf8d0db",
       "sourceFile": "chunk-0cf8d0db.37c18fa1.js",
       "type": "page",
-      "recoveredPath": "views/maintenance/index.vue",
+      "recoveredPath": "views/maintenance.vue",
       "references": [],
       "routes": [
         "/MaintenanceDeviceArchive",
@@ -5570,7 +5570,7 @@
       "chunk": "chunk-20ddf892",
       "sourceFile": "chunk-20ddf892.468894b1.js",
       "type": "page",
-      "recoveredPath": "views/userAdd/index.vue",
+      "recoveredPath": "views/userAdd.vue",
       "references": [],
       "routes": [
         "/Setting/UserAdd"
@@ -5623,7 +5623,7 @@
       "chunk": "chunk-4ff7b317",
       "sourceFile": "chunk-4ff7b317.e7260860.js",
       "type": "page",
-      "recoveredPath": "views/help/index.vue",
+      "recoveredPath": "views/help.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -5646,7 +5646,7 @@
       "chunk": "chunk-1ce8e6ca",
       "sourceFile": "chunk-1ce8e6ca.9f800329.js",
       "type": "constants",
-      "recoveredPath": "constants/modules/recipeI18n.js",
+      "recoveredPath": "locales/recipeI18n.js",
       "references": [
         "views/dataRecipe/index.vue"
       ],
@@ -5659,7 +5659,7 @@
       "chunk": "chunk-4f8e5e61",
       "sourceFile": "chunk-4f8e5e61.8545d7fa.js",
       "type": "page",
-      "recoveredPath": "views/userManager/index.vue",
+      "recoveredPath": "views/userManager.vue",
       "references": [],
       "routes": [
         "/Setting/UserManager"
@@ -5713,7 +5713,7 @@
       "chunk": "chunk-247518ea",
       "sourceFile": "chunk-247518ea.360a4fc3.js",
       "type": "page",
-      "recoveredPath": "views/hj212Nodeid/index.vue",
+      "recoveredPath": "views/hj212Nodeid.vue",
       "references": [],
       "routes": [
         "/DeviceModel/HJ212Model"
@@ -5839,7 +5839,7 @@
       "chunk": "chunk-52d7c5de",
       "sourceFile": "chunk-52d7c5de.614a7538.js",
       "type": "page",
-      "recoveredPath": "views/comliModelAdd/index.vue",
+      "recoveredPath": "views/comliModelAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/COMLIModel"
@@ -5874,7 +5874,7 @@
       "chunk": "chunk-85a4d0fe",
       "sourceFile": "chunk-85a4d0fe.c7d3f55f.js",
       "type": "page",
-      "recoveredPath": "views/finsModelAdd/index.vue",
+      "recoveredPath": "views/finsModelAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/FinsModel"
@@ -5979,7 +5979,7 @@
       "chunk": "chunk-16a38ca8",
       "sourceFile": "chunk-16a38ca8.58092906.js",
       "type": "page",
-      "recoveredPath": "views/sl651ModelData/index.vue",
+      "recoveredPath": "views/sl651ModelData.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SL651Model"
@@ -5992,7 +5992,7 @@
       "chunk": "chunk-96e306ba",
       "sourceFile": "chunk-96e306ba.57dfbd69.js",
       "type": "page",
-      "recoveredPath": "views/cjt188ModelData/index.vue",
+      "recoveredPath": "views/cjt188ModelData.vue",
       "references": [],
       "routes": [
         "/DeviceModel/DLT645Model"
@@ -6184,7 +6184,7 @@
       "chunk": "chunk-711dd816",
       "sourceFile": "chunk-711dd816.97dea31b.js",
       "type": "page",
-      "recoveredPath": "views/bacnetDetail/index.vue",
+      "recoveredPath": "views/bacnetDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/BACnetModel"
@@ -6274,7 +6274,7 @@
       "chunk": "chunk-564ed563",
       "sourceFile": "chunk-564ed563.0837a4e0.js",
       "type": "page",
-      "recoveredPath": "views/iec61850Model/index.vue",
+      "recoveredPath": "views/iec61850Model.vue",
       "references": [],
       "routes": [
         "/DeviceModel/IEC61850Add"
@@ -6287,7 +6287,7 @@
       "chunk": "chunk-1a3d0350",
       "sourceFile": "chunk-1a3d0350.69afde04.js",
       "type": "page",
-      "recoveredPath": "views/videoAlarms/index.vue",
+      "recoveredPath": "views/videoAlarms.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -6297,7 +6297,7 @@
       "chunk": "chunk-90d7de00",
       "sourceFile": "chunk-90d7de00.7af6f184.js",
       "type": "page",
-      "recoveredPath": "views/opcuaNodeid/index.vue",
+      "recoveredPath": "views/opcuaNodeid.vue",
       "references": [],
       "routes": [
         "/DeviceModel/OPCUAModel"
@@ -6364,7 +6364,7 @@
       "chunk": "chunk-21c45e5a",
       "sourceFile": "chunk-21c45e5a.5402c9d1.js",
       "type": "page",
-      "recoveredPath": "views/diyReportTemplate/index.vue",
+      "recoveredPath": "views/diyReportTemplate.vue",
       "references": [],
       "routes": [],
       "status": "recovered",
@@ -6428,7 +6428,7 @@
       "chunk": "chunk-ea9124b2",
       "sourceFile": "chunk-ea9124b2.ecfbe9d9.js",
       "type": "page",
-      "recoveredPath": "views/bacnetAdd/index.vue",
+      "recoveredPath": "views/bacnetAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/BACnetModel"
@@ -6441,7 +6441,7 @@
       "chunk": "chunk-4b676efd",
       "sourceFile": "chunk-4b676efd.6fc7a48c.js",
       "type": "page",
-      "recoveredPath": "views/videoList/index.vue",
+      "recoveredPath": "views/videoList.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -6451,7 +6451,7 @@
       "chunk": "chunk-9d01ef58",
       "sourceFile": "chunk-9d01ef58.8e598228.js",
       "type": "page",
-      "recoveredPath": "views/iec61850Detail/index.vue",
+      "recoveredPath": "views/iec61850Detail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/IEC61850Model"
@@ -6535,7 +6535,7 @@
       "chunk": "chunk-15da4430",
       "sourceFile": "chunk-15da4430.7d660e1d.js",
       "type": "page",
-      "recoveredPath": "views/bacnetNodeid/index.vue",
+      "recoveredPath": "views/bacnetNodeid.vue",
       "references": [],
       "routes": [
         "/DeviceModel/BACnetModel"
@@ -6571,7 +6571,7 @@
       "chunk": "chunk-4b4cd997",
       "sourceFile": "chunk-4b4cd997.651d6f21.js",
       "type": "page",
-      "recoveredPath": "views/modbusTemplateData/index.vue",
+      "recoveredPath": "views/modbusTemplateData.vue",
       "references": [],
       "routes": [
         "/DataPush/ModbusDataTemplete"
@@ -6630,7 +6630,7 @@
       "chunk": "chunk-ecd906dc",
       "sourceFile": "chunk-ecd906dc.e1270a42.js",
       "type": "page",
-      "recoveredPath": "views/modbusModel/index.vue",
+      "recoveredPath": "views/modbusModel.vue",
       "references": [],
       "routes": [
         "/DeviceModel/ModbusAdd"
@@ -6768,7 +6768,7 @@
       "chunk": "chunk-59a81916",
       "sourceFile": "chunk-59a81916.a791c9cf.js",
       "type": "page",
-      "recoveredPath": "views/videoAnalysis/index.vue",
+      "recoveredPath": "views/videoAnalysis.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -6778,7 +6778,7 @@
       "chunk": "chunk-aee62f38",
       "sourceFile": "chunk-aee62f38.742479d8.js",
       "type": "page",
-      "recoveredPath": "views/finsModelData/index.vue",
+      "recoveredPath": "views/finsModelData.vue",
       "references": [],
       "routes": [
         "/DeviceModel/FinsModel"
@@ -6856,7 +6856,7 @@
       "chunk": "chunk-79d1e12c",
       "sourceFile": "chunk-79d1e12c.692ade72.js",
       "type": "page",
-      "recoveredPath": "views/opcuaDetail/index.vue",
+      "recoveredPath": "views/opcuaDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/OPCUAModel"
@@ -6868,7 +6868,7 @@
       "chunk": "chunk-6d812022",
       "sourceFile": "chunk-6d812022.039e8dcc.js",
       "type": "page",
-      "recoveredPath": "views/displayModelList/index.vue",
+      "recoveredPath": "views/displayModelList.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -6906,7 +6906,7 @@
       "chunk": "chunk-8d2a6c4c",
       "sourceFile": "chunk-8d2a6c4c.8b965d73.js",
       "type": "page",
-      "recoveredPath": "views/iec104ModelDetail/index.vue",
+      "recoveredPath": "views/iec104ModelDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/IEC104Model"
@@ -6946,7 +6946,7 @@
       "chunk": "chunk-33fdb863",
       "sourceFile": "chunk-33fdb863.fecdccc6.js",
       "type": "page",
-      "recoveredPath": "views/dataHistoryReport/index.vue",
+      "recoveredPath": "views/dataHistoryReport.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -6971,7 +6971,7 @@
       "chunk": "chunk-527e4031",
       "sourceFile": "chunk-527e4031.ff79f051.js",
       "type": "page",
-      "recoveredPath": "views/videoScreen/index.vue",
+      "recoveredPath": "views/videoScreen.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -7078,7 +7078,7 @@
       "chunk": "chunk-a0afa286",
       "sourceFile": "chunk-a0afa286.efc6ae0a.js",
       "type": "page",
-      "recoveredPath": "views/loginPhone/index.vue",
+      "recoveredPath": "views/loginPhone.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -7103,7 +7103,7 @@
       "chunk": "chunk-59ad5f95",
       "sourceFile": "chunk-59ad5f95.2537ab00.js",
       "type": "page",
-      "recoveredPath": "views/error404/index.vue",
+      "recoveredPath": "views/error404.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -7265,7 +7265,7 @@
       "chunk": "chunk-1ce8e6ca",
       "sourceFile": "chunk-1ce8e6ca.9f800329.js",
       "type": "constants",
-      "recoveredPath": "constants/modules/cronEditorI18n.js",
+      "recoveredPath": "locales/cronEditorI18n.js",
       "references": [
         "views/dataRecipe/index.vue"
       ],
@@ -7278,7 +7278,7 @@
       "chunk": "chunk-45eff2f4",
       "sourceFile": "chunk-45eff2f4.157dfc22.js",
       "type": "page",
-      "recoveredPath": "views/opcuaModel/index.vue",
+      "recoveredPath": "views/opcuaModel.vue",
       "references": [],
       "routes": [
         "/DeviceModel/OpcuaAdd"
@@ -7291,7 +7291,7 @@
       "chunk": "chunk-08618c7d",
       "sourceFile": "chunk-08618c7d.7284c778.js",
       "type": "page",
-      "recoveredPath": "views/simS7Detail/index.vue",
+      "recoveredPath": "views/simS7Detail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SiemensS7Model"
@@ -7357,7 +7357,7 @@
       "chunk": "chunk-1d3a4fdc",
       "sourceFile": "chunk-1d3a4fdc.721ce4f2.js",
       "type": "page",
-      "recoveredPath": "views/customReportDesigner/index.vue",
+      "recoveredPath": "views/customReportDesigner.vue",
       "references": [],
       "routes": [
         "/CustomReport"
@@ -7627,7 +7627,7 @@
       "chunk": "chunk-bc524b0c",
       "sourceFile": "chunk-bc524b0c.c04927d6.js",
       "type": "page",
-      "recoveredPath": "views/bacnetModel/index.vue",
+      "recoveredPath": "views/bacnetModel.vue",
       "references": [],
       "routes": [
         "/DeviceModel/BACnetAdd"
@@ -7640,7 +7640,7 @@
       "chunk": "chunk-775e92b5",
       "sourceFile": "chunk-775e92b5.6c8af5c1.js",
       "type": "page",
-      "recoveredPath": "views/systemAuth/index.vue",
+      "recoveredPath": "views/systemAuth.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -7813,7 +7813,7 @@
       "chunk": "chunk-29cd85f2",
       "sourceFile": "chunk-29cd85f2.89531bfb.js",
       "type": "page",
-      "recoveredPath": "views/systemNetwork/index.vue",
+      "recoveredPath": "views/systemNetwork.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -7823,7 +7823,7 @@
       "chunk": "chunk-7eb3b37b",
       "sourceFile": "chunk-7eb3b37b.cf0d1830.js",
       "type": "page",
-      "recoveredPath": "views/ethernetIpModelAdd/index.vue",
+      "recoveredPath": "views/ethernetIpModelAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/EthernetIPModel"
@@ -7836,7 +7836,7 @@
       "chunk": "chunk-5649a8d4",
       "sourceFile": "chunk-5649a8d4.5122a407.js",
       "type": "page",
-      "recoveredPath": "views/snmpAdd/index.vue",
+      "recoveredPath": "views/snmpAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SnmpModel"
@@ -7955,7 +7955,7 @@
       "chunk": "chunk-15063817",
       "sourceFile": "chunk-15063817.522ae05b.js",
       "type": "page",
-      "recoveredPath": "views/realTimeAlarm/index.vue",
+      "recoveredPath": "views/realTimeAlarm.vue",
       "references": [],
       "routes": [
         "/Maintenance/MaintenanceRepair"
@@ -7967,7 +7967,7 @@
       "chunk": "chunk-df2dd9fc",
       "sourceFile": "chunk-df2dd9fc.b4617fcd.js",
       "type": "page",
-      "recoveredPath": "views/operationJournal/index.vue",
+      "recoveredPath": "views/operationJournal.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -7992,7 +7992,7 @@
       "chunk": "chunk-fbabfecc",
       "sourceFile": "chunk-fbabfecc.5202d425.js",
       "type": "page",
-      "recoveredPath": "views/mqttAdd/index.vue",
+      "recoveredPath": "views/mqttAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/MqttModel"
@@ -8183,7 +8183,7 @@
       "chunk": "chunk-0c748950",
       "sourceFile": "chunk-0c748950.e303a2db.js",
       "type": "page",
-      "recoveredPath": "views/aiConfig/index.vue",
+      "recoveredPath": "views/aiConfig.vue",
       "references": [],
       "routes": [],
       "status": "recovered",
@@ -8462,7 +8462,7 @@
       "chunk": "chunk-46e92a8e",
       "sourceFile": "chunk-46e92a8e.dfdd8123.js",
       "type": "page",
-      "recoveredPath": "views/dataHistory/index.vue",
+      "recoveredPath": "views/dataHistory.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -8514,7 +8514,7 @@
       "chunk": "chunk-1c60adb0",
       "sourceFile": "chunk-1c60adb0.a17d197a.js",
       "type": "page",
-      "recoveredPath": "views/sl651ModelDetail/index.vue",
+      "recoveredPath": "views/sl651ModelDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SL651Model"
@@ -8567,7 +8567,7 @@
       "chunk": "chunk-48dc2045",
       "sourceFile": "chunk-48dc2045.8da46ce6.js",
       "type": "page",
-      "recoveredPath": "views/sqlReportTemplate/index.vue",
+      "recoveredPath": "views/sqlReportTemplate.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -8591,7 +8591,7 @@
       "chunk": "chunk-268c84ec",
       "sourceFile": "chunk-268c84ec.defad467.js",
       "type": "page",
-      "recoveredPath": "views/deviceCustomData/index.vue",
+      "recoveredPath": "views/deviceCustomData.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -8696,7 +8696,7 @@
       "chunk": "chunk-1ce8e6ca",
       "sourceFile": "chunk-1ce8e6ca.9f800329.js",
       "type": "page",
-      "recoveredPath": "views/dataRecipe/index.vue",
+      "recoveredPath": "views/dataRecipe.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -8706,7 +8706,7 @@
       "chunk": "chunk-4b40e5c7",
       "sourceFile": "chunk-4b40e5c7.4832a7b8.js",
       "type": "page",
-      "recoveredPath": "views/ethernetIpModelData/index.vue",
+      "recoveredPath": "views/ethernetIpModelData.vue",
       "references": [],
       "routes": [
         "/DeviceModel/EthernetIPModel"
@@ -8719,7 +8719,7 @@
       "chunk": "chunk-4f23a5e4",
       "sourceFile": "chunk-4f23a5e4.2c0b777a.js",
       "type": "page",
-      "recoveredPath": "views/aboutSystem/index.vue",
+      "recoveredPath": "views/aboutSystem.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -8933,7 +8933,7 @@
       "chunk": "chunk-4d69e510",
       "sourceFile": "chunk-4d69e510.08ed67da.js",
       "type": "page",
-      "recoveredPath": "views/alarmTipsSetting/index.vue",
+      "recoveredPath": "views/alarmTipsSetting.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -8943,7 +8943,7 @@
       "chunk": "chunk-bb19547e",
       "sourceFile": "chunk-bb19547e.1969bbf7.js",
       "type": "page",
-      "recoveredPath": "views/dataInterface/index.vue",
+      "recoveredPath": "views/dataInterface.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -9037,7 +9037,7 @@
       "chunk": "chunk-e7c80df0",
       "sourceFile": "chunk-e7c80df0.c5bf4da2.js",
       "type": "page",
-      "recoveredPath": "views/modbusAdd/index.vue",
+      "recoveredPath": "views/modbusAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/ModbusModel"
@@ -9309,7 +9309,7 @@
       "chunk": "chunk-399678a0",
       "sourceFile": "chunk-399678a0.e2f45f61.js",
       "type": "page",
-      "recoveredPath": "views/gb28181Device/index.vue",
+      "recoveredPath": "views/gb28181Device.vue",
       "references": [
         "views/videoScreen/index.vue"
       ],
@@ -9402,7 +9402,7 @@
       "chunk": "chunk-5ec96e96",
       "sourceFile": "chunk-5ec96e96.78c0312d.js",
       "type": "page",
-      "recoveredPath": "views/restfulData/index.vue",
+      "recoveredPath": "views/restfulData.vue",
       "references": [],
       "routes": [
         "/DeviceModel/RestFulModel"
@@ -9500,7 +9500,7 @@
       "chunk": "chunk-50c1d684",
       "sourceFile": "chunk-50c1d684.5c3dbcbd.js",
       "type": "page",
-      "recoveredPath": "views/simS7Add/index.vue",
+      "recoveredPath": "views/simS7Add.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SiemensS7Model"
@@ -9525,7 +9525,7 @@
       "chunk": "chunk-0282ea8e",
       "sourceFile": "chunk-0282ea8e.02a54d2d.js",
       "type": "page",
-      "recoveredPath": "views/hj212Model/index.vue",
+      "recoveredPath": "views/hj212Model.vue",
       "references": [],
       "routes": [
         "/DeviceModel/HJ212Add"
@@ -9538,7 +9538,7 @@
       "chunk": "chunk-265e6bd4",
       "sourceFile": "chunk-265e6bd4.8237599a.js",
       "type": "page",
-      "recoveredPath": "views/historyManager/index.vue",
+      "recoveredPath": "views/historyManager.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -9548,7 +9548,7 @@
       "chunk": "chunk-5f0fdb1b",
       "sourceFile": "chunk-5f0fdb1b.56b6dcc0.js",
       "type": "page",
-      "recoveredPath": "views/account/index.vue",
+      "recoveredPath": "views/account.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -9595,7 +9595,7 @@
       "chunk": "chunk-ae9c44ec",
       "sourceFile": "chunk-ae9c44ec.87150e40.js",
       "type": "page",
-      "recoveredPath": "views/ethernetIpModelDetail/index.vue",
+      "recoveredPath": "views/ethernetIpModelDetail.vue",
       "references": [],
       "routes": [
         "/DeviceModel/EthernetIPModel"
@@ -9619,7 +9619,7 @@
       "chunk": "chunk-1a261b2e",
       "sourceFile": "chunk-1a261b2e.10411643.js",
       "type": "page",
-      "recoveredPath": "views/iec104ModelAdd/index.vue",
+      "recoveredPath": "views/iec104ModelAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/IEC104Model"
@@ -9632,7 +9632,7 @@
       "chunk": "chunk-147af5d8",
       "sourceFile": "chunk-147af5d8.8122a87e.js",
       "type": "page",
-      "recoveredPath": "views/cjt188ModelAdd/index.vue",
+      "recoveredPath": "views/cjt188ModelAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/CJT188Model"
@@ -9660,7 +9660,7 @@
       "chunk": "chunk-e8e26c4a",
       "sourceFile": "chunk-e8e26c4a.85dd795d.js",
       "type": "page",
-      "recoveredPath": "views/staticDataAdd/index.vue",
+      "recoveredPath": "views/staticDataAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SystemData"
@@ -9745,7 +9745,7 @@
       "chunk": "chunk-4b1a4b2e",
       "sourceFile": "chunk-4b1a4b2e.5f01df5c.js",
       "type": "page",
-      "recoveredPath": "views/deviceLibraryConfig/index.vue",
+      "recoveredPath": "views/deviceLibraryConfig.vue",
       "references": [
         "components/video/GB28181WebRTCPlayer.vue"
       ],
@@ -9771,7 +9771,7 @@
       "chunk": "chunk-6b2ec940",
       "sourceFile": "chunk-6b2ec940.c0fe0064.js",
       "type": "page",
-      "recoveredPath": "views/dashboard/index.vue",
+      "recoveredPath": "views/dashboard.vue",
       "references": [],
       "routes": [
         "/MaintenanceMyWorkOrder",
@@ -9991,7 +9991,7 @@
       "chunk": "chunk-6f18a6cb",
       "sourceFile": "chunk-6f18a6cb.261347e2.js",
       "type": "page",
-      "recoveredPath": "views/siemensS7Model/index.vue",
+      "recoveredPath": "views/siemensS7Model.vue",
       "references": [],
       "routes": [
         "/DeviceModel/SimS7Add"
@@ -10014,7 +10014,7 @@
       "chunk": "chunk-10f08b93",
       "sourceFile": "chunk-10f08b93.730e4076.js",
       "type": "page",
-      "recoveredPath": "views/iec104TemplateData/index.vue",
+      "recoveredPath": "views/iec104TemplateData.vue",
       "references": [],
       "routes": [
         "/DataPush/IEC104DataTemplete"
@@ -10027,7 +10027,7 @@
       "chunk": "chunk-6072226e",
       "sourceFile": "chunk-6072226e.3659f1bb.js",
       "type": "page",
-      "recoveredPath": "views/userDisplayModelList/index.vue",
+      "recoveredPath": "views/userDisplayModelList.vue",
       "references": [],
       "routes": [],
       "status": "recovered"
@@ -10139,7 +10139,7 @@
       "chunk": "chunk-21af628d",
       "sourceFile": "chunk-21af628d.48cf3029.js",
       "type": "page",
-      "recoveredPath": "views/comliModelData/index.vue",
+      "recoveredPath": "views/comliModelData.vue",
       "references": [],
       "routes": [
         "/DeviceModel/COMLIModel"
@@ -10214,7 +10214,7 @@
       "chunk": "chunk-0056d488",
       "sourceFile": "chunk-0056d488.b2b5f629.js",
       "type": "page",
-      "recoveredPath": "views/opcuaAdd/index.vue",
+      "recoveredPath": "views/opcuaAdd.vue",
       "references": [],
       "routes": [
         "/DeviceModel/OPCUAModel"
@@ -10226,7 +10226,7 @@
       "chunk": "chunk-20d25c45",
       "sourceFile": "chunk-20d25c45.d9edd638.js",
       "type": "page",
-      "recoveredPath": "views/ismNetwork/index.vue",
+      "recoveredPath": "views/ismNetwork.vue",
       "references": [],
       "routes": [],
       "status": "recovered",
@@ -10252,7 +10252,7 @@
       "chunk": "chunk-f5ca547c",
       "sourceFile": "chunk-f5ca547c.151d7d59.js",
       "type": "page",
-      "recoveredPath": "views/modbusDataTemplate/index.vue",
+      "recoveredPath": "views/modbusDataTemplate.vue",
       "references": [],
       "routes": [],
       "status": "recovered",
@@ -10278,7 +10278,7 @@
       "chunk": "chunk-fed404d8",
       "sourceFile": "chunk-fed404d8.107024d3.js",
       "type": "page",
-      "recoveredPath": "views/mqttNodeid/index.vue",
+      "recoveredPath": "views/mqttNodeid.vue",
       "references": [],
       "routes": [
         "/DeviceModel/MqttModel"
@@ -10338,7 +10338,7 @@
       "chunk": "chunk-d1f5f36c",
       "sourceFile": "chunk-d1f5f36c.ee5cc5d0.js",
       "type": "page",
-      "recoveredPath": "views/finsModel/index.vue",
+      "recoveredPath": "views/finsModel.vue",
       "references": [],
       "routes": [
         "/DeviceModel/FinsModelAdd"
@@ -10363,7 +10363,7 @@
       "chunk": "chunk-680d6813",
       "sourceFile": "chunk-680d6813.25900459.js",
       "type": "page",
-      "recoveredPath": "views/mqttModel/index.vue",
+      "recoveredPath": "views/mqttModel.vue",
       "references": [],
       "routes": [
         "/DeviceModel/MqttAdd"
@@ -10488,7 +10488,7 @@
       "chunk": "chunk-19ce8902",
       "sourceFile": "chunk-19ce8902.d92643c1.js",
       "type": "page",
-      "recoveredPath": "views/dataTemplate/index.vue",
+      "recoveredPath": "views/dataTemplate.vue",
       "references": [],
       "routes": [],
       "status": "recovered",

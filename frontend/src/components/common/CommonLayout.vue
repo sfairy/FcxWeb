@@ -10,7 +10,7 @@
 
 <script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as pageFooter from "@/utils/modules/pageFooter.js";
-import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as vuexHelpers from "vuex";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "CommonLayout",
@@ -19,4 +19,4 @@ export default {
   },
   computed: extendsHelper({}, vuexHelpers.mapState("setting", ["footerLinks", "copyright"]))
 };</script>
-<style src="@/styles/chunks/chunk-a0afa286.css"></style>
+<style src="@legacy-styles/chunks/chunk-a0afa286.css"></style>

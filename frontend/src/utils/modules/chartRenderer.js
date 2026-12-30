@@ -1,7 +1,7 @@
 import extendsHelper from "@babel/runtime/helpers/esm/extends"; // Recovered webpack module 2e97 from chunk-113db975.
 // Extracted shared module 2e97
 import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
-import * as echarts from "@/constants/modules/echarts";
+import * as echarts from "echarts";
 var widthRecord = {
     width: 560,
     height: 300

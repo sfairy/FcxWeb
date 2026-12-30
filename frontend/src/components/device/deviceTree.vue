@@ -192,4 +192,4 @@ export default {
     }
   }
 };</script>
-<style src="@/styles/chunks/chunk-a708ab88.css"></style>
+<style src="@legacy-styles/chunks/chunk-a708ab88.css"></style>

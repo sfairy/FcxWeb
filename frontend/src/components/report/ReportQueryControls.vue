@@ -132,16 +132,15 @@
                                   </div>
 </template>
 
-<script>import { interopDefault } from "@/utils/runtime.js";
-import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
+<script>import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
 import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";
 import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
 import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as moment from "@/constants/modules/moment.js";
+import moment from "moment";
 import * as monitorApi from "@/api/services/monitorApi.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
-const computedValue = interopDefault(moment);
+const computedValue = moment;
 function isArrayResult(filterValue) {
   return Array.isArray(filterValue) ? filterValue.filter(Boolean) : String(filterValue || "").split(/[,\n]/).map(function (item) {
     return item.trim();
@@ -435,4 +434,4 @@ export default {
     }
   }
 };</script>
-<style src="@/styles/chunks/chunk-113db975.css"></style>
+<style src="@legacy-styles/chunks/chunk-113db975.css"></style>

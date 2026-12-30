@@ -37,9 +37,9 @@ import * as systemApi from "@/api/services/systemApi.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 import * as dateFormat from "@/utils/modules/dateFormat.js";
 import * as externalAssetLoader from "@/utils/modules/externalAssetLoader.js";
-import * as excelWorkbookExporter from "@/constants/modules/excelWorkbookExporter.js";
+import * as excelWorkbookExporter from "@/utils/modules/excelWorkbookExporter.js";
 import * as reportTemplateApi from "@/api/services/reportTemplateApi.js";
-import * as i18nModule from "@/constants/modules/i18n.js";
+import i18nModule from "@/locales";
 const computedValue = interopDefault(excelToLucky);
 var componentOptions2 = {
     name: "deviceHistoryDataModel",
@@ -897,4 +897,4 @@ export default {
     }
   }
 };</script>
-<style src="@/styles/chunks/chunk-a981a9d4.css"></style>
+<style src="@legacy-styles/chunks/chunk-a981a9d4.css"></style>

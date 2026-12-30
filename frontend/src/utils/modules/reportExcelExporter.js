@@ -6,8 +6,8 @@ import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import typeofValue from "@babel/runtime/helpers/esm/typeof";
 import * as spreadsheetFormulaEngine from "@/utils/modules/spreadsheetFormulaEngine";
 import * as chartRenderer from "@/utils/modules/chartRenderer";
-import * as echartsModule from "@/constants/modules/echarts";
-import * as exceljsModule from "@/constants/modules/exceljs";
+import * as echartsModule from "echarts";
+import exceljsModule from "exceljs";
 var reportExcelExporterModule = {
   exportReportTable: exportReportTable2,
   exportReportWorkbook: exportReportWorkbook2

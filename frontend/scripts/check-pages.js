@@ -6,15 +6,15 @@ const FORBIDDEN = [/<recovered-page/i, /recovered-page-placeholder/i, /\bfield_\
 // 路由名到语义化视图目录的解析：路由名保持不变，视图目录统一为 lowerCamelCase（去缩写大写/修正拼写）。
 const VIEW_ROOT = path.join(__dirname, "../src/views")
 const canonicalViewKey = (value) => String(value || "").replace(/Templete/g, "Template").toLowerCase()
-const viewFolderByKey = new Map(
+const viewFileByKey = new Map(
   fs.readdirSync(VIEW_ROOT, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => [canonicalViewKey(entry.name), entry.name])
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".vue"))
+    .map((entry) => [canonicalViewKey(entry.name.replace(/\.vue$/, "")), entry.name])
 )
-function resolveViewDir(router) {
-  const dir = viewFolderByKey.get(canonicalViewKey(router))
-  if (!dir) throw new Error(`No semantic view directory for route: ${router}`)
-  return dir
+function resolveViewFile(router) {
+  const file = viewFileByKey.get(canonicalViewKey(router))
+  if (!file) throw new Error(`No semantic view file for route: ${router}`)
+  return file
 }
 let missing = 0
 let placeholders = 0
@@ -23,8 +23,8 @@ routes.forEach((r) => {
   // root 是布局壳路由（BasicLayout），不是独立页面组件。
   if (r.router === "root" && !r.chunk) return
   checked++
-  const folder = resolveViewDir(r.router)
-  const p = path.join(VIEW_ROOT, folder, "index.vue")
+  const file = resolveViewFile(r.router)
+  const p = path.join(VIEW_ROOT, file)
   if (!fs.existsSync(p)) {
     console.warn("missing view:", r.router, p)
     missing++

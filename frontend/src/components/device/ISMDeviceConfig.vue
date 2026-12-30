@@ -1843,8 +1843,6 @@ import * as monitorApi from "@/api/services/monitorApi.js";
 import DeviceTreeComponent from "@/components/device/deviceTree.vue";
 import * as displayModelApi from "@/api/services/displayModelApi.js";
 import * as deviceSecret from "@/utils/modules/deviceSecret.js";
-import * as gBDeviceId from "@/constants/modules/GBDeviceId.js";
-import * as gBChannelId from "@/constants/modules/GBChannelId.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 var _auchCRCHiRecord = {
     _auchCRCHi: [0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64],
@@ -3224,4 +3222,4 @@ export default {
     }
   }
 };</script>
-<style src="@/styles/chunks/chunk-a708ab88.css"></style>
+<style src="@legacy-styles/chunks/chunk-a708ab88.css"></style>

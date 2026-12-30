@@ -49,4 +49,4 @@ export default {
     }
   }
 };</script>
-<style src="@/styles/chunks/chunk-59ad5f95.css"></style>
+<style src="@legacy-styles/chunks/chunk-59ad5f95.css"></style>

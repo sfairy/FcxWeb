@@ -20,13 +20,13 @@
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as headerAvatar from "@/utils/modules/headerAvatar.js";
 import * as iMenu from "@/utils/modules/iMenu.js";
-import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as vuexHelpers from "vuex";
 import * as dateFormat from "@/utils/modules/dateFormat.js";
 import * as i18nMessageUtils from "@/utils/modules/i18nMessageUtils.js";
 import * as alarmCardAggregator from "@/utils/modules/alarmCardAggregator.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 import * as pageFooter from "@/utils/modules/pageFooter.js";
-import * as i18nModule from "@/constants/modules/i18n.js";
+import i18nModule from "@/locales";
 var componentOptions = {
     name: "ProjectHeader",
     components: {
@@ -341,4 +341,4 @@ export default {
     this.correctPageMinHeight(24 - this.minHeight);
   }
 };</script>
-<style src="@/styles/chunks/chunk-034569a9.css"></style>
+<style src="@legacy-styles/chunks/chunk-034569a9.css"></style>

@@ -64,7 +64,7 @@
 </template>
 
 <script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as vuexHelpers from "vuex";
 import * as systemApi from "@/api/services/systemApi.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
@@ -121,4 +121,4 @@ export default {
     }
   })
 };</script>
-<style src="@/styles/chunks/chunk-49ddafdc.css"></style>
+<style src="@legacy-styles/chunks/chunk-49ddafdc.css"></style>

@@ -457,12 +457,12 @@
 <script>import { interopDefault } from "@/utils/runtime.js";
 import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
 import * as systemApi from "@/api/services/systemApi.js";
-import * as easyPlayer from "@/constants/modules/easyPlayer.js";
+import * as easyPlayer from "@/components/video/EasyPlayer.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
-import * as hls2 from "@/constants/modules/hls.js";
-import IndexComponent from "@/views/deviceLibraryConfig/index.vue";
+import hls2 from "hls.js";
+import IndexComponent from "@/views/deviceLibraryConfig.vue";
 const computedValue = interopDefault(easyPlayer);
-const computedValue2 = interopDefault(hls2);
+const computedValue2 = hls2;
 var componentOptions = componentNormalizer.normalizeComponent({}, function () {
     var componentInstance = this,
       cValue = componentInstance._self._c;
@@ -1380,4 +1380,4 @@ export default {
     return "".concat(dateValue.getFullYear(), "-").concat(handleAction3(dateValue.getMonth() + 1), "-").concat(handleAction3(dateValue.getDate()), " ").concat(handleAction3(dateValue.getHours()), ":").concat(handleAction3(dateValue.getMinutes()), ":").concat(handleAction3(dateValue.getSeconds()));
   })
 };</script>
-<style src="@/styles/chunks/chunk-4b1a4b2e.css"></style>
+<style src="@legacy-styles/chunks/chunk-4b1a4b2e.css"></style>

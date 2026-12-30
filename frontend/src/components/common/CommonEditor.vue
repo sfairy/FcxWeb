@@ -5,7 +5,7 @@
 </div>
 </template>
 
-<script>import * as codemirror from "@/constants/modules/codemirror.js";
+<script>import codemirror from "codemirror";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "CommonEditor",
@@ -134,4 +134,4 @@ export default {
     }
   }
 };</script>
-<style src="@/styles/chunks/chunk-7a570b72.css"></style>
+<style src="@legacy-styles/chunks/chunk-7a570b72.css"></style>

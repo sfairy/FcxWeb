@@ -147,26 +147,27 @@ if (!fs.existsSync(modulesPath)) {
 stats.modules = moduleStats
 
 // 5. Router pages and chunk CSS: every route page loads its chunk CSS; all referenced chunk CSS files exist.
+const CHUNK_CSS_DIR = path.resolve(ROOT, "../dist/legacy/styles/chunks")
 const routerText = read(path.join(SRC, "router/index.js"))
 const routeLines = routerText.split("\n")
 let routeCount = 0
 let chunkCssChecked = 0
 let chunkCssMissing = 0
 for (const line of routeLines) {
-  const imp = line.match(/import\("@\/views\/([^"]+)\/index\.vue"\)/)
+  const imp = line.match(/import\("@\/views\/([^"]+)\.vue"\)/)
   if (!imp) continue
   routeCount++
   const viewRel = imp[1]
-  const viewFile = path.join(SRC, "views", viewRel, "index.vue")
+  const viewFile = path.join(SRC, "views", viewRel + ".vue")
   if (!fs.existsSync(viewFile)) {
     fail(`router view missing: ${viewRel}`)
     continue
   }
   const text = read(viewFile)
-  const styles = [...text.matchAll(/<style[^>]+src="@\/styles\/chunks\/([^"]+\.css)"/g)].map((m) => m[1])
+  const styles = [...text.matchAll(/<style[^>]+src="@legacy-styles\/chunks\/([^"]+\.css)"/g)].map((m) => m[1])
   if (!styles.length) fail(`route view has no chunk CSS: ${viewRel}`)
   for (const css of styles) {
-    if (!fs.existsSync(path.join(SRC, "styles/chunks", css))) {
+    if (!fs.existsSync(path.join(CHUNK_CSS_DIR, css))) {
       fail(`missing chunk CSS file ${css} referenced by ${viewRel}`)
       chunkCssMissing++
     }
@@ -181,7 +182,7 @@ for (const line of routeLines) {
   }
 }
 stats.routes = { routeCount, chunkCssChecked, chunkCssMissing }
-const allChunkCss = fs.readdirSync(path.join(SRC, "styles/chunks")).filter((f) => f.endsWith(".css"))
+const allChunkCss = fs.readdirSync(CHUNK_CSS_DIR).filter((f) => f.endsWith(".css"))
 stats.chunkCssFiles = allChunkCss.length
 // NOTE: chunk-CSS file *count* is not a pass/fail gate — webpack chunking is non-deterministic
 // (same build alternates between 151/152 files). CSS health is asserted in section 9.6 via
@@ -337,8 +338,8 @@ stats.components = { total: compFiles.length, dead: deadComponents }
 // 9.3 Template-region `&quot;` residue (template = text before first `<script`), split dynamic/static.
 //     Dynamic-bound attrs must be 0; static-attr hits must be in the exact file:line whitelist below.
 const QUOT_ENTITY_WHITELIST = new Set([
-  "views/aiConfig/index.vue:92", // 4x static placeholder: literal text {&quot;key&quot;:&quot;value&quot;} decoded by compiler
-  "views/customReportPreview/index.vue:256" // script region: replace(/"/g, "&quot;") HTML-escape helper
+  "views/aiConfig.vue:92", // 4x static placeholder: literal text {&quot;key&quot;:&quot;value&quot;} decoded by compiler
+  "views/customReportPreview.vue:256" // script region: replace(/"/g, "&quot;") HTML-escape helper
 ])
 let refEntityCount = 0
 let slotPropsIfCount = 0
@@ -497,7 +498,7 @@ stats.semantic = {
   syntheticIdentifiers: syntheticHits.length
 }
 // 9.6 Dist CSS reference integrity: every CSS href in dist/index.html must exist on disk (replaces the flaky "≥152 chunk CSS files" heuristic).
-const distIndex = path.join(ROOT, "dist/index.html")
+const distIndex = path.resolve(ROOT, "../dist/frontend/index.html")
 let cssStats = { referenced: 0, missing: 0, totalBytes: 0 }
 if (!fs.existsSync(distIndex)) {
   console.log("note: dist/index.html not found — skipped dist CSS reference integrity check")
@@ -507,7 +508,7 @@ if (!fs.existsSync(distIndex)) {
   let cssMissing = 0
   let totalBytes = 0
   for (const href of hrefs) {
-    const file = path.join(ROOT, "dist" + href)
+    const file = path.join(ROOT, "../dist/frontend", href.replace(/^\//, ""))
     if (!fs.existsSync(file)) { cssMissing++; fail(`dist/index.html references missing CSS: ${href}`) }
     else totalBytes += fs.statSync(file).size
   }

@@ -1,10 +1,10 @@
 // Minimal SPA static server for Playwright route smoke tests.
-// Serves built frontend/dist (assets + /static) and falls back to index.html for history routes.
+// Serves built dist/frontend (assets + /static) and falls back to index.html for history routes.
 const http = require("http")
 const fs = require("fs")
 const path = require("path")
 
-const root = path.resolve(__dirname, "../dist")
+const root = path.resolve(__dirname, "../../dist/frontend")
 const port = Number(process.env.PORT || 4173)
 const types = {
   ".html": "text/html; charset=utf-8",

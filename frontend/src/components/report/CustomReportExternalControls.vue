@@ -537,4 +537,4 @@ export default {
     }
   }
 };</script>
-<style src="@/styles/chunks/chunk-113db975.css"></style>
+<style src="@legacy-styles/chunks/chunk-113db975.css"></style>

@@ -15,10 +15,10 @@
 </template>
 
 <script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as vuexHelpers from "vuex";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 import * as menuStorage from "@/utils/modules/menuStorage.js";
-import * as pageToggleTransitionModule from "@/constants/modules/pageToggleTransition.js";
+import * as pageToggleTransitionModule from "@/components/common/PageToggleTransition.js";
 var componentOptions = {
     name: "PageHeader",
     props: {
@@ -192,4 +192,4 @@ export default {
     this.page = this.$refs.page;
   }
 };</script>
-<style src="@/styles/chunks/chunk-25b22cee.css"></style>
+<style src="@legacy-styles/chunks/chunk-25b22cee.css"></style>

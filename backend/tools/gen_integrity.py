@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # 重新生成 conf/integrity.json：以最终部署根（包含 static/ 与 assets/）为基准，
 # 覆盖原项目 /static/** 素材与 Vue CLI 构建产物 /assets/**（全量 md5）。
-# 用法：python3 tools/gen_integrity.py [部署根目录，例如 ../frontend/dist] [输出文件]
+# 用法：python3 tools/gen_integrity.py [部署根目录，例如 ../dist/frontend] [输出文件]
 import datetime
 import hashlib
 import json
@@ -9,7 +9,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEPLOY_ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "frontend", "dist")
+DEPLOY_ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "dist", "frontend")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "conf", "integrity.json")
 PREFIXES = ("static", "assets")
 
