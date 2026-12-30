@@ -1,2953 +1,2631 @@
-var a33_0x4fc7ed = function () {
-    var _0x51be02 = !![];
-    return function (_0x2fee26, _0x153674) {
-      var _0x557542 = _0x51be02 ? function () {
-        var _0x125f60 = a33_0x3816;
-        if (_0x153674) {
-          var _0x40ce2e = _0x153674["apply"](_0x2fee26, arguments);
-          return _0x153674 = null, _0x40ce2e;
-        }
-      } : function () {};
-      return _0x51be02 = ![], _0x557542;
-    };
-  }(),
-  a33_0x1f6dce = a33_0x4fc7ed(this, function () {
-    var _0x3a6d1a = a33_0x3816,
-      _0x4c1898;
-    try {
-      var _0x4e367e = Function("return (function() " + "{}.constructor(\"return this\")( )" + ");");
-      _0x4c1898 = _0x4e367e();
-    } catch (_0x2e554e) {
-      _0x4c1898 = window;
-    }
-    var _0x11cdb4 = _0x4c1898["console"] = _0x4c1898["console"] || {},
-      _0x1efb38 = ["log", "warn", "info", "error", "exception", "table", "trace"];
-    for (var _0x1c691f = 0x0; _0x1c691f < _0x1efb38["length"]; _0x1c691f++) {
-      var _0x28e57c = a33_0x4fc7ed["constructor"]["prototype"]["bind"](a33_0x4fc7ed),
-        _0x34675d = _0x1efb38[_0x1c691f],
-        _0x85f9cb = _0x11cdb4[_0x34675d] || _0x28e57c;
-      _0x28e57c["__proto__"] = a33_0x4fc7ed["bind"](a33_0x4fc7ed), _0x28e57c["toString"] = _0x85f9cb["toString"]["bind"](_0x85f9cb), _0x11cdb4[_0x34675d] = _0x28e57c;
-    }
-  });
-a33_0x1f6dce(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"]([["chunk-21f27fea"], {
-  "0b45": function (_0xc1414b, _0x7456ea, _0x59cdef) {},
-  0xcc9: function (_0x25f319, _0x137c4b, _0x35fbfc) {},
-  "3d46": function (_0x372dbe, _0x41c6a7, _0x4d2701) {
+(window.webpackJsonp = window.webpackJsonp || []).push([["chunk-21f27fea"], {
+  "0b45": function (arg_1, arg_2, arg_3) {},
+  3273: function (arg_7, arg_8, arg_9) {},
+  "3d46": function (arg_13, arg_14, arg_15) {
     'use strict';
 
-    var _0x530c38 = a33_0x5e9e75;
-    _0x4d2701("3273");
+    arg_15("3273");
   },
-  "685c": function (_0x484606, _0x130980, _0x21466c) {
+  "685c": function (arg_19, arg_20, arg_21) {
     'use strict';
 
-    var _0x56d901 = a33_0x5e9e75;
-    (function (_0x8523e1) {
-      var _0x44bb9e = a33_0x3816;
-      _0x21466c["d"](_0x130980, "b", function () {
-        return _0x393cb2;
-      }), _0x21466c["d"](_0x130980, "a", function () {
-        return _0x3dcd97;
-      }), _0x21466c("d3b7"), _0x21466c("25f0");
-      var _0x1b054b = _0x21466c("8060"),
-        _0x2dc991 = "c0a419015e6abb6981662ad51d01b780",
-        _0x393cb2 = function (_0x16b720) {
-          var _0x3725e5 = _0x44bb9e,
-            _0x28b581 = _0x1b054b["sm4"]["encrypt"](_0x16b720, _0x2dc991);
-          return _0x8523e1["from"](_0x28b581, "hex")["toString"]("base64");
+    (function (arg_25) {
+      arg_21.d(arg_20, "b", function () {
+        return v_28;
+      }), arg_21.d(arg_20, "a", function () {
+        return v_29;
+      }), arg_21("d3b7"), arg_21("25f0");
+      var v_26 = arg_21("8060"),
+        v_27 = "c0a419015e6abb6981662ad51d01b780",
+        v_28 = function (arg_35) {
+          var v_36 = v_26.sm4.encrypt(arg_35, v_27);
+          return arg_25.from(v_36, "hex").toString("base64");
         },
-        _0x3dcd97 = function (_0x128d29) {
-          var _0xb22ea5 = _0x44bb9e,
-            _0x311f24 = _0x8523e1["from"](_0x128d29, "base64")["toString"]("hex");
-          return _0x1b054b["sm4"]["decrypt"](_0x311f24, _0x2dc991);
+        v_29 = function (arg_39) {
+          var v_40 = arg_25.from(arg_39, "base64").toString("hex");
+          return v_26.sm4.decrypt(v_40, v_27);
         };
-    })["call"](this, _0x21466c("b639")["Buffer"]);
+    }).call(this, arg_21("b639").Buffer);
   },
-  0x1b21: function (_0x5f5c6d, _0x23497c, _0x532d0e) {
+  6945: function (arg_43, arg_44, arg_45) {
     'use strict';
 
-    var _0x469fb7 = a33_0x5e9e75;
-    _0x532d0e["r"](_0x23497c), _0x532d0e("a15b"), _0x532d0e("14d9"), _0x532d0e("b0c0"), _0x532d0e("4c53");
-    var _0x4ddb89 = _0x532d0e("53ca"),
-      _0x1ebd87 = _0x532d0e("c7eb"),
-      _0xf18c22 = _0x532d0e("1da1"),
-      _0x60a79a = (_0x532d0e("d9e2"), _0x532d0e("99af"), _0x532d0e("4de4"), _0x532d0e("caad"), _0x532d0e("d81d"), _0x532d0e("fb6a"), _0x532d0e("4e82"), _0x532d0e("e9c4"), _0x532d0e("a9e3"), _0x532d0e("f00c"), _0x532d0e("8ba4"), _0x532d0e("b680"), _0x532d0e("b64b"), _0x532d0e("d3b7"), _0x532d0e("820e"), _0x532d0e("ac1f"), _0x532d0e("00b4"), _0x532d0e("6062"), _0x532d0e("1e70"), _0x532d0e("79a4"), _0x532d0e("c1a1"), _0x532d0e("8b00"), _0x532d0e("a4e7"), _0x532d0e("1e5a"), _0x532d0e("72c3"), _0x532d0e("3ca3"), _0x532d0e("5319"), _0x532d0e("498a"), _0x532d0e("0643"), _0x532d0e("76d6"), _0x532d0e("2382"), _0x532d0e("4e3e"), _0x532d0e("a573"), _0x532d0e("9a9a"), _0x532d0e("159b"), _0x532d0e("ddb0"), _0x532d0e("1432")),
-      _0x1d5a5d = _0x532d0e("a069"),
-      _0x3434c6 = _0x532d0e("456a"),
-      _0x400994 = _0x532d0e("d21d"),
-      _0xdf04ae = _0x532d0e("c2ec"),
-      _0x52653d = _0x532d0e("600d"),
-      _0x13b91e = _0x532d0e("3835"),
-      _0x39bc48 = _0x532d0e("6aea"),
-      _0x7fe0b5 = {
-        "box": "box",
-        "sphere": "sphere",
-        "cylinder": "cylinder",
-        "cone": "cone",
-        "torus": "torus",
-        "plane": "plane",
-        "import": "gltf",
-        "gltf": "gltf"
+    arg_45.r(arg_44), arg_45("a15b"), arg_45("14d9"), arg_45("b0c0"), arg_45("4c53");
+    var v_47 = arg_45("53ca"),
+      v_48 = arg_45("c7eb"),
+      v_49 = arg_45("1da1"),
+      v_50 = (arg_45("d9e2"), arg_45("99af"), arg_45("4de4"), arg_45("caad"), arg_45("d81d"), arg_45("fb6a"), arg_45("4e82"), arg_45("e9c4"), arg_45("a9e3"), arg_45("f00c"), arg_45("8ba4"), arg_45("b680"), arg_45("b64b"), arg_45("d3b7"), arg_45("820e"), arg_45("ac1f"), arg_45("00b4"), arg_45("6062"), arg_45("1e70"), arg_45("79a4"), arg_45("c1a1"), arg_45("8b00"), arg_45("a4e7"), arg_45("1e5a"), arg_45("72c3"), arg_45("3ca3"), arg_45("5319"), arg_45("498a"), arg_45("0643"), arg_45("76d6"), arg_45("2382"), arg_45("4e3e"), arg_45("a573"), arg_45("9a9a"), arg_45("159b"), arg_45("ddb0"), arg_45("1432")),
+      v_51 = arg_45("a069"),
+      v_52 = arg_45("456a"),
+      v_53 = arg_45("d21d"),
+      v_54 = arg_45("c2ec"),
+      v_55 = arg_45("600d"),
+      v_56 = arg_45("3835"),
+      v_57 = arg_45("6aea"),
+      v_58 = {
+        box: "box",
+        sphere: "sphere",
+        cylinder: "cylinder",
+        cone: "cone",
+        torus: "torus",
+        plane: "plane",
+        import: "gltf",
+        gltf: "gltf"
       };
-    function _0x56f70b(_0x205a77, _0x59cb62) {
-      var _0x368404 = _0x469fb7,
-        _0xd4b827 = Number(_0x205a77);
-      return Number["isFinite"](_0xd4b827) ? _0xd4b827 : _0x59cb62;
+    function v_59(arg_117, arg_118) {
+      var v_119 = Number(arg_117);
+      return Number.isFinite(v_119) ? v_119 : arg_118;
     }
-    function _0x59cd69(_0x3b1c0b, _0x2ab932) {
-      var _0x4c4f3a = _0x469fb7;
-      return Array["isArray"](_0x3b1c0b) ? [_0x56f70b(_0x3b1c0b[0x0], _0x2ab932), _0x56f70b(_0x3b1c0b[0x1], _0x2ab932), _0x56f70b(_0x3b1c0b[0x2], _0x2ab932)] : [_0x2ab932, _0x2ab932, _0x2ab932];
+    function v_60(arg_123, arg_124) {
+      return Array.isArray(arg_123) ? [v_59(arg_123[0], arg_124), v_59(arg_123[1], arg_124), v_59(arg_123[2], arg_124)] : [arg_124, arg_124, arg_124];
     }
-    function _0x5b21eb(_0x133870) {
-      var _0x1677b8 = _0x469fb7;
-      return "string" == typeof _0x133870 && /^#[0-9a-fA-F]{6}$/["test"](_0x133870);
+    function v_61(arg_127) {
+      return "string" == typeof arg_127 && /^#[0-9a-fA-F]{6}$/.test(arg_127);
     }
-    function _0x1b7007(_0xeb3491, _0xa38d6b) {
-      var _0x23f6ae = _0x469fb7;
-      if (!_0xeb3491 || "object" !== Object(_0x4ddb89["a"])(_0xeb3491)) return null;
-      var _0x3c8a60 = _0xeb3491["id"] || "ai_obj_"["concat"](_0xa38d6b + 0x1),
-        _0x3e89f1 = String(_0xeb3491["type"] || "box")["toLowerCase"](),
-        _0x1e4961 = _0x7fe0b5[_0x3e89f1] || "box",
-        _0x2914c6 = _0x59cd69(_0xeb3491["position"], 0x0),
-        _0xd94110 = Object(_0x13b91e["a"])(_0x2914c6, 0x3),
-        _0x8234c1 = _0xd94110[0x0],
-        _0x1e34e1 = _0xd94110[0x1],
-        _0x4c89bb = _0xd94110[0x2],
-        _0x1df451 = _0x59cd69(_0xeb3491["rotation"], 0x0),
-        _0x8b53f2 = Object(_0x13b91e["a"])(_0x1df451, 0x3),
-        _0x846412 = _0x8b53f2[0x0],
-        _0x42fb08 = _0x8b53f2[0x1],
-        _0x2fd270 = _0x8b53f2[0x2],
-        _0x4f5368 = _0x59cd69(_0xeb3491["scale"], 0x1),
-        _0x140931 = Object(_0x13b91e["a"])(_0x4f5368, 0x3),
-        _0x2f0a38 = _0x140931[0x0],
-        _0x34bc0d = _0x140931[0x1],
-        _0x44a334 = _0x140931[0x2],
-        _0x458dc2 = {
-          "id": _0x3c8a60,
-          "type": _0x1e4961,
-          "name": _0xeb3491["name"] || _0x3c8a60,
-          "x": _0x8234c1,
-          "y": _0x1e34e1,
-          "z": _0x4c89bb,
-          "rx": _0x846412,
-          "ry": _0x42fb08,
-          "rz": _0x2fd270,
-          "sx": _0x2f0a38,
-          "sy": _0x34bc0d,
-          "sz": _0x44a334,
-          "color": _0x5b21eb(_0xeb3491["color"]) ? _0xeb3491["color"] : _0xeb3491["color"] || "#4a90d9",
-          "visible": !0x0
+    function v_62(arg_129, arg_130) {
+      if (!arg_129 || "object" !== Object(v_47.a)(arg_129)) return null;
+      var v_131 = arg_129.id || "ai_obj_".concat(arg_130 + 1),
+        v_132 = String(arg_129.type || "box").toLowerCase(),
+        v_133 = v_58[v_132] || "box",
+        v_134 = v_60(arg_129.position, 0),
+        v_135 = Object(v_56.a)(v_134, 3),
+        v_136 = v_135[0],
+        v_137 = v_135[1],
+        v_138 = v_135[2],
+        v_139 = v_60(arg_129.rotation, 0),
+        v_140 = Object(v_56.a)(v_139, 3),
+        v_141 = v_140[0],
+        v_142 = v_140[1],
+        v_143 = v_140[2],
+        v_144 = v_60(arg_129.scale, 1),
+        v_145 = Object(v_56.a)(v_144, 3),
+        v_146 = v_145[0],
+        v_147 = v_145[1],
+        v_148 = v_145[2],
+        v_149 = {
+          id: v_131,
+          type: v_133,
+          name: arg_129.name || v_131,
+          x: v_136,
+          y: v_137,
+          z: v_138,
+          rx: v_141,
+          ry: v_142,
+          rz: v_143,
+          sx: v_146,
+          sy: v_147,
+          sz: v_148,
+          color: v_61(arg_129.color) ? arg_129.color : arg_129.color || "#4a90d9",
+          visible: !0
         };
-      if ("gltf" === _0x1e4961) {
-        var _0x14c77a = _0xeb3491["assetUrl"] || "";
-        _0x458dc2["modelPath"] = _0x14c77a, _0x458dc2["modelUrl"] = _0x14c77a, _0x458dc2["isExternalModel"] = !0x0, _0x458dc2["materialOverridden"] = !0x1;
+      if ("gltf" === v_133) {
+        var v_150 = arg_129.assetUrl || "";
+        v_149.modelPath = v_150, v_149.modelUrl = v_150, v_149.isExternalModel = !0, v_149.materialOverridden = !1;
       }
-      return _0x458dc2;
+      return v_149;
     }
-    function _0x389b7b(_0x441da6) {
-      var _0x1064e8 = _0x469fb7;
-      if (!_0x441da6 || !_0x441da6["scene"] || !Array["isArray"](_0x441da6["scene"]["objects"])) return null;
-      var _0x4a4da1 = _0x441da6["scene"],
-        _0x3107a2 = _0x4a4da1["background"],
-        _0x3cbbd1 = _0x4a4da1["objects"]["map"](function (_0x3cf3d0, _0x427da2) {
-          return _0x1b7007(_0x3cf3d0, _0x427da2);
-        })["filter"](Boolean),
-        _0x4d33f0 = Object(_0x39bc48["b"])();
-      return _0x5b21eb(_0x3107a2) && (_0x4d33f0["backgroundColor"] = _0x3107a2, _0x4d33f0["backgroundColor2"] = _0x3107a2), {
-        "objects": _0x3cbbd1,
-        "sceneSettings": _0x4d33f0
+    function v_63(arg_173) {
+      if (!arg_173 || !arg_173.scene || !Array.isArray(arg_173.scene.objects)) return null;
+      var v_174 = arg_173.scene,
+        v_175 = v_174.background,
+        v_176 = v_174.objects.map(function (arg_183, arg_184) {
+          return v_62(arg_183, arg_184);
+        }).filter(Boolean),
+        v_177 = Object(v_57.b)();
+      return v_61(v_175) && (v_177.backgroundColor = v_175, v_177.backgroundColor2 = v_175), {
+        objects: v_176,
+        sceneSettings: v_177
       };
     }
-    var _0x1b3b1a = _0x532d0e("685c"),
-      _0x2c8c4 = _0x532d0e("b20c"),
-      _0x103b7a = _0x532d0e("8999"),
-      _0x67ff2a = _0x532d0e("313e"),
-      _0x4497bd = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78d3f8", "#ff9d4d"],
-      _0x137dc6 = function (_0x433c4e) {
-        return _0x433c4e < 0xa ? "0" + _0x433c4e : "" + _0x433c4e;
+    var v_64 = arg_45("685c"),
+      v_65 = arg_45("b20c"),
+      v_66 = arg_45("8999"),
+      v_67 = arg_45("313e"),
+      v_68 = ["#13c2c2", "#5b8ff9", "#f6bd16", "#7262fd", "#78d3f8", "#ff9d4d"],
+      v_69 = function (arg_187) {
+        return arg_187 < 10 ? "0" + arg_187 : "" + arg_187;
       },
-      _0x54f39b = {
-        "name": "AnalysisTrendChart",
-        "props": {
-          "series": {
-            "type": Array,
-            "default": function () {
+      v_70 = {
+        name: "AnalysisTrendChart",
+        props: {
+          series: {
+            type: Array,
+            default: function () {
               return [];
             }
           },
-          "unit": {
-            "type": String,
-            "default": ""
+          unit: {
+            type: String,
+            default: ""
           }
         },
-        "data": function () {
+        data: function () {
           return {
-            "chart": null
+            chart: null
           };
         },
-        "watch": {
-          "series": {
-            "deep": !0x0,
-            "handler": function () {
-              var _0x35fc97 = _0x469fb7;
-              this["render"]();
+        watch: {
+          series: {
+            deep: !0,
+            handler: function () {
+              this.render();
             }
           }
         },
-        "mounted": function () {
-          var _0x12e1f9 = _0x469fb7;
-          this["$refs"]["chartEl"] && (this["chart"] = _0x67ff2a["init"](this["$refs"]["chartEl"]), this["render"](), window["addEventListener"]("resize", this["onResize"]));
+        mounted: function () {
+          this.$refs.chartEl && (this.chart = v_67.init(this.$refs.chartEl), this.render(), window.addEventListener("resize", this.onResize));
         },
-        "beforeUnmount": function () {
-          var _0x3a583c = _0x469fb7;
-          this["disposeChart"]();
+        beforeUnmount: function () {
+          this.disposeChart();
         },
-        "beforeDestroy": function () {
-          var _0x4bfcad = _0x469fb7;
-          this["disposeChart"]();
+        beforeDestroy: function () {
+          this.disposeChart();
         },
-        "methods": {
-          "onResize": function () {
-            var _0x802b70 = _0x469fb7;
-            this["chart"] && this["chart"]["resize"]();
+        methods: {
+          onResize: function () {
+            this.chart && this.chart.resize();
           },
-          "disposeChart": function () {
-            var _0x22533b = _0x469fb7;
-            window["removeEventListener"]("resize", this["onResize"]), this["chart"] && (this["chart"]["dispose"](), this["chart"] = null);
+          disposeChart: function () {
+            window.removeEventListener("resize", this.onResize), this.chart && (this.chart.dispose(), this.chart = null);
           },
-          "render": function () {
-            var _0x8254b7 = _0x469fb7,
-              _0x56fe12 = this;
-            if (this["chart"]) {
-              var _0x10b94c = (this["series"] || [])["filter"](function (_0x1bdf6e) {
-                var _0x3c5ec2 = _0x8254b7;
-                return _0x1bdf6e && _0x1bdf6e["data"] && _0x1bdf6e["data"]["length"];
+          render: function () {
+            var v_189 = this;
+            if (this.chart) {
+              var v_190 = (this.series || []).filter(function (arg_195) {
+                return arg_195 && arg_195.data && arg_195.data.length;
               });
-              if (_0x10b94c["length"]) {
-                var _0x1f4945 = _0x10b94c["length"] > 0x1;
-                this["chart"]["setOption"]({
-                  "color": _0x4497bd,
-                  "grid": {
-                    "left": 0x8,
-                    "right": 0x12,
-                    "top": _0x1f4945 ? 0x22 : 0xe,
-                    "bottom": 0x6,
-                    "containLabel": !0x0
+              if (v_190.length) {
+                var v_191 = v_190.length > 1;
+                this.chart.setOption({
+                  color: v_68,
+                  grid: {
+                    left: 8,
+                    right: 18,
+                    top: v_191 ? 34 : 14,
+                    bottom: 6,
+                    containLabel: !0
                   },
-                  "tooltip": {
-                    "trigger": "axis",
-                    "confine": !0x0,
-                    "backgroundColor": "rgba(13, 27, 42, 0.92)",
-                    "borderWidth": 0x0,
-                    "padding": [0x8, 0xc],
-                    "textStyle": {
-                      "color": "#e6f4ff",
-                      "fontSize": 0xc
+                  tooltip: {
+                    trigger: "axis",
+                    confine: !0,
+                    backgroundColor: "rgba(13, 27, 42, 0.92)",
+                    borderWidth: 0,
+                    padding: [8, 12],
+                    textStyle: {
+                      color: "#e6f4ff",
+                      fontSize: 12
                     },
-                    "axisPointer": {
-                      "type": "line",
-                      "lineStyle": {
-                        "color": "rgba(19,194,194,0.5)"
+                    axisPointer: {
+                      type: "line",
+                      lineStyle: {
+                        color: "rgba(19,194,194,0.5)"
                       }
                     },
-                    "formatter": function (_0x2a22bc) {
-                      var _0x4280c4 = _0x8254b7;
-                      return _0x2a22bc && _0x2a22bc["length"] ? (_0x1fde97 = _0x2a22bc[0x0]["value"][0x0], _0xca580a = new Date(_0x1fde97), _0x137dc6(_0xca580a["getMonth"]() + 0x1) + "-" + _0x137dc6(_0xca580a["getDate"]()) + " " + _0x137dc6(_0xca580a["getHours"]()) + ":" + _0x137dc6(_0xca580a["getMinutes"]())) + "<br/>" + _0x2a22bc["map"](function (_0x50f622) {
-                        var _0x4f2f87 = _0x4280c4,
-                          _0x456b40 = Array["isArray"](_0x50f622["value"]) ? _0x50f622["value"][0x1] : _0x50f622["value"];
-                        return _0x50f622["marker"] + _0x50f622["seriesName"] + "：<b>" + _0x56fe12["formatNumber"](_0x456b40) + (_0x56fe12["unit"] || "") + "</b>";
-                      })["join"]("<br/>") : "";
-                      var _0x1fde97, _0xca580a;
+                    formatter: function (arg_197) {
+                      return arg_197 && arg_197.length ? (v_198 = arg_197[0].value[0], v_199 = new Date(v_198), v_69(v_199.getMonth() + 1) + "-" + v_69(v_199.getDate()) + " " + v_69(v_199.getHours()) + ":" + v_69(v_199.getMinutes())) + "<br/>" + arg_197.map(function (arg_203) {
+                        var v_204 = Array.isArray(arg_203.value) ? arg_203.value[1] : arg_203.value;
+                        return arg_203.marker + arg_203.seriesName + "：<b>" + v_189.formatNumber(v_204) + (v_189.unit || "") + "</b>";
+                      }).join("<br/>") : "";
+                      var v_198, v_199;
                     }
                   },
-                  "legend": _0x1f4945 ? {
-                    "top": 0x0,
-                    "right": 0x0,
-                    "icon": "roundRect",
-                    "itemWidth": 0x8,
-                    "itemHeight": 0x8,
-                    "itemGap": 0xc,
-                    "textStyle": {
-                      "color": "rgba(0,0,0,0.55)",
-                      "fontSize": 0xb
+                  legend: v_191 ? {
+                    top: 0,
+                    right: 0,
+                    icon: "roundRect",
+                    itemWidth: 8,
+                    itemHeight: 8,
+                    itemGap: 12,
+                    textStyle: {
+                      color: "rgba(0,0,0,0.55)",
+                      fontSize: 11
                     }
                   } : {
-                    "show": !0x1
+                    show: !1
                   },
-                  "xAxis": {
-                    "type": "time",
-                    "boundaryGap": !0x1,
-                    "axisLine": {
-                      "lineStyle": {
-                        "color": "#e8ecef"
+                  xAxis: {
+                    type: "time",
+                    boundaryGap: !1,
+                    axisLine: {
+                      lineStyle: {
+                        color: "#e8ecef"
                       }
                     },
-                    "axisTick": {
-                      "show": !0x1
+                    axisTick: {
+                      show: !1
                     },
-                    "axisLabel": {
-                      "color": "rgba(0,0,0,0.4)",
-                      "fontSize": 0xb,
-                      "hideOverlap": !0x0
+                    axisLabel: {
+                      color: "rgba(0,0,0,0.4)",
+                      fontSize: 11,
+                      hideOverlap: !0
                     },
-                    "splitLine": {
-                      "show": !0x1
+                    splitLine: {
+                      show: !1
                     }
                   },
-                  "yAxis": {
-                    "type": "value",
-                    "scale": !0x0,
-                    "axisLine": {
-                      "show": !0x1
+                  yAxis: {
+                    type: "value",
+                    scale: !0,
+                    axisLine: {
+                      show: !1
                     },
-                    "axisTick": {
-                      "show": !0x1
+                    axisTick: {
+                      show: !1
                     },
-                    "axisLabel": {
-                      "color": "rgba(0,0,0,0.4)",
-                      "fontSize": 0xb
+                    axisLabel: {
+                      color: "rgba(0,0,0,0.4)",
+                      fontSize: 11
                     },
-                    "splitLine": {
-                      "lineStyle": {
-                        "color": "#f2f5f7"
+                    splitLine: {
+                      lineStyle: {
+                        color: "#f2f5f7"
                       }
                     }
                   },
-                  "series": _0x10b94c["map"](function (_0x55ba70, _0x15ec5f) {
-                    var _0x469e5f = _0x8254b7;
+                  series: v_190.map(function (arg_207, arg_208) {
                     return {
-                      "name": _0x55ba70["name"],
-                      "type": "line",
-                      "smooth": !0x0,
-                      "showSymbol": !0x1,
-                      "connectNulls": !0x0,
-                      "sampling": "lttb",
-                      "lineStyle": {
-                        "width": 0x2
+                      name: arg_207.name,
+                      type: "line",
+                      smooth: !0,
+                      showSymbol: !1,
+                      connectNulls: !0,
+                      sampling: "lttb",
+                      lineStyle: {
+                        width: 2
                       },
-                      "areaStyle": 0x0 === _0x15ec5f ? {
-                        "color": new _0x67ff2a["graphic"]["LinearGradient"](0x0, 0x0, 0x0, 0x1, [{
-                          "offset": 0x0,
-                          "color": "rgba(19,194,194,0.22)"
+                      areaStyle: 0 === arg_208 ? {
+                        color: new v_67.graphic.LinearGradient(0, 0, 0, 1, [{
+                          offset: 0,
+                          color: "rgba(19,194,194,0.22)"
                         }, {
-                          "offset": 0x1,
-                          "color": "rgba(19,194,194,0.01)"
+                          offset: 1,
+                          color: "rgba(19,194,194,0.01)"
                         }])
-                      } : void 0x0,
-                      "data": _0x55ba70["data"]
+                      } : void 0,
+                      data: arg_207.data
                     };
                   })
-                }, !0x0);
-              } else this["chart"]["clear"]();
+                }, !0);
+              } else this.chart.clear();
             }
           },
-          "formatNumber": function (_0x197d15) {
-            var _0x2382e8 = _0x469fb7,
-              _0x10d0b8 = Number(_0x197d15);
-            return isFinite(_0x10d0b8) ? Math["abs"](_0x10d0b8) >= 0x2710 ? _0x10d0b8["toFixed"](0x0) : Number["isInteger"](_0x10d0b8) ? String(_0x10d0b8) : _0x10d0b8["toFixed"](0x2) : "-";
+          formatNumber: function (arg_211) {
+            var v_212 = Number(arg_211);
+            return isFinite(v_212) ? Math.abs(v_212) >= 10000 ? v_212.toFixed(0) : Number.isInteger(v_212) ? String(v_212) : v_212.toFixed(2) : "-";
           }
         }
       },
-      _0x2fcfb5 = (_0x532d0e("9e61"), _0x532d0e("2877")),
-      _0x83faaa = Object(_0x2fcfb5["a"])(_0x54f39b, function () {
-        var _0x5c11e6 = _0x469fb7;
-        return (0x0, this["_self"]["_c"])("div", {
-          "ref": "chartEl",
-          "staticClass": "analysis-trend-chart"
+      v_71 = (arg_45("9e61"), arg_45("2877")),
+      v_72 = Object(v_71.a)(v_70, function () {
+        return (0, this._self._c)("div", {
+          ref: "chartEl",
+          staticClass: "analysis-trend-chart"
         });
-      }, [], !0x1, null, "622a219a", null)["exports"],
-      _0xdbc3a1 = function (_0x2892bf) {
-        return _0x2892bf < 0xa ? "0" + _0x2892bf : "" + _0x2892bf;
+      }, [], !1, null, "622a219a", null).exports,
+      v_73 = function (arg_215) {
+        return arg_215 < 10 ? "0" + arg_215 : "" + arg_215;
       };
-    function _0x290449(_0xf630d9) {
-      var _0x22c1d1 = _0x469fb7,
-        _0x2d06bb = new Date(_0xf630d9);
-      return _0xdbc3a1(_0x2d06bb["getMonth"]() + 0x1) + "-" + _0xdbc3a1(_0x2d06bb["getDate"]()) + " " + _0xdbc3a1(_0x2d06bb["getHours"]()) + ":" + _0xdbc3a1(_0x2d06bb["getMinutes"]());
+    function v_74(arg_217) {
+      var v_218 = new Date(arg_217);
+      return v_73(v_218.getMonth() + 1) + "-" + v_73(v_218.getDate()) + " " + v_73(v_218.getHours()) + ":" + v_73(v_218.getMinutes());
     }
-    function _0x432f0d(_0x1dd100) {
-      var _0x2dd5e6 = _0x469fb7,
-        _0xfe9e00 = Number(_0x1dd100);
-      return isFinite(_0xfe9e00) ? Math["abs"](_0xfe9e00) >= 0x3e8 ? _0xfe9e00["toFixed"](0x0) : Number["isInteger"](_0xfe9e00) ? String(_0xfe9e00) : _0xfe9e00["toFixed"](0x2) : "-";
+    function v_75(arg_221) {
+      var v_222 = Number(arg_221);
+      return isFinite(v_222) ? Math.abs(v_222) >= 1000 ? v_222.toFixed(0) : Number.isInteger(v_222) ? String(v_222) : v_222.toFixed(2) : "-";
     }
-    function _0x457561(_0x51a9db, _0xe4f652) {
-      var _0x2c0b8b = _0x469fb7;
-      if (_0x51a9db["length"] <= _0xe4f652) return _0x51a9db;
-      for (var _0x12e11f = Math["ceil"](_0x51a9db["length"] / _0xe4f652), _0x5dcd5d = [], _0x3acf94 = 0x0; _0x3acf94 < _0x51a9db["length"]; _0x3acf94 += _0x12e11f) _0x5dcd5d["push"](_0x51a9db[_0x3acf94]);
-      return _0x5dcd5d["push"](_0x51a9db[_0x51a9db["length"] - 0x1]), _0x5dcd5d;
+    function v_76(arg_225, arg_226) {
+      if (arg_225.length <= arg_226) return arg_225;
+      for (var v_227 = Math.ceil(arg_225.length / arg_226), v_228 = [], v_229 = 0; v_229 < arg_225.length; v_229 += v_227) v_228.push(arg_225[v_229]);
+      return v_228.push(arg_225[arg_225.length - 1]), v_228;
     }
-    var _0x12933f = {
-        "name": "AIGenerate",
-        "components": {
-          "AnalysisTrendChart": _0x83faaa
+    var v_77 = {
+        name: "AIGenerate",
+        components: {
+          AnalysisTrendChart: v_72
         },
-        "data": function () {
-          var _0x36ca1f = _0x469fb7;
+        data: function () {
           return {
-            "kind": "2d",
-            "prompt": "",
-            "loading": !0x1,
-            "rawResult": "",
-            "parsedScene": null,
-            "parsedFlow": null,
-            "flowWarnings": [],
-            "applyingFlow": !0x1,
-            "errorMsg": "",
-            "clampedCount": 0x0,
-            "droppedCount": 0x0,
-            "kindOptions": [{
-              "value": "2d",
-              "label": "2D 画面"
+            kind: "2d",
+            prompt: "",
+            loading: !1,
+            rawResult: "",
+            parsedScene: null,
+            parsedFlow: null,
+            flowWarnings: [],
+            applyingFlow: !1,
+            errorMsg: "",
+            clampedCount: 0,
+            droppedCount: 0,
+            kindOptions: [{
+              value: "2d",
+              label: "2D 画面"
             }, {
-              "value": "3d",
-              "label": "3D 场景"
+              value: "3d",
+              label: "3D 场景"
             }, {
-              "value": "script",
-              "label": "脚本"
+              value: "script",
+              label: "脚本"
             }, {
-              "value": "flow",
-              "label": "流程编排"
+              value: "flow",
+              label: "流程编排"
             }, {
-              "value": "analysis",
-              "label": "数据分析"
+              value: "analysis",
+              label: "数据分析"
             }],
-            "devices": [],
-            "devicesLoading": !0x1,
-            "devicesLoaded": !0x1,
-            "selectedDevices": [],
-            "pointOptions": [],
-            "selectedPoints": [],
-            "pointsLoading": !0x1,
-            "rangeKey": "24h",
-            "rangeOptions": [{
-              "key": "1h",
-              "label": "近 1 小时",
-              "minutes": 0x3c,
-              "bucket": 0x1,
-              "text": "近 1 小时"
+            devices: [],
+            devicesLoading: !1,
+            devicesLoaded: !1,
+            selectedDevices: [],
+            pointOptions: [],
+            selectedPoints: [],
+            pointsLoading: !1,
+            rangeKey: "24h",
+            rangeOptions: [{
+              key: "1h",
+              label: "近 1 小时",
+              minutes: 60,
+              bucket: 1,
+              text: "近 1 小时"
             }, {
-              "key": "24h",
-              "label": "近 24 小时",
-              "minutes": 0x5a0,
-              "bucket": 0xa,
-              "text": "近 24 小时"
+              key: "24h",
+              label: "近 24 小时",
+              minutes: 1440,
+              bucket: 10,
+              text: "近 24 小时"
             }, {
-              "key": "7d",
-              "label": "近 7 天",
-              "minutes": 0x2760,
-              "bucket": 0x3c,
-              "text": "近 7 天"
+              key: "7d",
+              label: "近 7 天",
+              minutes: 10080,
+              bucket: 60,
+              text: "近 7 天"
             }, {
-              "key": "30d",
-              "label": "近 30 天",
-              "minutes": 0xa8c0,
-              "bucket": 0xf0,
-              "text": "近 30 天"
+              key: "30d",
+              label: "近 30 天",
+              minutes: 43200,
+              bucket: 240,
+              text: "近 30 天"
             }],
-            "analysisLoading": !0x1,
-            "analysisError": "",
-            "analysisResult": null
+            analysisLoading: !1,
+            analysisError: "",
+            analysisResult: null
           };
         },
-        "computed": {
-          "isAnalysis": function () {
-            var _0x56e587 = _0x469fb7;
-            return "analysis" === this["kind"];
+        computed: {
+          isAnalysis: function () {
+            return "analysis" === this.kind;
           },
-          "primaryActionText": function () {
-            var _0x4b8194 = _0x469fb7;
-            return this["isAnalysis"] ? this["analysisLoading"] ? "分析中" : "开始分析" : this["loading"] ? "生成中" : "生成";
+          primaryActionText: function () {
+            return this.isAnalysis ? this.analysisLoading ? "分析中" : "开始分析" : this.loading ? "生成中" : "生成";
           },
-          "rangeText": function () {
-            var _0x5a35e8 = _0x469fb7,
-              _0x3d9c2a = this,
-              _0x3945a8 = this["rangeOptions"]["filter"](function (_0x40af45) {
-                var _0x431060 = _0x5a35e8;
-                return _0x40af45["key"] === _0x3d9c2a["rangeKey"];
-              })[0x0];
-            return _0x3945a8 ? _0x3945a8["text"] : "";
+          rangeText: function () {
+            var v_235 = this,
+              v_236 = this.rangeOptions.filter(function (arg_239) {
+                return arg_239.key === v_235.rangeKey;
+              })[0];
+            return v_236 ? v_236.text : "";
           },
-          "placeholder": function () {
-            var _0x2fd552 = _0x469fb7;
-            return "2d" === this["kind"] ? "例如：生成一个配电室智能监控大屏，包含6台设备状态卡片、实时数据表和趋势分析面板" : "3d" === this["kind"] ? "例如：生成一个车间数字孪生场景，包含1台中央设备和4台周边机组，地面网格" : "flow" === this["kind"] ? "例如：创建高温联动排风流程：1号机组温度超过80℃时触发，读取温度点位并判断阈值，超过阈值开启排风机、记录日志；写入失败重试2次，每次间隔3秒；温度恢复到70℃以下时解除告警；保留 True、False、Failure 分支，未明确的设备和点位使用待替换 UUID。" : "analysis" === this["kind"] ? "例如：分析 1 号机组近 7 天的电流波动，找出异常时段" : "例如：读取 1号机组->电流，超过 80 时写入 1号机组->告警状态，并输出 result 结果";
+          placeholder: function () {
+            return "2d" === this.kind ? "例如：生成一个配电室智能监控大屏，包含6台设备状态卡片、实时数据表和趋势分析面板" : "3d" === this.kind ? "例如：生成一个车间数字孪生场景，包含1台中央设备和4台周边机组，地面网格" : "flow" === this.kind ? "例如：创建高温联动排风流程：1号机组温度超过80℃时触发，读取温度点位并判断阈值，超过阈值开启排风机、记录日志；写入失败重试2次，每次间隔3秒；温度恢复到70℃以下时解除告警；保留 True、False、Failure 分支，未明确的设备和点位使用待替换 UUID。" : "analysis" === this.kind ? "例如：分析 1 号机组近 7 天的电流波动，找出异常时段" : "例如：读取 1号机组->电流，超过 80 时写入 1号机组->告警状态，并输出 result 结果";
           },
-          "kindLabel": function () {
-            var _0x32d15e = _0x469fb7;
-            return "3d" === this["kind"] ? "3D 场景" : "script" === this["kind"] ? "脚本" : "flow" === this["kind"] ? "流程编排" : "analysis" === this["kind"] ? "数据分析" : "2D 画面";
+          kindLabel: function () {
+            return "3d" === this.kind ? "3D 场景" : "script" === this.kind ? "脚本" : "flow" === this.kind ? "流程编排" : "analysis" === this.kind ? "数据分析" : "2D 画面";
           },
-          "charCount": function () {
-            var _0x173952 = _0x469fb7;
-            return this["prompt"] ? this["prompt"]["length"] : 0x0;
+          charCount: function () {
+            return this.prompt ? this.prompt.length : 0;
           },
-          "examples": function () {
-            var _0x11f431 = _0x469fb7;
-            return "analysis" === this["kind"] ? ["分析 1号机组电流近 24 小时的波动情况，找出异常时段", "对比各机组温度近 7 天的均值，看有没有明显偏高"] : "3d" === this["kind"] ? ["生成车间数字孪生，1 台中央设备 + 4 台周边机组，带地面网格", "做一个压风机房三维场景，含 3 台机组与管道连接"] : "script" === this["kind"] ? ["读取 1号机组->电流，超过 80 时写入 1号机组->告警状态", "每 5 秒采集一次温度，算出平均值并输出 result"] : "flow" === this["kind"] ? ["温度超过80℃开启排风机，写入失败重试2次并记录日志", "设备离线时触发告警，恢复在线后解除告警并记录恢复时间"] : ["生成配电室智能监控大屏，含 6 台设备状态卡片与趋势面板", "做主煤流运输系统监控画面，带实时数据表与告警列表"];
+          examples: function () {
+            return "analysis" === this.kind ? ["分析 1号机组电流近 24 小时的波动情况，找出异常时段", "对比各机组温度近 7 天的均值，看有没有明显偏高"] : "3d" === this.kind ? ["生成车间数字孪生，1 台中央设备 + 4 台周边机组，带地面网格", "做一个压风机房三维场景，含 3 台机组与管道连接"] : "script" === this.kind ? ["读取 1号机组->电流，超过 80 时写入 1号机组->告警状态", "每 5 秒采集一次温度，算出平均值并输出 result"] : "flow" === this.kind ? ["温度超过80℃开启排风机，写入失败重试2次并记录日志", "设备离线时触发告警，恢复在线后解除告警并记录恢复时间"] : ["生成配电室智能监控大屏，含 6 台设备状态卡片与趋势面板", "做主煤流运输系统监控画面，带实时数据表与告警列表"];
           },
-          "resultMeta": function () {
-            var _0x3f726c = _0x469fb7;
-            if (!this["displayResult"]) return "";
-            var _0x57113a = this["parsedScene"] && this["parsedScene"]["components"] && this["parsedScene"]["components"]["cells"];
-            if ("2d" === this["kind"] && Array["isArray"](_0x57113a)) return _0x57113a["length"] + " 个组件";
-            if ("flow" === this["kind"] && this["parsedFlow"]) {
-              var _0x529d61 = this["parsedFlow"]["metadata"] || {};
-              return (_0x529d61["nodes"] || [])["length"] + (_0x529d61["endpoints"] || [])["length"] + " 个节点 · " + (_0x529d61["connections"] || [])["length"] + " 条连线";
+          resultMeta: function () {
+            if (!this.displayResult) return "";
+            var v_241 = this.parsedScene && this.parsedScene.components && this.parsedScene.components.cells;
+            if ("2d" === this.kind && Array.isArray(v_241)) return v_241.length + " 个组件";
+            if ("flow" === this.kind && this.parsedFlow) {
+              var v_242 = this.parsedFlow.metadata || {};
+              return (v_242.nodes || []).length + (v_242.endpoints || []).length + " 个节点 · " + (v_242.connections || []).length + " 条连线";
             }
-            return this["displayResult"]["length"] + " 字符";
+            return this.displayResult.length + " 字符";
           },
-          "displayResult": function () {
-            var _0x2caeca = _0x469fb7;
-            return "2d" === this["kind"] && this["parsedScene"] ? JSON["stringify"](this["parsedScene"], null, 0x2) : "flow" === this["kind"] && this["parsedFlow"] ? JSON["stringify"](this["parsedFlow"], null, 0x2) : this["rawResult"];
+          displayResult: function () {
+            return "2d" === this.kind && this.parsedScene ? JSON.stringify(this.parsedScene, null, 2) : "flow" === this.kind && this.parsedFlow ? JSON.stringify(this.parsedFlow, null, 2) : this.rawResult;
           },
-          "canExport2D": function () {
-            var _0x510a89 = _0x469fb7;
-            return "2d" === this["kind"] && this["parsedScene"] && Array["isArray"](this["parsedScene"]["components"]["cells"]) && this["parsedScene"]["components"]["cells"]["length"] > 0x0;
+          canExport2D: function () {
+            return "2d" === this.kind && this.parsedScene && Array.isArray(this.parsedScene.components.cells) && this.parsedScene.components.cells.length > 0;
           },
-          "flowSummaryMessage": function () {
-            var _0x2ca1d5 = _0x469fb7;
-            if (!this["parsedFlow"]) return "";
-            var _0x1464c7 = this["parsedFlow"]["metadata"] || {};
-            return "已识别 " + (Array["isArray"](_0x1464c7["nodes"]) ? _0x1464c7["nodes"]["length"] : 0x0) + " 个处理节点、" + (Array["isArray"](_0x1464c7["endpoints"]) ? _0x1464c7["endpoints"]["length"] : 0x0) + " 个入口端点、" + (Array["isArray"](_0x1464c7["connections"]) ? _0x1464c7["connections"]["length"] : 0x0) + " 条连线";
+          flowSummaryMessage: function () {
+            if (!this.parsedFlow) return "";
+            var v_245 = this.parsedFlow.metadata || {};
+            return "已识别 " + (Array.isArray(v_245.nodes) ? v_245.nodes.length : 0) + " 个处理节点、" + (Array.isArray(v_245.endpoints) ? v_245.endpoints.length : 0) + " 个入口端点、" + (Array.isArray(v_245.connections) ? v_245.connections.length : 0) + " 条连线";
           }
         },
-        "watch": {
-          "kind": function (_0x115329) {
-            var _0x2c1c48 = _0x469fb7;
-            "analysis" !== _0x115329 || this["devicesLoaded"] || this["loadDevices"](), this["rawResult"] = "", this["parsedScene"] = null, this["parsedFlow"] = null, this["flowWarnings"] = [], this["errorMsg"] = "";
+        watch: {
+          kind: function (arg_247) {
+            "analysis" !== arg_247 || this.devicesLoaded || this.loadDevices(), this.rawResult = "", this.parsedScene = null, this.parsedFlow = null, this.flowWarnings = [], this.errorMsg = "";
           }
         },
-        "methods": {
-          "onPrimaryAction": function () {
-            var _0x5b1247 = _0x469fb7;
-            this["isAnalysis"] ? this["runAnalysis"]() : this["generate"]();
+        methods: {
+          onPrimaryAction: function () {
+            this.isAnalysis ? this.runAnalysis() : this.generate();
           },
-          "useExample": function (_0x46590d) {
-            var _0x3fa26f = _0x469fb7;
-            this["prompt"] = _0x46590d;
+          useExample: function (arg_249) {
+            this.prompt = arg_249;
           },
-          "copyResult": function () {
-            var _0x59c192 = _0x469fb7,
-              _0x352919 = this,
-              _0x4d0610 = this["displayResult"];
-            if (_0x4d0610) {
-              var _0x4b45f8 = function () {
-                  var _0x45a6ae = _0x59c192;
-                  return _0x352919["$message"]["success"]("已复制到剪贴板");
+          copyResult: function () {
+            var v_251 = this,
+              v_252 = this.displayResult;
+            if (v_252) {
+              var v_253 = function () {
+                  return v_251.$message.success("已复制到剪贴板");
                 },
-                _0x2a6405 = function () {
-                  var _0x2f6063 = _0x59c192,
-                    _0x2aed4d = document["createElement"]("textarea");
-                  _0x2aed4d["value"] = _0x4d0610, _0x2aed4d["style"]["position"] = "fixed", _0x2aed4d["style"]["opacity"] = "0", document["body"]["appendChild"](_0x2aed4d), _0x2aed4d["select"]();
+                v_254 = function () {
+                  var v_259 = document.createElement("textarea");
+                  v_259.value = v_252, v_259.style.position = "fixed", v_259.style.opacity = "0", document.body.appendChild(v_259), v_259.select();
                   try {
-                    document["execCommand"]("copy"), _0x4b45f8();
-                  } catch (_0x144120) {
-                    _0x352919["$message"]["error"]("复制失败，请手动选择内容复制");
+                    document.execCommand("copy"), v_253();
+                  } catch (v_261) {
+                    v_251.$message.error("复制失败，请手动选择内容复制");
                   }
-                  document["body"]["removeChild"](_0x2aed4d);
+                  document.body.removeChild(v_259);
                 };
-              navigator["clipboard"] && navigator["clipboard"]["writeText"] ? navigator["clipboard"]["writeText"](_0x4d0610)["then"](_0x4b45f8)["catch"](_0x2a6405) : _0x2a6405();
+              navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(v_252).then(v_253).catch(v_254) : v_254();
             }
           },
-          "loadDevices": function () {
-            var _0x273a90 = _0x469fb7,
-              _0x1dd194 = this;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0x454532() {
-              var _0x4a87fa = _0x273a90,
-                _0x48a000,
-                _0x4b1cd2,
-                _0x7b5fe4,
-                _0x11eb71,
-                _0x403e0d;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0x56938e) {
-                var _0x1c4c63 = _0x4a87fa;
-                for (;;) switch (_0x56938e["prev"] = _0x56938e["next"]) {
-                  case 0x0:
-                    return _0x1dd194["devicesLoading"] = !0x0, _0x56938e["prev"] = 0x1, _0x56938e["next"] = 0x4, Object(_0x52653d["j"])();
-                  case 0x4:
-                    _0x48a000 = _0x56938e["sent"], _0x4b1cd2 = _0x48a000 && _0x48a000["data"] ? _0x48a000["data"] : _0x48a000, _0x7b5fe4 = _0x4b1cd2 && Array["isArray"](_0x4b1cd2["list"]) ? _0x4b1cd2["list"] : [], _0x11eb71 = [], (_0x403e0d = function (_0x8f5a0b) {
-                      var _0x24ce3c = _0x1c4c63;
-                      Array["isArray"](_0x8f5a0b) && _0x8f5a0b["forEach"](function (_0x328b09) {
-                        var _0x35506d = _0x24ce3c;
-                        if (_0x328b09) {
-                          var _0x1265f5 = Array["isArray"](_0x328b09["children"]) ? _0x328b09["children"] : [];
-                          _0x1265f5["length"] ? _0x403e0d(_0x1265f5) : _0x328b09["key"] && _0x11eb71["push"]({
-                            "value": _0x328b09["key"],
-                            "label": _0x328b09["text"] || _0x328b09["key"]
+          loadDevices: function () {
+            var v_263 = this;
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_265() {
+              var v_266, v_267, v_268, v_269, v_270;
+              return Object(v_48.a)().wrap(function (arg_277) {
+                for (;;) switch (arg_277.prev = arg_277.next) {
+                  case 0:
+                    return v_263.devicesLoading = !0, arg_277.prev = 1, arg_277.next = 4, Object(v_55.j)();
+                  case 4:
+                    v_266 = arg_277.sent, v_267 = v_266 && v_266.data ? v_266.data : v_266, v_268 = v_267 && Array.isArray(v_267.list) ? v_267.list : [], v_269 = [], (v_270 = function (arg_279) {
+                      Array.isArray(arg_279) && arg_279.forEach(function (arg_281) {
+                        if (arg_281) {
+                          var v_282 = Array.isArray(arg_281.children) ? arg_281.children : [];
+                          v_282.length ? v_270(v_282) : arg_281.key && v_269.push({
+                            value: arg_281.key,
+                            label: arg_281.text || arg_281.key
                           });
                         }
                       });
-                    })(_0x7b5fe4), _0x1dd194["devices"] = _0x11eb71, _0x1dd194["devicesLoaded"] = !0x0, _0x56938e["next"] = 0x11;
+                    })(v_268), v_263.devices = v_269, v_263.devicesLoaded = !0, arg_277.next = 17;
                     break;
-                  case 0xe:
-                    _0x56938e["prev"] = 0xe, _0x56938e["t0"] = _0x56938e["catch"](0x1), _0x1dd194["$message"]["error"]("读取设备清单失败：" + (_0x56938e["t0"] && _0x56938e["t0"]["message"] ? _0x56938e["t0"]["message"] : _0x56938e["t0"]));
-                  case 0x11:
-                    return _0x56938e["prev"] = 0x11, _0x1dd194["devicesLoading"] = !0x1, _0x56938e["finish"](0x11);
-                  case 0x14:
+                  case 14:
+                    arg_277.prev = 14, arg_277.t0 = arg_277.catch(1), v_263.$message.error("读取设备清单失败：" + (arg_277.t0 && arg_277.t0.message ? arg_277.t0.message : arg_277.t0));
+                  case 17:
+                    return arg_277.prev = 17, v_263.devicesLoading = !1, arg_277.finish(17);
+                  case 20:
                   case "end":
-                    return _0x56938e["stop"]();
+                    return arg_277.stop();
                 }
-              }, _0x454532, null, [[0x1, 0xe, 0x11, 0x14]]);
+              }, v_265, null, [[1, 14, 17, 20]]);
             }))();
           },
-          "onDevicesChange": function (_0x5d4008) {
-            var _0x5949fc = _0x469fb7;
-            this["selectedDevices"] = Array["isArray"](_0x5d4008) ? _0x5d4008 : [], this["loadDataPoints"]();
+          onDevicesChange: function (arg_285) {
+            this.selectedDevices = Array.isArray(arg_285) ? arg_285 : [], this.loadDataPoints();
           },
-          "onPointsChange": function (_0x4529ed) {
-            var _0x4c9e53 = _0x469fb7;
-            this["selectedPoints"] = Array["isArray"](_0x4529ed) ? _0x4529ed : [];
+          onPointsChange: function (arg_287) {
+            this.selectedPoints = Array.isArray(arg_287) ? arg_287 : [];
           },
-          "loadDataPoints": function () {
-            var _0x39266a = _0x469fb7,
-              _0x57bd4d = this;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0x168d77() {
-              var _0x5ce56a = _0x39266a,
-                _0x13053f,
-                _0x1d61d6,
-                _0x356227;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0x4a1eff) {
-                var _0x478980 = _0x5ce56a;
-                for (;;) switch (_0x4a1eff["prev"] = _0x4a1eff["next"]) {
-                  case 0x0:
-                    if (_0x57bd4d["pointOptions"] = [], _0x57bd4d["selectedPoints"] = [], _0x57bd4d["selectedDevices"]["length"]) {
-                      _0x4a1eff["next"] = 0x4;
+          loadDataPoints: function () {
+            var v_289 = this;
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_291() {
+              var v_292, v_293, v_294;
+              return Object(v_48.a)().wrap(function (arg_299) {
+                for (;;) switch (arg_299.prev = arg_299.next) {
+                  case 0:
+                    if (v_289.pointOptions = [], v_289.selectedPoints = [], v_289.selectedDevices.length) {
+                      arg_299.next = 4;
                       break;
                     }
-                    return _0x4a1eff["abrupt"]("return");
-                  case 0x4:
-                    _0x57bd4d["pointsLoading"] = !0x0, _0x4a1eff["prev"] = 0x5, _0x13053f = [], _0x1d61d6 = Object(_0x1ebd87["a"])()["mark"](function _0x2f4538() {
-                      var _0x455e8d = _0x478980,
-                        _0x50407d,
-                        _0x1c069e,
-                        _0x140d64,
-                        _0x33dc27;
-                      return Object(_0x1ebd87["a"])()["wrap"](function (_0x11c4f) {
-                        var _0x5a0486 = _0x455e8d;
-                        for (;;) switch (_0x11c4f["prev"] = _0x11c4f["next"]) {
-                          case 0x0:
-                            return _0x50407d = _0x57bd4d["selectedDevices"][_0x356227], _0x1c069e = (_0x57bd4d["devices"]["filter"](function (_0x10d8a3) {
-                              var _0x49ab4e = _0x5a0486;
-                              return _0x10d8a3["value"] === _0x50407d;
-                            })[0x0] || {})["label"] || "", _0x11c4f["next"] = 0x4, Object(_0x52653d["b"])({
-                              "SelectDevice": [_0x50407d],
-                              "getType": 0x2
+                    return arg_299.abrupt("return");
+                  case 4:
+                    v_289.pointsLoading = !0, arg_299.prev = 5, v_292 = [], v_293 = Object(v_48.a)().mark(function v_301() {
+                      var v_302, v_303, v_304, v_305;
+                      return Object(v_48.a)().wrap(function (arg_311) {
+                        for (;;) switch (arg_311.prev = arg_311.next) {
+                          case 0:
+                            return v_302 = v_289.selectedDevices[v_294], v_303 = (v_289.devices.filter(function (arg_313) {
+                              return arg_313.value === v_302;
+                            })[0] || {}).label || "", arg_311.next = 4, Object(v_55.b)({
+                              SelectDevice: [v_302],
+                              getType: 2
                             });
-                          case 0x4:
-                            _0x140d64 = _0x11c4f["sent"], _0x33dc27 = _0x140d64 && _0x140d64["data"] ? _0x140d64["data"] : _0x140d64, (_0x33dc27 && Array["isArray"](_0x33dc27["list"]) ? _0x33dc27["list"] : [])["forEach"](function (_0x5816b4) {
-                              var _0x3968b3 = _0x5a0486;
-                              (_0x5816b4 && Array["isArray"](_0x5816b4["DataList"]) ? _0x5816b4["DataList"] : [])["forEach"](function (_0xc2ec97) {
-                                var _0xffebf7 = _0x3968b3;
-                                if (_0xc2ec97 && _0xc2ec97["uuid"]) {
-                                  var _0x20114d = _0xc2ec97["name"] || _0xc2ec97["uuid"];
-                                  _0x13053f["push"]({
-                                    "value": _0xc2ec97["uuid"],
-                                    "label": _0x1c069e ? _0x1c069e + " · " + _0x20114d : _0x20114d,
-                                    "name": _0x20114d,
-                                    "unit": _0xc2ec97["unit"] || _0xc2ec97["Unit"] || _0xc2ec97["data_unit"] || "",
-                                    "deviceUuid": _0x50407d,
-                                    "modelDataUuid": _0xc2ec97["uuid"]
+                          case 4:
+                            v_304 = arg_311.sent, v_305 = v_304 && v_304.data ? v_304.data : v_304, (v_305 && Array.isArray(v_305.list) ? v_305.list : []).forEach(function (arg_315) {
+                              (arg_315 && Array.isArray(arg_315.DataList) ? arg_315.DataList : []).forEach(function (arg_317) {
+                                if (arg_317 && arg_317.uuid) {
+                                  var v_318 = arg_317.name || arg_317.uuid;
+                                  v_292.push({
+                                    value: arg_317.uuid,
+                                    label: v_303 ? v_303 + " · " + v_318 : v_318,
+                                    name: v_318,
+                                    unit: arg_317.unit || arg_317.Unit || arg_317.data_unit || "",
+                                    deviceUuid: v_302,
+                                    modelDataUuid: arg_317.uuid
                                   });
                                 }
                               });
                             });
-                          case 0x8:
+                          case 8:
                           case "end":
-                            return _0x11c4f["stop"]();
+                            return arg_311.stop();
                         }
-                      }, _0x2f4538);
-                    }), _0x356227 = 0x0;
-                  case 0x9:
-                    if (!(_0x356227 < _0x57bd4d["selectedDevices"]["length"])) {
-                      _0x4a1eff["next"] = 0xe;
+                      }, v_301);
+                    }), v_294 = 0;
+                  case 9:
+                    if (!(v_294 < v_289.selectedDevices.length)) {
+                      arg_299.next = 14;
                       break;
                     }
-                    return _0x4a1eff["delegateYield"](_0x1d61d6(), "t0", 0xb);
-                  case 0xb:
-                    _0x356227 += 0x1, _0x4a1eff["next"] = 0x9;
+                    return arg_299.delegateYield(v_293(), "t0", 11);
+                  case 11:
+                    v_294 += 1, arg_299.next = 9;
                     break;
-                  case 0xe:
-                    _0x57bd4d["pointOptions"] = _0x13053f, _0x13053f["length"] || _0x57bd4d["$message"]["warning"]("所选设备没有开启「记录」的数据点，无法做历史分析"), _0x4a1eff["next"] = 0x15;
+                  case 14:
+                    v_289.pointOptions = v_292, v_292.length || v_289.$message.warning("所选设备没有开启「记录」的数据点，无法做历史分析"), arg_299.next = 21;
                     break;
-                  case 0x12:
-                    _0x4a1eff["prev"] = 0x12, _0x4a1eff["t1"] = _0x4a1eff["catch"](0x5), _0x57bd4d["$message"]["error"]("读取数据点失败：" + (_0x4a1eff["t1"] && _0x4a1eff["t1"]["message"] ? _0x4a1eff["t1"]["message"] : _0x4a1eff["t1"]));
-                  case 0x15:
-                    return _0x4a1eff["prev"] = 0x15, _0x57bd4d["pointsLoading"] = !0x1, _0x4a1eff["finish"](0x15);
-                  case 0x18:
+                  case 18:
+                    arg_299.prev = 18, arg_299.t1 = arg_299.catch(5), v_289.$message.error("读取数据点失败：" + (arg_299.t1 && arg_299.t1.message ? arg_299.t1.message : arg_299.t1));
+                  case 21:
+                    return arg_299.prev = 21, v_289.pointsLoading = !1, arg_299.finish(21);
+                  case 24:
                   case "end":
-                    return _0x4a1eff["stop"]();
+                    return arg_299.stop();
                 }
-              }, _0x168d77, null, [[0x5, 0x12, 0x15, 0x18]]);
+              }, v_291, null, [[5, 18, 21, 24]]);
             }))();
           },
-          "detectRange": function (_0x4abcf2) {
-            var _0x11653f = _0x469fb7;
-            return _0x4abcf2 ? /(近|最近|过去)?\s*(30\s*天|30日|一个月)/["test"](_0x4abcf2) ? "30d" : /(近|最近|过去)?\s*(7\s*天|7日|七日|一周)/["test"](_0x4abcf2) ? "7d" : /(近|最近|过去)?\s*(24\s*小时|1\s*天|一天|今日|今天|昨天)/["test"](_0x4abcf2) ? "24h" : /(近|最近|过去)?\s*(1\s*小时|一小时|60\s*分钟)/["test"](_0x4abcf2) ? "1h" : "" : "";
+          detectRange: function (arg_321) {
+            return arg_321 ? /(近|最近|过去)?\s*(30\s*天|30日|一个月)/.test(arg_321) ? "30d" : /(近|最近|过去)?\s*(7\s*天|7日|七日|一周)/.test(arg_321) ? "7d" : /(近|最近|过去)?\s*(24\s*小时|1\s*天|一天|今日|今天|昨天)/.test(arg_321) ? "24h" : /(近|最近|过去)?\s*(1\s*小时|一小时|60\s*分钟)/.test(arg_321) ? "1h" : "" : "";
           },
-          "autoMatchPoints": function (_0x489ba8) {
-            var _0x3aa14c = _0x469fb7;
-            if (!_0x489ba8 || !this["pointOptions"]["length"]) return [];
-            var _0x5298a8 = this["pointOptions"]["filter"](function (_0x14fe0c) {
-              var _0x5a3279 = _0x3aa14c;
-              return _0x14fe0c["name"] && _0x489ba8["indexOf"](_0x14fe0c["name"]) > -0x1;
+          autoMatchPoints: function (arg_323) {
+            if (!arg_323 || !this.pointOptions.length) return [];
+            var v_324 = this.pointOptions.filter(function (arg_327) {
+              return arg_327.name && arg_323.indexOf(arg_327.name) > -1;
             });
-            return _0x5298a8["length"] ? _0x5298a8["map"](function (_0x2969cf) {
-              var _0x5dae84 = _0x3aa14c;
-              return _0x2969cf["value"];
-            }) : this["pointOptions"]["filter"](function (_0x49bded) {
-              var _0x1ed181 = _0x3aa14c;
-              return _0x49bded["label"] && _0x489ba8["indexOf"](_0x49bded["label"]["split"](" · ")[0x0]) > -0x1;
-            })["slice"](0x0, 0x3)["map"](function (_0x161a58) {
-              var _0x2aab24 = _0x3aa14c;
-              return _0x161a58["value"];
+            return v_324.length ? v_324.map(function (arg_329) {
+              return arg_329.value;
+            }) : this.pointOptions.filter(function (arg_331) {
+              return arg_331.label && arg_323.indexOf(arg_331.label.split(" · ")[0]) > -1;
+            }).slice(0, 3).map(function (arg_333) {
+              return arg_333.value;
             });
           },
-          "rerunAnalysis": function () {
-            var _0xe34dda = _0x469fb7;
-            this["runAnalysis"]();
+          rerunAnalysis: function () {
+            this.runAnalysis();
           },
-          "runAnalysis": function () {
-            var _0x50854a = _0x469fb7,
-              _0xb2aeaf = this;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0xbd59c8() {
-              var _0x130489 = _0x50854a,
-                _0xd10c1d,
-                _0x4e3a78,
-                _0x23da62,
-                _0x11864d,
-                _0x3386e5,
-                _0x364089,
-                _0x3acdce,
-                _0x692cf6,
-                _0x388a4b;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0x1e209f) {
-                var _0x388e76 = _0x130489;
-                for (;;) switch (_0x1e209f["prev"] = _0x1e209f["next"]) {
-                  case 0x0:
-                    if (_0xb2aeaf["analysisError"] = "", !_0xb2aeaf["analysisLoading"]) {
-                      _0x1e209f["next"] = 0x3;
+          runAnalysis: function () {
+            var v_335 = this;
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_337() {
+              var v_338, v_339, v_340, v_341, v_342, v_343, v_344, v_345, v_346;
+              return Object(v_48.a)().wrap(function (arg_357) {
+                for (;;) switch (arg_357.prev = arg_357.next) {
+                  case 0:
+                    if (v_335.analysisError = "", !v_335.analysisLoading) {
+                      arg_357.next = 3;
                       break;
                     }
-                    return _0x1e209f["abrupt"]("return");
-                  case 0x3:
-                    if ((_0xd10c1d = _0xb2aeaf["detectRange"](_0xb2aeaf["prompt"])) && (_0xb2aeaf["rangeKey"] = _0xd10c1d), _0xb2aeaf["selectedPoints"]["length"] || !_0xb2aeaf["prompt"]["trim"]()) {
-                      _0x1e209f["next"] = 0x11;
+                    return arg_357.abrupt("return");
+                  case 3:
+                    if ((v_338 = v_335.detectRange(v_335.prompt)) && (v_335.rangeKey = v_338), v_335.selectedPoints.length || !v_335.prompt.trim()) {
+                      arg_357.next = 17;
                       break;
                     }
-                    if (_0xb2aeaf["devicesLoaded"]) {
-                      _0x1e209f["next"] = 0x9;
+                    if (v_335.devicesLoaded) {
+                      arg_357.next = 9;
                       break;
                     }
-                    return _0x1e209f["next"] = 0x9, _0xb2aeaf["loadDevices"]();
-                  case 0x9:
-                    if (_0xb2aeaf["selectedDevices"]["length"]) {
-                      _0x1e209f["next"] = 0xf;
+                    return arg_357.next = 9, v_335.loadDevices();
+                  case 9:
+                    if (v_335.selectedDevices.length) {
+                      arg_357.next = 15;
                       break;
                     }
-                    if (!(_0x4e3a78 = _0xb2aeaf["devices"]["filter"](function (_0x3d7dd4) {
-                      var _0x2101e7 = _0x388e76;
-                      return _0xb2aeaf["prompt"]["indexOf"](_0x3d7dd4["label"]) > -0x1;
-                    })[0x0])) {
-                      _0x1e209f["next"] = 0xf;
+                    if (!(v_339 = v_335.devices.filter(function (arg_359) {
+                      return v_335.prompt.indexOf(arg_359.label) > -1;
+                    })[0])) {
+                      arg_357.next = 15;
                       break;
                     }
-                    return _0xb2aeaf["selectedDevices"] = [_0x4e3a78["value"]], _0x1e209f["next"] = 0xf, _0xb2aeaf["loadDataPoints"]();
-                  case 0xf:
-                    (_0x23da62 = _0xb2aeaf["autoMatchPoints"](_0xb2aeaf["prompt"]))["length"] && (_0xb2aeaf["selectedPoints"] = _0x23da62);
-                  case 0x11:
-                    if (_0xb2aeaf["selectedPoints"]["length"]) {
-                      _0x1e209f["next"] = 0x14;
+                    return v_335.selectedDevices = [v_339.value], arg_357.next = 15, v_335.loadDataPoints();
+                  case 15:
+                    (v_340 = v_335.autoMatchPoints(v_335.prompt)).length && (v_335.selectedPoints = v_340);
+                  case 17:
+                    if (v_335.selectedPoints.length) {
+                      arg_357.next = 20;
                       break;
                     }
-                    return _0xb2aeaf["$message"]["warning"]("请先选择要分析的数据点"), _0x1e209f["abrupt"]("return");
-                  case 0x14:
-                    if ((_0x11864d = _0xb2aeaf["pointOptions"]["filter"](function (_0x34a6a7) {
-                      var _0x4c50da = _0x388e76;
-                      return _0xb2aeaf["selectedPoints"]["indexOf"](_0x34a6a7["value"]) > -0x1;
-                    }))["length"]) {
-                      _0x1e209f["next"] = 0x18;
+                    return v_335.$message.warning("请先选择要分析的数据点"), arg_357.abrupt("return");
+                  case 20:
+                    if ((v_341 = v_335.pointOptions.filter(function (arg_361) {
+                      return v_335.selectedPoints.indexOf(arg_361.value) > -1;
+                    })).length) {
+                      arg_357.next = 24;
                       break;
                     }
-                    return _0xb2aeaf["$message"]["warning"]("所选数据点已失效，请重新选择"), _0x1e209f["abrupt"]("return");
-                  case 0x18:
-                    return _0x3386e5 = _0xb2aeaf["rangeOptions"]["filter"](function (_0x1cb3fa) {
-                      var _0x5877b6 = _0x388e76;
-                      return _0x1cb3fa["key"] === _0xb2aeaf["rangeKey"];
-                    })[0x0] || _0xb2aeaf["rangeOptions"][0x1], _0xb2aeaf["analysisLoading"] = !0x0, _0x1e209f["prev"] = 0x1a, _0x364089 = _0x11864d["map"](function (_0x37f268) {
-                      var _0x5b738a = _0x388e76;
+                    return v_335.$message.warning("所选数据点已失效，请重新选择"), arg_357.abrupt("return");
+                  case 24:
+                    return v_342 = v_335.rangeOptions.filter(function (arg_363) {
+                      return arg_363.key === v_335.rangeKey;
+                    })[0] || v_335.rangeOptions[1], v_335.analysisLoading = !0, arg_357.prev = 26, v_343 = v_341.map(function (arg_365) {
                       return {
-                        "DeviceUuid": _0x37f268["deviceUuid"],
-                        "ModelDataUuid": _0x37f268["modelDataUuid"]
+                        DeviceUuid: arg_365.deviceUuid,
+                        ModelDataUuid: arg_365.modelDataUuid
                       };
-                    }), _0x1e209f["next"] = 0x1e, Object(_0xdf04ae["e"])({
-                      "TimeIn": _0x3386e5["bucket"] || 0xa,
-                      "HistoryTime": _0x3386e5["minutes"],
-                      "List": _0x364089
+                    }), arg_357.next = 30, Object(v_54.e)({
+                      TimeIn: v_342.bucket || 10,
+                      HistoryTime: v_342.minutes,
+                      List: v_343
                     });
-                  case 0x1e:
-                    if (_0x3acdce = _0x1e209f["sent"], !(_0x692cf6 = _0x3acdce && _0x3acdce["data"] ? _0x3acdce["data"] : _0x3acdce) || 0x0 === _0x692cf6["code"]) {
-                      _0x1e209f["next"] = 0x24;
+                  case 30:
+                    if (v_344 = arg_357.sent, !(v_345 = v_344 && v_344.data ? v_344.data : v_344) || 0 === v_345.code) {
+                      arg_357.next = 36;
                       break;
                     }
-                    return _0xb2aeaf["analysisError"] = _0x692cf6 && _0x692cf6["msg"] || "读取历史数据失败", _0xb2aeaf["analysisResult"] = null, _0x1e209f["abrupt"]("return");
-                  case 0x24:
-                    _0x388a4b = _0x692cf6 && Array["isArray"](_0x692cf6["data"]) ? _0x692cf6["data"] : [], _0xb2aeaf["analysisResult"] = _0xb2aeaf["buildAnalysis"](_0x388a4b, _0x11864d, _0x3386e5), _0xb2aeaf["analysisResult"]["series"]["length"] || (_0xb2aeaf["analysisError"] = "所选时间范围内没有历史数据：请确认数据点已开启「记录」，或换一个更长的时间范围"), _0x1e209f["next"] = 0x2d;
+                    return v_335.analysisError = v_345 && v_345.msg || "读取历史数据失败", v_335.analysisResult = null, arg_357.abrupt("return");
+                  case 36:
+                    v_346 = v_345 && Array.isArray(v_345.data) ? v_345.data : [], v_335.analysisResult = v_335.buildAnalysis(v_346, v_341, v_342), v_335.analysisResult.series.length || (v_335.analysisError = "所选时间范围内没有历史数据：请确认数据点已开启「记录」，或换一个更长的时间范围"), arg_357.next = 45;
                     break;
-                  case 0x29:
-                    _0x1e209f["prev"] = 0x29, _0x1e209f["t0"] = _0x1e209f["catch"](0x1a), _0xb2aeaf["analysisError"] = "读取历史数据失败：" + (_0x1e209f["t0"] && _0x1e209f["t0"]["message"] ? _0x1e209f["t0"]["message"] : _0x1e209f["t0"]), _0xb2aeaf["analysisResult"] = null;
-                  case 0x2d:
-                    return _0x1e209f["prev"] = 0x2d, _0xb2aeaf["analysisLoading"] = !0x1, _0x1e209f["finish"](0x2d);
-                  case 0x30:
+                  case 41:
+                    arg_357.prev = 41, arg_357.t0 = arg_357.catch(26), v_335.analysisError = "读取历史数据失败：" + (arg_357.t0 && arg_357.t0.message ? arg_357.t0.message : arg_357.t0), v_335.analysisResult = null;
+                  case 45:
+                    return arg_357.prev = 45, v_335.analysisLoading = !1, arg_357.finish(45);
+                  case 48:
                   case "end":
-                    return _0x1e209f["stop"]();
+                    return arg_357.stop();
                 }
-              }, _0xbd59c8, null, [[0x1a, 0x29, 0x2d, 0x30]]);
+              }, v_337, null, [[26, 41, 45, 48]]);
             }))();
           },
-          "buildAnalysis": function (_0xd2c46, _0x53b3be, _0x3abf3c) {
-            var _0x31b06b = _0x469fb7,
-              _0x4c3f20 = {},
-              _0x316a90 = [];
-            _0x53b3be["forEach"](function (_0x3e21fe) {
-              var _0x401d80 = a33_0x3816,
-                _0x257ac9 = _0x3e21fe["deviceUuid"] + "|" + _0x3e21fe["modelDataUuid"];
-              _0x4c3f20[_0x257ac9] = {
-                "key": _0x257ac9,
-                "name": _0x3e21fe["label"],
-                "unit": _0x3e21fe["unit"] || "",
-                "values": []
-              }, _0x316a90["push"](_0x257ac9);
-            }), _0xd2c46["forEach"](function (_0x5be81c) {
-              var _0x3296bd = _0x31b06b;
-              if (_0x5be81c) {
-                var _0x1616e6 = _0x5be81c["DeviceUuid"] || _0x5be81c["device_uuid"],
-                  _0x1111ff = _0x5be81c["ModelDataUuid"] || _0x5be81c["model_data_uuid"],
-                  _0x26676d = _0x4c3f20[_0x1616e6 + "|" + _0x1111ff];
-                if (_0x26676d) {
-                  var _0x8daa2b = new Date(_0x5be81c["RecordTime"] || _0x5be81c["record_time"])["getTime"](),
-                    _0x1c5acd = void 0x0 !== _0x5be81c["DataValue"] && null !== _0x5be81c["DataValue"] ? _0x5be81c["DataValue"] : _0x5be81c["data_value"],
-                    _0x1e6716 = Number(_0x1c5acd);
-                  isFinite(_0x8daa2b) && isFinite(_0x1e6716) && _0x26676d["values"]["push"]([_0x8daa2b, _0x1e6716]);
+          buildAnalysis: function (arg_367, arg_368, arg_369) {
+            var v_370 = {},
+              v_371 = [];
+            arg_368.forEach(function (arg_401) {
+              var v_402 = arg_401.deviceUuid + "|" + arg_401.modelDataUuid;
+              v_370[v_402] = {
+                key: v_402,
+                name: arg_401.label,
+                unit: arg_401.unit || "",
+                values: []
+              }, v_371.push(v_402);
+            }), arg_367.forEach(function (arg_405) {
+              if (arg_405) {
+                var v_406 = arg_405.DeviceUuid || arg_405.device_uuid,
+                  v_407 = arg_405.ModelDataUuid || arg_405.model_data_uuid,
+                  v_408 = v_370[v_406 + "|" + v_407];
+                if (v_408) {
+                  var v_409 = new Date(arg_405.RecordTime || arg_405.record_time).getTime(),
+                    v_410 = void 0 !== arg_405.DataValue && null !== arg_405.DataValue ? arg_405.DataValue : arg_405.data_value,
+                    v_411 = Number(v_410);
+                  isFinite(v_409) && isFinite(v_411) && v_408.values.push([v_409, v_411]);
                 }
               }
             });
-            var _0x24546e = [],
-              _0x381a59 = [],
-              _0x55d926 = 0x0,
-              _0x10803b = "";
-            _0x316a90["forEach"](function (_0x1ccf6d) {
-              var _0x23a5c4 = _0x31b06b,
-                _0x107ee3 = _0x4c3f20[_0x1ccf6d];
-              if (_0x107ee3["values"]["sort"](function (_0x43739d, _0x203088) {
-                return _0x43739d[0x0] - _0x203088[0x0];
-              }), _0x107ee3["values"]["length"]) {
-                _0x55d926 += _0x107ee3["values"]["length"], !_0x10803b && _0x107ee3["unit"] && (_0x10803b = _0x107ee3["unit"]);
-                var _0x143391 = 0x0,
-                  _0xe8447 = -0x1 / 0x0,
-                  _0x370426 = 0x1 / 0x0,
-                  _0x5adfac = 0x0,
-                  _0x2f2435 = 0x0;
-                _0x107ee3["values"]["forEach"](function (_0x2beebc) {
-                  _0x143391 += _0x2beebc[0x1], _0x2beebc[0x1] > _0xe8447 && (_0xe8447 = _0x2beebc[0x1], _0x5adfac = _0x2beebc[0x0]), _0x2beebc[0x1] < _0x370426 && (_0x370426 = _0x2beebc[0x1], _0x2f2435 = _0x2beebc[0x0]);
-                }), _0x107ee3["stats"] = {
-                  "avg": _0x143391 / _0x107ee3["values"]["length"],
-                  "max": _0xe8447,
-                  "min": _0x370426,
-                  "maxTime": _0x5adfac,
-                  "minTime": _0x2f2435,
-                  "count": _0x107ee3["values"]["length"],
-                  "first": _0x107ee3["values"][0x0][0x1],
-                  "last": _0x107ee3["values"][_0x107ee3["values"]["length"] - 0x1][0x1]
-                }, _0x24546e["push"]({
-                  "name": _0x107ee3["name"],
-                  "unit": _0x107ee3["unit"],
-                  "data": _0x457561(_0x107ee3["values"], 0x190)
-                }), _0x381a59["push"]({
-                  "key": _0x1ccf6d,
-                  "name": _0x107ee3["name"],
-                  "avg": _0x432f0d(_0x107ee3["stats"]["avg"]),
-                  "max": _0x432f0d(_0xe8447),
-                  "min": _0x432f0d(_0x370426),
-                  "count": _0x107ee3["stats"]["count"]
+            var v_372 = [],
+              v_373 = [],
+              v_374 = 0,
+              v_375 = "";
+            v_371.forEach(function (arg_419) {
+              var v_420 = v_370[arg_419];
+              if (v_420.values.sort(function (arg_433, arg_434) {
+                return arg_433[0] - arg_434[0];
+              }), v_420.values.length) {
+                v_374 += v_420.values.length, !v_375 && v_420.unit && (v_375 = v_420.unit);
+                var v_421 = 0,
+                  v_422 = -1 / 0,
+                  v_423 = 1 / 0,
+                  v_424 = 0,
+                  v_425 = 0;
+                v_420.values.forEach(function (arg_437) {
+                  v_421 += arg_437[1], arg_437[1] > v_422 && (v_422 = arg_437[1], v_424 = arg_437[0]), arg_437[1] < v_423 && (v_423 = arg_437[1], v_425 = arg_437[0]);
+                }), v_420.stats = {
+                  avg: v_421 / v_420.values.length,
+                  max: v_422,
+                  min: v_423,
+                  maxTime: v_424,
+                  minTime: v_425,
+                  count: v_420.values.length,
+                  first: v_420.values[0][1],
+                  last: v_420.values[v_420.values.length - 1][1]
+                }, v_372.push({
+                  name: v_420.name,
+                  unit: v_420.unit,
+                  data: v_76(v_420.values, 400)
+                }), v_373.push({
+                  key: arg_419,
+                  name: v_420.name,
+                  avg: v_75(v_420.stats.avg),
+                  max: v_75(v_422),
+                  min: v_75(v_423),
+                  count: v_420.stats.count
                 });
               }
             });
-            var _0x2f8fd7 = [],
-              _0x48c05a = [],
-              _0x395afc = null;
-            if (_0x316a90["forEach"](function (_0x24c391) {
-              var _0x993f8f = _0x31b06b;
-              !_0x395afc && _0x4c3f20[_0x24c391]["values"]["length"] && (_0x395afc = _0x4c3f20[_0x24c391]);
-            }), _0x395afc) {
-              var _0x3722fc = _0x395afc["stats"],
-                _0x4b74bb = _0x3722fc["max"] - _0x3722fc["min"],
-                _0xb4adfe = 0x0 !== _0x3722fc["avg"] ? _0x4b74bb / Math["abs"](_0x3722fc["avg"]) * 0x64 : 0x0;
-              _0x2f8fd7["push"]({
-                "label": "平均值",
-                "value": _0x432f0d(_0x3722fc["avg"]),
-                "unit": _0x395afc["unit"],
-                "sub": _0x395afc["name"],
-                "tone": ""
-              }), _0x2f8fd7["push"]({
-                "label": "最高值",
-                "value": _0x432f0d(_0x3722fc["max"]),
-                "unit": _0x395afc["unit"],
-                "sub": _0x290449(_0x3722fc["maxTime"]),
-                "tone": "is-high"
-              }), _0x2f8fd7["push"]({
-                "label": "最低值",
-                "value": _0x432f0d(_0x3722fc["min"]),
-                "unit": _0x395afc["unit"],
-                "sub": _0x290449(_0x3722fc["minTime"]),
-                "tone": "is-low"
-              }), _0x2f8fd7["push"]({
-                "label": "波动幅度",
-                "value": _0xb4adfe["toFixed"](0x1),
-                "unit": "%",
-                "sub": "极差 " + _0x432f0d(_0x4b74bb) + (_0x395afc["unit"] || ""),
-                "tone": _0xb4adfe > 0x1e ? "is-warn" : ""
+            var v_376 = [],
+              v_377 = [],
+              v_378 = null;
+            if (v_371.forEach(function (arg_439) {
+              !v_378 && v_370[arg_439].values.length && (v_378 = v_370[arg_439]);
+            }), v_378) {
+              var v_379 = v_378.stats,
+                v_380 = v_379.max - v_379.min,
+                v_381 = 0 !== v_379.avg ? v_380 / Math.abs(v_379.avg) * 100 : 0;
+              v_376.push({
+                label: "平均值",
+                value: v_75(v_379.avg),
+                unit: v_378.unit,
+                sub: v_378.name,
+                tone: ""
+              }), v_376.push({
+                label: "最高值",
+                value: v_75(v_379.max),
+                unit: v_378.unit,
+                sub: v_74(v_379.maxTime),
+                tone: "is-high"
+              }), v_376.push({
+                label: "最低值",
+                value: v_75(v_379.min),
+                unit: v_378.unit,
+                sub: v_74(v_379.minTime),
+                tone: "is-low"
+              }), v_376.push({
+                label: "波动幅度",
+                value: v_381.toFixed(1),
+                unit: "%",
+                sub: "极差 " + v_75(v_380) + (v_378.unit || ""),
+                tone: v_381 > 30 ? "is-warn" : ""
               });
-              var _0x5eb5ef = 0x0 !== _0x3722fc["first"] ? (_0x3722fc["last"] - _0x3722fc["first"]) / Math["abs"](_0x3722fc["first"]) * 0x64 : 0x0,
-                _0x1b1810 = "整体保持平稳";
-              _0x5eb5ef > 0x3 ? _0x1b1810 = "整体呈上升趋势" : _0x5eb5ef < -0x3 && (_0x1b1810 = "整体呈下降趋势"), _0x48c05a["push"](_0x3abf3c["text"] + "共采集 " + _0x3722fc["count"] + " 条记录，" + _0x395afc["name"] + " 平均 " + _0x432f0d(_0x3722fc["avg"]) + (_0x395afc["unit"] || "") + "，区间" + _0x1b1810 + (Math["abs"](_0x5eb5ef) >= 0.1 ? "（" + (_0x5eb5ef > 0x0 ? "+" : "") + _0x5eb5ef["toFixed"](0x1) + "%）" : "") + "。"), _0x48c05a["push"]("峰值 " + _0x432f0d(_0x3722fc["max"]) + (_0x395afc["unit"] || "") + " 出现在 " + _0x290449(_0x3722fc["maxTime"]) + "，谷值 " + _0x432f0d(_0x3722fc["min"]) + (_0x395afc["unit"] || "") + " 出现在 " + _0x290449(_0x3722fc["minTime"]) + "。"), _0xb4adfe > 0x1e ? _0x48c05a["push"]("波动幅度达 " + _0xb4adfe["toFixed"](0x1) + "%，波动较大，建议结合工况或告警记录排查异常时段。") : _0xb4adfe < 0x5 && _0x48c05a["push"]("波动幅度仅 " + _0xb4adfe["toFixed"](0x1) + "%，运行较为稳定。"), _0x24546e["length"] > 0x1 && _0x48c05a["push"]("本次共对比 " + _0x24546e["length"] + " 个数据点，各点的平均/极值见上方统计表。");
+              var v_382 = 0 !== v_379.first ? (v_379.last - v_379.first) / Math.abs(v_379.first) * 100 : 0,
+                v_383 = "整体保持平稳";
+              v_382 > 3 ? v_383 = "整体呈上升趋势" : v_382 < -3 && (v_383 = "整体呈下降趋势"), v_377.push(arg_369.text + "共采集 " + v_379.count + " 条记录，" + v_378.name + " 平均 " + v_75(v_379.avg) + (v_378.unit || "") + "，区间" + v_383 + (Math.abs(v_382) >= 0.1 ? "（" + (v_382 > 0 ? "+" : "") + v_382.toFixed(1) + "%）" : "") + "。"), v_377.push("峰值 " + v_75(v_379.max) + (v_378.unit || "") + " 出现在 " + v_74(v_379.maxTime) + "，谷值 " + v_75(v_379.min) + (v_378.unit || "") + " 出现在 " + v_74(v_379.minTime) + "。"), v_381 > 30 ? v_377.push("波动幅度达 " + v_381.toFixed(1) + "%，波动较大，建议结合工况或告警记录排查异常时段。") : v_381 < 5 && v_377.push("波动幅度仅 " + v_381.toFixed(1) + "%，运行较为稳定。"), v_372.length > 1 && v_377.push("本次共对比 " + v_372.length + " 个数据点，各点的平均/极值见上方统计表。");
             }
             return {
-              "series": _0x24546e,
-              "table": _0x381a59,
-              "kpis": _0x2f8fd7,
-              "insights": _0x48c05a,
-              "unit": _0x10803b,
-              "sampleCount": _0x55d926,
-              "summary": _0x53b3be["length"] + " 个数据点 · " + _0x3abf3c["text"]
+              series: v_372,
+              table: v_373,
+              kpis: v_376,
+              insights: v_377,
+              unit: v_375,
+              sampleCount: v_374,
+              summary: arg_368.length + " 个数据点 · " + arg_369.text
             };
           },
-          "fetchDataSources": function () {
-            var _0x12ea21 = _0x469fb7;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0x2d40a7() {
-              var _0x83ab43 = _0x12ea21,
-                _0x39bd90,
-                _0x38612c;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0x5ec839) {
-                var _0x137033 = _0x83ab43;
-                for (;;) switch (_0x5ec839["prev"] = _0x5ec839["next"]) {
-                  case 0x0:
-                    return _0x5ec839["prev"] = 0x0, _0x5ec839["next"] = 0x3, Object(_0x60a79a["i"])();
-                  case 0x3:
-                    if (_0x39bd90 = _0x5ec839["sent"], !(_0x38612c = _0x39bd90 && _0x39bd90["data"] ? _0x39bd90["data"] : _0x39bd90) || 0x0 !== _0x38612c["code"] || !Array["isArray"](_0x38612c["result"])) {
-                      _0x5ec839["next"] = 0x7;
+          fetchDataSources: function () {
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_441() {
+              var v_442, v_443;
+              return Object(v_48.a)().wrap(function (arg_447) {
+                for (;;) switch (arg_447.prev = arg_447.next) {
+                  case 0:
+                    return arg_447.prev = 0, arg_447.next = 3, Object(v_50.i)();
+                  case 3:
+                    if (v_442 = arg_447.sent, !(v_443 = v_442 && v_442.data ? v_442.data : v_442) || 0 !== v_443.code || !Array.isArray(v_443.result)) {
+                      arg_447.next = 7;
                       break;
                     }
-                    return _0x5ec839["abrupt"]("return", _0x38612c["result"]);
-                  case 0x7:
-                    _0x5ec839["next"] = 0xb;
+                    return arg_447.abrupt("return", v_443.result);
+                  case 7:
+                    arg_447.next = 11;
                     break;
-                  case 0x9:
-                    _0x5ec839["prev"] = 0x9, _0x5ec839["t0"] = _0x5ec839["catch"](0x0);
-                  case 0xb:
-                    return _0x5ec839["abrupt"]("return", []);
-                  case 0xc:
+                  case 9:
+                    arg_447.prev = 9, arg_447.t0 = arg_447.catch(0);
+                  case 11:
+                    return arg_447.abrupt("return", []);
+                  case 12:
                   case "end":
-                    return _0x5ec839["stop"]();
+                    return arg_447.stop();
                 }
-              }, _0x2d40a7, null, [[0x0, 0x9]]);
+              }, v_441, null, [[0, 9]]);
             }))();
           },
-          "fetchFlowContext": function () {
-            var _0x54b3e6 = _0x469fb7,
-              _0x33b717 = this;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0x3f968a() {
-              var _0x3f1158 = _0x54b3e6,
-                _0x598a32,
-                _0x302d42,
-                _0x221d1a,
-                _0x3b65eb,
-                _0x4ade5b;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0x4840f4) {
-                var _0x1d35a2 = _0x3f1158;
-                for (;;) switch (_0x4840f4["prev"] = _0x4840f4["next"]) {
-                  case 0x0:
-                    return _0x598a32 = {
-                      "components": [],
-                      "dataSources": []
-                    }, _0x4840f4["next"] = 0x3, Promise["allSettled"]([Object(_0x1d5a5d["d"])(), _0x33b717["fetchDataSources"]()]);
-                  case 0x3:
-                    return "fulfilled" === (_0x302d42 = _0x4840f4["sent"])[0x0]["status"] && (_0x221d1a = _0x302d42[0x0]["value"], _0x3b65eb = _0x221d1a && _0x221d1a["data"] ? _0x221d1a["data"] : _0x221d1a, _0x4ade5b = _0x3b65eb && Array["isArray"](_0x3b65eb["data"]) ? _0x3b65eb["data"] : [], _0x598a32["components"] = _0x4ade5b["map"](function (_0x53fbce) {
-                      var _0x3182ce = _0x1d35a2,
-                        _0x204980 = {
-                          "type": _0x53fbce["type"],
-                          "label": _0x53fbce["labelCn"] || _0x53fbce["label"] || _0x53fbce["type"],
-                          "description": _0x53fbce["descCn"] || _0x53fbce["desc"] || "",
-                          "category": _0x53fbce["category"] || _0x53fbce["sourceCategory"] || "",
-                          "relationTypes": _0x53fbce["relationTypes"] || [],
-                          "componentKind": _0x53fbce["componentKind"] || "",
-                          "unsafe": Boolean(_0x53fbce["unsafe"]),
-                          "notInput": Boolean(_0x53fbce["notInput"]),
-                          "notOutput": Boolean(_0x53fbce["notOutput"]),
-                          "fields": (_0x53fbce["fields"] || [])["map"](function (_0x3d2e33) {
-                            var _0x5c014d = _0x3182ce;
-                            return _0x33b717["flowPromptField"](_0x3d2e33);
-                          }),
-                          "routerForm": _0x53fbce["routerForm"] || _0x53fbce["router"] || null
-                        };
-                      return "ai/agent" === _0x53fbce["type"] && Array["isArray"](_0x53fbce["toolOptions"]) && (_0x204980["toolOptions"] = _0x53fbce["toolOptions"]), 0x0 === String(_0x53fbce["type"] || "")["indexOf"]("ai/") && (_0x204980["aiProviders"] = _0x53fbce["aiProviders"] || [], _0x204980["aiEmbeddingProviders"] = _0x53fbce["aiEmbeddingProviders"] || []), _0x204980;
-                    })), "fulfilled" === _0x302d42[0x1]["status"] && (_0x598a32["dataSources"] = _0x302d42[0x1]["value"]), _0x4840f4["abrupt"]("return", _0x598a32);
-                  case 0x7:
+          fetchFlowContext: function () {
+            var v_449 = this;
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_451() {
+              var v_452, v_453, v_454, v_455, v_456;
+              return Object(v_48.a)().wrap(function (arg_463) {
+                for (;;) switch (arg_463.prev = arg_463.next) {
+                  case 0:
+                    return v_452 = {
+                      components: [],
+                      dataSources: []
+                    }, arg_463.next = 3, Promise.allSettled([Object(v_51.d)(), v_449.fetchDataSources()]);
+                  case 3:
+                    return "fulfilled" === (v_453 = arg_463.sent)[0].status && (v_454 = v_453[0].value, v_455 = v_454 && v_454.data ? v_454.data : v_454, v_456 = v_455 && Array.isArray(v_455.data) ? v_455.data : [], v_452.components = v_456.map(function (arg_465) {
+                      var v_466 = {
+                        type: arg_465.type,
+                        label: arg_465.labelCn || arg_465.label || arg_465.type,
+                        description: arg_465.descCn || arg_465.desc || "",
+                        category: arg_465.category || arg_465.sourceCategory || "",
+                        relationTypes: arg_465.relationTypes || [],
+                        componentKind: arg_465.componentKind || "",
+                        unsafe: Boolean(arg_465.unsafe),
+                        notInput: Boolean(arg_465.notInput),
+                        notOutput: Boolean(arg_465.notOutput),
+                        fields: (arg_465.fields || []).map(function (arg_469) {
+                          return v_449.flowPromptField(arg_469);
+                        }),
+                        routerForm: arg_465.routerForm || arg_465.router || null
+                      };
+                      return "ai/agent" === arg_465.type && Array.isArray(arg_465.toolOptions) && (v_466.toolOptions = arg_465.toolOptions), 0 === String(arg_465.type || "").indexOf("ai/") && (v_466.aiProviders = arg_465.aiProviders || [], v_466.aiEmbeddingProviders = arg_465.aiEmbeddingProviders || []), v_466;
+                    })), "fulfilled" === v_453[1].status && (v_452.dataSources = v_453[1].value), arg_463.abrupt("return", v_452);
+                  case 7:
                   case "end":
-                    return _0x4840f4["stop"]();
+                    return arg_463.stop();
                 }
-              }, _0x3f968a);
+              }, v_451);
             }))();
           },
-          "flowPromptField": function (_0x41d4b0) {
-            var _0x2320d0 = _0x469fb7,
-              _0x193365 = this,
-              _0x164679 = {};
-            if (["name", "type", "label", "labelCn", "desc", "descCn", "required", "defaultValue", "rules", "ref", "hide", "multiple", "unique", "caseType", "widget", "group", "dependsOn", "strategy", "providerType", "validate", "placeholder", "rows", "tableColumn", "refCanvasEndpoints", "showWhenRef"]["forEach"](function (_0x43bb12) {
-              _0x41d4b0 && void 0x0 !== _0x41d4b0[_0x43bb12] && null !== _0x41d4b0[_0x43bb12] && (_0x164679[_0x43bb12] = _0x41d4b0[_0x43bb12]);
-            }), _0x41d4b0 && _0x41d4b0["component"]) {
-              var _0x34915c = _0x41d4b0["component"];
-              _0x164679["component"] = {}, ["type", "options", "multiple", "allowCreate", "filterable", "clearable"]["forEach"](function (_0x2e2bf4) {
-                var _0x273eef = _0x2320d0;
-                void 0x0 !== _0x34915c[_0x2e2bf4] && null !== _0x34915c[_0x2e2bf4] && (_0x164679["component"][_0x2e2bf4] = _0x34915c[_0x2e2bf4]);
+          flowPromptField: function (arg_471) {
+            var v_472 = this,
+              v_473 = {};
+            if (["name", "type", "label", "labelCn", "desc", "descCn", "required", "defaultValue", "rules", "ref", "hide", "multiple", "unique", "caseType", "widget", "group", "dependsOn", "strategy", "providerType", "validate", "placeholder", "rows", "tableColumn", "refCanvasEndpoints", "showWhenRef"].forEach(function (arg_479) {
+              arg_471 && void 0 !== arg_471[arg_479] && null !== arg_471[arg_479] && (v_473[arg_479] = arg_471[arg_479]);
+            }), arg_471 && arg_471.component) {
+              var v_474 = arg_471.component;
+              v_473.component = {}, ["type", "options", "multiple", "allowCreate", "filterable", "clearable"].forEach(function (arg_481) {
+                void 0 !== v_474[arg_481] && null !== v_474[arg_481] && (v_473.component[arg_481] = v_474[arg_481]);
               });
             }
-            return _0x41d4b0 && Array["isArray"](_0x41d4b0["fields"]) && (_0x164679["fields"] = _0x41d4b0["fields"]["map"](function (_0xba7483) {
-              var _0x475533 = _0x2320d0;
-              return _0x193365["flowPromptField"](_0xba7483);
-            })), _0x164679;
+            return arg_471 && Array.isArray(arg_471.fields) && (v_473.fields = arg_471.fields.map(function (arg_483) {
+              return v_472.flowPromptField(arg_483);
+            })), v_473;
           },
-          "generate": function () {
-            var _0x1f9631 = _0x469fb7,
-              _0x192297 = this;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0x52d20d() {
-              var _0x5044ca = _0x1f9631,
-                _0x1cee8f,
-                _0x5f91b2,
-                _0x105ca4,
-                _0x44d66f;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0xd67109) {
-                var _0x1617a7 = _0x5044ca;
-                for (;;) switch (_0xd67109["prev"] = _0xd67109["next"]) {
-                  case 0x0:
-                    if (_0x192297["errorMsg"] = "", _0x192297["prompt"]["trim"]()) {
-                      _0xd67109["next"] = 0x4;
+          generate: function () {
+            var v_485 = this;
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_487() {
+              var v_488, v_489, v_490, v_491;
+              return Object(v_48.a)().wrap(function (arg_497) {
+                for (;;) switch (arg_497.prev = arg_497.next) {
+                  case 0:
+                    if (v_485.errorMsg = "", v_485.prompt.trim()) {
+                      arg_497.next = 4;
                       break;
                     }
-                    return _0x192297["$message"]["warning"]("请输入需求描述"), _0xd67109["abrupt"]("return");
-                  case 0x4:
-                    if (!_0x192297["loading"]) {
-                      _0xd67109["next"] = 0x6;
+                    return v_485.$message.warning("请输入需求描述"), arg_497.abrupt("return");
+                  case 4:
+                    if (!v_485.loading) {
+                      arg_497.next = 6;
                       break;
                     }
-                    return _0xd67109["abrupt"]("return");
-                  case 0x6:
-                    if (_0x192297["loading"] = !0x0, _0x192297["rawResult"] = "", _0x192297["parsedScene"] = null, _0x192297["parsedFlow"] = null, _0x192297["flowWarnings"] = [], _0x192297["clampedCount"] = 0x0, _0x192297["droppedCount"] = 0x0, _0xd67109["prev"] = 0xd, "2d" !== _0x192297["kind"]) {
-                      _0xd67109["next"] = 0x14;
+                    return arg_497.abrupt("return");
+                  case 6:
+                    if (v_485.loading = !0, v_485.rawResult = "", v_485.parsedScene = null, v_485.parsedFlow = null, v_485.flowWarnings = [], v_485.clampedCount = 0, v_485.droppedCount = 0, arg_497.prev = 13, "2d" !== v_485.kind) {
+                      arg_497.next = 20;
                       break;
                     }
-                    return _0xd67109["next"] = 0x11, Object(_0x60a79a["c"])({
-                      "prompt": _0x192297["prompt"],
-                      "canvas": {
-                        "width": 0x780,
-                        "height": 0x438
+                    return arg_497.next = 17, Object(v_50.c)({
+                      prompt: v_485.prompt,
+                      canvas: {
+                        width: 1920,
+                        height: 1080
                       },
-                      "mode": "replace",
-                      "currentLayer": {},
-                      "currentComponents": {},
-                      "images": [],
-                      "availableShapes": []
+                      mode: "replace",
+                      currentLayer: {},
+                      currentComponents: {},
+                      images: [],
+                      availableShapes: []
                     });
-                  case 0x11:
-                    _0x1cee8f = _0xd67109["sent"], _0xd67109["next"] = 0x2b;
+                  case 17:
+                    v_488 = arg_497.sent, arg_497.next = 43;
                     break;
-                  case 0x14:
-                    if ("3d" !== _0x192297["kind"]) {
-                      _0xd67109["next"] = 0x1a;
+                  case 20:
+                    if ("3d" !== v_485.kind) {
+                      arg_497.next = 26;
                       break;
                     }
-                    return _0xd67109["next"] = 0x17, Object(_0x60a79a["d"])({
-                      "prompt": _0x192297["prompt"],
-                      "canvas": {
-                        "width": 0x780,
-                        "height": 0x438
+                    return arg_497.next = 23, Object(v_50.d)({
+                      prompt: v_485.prompt,
+                      canvas: {
+                        width: 1920,
+                        height: 1080
                       },
-                      "mode": "replace",
-                      "currentScene": {}
+                      mode: "replace",
+                      currentScene: {}
                     });
-                  case 0x17:
-                    _0x1cee8f = _0xd67109["sent"], _0xd67109["next"] = 0x2b;
+                  case 23:
+                    v_488 = arg_497.sent, arg_497.next = 43;
                     break;
-                  case 0x1a:
-                    if ("flow" !== _0x192297["kind"]) {
-                      _0xd67109["next"] = 0x25;
+                  case 26:
+                    if ("flow" !== v_485.kind) {
+                      arg_497.next = 37;
                       break;
                     }
-                    return _0xd67109["next"] = 0x1d, _0x192297["fetchFlowContext"]();
-                  case 0x1d:
-                    if ((_0x5f91b2 = _0xd67109["sent"])["components"]["length"]) {
-                      _0xd67109["next"] = 0x20;
+                    return arg_497.next = 29, v_485.fetchFlowContext();
+                  case 29:
+                    if ((v_489 = arg_497.sent).components.length) {
+                      arg_497.next = 32;
                       break;
                     }
                     throw new Error("加载流程组件清单失败，请刷新页面后重试");
-                  case 0x20:
-                    return _0xd67109["next"] = 0x22, Object(_0x60a79a["e"])({
-                      "prompt": _0x192297["prompt"],
-                      "flowContext": _0x5f91b2
+                  case 32:
+                    return arg_497.next = 34, Object(v_50.e)({
+                      prompt: v_485.prompt,
+                      flowContext: v_489
                     });
-                  case 0x22:
-                    _0x1cee8f = _0xd67109["sent"], _0xd67109["next"] = 0x2b;
+                  case 34:
+                    v_488 = arg_497.sent, arg_497.next = 43;
                     break;
-                  case 0x25:
-                    return _0xd67109["next"] = 0x27, _0x192297["fetchDataSources"]();
-                  case 0x27:
-                    return _0x105ca4 = _0xd67109["sent"], _0xd67109["next"] = 0x2a, Object(_0x60a79a["g"])({
-                      "prompt": _0x192297["prompt"],
-                      "scriptType": "custom",
-                      "dataSources": _0x105ca4
+                  case 37:
+                    return arg_497.next = 39, v_485.fetchDataSources();
+                  case 39:
+                    return v_490 = arg_497.sent, arg_497.next = 42, Object(v_50.g)({
+                      prompt: v_485.prompt,
+                      scriptType: "custom",
+                      dataSources: v_490
                     });
-                  case 0x2a:
-                    _0x1cee8f = _0xd67109["sent"];
-                  case 0x2b:
-                    (_0x44d66f = _0x1cee8f && _0x1cee8f["data"] ? _0x1cee8f["data"] : _0x1cee8f)["code"] && 0x0 !== _0x44d66f["code"] ? _0x192297["errorMsg"] = _0x44d66f["msg"] || "生成失败" : (_0x192297["rawResult"] = "string" == typeof _0x44d66f["result"] ? _0x44d66f["result"] : JSON["stringify"](_0x44d66f["result"], null, 0x2), "flow" === _0x192297["kind"] ? _0x192297["applyParsedFlow"]() : _0x192297["applyParsedScene"]()), _0xd67109["next"] = 0x32;
+                  case 42:
+                    v_488 = arg_497.sent;
+                  case 43:
+                    (v_491 = v_488 && v_488.data ? v_488.data : v_488).code && 0 !== v_491.code ? v_485.errorMsg = v_491.msg || "生成失败" : (v_485.rawResult = "string" == typeof v_491.result ? v_491.result : JSON.stringify(v_491.result, null, 2), "flow" === v_485.kind ? v_485.applyParsedFlow() : v_485.applyParsedScene()), arg_497.next = 50;
                     break;
-                  case 0x2f:
-                    _0xd67109["prev"] = 0x2f, _0xd67109["t0"] = _0xd67109["catch"](0xd), _0x192297["errorMsg"] = "调用生成服务失败：" + (_0xd67109["t0"] && _0xd67109["t0"]["message"] ? _0xd67109["t0"]["message"] : _0xd67109["t0"]);
-                  case 0x32:
-                    return _0xd67109["prev"] = 0x32, _0x192297["loading"] = !0x1, _0xd67109["finish"](0x32);
-                  case 0x35:
+                  case 47:
+                    arg_497.prev = 47, arg_497.t0 = arg_497.catch(13), v_485.errorMsg = "调用生成服务失败：" + (arg_497.t0 && arg_497.t0.message ? arg_497.t0.message : arg_497.t0);
+                  case 50:
+                    return arg_497.prev = 50, v_485.loading = !1, arg_497.finish(50);
+                  case 53:
                   case "end":
-                    return _0xd67109["stop"]();
+                    return arg_497.stop();
                 }
-              }, _0x52d20d, null, [[0xd, 0x2f, 0x32, 0x35]]);
+              }, v_487, null, [[13, 47, 50, 53]]);
             }))();
           },
-          "parseJsonResult": function (_0x2d54f0) {
-            var _0xd4bb3b = _0x469fb7,
-              _0x16f91c = String(_0x2d54f0 || "")["trim"]()["replace"](/^```(?:json)?\s*/i, "")["replace"](/\s*```$/, "")["trim"]();
+          parseJsonResult: function (arg_499) {
+            var v_500 = String(arg_499 || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
             try {
-              return JSON["parse"](_0x16f91c);
-            } catch (_0x134e94) {
-              var _0xe75223 = _0x16f91c["indexOf"]("{"),
-                _0x38e0d6 = _0x16f91c["lastIndexOf"]("}");
-              if (_0xe75223 >= 0x0 && _0x38e0d6 > _0xe75223) return JSON["parse"](_0x16f91c["slice"](_0xe75223, _0x38e0d6 + 0x1));
-              throw _0x134e94;
+              return JSON.parse(v_500);
+            } catch (v_507) {
+              var v_501 = v_500.indexOf("{"),
+                v_502 = v_500.lastIndexOf("}");
+              if (v_501 >= 0 && v_502 > v_501) return JSON.parse(v_500.slice(v_501, v_502 + 1));
+              throw v_507;
             }
           },
-          "applyParsedFlow": function () {
-            var _0x3d7516 = _0x469fb7,
-              _0x4b7214;
+          applyParsedFlow: function () {
+            var v_509;
             try {
-              _0x4b7214 = this["parseJsonResult"](this["rawResult"]);
-            } catch (_0x29aa2d) {
-              return this["parsedFlow"] = null, this["flowWarnings"] = [], void (this["errorMsg"] = "AI 返回的流程不是有效 JSON：" + (_0x29aa2d && _0x29aa2d["message"] ? _0x29aa2d["message"] : _0x29aa2d));
+              v_509 = this.parseJsonResult(this.rawResult);
+            } catch (v_513) {
+              return this.parsedFlow = null, this.flowWarnings = [], void (this.errorMsg = "AI 返回的流程不是有效 JSON：" + (v_513 && v_513.message ? v_513.message : v_513));
             }
-            var _0x15a4a9 = this["validateFlowDsl"](_0x4b7214);
-            this["parsedFlow"] = _0x15a4a9["flow"], this["flowWarnings"] = _0x15a4a9["warnings"], this["errorMsg"] = _0x15a4a9["error"] || "", _0x15a4a9["error"] && (this["parsedFlow"] = null);
+            var v_510 = this.validateFlowDsl(v_509);
+            this.parsedFlow = v_510.flow, this.flowWarnings = v_510.warnings, this.errorMsg = v_510.error || "", v_510.error && (this.parsedFlow = null);
           },
-          "validateFlowDsl": function (_0x505359) {
-            var _0x194500 = _0x469fb7,
-              _0x45f2ba = this,
-              _0x2cfda7 = [],
-              _0x35c34a = _0x505359 && "object" === Object(_0x4ddb89["a"])(_0x505359) ? JSON["parse"](JSON["stringify"](_0x505359)) : null;
-            if (!_0x35c34a || !_0x35c34a["ruleChain"] || !_0x35c34a["metadata"]) return {
-              "flow": null,
-              "error": "流程必须包含 ruleChain 和 metadata",
-              "warnings": _0x2cfda7
+          validateFlowDsl: function (arg_515) {
+            var v_516 = this,
+              v_517 = [],
+              v_518 = arg_515 && "object" === Object(v_47.a)(arg_515) ? JSON.parse(JSON.stringify(arg_515)) : null;
+            if (!v_518 || !v_518.ruleChain || !v_518.metadata) return {
+              flow: null,
+              error: "流程必须包含 ruleChain 和 metadata",
+              warnings: v_517
             };
-            var _0x55697c = _0x35c34a["metadata"];
-            Array["isArray"](_0x55697c["nodes"]) || (_0x55697c["nodes"] = []), Array["isArray"](_0x55697c["endpoints"]) || (_0x55697c["endpoints"] = []), Array["isArray"](_0x55697c["connections"]) || (_0x55697c["connections"] = []);
-            var _0x18dd32 = _0x55697c["nodes"]["concat"](_0x55697c["endpoints"]);
-            if (!_0x18dd32["length"]) return {
-              "flow": null,
-              "error": "流程至少需要一个处理节点或入口端点",
-              "warnings": _0x2cfda7
+            var v_519 = v_518.metadata;
+            Array.isArray(v_519.nodes) || (v_519.nodes = []), Array.isArray(v_519.endpoints) || (v_519.endpoints = []), Array.isArray(v_519.connections) || (v_519.connections = []);
+            var v_520 = v_519.nodes.concat(v_519.endpoints);
+            if (!v_520.length) return {
+              flow: null,
+              error: "流程至少需要一个处理节点或入口端点",
+              warnings: v_517
             };
-            var _0x8ccc6f = ["ism/deviceInput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/deviceStatusInput", "ism/staleDetector"];
-            if (!_0x18dd32["some"](function (_0x5ba69d) {
-              var _0x2b7dc2 = _0x194500;
-              return _0x5ba69d && ("ec" === _0x5ba69d["componentKind"] || _0x8ccc6f["indexOf"](_0x5ba69d["type"]) >= 0x0 || 0x0 === String(_0x5ba69d["type"] || "")["indexOf"]("endpoint/"));
+            var v_521 = ["ism/deviceInput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/deviceStatusInput", "ism/staleDetector"];
+            if (!v_520.some(function (arg_541) {
+              return arg_541 && ("ec" === arg_541.componentKind || v_521.indexOf(arg_541.type) >= 0 || 0 === String(arg_541.type || "").indexOf("endpoint/"));
             })) return {
-              "flow": null,
-              "error": "流程缺少入口节点，请描述设备数据、告警、状态、定时或外部请求触发方式",
-              "warnings": _0x2cfda7
+              flow: null,
+              error: "流程缺少入口节点，请描述设备数据、告警、状态、定时或外部请求触发方式",
+              warnings: v_517
             };
-            for (var _0x4fa7c0, _0x2aae37 = new Set(), _0x2c4adb = function () {
-                var _0x78c4a0 = _0x194500,
-                  _0x39e084 = _0x18dd32[_0x2a2995];
-                if (!_0x39e084 || !String(_0x39e084["id"] || "")["trim"]()) return {
-                  "v": {
-                    "flow": null,
-                    "error": "流程存在缺少 id 的节点",
-                    "warnings": _0x2cfda7
+            for (var v_522, v_523 = new Set(), v_524 = function () {
+                var v_543 = v_520[v_525];
+                if (!v_543 || !String(v_543.id || "").trim()) return {
+                  v: {
+                    flow: null,
+                    error: "流程存在缺少 id 的节点",
+                    warnings: v_517
                   }
                 };
-                if (_0x2aae37["has"](_0x39e084["id"])) return {
-                  "v": {
-                    "flow": null,
-                    "error": "流程存在重复节点 id：" + _0x39e084["id"],
-                    "warnings": _0x2cfda7
+                if (v_523.has(v_543.id)) return {
+                  v: {
+                    flow: null,
+                    error: "流程存在重复节点 id：" + v_543.id,
+                    warnings: v_517
                   }
                 };
-                if (_0x2aae37["add"](_0x39e084["id"]), !String(_0x39e084["type"] || "")["trim"]()) return {
-                  "v": {
-                    "flow": null,
-                    "error": "节点 " + _0x39e084["id"] + " 缺少 type",
-                    "warnings": _0x2cfda7
+                if (v_523.add(v_543.id), !String(v_543.type || "").trim()) return {
+                  v: {
+                    flow: null,
+                    error: "节点 " + v_543.id + " 缺少 type",
+                    warnings: v_517
                   }
                 };
-                _0x39e084["name"] = _0x39e084["name"] || _0x39e084["id"], _0x39e084["debugMode"] = !0x1 !== _0x39e084["debugMode"], _0x39e084["additionalInfo"] = Object["assign"]({}, _0x39e084["additionalInfo"] || {}), null != _0x39e084["x"] && null == _0x39e084["additionalInfo"]["layoutX"] && (_0x39e084["additionalInfo"]["layoutX"] = Number(_0x39e084["x"]) || 0x64), null != _0x39e084["y"] && null == _0x39e084["additionalInfo"]["layoutY"] && (_0x39e084["additionalInfo"]["layoutY"] = Number(_0x39e084["y"]) || 0x8c), null == _0x39e084["additionalInfo"]["layoutX"] && (_0x39e084["additionalInfo"]["layoutX"] = 0x64 + _0x2a2995 % 0x6 * 0xdc), null == _0x39e084["additionalInfo"]["layoutY"] && (_0x39e084["additionalInfo"]["layoutY"] = 0x8c + 0x78 * Math["floor"](_0x2a2995 / 0x6));
-                var _0x597f73 = _0x39e084["configuration"] || {};
-                ["deviceUuid", "dataUuid", "dataUuids"]["some"](function (_0x158706) {
-                  var _0x539d79 = _0x78c4a0;
-                  return _0x45f2ba["isFlowPlaceholder"](_0x597f73[_0x158706]);
-                }) && _0x2cfda7["push"](_0x39e084["name"] + " 含待替换设备或点位 UUID");
-              }, _0x2a2995 = 0x0; _0x2a2995 < _0x18dd32["length"]; _0x2a2995 += 0x1) if (_0x4fa7c0 = _0x2c4adb()) return _0x4fa7c0["v"];
-            for (var _0x6036e6 = 0x0; _0x6036e6 < _0x55697c["connections"]["length"]; _0x6036e6 += 0x1) {
-              var _0x4120b4 = _0x55697c["connections"][_0x6036e6];
-              if (!_0x4120b4 || !_0x2aae37["has"](_0x4120b4["fromId"]) || !_0x2aae37["has"](_0x4120b4["toId"])) return {
-                "flow": null,
-                "error": "连线引用了不存在的节点：" + (_0x4120b4 && _0x4120b4["fromId"]) + " → " + (_0x4120b4 && _0x4120b4["toId"]),
-                "warnings": _0x2cfda7
+                v_543.name = v_543.name || v_543.id, v_543.debugMode = !1 !== v_543.debugMode, v_543.additionalInfo = Object.assign({}, v_543.additionalInfo || {}), null != v_543.x && null == v_543.additionalInfo.layoutX && (v_543.additionalInfo.layoutX = Number(v_543.x) || 100), null != v_543.y && null == v_543.additionalInfo.layoutY && (v_543.additionalInfo.layoutY = Number(v_543.y) || 140), null == v_543.additionalInfo.layoutX && (v_543.additionalInfo.layoutX = 100 + v_525 % 6 * 220), null == v_543.additionalInfo.layoutY && (v_543.additionalInfo.layoutY = 140 + 120 * Math.floor(v_525 / 6));
+                var v_544 = v_543.configuration || {};
+                ["deviceUuid", "dataUuid", "dataUuids"].some(function (arg_547) {
+                  return v_516.isFlowPlaceholder(v_544[arg_547]);
+                }) && v_517.push(v_543.name + " 含待替换设备或点位 UUID");
+              }, v_525 = 0; v_525 < v_520.length; v_525 += 1) if (v_522 = v_524()) return v_522.v;
+            for (var v_526 = 0; v_526 < v_519.connections.length; v_526 += 1) {
+              var v_527 = v_519.connections[v_526];
+              if (!v_527 || !v_523.has(v_527.fromId) || !v_523.has(v_527.toId)) return {
+                flow: null,
+                error: "连线引用了不存在的节点：" + (v_527 && v_527.fromId) + " → " + (v_527 && v_527.toId),
+                warnings: v_517
               };
-              _0x4120b4["type"] = _0x4120b4["type"] || "Success";
+              v_527.type = v_527.type || "Success";
             }
-            return _0x55697c["endpoints"]["forEach"](function (_0x3ad760) {
-              var _0x58cf45 = _0x194500;
-              (_0x3ad760["routers"] || [])["forEach"](function (_0x4e3a81) {
-                var _0x242776 = _0x58cf45,
-                  _0x43c1a7 = _0x4e3a81 && _0x4e3a81["to"] && (_0x4e3a81["to"]["path"] || _0x4e3a81["to"]["to"]);
-                if (_0x43c1a7 && String(_0x43c1a7)["indexOf"](":") >= 0x0) {
-                  var _0x2631c4 = String(_0x43c1a7)["split"](":")["pop"]();
-                  _0x2631c4 && !_0x2aae37["has"](_0x2631c4) && _0x2cfda7["push"]((_0x3ad760["name"] || _0x3ad760["id"]) + " 的路由目标不存在：" + _0x2631c4);
+            return v_519.endpoints.forEach(function (arg_549) {
+              (arg_549.routers || []).forEach(function (arg_551) {
+                var v_552 = arg_551 && arg_551.to && (arg_551.to.path || arg_551.to.to);
+                if (v_552 && String(v_552).indexOf(":") >= 0) {
+                  var v_553 = String(v_552).split(":").pop();
+                  v_553 && !v_523.has(v_553) && v_517.push((arg_549.name || arg_549.id) + " 的路由目标不存在：" + v_553);
                 }
               });
-            }), _0x35c34a["ruleChain"] = {
-              "id": String(_0x35c34a["ruleChain"]["id"] || "ai-flow-" + Date["now"]()),
-              "name": String(_0x35c34a["ruleChain"]["name"] || this["prompt"]["slice"](0x0, 0x1e) || "AI 流程"),
-              "root": !0x1 !== _0x35c34a["ruleChain"]["root"]
+            }), v_518.ruleChain = {
+              id: String(v_518.ruleChain.id || "ai-flow-" + Date.now()),
+              name: String(v_518.ruleChain.name || this.prompt.slice(0, 30) || "AI 流程"),
+              root: !1 !== v_518.ruleChain.root
             }, {
-              "flow": _0x35c34a,
-              "error": "",
-              "warnings": _0x2cfda7
+              flow: v_518,
+              error: "",
+              warnings: v_517
             };
           },
-          "isFlowPlaceholder": function (_0x443e5d) {
-            var _0x1a9063 = _0x469fb7,
-              _0x5024a6 = this;
-            return Array["isArray"](_0x443e5d) ? _0x443e5d["some"](function (_0x26003d) {
-              var _0x2f34ea = _0x1a9063;
-              return _0x5024a6["isFlowPlaceholder"](_0x26003d);
-            }) : "string" == typeof _0x443e5d && (!_0x443e5d["trim"]() || /<[^>]+>|待替换|请替换|uuid/i["test"](_0x443e5d));
+          isFlowPlaceholder: function (arg_557) {
+            var v_558 = this;
+            return Array.isArray(arg_557) ? arg_557.some(function (arg_561) {
+              return v_558.isFlowPlaceholder(arg_561);
+            }) : "string" == typeof arg_557 && (!arg_557.trim() || /<[^>]+>|待替换|请替换|uuid/i.test(arg_557));
           },
-          "applyFlow": function () {
-            var _0x58db40 = _0x469fb7,
-              _0x526c40 = this;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0x142eac() {
-              var _0x40dc25 = _0x58db40,
-                _0x2b775f,
-                _0x3e2831,
-                _0xc37de8,
-                _0xeacd35,
-                _0x4f363e,
-                _0x506b49,
-                _0x5eae50;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0x5dbd98) {
-                var _0x17725e = _0x40dc25;
-                for (;;) switch (_0x5dbd98["prev"] = _0x5dbd98["next"]) {
-                  case 0x0:
-                    if (_0x526c40["parsedFlow"]) {
-                      _0x5dbd98["next"] = 0x3;
+          applyFlow: function () {
+            var v_563 = this;
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_565() {
+              var v_566, v_567, v_568, v_569, v_570, v_571, v_572;
+              return Object(v_48.a)().wrap(function (arg_581) {
+                for (;;) switch (arg_581.prev = arg_581.next) {
+                  case 0:
+                    if (v_563.parsedFlow) {
+                      arg_581.next = 3;
                       break;
                     }
-                    return _0x526c40["$message"]["error"]("没有可保存的有效流程"), _0x5dbd98["abrupt"]("return");
-                  case 0x3:
-                    return _0x526c40["applyingFlow"] = !0x0, _0x5dbd98["prev"] = 0x4, _0x2b775f = _0x526c40["parsedFlow"]["metadata"] || {}, _0x3e2831 = (_0x2b775f["nodes"] || [])["length"] + (_0x2b775f["endpoints"] || [])["length"], _0x5dbd98["next"] = 0x9, Object(_0x1d5a5d["g"])({
-                      "FlowUuid": "",
-                      "Name": _0x526c40["parsedFlow"]["ruleChain"]["name"] || _0x526c40["prompt"]["slice"](0x0, 0x1e) || "AI 流程",
-                      "Description": "AI 生成流程：" + _0x3e2831 + " 个节点，" + (_0x2b775f["connections"] || [])["length"] + " 条连线",
-                      "Status": 0x0,
-                      "Version": 0x0,
-                      "DraftJSON": JSON["stringify"](_0x526c40["parsedFlow"])
+                    return v_563.$message.error("没有可保存的有效流程"), arg_581.abrupt("return");
+                  case 3:
+                    return v_563.applyingFlow = !0, arg_581.prev = 4, v_566 = v_563.parsedFlow.metadata || {}, v_567 = (v_566.nodes || []).length + (v_566.endpoints || []).length, arg_581.next = 9, Object(v_51.g)({
+                      FlowUuid: "",
+                      Name: v_563.parsedFlow.ruleChain.name || v_563.prompt.slice(0, 30) || "AI 流程",
+                      Description: "AI 生成流程：" + v_567 + " 个节点，" + (v_566.connections || []).length + " 条连线",
+                      Status: 0,
+                      Version: 0,
+                      DraftJSON: JSON.stringify(v_563.parsedFlow)
                     });
-                  case 0x9:
-                    if (_0xc37de8 = _0x5dbd98["sent"], _0xeacd35 = _0xc37de8 && _0xc37de8["data"] ? _0xc37de8["data"] : _0xc37de8, _0x4f363e = _0xeacd35 && _0xeacd35["data"] ? _0xeacd35["data"] : _0xeacd35, (_0x506b49 = _0x4f363e && (_0x4f363e["FlowUuid"] || _0x4f363e["flowUuid"] || _0x4f363e["uuid"])) && (!_0xeacd35 || void 0x0 === _0xeacd35["code"] || 0x0 === _0xeacd35["code"])) {
-                      _0x5dbd98["next"] = 0xf;
+                  case 9:
+                    if (v_568 = arg_581.sent, v_569 = v_568 && v_568.data ? v_568.data : v_568, v_570 = v_569 && v_569.data ? v_569.data : v_569, (v_571 = v_570 && (v_570.FlowUuid || v_570.flowUuid || v_570.uuid)) && (!v_569 || void 0 === v_569.code || 0 === v_569.code)) {
+                      arg_581.next = 15;
                       break;
                     }
-                    throw new Error(_0xeacd35 && (_0xeacd35["msg"] || _0xeacd35["message"]) || "保存流程草稿失败");
-                  case 0xf:
-                    _0x526c40["$message"]["success"]("流程草稿已保存，正在打开设计器"), _0x526c40["$router"]["push"]("/FlowDesigner/" + _0x506b49), _0x5dbd98["next"] = 0x17;
+                    throw new Error(v_569 && (v_569.msg || v_569.message) || "保存流程草稿失败");
+                  case 15:
+                    v_563.$message.success("流程草稿已保存，正在打开设计器"), v_563.$router.push("/FlowDesigner/" + v_571), arg_581.next = 23;
                     break;
-                  case 0x13:
-                    _0x5dbd98["prev"] = 0x13, _0x5dbd98["t0"] = _0x5dbd98["catch"](0x4), _0x5eae50 = _0x5dbd98["t0"] && _0x5dbd98["t0"]["response"] && _0x5dbd98["t0"]["response"]["data"], _0x526c40["$message"]["error"](_0x5eae50 && (_0x5eae50["msg"] || _0x5eae50["message"]) || _0x5dbd98["t0"]["message"] || "保存流程草稿失败");
-                  case 0x17:
-                    return _0x5dbd98["prev"] = 0x17, _0x526c40["applyingFlow"] = !0x1, _0x5dbd98["finish"](0x17);
-                  case 0x1a:
+                  case 19:
+                    arg_581.prev = 19, arg_581.t0 = arg_581.catch(4), v_572 = arg_581.t0 && arg_581.t0.response && arg_581.t0.response.data, v_563.$message.error(v_572 && (v_572.msg || v_572.message) || arg_581.t0.message || "保存流程草稿失败");
+                  case 23:
+                    return arg_581.prev = 23, v_563.applyingFlow = !1, arg_581.finish(23);
+                  case 26:
                   case "end":
-                    return _0x5dbd98["stop"]();
+                    return arg_581.stop();
                 }
-              }, _0x142eac, null, [[0x4, 0x13, 0x17, 0x1a]]);
+              }, v_565, null, [[4, 19, 23, 26]]);
             }))();
           },
-          "parseScene": function (_0x4c6127) {
+          parseScene: function (arg_583) {
             try {
-              return Object(_0x103b7a["c"])(_0x4c6127);
-            } catch (_0x288992) {
+              return Object(v_66.c)(arg_583);
+            } catch (v_585) {
               return null;
             }
           },
-          "validate2DScene": function (_0xd175f) {
-            var _0x3fb210 = _0x469fb7,
-              _0x42fbf3 = _0xd175f && _0xd175f["layer"] ? _0xd175f["layer"] : {},
-              _0x5b1cc0 = Number(_0x42fbf3["width"]) || 0x780,
-              _0x147878 = Number(_0x42fbf3["height"]) || 0x438,
-              _0x3c23b7 = _0xd175f && _0xd175f["components"] && Array["isArray"](_0xd175f["components"]["cells"]) ? _0xd175f["components"]["cells"] : [];
-            if (!Number["isFinite"](_0x5b1cc0) || !Number["isFinite"](_0x147878) || _0x5b1cc0 <= 0x0 || _0x147878 <= 0x0) return "AI 返回的画布尺寸无效";
-            for (var _0x119275 = 0x0; _0x119275 < _0x3c23b7["length"]; _0x119275 += 0x1) {
-              var _0x142835 = _0x3c23b7[_0x119275] || {},
-                _0x10fe3e = Number(_0x142835["x"]),
-                _0x8e8ace = Number(_0x142835["y"]),
-                _0x4ceefc = Number(_0x142835["width"]),
-                _0x2b07a9 = Number(_0x142835["height"]);
-              if (!_0x142835["shape"] || ![_0x10fe3e, _0x8e8ace, _0x4ceefc, _0x2b07a9]["every"](Number["isFinite"]) || _0x4ceefc <= 0x0 || _0x2b07a9 <= 0x0) return "第 " + (_0x119275 + 0x1) + " 个组件的 shape、坐标或尺寸无效";
-              if (_0x10fe3e < 0x0 || _0x8e8ace < 0x0 || _0x10fe3e + _0x4ceefc > _0x5b1cc0 || _0x8e8ace + _0x2b07a9 > _0x147878) return "第 " + (_0x119275 + 0x1) + " 个组件超出画布边界";
+          validate2DScene: function (arg_587) {
+            var v_588 = arg_587 && arg_587.layer ? arg_587.layer : {},
+              v_589 = Number(v_588.width) || 1920,
+              v_590 = Number(v_588.height) || 1080,
+              v_591 = arg_587 && arg_587.components && Array.isArray(arg_587.components.cells) ? arg_587.components.cells : [];
+            if (!Number.isFinite(v_589) || !Number.isFinite(v_590) || v_589 <= 0 || v_590 <= 0) return "AI 返回的画布尺寸无效";
+            for (var v_592 = 0; v_592 < v_591.length; v_592 += 1) {
+              var v_593 = v_591[v_592] || {},
+                v_594 = Number(v_593.x),
+                v_595 = Number(v_593.y),
+                v_596 = Number(v_593.width),
+                v_597 = Number(v_593.height);
+              if (!v_593.shape || ![v_594, v_595, v_596, v_597].every(Number.isFinite) || v_596 <= 0 || v_597 <= 0) return "第 " + (v_592 + 1) + " 个组件的 shape、坐标或尺寸无效";
+              if (v_594 < 0 || v_595 < 0 || v_594 + v_596 > v_589 || v_595 + v_597 > v_590) return "第 " + (v_592 + 1) + " 个组件超出画布边界";
             }
             return "";
           },
-          "applyParsedScene": function () {
-            var _0x5974a4 = _0x469fb7;
-            if ("2d" === this["kind"]) {
-              var _0x299717;
+          applyParsedScene: function () {
+            if ("2d" === this.kind) {
+              var v_609;
               try {
-                _0x299717 = Object(_0x103b7a["c"])(this["rawResult"]);
-              } catch (_0x22e1cb) {
-                return this["parsedScene"] = null, this["clampedCount"] = 0x0, this["droppedCount"] = 0x0, void (this["errorMsg"] = _0x22e1cb && _0x22e1cb["message"] ? _0x22e1cb["message"] : String(_0x22e1cb));
+                v_609 = Object(v_66.c)(this.rawResult);
+              } catch (v_623) {
+                return this.parsedScene = null, this.clampedCount = 0, this.droppedCount = 0, void (this.errorMsg = v_623 && v_623.message ? v_623.message : String(v_623));
               }
-              if (!_0x299717 || !_0x299717["components"] || !Array["isArray"](_0x299717["components"]["cells"])) return this["parsedScene"] = null, void (this["errorMsg"] = "AI 返回的内容不是有效的 2D 场景 JSON（缺少 components.cells），无法导出。原始内容见下方。");
-              var _0x428f49 = _0x299717["layer"] || {},
-                _0xe54002 = {
-                  "width": Number(_0x428f49["width"]) || 0x780,
-                  "height": Number(_0x428f49["height"]) || 0x438
+              if (!v_609 || !v_609.components || !Array.isArray(v_609.components.cells)) return this.parsedScene = null, void (this.errorMsg = "AI 返回的内容不是有效的 2D 场景 JSON（缺少 components.cells），无法导出。原始内容见下方。");
+              var v_610 = v_609.layer || {},
+                v_611 = {
+                  width: Number(v_610.width) || 1920,
+                  height: Number(v_610.height) || 1080
                 },
-                _0x53b432 = Object(_0x103b7a["a"])(_0x299717, _0xe54002),
-                _0x1ddc33 = _0x53b432["clamped"],
-                _0x4dd8d5 = _0x53b432["dropped"];
-              this["clampedCount"] = _0x1ddc33["length"], this["droppedCount"] = _0x4dd8d5["length"];
-              var _0x30cd7b = this["validate2DScene"](_0x299717);
-              if (_0x30cd7b) return this["parsedScene"] = null, void (this["errorMsg"] = _0x30cd7b);
-              this["parsedScene"] = Object(_0x2c8c4["b"])({
-                "layer": _0x428f49,
-                "components": _0x299717["components"]
-              }), this["errorMsg"] = "";
-            } else this["parsedScene"] = null;
+                v_612 = Object(v_66.a)(v_609, v_611),
+                v_613 = v_612.clamped,
+                v_614 = v_612.dropped;
+              this.clampedCount = v_613.length, this.droppedCount = v_614.length;
+              var v_615 = this.validate2DScene(v_609);
+              if (v_615) return this.parsedScene = null, void (this.errorMsg = v_615);
+              this.parsedScene = Object(v_65.b)({
+                layer: v_610,
+                components: v_609.components
+              }), this.errorMsg = "";
+            } else this.parsedScene = null;
           },
-          "apply2D": function () {
-            var _0x301969 = _0x469fb7,
-              _0x46bae6 = this;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0xbfe93e() {
-              var _0xfe1579 = _0x301969;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0x1016e3) {
-                var _0x4934f5 = _0xfe1579;
-                for (;;) switch (_0x1016e3["prev"] = _0x1016e3["next"]) {
-                  case 0x0:
-                    if (_0x46bae6["parsedScene"]) {
-                      _0x1016e3["next"] = 0x3;
+          apply2D: function () {
+            var v_625 = this;
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_627() {
+              return Object(v_48.a)().wrap(function (arg_629) {
+                for (;;) switch (arg_629.prev = arg_629.next) {
+                  case 0:
+                    if (v_625.parsedScene) {
+                      arg_629.next = 3;
                       break;
                     }
-                    return _0x46bae6["$message"]["error"]("生成结果不是有效的 2D 场景 JSON"), _0x1016e3["abrupt"]("return");
-                  case 0x3:
-                    return _0x1016e3["next"] = 0x5, _0x46bae6["createAndOpen2D"](_0x46bae6["parsedScene"]);
-                  case 0x5:
+                    return v_625.$message.error("生成结果不是有效的 2D 场景 JSON"), arg_629.abrupt("return");
+                  case 3:
+                    return arg_629.next = 5, v_625.createAndOpen2D(v_625.parsedScene);
+                  case 5:
                   case "end":
-                    return _0x1016e3["stop"]();
+                    return arg_629.stop();
                 }
-              }, _0xbfe93e);
+              }, v_627);
             }))();
           },
-          "createAndOpen2D": function (_0x1e58f6) {
-            var _0x57721b = _0x469fb7,
-              _0x1f678a = this;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0x20f9e1() {
-              var _0x39fef1 = _0x57721b,
-                _0x237c11,
-                _0x45b874,
-                _0x568fba,
-                _0x1024a8;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0x48dd83) {
-                var _0x4852ae = _0x39fef1;
-                for (;;) switch (_0x48dd83["prev"] = _0x48dd83["next"]) {
-                  case 0x0:
-                    return _0x48dd83["prev"] = 0x0, _0x48dd83["next"] = 0x3, Object(_0x3434c6["m"])({
-                      "name": _0x1f678a["prompt"]["slice"](0x0, 0x1e),
-                      "DisplayType": 0x1
+          createAndOpen2D: function (arg_631) {
+            var v_632 = this;
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_635() {
+              var v_636, v_637, v_638, v_639;
+              return Object(v_48.a)().wrap(function (arg_645) {
+                for (;;) switch (arg_645.prev = arg_645.next) {
+                  case 0:
+                    return arg_645.prev = 0, arg_645.next = 3, Object(v_52.m)({
+                      name: v_632.prompt.slice(0, 30),
+                      DisplayType: 1
                     });
-                  case 0x3:
-                    if (_0x237c11 = _0x48dd83["sent"], _0x45b874 = _0x237c11 && _0x237c11["data"] ? _0x237c11["data"] : _0x237c11, _0x568fba = _0x45b874["DisplayModelUid"]) {
-                      _0x48dd83["next"] = 0x9;
+                  case 3:
+                    if (v_636 = arg_645.sent, v_637 = v_636 && v_636.data ? v_636.data : v_636, v_638 = v_637.DisplayModelUid) {
+                      arg_645.next = 9;
                       break;
                     }
-                    return _0x1f678a["$message"]["error"]("创建组态失败：未返回模型ID（code=" + _0x45b874["code"] + "）"), _0x48dd83["abrupt"]("return", !0x1);
-                  case 0x9:
-                    return _0x48dd83["next"] = 0xb, _0x1f678a["fetchDefaultPageId"](_0x568fba);
-                  case 0xb:
-                    if (_0x1024a8 = _0x48dd83["sent"]) {
-                      _0x48dd83["next"] = 0xe;
+                    return v_632.$message.error("创建组态失败：未返回模型ID（code=" + v_637.code + "）"), arg_645.abrupt("return", !1);
+                  case 9:
+                    return arg_645.next = 11, v_632.fetchDefaultPageId(v_638);
+                  case 11:
+                    if (v_639 = arg_645.sent) {
+                      arg_645.next = 14;
                       break;
                     }
-                    return _0x48dd83["abrupt"]("return", !0x1);
-                  case 0xe:
-                    return _0x48dd83["next"] = 0x10, Object(_0x3434c6["t"])({
-                      "muid": _0x568fba,
-                      "pageid": _0x1024a8,
-                      "saveData": {
-                        "layer": _0x1e58f6["layer"] || {
-                          "width": 0x780,
-                          "height": 0x438,
-                          "backColor": "#061321"
+                    return arg_645.abrupt("return", !1);
+                  case 14:
+                    return arg_645.next = 16, Object(v_52.t)({
+                      muid: v_638,
+                      pageid: v_639,
+                      saveData: {
+                        layer: arg_631.layer || {
+                          width: 1920,
+                          height: 1080,
+                          backColor: "#061321"
                         },
-                        "components": _0x1e58f6["components"]
+                        components: arg_631.components
                       }
                     });
-                  case 0x10:
-                    return _0x1f678a["$message"]["success"]("已生成，正在打开编辑器"), _0x1f678a["$router"]["push"]("/DisPlayEditor/" + _0x568fba), _0x48dd83["abrupt"]("return", !0x0);
-                  case 0x15:
-                    return _0x48dd83["prev"] = 0x15, _0x48dd83["t0"] = _0x48dd83["catch"](0x0), _0x1f678a["$message"]["error"]("应用失败：" + (_0x48dd83["t0"] && _0x48dd83["t0"]["message"] ? _0x48dd83["t0"]["message"] : _0x48dd83["t0"])), _0x48dd83["abrupt"]("return", !0x1);
-                  case 0x19:
+                  case 16:
+                    return v_632.$message.success("已生成，正在打开编辑器"), v_632.$router.push("/DisPlayEditor/" + v_638), arg_645.abrupt("return", !0);
+                  case 21:
+                    return arg_645.prev = 21, arg_645.t0 = arg_645.catch(0), v_632.$message.error("应用失败：" + (arg_645.t0 && arg_645.t0.message ? arg_645.t0.message : arg_645.t0)), arg_645.abrupt("return", !1);
+                  case 25:
                   case "end":
-                    return _0x48dd83["stop"]();
+                    return arg_645.stop();
                 }
-              }, _0x20f9e1, null, [[0x0, 0x15]]);
+              }, v_635, null, [[0, 21]]);
             }))();
           },
-          "export2DJson": function () {
-            var _0x5a2a48 = _0x469fb7;
-            if (this["canExport2D"]) {
-              var _0x14c434 = {
-                  "GraphView": this["parsedScene"]["components"],
-                  "GraphElements": {
-                    "height": this["parsedScene"]["layer"]["height"],
-                    "width": this["parsedScene"]["layer"]["width"],
-                    "backColor": this["parsedScene"]["layer"]["backColor"],
-                    "backgroundImage": this["parsedScene"]["layer"]["backgroundImage"] || ""
+          export2DJson: function () {
+            if (this.canExport2D) {
+              var v_647 = {
+                  GraphView: this.parsedScene.components,
+                  GraphElements: {
+                    height: this.parsedScene.layer.height,
+                    width: this.parsedScene.layer.width,
+                    backColor: this.parsedScene.layer.backColor,
+                    backgroundImage: this.parsedScene.layer.backgroundImage || ""
                   }
                 },
-                _0x36c582 = Object(_0x1b3b1a["b"])(JSON["stringify"](_0x14c434)),
-                _0x98bd7e = "data:text/csv;charset=utf-8,﻿" + encodeURIComponent(_0x36c582),
-                _0x5a833d = document["createElement"]("a");
-              _0x5a833d["href"] = _0x98bd7e, _0x5a833d["download"] = (this["prompt"]["slice"](0x0, 0x1e) || "ism-2d") + ".json", document["body"]["appendChild"](_0x5a833d), _0x5a833d["click"](), document["body"]["removeChild"](_0x5a833d), this["$message"]["success"]("已导出加密 JSON 文件（SM4 加密，可被 2D 编辑器导入）");
-            } else this["$message"]["error"]("暂无可导出的 2D 场景");
+                v_648 = Object(v_64.b)(JSON.stringify(v_647)),
+                v_649 = "data:text/csv;charset=utf-8,﻿" + encodeURIComponent(v_648),
+                v_650 = document.createElement("a");
+              v_650.href = v_649, v_650.download = (this.prompt.slice(0, 30) || "ism-2d") + ".json", document.body.appendChild(v_650), v_650.click(), document.body.removeChild(v_650), this.$message.success("已导出加密 JSON 文件（SM4 加密，可被 2D 编辑器导入）");
+            } else this.$message.error("暂无可导出的 2D 场景");
           },
-          "choiceImportFile": function () {
-            var _0x4ce8c4 = _0x469fb7;
-            this["$refs"]["importFileElem"]["dispatchEvent"](new MouseEvent("click"));
+          choiceImportFile: function () {
+            this.$refs.importFileElem.dispatchEvent(new MouseEvent("click"));
           },
-          "import2DJson": function (_0xba917a) {
-            var _0x5fd7d = _0x469fb7,
-              _0x13a06 = this,
-              _0x20d195 = _0xba917a["target"]["files"] && _0xba917a["target"]["files"][0x0];
-            if (_0x20d195) {
-              var _0x211909 = new FileReader();
-              _0x211909["onload"] = function (_0xf592d4) {
-                var _0x49bec6 = _0x5fd7d;
+          import2DJson: function (arg_655) {
+            var v_656 = this,
+              v_657 = arg_655.target.files && arg_655.target.files[0];
+            if (v_657) {
+              var v_658 = new FileReader();
+              v_658.onload = function (arg_663) {
                 try {
-                  var _0x210798 = Object(_0x1b3b1a["a"])(_0xf592d4["target"]["result"]),
-                    _0x4d5eca = JSON["parse"](_0x210798),
-                    _0x14e6aa = "GraphView" in _0x4d5eca ? _0x4d5eca["GraphView"] : _0x4d5eca["components"] || _0x4d5eca,
-                    _0x467a23 = Object(_0x2c8c4["b"])({
-                      "layer": _0x4d5eca["GraphElements"] || {},
-                      "components": _0x14e6aa
+                  var v_664 = Object(v_64.a)(arg_663.target.result),
+                    v_665 = JSON.parse(v_664),
+                    v_666 = "GraphView" in v_665 ? v_665.GraphView : v_665.components || v_665,
+                    v_667 = Object(v_65.b)({
+                      layer: v_665.GraphElements || {},
+                      components: v_666
                     });
-                  _0x13a06["kind"] = "2d", _0x13a06["parsedScene"] = _0x467a23, _0x13a06["rawResult"] = JSON["stringify"](_0x467a23, null, 0x2), _0x13a06["errorMsg"] = "", _0x13a06["$message"]["success"]("已解密并载入 2D 场景，可导出或新建组态");
-                } catch (_0x15166f) {
-                  _0x13a06["$message"]["error"]("解密或解析失败：文件可能不是本系统导出的加密 JSON");
+                  v_656.kind = "2d", v_656.parsedScene = v_667, v_656.rawResult = JSON.stringify(v_667, null, 2), v_656.errorMsg = "", v_656.$message.success("已解密并载入 2D 场景，可导出或新建组态");
+                } catch (v_673) {
+                  v_656.$message.error("解密或解析失败：文件可能不是本系统导出的加密 JSON");
                 }
-              }, _0x211909["readAsText"](_0x20d195), _0xba917a["target"]["value"] = "";
+              }, v_658.readAsText(v_657), arg_655.target.value = "";
             }
           },
-          "fetchDefaultPageId": function (_0x3e47ce) {
-            var _0x9d84ca = _0x469fb7,
-              _0x4d1b50 = this;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0x44f11f() {
-              var _0x3b495b = _0x9d84ca,
-                _0x112ea7,
-                _0x317120,
-                _0xa42f3f;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0x1e0adb) {
-                var _0x27816b = _0x3b495b;
-                for (;;) switch (_0x1e0adb["prev"] = _0x1e0adb["next"]) {
-                  case 0x0:
-                    return _0x1e0adb["prev"] = 0x0, _0x1e0adb["next"] = 0x3, Object(_0x3434c6["q"])({
-                      "muid": _0x3e47ce
+          fetchDefaultPageId: function (arg_675) {
+            var v_676 = this;
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_679() {
+              var v_680, v_681, v_682;
+              return Object(v_48.a)().wrap(function (arg_687) {
+                for (;;) switch (arg_687.prev = arg_687.next) {
+                  case 0:
+                    return arg_687.prev = 0, arg_687.next = 3, Object(v_52.q)({
+                      muid: arg_675
                     });
-                  case 0x3:
-                    if (_0x112ea7 = _0x1e0adb["sent"], _0x317120 = _0x112ea7 && _0x112ea7["data"] && Array["isArray"](_0x112ea7["data"]["layer"]) ? _0x112ea7["data"]["layer"] : [], _0xa42f3f = _0x317120["length"] ? _0x317120[0x0]["PageId"] || _0x317120[0x0]["pageUuid"] || _0x317120[0x0]["pageid"] : "") {
-                      _0x1e0adb["next"] = 0x9;
+                  case 3:
+                    if (v_680 = arg_687.sent, v_681 = v_680 && v_680.data && Array.isArray(v_680.data.layer) ? v_680.data.layer : [], v_682 = v_681.length ? v_681[0].PageId || v_681[0].pageUuid || v_681[0].pageid : "") {
+                      arg_687.next = 9;
                       break;
                     }
-                    return _0x4d1b50["$message"]["error"]("读取页面失败：模型尚未初始化页面"), _0x1e0adb["abrupt"]("return", "");
-                  case 0x9:
-                    return _0x1e0adb["abrupt"]("return", _0xa42f3f);
-                  case 0xc:
-                    return _0x1e0adb["prev"] = 0xc, _0x1e0adb["t0"] = _0x1e0adb["catch"](0x0), _0x4d1b50["$message"]["error"]("读取页面失败：" + (_0x1e0adb["t0"] && _0x1e0adb["t0"]["message"] ? _0x1e0adb["t0"]["message"] : _0x1e0adb["t0"])), _0x1e0adb["abrupt"]("return", "");
-                  case 0x10:
+                    return v_676.$message.error("读取页面失败：模型尚未初始化页面"), arg_687.abrupt("return", "");
+                  case 9:
+                    return arg_687.abrupt("return", v_682);
+                  case 12:
+                    return arg_687.prev = 12, arg_687.t0 = arg_687.catch(0), v_676.$message.error("读取页面失败：" + (arg_687.t0 && arg_687.t0.message ? arg_687.t0.message : arg_687.t0)), arg_687.abrupt("return", "");
+                  case 16:
                   case "end":
-                    return _0x1e0adb["stop"]();
+                    return arg_687.stop();
                 }
-              }, _0x44f11f, null, [[0x0, 0xc]]);
+              }, v_679, null, [[0, 12]]);
             }))();
           },
-          "apply3D": function () {
-            var _0x53cab9 = _0x469fb7,
-              _0x58c4a1 = this;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0x6445a0() {
-              var _0x5968b1 = _0x53cab9,
-                _0x8c04f8,
-                _0x18aa2a,
-                _0x55b3e9,
-                _0x467903,
-                _0x5c655c,
-                _0x471747,
-                _0x28aa06;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0x98cbe9) {
-                var _0x4f78b0 = _0x5968b1;
-                for (;;) switch (_0x98cbe9["prev"] = _0x98cbe9["next"]) {
-                  case 0x0:
-                    if ((_0x8c04f8 = _0x58c4a1["parseScene"](_0x58c4a1["rawResult"])) && _0x8c04f8["scene"]) {
-                      _0x98cbe9["next"] = 0x4;
+          apply3D: function () {
+            var v_689 = this;
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_691() {
+              var v_692, v_693, v_694, v_695, v_696, v_697, v_698;
+              return Object(v_48.a)().wrap(function (arg_707) {
+                for (;;) switch (arg_707.prev = arg_707.next) {
+                  case 0:
+                    if ((v_692 = v_689.parseScene(v_689.rawResult)) && v_692.scene) {
+                      arg_707.next = 4;
                       break;
                     }
-                    return _0x58c4a1["$message"]["error"]("生成结果不是有效的 3D 场景 JSON"), _0x98cbe9["abrupt"]("return");
-                  case 0x4:
-                    if (!(_0x18aa2a = _0x58c4a1["validate3DScene"](_0x8c04f8))) {
-                      _0x98cbe9["next"] = 0x8;
+                    return v_689.$message.error("生成结果不是有效的 3D 场景 JSON"), arg_707.abrupt("return");
+                  case 4:
+                    if (!(v_693 = v_689.validate3DScene(v_692))) {
+                      arg_707.next = 8;
                       break;
                     }
-                    return _0x58c4a1["$message"]["error"](_0x18aa2a), _0x98cbe9["abrupt"]("return");
-                  case 0x8:
-                    if ((_0x55b3e9 = _0x389b7b(_0x8c04f8)) && _0x55b3e9["objects"]["length"]) {
-                      _0x98cbe9["next"] = 0xc;
+                    return v_689.$message.error(v_693), arg_707.abrupt("return");
+                  case 8:
+                    if ((v_694 = v_63(v_692)) && v_694.objects.length) {
+                      arg_707.next = 12;
                       break;
                     }
-                    return _0x58c4a1["$message"]["error"]("未解析到任何 3D 对象"), _0x98cbe9["abrupt"]("return");
-                  case 0xc:
-                    return _0x98cbe9["prev"] = 0xc, _0x98cbe9["next"] = 0xf, Object(_0x3434c6["m"])({
-                      "name": _0x58c4a1["prompt"]["slice"](0x0, 0x1e),
-                      "DisplayType": 0x2
+                    return v_689.$message.error("未解析到任何 3D 对象"), arg_707.abrupt("return");
+                  case 12:
+                    return arg_707.prev = 12, arg_707.next = 15, Object(v_52.m)({
+                      name: v_689.prompt.slice(0, 30),
+                      DisplayType: 2
                     });
-                  case 0xf:
-                    if (_0x467903 = _0x98cbe9["sent"], _0x5c655c = _0x467903 && _0x467903["data"] ? _0x467903["data"] : _0x467903, _0x471747 = _0x5c655c["DisplayModelUid"]) {
-                      _0x98cbe9["next"] = 0x15;
+                  case 15:
+                    if (v_695 = arg_707.sent, v_696 = v_695 && v_695.data ? v_695.data : v_695, v_697 = v_696.DisplayModelUid) {
+                      arg_707.next = 21;
                       break;
                     }
-                    return _0x58c4a1["$message"]["error"]("创建组态失败：未返回模型ID（code=" + _0x5c655c["code"] + "）"), _0x98cbe9["abrupt"]("return");
-                  case 0x15:
-                    return _0x98cbe9["next"] = 0x17, _0x58c4a1["fetchDefaultPageId"](_0x471747);
-                  case 0x17:
-                    if (_0x28aa06 = _0x98cbe9["sent"]) {
-                      _0x98cbe9["next"] = 0x1a;
+                    return v_689.$message.error("创建组态失败：未返回模型ID（code=" + v_696.code + "）"), arg_707.abrupt("return");
+                  case 21:
+                    return arg_707.next = 23, v_689.fetchDefaultPageId(v_697);
+                  case 23:
+                    if (v_698 = arg_707.sent) {
+                      arg_707.next = 26;
                       break;
                     }
-                    return _0x98cbe9["abrupt"]("return");
-                  case 0x1a:
-                    return _0x98cbe9["next"] = 0x1c, Object(_0x3434c6["t"])({
-                      "muid": _0x471747,
-                      "pageid": _0x28aa06,
-                      "saveData": {
-                        "layer": {
-                          "backColor": _0x8c04f8["scene"]["background"] || "#0b1a2b"
+                    return arg_707.abrupt("return");
+                  case 26:
+                    return arg_707.next = 28, Object(v_52.t)({
+                      muid: v_697,
+                      pageid: v_698,
+                      saveData: {
+                        layer: {
+                          backColor: v_692.scene.background || "#0b1a2b"
                         },
-                        "components": _0x55b3e9
+                        components: v_694
                       }
                     });
-                  case 0x1c:
-                    _0x58c4a1["$message"]["success"]("已生成，正在打开 3D 编辑器"), _0x58c4a1["$router"]["push"]("/DisPlay3DEditor/" + _0x471747), _0x98cbe9["next"] = 0x23;
+                  case 28:
+                    v_689.$message.success("已生成，正在打开 3D 编辑器"), v_689.$router.push("/DisPlay3DEditor/" + v_697), arg_707.next = 35;
                     break;
-                  case 0x20:
-                    _0x98cbe9["prev"] = 0x20, _0x98cbe9["t0"] = _0x98cbe9["catch"](0xc), _0x58c4a1["$message"]["error"]("应用失败：" + (_0x98cbe9["t0"] && _0x98cbe9["t0"]["message"] ? _0x98cbe9["t0"]["message"] : _0x98cbe9["t0"]));
-                  case 0x23:
+                  case 32:
+                    arg_707.prev = 32, arg_707.t0 = arg_707.catch(12), v_689.$message.error("应用失败：" + (arg_707.t0 && arg_707.t0.message ? arg_707.t0.message : arg_707.t0));
+                  case 35:
                   case "end":
-                    return _0x98cbe9["stop"]();
+                    return arg_707.stop();
                 }
-              }, _0x6445a0, null, [[0xc, 0x20]]);
+              }, v_691, null, [[12, 32]]);
             }))();
           },
-          "validate3DScene": function (_0x45be8) {
-            var _0x567e7e = _0x469fb7,
-              _0x67c40a = _0x45be8 && _0x45be8["scene"];
-            if (!_0x67c40a || !Array["isArray"](_0x67c40a["objects"]) || 0x0 === _0x67c40a["objects"]["length"]) return "3D 场景缺少 objects";
-            if (_0x67c40a["objects"]["length"] > 0x3c) return "3D 场景对象数量不能超过 60 个";
-            if (void 0x0 !== _0x67c40a["background"] && !/^#[0-9a-fA-F]{6}$/["test"](String(_0x67c40a["background"]))) return "3D 场景 background 必须是六位十六进制颜色";
-            for (var _0x4ac7dd = ["box", "cylinder", "sphere", "cone", "torus", "plane", "import"], _0x38c28b = new Set(), _0x2d2b12 = 0x0; _0x2d2b12 < _0x67c40a["objects"]["length"]; _0x2d2b12 += 0x1) {
-              var _0x5e5851 = _0x67c40a["objects"][_0x2d2b12] || {};
-              if (!_0x5e5851["id"] || _0x38c28b["has"](_0x5e5851["id"])) return "3D 场景存在重复或缺失的对象 id";
-              if (_0x38c28b["add"](_0x5e5851["id"]), !_0x4ac7dd["includes"](String(_0x5e5851["type"] || "")["toLowerCase"]())) return "第 " + (_0x2d2b12 + 0x1) + " 个 3D 对象 type 无效";
-              if (!Array["isArray"](_0x5e5851["position"]) || 0x3 !== _0x5e5851["position"]["length"] || !_0x5e5851["position"]["every"](Number["isFinite"])) return "第 " + (_0x2d2b12 + 0x1) + " 个 3D 对象 position 无效";
-              if (!Array["isArray"](_0x5e5851["rotation"]) || 0x3 !== _0x5e5851["rotation"]["length"] || !_0x5e5851["rotation"]["every"](Number["isFinite"])) return "第 " + (_0x2d2b12 + 0x1) + " 个 3D 对象 rotation 无效";
-              if (!Array["isArray"](_0x5e5851["scale"]) || 0x3 !== _0x5e5851["scale"]["length"] || !_0x5e5851["scale"]["every"](function (_0x55ef2b) {
-                return Number["isFinite"](_0x55ef2b) && _0x55ef2b > 0x0;
-              })) return "第 " + (_0x2d2b12 + 0x1) + " 个 3D 对象 scale 无效";
-              if (!/^#[0-9a-fA-F]{6}$/["test"](String(_0x5e5851["color"] || ""))) return "第 " + (_0x2d2b12 + 0x1) + " 个 3D 对象 color 无效";
-              if ("import" === String(_0x5e5851["type"])["toLowerCase"]() && !String(_0x5e5851["assetUrl"] || "")["trim"]()) return "import 类型 3D 对象必须提供 assetUrl";
+          validate3DScene: function (arg_709) {
+            var v_710 = arg_709 && arg_709.scene;
+            if (!v_710 || !Array.isArray(v_710.objects) || 0 === v_710.objects.length) return "3D 场景缺少 objects";
+            if (v_710.objects.length > 60) return "3D 场景对象数量不能超过 60 个";
+            if (void 0 !== v_710.background && !/^#[0-9a-fA-F]{6}$/.test(String(v_710.background))) return "3D 场景 background 必须是六位十六进制颜色";
+            for (var v_711 = ["box", "cylinder", "sphere", "cone", "torus", "plane", "import"], v_712 = new Set(), v_713 = 0; v_713 < v_710.objects.length; v_713 += 1) {
+              var v_714 = v_710.objects[v_713] || {};
+              if (!v_714.id || v_712.has(v_714.id)) return "3D 场景存在重复或缺失的对象 id";
+              if (v_712.add(v_714.id), !v_711.includes(String(v_714.type || "").toLowerCase())) return "第 " + (v_713 + 1) + " 个 3D 对象 type 无效";
+              if (!Array.isArray(v_714.position) || 3 !== v_714.position.length || !v_714.position.every(Number.isFinite)) return "第 " + (v_713 + 1) + " 个 3D 对象 position 无效";
+              if (!Array.isArray(v_714.rotation) || 3 !== v_714.rotation.length || !v_714.rotation.every(Number.isFinite)) return "第 " + (v_713 + 1) + " 个 3D 对象 rotation 无效";
+              if (!Array.isArray(v_714.scale) || 3 !== v_714.scale.length || !v_714.scale.every(function (arg_721) {
+                return Number.isFinite(arg_721) && arg_721 > 0;
+              })) return "第 " + (v_713 + 1) + " 个 3D 对象 scale 无效";
+              if (!/^#[0-9a-fA-F]{6}$/.test(String(v_714.color || ""))) return "第 " + (v_713 + 1) + " 个 3D 对象 color 无效";
+              if ("import" === String(v_714.type).toLowerCase() && !String(v_714.assetUrl || "").trim()) return "import 类型 3D 对象必须提供 assetUrl";
             }
             return "";
           },
-          "goWorkbench": function () {
-            var _0x234ea4 = _0x469fb7;
-            this["rawResult"]["trim"]() ? this["$router"]["push"]({
-              "path": "/ScriptCompare",
-              "query": {
-                "script": this["rawResult"],
-                "prompt": this["prompt"]
+          goWorkbench: function () {
+            this.rawResult.trim() ? this.$router.push({
+              path: "/ScriptCompare",
+              query: {
+                script: this.rawResult,
+                prompt: this.prompt
               }
-            }) : this["$message"]["error"]("没有可运行的脚本内容");
+            }) : this.$message.error("没有可运行的脚本内容");
           },
-          "saveScript": function () {
-            var _0x4ab93f = _0x469fb7,
-              _0x5c2dd7 = this;
-            return Object(_0xf18c22["a"])(Object(_0x1ebd87["a"])()["mark"](function _0x2d4ed0() {
-              var _0x120716 = _0x4ab93f;
-              return Object(_0x1ebd87["a"])()["wrap"](function (_0x1b311a) {
-                var _0x532a23 = _0x120716;
-                for (;;) switch (_0x1b311a["prev"] = _0x1b311a["next"]) {
-                  case 0x0:
-                    if (_0x5c2dd7["rawResult"]["trim"]()) {
-                      _0x1b311a["next"] = 0x3;
+          saveScript: function () {
+            var v_723 = this;
+            return Object(v_49.a)(Object(v_48.a)().mark(function v_725() {
+              return Object(v_48.a)().wrap(function (arg_727) {
+                for (;;) switch (arg_727.prev = arg_727.next) {
+                  case 0:
+                    if (v_723.rawResult.trim()) {
+                      arg_727.next = 3;
                       break;
                     }
-                    return _0x5c2dd7["$message"]["error"]("没有可保存的脚本内容"), _0x1b311a["abrupt"]("return");
-                  case 0x3:
-                    return _0x1b311a["prev"] = 0x3, _0x1b311a["next"] = 0x6, Object(_0x400994["a"])({
-                      "ScriptName": _0x5c2dd7["prompt"]["slice"](0x0, 0x1e),
-                      "ScriptContent": _0x5c2dd7["rawResult"],
-                      "ScriptType": 0x0
+                    return v_723.$message.error("没有可保存的脚本内容"), arg_727.abrupt("return");
+                  case 3:
+                    return arg_727.prev = 3, arg_727.next = 6, Object(v_53.a)({
+                      ScriptName: v_723.prompt.slice(0, 30),
+                      ScriptContent: v_723.rawResult,
+                      ScriptType: 0
                     });
-                  case 0x6:
-                    _0x5c2dd7["$message"]["success"]("脚本已保存到脚本库"), _0x1b311a["next"] = 0xc;
+                  case 6:
+                    v_723.$message.success("脚本已保存到脚本库"), arg_727.next = 12;
                     break;
-                  case 0x9:
-                    _0x1b311a["prev"] = 0x9, _0x1b311a["t0"] = _0x1b311a["catch"](0x3), _0x5c2dd7["$message"]["error"]("保存失败：" + (_0x1b311a["t0"] && _0x1b311a["t0"]["message"] ? _0x1b311a["t0"]["message"] : _0x1b311a["t0"]));
-                  case 0xc:
+                  case 9:
+                    arg_727.prev = 9, arg_727.t0 = arg_727.catch(3), v_723.$message.error("保存失败：" + (arg_727.t0 && arg_727.t0.message ? arg_727.t0.message : arg_727.t0));
+                  case 12:
                   case "end":
-                    return _0x1b311a["stop"]();
+                    return arg_727.stop();
                 }
-              }, _0x2d4ed0, null, [[0x3, 0x9]]);
+              }, v_725, null, [[3, 9]]);
             }))();
           }
         }
       },
-      _0x376f3a = _0x12933f,
-      _0x1db2d1 = (_0x532d0e("3d46"), Object(_0x2fcfb5["a"])(_0x376f3a, function () {
-        var _0x22b3fd = _0x469fb7,
-          _0x97ad0b = this,
-          _0x37da91 = _0x97ad0b["_self"]["_c"];
-        return _0x37da91("div", {
-          "staticClass": "ai-generate-page",
-          "on": {
-            "keydown": function (_0x111f5c) {
-              var _0x4cb193 = _0x22b3fd;
-              return !_0x111f5c["type"]["indexOf"]("key") && _0x97ad0b["_k"](_0x111f5c["keyCode"], "enter", 0xd, _0x111f5c["key"], "Enter") ? null : _0x111f5c["ctrlKey"] ? _0x97ad0b["onPrimaryAction"]["apply"](null, arguments) : null;
+      v_78 = v_77,
+      v_79 = (arg_45("3d46"), Object(v_71.a)(v_78, function () {
+        var v_729 = this,
+          v_730 = v_729._self._c;
+        return v_730("div", {
+          staticClass: "ai-generate-page",
+          on: {
+            keydown: function (arg_733) {
+              return !arg_733.type.indexOf("key") && v_729._k(arg_733.keyCode, "enter", 13, arg_733.key, "Enter") ? null : arg_733.ctrlKey ? v_729.onPrimaryAction.apply(null, arguments) : null;
             }
           }
-        }, [_0x97ad0b["_m"](0x0), _0x37da91("div", {
-          "staticClass": "ag-body"
-        }, [_0x37da91("section", {
-          "staticClass": "ag-panel ag-left"
-        }, [_0x37da91("header", {
-          "staticClass": "ag-panel-head"
-        }, [_0x37da91("span", {
-          "staticClass": "ag-panel-title"
-        }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["isAnalysis"] ? "分析配置" : "生成配置"))]), _0x37da91("span", {
-          "staticClass": "ag-panel-hint"
-        }, [_0x97ad0b["_v"]("步骤 1 / 2")])]), _0x37da91("div", {
-          "staticClass": "ag-tabs",
-          "attrs": {
-            "role": "tablist"
+        }, [v_729._m(0), v_730("div", {
+          staticClass: "ag-body"
+        }, [v_730("section", {
+          staticClass: "ag-panel ag-left"
+        }, [v_730("header", {
+          staticClass: "ag-panel-head"
+        }, [v_730("span", {
+          staticClass: "ag-panel-title"
+        }, [v_729._v(v_729._s(v_729.isAnalysis ? "分析配置" : "生成配置"))]), v_730("span", {
+          staticClass: "ag-panel-hint"
+        }, [v_729._v("步骤 1 / 2")])]), v_730("div", {
+          staticClass: "ag-tabs",
+          attrs: {
+            role: "tablist"
           }
-        }, _0x97ad0b["_l"](_0x97ad0b["kindOptions"], function (_0x12c3a0) {
-          var _0x10bb32 = _0x22b3fd;
-          return _0x37da91("button", {
-            "key": _0x12c3a0["value"],
-            "staticClass": "ag-tab",
-            "class": {
-              "is-active": _0x97ad0b["kind"] === _0x12c3a0["value"]
+        }, v_729._l(v_729.kindOptions, function (arg_735) {
+          return v_730("button", {
+            key: arg_735.value,
+            staticClass: "ag-tab",
+            class: {
+              "is-active": v_729.kind === arg_735.value
             },
-            "attrs": {
-              "type": "button",
-              "role": "tab",
-              "aria-selected": _0x97ad0b["kind"] === _0x12c3a0["value"]
+            attrs: {
+              type: "button",
+              role: "tab",
+              "aria-selected": v_729.kind === arg_735.value
             },
-            "on": {
-              "click": function (_0x5d8b72) {
-                var _0x3aa08a = _0x10bb32;
-                _0x97ad0b["kind"] = _0x12c3a0["value"];
+            on: {
+              click: function (arg_737) {
+                v_729.kind = arg_735.value;
               }
             }
-          }, [_0x97ad0b["_v"](" " + _0x97ad0b["_s"](_0x12c3a0["label"]) + " ")]);
-        }), 0x0), _0x37da91("div", {
-          "staticClass": "ag-field"
-        }, [_0x37da91("div", {
-          "staticClass": "ag-field-head"
-        }, [_0x37da91("label", [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["isAnalysis"] ? "分析需求" : "需求描述"))]), _0x37da91("span", {
-          "staticClass": "ag-count",
-          "class": {
-            "is-warn": _0x97ad0b["charCount"] > 0x1f4
+          }, [v_729._v(" " + v_729._s(arg_735.label) + " ")]);
+        }), 0), v_730("div", {
+          staticClass: "ag-field"
+        }, [v_730("div", {
+          staticClass: "ag-field-head"
+        }, [v_730("label", [v_729._v(v_729._s(v_729.isAnalysis ? "分析需求" : "需求描述"))]), v_730("span", {
+          staticClass: "ag-count",
+          class: {
+            "is-warn": v_729.charCount > 500
           }
-        }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["charCount"]) + " / 500")])]), _0x37da91("a-textarea", {
-          "staticClass": "ag-textarea",
-          "attrs": {
-            "rows": _0x97ad0b["isAnalysis"] ? 0x3 : 0x7,
-            "maxlength": 0x1f4,
-            "placeholder": _0x97ad0b["placeholder"]
+        }, [v_729._v(v_729._s(v_729.charCount) + " / 500")])]), v_730("a-textarea", {
+          staticClass: "ag-textarea",
+          attrs: {
+            rows: v_729.isAnalysis ? 3 : 7,
+            maxlength: 500,
+            placeholder: v_729.placeholder
           },
-          "model": {
-            "value": _0x97ad0b["prompt"],
-            "callback": function (_0x4b9074) {
-              var _0x5ce58a = _0x22b3fd;
-              _0x97ad0b["prompt"] = _0x4b9074;
+          model: {
+            value: v_729.prompt,
+            callback: function (arg_739) {
+              v_729.prompt = arg_739;
             },
-            "expression": "prompt"
+            expression: "prompt"
           }
-        })], 0x1), "flow" === _0x97ad0b["kind"] ? _0x37da91("a-alert", {
-          "staticClass": "ag-alert flow-prompt-hint",
-          "attrs": {
-            "type": "info",
+        })], 1), "flow" === v_729.kind ? v_730("a-alert", {
+          staticClass: "ag-alert flow-prompt-hint",
+          attrs: {
+            type: "info",
             "show-icon": "",
-            "message": "流程提示词写清触发方式、设备/点位、条件、处理、输出动作、异常分支、延迟/重试和告警恢复。未明确的设备与点位会使用待替换 UUID。"
+            message: "流程提示词写清触发方式、设备/点位、条件、处理、输出动作、异常分支、延迟/重试和告警恢复。未明确的设备与点位会使用待替换 UUID。"
           }
-        }) : _0x97ad0b["_e"](), _0x97ad0b["isAnalysis"] ? [_0x37da91("div", {
-          "staticClass": "ag-field"
-        }, [_0x37da91("div", {
-          "staticClass": "ag-field-head"
-        }, [_0x37da91("label", [_0x97ad0b["_v"]("分析设备")]), _0x37da91("span", {
-          "staticClass": "ag-count"
-        }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["selectedDevices"]["length"]) + " 台")])]), _0x37da91("a-select", {
-          "staticClass": "ag-select",
-          "attrs": {
-            "mode": "multiple",
-            "value": _0x97ad0b["selectedDevices"],
-            "loading": _0x97ad0b["devicesLoading"],
-            "max-tag-count": 0x1,
+        }) : v_729._e(), v_729.isAnalysis ? [v_730("div", {
+          staticClass: "ag-field"
+        }, [v_730("div", {
+          staticClass: "ag-field-head"
+        }, [v_730("label", [v_729._v("分析设备")]), v_730("span", {
+          staticClass: "ag-count"
+        }, [v_729._v(v_729._s(v_729.selectedDevices.length) + " 台")])]), v_730("a-select", {
+          staticClass: "ag-select",
+          attrs: {
+            mode: "multiple",
+            value: v_729.selectedDevices,
+            loading: v_729.devicesLoading,
+            "max-tag-count": 1,
             "allow-clear": "",
-            "placeholder": "选择设备",
-            "not-found-content": _0x97ad0b["devicesLoading"] ? "加载中…" : "暂无设备"
+            placeholder: "选择设备",
+            "not-found-content": v_729.devicesLoading ? "加载中…" : "暂无设备"
           },
-          "on": {
-            "change": _0x97ad0b["onDevicesChange"]
+          on: {
+            change: v_729.onDevicesChange
           }
-        }, _0x97ad0b["_l"](_0x97ad0b["devices"], function (_0xbf8c75) {
-          var _0x3fc369 = _0x22b3fd;
-          return _0x37da91("a-select-option", {
-            "key": _0xbf8c75["value"],
-            "attrs": {
-              "value": _0xbf8c75["value"]
+        }, v_729._l(v_729.devices, function (arg_741) {
+          return v_730("a-select-option", {
+            key: arg_741.value,
+            attrs: {
+              value: arg_741.value
             }
-          }, [_0x97ad0b["_v"](" " + _0x97ad0b["_s"](_0xbf8c75["label"]) + " ")]);
-        }), 0x1)], 0x1), _0x37da91("div", {
-          "staticClass": "ag-field"
-        }, [_0x37da91("div", {
-          "staticClass": "ag-field-head"
-        }, [_0x37da91("label", [_0x97ad0b["_v"]("数据点")]), _0x37da91("span", {
-          "staticClass": "ag-count"
-        }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["selectedPoints"]["length"]) + " 个")])]), _0x37da91("a-select", {
-          "staticClass": "ag-select",
-          "attrs": {
-            "mode": "multiple",
-            "value": _0x97ad0b["selectedPoints"],
-            "loading": _0x97ad0b["pointsLoading"],
-            "disabled": !_0x97ad0b["selectedDevices"]["length"],
-            "max-tag-count": 0x1,
+          }, [v_729._v(" " + v_729._s(arg_741.label) + " ")]);
+        }), 1)], 1), v_730("div", {
+          staticClass: "ag-field"
+        }, [v_730("div", {
+          staticClass: "ag-field-head"
+        }, [v_730("label", [v_729._v("数据点")]), v_730("span", {
+          staticClass: "ag-count"
+        }, [v_729._v(v_729._s(v_729.selectedPoints.length) + " 个")])]), v_730("a-select", {
+          staticClass: "ag-select",
+          attrs: {
+            mode: "multiple",
+            value: v_729.selectedPoints,
+            loading: v_729.pointsLoading,
+            disabled: !v_729.selectedDevices.length,
+            "max-tag-count": 1,
             "allow-clear": "",
-            "placeholder": _0x97ad0b["selectedDevices"]["length"] ? "仅列出已开启记录的数据点" : "请先选择设备",
-            "not-found-content": _0x97ad0b["pointsLoading"] ? "加载中…" : "该设备没有开启记录的数据点"
+            placeholder: v_729.selectedDevices.length ? "仅列出已开启记录的数据点" : "请先选择设备",
+            "not-found-content": v_729.pointsLoading ? "加载中…" : "该设备没有开启记录的数据点"
           },
-          "on": {
-            "change": _0x97ad0b["onPointsChange"]
+          on: {
+            change: v_729.onPointsChange
           }
-        }, _0x97ad0b["_l"](_0x97ad0b["pointOptions"], function (_0xe867bf) {
-          var _0x6d32e3 = _0x22b3fd;
-          return _0x37da91("a-select-option", {
-            "key": _0xe867bf["value"],
-            "attrs": {
-              "value": _0xe867bf["value"]
+        }, v_729._l(v_729.pointOptions, function (arg_743) {
+          return v_730("a-select-option", {
+            key: arg_743.value,
+            attrs: {
+              value: arg_743.value
             }
-          }, [_0x97ad0b["_v"](" " + _0x97ad0b["_s"](_0xe867bf["label"]) + " ")]);
-        }), 0x1)], 0x1), _0x37da91("div", {
-          "staticClass": "ag-field"
-        }, [_0x97ad0b["_m"](0x1), _0x37da91("div", {
-          "staticClass": "ag-ranges"
-        }, _0x97ad0b["_l"](_0x97ad0b["rangeOptions"], function (_0x2a8cb3) {
-          var _0x295e43 = _0x22b3fd;
-          return _0x37da91("button", {
-            "key": _0x2a8cb3["key"],
-            "staticClass": "ag-range",
-            "class": {
-              "is-active": _0x97ad0b["rangeKey"] === _0x2a8cb3["key"]
+          }, [v_729._v(" " + v_729._s(arg_743.label) + " ")]);
+        }), 1)], 1), v_730("div", {
+          staticClass: "ag-field"
+        }, [v_729._m(1), v_730("div", {
+          staticClass: "ag-ranges"
+        }, v_729._l(v_729.rangeOptions, function (arg_745) {
+          return v_730("button", {
+            key: arg_745.key,
+            staticClass: "ag-range",
+            class: {
+              "is-active": v_729.rangeKey === arg_745.key
             },
-            "attrs": {
-              "type": "button"
+            attrs: {
+              type: "button"
             },
-            "on": {
-              "click": function (_0x2032ce) {
-                var _0x5e20da = _0x295e43;
-                _0x97ad0b["rangeKey"] = _0x2a8cb3["key"];
+            on: {
+              click: function (arg_747) {
+                v_729.rangeKey = arg_745.key;
               }
             }
-          }, [_0x97ad0b["_v"](" " + _0x97ad0b["_s"](_0x2a8cb3["label"]) + " ")]);
-        }), 0x0)]), _0x37da91("div", {
-          "staticClass": "ag-tips"
-        }, [_0x37da91("div", {
-          "staticClass": "ag-tips-head"
-        }, [_0x37da91("a-icon", {
-          "attrs": {
-            "type": "info-circle",
-            "theme": "filled"
+          }, [v_729._v(" " + v_729._s(arg_745.label) + " ")]);
+        }), 0)]), v_730("div", {
+          staticClass: "ag-tips"
+        }, [v_730("div", {
+          staticClass: "ag-tips-head"
+        }, [v_730("a-icon", {
+          attrs: {
+            type: "info-circle",
+            theme: "filled"
           }
-        }), _0x37da91("span", [_0x97ad0b["_v"]("分析说明")])], 0x1), _0x97ad0b["_m"](0x2)]), _0x37da91("div", {
-          "staticClass": "ag-examples"
-        }, [_0x37da91("span", {
-          "staticClass": "ag-examples-label"
-        }, [_0x97ad0b["_v"]("试试这些")]), _0x97ad0b["_l"](_0x97ad0b["examples"], function (_0x45337d, _0x1d6a39) {
-          var _0x208935 = _0x22b3fd;
-          return _0x37da91("button", {
-            "key": _0x1d6a39,
-            "staticClass": "ag-chip",
-            "attrs": {
-              "type": "button"
+        }), v_730("span", [v_729._v("分析说明")])], 1), v_729._m(2)]), v_730("div", {
+          staticClass: "ag-examples"
+        }, [v_730("span", {
+          staticClass: "ag-examples-label"
+        }, [v_729._v("试试这些")]), v_729._l(v_729.examples, function (arg_749, arg_750) {
+          return v_730("button", {
+            key: arg_750,
+            staticClass: "ag-chip",
+            attrs: {
+              type: "button"
             },
-            "on": {
-              "click": function (_0x4b7ead) {
-                var _0x24ec37 = _0x208935;
-                return _0x97ad0b["useExample"](_0x45337d);
+            on: {
+              click: function (arg_753) {
+                return v_729.useExample(arg_749);
               }
             }
-          }, [_0x97ad0b["_v"](" " + _0x97ad0b["_s"](_0x45337d) + " ")]);
-        })], 0x2)] : _0x37da91("div", {
-          "staticClass": "ag-examples"
-        }, [_0x37da91("span", {
-          "staticClass": "ag-examples-label"
-        }, [_0x97ad0b["_v"]("试试这些")]), _0x97ad0b["_l"](_0x97ad0b["examples"], function (_0x4affab, _0x742ab5) {
-          var _0xeb0dea = _0x22b3fd;
-          return _0x37da91("button", {
-            "key": _0x742ab5,
-            "staticClass": "ag-chip",
-            "attrs": {
-              "type": "button"
+          }, [v_729._v(" " + v_729._s(arg_749) + " ")]);
+        })], 2)] : v_730("div", {
+          staticClass: "ag-examples"
+        }, [v_730("span", {
+          staticClass: "ag-examples-label"
+        }, [v_729._v("试试这些")]), v_729._l(v_729.examples, function (arg_755, arg_756) {
+          return v_730("button", {
+            key: arg_756,
+            staticClass: "ag-chip",
+            attrs: {
+              type: "button"
             },
-            "on": {
-              "click": function (_0x355241) {
-                var _0x4b6641 = _0xeb0dea;
-                return _0x97ad0b["useExample"](_0x4affab);
+            on: {
+              click: function (arg_759) {
+                return v_729.useExample(arg_755);
               }
             }
-          }, [_0x97ad0b["_v"](" " + _0x97ad0b["_s"](_0x4affab) + " ")]);
-        })], 0x2), _0x37da91("div", {
-          "staticClass": "ag-actions"
-        }, [_0x37da91("a-button", {
-          "staticClass": "ag-generate",
-          "attrs": {
-            "type": "primary",
-            "loading": _0x97ad0b["isAnalysis"] ? _0x97ad0b["analysisLoading"] : _0x97ad0b["loading"]
+          }, [v_729._v(" " + v_729._s(arg_755) + " ")]);
+        })], 2), v_730("div", {
+          staticClass: "ag-actions"
+        }, [v_730("a-button", {
+          staticClass: "ag-generate",
+          attrs: {
+            type: "primary",
+            loading: v_729.isAnalysis ? v_729.analysisLoading : v_729.loading
           },
-          "on": {
-            "click": _0x97ad0b["onPrimaryAction"]
+          on: {
+            click: v_729.onPrimaryAction
           }
-        }, [_0x97ad0b["_v"](" " + _0x97ad0b["_s"](_0x97ad0b["primaryActionText"]) + " ")]), _0x37da91("span", {
-          "staticClass": "ag-actions-tip"
-        }, [_0x97ad0b["_v"]("Ctrl + Enter")])], 0x1)], 0x2), _0x37da91("section", {
-          "staticClass": "ag-panel ag-right"
-        }, [_0x37da91("header", {
-          "staticClass": "ag-panel-head"
-        }, [_0x37da91("div", {
-          "staticClass": "ag-panel-head-main"
-        }, [_0x37da91("span", {
-          "staticClass": "ag-panel-title"
-        }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["isAnalysis"] ? "分析结果" : "生成结果"))]), _0x97ad0b["isAnalysis"] ? [_0x97ad0b["analysisResult"] ? _0x37da91("span", {
-          "staticClass": "ag-tag"
-        }, [_0x97ad0b["_v"]("数据分析")]) : _0x97ad0b["_e"](), _0x97ad0b["analysisResult"] ? _0x37da91("span", {
-          "staticClass": "ag-panel-hint"
-        }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["analysisResult"]["summary"]))]) : _0x97ad0b["_e"]()] : [_0x97ad0b["displayResult"] && !_0x97ad0b["loading"] ? _0x37da91("span", {
-          "staticClass": "ag-tag"
-        }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["kindLabel"]))]) : _0x97ad0b["_e"](), _0x97ad0b["displayResult"] && !_0x97ad0b["loading"] ? _0x37da91("span", {
-          "staticClass": "ag-panel-hint"
-        }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["resultMeta"]))]) : _0x97ad0b["_e"]()]], 0x2), _0x97ad0b["isAnalysis"] ? _0x97ad0b["analysisResult"] ? _0x37da91("div", {
-          "staticClass": "ag-head-tools"
-        }, [_0x37da91("a-button", {
-          "attrs": {
-            "size": "small"
+        }, [v_729._v(" " + v_729._s(v_729.primaryActionText) + " ")]), v_730("span", {
+          staticClass: "ag-actions-tip"
+        }, [v_729._v("Ctrl + Enter")])], 1)], 2), v_730("section", {
+          staticClass: "ag-panel ag-right"
+        }, [v_730("header", {
+          staticClass: "ag-panel-head"
+        }, [v_730("div", {
+          staticClass: "ag-panel-head-main"
+        }, [v_730("span", {
+          staticClass: "ag-panel-title"
+        }, [v_729._v(v_729._s(v_729.isAnalysis ? "分析结果" : "生成结果"))]), v_729.isAnalysis ? [v_729.analysisResult ? v_730("span", {
+          staticClass: "ag-tag"
+        }, [v_729._v("数据分析")]) : v_729._e(), v_729.analysisResult ? v_730("span", {
+          staticClass: "ag-panel-hint"
+        }, [v_729._v(v_729._s(v_729.analysisResult.summary))]) : v_729._e()] : [v_729.displayResult && !v_729.loading ? v_730("span", {
+          staticClass: "ag-tag"
+        }, [v_729._v(v_729._s(v_729.kindLabel))]) : v_729._e(), v_729.displayResult && !v_729.loading ? v_730("span", {
+          staticClass: "ag-panel-hint"
+        }, [v_729._v(v_729._s(v_729.resultMeta))]) : v_729._e()]], 2), v_729.isAnalysis ? v_729.analysisResult ? v_730("div", {
+          staticClass: "ag-head-tools"
+        }, [v_730("a-button", {
+          attrs: {
+            size: "small"
           },
-          "on": {
-            "click": _0x97ad0b["rerunAnalysis"]
+          on: {
+            click: v_729.rerunAnalysis
           }
-        }, [_0x97ad0b["_v"]("刷新数据")])], 0x1) : _0x97ad0b["_e"]() : _0x37da91("div", {
-          "staticClass": "ag-head-tools"
-        }, [_0x37da91("a-button", {
-          "attrs": {
-            "size": "small"
+        }, [v_729._v("刷新数据")])], 1) : v_729._e() : v_730("div", {
+          staticClass: "ag-head-tools"
+        }, [v_730("a-button", {
+          attrs: {
+            size: "small"
           },
-          "on": {
-            "click": _0x97ad0b["choiceImportFile"]
+          on: {
+            click: v_729.choiceImportFile
           }
-        }, [_0x97ad0b["_v"]("导入应用模版")]), _0x37da91("a-button", {
-          "attrs": {
-            "size": "small",
-            "disabled": !_0x97ad0b["displayResult"] || _0x97ad0b["loading"]
+        }, [v_729._v("导入应用模版")]), v_730("a-button", {
+          attrs: {
+            size: "small",
+            disabled: !v_729.displayResult || v_729.loading
           },
-          "on": {
-            "click": _0x97ad0b["copyResult"]
+          on: {
+            click: v_729.copyResult
           }
-        }, [_0x97ad0b["_v"]("复制")])], 0x1)]), _0x97ad0b["isAnalysis"] ? _0x37da91("div", {
-          "staticClass": "ag-right-body"
-        }, [_0x97ad0b["analysisError"] && !_0x97ad0b["analysisLoading"] ? _0x37da91("a-alert", {
-          "staticClass": "ag-alert",
-          "attrs": {
-            "type": "error",
+        }, [v_729._v("复制")])], 1)]), v_729.isAnalysis ? v_730("div", {
+          staticClass: "ag-right-body"
+        }, [v_729.analysisError && !v_729.analysisLoading ? v_730("a-alert", {
+          staticClass: "ag-alert",
+          attrs: {
+            type: "error",
             "show-icon": "",
-            "message": _0x97ad0b["analysisError"]
+            message: v_729.analysisError
           }
-        }) : _0x97ad0b["_e"](), _0x97ad0b["analysisLoading"] ? _0x37da91("div", {
-          "staticClass": "ag-loading"
-        }, [_0x37da91("a-spin", {
-          "attrs": {
-            "size": "large"
+        }) : v_729._e(), v_729.analysisLoading ? v_730("div", {
+          staticClass: "ag-loading"
+        }, [v_730("a-spin", {
+          attrs: {
+            size: "large"
           }
-        }), _0x37da91("p", {
-          "staticClass": "ag-loading-title"
-        }, [_0x97ad0b["_v"]("正在拉取历史数据…")]), _0x37da91("span", {
-          "staticClass": "ag-loading-desc"
-        }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["rangeText"]) + " · " + _0x97ad0b["_s"](_0x97ad0b["selectedPoints"]["length"]) + " 个数据点")])], 0x1) : _0x97ad0b["analysisResult"] ? [_0x37da91("div", {
-          "staticClass": "ag-kpis"
-        }, _0x97ad0b["_l"](_0x97ad0b["analysisResult"]["kpis"], function (_0x1fa83c) {
-          var _0x47860c = _0x22b3fd;
-          return _0x37da91("div", {
-            "key": _0x1fa83c["label"],
-            "staticClass": "ag-kpi"
-          }, [_0x37da91("span", {
-            "staticClass": "ag-kpi-label"
-          }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x1fa83c["label"]))]), _0x37da91("span", {
-            "staticClass": "ag-kpi-value",
-            "class": _0x1fa83c["tone"]
-          }, [_0x97ad0b["_v"](" " + _0x97ad0b["_s"](_0x1fa83c["value"])), _0x1fa83c["unit"] ? _0x37da91("i", [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x1fa83c["unit"]))]) : _0x97ad0b["_e"]()]), _0x37da91("span", {
-            "staticClass": "ag-kpi-sub"
-          }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x1fa83c["sub"]))])]);
-        }), 0x0), _0x37da91("div", {
-          "staticClass": "ag-chart-card"
-        }, [_0x37da91("div", {
-          "staticClass": "ag-chart-head"
-        }, [_0x37da91("span", {
-          "staticClass": "ag-chart-title"
-        }, [_0x97ad0b["_v"]("趋势曲线")]), _0x37da91("span", {
-          "staticClass": "ag-panel-hint"
-        }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["rangeText"]) + " · 共 " + _0x97ad0b["_s"](_0x97ad0b["analysisResult"]["sampleCount"]) + " 个采样点")])]), _0x37da91("analysis-trend-chart", {
-          "staticClass": "ag-chart",
-          "attrs": {
-            "series": _0x97ad0b["analysisResult"]["series"],
-            "unit": _0x97ad0b["analysisResult"]["unit"]
+        }), v_730("p", {
+          staticClass: "ag-loading-title"
+        }, [v_729._v("正在拉取历史数据…")]), v_730("span", {
+          staticClass: "ag-loading-desc"
+        }, [v_729._v(v_729._s(v_729.rangeText) + " · " + v_729._s(v_729.selectedPoints.length) + " 个数据点")])], 1) : v_729.analysisResult ? [v_730("div", {
+          staticClass: "ag-kpis"
+        }, v_729._l(v_729.analysisResult.kpis, function (arg_761) {
+          return v_730("div", {
+            key: arg_761.label,
+            staticClass: "ag-kpi"
+          }, [v_730("span", {
+            staticClass: "ag-kpi-label"
+          }, [v_729._v(v_729._s(arg_761.label))]), v_730("span", {
+            staticClass: "ag-kpi-value",
+            class: arg_761.tone
+          }, [v_729._v(" " + v_729._s(arg_761.value)), arg_761.unit ? v_730("i", [v_729._v(v_729._s(arg_761.unit))]) : v_729._e()]), v_730("span", {
+            staticClass: "ag-kpi-sub"
+          }, [v_729._v(v_729._s(arg_761.sub))])]);
+        }), 0), v_730("div", {
+          staticClass: "ag-chart-card"
+        }, [v_730("div", {
+          staticClass: "ag-chart-head"
+        }, [v_730("span", {
+          staticClass: "ag-chart-title"
+        }, [v_729._v("趋势曲线")]), v_730("span", {
+          staticClass: "ag-panel-hint"
+        }, [v_729._v(v_729._s(v_729.rangeText) + " · 共 " + v_729._s(v_729.analysisResult.sampleCount) + " 个采样点")])]), v_730("analysis-trend-chart", {
+          staticClass: "ag-chart",
+          attrs: {
+            series: v_729.analysisResult.series,
+            unit: v_729.analysisResult.unit
           }
-        })], 0x1), _0x37da91("div", {
-          "staticClass": "ag-table"
-        }, [_0x97ad0b["_m"](0x3), _0x97ad0b["_l"](_0x97ad0b["analysisResult"]["table"], function (_0x23a913) {
-          var _0x157924 = _0x22b3fd;
-          return _0x37da91("div", {
-            "key": _0x23a913["key"],
-            "staticClass": "ag-table-row"
-          }, [_0x37da91("span", {
-            "staticClass": "ag-col-name",
-            "attrs": {
-              "title": _0x23a913["name"]
+        })], 1), v_730("div", {
+          staticClass: "ag-table"
+        }, [v_729._m(3), v_729._l(v_729.analysisResult.table, function (arg_763) {
+          return v_730("div", {
+            key: arg_763.key,
+            staticClass: "ag-table-row"
+          }, [v_730("span", {
+            staticClass: "ag-col-name",
+            attrs: {
+              title: arg_763.name
             }
-          }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x23a913["name"]))]), _0x37da91("span", [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x23a913["avg"]))]), _0x37da91("span", [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x23a913["max"]))]), _0x37da91("span", [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x23a913["min"]))]), _0x37da91("span", [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x23a913["count"]))])]);
-        })], 0x2), _0x37da91("div", {
-          "staticClass": "ag-insights"
-        }, [_0x97ad0b["_m"](0x4), _0x37da91("ul", _0x97ad0b["_l"](_0x97ad0b["analysisResult"]["insights"], function (_0x4e8387, _0x312dd7) {
-          return _0x37da91("li", {
-            "key": _0x312dd7
-          }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x4e8387))]);
-        }), 0x0)])] : _0x37da91("div", {
-          "staticClass": "ag-empty"
-        }, [_0x37da91("div", {
-          "staticClass": "ag-empty-icon"
-        }, [_0x37da91("a-icon", {
-          "attrs": {
-            "type": "bar-chart"
+          }, [v_729._v(v_729._s(arg_763.name))]), v_730("span", [v_729._v(v_729._s(arg_763.avg))]), v_730("span", [v_729._v(v_729._s(arg_763.max))]), v_730("span", [v_729._v(v_729._s(arg_763.min))]), v_730("span", [v_729._v(v_729._s(arg_763.count))])]);
+        })], 2), v_730("div", {
+          staticClass: "ag-insights"
+        }, [v_729._m(4), v_730("ul", v_729._l(v_729.analysisResult.insights, function (arg_765, arg_766) {
+          return v_730("li", {
+            key: arg_766
+          }, [v_729._v(v_729._s(arg_765))]);
+        }), 0)])] : v_730("div", {
+          staticClass: "ag-empty"
+        }, [v_730("div", {
+          staticClass: "ag-empty-icon"
+        }, [v_730("a-icon", {
+          attrs: {
+            type: "bar-chart"
           }
-        })], 0x1), _0x37da91("p", {
-          "staticClass": "ag-empty-title"
-        }, [_0x97ad0b["_v"]("还没有分析结果")]), _0x37da91("p", {
-          "staticClass": "ag-empty-desc"
-        }, [_0x97ad0b["_v"](" 选择设备和数据点、设定时间范围后开始分析，结果会以指标卡、趋势曲线和结论的形式呈现在这里。 ")]), _0x97ad0b["_m"](0x5)])], 0x2) : _0x37da91("div", {
-          "staticClass": "ag-right-body"
-        }, [_0x97ad0b["errorMsg"] && !_0x97ad0b["loading"] ? _0x37da91("a-alert", {
-          "staticClass": "ag-alert",
-          "attrs": {
-            "type": "error",
+        })], 1), v_730("p", {
+          staticClass: "ag-empty-title"
+        }, [v_729._v("还没有分析结果")]), v_730("p", {
+          staticClass: "ag-empty-desc"
+        }, [v_729._v(" 选择设备和数据点、设定时间范围后开始分析，结果会以指标卡、趋势曲线和结论的形式呈现在这里。 ")]), v_729._m(5)])], 2) : v_730("div", {
+          staticClass: "ag-right-body"
+        }, [v_729.errorMsg && !v_729.loading ? v_730("a-alert", {
+          staticClass: "ag-alert",
+          attrs: {
+            type: "error",
             "show-icon": "",
-            "message": _0x97ad0b["errorMsg"]
+            message: v_729.errorMsg
           }
-        }) : _0x97ad0b["_e"](), _0x97ad0b["clampedCount"] || _0x97ad0b["droppedCount"] ? _0x37da91("a-alert", {
-          "staticClass": "ag-alert",
-          "attrs": {
-            "type": "warning",
+        }) : v_729._e(), v_729.clampedCount || v_729.droppedCount ? v_730("a-alert", {
+          staticClass: "ag-alert",
+          attrs: {
+            type: "warning",
             "show-icon": "",
-            "message": "已自动修正 " + _0x97ad0b["clampedCount"] + " 个越界组件" + (_0x97ad0b["droppedCount"] ? "，忽略 " + _0x97ad0b["droppedCount"] + " 个无效组件" : "")
+            message: "已自动修正 " + v_729.clampedCount + " 个越界组件" + (v_729.droppedCount ? "，忽略 " + v_729.droppedCount + " 个无效组件" : "")
           }
-        }) : _0x97ad0b["_e"](), "flow" === _0x97ad0b["kind"] && _0x97ad0b["parsedFlow"] ? _0x37da91("a-alert", {
-          "staticClass": "ag-alert",
-          "attrs": {
-            "type": _0x97ad0b["flowWarnings"]["length"] ? "warning" : "success",
+        }) : v_729._e(), "flow" === v_729.kind && v_729.parsedFlow ? v_730("a-alert", {
+          staticClass: "ag-alert",
+          attrs: {
+            type: v_729.flowWarnings.length ? "warning" : "success",
             "show-icon": "",
-            "message": _0x97ad0b["flowSummaryMessage"],
-            "description": _0x97ad0b["flowWarnings"]["length"] ? _0x97ad0b["flowWarnings"]["join"]("；") : "流程结构、节点引用和连线引用已通过检查，可保存为草稿。"
+            message: v_729.flowSummaryMessage,
+            description: v_729.flowWarnings.length ? v_729.flowWarnings.join("；") : "流程结构、节点引用和连线引用已通过检查，可保存为草稿。"
           }
-        }) : _0x97ad0b["_e"](), _0x97ad0b["loading"] ? _0x37da91("div", {
-          "staticClass": "ag-loading"
-        }, [_0x37da91("a-spin", {
-          "attrs": {
-            "size": "large"
+        }) : v_729._e(), v_729.loading ? v_730("div", {
+          staticClass: "ag-loading"
+        }, [v_730("a-spin", {
+          attrs: {
+            size: "large"
           }
-        }), _0x37da91("p", {
-          "staticClass": "ag-loading-title"
-        }, [_0x97ad0b["_v"]("AI 正在生成" + _0x97ad0b["_s"](_0x97ad0b["kindLabel"]) + "…")]), _0x37da91("span", {
-          "staticClass": "ag-loading-desc"
-        }, [_0x97ad0b["_v"]("通常需要 10 ~ 40 秒，请稍候")])], 0x1) : _0x97ad0b["displayResult"] ? [_0x37da91("div", {
-          "staticClass": "ag-result-actions"
-        }, ["2d" === _0x97ad0b["kind"] ? _0x37da91("a-button", {
-          "attrs": {
-            "type": "primary"
+        }), v_730("p", {
+          staticClass: "ag-loading-title"
+        }, [v_729._v("AI 正在生成" + v_729._s(v_729.kindLabel) + "…")]), v_730("span", {
+          staticClass: "ag-loading-desc"
+        }, [v_729._v("通常需要 10 ~ 40 秒，请稍候")])], 1) : v_729.displayResult ? [v_730("div", {
+          staticClass: "ag-result-actions"
+        }, ["2d" === v_729.kind ? v_730("a-button", {
+          attrs: {
+            type: "primary"
           },
-          "on": {
-            "click": _0x97ad0b["apply2D"]
+          on: {
+            click: v_729.apply2D
           }
-        }, [_0x97ad0b["_v"]("新建并打开 2D 组态")]) : _0x97ad0b["_e"](), "2d" === _0x97ad0b["kind"] && _0x97ad0b["canExport2D"] ? _0x37da91("a-button", {
-          "on": {
-            "click": _0x97ad0b["export2DJson"]
+        }, [v_729._v("新建并打开 2D 组态")]) : v_729._e(), "2d" === v_729.kind && v_729.canExport2D ? v_730("a-button", {
+          on: {
+            click: v_729.export2DJson
           }
-        }, [_0x97ad0b["_v"]("导出加密 JSON")]) : _0x97ad0b["_e"](), "3d" === _0x97ad0b["kind"] ? _0x37da91("a-button", {
-          "attrs": {
-            "type": "primary"
+        }, [v_729._v("导出加密 JSON")]) : v_729._e(), "3d" === v_729.kind ? v_730("a-button", {
+          attrs: {
+            type: "primary"
           },
-          "on": {
-            "click": _0x97ad0b["apply3D"]
+          on: {
+            click: v_729.apply3D
           }
-        }, [_0x97ad0b["_v"]("新建并打开 3D 组态")]) : _0x97ad0b["_e"](), "script" === _0x97ad0b["kind"] ? _0x37da91("a-button", {
-          "attrs": {
-            "type": "primary"
+        }, [v_729._v("新建并打开 3D 组态")]) : v_729._e(), "script" === v_729.kind ? v_730("a-button", {
+          attrs: {
+            type: "primary"
           },
-          "on": {
-            "click": _0x97ad0b["saveScript"]
+          on: {
+            click: v_729.saveScript
           }
-        }, [_0x97ad0b["_v"]("保存到脚本库")]) : _0x97ad0b["_e"](), "flow" === _0x97ad0b["kind"] ? _0x37da91("a-button", {
-          "attrs": {
-            "type": "primary",
-            "disabled": !_0x97ad0b["parsedFlow"],
-            "loading": _0x97ad0b["applyingFlow"]
+        }, [v_729._v("保存到脚本库")]) : v_729._e(), "flow" === v_729.kind ? v_730("a-button", {
+          attrs: {
+            type: "primary",
+            disabled: !v_729.parsedFlow,
+            loading: v_729.applyingFlow
           },
-          "on": {
-            "click": _0x97ad0b["applyFlow"]
+          on: {
+            click: v_729.applyFlow
           }
-        }, [_0x97ad0b["_v"]("保存流程草稿并打开设计器")]) : _0x97ad0b["_e"](), "flow" === _0x97ad0b["kind"] ? _0x37da91("a-button", {
-          "on": {
-            "click": function (_0x5e05c1) {
-              var _0x29c265 = _0x22b3fd;
-              return _0x97ad0b["$router"]["push"]("/FlowManager");
+        }, [v_729._v("保存流程草稿并打开设计器")]) : v_729._e(), "flow" === v_729.kind ? v_730("a-button", {
+          on: {
+            click: function (arg_769) {
+              return v_729.$router.push("/FlowManager");
             }
           }
-        }, [_0x97ad0b["_v"]("打开流程列表")]) : _0x97ad0b["_e"]()], 0x1), _0x37da91("pre", {
-          "staticClass": "result-pre"
-        }, [_0x97ad0b["_v"](_0x97ad0b["_s"](_0x97ad0b["displayResult"]))])] : _0x37da91("div", {
-          "staticClass": "ag-empty"
-        }, [_0x37da91("div", {
-          "staticClass": "ag-empty-icon"
-        }, [_0x37da91("a-icon", {
-          "attrs": {
-            "type": "thunderbolt"
+        }, [v_729._v("打开流程列表")]) : v_729._e()], 1), v_730("pre", {
+          staticClass: "result-pre"
+        }, [v_729._v(v_729._s(v_729.displayResult))])] : v_730("div", {
+          staticClass: "ag-empty"
+        }, [v_730("div", {
+          staticClass: "ag-empty-icon"
+        }, [v_730("a-icon", {
+          attrs: {
+            type: "thunderbolt"
           }
-        })], 0x1), _0x37da91("p", {
-          "staticClass": "ag-empty-title"
-        }, [_0x97ad0b["_v"]("还没有生成结果")]), _0x37da91("p", {
-          "staticClass": "ag-empty-desc"
-        }, [_0x97ad0b["_v"](" 在左侧描述你的需求，生成的内容会出现在这里，可一键新建为组态或导出加密 JSON。 ")]), _0x97ad0b["_m"](0x6)])], 0x2), _0x37da91("input", {
-          "ref": "importFileElem",
-          "staticStyle": {
-            "display": "none"
+        })], 1), v_730("p", {
+          staticClass: "ag-empty-title"
+        }, [v_729._v("还没有生成结果")]), v_730("p", {
+          staticClass: "ag-empty-desc"
+        }, [v_729._v(" 在左侧描述你的需求，生成的内容会出现在这里，可一键新建为组态或导出加密 JSON。 ")]), v_729._m(6)])], 2), v_730("input", {
+          ref: "importFileElem",
+          staticStyle: {
+            display: "none"
           },
-          "attrs": {
-            "type": "file",
-            "accept": ".json"
+          attrs: {
+            type: "file",
+            accept: ".json"
           },
-          "on": {
-            "change": function (_0x217885) {
-              var _0x1194e0 = _0x22b3fd;
-              return _0x97ad0b["import2DJson"](_0x217885);
+          on: {
+            change: function (arg_771) {
+              return v_729.import2DJson(arg_771);
             }
           }
         })])])]);
       }, [function () {
-        var _0x17e76f = _0x469fb7,
-          _0x1d6603 = this,
-          _0x55ab4c = _0x1d6603["_self"]["_c"];
-        return _0x55ab4c("div", {
-          "staticClass": "ag-head"
-        }, [_0x55ab4c("div", {
-          "staticClass": "ag-head-main"
-        }, [_0x55ab4c("h1", {
-          "staticClass": "ag-title"
-        }, [_0x1d6603["_v"]("智创中心")]), _0x55ab4c("p", {
-          "staticClass": "ag-subtitle"
-        }, [_0x1d6603["_v"]("用自然语言描述需求，AI 生成可直接使用的 2D 画面、3D 场景、脚本、流程编排与数据分析")])]), _0x55ab4c("div", {
-          "staticClass": "ag-head-side"
-        }, [_0x55ab4c("span", {
-          "staticClass": "ag-status"
-        }, [_0x55ab4c("i", {
-          "staticClass": "ag-dot"
-        }), _0x1d6603["_v"](" 支持 2D / 3D / 脚本 / 流程编排 / 数据分析 ")])])]);
+        var v_773 = this,
+          v_774 = v_773._self._c;
+        return v_774("div", {
+          staticClass: "ag-head"
+        }, [v_774("div", {
+          staticClass: "ag-head-main"
+        }, [v_774("h1", {
+          staticClass: "ag-title"
+        }, [v_773._v("智创中心")]), v_774("p", {
+          staticClass: "ag-subtitle"
+        }, [v_773._v("用自然语言描述需求，AI 生成可直接使用的 2D 画面、3D 场景、脚本、流程编排与数据分析")])]), v_774("div", {
+          staticClass: "ag-head-side"
+        }, [v_774("span", {
+          staticClass: "ag-status"
+        }, [v_774("i", {
+          staticClass: "ag-dot"
+        }), v_773._v(" 支持 2D / 3D / 脚本 / 流程编排 / 数据分析 ")])])]);
       }, function () {
-        var _0x1a3e1e = _0x469fb7,
-          _0x5bface = this["_self"]["_c"];
-        return _0x5bface("div", {
-          "staticClass": "ag-field-head"
-        }, [_0x5bface("label", [this["_v"]("时间范围")])]);
+        var v_777 = this._self._c;
+        return v_777("div", {
+          staticClass: "ag-field-head"
+        }, [v_777("label", [this._v("时间范围")])]);
       }, function () {
-        var _0x425984 = _0x469fb7,
-          _0x2d8086 = this,
-          _0x4f66f8 = _0x2d8086["_self"]["_c"];
-        return _0x4f66f8("ul", [_0x4f66f8("li", [_0x2d8086["_v"]("仅统计已开启「记录」的数据点")]), _0x4f66f8("li", [_0x2d8086["_v"]("曲线按所选范围自动聚合，不会过密")]), _0x4f66f8("li", [_0x2d8086["_v"]("结论依据平均值、极值与波动幅度生成")])]);
+        var v_779 = this,
+          v_780 = v_779._self._c;
+        return v_780("ul", [v_780("li", [v_779._v("仅统计已开启「记录」的数据点")]), v_780("li", [v_779._v("曲线按所选范围自动聚合，不会过密")]), v_780("li", [v_779._v("结论依据平均值、极值与波动幅度生成")])]);
       }, function () {
-        var _0x4f5469 = _0x469fb7,
-          _0x5a6881 = this,
-          _0x21098c = _0x5a6881["_self"]["_c"];
-        return _0x21098c("div", {
-          "staticClass": "ag-table-row ag-table-head"
-        }, [_0x21098c("span", {
-          "staticClass": "ag-col-name"
-        }, [_0x5a6881["_v"]("数据点")]), _0x21098c("span", [_0x5a6881["_v"]("平均")]), _0x21098c("span", [_0x5a6881["_v"]("最高")]), _0x21098c("span", [_0x5a6881["_v"]("最低")]), _0x21098c("span", [_0x5a6881["_v"]("样本")])]);
+        var v_783 = this,
+          v_784 = v_783._self._c;
+        return v_784("div", {
+          staticClass: "ag-table-row ag-table-head"
+        }, [v_784("span", {
+          staticClass: "ag-col-name"
+        }, [v_783._v("数据点")]), v_784("span", [v_783._v("平均")]), v_784("span", [v_783._v("最高")]), v_784("span", [v_783._v("最低")]), v_784("span", [v_783._v("样本")])]);
       }, function () {
-        var _0x47befc = _0x469fb7,
-          _0x52c9a9 = this["_self"]["_c"];
-        return _0x52c9a9("div", {
-          "staticClass": "ag-insights-head"
-        }, [_0x52c9a9("i", {
-          "staticClass": "ag-insights-dot"
-        }), this["_v"](" 分析结论 ")]);
+        var v_787 = this._self._c;
+        return v_787("div", {
+          staticClass: "ag-insights-head"
+        }, [v_787("i", {
+          staticClass: "ag-insights-dot"
+        }), this._v(" 分析结论 ")]);
       }, function () {
-        var _0x16eb71 = _0x469fb7,
-          _0x3900d9 = this,
-          _0x54552d = _0x3900d9["_self"]["_c"];
-        return _0x54552d("ul", {
-          "staticClass": "ag-empty-list"
-        }, [_0x54552d("li", [_0x54552d("b", [_0x3900d9["_v"]("数据来源")]), _0x3900d9["_v"]("平台历史库中该数据点已记录的采样值")]), _0x54552d("li", [_0x54552d("b", [_0x3900d9["_v"]("指标口径")]), _0x3900d9["_v"]("平均值、极值、波动幅度与趋势变化")]), _0x54552d("li", [_0x54552d("b", [_0x3900d9["_v"]("提示")]), _0x3900d9["_v"]("数据点需在设备里勾选「记录」，否则没有历史数据")])]);
+        var v_789 = this,
+          v_790 = v_789._self._c;
+        return v_790("ul", {
+          staticClass: "ag-empty-list"
+        }, [v_790("li", [v_790("b", [v_789._v("数据来源")]), v_789._v("平台历史库中该数据点已记录的采样值")]), v_790("li", [v_790("b", [v_789._v("指标口径")]), v_789._v("平均值、极值、波动幅度与趋势变化")]), v_790("li", [v_790("b", [v_789._v("提示")]), v_789._v("数据点需在设备里勾选「记录」，否则没有历史数据")])]);
       }, function () {
-        var _0xf04a38 = _0x469fb7,
-          _0xd7910d = this,
-          _0x43dc6d = _0xd7910d["_self"]["_c"];
-        return _0x43dc6d("ul", {
-          "staticClass": "ag-empty-list"
-        }, [_0x43dc6d("li", [_0x43dc6d("b", [_0xd7910d["_v"]("2D 监控画面")]), _0xd7910d["_v"]("设备卡片 / 实时数据表 / 趋势面板")]), _0x43dc6d("li", [_0x43dc6d("b", [_0xd7910d["_v"]("3D 数字孪生")]), _0xd7910d["_v"]("设备模型、材质与场景布局")]), _0x43dc6d("li", [_0x43dc6d("b", [_0xd7910d["_v"]("脚本")]), _0xd7910d["_v"]("数据点读写与逻辑判断")]), _0x43dc6d("li", [_0x43dc6d("b", [_0xd7910d["_v"]("流程编排")]), _0xd7910d["_v"]("触发、条件、处理、动作与异常分支")])]);
-      }], !0x1, null, "12a00d0e", null));
-    _0x23497c["default"] = _0x1db2d1["exports"];
+        var v_793 = this,
+          v_794 = v_793._self._c;
+        return v_794("ul", {
+          staticClass: "ag-empty-list"
+        }, [v_794("li", [v_794("b", [v_793._v("2D 监控画面")]), v_793._v("设备卡片 / 实时数据表 / 趋势面板")]), v_794("li", [v_794("b", [v_793._v("3D 数字孪生")]), v_793._v("设备模型、材质与场景布局")]), v_794("li", [v_794("b", [v_793._v("脚本")]), v_793._v("数据点读写与逻辑判断")]), v_794("li", [v_794("b", [v_793._v("流程编排")]), v_793._v("触发、条件、处理、动作与异常分支")])]);
+      }], !1, null, "12a00d0e", null));
+    arg_44.default = v_79.exports;
   },
-  "6aea": function (_0x5c7699, _0x4e4871, _0x3e3bdf) {
+  "6aea": function (arg_797, arg_798, arg_799) {
     'use strict';
 
-    var _0x984b44 = a33_0x5e9e75;
-    _0x3e3bdf["d"](_0x4e4871, "b", function () {
-      return _0xde9c71;
-    }), _0x3e3bdf["d"](_0x4e4871, "e", function () {
-      return _0x22f552;
-    }), _0x3e3bdf["d"](_0x4e4871, "c", function () {
-      return _0x211444;
-    }), _0x3e3bdf["d"](_0x4e4871, "a", function () {
-      return _0x4ea2fa;
-    }), _0x3e3bdf["d"](_0x4e4871, "d", function () {
-      return _0x35b07d;
-    }), _0x3e3bdf("a9e3");
-    function _0xde9c71() {
-      var _0x242451 = _0x984b44;
+    arg_799.d(arg_798, "b", function () {
+      return v_800;
+    }), arg_799.d(arg_798, "e", function () {
+      return v_801;
+    }), arg_799.d(arg_798, "c", function () {
+      return v_802;
+    }), arg_799.d(arg_798, "a", function () {
+      return v_803;
+    }), arg_799.d(arg_798, "d", function () {
+      return v_804;
+    }), arg_799("a9e3");
+    function v_800() {
       return {
-        "size": 0x104,
-        "divisions": 0x64,
-        "colorCenterLine": "#74d9ef",
-        "colorGrid": "#4f7e89",
-        "backgroundColor": "#e3eeee",
-        "backgroundColor2": "#c7d2ce",
-        "backgroundImage": "",
-        "backgroundMode": "gradient",
-        "sceneEnvironmentPreset": "clearSky",
-        "environmentPreset": "sky",
-        "skyboxEnabled": !0x0,
-        "skyboxPreset": "blueSky",
-        "skyboxImage": "",
-        "skyboxHdri": "",
-        "groundEnabled": !0x0,
-        "groundStyle": "slate",
-        "sectionLength": 0xdc,
-        "sectionWidth": 0x24,
-        "sectionHeight": 0x12,
-        "tunnelRadius": 0x12,
-        "lightingPreset": "day",
-        "floorReflection": "none",
-        "enhanceDepth": !0x0,
-        "modelOptimize": !0x1,
-        "lightSettings": {
-          "envIntensity": 0x1,
-          "ambientColor": "#ffffff",
-          "ambientIntensity": 0x1,
-          "directionalColor": "#ffffff",
-          "directionalIntensity": 0.9
+        size: 260,
+        divisions: 100,
+        colorCenterLine: "#74d9ef",
+        colorGrid: "#4f7e89",
+        backgroundColor: "#e3eeee",
+        backgroundColor2: "#c7d2ce",
+        backgroundImage: "",
+        backgroundMode: "gradient",
+        sceneEnvironmentPreset: "clearSky",
+        environmentPreset: "sky",
+        skyboxEnabled: !0,
+        skyboxPreset: "blueSky",
+        skyboxImage: "",
+        skyboxHdri: "",
+        groundEnabled: !0,
+        groundStyle: "slate",
+        sectionLength: 220,
+        sectionWidth: 36,
+        sectionHeight: 18,
+        tunnelRadius: 18,
+        lightingPreset: "day",
+        floorReflection: "none",
+        enhanceDepth: !0,
+        modelOptimize: !1,
+        lightSettings: {
+          envIntensity: 1,
+          ambientColor: "#ffffff",
+          ambientIntensity: 1,
+          directionalColor: "#ffffff",
+          directionalIntensity: 0.9
         }
       };
     }
-    function _0x22f552(_0x1cacae, _0x4d818c) {
-      var _0x55961d = _0x984b44,
-        _0xfa8ef0 = {
-          "size": 0x104,
-          "divisions": 0x64,
-          "colorCenterLine": "#74d9ef",
-          "colorGrid": "#4f7e89",
-          "backgroundColor": "#e3eeee",
-          "backgroundColor2": "#c7d2ce",
-          "backgroundImage": "",
-          "backgroundMode": "gradient",
-          "sceneEnvironmentPreset": "clearSky",
-          "environmentPreset": "sky",
-          "skyboxEnabled": !0x0,
-          "skyboxPreset": "blueSky",
-          "skyboxImage": "",
-          "skyboxHdri": "",
-          "groundEnabled": !0x0,
-          "groundStyle": "slate",
-          "sectionLength": 0xdc,
-          "sectionWidth": 0x24,
-          "sectionHeight": 0x12,
-          "tunnelRadius": 0x12,
-          "lightingPreset": "day",
-          "floorReflection": "none",
-          "enhanceDepth": !0x0,
-          "modelOptimize": !0x1,
-          "lightSettings": {
-            "envIntensity": 0x1,
-            "ambientColor": "#ffffff",
-            "ambientIntensity": 0x1,
-            "directionalColor": "#ffffff",
-            "directionalIntensity": 0.9
+    function v_801(arg_813, arg_814) {
+      var v_815 = {
+          size: 260,
+          divisions: 100,
+          colorCenterLine: "#74d9ef",
+          colorGrid: "#4f7e89",
+          backgroundColor: "#e3eeee",
+          backgroundColor2: "#c7d2ce",
+          backgroundImage: "",
+          backgroundMode: "gradient",
+          sceneEnvironmentPreset: "clearSky",
+          environmentPreset: "sky",
+          skyboxEnabled: !0,
+          skyboxPreset: "blueSky",
+          skyboxImage: "",
+          skyboxHdri: "",
+          groundEnabled: !0,
+          groundStyle: "slate",
+          sectionLength: 220,
+          sectionWidth: 36,
+          sectionHeight: 18,
+          tunnelRadius: 18,
+          lightingPreset: "day",
+          floorReflection: "none",
+          enhanceDepth: !0,
+          modelOptimize: !1,
+          lightSettings: {
+            envIntensity: 1,
+            ambientColor: "#ffffff",
+            ambientIntensity: 1,
+            directionalColor: "#ffffff",
+            directionalIntensity: 0.9
           }
         },
-        _0xc4c466 = _0x4d818c || {},
-        _0x384983 = Object["assign"]({}, _0xfa8ef0, _0x1cacae || {}),
-        _0x42f082 = 0x64 === _0xc4c466["gridSize"] || 0x64 === _0xc4c466["size"],
-        _0x22ac01 = 0x32 === _0xc4c466["gridDivisions"] || 0x32 === _0xc4c466["divisions"],
-        _0x4df8e5 = "#cfd9d3" === _0xc4c466["gridColorGrid"] || "#cfd9d3" === _0xc4c466["colorGrid"] || "#dbe2df" === _0xc4c466["gridColorGrid"] || "#dbe2df" === _0xc4c466["colorGrid"] || "#cccccc" === _0xc4c466["gridColorGrid"] || "#cccccc" === _0xc4c466["colorGrid"],
-        _0x1545f6 = "#b8c3bd" === _0xc4c466["gridColorCenterLine"] || "#b8c3bd" === _0xc4c466["colorCenterLine"] || "#c8d1ce" === _0xc4c466["gridColorCenterLine"] || "#c8d1ce" === _0xc4c466["colorCenterLine"] || "#111111" === _0xc4c466["gridColorCenterLine"] || "#111111" === _0xc4c466["colorCenterLine"],
-        _0x831ff5 = "#9daf9f" === _0xc4c466["backgroundColor2"];
-      return (_0xc4c466["backgroundColor"] && (_0x384983["backgroundColor"] = _0xc4c466["backgroundColor"]), _0xc4c466["backgroundColor2"] && (_0x384983["backgroundColor2"] = _0x831ff5 ? _0xfa8ef0["backgroundColor2"] : _0xc4c466["backgroundColor2"]), void 0x0 !== _0xc4c466["backgroundImage"] && (_0x384983["backgroundImage"] = _0xc4c466["backgroundImage"]), _0xc4c466["backgroundMode"] && (_0x384983["backgroundMode"] = _0xc4c466["backgroundMode"]), _0xc4c466["sceneEnvironmentPreset"] && (_0x384983["sceneEnvironmentPreset"] = _0xc4c466["sceneEnvironmentPreset"]), _0xc4c466["environmentPreset"] && (_0x384983["environmentPreset"] = _0xc4c466["environmentPreset"]), void 0x0 !== _0xc4c466["skyboxEnabled"] && (_0x384983["skyboxEnabled"] = _0xc4c466["skyboxEnabled"]), _0xc4c466["skyboxPreset"]) && (_0x384983["skyboxPreset"] = ["blueSky", "sunsetGlow", "deepNight", "customImage", "customHdri"]["indexOf"](_0xc4c466["skyboxPreset"]) >= 0x0 ? _0xc4c466["skyboxPreset"] : _0xfa8ef0["skyboxPreset"]), (void 0x0 !== _0xc4c466["skyboxImage"] && (_0x384983["skyboxImage"] = _0xc4c466["skyboxImage"]), void 0x0 !== _0xc4c466["skyboxHdri"] && (_0x384983["skyboxHdri"] = _0xc4c466["skyboxHdri"]), void 0x0 !== _0xc4c466["groundEnabled"] && (_0x384983["groundEnabled"] = _0xc4c466["groundEnabled"]), _0xc4c466["groundStyle"]) && (_0x384983["groundStyle"] = ["slate", "sand", "oceanDark"]["indexOf"](_0xc4c466["groundStyle"]) >= 0x0 ? _0xc4c466["groundStyle"] : _0xfa8ef0["groundStyle"]), void 0x0 !== _0xc4c466["sectionLength"] && (_0x384983["sectionLength"] = _0xc4c466["sectionLength"]), void 0x0 !== _0xc4c466["sectionWidth"] && (_0x384983["sectionWidth"] = _0xc4c466["sectionWidth"]), void 0x0 !== _0xc4c466["sectionHeight"] && (_0x384983["sectionHeight"] = _0xc4c466["sectionHeight"]), void 0x0 !== _0xc4c466["tunnelRadius"] && (_0x384983["tunnelRadius"] = _0xc4c466["tunnelRadius"]), _0xc4c466["lightingPreset"] && (_0x384983["lightingPreset"] = _0xc4c466["lightingPreset"]), _0xc4c466["floorReflection"] && (_0x384983["floorReflection"] = _0xc4c466["floorReflection"]), void 0x0 !== _0xc4c466["enhanceDepth"] && (_0x384983["enhanceDepth"] = _0xc4c466["enhanceDepth"]), void 0x0 !== _0xc4c466["modelOptimize"] && (_0x384983["modelOptimize"] = _0xc4c466["modelOptimize"]), void 0x0 !== _0xc4c466["size"] && (_0x384983["size"] = _0x42f082 ? _0xfa8ef0["size"] : _0xc4c466["size"]), void 0x0 !== _0xc4c466["divisions"] && (_0x384983["divisions"] = _0x22ac01 ? _0xfa8ef0["divisions"] : _0xc4c466["divisions"]), _0xc4c466["colorCenterLine"] && (_0x384983["colorCenterLine"] = _0x1545f6 ? _0xfa8ef0["colorCenterLine"] : _0xc4c466["colorCenterLine"]), _0xc4c466["colorGrid"] && (_0x384983["colorGrid"] = _0x4df8e5 ? _0xfa8ef0["colorGrid"] : _0xc4c466["colorGrid"]), void 0x0 !== _0xc4c466["gridSize"] && (_0x384983["size"] = _0x42f082 ? _0xfa8ef0["size"] : _0xc4c466["gridSize"]), void 0x0 !== _0xc4c466["gridDivisions"] && (_0x384983["divisions"] = _0x22ac01 ? _0xfa8ef0["divisions"] : _0xc4c466["gridDivisions"]), _0xc4c466["gridColorCenterLine"] && (_0x384983["colorCenterLine"] = _0x1545f6 ? _0xfa8ef0["colorCenterLine"] : _0xc4c466["gridColorCenterLine"]), _0xc4c466["gridColorGrid"] && (_0x384983["colorGrid"] = _0x4df8e5 ? _0xfa8ef0["colorGrid"] : _0xc4c466["gridColorGrid"]), _0xc4c466["lightSettings"] && (_0x384983["lightSettings"] = _0xc4c466["lightSettings"]), _0x384983;
+        v_816 = arg_814 || {},
+        v_817 = Object.assign({}, v_815, arg_813 || {}),
+        v_818 = 100 === v_816.gridSize || 100 === v_816.size,
+        v_819 = 50 === v_816.gridDivisions || 50 === v_816.divisions,
+        v_820 = "#cfd9d3" === v_816.gridColorGrid || "#cfd9d3" === v_816.colorGrid || "#dbe2df" === v_816.gridColorGrid || "#dbe2df" === v_816.colorGrid || "#cccccc" === v_816.gridColorGrid || "#cccccc" === v_816.colorGrid,
+        v_821 = "#b8c3bd" === v_816.gridColorCenterLine || "#b8c3bd" === v_816.colorCenterLine || "#c8d1ce" === v_816.gridColorCenterLine || "#c8d1ce" === v_816.colorCenterLine || "#111111" === v_816.gridColorCenterLine || "#111111" === v_816.colorCenterLine,
+        v_822 = "#9daf9f" === v_816.backgroundColor2;
+      return (v_816.backgroundColor && (v_817.backgroundColor = v_816.backgroundColor), v_816.backgroundColor2 && (v_817.backgroundColor2 = v_822 ? v_815.backgroundColor2 : v_816.backgroundColor2), void 0 !== v_816.backgroundImage && (v_817.backgroundImage = v_816.backgroundImage), v_816.backgroundMode && (v_817.backgroundMode = v_816.backgroundMode), v_816.sceneEnvironmentPreset && (v_817.sceneEnvironmentPreset = v_816.sceneEnvironmentPreset), v_816.environmentPreset && (v_817.environmentPreset = v_816.environmentPreset), void 0 !== v_816.skyboxEnabled && (v_817.skyboxEnabled = v_816.skyboxEnabled), v_816.skyboxPreset) && (v_817.skyboxPreset = ["blueSky", "sunsetGlow", "deepNight", "customImage", "customHdri"].indexOf(v_816.skyboxPreset) >= 0 ? v_816.skyboxPreset : v_815.skyboxPreset), (void 0 !== v_816.skyboxImage && (v_817.skyboxImage = v_816.skyboxImage), void 0 !== v_816.skyboxHdri && (v_817.skyboxHdri = v_816.skyboxHdri), void 0 !== v_816.groundEnabled && (v_817.groundEnabled = v_816.groundEnabled), v_816.groundStyle) && (v_817.groundStyle = ["slate", "sand", "oceanDark"].indexOf(v_816.groundStyle) >= 0 ? v_816.groundStyle : v_815.groundStyle), void 0 !== v_816.sectionLength && (v_817.sectionLength = v_816.sectionLength), void 0 !== v_816.sectionWidth && (v_817.sectionWidth = v_816.sectionWidth), void 0 !== v_816.sectionHeight && (v_817.sectionHeight = v_816.sectionHeight), void 0 !== v_816.tunnelRadius && (v_817.tunnelRadius = v_816.tunnelRadius), v_816.lightingPreset && (v_817.lightingPreset = v_816.lightingPreset), v_816.floorReflection && (v_817.floorReflection = v_816.floorReflection), void 0 !== v_816.enhanceDepth && (v_817.enhanceDepth = v_816.enhanceDepth), void 0 !== v_816.modelOptimize && (v_817.modelOptimize = v_816.modelOptimize), void 0 !== v_816.size && (v_817.size = v_818 ? v_815.size : v_816.size), void 0 !== v_816.divisions && (v_817.divisions = v_819 ? v_815.divisions : v_816.divisions), v_816.colorCenterLine && (v_817.colorCenterLine = v_821 ? v_815.colorCenterLine : v_816.colorCenterLine), v_816.colorGrid && (v_817.colorGrid = v_820 ? v_815.colorGrid : v_816.colorGrid), void 0 !== v_816.gridSize && (v_817.size = v_818 ? v_815.size : v_816.gridSize), void 0 !== v_816.gridDivisions && (v_817.divisions = v_819 ? v_815.divisions : v_816.gridDivisions), v_816.gridColorCenterLine && (v_817.colorCenterLine = v_821 ? v_815.colorCenterLine : v_816.gridColorCenterLine), v_816.gridColorGrid && (v_817.colorGrid = v_820 ? v_815.colorGrid : v_816.gridColorGrid), v_816.lightSettings && (v_817.lightSettings = v_816.lightSettings), v_817;
     }
-    function _0x211444(_0x4e69a8) {
-      var _0x3ce63f = _0x984b44,
-        _0x28aaca = {
-          "sky": {
-            "backgroundColor": "#e8f5ff",
-            "backgroundColor2": "#b7ddff"
-          },
-          "sunset": {
-            "backgroundColor": "#fff0d9",
-            "backgroundColor2": "#ffb36f"
-          },
-          "ocean": {
-            "backgroundColor": "#e5fbff",
-            "backgroundColor2": "#8fd8ef"
-          },
-          "forest": {
-            "backgroundColor": "#ecf8ed",
-            "backgroundColor2": "#9fd6ad"
-          },
-          "twilight": {
-            "backgroundColor": "#f0ecff",
-            "backgroundColor2": "#b6a7ff"
-          },
-          "night": {
-            "backgroundColor": "#101827",
-            "backgroundColor2": "#273452"
-          }
-        };
-      return _0x28aaca[_0x4e69a8] || _0x28aaca["sky"];
+    function v_802(arg_833) {
+      var v_834 = {
+        sky: {
+          backgroundColor: "#e8f5ff",
+          backgroundColor2: "#b7ddff"
+        },
+        sunset: {
+          backgroundColor: "#fff0d9",
+          backgroundColor2: "#ffb36f"
+        },
+        ocean: {
+          backgroundColor: "#e5fbff",
+          backgroundColor2: "#8fd8ef"
+        },
+        forest: {
+          backgroundColor: "#ecf8ed",
+          backgroundColor2: "#9fd6ad"
+        },
+        twilight: {
+          backgroundColor: "#f0ecff",
+          backgroundColor2: "#b6a7ff"
+        },
+        night: {
+          backgroundColor: "#101827",
+          backgroundColor2: "#273452"
+        }
+      };
+      return v_834[arg_833] || v_834.sky;
     }
-    function _0x4ea2fa() {
+    function v_803() {
       return {
-        "cameraPosition": {
-          "x": 0x22,
-          "y": 0x10,
-          "z": 0x2a
+        cameraPosition: {
+          x: 34,
+          y: 16,
+          z: 42
         },
-        "cameraTarget": {
-          "x": 0x0,
-          "y": 0x0,
-          "z": 0x0
+        cameraTarget: {
+          x: 0,
+          y: 0,
+          z: 0
         },
-        "cameraFov": 0x2d
+        cameraFov: 45
       };
     }
-    function _0x35b07d(_0x1d5676) {
-      var _0x1e7bc0 = _0x984b44;
-      if (!_0x1d5676 || !_0x1d5676["cameraPosition"]) return !0x0;
-      var _0x2dfded = _0x1d5676["cameraPosition"],
-        _0x552fcf = _0x1d5676["cameraTarget"] || {};
-      return Math["abs"](Number(_0x2dfded["x"]) - 0x6) < 0.001 && Math["abs"](Number(_0x2dfded["y"]) - 0x5) < 0.001 && Math["abs"](Number(_0x2dfded["z"]) - 0x8) < 0.001 && Math["abs"](Number(_0x552fcf["x"] || 0x0)) < 0.001 && Math["abs"](Number(_0x552fcf["y"] || 0x0)) < 0.001 && Math["abs"](Number(_0x552fcf["z"] || 0x0)) < 0.001;
+    function v_804(arg_837) {
+      if (!arg_837 || !arg_837.cameraPosition) return !0;
+      var v_838 = arg_837.cameraPosition,
+        v_839 = arg_837.cameraTarget || {};
+      return Math.abs(Number(v_838.x) - 6) < 0.001 && Math.abs(Number(v_838.y) - 5) < 0.001 && Math.abs(Number(v_838.z) - 8) < 0.001 && Math.abs(Number(v_839.x || 0)) < 0.001 && Math.abs(Number(v_839.y || 0)) < 0.001 && Math.abs(Number(v_839.z || 0)) < 0.001;
     }
   },
-  0x2327: function (_0x161de7, _0x8a55de, _0x2ce7e6) {
+  8999: function (arg_843, arg_844, arg_845) {
     'use strict';
 
-    var _0x2f660b = a33_0x5e9e75;
-    _0x2ce7e6["d"](_0x8a55de, "c", function () {
-      return _0x3d257d;
-    }), _0x2ce7e6["d"](_0x8a55de, "b", function () {
-      return _0x36192a;
-    }), _0x2ce7e6["d"](_0x8a55de, "a", function () {
-      return _0x3b4eaf;
+    arg_845.d(arg_844, "c", function () {
+      return v_850;
+    }), arg_845.d(arg_844, "b", function () {
+      return v_851;
+    }), arg_845.d(arg_844, "a", function () {
+      return v_852;
     });
-    var _0x39bb55 = _0x2ce7e6("53ca"),
-      _0x5d7f0a = (_0x2ce7e6("d9e2"), _0x2ce7e6("14d9"), _0x2ce7e6("fb6a"), _0x2ce7e6("b0c0"), _0x2ce7e6("a9e3"), _0x2ce7e6("f00c"), _0x2ce7e6("b64b"), _0x2ce7e6("d3b7"), _0x2ce7e6("ac1f"), _0x2ce7e6("00b4"), _0x2ce7e6("5319"), _0x2ce7e6("498a"), _0x2ce7e6("0643"), _0x2ce7e6("76d6"), _0x2ce7e6("4e3e"), _0x2ce7e6("159b"), 0x780),
-      _0x5db972 = 0x438;
-    function _0x70115b(_0x427954) {
-      var _0x59afca = _0x2f660b,
-        _0x4bd712 = arguments["length"] > 0x1 && void 0x0 !== arguments[0x1] ? arguments[0x1] : 0xc8,
-        _0x40e351 = String(null == _0x427954 ? "" : _0x427954)["replace"](/\s+/g, " ")["trim"]();
-      return _0x40e351["length"] > _0x4bd712 ? _0x40e351["slice"](0x0, _0x4bd712) + "…" : _0x40e351;
+    var v_846 = arg_845("53ca"),
+      v_847 = (arg_845("d9e2"), arg_845("14d9"), arg_845("fb6a"), arg_845("b0c0"), arg_845("a9e3"), arg_845("f00c"), arg_845("b64b"), arg_845("d3b7"), arg_845("ac1f"), arg_845("00b4"), arg_845("5319"), arg_845("498a"), arg_845("0643"), arg_845("76d6"), arg_845("4e3e"), arg_845("159b"), 1920),
+      v_848 = 1080;
+    function v_849(arg_863) {
+      var v_864 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 200,
+        v_865 = String(null == arg_863 ? "" : arg_863).replace(/\s+/g, " ").trim();
+      return v_865.length > v_864 ? v_865.slice(0, v_864) + "…" : v_865;
     }
-    function _0x3d257d(_0x4160ec) {
-      var _0x1e5a7d = _0x2f660b,
-        _0x441d25 = String(null == _0x4160ec ? "" : _0x4160ec),
-        _0x3791c1 = function (_0x11f0d9) {
-          var _0x3c302b = a33_0x3816,
-            _0x30b9f4 = String(null == _0x11f0d9 ? "" : _0x11f0d9)["replace"](/```(?:json)?/gi, "")["replace"](/```/g, ""),
-            _0x1d00d5 = _0x30b9f4["indexOf"]("{");
-          if (_0x1d00d5 < 0x0) return null;
-          for (var _0xf9398e = 0x0, _0xf8aa0d = !0x1, _0x3f9df2 = !0x1, _0xea638b = _0x1d00d5; _0xea638b < _0x30b9f4["length"]; _0xea638b += 0x1) {
-            var _0x1a51f6 = _0x30b9f4[_0xea638b];
-            if (_0xf8aa0d) _0x3f9df2 ? _0x3f9df2 = !0x1 : "\\" === _0x1a51f6 ? _0x3f9df2 = !0x0 : "\"" === _0x1a51f6 && (_0xf8aa0d = !0x1);else {
-              if ("\"" === _0x1a51f6) _0xf8aa0d = !0x0;else {
-                if ("{" === _0x1a51f6) _0xf9398e += 0x1;else {
-                  if ("}" === _0x1a51f6 && 0x0 == (_0xf9398e -= 0x1)) return _0x30b9f4["slice"](_0x1d00d5, _0xea638b + 0x1);
+    function v_850(arg_869) {
+      var v_870 = String(null == arg_869 ? "" : arg_869),
+        v_871 = function (arg_879) {
+          var v_880 = String(null == arg_879 ? "" : arg_879).replace(/```(?:json)?/gi, "").replace(/```/g, ""),
+            v_881 = v_880.indexOf("{");
+          if (v_881 < 0) return null;
+          for (var v_882 = 0, v_883 = !1, v_884 = !1, v_885 = v_881; v_885 < v_880.length; v_885 += 1) {
+            var v_886 = v_880[v_885];
+            if (v_883) v_884 ? v_884 = !1 : "\\" === v_886 ? v_884 = !0 : "\"" === v_886 && (v_883 = !1);else {
+              if ("\"" === v_886) v_883 = !0;else {
+                if ("{" === v_886) v_882 += 1;else {
+                  if ("}" === v_886 && 0 == (v_882 -= 1)) return v_880.slice(v_881, v_885 + 1);
                 }
               }
             }
           }
           return null;
-        }(_0x441d25);
-      if (!_0x3791c1) throw new Error("AI 输出没有完整的 JSON 对象（可能被长度上限截断或返回了非 JSON 文本）：" + _0x70115b(_0x441d25));
+        }(v_870);
+      if (!v_871) throw new Error("AI 输出没有完整的 JSON 对象（可能被长度上限截断或返回了非 JSON 文本）：" + v_849(v_870));
       try {
-        return JSON["parse"](_0x3791c1);
-      } catch (_0xc97efd) {
+        return JSON.parse(v_871);
+      } catch (v_895) {
         try {
-          var _0x411268 = function (_0x426f99) {
-            var _0x4d337b = _0x1e5a7d;
-            for (var _0x56e864 = "", _0x43b153 = !0x1, _0x28e15f = !0x1, _0x340de9 = 0x0; _0x340de9 < _0x426f99["length"]; _0x340de9 += 0x1) {
-              var _0x5356b1 = _0x426f99[_0x340de9];
-              if (_0x43b153) _0x56e864 += _0x5356b1, _0x28e15f ? _0x28e15f = !0x1 : "\\" === _0x5356b1 ? _0x28e15f = !0x0 : "\"" === _0x5356b1 && (_0x43b153 = !0x1);else {
-                if ("\"" !== _0x5356b1) {
-                  if ("," === _0x5356b1) {
-                    for (var _0x32c012 = _0x340de9 + 0x1; _0x32c012 < _0x426f99["length"] && /\s/["test"](_0x426f99[_0x32c012]);) _0x32c012 += 0x1;
-                    if ("}" === _0x426f99[_0x32c012] || "]" === _0x426f99[_0x32c012]) continue;
+          var v_872 = function (arg_897) {
+            for (var v_898 = "", v_899 = !1, v_900 = !1, v_901 = 0; v_901 < arg_897.length; v_901 += 1) {
+              var v_902 = arg_897[v_901];
+              if (v_899) v_898 += v_902, v_900 ? v_900 = !1 : "\\" === v_902 ? v_900 = !0 : "\"" === v_902 && (v_899 = !1);else {
+                if ("\"" !== v_902) {
+                  if ("," === v_902) {
+                    for (var v_903 = v_901 + 1; v_903 < arg_897.length && /\s/.test(arg_897[v_903]);) v_903 += 1;
+                    if ("}" === arg_897[v_903] || "]" === arg_897[v_903]) continue;
                   }
-                  _0x56e864 += _0x5356b1;
-                } else _0x43b153 = !0x0, _0x56e864 += _0x5356b1;
+                  v_898 += v_902;
+                } else v_899 = !0, v_898 += v_902;
               }
             }
-            return _0x56e864;
-          }(_0x3791c1);
-          return JSON["parse"](_0x411268);
-        } catch (_0x59efcd) {}
-        var _0xa750dd = _0xc97efd && _0xc97efd["message"] ? _0xc97efd["message"] : String(_0xc97efd);
-        throw new Error("AI 输出 JSON 语法错误：" + _0xa750dd + "；片段：" + _0x70115b(_0x3791c1));
+            return v_898;
+          }(v_871);
+          return JSON.parse(v_872);
+        } catch (v_911) {}
+        var v_873 = v_895 && v_895.message ? v_895.message : String(v_895);
+        throw new Error("AI 输出 JSON 语法错误：" + v_873 + "；片段：" + v_849(v_871));
       }
     }
-    function _0x36192a(_0x49137c) {
-      var _0xe02d03 = _0x2f660b,
-        _0x15083e = _0x49137c && _0x49137c["data"] && "object" === Object(_0x39bb55["a"])(_0x49137c["data"]) ? _0x49137c["data"] : _0x49137c || {};
-      if (void 0x0 !== _0x15083e["code"] && 0x0 !== _0x15083e["code"] && "0" !== _0x15083e["code"]) throw new Error(_0x15083e["msg"] || "后端返回错误码 " + _0x15083e["code"]);
-      var _0x765d3f = void 0x0 !== _0x15083e["result"] ? _0x15083e["result"] : _0x15083e;
-      if ("string" == typeof _0x765d3f && (_0x765d3f = _0x3d257d(_0x765d3f)), !_0x765d3f || "object" !== Object(_0x39bb55["a"])(_0x765d3f)) throw new Error("AI 返回内容为空");
-      if (_0x765d3f["components"] && Array["isArray"](_0x765d3f["components"]["cells"]) || !_0x765d3f["data"] || !_0x765d3f["data"]["components"] || !Array["isArray"](_0x765d3f["data"]["components"]["cells"]) || (_0x765d3f = _0x765d3f["data"]), !_0x765d3f["components"] || !Array["isArray"](_0x765d3f["components"]["cells"]) || 0x0 === _0x765d3f["components"]["cells"]["length"]) throw new Error("AI 返回内容缺少 components.cells");
-      return _0x765d3f;
+    function v_851(arg_913) {
+      var v_914 = arg_913 && arg_913.data && "object" === Object(v_846.a)(arg_913.data) ? arg_913.data : arg_913 || {};
+      if (void 0 !== v_914.code && 0 !== v_914.code && "0" !== v_914.code) throw new Error(v_914.msg || "后端返回错误码 " + v_914.code);
+      var v_915 = void 0 !== v_914.result ? v_914.result : v_914;
+      if ("string" == typeof v_915 && (v_915 = v_850(v_915)), !v_915 || "object" !== Object(v_846.a)(v_915)) throw new Error("AI 返回内容为空");
+      if (v_915.components && Array.isArray(v_915.components.cells) || !v_915.data || !v_915.data.components || !Array.isArray(v_915.data.components.cells) || (v_915 = v_915.data), !v_915.components || !Array.isArray(v_915.components.cells) || 0 === v_915.components.cells.length) throw new Error("AI 返回内容缺少 components.cells");
+      return v_915;
     }
-    function _0x3b4eaf(_0x37db51, _0x97effd) {
-      var _0x9c432 = _0x2f660b,
-        _0xba879c = _0x37db51 && _0x37db51["layer"] || {},
-        _0x5519cf = Number(_0x97effd && _0x97effd["width"]) || Number(_0xba879c["width"]) || _0x5d7f0a,
-        _0x5899ef = Number(_0x97effd && _0x97effd["height"]) || Number(_0xba879c["height"]) || _0x5db972,
-        _0x37051a = _0x37db51 && _0x37db51["components"] && Array["isArray"](_0x37db51["components"]["cells"]) ? _0x37db51["components"]["cells"] : [],
-        _0x311168 = [],
-        _0x4d4949 = [],
-        _0x48aad6 = [];
-      return _0x37051a["forEach"](function (_0x45bad2, _0x185295) {
-        var _0x3bec2f = _0x9c432,
-          _0x4e62c3 = _0x45bad2 && (_0x45bad2["name"] || _0x45bad2["shape"]) || "第 " + (_0x185295 + 0x1) + " 个组件";
-        if (_0x45bad2 && "object" === Object(_0x39bb55["a"])(_0x45bad2) && _0x45bad2["shape"]) {
-          var _0x2269a4 = Number(_0x45bad2["x"]),
-            _0xd400de = Number(_0x45bad2["y"]),
-            _0x3761bd = Number(_0x45bad2["width"]),
-            _0x25f673 = Number(_0x45bad2["height"]);
-          if (![_0x2269a4, _0xd400de, _0x3761bd, _0x25f673]["every"](Number["isFinite"]) || _0x3761bd <= 0x0 || _0x25f673 <= 0x0) _0x48aad6["push"](_0x4e62c3);else {
-            var _0x363ffd = Math["min"](_0x3761bd, _0x5519cf),
-              _0x1ca6c8 = Math["min"](_0x25f673, _0x5899ef),
-              _0x3f0eab = Math["min"](Math["max"](0x0, _0x2269a4), _0x5519cf - _0x363ffd),
-              _0x3f02d8 = Math["min"](Math["max"](0x0, _0xd400de), _0x5899ef - _0x1ca6c8);
-            _0x3f0eab === _0x2269a4 && _0x3f02d8 === _0xd400de && _0x363ffd === _0x3761bd && _0x1ca6c8 === _0x25f673 || _0x4d4949["push"](_0x4e62c3), _0x45bad2["x"] = _0x3f0eab, _0x45bad2["y"] = _0x3f02d8, _0x45bad2["width"] = _0x363ffd, _0x45bad2["height"] = _0x1ca6c8, _0x45bad2["position"] && "object" === Object(_0x39bb55["a"])(_0x45bad2["position"]) && (_0x45bad2["position"]["x"] = _0x3f0eab, _0x45bad2["position"]["y"] = _0x3f02d8), _0x45bad2["size"] && "object" === Object(_0x39bb55["a"])(_0x45bad2["size"]) && (_0x45bad2["size"]["width"] = _0x363ffd, _0x45bad2["size"]["height"] = _0x1ca6c8);
-            var _0x1cbb29 = _0x45bad2["data"] && _0x45bad2["data"]["detail"] && _0x45bad2["data"]["detail"]["style"] ? _0x45bad2["data"]["detail"]["style"]["position"] : null;
-            _0x1cbb29 && "object" === Object(_0x39bb55["a"])(_0x1cbb29) && (_0x1cbb29["x"] = _0x3f0eab, _0x1cbb29["y"] = _0x3f02d8, _0x1cbb29["w"] = _0x363ffd, _0x1cbb29["h"] = _0x1ca6c8), _0x311168["push"](_0x45bad2);
+    function v_852(arg_919, arg_920) {
+      var v_921 = arg_919 && arg_919.layer || {},
+        v_922 = Number(arg_920 && arg_920.width) || Number(v_921.width) || v_847,
+        v_923 = Number(arg_920 && arg_920.height) || Number(v_921.height) || v_848,
+        v_924 = arg_919 && arg_919.components && Array.isArray(arg_919.components.cells) ? arg_919.components.cells : [],
+        v_925 = [],
+        v_926 = [],
+        v_927 = [];
+      return v_924.forEach(function (arg_937, arg_938) {
+        var v_939 = arg_937 && (arg_937.name || arg_937.shape) || "第 " + (arg_938 + 1) + " 个组件";
+        if (arg_937 && "object" === Object(v_846.a)(arg_937) && arg_937.shape) {
+          var v_940 = Number(arg_937.x),
+            v_941 = Number(arg_937.y),
+            v_942 = Number(arg_937.width),
+            v_943 = Number(arg_937.height);
+          if (![v_940, v_941, v_942, v_943].every(Number.isFinite) || v_942 <= 0 || v_943 <= 0) v_927.push(v_939);else {
+            var v_944 = Math.min(v_942, v_922),
+              v_945 = Math.min(v_943, v_923),
+              v_946 = Math.min(Math.max(0, v_940), v_922 - v_944),
+              v_947 = Math.min(Math.max(0, v_941), v_923 - v_945);
+            v_946 === v_940 && v_947 === v_941 && v_944 === v_942 && v_945 === v_943 || v_926.push(v_939), arg_937.x = v_946, arg_937.y = v_947, arg_937.width = v_944, arg_937.height = v_945, arg_937.position && "object" === Object(v_846.a)(arg_937.position) && (arg_937.position.x = v_946, arg_937.position.y = v_947), arg_937.size && "object" === Object(v_846.a)(arg_937.size) && (arg_937.size.width = v_944, arg_937.size.height = v_945);
+            var v_948 = arg_937.data && arg_937.data.detail && arg_937.data.detail.style ? arg_937.data.detail.style.position : null;
+            v_948 && "object" === Object(v_846.a)(v_948) && (v_948.x = v_946, v_948.y = v_947, v_948.w = v_944, v_948.h = v_945), v_925.push(arg_937);
           }
-        } else _0x48aad6["push"](_0x4e62c3);
-      }), _0x37db51["components"]["cells"] = _0x311168, {
-        "payload": _0x37db51,
-        "clamped": _0x4d4949,
-        "dropped": _0x48aad6
+        } else v_927.push(v_939);
+      }), arg_919.components.cells = v_925, {
+        payload: arg_919,
+        clamped: v_926,
+        dropped: v_927
       };
     }
   },
-  "9e61": function (_0x48295c, _0x523595, _0x10fb05) {
+  "9e61": function (arg_961, arg_962, arg_963) {
     'use strict';
 
-    _0x10fb05("0b45");
+    arg_963("0b45");
   },
-  "c2ec": function (_0x14c694, _0x39b034, _0x109d4b) {
+  c2ec: function (arg_967, arg_968, arg_969) {
     'use strict';
 
-    var _0x195d28 = a33_0x5e9e75;
-    _0x109d4b["d"](_0x39b034, "b", function () {
-      return _0x560c4a;
-    }), _0x109d4b["d"](_0x39b034, "p", function () {
-      return _0x39c6ad;
-    }), _0x109d4b["d"](_0x39b034, "f", function () {
-      return _0x1425df;
-    }), _0x109d4b["d"](_0x39b034, "q", function () {
-      return _0x17360b;
-    }), _0x109d4b["d"](_0x39b034, "r", function () {
-      return _0x2d8434;
-    }), _0x109d4b["d"](_0x39b034, "a", function () {
-      return _0x563694;
-    }), _0x109d4b["d"](_0x39b034, "o", function () {
-      return _0x322d19;
-    }), _0x109d4b["d"](_0x39b034, "g", function () {
-      return _0x10eae3;
-    }), _0x109d4b["d"](_0x39b034, "h", function () {
-      return _0x170bee;
-    }), _0x109d4b["d"](_0x39b034, "c", function () {
-      return _0x489d67;
-    }), _0x109d4b["d"](_0x39b034, "e", function () {
-      return _0x30f02b;
-    }), _0x109d4b["d"](_0x39b034, "k", function () {
-      return _0x3fc2b1;
-    }), _0x109d4b["d"](_0x39b034, "i", function () {
-      return _0xa5b867;
-    }), _0x109d4b["d"](_0x39b034, "m", function () {
-      return _0x2ff944;
-    }), _0x109d4b["d"](_0x39b034, "l", function () {
-      return _0x595a29;
-    }), _0x109d4b["d"](_0x39b034, "n", function () {
-      return _0x4fced3;
-    }), _0x109d4b["d"](_0x39b034, "j", function () {
-      return _0x3eb4c6;
-    }), _0x109d4b["d"](_0x39b034, "d", function () {
-      return _0x3580c6;
+    arg_969.d(arg_968, "b", function () {
+      return v_974;
+    }), arg_969.d(arg_968, "p", function () {
+      return v_976;
+    }), arg_969.d(arg_968, "f", function () {
+      return v_978;
+    }), arg_969.d(arg_968, "q", function () {
+      return v_980;
+    }), arg_969.d(arg_968, "r", function () {
+      return v_982;
+    }), arg_969.d(arg_968, "a", function () {
+      return v_984;
+    }), arg_969.d(arg_968, "o", function () {
+      return v_986;
+    }), arg_969.d(arg_968, "g", function () {
+      return v_988;
+    }), arg_969.d(arg_968, "h", function () {
+      return v_990;
+    }), arg_969.d(arg_968, "c", function () {
+      return v_992;
+    }), arg_969.d(arg_968, "e", function () {
+      return v_994;
+    }), arg_969.d(arg_968, "k", function () {
+      return v_996;
+    }), arg_969.d(arg_968, "i", function () {
+      return v_998;
+    }), arg_969.d(arg_968, "m", function () {
+      return v_1000;
+    }), arg_969.d(arg_968, "l", function () {
+      return v_1002;
+    }), arg_969.d(arg_968, "n", function () {
+      return v_1004;
+    }), arg_969.d(arg_968, "j", function () {
+      return v_1006;
+    }), arg_969.d(arg_968, "d", function () {
+      return v_1008;
     });
-    var _0x2e2f7c = _0x109d4b("c7eb"),
-      _0x494ffb = _0x109d4b("1da1"),
-      _0x1dd94f = _0x109d4b("7424"),
-      _0x22596c = _0x109d4b("b775");
-    function _0x560c4a(_0xa7db40) {
-      var _0x5d78f1 = _0x195d28;
-      return _0x395e31["apply"](this, arguments);
+    var v_970 = arg_969("c7eb"),
+      v_971 = arg_969("1da1"),
+      v_972 = arg_969("7424"),
+      v_973 = arg_969("b775");
+    function v_974(arg_1053) {
+      return v_975.apply(this, arguments);
     }
-    function _0x395e31() {
-      var _0x2e5dce = _0x195d28;
-      return (_0x395e31 = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x281df2(_0x37c739) {
-        var _0x187327 = _0x2e5dce;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x32899d) {
-          var _0x22afcd = _0x187327;
-          for (;;) switch (_0x32899d["prev"] = _0x32899d["next"]) {
-            case 0x0:
-              return _0x32899d["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETHISTORYALARMLIST"], _0x22596c["b"]["POST"], _0x37c739, {
-                "timeout": 0x23c34600
+    function v_975() {
+      return (v_975 = Object(v_971.a)(Object(v_970.a)().mark(function v_1056(arg_1055) {
+        return Object(v_970.a)().wrap(function (arg_1059) {
+          for (;;) switch (arg_1059.prev = arg_1059.next) {
+            case 0:
+              return arg_1059.abrupt("return", Object(v_973.g)(v_972.GETHISTORYALARMLIST, v_973.b.POST, arg_1055, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x32899d["stop"]();
+              return arg_1059.stop();
           }
-        }, _0x281df2);
-      })))["apply"](this, arguments);
+        }, v_1056);
+      }))).apply(this, arguments);
     }
-    function _0x39c6ad(_0x110c47) {
-      var _0x233a38 = _0x195d28;
-      return _0x456a7f["apply"](this, arguments);
+    function v_976(arg_1061) {
+      return v_977.apply(this, arguments);
     }
-    function _0x456a7f() {
-      var _0x23be66 = _0x195d28;
-      return (_0x456a7f = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x3b531a(_0x274542) {
-        var _0x5f0148 = _0x23be66;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0xc0a489) {
-          var _0x4023e9 = _0x5f0148;
-          for (;;) switch (_0xc0a489["prev"] = _0xc0a489["next"]) {
-            case 0x0:
-              return _0xc0a489["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETVIDEOALARMHISTORYLIST"], _0x22596c["b"]["POST"], _0x274542, {
-                "timeout": 0x927c0
+    function v_977() {
+      return (v_977 = Object(v_971.a)(Object(v_970.a)().mark(function v_1064(arg_1063) {
+        return Object(v_970.a)().wrap(function (arg_1067) {
+          for (;;) switch (arg_1067.prev = arg_1067.next) {
+            case 0:
+              return arg_1067.abrupt("return", Object(v_973.g)(v_972.GETVIDEOALARMHISTORYLIST, v_973.b.POST, arg_1063, {
+                timeout: 600000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0xc0a489["stop"]();
+              return arg_1067.stop();
           }
-        }, _0x3b531a);
-      })))["apply"](this, arguments);
+        }, v_1064);
+      }))).apply(this, arguments);
     }
-    function _0x1425df(_0x9b6bb9) {
-      return _0x4808ca["apply"](this, arguments);
+    function v_978(arg_1069) {
+      return v_979.apply(this, arguments);
     }
-    function _0x4808ca() {
-      return (_0x4808ca = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x2ab156(_0x1e9d07) {
-        var _0xc19fc1 = a33_0x3816;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x40ee7f) {
-          var _0x442c03 = _0xc19fc1;
-          for (;;) switch (_0x40ee7f["prev"] = _0x40ee7f["next"]) {
-            case 0x0:
-              return _0x40ee7f["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETHISTORYDATALIST"], _0x22596c["b"]["POST"], _0x1e9d07, {
-                "timeout": 0x23c34600
+    function v_979() {
+      return (v_979 = Object(v_971.a)(Object(v_970.a)().mark(function v_1072(arg_1071) {
+        return Object(v_970.a)().wrap(function (arg_1075) {
+          for (;;) switch (arg_1075.prev = arg_1075.next) {
+            case 0:
+              return arg_1075.abrupt("return", Object(v_973.g)(v_972.GETHISTORYDATALIST, v_973.b.POST, arg_1071, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x40ee7f["stop"]();
+              return arg_1075.stop();
           }
-        }, _0x2ab156);
-      })))["apply"](this, arguments);
+        }, v_1072);
+      }))).apply(this, arguments);
     }
-    function _0x17360b(_0x4702e8) {
-      var _0x54cfe3 = _0x195d28;
-      return _0x6b3217["apply"](this, arguments);
+    function v_980(arg_1077) {
+      return v_981.apply(this, arguments);
     }
-    function _0x6b3217() {
-      var _0x368e61 = _0x195d28;
-      return (_0x6b3217 = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x46940e(_0x44a750) {
-        var _0x30e79c = _0x368e61;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x5a59b6) {
-          var _0x3141c8 = _0x30e79c;
-          for (;;) switch (_0x5a59b6["prev"] = _0x5a59b6["next"]) {
-            case 0x0:
-              return _0x5a59b6["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETHISTORYDATALIST"], _0x22596c["b"]["POST"], _0x44a750, {
-                "timeout": 0x7530
+    function v_981() {
+      return (v_981 = Object(v_971.a)(Object(v_970.a)().mark(function v_1080(arg_1079) {
+        return Object(v_970.a)().wrap(function (arg_1083) {
+          for (;;) switch (arg_1083.prev = arg_1083.next) {
+            case 0:
+              return arg_1083.abrupt("return", Object(v_973.g)(v_972.GETHISTORYDATALIST, v_973.b.POST, arg_1079, {
+                timeout: 30000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x5a59b6["stop"]();
+              return arg_1083.stop();
           }
-        }, _0x46940e);
-      })))["apply"](this, arguments);
+        }, v_1080);
+      }))).apply(this, arguments);
     }
-    function _0x2d8434(_0x57788f) {
-      return _0x5d6ead["apply"](this, arguments);
+    function v_982(arg_1085) {
+      return v_983.apply(this, arguments);
     }
-    function _0x5d6ead() {
-      var _0x23afc3 = _0x195d28;
-      return (_0x5d6ead = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x461d38(_0x421d7c) {
-        var _0x287adf = _0x23afc3;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0xf170e7) {
-          var _0x351529 = _0x287adf;
-          for (;;) switch (_0xf170e7["prev"] = _0xf170e7["next"]) {
-            case 0x0:
-              return _0xf170e7["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["SAVEREPORTQUERYSCHEME"], _0x22596c["b"]["POST"], _0x421d7c));
-            case 0x1:
+    function v_983() {
+      return (v_983 = Object(v_971.a)(Object(v_970.a)().mark(function v_1088(arg_1087) {
+        return Object(v_970.a)().wrap(function (arg_1091) {
+          for (;;) switch (arg_1091.prev = arg_1091.next) {
+            case 0:
+              return arg_1091.abrupt("return", Object(v_973.g)(v_972.SAVEREPORTQUERYSCHEME, v_973.b.POST, arg_1087));
+            case 1:
             case "end":
-              return _0xf170e7["stop"]();
+              return arg_1091.stop();
           }
-        }, _0x461d38);
-      })))["apply"](this, arguments);
+        }, v_1088);
+      }))).apply(this, arguments);
     }
-    function _0x563694(_0x1722c3) {
-      var _0x160071 = _0x195d28;
-      return _0x581ba9["apply"](this, arguments);
+    function v_984(arg_1093) {
+      return v_985.apply(this, arguments);
     }
-    function _0x581ba9() {
-      var _0x1895ec = _0x195d28;
-      return (_0x581ba9 = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x257209(_0x444e73) {
-        var _0x419c7e = a33_0x3816;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x2b4d89) {
-          var _0x4d1243 = _0x419c7e;
-          for (;;) switch (_0x2b4d89["prev"] = _0x2b4d89["next"]) {
-            case 0x0:
-              return _0x2b4d89["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["DELETEREPORTQUERYSCHEME"], _0x22596c["b"]["POST"], _0x444e73));
-            case 0x1:
+    function v_985() {
+      return (v_985 = Object(v_971.a)(Object(v_970.a)().mark(function v_1096(arg_1095) {
+        return Object(v_970.a)().wrap(function (arg_1099) {
+          for (;;) switch (arg_1099.prev = arg_1099.next) {
+            case 0:
+              return arg_1099.abrupt("return", Object(v_973.g)(v_972.DELETEREPORTQUERYSCHEME, v_973.b.POST, arg_1095));
+            case 1:
             case "end":
-              return _0x2b4d89["stop"]();
+              return arg_1099.stop();
           }
-        }, _0x257209);
-      })))["apply"](this, arguments);
+        }, v_1096);
+      }))).apply(this, arguments);
     }
-    function _0x322d19(_0x4b4857) {
-      var _0x4a8ce5 = _0x195d28;
-      return _0x263218["apply"](this, arguments);
+    function v_986(arg_1101) {
+      return v_987.apply(this, arguments);
     }
-    function _0x263218() {
-      var _0x5ef87e = _0x195d28;
-      return (_0x263218 = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x366499(_0xa7af43) {
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x27736e) {
-          var _0x273d39 = a33_0x3816;
-          for (;;) switch (_0x27736e["prev"] = _0x27736e["next"]) {
-            case 0x0:
-              return _0x27736e["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETREPORTQUERYSCHEMELIST"], _0x22596c["b"]["POST"], _0xa7af43));
-            case 0x1:
+    function v_987() {
+      return (v_987 = Object(v_971.a)(Object(v_970.a)().mark(function v_1104(arg_1103) {
+        return Object(v_970.a)().wrap(function (arg_1107) {
+          for (;;) switch (arg_1107.prev = arg_1107.next) {
+            case 0:
+              return arg_1107.abrupt("return", Object(v_973.g)(v_972.GETREPORTQUERYSCHEMELIST, v_973.b.POST, arg_1103));
+            case 1:
             case "end":
-              return _0x27736e["stop"]();
+              return arg_1107.stop();
           }
-        }, _0x366499);
-      })))["apply"](this, arguments);
+        }, v_1104);
+      }))).apply(this, arguments);
     }
-    function _0x10eae3(_0x3467af) {
-      var _0x4f0a71 = _0x195d28;
-      return _0x133f5c["apply"](this, arguments);
+    function v_988(arg_1109) {
+      return v_989.apply(this, arguments);
     }
-    function _0x133f5c() {
-      var _0x5a9e8f = _0x195d28;
-      return (_0x133f5c = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x2cf446(_0x29c4ec) {
-        var _0x4be815 = _0x5a9e8f;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0xb2410) {
-          var _0x2cacb9 = _0x4be815;
-          for (;;) switch (_0xb2410["prev"] = _0xb2410["next"]) {
-            case 0x0:
-              return _0xb2410["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETHISTORYDATAREPORT"], _0x22596c["b"]["POST"], _0x29c4ec, {
-                "timeout": 0x23c34600
+    function v_989() {
+      return (v_989 = Object(v_971.a)(Object(v_970.a)().mark(function v_1112(arg_1111) {
+        return Object(v_970.a)().wrap(function (arg_1115) {
+          for (;;) switch (arg_1115.prev = arg_1115.next) {
+            case 0:
+              return arg_1115.abrupt("return", Object(v_973.g)(v_972.GETHISTORYDATAREPORT, v_973.b.POST, arg_1111, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0xb2410["stop"]();
+              return arg_1115.stop();
           }
-        }, _0x2cf446);
-      })))["apply"](this, arguments);
+        }, v_1112);
+      }))).apply(this, arguments);
     }
-    function _0x170bee(_0x54a57f) {
-      var _0x5ba5cc = _0x195d28;
-      return _0x54a9df["apply"](this, arguments);
+    function v_990(arg_1117) {
+      return v_991.apply(this, arguments);
     }
-    function _0x54a9df() {
-      var _0x1f2b9c = _0x195d28;
-      return (_0x54a9df = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x43d80d(_0x3c4fa7) {
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x4d99b7) {
-          var _0x1716e6 = a33_0x3816;
-          for (;;) switch (_0x4d99b7["prev"] = _0x4d99b7["next"]) {
-            case 0x0:
-              return _0x4d99b7["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETDIYHISTORYDATALIST"], _0x22596c["b"]["POST"], _0x3c4fa7, {
-                "timeout": 0x23c34600
+    function v_991() {
+      return (v_991 = Object(v_971.a)(Object(v_970.a)().mark(function v_1120(arg_1119) {
+        return Object(v_970.a)().wrap(function (arg_1123) {
+          for (;;) switch (arg_1123.prev = arg_1123.next) {
+            case 0:
+              return arg_1123.abrupt("return", Object(v_973.g)(v_972.GETDIYHISTORYDATALIST, v_973.b.POST, arg_1119, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x4d99b7["stop"]();
+              return arg_1123.stop();
           }
-        }, _0x43d80d);
-      })))["apply"](this, arguments);
+        }, v_1120);
+      }))).apply(this, arguments);
     }
-    function _0x489d67(_0x5a1eae) {
-      var _0x22c6be = _0x195d28;
-      return _0x52864f["apply"](this, arguments);
+    function v_992(arg_1125) {
+      return v_993.apply(this, arguments);
     }
-    function _0x52864f() {
-      var _0x30b7de = _0x195d28;
-      return (_0x52864f = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x892875(_0x20fd40) {
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x9b2b7c) {
-          var _0x1b06fe = a33_0x3816;
-          for (;;) switch (_0x9b2b7c["prev"] = _0x9b2b7c["next"]) {
-            case 0x0:
-              return _0x9b2b7c["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETCHARTHISTORYDATALIST"], _0x22596c["b"]["POST"], _0x20fd40, {
-                "timeout": 0x23c34600
+    function v_993() {
+      return (v_993 = Object(v_971.a)(Object(v_970.a)().mark(function v_1128(arg_1127) {
+        return Object(v_970.a)().wrap(function (arg_1131) {
+          for (;;) switch (arg_1131.prev = arg_1131.next) {
+            case 0:
+              return arg_1131.abrupt("return", Object(v_973.g)(v_972.GETCHARTHISTORYDATALIST, v_973.b.POST, arg_1127, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x9b2b7c["stop"]();
+              return arg_1131.stop();
           }
-        }, _0x892875);
-      })))["apply"](this, arguments);
+        }, v_1128);
+      }))).apply(this, arguments);
     }
-    function _0x30f02b(_0x4683a7) {
-      var _0xa758fd = _0x195d28;
-      return _0x528cac["apply"](this, arguments);
+    function v_994(arg_1133) {
+      return v_995.apply(this, arguments);
     }
-    function _0x528cac() {
-      var _0x2043c5 = _0x195d28;
-      return (_0x528cac = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x189f7f(_0x5efd38) {
-        var _0x38f065 = _0x2043c5;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x3a08c7) {
-          var _0x53534f = _0x38f065;
-          for (;;) switch (_0x3a08c7["prev"] = _0x3a08c7["next"]) {
-            case 0x0:
-              return _0x3a08c7["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETCHARTHISTORYTRENDDATALIST"], _0x22596c["b"]["POST"], _0x5efd38, {
-                "timeout": 0x23c34600
+    function v_995() {
+      return (v_995 = Object(v_971.a)(Object(v_970.a)().mark(function v_1136(arg_1135) {
+        return Object(v_970.a)().wrap(function (arg_1139) {
+          for (;;) switch (arg_1139.prev = arg_1139.next) {
+            case 0:
+              return arg_1139.abrupt("return", Object(v_973.g)(v_972.GETCHARTHISTORYTRENDDATALIST, v_973.b.POST, arg_1135, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x3a08c7["stop"]();
+              return arg_1139.stop();
           }
-        }, _0x189f7f);
-      })))["apply"](this, arguments);
+        }, v_1136);
+      }))).apply(this, arguments);
     }
-    function _0x3fc2b1(_0x4c71ac) {
-      var _0x5d97ae = _0x195d28;
-      return _0x383126["apply"](this, arguments);
+    function v_996(arg_1141) {
+      return v_997.apply(this, arguments);
     }
-    function _0x383126() {
-      var _0x5b5c06 = _0x195d28;
-      return (_0x383126 = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x1eedc9(_0x2c1d24) {
-        var _0x27615c = a33_0x3816;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x14a0eb) {
-          var _0x1392bc = _0x27615c;
-          for (;;) switch (_0x14a0eb["prev"] = _0x14a0eb["next"]) {
-            case 0x0:
-              return _0x14a0eb["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETHISTORYHOUR"], _0x22596c["b"]["POST"], _0x2c1d24, {
-                "timeout": 0x23c34600
+    function v_997() {
+      return (v_997 = Object(v_971.a)(Object(v_970.a)().mark(function v_1144(arg_1143) {
+        return Object(v_970.a)().wrap(function (arg_1147) {
+          for (;;) switch (arg_1147.prev = arg_1147.next) {
+            case 0:
+              return arg_1147.abrupt("return", Object(v_973.g)(v_972.GETHISTORYHOUR, v_973.b.POST, arg_1143, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x14a0eb["stop"]();
+              return arg_1147.stop();
           }
-        }, _0x1eedc9);
-      })))["apply"](this, arguments);
+        }, v_1144);
+      }))).apply(this, arguments);
     }
-    function _0xa5b867(_0x9b2e6d) {
-      var _0x3c760d = _0x195d28;
-      return _0x2b605["apply"](this, arguments);
+    function v_998(arg_1149) {
+      return v_999.apply(this, arguments);
     }
-    function _0x2b605() {
-      var _0x5a6898 = _0x195d28;
-      return (_0x2b605 = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x23619a(_0x2af909) {
-        var _0x8d2f34 = _0x5a6898;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x32ef91) {
-          var _0x4abfe0 = _0x8d2f34;
-          for (;;) switch (_0x32ef91["prev"] = _0x32ef91["next"]) {
-            case 0x0:
-              return _0x32ef91["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETHISTORYDIFFERENCEDAY"], _0x22596c["b"]["POST"], _0x2af909, {
-                "timeout": 0x23c34600
+    function v_999() {
+      return (v_999 = Object(v_971.a)(Object(v_970.a)().mark(function v_1152(arg_1151) {
+        return Object(v_970.a)().wrap(function (arg_1155) {
+          for (;;) switch (arg_1155.prev = arg_1155.next) {
+            case 0:
+              return arg_1155.abrupt("return", Object(v_973.g)(v_972.GETHISTORYDIFFERENCEDAY, v_973.b.POST, arg_1151, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x32ef91["stop"]();
+              return arg_1155.stop();
           }
-        }, _0x23619a);
-      })))["apply"](this, arguments);
+        }, v_1152);
+      }))).apply(this, arguments);
     }
-    function _0x2ff944(_0xe84d5a) {
-      return _0xaaf743["apply"](this, arguments);
+    function v_1000(arg_1157) {
+      return v_1001.apply(this, arguments);
     }
-    function _0xaaf743() {
-      var _0x184f5f = _0x195d28;
-      return (_0xaaf743 = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x2eaccf(_0x5419f0) {
-        var _0xd214e6 = _0x184f5f;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0xb2f1e1) {
-          var _0x21d88a = _0xd214e6;
-          for (;;) switch (_0xb2f1e1["prev"] = _0xb2f1e1["next"]) {
-            case 0x0:
-              return _0xb2f1e1["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETHISTORYDIFFERENCEWEEKLY"], _0x22596c["b"]["POST"], _0x5419f0, {
-                "timeout": 0x23c34600
+    function v_1001() {
+      return (v_1001 = Object(v_971.a)(Object(v_970.a)().mark(function v_1160(arg_1159) {
+        return Object(v_970.a)().wrap(function (arg_1163) {
+          for (;;) switch (arg_1163.prev = arg_1163.next) {
+            case 0:
+              return arg_1163.abrupt("return", Object(v_973.g)(v_972.GETHISTORYDIFFERENCEWEEKLY, v_973.b.POST, arg_1159, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0xb2f1e1["stop"]();
+              return arg_1163.stop();
           }
-        }, _0x2eaccf);
-      })))["apply"](this, arguments);
+        }, v_1160);
+      }))).apply(this, arguments);
     }
-    function _0x595a29(_0x41e9bd) {
-      var _0x3314c3 = _0x195d28;
-      return _0x137ea6["apply"](this, arguments);
+    function v_1002(arg_1165) {
+      return v_1003.apply(this, arguments);
     }
-    function _0x137ea6() {
-      var _0x335e0b = _0x195d28;
-      return (_0x137ea6 = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x3f96f1(_0x1c5c59) {
-        var _0x3f3e82 = _0x335e0b;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x2a33ad) {
-          var _0x63bd3f = _0x3f3e82;
-          for (;;) switch (_0x2a33ad["prev"] = _0x2a33ad["next"]) {
-            case 0x0:
-              return _0x2a33ad["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETHISTORYDIFFERENCEMONTH"], _0x22596c["b"]["POST"], _0x1c5c59, {
-                "timeout": 0x23c34600
+    function v_1003() {
+      return (v_1003 = Object(v_971.a)(Object(v_970.a)().mark(function v_1168(arg_1167) {
+        return Object(v_970.a)().wrap(function (arg_1171) {
+          for (;;) switch (arg_1171.prev = arg_1171.next) {
+            case 0:
+              return arg_1171.abrupt("return", Object(v_973.g)(v_972.GETHISTORYDIFFERENCEMONTH, v_973.b.POST, arg_1167, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x2a33ad["stop"]();
+              return arg_1171.stop();
           }
-        }, _0x3f96f1);
-      })))["apply"](this, arguments);
+        }, v_1168);
+      }))).apply(this, arguments);
     }
-    function _0x4fced3(_0x5851c7) {
-      return _0x119fbc["apply"](this, arguments);
+    function v_1004(arg_1173) {
+      return v_1005.apply(this, arguments);
     }
-    function _0x119fbc() {
-      var _0x589d5f = _0x195d28;
-      return (_0x119fbc = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x48c45f(_0x4012e8) {
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0xd7a5b3) {
-          var _0x421868 = a33_0x3816;
-          for (;;) switch (_0xd7a5b3["prev"] = _0xd7a5b3["next"]) {
-            case 0x0:
-              return _0xd7a5b3["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETHISTORYDIFFERENCEYEAR"], _0x22596c["b"]["POST"], _0x4012e8, {
-                "timeout": 0x23c34600
+    function v_1005() {
+      return (v_1005 = Object(v_971.a)(Object(v_970.a)().mark(function v_1176(arg_1175) {
+        return Object(v_970.a)().wrap(function (arg_1179) {
+          for (;;) switch (arg_1179.prev = arg_1179.next) {
+            case 0:
+              return arg_1179.abrupt("return", Object(v_973.g)(v_972.GETHISTORYDIFFERENCEYEAR, v_973.b.POST, arg_1175, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0xd7a5b3["stop"]();
+              return arg_1179.stop();
           }
-        }, _0x48c45f);
-      })))["apply"](this, arguments);
+        }, v_1176);
+      }))).apply(this, arguments);
     }
-    function _0x3eb4c6(_0x328e67) {
-      var _0x9aeb60 = _0x195d28;
-      return _0x4abd14["apply"](this, arguments);
+    function v_1006(arg_1181) {
+      return v_1007.apply(this, arguments);
     }
-    function _0x4abd14() {
-      var _0x1de1b8 = _0x195d28;
-      return (_0x4abd14 = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x2062fe(_0x15e495) {
-        var _0x39907e = _0x1de1b8;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x4339eb) {
-          var _0x20722e = _0x39907e;
-          for (;;) switch (_0x4339eb["prev"] = _0x4339eb["next"]) {
-            case 0x0:
-              return _0x4339eb["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETHISTORYDIYDIFFERENCEREPORT"], _0x22596c["b"]["POST"], _0x15e495, {
-                "timeout": 0x23c34600
+    function v_1007() {
+      return (v_1007 = Object(v_971.a)(Object(v_970.a)().mark(function v_1184(arg_1183) {
+        return Object(v_970.a)().wrap(function (arg_1187) {
+          for (;;) switch (arg_1187.prev = arg_1187.next) {
+            case 0:
+              return arg_1187.abrupt("return", Object(v_973.g)(v_972.GETHISTORYDIYDIFFERENCEREPORT, v_973.b.POST, arg_1183, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x4339eb["stop"]();
+              return arg_1187.stop();
           }
-        }, _0x2062fe);
-      })))["apply"](this, arguments);
+        }, v_1184);
+      }))).apply(this, arguments);
     }
-    function _0x3580c6(_0x5583b1) {
-      var _0x55b4c6 = _0x195d28;
-      return _0x3f935c["apply"](this, arguments);
+    function v_1008(arg_1189) {
+      return v_1009.apply(this, arguments);
     }
-    function _0x3f935c() {
-      var _0xbd2318 = _0x195d28;
-      return (_0x3f935c = Object(_0x494ffb["a"])(Object(_0x2e2f7c["a"])()["mark"](function _0x589843(_0x1a4583) {
-        var _0x35d856 = _0xbd2318;
-        return Object(_0x2e2f7c["a"])()["wrap"](function (_0x1ed37c) {
-          var _0x1233ba = _0x35d856;
-          for (;;) switch (_0x1ed37c["prev"] = _0x1ed37c["next"]) {
-            case 0x0:
-              return _0x1ed37c["abrupt"]("return", Object(_0x22596c["g"])(_0x1dd94f["GETCHARTHISTORYTRENDDATABYDATE"], _0x22596c["b"]["POST"], _0x1a4583, {
-                "timeout": 0x23c34600
+    function v_1009() {
+      return (v_1009 = Object(v_971.a)(Object(v_970.a)().mark(function v_1192(arg_1191) {
+        return Object(v_970.a)().wrap(function (arg_1195) {
+          for (;;) switch (arg_1195.prev = arg_1195.next) {
+            case 0:
+              return arg_1195.abrupt("return", Object(v_973.g)(v_972.GETCHARTHISTORYTRENDDATABYDATE, v_973.b.POST, arg_1191, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x1ed37c["stop"]();
+              return arg_1195.stop();
           }
-        }, _0x589843);
-      })))["apply"](this, arguments);
+        }, v_1192);
+      }))).apply(this, arguments);
     }
   },
-  "d21d": function (_0x5db5f6, _0x216854, _0x327891) {
+  d21d: function (arg_1197, arg_1198, arg_1199) {
     'use strict';
 
-    var _0x243a59 = a33_0x5e9e75;
-    _0x327891["d"](_0x216854, "a", function () {
-      return _0x10663c;
-    }), _0x327891["d"](_0x216854, "c", function () {
-      return _0x54afcc;
-    }), _0x327891["d"](_0x216854, "d", function () {
-      return _0x22a45;
-    }), _0x327891["d"](_0x216854, "e", function () {
-      return _0x410655;
-    }), _0x327891["d"](_0x216854, "b", function () {
-      return _0x5503b1;
+    arg_1199.d(arg_1198, "a", function () {
+      return v_1204;
+    }), arg_1199.d(arg_1198, "c", function () {
+      return v_1206;
+    }), arg_1199.d(arg_1198, "d", function () {
+      return v_1208;
+    }), arg_1199.d(arg_1198, "e", function () {
+      return v_1210;
+    }), arg_1199.d(arg_1198, "b", function () {
+      return v_1212;
     });
-    var _0x6503d8 = _0x327891("c7eb"),
-      _0x3de4d2 = _0x327891("1da1"),
-      _0xfe003b = _0x327891("7424"),
-      _0x5c677e = _0x327891("b775");
-    function _0x10663c(_0x4cd18f) {
-      var _0x3192c5 = _0x243a59;
-      return _0x13296f["apply"](this, arguments);
+    var v_1200 = arg_1199("c7eb"),
+      v_1201 = arg_1199("1da1"),
+      v_1202 = arg_1199("7424"),
+      v_1203 = arg_1199("b775");
+    function v_1204(arg_1231) {
+      return v_1205.apply(this, arguments);
     }
-    function _0x13296f() {
-      var _0x496245 = _0x243a59;
-      return (_0x13296f = Object(_0x3de4d2["a"])(Object(_0x6503d8["a"])()["mark"](function _0x385a2c(_0x5712f7) {
-        var _0x5949e1 = _0x496245;
-        return Object(_0x6503d8["a"])()["wrap"](function (_0x3c621b) {
-          var _0x4acfcf = _0x5949e1;
-          for (;;) switch (_0x3c621b["prev"] = _0x3c621b["next"]) {
-            case 0x0:
-              return _0x3c621b["abrupt"]("return", Object(_0x5c677e["g"])(_0xfe003b["ADDSCRIPT"], _0x5c677e["b"]["POST"], _0x5712f7));
-            case 0x1:
+    function v_1205() {
+      return (v_1205 = Object(v_1201.a)(Object(v_1200.a)().mark(function v_1234(arg_1233) {
+        return Object(v_1200.a)().wrap(function (arg_1237) {
+          for (;;) switch (arg_1237.prev = arg_1237.next) {
+            case 0:
+              return arg_1237.abrupt("return", Object(v_1203.g)(v_1202.ADDSCRIPT, v_1203.b.POST, arg_1233));
+            case 1:
             case "end":
-              return _0x3c621b["stop"]();
+              return arg_1237.stop();
           }
-        }, _0x385a2c);
-      })))["apply"](this, arguments);
+        }, v_1234);
+      }))).apply(this, arguments);
     }
-    function _0x54afcc(_0x3697f6) {
-      return _0x116a7b["apply"](this, arguments);
+    function v_1206(arg_1239) {
+      return v_1207.apply(this, arguments);
     }
-    function _0x116a7b() {
-      var _0x203f01 = _0x243a59;
-      return (_0x116a7b = Object(_0x3de4d2["a"])(Object(_0x6503d8["a"])()["mark"](function _0x403511(_0x1026b6) {
-        var _0x1a6514 = _0x203f01;
-        return Object(_0x6503d8["a"])()["wrap"](function (_0x4fc281) {
-          var _0x4ec2cc = _0x1a6514;
-          for (;;) switch (_0x4fc281["prev"] = _0x4fc281["next"]) {
-            case 0x0:
-              return _0x4fc281["abrupt"]("return", Object(_0x5c677e["g"])(_0xfe003b["DELSCRIPT"], _0x5c677e["b"]["POST"], _0x1026b6));
-            case 0x1:
+    function v_1207() {
+      return (v_1207 = Object(v_1201.a)(Object(v_1200.a)().mark(function v_1242(arg_1241) {
+        return Object(v_1200.a)().wrap(function (arg_1245) {
+          for (;;) switch (arg_1245.prev = arg_1245.next) {
+            case 0:
+              return arg_1245.abrupt("return", Object(v_1203.g)(v_1202.DELSCRIPT, v_1203.b.POST, arg_1241));
+            case 1:
             case "end":
-              return _0x4fc281["stop"]();
+              return arg_1245.stop();
           }
-        }, _0x403511);
-      })))["apply"](this, arguments);
+        }, v_1242);
+      }))).apply(this, arguments);
     }
-    function _0x22a45(_0x37f6b8) {
-      var _0x187d48 = _0x243a59;
-      return _0x1ab4a1["apply"](this, arguments);
+    function v_1208(arg_1247) {
+      return v_1209.apply(this, arguments);
     }
-    function _0x1ab4a1() {
-      return (_0x1ab4a1 = Object(_0x3de4d2["a"])(Object(_0x6503d8["a"])()["mark"](function _0x47b867(_0x55dddf) {
-        var _0x132e5a = a33_0x3816;
-        return Object(_0x6503d8["a"])()["wrap"](function (_0x277c0e) {
-          var _0x5acde8 = _0x132e5a;
-          for (;;) switch (_0x277c0e["prev"] = _0x277c0e["next"]) {
-            case 0x0:
-              return _0x277c0e["abrupt"]("return", Object(_0x5c677e["g"])(_0xfe003b["EDITSCRIPT"], _0x5c677e["b"]["POST"], _0x55dddf));
-            case 0x1:
+    function v_1209() {
+      return (v_1209 = Object(v_1201.a)(Object(v_1200.a)().mark(function v_1250(arg_1249) {
+        return Object(v_1200.a)().wrap(function (arg_1253) {
+          for (;;) switch (arg_1253.prev = arg_1253.next) {
+            case 0:
+              return arg_1253.abrupt("return", Object(v_1203.g)(v_1202.EDITSCRIPT, v_1203.b.POST, arg_1249));
+            case 1:
             case "end":
-              return _0x277c0e["stop"]();
+              return arg_1253.stop();
           }
-        }, _0x47b867);
-      })))["apply"](this, arguments);
+        }, v_1250);
+      }))).apply(this, arguments);
     }
-    function _0x410655() {
-      var _0x20a189 = _0x243a59;
-      return _0x1935e["apply"](this, arguments);
+    function v_1210() {
+      return v_1211.apply(this, arguments);
     }
-    function _0x1935e() {
-      var _0xd7ee10 = _0x243a59;
-      return (_0x1935e = Object(_0x3de4d2["a"])(Object(_0x6503d8["a"])()["mark"](function _0x5da30a() {
-        var _0x373431 = _0xd7ee10;
-        return Object(_0x6503d8["a"])()["wrap"](function (_0x479c3d) {
-          var _0x138322 = _0x373431;
-          for (;;) switch (_0x479c3d["prev"] = _0x479c3d["next"]) {
-            case 0x0:
-              return _0x479c3d["abrupt"]("return", Object(_0x5c677e["g"])(_0xfe003b["SCRIPTLIST"], _0x5c677e["b"]["POST"]));
-            case 0x1:
+    function v_1211() {
+      return (v_1211 = Object(v_1201.a)(Object(v_1200.a)().mark(function v_1255() {
+        return Object(v_1200.a)().wrap(function (arg_1257) {
+          for (;;) switch (arg_1257.prev = arg_1257.next) {
+            case 0:
+              return arg_1257.abrupt("return", Object(v_1203.g)(v_1202.SCRIPTLIST, v_1203.b.POST));
+            case 1:
             case "end":
-              return _0x479c3d["stop"]();
+              return arg_1257.stop();
           }
-        }, _0x5da30a);
-      })))["apply"](this, arguments);
+        }, v_1255);
+      }))).apply(this, arguments);
     }
-    function _0x5503b1(_0x5a271a) {
-      return _0x570410["apply"](this, arguments);
+    function v_1212(arg_1259) {
+      return v_1213.apply(this, arguments);
     }
-    function _0x570410() {
-      var _0x4d9fa3 = _0x243a59;
-      return (_0x570410 = Object(_0x3de4d2["a"])(Object(_0x6503d8["a"])()["mark"](function _0x335db9(_0x264f12) {
-        var _0x973557 = _0x4d9fa3;
-        return Object(_0x6503d8["a"])()["wrap"](function (_0x3f7d35) {
-          var _0x554cf9 = _0x973557;
-          for (;;) switch (_0x3f7d35["prev"] = _0x3f7d35["next"]) {
-            case 0x0:
-              return _0x3f7d35["abrupt"]("return", Object(_0x5c677e["g"])(_0xfe003b["CHECKSCRIPT"], _0x5c677e["b"]["POST"], _0x264f12));
-            case 0x1:
+    function v_1213() {
+      return (v_1213 = Object(v_1201.a)(Object(v_1200.a)().mark(function v_1262(arg_1261) {
+        return Object(v_1200.a)().wrap(function (arg_1265) {
+          for (;;) switch (arg_1265.prev = arg_1265.next) {
+            case 0:
+              return arg_1265.abrupt("return", Object(v_1203.g)(v_1202.CHECKSCRIPT, v_1203.b.POST, arg_1261));
+            case 1:
             case "end":
-              return _0x3f7d35["stop"]();
+              return arg_1265.stop();
           }
-        }, _0x335db9);
-      })))["apply"](this, arguments);
+        }, v_1262);
+      }))).apply(this, arguments);
     }
   }
 }]);

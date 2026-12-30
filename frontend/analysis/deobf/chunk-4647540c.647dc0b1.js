@@ -1,279 +1,247 @@
-var a68_0x1170b8 = function () {
-    var _0x501e59 = !![];
-    return function (_0x568804, _0x575a3a) {
-      var _0x362ecb = _0x501e59 ? function () {
-        var _0x390e93 = a68_0x5604;
-        if (_0x575a3a) {
-          var _0x60c672 = _0x575a3a["apply"](_0x568804, arguments);
-          return _0x575a3a = null, _0x60c672;
-        }
-      } : function () {};
-      return _0x501e59 = ![], _0x362ecb;
-    };
-  }(),
-  a68_0x1859cd = a68_0x1170b8(this, function () {
-    var _0x302437 = a68_0x5604,
-      _0xdad365;
-    try {
-      var _0x15ba56 = Function("return (function() " + "{}.constructor(\"return this\")( )" + ");");
-      _0xdad365 = _0x15ba56();
-    } catch (_0x727c8b) {
-      _0xdad365 = window;
-    }
-    var _0x421ea6 = _0xdad365["console"] = _0xdad365["console"] || {},
-      _0x1cea8b = ["log", "warn", "info", "error", "exception", "table", "trace"];
-    for (var _0x227a09 = 0x0; _0x227a09 < _0x1cea8b["length"]; _0x227a09++) {
-      var _0x589699 = a68_0x1170b8["constructor"]["prototype"]["bind"](a68_0x1170b8),
-        _0x4e74db = _0x1cea8b[_0x227a09],
-        _0x550bbe = _0x421ea6[_0x4e74db] || _0x589699;
-      _0x589699["__proto__"] = a68_0x1170b8["bind"](a68_0x1170b8), _0x589699["toString"] = _0x550bbe["toString"]["bind"](_0x550bbe), _0x421ea6[_0x4e74db] = _0x589699;
-    }
-  });
-a68_0x1859cd(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"]([["chunk-4647540c"], {
-  "460b": function (_0x1bfbc6, _0xef2735, _0x4d05d3) {},
-  "761d": function (_0x428b03, _0x1f3893, _0x459a31) {
+(window.webpackJsonp = window.webpackJsonp || []).push([["chunk-4647540c"], {
+  "460b": function (arg_1, arg_2, arg_3) {},
+  "761d": function (arg_7, arg_8, arg_9) {
     'use strict';
 
-    var _0x2f5981 = a68_0x1a0538;
-    _0x459a31["r"](_0x1f3893);
-    var _0x54a2eb = _0x459a31("2909"),
-      _0x144aac = _0x459a31("ade3"),
-      _0x511d88 = _0x459a31("b85c"),
-      _0x3f7b4d = _0x459a31("3835"),
-      _0x1e922e = _0x459a31("5530"),
-      _0x4fe506 = (_0x459a31("4de4"), _0x459a31("7db0"), _0x459a31("a630"), _0x459a31("d81d"), _0x459a31("14d9"), _0x459a31("b64b"), _0x459a31("d3b7"), _0x459a31("6062"), _0x459a31("1e70"), _0x459a31("79a4"), _0x459a31("c1a1"), _0x459a31("8b00"), _0x459a31("a4e7"), _0x459a31("1e5a"), _0x459a31("72c3"), _0x459a31("3ca3"), _0x459a31("0643"), _0x459a31("2382"), _0x459a31("fffc"), _0x459a31("4e3e"), _0x459a31("a573"), _0x459a31("159b"), _0x459a31("ddb0"), _0x459a31("1d40")),
-      _0x46de49 = _0x459a31("600d"),
-      _0x4c50e5 = [{
-        "label": "account.settings.roleManager.menuLabels.dashboard",
-        "value": "/dashboard"
+    arg_9.r(arg_8);
+    var v_10 = arg_9("2909"),
+      v_11 = arg_9("ade3"),
+      v_12 = arg_9("b85c"),
+      v_13 = arg_9("3835"),
+      v_14 = arg_9("5530"),
+      v_15 = (arg_9("4de4"), arg_9("7db0"), arg_9("a630"), arg_9("d81d"), arg_9("14d9"), arg_9("b64b"), arg_9("d3b7"), arg_9("6062"), arg_9("1e70"), arg_9("79a4"), arg_9("c1a1"), arg_9("8b00"), arg_9("a4e7"), arg_9("1e5a"), arg_9("72c3"), arg_9("3ca3"), arg_9("0643"), arg_9("2382"), arg_9("fffc"), arg_9("4e3e"), arg_9("a573"), arg_9("159b"), arg_9("ddb0"), arg_9("1d40")),
+      v_16 = arg_9("600d"),
+      v_17 = [{
+        label: "account.settings.roleManager.menuLabels.dashboard",
+        value: "/dashboard"
       }, {
-        "label": "account.settings.roleManager.menuLabels.dataWarehouse",
-        "value": "/DataWarehouse"
+        label: "account.settings.roleManager.menuLabels.dataWarehouse",
+        value: "/DataWarehouse"
       }, {
-        "label": "account.settings.roleManager.menuLabels.deviceLibraryConfig",
-        "value": "/DeviceLibraryConfig"
+        label: "account.settings.roleManager.menuLabels.deviceLibraryConfig",
+        value: "/DeviceLibraryConfig"
       }, {
-        "label": "account.settings.roleManager.menuLabels.maintenance",
-        "value": "/Maintenance",
-        "children": [{
-          "label": "account.settings.roleManager.menuLabels.maintenancePlan",
-          "value": "/Maintenance/Plan"
+        label: "account.settings.roleManager.menuLabels.maintenance",
+        value: "/Maintenance",
+        children: [{
+          label: "account.settings.roleManager.menuLabels.maintenancePlan",
+          value: "/Maintenance/Plan"
         }, {
-          "label": "account.settings.roleManager.menuLabels.maintenanceRepair",
-          "value": "/Maintenance/Repair"
+          label: "account.settings.roleManager.menuLabels.maintenanceRepair",
+          value: "/Maintenance/Repair"
         }, {
-          "label": "account.settings.roleManager.menuLabels.maintenanceWorkOrder",
-          "value": "/Maintenance/WorkOrder"
+          label: "account.settings.roleManager.menuLabels.maintenanceWorkOrder",
+          value: "/Maintenance/WorkOrder"
         }, {
-          "label": "account.settings.roleManager.menuLabels.maintenanceMyWorkOrder",
-          "value": "/Maintenance/MyWorkOrder"
+          label: "account.settings.roleManager.menuLabels.maintenanceMyWorkOrder",
+          value: "/Maintenance/MyWorkOrder"
         }, {
-          "label": "account.settings.roleManager.menuLabels.maintenanceDeviceArchive",
-          "value": "/Maintenance/DeviceArchive"
+          label: "account.settings.roleManager.menuLabels.maintenanceDeviceArchive",
+          value: "/Maintenance/DeviceArchive"
         }]
       }, {
-        "label": "account.settings.roleManager.menuLabels.deviceModel",
-        "value": "/DeviceModel",
-        "children": [{
-          "label": "account.settings.roleManager.menuLabels.snmpDevice",
-          "value": "/DeviceModel/SnmpModel"
+        label: "account.settings.roleManager.menuLabels.deviceModel",
+        value: "/DeviceModel",
+        children: [{
+          label: "account.settings.roleManager.menuLabels.snmpDevice",
+          value: "/DeviceModel/SnmpModel"
         }, {
-          "label": "account.settings.roleManager.menuLabels.modbusDevice",
-          "value": "/DeviceModel/ModbusModel"
+          label: "account.settings.roleManager.menuLabels.modbusDevice",
+          value: "/DeviceModel/ModbusModel"
         }, {
-          "label": "account.settings.roleManager.menuLabels.dlt645Device",
-          "value": "/DeviceModel/DLT645Model"
+          label: "account.settings.roleManager.menuLabels.dlt645Device",
+          value: "/DeviceModel/DLT645Model"
         }, {
-          "label": "account.settings.roleManager.menuLabels.cjt188Device",
-          "value": "/DeviceModel/CJT188Model"
+          label: "account.settings.roleManager.menuLabels.cjt188Device",
+          value: "/DeviceModel/CJT188Model"
         }, {
-          "label": "account.settings.roleManager.menuLabels.opcuaDevice",
-          "value": "/DeviceModel/OPCUAModel"
+          label: "account.settings.roleManager.menuLabels.opcuaDevice",
+          value: "/DeviceModel/OPCUAModel"
         }, {
-          "label": "account.settings.roleManager.menuLabels.mqttDevice",
-          "value": "/DeviceModel/MqttModel"
+          label: "account.settings.roleManager.menuLabels.mqttDevice",
+          value: "/DeviceModel/MqttModel"
         }, {
-          "label": "account.settings.roleManager.menuLabels.siemensS7Device",
-          "value": "/DeviceModel/SiemensS7Model"
+          label: "account.settings.roleManager.menuLabels.siemensS7Device",
+          value: "/DeviceModel/SiemensS7Model"
         }, {
-          "label": "device.OmronFinsDevice",
-          "value": "/DeviceModel/FinsModel"
+          label: "device.OmronFinsDevice",
+          value: "/DeviceModel/FinsModel"
         }, {
-          "label": "device.EthernetIPDevice",
-          "value": "/DeviceModel/EthernetIPModel"
+          label: "device.EthernetIPDevice",
+          value: "/DeviceModel/EthernetIPModel"
         }, {
-          "label": "device.COMLIDevice",
-          "value": "/DeviceModel/COMLIModel"
+          label: "device.COMLIDevice",
+          value: "/DeviceModel/COMLIModel"
         }, {
-          "label": "device.SL651Device",
-          "value": "/DeviceModel/SL651Model"
+          label: "device.SL651Device",
+          value: "/DeviceModel/SL651Model"
         }, {
-          "label": "account.settings.roleManager.menuLabels.iec104Device",
-          "value": "/DeviceModel/IEC104Model"
+          label: "account.settings.roleManager.menuLabels.iec104Device",
+          value: "/DeviceModel/IEC104Model"
         }, {
-          "label": "account.settings.roleManager.menuLabels.iec61850Device",
-          "value": "/DeviceModel/IEC61850Model"
+          label: "account.settings.roleManager.menuLabels.iec61850Device",
+          value: "/DeviceModel/IEC61850Model"
         }, {
-          "label": "account.settings.roleManager.menuLabels.bacnetDevice",
-          "value": "/DeviceModel/BACnetModel"
+          label: "account.settings.roleManager.menuLabels.bacnetDevice",
+          value: "/DeviceModel/BACnetModel"
         }, {
-          "label": "account.settings.roleManager.menuLabels.restfulDevice",
-          "value": "/DeviceModel/RestFulModel"
+          label: "account.settings.roleManager.menuLabels.restfulDevice",
+          value: "/DeviceModel/RestFulModel"
         }, {
-          "label": "account.settings.roleManager.menuLabels.hj212Device",
-          "value": "/DeviceModel/HJ212Model"
+          label: "account.settings.roleManager.menuLabels.hj212Device",
+          value: "/DeviceModel/HJ212Model"
         }, {
-          "label": "account.settings.roleManager.menuLabels.virtualDevice",
-          "value": "/DeviceModel/VirtualDevice"
+          label: "account.settings.roleManager.menuLabels.virtualDevice",
+          value: "/DeviceModel/VirtualDevice"
         }, {
-          "label": "account.settings.roleManager.menuLabels.customData",
-          "value": "/DeviceModel/DeviceCustomData"
+          label: "account.settings.roleManager.menuLabels.customData",
+          value: "/DeviceModel/DeviceCustomData"
         }, {
-          "label": "account.settings.roleManager.menuLabels.systemData",
-          "value": "/DeviceModel/SystemData"
+          label: "account.settings.roleManager.menuLabels.systemData",
+          value: "/DeviceModel/SystemData"
         }]
       }, {
-        "label": "account.settings.roleManager.menuLabels.application",
-        "value": "/Application"
+        label: "account.settings.roleManager.menuLabels.application",
+        value: "/Application"
       }, {
-        "label": "account.settings.roleManager.menuLabels.digitalTwin",
-        "value": "/DigitalTwin"
+        label: "account.settings.roleManager.menuLabels.digitalTwin",
+        value: "/DigitalTwin"
       }, {
-        "label": "account.settings.roleManager.menuLabels.videoManager",
-        "value": "/VideoManager",
-        "children": [{
-          "label": "account.settings.roleManager.menuLabels.videoScreen",
-          "value": "/VideoManager/videoScreen"
+        label: "account.settings.roleManager.menuLabels.videoManager",
+        value: "/VideoManager",
+        children: [{
+          label: "account.settings.roleManager.menuLabels.videoScreen",
+          value: "/VideoManager/videoScreen"
         }, {
-          "label": "account.settings.roleManager.menuLabels.videoList",
-          "value": "/VideoManager/videoList"
+          label: "account.settings.roleManager.menuLabels.videoList",
+          value: "/VideoManager/videoList"
         }, {
-          "label": "VideoAI.modelManagement",
-          "value": "/VideoManager/videoAnalysis"
+          label: "VideoAI.modelManagement",
+          value: "/VideoManager/videoAnalysis"
         }, {
-          "label": "VideoAlarm.menu",
-          "value": "/VideoManager/videoAlarms"
+          label: "VideoAlarm.menu",
+          value: "/VideoManager/videoAlarms"
         }, {
-          "label": "account.settings.roleManager.menuLabels.gb28181Server",
-          "value": "/VideoManager/GB28181Server"
+          label: "account.settings.roleManager.menuLabels.gb28181Server",
+          value: "/VideoManager/GB28181Server"
         }, {
-          "label": "account.settings.roleManager.menuLabels.gb28181Device",
-          "value": "/VideoManager/GB28181Device"
+          label: "account.settings.roleManager.menuLabels.gb28181Device",
+          value: "/VideoManager/GB28181Device"
         }]
       }, {
-        "label": "account.settings.roleManager.menuLabels.realtimeAlarm",
-        "value": "/RealTimeAlarm"
+        label: "account.settings.roleManager.menuLabels.realtimeAlarm",
+        value: "/RealTimeAlarm"
       }, {
-        "label": "account.settings.roleManager.menuLabels.alarmStrategy",
-        "value": "/AlarmStrategy",
-        "children": [{
-          "label": "account.settings.roleManager.menuLabels.modelTrigger",
-          "value": "/AlarmStrategy/ModelTrigger"
+        label: "account.settings.roleManager.menuLabels.alarmStrategy",
+        value: "/AlarmStrategy",
+        children: [{
+          label: "account.settings.roleManager.menuLabels.modelTrigger",
+          value: "/AlarmStrategy/ModelTrigger"
         }, {
-          "label": "account.settings.roleManager.menuLabels.alarmRestore",
-          "value": "/AlarmStrategy/AlarmRestoreMask"
+          label: "account.settings.roleManager.menuLabels.alarmRestore",
+          value: "/AlarmStrategy/AlarmRestoreMask"
         }]
       }, {
-        "label": "account.settings.roleManager.menuLabels.taskPlan",
-        "value": "/TaskPlan"
+        label: "account.settings.roleManager.menuLabels.taskPlan",
+        value: "/TaskPlan"
       }, {
-        "label": "account.settings.roleManager.menuLabels.dataRecipe",
-        "value": "/DataRecipe"
+        label: "account.settings.roleManager.menuLabels.dataRecipe",
+        value: "/DataRecipe"
       }, {
-        "label": "FlowManager.title",
-        "value": "/FlowManager"
+        label: "FlowManager.title",
+        value: "/FlowManager"
       }, {
-        "label": "account.settings.roleManager.menuLabels.scripts",
-        "value": "/ISMScripts"
+        label: "account.settings.roleManager.menuLabels.scripts",
+        value: "/ISMScripts"
       }, {
-        "label": "account.settings.roleManager.menuLabels.aiGenerate",
-        "value": "/AIGenerate"
+        label: "account.settings.roleManager.menuLabels.aiGenerate",
+        value: "/AIGenerate"
       }, {
-        "label": "account.settings.roleManager.menuLabels.dataPush",
-        "value": "/DataPush",
-        "children": [{
-          "label": "account.settings.roleManager.menuLabels.dataTemplate",
-          "value": "/DataPush/DataTemplete"
+        label: "account.settings.roleManager.menuLabels.dataPush",
+        value: "/DataPush",
+        children: [{
+          label: "account.settings.roleManager.menuLabels.dataTemplate",
+          value: "/DataPush/DataTemplete"
         }, {
-          "label": "account.settings.roleManager.menuLabels.iec104DataTemplate",
-          "value": "/DataPush/IEC104DataTemplete"
+          label: "account.settings.roleManager.menuLabels.iec104DataTemplate",
+          value: "/DataPush/IEC104DataTemplete"
         }, {
-          "label": "account.settings.roleManager.menuLabels.modbusDataTemplate",
-          "value": "/DataPush/ModbusDataTemplete"
+          label: "account.settings.roleManager.menuLabels.modbusDataTemplate",
+          value: "/DataPush/ModbusDataTemplete"
         }, {
-          "label": "account.settings.roleManager.menuLabels.interfaceManager",
-          "value": "/DataPush/DataInterface"
+          label: "account.settings.roleManager.menuLabels.interfaceManager",
+          value: "/DataPush/DataInterface"
         }]
       }, {
-        "label": "account.settings.roleManager.menuLabels.reporting",
-        "value": "/Reporting",
-        "children": [{
-          "label": "account.settings.roleManager.menuLabels.alarmReport",
-          "value": "/Reporting/AlarmHistory"
+        label: "account.settings.roleManager.menuLabels.reporting",
+        value: "/Reporting",
+        children: [{
+          label: "account.settings.roleManager.menuLabels.alarmReport",
+          value: "/Reporting/AlarmHistory"
         }, {
-          "label": "account.settings.roleManager.menuLabels.dataHistory",
-          "value": "/Reporting/DataHistory"
+          label: "account.settings.roleManager.menuLabels.dataHistory",
+          value: "/Reporting/DataHistory"
         }, {
-          "label": "account.settings.roleManager.menuLabels.diyReport",
-          "value": "/Reporting/DiyReport"
+          label: "account.settings.roleManager.menuLabels.diyReport",
+          value: "/Reporting/DiyReport"
         }, {
-          "label": "account.settings.roleManager.menuLabels.reportTemplate",
-          "value": "/Reporting/DiyReportTemplete"
+          label: "account.settings.roleManager.menuLabels.reportTemplate",
+          value: "/Reporting/DiyReportTemplete"
         }]
       }, {
-        "label": "account.settings.roleManager.menuLabels.networkCenter",
-        "value": "/Network",
-        "children": [{
-          "label": "account.settings.roleManager.menuLabels.network",
-          "value": "/Network/SystemNetwork"
+        label: "account.settings.roleManager.menuLabels.networkCenter",
+        value: "/Network",
+        children: [{
+          label: "account.settings.roleManager.menuLabels.network",
+          value: "/Network/SystemNetwork"
         }, {
-          "label": "account.settings.roleManager.menuLabels.ismNetwork",
-          "value": "/Network/ISMNetwork"
+          label: "account.settings.roleManager.menuLabels.ismNetwork",
+          value: "/Network/ISMNetwork"
         }]
       }, {
-        "label": "account.settings.roleManager.menuLabels.database",
-        "value": "/DataBase",
-        "children": [{
-          "label": "account.settings.roleManager.menuLabels.realtimeDatabase",
-          "value": "/DataBase/DbManager"
+        label: "account.settings.roleManager.menuLabels.database",
+        value: "/DataBase",
+        children: [{
+          label: "account.settings.roleManager.menuLabels.realtimeDatabase",
+          value: "/DataBase/DbManager"
         }, {
-          "label": "account.settings.roleManager.menuLabels.historyDatabase",
-          "value": "/DataBase/HistoryManager"
+          label: "account.settings.roleManager.menuLabels.historyDatabase",
+          value: "/DataBase/HistoryManager"
         }]
       }, {
-        "label": "account.settings.roleManager.menuLabels.settingCenter",
-        "value": "/Setting",
-        "children": [{
-          "label": "account.settings.roleManager.menuLabels.accountSetting",
-          "value": "/Setting/Account"
+        label: "account.settings.roleManager.menuLabels.settingCenter",
+        value: "/Setting",
+        children: [{
+          label: "account.settings.roleManager.menuLabels.accountSetting",
+          value: "/Setting/Account"
         }, {
-          "label": "account.settings.roleManager.menuLabels.userManager",
-          "value": "/Setting/UserManager"
+          label: "account.settings.roleManager.menuLabels.userManager",
+          value: "/Setting/UserManager"
         }, {
-          "label": "account.settings.roleManager.menuLabels.roleManager",
-          "value": "/Setting/RoleManager"
+          label: "account.settings.roleManager.menuLabels.roleManager",
+          value: "/Setting/RoleManager"
         }, {
-          "label": "account.settings.roleManager.menuLabels.alarmNotice",
-          "value": "/Setting/AlarmTipsSetting"
+          label: "account.settings.roleManager.menuLabels.alarmNotice",
+          value: "/Setting/AlarmTipsSetting"
         }, {
-          "label": "account.settings.roleManager.menuLabels.systemParams",
-          "value": "/Setting/SystemParams"
+          label: "account.settings.roleManager.menuLabels.systemParams",
+          value: "/Setting/SystemParams"
         }, {
-          "label": "account.settings.roleManager.menuLabels.aiConfig",
-          "value": "/Setting/AIConfig"
+          label: "account.settings.roleManager.menuLabels.aiConfig",
+          value: "/Setting/AIConfig"
         }, {
-          "label": "account.settings.roleManager.menuLabels.apiToken",
-          "value": "/Setting/AccessToken"
+          label: "account.settings.roleManager.menuLabels.apiToken",
+          value: "/Setting/AccessToken"
         }]
       }, {
-        "label": "account.settings.roleManager.menuLabels.journal",
-        "value": "/Journal",
-        "children": [{
-          "label": "account.settings.roleManager.menuLabels.operationLog",
-          "value": "/Journal/OperationJournal"
+        label: "account.settings.roleManager.menuLabels.journal",
+        value: "/Journal",
+        children: [{
+          label: "account.settings.roleManager.menuLabels.operationLog",
+          value: "/Journal/OperationJournal"
         }]
       }],
-      _0x46dc06 = {
+      v_18 = {
         "/Setting/UserManager": ["/Setting/UserAdd"],
         "/Reporting": ["/CustomReport", "/CustomReportDesigner", "/CustomReportPreview"],
         "/Reporting/DiyReportTemplete": ["/Reporting/ReportTempleteContent"],
@@ -297,778 +265,702 @@ a68_0x1859cd(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"](
         "/DeviceModel/VirtualDevice": ["/DeviceModel/VirtualDeviceData"],
         "/DeviceModel/SystemData": ["/DeviceModel/StaticDataAdd", "/DeviceModel/StaticDataDetail"]
       };
-    function _0x220d24(_0x5d7bc4) {
-      var _0x375bd7 = _0x2f5981;
-      for (var _0x2b270f = new Set(_0x5d7bc4), _0x37bf6d = !0x0; _0x37bf6d;) _0x37bf6d = !0x1, Array["from"](_0x2b270f)["forEach"](function (_0x3602b0) {
-        (_0x46dc06[_0x3602b0] || [])["forEach"](function (_0x229ff8) {
-          var _0x226a2e = a68_0x5604;
-          _0x2b270f["has"](_0x229ff8) || (_0x2b270f["add"](_0x229ff8), _0x37bf6d = !0x0);
+    function v_19(arg_41) {
+      for (var v_42 = new Set(arg_41), v_43 = !0; v_43;) v_43 = !1, Array.from(v_42).forEach(function (arg_47) {
+        (v_18[arg_47] || []).forEach(function (arg_49) {
+          v_42.has(arg_49) || (v_42.add(arg_49), v_43 = !0);
         });
       });
-      return Array["from"](_0x2b270f);
+      return Array.from(v_42);
     }
-    var _0x476d60 = {
-        "name": "RoleManager",
-        "data": function () {
-          var _0x1bd7e7 = _0x2f5981;
+    var v_20 = {
+        name: "RoleManager",
+        data: function () {
           return {
-            "pagination": {
-              "pageSize": 0xf,
-              "showSizeChanger": !0x0
+            pagination: {
+              pageSize: 15,
+              showSizeChanger: !0
             },
-            "roleList": [],
-            "refIconLoading": !0x1,
-            "messageShowLoad": !0x1,
-            "submitLoading": !0x1,
-            "roleModalVisible": !0x1,
-            "permissionModalVisible": !0x1,
-            "devicePermissionModalVisible": !0x1,
-            "isEdit": !0x1,
-            "currentRole": {},
-            "checkedKeys": [],
-            "checkedDeviceKeys": [],
-            "selectedMenuKey": "",
-            "operationPermissions": {},
-            "permissionLoading": !0x1,
-            "devicePermissionLoading": !0x1,
-            "devicePermissionSubmitLoading": !0x1,
-            "permissionTree": [],
-            "allMenuPermissions": _0x4c50e5,
-            "fullMenuPermissions": _0x4c50e5,
-            "scopedMenuPermissions": _0x4c50e5,
-            "menuScopeReady": !0x1,
-            "devicePermissionTree": [],
-            "permissionLabelMap": this["buildPermissionLabelMap"](_0x4c50e5),
-            "roleForm": this["$form"]["createForm"](this),
-            "columns": [{
-              "width": "15%",
-              "slotName": "account.settings.roleManager.roleId",
-              "scopedSlots": {
-                "customRender": "RoleId",
-                "title": "account.settings.roleManager.roleId"
+            roleList: [],
+            refIconLoading: !1,
+            messageShowLoad: !1,
+            submitLoading: !1,
+            roleModalVisible: !1,
+            permissionModalVisible: !1,
+            devicePermissionModalVisible: !1,
+            isEdit: !1,
+            currentRole: {},
+            checkedKeys: [],
+            checkedDeviceKeys: [],
+            selectedMenuKey: "",
+            operationPermissions: {},
+            permissionLoading: !1,
+            devicePermissionLoading: !1,
+            devicePermissionSubmitLoading: !1,
+            permissionTree: [],
+            allMenuPermissions: v_17,
+            fullMenuPermissions: v_17,
+            scopedMenuPermissions: v_17,
+            menuScopeReady: !1,
+            devicePermissionTree: [],
+            permissionLabelMap: this.buildPermissionLabelMap(v_17),
+            roleForm: this.$form.createForm(this),
+            columns: [{
+              width: "15%",
+              slotName: "account.settings.roleManager.roleId",
+              scopedSlots: {
+                customRender: "RoleId",
+                title: "account.settings.roleManager.roleId"
               },
-              "dataIndex": "RoleId"
+              dataIndex: "RoleId"
             }, {
-              "width": "20%",
-              "slotName": "account.settings.roleManager.roleName",
-              "scopedSlots": {
-                "customRender": "serial",
-                "title": "account.settings.roleManager.roleName"
+              width: "20%",
+              slotName: "account.settings.roleManager.roleName",
+              scopedSlots: {
+                customRender: "serial",
+                title: "account.settings.roleManager.roleName"
               },
-              "dataIndex": "RoleName"
+              dataIndex: "RoleName"
             }, {
-              "width": "35%",
-              "slotName": "account.settings.roleManager.roleDesc",
-              "scopedSlots": {
-                "customRender": "serial",
-                "title": "account.settings.roleManager.roleDesc"
+              width: "35%",
+              slotName: "account.settings.roleManager.roleDesc",
+              scopedSlots: {
+                customRender: "serial",
+                title: "account.settings.roleManager.roleDesc"
               },
-              "dataIndex": "Description"
+              dataIndex: "Description"
             }, {
-              "slotName": "dataModel.modelTableOpt",
-              "scopedSlots": {
-                "customRender": "action",
-                "title": "dataModel.modelTableOpt"
+              slotName: "dataModel.modelTableOpt",
+              scopedSlots: {
+                customRender: "action",
+                title: "dataModel.modelTableOpt"
               }
             }]
           };
         },
-        "created": function () {
-          var _0x3f4d91 = _0x2f5981;
-          this["loadMenuScope"](), this["GetRoleList"]();
+        created: function () {
+          this.loadMenuScope(), this.GetRoleList();
         },
-        "methods": {
-          "refresh": function () {
-            var _0x3d6f0a = _0x2f5981;
-            this["refIconLoading"] = !0x0, this["GetRoleList"]();
+        methods: {
+          refresh: function () {
+            this.refIconLoading = !0, this.GetRoleList();
           },
-          "loadMenuScope": function () {
-            var _0x5e175f = _0x2f5981,
-              _0x449110 = this;
-            _0x449110["menuScopeReady"] = !0x1, _0x449110["fullMenuPermissions"] = _0x4c50e5, Object(_0x4fe506["cb"])()["then"](function (_0x2b8c22) {
-              var _0xb1528d = _0x5e175f,
-                _0x5d66bb = _0x2b8c22["data"] || {},
-                _0x582d0e = _0x4c50e5;
-              if ((0x0 == _0x5d66bb["code"] || 0xc8 == _0x5d66bb["code"]) && _0x5d66bb["configured"] && Array["isArray"](_0x5d66bb["menus"]) && _0x5d66bb["menus"]["length"] > 0x0) {
-                var _0x23452a = {};
-                _0x5d66bb["menus"]["forEach"](function (_0xb91858) {
-                  _0x23452a[_0xb91858] = !0x0;
-                }), _0x582d0e = _0x449110["filterPermissionsByWhitelist"](_0x4c50e5, _0x23452a);
+          loadMenuScope: function () {
+            var v_51 = this;
+            v_51.menuScopeReady = !1, v_51.fullMenuPermissions = v_17, Object(v_15.cb)().then(function (arg_53) {
+              var v_54 = arg_53.data || {},
+                v_55 = v_17;
+              if ((0 == v_54.code || 200 == v_54.code) && v_54.configured && Array.isArray(v_54.menus) && v_54.menus.length > 0) {
+                var v_56 = {};
+                v_54.menus.forEach(function (arg_61) {
+                  v_56[arg_61] = !0;
+                }), v_55 = v_51.filterPermissionsByWhitelist(v_17, v_56);
               }
-              _0x449110["scopedMenuPermissions"] = _0x582d0e, _0x449110["allMenuPermissions"] = _0x582d0e, _0x449110["permissionLabelMap"] = _0x449110["buildPermissionLabelMap"](_0x582d0e), _0x449110["permissionTree"] = _0x449110["buildPermissionTree"](_0x582d0e);
-            })["catch"](function () {
-              var _0x503b8f = _0x5e175f;
-              _0x449110["scopedMenuPermissions"] = _0x4c50e5, _0x449110["allMenuPermissions"] = _0x4c50e5, _0x449110["permissionTree"] = _0x449110["buildPermissionTree"](_0x4c50e5);
-            })["finally"](function () {
-              var _0x558cde = _0x5e175f;
-              _0x449110["menuScopeReady"] = !0x0;
+              v_51.scopedMenuPermissions = v_55, v_51.allMenuPermissions = v_55, v_51.permissionLabelMap = v_51.buildPermissionLabelMap(v_55), v_51.permissionTree = v_51.buildPermissionTree(v_55);
+            }).catch(function () {
+              v_51.scopedMenuPermissions = v_17, v_51.allMenuPermissions = v_17, v_51.permissionTree = v_51.buildPermissionTree(v_17);
+            }).finally(function () {
+              v_51.menuScopeReady = !0;
             });
           },
-          "filterPermissionsByWhitelist": function (_0x525d69, _0x430f9d) {
-            var _0x38b4f9 = this,
-              _0x219ff1 = [];
-            return (_0x525d69 || [])["forEach"](function (_0x43f3a9) {
-              var _0x313801 = a68_0x5604,
-                _0x313575 = _0x43f3a9["children"] && _0x43f3a9["children"]["length"] ? _0x38b4f9["filterPermissionsByWhitelist"](_0x43f3a9["children"], _0x430f9d) : [];
-              if (_0x430f9d[_0x43f3a9["value"]] || _0x313575["length"] > 0x0) {
-                var _0x122e24 = Object(_0x1e922e["a"])({}, _0x43f3a9);
-                _0x43f3a9["children"] && _0x43f3a9["children"]["length"] ? _0x122e24["children"] = _0x313575 : delete _0x122e24["children"], _0x219ff1["push"](_0x122e24);
+          filterPermissionsByWhitelist: function (arg_63, arg_64) {
+            var v_65 = this,
+              v_66 = [];
+            return (arg_63 || []).forEach(function (arg_71) {
+              var v_72 = arg_71.children && arg_71.children.length ? v_65.filterPermissionsByWhitelist(arg_71.children, arg_64) : [];
+              if (arg_64[arg_71.value] || v_72.length > 0) {
+                var v_73 = Object(v_14.a)({}, arg_71);
+                arg_71.children && arg_71.children.length ? v_73.children = v_72 : delete v_73.children, v_66.push(v_73);
               }
-            }), _0x219ff1;
+            }), v_66;
           },
-          "buildPermissionTree": function (_0x270ec5) {
-            var _0x15f243 = _0x2f5981,
-              _0x13d687 = this;
-            return _0x270ec5["map"](function (_0x259a27) {
-              var _0x214dda = _0x15f243;
-              return Object(_0x1e922e["a"])(Object(_0x1e922e["a"])({}, _0x259a27), {}, {
-                "displayLabel": _0x13d687["$t"](_0x259a27["label"]),
-                "children": _0x259a27["children"] ? _0x13d687["buildPermissionTree"](_0x259a27["children"]) : void 0x0
+          buildPermissionTree: function (arg_77) {
+            var v_78 = this;
+            return arg_77.map(function (arg_81) {
+              return Object(v_14.a)(Object(v_14.a)({}, arg_81), {}, {
+                displayLabel: v_78.$t(arg_81.label),
+                children: arg_81.children ? v_78.buildPermissionTree(arg_81.children) : void 0
               });
             });
           },
-          "buildPermissionLabelMap": function (_0x13b691) {
-            var _0x42febf = _0x2f5981,
-              _0x588682 = this,
-              _0x15c6ee = arguments["length"] > 0x1 && void 0x0 !== arguments[0x1] ? arguments[0x1] : {};
-            return _0x13b691["forEach"](function (_0x2f8749) {
-              var _0x4ba7da = _0x42febf;
-              _0x15c6ee[_0x2f8749["value"]] = _0x2f8749["label"], _0x2f8749["children"] && _0x2f8749["children"]["length"] > 0x0 && _0x588682["buildPermissionLabelMap"](_0x2f8749["children"], _0x15c6ee);
-            }), _0x15c6ee;
+          buildPermissionLabelMap: function (arg_83) {
+            var v_84 = this,
+              v_85 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+            return arg_83.forEach(function (arg_89) {
+              v_85[arg_89.value] = arg_89.label, arg_89.children && arg_89.children.length > 0 && v_84.buildPermissionLabelMap(arg_89.children, v_85);
+            }), v_85;
           },
-          "GetRoleList": function () {
-            var _0x3ce0fd = _0x2f5981,
-              _0x1a2015 = this;
-            _0x1a2015["roleList"] = [], _0x1a2015["messageShowLoad"] = !0x0, Object(_0x4fe506["lb"])()["then"](function (_0x48dbd1) {
-              var _0x27f6a0 = _0x3ce0fd;
-              0x0 == _0x48dbd1["data"]["code"] && (_0x1a2015["roleList"] = _0x48dbd1["data"]["list"]);
-            })["finally"](function () {
-              var _0x28bcdf = _0x3ce0fd;
-              _0x1a2015["messageShowLoad"] = !0x1, _0x1a2015["refIconLoading"] = !0x1;
+          GetRoleList: function () {
+            var v_91 = this;
+            v_91.roleList = [], v_91.messageShowLoad = !0, Object(v_15.lb)().then(function (arg_93) {
+              0 == arg_93.data.code && (v_91.roleList = arg_93.data.list);
+            }).finally(function () {
+              v_91.messageShowLoad = !1, v_91.refIconLoading = !1;
             });
           },
-          "getRoleColor": function (_0x2e4160) {
-            var _0x560658 = _0x2f5981;
+          getRoleColor: function (arg_95) {
             return {
-              "Admin": "red",
-              "Operator": "blue",
-              "User": "green"
-            }[_0x2e4160] || "orange";
+              Admin: "red",
+              Operator: "blue",
+              User: "green"
+            }[arg_95] || "orange";
           },
-          "showAddModal": function () {
-            var _0x2a597e = _0x2f5981,
-              _0xda5ea1 = this;
-            this["isEdit"] = !0x1, this["currentRole"] = {}, this["roleModalVisible"] = !0x0, this["$nextTick"](function () {
-              var _0x98c991 = _0x2a597e;
-              _0xda5ea1["roleForm"]["resetFields"]();
+          showAddModal: function () {
+            var v_97 = this;
+            this.isEdit = !1, this.currentRole = {}, this.roleModalVisible = !0, this.$nextTick(function () {
+              v_97.roleForm.resetFields();
             });
           },
-          "showEditModal": function (_0x1dc34f) {
-            var _0x24d307 = _0x2f5981,
-              _0x1cf896 = this;
-            this["isEdit"] = !0x0, this["currentRole"] = Object(_0x1e922e["a"])({}, _0x1dc34f), this["roleModalVisible"] = !0x0, this["$nextTick"](function () {
-              var _0x389fb8 = _0x24d307;
-              _0x1cf896["roleForm"]["setFieldsValue"]({
-                "RoleId": _0x1dc34f["RoleId"],
-                "RoleName": _0x1dc34f["RoleName"],
-                "Description": _0x1dc34f["Description"]
+          showEditModal: function (arg_99) {
+            var v_100 = this;
+            this.isEdit = !0, this.currentRole = Object(v_14.a)({}, arg_99), this.roleModalVisible = !0, this.$nextTick(function () {
+              v_100.roleForm.setFieldsValue({
+                RoleId: arg_99.RoleId,
+                RoleName: arg_99.RoleName,
+                Description: arg_99.Description
               });
             });
           },
-          "handleRoleSubmit": function () {
-            var _0x5b7b41 = _0x2f5981,
-              _0x281c81 = this;
-            this["roleForm"]["validateFields"](function (_0x2988e5, _0x130845) {
-              var _0x376642 = _0x5b7b41;
-              if (!_0x2988e5) {
-                _0x281c81["submitLoading"] = !0x0;
-                var _0x1d67c4 = {
-                  "RoleId": _0x130845["RoleId"],
-                  "RoleName": _0x130845["RoleName"],
-                  "Description": _0x130845["Description"] || ""
+          handleRoleSubmit: function () {
+            var v_103 = this;
+            this.roleForm.validateFields(function (arg_105, arg_106) {
+              if (!arg_105) {
+                v_103.submitLoading = !0;
+                var v_107 = {
+                  RoleId: arg_106.RoleId,
+                  RoleName: arg_106.RoleName,
+                  Description: arg_106.Description || ""
                 };
-                (_0x281c81["isEdit"] ? _0x4fe506["hb"] : _0x4fe506["fb"])(_0x1d67c4)["then"](function (_0x3c3472) {
-                  var _0x46937b = _0x376642;
-                  0xc8 == _0x3c3472["data"]["code"] || 0x0 == _0x3c3472["data"]["code"] ? (_0x281c81["$message"]["success"](_0x281c81["isEdit"] ? _0x281c81["$t"]("account.settings.roleManager.editSuccess") : _0x281c81["$t"]("account.settings.roleManager.addSuccess")), _0x281c81["roleModalVisible"] = !0x1, _0x281c81["GetRoleList"]()) : 0x3f1 == _0x3c3472["data"]["code"] ? _0x281c81["$message"]["error"](_0x281c81["$t"]("account.settings.roleManager.roleExist")) : _0x281c81["$message"]["error"](_0x281c81["isEdit"] ? _0x281c81["$t"]("account.settings.roleManager.editFailed") : _0x281c81["$t"]("account.settings.roleManager.addFailed"));
-                })["catch"](function () {
-                  var _0x50a160 = _0x376642;
-                  _0x281c81["$message"]["error"](_0x281c81["isEdit"] ? _0x281c81["$t"]("account.settings.roleManager.editFailed") : _0x281c81["$t"]("account.settings.roleManager.addFailed"));
-                })["finally"](function () {
-                  _0x281c81["submitLoading"] = !0x1;
+                (v_103.isEdit ? v_15.hb : v_15.fb)(v_107).then(function (arg_111) {
+                  200 == arg_111.data.code || 0 == arg_111.data.code ? (v_103.$message.success(v_103.isEdit ? v_103.$t("account.settings.roleManager.editSuccess") : v_103.$t("account.settings.roleManager.addSuccess")), v_103.roleModalVisible = !1, v_103.GetRoleList()) : 1009 == arg_111.data.code ? v_103.$message.error(v_103.$t("account.settings.roleManager.roleExist")) : v_103.$message.error(v_103.isEdit ? v_103.$t("account.settings.roleManager.editFailed") : v_103.$t("account.settings.roleManager.addFailed"));
+                }).catch(function () {
+                  v_103.$message.error(v_103.isEdit ? v_103.$t("account.settings.roleManager.editFailed") : v_103.$t("account.settings.roleManager.addFailed"));
+                }).finally(function () {
+                  v_103.submitLoading = !1;
                 });
               }
             });
           },
-          "RoleDel": function (_0x1f20ef) {
-            var _0x4c0615 = _0x2f5981,
-              _0x5c37f = this,
-              _0x4a91b9 = {
-                "RoleId": _0x1f20ef["RoleId"]
+          RoleDel: function (arg_113) {
+            var v_114 = this,
+              v_115 = {
+                RoleId: arg_113.RoleId
               };
-            _0x5c37f["messageShowLoad"] = !0x0, Object(_0x4fe506["gb"])(_0x4a91b9)["then"](function (_0x1ff020) {
-              var _0x1e005b = _0x4c0615;
-              0xc8 == _0x1ff020["data"]["code"] || 0x0 == _0x1ff020["data"]["code"] ? _0x5c37f["GetRoleList"]() : 0x3f3 == _0x1ff020["data"]["code"] ? _0x5c37f["$message"]["error"](_0x5c37f["$t"]("account.settings.roleManager.roleUserBound")) : _0x5c37f["$message"]["error"](_0x5c37f["$t"]("account.settings.roleManager.delFailed"));
-            })["finally"](function () {
-              var _0x393e22 = _0x4c0615;
-              _0x5c37f["messageShowLoad"] = !0x1;
+            v_114.messageShowLoad = !0, Object(v_15.gb)(v_115).then(function (arg_119) {
+              200 == arg_119.data.code || 0 == arg_119.data.code ? v_114.GetRoleList() : 1011 == arg_119.data.code ? v_114.$message.error(v_114.$t("account.settings.roleManager.roleUserBound")) : v_114.$message.error(v_114.$t("account.settings.roleManager.delFailed"));
+            }).finally(function () {
+              v_114.messageShowLoad = !1;
             });
           },
-          "showPermissionModal": function (_0x58160f) {
-            var _0x164fed = _0x2f5981,
-              _0x1bf71d = this;
-            _0x1bf71d["currentRole"] = Object(_0x1e922e["a"])({}, _0x58160f), _0x1bf71d["checkedKeys"] = [], _0x1bf71d["selectedMenuKey"] = "", _0x1bf71d["operationPermissions"] = {}, _0x1bf71d["permissionModalVisible"] = !0x0, _0x1bf71d["permissionLoading"] = !0x0;
-            var _0x470d61 = "Admin" === _0x58160f["RoleId"] ? _0x1bf71d["fullMenuPermissions"] : _0x1bf71d["scopedMenuPermissions"];
-            _0x1bf71d["allMenuPermissions"] = _0x470d61, _0x1bf71d["permissionLabelMap"] = _0x1bf71d["buildPermissionLabelMap"](_0x470d61), _0x1bf71d["permissionTree"] = _0x1bf71d["buildPermissionTree"](_0x470d61), Object(_0x4fe506["ib"])({
-              "RoleId": _0x58160f["RoleId"]
-            })["then"](function (_0x2271f1) {
-              var _0x4b0d74 = _0x164fed;
-              0x0 == _0x2271f1["data"]["code"] && (_0x1bf71d["checkedKeys"] = (_0x2271f1["data"]["permissions"] || [])["filter"](function (_0x25b91e) {
-                var _0x2bdcbc = _0x4b0d74;
-                return Object["prototype"]["hasOwnProperty"]["call"](_0x1bf71d["permissionLabelMap"], _0x25b91e);
-              }), _0x1bf71d["operationPermissions"] = _0x2271f1["data"]["operationPermissions"] || {}, _0x1bf71d["ensureCheckedOperationPermissions"](), _0x1bf71d["selectedMenuKey"] = _0x1bf71d["checkedKeys"]["length"] > 0x0 ? _0x1bf71d["checkedKeys"][0x0] : "");
-            })["catch"](function () {
-              var _0x5a5489 = _0x164fed;
-              _0x1bf71d["$message"]["error"](_0x1bf71d["$t"]("account.settings.roleManager.loadPermissionFailed"));
-            })["finally"](function () {
-              _0x1bf71d["permissionLoading"] = !0x1;
+          showPermissionModal: function (arg_121) {
+            var v_122 = this;
+            v_122.currentRole = Object(v_14.a)({}, arg_121), v_122.checkedKeys = [], v_122.selectedMenuKey = "", v_122.operationPermissions = {}, v_122.permissionModalVisible = !0, v_122.permissionLoading = !0;
+            var v_123 = "Admin" === arg_121.RoleId ? v_122.fullMenuPermissions : v_122.scopedMenuPermissions;
+            v_122.allMenuPermissions = v_123, v_122.permissionLabelMap = v_122.buildPermissionLabelMap(v_123), v_122.permissionTree = v_122.buildPermissionTree(v_123), Object(v_15.ib)({
+              RoleId: arg_121.RoleId
+            }).then(function (arg_127) {
+              0 == arg_127.data.code && (v_122.checkedKeys = (arg_127.data.permissions || []).filter(function (arg_129) {
+                return Object.prototype.hasOwnProperty.call(v_122.permissionLabelMap, arg_129);
+              }), v_122.operationPermissions = arg_127.data.operationPermissions || {}, v_122.ensureCheckedOperationPermissions(), v_122.selectedMenuKey = v_122.checkedKeys.length > 0 ? v_122.checkedKeys[0] : "");
+            }).catch(function () {
+              v_122.$message.error(v_122.$t("account.settings.roleManager.loadPermissionFailed"));
+            }).finally(function () {
+              v_122.permissionLoading = !1;
             });
           },
-          "handlePermissionSubmit": function () {
-            var _0x1c8d71 = _0x2f5981,
-              _0x3ed5e6 = this;
-            _0x3ed5e6["submitLoading"] = !0x0, _0x3ed5e6["ensureCheckedOperationPermissions"]();
-            var _0xf23cc1 = {
-              "RoleId": _0x3ed5e6["currentRole"]["RoleId"],
-              "Permissions": _0x3ed5e6["getCheckedMenuRoutes"](),
-              "OperationPermissions": _0x3ed5e6["getCheckedOperationPermissions"]()
+          handlePermissionSubmit: function () {
+            var v_131 = this;
+            v_131.submitLoading = !0, v_131.ensureCheckedOperationPermissions();
+            var v_132 = {
+              RoleId: v_131.currentRole.RoleId,
+              Permissions: v_131.getCheckedMenuRoutes(),
+              OperationPermissions: v_131.getCheckedOperationPermissions()
             };
-            Object(_0x4fe506["kb"])(_0xf23cc1)["then"](function (_0x262d1d) {
-              var _0x30ffd5 = _0x1c8d71;
-              0xc8 == _0x262d1d["data"]["code"] || 0x0 == _0x262d1d["data"]["code"] ? (_0x3ed5e6["$message"]["success"](_0x3ed5e6["$t"]("account.settings.roleManager.updatePermissionSuccess")), _0x3ed5e6["permissionModalVisible"] = !0x1) : _0x3ed5e6["$message"]["error"](_0x3ed5e6["$t"]("account.settings.roleManager.updatePermissionFailed"));
-            })["catch"](function () {
-              var _0x2d69e8 = _0x1c8d71;
-              _0x3ed5e6["$message"]["error"](_0x3ed5e6["$t"]("account.settings.roleManager.updatePermissionFailed"));
-            })["finally"](function () {
-              var _0xa1d573 = _0x1c8d71;
-              _0x3ed5e6["submitLoading"] = !0x1;
+            Object(v_15.kb)(v_132).then(function (arg_135) {
+              200 == arg_135.data.code || 0 == arg_135.data.code ? (v_131.$message.success(v_131.$t("account.settings.roleManager.updatePermissionSuccess")), v_131.permissionModalVisible = !1) : v_131.$message.error(v_131.$t("account.settings.roleManager.updatePermissionFailed"));
+            }).catch(function () {
+              v_131.$message.error(v_131.$t("account.settings.roleManager.updatePermissionFailed"));
+            }).finally(function () {
+              v_131.submitLoading = !1;
             });
           },
-          "showDevicePermissionModal": function (_0x38c097) {
-            var _0xca790d = _0x2f5981;
-            this["currentRole"] = Object(_0x1e922e["a"])({}, _0x38c097), this["checkedDeviceKeys"] = [], this["devicePermissionTree"] = [], this["devicePermissionModalVisible"] = !0x0, this["devicePermissionLoading"] = !0x0;
-            var _0x443bb3 = this;
-            Promise["all"]([Object(_0x4fe506["ib"])({
-              "RoleId": _0x38c097["RoleId"]
-            }), Object(_0x46de49["j"])()])["then"](function (_0x36a1c5) {
-              var _0x3ed20d = _0xca790d,
-                _0x1ecdab = Object(_0x3f7b4d["a"])(_0x36a1c5, 0x2),
-                _0x5a3a6c = _0x1ecdab[0x0],
-                _0x261b38 = _0x1ecdab[0x1];
-              0x0 == _0x5a3a6c["data"]["code"] && (_0x443bb3["checkedDeviceKeys"] = _0x5a3a6c["data"]["devicePermissions"] || []), _0x443bb3["devicePermissionTree"] = _0x443bb3["normalizeDeviceTree"](_0x261b38["data"]["list"] || []);
-            })["catch"](function () {
-              var _0x17547a = _0xca790d;
-              _0x443bb3["$message"]["error"](_0x443bb3["$t"]("account.settings.roleManager.loadPermissionFailed"));
-            })["finally"](function () {
-              var _0x2f3175 = _0xca790d;
-              _0x443bb3["devicePermissionLoading"] = !0x1;
+          showDevicePermissionModal: function (arg_137) {
+            this.currentRole = Object(v_14.a)({}, arg_137), this.checkedDeviceKeys = [], this.devicePermissionTree = [], this.devicePermissionModalVisible = !0, this.devicePermissionLoading = !0;
+            var v_138 = this;
+            Promise.all([Object(v_15.ib)({
+              RoleId: arg_137.RoleId
+            }), Object(v_16.j)()]).then(function (arg_141) {
+              var v_142 = Object(v_13.a)(arg_141, 2),
+                v_143 = v_142[0],
+                v_144 = v_142[1];
+              0 == v_143.data.code && (v_138.checkedDeviceKeys = v_143.data.devicePermissions || []), v_138.devicePermissionTree = v_138.normalizeDeviceTree(v_144.data.list || []);
+            }).catch(function () {
+              v_138.$message.error(v_138.$t("account.settings.roleManager.loadPermissionFailed"));
+            }).finally(function () {
+              v_138.devicePermissionLoading = !1;
             });
           },
-          "handleDevicePermissionSubmit": function () {
-            var _0x358b1e = _0x2f5981,
-              _0x46ba98 = this;
-            _0x46ba98["devicePermissionSubmitLoading"] = !0x0;
-            var _0x31d964 = {
-              "RoleId": _0x46ba98["currentRole"]["RoleId"],
-              "DevicePermissions": _0x46ba98["getCheckedDevicePermissions"]()
+          handleDevicePermissionSubmit: function () {
+            var v_149 = this;
+            v_149.devicePermissionSubmitLoading = !0;
+            var v_150 = {
+              RoleId: v_149.currentRole.RoleId,
+              DevicePermissions: v_149.getCheckedDevicePermissions()
             };
-            Object(_0x4fe506["jb"])(_0x31d964)["then"](function (_0x2e93cc) {
-              var _0x5c82a0 = _0x358b1e;
-              0xc8 == _0x2e93cc["data"]["code"] || 0x0 == _0x2e93cc["data"]["code"] ? (_0x46ba98["$message"]["success"](_0x46ba98["$t"]("account.settings.roleManager.updatePermissionSuccess")), _0x46ba98["devicePermissionModalVisible"] = !0x1) : _0x46ba98["$message"]["error"](_0x46ba98["$t"]("account.settings.roleManager.updatePermissionFailed"));
-            })["catch"](function () {
-              var _0xafa9e6 = _0x358b1e;
-              _0x46ba98["$message"]["error"](_0x46ba98["$t"]("account.settings.roleManager.updatePermissionFailed"));
-            })["finally"](function () {
-              _0x46ba98["devicePermissionSubmitLoading"] = !0x1;
+            Object(v_15.jb)(v_150).then(function (arg_153) {
+              200 == arg_153.data.code || 0 == arg_153.data.code ? (v_149.$message.success(v_149.$t("account.settings.roleManager.updatePermissionSuccess")), v_149.devicePermissionModalVisible = !1) : v_149.$message.error(v_149.$t("account.settings.roleManager.updatePermissionFailed"));
+            }).catch(function () {
+              v_149.$message.error(v_149.$t("account.settings.roleManager.updatePermissionFailed"));
+            }).finally(function () {
+              v_149.devicePermissionSubmitLoading = !1;
             });
           },
-          "handleDeviceCheck": function (_0x275fad) {
-            var _0x21b26a = _0x2f5981;
-            this["checkedDeviceKeys"] = _0x275fad;
+          handleDeviceCheck: function (arg_155) {
+            this.checkedDeviceKeys = arg_155;
           },
-          "normalizeDeviceTree": function (_0x1ede26) {
-            var _0x48a5e0 = _0x2f5981,
-              _0x35c28f = this;
-            return Array["isArray"](_0x1ede26) ? _0x1ede26["map"](function (_0x2b90a4) {
-              var _0x575a3b = _0x48a5e0,
-                _0x5a01a3 = _0x35c28f["normalizeDeviceTree"](_0x2b90a4["children"] || []),
-                _0x2c4b03 = _0x2b90a4["value"] && 0x1 === _0x2b90a4["value"]["type"];
-              return Object(_0x1e922e["a"])(Object(_0x1e922e["a"])({}, _0x2b90a4), {}, {
-                "disabled": !_0x2c4b03,
-                "disableCheckbox": !_0x2c4b03,
-                "children": _0x5a01a3
+          normalizeDeviceTree: function (arg_157) {
+            var v_158 = this;
+            return Array.isArray(arg_157) ? arg_157.map(function (arg_161) {
+              var v_162 = v_158.normalizeDeviceTree(arg_161.children || []),
+                v_163 = arg_161.value && 1 === arg_161.value.type;
+              return Object(v_14.a)(Object(v_14.a)({}, arg_161), {}, {
+                disabled: !v_163,
+                disableCheckbox: !v_163,
+                children: v_162
               });
             }) : [];
           },
-          "getCheckedDevicePermissions": function () {
-            var _0x5b0ad2 = _0x2f5981,
-              _0x759624 = this;
-            return this["checkedDeviceKeys"]["filter"](function (_0x43df26) {
-              var _0x61457 = _0x5b0ad2;
-              return _0x759624["findDeviceNode"](_0x759624["devicePermissionTree"], _0x43df26);
+          getCheckedDevicePermissions: function () {
+            var v_167 = this;
+            return this.checkedDeviceKeys.filter(function (arg_169) {
+              return v_167.findDeviceNode(v_167.devicePermissionTree, arg_169);
             });
           },
-          "findDeviceNode": function (_0x3c21ff, _0x532a25) {
-            var _0x5d7d76 = _0x2f5981,
-              _0x5ab1a8,
-              _0x41823b = Object(_0x511d88["a"])(_0x3c21ff);
+          findDeviceNode: function (arg_171, arg_172) {
+            var v_173,
+              v_174 = Object(v_12.a)(arg_171);
             try {
-              for (_0x41823b["s"](); !(_0x5ab1a8 = _0x41823b["n"]())["done"];) {
-                var _0x13868f = _0x5ab1a8["value"];
-                if (_0x13868f["key"] === _0x532a25 && _0x13868f["value"] && 0x1 === _0x13868f["value"]["type"]) return !0x0;
-                if (_0x13868f["children"] && this["findDeviceNode"](_0x13868f["children"], _0x532a25)) return !0x0;
+              for (v_174.s(); !(v_173 = v_174.n()).done;) {
+                var v_175 = v_173.value;
+                if (v_175.key === arg_172 && v_175.value && 1 === v_175.value.type) return !0;
+                if (v_175.children && this.findDeviceNode(v_175.children, arg_172)) return !0;
               }
-            } catch (_0x357c45) {
-              _0x41823b["e"](_0x357c45);
+            } catch (v_181) {
+              v_174.e(v_181);
             } finally {
-              _0x41823b["f"]();
+              v_174.f();
             }
-            return !0x1;
+            return !1;
           },
-          "handleMenuSelect": function (_0x1a4825) {
-            var _0x243575 = _0x2f5981;
-            _0x1a4825 && _0x1a4825["length"] > 0x0 && (this["selectedMenuKey"] = _0x1a4825[0x0]);
+          handleMenuSelect: function (arg_183) {
+            arg_183 && arg_183.length > 0 && (this.selectedMenuKey = arg_183[0]);
           },
-          "handleMenuCheck": function (_0x3b886b, _0x42f085) {
-            var _0x24cfb8 = _0x2f5981;
-            this["checkedKeys"] = _0x3b886b, _0x42f085 && _0x42f085["node"] && _0x42f085["node"]["eventKey"] ? this["selectedMenuKey"] = _0x42f085["node"]["eventKey"] : !this["selectedMenuKey"] && _0x3b886b["length"] > 0x0 && (this["selectedMenuKey"] = _0x3b886b[0x0]), this["selectedMenuKey"] && -0x1 === _0x3b886b["indexOf"](this["selectedMenuKey"]) && (this["selectedMenuKey"] = _0x3b886b["length"] > 0x0 ? _0x3b886b[0x0] : ""), this["ensureCheckedOperationPermissions"]();
+          handleMenuCheck: function (arg_185, arg_186) {
+            this.checkedKeys = arg_185, arg_186 && arg_186.node && arg_186.node.eventKey ? this.selectedMenuKey = arg_186.node.eventKey : !this.selectedMenuKey && arg_185.length > 0 && (this.selectedMenuKey = arg_185[0]), this.selectedMenuKey && -1 === arg_185.indexOf(this.selectedMenuKey) && (this.selectedMenuKey = arg_185.length > 0 ? arg_185[0] : ""), this.ensureCheckedOperationPermissions();
           },
-          "getMenuOperations": function (_0x5661c8) {
-            var _0x4d9d10 = _0x2f5981;
-            return this["operationPermissions"][_0x5661c8] || ["view"];
+          getMenuOperations: function (arg_189) {
+            return this.operationPermissions[arg_189] || ["view"];
           },
-          "getOperationOptions": function (_0x1d78af) {
-            var _0xeec937 = _0x2f5981,
-              _0x1b3d61 = [{
-                "label": this["$t"]("account.settings.roleManager.operationView"),
-                "value": "view"
-              }, {
-                "label": this["$t"]("account.settings.roleManager.operationAdd"),
-                "value": "add"
-              }, {
-                "label": this["$t"]("account.settings.roleManager.operationEdit"),
-                "value": "edit"
-              }, {
-                "label": this["$t"]("account.settings.roleManager.operationDelete"),
-                "value": "delete"
-              }];
-            return "/DataRecipe" === _0x1d78af && (_0x1b3d61["push"]({
-              "label": this["$t"]("account.settings.roleManager.operationExecute"),
-              "value": "execute"
-            }), _0x1b3d61["push"]({
-              "label": this["$t"]("account.settings.roleManager.operationApprove"),
-              "value": "approve"
-            })), _0x1b3d61;
+          getOperationOptions: function (arg_191) {
+            var v_192 = [{
+              label: this.$t("account.settings.roleManager.operationView"),
+              value: "view"
+            }, {
+              label: this.$t("account.settings.roleManager.operationAdd"),
+              value: "add"
+            }, {
+              label: this.$t("account.settings.roleManager.operationEdit"),
+              value: "edit"
+            }, {
+              label: this.$t("account.settings.roleManager.operationDelete"),
+              value: "delete"
+            }];
+            return "/DataRecipe" === arg_191 && (v_192.push({
+              label: this.$t("account.settings.roleManager.operationExecute"),
+              value: "execute"
+            }), v_192.push({
+              label: this.$t("account.settings.roleManager.operationApprove"),
+              value: "approve"
+            })), v_192;
           },
-          "getMenuLabel": function (_0x447c88) {
-            var _0x5c2a70 = _0x2f5981,
-              _0x3f724f = this["permissionLabelMap"][_0x447c88];
-            return _0x3f724f ? this["$t"](_0x3f724f) : _0x447c88;
+          getMenuLabel: function (arg_195) {
+            var v_196 = this.permissionLabelMap[arg_195];
+            return v_196 ? this.$t(v_196) : arg_195;
           },
-          "updateMenuOperations": function (_0x3bab15, _0x2fd05c) {
-            var _0x48cecb = _0x2f5981,
-              _0x5c3c89 = _0x2fd05c["length"] > 0x0 ? _0x2fd05c : ["view"];
-            this["operationPermissions"] = Object(_0x1e922e["a"])(Object(_0x1e922e["a"])({}, this["operationPermissions"]), {}, Object(_0x144aac["a"])({}, _0x3bab15, _0x5c3c89));
+          updateMenuOperations: function (arg_199, arg_200) {
+            var v_201 = arg_200.length > 0 ? arg_200 : ["view"];
+            this.operationPermissions = Object(v_14.a)(Object(v_14.a)({}, this.operationPermissions), {}, Object(v_11.a)({}, arg_199, v_201));
           },
-          "ensureCheckedOperationPermissions": function () {
-            var _0x283f1c = _0x2f5981,
-              _0x170b16 = Object(_0x1e922e["a"])({}, this["operationPermissions"]);
-            this["checkedKeys"]["forEach"](function (_0x53ee4e) {
-              var _0x3fc2c2 = _0x283f1c;
-              _0x170b16[_0x53ee4e] && 0x0 !== _0x170b16[_0x53ee4e]["length"] || (_0x170b16[_0x53ee4e] = ["view"]);
-            }), this["operationPermissions"] = _0x170b16;
+          ensureCheckedOperationPermissions: function () {
+            var v_205 = Object(v_14.a)({}, this.operationPermissions);
+            this.checkedKeys.forEach(function (arg_207) {
+              v_205[arg_207] && 0 !== v_205[arg_207].length || (v_205[arg_207] = ["view"]);
+            }), this.operationPermissions = v_205;
           },
-          "getCheckedOperationPermissions": function () {
-            var _0x425b00 = _0x2f5981,
-              _0x5a5c4c = this,
-              _0x507b66 = {};
-            return this["checkedKeys"]["forEach"](function (_0x28a0e1) {
-              var _0x3fe54d = _0x425b00;
-              _0x507b66[_0x28a0e1] = _0x5a5c4c["operationPermissions"][_0x28a0e1] && _0x5a5c4c["operationPermissions"][_0x28a0e1]["length"] > 0x0 ? _0x5a5c4c["operationPermissions"][_0x28a0e1] : ["view"];
-            }), _0x220d24(this["checkedKeys"])["forEach"](function (_0x20f31b) {
-              var _0x13ec35 = _0x425b00;
-              if (!_0x507b66[_0x20f31b]) {
-                var _0x2d2fea = Object["keys"](_0x46dc06)["find"](function (_0x5eb9ca) {
-                  var _0xcc6adb = _0x13ec35;
-                  return -0x1 !== (_0x46dc06[_0x5eb9ca] || [])["indexOf"](_0x20f31b) && _0x507b66[_0x5eb9ca];
+          getCheckedOperationPermissions: function () {
+            var v_209 = this,
+              v_210 = {};
+            return this.checkedKeys.forEach(function (arg_213) {
+              v_210[arg_213] = v_209.operationPermissions[arg_213] && v_209.operationPermissions[arg_213].length > 0 ? v_209.operationPermissions[arg_213] : ["view"];
+            }), v_19(this.checkedKeys).forEach(function (arg_215) {
+              if (!v_210[arg_215]) {
+                var v_216 = Object.keys(v_18).find(function (arg_219) {
+                  return -1 !== (v_18[arg_219] || []).indexOf(arg_215) && v_210[arg_219];
                 });
-                _0x507b66[_0x20f31b] = _0x2d2fea ? Object(_0x54a2eb["a"])(_0x507b66[_0x2d2fea]) : ["view"];
+                v_210[arg_215] = v_216 ? Object(v_10.a)(v_210[v_216]) : ["view"];
               }
-            }), _0x507b66;
+            }), v_210;
           },
-          "getCheckedMenuRoutes": function () {
-            return _0x220d24(this["checkedKeys"]);
+          getCheckedMenuRoutes: function () {
+            return v_19(this.checkedKeys);
           }
         },
-        "watch": {
+        watch: {
           "$i18n.locale": function () {
-            var _0x4caee7 = _0x2f5981;
-            this["permissionTree"] = this["buildPermissionTree"](this["allMenuPermissions"]);
+            this.permissionTree = this.buildPermissionTree(this.allMenuPermissions);
           }
         }
       },
-      _0x41c25d = _0x476d60,
-      _0x383a50 = (_0x459a31("c004"), _0x459a31("2877")),
-      _0x1143c3 = Object(_0x383a50["a"])(_0x41c25d, function () {
-        var _0x43ec34 = _0x2f5981,
-          _0x5ec422 = this,
-          _0xfc52a = _0x5ec422["_self"]["_c"];
-        return _0xfc52a("a-card", [_0xfc52a("a-space", {
-          "staticClass": "operator"
-        }, [_0xfc52a("a-button", {
-          "attrs": {
-            "type": "primary",
-            "icon": "plus"
+      v_21 = v_20,
+      v_22 = (arg_9("c004"), arg_9("2877")),
+      v_23 = Object(v_22.a)(v_21, function () {
+        var v_221 = this,
+          v_222 = v_221._self._c;
+        return v_222("a-card", [v_222("a-space", {
+          staticClass: "operator"
+        }, [v_222("a-button", {
+          attrs: {
+            type: "primary",
+            icon: "plus"
           },
-          "on": {
-            "click": _0x5ec422["showAddModal"]
+          on: {
+            click: v_221.showAddModal
           }
-        }, [_0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["$t"]("account.settings.roleManager.addRole")))]), _0xfc52a("a-button", {
-          "attrs": {
-            "type": "default",
-            "icon": "sync",
-            "loading": _0x5ec422["refIconLoading"]
+        }, [v_221._v(v_221._s(v_221.$t("account.settings.roleManager.addRole")))]), v_222("a-button", {
+          attrs: {
+            type: "default",
+            icon: "sync",
+            loading: v_221.refIconLoading
           },
-          "on": {
-            "click": function (_0x95e556) {
-              var _0x2b082f = _0x43ec34;
-              return _0x5ec422["refresh"]();
+          on: {
+            click: function (arg_225) {
+              return v_221.refresh();
             }
           }
-        }, [_0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["$t"]("dataModel.refModel")))])], 0x1), _0xfc52a("a-spin", {
-          "staticStyle": {
-            "padding": "1px"
+        }, [v_221._v(v_221._s(v_221.$t("dataModel.refModel")))])], 1), v_222("a-spin", {
+          staticStyle: {
+            padding: "1px"
           },
-          "attrs": {
-            "spinning": _0x5ec422["messageShowLoad"],
-            "tip": _0x5ec422["$t"]("account.settings.basic.loading")
+          attrs: {
+            spinning: v_221.messageShowLoad,
+            tip: v_221.$t("account.settings.basic.loading")
           }
-        }, [_0xfc52a("a-table", {
-          "attrs": {
-            "rowKey": "RoleId",
-            "pagination": _0x5ec422["pagination"],
-            "columns": _0x5ec422["columns"],
-            "data-source": _0x5ec422["roleList"]
+        }, [v_222("a-table", {
+          attrs: {
+            rowKey: "RoleId",
+            pagination: v_221.pagination,
+            columns: v_221.columns,
+            "data-source": v_221.roleList
           },
-          "scopedSlots": _0x5ec422["_u"]([{
-            "key": "RoleId",
-            "fn": function (_0x13e057) {
-              var _0x406b8c = _0x43ec34;
-              return _0xfc52a("div", {}, [_0xfc52a("a-tag", {
-                "attrs": {
-                  "color": _0x5ec422["getRoleColor"](_0x13e057)
+          scopedSlots: v_221._u([{
+            key: "RoleId",
+            fn: function (arg_227) {
+              return v_222("div", {}, [v_222("a-tag", {
+                attrs: {
+                  color: v_221.getRoleColor(arg_227)
                 }
-              }, [_0x5ec422["_v"](_0x5ec422["_s"](_0x13e057))])], 0x1);
+              }, [v_221._v(v_221._s(arg_227))])], 1);
             }
           }, {
-            "key": "action",
-            "fn": function (_0x2cb2e8, _0x364062) {
-              var _0x32cecd = _0x43ec34;
-              return _0xfc52a("div", {}, [_0xfc52a("a", {
-                "on": {
-                  "click": function (_0xea0fac) {
-                    var _0x3efc36 = _0x32cecd;
-                    return _0x5ec422["showPermissionModal"](_0x364062);
+            key: "action",
+            fn: function (arg_229, arg_230) {
+              return v_222("div", {}, [v_222("a", {
+                on: {
+                  click: function (arg_233) {
+                    return v_221.showPermissionModal(arg_230);
                   }
                 }
-              }, [_0xfc52a("a-icon", {
-                "attrs": {
-                  "type": "safety"
+              }, [v_222("a-icon", {
+                attrs: {
+                  type: "safety"
                 }
-              }), _0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["$t"]("account.settings.roleManager.permission")))], 0x1), _0xfc52a("a-divider", {
-                "attrs": {
-                  "type": "vertical"
+              }), v_221._v(v_221._s(v_221.$t("account.settings.roleManager.permission")))], 1), v_222("a-divider", {
+                attrs: {
+                  type: "vertical"
                 }
-              }), _0xfc52a("a", {
-                "on": {
-                  "click": function (_0x3bf299) {
-                    var _0x3889f2 = _0x32cecd;
-                    return _0x5ec422["showDevicePermissionModal"](_0x364062);
+              }), v_222("a", {
+                on: {
+                  click: function (arg_235) {
+                    return v_221.showDevicePermissionModal(arg_230);
                   }
                 }
-              }, [_0xfc52a("a-icon", {
-                "attrs": {
-                  "type": "cluster"
+              }, [v_222("a-icon", {
+                attrs: {
+                  type: "cluster"
                 }
-              }), _0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["$t"]("account.settings.roleManager.devicePermission")))], 0x1), _0xfc52a("a-divider", {
-                "attrs": {
-                  "type": "vertical"
+              }), v_221._v(v_221._s(v_221.$t("account.settings.roleManager.devicePermission")))], 1), v_222("a-divider", {
+                attrs: {
+                  type: "vertical"
                 }
-              }), _0xfc52a("a", {
-                "on": {
-                  "click": function (_0x4f0118) {
-                    var _0x3188ca = _0x32cecd;
-                    return _0x5ec422["showEditModal"](_0x364062);
+              }), v_222("a", {
+                on: {
+                  click: function (arg_237) {
+                    return v_221.showEditModal(arg_230);
                   }
                 }
-              }, [_0xfc52a("a-icon", {
-                "attrs": {
-                  "type": "edit"
+              }, [v_222("a-icon", {
+                attrs: {
+                  type: "edit"
                 }
-              }), _0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["$t"]("account.settings.roleManager.edit")))], 0x1), _0xfc52a("a-divider", {
-                "attrs": {
-                  "type": "vertical"
+              }), v_221._v(v_221._s(v_221.$t("account.settings.roleManager.edit")))], 1), v_222("a-divider", {
+                attrs: {
+                  type: "vertical"
                 }
-              }), _0xfc52a("a-popconfirm", {
-                "attrs": {
-                  "title": _0x5ec422["$t"]("dataModel.deleteConfirm")
+              }), v_222("a-popconfirm", {
+                attrs: {
+                  title: v_221.$t("dataModel.deleteConfirm")
                 },
-                "on": {
-                  "confirm": function (_0x3b2781) {
-                    return _0x5ec422["RoleDel"](_0x364062);
+                on: {
+                  confirm: function (arg_239) {
+                    return v_221.RoleDel(arg_230);
                   }
                 }
-              }, [_0xfc52a("a-icon", {
-                "staticStyle": {
-                  "color": "red"
+              }, [v_222("a-icon", {
+                staticStyle: {
+                  color: "red"
                 },
-                "attrs": {
-                  "slot": "icon",
-                  "type": "question-circle-o"
+                attrs: {
+                  slot: "icon",
+                  type: "question-circle-o"
                 },
-                "slot": "icon"
-              }), _0xfc52a("a", {
-                "staticStyle": {
-                  "color": "#eb2f96"
+                slot: "icon"
+              }), v_222("a", {
+                staticStyle: {
+                  color: "#eb2f96"
                 }
-              }, [_0xfc52a("a-icon", {
-                "attrs": {
-                  "type": "delete"
+              }, [v_222("a-icon", {
+                attrs: {
+                  type: "delete"
                 }
-              }), _0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["$t"]("dataModel.delete")))], 0x1)], 0x1)], 0x1);
+              }), v_221._v(v_221._s(v_221.$t("dataModel.delete")))], 1)], 1)], 1);
             }
           }])
-        }, [_0x5ec422["_l"](_0x5ec422["columns"], function (_0x25a265, _0x53a68d) {
-          var _0x2f317f = _0x43ec34;
-          return _0xfc52a("template", {
-            "slot": _0x25a265["slotName"]
-          }, [_0xfc52a("span", {
-            "key": _0x53a68d
-          }, [_0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["$t"](_0x25a265["slotName"])))])]);
-        })], 0x2)], 0x1), _0xfc52a("a-modal", {
-          "attrs": {
-            "title": _0x5ec422["isEdit"] ? _0x5ec422["$t"]("account.settings.roleManager.editRole") : _0x5ec422["$t"]("account.settings.roleManager.addRole"),
-            "visible": _0x5ec422["roleModalVisible"],
-            "confirm-loading": _0x5ec422["submitLoading"]
+        }, [v_221._l(v_221.columns, function (arg_241, arg_242) {
+          return v_222("template", {
+            slot: arg_241.slotName
+          }, [v_222("span", {
+            key: arg_242
+          }, [v_221._v(v_221._s(v_221.$t(arg_241.slotName)))])]);
+        })], 2)], 1), v_222("a-modal", {
+          attrs: {
+            title: v_221.isEdit ? v_221.$t("account.settings.roleManager.editRole") : v_221.$t("account.settings.roleManager.addRole"),
+            visible: v_221.roleModalVisible,
+            "confirm-loading": v_221.submitLoading
           },
-          "on": {
-            "ok": _0x5ec422["handleRoleSubmit"],
-            "cancel": function (_0x5c6e38) {
-              _0x5ec422["roleModalVisible"] = !0x1;
+          on: {
+            ok: v_221.handleRoleSubmit,
+            cancel: function (arg_245) {
+              v_221.roleModalVisible = !1;
             }
           }
-        }, [_0xfc52a("a-form", {
-          "attrs": {
-            "form": _0x5ec422["roleForm"],
-            "layout": "vertical"
+        }, [v_222("a-form", {
+          attrs: {
+            form: v_221.roleForm,
+            layout: "vertical"
           }
-        }, [_0xfc52a("a-form-item", {
-          "attrs": {
-            "label": _0x5ec422["$t"]("account.settings.roleManager.roleId")
+        }, [v_222("a-form-item", {
+          attrs: {
+            label: v_221.$t("account.settings.roleManager.roleId")
           }
-        }, [_0xfc52a("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["RoleId", {
-              "rules": [{
-                "required": !0x0,
-                "message": _0x5ec422["$t"]("account.settings.roleManager.roleIdRequired")
+        }, [v_222("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["RoleId", {
+              rules: [{
+                required: !0,
+                message: v_221.$t("account.settings.roleManager.roleIdRequired")
               }]
             }],
-            "expression": "['RoleId', { rules: [{ required: true, message: $t('account.settings.roleManager.roleIdRequired') }] }]"
+            expression: "['RoleId', { rules: [{ required: true, message: $t('account.settings.roleManager.roleIdRequired') }] }]"
           }],
-          "attrs": {
-            "disabled": _0x5ec422["isEdit"],
-            "placeholder": _0x5ec422["$t"]("account.settings.roleManager.roleIdPlaceholder")
+          attrs: {
+            disabled: v_221.isEdit,
+            placeholder: v_221.$t("account.settings.roleManager.roleIdPlaceholder")
           }
-        })], 0x1), _0xfc52a("a-form-item", {
-          "attrs": {
-            "label": _0x5ec422["$t"]("account.settings.roleManager.roleName")
+        })], 1), v_222("a-form-item", {
+          attrs: {
+            label: v_221.$t("account.settings.roleManager.roleName")
           }
-        }, [_0xfc52a("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["RoleName", {
-              "rules": [{
-                "required": !0x0,
-                "message": _0x5ec422["$t"]("account.settings.roleManager.roleNameRequired")
+        }, [v_222("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["RoleName", {
+              rules: [{
+                required: !0,
+                message: v_221.$t("account.settings.roleManager.roleNameRequired")
               }]
             }],
-            "expression": "['RoleName', { rules: [{ required: true, message: $t('account.settings.roleManager.roleNameRequired') }] }]"
+            expression: "['RoleName', { rules: [{ required: true, message: $t('account.settings.roleManager.roleNameRequired') }] }]"
           }],
-          "attrs": {
-            "placeholder": _0x5ec422["$t"]("account.settings.roleManager.roleNamePlaceholder")
+          attrs: {
+            placeholder: v_221.$t("account.settings.roleManager.roleNamePlaceholder")
           }
-        })], 0x1), _0xfc52a("a-form-item", {
-          "attrs": {
-            "label": _0x5ec422["$t"]("account.settings.roleManager.roleDesc")
+        })], 1), v_222("a-form-item", {
+          attrs: {
+            label: v_221.$t("account.settings.roleManager.roleDesc")
           }
-        }, [_0xfc52a("a-textarea", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["Description"],
-            "expression": "['Description']"
+        }, [v_222("a-textarea", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["Description"],
+            expression: "['Description']"
           }],
-          "attrs": {
-            "placeholder": _0x5ec422["$t"]("account.settings.roleManager.roleDescPlaceholder"),
+          attrs: {
+            placeholder: v_221.$t("account.settings.roleManager.roleDescPlaceholder"),
             "auto-size": {
-              "minRows": 0x2,
-              "maxRows": 0x4
+              minRows: 2,
+              maxRows: 4
             }
           }
-        })], 0x1)], 0x1)], 0x1), _0xfc52a("a-modal", {
-          "attrs": {
-            "title": _0x5ec422["$t"]("account.settings.roleManager.permissionConfig") + " - " + _0x5ec422["currentRole"]["RoleName"],
-            "visible": _0x5ec422["permissionModalVisible"],
-            "width": "760px",
-            "bodyStyle": {
-              "height": "620px",
-              "overflow": "hidden"
+        })], 1)], 1)], 1), v_222("a-modal", {
+          attrs: {
+            title: v_221.$t("account.settings.roleManager.permissionConfig") + " - " + v_221.currentRole.RoleName,
+            visible: v_221.permissionModalVisible,
+            width: "760px",
+            bodyStyle: {
+              height: "620px",
+              overflow: "hidden"
             },
-            "confirm-loading": _0x5ec422["submitLoading"]
+            "confirm-loading": v_221.submitLoading
           },
-          "on": {
-            "ok": _0x5ec422["handlePermissionSubmit"],
-            "cancel": function (_0x3b3825) {
-              var _0x577efe = _0x43ec34;
-              _0x5ec422["permissionModalVisible"] = !0x1;
+          on: {
+            ok: v_221.handlePermissionSubmit,
+            cancel: function (arg_247) {
+              v_221.permissionModalVisible = !1;
             }
           }
-        }, [_0xfc52a("a-spin", {
-          "attrs": {
-            "spinning": _0x5ec422["permissionLoading"]
+        }, [v_222("a-spin", {
+          attrs: {
+            spinning: v_221.permissionLoading
           }
-        }, [_0xfc52a("div", {
-          "staticClass": "permission-block"
-        }, [_0xfc52a("div", {
-          "staticClass": "permission-title"
-        }, [_0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["$t"]("account.settings.roleManager.menuPermission")))]), _0xfc52a("div", {
-          "staticClass": "menu-permission-panel"
-        }, [_0xfc52a("div", {
-          "staticClass": "menu-tree-pane"
-        }, [_0xfc52a("a-tree", {
-          "attrs": {
-            "selectedKeys": _0x5ec422["selectedMenuKey"] ? [_0x5ec422["selectedMenuKey"]] : [],
-            "checkable": "",
-            "tree-data": _0x5ec422["permissionTree"],
-            "replaceFields": {
-              "title": "displayLabel",
-              "key": "value",
-              "children": "children"
+        }, [v_222("div", {
+          staticClass: "permission-block"
+        }, [v_222("div", {
+          staticClass: "permission-title"
+        }, [v_221._v(v_221._s(v_221.$t("account.settings.roleManager.menuPermission")))]), v_222("div", {
+          staticClass: "menu-permission-panel"
+        }, [v_222("div", {
+          staticClass: "menu-tree-pane"
+        }, [v_222("a-tree", {
+          attrs: {
+            selectedKeys: v_221.selectedMenuKey ? [v_221.selectedMenuKey] : [],
+            checkable: "",
+            "tree-data": v_221.permissionTree,
+            replaceFields: {
+              title: "displayLabel",
+              key: "value",
+              children: "children"
             }
           },
-          "on": {
-            "select": _0x5ec422["handleMenuSelect"],
-            "check": _0x5ec422["handleMenuCheck"]
+          on: {
+            select: v_221.handleMenuSelect,
+            check: v_221.handleMenuCheck
           },
-          "model": {
-            "value": _0x5ec422["checkedKeys"],
-            "callback": function (_0x25bd8a) {
-              var _0x219832 = _0x43ec34;
-              _0x5ec422["checkedKeys"] = _0x25bd8a;
+          model: {
+            value: v_221.checkedKeys,
+            callback: function (arg_249) {
+              v_221.checkedKeys = arg_249;
             },
-            "expression": "checkedKeys"
+            expression: "checkedKeys"
           }
-        })], 0x1), _0xfc52a("div", {
-          "staticClass": "menu-operation-pane"
-        }, [_0xfc52a("div", {
-          "staticClass": "menu-operation-title"
-        }, [_0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["$t"]("account.settings.roleManager.operationPermission")))]), _0x5ec422["selectedMenuKey"] ? _0xfc52a("div", {
-          "staticClass": "menu-operation-list"
-        }, [_0xfc52a("div", {
-          "staticClass": "menu-operation-row"
-        }, [_0xfc52a("div", {
-          "staticClass": "menu-operation-name",
-          "attrs": {
-            "title": _0x5ec422["getMenuLabel"](_0x5ec422["selectedMenuKey"])
+        })], 1), v_222("div", {
+          staticClass: "menu-operation-pane"
+        }, [v_222("div", {
+          staticClass: "menu-operation-title"
+        }, [v_221._v(v_221._s(v_221.$t("account.settings.roleManager.operationPermission")))]), v_221.selectedMenuKey ? v_222("div", {
+          staticClass: "menu-operation-list"
+        }, [v_222("div", {
+          staticClass: "menu-operation-row"
+        }, [v_222("div", {
+          staticClass: "menu-operation-name",
+          attrs: {
+            title: v_221.getMenuLabel(v_221.selectedMenuKey)
           }
-        }, [_0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["getMenuLabel"](_0x5ec422["selectedMenuKey"])))]), _0xfc52a("a-checkbox-group", {
-          "staticClass": "menu-operation-group",
-          "attrs": {
-            "value": _0x5ec422["getMenuOperations"](_0x5ec422["selectedMenuKey"]),
-            "options": _0x5ec422["getOperationOptions"](_0x5ec422["selectedMenuKey"])
+        }, [v_221._v(v_221._s(v_221.getMenuLabel(v_221.selectedMenuKey)))]), v_222("a-checkbox-group", {
+          staticClass: "menu-operation-group",
+          attrs: {
+            value: v_221.getMenuOperations(v_221.selectedMenuKey),
+            options: v_221.getOperationOptions(v_221.selectedMenuKey)
           },
-          "on": {
-            "change": function (_0x1d6bb1) {
-              var _0x17395e = _0x43ec34;
-              return _0x5ec422["updateMenuOperations"](_0x5ec422["selectedMenuKey"], _0x1d6bb1);
+          on: {
+            change: function (arg_251) {
+              return v_221.updateMenuOperations(v_221.selectedMenuKey, arg_251);
             }
           }
-        })], 0x1)]) : _0xfc52a("a-empty", {
-          "attrs": {
-            "description": _0x5ec422["$t"]("account.settings.roleManager.menuPermission")
+        })], 1)]) : v_222("a-empty", {
+          attrs: {
+            description: v_221.$t("account.settings.roleManager.menuPermission")
           }
-        })], 0x1)])])])], 0x1), _0xfc52a("a-modal", {
-          "attrs": {
-            "title": _0x5ec422["$t"]("account.settings.roleManager.devicePermissionConfig") + " - " + _0x5ec422["currentRole"]["RoleName"],
-            "visible": _0x5ec422["devicePermissionModalVisible"],
-            "width": "680px",
-            "bodyStyle": {
-              "height": "520px",
-              "overflow": "hidden"
+        })], 1)])])])], 1), v_222("a-modal", {
+          attrs: {
+            title: v_221.$t("account.settings.roleManager.devicePermissionConfig") + " - " + v_221.currentRole.RoleName,
+            visible: v_221.devicePermissionModalVisible,
+            width: "680px",
+            bodyStyle: {
+              height: "520px",
+              overflow: "hidden"
             },
-            "confirm-loading": _0x5ec422["devicePermissionSubmitLoading"]
+            "confirm-loading": v_221.devicePermissionSubmitLoading
           },
-          "on": {
-            "ok": _0x5ec422["handleDevicePermissionSubmit"],
-            "cancel": function (_0x22b06b) {
-              _0x5ec422["devicePermissionModalVisible"] = !0x1;
+          on: {
+            ok: v_221.handleDevicePermissionSubmit,
+            cancel: function (arg_253) {
+              v_221.devicePermissionModalVisible = !1;
             }
           }
-        }, [_0xfc52a("a-spin", {
-          "attrs": {
-            "spinning": _0x5ec422["devicePermissionLoading"]
+        }, [v_222("a-spin", {
+          attrs: {
+            spinning: v_221.devicePermissionLoading
           }
-        }, [_0xfc52a("div", {
-          "staticClass": "permission-block device-permission-block"
-        }, [_0xfc52a("div", {
-          "staticClass": "permission-title"
-        }, [_0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["$t"]("account.settings.roleManager.devicePermission")))]), _0xfc52a("div", {
-          "staticClass": "device-permission-tip"
-        }, [_0x5ec422["_v"](_0x5ec422["_s"](_0x5ec422["$t"]("account.settings.roleManager.devicePermissionTip")))]), _0xfc52a("div", {
-          "staticClass": "device-tree-pane"
-        }, [_0xfc52a("a-tree", {
-          "attrs": {
-            "checkable": "",
-            "tree-data": _0x5ec422["devicePermissionTree"],
-            "replaceFields": {
-              "title": "text",
-              "key": "key",
-              "children": "children"
+        }, [v_222("div", {
+          staticClass: "permission-block device-permission-block"
+        }, [v_222("div", {
+          staticClass: "permission-title"
+        }, [v_221._v(v_221._s(v_221.$t("account.settings.roleManager.devicePermission")))]), v_222("div", {
+          staticClass: "device-permission-tip"
+        }, [v_221._v(v_221._s(v_221.$t("account.settings.roleManager.devicePermissionTip")))]), v_222("div", {
+          staticClass: "device-tree-pane"
+        }, [v_222("a-tree", {
+          attrs: {
+            checkable: "",
+            "tree-data": v_221.devicePermissionTree,
+            replaceFields: {
+              title: "text",
+              key: "key",
+              children: "children"
             },
-            "selectable": !0x1
+            selectable: !1
           },
-          "on": {
-            "check": _0x5ec422["handleDeviceCheck"]
+          on: {
+            check: v_221.handleDeviceCheck
           },
-          "model": {
-            "value": _0x5ec422["checkedDeviceKeys"],
-            "callback": function (_0x5e6f9b) {
-              var _0x59b78d = _0x43ec34;
-              _0x5ec422["checkedDeviceKeys"] = _0x5e6f9b;
+          model: {
+            value: v_221.checkedDeviceKeys,
+            callback: function (arg_255) {
+              v_221.checkedDeviceKeys = arg_255;
             },
-            "expression": "checkedDeviceKeys"
+            expression: "checkedDeviceKeys"
           }
-        })], 0x1)])])], 0x1)], 0x1);
-      }, [], !0x1, null, "5fe1246f", null);
-    _0x1f3893["default"] = _0x1143c3["exports"];
+        })], 1)])])], 1)], 1);
+      }, [], !1, null, "5fe1246f", null);
+    arg_8.default = v_23.exports;
   },
-  "c004": function (_0x36a1ba, _0x4bf215, _0xe61559) {
+  c004: function (arg_257, arg_258, arg_259) {
     'use strict';
 
-    var _0x3edd0c = a68_0x1a0538;
-    _0xe61559("460b");
+    arg_259("460b");
   }
 }]);

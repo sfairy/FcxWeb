@@ -1,85 +1,139 @@
-// 权限模块：菜单树与可访问路由。
-// 数据源：/v1/user/routes（后端按角色 menu_permission 过滤后的全局菜单目录）。
-// 菜单节点结构：{key, name, path, children}（conf/MenuConfig.json 契约）。
-import { userRoutes } from "@/api/user"
+// 权限模块：三套菜单变体（MenuConfig/OptMenuConfig/UserMenuConfig）与路由权限。
+import menuConfig from "@/config/MenuConfig.json"
+import optMenuConfig from "@/config/OptMenuConfig.json"
+import userMenuConfig from "@/config/UserMenuConfig.json"
+import uiRoutes from "@/config/ui-routes.json"
+import menuTitles from "@/config/menu-titles.json"
 
-// 后端菜单 key → 前端路由名对齐表。
-// MenuConfig.json 的 router 名与 src/router/index.js 的 name 一一对应，
-// 少数节点名存在大小写差异（OPCUAModel/SnmpModel 等），此处做显式映射。
-const ROUTE_ALIAS = {
-  OPCUAModel: "OPCUAModel",
-  OpcuaAdd: "OpcuaAdd",
-  OpcuaNodeid: "OpcuaNodeid",
-  OpcuaDetail: "OpcuaDetail",
-  SnmpModel: "SnmpModel"
+const ROUTE_PATHS = {}
+const ROUTE_META = {}
+uiRoutes.forEach((p) => {
+  ROUTE_PATHS[p.router] = p.path
+  ROUTE_META[p.router] = p
+})
+
+// 三套菜单变体（与原程序 conf/router/*.json 一致）
+export const MENU_VARIANTS = {
+  MenuConfig: menuConfig,
+  OptMenuConfig: optMenuConfig,
+  UserMenuConfig: userMenuConfig
 }
 
-function toRouteName(key) {
-  return ROUTE_ALIAS[key] || key
+export function resolveVariant(info, explicit) {
+  if (explicit && MENU_VARIANTS[explicit]) return explicit
+  if (info) {
+    if (info.menuVariant && MENU_VARIANTS[info.menuVariant]) return info.menuVariant
+    if (info.MenuVariant && MENU_VARIANTS[info.MenuVariant]) return info.MenuVariant
+    // 项目隔离用户使用精简用户菜单
+    if (info.IsProjectUser || info.isProjectUser || info.userType === "project") return "UserMenuConfig"
+    // 运维/优化模式开关
+    if (info.OptMenu || info.optMenu) return "OptMenuConfig"
+  }
+  return "MenuConfig"
+}
+
+function normalizeMenu(nodes, variant) {
+  return (nodes || [])
+    .filter((n) => !n.invisible)
+    .map((n) => {
+      const key = n.router || n.key || n.name || ""
+      const meta = ROUTE_META[key] || {}
+      const children = normalizeMenu(n.children, variant)
+      return {
+        key,
+        title: n.title || n.name || menuTitles[key] || key,
+        path: ROUTE_PATHS[key] || n.path || (key ? "/" + key : ""),
+        icon: n.icon || undefined,
+        variant,
+        children
+      }
+    })
 }
 
 const state = {
-  // 完整菜单树（后端下发）
   menus: [],
-  // 当前用户有权访问的路由名集合
   routes: [],
-  // 是否已加载
-  loaded: false
+  loaded: false,
+  variant: "MenuConfig",
+  permissions: [],
+  buttons: []
 }
 
 const mutations = {
   SET_MENUS(state, menus) {
-    state.menus = menus || []
-    // 展开菜单树收集可访问路由名
+    state.menus = menus
     const names = []
     const walk = (nodes) => {
       ;(nodes || []).forEach((n) => {
-        if (n.key) names.push(toRouteName(n.key))
+        if (n.key) names.push(n.key)
         walk(n.children)
       })
     }
     walk(state.menus)
     state.routes = names
     state.loaded = true
+  },
+  SET_VARIANT(state, v) {
+    state.variant = v
+  },
+  SET_PERMISSIONS(state, perms) {
+    state.permissions = perms || []
   }
 }
 
 const actions = {
-  // loadMenus 拉取菜单树；失败时回退全局目录（由后端未带令牌时的兜底保证）
-  loadMenus({ commit }) {
-    return userRoutes()
-      .then((res) => {
-        const menus = (res && res.code === 0 && res.data) || []
-        commit("SET_MENUS", menus)
-        return menus
+  loadVariant({ commit, state }, variant) {
+    const v = MENU_VARIANTS[variant] ? variant : "MenuConfig"
+    commit("SET_VARIANT", v)
+    const menus = normalizeMenu(MENU_VARIANTS[v], v)
+    commit("SET_MENUS", menus)
+    return Promise.resolve(menus)
+  },
+  loadMenus({ commit, dispatch, state }, menus) {
+    if (Array.isArray(menus) && menus.length) {
+      // 服务端下发菜单可能已带 title/children 或为字符串数组
+      const normalized = menus.map((m) => (typeof m === "string" ? { router: m } : m))
+      dispatch("loadVariant", state.variant).then(() => {
+        // 若服务端菜单包含非默认项，则以服务端菜单结构覆盖（保留本地标题映射）
+        const serverMenus = normalizeMenu(menus.map((m) => (typeof m === "string" ? { router: m } : m)), state.variant)
+        if (serverMenus.length) {
+          commit("SET_MENUS", serverMenus)
+        }
+        return normalized
       })
-      .catch(() => {
-        commit("SET_MENUS", [])
-        return []
-      })
+      return Promise.resolve(menus)
+    }
+    const stored = localStorage.getItem("ism-menu")
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored)
+        if (Array.isArray(parsed) && parsed.length) {
+          const serverMenus = normalizeMenu(parsed, state.variant)
+          commit("SET_MENUS", serverMenus)
+          return Promise.resolve(parsed)
+        }
+      } catch (e) {
+        // ignore
+      }
+    }
+    return dispatch("loadVariant", state.variant)
+  },
+  setVariant({ commit, dispatch }, variant) {
+    return dispatch("loadVariant", variant)
+  },
+  setPermissions({ commit }, perms) {
+    commit("SET_PERMISSIONS", perms || [])
   }
 }
 
-// 菜单树 → amis 导航 options（侧边栏用）
-function menuToAmisOptions(nodes) {
-  return (nodes || []).map((n) => ({
-    label: n.name || n.key,
-    to: "/" + n.key,
-    children: n.children && n.children.length ? menuToAmisOptions(n.children) : undefined
-  }))
-}
-
 const getters = {
-  // amis nav options（侧边栏菜单）
-  amisNavOptions: (state) => menuToAmisOptions(state.menus),
-  // 扁平路由名集合
-  routeNames: (state) => state.routes
+  routeNames: (state) => state.routes,
+  menuTree: (state) => state.menus,
+  hasRoute: (state) => (name) => !state.loaded || state.routes.indexOf(name) >= 0,
+  hasPermission: (state) => (perm) => {
+    if (!perm || !state.permissions.length) return true
+    return state.permissions.indexOf(perm) >= 0
+  }
 }
 
-export default {
-  namespaced: true,
-  state,
-  mutations,
-  actions,
-  getters
-}
+export default { namespaced: true, state, mutations, actions, getters }

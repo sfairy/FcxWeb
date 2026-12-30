@@ -374,3 +374,12 @@ FodyWeavers.xsd
 
 # 本地运行时缓存与原始程序副本
 /.runtime/
+
+# 本地运行时基线临时凭据
+/docs/analysis/runtime-baseline/login_cookies.txt
+/docs/analysis/runtime-baseline/login_ok.json
+/docs/analysis/runtime-baseline/token.txt
+
+# Playwright 测试产物
+frontend/test-results/
+frontend/playwright-report/

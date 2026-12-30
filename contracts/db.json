@@ -49,8 +49,8 @@
    "rows": 1
   }
  ],
- "schema_file": "backend/migrations/schema.sql",
- "seed_file": "backend/migrations/seed.sql",
+ "schema_file": "backend/src/migrations/schema.sql",
+ "seed_file": "backend/src/migrations/seed.sql",
  "tables": [
   {
    "name": "alarm_notice",
@@ -186,7 +186,7 @@
     }
    ],
    "model_files": [
-    "backend/models/alarmNoticeModel.go"
+    "backend/src/models/alarmNoticeModel.go"
    ],
    "ddl": "CREATE TABLE \"alarm_notice\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250) NOT NULL,`alarm_notice_type` varchar(250) NOT NULL,`alarm_notice_params` text NOT NULL,`project_uuid` varchar(250) NOT NULL,PRIMARY KEY (`id`))"
   },
@@ -464,7 +464,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/alarmModel.go"
+    "backend/src/models/alarmModel.go"
    ],
    "ddl": "CREATE TABLE \"alarm_trigger\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250) NOT NULL,`trigger_name` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`trigger_device_uuid` varchar(250),`trigger_device_name` varchar(250),`trigger_data_uuid` varchar(250),`trigger_device_type` integer,`trigger_device_model_uuid` varchar(250),`trigger_model_data_uuid` varchar(250),`trigger_alarm_hide_text` text NOT NULL,`trigger_alarm_show_text` text NOT NULL,`trigger_condition` varchar(250) NOT NULL,`trigger_x_value` varchar(250) NOT NULL,`trigger_y_value` varchar(250),`trigger_alarm_level` integer NOT NULL,`trigger_keep_time` integer,`trigger_link_device_type` integer,`trigger_linkdevice_model_uuid` varchar(250),`trigger_link_model_data_uuid` varchar(250),`trigger_linkage_alarm_value` varchar(250),`trigger_linkage_alarm_clear_value` varchar(250),`trigger_type` integer,PRIMARY KEY (`id`))"
   },
@@ -701,7 +701,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/bacnetDeviceModel.go"
+    "backend/src/models/bacnetDeviceModel.go"
    ],
    "ddl": "CREATE TABLE `bacnet_devices_data_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`bacnet_zone` integer,`bacnet_address` integer,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`float_accuracy` varchar(250),`description` text,PRIMARY KEY (`id`))"
   },
@@ -924,7 +924,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/cjt188DeviceModel.go"
+    "backend/src/models/cjt188DeviceModel.go"
    ],
    "ddl": "CREATE TABLE `cjt188_devices_data_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`data_identification` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`description` text,PRIMARY KEY (`id`))"
   },
@@ -1207,7 +1207,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/comliModel.go"
+    "backend/src/models/comliModel.go"
    ],
    "ddl": "CREATE TABLE `comli_devices_data_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`station` integer NOT NULL,`area` integer NOT NULL,`address` integer NOT NULL,`bit` integer DEFAULT 0,`type` varchar(16) NOT NULL,`endian` varchar(4),`string_length` integer DEFAULT 0,`string_mode` varchar(2),`uuid` varchar(250) NOT NULL,`auth` varchar(32) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer DEFAULT 0,`alarm_level` integer DEFAULT 0,`alarm_message` text,`alarm_clear_message` text,`is_record` integer DEFAULT 0,`record_type` integer DEFAULT 0,`record_interval` integer DEFAULT 0,`record_data_charge` varchar(250),`description` text,PRIMARY KEY (`id`))"
   },
@@ -1485,8 +1485,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/CustomDataModel.go",
-    "backend/models/restored_history.go"
+    "backend/src/models/CustomDataModel.go",
+    "backend/src/models/restored_history.go"
    ],
    "ddl": "CREATE TABLE \"custom_data\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`data_type` integer NOT NULL,`data_default_value` varchar(250) NOT NULL,`data_description` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`device_sn` varchar(250),`is_device` integer,`data_from_name` varchar(250),`data_uuid` varchar(250),`data_unit` varchar(250),`conversion_expression` varchar(250),`data_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`device_type` integer,`select_data_model_u_uid` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -1647,8 +1647,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/report.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/report.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE `custom_report_data_source` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(64) NOT NULL,`project_uuid` varchar(64) NOT NULL,`name` varchar(250) NOT NULL,`driver` varchar(32) NOT NULL,`host` varchar(250),`port` varchar(16),`database` varchar(250),`schema` varchar(250),`username` varchar(250),`password` text,`file_path` varchar(500),`enabled` numeric NOT NULL DEFAULT true, `version` varchar(8),PRIMARY KEY (`id`),CONSTRAINT `uni_custom_report_data_source_uuid` UNIQUE (`uuid`))"
   },
@@ -1859,8 +1859,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/report.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/report.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE `custom_report_event` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(64) NOT NULL,`project_uuid` varchar(64) NOT NULL,`owner_uuid` varchar(64),`template_uuid` varchar(64) NOT NULL,`name` varchar(250) NOT NULL,`event_type` varchar(32) NOT NULL,`cron_expression` varchar(250),`time_zone` varchar(128),`interval_seconds` integer NOT NULL DEFAULT 0,`enabled` numeric NOT NULL DEFAULT true,`published_version` integer NOT NULL DEFAULT 0,`output_formats` text,`recipients` text,`config` text,`last_run_at` datetime,PRIMARY KEY (`id`),CONSTRAINT `uni_custom_report_event_uuid` UNIQUE (`uuid`))"
   },
@@ -2087,8 +2087,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/report.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/report.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE \"custom_report_fill_record\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(64) NOT NULL,`project_uuid` varchar(64) NOT NULL,`event_uuid` varchar(64) NOT NULL,`record_key` varchar(64) NOT NULL,`template_uuid` varchar(64) NOT NULL,`run_uuid` varchar(64) NOT NULL,`filled_at` datetime NOT NULL,`record_time` datetime,`device_uuid` varchar(128),`data_uuid` varchar(128),`row_index` integer NOT NULL DEFAULT 0,`payload` text NOT NULL,PRIMARY KEY (`id`),CONSTRAINT `uni_custom_report_fill_record_uuid` UNIQUE (`uuid`))"
   },
@@ -2222,7 +2222,7 @@
     }
    ],
    "model_files": [
-    "backend/models/report.go"
+    "backend/src/models/report.go"
    ],
    "ddl": "CREATE TABLE `custom_report_group` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(64) NOT NULL,`project_uuid` varchar(64) NOT NULL,`parent_uuid` varchar(64),`name` varchar(250) NOT NULL,`sort_order` integer NOT NULL DEFAULT 0,`is_root` numeric NOT NULL DEFAULT false,PRIMARY KEY (`id`),CONSTRAINT `uni_custom_report_group_uuid` UNIQUE (`uuid`))"
   },
@@ -2325,8 +2325,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/report.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/report.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE `custom_report_retention` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`project_uuid` varchar(64) NOT NULL,`output_days` integer NOT NULL DEFAULT 30,`run_days` integer NOT NULL DEFAULT 90,`fill_days` integer NOT NULL DEFAULT 90,`archive_enabled` numeric NOT NULL DEFAULT false,`archive_path` varchar(500),PRIMARY KEY (`id`))"
   },
@@ -2544,8 +2544,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/report.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/report.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE `custom_report_run` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(64) NOT NULL,`project_uuid` varchar(64) NOT NULL,`template_uuid` varchar(64) NOT NULL,`event_uuid` varchar(64),`owner_uuid` varchar(64),`published_version` integer NOT NULL DEFAULT 0,`status` varchar(32) NOT NULL,`started_at` datetime,`finished_at` datetime,`duration_ms` integer,`rows` integer,`output_format` varchar(32),`output_path` varchar(500),`output_archived` numeric NOT NULL DEFAULT false,`parameters` text,`error` text,PRIMARY KEY (`id`),CONSTRAINT `uni_custom_report_run_uuid` UNIQUE (`uuid`))"
   },
@@ -2657,8 +2657,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/report.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/report.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE \"custom_report_template\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(64) NOT NULL,`project_uuid` varchar(64) NOT NULL,`owner_uuid` varchar(64),`name` varchar(250) NOT NULL,`description` varchar(500),`status` varchar(32) NOT NULL DEFAULT \"draft\",`version` integer NOT NULL DEFAULT 1,`schema` mediumtext NOT NULL, `group_uuid` varchar(64), `published_version` integer NOT NULL DEFAULT 0,PRIMARY KEY (`id`))"
   },
@@ -2759,8 +2759,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/report.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/report.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE \"custom_report_template_version\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(64) NOT NULL,`template_uuid` varchar(64) NOT NULL,`project_uuid` varchar(64) NOT NULL,`version` integer NOT NULL,`schema` mediumtext NOT NULL,`published_by` varchar(64),`published_at` datetime,PRIMARY KEY (`id`),CONSTRAINT `uni_custom_report_template_version_uuid` UNIQUE (`uuid`))"
   },
@@ -2889,9 +2889,9 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/dataRecipeModel.go",
-    "backend/models/dataRecipeRuntimeModel.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/dataRecipeModel.go",
+    "backend/src/models/dataRecipeRuntimeModel.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE \"data_recipe\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`recipe_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`name` varchar(250) NOT NULL,`description` varchar(500),`status` integer NOT NULL DEFAULT 0,`published_version` varchar(100) NOT NULL DEFAULT \"\",`published_version_uuid` varchar(250),`draft_json` longtext NOT NULL,`require_approval` numeric NOT NULL DEFAULT false,`approval_status` integer NOT NULL DEFAULT 0, `recipe_no` varchar(100) NOT NULL DEFAULT \"\",PRIMARY KEY (`id`),CONSTRAINT `uni_data_recipe_recipe_uuid` UNIQUE (`recipe_uuid`))"
   },
@@ -3042,7 +3042,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/dataRecipeModel.go"
+    "backend/src/models/dataRecipeModel.go"
    ],
    "ddl": "CREATE TABLE `data_recipe_approval` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`approval_uuid` varchar(250) NOT NULL,`recipe_uuid` varchar(250) NOT NULL,`version_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`decision` integer NOT NULL,`approved_by` varchar(250),`comment` varchar(1000),`content_hash` varchar(64),`decided_at` datetime,PRIMARY KEY (`id`),CONSTRAINT `uni_data_recipe_approval_approval_uuid` UNIQUE (`approval_uuid`))"
   },
@@ -3262,7 +3262,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/dataRecipeModel.go"
+    "backend/src/models/dataRecipeModel.go"
    ],
    "ddl": "CREATE TABLE `data_recipe_execution` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`execution_uuid` varchar(250) NOT NULL,`recipe_uuid` varchar(250) NOT NULL,`version_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`status` integer NOT NULL,`total` integer NOT NULL,`succeeded` integer NOT NULL,`failed` integer NOT NULL,`error_message` varchar(1000),`started_at` datetime,`finished_at` datetime,`triggered_by` varchar(250),`batch_no` varchar(250),`prev_hash` varchar(64),`hash` varchar(64),PRIMARY KEY (`id`),CONSTRAINT `uni_data_recipe_execution_execution_uuid` UNIQUE (`execution_uuid`))"
   },
@@ -3407,7 +3407,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/dataRecipeModel.go"
+    "backend/src/models/dataRecipeModel.go"
    ],
    "ddl": "CREATE TABLE `data_recipe_execution_item` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`execution_uuid` varchar(250) NOT NULL,`item_index` integer NOT NULL,`device_key` varchar(250) NOT NULL,`point_key` varchar(250) NOT NULL,`device_name` varchar(250),`data_name` varchar(250),`value` text,`actual_value` text,`verified` numeric NOT NULL DEFAULT false,`success` numeric NOT NULL,`attempts` integer NOT NULL,`error_message` varchar(1000),PRIMARY KEY (`id`))"
   },
@@ -3503,7 +3503,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/dataRecipeRuntimeModel.go"
+    "backend/src/models/dataRecipeRuntimeModel.go"
    ],
    "ddl": "CREATE TABLE `data_recipe_runtime` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`project_uuid` varchar(250) NOT NULL,`recipe_uuids` longtext,`recipe_names` longtext,`batch_no` varchar(250),`dispatched_at` datetime,PRIMARY KEY (`id`),CONSTRAINT `uni_data_recipe_runtime_project_uuid` UNIQUE (`project_uuid`))"
   },
@@ -3645,7 +3645,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/dataRecipeModel.go"
+    "backend/src/models/dataRecipeModel.go"
    ],
    "ddl": "CREATE TABLE `data_recipe_schedule` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`schedule_uuid` varchar(250) NOT NULL,`recipe_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`name` varchar(250),`cron_expression` varchar(250) NOT NULL,`batch_no` varchar(250),`enabled` numeric NOT NULL DEFAULT true,`last_run_at` datetime,`created_by` varchar(250),PRIMARY KEY (`id`),CONSTRAINT `uni_data_recipe_schedule_schedule_uuid` UNIQUE (`schedule_uuid`))"
   },
@@ -3753,8 +3753,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/dataRecipeModel.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/dataRecipeModel.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE \"data_recipe_version\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`version_uuid` varchar(250) NOT NULL,`recipe_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`version` varchar(100) NOT NULL,`stop_on_error` numeric NOT NULL DEFAULT true,`items_json` longtext NOT NULL,`published_by` varchar(250),`published_at` datetime,PRIMARY KEY (`id`),CONSTRAINT `uni_data_recipe_version_version_uuid` UNIQUE (`version_uuid`))"
   },
@@ -4075,8 +4075,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/restored_history.go",
-    "backend/models/systemDataModel.go"
+    "backend/src/models/restored_history.go",
+    "backend/src/models/systemDataModel.go"
    ],
    "ddl": "CREATE TABLE \"device_real_data\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`device_name` varchar(250) NOT NULL,`oid` varchar(250),`uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`auth` integer NOT NULL,`type` integer NOT NULL,`value` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_data_uuid` varchar(250) NOT NULL,`conversion_expression` varchar(250),`device_uuid` varchar(250) NOT NULL,`device_type` integer NOT NULL,`data_unit` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`alarm_shield` integer,PRIMARY KEY (`id`))"
   },
@@ -4222,7 +4222,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/alarmModel.go"
+    "backend/src/models/alarmModel.go"
    ],
    "ddl": "CREATE TABLE \"devices_alarm_list\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`alarm_name` varchar(250) NOT NULL,`device_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`device_name` varchar(250) NOT NULL,`data_uuid` varchar(250) NOT NULL,`model_data_uuid` varchar(250) NOT NULL,`happen_time` datetime NOT NULL,`clear_time` datetime,`keep_time` double,`alarm_message` text,`alarm_clear_message` text,`alarm_level` integer,PRIMARY KEY (`id`))"
   },
@@ -4435,8 +4435,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/flowModel.go",
-    "backend/models/restored_history.go"
+    "backend/src/models/flowModel.go",
+    "backend/src/models/restored_history.go"
    ],
    "ddl": "CREATE TABLE \"devices_history_data_list\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`data_name` varchar(250) NOT NULL,`device_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`device_name` varchar(250) NOT NULL,`data_uuid` varchar(250) NOT NULL,`model_data_uuid` varchar(250) NOT NULL,`record_time` datetime NOT NULL,`data_unit` varchar(250),`data_value` varchar(250) NOT NULL,`record_interval` integer,`record_type` integer,`record_data_charge` varchar(250), `delivery_id` char(32), `record_data_timely` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -4974,7 +4974,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/deviceLibraryModel.go"
+    "backend/src/models/deviceLibraryModel.go"
    ],
    "ddl": "CREATE TABLE \"devices_model\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`described` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`type` integer DEFAULT 1,`gather_number` integer NOT NULL DEFAULT 30,`project_uuid` varchar(250) NOT NULL,`configuration_uid` varchar(250),`page_uuid` varchar(250),`version` integer DEFAULT 2,`port` integer DEFAULT 161,`writecomm` varchar(250),`readcomm` varchar(250),`snmp_user_name` varchar(250),`snmp_security_level` integer,`snmp_auth_algorithm` integer,`snmp_user_password` varchar(250),`snmp_privacy_algorithm` integer,`snmp_privacy_password` varchar(250),`modbus_connect_type` varchar(250) NOT NULL DEFAULT \"\",`modbus_connect_mode` varchar(250) NOT NULL DEFAULT \"\",`modbus_connect_com_name` varchar(250),`modbus_serial_baud` integer DEFAULT 9600,`modbus_serial_bits` integer,`modbus_serial_parity` varchar(250),`modbus_serial_stop_bits` varchar(250),`modbus_serial_flow` varchar(250),`timeout` integer,`data_format` varchar(250),`modbus_tcp_client_ipaddress` varchar(250),`opcua_connect_type` integer NOT NULL DEFAULT 1,`opcua_security_policies` integer DEFAULT 1,`opcua_security_modes` integer NOT NULL DEFAULT 1,`opcua_auth_modes` integer NOT NULL DEFAULT 1,`opcua_tls_policies` integer DEFAULT 0,`opcua_connect_user_name` varchar(250),`opcua_connect_password` varchar(250),`opcua_certificate_path` varchar(250),`opcua_private_key_path` varchar(250), `dlt645_connect_mode` varchar(250) NOT NULL DEFAULT \"\", `dlt645_serial_parity` varchar(250), `dlt645_connect_type` varchar(250) NOT NULL DEFAULT \"\", `dlt645_tcp_client_ipaddress` varchar(250), `dlt645_serial_flow` varchar(250), `dlt645_data_format` varchar(250), `dlt645_connect_com_name` varchar(250), `dlt645_timeout` integer, `dlt645_serial_stop_bits` varchar(250), `dlt645_serial_baud` integer DEFAULT 9600, `dlt645_serial_bits` integer, `mqtt_set_data_format` text, `hj212_connect_type` text, `cjt188_connect_type` varchar(250) NOT NULL DEFAULT \"\", `cjt188_connect_mode` varchar(250) NOT NULL DEFAULT \"\", `cjt188_connect_com_name` varchar(250), `cjt188_serial_baud` integer DEFAULT 9600, `cjt188_serial_bits` integer, `cjt188_serial_parity` varchar(250), `cjt188_serial_stop_bits` varchar(250), `cjt188_serial_flow` varchar(250), `cjt188_timeout` integer, `cjt188_data_format` varchar(250), `cjt188_tcp_client_ipaddress` varchar(250), `sl651_mode` varchar(2) DEFAULT \"M2\",PRIMARY KEY (`id`))"
   },
@@ -5075,7 +5075,7 @@
     }
    ],
    "model_files": [
-    "backend/models/deviceLibraryModel.go"
+    "backend/src/models/deviceLibraryModel.go"
    ],
    "ddl": "CREATE TABLE \"devices_support_list\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`described` varchar(250) NOT NULL,`type` integer DEFAULT 1,PRIMARY KEY (`id`))"
   },
@@ -5266,8 +5266,8 @@
     }
    ],
    "model_files": [
-    "backend/models/displayModel.go",
-    "backend/models/displayPageModel.go"
+    "backend/src/models/displayModel.go",
+    "backend/src/models/displayPageModel.go"
    ],
    "ddl": "CREATE TABLE \"display_model_layer\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`model_id` varchar(250) NOT NULL,`page_name` varchar(250) NOT NULL,`page_id` varchar(250) NOT NULL,`is_home` integer NOT NULL,`page_type` integer NOT NULL,`layer` longtext NOT NULL,`components` longtext NOT NULL, `is_login` integer, `sort_order` integer NOT NULL DEFAULT 0,PRIMARY KEY (`id`))"
   },
@@ -5422,7 +5422,7 @@
     }
    ],
    "model_files": [
-    "backend/models/displayModel.go"
+    "backend/src/models/displayModel.go"
    ],
    "ddl": "CREATE TABLE \"display_models\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`description` varchar(250) NOT NULL,`display_model_uid` varchar(250) NOT NULL,`display_image` varchar(250), `display_user_list` longtext, `display_type` integer,PRIMARY KEY (`id`))"
   },
@@ -5554,7 +5554,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/displayModel.go"
+    "backend/src/models/displayModel.go"
    ],
    "ddl": "CREATE TABLE `display_models_user_list` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`project_uuid` varchar(250) NOT NULL,`user_uuid` varchar(250) NOT NULL,`user` varchar(250) NOT NULL,`user_name` varchar(250) NOT NULL,`display_model_uid` varchar(250) NOT NULL,PRIMARY KEY (`id`))"
   },
@@ -5784,7 +5784,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/dlt645DeviceModel.go"
+    "backend/src/models/dlt645DeviceModel.go"
    ],
    "ddl": "CREATE TABLE \"dlt645_devices_data_model\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`data_identification` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`description` text, `record_data_timely` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -6044,7 +6044,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/dnp3DeviceModel.go"
+    "backend/src/models/dnp3DeviceModel.go"
    ],
    "ddl": "CREATE TABLE `dnp3_devices_data_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`point_type` varchar(64) NOT NULL,`dnp3_group` integer NOT NULL,`variation` integer NOT NULL,`point_index` integer NOT NULL,`class` integer NOT NULL DEFAULT 0,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`float_accuracy` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -6294,7 +6294,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/ethernetipModel.go"
+    "backend/src/models/ethernetipModel.go"
    ],
    "ddl": "CREATE TABLE `ethernetip_devices_data_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`tag_name` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(32) NOT NULL,`type` varchar(16) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer DEFAULT 0,`alarm_level` integer DEFAULT 0,`alarm_message` text,`alarm_clear_message` text,`is_record` integer DEFAULT 0,`record_type` integer DEFAULT 0,`record_interval` integer DEFAULT 0,`record_data_charge` varchar(250),`description` text,PRIMARY KEY (`id`))"
   },
@@ -6600,7 +6600,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/FinsModel.go"
+    "backend/src/models/FinsModel.go"
    ],
    "ddl": "CREATE TABLE `fins_devices_data_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`area` varchar(16) NOT NULL,`em_bank` integer DEFAULT 0,`address` integer NOT NULL,`bit` integer DEFAULT 0,`word_count` integer DEFAULT 1,`word_order` varchar(16) DEFAULT \"low\",`byte_position` varchar(16) DEFAULT \"low\",`uuid` varchar(250) NOT NULL,`auth` varchar(32) NOT NULL,`type` varchar(16) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`string_max_length` integer DEFAULT 0,`is_have_unsigned` integer DEFAULT 0,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer DEFAULT 0,`alarm_level` integer DEFAULT 0,`alarm_message` text,`alarm_clear_message` text,`is_record` integer DEFAULT 0,`record_type` integer DEFAULT 0,`record_interval` integer DEFAULT 0,`record_data_charge` varchar(250),`description` text,PRIMARY KEY (`id`))"
   },
@@ -6742,7 +6742,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/flowModel.go"
+    "backend/src/models/flowModel.go"
    ],
    "ddl": "CREATE TABLE `flow_definition` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`flow_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`name` varchar(250) NOT NULL,`description` varchar(500),`status` integer NOT NULL DEFAULT 0,`version` integer NOT NULL DEFAULT 0,`draft_json` longtext NOT NULL,`published_json` longtext,`published_at` datetime,PRIMARY KEY (`id`),CONSTRAINT `uni_flow_definition_flow_uuid` UNIQUE (`flow_uuid`))"
   },
@@ -6907,7 +6907,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/videoAlarmModel.go"
+    "backend/src/models/videoAlarmModel.go"
    ],
    "ddl": "CREATE TABLE `gb28181_alarm_event` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`device_id` varchar(64) NOT NULL,`channel_id` varchar(64) NOT NULL,`alarm_priority` integer,`alarm_method` varchar(32),`alarm_time` varchar(64),`alarm_description` text,`alarm_type` varchar(64),`longitude` varchar(64),`latitude` varchar(64),`happen_time` datetime NOT NULL,`project_uuid` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -7012,8 +7012,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/gb28181ChannelAnalysisModel.go",
-    "backend/models/restored_video.go"
+    "backend/src/models/gb28181ChannelAnalysisModel.go",
+    "backend/src/models/restored_video.go"
    ],
    "ddl": "CREATE TABLE `gb28181_channel_analysis` (`id` integer,`created_at` datetime,`updated_at` datetime,`channel_id` varchar(64) NOT NULL,`device_id` varchar(64),`channel_name` varchar(250),`project_uuid` varchar(250),`models` text,`enabled` numeric NOT NULL DEFAULT false,PRIMARY KEY (`id`),CONSTRAINT `uni_gb28181_channel_analysis_channel_id` UNIQUE (`channel_id`))"
   },
@@ -7171,7 +7171,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/videoModel.go"
+    "backend/src/models/videoModel.go"
    ],
    "ddl": "CREATE TABLE `gb28181_position` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`device_id` varchar(64) NOT NULL,`channel_id` varchar(64),`position_time` varchar(64),`longitude` varchar(64),`latitude` varchar(64),`speed` varchar(64),`bearing` varchar(64),`altitude` varchar(64),`happen_time` datetime NOT NULL,`project_uuid` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -7350,7 +7350,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/videoModel.go"
+    "backend/src/models/videoModel.go"
    ],
    "ddl": "CREATE TABLE `gb28181_ptz_position` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`device_id` varchar(64) NOT NULL,`channel_id` varchar(64),`pan_angle` varchar(64),`tilt_angle` varchar(64),`zoom_multiple` varchar(64),`horizontal_fov` varchar(64),`vertical_fov` varchar(64),`view_distance` varchar(64),`position_time` varchar(64),`result` varchar(32),`raw` text,`happen_time` datetime NOT NULL,`project_uuid` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -7589,7 +7589,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/hj212DeviceModel.go"
+    "backend/src/models/hj212DeviceModel.go"
    ],
    "ddl": "CREATE TABLE `hj212_devices_data_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`encode_id` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`float_accuracy` varchar(250),`description` text,PRIMARY KEY (`id`))"
   },
@@ -7745,7 +7745,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/iec104DataPushModel.go"
+    "backend/src/models/iec104DataPushModel.go"
    ],
    "ddl": "CREATE TABLE `iec104_data_push_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`data_category` integer NOT NULL,`data_category_yao_kong_type` integer NOT NULL,`data_category_yao_tiao_type` integer NOT NULL,`data_category_yao_tiao_gui_yi_ed` integer NOT NULL,`data_point` integer NOT NULL,`uuid` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`band_data` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`description` text NOT NULL,PRIMARY KEY (`id`))"
   },
@@ -7987,7 +7987,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/iec104DeviceModel.go"
+    "backend/src/models/iec104DeviceModel.go"
    ],
    "ddl": "CREATE TABLE `iec104_devices_data_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`data_category` integer NOT NULL,`data_point` integer NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`float_accuracy` varchar(250), `data_category_yao_kong_type` integer NOT NULL, `data_category_yao_tiao_type` integer NOT NULL, `data_category_yao_tiao_gui_yi_ed` integer NOT NULL,PRIMARY KEY (`id`))"
   },
@@ -8215,7 +8215,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/IEC61850DeviceModel.go"
+    "backend/src/models/IEC61850DeviceModel.go"
    ],
    "ddl": "CREATE TABLE `iec61850_devices_data_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`nodeid` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`fun_type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`float_accuracy` varchar(250),`description` text,PRIMARY KEY (`id`))"
   },
@@ -8359,7 +8359,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/ISMScriptModel.go"
+    "backend/src/models/ISMScriptModel.go"
    ],
    "ddl": "CREATE TABLE \"ism_script\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`script_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`script_name` varchar(250) NOT NULL,`script_content` longtext NOT NULL,`description` varchar(250) NOT NULL,`delay` integer, `is_disable` integer, `script_type` integer,PRIMARY KEY (`id`))"
   },
@@ -8515,8 +8515,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/maintenanceModel.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/maintenanceModel.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE `maintenance_device_archive` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`device_uuid` varchar(250),`device_name` varchar(250) NOT NULL,`manufacturer` varchar(250),`model_name` varchar(250),`serial_number` varchar(250),`install_date` varchar(30),`expire_date` varchar(30),`remark` text,`status` varchar(50) DEFAULT \"active\",PRIMARY KEY (`id`))"
   },
@@ -8671,8 +8671,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/maintenanceModel.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/maintenanceModel.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE `maintenance_dispatch_record` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250) NOT NULL,`dispatch_key` varchar(500) NOT NULL,`project_uuid` varchar(250) NOT NULL,`plan_uuid` varchar(250) NOT NULL,`scheduled_date` varchar(30) NOT NULL,`device_uuid` varchar(250),`order_uuid` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -8944,8 +8944,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/maintenanceModel.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/maintenanceModel.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE `maintenance_plan` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`device_uuid` varchar(250),`device_name` varchar(250),`device_uuids` text,`device_names` text,`target_type` varchar(50) DEFAULT \"device_list\",`target_uuid` varchar(250),`target_name` varchar(250),`archive_uuid` varchar(250),`archive_name` varchar(250),`title` varchar(250) NOT NULL,`warranty_value` integer DEFAULT 0,`warranty_unit` varchar(30) DEFAULT \"day\",`cycle_value` integer DEFAULT 0,`cycle_unit` varchar(30) DEFAULT \"day\",`cycle_type` varchar(50),`start_date` varchar(30),`next_date` varchar(30),`last_reminder_date` varchar(30),`stop_on_expire` numeric DEFAULT true,`dispatch_advance_value` integer DEFAULT 1,`dispatch_advance_unit` varchar(30) DEFAULT \"day\",`remark` text,`status` varchar(50) DEFAULT \"active\",PRIMARY KEY (`id`))"
   },
@@ -9127,8 +9127,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/maintenanceModel.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/maintenanceModel.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE \"maintenance_repair_request\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`target_type` varchar(50) DEFAULT \"device_list\",`target_uuid` varchar(250),`target_name` varchar(250),`archive_uuid` varchar(250),`archive_name` varchar(250),`device_uuid` varchar(250),`device_name` varchar(250),`device_uuids` text,`device_names` text,`title` varchar(250) NOT NULL,`description` text,`images` longtext,`priority` varchar(50),`status` varchar(50) DEFAULT \"pending\",`reporter_uuid` varchar(250),`reporter_name` varchar(250),`work_order_uuid` varchar(250),`alarm_id` integer,PRIMARY KEY (`id`))"
   },
@@ -9364,8 +9364,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/maintenanceModel.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/maintenanceModel.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE `maintenance_work_order` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`repair_uuid` varchar(250),`plan_uuid` varchar(250),`scheduled_date` varchar(30),`source` varchar(30) DEFAULT \"repair\",`device_uuid` varchar(250),`device_name` varchar(250),`title` varchar(250) NOT NULL,`description` text,`dispatcher_uuid` varchar(250),`dispatcher_name` varchar(250),`assignee_uuid` varchar(250),`assignee_name` varchar(250),`status` varchar(50) DEFAULT \"assigned\",`remark` text,PRIMARY KEY (`id`))"
   },
@@ -9510,8 +9510,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/maintenanceModel.go",
-    "backend/models/restored_schema.go"
+    "backend/src/models/maintenanceModel.go",
+    "backend/src/models/restored_schema.go"
    ],
    "ddl": "CREATE TABLE \"maintenance_work_order_alarm\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`work_order_uuid` varchar(250) NOT NULL,`alarm_id` integer NOT NULL,`alarm_name` varchar(250),`alarm_message` text,`alarm_level` integer,`happen_time` datetime,PRIMARY KEY (`id`))"
   },
@@ -9782,7 +9782,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/modbusDeviceModel.go"
+    "backend/src/models/modbusDeviceModel.go"
    ],
    "ddl": "CREATE TABLE \"modbus_devices_data_model\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`register_address` integer NOT NULL,`register_group_uuid` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`byte_order` varchar(250),`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250), `float_accuracy` varchar(250), `record_data_timely` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -9903,7 +9903,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/modbusDeviceModel.go"
+    "backend/src/models/modbusDeviceModel.go"
    ],
    "ddl": "CREATE TABLE \"modbus_devices_register_group\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`function` integer NOT NULL,`register_start` integer NOT NULL,`register_count` varchar(250) NOT NULL,PRIMARY KEY (`id`))"
   },
@@ -10054,7 +10054,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/ModbusTcpDataPushModel.go"
+    "backend/src/models/ModbusTcpDataPushModel.go"
    ],
    "ddl": "CREATE TABLE `modbus_tcp_data_push_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`register_address` integer NOT NULL,`function_code` integer NOT NULL,`type` varchar(250) NOT NULL,`byte_order` varchar(250),`muid` varchar(250) NOT NULL,`description` text NOT NULL,`band_data` varchar(250) NOT NULL,PRIMARY KEY (`id`))"
   },
@@ -10353,7 +10353,7 @@
     }
    ],
    "model_files": [
-    "backend/models/systemModel.go"
+    "backend/src/models/systemModel.go"
    ],
    "ddl": "CREATE TABLE \"monitor_list\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`sid` integer NOT NULL,`pid` integer NOT NULL,`name` varchar(250) NOT NULL,`type` integer NOT NULL,`timeout` integer NOT NULL DEFAULT 5,`project_uuid` varchar(250) NOT NULL,`interval` integer NOT NULL DEFAULT 5,`failed_times` integer NOT NULL DEFAULT 5,`described` varchar(250),`device_type` integer,`muid` varchar(250),`configuration_uid` varchar(250),`page_uuid` varchar(250),`uuid` varchar(250),`extra_data` text,`status` integer NOT NULL DEFAULT 0, `latitude` varchar(250), `longitude` varchar(250), `is_enable` integer NOT NULL DEFAULT 1, `offline_clear` integer NOT NULL DEFAULT 0, `offline_default_value` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -10592,7 +10592,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/mqttDeviceModel.go"
+    "backend/src/models/mqttDeviceModel.go"
    ],
    "ddl": "CREATE TABLE \"mqtt_devices_data_model\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`identifier` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`description` text, `float_accuracy` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -10831,7 +10831,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/opcuaDeviceModel.go"
+    "backend/src/models/opcuaDeviceModel.go"
    ],
    "ddl": "CREATE TABLE \"opcua_devices_data_model\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`nodeid` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`description` text, `float_accuracy` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -10971,7 +10971,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/systemModel.go"
+    "backend/src/models/systemModel.go"
    ],
    "ddl": "CREATE TABLE `out_connect_list` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250),`out_connect_name` varchar(250) NOT NULL,`ip_address` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`connect_port` integer NOT NULL,`ping_out_time` integer NOT NULL,`ping_heart` integer NOT NULL,`ping_out_time_count` integer NOT NULL,`is_enable` integer NOT NULL,`push_time` integer NOT NULL,PRIMARY KEY (`id`))"
   },
@@ -11131,7 +11131,7 @@
     }
    ],
    "model_files": [
-    "backend/models/projectModel.go"
+    "backend/src/models/projectModel.go"
    ],
    "ddl": "CREATE TABLE \"project_lists\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`description` varchar(250) NOT NULL,`industry` integer NOT NULL,`uuid` varchar(250) NOT NULL,`creator` varchar(250) NOT NULL,`creator_uuid` varchar(250) NOT NULL, `source_uuid` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -11220,7 +11220,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/projectMenuModel.go"
+    "backend/src/models/projectMenuModel.go"
    ],
    "ddl": "CREATE TABLE `project_menu_config` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`project_uuid` varchar(250) NOT NULL,`menus` longtext,`enabled` numeric DEFAULT true,`update_user` varchar(250),PRIMARY KEY (`id`),CONSTRAINT `uni_project_menu_config_project_uuid` UNIQUE (`project_uuid`))"
   },
@@ -11438,7 +11438,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/user.go"
+    "backend/src/models/user.go"
    ],
    "ddl": "CREATE TABLE \"project_user\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`username` varchar(250) NOT NULL,`password` varchar(250) NOT NULL,`name` varchar(250),`phone` varchar(250),`email` varchar(250),`avatar` varchar(250),`job` varchar(250),`profile` varchar(250),`role` varchar(250),`uuid` varchar(250),`admin_uuid` varchar(250),`project_uuid` varchar(250) NOT NULL, `device_bind_enabled` numeric NOT NULL DEFAULT false, `device_cert_fingerprint` varchar(128), `device_cert_serial` varchar(128), `device_cert_expires_at` datetime,PRIMARY KEY (`id`))"
   },
@@ -11672,9 +11672,9 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/restored_protocol.go",
-    "backend/models/restored_video.go",
-    "backend/models/videoModel.go"
+    "backend/src/models/restored_protocol.go",
+    "backend/src/models/restored_video.go",
+    "backend/src/models/videoModel.go"
    ],
    "ddl": "CREATE TABLE \"project_video_list\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`key` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`stream_url` varchar(250) NOT NULL,`ip` varchar(250) NOT NULL,`user` varchar(250) NOT NULL,`password` varchar(250) NOT NULL,`port` integer NOT NULL,`status` integer NOT NULL,`project_uuid` varchar(250) NOT NULL,`is_used` integer NOT NULL, `is_record` integer, `record_inter` integer, `analysis_models` text, `gb_code` varchar(20) NOT NULL DEFAULT \"\", `gb_enable` integer NOT NULL DEFAULT 0, `gb_codec` varchar(8) NOT NULL DEFAULT \"h264\",PRIMARY KEY (`id`))"
   },
@@ -11756,7 +11756,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/systemModel.go"
+    "backend/src/models/systemModel.go"
    ],
    "ddl": "CREATE TABLE `redundancy_heartbeat` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`node_id` varchar(64) NOT NULL,`role` varchar(16) NOT NULL,`last_beat` datetime NOT NULL,PRIMARY KEY (`id`),CONSTRAINT `uni_redundancy_heartbeat_node_id` UNIQUE (`node_id`))"
   },
@@ -11909,7 +11909,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/reportQueryScheme.go"
+    "backend/src/models/reportQueryScheme.go"
    ],
    "ddl": "CREATE TABLE `report_query_scheme` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`user_uuid` varchar(250),`name` varchar(250) NOT NULL,`report_type` varchar(100) NOT NULL,`device_list` text,`data_list` text,`date_type` varchar(50),PRIMARY KEY (`id`))"
   },
@@ -12053,8 +12053,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/reportTempleteModel.go",
-    "backend/models/sqlReportTempleteModel.go"
+    "backend/src/models/reportTempleteModel.go",
+    "backend/src/models/sqlReportTempleteModel.go"
    ],
    "ddl": "CREATE TABLE `report_templete` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250),`describe` varchar(250),`uuid` varchar(250),`project_uuid` varchar(250),`device_uuids` varchar(250),`time_ge` integer,`period` integer,`templete_path` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -12295,7 +12295,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/deviceRESTFulModel.go"
+    "backend/src/models/deviceRESTFulModel.go"
    ],
    "ddl": "CREATE TABLE \"rest_ful_data_model\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`nodeid` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`description` text,PRIMARY KEY (`id`))"
   },
@@ -12416,8 +12416,8 @@
     }
    ],
    "model_files": [
-    "backend/models/role_permission.go",
-    "backend/models/systemModel.go"
+    "backend/src/models/role_permission.go",
+    "backend/src/models/systemModel.go"
    ],
    "ddl": "CREATE TABLE \"roles_list\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`role_name` varchar(250) NOT NULL,`role_id` varchar(250) NOT NULL,`permission` text NOT NULL, `description` varchar(500), `menu_permission` text, `device_permission` text,PRIMARY KEY (`id`))"
   },
@@ -12663,8 +12663,8 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/runtimeLogEventModel.go",
-    "backend/models/runtimeLogModel.go"
+    "backend/src/models/runtimeLogEventModel.go",
+    "backend/src/models/runtimeLogModel.go"
    ],
    "ddl": "CREATE TABLE `runtime_log_event` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`fingerprint` text NOT NULL,`level` text NOT NULL,`module` text NOT NULL,`event_code` text NOT NULL,`message` text NOT NULL,`project_uuid` text,`device_uuid` text,`device_name` text,`remote_address` text,`error_detail` text,`context_json` text,`first_seen_at` datetime NOT NULL,`last_seen_at` datetime NOT NULL,`resolved_at` datetime,`occurrence_count` integer NOT NULL DEFAULT 1,`status` text NOT NULL,PRIMARY KEY (`id`))"
   },
@@ -12949,7 +12949,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/SimS7Model.go"
+    "backend/src/models/SimS7Model.go"
    ],
    "ddl": "CREATE TABLE \"sim_s7_data_model\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`data_from_type` integer NOT NULL,`db_index` integer NOT NULL,`db_offset` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`string_max_length` integer,`is_have_unsigned` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`description` text, `float_accuracy` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -13213,7 +13213,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/sl651DeviceModel.go"
+    "backend/src/models/sl651DeviceModel.go"
    ],
    "ddl": "CREATE TABLE `sl651_devices_data_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`identifier` varchar(2) NOT NULL,`data_bytes` integer DEFAULT 2,`decimals` integer DEFAULT 2,`uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`auth` varchar(32) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer DEFAULT 0,`alarm_level` integer DEFAULT 0,`alarm_message` text,`alarm_clear_message` text,`is_record` integer DEFAULT 0,`record_type` integer DEFAULT 0,`record_interval` integer DEFAULT 0,`record_data_charge` varchar(250),`description` text,PRIMARY KEY (`id`))"
   },
@@ -13456,7 +13456,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/snmpDeviceModel.go"
+    "backend/src/models/snmpDeviceModel.go"
    ],
    "ddl": "CREATE TABLE \"snmp_devices_data_model\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`oid` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`oid_type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -13586,7 +13586,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/sqlReportTempleteModel.go"
+    "backend/src/models/sqlReportTempleteModel.go"
    ],
    "ddl": "CREATE TABLE `sql_report_templete` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250),`describe` varchar(250),`uuid` varchar(250),`sql_script` text,`project_uuid` varchar(250),`templete_path` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -13804,7 +13804,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/StaticDataModel.go"
+    "backend/src/models/StaticDataModel.go"
    ],
    "ddl": "CREATE TABLE \"static_data\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`data_device_type` integer NOT NULL,`data_type` integer NOT NULL,`data_default_value` varchar(250) NOT NULL,`data_unit` varchar(250) NOT NULL,`data_description` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`data_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -13932,7 +13932,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/systemDataInterfaceModel.go"
+    "backend/src/models/systemDataInterfaceModel.go"
    ],
    "ddl": "CREATE TABLE `system_data_interface` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`interface_name` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`interface_uuid` varchar(250) NOT NULL,`interface_type` integer,`interface_data_uuid` longtext,`interface_status` integer,`interface_content` longtext,PRIMARY KEY (`id`))"
   },
@@ -14217,7 +14217,7 @@
     }
    ],
    "model_files": [
-    "backend/models/systemDataModel.go"
+    "backend/src/models/systemDataModel.go"
    ],
    "ddl": "CREATE TABLE \"system_data_model\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` integer NOT NULL,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`value` varchar(250),`project_uuid` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -14338,7 +14338,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/systemDataTempleteModel.go"
+    "backend/src/models/systemDataTempleteModel.go"
    ],
    "ddl": "CREATE TABLE `system_data_templete` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`templete_name` varchar(250) NOT NULL,`templete_des` text,`project_uuid` varchar(250) NOT NULL,`templete_uuid` varchar(250) NOT NULL,`templete_content` longtext,`templete_type` integer NOT NULL,PRIMARY KEY (`id`))"
   },
@@ -14411,7 +14411,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/systemImageModel.go"
+    "backend/src/models/systemImageModel.go"
    ],
    "ddl": "CREATE TABLE \"system_imge\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`path` varchar(250) NOT NULL,`img_type` integer NOT NULL DEFAULT 1,PRIMARY KEY (`id`))"
   },
@@ -14616,7 +14616,7 @@
     }
    ],
    "model_files": [
-    "backend/models/journalModel.go"
+    "backend/src/models/journalModel.go"
    ],
    "ddl": "CREATE TABLE \"system_journal\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`content` text NOT NULL,`time` datetime NOT NULL,`journal_type` integer NOT NULL,`journal_level` integer NOT NULL,`operator` varchar(250) NOT NULL,`project_uuid` varchar(250),`user_name` varchar(250), `client_info` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -14839,7 +14839,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/taskPlanModel.go"
+    "backend/src/models/taskPlanModel.go"
    ],
    "ddl": "CREATE TABLE \"task_plan_list\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`task_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`task_name` varchar(250) NOT NULL,`task_content` integer NOT NULL,`description` varchar(250) NOT NULL,`cron_expression` varchar(250) NOT NULL,`status` integer NOT NULL,`is_notify` integer NOT NULL,`execute_times` integer,`keep_history_day` integer,`set_device_list` text,`report_templete_list` text,`prev_time` datetime, `script_list` text, `max_dir_size` integer, `min_file_age` integer, `sql_report_templete_list` text, `task_type` integer,PRIMARY KEY (`id`))"
   },
@@ -15037,8 +15037,8 @@
     }
    ],
    "model_files": [
-    "backend/models/displayModel.go",
-    "backend/models/user.go"
+    "backend/src/models/displayModel.go",
+    "backend/src/models/user.go"
    ],
    "ddl": "CREATE TABLE \"user\" (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`username` varchar(250) NOT NULL,`password` varchar(250) NOT NULL,`name` varchar(250),`phone` varchar(250),`email` varchar(250),`avatar` varchar(250),`job` varchar(250),`profile` varchar(250),`role` varchar(250),`uuid` varchar(250), `device_bind_enabled` numeric NOT NULL DEFAULT false, `device_cert_fingerprint` varchar(128), `device_cert_serial` varchar(128), `device_cert_expires_at` datetime,PRIMARY KEY (`id`))"
   },
@@ -15129,7 +15129,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/user.go"
+    "backend/src/models/user.go"
    ],
    "ddl": "CREATE TABLE `user_api_access_token` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`uuid` varchar(250),`access_token` varchar(250),`admin_uuid` varchar(250),PRIMARY KEY (`id`))"
   },
@@ -15251,7 +15251,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/videoAlarmModel.go"
+    "backend/src/models/videoAlarmModel.go"
    ],
    "ddl": "CREATE TABLE `video_alarm_records` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`alarm_name` varchar(250) NOT NULL,`device_uuid` varchar(250) NOT NULL,`project_uuid` varchar(250) NOT NULL,`device_name` varchar(250) NOT NULL,`data_uuid` varchar(250) NOT NULL,`model_data_uuid` varchar(250) NOT NULL,`happen_time` datetime NOT NULL,`alarm_level` integer NOT NULL,`alarm_message` text NOT NULL,`image_path` varchar(500),PRIMARY KEY (`id`))"
   },
@@ -15492,7 +15492,7 @@
    "row_count": 0,
    "seed_rows_sample": [],
    "model_files": [
-    "backend/models/VirtualDeviceModel.go"
+    "backend/src/models/VirtualDeviceModel.go"
    ],
    "ddl": "CREATE TABLE `virtual_device_data_model` (`id` integer,`created_at` datetime,`updated_at` datetime,`deleted_at` datetime,`name` varchar(250) NOT NULL,`nodeid` varchar(250) NOT NULL,`uuid` varchar(250) NOT NULL,`auth` varchar(250) NOT NULL,`type` varchar(250) NOT NULL,`muid` varchar(250) NOT NULL,`model_type` integer,`data_unit` varchar(250),`conversion_expression` varchar(250),`is_alarm` integer,`alarm_level` integer,`alarm_message` text,`alarm_clear_message` text,`is_record` integer,`record_type` integer,`record_interval` integer,`record_data_charge` varchar(250),`description` text,PRIMARY KEY (`id`))"
   }

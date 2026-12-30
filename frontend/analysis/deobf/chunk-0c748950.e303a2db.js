@@ -1,609 +1,540 @@
-var a9_0x4b8ebd = function () {
-    var _0xb11df0 = !![];
-    return function (_0x24e94c, _0x5273f9) {
-      var _0x230a00 = _0xb11df0 ? function () {
-        var _0x257219 = a9_0x396e;
-        if (_0x5273f9) {
-          var _0x3d7572 = _0x5273f9["apply"](_0x24e94c, arguments);
-          return _0x5273f9 = null, _0x3d7572;
-        }
-      } : function () {};
-      return _0xb11df0 = ![], _0x230a00;
-    };
-  }(),
-  a9_0x46981d = a9_0x4b8ebd(this, function () {
-    var _0x3c5e04 = a9_0x396e,
-      _0x132215;
-    try {
-      var _0x10374a = Function("return (function() " + "{}.constructor(\"return this\")( )" + ");");
-      _0x132215 = _0x10374a();
-    } catch (_0x37c3c8) {
-      _0x132215 = window;
-    }
-    var _0xdd733 = _0x132215["console"] = _0x132215["console"] || {},
-      _0x30430a = ["log", "warn", "info", "error", "exception", "table", "trace"];
-    for (var _0x4a4e21 = 0x0; _0x4a4e21 < _0x30430a["length"]; _0x4a4e21++) {
-      var _0x7203fd = a9_0x4b8ebd["constructor"]["prototype"]["bind"](a9_0x4b8ebd),
-        _0x4afdec = _0x30430a[_0x4a4e21],
-        _0x5904ef = _0xdd733[_0x4afdec] || _0x7203fd;
-      _0x7203fd["__proto__"] = a9_0x4b8ebd["bind"](a9_0x4b8ebd), _0x7203fd["toString"] = _0x5904ef["toString"]["bind"](_0x5904ef), _0xdd733[_0x4afdec] = _0x7203fd;
-    }
-  });
-a9_0x46981d(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"]([["chunk-0c748950"], {
-  "c160": function (_0x562793, _0x288d9d, _0x1f6153) {
+(window.webpackJsonp = window.webpackJsonp || []).push([["chunk-0c748950"], {
+  c160: function (arg_1, arg_2, arg_3) {
     'use strict';
 
-    var _0x53bb9e = a9_0x141ddb;
-    _0x1f6153["r"](_0x288d9d), _0x1f6153("b0c0");
-    var _0x41626e = _0x1f6153("c7eb"),
-      _0x59dec1 = _0x1f6153("1da1"),
-      _0x3c08c2 = (_0x1f6153("d9e2"), _0x1f6153("4de4"), _0x1f6153("d81d"), _0x1f6153("fb6a"), _0x1f6153("a9e3"), _0x1f6153("d3b7"), _0x1f6153("0643"), _0x1f6153("2382"), _0x1f6153("a573"), _0x1f6153("9a9a"), _0x1f6153("1432")),
-      _0x50dc46 = {
-        "enabled": !0x0,
-        "apiKey": "",
-        "baseUrl": "",
-        "model": "",
-        "mcpEnabled": !0x1,
-        "mcpUrl": "",
-        "mcpApiKey": "",
-        "mcpToolName": "",
-        "mcpToolArgs": "{}",
-        "timeoutSeconds": 0x78,
-        "helpPromptBudget": 0x0
+    arg_3.r(arg_2), arg_3("b0c0");
+    var v_4 = arg_3("c7eb"),
+      v_5 = arg_3("1da1"),
+      v_6 = (arg_3("d9e2"), arg_3("4de4"), arg_3("d81d"), arg_3("fb6a"), arg_3("a9e3"), arg_3("d3b7"), arg_3("0643"), arg_3("2382"), arg_3("a573"), arg_3("9a9a"), arg_3("1432")),
+      v_7 = {
+        enabled: !0,
+        apiKey: "",
+        baseUrl: "",
+        model: "",
+        mcpEnabled: !1,
+        mcpUrl: "",
+        mcpApiKey: "",
+        mcpToolName: "",
+        mcpToolArgs: "{}",
+        timeoutSeconds: 120,
+        helpPromptBudget: 0
       },
-      _0x1aaea2 = {
-        "name": "AIConfig",
-        "data": function () {
-          var _0xc9d972 = _0x53bb9e;
+      v_8 = {
+        name: "AIConfig",
+        data: function () {
           return {
-            "loading": !0x1,
-            "saving": !0x1,
-            "errorMsg": "",
-            "apiKeyConfigured": !0x1,
-            "modelLoading": !0x1,
-            "modelError": "",
-            "modelOptions": [],
-            "form": Object["assign"]({}, _0x50dc46)
+            loading: !1,
+            saving: !1,
+            errorMsg: "",
+            apiKeyConfigured: !1,
+            modelLoading: !1,
+            modelError: "",
+            modelOptions: [],
+            form: Object.assign({}, v_7)
           };
         },
-        "watch": {
+        watch: {
           "form.baseUrl": "resetModelOptions",
           "form.apiKey": "resetModelOptions"
         },
-        "mounted": function () {
-          var _0x2d413a = _0x53bb9e;
-          this["load"]();
+        mounted: function () {
+          this.load();
         },
-        "methods": {
-          "load": function () {
-            var _0x13ba73 = _0x53bb9e,
-              _0x387dd3 = this;
-            return Object(_0x59dec1["a"])(Object(_0x41626e["a"])()["mark"](function _0x53ecbd() {
-              var _0x46b942 = _0x13ba73,
-                _0x460549,
-                _0x384e2f,
-                _0x25ecab;
-              return Object(_0x41626e["a"])()["wrap"](function (_0x1983c0) {
-                var _0x50c5e4 = _0x46b942;
-                for (;;) switch (_0x1983c0["prev"] = _0x1983c0["next"]) {
-                  case 0x0:
-                    return _0x387dd3["loading"] = !0x0, _0x387dd3["errorMsg"] = "", _0x1983c0["prev"] = 0x2, _0x1983c0["next"] = 0x5, Object(_0x3c08c2["h"])({});
-                  case 0x5:
-                    if (_0x460549 = _0x1983c0["sent"], !(_0x384e2f = _0x460549 && _0x460549["data"] ? _0x460549["data"] : _0x460549)["code"] || 0x0 === _0x384e2f["code"]) {
-                      _0x1983c0["next"] = 0xa;
+        methods: {
+          load: function () {
+            var v_21 = this;
+            return Object(v_5.a)(Object(v_4.a)().mark(function v_23() {
+              var v_24, v_25, v_26;
+              return Object(v_4.a)().wrap(function (arg_31) {
+                for (;;) switch (arg_31.prev = arg_31.next) {
+                  case 0:
+                    return v_21.loading = !0, v_21.errorMsg = "", arg_31.prev = 2, arg_31.next = 5, Object(v_6.h)({});
+                  case 5:
+                    if (v_24 = arg_31.sent, !(v_25 = v_24 && v_24.data ? v_24.data : v_24).code || 0 === v_25.code) {
+                      arg_31.next = 10;
                       break;
                     }
-                    return _0x387dd3["errorMsg"] = _0x384e2f["msg"] || "读取配置失败", _0x1983c0["abrupt"]("return");
-                  case 0xa:
-                    _0x25ecab = _0x384e2f["result"] || {}, _0x387dd3["form"]["enabled"] = !0x1 !== _0x25ecab["enabled"], _0x387dd3["form"]["apiKey"] = _0x25ecab["apiKey"] || "", _0x387dd3["form"]["baseUrl"] = _0x25ecab["baseUrl"] || "", _0x387dd3["form"]["model"] = _0x25ecab["model"] || "", _0x387dd3["form"]["mcpEnabled"] = !0x0 === _0x25ecab["mcpEnabled"], _0x387dd3["form"]["mcpUrl"] = _0x25ecab["mcpUrl"] || "", _0x387dd3["form"]["mcpApiKey"] = _0x25ecab["mcpApiKey"] || "", _0x387dd3["form"]["mcpToolName"] = _0x25ecab["mcpToolName"] || "", _0x387dd3["form"]["mcpToolArgs"] = _0x25ecab["mcpToolArgs"] || "{}", _0x387dd3["form"]["timeoutSeconds"] = _0x25ecab["timeoutSeconds"] || 0x78, _0x387dd3["form"]["helpPromptBudget"] = _0x25ecab["helpPromptBudget"] || 0x0, _0x387dd3["apiKeyConfigured"] = !0x0 === _0x25ecab["apiKeyConfigured"], _0x387dd3["modelOptions"] = _0x387dd3["builtinModelOptions"](_0x25ecab["model"]), _0x1983c0["next"] = 0x1d;
+                    return v_21.errorMsg = v_25.msg || "读取配置失败", arg_31.abrupt("return");
+                  case 10:
+                    v_26 = v_25.result || {}, v_21.form.enabled = !1 !== v_26.enabled, v_21.form.apiKey = v_26.apiKey || "", v_21.form.baseUrl = v_26.baseUrl || "", v_21.form.model = v_26.model || "", v_21.form.mcpEnabled = !0 === v_26.mcpEnabled, v_21.form.mcpUrl = v_26.mcpUrl || "", v_21.form.mcpApiKey = v_26.mcpApiKey || "", v_21.form.mcpToolName = v_26.mcpToolName || "", v_21.form.mcpToolArgs = v_26.mcpToolArgs || "{}", v_21.form.timeoutSeconds = v_26.timeoutSeconds || 120, v_21.form.helpPromptBudget = v_26.helpPromptBudget || 0, v_21.apiKeyConfigured = !0 === v_26.apiKeyConfigured, v_21.modelOptions = v_21.builtinModelOptions(v_26.model), arg_31.next = 29;
                     break;
-                  case 0x1a:
-                    _0x1983c0["prev"] = 0x1a, _0x1983c0["t0"] = _0x1983c0["catch"](0x2), _0x387dd3["errorMsg"] = "读取配置失败：" + (_0x1983c0["t0"] && _0x1983c0["t0"]["message"] ? _0x1983c0["t0"]["message"] : _0x1983c0["t0"]);
-                  case 0x1d:
-                    return _0x1983c0["prev"] = 0x1d, _0x387dd3["loading"] = !0x1, _0x1983c0["finish"](0x1d);
-                  case 0x20:
+                  case 26:
+                    arg_31.prev = 26, arg_31.t0 = arg_31.catch(2), v_21.errorMsg = "读取配置失败：" + (arg_31.t0 && arg_31.t0.message ? arg_31.t0.message : arg_31.t0);
+                  case 29:
+                    return arg_31.prev = 29, v_21.loading = !1, arg_31.finish(29);
+                  case 32:
                   case "end":
-                    return _0x1983c0["stop"]();
+                    return arg_31.stop();
                 }
-              }, _0x53ecbd, null, [[0x2, 0x1a, 0x1d, 0x20]]);
+              }, v_23, null, [[2, 26, 29, 32]]);
             }))();
           },
-          "save": function () {
-            var _0x29bb34 = this;
-            return Object(_0x59dec1["a"])(Object(_0x41626e["a"])()["mark"](function _0x147713() {
-              var _0x1a7222 = a9_0x396e,
-                _0x39c950,
-                _0x3bf704,
-                _0x546901,
-                _0xb89f52;
-              return Object(_0x41626e["a"])()["wrap"](function (_0xab1abc) {
-                var _0x1c0d5d = _0x1a7222;
-                for (;;) switch (_0xab1abc["prev"] = _0xab1abc["next"]) {
-                  case 0x0:
-                    if (_0x29bb34["form"]["model"]) {
-                      _0xab1abc["next"] = 0x3;
+          save: function () {
+            var v_33 = this;
+            return Object(v_5.a)(Object(v_4.a)().mark(function v_35() {
+              var v_36, v_37, v_38, v_39;
+              return Object(v_4.a)().wrap(function (arg_45) {
+                for (;;) switch (arg_45.prev = arg_45.next) {
+                  case 0:
+                    if (v_33.form.model) {
+                      arg_45.next = 3;
                       break;
                     }
-                    return _0x29bb34["errorMsg"] = "请先获取模型列表并选择模型", _0xab1abc["abrupt"]("return");
-                  case 0x3:
-                    if (0x0 === (_0x39c950 = Number(_0x29bb34["form"]["helpPromptBudget"]) || 0x0) || !(_0x39c950 < 0x7d0 || _0x39c950 > 0x30d40)) {
-                      _0xab1abc["next"] = 0x7;
+                    return v_33.errorMsg = "请先获取模型列表并选择模型", arg_45.abrupt("return");
+                  case 3:
+                    if (0 === (v_36 = Number(v_33.form.helpPromptBudget) || 0) || !(v_36 < 2000 || v_36 > 200000)) {
+                      arg_45.next = 7;
                       break;
                     }
-                    return _0x29bb34["errorMsg"] = "帮助提示词预算应为 0（不限制）或 2000 ~ 200000 之间", _0xab1abc["abrupt"]("return");
-                  case 0x7:
-                    return _0x29bb34["saving"] = !0x0, _0x29bb34["errorMsg"] = "", _0xab1abc["prev"] = 0x9, _0xab1abc["next"] = 0xc, Object(_0x3c08c2["j"])({
-                      "enabled": _0x29bb34["form"]["enabled"],
-                      "apiKey": _0x29bb34["form"]["apiKey"],
-                      "baseUrl": _0x29bb34["form"]["baseUrl"],
-                      "model": _0x29bb34["form"]["model"],
-                      "mcpEnabled": _0x29bb34["form"]["mcpEnabled"],
-                      "mcpUrl": _0x29bb34["form"]["mcpUrl"],
-                      "mcpApiKey": _0x29bb34["form"]["mcpApiKey"],
-                      "mcpToolName": _0x29bb34["form"]["mcpToolName"],
-                      "mcpToolArgs": _0x29bb34["form"]["mcpToolArgs"],
-                      "timeoutSeconds": _0x29bb34["form"]["timeoutSeconds"],
-                      "helpPromptBudget": _0x39c950
+                    return v_33.errorMsg = "帮助提示词预算应为 0（不限制）或 2000 ~ 200000 之间", arg_45.abrupt("return");
+                  case 7:
+                    return v_33.saving = !0, v_33.errorMsg = "", arg_45.prev = 9, arg_45.next = 12, Object(v_6.j)({
+                      enabled: v_33.form.enabled,
+                      apiKey: v_33.form.apiKey,
+                      baseUrl: v_33.form.baseUrl,
+                      model: v_33.form.model,
+                      mcpEnabled: v_33.form.mcpEnabled,
+                      mcpUrl: v_33.form.mcpUrl,
+                      mcpApiKey: v_33.form.mcpApiKey,
+                      mcpToolName: v_33.form.mcpToolName,
+                      mcpToolArgs: v_33.form.mcpToolArgs,
+                      timeoutSeconds: v_33.form.timeoutSeconds,
+                      helpPromptBudget: v_36
                     });
-                  case 0xc:
-                    if (_0x3bf704 = _0xab1abc["sent"], !(_0x546901 = _0x3bf704 && _0x3bf704["data"] ? _0x3bf704["data"] : _0x3bf704)["code"] || 0x0 === _0x546901["code"]) {
-                      _0xab1abc["next"] = 0x12;
+                  case 12:
+                    if (v_37 = arg_45.sent, !(v_38 = v_37 && v_37.data ? v_37.data : v_37).code || 0 === v_38.code) {
+                      arg_45.next = 18;
                       break;
                     }
-                    _0x29bb34["errorMsg"] = _0x546901["msg"] || "保存失败", _0xab1abc["next"] = 0x17;
+                    v_33.errorMsg = v_38.msg || "保存失败", arg_45.next = 23;
                     break;
-                  case 0x12:
-                    return _0x29bb34["$message"]["success"]("AI 配置已保存"), _0xb89f52 = _0x29bb34["modelOptions"]["slice"](), _0xab1abc["next"] = 0x16, _0x29bb34["load"]();
-                  case 0x16:
-                    _0x29bb34["modelOptions"] = _0xb89f52;
-                  case 0x17:
-                    _0xab1abc["next"] = 0x1c;
+                  case 18:
+                    return v_33.$message.success("AI 配置已保存"), v_39 = v_33.modelOptions.slice(), arg_45.next = 22, v_33.load();
+                  case 22:
+                    v_33.modelOptions = v_39;
+                  case 23:
+                    arg_45.next = 28;
                     break;
-                  case 0x19:
-                    _0xab1abc["prev"] = 0x19, _0xab1abc["t0"] = _0xab1abc["catch"](0x9), _0x29bb34["errorMsg"] = "保存失败：" + (_0xab1abc["t0"] && _0xab1abc["t0"]["message"] ? _0xab1abc["t0"]["message"] : _0xab1abc["t0"]);
-                  case 0x1c:
-                    return _0xab1abc["prev"] = 0x1c, _0x29bb34["saving"] = !0x1, _0xab1abc["finish"](0x1c);
-                  case 0x1f:
+                  case 25:
+                    arg_45.prev = 25, arg_45.t0 = arg_45.catch(9), v_33.errorMsg = "保存失败：" + (arg_45.t0 && arg_45.t0.message ? arg_45.t0.message : arg_45.t0);
+                  case 28:
+                    return arg_45.prev = 28, v_33.saving = !1, arg_45.finish(28);
+                  case 31:
                   case "end":
-                    return _0xab1abc["stop"]();
+                    return arg_45.stop();
                 }
-              }, _0x147713, null, [[0x9, 0x19, 0x1c, 0x1f]]);
+              }, v_35, null, [[9, 25, 28, 31]]);
             }))();
           },
-          "fetchModels": function () {
-            var _0x31b1e1 = _0x53bb9e,
-              _0x3ed83c = this;
-            return Object(_0x59dec1["a"])(Object(_0x41626e["a"])()["mark"](function _0x4a1059() {
-              var _0x1388c3 = _0x31b1e1,
-                _0x15b739,
-                _0x594881,
-                _0x40e0df,
-                _0x295bdd,
-                _0x588142,
-                _0x43c13c;
-              return Object(_0x41626e["a"])()["wrap"](function (_0x1aa7ec) {
-                var _0xefbebb = _0x1388c3;
-                for (;;) switch (_0x1aa7ec["prev"] = _0x1aa7ec["next"]) {
-                  case 0x0:
-                    return _0x3ed83c["modelLoading"] = !0x0, _0x3ed83c["modelError"] = "", _0x15b739 = _0x3ed83c["form"]["baseUrl"], _0x594881 = _0x3ed83c["form"]["apiKey"], _0x1aa7ec["prev"] = 0x4, _0x1aa7ec["next"] = 0x7, Object(_0x3c08c2["b"])({
-                      "baseUrl": _0x15b739,
-                      "apiKey": _0x594881,
-                      "timeoutSeconds": _0x3ed83c["form"]["timeoutSeconds"]
+          fetchModels: function () {
+            var v_47 = this;
+            return Object(v_5.a)(Object(v_4.a)().mark(function v_49() {
+              var v_50, v_51, v_52, v_53, v_54, v_55;
+              return Object(v_4.a)().wrap(function (arg_63) {
+                for (;;) switch (arg_63.prev = arg_63.next) {
+                  case 0:
+                    return v_47.modelLoading = !0, v_47.modelError = "", v_50 = v_47.form.baseUrl, v_51 = v_47.form.apiKey, arg_63.prev = 4, arg_63.next = 7, Object(v_6.b)({
+                      baseUrl: v_50,
+                      apiKey: v_51,
+                      timeoutSeconds: v_47.form.timeoutSeconds
                     });
-                  case 0x7:
-                    if (_0x40e0df = _0x1aa7ec["sent"], _0x15b739 === _0x3ed83c["form"]["baseUrl"] && _0x594881 === _0x3ed83c["form"]["apiKey"]) {
-                      _0x1aa7ec["next"] = 0xa;
+                  case 7:
+                    if (v_52 = arg_63.sent, v_50 === v_47.form.baseUrl && v_51 === v_47.form.apiKey) {
+                      arg_63.next = 10;
                       break;
                     }
                     throw new Error("接口地址或 API Key 已变化，请重新获取模型列表");
-                  case 0xa:
-                    if (!(_0x295bdd = _0x40e0df && _0x40e0df["data"] ? _0x40e0df["data"] : _0x40e0df)["code"] || 0x0 === _0x295bdd["code"]) {
-                      _0x1aa7ec["next"] = 0xd;
+                  case 10:
+                    if (!(v_53 = v_52 && v_52.data ? v_52.data : v_52).code || 0 === v_53.code) {
+                      arg_63.next = 13;
                       break;
                     }
-                    throw new Error(_0x295bdd["msg"] || "获取模型列表失败");
-                  case 0xd:
-                    if ((_0x588142 = Array["isArray"](_0x295bdd["result"]) ? _0x295bdd["result"] : [])["length"]) {
-                      _0x1aa7ec["next"] = 0x10;
+                    throw new Error(v_53.msg || "获取模型列表失败");
+                  case 13:
+                    if ((v_54 = Array.isArray(v_53.result) ? v_53.result : []).length) {
+                      arg_63.next = 16;
                       break;
                     }
                     throw new Error("服务商没有返回可用模型");
-                  case 0x10:
-                    _0x43c13c = _0x588142["filter"](function (_0xe915f3) {
-                      return _0xe915f3 && _0xe915f3["id"];
-                    })["map"](function (_0x1141aa) {
-                      var _0x16a0ec = _0x1141aa["name"] || _0x1141aa["id"];
+                  case 16:
+                    v_55 = v_54.filter(function (arg_65) {
+                      return arg_65 && arg_65.id;
+                    }).map(function (arg_67) {
+                      var v_68 = arg_67.name || arg_67.id;
                       return {
-                        "id": _0x1141aa["id"],
-                        "name": _0x16a0ec,
-                        "label": _0x16a0ec === _0x1141aa["id"] ? _0x1141aa["id"] : _0x16a0ec + " (" + _0x1141aa["id"] + ")"
+                        id: arg_67.id,
+                        name: v_68,
+                        label: v_68 === arg_67.id ? arg_67.id : v_68 + " (" + arg_67.id + ")"
                       };
-                    }), _0x3ed83c["form"]["model"] && !_0x43c13c["some"](function (_0x52efce) {
-                      var _0x197055 = _0xefbebb;
-                      return _0x52efce["id"] === _0x3ed83c["form"]["model"];
-                    }) && (_0x3ed83c["form"]["model"] = "", _0x3ed83c["modelError"] = "当前配置的模型不在服务商清单中，请重新选择"), _0x3ed83c["modelOptions"] = _0x43c13c, _0x3ed83c["$message"]["success"]("已获取 " + _0x43c13c["length"] + " 个模型"), _0x1aa7ec["next"] = 0x19;
+                    }), v_47.form.model && !v_55.some(function (arg_71) {
+                      return arg_71.id === v_47.form.model;
+                    }) && (v_47.form.model = "", v_47.modelError = "当前配置的模型不在服务商清单中，请重新选择"), v_47.modelOptions = v_55, v_47.$message.success("已获取 " + v_55.length + " 个模型"), arg_63.next = 25;
                     break;
-                  case 0x16:
-                    _0x1aa7ec["prev"] = 0x16, _0x1aa7ec["t0"] = _0x1aa7ec["catch"](0x4), _0x3ed83c["modelError"] = _0x1aa7ec["t0"] && _0x1aa7ec["t0"]["message"] ? _0x1aa7ec["t0"]["message"] : String(_0x1aa7ec["t0"]);
-                  case 0x19:
-                    return _0x1aa7ec["prev"] = 0x19, _0x3ed83c["modelLoading"] = !0x1, _0x1aa7ec["finish"](0x19);
-                  case 0x1c:
+                  case 22:
+                    arg_63.prev = 22, arg_63.t0 = arg_63.catch(4), v_47.modelError = arg_63.t0 && arg_63.t0.message ? arg_63.t0.message : String(arg_63.t0);
+                  case 25:
+                    return arg_63.prev = 25, v_47.modelLoading = !1, arg_63.finish(25);
+                  case 28:
                   case "end":
-                    return _0x1aa7ec["stop"]();
+                    return arg_63.stop();
                 }
-              }, _0x4a1059, null, [[0x4, 0x16, 0x19, 0x1c]]);
+              }, v_49, null, [[4, 22, 25, 28]]);
             }))();
           },
-          "resetModelOptions": function () {
-            var _0x312d33 = _0x53bb9e;
-            this["saving"] || (this["modelOptions"] = this["builtinModelOptions"](this["form"]["model"]), this["modelError"] = "");
+          resetModelOptions: function () {
+            this.saving || (this.modelOptions = this.builtinModelOptions(this.form.model), this.modelError = "");
           },
-          "builtinModelOptions": function (_0x14b595) {
-            var _0x22bb54 = _0x53bb9e,
-              _0x58605d = [];
-            return _0x14b595 && !_0x58605d["some"](function (_0x308b86) {
-              return _0x308b86["id"] === _0x14b595;
-            }) && _0x58605d["unshift"]({
-              "id": _0x14b595,
-              "name": _0x14b595,
-              "label": _0x14b595 + "（当前配置）"
-            }), _0x58605d;
+          builtinModelOptions: function (arg_73) {
+            var v_74 = [];
+            return arg_73 && !v_74.some(function (arg_77) {
+              return arg_77.id === arg_73;
+            }) && v_74.unshift({
+              id: arg_73,
+              name: arg_73,
+              label: arg_73 + "（当前配置）"
+            }), v_74;
           }
         }
       },
-      _0x3eb645 = (_0x1f6153("ebcd"), _0x1f6153("2877")),
-      _0x42ed9d = Object(_0x3eb645["a"])(_0x1aaea2, function () {
-        var _0x205762 = _0x53bb9e,
-          _0x103656 = this,
-          _0x53ef92 = _0x103656["_self"]["_c"];
-        return _0x53ef92("div", {
-          "staticClass": "ai-config-page"
-        }, [_0x53ef92("a-card", {
-          "attrs": {
-            "title": "AI 服务配置"
+      v_9 = (arg_3("ebcd"), arg_3("2877")),
+      v_10 = Object(v_9.a)(v_8, function () {
+        var v_79 = this,
+          v_80 = v_79._self._c;
+        return v_80("div", {
+          staticClass: "ai-config-page"
+        }, [v_80("a-card", {
+          attrs: {
+            title: "AI 服务配置"
           }
-        }, [_0x53ef92("a-alert", {
-          "staticClass": "page-alert",
-          "attrs": {
-            "type": "info",
+        }, [v_80("a-alert", {
+          staticClass: "page-alert",
+          attrs: {
+            type: "info",
             "show-icon": "",
-            "message": "配置大模型服务后，「智创中心」才能生成 2D/3D 画面与脚本。API Key 保存后不会明文回显，只显示后 4 位。"
+            message: "配置大模型服务后，「智创中心」才能生成 2D/3D 画面与脚本。API Key 保存后不会明文回显，只显示后 4 位。"
           }
-        }), _0x53ef92("a-spin", {
-          "attrs": {
-            "spinning": _0x103656["loading"]
+        }), v_80("a-spin", {
+          attrs: {
+            spinning: v_79.loading
           }
-        }, [_0x53ef92("a-form", {
-          "staticClass": "ai-config-form",
-          "attrs": {
+        }, [v_80("a-form", {
+          staticClass: "ai-config-form",
+          attrs: {
             "label-col": {
-              "span": 0x5
+              span: 5
             },
             "wrapper-col": {
-              "span": 0x13
+              span: 19
             }
           }
-        }, [_0x53ef92("a-divider", {
-          "staticClass": "section-divider",
-          "attrs": {
-            "orientation": "left"
+        }, [v_80("a-divider", {
+          staticClass: "section-divider",
+          attrs: {
+            orientation: "left"
           }
-        }, [_0x103656["_v"]("基础配置")]), _0x53ef92("a-row", {
-          "staticClass": "basic-config-row",
-          "attrs": {
-            "gutter": 0x10
+        }, [v_79._v("基础配置")]), v_80("a-row", {
+          staticClass: "basic-config-row",
+          attrs: {
+            gutter: 16
           }
-        }, [_0x53ef92("a-col", {
-          "attrs": {
-            "xs": 0x18,
-            "sm": 0x18,
-            "md": 0xc,
-            "lg": 0x8,
-            "xl": 0x7
+        }, [v_80("a-col", {
+          attrs: {
+            xs: 24,
+            sm: 24,
+            md: 12,
+            lg: 8,
+            xl: 7
           }
-        }, [_0x53ef92("a-form-item", {
-          "attrs": {
-            "label": "启用 AI 服务",
+        }, [v_80("a-form-item", {
+          attrs: {
+            label: "启用 AI 服务",
             "label-col": {
-              "span": 0x9
+              span: 9
             },
             "wrapper-col": {
-              "span": 0xf
+              span: 15
             }
           }
-        }, [_0x53ef92("a-switch", {
-          "attrs": {
+        }, [v_80("a-switch", {
+          attrs: {
             "checked-children": "开",
             "un-checked-children": "关"
           },
-          "model": {
-            "value": _0x103656["form"]["enabled"],
-            "callback": function (_0x173993) {
-              var _0x456e9b = _0x205762;
-              _0x103656["$set"](_0x103656["form"], "enabled", _0x173993);
+          model: {
+            value: v_79.form.enabled,
+            callback: function (arg_83) {
+              v_79.$set(v_79.form, "enabled", arg_83);
             },
-            "expression": "form.enabled"
+            expression: "form.enabled"
           }
-        })], 0x1)], 0x1), _0x53ef92("a-col", {
-          "attrs": {
-            "xs": 0x18,
-            "sm": 0x18,
-            "md": 0xc,
-            "lg": 0x8,
-            "xl": 0x8
+        })], 1)], 1), v_80("a-col", {
+          attrs: {
+            xs: 24,
+            sm: 24,
+            md: 12,
+            lg: 8,
+            xl: 8
           }
-        }, [_0x53ef92("a-form-item", {
-          "attrs": {
-            "label": "超时（秒）",
+        }, [v_80("a-form-item", {
+          attrs: {
+            label: "超时（秒）",
             "label-col": {
-              "span": 0x9
+              span: 9
             },
             "wrapper-col": {
-              "span": 0xf
+              span: 15
             }
           }
-        }, [_0x53ef92("a-input-number", {
-          "staticClass": "timeout-input",
-          "attrs": {
-            "min": 0xa,
-            "max": 0x258
+        }, [v_80("a-input-number", {
+          staticClass: "timeout-input",
+          attrs: {
+            min: 10,
+            max: 600
           },
-          "model": {
-            "value": _0x103656["form"]["timeoutSeconds"],
-            "callback": function (_0x3138ea) {
-              var _0x421c54 = _0x205762;
-              _0x103656["$set"](_0x103656["form"], "timeoutSeconds", _0x3138ea);
+          model: {
+            value: v_79.form.timeoutSeconds,
+            callback: function (arg_85) {
+              v_79.$set(v_79.form, "timeoutSeconds", arg_85);
             },
-            "expression": "form.timeoutSeconds"
+            expression: "form.timeoutSeconds"
           }
-        })], 0x1)], 0x1), _0x53ef92("a-col", {
-          "attrs": {
-            "xs": 0x18,
-            "sm": 0x18,
-            "md": 0x18,
-            "lg": 0x8,
-            "xl": 0x9
+        })], 1)], 1), v_80("a-col", {
+          attrs: {
+            xs: 24,
+            sm: 24,
+            md: 24,
+            lg: 8,
+            xl: 9
           }
-        }, [_0x53ef92("a-form-item", {
-          "attrs": {
-            "label": "提示词预算",
+        }, [v_80("a-form-item", {
+          attrs: {
+            label: "提示词预算",
             "label-col": {
-              "span": 0x8
+              span: 8
             },
             "wrapper-col": {
-              "span": 0x10
+              span: 16
             }
           }
-        }, [_0x53ef92("a-input-number", {
-          "staticClass": "timeout-input",
-          "attrs": {
-            "min": 0x0,
-            "max": 0x30d40,
-            "step": 0x3e8
+        }, [v_80("a-input-number", {
+          staticClass: "timeout-input",
+          attrs: {
+            min: 0,
+            max: 200000,
+            step: 1000
           },
-          "model": {
-            "value": _0x103656["form"]["helpPromptBudget"],
-            "callback": function (_0x1ac8a9) {
-              var _0x320e18 = _0x205762;
-              _0x103656["$set"](_0x103656["form"], "helpPromptBudget", _0x1ac8a9);
+          model: {
+            value: v_79.form.helpPromptBudget,
+            callback: function (arg_87) {
+              v_79.$set(v_79.form, "helpPromptBudget", arg_87);
             },
-            "expression": "form.helpPromptBudget"
+            expression: "form.helpPromptBudget"
           }
-        })], 0x1)], 0x1)], 0x1), _0x53ef92("div", {
-          "staticClass": "field-hints"
-        }, [_0x53ef92("span", [_0x103656["_v"]("超时 10 ~ 600 秒，超出范围保持原值。")]), _0x53ef92("span", [_0x103656["_v"]("提示词预算：0 = 不限制；8K 模型 4000 ~ 5000，16K 模型 8000 ~ 10000。")]), _0x53ef92("span", [_0x103656["_v"]("预算保存后立即生效；修改提示词文件需重启服务。")])]), _0x53ef92("div", {
-          "staticClass": "ai-budget-note"
-        }, [_0x103656["_v"](" 配置预算后，帮助提示词按预算分片注入：数据查询与操作指令协议、回答规范、平台概述始终保留，功能章节按提问命中；历史对话、本次提问与数据回注额度按比例同步缩放。填 0 或留空表示使用全量提示词。 ")]), _0x53ef92("a-form-item", {
-          "attrs": {
-            "label": "接口地址 BaseURL"
+        })], 1)], 1)], 1), v_80("div", {
+          staticClass: "field-hints"
+        }, [v_80("span", [v_79._v("超时 10 ~ 600 秒，超出范围保持原值。")]), v_80("span", [v_79._v("提示词预算：0 = 不限制；8K 模型 4000 ~ 5000，16K 模型 8000 ~ 10000。")]), v_80("span", [v_79._v("预算保存后立即生效；修改提示词文件需重启服务。")])]), v_80("div", {
+          staticClass: "ai-budget-note"
+        }, [v_79._v(" 配置预算后，帮助提示词按预算分片注入：数据查询与操作指令协议、回答规范、平台概述始终保留，功能章节按提问命中；历史对话、本次提问与数据回注额度按比例同步缩放。填 0 或留空表示使用全量提示词。 ")]), v_80("a-form-item", {
+          attrs: {
+            label: "接口地址 BaseURL"
           }
-        }, [_0x53ef92("a-input", {
-          "attrs": {
-            "placeholder": "https://ark.cn-beijing.volces.com/api/v3/responses"
+        }, [v_80("a-input", {
+          attrs: {
+            placeholder: "https://ark.cn-beijing.volces.com/api/v3/responses"
           },
-          "model": {
-            "value": _0x103656["form"]["baseUrl"],
-            "callback": function (_0x2728d7) {
-              var _0x37a985 = _0x205762;
-              _0x103656["$set"](_0x103656["form"], "baseUrl", _0x2728d7);
+          model: {
+            value: v_79.form.baseUrl,
+            callback: function (arg_89) {
+              v_79.$set(v_79.form, "baseUrl", arg_89);
             },
-            "expression": "form.baseUrl"
+            expression: "form.baseUrl"
           }
-        })], 0x1), _0x53ef92("a-form-item", {
-          "attrs": {
-            "label": "API Key"
+        })], 1), v_80("a-form-item", {
+          attrs: {
+            label: "API Key"
           }
-        }, [_0x53ef92("a-input", {
-          "attrs": {
-            "type": "password",
-            "placeholder": "填写后保存；留空或保持掩码表示不修改"
+        }, [v_80("a-input", {
+          attrs: {
+            type: "password",
+            placeholder: "填写后保存；留空或保持掩码表示不修改"
           },
-          "model": {
-            "value": _0x103656["form"]["apiKey"],
-            "callback": function (_0x510726) {
-              var _0x1627b3 = _0x205762;
-              _0x103656["$set"](_0x103656["form"], "apiKey", _0x510726);
+          model: {
+            value: v_79.form.apiKey,
+            callback: function (arg_91) {
+              v_79.$set(v_79.form, "apiKey", arg_91);
             },
-            "expression": "form.apiKey"
+            expression: "form.apiKey"
           }
-        }), _0x103656["apiKeyConfigured"] ? _0x53ef92("div", {
-          "staticClass": "hint"
-        }, [_0x103656["_v"]("已配置，当前显示为掩码：" + _0x103656["_s"](_0x103656["form"]["apiKey"]))]) : _0x53ef92("div", {
-          "staticClass": "hint warn"
-        }, [_0x103656["_v"]("尚未配置 API Key")])], 0x1), _0x53ef92("a-form-item", {
-          "attrs": {
-            "label": "模型 Model"
+        }), v_79.apiKeyConfigured ? v_80("div", {
+          staticClass: "hint"
+        }, [v_79._v("已配置，当前显示为掩码：" + v_79._s(v_79.form.apiKey))]) : v_80("div", {
+          staticClass: "hint warn"
+        }, [v_79._v("尚未配置 API Key")])], 1), v_80("a-form-item", {
+          attrs: {
+            label: "模型 Model"
           }
-        }, [_0x53ef92("div", {
-          "staticClass": "model-selector"
-        }, [_0x53ef92("a-select", {
-          "attrs": {
+        }, [v_80("div", {
+          staticClass: "model-selector"
+        }, [v_80("a-select", {
+          attrs: {
             "show-search": "",
             "option-filter-prop": "children",
-            "placeholder": _0x103656["modelOptions"]["length"] ? "请选择模型" : "请先获取模型列表",
-            "not-found-content": _0x103656["modelLoading"] ? "正在获取模型列表…" : "没有匹配的模型"
+            placeholder: v_79.modelOptions.length ? "请选择模型" : "请先获取模型列表",
+            "not-found-content": v_79.modelLoading ? "正在获取模型列表…" : "没有匹配的模型"
           },
-          "model": {
-            "value": _0x103656["form"]["model"],
-            "callback": function (_0x178a94) {
-              var _0x462479 = _0x205762;
-              _0x103656["$set"](_0x103656["form"], "model", _0x178a94);
+          model: {
+            value: v_79.form.model,
+            callback: function (arg_93) {
+              v_79.$set(v_79.form, "model", arg_93);
             },
-            "expression": "form.model"
+            expression: "form.model"
           }
-        }, _0x103656["_l"](_0x103656["modelOptions"], function (_0x105fca) {
-          var _0x25c5a1 = _0x205762;
-          return _0x53ef92("a-select-option", {
-            "key": _0x105fca["id"],
-            "attrs": {
-              "value": _0x105fca["id"]
+        }, v_79._l(v_79.modelOptions, function (arg_95) {
+          return v_80("a-select-option", {
+            key: arg_95.id,
+            attrs: {
+              value: arg_95.id
             }
-          }, [_0x103656["_v"](" " + _0x103656["_s"](_0x105fca["label"] || _0x105fca["name"] || _0x105fca["id"]) + " ")]);
-        }), 0x1), _0x53ef92("a-button", {
-          "attrs": {
-            "loading": _0x103656["modelLoading"],
-            "disabled": !_0x103656["form"]["baseUrl"] || !_0x103656["form"]["apiKey"]
+          }, [v_79._v(" " + v_79._s(arg_95.label || arg_95.name || arg_95.id) + " ")]);
+        }), 1), v_80("a-button", {
+          attrs: {
+            loading: v_79.modelLoading,
+            disabled: !v_79.form.baseUrl || !v_79.form.apiKey
           },
-          "on": {
-            "click": _0x103656["fetchModels"]
+          on: {
+            click: v_79.fetchModels
           }
-        }, [_0x103656["_v"](" 获取模型列表 ")])], 0x1), _0x53ef92("div", {
-          "staticClass": "hint"
-        }, [_0x103656["_v"]("默认提供智谱免费模型；也可通过服务商 API 获取完整模型列表，地址或 API Key 修改后请重新获取。")]), _0x103656["modelError"] ? _0x53ef92("a-alert", {
-          "staticStyle": {
+        }, [v_79._v(" 获取模型列表 ")])], 1), v_80("div", {
+          staticClass: "hint"
+        }, [v_79._v("默认提供智谱免费模型；也可通过服务商 API 获取完整模型列表，地址或 API Key 修改后请重新获取。")]), v_79.modelError ? v_80("a-alert", {
+          staticStyle: {
             "margin-top": "6px"
           },
-          "attrs": {
-            "type": "error",
-            "message": _0x103656["modelError"],
+          attrs: {
+            type: "error",
+            message: v_79.modelError,
             "show-icon": ""
           }
-        }) : _0x103656["_e"]()], 0x1), _0x53ef92("a-divider", {
-          "staticClass": "section-divider",
-          "attrs": {
-            "orientation": "left"
+        }) : v_79._e()], 1), v_80("a-divider", {
+          staticClass: "section-divider",
+          attrs: {
+            orientation: "left"
           }
-        }, [_0x103656["_v"]("MCP 上下文（可选）")]), _0x53ef92("a-form-item", {
-          "attrs": {
-            "label": "启用 MCP"
+        }, [v_79._v("MCP 上下文（可选）")]), v_80("a-form-item", {
+          attrs: {
+            label: "启用 MCP"
           }
-        }, [_0x53ef92("a-switch", {
-          "attrs": {
+        }, [v_80("a-switch", {
+          attrs: {
             "checked-children": "开",
             "un-checked-children": "关"
           },
-          "model": {
-            "value": _0x103656["form"]["mcpEnabled"],
-            "callback": function (_0x3dc440) {
-              var _0x59feb3 = _0x205762;
-              _0x103656["$set"](_0x103656["form"], "mcpEnabled", _0x3dc440);
+          model: {
+            value: v_79.form.mcpEnabled,
+            callback: function (arg_97) {
+              v_79.$set(v_79.form, "mcpEnabled", arg_97);
             },
-            "expression": "form.mcpEnabled"
+            expression: "form.mcpEnabled"
           }
-        })], 0x1), _0x53ef92("a-form-item", {
-          "attrs": {
-            "label": "MCP 工具名"
+        })], 1), v_80("a-form-item", {
+          attrs: {
+            label: "MCP 工具名"
           }
-        }, [_0x53ef92("a-input", {
-          "model": {
-            "value": _0x103656["form"]["mcpToolName"],
-            "callback": function (_0x5d01b0) {
-              var _0x205921 = _0x205762;
-              _0x103656["$set"](_0x103656["form"], "mcpToolName", _0x5d01b0);
+        }, [v_80("a-input", {
+          model: {
+            value: v_79.form.mcpToolName,
+            callback: function (arg_99) {
+              v_79.$set(v_79.form, "mcpToolName", arg_99);
             },
-            "expression": "form.mcpToolName"
+            expression: "form.mcpToolName"
           }
-        })], 0x1), _0x53ef92("a-form-item", {
-          "attrs": {
-            "label": "MCP 地址"
+        })], 1), v_80("a-form-item", {
+          attrs: {
+            label: "MCP 地址"
           }
-        }, [_0x53ef92("a-input", {
-          "attrs": {
-            "placeholder": "https://your-mcp-server"
+        }, [v_80("a-input", {
+          attrs: {
+            placeholder: "https://your-mcp-server"
           },
-          "model": {
-            "value": _0x103656["form"]["mcpUrl"],
-            "callback": function (_0x512cc6) {
-              var _0x1a3a64 = _0x205762;
-              _0x103656["$set"](_0x103656["form"], "mcpUrl", _0x512cc6);
+          model: {
+            value: v_79.form.mcpUrl,
+            callback: function (arg_101) {
+              v_79.$set(v_79.form, "mcpUrl", arg_101);
             },
-            "expression": "form.mcpUrl"
+            expression: "form.mcpUrl"
           }
-        })], 0x1), _0x53ef92("a-form-item", {
-          "attrs": {
-            "label": "MCP API Key"
+        })], 1), v_80("a-form-item", {
+          attrs: {
+            label: "MCP API Key"
           }
-        }, [_0x53ef92("a-input", {
-          "attrs": {
-            "type": "password",
-            "placeholder": "留空或保持掩码表示不修改"
+        }, [v_80("a-input", {
+          attrs: {
+            type: "password",
+            placeholder: "留空或保持掩码表示不修改"
           },
-          "model": {
-            "value": _0x103656["form"]["mcpApiKey"],
-            "callback": function (_0x29f968) {
-              var _0x18dc78 = _0x205762;
-              _0x103656["$set"](_0x103656["form"], "mcpApiKey", _0x29f968);
+          model: {
+            value: v_79.form.mcpApiKey,
+            callback: function (arg_103) {
+              v_79.$set(v_79.form, "mcpApiKey", arg_103);
             },
-            "expression": "form.mcpApiKey"
+            expression: "form.mcpApiKey"
           }
-        })], 0x1), _0x53ef92("a-form-item", {
-          "attrs": {
-            "label": "MCP 工具参数"
+        })], 1), v_80("a-form-item", {
+          attrs: {
+            label: "MCP 工具参数"
           }
-        }, [_0x53ef92("a-textarea", {
-          "attrs": {
-            "rows": 0x3,
-            "placeholder": "必须是合法 JSON，例如 {\"key\":\"value\"}"
+        }, [v_80("a-textarea", {
+          attrs: {
+            rows: 3,
+            placeholder: "必须是合法 JSON，例如 {\"key\":\"value\"}"
           },
-          "model": {
-            "value": _0x103656["form"]["mcpToolArgs"],
-            "callback": function (_0x5f0c2c) {
-              var _0x6df1b2 = _0x205762;
-              _0x103656["$set"](_0x103656["form"], "mcpToolArgs", _0x5f0c2c);
+          model: {
+            value: v_79.form.mcpToolArgs,
+            callback: function (arg_105) {
+              v_79.$set(v_79.form, "mcpToolArgs", arg_105);
             },
-            "expression": "form.mcpToolArgs"
+            expression: "form.mcpToolArgs"
           }
-        })], 0x1), _0x53ef92("a-form-item", {
-          "staticClass": "actions",
-          "attrs": {
+        })], 1), v_80("a-form-item", {
+          staticClass: "actions",
+          attrs: {
             "wrapper-col": {
-              "span": 0x13,
-              "offset": 0x5
+              span: 19,
+              offset: 5
             }
           }
-        }, [_0x53ef92("a-button", {
-          "attrs": {
-            "type": "primary",
-            "loading": _0x103656["saving"]
+        }, [v_80("a-button", {
+          attrs: {
+            type: "primary",
+            loading: v_79.saving
           },
-          "on": {
-            "click": _0x103656["save"]
+          on: {
+            click: v_79.save
           }
-        }, [_0x103656["_v"]("保存配置")]), _0x53ef92("a-button", {
-          "staticStyle": {
+        }, [v_79._v("保存配置")]), v_80("a-button", {
+          staticStyle: {
             "margin-left": "8px"
           },
-          "on": {
-            "click": _0x103656["load"]
+          on: {
+            click: v_79.load
           }
-        }, [_0x103656["_v"]("重新加载")])], 0x1)], 0x1)], 0x1), _0x103656["errorMsg"] ? _0x53ef92("a-alert", {
-          "staticStyle": {
+        }, [v_79._v("重新加载")])], 1)], 1)], 1), v_79.errorMsg ? v_80("a-alert", {
+          staticStyle: {
             "margin-top": "12px"
           },
-          "attrs": {
-            "type": "error",
-            "message": _0x103656["errorMsg"],
+          attrs: {
+            type: "error",
+            message: v_79.errorMsg,
             "show-icon": ""
           }
-        }) : _0x103656["_e"]()], 0x1)], 0x1);
-      }, [], !0x1, null, "be04cdec", null);
-    _0x288d9d["default"] = _0x42ed9d["exports"];
+        }) : v_79._e()], 1)], 1);
+      }, [], !1, null, "be04cdec", null);
+    arg_2.default = v_10.exports;
   },
-  "df8c": function (_0x207775, _0x3fe7bb, _0x482e81) {},
-  "ebcd": function (_0x1465d8, _0x256b25, _0x555025) {
+  df8c: function (arg_107, arg_108, arg_109) {},
+  ebcd: function (arg_113, arg_114, arg_115) {
     'use strict';
 
-    var _0x1cf93d = a9_0x141ddb;
-    _0x555025("df8c");
+    arg_115("df8c");
   }
 }]);

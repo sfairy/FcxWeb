@@ -1,1370 +1,1188 @@
-var a58_0x756615 = function () {
-    var _0xacf30a = !![];
-    return function (_0x25d717, _0x5bbba7) {
-      var _0x50ca2a = _0xacf30a ? function () {
-        var _0x5eebd7 = a58_0xfd04;
-        if (_0x5bbba7) {
-          var _0x393ba3 = _0x5bbba7["apply"](_0x25d717, arguments);
-          return _0x5bbba7 = null, _0x393ba3;
-        }
-      } : function () {};
-      return _0xacf30a = ![], _0x50ca2a;
-    };
-  }(),
-  a58_0x2a8aa1 = a58_0x756615(this, function () {
-    var _0x1f76af = a58_0xfd04,
-      _0x507679 = function () {
-        var _0x1110d6 = a58_0xfd04,
-          _0x55de59;
-        try {
-          _0x55de59 = Function("return (function() " + "{}.constructor(\"return this\")( )" + ");")();
-        } catch (_0x25b297) {
-          _0x55de59 = window;
-        }
-        return _0x55de59;
-      },
-      _0x2888e4 = _0x507679(),
-      _0x39a0fe = _0x2888e4["console"] = _0x2888e4["console"] || {},
-      _0x256420 = ["log", "warn", "info", "error", "exception", "table", "trace"];
-    for (var _0x13355d = 0x0; _0x13355d < _0x256420["length"]; _0x13355d++) {
-      var _0x675613 = a58_0x756615["constructor"]["prototype"]["bind"](a58_0x756615),
-        _0x3fea12 = _0x256420[_0x13355d],
-        _0x127ac7 = _0x39a0fe[_0x3fea12] || _0x675613;
-      _0x675613["__proto__"] = a58_0x756615["bind"](a58_0x756615), _0x675613["toString"] = _0x127ac7["toString"]["bind"](_0x127ac7), _0x39a0fe[_0x3fea12] = _0x675613;
-    }
-  });
-a58_0x2a8aa1(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"]([["chunk-33fdb863"], {
-  "20b6": function (_0x2b33ac, _0x3214b1, _0x5be5fd) {
+(window.webpackJsonp = window.webpackJsonp || []).push([["chunk-33fdb863"], {
+  "20b6": function (arg_1, arg_2, arg_3) {
     'use strict';
 
-    var _0x2373b4 = a58_0x71d6d9;
-    _0x5be5fd("c209");
+    arg_3("c209");
   },
-  0x1c6e: function (_0x118149, _0x372652, _0x5e7f3d) {
+  7278: function (arg_7, arg_8, arg_9) {
     'use strict';
 
-    var _0x2acdc0 = a58_0x71d6d9;
-    _0x5e7f3d["d"](_0x372652, "d", function () {
-      return _0x961b02;
-    }), _0x5e7f3d["d"](_0x372652, "c", function () {
-      return _0x2e65e3;
-    }), _0x5e7f3d["d"](_0x372652, "b", function () {
-      return _0x47c403;
-    }), _0x5e7f3d["d"](_0x372652, "a", function () {
-      return _0x424266;
+    arg_9.d(arg_8, "d", function () {
+      return v_16;
+    }), arg_9.d(arg_8, "c", function () {
+      return v_18;
+    }), arg_9.d(arg_8, "b", function () {
+      return v_19;
+    }), arg_9.d(arg_8, "a", function () {
+      return v_20;
     });
-    var _0x37659a = _0x5e7f3d("7f45"),
-      _0x419b12 = _0x5e7f3d["n"](_0x37659a),
-      _0xc21520 = _0x5e7f3d("cadb"),
-      _0x53f13d = "YYYY-MM-DD",
-      _0x498c97 = "YYYY-MM-DD HH:mm:ss";
-    function _0x4b7517() {
-      var _0x1c6412 = _0x2acdc0;
-      return _0x419b12["a"]["tz"](Object(_0xc21520["e"])())["startOf"]("day");
+    var v_10 = arg_9("7f45"),
+      v_11 = arg_9.n(v_10),
+      v_12 = arg_9("cadb"),
+      v_13 = "YYYY-MM-DD",
+      v_14 = "YYYY-MM-DD HH:mm:ss";
+    function v_15() {
+      return v_11.a.tz(Object(v_12.e)()).startOf("day");
     }
-    function _0x961b02() {
-      return _0x419b12["a"]["tz"](Object(_0xc21520["e"])());
+    function v_16() {
+      return v_11.a.tz(Object(v_12.e)());
     }
-    function _0x31508e(_0x4250a0) {
-      var _0x551125 = _0x2acdc0,
-        _0x3b1780 = Object(_0xc21520["e"])();
-      return _0x419b12["a"]["isMoment"](_0x4250a0) ? _0x419b12["a"]["tz"]([_0x4250a0["year"](), _0x4250a0["month"](), _0x4250a0["date"](), _0x4250a0["hour"](), _0x4250a0["minute"](), _0x4250a0["second"](), _0x4250a0["millisecond"]()], _0x3b1780) : _0x4250a0 instanceof Date ? _0x419b12["a"]["tz"]([_0x4250a0["getFullYear"](), _0x4250a0["getMonth"](), _0x4250a0["getDate"](), _0x4250a0["getHours"](), _0x4250a0["getMinutes"](), _0x4250a0["getSeconds"](), _0x4250a0["getMilliseconds"]()], _0x3b1780) : _0x419b12["a"]["tz"](_0x4250a0, [_0x498c97, _0x53f13d], !0x0, _0x3b1780);
+    function v_17(arg_35) {
+      var v_36 = Object(v_12.e)();
+      return v_11.a.isMoment(arg_35) ? v_11.a.tz([arg_35.year(), arg_35.month(), arg_35.date(), arg_35.hour(), arg_35.minute(), arg_35.second(), arg_35.millisecond()], v_36) : arg_35 instanceof Date ? v_11.a.tz([arg_35.getFullYear(), arg_35.getMonth(), arg_35.getDate(), arg_35.getHours(), arg_35.getMinutes(), arg_35.getSeconds(), arg_35.getMilliseconds()], v_36) : v_11.a.tz(arg_35, [v_14, v_13], !0, v_36);
     }
-    function _0x2e65e3(_0x2f41f4) {
-      var _0x5b6de5 = _0x2acdc0,
-        _0x34fcea = null == _0x2f41f4 ? _0x4b7517() : _0x31508e(_0x2f41f4);
-      return _0x34fcea["isValid"]() ? [_0x34fcea["clone"]()["startOf"]("isoWeek")["format"](_0x53f13d), _0x34fcea["clone"]()["endOf"]("isoWeek")["format"](_0x53f13d)] : [];
+    function v_18(arg_39) {
+      var v_40 = null == arg_39 ? v_15() : v_17(arg_39);
+      return v_40.isValid() ? [v_40.clone().startOf("isoWeek").format(v_13), v_40.clone().endOf("isoWeek").format(v_13)] : [];
     }
-    function _0x47c403(_0x5c8a58) {
-      var _0x5e60d7 = _0x2acdc0,
-        _0x44d3c3 = null == _0x5c8a58 ? _0x4b7517() : _0x31508e(_0x5c8a58);
-      return _0x44d3c3["isValid"]() ? [_0x44d3c3["clone"]()["subtract"](0x1, "day")["startOf"]("day"), _0x44d3c3["clone"]()["endOf"]("day")] : [];
+    function v_19(arg_43) {
+      var v_44 = null == arg_43 ? v_15() : v_17(arg_43);
+      return v_44.isValid() ? [v_44.clone().subtract(1, "day").startOf("day"), v_44.clone().endOf("day")] : [];
     }
-    function _0x424266(_0x28bd51) {
-      var _0x2c2139 = _0x2acdc0;
-      if (!Array["isArray"](_0x28bd51) || 0x2 !== _0x28bd51["length"]) return [];
-      var _0x3c5d6c = _0x31508e(_0x28bd51[0x0]),
-        _0x51c1b8 = _0x31508e(_0x28bd51[0x1]);
-      return _0x3c5d6c["isValid"]() && _0x51c1b8["isValid"]() ? [_0x3c5d6c["format"](_0x498c97), _0x51c1b8["format"](_0x498c97)] : [];
+    function v_20(arg_47) {
+      if (!Array.isArray(arg_47) || 2 !== arg_47.length) return [];
+      var v_48 = v_17(arg_47[0]),
+        v_49 = v_17(arg_47[1]);
+      return v_48.isValid() && v_49.isValid() ? [v_48.format(v_14), v_49.format(v_14)] : [];
     }
   },
-  "9f9d": function (_0x3a5096, _0x21e8c4, _0x155e9f) {
+  "9f9d": function (arg_53, arg_54, arg_55) {
     'use strict';
 
-    var _0x34cb0a = a58_0x71d6d9;
-    _0x155e9f["r"](_0x21e8c4), _0x155e9f("b0c0");
-    var _0x524003 = _0x155e9f("c7eb"),
-      _0x1ff4f2 = _0x155e9f("1da1"),
-      _0x3aead8 = _0x155e9f("2909"),
-      _0x529a1c = _0x155e9f("5530"),
-      _0x197545 = (_0x155e9f("99af"), _0x155e9f("7db0"), _0x155e9f("5db7"), _0x155e9f("a630"), _0x155e9f("d81d"), _0x155e9f("14d9"), _0x155e9f("fb6a"), _0x155e9f("4e82"), _0x155e9f("73d9"), _0x155e9f("a9e3"), _0x155e9f("d3b7"), _0x155e9f("ac1f"), _0x155e9f("6062"), _0x155e9f("1e70"), _0x155e9f("79a4"), _0x155e9f("c1a1"), _0x155e9f("8b00"), _0x155e9f("a4e7"), _0x155e9f("1e5a"), _0x155e9f("72c3"), _0x155e9f("3ca3"), _0x155e9f("5319"), _0x155e9f("0643"), _0x155e9f("fffc"), _0x155e9f("cd1a"), _0x155e9f("4e3e"), _0x155e9f("a573"), _0x155e9f("159b"), _0x155e9f("ddb0"), _0x155e9f("600d")),
-      _0x5ed7a7 = _0x155e9f("c2ec"),
-      _0x138899 = _0x155e9f("c1df"),
-      _0x27e4cc = _0x155e9f["n"](_0x138899),
-      _0x58cfff = _0x155e9f("cadb"),
-      _0x3102b8 = _0x155e9f("7278"),
-      _0x583b56 = _0x155e9f("cf45"),
-      _0x147c8b = _0x155e9f("e39e"),
-      _0x41be54 = (_0x155e9f("5c3a"), _0x155e9f("e1d3"), _0x155e9f("90ea"), {
-        "mixins": [_0x155e9f("b1a4")["a"]],
-        "name": "DataHistoryQueryReport",
-        "i18n": _0x155e9f("89fe"),
-        "components": {},
-        "props": {
-          "tablePagination": {
-            "type": Object,
-            "default": function () {
+    arg_55.r(arg_54), arg_55("b0c0");
+    var v_56 = arg_55("c7eb"),
+      v_57 = arg_55("1da1"),
+      v_58 = arg_55("2909"),
+      v_59 = arg_55("5530"),
+      v_60 = (arg_55("99af"), arg_55("7db0"), arg_55("5db7"), arg_55("a630"), arg_55("d81d"), arg_55("14d9"), arg_55("fb6a"), arg_55("4e82"), arg_55("73d9"), arg_55("a9e3"), arg_55("d3b7"), arg_55("ac1f"), arg_55("6062"), arg_55("1e70"), arg_55("79a4"), arg_55("c1a1"), arg_55("8b00"), arg_55("a4e7"), arg_55("1e5a"), arg_55("72c3"), arg_55("3ca3"), arg_55("5319"), arg_55("0643"), arg_55("fffc"), arg_55("cd1a"), arg_55("4e3e"), arg_55("a573"), arg_55("159b"), arg_55("ddb0"), arg_55("600d")),
+      v_61 = arg_55("c2ec"),
+      v_62 = arg_55("c1df"),
+      v_63 = arg_55.n(v_62),
+      v_64 = arg_55("cadb"),
+      v_65 = arg_55("7278"),
+      v_66 = arg_55("cf45"),
+      v_67 = arg_55("e39e"),
+      v_68 = (arg_55("5c3a"), arg_55("e1d3"), arg_55("90ea"), {
+        mixins: [arg_55("b1a4").a],
+        name: "DataHistoryQueryReport",
+        i18n: arg_55("89fe"),
+        components: {},
+        props: {
+          tablePagination: {
+            type: Object,
+            default: function () {
               return {
-                "pageSize": 0xf,
-                "showSizeChanger": !0x0,
-                "showTotal": function (_0x2c8928) {
-                  var _0x39877e = a58_0xfd04;
-                  return ""["concat"](_0x2c8928);
+                pageSize: 15,
+                showSizeChanger: !0,
+                showTotal: function (arg_91) {
+                  return "".concat(arg_91);
                 }
               };
             },
-            "required": !0x0
+            required: !0
           },
-          "fitHeight": {
-            "type": Number,
-            "default": 0x0
+          fitHeight: {
+            type: Number,
+            default: 0
           }
         },
-        "computed": {
-          "tableScroll": function () {
-            var _0x32be45 = _0x34cb0a,
-              _0x364780 = this["fitHeight"] > 0x0 ? this["fitScrollY"] : 0x0;
-            return Object(_0x529a1c["a"])(Object(_0x529a1c["a"])({
-              "x": "max-content"
-            }, _0x364780 > 0x0 ? {
-              "y": _0x364780
+        computed: {
+          tableScroll: function () {
+            var v_93 = this.fitHeight > 0 ? this.fitScrollY : 0;
+            return Object(v_59.a)(Object(v_59.a)({
+              x: "max-content"
+            }, v_93 > 0 ? {
+              y: v_93
             } : {}), {}, {
-              "scrollToFirstRowOnChange": !0x0
+              scrollToFirstRowOnChange: !0
             });
           },
-          "getWindowColMd": function () {
-            var _0x536f2a = _0x34cb0a;
-            return "Diy" === this["SelectDateType"] ? 0xa : 0x8;
+          getWindowColMd: function () {
+            return "Diy" === this.SelectDateType ? 10 : 8;
           },
-          "getWindowInputWidth": function () {
-            var _0x43498f = _0x34cb0a;
-            return window["innerWidth"] < 0x3e0 ? "100%" : "Diy" === this["SelectDateType"] ? "180px" : "100%";
+          getWindowInputWidth: function () {
+            return window.innerWidth < 992 ? "100%" : "Diy" === this.SelectDateType ? "180px" : "100%";
           }
         },
-        "data": function () {
-          var _0x1d29b9 = _0x34cb0a;
+        data: function () {
           return {
-            "moment": _0x27e4cc["a"],
-            "dataWindows": 0x1e,
-            "pagination": {
-              "pageSize": 0xf,
-              "showSizeChanger": !0x0,
-              "showTotal": null
+            moment: v_63.a,
+            dataWindows: 30,
+            pagination: {
+              pageSize: 15,
+              showSizeChanger: !0,
+              showTotal: null
             },
-            "dataZ": [],
-            "valueData": "",
-            "treePageSize": 0x64,
-            "scrollPage": 0x1,
-            "frontDataZ": [],
-            "fitScrollY": 0x0,
-            "loadExecl": null,
-            "isLoadExecl": !0x1,
-            "exportName": "",
-            "json_fields_cn": {
+            dataZ: [],
+            valueData: "",
+            treePageSize: 100,
+            scrollPage: 1,
+            frontDataZ: [],
+            fitScrollY: 0,
+            loadExecl: null,
+            isLoadExecl: !1,
+            exportName: "",
+            json_fields_cn: {
               "记录时间": {
-                "field": "MainTime",
-                "callback": function (_0xa59cd1) {
-                  return Object(_0x583b56["a"])(_0xa59cd1, "yyyy-MM-dd hh:mm:ss");
+                field: "MainTime",
+                callback: function (arg_95) {
+                  return Object(v_66.a)(arg_95, "yyyy-MM-dd hh:mm:ss");
                 }
               }
             },
-            "json_fields_en": {
+            json_fields_en: {
               "Record Time": {
-                "field": "MainTime",
-                "callback": function (_0x31cf54) {
-                  var _0x1075ac = _0x1d29b9;
-                  return Object(_0x583b56["a"])(_0x31cf54, "yyyy-MM-dd hh:mm:ss");
+                field: "MainTime",
+                callback: function (arg_97) {
+                  return Object(v_66.a)(arg_97, "yyyy-MM-dd hh:mm:ss");
                 }
               }
             },
-            "json_fields": {},
-            "json_meta": [[{
-              "key": "charset",
-              "value": "utf-8"
+            json_fields: {},
+            json_meta: [[{
+              key: "charset",
+              value: "utf-8"
             }]],
-            "SelectDateType": "Day",
-            "SelectDevice": [],
-            "SelectDateRange": Object(_0x58cfff["a"])(Date["now"](), "YYYY-MM-DD"),
-            "DiyDateValue": Object(_0x3102b8["b"])(),
-            "SelectAlarmData": [],
-            "deviceTreeData": [],
-            "AlarmDataTree": [],
-            "form": this["$form"]["createForm"](this),
-            "messageShowLoad": !0x1,
-            "advanced": !0x0,
-            "refIconLoading": !0x1,
-            "baseColumns": [{
-              "width": "180px",
-              "slotName": "reporting.DataHistory.RecordTime",
-              "scopedSlots": {
-                "customRender": "MainTime",
-                "title": "reporting.DataHistory.RecordTime"
+            SelectDateType: "Day",
+            SelectDevice: [],
+            SelectDateRange: Object(v_64.a)(Date.now(), "YYYY-MM-DD"),
+            DiyDateValue: Object(v_65.b)(),
+            SelectAlarmData: [],
+            deviceTreeData: [],
+            AlarmDataTree: [],
+            form: this.$form.createForm(this),
+            messageShowLoad: !1,
+            advanced: !0,
+            refIconLoading: !1,
+            baseColumns: [{
+              width: "180px",
+              slotName: "reporting.DataHistory.RecordTime",
+              scopedSlots: {
+                customRender: "MainTime",
+                title: "reporting.DataHistory.RecordTime"
               },
-              "dataIndex": "MainTime",
-              "fixed": "left",
-              "align": "center",
-              "customCell": function () {
-                var _0x33c8af = _0x1d29b9;
+              dataIndex: "MainTime",
+              fixed: "left",
+              align: "center",
+              customCell: function () {
                 return {
-                  "style": {
-                    "whiteSpace": "nowrap",
-                    "overflow": "hidden",
-                    "textOverflow": "ellipsis"
+                  style: {
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis"
                   }
                 };
               }
             }],
-            "columns": [],
-            "dataSource": [],
-            "conditionExpress": "",
-            "selectedRows": [],
-            "rawApiData": [],
-            "cacheDeviceNames": [],
-            "cacheDataNames": []
+            columns: [],
+            dataSource: [],
+            conditionExpress: "",
+            selectedRows: [],
+            rawApiData: [],
+            cacheDeviceNames: [],
+            cacheDataNames: []
           };
         },
-        "authorize": {
-          "deleteRecord": "delete"
+        authorize: {
+          deleteRecord: "delete"
         },
-        "mounted": function () {
-          var _0x3e2ee0 = _0x34cb0a,
-            _0x4d4482 = this;
-          this["pagination"]["showTotal"] = function (_0xfbd0) {
-            var _0x243719 = _0x3e2ee0;
-            return ""["concat"](_0x4d4482["$t"]("reporting.AlarmHistory.Total"), " ")["concat"](_0xfbd0, " ")["concat"](_0x4d4482["$t"]("reporting.AlarmHistory.Records"));
-          }, this["json_fields"] = "CN" === this["$i18n"]["locale"] ? Object(_0x529a1c["a"])({}, this["json_fields_cn"]) : Object(_0x529a1c["a"])({}, this["json_fields_en"]), this["exportName"] = ""["concat"](this["$t"]("reporting.AlarmHistory.exportName"), "_")["concat"](Object(_0x583b56["a"])(new Date(), "yyyy-MM-dd hh:mm:ss"), ".xls"), this["fitHeight"] > 0x0 && (this["$nextTick"](function () {
-            var _0x3d73c2 = _0x3e2ee0;
-            return _0x4d4482["updateFitScrollY"]();
-          }), "undefined" != typeof ResizeObserver && (this["_fitResizeObserver"] = new ResizeObserver(function () {
-            var _0x164185 = _0x3e2ee0;
-            return _0x4d4482["updateFitScrollY"]();
-          }), this["$el"] && this["_fitResizeObserver"]["observe"](this["$el"])), window["addEventListener"]("resize", this["updateFitScrollY"]));
+        mounted: function () {
+          var v_99 = this;
+          this.pagination.showTotal = function (arg_101) {
+            return "".concat(v_99.$t("reporting.AlarmHistory.Total"), " ").concat(arg_101, " ").concat(v_99.$t("reporting.AlarmHistory.Records"));
+          }, this.json_fields = "CN" === this.$i18n.locale ? Object(v_59.a)({}, this.json_fields_cn) : Object(v_59.a)({}, this.json_fields_en), this.exportName = "".concat(this.$t("reporting.AlarmHistory.exportName"), "_").concat(Object(v_66.a)(new Date(), "yyyy-MM-dd hh:mm:ss"), ".xls"), this.fitHeight > 0 && (this.$nextTick(function () {
+            return v_99.updateFitScrollY();
+          }), "undefined" != typeof ResizeObserver && (this._fitResizeObserver = new ResizeObserver(function () {
+            return v_99.updateFitScrollY();
+          }), this.$el && this._fitResizeObserver.observe(this.$el)), window.addEventListener("resize", this.updateFitScrollY));
         },
-        "activated": function () {
-          var _0x469caf = _0x34cb0a;
-          this["_hasBeenActivated"] && this["getMonitorTree"](), this["_hasBeenActivated"] = !0x0;
+        activated: function () {
+          this._hasBeenActivated && this.getMonitorTree(), this._hasBeenActivated = !0;
         },
-        "filters": {
-          "formatDate": function (_0x4e546a) {
-            var _0x6a4368 = _0x34cb0a;
-            return Object(_0x583b56["a"])(_0x4e546a, "yyyy-MM-dd hh:mm:ss");
+        filters: {
+          formatDate: function (arg_103) {
+            return Object(v_66.a)(arg_103, "yyyy-MM-dd hh:mm:ss");
           }
         },
-        "created": function () {
-          var _0x4591aa = _0x34cb0a;
-          this["getMonitorTree"](), this["columns"] = Object(_0x3aead8["a"])(this["baseColumns"]);
+        created: function () {
+          this.getMonitorTree(), this.columns = Object(v_58.a)(this.baseColumns);
         },
-        "updated": function () {
-          var _0x126c2b = _0x34cb0a;
-          this["fitHeight"] > 0x0 && this["updateFitScrollY"]();
+        updated: function () {
+          this.fitHeight > 0 && this.updateFitScrollY();
         },
-        "beforeDestroy": function () {
-          var _0x58fcf5 = _0x34cb0a;
-          this["_fitResizeObserver"] && (this["_fitResizeObserver"]["disconnect"](), this["_fitResizeObserver"] = null), window["removeEventListener"]("resize", this["updateFitScrollY"]);
+        beforeDestroy: function () {
+          this._fitResizeObserver && (this._fitResizeObserver.disconnect(), this._fitResizeObserver = null), window.removeEventListener("resize", this.updateFitScrollY);
         },
-        "watch": {
-          "fitHeight": function () {
-            var _0x259184 = _0x34cb0a,
-              _0x33d46b = this;
-            this["$nextTick"](function () {
-              return _0x33d46b["updateFitScrollY"]();
+        watch: {
+          fitHeight: function () {
+            var v_105 = this;
+            this.$nextTick(function () {
+              return v_105.updateFitScrollY();
             });
           },
-          "$i18n.locale": function (_0x596aeb) {
-            var _0x2842d0 = _0x34cb0a;
-            this["json_fields"] = "CN" === _0x596aeb ? Object(_0x529a1c["a"])({}, this["json_fields_cn"]) : Object(_0x529a1c["a"])({}, this["json_fields_en"]), this["syncExportFields"]();
+          "$i18n.locale": function (arg_107) {
+            this.json_fields = "CN" === arg_107 ? Object(v_59.a)({}, this.json_fields_cn) : Object(v_59.a)({}, this.json_fields_en), this.syncExportFields();
           }
         },
-        "methods": {
-          "formatChartTime": _0x58cfff["a"],
-          "updateFitScrollY": function () {
-            var _0x2d7f26 = _0x34cb0a,
-              _0x459ba2 = this;
-            if (this["fitHeight"] > 0x0 && this["$el"] && !this["_fitUpdating"]) {
-              this["_fitUpdating"] = !0x0, this["$nextTick"](function () {
-                var _0x14b65e = _0x2d7f26;
-                _0x459ba2["_fitUpdating"] = !0x1;
+        methods: {
+          formatChartTime: v_64.a,
+          updateFitScrollY: function () {
+            var v_109 = this;
+            if (this.fitHeight > 0 && this.$el && !this._fitUpdating) {
+              this._fitUpdating = !0, this.$nextTick(function () {
+                v_109._fitUpdating = !1;
               });
-              var _0x5bc053 = this["$el"],
-                _0x338c3f = _0x5bc053["querySelector"](".hist-query-form"),
-                _0x2caa8f = _0x5bc053["querySelector"](".ant-pagination"),
-                _0x1b8c6f = _0x5bc053["querySelector"](".ant-card-body"),
-                _0x541a54 = 0x0;
-              if (_0x1b8c6f) {
-                var _0x34d948 = window["getComputedStyle"](_0x1b8c6f);
-                _0x541a54 = (parseFloat(_0x34d948["paddingTop"]) || 0x0) + (parseFloat(_0x34d948["paddingBottom"]) || 0x0);
+              var v_110 = this.$el,
+                v_111 = v_110.querySelector(".hist-query-form"),
+                v_112 = v_110.querySelector(".ant-pagination"),
+                v_113 = v_110.querySelector(".ant-card-body"),
+                v_114 = 0;
+              if (v_113) {
+                var v_115 = window.getComputedStyle(v_113);
+                v_114 = (parseFloat(v_115.paddingTop) || 0) + (parseFloat(v_115.paddingBottom) || 0);
               }
-              var _0x275f74 = _0x338c3f ? _0x338c3f["offsetHeight"] : 0x0,
-                _0xcd8841 = _0x2caa8f ? _0x2caa8f["offsetHeight"] : 0x0,
-                _0x34e7e8 = _0x5bc053["querySelector"](".ant-table-thead"),
-                _0x57d609 = _0x34e7e8 ? _0x34e7e8["offsetHeight"] : 0x27,
-                _0x30fc84 = Math["floor"](this["fitHeight"] - _0x541a54 - _0x275f74 - _0x57d609 - _0xcd8841 - 0xe),
-                _0x199eb6 = _0x30fc84 > 0x28 ? _0x30fc84 : 0x0;
-              _0x199eb6 !== this["fitScrollY"] && (this["fitScrollY"] = _0x199eb6);
+              var v_116 = v_111 ? v_111.offsetHeight : 0,
+                v_117 = v_112 ? v_112.offsetHeight : 0,
+                v_118 = v_110.querySelector(".ant-table-thead"),
+                v_119 = v_118 ? v_118.offsetHeight : 39,
+                v_120 = Math.floor(this.fitHeight - v_114 - v_116 - v_119 - v_117 - 14),
+                v_121 = v_120 > 40 ? v_120 : 0;
+              v_121 !== this.fitScrollY && (this.fitScrollY = v_121);
             }
           },
-          "getPopupContainer": function (_0xbda3f1) {
-            return this["getUnscaledPopupContainer"](_0xbda3f1);
+          getPopupContainer: function (arg_135) {
+            return this.getUnscaledPopupContainer(arg_135);
           },
-          "chargeDateType": function (_0x2fa847) {
-            var _0x195c76 = _0x34cb0a,
-              _0x24a6ac = _0x2fa847["target"]["value"];
-            "Day" === _0x24a6ac ? this["SelectDateRange"] = Object(_0x58cfff["a"])(Date["now"](), "YYYY-MM-DD") : "Weekly" === _0x24a6ac ? this["SelectDateRange"] = Object(_0x3102b8["c"])() : "Month" === _0x24a6ac ? this["SelectDateRange"] = Object(_0x58cfff["a"])(Date["now"](), "YYYY-MM") : (this["DiyDateValue"] = Object(_0x3102b8["b"])(), this["SelectDateRange"] = Object(_0x3102b8["a"])(this["DiyDateValue"]));
+          chargeDateType: function (arg_137) {
+            var v_138 = arg_137.target.value;
+            "Day" === v_138 ? this.SelectDateRange = Object(v_64.a)(Date.now(), "YYYY-MM-DD") : "Weekly" === v_138 ? this.SelectDateRange = Object(v_65.c)() : "Month" === v_138 ? this.SelectDateRange = Object(v_64.a)(Date.now(), "YYYY-MM") : (this.DiyDateValue = Object(v_65.b)(), this.SelectDateRange = Object(v_65.a)(this.DiyDateValue));
           },
-          "SelectTreeDevice": function (_0x3ebeaf, _0x110274, _0xb0b4dc) {
-            var _0x44d6c6 = _0x34cb0a;
-            this["GetDeviceModelDataList"]();
+          SelectTreeDevice: function (arg_141, arg_142, arg_143) {
+            this.GetDeviceModelDataList();
           },
-          "handleSearch": function (_0x4c9ec9) {
-            var _0x4e8858 = _0x34cb0a,
-              _0x951365 = this;
-            this["valueData"] = _0x4c9ec9, _0x4c9ec9 ? (this["frontDataZ"] = [], this["scrollPage"] = 0x1, this["dataZ"]["forEach"](function (_0x3a0466) {
-              var _0xd73699 = _0x4e8858;
-              _0x3a0466["name"]["indexOf"](_0x4c9ec9) >= 0x0 && _0x951365["frontDataZ"]["push"](_0x3a0466);
-            }), this["allDataZ"] = this["frontDataZ"], this["frontDataZ"] = this["frontDataZ"]["slice"](0x0, 0x64)) : this["GetDeviceModelDataList"]();
+          handleSearch: function (arg_147) {
+            var v_148 = this;
+            this.valueData = arg_147, arg_147 ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function (arg_151) {
+              arg_151.name.indexOf(arg_147) >= 0 && v_148.frontDataZ.push(arg_151);
+            }), this.allDataZ = this.frontDataZ, this.frontDataZ = this.frontDataZ.slice(0, 100)) : this.GetDeviceModelDataList();
           },
-          "handlePopupScroll": function (_0x55fe72) {
-            var _0xf05493 = _0x34cb0a,
-              _0x11d797 = _0x55fe72["target"],
-              _0x58cc7c = _0x11d797["scrollHeight"] - _0x11d797["scrollTop"],
-              _0x4c4b56 = _0x11d797["clientHeight"];
-            if (0x0 === _0x58cc7c && 0x0 === _0x4c4b56) this["scrollPage"] = 0x1;else {
-              if (_0x58cc7c < _0x4c4b56 + 0x5) {
-                this["scrollPage"] += 0x1;
-                var _0x2eb32c = Math["min"](this["treePageSize"] * this["scrollPage"], this["dataZ"]["length"]),
-                  _0x12caf3 = this["valueData"] ? this["allDataZ"]["slice"](0x0, _0x2eb32c) : this["dataZ"]["slice"](0x0, _0x2eb32c);
-                this["frontDataZ"] = _0x12caf3;
+          handlePopupScroll: function (arg_153) {
+            var v_154 = arg_153.target,
+              v_155 = v_154.scrollHeight - v_154.scrollTop,
+              v_156 = v_154.clientHeight;
+            if (0 === v_155 && 0 === v_156) this.scrollPage = 1;else {
+              if (v_155 < v_156 + 5) {
+                this.scrollPage += 1;
+                var v_157 = Math.min(this.treePageSize * this.scrollPage, this.dataZ.length),
+                  v_158 = this.valueData ? this.allDataZ.slice(0, v_157) : this.dataZ.slice(0, v_157);
+                this.frontDataZ = v_158;
               }
             }
           },
-          "handleExport": function () {
-            var _0xcfd836 = _0x34cb0a,
-              _0x280c3c = this;
-            return Object(_0x1ff4f2["a"])(Object(_0x524003["a"])()["mark"](function _0x148f85() {
-              return Object(_0x524003["a"])()["wrap"](function (_0xb15601) {
-                var _0xb4d91b = a58_0xfd04;
-                for (;;) switch (_0xb15601["prev"] = _0xb15601["next"]) {
-                  case 0x0:
-                    return _0x280c3c["isLoadExecl"] = !0x0, _0x280c3c["loadExecl"] = _0x280c3c["$message"]["loading"](_0x280c3c["$t"]("reporting.AlarmHistory.LoadingExecl"), 0x0), _0xb15601["prev"] = 0x2, _0xb15601["next"] = 0x5, Object(_0x147c8b["a"])(_0x280c3c["dataSource"], _0x280c3c["json_fields"], _0x280c3c["exportName"]["replace"](".xls", ""));
-                  case 0x5:
-                    return _0xb15601["prev"] = 0x5, _0x280c3c["$message"]["destroy"](_0x280c3c["loadExecl"]), _0x280c3c["isLoadExecl"] = !0x1, _0xb15601["finish"](0x5);
-                  case 0x9:
+          handleExport: function () {
+            var v_165 = this;
+            return Object(v_57.a)(Object(v_56.a)().mark(function v_167() {
+              return Object(v_56.a)().wrap(function (arg_169) {
+                for (;;) switch (arg_169.prev = arg_169.next) {
+                  case 0:
+                    return v_165.isLoadExecl = !0, v_165.loadExecl = v_165.$message.loading(v_165.$t("reporting.AlarmHistory.LoadingExecl"), 0), arg_169.prev = 2, arg_169.next = 5, Object(v_67.a)(v_165.dataSource, v_165.json_fields, v_165.exportName.replace(".xls", ""));
+                  case 5:
+                    return arg_169.prev = 5, v_165.$message.destroy(v_165.loadExecl), v_165.isLoadExecl = !1, arg_169.finish(5);
+                  case 9:
                   case "end":
-                    return _0xb15601["stop"]();
+                    return arg_169.stop();
                 }
-              }, _0x148f85, null, [[0x2,, 0x5, 0x9]]);
+              }, v_167, null, [[2,, 5, 9]]);
             }))();
           },
-          "filterOption": function (_0x409aab, _0x5d74df) {
-            var _0x492f09 = _0x34cb0a;
-            return _0x5d74df["componentOptions"]["children"][0x0]["text"]["toLowerCase"]()["indexOf"](_0x409aab["toLowerCase"]()) >= 0x0;
+          filterOption: function (arg_171, arg_172) {
+            return arg_172.componentOptions.children[0].text.toLowerCase().indexOf(arg_171.toLowerCase()) >= 0;
           },
-          "GetDeviceModelDataList": function (_0x2b5b20) {
-            var _0x2b1b5d = _0x34cb0a,
-              _0x5e8b8c = this;
-            this["AlarmDataTree"] = [], _0x5e8b8c["dataZ"] = [], _0x5e8b8c["frontDataZ"] = [];
-            var _0x1057b1 = {
-              "SelectDevice": this["SelectDevice"],
-              "getType": 0x2
+          GetDeviceModelDataList: function (arg_175) {
+            var v_176 = this;
+            this.AlarmDataTree = [], v_176.dataZ = [], v_176.frontDataZ = [];
+            var v_177 = {
+              SelectDevice: this.SelectDevice,
+              getType: 2
             };
-            Object(_0x197545["b"])(_0x1057b1)["then"](function (_0x8f690b) {
-              var _0x71932 = _0x2b1b5d;
-              0x0 === _0x8f690b["data"]["code"] && (_0x8f690b["data"]["list"]["forEach"](function (_0x2b153c) {
-                var _0x339f50 = _0x71932;
-                _0x2b153c["DataList"] && _0x2b153c["DataList"]["length"] && _0x2b153c["DataList"]["forEach"](function (_0x174b84) {
-                  var _0x531809 = _0x339f50;
-                  _0x5e8b8c["dataZ"]["push"](_0x174b84), _0x5e8b8c["AlarmDataTree"]["push"](_0x174b84);
+            Object(v_60.b)(v_177).then(function (arg_181) {
+              0 === arg_181.data.code && (arg_181.data.list.forEach(function (arg_183) {
+                arg_183.DataList && arg_183.DataList.length && arg_183.DataList.forEach(function (arg_185) {
+                  v_176.dataZ.push(arg_185), v_176.AlarmDataTree.push(arg_185);
                 });
-              }), _0x5e8b8c["frontDataZ"] = _0x5e8b8c["dataZ"]["slice"](0x0, 0x64));
+              }), v_176.frontDataZ = v_176.dataZ.slice(0, 100));
             });
           },
-          "onDateChange": function (_0x921c06, _0x27458b) {
-            var _0x5a4ca4 = _0x34cb0a;
-            this["SelectDateRange"] = _0x27458b;
+          onDateChange: function (arg_187, arg_188) {
+            this.SelectDateRange = arg_188;
           },
-          "onCustomDateChange": function (_0x139ede) {
-            var _0x1a67ea = _0x34cb0a;
-            this["DiyDateValue"] = Array["isArray"](_0x139ede) ? _0x139ede : [], this["SelectDateRange"] = Object(_0x3102b8["a"])(this["DiyDateValue"]);
+          onCustomDateChange: function (arg_191) {
+            this.DiyDateValue = Array.isArray(arg_191) ? arg_191 : [], this.SelectDateRange = Object(v_65.a)(this.DiyDateValue);
           },
-          "onWeeklyDateChange": function (_0x23e05, _0x46a220) {
-            var _0x32516e = _0x34cb0a;
-            this["SelectDateRange"] = _0x23e05 ? Object(_0x3102b8["c"])(_0x23e05) : [];
+          onWeeklyDateChange: function (arg_193, arg_194) {
+            this.SelectDateRange = arg_193 ? Object(v_65.c)(arg_193) : [];
           },
-          "getMonitorTree": function () {
-            var _0x7a1c7e = _0x34cb0a,
-              _0x4eb3fa = this;
-            this["deviceTreeData"] = [], Object(_0x197545["j"])()["then"](function (_0x5649cb) {
-              var _0x3f77a9 = _0x7a1c7e;
-              0x0 === _0x5649cb["data"]["code"] && (_0x4eb3fa["deviceTreeData"] = _0x5649cb["data"]["list"]);
+          getMonitorTree: function () {
+            var v_197 = this;
+            this.deviceTreeData = [], Object(v_60.j)().then(function (arg_199) {
+              0 === arg_199.data.code && (v_197.deviceTreeData = arg_199.data.list);
             });
           },
-          "handleApiData": function (_0x5c0990) {
-            var _0x463401 = _0x34cb0a;
-            if (!_0x5c0990 || !_0x5c0990["length"]) return {
-              "tableData": [],
-              "deviceNames": [],
-              "dataNames": []
+          handleApiData: function (arg_201) {
+            if (!arg_201 || !arg_201.length) return {
+              tableData: [],
+              deviceNames: [],
+              dataNames: []
             };
-            var _0x33dfb3 = Array["from"](new Set(_0x5c0990["flatMap"](function (_0x5a784b) {
-                var _0x4acb00 = _0x463401;
-                return _0x5a784b["Items"]["map"](function (_0x2e45f9) {
-                  return _0x2e45f9["DeviceName"];
+            var v_202 = Array.from(new Set(arg_201.flatMap(function (arg_209) {
+                return arg_209.Items.map(function (arg_211) {
+                  return arg_211.DeviceName;
                 });
               }))),
-              _0x44bd6c = Array["from"](new Set(_0x5c0990["flatMap"](function (_0x456494) {
-                var _0x16e950 = _0x463401;
-                return _0x456494["Items"]["map"](function (_0x565f0c) {
-                  var _0x377871 = _0x16e950;
-                  return _0x565f0c["DataName"];
+              v_203 = Array.from(new Set(arg_201.flatMap(function (arg_213) {
+                return arg_213.Items.map(function (arg_215) {
+                  return arg_215.DataName;
                 });
-              })))["sort"](),
-              _0x4994a2 = _0x5c0990["map"](function (_0x1b7114, _0x5aaeb1) {
-                var _0xe7f5c3 = _0x463401,
-                  _0x313f3a = {
-                    "key": "row_"["concat"](_0x5aaeb1, "_")["concat"](_0x1b7114["MainTime"]),
-                    "MainTime": _0x1b7114["MainTime"]
-                  };
-                return _0x33dfb3["forEach"](function (_0x1cd1e5) {
-                  var _0x1faf1c = _0xe7f5c3;
-                  _0x44bd6c["forEach"](function (_0x590194) {
-                    var _0x43bb24 = _0x1faf1c,
-                      _0x500d5f = _0x1b7114["Items"]["find"](function (_0x3da2fc) {
-                        var _0x54bf78 = _0x43bb24;
-                        return _0x3da2fc["DeviceName"] === _0x1cd1e5 && _0x3da2fc["DataName"] === _0x590194;
-                      });
-                    _0x313f3a[""["concat"](_0x1cd1e5, "_")["concat"](_0x590194)] = _0x500d5f ? _0x500d5f["DataValue"] : "-";
+              }))).sort(),
+              v_204 = arg_201.map(function (arg_217, arg_218) {
+                var v_219 = {
+                  key: "row_".concat(arg_218, "_").concat(arg_217.MainTime),
+                  MainTime: arg_217.MainTime
+                };
+                return v_202.forEach(function (arg_223) {
+                  v_203.forEach(function (arg_225) {
+                    var v_226 = arg_217.Items.find(function (arg_229) {
+                      return arg_229.DeviceName === arg_223 && arg_229.DataName === arg_225;
+                    });
+                    v_219["".concat(arg_223, "_").concat(arg_225)] = v_226 ? v_226.DataValue : "-";
                   });
-                }), _0x313f3a;
+                }), v_219;
               });
             return {
-              "tableData": _0x4994a2,
-              "deviceNames": _0x33dfb3,
-              "dataNames": _0x44bd6c
+              tableData: v_204,
+              deviceNames: v_202,
+              dataNames: v_203
             };
           },
-          "generateDynamicColumns": function (_0x3e857c, _0x1a8e6c) {
-            var _0x5dd601 = _0x34cb0a;
-            return _0x3e857c["length"] && _0x1a8e6c["length"] ? _0x3e857c["flatMap"](function (_0x105e30) {
-              var _0xd95a0c = _0x5dd601;
-              return _0x1a8e6c["map"](function (_0x1cdeea) {
-                var _0x422b99 = _0xd95a0c;
+          generateDynamicColumns: function (arg_231, arg_232) {
+            return arg_231.length && arg_232.length ? arg_231.flatMap(function (arg_235) {
+              return arg_232.map(function (arg_237) {
                 return {
-                  "width": ""["concat"](0x58 / (_0x3e857c["length"] * _0x1a8e6c["length"]), "%"),
-                  "dataIndex": ""["concat"](_0x105e30, "_")["concat"](_0x1cdeea),
-                  "key": ""["concat"](_0x105e30, "_")["concat"](_0x1cdeea),
-                  "title": ""["concat"](_0x105e30, "(")["concat"](_0x1cdeea, ")"),
-                  "ellipsis": !0x0,
-                  "tooltip": !0x0,
-                  "sortable": !0x0,
-                  "align": "center",
-                  "sortMethod": function (_0x5c95cc, _0x319560) {
-                    return ("-" === _0x5c95cc ? 0x0 : Number(_0x5c95cc)) - ("-" === _0x319560 ? 0x0 : Number(_0x319560));
+                  width: "".concat(88 / (arg_231.length * arg_232.length), "%"),
+                  dataIndex: "".concat(arg_235, "_").concat(arg_237),
+                  key: "".concat(arg_235, "_").concat(arg_237),
+                  title: "".concat(arg_235, "(").concat(arg_237, ")"),
+                  ellipsis: !0,
+                  tooltip: !0,
+                  sortable: !0,
+                  align: "center",
+                  sortMethod: function (arg_239, arg_240) {
+                    return ("-" === arg_239 ? 0 : Number(arg_239)) - ("-" === arg_240 ? 0 : Number(arg_240));
                   }
                 };
               });
             }) : [];
           },
-          "syncExportFields": function () {
-            var _0x2ebca4 = _0x34cb0a,
-              _0x1e71d1 = this;
-            if (this["cacheDeviceNames"]["length"] && this["cacheDataNames"]["length"]) {
-              var _0x40e1a0 = "CN" === this["$i18n"]["locale"];
-              this["json_fields"] = _0x40e1a0 ? Object(_0x529a1c["a"])({}, this["json_fields_cn"]) : Object(_0x529a1c["a"])({}, this["json_fields_en"]), this["cacheDeviceNames"]["forEach"](function (_0x4b8366) {
-                var _0x1e85de = _0x2ebca4;
-                _0x1e71d1["cacheDataNames"]["forEach"](function (_0x2cade6) {
-                  var _0x43144b = _0x1e85de,
-                    _0x11070d = ""["concat"](_0x4b8366, "_")["concat"](_0x2cade6),
-                    _0xbbe6c9 = ""["concat"](_0x4b8366, "(")["concat"](_0x2cade6, ")");
-                  _0x1e71d1["json_fields"][_0xbbe6c9] = _0x11070d;
+          syncExportFields: function () {
+            var v_243 = this;
+            if (this.cacheDeviceNames.length && this.cacheDataNames.length) {
+              var v_244 = "CN" === this.$i18n.locale;
+              this.json_fields = v_244 ? Object(v_59.a)({}, this.json_fields_cn) : Object(v_59.a)({}, this.json_fields_en), this.cacheDeviceNames.forEach(function (arg_247) {
+                v_243.cacheDataNames.forEach(function (arg_249) {
+                  var v_250 = "".concat(arg_247, "_").concat(arg_249),
+                    v_251 = "".concat(arg_247, "(").concat(arg_249, ")");
+                  v_243.json_fields[v_251] = v_250;
                 });
               });
             }
           },
-          "QueryHistoryDataList": function () {
-            var _0x1c827e = _0x34cb0a,
-              _0x1d5639 = this;
-            _0x1d5639["dataSource"] = [], _0x1d5639["columns"] = Object(_0x3aead8["a"])(_0x1d5639["baseColumns"]);
-            var _0x5ac284 = {
-              "deviceList": this["SelectDevice"],
-              "dataList": this["SelectAlarmData"],
-              "dateType": this["SelectDateType"],
-              "dateRange": "Diy" === this["SelectDateType"] ? Object(_0x3102b8["a"])(this["DiyDateValue"]) : this["SelectDateRange"],
-              "dataWindows": parseInt(this["dataWindows"])
+          QueryHistoryDataList: function () {
+            var v_255 = this;
+            v_255.dataSource = [], v_255.columns = Object(v_58.a)(v_255.baseColumns);
+            var v_256 = {
+              deviceList: this.SelectDevice,
+              dataList: this.SelectAlarmData,
+              dateType: this.SelectDateType,
+              dateRange: "Diy" === this.SelectDateType ? Object(v_65.a)(this.DiyDateValue) : this.SelectDateRange,
+              dataWindows: parseInt(this.dataWindows)
             };
-            "" === _0x5ac284["dateRange"] || Array["isArray"](_0x5ac284["dateRange"]) && !_0x5ac284["dateRange"][0x0] ? this["$message"]["error"](this["$t"]("reporting.AlarmHistory.SelectDateError")) : (this["messageShowLoad"] = !0x0, Object(_0x5ed7a7["g"])(_0x5ac284)["then"](function (_0x18c637) {
-              var _0x572faa = _0x1c827e;
-              if (0x0 === _0x18c637["data"]["code"]) {
-                _0x1d5639["rawApiData"] = _0x18c637["data"]["list"];
-                var _0xeaadf5 = _0x1d5639["handleApiData"](_0x1d5639["rawApiData"]),
-                  _0x49e7c2 = _0xeaadf5["tableData"],
-                  _0x13af29 = _0xeaadf5["deviceNames"],
-                  _0x52bf3d = _0xeaadf5["dataNames"];
-                _0x1d5639["cacheDeviceNames"] = _0x13af29, _0x1d5639["cacheDataNames"] = _0x52bf3d, _0x1d5639["dataSource"] = _0x49e7c2;
-                var _0x4c76da = _0x1d5639["generateDynamicColumns"](_0x13af29, _0x52bf3d);
-                _0x1d5639["columns"] = []["concat"](Object(_0x3aead8["a"])(_0x1d5639["baseColumns"]), Object(_0x3aead8["a"])(_0x4c76da)), _0x1d5639["syncExportFields"](), _0x1d5639["pagination"]["total"] = _0x1d5639["dataSource"]["length"], _0x1d5639["exportName"] = ""["concat"](_0x1d5639["$t"]("reporting.DataHistory.exportName"), "_")["concat"](Object(_0x583b56["a"])(new Date(), "yyyy-MM-dd hh:mm:ss"), ".xls");
-              } else _0x1d5639["$message"]["error"](_0x18c637["data"]["msg"] || _0x1d5639["$t"]("reporting.AlarmHistory.QueryFail"));
-              _0x1d5639["messageShowLoad"] = !0x1;
-            })["catch"](function (_0x395aab) {
-              var _0x261848 = _0x1c827e;
-              _0x1d5639["messageShowLoad"] = !0x1, _0x1d5639["$message"]["error"](_0x1d5639["$t"]("reporting.AlarmHistory.QueryFail"));
+            "" === v_256.dateRange || Array.isArray(v_256.dateRange) && !v_256.dateRange[0] ? this.$message.error(this.$t("reporting.AlarmHistory.SelectDateError")) : (this.messageShowLoad = !0, Object(v_61.g)(v_256).then(function (arg_259) {
+              if (0 === arg_259.data.code) {
+                v_255.rawApiData = arg_259.data.list;
+                var v_260 = v_255.handleApiData(v_255.rawApiData),
+                  v_261 = v_260.tableData,
+                  v_262 = v_260.deviceNames,
+                  v_263 = v_260.dataNames;
+                v_255.cacheDeviceNames = v_262, v_255.cacheDataNames = v_263, v_255.dataSource = v_261;
+                var v_264 = v_255.generateDynamicColumns(v_262, v_263);
+                v_255.columns = [].concat(Object(v_58.a)(v_255.baseColumns), Object(v_58.a)(v_264)), v_255.syncExportFields(), v_255.pagination.total = v_255.dataSource.length, v_255.exportName = "".concat(v_255.$t("reporting.DataHistory.exportName"), "_").concat(Object(v_66.a)(new Date(), "yyyy-MM-dd hh:mm:ss"), ".xls");
+              } else v_255.$message.error(arg_259.data.msg || v_255.$t("reporting.AlarmHistory.QueryFail"));
+              v_255.messageShowLoad = !1;
+            }).catch(function (arg_271) {
+              v_255.messageShowLoad = !1, v_255.$message.error(v_255.$t("reporting.AlarmHistory.QueryFail"));
             }));
           }
         }
       }),
-      _0x44dbfa = _0x41be54,
-      _0x20122c = (_0x155e9f("20b6"), _0x155e9f("2877")),
-      _0x1af4ca = Object(_0x20122c["a"])(_0x44dbfa, function () {
-        var _0x8ee8b7 = _0x34cb0a,
-          _0x379db4 = this,
-          _0x35abf0 = _0x379db4["_self"]["_c"];
-        return _0x35abf0("a-card", [_0x35abf0("div", {
-          "staticClass": "hist-query-form"
-        }, [_0x35abf0("a-form", {
-          "attrs": {
-            "layout": "horizontal"
+      v_69 = v_68,
+      v_70 = (arg_55("20b6"), arg_55("2877")),
+      v_71 = Object(v_70.a)(v_69, function () {
+        var v_273 = this,
+          v_274 = v_273._self._c;
+        return v_274("a-card", [v_274("div", {
+          staticClass: "hist-query-form"
+        }, [v_274("a-form", {
+          attrs: {
+            layout: "horizontal"
           }
-        }, [_0x35abf0("div", {
-          "class": _0x379db4["advanced"] ? null : "fold"
-        }, [_0x35abf0("a-row", [_0x35abf0("a-col", {
-          "attrs": {
-            "md": 0x8,
-            "sm": 0x18
+        }, [v_274("div", {
+          class: v_273.advanced ? null : "fold"
+        }, [v_274("a-row", [v_274("a-col", {
+          attrs: {
+            md: 8,
+            sm: 24
           }
-        }, [_0x35abf0("a-form-item", {
-          "attrs": {
-            "label": _0x379db4["$t"]("reporting.AlarmHistory.DeviceList"),
-            "labelCol": {
-              "span": 0x5
+        }, [v_274("a-form-item", {
+          attrs: {
+            label: v_273.$t("reporting.AlarmHistory.DeviceList"),
+            labelCol: {
+              span: 5
             },
-            "wrapperCol": {
-              "span": 0x12,
-              "offset": 0x1
+            wrapperCol: {
+              span: 18,
+              offset: 1
             }
           }
-        }, [_0x35abf0("a-tree-select", {
-          "staticStyle": {
-            "width": "100%"
+        }, [v_274("a-tree-select", {
+          staticStyle: {
+            width: "100%"
           },
-          "attrs": {
+          attrs: {
             "show-search": "",
             "tree-node-filter-prop": "title",
-            "getPopupContainer": _0x379db4["getPopupContainer"],
+            getPopupContainer: v_273.getPopupContainer,
             "tree-checkable": "",
             "allow-clear": "",
             "dropdown-style": {
-              "maxHeight": "400px",
-              "overflow": "auto"
+              maxHeight: "400px",
+              overflow: "auto"
             },
-            "tree-data": _0x379db4["deviceTreeData"],
+            "tree-data": v_273.deviceTreeData,
             "replace-fields": {
-              "value": "key",
-              "title": "text"
+              value: "key",
+              title: "text"
             },
-            "placeholder": _0x379db4["$t"]("reporting.AlarmHistory.DeviceList"),
+            placeholder: v_273.$t("reporting.AlarmHistory.DeviceList"),
             "tree-default-expand-all": ""
           },
-          "on": {
-            "change": _0x379db4["SelectTreeDevice"]
+          on: {
+            change: v_273.SelectTreeDevice
           },
-          "model": {
-            "value": _0x379db4["SelectDevice"],
-            "callback": function (_0x1eed24) {
-              var _0x1ac7ae = _0x8ee8b7;
-              _0x379db4["SelectDevice"] = _0x1eed24;
+          model: {
+            value: v_273.SelectDevice,
+            callback: function (arg_277) {
+              v_273.SelectDevice = arg_277;
             },
-            "expression": "SelectDevice"
+            expression: "SelectDevice"
           }
-        })], 0x1)], 0x1), _0x35abf0("a-col", {
-          "attrs": {
-            "md": 0x8,
-            "sm": 0x18
+        })], 1)], 1), v_274("a-col", {
+          attrs: {
+            md: 8,
+            sm: 24
           }
-        }, [_0x35abf0("a-form-item", {
-          "attrs": {
-            "label": _0x379db4["$t"]("reporting.AlarmHistory.DataList"),
-            "labelCol": {
-              "span": 0x5
+        }, [v_274("a-form-item", {
+          attrs: {
+            label: v_273.$t("reporting.AlarmHistory.DataList"),
+            labelCol: {
+              span: 5
             },
-            "wrapperCol": {
-              "span": 0x12,
-              "offset": 0x1
+            wrapperCol: {
+              span: 18,
+              offset: 1
             }
           }
-        }, [_0x35abf0("a-select", {
-          "staticStyle": {
-            "width": "100%"
+        }, [v_274("a-select", {
+          staticStyle: {
+            width: "100%"
           },
-          "attrs": {
-            "getPopupContainer": _0x379db4["getPopupContainer"],
-            "allowClear": "",
+          attrs: {
+            getPopupContainer: v_273.getPopupContainer,
+            allowClear: "",
             "show-search": "",
-            "optionFilterProp": "children",
-            "mode": "multiple",
+            optionFilterProp: "children",
+            mode: "multiple",
             "token-separators": [","]
           },
-          "on": {
-            "dropdownVisibleChange": _0x379db4["GetDeviceModelDataList"],
-            "popupScroll": _0x379db4["handlePopupScroll"],
-            "search": _0x379db4["handleSearch"]
+          on: {
+            dropdownVisibleChange: v_273.GetDeviceModelDataList,
+            popupScroll: v_273.handlePopupScroll,
+            search: v_273.handleSearch
           },
-          "model": {
-            "value": _0x379db4["SelectAlarmData"],
-            "callback": function (_0x3c0dc3) {
-              _0x379db4["SelectAlarmData"] = _0x3c0dc3;
+          model: {
+            value: v_273.SelectAlarmData,
+            callback: function (arg_279) {
+              v_273.SelectAlarmData = arg_279;
             },
-            "expression": "SelectAlarmData"
+            expression: "SelectAlarmData"
           }
-        }, _0x379db4["_l"](_0x379db4["frontDataZ"], function (_0x1be8c4, _0x5be309) {
-          var _0x317eb9 = _0x8ee8b7;
-          return _0x35abf0("a-select-option", {
-            "key": _0x5be309,
-            "attrs": {
-              "value": _0x1be8c4["uuid"]
+        }, v_273._l(v_273.frontDataZ, function (arg_281, arg_282) {
+          return v_274("a-select-option", {
+            key: arg_282,
+            attrs: {
+              value: arg_281.uuid
             }
-          }, [_0x379db4["_v"](" " + _0x379db4["_s"](_0x379db4["$t"](_0x1be8c4["name"])) + " ")]);
-        }), 0x1)], 0x1)], 0x1), _0x35abf0("a-col", {
-          "attrs": {
-            "md": 0x8,
-            "sm": 0x18
+          }, [v_273._v(" " + v_273._s(v_273.$t(arg_281.name)) + " ")]);
+        }), 1)], 1)], 1), v_274("a-col", {
+          attrs: {
+            md: 8,
+            sm: 24
           }
-        }, [_0x35abf0("a-form-item", {
-          "attrs": {
-            "label": _0x379db4["$t"]("reporting.AlarmHistory.DateType"),
-            "labelCol": {
-              "span": 0x5
+        }, [v_274("a-form-item", {
+          attrs: {
+            label: v_273.$t("reporting.AlarmHistory.DateType"),
+            labelCol: {
+              span: 5
             },
-            "wrapperCol": {
-              "span": 0x12,
-              "offset": 0x1
-            }
-          }
-        }, [_0x35abf0("a-radio-group", {
-          "on": {
-            "change": _0x379db4["chargeDateType"]
-          },
-          "model": {
-            "value": _0x379db4["SelectDateType"],
-            "callback": function (_0xa0a857) {
-              _0x379db4["SelectDateType"] = _0xa0a857;
-            },
-            "expression": "SelectDateType"
-          }
-        }, [_0x35abf0("a-radio-button", {
-          "attrs": {
-            "value": "Day"
-          }
-        }, [_0x379db4["_v"](" " + _0x379db4["_s"](_0x379db4["$t"]("reporting.AlarmHistory.DateDayType")) + " ")]), _0x35abf0("a-radio-button", {
-          "attrs": {
-            "value": "Weekly"
-          }
-        }, [_0x379db4["_v"](" " + _0x379db4["_s"](_0x379db4["$t"]("reporting.AlarmHistory.DateWeeklyType")) + " ")]), _0x35abf0("a-radio-button", {
-          "attrs": {
-            "value": "Month"
-          }
-        }, [_0x379db4["_v"](" " + _0x379db4["_s"](_0x379db4["$t"]("reporting.AlarmHistory.DateMonthType")) + " ")]), _0x35abf0("a-radio-button", {
-          "attrs": {
-            "value": "Diy"
-          }
-        }, [_0x379db4["_v"](" " + _0x379db4["_s"](_0x379db4["$t"]("reporting.AlarmHistory.DateDiyType")) + " ")])], 0x1)], 0x1)], 0x1)], 0x1), _0x35abf0("a-row", [_0x35abf0("a-col", {
-          "attrs": {
-            "md": 0x8,
-            "sm": 0x18
-          }
-        }, [_0x35abf0("a-form-item", {
-          "attrs": {
-            "label": _0x379db4["$t"]("reporting.AlarmHistory.SelectDate"),
-            "labelCol": {
-              "span": 0x5
-            },
-            "wrapperCol": {
-              "span": 0x12,
-              "offset": 0x1
+            wrapperCol: {
+              span: 18,
+              offset: 1
             }
           }
-        }, ["Day" == _0x379db4["SelectDateType"] ? _0x35abf0("a-date-picker", {
-          "staticStyle": {
-            "width": "100%"
+        }, [v_274("a-radio-group", {
+          on: {
+            change: v_273.chargeDateType
           },
-          "attrs": {
-            "defaultValue": _0x379db4["moment"](_0x379db4["formatChartTime"](Date["now"](), "YYYY-MM-DD"), "YYYY-MM-DD"),
-            "getCalendarContainer": _0x379db4["getPopupContainer"],
-            "size": "default",
-            "placeholder": _0x379db4["$t"]("reporting.AlarmHistory.DateDayType")
-          },
-          "on": {
-            "change": _0x379db4["onDateChange"]
-          }
-        }) : _0x379db4["_e"](), "Month" == _0x379db4["SelectDateType"] ? _0x35abf0("a-month-picker", {
-          "staticStyle": {
-            "width": "100%"
-          },
-          "attrs": {
-            "defaultValue": _0x379db4["moment"](_0x379db4["formatChartTime"](Date["now"](), "YYYY-MM-DD"), "YYYY-MM-DD"),
-            "getCalendarContainer": _0x379db4["getPopupContainer"],
-            "size": "default",
-            "placeholder": _0x379db4["$t"]("reporting.AlarmHistory.DateMonthType")
-          },
-          "on": {
-            "change": _0x379db4["onDateChange"]
-          }
-        }) : _0x379db4["_e"](), "Weekly" == _0x379db4["SelectDateType"] ? _0x35abf0("a-week-picker", {
-          "staticStyle": {
-            "width": "100%"
-          },
-          "attrs": {
-            "defaultValue": _0x379db4["moment"](_0x379db4["formatChartTime"](Date["now"](), "YYYY-MM-DD"), "YYYY-MM-DD"),
-            "getCalendarContainer": _0x379db4["getPopupContainer"],
-            "size": "default",
-            "placeholder": _0x379db4["$t"]("reporting.AlarmHistory.DateWeeklyType")
-          },
-          "on": {
-            "change": _0x379db4["onWeeklyDateChange"]
-          }
-        }) : _0x379db4["_e"](), "Diy" == _0x379db4["SelectDateType"] ? _0x35abf0("a-range-picker", {
-          "attrs": {
-            "dropdownClassName": "data-history-date-picker-dropdown",
-            "getCalendarContainer": _0x379db4["getPopupContainer"],
-            "showTime": {
-              "defaultValue": [_0x379db4["moment"]("00:00:00", "HH:mm:ss"), _0x379db4["moment"]("23:59:59", "HH:mm:ss")]
+          model: {
+            value: v_273.SelectDateType,
+            callback: function (arg_285) {
+              v_273.SelectDateType = arg_285;
             },
-            "format": "YYYY-MM-DD HH:mm:ss",
-            "size": "default"
-          },
-          "on": {
-            "change": _0x379db4["onCustomDateChange"]
-          },
-          "model": {
-            "value": _0x379db4["DiyDateValue"],
-            "callback": function (_0x313ca0) {
-              var _0x74435c = _0x8ee8b7;
-              _0x379db4["DiyDateValue"] = _0x313ca0;
-            },
-            "expression": "DiyDateValue"
+            expression: "SelectDateType"
           }
-        }) : _0x379db4["_e"]()], 0x1)], 0x1), _0x35abf0("a-col", {
-          "staticStyle": {
+        }, [v_274("a-radio-button", {
+          attrs: {
+            value: "Day"
+          }
+        }, [v_273._v(" " + v_273._s(v_273.$t("reporting.AlarmHistory.DateDayType")) + " ")]), v_274("a-radio-button", {
+          attrs: {
+            value: "Weekly"
+          }
+        }, [v_273._v(" " + v_273._s(v_273.$t("reporting.AlarmHistory.DateWeeklyType")) + " ")]), v_274("a-radio-button", {
+          attrs: {
+            value: "Month"
+          }
+        }, [v_273._v(" " + v_273._s(v_273.$t("reporting.AlarmHistory.DateMonthType")) + " ")]), v_274("a-radio-button", {
+          attrs: {
+            value: "Diy"
+          }
+        }, [v_273._v(" " + v_273._s(v_273.$t("reporting.AlarmHistory.DateDiyType")) + " ")])], 1)], 1)], 1)], 1), v_274("a-row", [v_274("a-col", {
+          attrs: {
+            md: 8,
+            sm: 24
+          }
+        }, [v_274("a-form-item", {
+          attrs: {
+            label: v_273.$t("reporting.AlarmHistory.SelectDate"),
+            labelCol: {
+              span: 5
+            },
+            wrapperCol: {
+              span: 18,
+              offset: 1
+            }
+          }
+        }, ["Day" == v_273.SelectDateType ? v_274("a-date-picker", {
+          staticStyle: {
+            width: "100%"
+          },
+          attrs: {
+            defaultValue: v_273.moment(v_273.formatChartTime(Date.now(), "YYYY-MM-DD"), "YYYY-MM-DD"),
+            getCalendarContainer: v_273.getPopupContainer,
+            size: "default",
+            placeholder: v_273.$t("reporting.AlarmHistory.DateDayType")
+          },
+          on: {
+            change: v_273.onDateChange
+          }
+        }) : v_273._e(), "Month" == v_273.SelectDateType ? v_274("a-month-picker", {
+          staticStyle: {
+            width: "100%"
+          },
+          attrs: {
+            defaultValue: v_273.moment(v_273.formatChartTime(Date.now(), "YYYY-MM-DD"), "YYYY-MM-DD"),
+            getCalendarContainer: v_273.getPopupContainer,
+            size: "default",
+            placeholder: v_273.$t("reporting.AlarmHistory.DateMonthType")
+          },
+          on: {
+            change: v_273.onDateChange
+          }
+        }) : v_273._e(), "Weekly" == v_273.SelectDateType ? v_274("a-week-picker", {
+          staticStyle: {
+            width: "100%"
+          },
+          attrs: {
+            defaultValue: v_273.moment(v_273.formatChartTime(Date.now(), "YYYY-MM-DD"), "YYYY-MM-DD"),
+            getCalendarContainer: v_273.getPopupContainer,
+            size: "default",
+            placeholder: v_273.$t("reporting.AlarmHistory.DateWeeklyType")
+          },
+          on: {
+            change: v_273.onWeeklyDateChange
+          }
+        }) : v_273._e(), "Diy" == v_273.SelectDateType ? v_274("a-range-picker", {
+          attrs: {
+            dropdownClassName: "data-history-date-picker-dropdown",
+            getCalendarContainer: v_273.getPopupContainer,
+            showTime: {
+              defaultValue: [v_273.moment("00:00:00", "HH:mm:ss"), v_273.moment("23:59:59", "HH:mm:ss")]
+            },
+            format: "YYYY-MM-DD HH:mm:ss",
+            size: "default"
+          },
+          on: {
+            change: v_273.onCustomDateChange
+          },
+          model: {
+            value: v_273.DiyDateValue,
+            callback: function (arg_287) {
+              v_273.DiyDateValue = arg_287;
+            },
+            expression: "DiyDateValue"
+          }
+        }) : v_273._e()], 1)], 1), v_274("a-col", {
+          staticStyle: {
             "margin-left": "10px"
           },
-          "attrs": {
-            "md": _0x379db4["getWindowColMd"],
-            "sm": 0x18
+          attrs: {
+            md: v_273.getWindowColMd,
+            sm: 24
           }
-        }, [_0x35abf0("a-form-item", {
-          "attrs": {
-            "label": _0x379db4["$t"]("reporting.AlarmHistory.TimeWindows"),
-            "labelCol": {
-              "span": 0x6
+        }, [v_274("a-form-item", {
+          attrs: {
+            label: v_273.$t("reporting.AlarmHistory.TimeWindows"),
+            labelCol: {
+              span: 6
             },
-            "wrapperCol": {
-              "span": 0xa,
-              "offset": 0x1
+            wrapperCol: {
+              span: 10,
+              offset: 1
             }
           }
-        }, [_0x35abf0("a-input", {
-          "model": {
-            "value": _0x379db4["dataWindows"],
-            "callback": function (_0x1f3c7a) {
-              var _0x29b4e3 = _0x8ee8b7;
-              _0x379db4["dataWindows"] = _0x1f3c7a;
+        }, [v_274("a-input", {
+          model: {
+            value: v_273.dataWindows,
+            callback: function (arg_289) {
+              v_273.dataWindows = arg_289;
             },
-            "expression": "dataWindows"
+            expression: "dataWindows"
           }
-        })], 0x1)], 0x1), "Diy" == _0x379db4["SelectDateType"] ? _0x35abf0("a-col", {
-          "attrs": {
-            "md": 0x3,
-            "sm": 0x18
+        })], 1)], 1), "Diy" == v_273.SelectDateType ? v_274("a-col", {
+          attrs: {
+            md: 3,
+            sm: 24
           }
-        }, [_0x35abf0("span", {
-          "staticStyle": {
-            "float": "right",
+        }, [v_274("span", {
+          staticStyle: {
+            float: "right",
             "margin-top": "3px"
           }
-        }, [_0x35abf0("a-button", {
-          "attrs": {
-            "disabled": _0x379db4["messageShowLoad"],
-            "type": "primary"
+        }, [v_274("a-button", {
+          attrs: {
+            disabled: v_273.messageShowLoad,
+            type: "primary"
           },
-          "on": {
-            "click": _0x379db4["QueryHistoryDataList"]
+          on: {
+            click: v_273.QueryHistoryDataList
           }
-        }, [_0x379db4["_v"](_0x379db4["_s"](_0x379db4["$t"]("reporting.AlarmHistory.Query")))])], 0x1)]) : _0x35abf0("a-col", {
-          "attrs": {
-            "md": 0x2,
-            "sm": 0x18
+        }, [v_273._v(v_273._s(v_273.$t("reporting.AlarmHistory.Query")))])], 1)]) : v_274("a-col", {
+          attrs: {
+            md: 2,
+            sm: 24
           }
-        }, [_0x35abf0("span", {
-          "staticStyle": {
-            "float": "right",
+        }, [v_274("span", {
+          staticStyle: {
+            float: "right",
             "margin-top": "3px"
           }
-        }, [_0x35abf0("a-button", {
-          "attrs": {
-            "disabled": _0x379db4["messageShowLoad"],
-            "type": "primary"
+        }, [v_274("a-button", {
+          attrs: {
+            disabled: v_273.messageShowLoad,
+            type: "primary"
           },
-          "on": {
-            "click": _0x379db4["QueryHistoryDataList"]
+          on: {
+            click: v_273.QueryHistoryDataList
           }
-        }, [_0x379db4["_v"](_0x379db4["_s"](_0x379db4["$t"]("reporting.AlarmHistory.Query")))])], 0x1)]), _0x35abf0("a-col", {
-          "attrs": {
-            "md": 0x2,
-            "sm": 0x18
+        }, [v_273._v(v_273._s(v_273.$t("reporting.AlarmHistory.Query")))])], 1)]), v_274("a-col", {
+          attrs: {
+            md: 2,
+            sm: 24
           }
-        }, [_0x35abf0("span", {
-          "staticStyle": {
-            "float": "left",
+        }, [v_274("span", {
+          staticStyle: {
+            float: "left",
             "margin-top": "3px"
           }
-        }, [_0x35abf0("a-button", {
-          "staticStyle": {
+        }, [v_274("a-button", {
+          staticStyle: {
             "margin-left": "5px"
           },
-          "attrs": {
-            "disabled": _0x379db4["isLoadExecl"] || !_0x379db4["dataSource"]["length"],
-            "type": "default"
+          attrs: {
+            disabled: v_273.isLoadExecl || !v_273.dataSource.length,
+            type: "default"
           },
-          "on": {
-            "click": _0x379db4["handleExport"]
+          on: {
+            click: v_273.handleExport
           }
-        }, [_0x379db4["_v"](_0x379db4["_s"](_0x379db4["$t"]("reporting.AlarmHistory.Export")))])], 0x1)])], 0x1)], 0x1)])], 0x1), _0x35abf0("a-spin", {
-          "staticStyle": {
-            "padding": "1px"
+        }, [v_273._v(v_273._s(v_273.$t("reporting.AlarmHistory.Export")))])], 1)])], 1)], 1)])], 1), v_274("a-spin", {
+          staticStyle: {
+            padding: "1px"
           },
-          "attrs": {
-            "spinning": _0x379db4["messageShowLoad"],
-            "tip": _0x379db4["$t"]("diyReport.QueryLoading")
+          attrs: {
+            spinning: v_273.messageShowLoad,
+            tip: v_273.$t("diyReport.QueryLoading")
           }
-        }, [_0x379db4["dataSource"]["length"] || _0x379db4["messageShowLoad"] ? _0x35abf0("a-table", {
-          "attrs": {
-            "pagination": _0x379db4["tablePagination"],
-            "columns": _0x379db4["columns"],
-            "data-source": _0x379db4["dataSource"],
-            "rowKey": function (_0x318dc3) {
-              var _0x47a556 = _0x8ee8b7;
-              return _0x318dc3["key"];
+        }, [v_273.dataSource.length || v_273.messageShowLoad ? v_274("a-table", {
+          attrs: {
+            pagination: v_273.tablePagination,
+            columns: v_273.columns,
+            "data-source": v_273.dataSource,
+            rowKey: function (arg_291) {
+              return arg_291.key;
             },
-            "scroll": _0x379db4["tableScroll"],
-            "bo": ""
+            scroll: v_273.tableScroll,
+            bo: ""
           },
-          "scopedSlots": _0x379db4["_u"]([{
-            "key": "MainTime",
-            "fn": function (_0x100634) {
-              var _0x451272 = _0x8ee8b7;
-              return _0x35abf0("span", {}, [_0x379db4["_v"](" " + _0x379db4["_s"](_0x379db4["_f"]("formatDate")(_0x100634)) + " ")]);
+          scopedSlots: v_273._u([{
+            key: "MainTime",
+            fn: function (arg_293) {
+              return v_274("span", {}, [v_273._v(" " + v_273._s(v_273._f("formatDate")(arg_293)) + " ")]);
             }
           }])
-        }, [_0x379db4["_l"](_0x379db4["columns"], function (_0x287748, _0x977e02) {
-          var _0x959e53 = _0x8ee8b7;
-          return _0x35abf0("template", {
-            "slot": _0x287748["slotName"]
-          }, [_0x35abf0("span", {
-            "key": _0x977e02
-          }, [_0x379db4["_v"](_0x379db4["_s"](_0x379db4["$t"](_0x287748["slotName"])))])]);
-        })], 0x2) : _0x35abf0("div", {
-          "staticStyle": {
+        }, [v_273._l(v_273.columns, function (arg_295, arg_296) {
+          return v_274("template", {
+            slot: arg_295.slotName
+          }, [v_274("span", {
+            key: arg_296
+          }, [v_273._v(v_273._s(v_273.$t(arg_295.slotName)))])]);
+        })], 2) : v_274("div", {
+          staticStyle: {
             "text-align": "center",
-            "padding": "40px",
-            "color": "#999"
+            padding: "40px",
+            color: "#999"
           }
-        }, [_0x379db4["_v"](" " + _0x379db4["_s"](_0x379db4["$t"]("reporting.AlarmHistory.NoData")) + " ")])], 0x1)], 0x1);
-      }, [], !0x1, null, null, null);
-    _0x21e8c4["default"] = _0x1af4ca["exports"];
+        }, [v_273._v(" " + v_273._s(v_273.$t("reporting.AlarmHistory.NoData")) + " ")])], 1)], 1);
+      }, [], !1, null, null, null);
+    arg_54.default = v_71.exports;
   },
-  "b1a4": function (_0x2c6326, _0x40287e, _0x2ab8a4) {
+  b1a4: function (arg_299, arg_300, arg_301) {
     'use strict';
 
-    var _0xfa9996 = a58_0x71d6d9;
-    var _0xc46c5c = _0x2ab8a4("53ca");
-    _0x2ab8a4("b0c0"), _0x2ab8a4("b64b"), _0x2ab8a4("d3b7"), _0x2ab8a4("0643"), _0x2ab8a4("4e3e"), _0x2ab8a4("159b"), _0x40287e["a"] = {
-      "data": function () {
+    var v_302 = arg_301("53ca");
+    arg_301("b0c0"), arg_301("b64b"), arg_301("d3b7"), arg_301("0643"), arg_301("4e3e"), arg_301("159b"), arg_300.a = {
+      data: function () {
         return {
-          "ismUnscaledPopupContainer": null
+          ismUnscaledPopupContainer: null
         };
       },
-      "methods": {
-        "getUnscaledPopupContainer": function (_0x1c6ed7) {
-          var _0x27f57b = _0xfa9996;
-          if ("undefined" == typeof document || !document["body"]) return _0x1c6ed7 && _0x1c6ed7["parentNode"] || this["$el"];
-          var _0x487a46 = this["ismUnscaledPopupContainer"];
-          return _0x487a46 && document["body"]["contains"](_0x487a46) || ((_0x487a46 = document["createElement"]("div"))["className"] = "ism-unscaled-popup-container", _0x487a46["style"]["position"] = "absolute", _0x487a46["style"]["left"] = "0", _0x487a46["style"]["top"] = "0", _0x487a46["style"]["width"] = "100%", _0x487a46["style"]["height"] = "0", _0x487a46["style"]["overflow"] = "visible", this["$el"] && this["$el"]["attributes"] && Array["prototype"]["forEach"]["call"](this["$el"]["attributes"], function (_0x4f5961) {
-            var _0x31680e = _0x27f57b;
-            0x0 === _0x4f5961["name"]["indexOf"]("data-v-") && _0x487a46["setAttribute"](_0x4f5961["name"], "");
-          }), document["body"]["appendChild"](_0x487a46), this["ismUnscaledPopupContainer"] = _0x487a46), this["syncUnscaledPopupTheme"](), _0x487a46;
+      methods: {
+        getUnscaledPopupContainer: function (arg_307) {
+          if ("undefined" == typeof document || !document.body) return arg_307 && arg_307.parentNode || this.$el;
+          var v_308 = this.ismUnscaledPopupContainer;
+          return v_308 && document.body.contains(v_308) || ((v_308 = document.createElement("div")).className = "ism-unscaled-popup-container", v_308.style.position = "absolute", v_308.style.left = "0", v_308.style.top = "0", v_308.style.width = "100%", v_308.style.height = "0", v_308.style.overflow = "visible", this.$el && this.$el.attributes && Array.prototype.forEach.call(this.$el.attributes, function (arg_311) {
+            0 === arg_311.name.indexOf("data-v-") && v_308.setAttribute(arg_311.name, "");
+          }), document.body.appendChild(v_308), this.ismUnscaledPopupContainer = v_308), this.syncUnscaledPopupTheme(), v_308;
         },
-        "syncUnscaledPopupTheme": function () {
-          var _0x12f90a = _0xfa9996,
-            _0x22f55d = this["ismUnscaledPopupContainer"];
-          if (_0x22f55d) {
-            for (var _0x501dbc = {}, _0x75ce05 = this["$el"]; _0x75ce05 && 0x1 === _0x75ce05["nodeType"];) _0x75ce05["style"] && Array["prototype"]["forEach"]["call"](_0x75ce05["style"], function (_0x2f50e2) {
-              var _0x365354 = _0x12f90a;
-              0x0 !== _0x2f50e2["indexOf"]("--") || Object["prototype"]["hasOwnProperty"]["call"](_0x501dbc, _0x2f50e2) || (_0x501dbc[_0x2f50e2] = _0x75ce05["style"]["getPropertyValue"](_0x2f50e2));
-            }), _0x75ce05 = _0x75ce05["parentElement"];
-            Object["keys"](_0x501dbc)["forEach"](function (_0xa0a62a) {
-              var _0x3c71fd = _0x12f90a;
-              _0x22f55d["style"]["setProperty"](_0xa0a62a, _0x501dbc[_0xa0a62a]);
+        syncUnscaledPopupTheme: function () {
+          var v_313 = this.ismUnscaledPopupContainer;
+          if (v_313) {
+            for (var v_314 = {}, v_315 = this.$el; v_315 && 1 === v_315.nodeType;) v_315.style && Array.prototype.forEach.call(v_315.style, function (arg_321) {
+              0 !== arg_321.indexOf("--") || Object.prototype.hasOwnProperty.call(v_314, arg_321) || (v_314[arg_321] = v_315.style.getPropertyValue(arg_321));
+            }), v_315 = v_315.parentElement;
+            Object.keys(v_314).forEach(function (arg_323) {
+              v_313.style.setProperty(arg_323, v_314[arg_323]);
             });
-            var _0x2b431d = this["styleVar"];
-            _0x2b431d && "object" === Object(_0xc46c5c["a"])(_0x2b431d) && Object["keys"](_0x2b431d)["forEach"](function (_0x4989ce) {
-              var _0x43c4b3 = _0x12f90a;
-              0x0 === _0x4989ce["indexOf"]("--") && _0x22f55d["style"]["setProperty"](_0x4989ce, _0x2b431d[_0x4989ce]);
+            var v_316 = this.styleVar;
+            v_316 && "object" === Object(v_302.a)(v_316) && Object.keys(v_316).forEach(function (arg_325) {
+              0 === arg_325.indexOf("--") && v_313.style.setProperty(arg_325, v_316[arg_325]);
             });
           }
         },
-        "removeUnscaledPopupContainer": function () {
-          var _0x5600c5 = _0xfa9996,
-            _0x3d11bf = this["ismUnscaledPopupContainer"];
-          _0x3d11bf && _0x3d11bf["parentNode"] && _0x3d11bf["parentNode"]["removeChild"](_0x3d11bf), this["ismUnscaledPopupContainer"] = null;
+        removeUnscaledPopupContainer: function () {
+          var v_327 = this.ismUnscaledPopupContainer;
+          v_327 && v_327.parentNode && v_327.parentNode.removeChild(v_327), this.ismUnscaledPopupContainer = null;
         }
       },
-      "beforeDestroy": function () {
-        var _0x2cdac3 = _0xfa9996;
-        this["removeUnscaledPopupContainer"]();
+      beforeDestroy: function () {
+        this.removeUnscaledPopupContainer();
       },
-      "updated": function () {
-        var _0x294b4b = _0xfa9996;
-        this["syncUnscaledPopupTheme"]();
+      updated: function () {
+        this.syncUnscaledPopupTheme();
       }
     };
   },
-  "c209": function (_0x3f9531, _0x4a28be, _0x2234b1) {},
-  "c2ec": function (_0x1a441c, _0x1ee97f, _0x24f289) {
+  c209: function (arg_329, arg_330, arg_331) {},
+  c2ec: function (arg_335, arg_336, arg_337) {
     'use strict';
 
-    var _0x570e94 = a58_0x71d6d9;
-    _0x24f289["d"](_0x1ee97f, "b", function () {
-      return _0x1ce987;
-    }), _0x24f289["d"](_0x1ee97f, "p", function () {
-      return _0x363ee4;
-    }), _0x24f289["d"](_0x1ee97f, "f", function () {
-      return _0x4221b3;
-    }), _0x24f289["d"](_0x1ee97f, "q", function () {
-      return _0x44c3fb;
-    }), _0x24f289["d"](_0x1ee97f, "r", function () {
-      return _0x283e06;
-    }), _0x24f289["d"](_0x1ee97f, "a", function () {
-      return _0x10f707;
-    }), _0x24f289["d"](_0x1ee97f, "o", function () {
-      return _0x520d69;
-    }), _0x24f289["d"](_0x1ee97f, "g", function () {
-      return _0x4f97ad;
-    }), _0x24f289["d"](_0x1ee97f, "h", function () {
-      return _0x316843;
-    }), _0x24f289["d"](_0x1ee97f, "c", function () {
-      return _0x8584de;
-    }), _0x24f289["d"](_0x1ee97f, "e", function () {
-      return _0x10ca23;
-    }), _0x24f289["d"](_0x1ee97f, "k", function () {
-      return _0x47c710;
-    }), _0x24f289["d"](_0x1ee97f, "i", function () {
-      return _0x3a0747;
-    }), _0x24f289["d"](_0x1ee97f, "m", function () {
-      return _0x4643f9;
-    }), _0x24f289["d"](_0x1ee97f, "l", function () {
-      return _0x62ef20;
-    }), _0x24f289["d"](_0x1ee97f, "n", function () {
-      return _0x5e2488;
-    }), _0x24f289["d"](_0x1ee97f, "j", function () {
-      return _0x51b7df;
-    }), _0x24f289["d"](_0x1ee97f, "d", function () {
-      return _0x57fdb8;
+    arg_337.d(arg_336, "b", function () {
+      return v_342;
+    }), arg_337.d(arg_336, "p", function () {
+      return v_344;
+    }), arg_337.d(arg_336, "f", function () {
+      return v_346;
+    }), arg_337.d(arg_336, "q", function () {
+      return v_348;
+    }), arg_337.d(arg_336, "r", function () {
+      return v_350;
+    }), arg_337.d(arg_336, "a", function () {
+      return v_352;
+    }), arg_337.d(arg_336, "o", function () {
+      return v_354;
+    }), arg_337.d(arg_336, "g", function () {
+      return v_356;
+    }), arg_337.d(arg_336, "h", function () {
+      return v_358;
+    }), arg_337.d(arg_336, "c", function () {
+      return v_360;
+    }), arg_337.d(arg_336, "e", function () {
+      return v_362;
+    }), arg_337.d(arg_336, "k", function () {
+      return v_364;
+    }), arg_337.d(arg_336, "i", function () {
+      return v_366;
+    }), arg_337.d(arg_336, "m", function () {
+      return v_368;
+    }), arg_337.d(arg_336, "l", function () {
+      return v_370;
+    }), arg_337.d(arg_336, "n", function () {
+      return v_372;
+    }), arg_337.d(arg_336, "j", function () {
+      return v_374;
+    }), arg_337.d(arg_336, "d", function () {
+      return v_376;
     });
-    var _0x2b4e0a = _0x24f289("c7eb"),
-      _0x4d2c69 = _0x24f289("1da1"),
-      _0x3bfb1d = _0x24f289("7424"),
-      _0x4e42c7 = _0x24f289("b775");
-    function _0x1ce987(_0x667ff7) {
-      var _0x404817 = _0x570e94;
-      return _0xdadd8d["apply"](this, arguments);
+    var v_338 = arg_337("c7eb"),
+      v_339 = arg_337("1da1"),
+      v_340 = arg_337("7424"),
+      v_341 = arg_337("b775");
+    function v_342(arg_421) {
+      return v_343.apply(this, arguments);
     }
-    function _0xdadd8d() {
-      var _0x408773 = _0x570e94;
-      return (_0xdadd8d = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x11f6b5(_0x554b5e) {
-        var _0x4622d8 = _0x408773;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x331e1f) {
-          var _0x21712d = _0x4622d8;
-          for (;;) switch (_0x331e1f["prev"] = _0x331e1f["next"]) {
-            case 0x0:
-              return _0x331e1f["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETHISTORYALARMLIST"], _0x4e42c7["b"]["POST"], _0x554b5e, {
-                "timeout": 0x23c34600
+    function v_343() {
+      return (v_343 = Object(v_339.a)(Object(v_338.a)().mark(function v_424(arg_423) {
+        return Object(v_338.a)().wrap(function (arg_427) {
+          for (;;) switch (arg_427.prev = arg_427.next) {
+            case 0:
+              return arg_427.abrupt("return", Object(v_341.g)(v_340.GETHISTORYALARMLIST, v_341.b.POST, arg_423, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x331e1f["stop"]();
+              return arg_427.stop();
           }
-        }, _0x11f6b5);
-      })))["apply"](this, arguments);
+        }, v_424);
+      }))).apply(this, arguments);
     }
-    function _0x363ee4(_0x49cd1e) {
-      var _0x21a0f0 = _0x570e94;
-      return _0x315512["apply"](this, arguments);
+    function v_344(arg_429) {
+      return v_345.apply(this, arguments);
     }
-    function _0x315512() {
-      var _0x56f780 = _0x570e94;
-      return (_0x315512 = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x4a661b(_0xc2f651) {
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x51be0f) {
-          var _0x18c8c7 = a58_0xfd04;
-          for (;;) switch (_0x51be0f["prev"] = _0x51be0f["next"]) {
-            case 0x0:
-              return _0x51be0f["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETVIDEOALARMHISTORYLIST"], _0x4e42c7["b"]["POST"], _0xc2f651, {
-                "timeout": 0x927c0
+    function v_345() {
+      return (v_345 = Object(v_339.a)(Object(v_338.a)().mark(function v_432(arg_431) {
+        return Object(v_338.a)().wrap(function (arg_435) {
+          for (;;) switch (arg_435.prev = arg_435.next) {
+            case 0:
+              return arg_435.abrupt("return", Object(v_341.g)(v_340.GETVIDEOALARMHISTORYLIST, v_341.b.POST, arg_431, {
+                timeout: 600000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x51be0f["stop"]();
+              return arg_435.stop();
           }
-        }, _0x4a661b);
-      })))["apply"](this, arguments);
+        }, v_432);
+      }))).apply(this, arguments);
     }
-    function _0x4221b3(_0x499ef5) {
-      var _0xc90cf6 = _0x570e94;
-      return _0x3769fe["apply"](this, arguments);
+    function v_346(arg_437) {
+      return v_347.apply(this, arguments);
     }
-    function _0x3769fe() {
-      var _0x1e7810 = _0x570e94;
-      return (_0x3769fe = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x5ed3b7(_0x34ff15) {
-        var _0x304741 = a58_0xfd04;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x4e718e) {
-          var _0x40d822 = _0x304741;
-          for (;;) switch (_0x4e718e["prev"] = _0x4e718e["next"]) {
-            case 0x0:
-              return _0x4e718e["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETHISTORYDATALIST"], _0x4e42c7["b"]["POST"], _0x34ff15, {
-                "timeout": 0x23c34600
+    function v_347() {
+      return (v_347 = Object(v_339.a)(Object(v_338.a)().mark(function v_440(arg_439) {
+        return Object(v_338.a)().wrap(function (arg_443) {
+          for (;;) switch (arg_443.prev = arg_443.next) {
+            case 0:
+              return arg_443.abrupt("return", Object(v_341.g)(v_340.GETHISTORYDATALIST, v_341.b.POST, arg_439, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x4e718e["stop"]();
+              return arg_443.stop();
           }
-        }, _0x5ed3b7);
-      })))["apply"](this, arguments);
+        }, v_440);
+      }))).apply(this, arguments);
     }
-    function _0x44c3fb(_0x3e9bf1) {
-      var _0x2317de = _0x570e94;
-      return _0x3a3522["apply"](this, arguments);
+    function v_348(arg_445) {
+      return v_349.apply(this, arguments);
     }
-    function _0x3a3522() {
-      var _0x27bfb7 = _0x570e94;
-      return (_0x3a3522 = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x5d5353(_0x1a3bcc) {
-        var _0x35703b = _0x27bfb7;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x2be356) {
-          var _0x819cf5 = _0x35703b;
-          for (;;) switch (_0x2be356["prev"] = _0x2be356["next"]) {
-            case 0x0:
-              return _0x2be356["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETHISTORYDATALIST"], _0x4e42c7["b"]["POST"], _0x1a3bcc, {
-                "timeout": 0x7530
+    function v_349() {
+      return (v_349 = Object(v_339.a)(Object(v_338.a)().mark(function v_448(arg_447) {
+        return Object(v_338.a)().wrap(function (arg_451) {
+          for (;;) switch (arg_451.prev = arg_451.next) {
+            case 0:
+              return arg_451.abrupt("return", Object(v_341.g)(v_340.GETHISTORYDATALIST, v_341.b.POST, arg_447, {
+                timeout: 30000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x2be356["stop"]();
+              return arg_451.stop();
           }
-        }, _0x5d5353);
-      })))["apply"](this, arguments);
+        }, v_448);
+      }))).apply(this, arguments);
     }
-    function _0x283e06(_0x1529b0) {
-      var _0x14b026 = _0x570e94;
-      return _0x47dbe7["apply"](this, arguments);
+    function v_350(arg_453) {
+      return v_351.apply(this, arguments);
     }
-    function _0x47dbe7() {
-      var _0x1b6270 = _0x570e94;
-      return (_0x47dbe7 = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x37ca2e(_0x9ce573) {
-        var _0x39558c = _0x1b6270;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x24fa6c) {
-          var _0x20c023 = _0x39558c;
-          for (;;) switch (_0x24fa6c["prev"] = _0x24fa6c["next"]) {
-            case 0x0:
-              return _0x24fa6c["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["SAVEREPORTQUERYSCHEME"], _0x4e42c7["b"]["POST"], _0x9ce573));
-            case 0x1:
+    function v_351() {
+      return (v_351 = Object(v_339.a)(Object(v_338.a)().mark(function v_456(arg_455) {
+        return Object(v_338.a)().wrap(function (arg_459) {
+          for (;;) switch (arg_459.prev = arg_459.next) {
+            case 0:
+              return arg_459.abrupt("return", Object(v_341.g)(v_340.SAVEREPORTQUERYSCHEME, v_341.b.POST, arg_455));
+            case 1:
             case "end":
-              return _0x24fa6c["stop"]();
+              return arg_459.stop();
           }
-        }, _0x37ca2e);
-      })))["apply"](this, arguments);
+        }, v_456);
+      }))).apply(this, arguments);
     }
-    function _0x10f707(_0x62f7c2) {
-      var _0x30f539 = _0x570e94;
-      return _0x29fd76["apply"](this, arguments);
+    function v_352(arg_461) {
+      return v_353.apply(this, arguments);
     }
-    function _0x29fd76() {
-      return (_0x29fd76 = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x1acffa(_0x4444c3) {
-        var _0x1896f1 = a58_0xfd04;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x588094) {
-          var _0x2de2a7 = _0x1896f1;
-          for (;;) switch (_0x588094["prev"] = _0x588094["next"]) {
-            case 0x0:
-              return _0x588094["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["DELETEREPORTQUERYSCHEME"], _0x4e42c7["b"]["POST"], _0x4444c3));
-            case 0x1:
+    function v_353() {
+      return (v_353 = Object(v_339.a)(Object(v_338.a)().mark(function v_464(arg_463) {
+        return Object(v_338.a)().wrap(function (arg_467) {
+          for (;;) switch (arg_467.prev = arg_467.next) {
+            case 0:
+              return arg_467.abrupt("return", Object(v_341.g)(v_340.DELETEREPORTQUERYSCHEME, v_341.b.POST, arg_463));
+            case 1:
             case "end":
-              return _0x588094["stop"]();
+              return arg_467.stop();
           }
-        }, _0x1acffa);
-      })))["apply"](this, arguments);
+        }, v_464);
+      }))).apply(this, arguments);
     }
-    function _0x520d69(_0x39bb09) {
-      var _0x3faf3b = _0x570e94;
-      return _0x500fbd["apply"](this, arguments);
+    function v_354(arg_469) {
+      return v_355.apply(this, arguments);
     }
-    function _0x500fbd() {
-      var _0x1a2462 = _0x570e94;
-      return (_0x500fbd = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x3b81c7(_0x5669ee) {
-        var _0x5bcb0d = _0x1a2462;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x4a1919) {
-          var _0x39a83c = _0x5bcb0d;
-          for (;;) switch (_0x4a1919["prev"] = _0x4a1919["next"]) {
-            case 0x0:
-              return _0x4a1919["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETREPORTQUERYSCHEMELIST"], _0x4e42c7["b"]["POST"], _0x5669ee));
-            case 0x1:
+    function v_355() {
+      return (v_355 = Object(v_339.a)(Object(v_338.a)().mark(function v_472(arg_471) {
+        return Object(v_338.a)().wrap(function (arg_475) {
+          for (;;) switch (arg_475.prev = arg_475.next) {
+            case 0:
+              return arg_475.abrupt("return", Object(v_341.g)(v_340.GETREPORTQUERYSCHEMELIST, v_341.b.POST, arg_471));
+            case 1:
             case "end":
-              return _0x4a1919["stop"]();
+              return arg_475.stop();
           }
-        }, _0x3b81c7);
-      })))["apply"](this, arguments);
+        }, v_472);
+      }))).apply(this, arguments);
     }
-    function _0x4f97ad(_0x20c9d7) {
-      var _0x143fee = _0x570e94;
-      return _0x24269d["apply"](this, arguments);
+    function v_356(arg_477) {
+      return v_357.apply(this, arguments);
     }
-    function _0x24269d() {
-      var _0x25a6e6 = _0x570e94;
-      return (_0x24269d = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x4828c5(_0x5ed478) {
-        var _0x5ab07d = _0x25a6e6;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x510f95) {
-          var _0x35991c = _0x5ab07d;
-          for (;;) switch (_0x510f95["prev"] = _0x510f95["next"]) {
-            case 0x0:
-              return _0x510f95["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETHISTORYDATAREPORT"], _0x4e42c7["b"]["POST"], _0x5ed478, {
-                "timeout": 0x23c34600
+    function v_357() {
+      return (v_357 = Object(v_339.a)(Object(v_338.a)().mark(function v_480(arg_479) {
+        return Object(v_338.a)().wrap(function (arg_483) {
+          for (;;) switch (arg_483.prev = arg_483.next) {
+            case 0:
+              return arg_483.abrupt("return", Object(v_341.g)(v_340.GETHISTORYDATAREPORT, v_341.b.POST, arg_479, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x510f95["stop"]();
+              return arg_483.stop();
           }
-        }, _0x4828c5);
-      })))["apply"](this, arguments);
+        }, v_480);
+      }))).apply(this, arguments);
     }
-    function _0x316843(_0x3ae09e) {
-      return _0x2324dc["apply"](this, arguments);
+    function v_358(arg_485) {
+      return v_359.apply(this, arguments);
     }
-    function _0x2324dc() {
-      var _0x6782e6 = _0x570e94;
-      return (_0x2324dc = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x4a646b(_0x18fc26) {
-        var _0x1b4f36 = _0x6782e6;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x204824) {
-          var _0x14aa2b = _0x1b4f36;
-          for (;;) switch (_0x204824["prev"] = _0x204824["next"]) {
-            case 0x0:
-              return _0x204824["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETDIYHISTORYDATALIST"], _0x4e42c7["b"]["POST"], _0x18fc26, {
-                "timeout": 0x23c34600
+    function v_359() {
+      return (v_359 = Object(v_339.a)(Object(v_338.a)().mark(function v_488(arg_487) {
+        return Object(v_338.a)().wrap(function (arg_491) {
+          for (;;) switch (arg_491.prev = arg_491.next) {
+            case 0:
+              return arg_491.abrupt("return", Object(v_341.g)(v_340.GETDIYHISTORYDATALIST, v_341.b.POST, arg_487, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x204824["stop"]();
+              return arg_491.stop();
           }
-        }, _0x4a646b);
-      })))["apply"](this, arguments);
+        }, v_488);
+      }))).apply(this, arguments);
     }
-    function _0x8584de(_0x16fb02) {
-      var _0x5d6e36 = _0x570e94;
-      return _0x5fe303["apply"](this, arguments);
+    function v_360(arg_493) {
+      return v_361.apply(this, arguments);
     }
-    function _0x5fe303() {
-      var _0x2f44b3 = _0x570e94;
-      return (_0x5fe303 = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x1e3f9b(_0x26ccd1) {
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x2bfd9f) {
-          var _0x570397 = a58_0xfd04;
-          for (;;) switch (_0x2bfd9f["prev"] = _0x2bfd9f["next"]) {
-            case 0x0:
-              return _0x2bfd9f["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETCHARTHISTORYDATALIST"], _0x4e42c7["b"]["POST"], _0x26ccd1, {
-                "timeout": 0x23c34600
+    function v_361() {
+      return (v_361 = Object(v_339.a)(Object(v_338.a)().mark(function v_496(arg_495) {
+        return Object(v_338.a)().wrap(function (arg_499) {
+          for (;;) switch (arg_499.prev = arg_499.next) {
+            case 0:
+              return arg_499.abrupt("return", Object(v_341.g)(v_340.GETCHARTHISTORYDATALIST, v_341.b.POST, arg_495, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x2bfd9f["stop"]();
+              return arg_499.stop();
           }
-        }, _0x1e3f9b);
-      })))["apply"](this, arguments);
+        }, v_496);
+      }))).apply(this, arguments);
     }
-    function _0x10ca23(_0x4d8541) {
-      var _0x2cb129 = _0x570e94;
-      return _0x2bac64["apply"](this, arguments);
+    function v_362(arg_501) {
+      return v_363.apply(this, arguments);
     }
-    function _0x2bac64() {
-      var _0x16a41d = _0x570e94;
-      return (_0x2bac64 = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x44c23b(_0x11dd80) {
-        var _0x14c0bc = a58_0xfd04;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x6ffc8c) {
-          var _0x401135 = _0x14c0bc;
-          for (;;) switch (_0x6ffc8c["prev"] = _0x6ffc8c["next"]) {
-            case 0x0:
-              return _0x6ffc8c["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETCHARTHISTORYTRENDDATALIST"], _0x4e42c7["b"]["POST"], _0x11dd80, {
-                "timeout": 0x23c34600
+    function v_363() {
+      return (v_363 = Object(v_339.a)(Object(v_338.a)().mark(function v_504(arg_503) {
+        return Object(v_338.a)().wrap(function (arg_507) {
+          for (;;) switch (arg_507.prev = arg_507.next) {
+            case 0:
+              return arg_507.abrupt("return", Object(v_341.g)(v_340.GETCHARTHISTORYTRENDDATALIST, v_341.b.POST, arg_503, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x6ffc8c["stop"]();
+              return arg_507.stop();
           }
-        }, _0x44c23b);
-      })))["apply"](this, arguments);
+        }, v_504);
+      }))).apply(this, arguments);
     }
-    function _0x47c710(_0x11fcc0) {
-      var _0xbfe493 = _0x570e94;
-      return _0x2fbaa1["apply"](this, arguments);
+    function v_364(arg_509) {
+      return v_365.apply(this, arguments);
     }
-    function _0x2fbaa1() {
-      var _0x53d299 = _0x570e94;
-      return (_0x2fbaa1 = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x1c9cf0(_0x51d19e) {
-        var _0x3a2bdc = _0x53d299;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x4c451d) {
-          var _0x3d4344 = _0x3a2bdc;
-          for (;;) switch (_0x4c451d["prev"] = _0x4c451d["next"]) {
-            case 0x0:
-              return _0x4c451d["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETHISTORYHOUR"], _0x4e42c7["b"]["POST"], _0x51d19e, {
-                "timeout": 0x23c34600
+    function v_365() {
+      return (v_365 = Object(v_339.a)(Object(v_338.a)().mark(function v_512(arg_511) {
+        return Object(v_338.a)().wrap(function (arg_515) {
+          for (;;) switch (arg_515.prev = arg_515.next) {
+            case 0:
+              return arg_515.abrupt("return", Object(v_341.g)(v_340.GETHISTORYHOUR, v_341.b.POST, arg_511, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x4c451d["stop"]();
+              return arg_515.stop();
           }
-        }, _0x1c9cf0);
-      })))["apply"](this, arguments);
+        }, v_512);
+      }))).apply(this, arguments);
     }
-    function _0x3a0747(_0x12a1c1) {
-      var _0x6e17b0 = _0x570e94;
-      return _0x4430cb["apply"](this, arguments);
+    function v_366(arg_517) {
+      return v_367.apply(this, arguments);
     }
-    function _0x4430cb() {
-      var _0x35f658 = _0x570e94;
-      return (_0x4430cb = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x232504(_0x1ec7b6) {
-        var _0x1c008e = _0x35f658;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x131c77) {
-          var _0x36bf25 = _0x1c008e;
-          for (;;) switch (_0x131c77["prev"] = _0x131c77["next"]) {
-            case 0x0:
-              return _0x131c77["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETHISTORYDIFFERENCEDAY"], _0x4e42c7["b"]["POST"], _0x1ec7b6, {
-                "timeout": 0x23c34600
+    function v_367() {
+      return (v_367 = Object(v_339.a)(Object(v_338.a)().mark(function v_520(arg_519) {
+        return Object(v_338.a)().wrap(function (arg_523) {
+          for (;;) switch (arg_523.prev = arg_523.next) {
+            case 0:
+              return arg_523.abrupt("return", Object(v_341.g)(v_340.GETHISTORYDIFFERENCEDAY, v_341.b.POST, arg_519, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x131c77["stop"]();
+              return arg_523.stop();
           }
-        }, _0x232504);
-      })))["apply"](this, arguments);
+        }, v_520);
+      }))).apply(this, arguments);
     }
-    function _0x4643f9(_0x1e5394) {
-      var _0x2f1bdc = _0x570e94;
-      return _0x17ff88["apply"](this, arguments);
+    function v_368(arg_525) {
+      return v_369.apply(this, arguments);
     }
-    function _0x17ff88() {
-      var _0x2dfbaa = _0x570e94;
-      return (_0x17ff88 = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x5044fe(_0x3bdc5b) {
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x3e1d92) {
-          var _0x4568fd = a58_0xfd04;
-          for (;;) switch (_0x3e1d92["prev"] = _0x3e1d92["next"]) {
-            case 0x0:
-              return _0x3e1d92["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETHISTORYDIFFERENCEWEEKLY"], _0x4e42c7["b"]["POST"], _0x3bdc5b, {
-                "timeout": 0x23c34600
+    function v_369() {
+      return (v_369 = Object(v_339.a)(Object(v_338.a)().mark(function v_528(arg_527) {
+        return Object(v_338.a)().wrap(function (arg_531) {
+          for (;;) switch (arg_531.prev = arg_531.next) {
+            case 0:
+              return arg_531.abrupt("return", Object(v_341.g)(v_340.GETHISTORYDIFFERENCEWEEKLY, v_341.b.POST, arg_527, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x3e1d92["stop"]();
+              return arg_531.stop();
           }
-        }, _0x5044fe);
-      })))["apply"](this, arguments);
+        }, v_528);
+      }))).apply(this, arguments);
     }
-    function _0x62ef20(_0x7e393a) {
-      var _0x32d665 = _0x570e94;
-      return _0x37e6e1["apply"](this, arguments);
+    function v_370(arg_533) {
+      return v_371.apply(this, arguments);
     }
-    function _0x37e6e1() {
-      var _0x21aedc = _0x570e94;
-      return (_0x37e6e1 = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x3e3269(_0x4aed24) {
-        var _0x22cf87 = _0x21aedc;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x27a068) {
-          var _0x518874 = _0x22cf87;
-          for (;;) switch (_0x27a068["prev"] = _0x27a068["next"]) {
-            case 0x0:
-              return _0x27a068["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETHISTORYDIFFERENCEMONTH"], _0x4e42c7["b"]["POST"], _0x4aed24, {
-                "timeout": 0x23c34600
+    function v_371() {
+      return (v_371 = Object(v_339.a)(Object(v_338.a)().mark(function v_536(arg_535) {
+        return Object(v_338.a)().wrap(function (arg_539) {
+          for (;;) switch (arg_539.prev = arg_539.next) {
+            case 0:
+              return arg_539.abrupt("return", Object(v_341.g)(v_340.GETHISTORYDIFFERENCEMONTH, v_341.b.POST, arg_535, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x27a068["stop"]();
+              return arg_539.stop();
           }
-        }, _0x3e3269);
-      })))["apply"](this, arguments);
+        }, v_536);
+      }))).apply(this, arguments);
     }
-    function _0x5e2488(_0x333596) {
-      return _0xd4f35d["apply"](this, arguments);
+    function v_372(arg_541) {
+      return v_373.apply(this, arguments);
     }
-    function _0xd4f35d() {
-      var _0x2e9dda = _0x570e94;
-      return (_0xd4f35d = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x2c37cb(_0x588517) {
-        var _0x1e4e5d = _0x2e9dda;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x1fd1cd) {
-          var _0x476a6f = _0x1e4e5d;
-          for (;;) switch (_0x1fd1cd["prev"] = _0x1fd1cd["next"]) {
-            case 0x0:
-              return _0x1fd1cd["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETHISTORYDIFFERENCEYEAR"], _0x4e42c7["b"]["POST"], _0x588517, {
-                "timeout": 0x23c34600
+    function v_373() {
+      return (v_373 = Object(v_339.a)(Object(v_338.a)().mark(function v_544(arg_543) {
+        return Object(v_338.a)().wrap(function (arg_547) {
+          for (;;) switch (arg_547.prev = arg_547.next) {
+            case 0:
+              return arg_547.abrupt("return", Object(v_341.g)(v_340.GETHISTORYDIFFERENCEYEAR, v_341.b.POST, arg_543, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x1fd1cd["stop"]();
+              return arg_547.stop();
           }
-        }, _0x2c37cb);
-      })))["apply"](this, arguments);
+        }, v_544);
+      }))).apply(this, arguments);
     }
-    function _0x51b7df(_0x1593c4) {
-      var _0x295551 = _0x570e94;
-      return _0x5699c3["apply"](this, arguments);
+    function v_374(arg_549) {
+      return v_375.apply(this, arguments);
     }
-    function _0x5699c3() {
-      var _0xf3b966 = _0x570e94;
-      return (_0x5699c3 = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x455ea7(_0x477c08) {
-        var _0x4a8957 = _0xf3b966;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x51f1b1) {
-          var _0x4478f0 = _0x4a8957;
-          for (;;) switch (_0x51f1b1["prev"] = _0x51f1b1["next"]) {
-            case 0x0:
-              return _0x51f1b1["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETHISTORYDIYDIFFERENCEREPORT"], _0x4e42c7["b"]["POST"], _0x477c08, {
-                "timeout": 0x23c34600
+    function v_375() {
+      return (v_375 = Object(v_339.a)(Object(v_338.a)().mark(function v_552(arg_551) {
+        return Object(v_338.a)().wrap(function (arg_555) {
+          for (;;) switch (arg_555.prev = arg_555.next) {
+            case 0:
+              return arg_555.abrupt("return", Object(v_341.g)(v_340.GETHISTORYDIYDIFFERENCEREPORT, v_341.b.POST, arg_551, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x51f1b1["stop"]();
+              return arg_555.stop();
           }
-        }, _0x455ea7);
-      })))["apply"](this, arguments);
+        }, v_552);
+      }))).apply(this, arguments);
     }
-    function _0x57fdb8(_0x350969) {
-      var _0x267995 = _0x570e94;
-      return _0x4513f9["apply"](this, arguments);
+    function v_376(arg_557) {
+      return v_377.apply(this, arguments);
     }
-    function _0x4513f9() {
-      var _0x1ab6d4 = _0x570e94;
-      return (_0x4513f9 = Object(_0x4d2c69["a"])(Object(_0x2b4e0a["a"])()["mark"](function _0x5896ad(_0x172fb4) {
-        var _0x3462e4 = a58_0xfd04;
-        return Object(_0x2b4e0a["a"])()["wrap"](function (_0x1501dd) {
-          var _0x198bdb = _0x3462e4;
-          for (;;) switch (_0x1501dd["prev"] = _0x1501dd["next"]) {
-            case 0x0:
-              return _0x1501dd["abrupt"]("return", Object(_0x4e42c7["g"])(_0x3bfb1d["GETCHARTHISTORYTRENDDATABYDATE"], _0x4e42c7["b"]["POST"], _0x172fb4, {
-                "timeout": 0x23c34600
+    function v_377() {
+      return (v_377 = Object(v_339.a)(Object(v_338.a)().mark(function v_560(arg_559) {
+        return Object(v_338.a)().wrap(function (arg_563) {
+          for (;;) switch (arg_563.prev = arg_563.next) {
+            case 0:
+              return arg_563.abrupt("return", Object(v_341.g)(v_340.GETCHARTHISTORYTRENDDATABYDATE, v_341.b.POST, arg_559, {
+                timeout: 600000000
               }));
-            case 0x1:
+            case 1:
             case "end":
-              return _0x1501dd["stop"]();
+              return arg_563.stop();
           }
-        }, _0x5896ad);
-      })))["apply"](this, arguments);
+        }, v_560);
+      }))).apply(this, arguments);
     }
   }
 }]);

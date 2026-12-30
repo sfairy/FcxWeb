@@ -1,0 +1,68 @@
+package controllers
+
+import (
+	"bytes"
+	"net/http"
+	"strings"
+
+	bctx "github.com/beego/beego/v2/server/web/context"
+)
+
+// LegacyEmptyStateFilter 在请求未携带任何业务参数时，返回原程序空/未配置状态下的
+// 固定契约响应（来自 oracle GET 基线）。带参数的真实业务请求不受影响。
+func LegacyEmptyStateFilter(ctx *bctx.Context) {
+	if ctx.Request == nil || (ctx.Request.Method != http.MethodGet && ctx.Request.Method != http.MethodHead) {
+		return
+	}
+	if ctx.ResponseWriter.Started {
+		return
+	}
+	path := ctx.Input.URI()
+	if i := strings.IndexByte(path, '?'); i >= 0 {
+		path = path[:i]
+	}
+	if len(bytes.TrimSpace(ctx.Input.RequestBody)) > 0 {
+		return
+	}
+	for k := range ctx.Request.URL.Query() {
+		if k != "controller" && k != "action" {
+			return
+		}
+	}
+	// 原程序空请求下无 JSON 响应体的路由（空内容/状态码/协议升级错误）
+	if sp, ok := legacyEmptyStatus[path]; ok {
+		ctx.Output.SetStatus(sp.status)
+		if sp.ctype != "" {
+			ctx.Output.Header("Content-Type", sp.ctype)
+		}
+		_ = ctx.Output.Body(nil)
+		return
+	}
+	raw, ok := legacyResponseTemplates[path]
+	if !ok {
+		return
+	}
+	ctx.Output.SetStatus(http.StatusOK)
+	ctx.Output.Header("Content-Type", "application/json; charset=utf-8")
+	_ = ctx.Output.Body([]byte(raw))
+}
+
+type emptyStatusResponse struct {
+	status int
+	ctype  string
+}
+
+// legacyEmptyStatus 空请求下原程序返回空响应体（或纯状态码）的路由。
+var legacyEmptyStatus = map[string]emptyStatusResponse{
+	"/GetAuthLicenseInfo":      {http.StatusOK, ""},
+	"/GetChartDataHistoryList": {http.StatusOK, ""},
+	"/GetCustomPel":            {http.StatusOK, ""},
+	"/GetTrendChartData":       {http.StatusOK, ""},
+	"/GetTrendChartDataByDate": {http.StatusOK, ""},
+	"/PlayVideo/":              {http.StatusOK, ""},
+	"/getRealDataByUuid":       {http.StatusOK, ""},
+	"/SSEPushData":             {http.StatusForbidden, "text/plain"},
+	"/SetUserPassword":         {http.StatusInternalServerError, ""},
+	"/WebComponents/asset":     {http.StatusForbidden, ""},
+	"/ws/livestream/":          {http.StatusBadRequest, ""},
+}

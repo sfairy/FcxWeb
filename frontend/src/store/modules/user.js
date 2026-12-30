@@ -1,61 +1,59 @@
 // 用户态模块：登录、令牌与当前用户信息。
-// 后端契约：POST /v1/user/login → {code, token, user:{username,name,role,admin,uuid}}
-import { userLogin, userRoutes } from "@/api/user"
+// 后端契约：POST /login {Username, password, appid} -> {code:1000, data:{token,user,permissions,...}}
+import { userLogin, getUserInfo } from "@/api/user"
 
 const TOKEN_KEY = "ism-token"
+const USER_KEY = "ism-user"
 
 const state = {
   token: localStorage.getItem(TOKEN_KEY) || "",
-  info: JSON.parse(localStorage.getItem("ism-user") || "null")
+  info: JSON.parse(localStorage.getItem(USER_KEY) || "null")
 }
 
 const mutations = {
   SET_TOKEN(state, token) {
-    state.token = token
-    if (token) {
-      localStorage.setItem(TOKEN_KEY, token)
-    } else {
-      localStorage.removeItem(TOKEN_KEY)
-    }
+    state.token = token || ""
+    if (token) localStorage.setItem(TOKEN_KEY, token)
+    else localStorage.removeItem(TOKEN_KEY)
   },
   SET_INFO(state, info) {
-    state.info = info
-    if (info) {
-      localStorage.setItem("ism-user", JSON.stringify(info))
-    } else {
-      localStorage.removeItem("ism-user")
-    }
+    state.info = info || null
+    if (info) localStorage.setItem(USER_KEY, JSON.stringify(info))
+    else localStorage.removeItem(USER_KEY)
   }
 }
 
 const actions = {
-  // login 调后端校验口令，成功后持久化令牌与用户信息
-  login({ commit }, { username, password }) {
-    return userLogin({ username, password }).then((res) => {
-      if (!res || res.code !== 0) {
+  login({ commit }, payload) {
+    const body = {
+      Username: payload.Username || payload.username,
+      password: payload.password,
+      appid: payload.appid || ""
+    }
+    return userLogin(body).then((res) => {
+      const data = res && (res.data || res)
+      if (!data || !data.token) {
         return Promise.reject(new Error((res && res.msg) || "登录失败"))
       }
-      commit("SET_TOKEN", res.token)
-      commit("SET_INFO", res.user)
-      return res
+      commit("SET_TOKEN", data.token)
+      commit("SET_INFO", data.user || {})
+      if (data.user && data.user.ProjectUUID) {
+        localStorage.setItem("ism-project", data.user.ProjectUUID)
+      }
+      return data
     })
   },
-  // loadRoutes 拉取当前用户可访问菜单树（登录白名单接口，失败回退空数组）
-  loadRoutes({ commit }) {
-    return userRoutes()
-      .then((res) => (res && res.code === 0 && res.data) || [])
-      .catch(() => [])
+  fetchInfo({ commit }) {
+    return getUserInfo().then((res) => {
+      const info = res && res.data
+      if (info) commit("SET_INFO", info)
+      return info
+    })
   },
-  // logout 清空本地登录态并跳转登录页
   logout({ commit }) {
     commit("SET_TOKEN", "")
     commit("SET_INFO", null)
   }
 }
 
-export default {
-  namespaced: true,
-  state,
-  mutations,
-  actions
-}
+export default { namespaced: true, state, mutations, actions }

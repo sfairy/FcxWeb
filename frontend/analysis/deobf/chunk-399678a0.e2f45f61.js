@@ -1,1379 +1,1198 @@
-var a60_0xe88e39 = function () {
-    var _0x4d2b9d = !![];
-    return function (_0x1f0fc7, _0x1becfc) {
-      var _0x2de206 = _0x4d2b9d ? function () {
-        if (_0x1becfc) {
-          var _0x50c6da = _0x1becfc["apply"](_0x1f0fc7, arguments);
-          return _0x1becfc = null, _0x50c6da;
-        }
-      } : function () {};
-      return _0x4d2b9d = ![], _0x2de206;
-    };
-  }(),
-  a60_0x32688c = a60_0xe88e39(this, function () {
-    var _0x432f13 = a60_0x2f4a,
-      _0x46464e = function () {
-        var _0x515376 = a60_0x2f4a,
-          _0x17e977;
-        try {
-          _0x17e977 = Function("return (function() " + "{}.constructor(\"return this\")( )" + ");")();
-        } catch (_0x16d5e7) {
-          _0x17e977 = window;
-        }
-        return _0x17e977;
-      },
-      _0x3cc95f = _0x46464e(),
-      _0x3f43bf = _0x3cc95f["console"] = _0x3cc95f["console"] || {},
-      _0xd108be = ["log", "warn", "info", "error", "exception", "table", "trace"];
-    for (var _0x53c0a7 = 0x0; _0x53c0a7 < _0xd108be["length"]; _0x53c0a7++) {
-      var _0x450c47 = a60_0xe88e39["constructor"]["prototype"]["bind"](a60_0xe88e39),
-        _0x55df3e = _0xd108be[_0x53c0a7],
-        _0x145955 = _0x3f43bf[_0x55df3e] || _0x450c47;
-      _0x450c47["__proto__"] = a60_0xe88e39["bind"](a60_0xe88e39), _0x450c47["toString"] = _0x145955["toString"]["bind"](_0x145955), _0x3f43bf[_0x55df3e] = _0x450c47;
-    }
-  });
-a60_0x32688c(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"]([["chunk-399678a0"], {
-  "2a48": function (_0x21cc96, _0xf55183, _0x216886) {
+(window.webpackJsonp = window.webpackJsonp || []).push([["chunk-399678a0"], {
+  "2a48": function (arg_1, arg_2, arg_3) {
     'use strict';
 
-    var _0x4c3274 = a60_0x1df518;
-    _0x216886["d"](_0xf55183, "s", function () {
-      return _0x3506e0;
-    }), _0x216886["d"](_0xf55183, "p", function () {
-      return _0x462f7f;
-    }), _0x216886["d"](_0xf55183, "n", function () {
-      return _0x4c35cd;
-    }), _0x216886["d"](_0xf55183, "j", function () {
-      return _0xbe9445;
-    }), _0x216886["d"](_0xf55183, "k", function () {
-      return _0x1a5fda;
-    }), _0x216886["d"](_0xf55183, "d", function () {
-      return _0x153b7c;
-    }), _0x216886["d"](_0xf55183, "l", function () {
-      return _0x5526e4;
-    }), _0x216886["d"](_0xf55183, "g", function () {
-      return _0x3dae1f;
-    }), _0x216886["d"](_0xf55183, "m", function () {
-      return _0x57441a;
-    }), _0x216886["d"](_0xf55183, "f", function () {
-      return _0x59e91b;
-    }), _0x216886["d"](_0xf55183, "q", function () {
-      return _0x414d5f;
-    }), _0x216886["d"](_0xf55183, "o", function () {
-      return _0x2ba618;
-    }), _0x216886["d"](_0xf55183, "i", function () {
-      return _0x51ad39;
-    }), _0x216886["d"](_0xf55183, "h", function () {
-      return _0xec08c4;
-    }), _0x216886["d"](_0xf55183, "t", function () {
-      return _0x4b109c;
-    }), _0x216886["d"](_0xf55183, "r", function () {
-      return _0x14fb13;
-    }), _0x216886["d"](_0xf55183, "e", function () {
-      return _0x4541b9;
-    }), _0x216886["d"](_0xf55183, "c", function () {
-      return _0xda64e1;
-    }), _0x216886["d"](_0xf55183, "b", function () {
-      return _0x4715af;
-    }), _0x216886["d"](_0xf55183, "a", function () {
-      return _0x16d7c3;
+    arg_3.d(arg_2, "s", function () {
+      return v_8;
+    }), arg_3.d(arg_2, "p", function () {
+      return v_10;
+    }), arg_3.d(arg_2, "n", function () {
+      return v_12;
+    }), arg_3.d(arg_2, "j", function () {
+      return v_14;
+    }), arg_3.d(arg_2, "k", function () {
+      return v_16;
+    }), arg_3.d(arg_2, "d", function () {
+      return v_18;
+    }), arg_3.d(arg_2, "l", function () {
+      return v_20;
+    }), arg_3.d(arg_2, "g", function () {
+      return v_22;
+    }), arg_3.d(arg_2, "m", function () {
+      return v_24;
+    }), arg_3.d(arg_2, "f", function () {
+      return v_26;
+    }), arg_3.d(arg_2, "q", function () {
+      return v_28;
+    }), arg_3.d(arg_2, "o", function () {
+      return v_30;
+    }), arg_3.d(arg_2, "i", function () {
+      return v_32;
+    }), arg_3.d(arg_2, "h", function () {
+      return v_34;
+    }), arg_3.d(arg_2, "t", function () {
+      return v_36;
+    }), arg_3.d(arg_2, "r", function () {
+      return v_38;
+    }), arg_3.d(arg_2, "e", function () {
+      return v_40;
+    }), arg_3.d(arg_2, "c", function () {
+      return v_42;
+    }), arg_3.d(arg_2, "b", function () {
+      return v_44;
+    }), arg_3.d(arg_2, "a", function () {
+      return v_46;
     });
-    var _0x10606c = _0x216886("c7eb"),
-      _0x206411 = _0x216886("1da1"),
-      _0x368d89 = _0x216886("7424"),
-      _0x2ee0b7 = _0x216886("b775");
-    function _0x3506e0(_0x59f610) {
-      return _0x359d5a["apply"](this, arguments);
+    var v_4 = arg_3("c7eb"),
+      v_5 = arg_3("1da1"),
+      v_6 = arg_3("7424"),
+      v_7 = arg_3("b775");
+    function v_8(arg_95) {
+      return v_9.apply(this, arguments);
     }
-    function _0x359d5a() {
-      var _0x5b16e1 = _0x4c3274;
-      return (_0x359d5a = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x4e755c(_0x2981a4) {
-        var _0x4be42b = _0x5b16e1;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x116a74) {
-          var _0x3b7622 = _0x4be42b;
-          for (;;) switch (_0x116a74["prev"] = _0x116a74["next"]) {
-            case 0x0:
-              return _0x116a74["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["VIDEOLIST"], _0x2ee0b7["b"]["POST"], _0x2981a4));
-            case 0x1:
+    function v_9() {
+      return (v_9 = Object(v_5.a)(Object(v_4.a)().mark(function v_98(arg_97) {
+        return Object(v_4.a)().wrap(function (arg_101) {
+          for (;;) switch (arg_101.prev = arg_101.next) {
+            case 0:
+              return arg_101.abrupt("return", Object(v_7.g)(v_6.VIDEOLIST, v_7.b.POST, arg_97));
+            case 1:
             case "end":
-              return _0x116a74["stop"]();
+              return arg_101.stop();
           }
-        }, _0x4e755c);
-      })))["apply"](this, arguments);
+        }, v_98);
+      }))).apply(this, arguments);
     }
-    function _0x462f7f() {
-      var _0xf460dd = _0x4c3274;
-      return _0x4b1e7e["apply"](this, arguments);
+    function v_10() {
+      return v_11.apply(this, arguments);
     }
-    function _0x4b1e7e() {
-      var _0x3f02a3 = _0x4c3274;
-      return (_0x4b1e7e = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x348708() {
-        return Object(_0x10606c["a"])()["wrap"](function (_0x9b4b1f) {
-          var _0x2e3ad4 = a60_0x2f4a;
-          for (;;) switch (_0x9b4b1f["prev"] = _0x9b4b1f["next"]) {
-            case 0x0:
-              return _0x9b4b1f["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["VIDEOANALYSISMODELLIST"], _0x2ee0b7["b"]["POST"]));
-            case 0x1:
+    function v_11() {
+      return (v_11 = Object(v_5.a)(Object(v_4.a)().mark(function v_103() {
+        return Object(v_4.a)().wrap(function (arg_105) {
+          for (;;) switch (arg_105.prev = arg_105.next) {
+            case 0:
+              return arg_105.abrupt("return", Object(v_7.g)(v_6.VIDEOANALYSISMODELLIST, v_7.b.POST));
+            case 1:
             case "end":
-              return _0x9b4b1f["stop"]();
+              return arg_105.stop();
           }
-        }, _0x348708);
-      })))["apply"](this, arguments);
+        }, v_103);
+      }))).apply(this, arguments);
     }
-    function _0x4c35cd(_0x43c23e) {
-      var _0x4d4f9c = _0x4c3274;
-      return _0x565ae3["apply"](this, arguments);
+    function v_12(arg_107) {
+      return v_13.apply(this, arguments);
     }
-    function _0x565ae3() {
-      var _0x8ba526 = _0x4c3274;
-      return (_0x565ae3 = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x1ae418(_0x3cdcdd) {
-        var _0x31e59e = _0x8ba526;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x27e42e) {
-          var _0x107106 = _0x31e59e;
-          for (;;) switch (_0x27e42e["prev"] = _0x27e42e["next"]) {
-            case 0x0:
-              return _0x27e42e["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["VIDEOANALYSISMODELUPLOAD"], _0x2ee0b7["b"]["POST"], _0x3cdcdd));
-            case 0x1:
+    function v_13() {
+      return (v_13 = Object(v_5.a)(Object(v_4.a)().mark(function v_110(arg_109) {
+        return Object(v_4.a)().wrap(function (arg_113) {
+          for (;;) switch (arg_113.prev = arg_113.next) {
+            case 0:
+              return arg_113.abrupt("return", Object(v_7.g)(v_6.VIDEOANALYSISMODELUPLOAD, v_7.b.POST, arg_109));
+            case 1:
             case "end":
-              return _0x27e42e["stop"]();
+              return arg_113.stop();
           }
-        }, _0x1ae418);
-      })))["apply"](this, arguments);
+        }, v_110);
+      }))).apply(this, arguments);
     }
-    function _0xbe9445(_0x2d1447) {
-      var _0x1dcce2 = _0x4c3274;
-      return _0x582a42["apply"](this, arguments);
+    function v_14(arg_115) {
+      return v_15.apply(this, arguments);
     }
-    function _0x582a42() {
-      var _0x5d0623 = _0x4c3274;
-      return (_0x582a42 = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x100b51(_0x50e679) {
-        var _0x568cf1 = _0x5d0623;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x55ee85) {
-          var _0x5ce7cf = _0x568cf1;
-          for (;;) switch (_0x55ee85["prev"] = _0x55ee85["next"]) {
-            case 0x0:
-              return _0x55ee85["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["VIDEOANALYSISMODELENABLE"], _0x2ee0b7["b"]["POST"], _0x50e679));
-            case 0x1:
+    function v_15() {
+      return (v_15 = Object(v_5.a)(Object(v_4.a)().mark(function v_118(arg_117) {
+        return Object(v_4.a)().wrap(function (arg_121) {
+          for (;;) switch (arg_121.prev = arg_121.next) {
+            case 0:
+              return arg_121.abrupt("return", Object(v_7.g)(v_6.VIDEOANALYSISMODELENABLE, v_7.b.POST, arg_117));
+            case 1:
             case "end":
-              return _0x55ee85["stop"]();
+              return arg_121.stop();
           }
-        }, _0x100b51);
-      })))["apply"](this, arguments);
+        }, v_118);
+      }))).apply(this, arguments);
     }
-    function _0x1a5fda(_0x5aa505) {
-      return _0x2d8d35["apply"](this, arguments);
+    function v_16(arg_123) {
+      return v_17.apply(this, arguments);
     }
-    function _0x2d8d35() {
-      var _0x9f5d0 = _0x4c3274;
-      return (_0x2d8d35 = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x30e331(_0x23c587) {
-        var _0x300440 = a60_0x2f4a;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x351bb8) {
-          var _0x837c32 = _0x300440;
-          for (;;) switch (_0x351bb8["prev"] = _0x351bb8["next"]) {
-            case 0x0:
-              return _0x351bb8["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["VIDEOANALYSISMODELSETTINGS"], _0x2ee0b7["b"]["POST"], _0x23c587));
-            case 0x1:
+    function v_17() {
+      return (v_17 = Object(v_5.a)(Object(v_4.a)().mark(function v_126(arg_125) {
+        return Object(v_4.a)().wrap(function (arg_129) {
+          for (;;) switch (arg_129.prev = arg_129.next) {
+            case 0:
+              return arg_129.abrupt("return", Object(v_7.g)(v_6.VIDEOANALYSISMODELSETTINGS, v_7.b.POST, arg_125));
+            case 1:
             case "end":
-              return _0x351bb8["stop"]();
+              return arg_129.stop();
           }
-        }, _0x30e331);
-      })))["apply"](this, arguments);
+        }, v_126);
+      }))).apply(this, arguments);
     }
-    function _0x153b7c(_0x4a1a2b) {
-      return _0x43a021["apply"](this, arguments);
+    function v_18(arg_131) {
+      return v_19.apply(this, arguments);
     }
-    function _0x43a021() {
-      var _0x56175a = _0x4c3274;
-      return (_0x43a021 = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x5d076e(_0x81ee28) {
-        var _0x2ee426 = _0x56175a;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x29edaa) {
-          var _0x40a604 = _0x2ee426;
-          for (;;) switch (_0x29edaa["prev"] = _0x29edaa["next"]) {
-            case 0x0:
-              return _0x29edaa["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["VIDEOANALYSISMODELDELETE"], _0x2ee0b7["b"]["POST"], _0x81ee28));
-            case 0x1:
+    function v_19() {
+      return (v_19 = Object(v_5.a)(Object(v_4.a)().mark(function v_134(arg_133) {
+        return Object(v_4.a)().wrap(function (arg_137) {
+          for (;;) switch (arg_137.prev = arg_137.next) {
+            case 0:
+              return arg_137.abrupt("return", Object(v_7.g)(v_6.VIDEOANALYSISMODELDELETE, v_7.b.POST, arg_133));
+            case 1:
             case "end":
-              return _0x29edaa["stop"]();
+              return arg_137.stop();
           }
-        }, _0x5d076e);
-      })))["apply"](this, arguments);
+        }, v_134);
+      }))).apply(this, arguments);
     }
-    function _0x5526e4(_0x439c36) {
-      return _0x5deb1e["apply"](this, arguments);
+    function v_20(arg_139) {
+      return v_21.apply(this, arguments);
     }
-    function _0x5deb1e() {
-      var _0x33c778 = _0x4c3274;
-      return (_0x5deb1e = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x437144(_0x4b6394) {
-        var _0x50d0cf = _0x33c778;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x397520) {
-          var _0xfb99e5 = _0x50d0cf;
-          for (;;) switch (_0x397520["prev"] = _0x397520["next"]) {
-            case 0x0:
-              return _0x397520["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["VIDEOANALYSISCHANNELMODELS"], _0x2ee0b7["b"]["POST"], _0x4b6394));
-            case 0x1:
+    function v_21() {
+      return (v_21 = Object(v_5.a)(Object(v_4.a)().mark(function v_142(arg_141) {
+        return Object(v_4.a)().wrap(function (arg_145) {
+          for (;;) switch (arg_145.prev = arg_145.next) {
+            case 0:
+              return arg_145.abrupt("return", Object(v_7.g)(v_6.VIDEOANALYSISCHANNELMODELS, v_7.b.POST, arg_141));
+            case 1:
             case "end":
-              return _0x397520["stop"]();
+              return arg_145.stop();
           }
-        }, _0x437144);
-      })))["apply"](this, arguments);
+        }, v_142);
+      }))).apply(this, arguments);
     }
-    function _0x3dae1f(_0xd8e318) {
-      var _0x4c25f9 = _0x4c3274;
-      return _0x440637["apply"](this, arguments);
+    function v_22(arg_147) {
+      return v_23.apply(this, arguments);
     }
-    function _0x440637() {
-      var _0x61f0ce = _0x4c3274;
-      return (_0x440637 = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x2c8030(_0x357f0c) {
-        var _0x42ecc7 = _0x61f0ce;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x52caae) {
-          var _0x40e5e8 = _0x42ecc7;
-          for (;;) switch (_0x52caae["prev"] = _0x52caae["next"]) {
-            case 0x0:
-              return _0x52caae["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["HISTORYVIDEOLIST"], _0x2ee0b7["b"]["POST"], _0x357f0c));
-            case 0x1:
+    function v_23() {
+      return (v_23 = Object(v_5.a)(Object(v_4.a)().mark(function v_150(arg_149) {
+        return Object(v_4.a)().wrap(function (arg_153) {
+          for (;;) switch (arg_153.prev = arg_153.next) {
+            case 0:
+              return arg_153.abrupt("return", Object(v_7.g)(v_6.HISTORYVIDEOLIST, v_7.b.POST, arg_149));
+            case 1:
             case "end":
-              return _0x52caae["stop"]();
+              return arg_153.stop();
           }
-        }, _0x2c8030);
-      })))["apply"](this, arguments);
+        }, v_150);
+      }))).apply(this, arguments);
     }
-    function _0x57441a(_0x49292c) {
-      var _0x1399d4 = _0x4c3274;
-      return _0xd470c5["apply"](this, arguments);
+    function v_24(arg_155) {
+      return v_25.apply(this, arguments);
     }
-    function _0xd470c5() {
-      var _0x23df03 = _0x4c3274;
-      return (_0xd470c5 = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0xd70222(_0x2c0917) {
-        var _0x592ce8 = _0x23df03;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x2a9bb4) {
-          var _0x3a52dd = _0x592ce8;
-          for (;;) switch (_0x2a9bb4["prev"] = _0x2a9bb4["next"]) {
-            case 0x0:
-              return _0x2a9bb4["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["SNAPHISTORYIMAGESLIST"], _0x2ee0b7["b"]["POST"], _0x2c0917));
-            case 0x1:
+    function v_25() {
+      return (v_25 = Object(v_5.a)(Object(v_4.a)().mark(function v_158(arg_157) {
+        return Object(v_4.a)().wrap(function (arg_161) {
+          for (;;) switch (arg_161.prev = arg_161.next) {
+            case 0:
+              return arg_161.abrupt("return", Object(v_7.g)(v_6.SNAPHISTORYIMAGESLIST, v_7.b.POST, arg_157));
+            case 1:
             case "end":
-              return _0x2a9bb4["stop"]();
+              return arg_161.stop();
           }
-        }, _0xd70222);
-      })))["apply"](this, arguments);
+        }, v_158);
+      }))).apply(this, arguments);
     }
-    function _0x59e91b(_0x48398b) {
-      var _0x26a907 = _0x4c3274;
-      return _0x11d0af["apply"](this, arguments);
+    function v_26(arg_163) {
+      return v_27.apply(this, arguments);
     }
-    function _0x11d0af() {
-      var _0x289954 = _0x4c3274;
-      return (_0x11d0af = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x18976e(_0x2ae0d1) {
-        var _0x49f524 = _0x289954;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x43da49) {
-          var _0x9a2724 = _0x49f524;
-          for (;;) switch (_0x43da49["prev"] = _0x43da49["next"]) {
-            case 0x0:
-              return _0x43da49["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["HISTORYIMAGESLIST"], _0x2ee0b7["b"]["POST"], _0x2ae0d1));
-            case 0x1:
+    function v_27() {
+      return (v_27 = Object(v_5.a)(Object(v_4.a)().mark(function v_166(arg_165) {
+        return Object(v_4.a)().wrap(function (arg_169) {
+          for (;;) switch (arg_169.prev = arg_169.next) {
+            case 0:
+              return arg_169.abrupt("return", Object(v_7.g)(v_6.HISTORYIMAGESLIST, v_7.b.POST, arg_165));
+            case 1:
             case "end":
-              return _0x43da49["stop"]();
+              return arg_169.stop();
           }
-        }, _0x18976e);
-      })))["apply"](this, arguments);
+        }, v_166);
+      }))).apply(this, arguments);
     }
-    function _0x414d5f(_0x5b2da9) {
-      var _0xb3f7af = _0x4c3274;
-      return _0x257de6["apply"](this, arguments);
+    function v_28(arg_171) {
+      return v_29.apply(this, arguments);
     }
-    function _0x257de6() {
-      var _0x5adac1 = _0x4c3274;
-      return (_0x257de6 = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x1ab4da(_0x6c7799) {
-        var _0x20fca6 = _0x5adac1;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x20abc4) {
-          var _0x68a43e = _0x20fca6;
-          for (;;) switch (_0x20abc4["prev"] = _0x20abc4["next"]) {
-            case 0x0:
-              return _0x20abc4["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["VIDEODEL"], _0x2ee0b7["b"]["POST"], _0x6c7799));
-            case 0x1:
+    function v_29() {
+      return (v_29 = Object(v_5.a)(Object(v_4.a)().mark(function v_174(arg_173) {
+        return Object(v_4.a)().wrap(function (arg_177) {
+          for (;;) switch (arg_177.prev = arg_177.next) {
+            case 0:
+              return arg_177.abrupt("return", Object(v_7.g)(v_6.VIDEODEL, v_7.b.POST, arg_173));
+            case 1:
             case "end":
-              return _0x20abc4["stop"]();
+              return arg_177.stop();
           }
-        }, _0x1ab4da);
-      })))["apply"](this, arguments);
+        }, v_174);
+      }))).apply(this, arguments);
     }
-    function _0x2ba618(_0xad22d) {
-      var _0x5295d7 = _0x4c3274;
-      return _0x151b0a["apply"](this, arguments);
+    function v_30(arg_179) {
+      return v_31.apply(this, arguments);
     }
-    function _0x151b0a() {
-      var _0x11d311 = _0x4c3274;
-      return (_0x151b0a = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x5dc473(_0x109fc5) {
-        var _0xe0578e = _0x11d311;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x2ce02d) {
-          var _0x55d9f4 = _0xe0578e;
-          for (;;) switch (_0x2ce02d["prev"] = _0x2ce02d["next"]) {
-            case 0x0:
-              return _0x2ce02d["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["VIDEOADD"], _0x2ee0b7["b"]["POST"], _0x109fc5));
-            case 0x1:
+    function v_31() {
+      return (v_31 = Object(v_5.a)(Object(v_4.a)().mark(function v_182(arg_181) {
+        return Object(v_4.a)().wrap(function (arg_185) {
+          for (;;) switch (arg_185.prev = arg_185.next) {
+            case 0:
+              return arg_185.abrupt("return", Object(v_7.g)(v_6.VIDEOADD, v_7.b.POST, arg_181));
+            case 1:
             case "end":
-              return _0x2ce02d["stop"]();
+              return arg_185.stop();
           }
-        }, _0x5dc473);
-      })))["apply"](this, arguments);
+        }, v_182);
+      }))).apply(this, arguments);
     }
-    function _0x51ad39() {
-      var _0x74d241 = _0x4c3274;
-      return _0x3c256c["apply"](this, arguments);
+    function v_32() {
+      return v_33.apply(this, arguments);
     }
-    function _0x3c256c() {
-      var _0x319161 = _0x4c3274;
-      return (_0x3c256c = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x592912() {
-        return Object(_0x10606c["a"])()["wrap"](function (_0x32457d) {
-          var _0x5f423f = a60_0x2f4a;
-          for (;;) switch (_0x32457d["prev"] = _0x32457d["next"]) {
-            case 0x0:
-              return _0x32457d["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["LOCALCAMERALIST"], _0x2ee0b7["b"]["POST"]));
-            case 0x1:
+    function v_33() {
+      return (v_33 = Object(v_5.a)(Object(v_4.a)().mark(function v_187() {
+        return Object(v_4.a)().wrap(function (arg_189) {
+          for (;;) switch (arg_189.prev = arg_189.next) {
+            case 0:
+              return arg_189.abrupt("return", Object(v_7.g)(v_6.LOCALCAMERALIST, v_7.b.POST));
+            case 1:
             case "end":
-              return _0x32457d["stop"]();
+              return arg_189.stop();
           }
-        }, _0x592912);
-      })))["apply"](this, arguments);
+        }, v_187);
+      }))).apply(this, arguments);
     }
-    function _0xec08c4(_0x569154) {
-      var _0x43b677 = _0x4c3274;
-      return _0x4665bd["apply"](this, arguments);
+    function v_34(arg_191) {
+      return v_35.apply(this, arguments);
     }
-    function _0x4665bd() {
-      var _0x3a29f1 = _0x4c3274;
-      return (_0x4665bd = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x382f5b(_0x27bdb8) {
-        var _0x1b2c71 = _0x3a29f1;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x40e512) {
-          var _0x32670e = _0x1b2c71;
-          for (;;) switch (_0x40e512["prev"] = _0x40e512["next"]) {
-            case 0x0:
-              return _0x40e512["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["LOCALCAMERAADD"], _0x2ee0b7["b"]["POST"], _0x27bdb8));
-            case 0x1:
+    function v_35() {
+      return (v_35 = Object(v_5.a)(Object(v_4.a)().mark(function v_194(arg_193) {
+        return Object(v_4.a)().wrap(function (arg_197) {
+          for (;;) switch (arg_197.prev = arg_197.next) {
+            case 0:
+              return arg_197.abrupt("return", Object(v_7.g)(v_6.LOCALCAMERAADD, v_7.b.POST, arg_193));
+            case 1:
             case "end":
-              return _0x40e512["stop"]();
+              return arg_197.stop();
           }
-        }, _0x382f5b);
-      })))["apply"](this, arguments);
+        }, v_194);
+      }))).apply(this, arguments);
     }
-    function _0x4b109c(_0x398115) {
-      var _0x23fe1a = _0x4c3274;
-      return _0x2fbace["apply"](this, arguments);
+    function v_36(arg_199) {
+      return v_37.apply(this, arguments);
     }
-    function _0x2fbace() {
-      var _0x41492e = _0x4c3274;
-      return (_0x2fbace = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x45fb59(_0x3e96d2) {
-        var _0x1c4297 = _0x41492e;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x5253ed) {
-          var _0x3ec59b = _0x1c4297;
-          for (;;) switch (_0x5253ed["prev"] = _0x5253ed["next"]) {
-            case 0x0:
-              return _0x5253ed["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["VIDEORECORDSETTING"], _0x2ee0b7["b"]["POST"], _0x3e96d2));
-            case 0x1:
+    function v_37() {
+      return (v_37 = Object(v_5.a)(Object(v_4.a)().mark(function v_202(arg_201) {
+        return Object(v_4.a)().wrap(function (arg_205) {
+          for (;;) switch (arg_205.prev = arg_205.next) {
+            case 0:
+              return arg_205.abrupt("return", Object(v_7.g)(v_6.VIDEORECORDSETTING, v_7.b.POST, arg_201));
+            case 1:
             case "end":
-              return _0x5253ed["stop"]();
+              return arg_205.stop();
           }
-        }, _0x45fb59);
-      })))["apply"](this, arguments);
+        }, v_202);
+      }))).apply(this, arguments);
     }
-    function _0x14fb13(_0x802bcd) {
-      return _0xdfb071["apply"](this, arguments);
+    function v_38(arg_207) {
+      return v_39.apply(this, arguments);
     }
-    function _0xdfb071() {
-      var _0x5ab18d = _0x4c3274;
-      return (_0xdfb071 = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x1e65fa(_0x331166) {
-        var _0x496ecb = _0x5ab18d;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x368c0f) {
-          var _0x976ff2 = _0x496ecb;
-          for (;;) switch (_0x368c0f["prev"] = _0x368c0f["next"]) {
-            case 0x0:
-              return _0x368c0f["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["VIDEOEDIT"], _0x2ee0b7["b"]["POST"], _0x331166));
-            case 0x1:
+    function v_39() {
+      return (v_39 = Object(v_5.a)(Object(v_4.a)().mark(function v_210(arg_209) {
+        return Object(v_4.a)().wrap(function (arg_213) {
+          for (;;) switch (arg_213.prev = arg_213.next) {
+            case 0:
+              return arg_213.abrupt("return", Object(v_7.g)(v_6.VIDEOEDIT, v_7.b.POST, arg_209));
+            case 1:
             case "end":
-              return _0x368c0f["stop"]();
+              return arg_213.stop();
           }
-        }, _0x1e65fa);
-      })))["apply"](this, arguments);
+        }, v_210);
+      }))).apply(this, arguments);
     }
-    function _0x4541b9(_0x4fad0c) {
-      var _0x13843b = _0x4c3274;
-      return _0x391813["apply"](this, arguments);
+    function v_40(arg_215) {
+      return v_41.apply(this, arguments);
     }
-    function _0x391813() {
-      var _0x522b5f = _0x4c3274;
-      return (_0x391813 = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x23dbba(_0x39fe9f) {
-        var _0x3bd7e5 = _0x522b5f;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x50a509) {
-          var _0x2b912d = _0x3bd7e5;
-          for (;;) switch (_0x50a509["prev"] = _0x50a509["next"]) {
-            case 0x0:
-              return _0x50a509["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["GETVIDEOSTATUS"], _0x2ee0b7["b"]["POST"], _0x39fe9f));
-            case 0x1:
+    function v_41() {
+      return (v_41 = Object(v_5.a)(Object(v_4.a)().mark(function v_218(arg_217) {
+        return Object(v_4.a)().wrap(function (arg_221) {
+          for (;;) switch (arg_221.prev = arg_221.next) {
+            case 0:
+              return arg_221.abrupt("return", Object(v_7.g)(v_6.GETVIDEOSTATUS, v_7.b.POST, arg_217));
+            case 1:
             case "end":
-              return _0x50a509["stop"]();
+              return arg_221.stop();
           }
-        }, _0x23dbba);
-      })))["apply"](this, arguments);
+        }, v_218);
+      }))).apply(this, arguments);
     }
-    function _0xda64e1(_0x4fad0b) {
-      var _0x21a675 = _0x4c3274;
-      return _0x2b4e22["apply"](this, arguments);
+    function v_42(arg_223) {
+      return v_43.apply(this, arguments);
     }
-    function _0x2b4e22() {
-      var _0x5e8c7e = _0x4c3274;
-      return (_0x2b4e22 = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x427424(_0x3db17b) {
-        var _0x1062d7 = _0x5e8c7e;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x152cfd) {
-          var _0x196239 = _0x1062d7;
-          for (;;) switch (_0x152cfd["prev"] = _0x152cfd["next"]) {
-            case 0x0:
-              return _0x152cfd["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["SETVIDEOSTOPORSTART"], _0x2ee0b7["b"]["POST"], _0x3db17b));
-            case 0x1:
+    function v_43() {
+      return (v_43 = Object(v_5.a)(Object(v_4.a)().mark(function v_226(arg_225) {
+        return Object(v_4.a)().wrap(function (arg_229) {
+          for (;;) switch (arg_229.prev = arg_229.next) {
+            case 0:
+              return arg_229.abrupt("return", Object(v_7.g)(v_6.SETVIDEOSTOPORSTART, v_7.b.POST, arg_225));
+            case 1:
             case "end":
-              return _0x152cfd["stop"]();
+              return arg_229.stop();
           }
-        }, _0x427424);
-      })))["apply"](this, arguments);
+        }, v_226);
+      }))).apply(this, arguments);
     }
-    function _0x4715af(_0x44b0ad) {
-      var _0x10dc6a = _0x4c3274;
-      return _0x3a388c["apply"](this, arguments);
+    function v_44(arg_231) {
+      return v_45.apply(this, arguments);
     }
-    function _0x3a388c() {
-      var _0x4024ad = _0x4c3274;
-      return (_0x3a388c = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x36ac02(_0x27cdba) {
-        var _0x4a06a8 = _0x4024ad;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x40ff26) {
-          var _0x4540df = _0x4a06a8;
-          for (;;) switch (_0x40ff26["prev"] = _0x40ff26["next"]) {
-            case 0x0:
-              return _0x40ff26["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["PTZCONTROL"], _0x2ee0b7["b"]["POST"], _0x27cdba));
-            case 0x1:
+    function v_45() {
+      return (v_45 = Object(v_5.a)(Object(v_4.a)().mark(function v_234(arg_233) {
+        return Object(v_4.a)().wrap(function (arg_237) {
+          for (;;) switch (arg_237.prev = arg_237.next) {
+            case 0:
+              return arg_237.abrupt("return", Object(v_7.g)(v_6.PTZCONTROL, v_7.b.POST, arg_233));
+            case 1:
             case "end":
-              return _0x40ff26["stop"]();
+              return arg_237.stop();
           }
-        }, _0x36ac02);
-      })))["apply"](this, arguments);
+        }, v_234);
+      }))).apply(this, arguments);
     }
-    function _0x16d7c3(_0x282e0b) {
-      var _0x596ead = _0x4c3274;
-      return _0x303742["apply"](this, arguments);
+    function v_46(arg_239) {
+      return v_47.apply(this, arguments);
     }
-    function _0x303742() {
-      var _0x58b7ad = _0x4c3274;
-      return (_0x303742 = Object(_0x206411["a"])(Object(_0x10606c["a"])()["mark"](function _0x44591c(_0x220163) {
-        var _0x182273 = _0x58b7ad;
-        return Object(_0x10606c["a"])()["wrap"](function (_0x10472e) {
-          var _0x1b26b8 = _0x182273;
-          for (;;) switch (_0x10472e["prev"] = _0x10472e["next"]) {
-            case 0x0:
-              return _0x10472e["abrupt"]("return", Object(_0x2ee0b7["g"])(_0x368d89["GETGB28181VIDEOLIST"], _0x2ee0b7["b"]["POST"], _0x220163));
-            case 0x1:
+    function v_47() {
+      return (v_47 = Object(v_5.a)(Object(v_4.a)().mark(function v_242(arg_241) {
+        return Object(v_4.a)().wrap(function (arg_245) {
+          for (;;) switch (arg_245.prev = arg_245.next) {
+            case 0:
+              return arg_245.abrupt("return", Object(v_7.g)(v_6.GETGB28181VIDEOLIST, v_7.b.POST, arg_241));
+            case 1:
             case "end":
-              return _0x10472e["stop"]();
+              return arg_245.stop();
           }
-        }, _0x44591c);
-      })))["apply"](this, arguments);
+        }, v_242);
+      }))).apply(this, arguments);
     }
   },
-  0xd1a: function (_0x50be30, _0x1b6846, _0x2f092e) {
+  3354: function (arg_247, arg_248, arg_249) {
     'use strict';
 
-    var _0x5b842e = a60_0x1df518;
-    _0x2f092e["d"](_0x1b6846, "c", function () {
-      return _0x3c9c2e;
-    }), _0x2f092e["d"](_0x1b6846, "b", function () {
-      return _0x4ba8d4;
-    }), _0x2f092e["d"](_0x1b6846, "a", function () {
-      return _0xac761a;
-    }), _0x2f092e["d"](_0x1b6846, "d", function () {
-      return _0xcad99b;
-    }), _0x2f092e("99af"), _0x2f092e("a15b"), _0x2f092e("d81d"), _0x2f092e("d3b7"), _0x2f092e("ac1f"), _0x2f092e("00b4"), _0x2f092e("25f0"), _0x2f092e("3ca3"), _0x2f092e("466d"), _0x2f092e("5319"), _0x2f092e("841c"), _0x2f092e("a573"), _0x2f092e("ddb0"), _0x2f092e("2b3d"), _0x2f092e("bf19"), _0x2f092e("9861"), _0x2f092e("88a7"), _0x2f092e("271a"), _0x2f092e("5494");
-    function _0x1c60ff() {
-      var _0x3f39d6 = _0x5b842e;
-      return "undefined" != typeof window && "https:" === window["location"]["protocol"];
+    arg_249.d(arg_248, "c", function () {
+      return v_252;
+    }), arg_249.d(arg_248, "b", function () {
+      return v_253;
+    }), arg_249.d(arg_248, "a", function () {
+      return v_254;
+    }), arg_249.d(arg_248, "d", function () {
+      return v_255;
+    }), arg_249("99af"), arg_249("a15b"), arg_249("d81d"), arg_249("d3b7"), arg_249("ac1f"), arg_249("00b4"), arg_249("25f0"), arg_249("3ca3"), arg_249("466d"), arg_249("5319"), arg_249("841c"), arg_249("a573"), arg_249("ddb0"), arg_249("2b3d"), arg_249("bf19"), arg_249("9861"), arg_249("88a7"), arg_249("271a"), arg_249("5494");
+    function v_250() {
+      return "undefined" != typeof window && "https:" === window.location.protocol;
     }
-    function _0x398d0c(_0x248029) {
-      var _0x7a10df = _0x5b842e;
-      return String(_0x248029 || "")["replace"](/\/+$/, "");
+    function v_251(arg_265) {
+      return String(arg_265 || "").replace(/\/+$/, "");
     }
-    function _0x3c9c2e(_0x2f753e, _0x178938) {
-      var _0x135e95 = _0x5b842e,
-        _0x51f25c = _0x398d0c(_0x2f753e || window["location"]["host"])["replace"](/^(?:webrtcs?|https?):\/\//i, ""),
-        _0x3c814d = _0x1c60ff() ? "webrtcs" : "webrtc";
-      return ""["concat"](_0x3c814d, "://")["concat"](_0x51f25c, "/webrtcstream/")["concat"](encodeURIComponent(_0x178938));
+    function v_252(arg_267, arg_268) {
+      var v_269 = v_251(arg_267 || window.location.host).replace(/^(?:webrtcs?|https?):\/\//i, ""),
+        v_270 = v_250() ? "webrtcs" : "webrtc";
+      return "".concat(v_270, "://").concat(v_269, "/webrtcstream/").concat(encodeURIComponent(arg_268));
     }
-    function _0x4ba8d4(_0x5b6ebf) {
-      var _0x4b5640 = _0x5b842e;
-      if ("string" != typeof _0x5b6ebf || "" === _0x5b6ebf) return _0x5b6ebf;
-      var _0x1d0edb = new URL(_0x5b6ebf["replace"](/^\/+/, ""), ""["concat"](window["location"]["origin"], "/"));
-      return _0x1c60ff() && "http:" === _0x1d0edb["protocol"] && _0x1d0edb["host"] === window["location"]["host"] && (_0x1d0edb["protocol"] = "https:"), _0x1d0edb["toString"]();
+    function v_253(arg_275) {
+      if ("string" != typeof arg_275 || "" === arg_275) return arg_275;
+      var v_276 = new URL(arg_275.replace(/^\/+/, ""), "".concat(window.location.origin, "/"));
+      return v_250() && "http:" === v_276.protocol && v_276.host === window.location.host && (v_276.protocol = "https:"), v_276.toString();
     }
-    function _0xac761a(_0x291fa3, _0x5ce69c) {
-      var _0xc85370 = _0x5b842e,
-        _0x58536b = String(_0x5ce69c || "")["split"]("/")["map"](encodeURIComponent)["join"]("/"),
-        _0x14b7f3 = "hdl/"["concat"](_0x58536b, ".flv"),
-        _0x41d5e6 = _0x398d0c(_0x291fa3);
-      return !_0x1c60ff() || /^https:\/\//i["test"](_0x41d5e6) ? ""["concat"](_0x41d5e6, "/")["concat"](_0x14b7f3) : ""["concat"](window["location"]["origin"], "/gb28181/")["concat"](_0x14b7f3);
+    function v_254(arg_279, arg_280) {
+      var v_281 = String(arg_280 || "").split("/").map(encodeURIComponent).join("/"),
+        v_282 = "hdl/".concat(v_281, ".flv"),
+        v_283 = v_251(arg_279);
+      return !v_250() || /^https:\/\//i.test(v_283) ? "".concat(v_283, "/").concat(v_282) : "".concat(window.location.origin, "/gb28181/").concat(v_282);
     }
-    function _0xcad99b(_0x4f1aa9) {
-      var _0xeaf622 = _0x5b842e;
-      if (!_0x1c60ff() || "string" != typeof _0x4f1aa9 || !/^http:\/\//i["test"](_0x4f1aa9)) return _0x4f1aa9;
+    function v_255(arg_289) {
+      if (!v_250() || "string" != typeof arg_289 || !/^http:\/\//i.test(arg_289)) return arg_289;
       try {
-        var _0x4b5f5c = new URL(_0x4f1aa9),
-          _0x3058dd = _0x4b5f5c["pathname"]["match"](/\/hdl\/(.+?\.flv)$/i);
-        return _0x3058dd ? ""["concat"](window["location"]["origin"], "/gb28181/hdl/")["concat"](_0x3058dd[0x1])["concat"](_0x4b5f5c["search"]) : _0x4f1aa9;
-      } catch (_0x45894d) {
-        return _0x4f1aa9;
+        var v_290 = new URL(arg_289),
+          v_291 = v_290.pathname.match(/\/hdl\/(.+?\.flv)$/i);
+        return v_291 ? "".concat(window.location.origin, "/gb28181/hdl/").concat(v_291[1]).concat(v_290.search) : arg_289;
+      } catch (v_295) {
+        return arg_289;
       }
     }
   },
-  "524b": function (_0x42e4ff, _0x4ed651, _0x2c77de) {
+  "524b": function (arg_297, arg_298, arg_299) {
     'use strict';
 
-    var _0x495578 = a60_0x1df518;
-    _0x2c77de("bb04");
+    arg_299("bb04");
   },
-  "a8d0": function (_0x405673, _0x4d953e, _0x4bded2) {
+  a8d0: function (arg_303, arg_304, arg_305) {
     'use strict';
 
-    var _0x1cd3d7 = a60_0x1df518;
-    _0x4bded2["d"](_0x4d953e, "b", function () {
-      return _0x161a16;
-    }), _0x4bded2["d"](_0x4d953e, "a", function () {
-      return _0x556c30;
+    arg_305.d(arg_304, "b", function () {
+      return v_310;
+    }), arg_305.d(arg_304, "a", function () {
+      return v_312;
     });
-    var _0x4db497 = _0x4bded2("c7eb"),
-      _0x297885 = _0x4bded2("1da1"),
-      _0x46afb3 = _0x4bded2("7424"),
-      _0x5c16ee = _0x4bded2("b775");
-    function _0x161a16() {
-      var _0x4f346b = _0x1cd3d7;
-      return _0x28c902["apply"](this, arguments);
+    var v_306 = arg_305("c7eb"),
+      v_307 = arg_305("1da1"),
+      v_308 = arg_305("7424"),
+      v_309 = arg_305("b775");
+    function v_310() {
+      return v_311.apply(this, arguments);
     }
-    function _0x28c902() {
-      var _0x4bdbe5 = _0x1cd3d7;
-      return (_0x28c902 = Object(_0x297885["a"])(Object(_0x4db497["a"])()["mark"](function _0x3a0c15() {
-        return Object(_0x4db497["a"])()["wrap"](function (_0x1fe3ed) {
-          var _0xe72a0a = a60_0x2f4a;
-          for (;;) switch (_0x1fe3ed["prev"] = _0x1fe3ed["next"]) {
-            case 0x0:
-              return _0x1fe3ed["abrupt"]("return", Object(_0x5c16ee["g"])(_0x46afb3["SYSTEMIMAGELIST"], _0x5c16ee["b"]["POST"]));
-            case 0x1:
+    function v_311() {
+      return (v_311 = Object(v_307.a)(Object(v_306.a)().mark(function v_325() {
+        return Object(v_306.a)().wrap(function (arg_327) {
+          for (;;) switch (arg_327.prev = arg_327.next) {
+            case 0:
+              return arg_327.abrupt("return", Object(v_309.g)(v_308.SYSTEMIMAGELIST, v_309.b.POST));
+            case 1:
             case "end":
-              return _0x1fe3ed["stop"]();
+              return arg_327.stop();
           }
-        }, _0x3a0c15);
-      })))["apply"](this, arguments);
+        }, v_325);
+      }))).apply(this, arguments);
     }
-    function _0x556c30(_0x109eac) {
-      return _0x202843["apply"](this, arguments);
+    function v_312(arg_329) {
+      return v_313.apply(this, arguments);
     }
-    function _0x202843() {
-      var _0x20ed95 = _0x1cd3d7;
-      return (_0x202843 = Object(_0x297885["a"])(Object(_0x4db497["a"])()["mark"](function _0x5d79f6(_0x4d1d32) {
-        var _0x568189 = _0x20ed95;
-        return Object(_0x4db497["a"])()["wrap"](function (_0xd63e7d) {
-          var _0x5450e6 = _0x568189;
-          for (;;) switch (_0xd63e7d["prev"] = _0xd63e7d["next"]) {
-            case 0x0:
-              return _0xd63e7d["abrupt"]("return", Object(_0x5c16ee["g"])(_0x46afb3["SYSTEMIMAGEDEL"], _0x5c16ee["b"]["POST"], _0x4d1d32));
-            case 0x1:
+    function v_313() {
+      return (v_313 = Object(v_307.a)(Object(v_306.a)().mark(function v_332(arg_331) {
+        return Object(v_306.a)().wrap(function (arg_335) {
+          for (;;) switch (arg_335.prev = arg_335.next) {
+            case 0:
+              return arg_335.abrupt("return", Object(v_309.g)(v_308.SYSTEMIMAGEDEL, v_309.b.POST, arg_331));
+            case 1:
             case "end":
-              return _0xd63e7d["stop"]();
+              return arg_335.stop();
           }
-        }, _0x5d79f6);
-      })))["apply"](this, arguments);
+        }, v_332);
+      }))).apply(this, arguments);
     }
   },
-  "bb04": function (_0x3ec0c3, _0x3b6cbe, _0x1f82b9) {},
-  "dc3d": function (_0x116b0d, _0x234f6c, _0x691a77) {
+  bb04: function (arg_337, arg_338, arg_339) {},
+  dc3d: function (arg_343, arg_344, arg_345) {
     'use strict';
 
-    var _0x26fc74 = a60_0x1df518;
-    _0x691a77("b0c0"), _0x691a77("99af"), _0x691a77("4de4"), _0x691a77("14d9"), _0x691a77("fb6a"), _0x691a77("b64b"), _0x691a77("d3b7"), _0x691a77("498a"), _0x691a77("0643"), _0x691a77("4e3e"), _0x691a77("9a9a"), _0x691a77("159b");
-    var _0x479dac = _0x691a77("2a48"),
-      _0xf18d64 = _0x691a77("1d40"),
-      _0x4d9a6b = _0x691a77("c1df"),
-      _0x403509 = _0x691a77["n"](_0x4d9a6b),
-      _0x4517ce = _0x691a77("a8d0"),
-      _0x7827ef = _0x691a77("7424"),
-      _0x225b6d = _0x691a77("3354"),
-      _0x2ff9dc = {
-        "name": "SystemVideoModel",
-        "i18n": _0x691a77("89fe"),
-        "data": function () {
-          var _0x5c8890 = _0x26fc74;
+    arg_345("b0c0"), arg_345("99af"), arg_345("4de4"), arg_345("14d9"), arg_345("fb6a"), arg_345("b64b"), arg_345("d3b7"), arg_345("498a"), arg_345("0643"), arg_345("4e3e"), arg_345("9a9a"), arg_345("159b");
+    var v_346 = arg_345("2a48"),
+      v_347 = arg_345("1d40"),
+      v_348 = arg_345("c1df"),
+      v_349 = arg_345.n(v_348),
+      v_350 = arg_345("a8d0"),
+      v_351 = arg_345("7424"),
+      v_352 = arg_345("3354"),
+      v_353 = {
+        name: "SystemVideoModel",
+        i18n: arg_345("89fe"),
+        data: function () {
           return {
-            "videoServer": location["host"],
-            "isMobile": !0x1,
-            "AddForm": this["$form"]["createForm"](this),
-            "radioValue": 0x1,
-            "GBVideoList": [],
-            "GB28181Server": "/gb28181",
-            "gbKeyword": "",
-            "gbPage": 0x1,
-            "gbPageSize": 0xf,
-            "gbTotal": 0x0,
-            "gbPaged": !0x1,
-            "visible": !0x1,
-            "addVisible": !0x1,
-            "messageShowLoad": !0x1,
-            "VideoServer": location["host"],
-            "uploadUrl": _0x7827ef["SYSTEMIMAGEUPLOAD"],
-            "uploading": !0x1,
-            "uploadPercent": 0x0,
-            "uploadStatus": "active",
-            "uploadFileName": "",
-            "uploadProgressTimer": null,
-            "videoList": [],
-            "GBColumns": [{
-              "width": "6%",
-              "slotName": "configComponent.video.TableVideoIndex",
-              "scopedSlots": {
-                "customRender": "gbIndex",
-                "title": "configComponent.video.TableVideoIndex"
+            videoServer: location.host,
+            isMobile: !1,
+            AddForm: this.$form.createForm(this),
+            radioValue: 1,
+            GBVideoList: [],
+            GB28181Server: "/gb28181",
+            gbKeyword: "",
+            gbPage: 1,
+            gbPageSize: 15,
+            gbTotal: 0,
+            gbPaged: !1,
+            visible: !1,
+            addVisible: !1,
+            messageShowLoad: !1,
+            VideoServer: location.host,
+            uploadUrl: v_351.SYSTEMIMAGEUPLOAD,
+            uploading: !1,
+            uploadPercent: 0,
+            uploadStatus: "active",
+            uploadFileName: "",
+            uploadProgressTimer: null,
+            videoList: [],
+            GBColumns: [{
+              width: "6%",
+              slotName: "configComponent.video.TableVideoIndex",
+              scopedSlots: {
+                customRender: "gbIndex",
+                title: "configComponent.video.TableVideoIndex"
               },
-              "dataIndex": "TableVideoIndex"
+              dataIndex: "TableVideoIndex"
             }, {
-              "width": "20%",
-              "slotName": "configComponent.video.TableVideoName",
-              "scopedSlots": {
-                "customRender": "gbName",
-                "title": "configComponent.video.TableVideoName"
+              width: "20%",
+              slotName: "configComponent.video.TableVideoName",
+              scopedSlots: {
+                customRender: "gbName",
+                title: "configComponent.video.TableVideoName"
               },
-              "dataIndex": "Name"
+              dataIndex: "Name"
             }, {
-              "width": "20%",
-              "slotName": "configComponent.video.GBCode",
-              "scopedSlots": {
-                "customRender": "gbCode",
-                "title": "configComponent.video.GBCode"
+              width: "20%",
+              slotName: "configComponent.video.GBCode",
+              scopedSlots: {
+                customRender: "gbCode",
+                title: "configComponent.video.GBCode"
               },
-              "dataIndex": "DeviceID"
+              dataIndex: "DeviceID"
             }, {
-              "width": "18%",
-              "slotName": "SystemParams.GB28181Server.GBVideoParentDevice",
-              "scopedSlots": {
-                "customRender": "gbDevice",
-                "title": "SystemParams.GB28181Server.GBVideoParentDevice"
+              width: "18%",
+              slotName: "SystemParams.GB28181Server.GBVideoParentDevice",
+              scopedSlots: {
+                customRender: "gbDevice",
+                title: "SystemParams.GB28181Server.GBVideoParentDevice"
               },
-              "dataIndex": "ParentID"
+              dataIndex: "ParentID"
             }, {
-              "width": "12%",
-              "slotName": "configComponent.video.TableVideoStatus",
-              "scopedSlots": {
-                "customRender": "gbStatus",
-                "title": "configComponent.video.TableVideoStatus"
+              width: "12%",
+              slotName: "configComponent.video.TableVideoStatus",
+              scopedSlots: {
+                customRender: "gbStatus",
+                title: "configComponent.video.TableVideoStatus"
               },
-              "dataIndex": "Online"
+              dataIndex: "Online"
             }, {
-              "slotName": "configComponent.video.TableVideoOpt",
-              "width": "10%",
-              "scopedSlots": {
-                "customRender": "Opt",
-                "title": "configComponent.video.TableVideoOpt"
+              slotName: "configComponent.video.TableVideoOpt",
+              width: "10%",
+              scopedSlots: {
+                customRender: "Opt",
+                title: "configComponent.video.TableVideoOpt"
               }
             }],
-            "columns": [{
-              "width": "10%",
-              "slotName": "configComponent.video.TableVideoName",
-              "scopedSlots": {
-                "customRender": "Name",
-                "title": "configComponent.video.TableVideoName"
+            columns: [{
+              width: "10%",
+              slotName: "configComponent.video.TableVideoName",
+              scopedSlots: {
+                customRender: "Name",
+                title: "configComponent.video.TableVideoName"
               },
-              "dataIndex": "Name"
+              dataIndex: "Name"
             }, {
-              "slotName": "configComponent.video.TableVideoIP",
-              "width": "10%",
-              "scopedSlots": {
-                "customRender": "IP",
-                "title": "configComponent.video.TableVideoIP"
+              slotName: "configComponent.video.TableVideoIP",
+              width: "10%",
+              scopedSlots: {
+                customRender: "IP",
+                title: "configComponent.video.TableVideoIP"
               },
-              "dataIndex": "ip"
+              dataIndex: "ip"
             }, {
-              "slotName": "configComponent.video.TableVideoStatus",
-              "width": "5%",
-              "scopedSlots": {
-                "customRender": "Status",
-                "title": "configComponent.video.TableVideoStatus"
+              slotName: "configComponent.video.TableVideoStatus",
+              width: "5%",
+              scopedSlots: {
+                customRender: "Status",
+                title: "configComponent.video.TableVideoStatus"
               },
-              "dataIndex": "status"
+              dataIndex: "status"
             }, {
-              "slotName": "configComponent.video.TableVideoOpt",
-              "width": "10%",
-              "scopedSlots": {
-                "customRender": "Opt",
-                "title": "configComponent.video.TableVideoOpt"
+              slotName: "configComponent.video.TableVideoOpt",
+              width: "10%",
+              scopedSlots: {
+                customRender: "Opt",
+                title: "configComponent.video.TableVideoOpt"
               }
             }],
-            "columnsPhone": [{
-              "width": "15%",
-              "slotName": "configComponent.video.TableVideoName",
-              "scopedSlots": {
-                "customRender": "Name",
-                "title": "configComponent.video.TableVideoName"
+            columnsPhone: [{
+              width: "15%",
+              slotName: "configComponent.video.TableVideoName",
+              scopedSlots: {
+                customRender: "Name",
+                title: "configComponent.video.TableVideoName"
               },
-              "dataIndex": "Name"
+              dataIndex: "Name"
             }, {
-              "slotName": "configComponent.video.TableVideoOpt",
-              "width": "10%",
-              "scopedSlots": {
-                "customRender": "Opt",
-                "title": "configComponent.video.TableVideoOpt"
+              slotName: "configComponent.video.TableVideoOpt",
+              width: "10%",
+              scopedSlots: {
+                customRender: "Opt",
+                title: "configComponent.video.TableVideoOpt"
               }
             }],
-            "GBColumnsPhone": [{
-              "width": "10%",
-              "slotName": "configComponent.video.TableVideoName",
-              "scopedSlots": {
-                "customRender": "Name",
-                "title": "configComponent.video.TableVideoName"
+            GBColumnsPhone: [{
+              width: "10%",
+              slotName: "configComponent.video.TableVideoName",
+              scopedSlots: {
+                customRender: "Name",
+                title: "configComponent.video.TableVideoName"
               },
-              "dataIndex": "Name"
+              dataIndex: "Name"
             }, {
-              "slotName": "configComponent.video.TableVideoOpt",
-              "width": "5%",
-              "scopedSlots": {
-                "customRender": "Opt",
-                "title": "configComponent.video.TableVideoOpt"
+              slotName: "configComponent.video.TableVideoOpt",
+              width: "5%",
+              scopedSlots: {
+                customRender: "Opt",
+                title: "configComponent.video.TableVideoOpt"
               }
             }],
-            "pagination": {
-              "pageSize": 0xf,
-              "showSizeChanger": !0x0
+            pagination: {
+              pageSize: 15,
+              showSizeChanger: !0
             },
-            "LocalVideoList": [],
-            "paginationPhone": {
-              "pageSize": 0x5,
-              "showSizeChanger": !0x0
+            LocalVideoList: [],
+            paginationPhone: {
+              pageSize: 5,
+              showSizeChanger: !0
             }
           };
         },
-        "props": {
-          "networkVideo": {
-            "type": Object,
-            "required": !0x0
+        props: {
+          networkVideo: {
+            type: Object,
+            required: !0
           }
         },
-        "mounted": function () {
-          var _0x2ea9a1 = _0x26fc74;
-          this["getSystemVideoList"]();
+        mounted: function () {
+          this.getSystemVideoList();
         },
-        "computed": {
-          "gbPagination": function () {
-            var _0x4bcf62 = _0x26fc74,
-              _0x5235bc = this;
-            return this["isMobile"] ? this["paginationPhone"] : Object["assign"]({}, this["pagination"], {
-              "current": this["gbPage"],
-              "pageSize": this["gbPageSize"],
-              "total": this["gbTotal"],
-              "showTotal": function (_0x2102fb) {
-                var _0x3834af = _0x4bcf62;
-                return ""["concat"](_0x5235bc["$t"]("SystemParams.GB28181Server.TotalChannels"), ": ")["concat"](_0x2102fb);
+        computed: {
+          gbPagination: function () {
+            var v_369 = this;
+            return this.isMobile ? this.paginationPhone : Object.assign({}, this.pagination, {
+              current: this.gbPage,
+              pageSize: this.gbPageSize,
+              total: this.gbTotal,
+              showTotal: function (arg_371) {
+                return "".concat(v_369.$t("SystemParams.GB28181Server.TotalChannels"), ": ").concat(arg_371);
               }
             });
           }
         },
-        "methods": {
-          "formatDateTime": function (_0x26b383) {
-            var _0x27b7a6 = _0x26fc74,
-              _0x5f1986 = new Date(_0x26b383),
-              _0x3cc6f3 = _0x5f1986["getFullYear"](),
-              _0x5dc4fa = _0x5f1986["getMonth"]() + 0x1;
-            _0x5dc4fa = _0x5dc4fa < 0xa ? "0" + _0x5dc4fa : _0x5dc4fa;
-            var _0x447684 = _0x5f1986["getDate"]();
-            _0x447684 = _0x447684 < 0xa ? "0" + _0x447684 : _0x447684;
-            var _0x48a656 = _0x5f1986["getHours"]();
-            _0x48a656 = _0x48a656 < 0xa ? "0" + _0x48a656 : _0x48a656;
-            var _0x1993ef = _0x5f1986["getMinutes"]();
-            _0x1993ef = _0x1993ef < 0xa ? "0" + _0x1993ef : _0x1993ef;
-            var _0x19fbe0 = _0x5f1986["getSeconds"]();
-            return _0x3cc6f3 + "-" + _0x5dc4fa + "-" + _0x447684 + " " + _0x48a656 + ":" + _0x1993ef + ":" + (_0x19fbe0 = _0x19fbe0 < 0xa ? "0" + _0x19fbe0 : _0x19fbe0);
+        methods: {
+          formatDateTime: function (arg_373) {
+            var v_374 = new Date(arg_373),
+              v_375 = v_374.getFullYear(),
+              v_376 = v_374.getMonth() + 1;
+            v_376 = v_376 < 10 ? "0" + v_376 : v_376;
+            var v_377 = v_374.getDate();
+            v_377 = v_377 < 10 ? "0" + v_377 : v_377;
+            var v_378 = v_374.getHours();
+            v_378 = v_378 < 10 ? "0" + v_378 : v_378;
+            var v_379 = v_374.getMinutes();
+            v_379 = v_379 < 10 ? "0" + v_379 : v_379;
+            var v_380 = v_374.getSeconds();
+            return v_375 + "-" + v_376 + "-" + v_377 + " " + v_378 + ":" + v_379 + ":" + (v_380 = v_380 < 10 ? "0" + v_380 : v_380);
           },
-          "onChangeGroup": function (_0x1dd609) {
-            var _0x45c9a6 = _0x26fc74;
-            0x1 == _0x1dd609["target"]["value"] ? this["getSystemVideoList"]() : 0x3 == _0x1dd609["target"]["value"] ? (this["gbPage"] = 0x1, this["getGB28281VideoList"]()) : 0x4 == _0x1dd609["target"]["value"] && this["getSystemLocalVideoList"]();
+          onChangeGroup: function (arg_389) {
+            1 == arg_389.target.value ? this.getSystemVideoList() : 3 == arg_389.target.value ? (this.gbPage = 1, this.getGB28281VideoList()) : 4 == arg_389.target.value && this.getSystemLocalVideoList();
           },
-          "AddVideoAction": function () {
-            var _0x1935c7 = _0x26fc74,
-              _0x35774d = this,
-              _0x49d9ba = this;
-            this["AddForm"]["validateFields"](function (_0x1228fe) {
-              var _0x55840c = _0x1935c7;
-              if (!_0x1228fe) {
-                var _0x3e566c = {
-                  "name": _0x35774d["AddForm"]["getFieldValue"]("name"),
-                  "ip": _0x35774d["AddForm"]["getFieldValue"]("ip"),
-                  "port": parseInt(_0x35774d["AddForm"]["getFieldValue"]("port")),
-                  "user": _0x35774d["AddForm"]["getFieldValue"]("user"),
-                  "password": _0x35774d["AddForm"]["getFieldValue"]("password"),
-                  "url": _0x35774d["AddForm"]["getFieldValue"]("RtspUrl")
+          AddVideoAction: function () {
+            var v_391 = this,
+              v_392 = this;
+            this.AddForm.validateFields(function (arg_395) {
+              if (!arg_395) {
+                var v_396 = {
+                  name: v_391.AddForm.getFieldValue("name"),
+                  ip: v_391.AddForm.getFieldValue("ip"),
+                  port: parseInt(v_391.AddForm.getFieldValue("port")),
+                  user: v_391.AddForm.getFieldValue("user"),
+                  password: v_391.AddForm.getFieldValue("password"),
+                  url: v_391.AddForm.getFieldValue("RtspUrl")
                 };
-                Object(_0x479dac["o"])(_0x3e566c)["then"](function (_0xdad60d) {
-                  var _0x1abc08 = _0x55840c;
-                  0x0 == _0xdad60d["data"]["code"] ? (_0x49d9ba["getSystemVideoList"](), _0x49d9ba["addVisible"] = !0x1) : _0x49d9ba["$message"]["success"](_0x49d9ba["$t"]("alarm.trigger.AddFailed"));
+                Object(v_346.o)(v_396).then(function (arg_399) {
+                  0 == arg_399.data.code ? (v_392.getSystemVideoList(), v_392.addVisible = !1) : v_392.$message.success(v_392.$t("alarm.trigger.AddFailed"));
                 });
               }
             });
           },
-          "getSystemVideoList": function () {
-            var _0x3baaf3 = _0x26fc74,
-              _0x192e0d = this;
-            _0x192e0d["videoList"] = [], _0x192e0d["messageShowLoad"] = !0x0, Object(_0x479dac["s"])()["then"](function (_0x2a57b3) {
-              var _0x2a8c82 = _0x3baaf3;
-              if (null != _0x2a57b3["data"]["list"]) {
-                for (var _0x3c3ff1 = {}, _0x3ed2f9 = 0x0; _0x3ed2f9 < _0x2a57b3["data"]["list"]["length"]; _0x3ed2f9++) _0x3c3ff1["key"] = _0x2a57b3["data"]["list"][_0x3ed2f9]["Uuid"], _0x3c3ff1["ip"] = _0x2a57b3["data"]["list"][_0x3ed2f9]["Ip"], _0x3c3ff1["Name"] = _0x2a57b3["data"]["list"][_0x3ed2f9]["Name"], _0x3c3ff1["port"] = _0x2a57b3["data"]["list"][_0x3ed2f9]["Port"], _0x3c3ff1["password"] = _0x2a57b3["data"]["list"][_0x3ed2f9]["Password"], _0x3c3ff1["user"] = _0x2a57b3["data"]["list"][_0x3ed2f9]["User"], _0x3c3ff1["status"] = _0x2a57b3["data"]["list"][_0x3ed2f9]["Status"], _0x3c3ff1["uuid"] = _0x2a57b3["data"]["list"][_0x3ed2f9]["Uuid"], _0x192e0d["videoList"]["push"](_0x3c3ff1), _0x3c3ff1 = {};
+          getSystemVideoList: function () {
+            var v_401 = this;
+            v_401.videoList = [], v_401.messageShowLoad = !0, Object(v_346.s)().then(function (arg_403) {
+              if (null != arg_403.data.list) {
+                for (var v_404 = {}, v_405 = 0; v_405 < arg_403.data.list.length; v_405++) v_404.key = arg_403.data.list[v_405].Uuid, v_404.ip = arg_403.data.list[v_405].Ip, v_404.Name = arg_403.data.list[v_405].Name, v_404.port = arg_403.data.list[v_405].Port, v_404.password = arg_403.data.list[v_405].Password, v_404.user = arg_403.data.list[v_405].User, v_404.status = arg_403.data.list[v_405].Status, v_404.uuid = arg_403.data.list[v_405].Uuid, v_401.videoList.push(v_404), v_404 = {};
               }
-              _0x192e0d["messageShowLoad"] = !0x1;
+              v_401.messageShowLoad = !1;
             });
           },
-          "onGBSearch": function () {
-            var _0x5a7878 = _0x26fc74;
-            this["gbPage"] = 0x1, this["getGB28281VideoList"]();
+          onGBSearch: function () {
+            this.gbPage = 1, this.getGB28281VideoList();
           },
-          "onGBTableChange": function (_0x29311e) {
-            var _0x182424 = _0x26fc74;
-            this["gbPage"] = _0x29311e && _0x29311e["current"] ? _0x29311e["current"] : 0x1, this["gbPageSize"] = _0x29311e && _0x29311e["pageSize"] ? _0x29311e["pageSize"] : this["gbPageSize"], this["getGB28281VideoList"]();
+          onGBTableChange: function (arg_409) {
+            this.gbPage = arg_409 && arg_409.current ? arg_409.current : 1, this.gbPageSize = arg_409 && arg_409.pageSize ? arg_409.pageSize : this.gbPageSize, this.getGB28281VideoList();
           },
-          "getGB28281VideoList": function () {
-            var _0x46406 = _0x26fc74,
-              _0x143d8b = this;
-            _0x143d8b["messageShowLoad"] = !0x0, _0x143d8b["GBVideoList"] = [];
-            var _0x465153 = String(_0x143d8b["gbKeyword"] || "")["trim"](),
-              _0x1b6ba5 = (_0x143d8b["gbPage"] - 0x1) * _0x143d8b["gbPageSize"];
-            Object(_0xf18d64["s"])({
-              "channelKeyword": _0x465153,
-              "channelOffset": _0x1b6ba5,
-              "channelLimit": _0x143d8b["gbPageSize"]
-            })["then"](function (_0x524a9c) {
-              var _0x31c851 = _0x46406,
-                _0x45b823 = _0x524a9c && void 0x0 !== _0x524a9c["data"] ? _0x524a9c["data"] : _0x524a9c,
-                _0x53e9c9 = _0x45b823 && _0x45b823["result"];
-              if (_0x45b823 && 0x0 === _0x45b823["code"] && _0x53e9c9 && Array["isArray"](_0x53e9c9["channels"])) {
-                _0x143d8b["GB28181Server"] = "/gb28181";
-                var _0x3f1fd6 = {},
-                  _0x16f6f0 = {};
-                (_0x53e9c9["devices"] || [])["forEach"](function (_0x21b776) {
-                  var _0xff54fa = _0x31c851;
-                  _0x3f1fd6[_0x21b776["deviceId"]] = !!_0x21b776["online"], _0x16f6f0[_0x21b776["deviceId"]] = _0x21b776["name"] || _0x21b776["deviceId"];
+          getGB28281VideoList: function () {
+            var v_411 = this;
+            v_411.messageShowLoad = !0, v_411.GBVideoList = [];
+            var v_412 = String(v_411.gbKeyword || "").trim(),
+              v_413 = (v_411.gbPage - 1) * v_411.gbPageSize;
+            Object(v_347.s)({
+              channelKeyword: v_412,
+              channelOffset: v_413,
+              channelLimit: v_411.gbPageSize
+            }).then(function (arg_417) {
+              var v_418 = arg_417 && void 0 !== arg_417.data ? arg_417.data : arg_417,
+                v_419 = v_418 && v_418.result;
+              if (v_418 && 0 === v_418.code && v_419 && Array.isArray(v_419.channels)) {
+                v_411.GB28181Server = "/gb28181";
+                var v_420 = {},
+                  v_421 = {};
+                (v_419.devices || []).forEach(function (arg_431) {
+                  v_420[arg_431.deviceId] = !!arg_431.online, v_421[arg_431.deviceId] = arg_431.name || arg_431.deviceId;
                 });
-                var _0x59be65 = _0x53e9c9["channels"];
-                _0x143d8b["gbTotal"] = _0x53e9c9["channelPaged"] ? _0x53e9c9["totalChannels"] || 0x0 : _0x59be65["length"], _0x143d8b["gbPaged"] = !!_0x53e9c9["channelPaged"];
-                var _0x3c4be5 = [];
-                return _0x59be65["forEach"](function (_0x145b4b, _0xbeec56) {
-                  var _0x50e67a = _0x31c851,
-                    _0x521b56 = _0x145b4b["parentId"] || _0x145b4b["deviceId"];
-                  _0x3c4be5["push"]({
-                    "TableVideoIndex": _0x1b6ba5 + _0xbeec56 + 0x1,
-                    "Name": _0x145b4b["name"] || _0x145b4b["deviceId"],
-                    "DeviceID": _0x145b4b["deviceId"],
-                    "ParentID": _0x521b56,
-                    "DeviceName": _0x16f6f0[_0x521b56] || _0x521b56,
-                    "Model": _0x145b4b["codec"] || "",
-                    "Status": _0x145b4b["status"],
-                    "Online": void 0x0 === _0x3f1fd6[_0x521b56] || _0x3f1fd6[_0x521b56],
-                    "LiveSubSP": _0x521b56 + "/" + _0x145b4b["deviceId"]
+                var v_422 = v_419.channels;
+                v_411.gbTotal = v_419.channelPaged ? v_419.totalChannels || 0 : v_422.length, v_411.gbPaged = !!v_419.channelPaged;
+                var v_423 = [];
+                return v_422.forEach(function (arg_433, arg_434) {
+                  var v_435 = arg_433.parentId || arg_433.deviceId;
+                  v_423.push({
+                    TableVideoIndex: v_413 + arg_434 + 1,
+                    Name: arg_433.name || arg_433.deviceId,
+                    DeviceID: arg_433.deviceId,
+                    ParentID: v_435,
+                    DeviceName: v_421[v_435] || v_435,
+                    Model: arg_433.codec || "",
+                    Status: arg_433.status,
+                    Online: void 0 === v_420[v_435] || v_420[v_435],
+                    LiveSubSP: v_435 + "/" + arg_433.deviceId
                   });
-                }), _0x143d8b["GBVideoList"] = _0x3c4be5, void (_0x143d8b["messageShowLoad"] = !0x1);
+                }), v_411.GBVideoList = v_423, void (v_411.messageShowLoad = !1);
               }
-              _0x143d8b["getGB28281LegacyVideoList"]();
-            })["catch"](function () {
-              _0x143d8b["getGB28281LegacyVideoList"]();
+              v_411.getGB28281LegacyVideoList();
+            }).catch(function () {
+              v_411.getGB28281LegacyVideoList();
             });
           },
-          "getGB28281LegacyVideoList": function () {
-            var _0x574916 = _0x26fc74,
-              _0x50ae21 = this;
-            Object(_0x479dac["a"])()["then"](function (_0x2a7d69) {
-              var _0x18d8ea = _0x574916,
-                _0x49b35b = _0x2a7d69 && void 0x0 !== _0x2a7d69["data"] ? _0x2a7d69["data"] : _0x2a7d69;
-              _0x50ae21["GB28181Server"] = _0x49b35b && _0x49b35b["GB28181Server"] || "/gb28181";
-              var _0x4a1cf7 = [];
+          getGB28281LegacyVideoList: function () {
+            var v_439 = this;
+            Object(v_346.a)().then(function (arg_441) {
+              var v_442 = arg_441 && void 0 !== arg_441.data ? arg_441.data : arg_441;
+              v_439.GB28181Server = v_442 && v_442.GB28181Server || "/gb28181";
+              var v_443 = [];
               try {
-                _0x4a1cf7 = "string" == typeof _0x49b35b["data"] ? JSON["parse"](_0x49b35b["data"]) : _0x49b35b["data"] || [];
-              } catch (_0x45aace) {
-                _0x4a1cf7 = [];
+                v_443 = "string" == typeof v_442.data ? JSON.parse(v_442.data) : v_442.data || [];
+              } catch (v_467) {
+                v_443 = [];
               }
-              for (var _0x43edcb = [], _0x4638dd = 0x0, _0x59ff6d = 0x0; _0x59ff6d < _0x4a1cf7["length"]; _0x59ff6d++) for (var _0x6a8947 = _0x4a1cf7[_0x59ff6d], _0xcfee9c = _0x6a8947["Channels"] || [], _0x546ba1 = 0x0; _0x546ba1 < _0xcfee9c["length"]; _0x546ba1++) {
-                _0x4638dd++;
-                var _0x1e964a = _0xcfee9c[_0x546ba1];
-                _0x43edcb["push"]({
-                  "TableVideoIndex": _0x4638dd,
-                  "Name": "" === _0x1e964a["Name"] || null == _0x1e964a["Name"] ? _0x6a8947["Name"] || _0x6a8947["ID"] : _0x1e964a["Name"],
-                  "Manufacturer": _0x6a8947["Manufacturer"] || "",
-                  "Model": _0x1e964a["Model"] || "",
-                  "RegisterTime": _0x6a8947["RegisterTime"] ? _0x403509()(_0x6a8947["RegisterTime"])["format"]("YYYY-MM-DD HH:mm:ss") : "",
-                  "UpdateTime": _0x6a8947["UpdateTime"] ? _0x403509()(_0x6a8947["UpdateTime"])["format"]("YYYY-MM-DD HH:mm:ss") : "",
-                  "Status": _0x1e964a["Status"],
-                  "Online": !0x1 !== _0x6a8947["Online"] && "OFF" !== String(_0x1e964a["Status"])["toUpperCase"](),
-                  "DeviceID": _0x1e964a["DeviceID"],
-                  "ParentID": _0x6a8947["ID"],
-                  "DeviceName": _0x6a8947["Name"] || _0x6a8947["ID"],
-                  "LiveSubSP": _0x6a8947["ID"] + "/" + _0x1e964a["DeviceID"]
+              for (var v_444 = [], v_445 = 0, v_446 = 0; v_446 < v_443.length; v_446++) for (var v_447 = v_443[v_446], v_448 = v_447.Channels || [], v_449 = 0; v_449 < v_448.length; v_449++) {
+                v_445++;
+                var v_450 = v_448[v_449];
+                v_444.push({
+                  TableVideoIndex: v_445,
+                  Name: "" === v_450.Name || null == v_450.Name ? v_447.Name || v_447.ID : v_450.Name,
+                  Manufacturer: v_447.Manufacturer || "",
+                  Model: v_450.Model || "",
+                  RegisterTime: v_447.RegisterTime ? v_349()(v_447.RegisterTime).format("YYYY-MM-DD HH:mm:ss") : "",
+                  UpdateTime: v_447.UpdateTime ? v_349()(v_447.UpdateTime).format("YYYY-MM-DD HH:mm:ss") : "",
+                  Status: v_450.Status,
+                  Online: !1 !== v_447.Online && "OFF" !== String(v_450.Status).toUpperCase(),
+                  DeviceID: v_450.DeviceID,
+                  ParentID: v_447.ID,
+                  DeviceName: v_447.Name || v_447.ID,
+                  LiveSubSP: v_447.ID + "/" + v_450.DeviceID
                 });
               }
-              var _0x288447 = String(_0x50ae21["gbKeyword"] || "")["trim"]()["toLowerCase"](),
-                _0x4fbfc6 = _0x288447 ? _0x43edcb["filter"](function (_0x137cb3) {
-                  var _0x2e622d = _0x18d8ea;
-                  return -0x1 !== String(_0x137cb3["Name"])["toLowerCase"]()["indexOf"](_0x288447) || -0x1 !== String(_0x137cb3["DeviceID"])["toLowerCase"]()["indexOf"](_0x288447) || -0x1 !== String(_0x137cb3["ParentID"])["toLowerCase"]()["indexOf"](_0x288447);
-                }) : _0x43edcb;
-              _0x50ae21["gbTotal"] = _0x4fbfc6["length"], _0x50ae21["gbPaged"] = !0x1;
-              var _0x10eed0 = (_0x50ae21["gbPage"] - 0x1) * _0x50ae21["gbPageSize"];
-              _0x50ae21["GBVideoList"] = _0x4fbfc6["slice"](_0x10eed0, _0x10eed0 + _0x50ae21["gbPageSize"]), _0x50ae21["messageShowLoad"] = !0x1;
-            })["catch"](function () {
-              var _0x567350 = _0x574916;
-              _0x50ae21["GBVideoList"] = [], _0x50ae21["gbTotal"] = 0x0, _0x50ae21["messageShowLoad"] = !0x1;
+              var v_451 = String(v_439.gbKeyword || "").trim().toLowerCase(),
+                v_452 = v_451 ? v_444.filter(function (arg_469) {
+                  return -1 !== String(arg_469.Name).toLowerCase().indexOf(v_451) || -1 !== String(arg_469.DeviceID).toLowerCase().indexOf(v_451) || -1 !== String(arg_469.ParentID).toLowerCase().indexOf(v_451);
+                }) : v_444;
+              v_439.gbTotal = v_452.length, v_439.gbPaged = !1;
+              var v_453 = (v_439.gbPage - 1) * v_439.gbPageSize;
+              v_439.GBVideoList = v_452.slice(v_453, v_453 + v_439.gbPageSize), v_439.messageShowLoad = !1;
+            }).catch(function () {
+              v_439.GBVideoList = [], v_439.gbTotal = 0, v_439.messageShowLoad = !1;
             });
           },
-          "getSystemLocalVideoList": function () {
-            var _0x21deaf = _0x26fc74,
-              _0xc2ea27 = this;
-            _0xc2ea27["LocalVideoList"] = [], Object(_0x4517ce["b"])()["then"](function (_0xffb7e3) {
-              var _0xd313a = _0x21deaf;
-              if (null != _0xffb7e3["data"]["list"]) {
-                _0xc2ea27["imageList"] = [], _0xc2ea27["model3DList"] = [];
-                for (var _0x3d494b = 0x0; _0x3d494b < _0xffb7e3["data"]["list"]["length"]; _0x3d494b++) {
-                  var _0x49b0c5 = {};
-                  _0x49b0c5["imgurl"] = _0xffb7e3["data"]["list"][_0x3d494b]["path"], _0x49b0c5["name"] = _0xffb7e3["data"]["list"][_0x3d494b]["name"], _0x49b0c5["startAt"] = _0xc2ea27["formatDateTime"](_0xffb7e3["data"]["list"][_0x3d494b]["UpdatedAt"]), 0x4 == _0xffb7e3["data"]["list"][_0x3d494b]["type"] && _0xc2ea27["LocalVideoList"]["push"](_0x49b0c5), _0x49b0c5 = {};
+          getSystemLocalVideoList: function () {
+            var v_471 = this;
+            v_471.LocalVideoList = [], Object(v_350.b)().then(function (arg_473) {
+              if (null != arg_473.data.list) {
+                v_471.imageList = [], v_471.model3DList = [];
+                for (var v_474 = 0; v_474 < arg_473.data.list.length; v_474++) {
+                  var v_475 = {};
+                  v_475.imgurl = arg_473.data.list[v_474].path, v_475.name = arg_473.data.list[v_474].name, v_475.startAt = v_471.formatDateTime(arg_473.data.list[v_474].UpdatedAt), 4 == arg_473.data.list[v_474].type && v_471.LocalVideoList.push(v_475), v_475 = {};
                 }
               }
             });
           },
-          "showModal": function () {
-            var _0xe04cf3 = _0x26fc74;
-            this["visible"] = !0x0, 0x3 === this["radioValue"] && this["getGB28281VideoList"]();
+          showModal: function () {
+            this.visible = !0, 3 === this.radioValue && this.getGB28281VideoList();
           },
-          "selectVideo": function (_0x1422fb, _0x28ce18, _0x232e0c) {
-            var _0x5a1fbe = _0x26fc74,
-              _0x513209 = "";
-            _0x513209 = 0x1 == _0x1422fb ? Object(_0x225b6d["c"])(this["videoServer"] || location["host"], _0x28ce18) : 0x3 == _0x1422fb ? Object(_0x225b6d["a"])(this["GB28181Server"], _0x28ce18) : _0x28ce18, this["$emit"]("onSelectVideo", {
-              "type": _0x1422fb,
-              "key": _0x28ce18,
-              "url": _0x513209,
-              "name": _0x232e0c,
-              "uuid": 0x1 == _0x1422fb ? _0x28ce18 : ""
-            }), this["visible"] = !0x1;
+          selectVideo: function (arg_479, arg_480, arg_481) {
+            var v_482 = "";
+            v_482 = 1 == arg_479 ? Object(v_352.c)(this.videoServer || location.host, arg_480) : 3 == arg_479 ? Object(v_352.a)(this.GB28181Server, arg_480) : arg_480, this.$emit("onSelectVideo", {
+              type: arg_479,
+              key: arg_480,
+              url: v_482,
+              name: arg_481,
+              uuid: 1 == arg_479 ? arg_480 : ""
+            }), this.visible = !1;
           },
-          "delVideo": function (_0x1a7546) {
-            var _0x41a61e = _0x26fc74,
-              _0x277a8e = this,
-              _0x1d0182 = {
-                "uuid": _0x1a7546
+          delVideo: function (arg_487) {
+            var v_488 = this,
+              v_489 = {
+                uuid: arg_487
               };
-            Object(_0x479dac["q"])(_0x1d0182)["then"](function (_0x5b6f7b) {
-              var _0x5ecdab = _0x41a61e;
-              0x0 == _0x5b6f7b["data"]["code"] ? (_0x277a8e["getSystemVideoList"](), _0x277a8e["$message"]["success"](_0x277a8e["$t"]("component.systemImageModel.delImageSuccess"))) : _0x277a8e["$message"]["error"](_0x277a8e["$t"]("component.systemImageModel.delImageFailed"));
+            Object(v_346.q)(v_489).then(function (arg_493) {
+              0 == arg_493.data.code ? (v_488.getSystemVideoList(), v_488.$message.success(v_488.$t("component.systemImageModel.delImageSuccess"))) : v_488.$message.error(v_488.$t("component.systemImageModel.delImageFailed"));
             });
           },
-          "handleCancel": function () {
-            var _0x2a031c = _0x26fc74;
-            this["visible"] = !0x1;
+          handleCancel: function () {
+            this.visible = !1;
           },
-          "resetUploadProgress": function () {
-            var _0x3f80ad = _0x26fc74,
-              _0x52f28d = this;
-            this["uploadProgressTimer"] && clearTimeout(this["uploadProgressTimer"]), this["uploadProgressTimer"] = setTimeout(function () {
-              var _0x1234c2 = _0x3f80ad;
-              _0x52f28d["uploading"] = !0x1, _0x52f28d["uploadPercent"] = 0x0, _0x52f28d["uploadStatus"] = "active", _0x52f28d["uploadFileName"] = "", _0x52f28d["uploadProgressTimer"] = null;
-            }, 0x320);
+          resetUploadProgress: function () {
+            var v_495 = this;
+            this.uploadProgressTimer && clearTimeout(this.uploadProgressTimer), this.uploadProgressTimer = setTimeout(function () {
+              v_495.uploading = !1, v_495.uploadPercent = 0, v_495.uploadStatus = "active", v_495.uploadFileName = "", v_495.uploadProgressTimer = null;
+            }, 800);
           },
-          "updateUploadProgress": function (_0x38eca2) {
-            var _0x4ccfa2 = _0x26fc74;
-            this["uploadProgressTimer"] && (clearTimeout(this["uploadProgressTimer"]), this["uploadProgressTimer"] = null), this["uploadFileName"] = _0x38eca2 && _0x38eca2["name"] ? _0x38eca2["name"] : "", this["uploadPercent"] = Math["min"](0x63, Math["floor"](_0x38eca2 && _0x38eca2["percent"] || 0x0)), this["uploadStatus"] = "active";
+          updateUploadProgress: function (arg_497) {
+            this.uploadProgressTimer && (clearTimeout(this.uploadProgressTimer), this.uploadProgressTimer = null), this.uploadFileName = arg_497 && arg_497.name ? arg_497.name : "", this.uploadPercent = Math.min(99, Math.floor(arg_497 && arg_497.percent || 0)), this.uploadStatus = "active";
           },
-          "hasUploadingFile": function (_0x4da8df) {
-            var _0x5580d6 = _0x26fc74;
-            return !(!_0x4da8df["fileList"] || !_0x4da8df["fileList"]["some"](function (_0x1e04c7) {
-              var _0x5d0047 = _0x5580d6;
-              return "uploading" === _0x1e04c7["status"];
+          hasUploadingFile: function (arg_499) {
+            return !(!arg_499.fileList || !arg_499.fileList.some(function (arg_501) {
+              return "uploading" === arg_501.status;
             }));
           },
-          "afterUpload": function (_0x53aa97) {
-            var _0x5a3775 = _0x26fc74;
-            if ("uploading" === _0x53aa97["file"]["status"]) return this["uploading"] = !0x0, void this["updateUploadProgress"](_0x53aa97["file"]);
-            var _0x340de1 = this["hasUploadingFile"](_0x53aa97);
-            (this["uploading"] = _0x340de1, "done" === _0x53aa97["file"]["status"]) ? (this["uploadPercent"] = 0x64, 0x7d2 == _0x53aa97["file"]["response"]["Code"] ? (this["uploadStatus"] = "success", this["getSystemLocalVideoList"](), this["$message"]["success"](this["$t"]("component.systemImageModel.uploadSuccess"))) : (this["uploadStatus"] = "exception", this["$message"]["error"](this["$t"]("component.systemImageModel.uploadFailed"))), _0x340de1 ? this["uploadStatus"] = "active" : this["resetUploadProgress"]()) : "error" === _0x53aa97["file"]["status"] && (this["uploadStatus"] = "exception", this["$message"]["error"](this["$t"]("component.systemImageModel.uploadFailed")), _0x340de1 ? this["uploadStatus"] = "active" : this["resetUploadProgress"]());
+          afterUpload: function (arg_503) {
+            if ("uploading" === arg_503.file.status) return this.uploading = !0, void this.updateUploadProgress(arg_503.file);
+            var v_504 = this.hasUploadingFile(arg_503);
+            (this.uploading = v_504, "done" === arg_503.file.status) ? (this.uploadPercent = 100, 2002 == arg_503.file.response.Code ? (this.uploadStatus = "success", this.getSystemLocalVideoList(), this.$message.success(this.$t("component.systemImageModel.uploadSuccess"))) : (this.uploadStatus = "exception", this.$message.error(this.$t("component.systemImageModel.uploadFailed"))), v_504 ? this.uploadStatus = "active" : this.resetUploadProgress()) : "error" === arg_503.file.status && (this.uploadStatus = "exception", this.$message.error(this.$t("component.systemImageModel.uploadFailed")), v_504 ? this.uploadStatus = "active" : this.resetUploadProgress());
           }
         },
-        "created": function () {
-          var _0x1f0f78 = _0x26fc74,
-            _0x30270c = this;
-          this["$EventBus"]["$on"]("cell-vuex", function (_0x552cc4) {
-            var _0xd33df = _0x1f0f78;
-            _0x30270c["videoServer"] = _0x552cc4["PStore"]["state"]["setting"]["videoServer"], _0x30270c["isMobile"] = _0x552cc4["PStore"]["state"]["setting"]["isMobile"];
+        created: function () {
+          var v_507 = this;
+          this.$EventBus.$on("cell-vuex", function (arg_509) {
+            v_507.videoServer = arg_509.PStore.state.setting.videoServer, v_507.isMobile = arg_509.PStore.state.setting.isMobile;
           });
         }
       },
-      _0x483a2d = (_0x691a77("524b"), _0x691a77("2877")),
-      _0x3a003d = Object(_0x483a2d["a"])(_0x2ff9dc, function () {
-        var _0x1a1bb2 = _0x26fc74,
-          _0x117467 = this,
-          _0x385e09 = _0x117467["_self"]["_c"];
-        return _0x385e09("div", [_0x385e09("a-modal", {
-          "directives": [{
-            "name": "drag-modal",
-            "rawName": "v-drag-modal"
+      v_354 = (arg_345("524b"), arg_345("2877")),
+      v_355 = Object(v_354.a)(v_353, function () {
+        var v_511 = this,
+          v_512 = v_511._self._c;
+        return v_512("div", [v_512("a-modal", {
+          directives: [{
+            name: "drag-modal",
+            rawName: "v-drag-modal"
           }],
-          "attrs": {
-            "footer": null,
-            "width": _0x117467["isMobile"] ? "300px" : "1000px",
-            "title": _0x117467["$t"]("configComponent.video.ModelTitle"),
+          attrs: {
+            footer: null,
+            width: v_511.isMobile ? "300px" : "1000px",
+            title: v_511.$t("configComponent.video.ModelTitle"),
             "on-ok": "handleOk"
           },
-          "model": {
-            "value": _0x117467["visible"],
-            "callback": function (_0x5afff0) {
-              var _0xfbcf1a = _0x1a1bb2;
-              _0x117467["visible"] = _0x5afff0;
+          model: {
+            value: v_511.visible,
+            callback: function (arg_515) {
+              v_511.visible = arg_515;
             },
-            "expression": "visible"
+            expression: "visible"
           }
-        }, [_0x385e09("div", {
-          "staticStyle": {
-            "padding": "10px"
+        }, [v_512("div", {
+          staticStyle: {
+            padding: "10px"
           }
-        }, [_0x117467["isMobile"] ? _0x117467["_e"]() : _0x385e09("div", [_0x385e09("a-radio-group", {
-          "on": {
-            "change": _0x117467["onChangeGroup"]
+        }, [v_511.isMobile ? v_511._e() : v_512("div", [v_512("a-radio-group", {
+          on: {
+            change: v_511.onChangeGroup
           },
-          "model": {
-            "value": _0x117467["radioValue"],
-            "callback": function (_0x197faf) {
-              var _0x4c6382 = _0x1a1bb2;
-              _0x117467["radioValue"] = _0x197faf;
+          model: {
+            value: v_511.radioValue,
+            callback: function (arg_517) {
+              v_511.radioValue = arg_517;
             },
-            "expression": "radioValue"
+            expression: "radioValue"
           }
-        }, [_0x385e09("a-radio", {
-          "attrs": {
-            "value": 0x1
+        }, [v_512("a-radio", {
+          attrs: {
+            value: 1
           }
-        }, [_0x117467["_v"](" " + _0x117467["_s"](_0x117467["$t"]("configComponent.video.CamVideo")) + " ")]), _0x385e09("a-radio", {
-          "attrs": {
-            "value": 0x3
+        }, [v_511._v(" " + v_511._s(v_511.$t("configComponent.video.CamVideo")) + " ")]), v_512("a-radio", {
+          attrs: {
+            value: 3
           }
-        }, [_0x117467["_v"](" " + _0x117467["_s"](_0x117467["$t"]("configComponent.video.NetworkGB28281Video")) + " ")]), _0x385e09("a-radio", {
-          "attrs": {
-            "value": 0x2
+        }, [v_511._v(" " + v_511._s(v_511.$t("configComponent.video.NetworkGB28281Video")) + " ")]), v_512("a-radio", {
+          attrs: {
+            value: 2
           }
-        }, [_0x117467["_v"](" " + _0x117467["_s"](_0x117467["$t"]("configComponent.video.NetworkVideo")) + " ")]), _0x385e09("a-radio", {
-          "attrs": {
-            "value": 0x4
+        }, [v_511._v(" " + v_511._s(v_511.$t("configComponent.video.NetworkVideo")) + " ")]), v_512("a-radio", {
+          attrs: {
+            value: 4
           }
-        }, [_0x117467["_v"](" " + _0x117467["_s"](_0x117467["$t"]("configComponent.video.LocalVideo")) + " ")])], 0x1), _0x385e09("a-divider", {
-          "attrs": {
-            "dashed": ""
+        }, [v_511._v(" " + v_511._s(v_511.$t("configComponent.video.LocalVideo")) + " ")])], 1), v_512("a-divider", {
+          attrs: {
+            dashed: ""
           }
-        })], 0x1), 0x1 == _0x117467["radioValue"] ? _0x385e09("div", [_0x117467["isMobile"] ? _0x117467["_e"]() : _0x385e09("a-button", {
-          "attrs": {
-            "disabled": _0x117467["messageShowLoad"],
-            "type": "default"
+        })], 1), 1 == v_511.radioValue ? v_512("div", [v_511.isMobile ? v_511._e() : v_512("a-button", {
+          attrs: {
+            disabled: v_511.messageShowLoad,
+            type: "default"
           },
-          "on": {
-            "click": function (_0x2fa214) {
-              var _0x5bf091 = _0x1a1bb2;
-              return _0x117467["getSystemVideoList"]();
+          on: {
+            click: function (arg_519) {
+              return v_511.getSystemVideoList();
             }
           }
-        }, [_0x117467["_v"](" " + _0x117467["_s"](_0x117467["$t"]("configComponent.video.VideoRefresh")) + " ")]), _0x385e09("div", [_0x385e09("a-table", {
-          "attrs": {
-            "rowKey": "Name",
-            "pagination": _0x117467["isMobile"] ? _0x117467["paginationPhone"] : _0x117467["pagination"],
-            "columns": _0x117467["isMobile"] ? _0x117467["columnsPhone"] : _0x117467["columns"],
-            "data-source": _0x117467["videoList"]
+        }, [v_511._v(" " + v_511._s(v_511.$t("configComponent.video.VideoRefresh")) + " ")]), v_512("div", [v_512("a-table", {
+          attrs: {
+            rowKey: "Name",
+            pagination: v_511.isMobile ? v_511.paginationPhone : v_511.pagination,
+            columns: v_511.isMobile ? v_511.columnsPhone : v_511.columns,
+            "data-source": v_511.videoList
           },
-          "scopedSlots": _0x117467["_u"]([{
-            "key": "Status",
-            "fn": function (_0x3486b9) {
-              var _0x20ac86 = _0x1a1bb2;
-              return _0x385e09("span", {}, [0x1 == _0x3486b9 ? _0x385e09("div", {
-                "staticStyle": {
-                  "color": "#74f808"
+          scopedSlots: v_511._u([{
+            key: "Status",
+            fn: function (arg_521) {
+              return v_512("span", {}, [1 == arg_521 ? v_512("div", {
+                staticStyle: {
+                  color: "#74f808"
                 }
-              }, [_0x117467["_v"](" " + _0x117467["_s"](_0x117467["$t"]("configComponent.video.VideoOnline")) + " ")]) : 0x0 == _0x3486b9 ? _0x385e09("div", {
-                "staticStyle": {
-                  "color": "#ea1111"
+              }, [v_511._v(" " + v_511._s(v_511.$t("configComponent.video.VideoOnline")) + " ")]) : 0 == arg_521 ? v_512("div", {
+                staticStyle: {
+                  color: "#ea1111"
                 }
-              }, [_0x117467["_v"](" " + _0x117467["_s"](_0x117467["$t"]("configComponent.video.VideoOffline")) + " ")]) : _0x117467["_e"]()]);
+              }, [v_511._v(" " + v_511._s(v_511.$t("configComponent.video.VideoOffline")) + " ")]) : v_511._e()]);
             }
           }, {
-            "key": "Opt",
-            "fn": function (_0x28a3cb, _0x12ae83) {
-              var _0x4f6a74 = _0x1a1bb2;
-              return _0x385e09("div", {}, [_0x385e09("a", {
-                "staticStyle": {
-                  "cursor": "pointer",
-                  "color": "#13C2C2"
+            key: "Opt",
+            fn: function (arg_523, arg_524) {
+              return v_512("div", {}, [v_512("a", {
+                staticStyle: {
+                  cursor: "pointer",
+                  color: "#13C2C2"
                 },
-                "attrs": {
-                  "type": "link"
+                attrs: {
+                  type: "link"
                 },
-                "on": {
-                  "click": function (_0xf9b964) {
-                    var _0x48da47 = _0x4f6a74;
-                    return _0x117467["selectVideo"](0x1, _0x12ae83["key"], _0x12ae83["Name"]);
+                on: {
+                  click: function (arg_527) {
+                    return v_511.selectVideo(1, arg_524.key, arg_524.Name);
                   }
                 }
-              }, [_0x385e09("a-icon", {
-                "attrs": {
-                  "type": "check"
+              }, [v_512("a-icon", {
+                attrs: {
+                  type: "check"
                 }
-              }), _0x385e09("span", {
-                "staticStyle": {
+              }), v_512("span", {
+                staticStyle: {
                   "margin-left": "2px"
                 }
-              }, [_0x117467["_v"](_0x117467["_s"](_0x117467["$t"]("configComponent.video.SelectVideo")))])], 0x1)]);
+              }, [v_511._v(v_511._s(v_511.$t("configComponent.video.SelectVideo")))])], 1)]);
             }
-          }], null, !0x1, 0xe1ddd381)
-        }, [_0x117467["_l"](_0x117467["columns"], function (_0x29bc7c, _0x264916) {
-          var _0x25a93f = _0x1a1bb2;
-          return _0x385e09("template", {
-            "slot": _0x29bc7c["slotName"]
-          }, [_0x385e09("span", {
-            "key": _0x264916
-          }, [_0x117467["_v"](_0x117467["_s"](_0x117467["$t"](_0x29bc7c["slotName"])))])]);
-        })], 0x2)], 0x1)], 0x1) : _0x117467["_e"](), 0x3 == _0x117467["radioValue"] ? _0x385e09("div", [_0x385e09("div", {
-          "staticClass": "gb-video-toolbar"
-        }, [_0x117467["isMobile"] ? _0x117467["_e"]() : _0x385e09("a-input-search", {
-          "staticStyle": {
-            "width": "240px",
+          }], null, !1, 3789411201)
+        }, [v_511._l(v_511.columns, function (arg_529, arg_530) {
+          return v_512("template", {
+            slot: arg_529.slotName
+          }, [v_512("span", {
+            key: arg_530
+          }, [v_511._v(v_511._s(v_511.$t(arg_529.slotName)))])]);
+        })], 2)], 1)], 1) : v_511._e(), 3 == v_511.radioValue ? v_512("div", [v_512("div", {
+          staticClass: "gb-video-toolbar"
+        }, [v_511.isMobile ? v_511._e() : v_512("a-input-search", {
+          staticStyle: {
+            width: "240px",
             "margin-right": "8px"
           },
-          "attrs": {
-            "placeholder": _0x117467["$t"]("SystemParams.GB28181Server.GBVideoSearch"),
+          attrs: {
+            placeholder: v_511.$t("SystemParams.GB28181Server.GBVideoSearch"),
             "allow-clear": ""
           },
-          "on": {
-            "search": _0x117467["onGBSearch"]
+          on: {
+            search: v_511.onGBSearch
           },
-          "model": {
-            "value": _0x117467["gbKeyword"],
-            "callback": function (_0x2409f7) {
-              var _0x2af95f = _0x1a1bb2;
-              _0x117467["gbKeyword"] = _0x2409f7;
+          model: {
+            value: v_511.gbKeyword,
+            callback: function (arg_533) {
+              v_511.gbKeyword = arg_533;
             },
-            "expression": "gbKeyword"
+            expression: "gbKeyword"
           }
-        }), _0x117467["isMobile"] ? _0x117467["_e"]() : _0x385e09("a-button", {
-          "attrs": {
-            "disabled": _0x117467["messageShowLoad"],
-            "type": "default"
+        }), v_511.isMobile ? v_511._e() : v_512("a-button", {
+          attrs: {
+            disabled: v_511.messageShowLoad,
+            type: "default"
           },
-          "on": {
-            "click": function (_0x33d700) {
-              var _0xa34937 = _0x1a1bb2;
-              return _0x117467["getGB28281VideoList"]();
+          on: {
+            click: function (arg_535) {
+              return v_511.getGB28281VideoList();
             }
           }
-        }, [_0x117467["_v"](_0x117467["_s"](_0x117467["$t"]("configComponent.video.VideoRefresh")))])], 0x1), _0x385e09("div", [_0x385e09("a-table", {
-          "attrs": {
-            "rowKey": "TableVideoIndex",
-            "pagination": _0x117467["gbPagination"],
-            "columns": _0x117467["isMobile"] ? _0x117467["GBColumnsPhone"] : _0x117467["GBColumns"],
-            "data-source": _0x117467["GBVideoList"],
-            "loading": _0x117467["messageShowLoad"]
+        }, [v_511._v(v_511._s(v_511.$t("configComponent.video.VideoRefresh")))])], 1), v_512("div", [v_512("a-table", {
+          attrs: {
+            rowKey: "TableVideoIndex",
+            pagination: v_511.gbPagination,
+            columns: v_511.isMobile ? v_511.GBColumnsPhone : v_511.GBColumns,
+            "data-source": v_511.GBVideoList,
+            loading: v_511.messageShowLoad
           },
-          "on": {
-            "change": _0x117467["onGBTableChange"]
+          on: {
+            change: v_511.onGBTableChange
           },
-          "scopedSlots": _0x117467["_u"]([{
-            "key": "gbIndex",
-            "fn": function (_0x17f763) {
-              return [_0x117467["_v"](_0x117467["_s"](_0x17f763))];
+          scopedSlots: v_511._u([{
+            key: "gbIndex",
+            fn: function (arg_537) {
+              return [v_511._v(v_511._s(arg_537))];
             }
           }, {
-            "key": "gbName",
-            "fn": function (_0x2ce12a, _0x58c589) {
-              var _0x278be0 = _0x1a1bb2;
-              return [_0x117467["_v"](_0x117467["_s"](_0x58c589["Name"] || _0x58c589["DeviceID"]))];
+            key: "gbName",
+            fn: function (arg_539, arg_540) {
+              return [v_511._v(v_511._s(arg_540.Name || arg_540.DeviceID))];
             }
           }, {
-            "key": "gbCode",
-            "fn": function (_0x5a0b52, _0x45c540) {
-              return [_0x117467["_v"](_0x117467["_s"](_0x45c540["DeviceID"]))];
+            key: "gbCode",
+            fn: function (arg_543, arg_544) {
+              return [v_511._v(v_511._s(arg_544.DeviceID))];
             }
           }, {
-            "key": "gbDevice",
-            "fn": function (_0x4a171a, _0x2311f0) {
-              var _0x48f76e = _0x1a1bb2;
-              return [_0x117467["_v"](_0x117467["_s"](_0x2311f0["DeviceName"] || _0x2311f0["ParentID"]))];
+            key: "gbDevice",
+            fn: function (arg_547, arg_548) {
+              return [v_511._v(v_511._s(arg_548.DeviceName || arg_548.ParentID))];
             }
           }, {
-            "key": "gbStatus",
-            "fn": function (_0x5cec93, _0x165d05) {
-              var _0x11f8cb = _0x1a1bb2;
-              return [_0x385e09("span", {
-                "style": {
-                  "color": _0x165d05["Online"] ? "#74f808" : "#ea1111"
+            key: "gbStatus",
+            fn: function (arg_551, arg_552) {
+              return [v_512("span", {
+                style: {
+                  color: arg_552.Online ? "#74f808" : "#ea1111"
                 }
-              }, [_0x117467["_v"](" " + _0x117467["_s"](_0x165d05["Online"] ? _0x117467["$t"]("configComponent.video.VideoOnline") : _0x117467["$t"]("configComponent.video.VideoOffline")) + " ")])];
+              }, [v_511._v(" " + v_511._s(arg_552.Online ? v_511.$t("configComponent.video.VideoOnline") : v_511.$t("configComponent.video.VideoOffline")) + " ")])];
             }
           }, {
-            "key": "Opt",
-            "fn": function (_0x4e2d55, _0x5900a5) {
-              var _0x48a308 = _0x1a1bb2;
-              return _0x385e09("div", {}, [_0x385e09("a", {
-                "staticStyle": {
-                  "cursor": "pointer",
-                  "color": "#13C2C2"
+            key: "Opt",
+            fn: function (arg_555, arg_556) {
+              return v_512("div", {}, [v_512("a", {
+                staticStyle: {
+                  cursor: "pointer",
+                  color: "#13C2C2"
                 },
-                "attrs": {
-                  "type": "link"
+                attrs: {
+                  type: "link"
                 },
-                "on": {
-                  "click": function (_0x226712) {
-                    var _0x2ba2ac = _0x48a308;
-                    return _0x117467["selectVideo"](0x3, _0x5900a5["LiveSubSP"], _0x5900a5["Name"]);
+                on: {
+                  click: function (arg_559) {
+                    return v_511.selectVideo(3, arg_556.LiveSubSP, arg_556.Name);
                   }
                 }
-              }, [_0x385e09("a-icon", {
-                "attrs": {
-                  "type": "check"
+              }, [v_512("a-icon", {
+                attrs: {
+                  type: "check"
                 }
-              }), _0x385e09("span", {
-                "staticStyle": {
+              }), v_512("span", {
+                staticStyle: {
                   "margin-left": "2px"
                 }
-              }, [_0x117467["_v"](_0x117467["_s"](_0x117467["$t"]("configComponent.video.SelectVideo")))])], 0x1)]);
+              }, [v_511._v(v_511._s(v_511.$t("configComponent.video.SelectVideo")))])], 1)]);
             }
-          }], null, !0x1, 0x8eb124a6)
-        }, [_0x117467["isMobile"] ? _0x117467["_l"](_0x117467["GBColumnsPhone"], function (_0x56a8a2, _0x572798) {
-          var _0x28f782 = _0x1a1bb2;
-          return _0x385e09("template", {
-            "slot": _0x56a8a2["slotName"]
-          }, [_0x385e09("span", {
-            "key": _0x572798
-          }, [_0x117467["_v"](_0x117467["_s"](_0x117467["$t"](_0x56a8a2["slotName"])))])]);
-        }) : [_0x117467["_l"](_0x117467["GBColumns"], function (_0x210f55, _0x1abdd4) {
-          var _0x5de5ec = _0x1a1bb2;
-          return _0x385e09("template", {
-            "slot": _0x210f55["slotName"]
-          }, [_0x385e09("span", {
-            "key": _0x1abdd4
-          }, [_0x117467["_v"](_0x117467["_s"](_0x117467["$t"](_0x210f55["slotName"])))])]);
-        })]], 0x2)], 0x1)]) : _0x117467["_e"](), 0x2 != _0x117467["radioValue"] || _0x117467["isMobile"] ? _0x117467["_e"]() : _0x385e09("div", [_0x385e09("a-form", {
-          "attrs": {
+          }], null, !1, 2393973926)
+        }, [v_511.isMobile ? v_511._l(v_511.GBColumnsPhone, function (arg_561, arg_562) {
+          return v_512("template", {
+            slot: arg_561.slotName
+          }, [v_512("span", {
+            key: arg_562
+          }, [v_511._v(v_511._s(v_511.$t(arg_561.slotName)))])]);
+        }) : [v_511._l(v_511.GBColumns, function (arg_565, arg_566) {
+          return v_512("template", {
+            slot: arg_565.slotName
+          }, [v_512("span", {
+            key: arg_566
+          }, [v_511._v(v_511._s(v_511.$t(arg_565.slotName)))])]);
+        })]], 2)], 1)]) : v_511._e(), 2 != v_511.radioValue || v_511.isMobile ? v_511._e() : v_512("div", [v_512("a-form", {
+          attrs: {
             "label-col": {
-              "span": 0x3
+              span: 3
             },
             "wrapper-col": {
-              "span": 0x14
+              span: 20
             }
           }
-        }, [_0x385e09("a-form-item", {
-          "attrs": {
-            "label": _0x117467["$t"]("configComponent.video.TableVideoName")
+        }, [v_512("a-form-item", {
+          attrs: {
+            label: v_511.$t("configComponent.video.TableVideoName")
           }
-        }, [_0x385e09("a-input", {
-          "attrs": {
-            "default-value": _0x117467["networkVideo"]["name"]
+        }, [v_512("a-input", {
+          attrs: {
+            "default-value": v_511.networkVideo.name
           },
-          "model": {
-            "value": _0x117467["networkVideo"]["name"],
-            "callback": function (_0x25dea3) {
-              var _0x53571d = _0x1a1bb2;
-              _0x117467["$set"](_0x117467["networkVideo"], "name", _0x25dea3);
+          model: {
+            value: v_511.networkVideo.name,
+            callback: function (arg_569) {
+              v_511.$set(v_511.networkVideo, "name", arg_569);
             },
-            "expression": "networkVideo.name"
+            expression: "networkVideo.name"
           }
-        })], 0x1), _0x385e09("a-form-item", {
-          "attrs": {
-            "label": _0x117467["$t"]("configComponent.video.NetworkVideoUrl")
+        })], 1), v_512("a-form-item", {
+          attrs: {
+            label: v_511.$t("configComponent.video.NetworkVideoUrl")
           }
-        }, [_0x385e09("a-input", {
-          "attrs": {
-            "default-value": _0x117467["networkVideo"]["url"]
+        }, [v_512("a-input", {
+          attrs: {
+            "default-value": v_511.networkVideo.url
           },
-          "model": {
-            "value": _0x117467["networkVideo"]["url"],
-            "callback": function (_0x346fe4) {
-              var _0x779d76 = _0x1a1bb2;
-              _0x117467["$set"](_0x117467["networkVideo"], "url", _0x346fe4);
+          model: {
+            value: v_511.networkVideo.url,
+            callback: function (arg_571) {
+              v_511.$set(v_511.networkVideo, "url", arg_571);
             },
-            "expression": "networkVideo.url"
+            expression: "networkVideo.url"
           }
-        })], 0x1), _0x385e09("a-form-item", [_0x385e09("div", {
-          "staticStyle": {
+        })], 1), v_512("a-form-item", [v_512("div", {
+          staticStyle: {
             "margin-top": "5px",
             "margin-left": "120px"
           }
-        }, [_0x385e09("a-button", {
-          "key": "submit",
-          "attrs": {
-            "type": "primary"
+        }, [v_512("a-button", {
+          key: "submit",
+          attrs: {
+            type: "primary"
           },
-          "on": {
-            "click": function (_0x3161c2) {
-              var _0x58c28c = _0x1a1bb2;
-              return _0x117467["selectVideo"](0x0, _0x117467["networkVideo"]["url"], _0x117467["networkVideo"]["name"]);
+          on: {
+            click: function (arg_573) {
+              return v_511.selectVideo(0, v_511.networkVideo.url, v_511.networkVideo.name);
             }
           }
-        }, [_0x117467["_v"](_0x117467["_s"](_0x117467["$t"]("component.systemImageModel.networkImageBtn")))])], 0x1)])], 0x1)], 0x1), 0x4 == _0x117467["radioValue"] ? _0x385e09("div", [_0x385e09("div", {
-          "staticStyle": {
-            "padding": "10px",
-            "height": "auto"
+        }, [v_511._v(v_511._s(v_511.$t("component.systemImageModel.networkImageBtn")))])], 1)])], 1)], 1), 4 == v_511.radioValue ? v_512("div", [v_512("div", {
+          staticStyle: {
+            padding: "10px",
+            height: "auto"
           }
-        }, [_0x385e09("div", {
-          "staticStyle": {
+        }, [v_512("div", {
+          staticStyle: {
             "margin-bottom": "5px"
           }
-        }, [_0x385e09("a-upload", {
-          "attrs": {
-            "name": "file",
-            "multiple": !0x0,
-            "action": _0x117467["uploadUrl"],
-            "showUploadList": !0x1
+        }, [v_512("a-upload", {
+          attrs: {
+            name: "file",
+            multiple: !0,
+            action: v_511.uploadUrl,
+            showUploadList: !1
           },
-          "on": {
-            "change": _0x117467["afterUpload"]
+          on: {
+            change: v_511.afterUpload
           }
-        }, [_0x385e09("a-button", [_0x385e09("a-icon", {
-          "attrs": {
-            "type": "upload"
+        }, [v_512("a-button", [v_512("a-icon", {
+          attrs: {
+            type: "upload"
           }
-        }), _0x117467["_v"](" " + _0x117467["_s"](_0x117467["$t"]("displayConfig.Properties.upload")) + " ")], 0x1)], 0x1), _0x117467["uploading"] || _0x117467["uploadPercent"] > 0x0 ? _0x385e09("div", {
-          "staticClass": "upload-progress"
-        }, [_0x385e09("div", {
-          "staticClass": "upload-progress-name"
-        }, [_0x117467["_v"](_0x117467["_s"](_0x117467["uploadFileName"]))]), _0x385e09("a-progress", {
-          "attrs": {
-            "percent": _0x117467["uploadPercent"],
-            "status": _0x117467["uploadStatus"],
-            "size": "small"
+        }), v_511._v(" " + v_511._s(v_511.$t("displayConfig.Properties.upload")) + " ")], 1)], 1), v_511.uploading || v_511.uploadPercent > 0 ? v_512("div", {
+          staticClass: "upload-progress"
+        }, [v_512("div", {
+          staticClass: "upload-progress-name"
+        }, [v_511._v(v_511._s(v_511.uploadFileName))]), v_512("a-progress", {
+          attrs: {
+            percent: v_511.uploadPercent,
+            status: v_511.uploadStatus,
+            size: "small"
           }
-        })], 0x1) : _0x117467["_e"]()], 0x1), _0x385e09("div", [_0x385e09("div", [_0x385e09("a-list", {
-          "attrs": {
-            "size": "small",
-            "pagination": _0x117467["pagination"],
-            "data-source": _0x117467["LocalVideoList"]
+        })], 1) : v_511._e()], 1), v_512("div", [v_512("div", [v_512("a-list", {
+          attrs: {
+            size: "small",
+            pagination: v_511.pagination,
+            "data-source": v_511.LocalVideoList
           },
-          "scopedSlots": _0x117467["_u"]([{
-            "key": "renderItem",
-            "fn": function (_0xa3b1d4, _0x5b2a47) {
-              var _0x31b919 = _0x1a1bb2;
-              return _0x385e09("a-list-item", {
-                "key": _0x5b2a47
-              }, [_0x385e09("a", {
-                "attrs": {
-                  "slot": "actions"
+          scopedSlots: v_511._u([{
+            key: "renderItem",
+            fn: function (arg_575, arg_576) {
+              return v_512("a-list-item", {
+                key: arg_576
+              }, [v_512("a", {
+                attrs: {
+                  slot: "actions"
                 },
-                "on": {
-                  "click": function (_0x209d24) {
-                    return _0x117467["selectVideo"](0x4, _0xa3b1d4["imgurl"], _0xa3b1d4["imgurl"]);
+                on: {
+                  click: function (arg_579) {
+                    return v_511.selectVideo(4, arg_575.imgurl, arg_575.imgurl);
                   }
                 },
-                "slot": "actions"
-              }, [_0x117467["_v"](_0x117467["_s"](_0x117467["$t"]("component.systemImageModel.selectImage")))]), _0x385e09("a-list-item-meta", [_0x385e09("span", {
-                "attrs": {
-                  "slot": "title"
+                slot: "actions"
+              }, [v_511._v(v_511._s(v_511.$t("component.systemImageModel.selectImage")))]), v_512("a-list-item-meta", [v_512("span", {
+                attrs: {
+                  slot: "title"
                 },
-                "slot": "title"
-              }, [_0x117467["_v"](_0x117467["_s"](_0xa3b1d4["name"]))])])], 0x1);
+                slot: "title"
+              }, [v_511._v(v_511._s(arg_575.name))])])], 1);
             }
-          }], null, !0x1, 0x8ffc569c)
-        })], 0x1)])])]) : _0x117467["_e"]()])])], 0x1);
-      }, [], !0x1, null, "3e1ae642", null);
-    _0x234f6c["a"] = _0x3a003d["exports"];
+          }], null, !1, 2415679132)
+        })], 1)])])]) : v_511._e()])])], 1);
+      }, [], !1, null, "3e1ae642", null);
+    arg_344.a = v_355.exports;
   }
 }]);

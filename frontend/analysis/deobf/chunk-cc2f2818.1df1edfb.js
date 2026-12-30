@@ -1,401 +1,341 @@
-var a141_0x7c0b34 = function () {
-    var _0x617bad = !![];
-    return function (_0x131e5c, _0x5ebaf2) {
-      var _0x241be3 = _0x617bad ? function () {
-        var _0x52eb12 = a141_0x1c01;
-        if (_0x5ebaf2) {
-          var _0x74d16b = _0x5ebaf2["apply"](_0x131e5c, arguments);
-          return _0x5ebaf2 = null, _0x74d16b;
-        }
-      } : function () {};
-      return _0x617bad = ![], _0x241be3;
-    };
-  }(),
-  a141_0x3d351c = a141_0x7c0b34(this, function () {
-    var _0x9223a9 = a141_0x1c01,
-      _0x3f5cba;
-    try {
-      var _0x5b0b6f = Function("return (function() " + "{}.constructor(\"return this\")( )" + ");");
-      _0x3f5cba = _0x5b0b6f();
-    } catch (_0x46e95a) {
-      _0x3f5cba = window;
-    }
-    var _0x420209 = _0x3f5cba["console"] = _0x3f5cba["console"] || {},
-      _0x5a24e6 = ["log", "warn", "info", "error", "exception", "table", "trace"];
-    for (var _0x5da21f = 0x0; _0x5da21f < _0x5a24e6["length"]; _0x5da21f++) {
-      var _0x4648d9 = a141_0x7c0b34["constructor"]["prototype"]["bind"](a141_0x7c0b34),
-        _0x5c9c0a = _0x5a24e6[_0x5da21f],
-        _0x1282d7 = _0x420209[_0x5c9c0a] || _0x4648d9;
-      _0x4648d9["__proto__"] = a141_0x7c0b34["bind"](a141_0x7c0b34), _0x4648d9["toString"] = _0x1282d7["toString"]["bind"](_0x1282d7), _0x420209[_0x5c9c0a] = _0x4648d9;
-    }
-  });
-a141_0x3d351c(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"]([["chunk-cc2f2818"], {
-  "0ce3": function (_0x544ee7, _0x375703, _0x2d3c85) {
+(window.webpackJsonp = window.webpackJsonp || []).push([["chunk-cc2f2818"], {
+  "0ce3": function (arg_1, arg_2, arg_3) {
     'use strict';
 
-    var _0x4dfb40 = a141_0x5e904c;
-    _0x2d3c85["r"](_0x375703), _0x2d3c85("99af"), _0x2d3c85("4de4"), _0x2d3c85("7db0"), _0x2d3c85("d81d"), _0x2d3c85("14d9"), _0x2d3c85("fb6a"), _0x2d3c85("b0c0"), _0x2d3c85("d3b7"), _0x2d3c85("0643"), _0x2d3c85("2382"), _0x2d3c85("fffc"), _0x2d3c85("4e3e"), _0x2d3c85("a573"), _0x2d3c85("159b");
-    var _0x858200 = _0x2d3c85("1d40"),
-      _0x56f06d = _0x2d3c85("a06e"),
-      _0x4dfc41 = _0x2d3c85("b775"),
-      _0x3cc2f3 = _0x2d3c85("a78e"),
-      _0x23990c = _0x2d3c85["n"](_0x3cc2f3),
-      _0x3b3b07 = _0x2d3c85("89a5"),
-      _0x19a2d9 = {
-        "CN": {
-          "title": "项目菜单配置",
-          "desc": "列表为系统全量菜单，默认全部勾选。取消勾选要排除的菜单并保存后，勾选项立即纳入全局菜单池；普通角色授权时只能从全局菜单池中选择，管理员不受此限制。所有项目保存的配置合并构成全局菜单池。仅超级管理员可配置。",
-          "limitedTip": "当前项目配置已纳入全局菜单池",
-          "limitedDesc": "普通角色授权时只能从全局菜单池中选择，用户登录可见菜单也受全局菜单池限制；管理员不受此限制。取消勾选并保存即可排除菜单，清空配置后该项目不再向菜单池贡献菜单。",
-          "currentProject": "当前项目",
-          "currentProjectFallback": "当前项目",
-          "noProject": "未获取到当前项目，请在页面顶部选择项目后重试",
-          "refresh": "刷新",
-          "clear": "清空配置",
-          "clearConfirm": "确定清空当前项目的菜单配置吗？清空后该项目将不再向全局菜单池贡献菜单。",
-          "loading": "加载中...",
-          "selectAll": "全选",
-          "unselectAll": "全不选",
-          "selectedCount": "已选菜单数",
-          "noCatalog": "未获取到系统菜单目录",
-          "save": "保存配置",
-          "unsaved": "有未保存的修改",
-          "loadFail": "加载配置失败",
-          "saveOk": "保存成功",
-          "saveFail": "保存失败",
-          "clearOk": "已清空配置"
+    arg_3.r(arg_2), arg_3("99af"), arg_3("4de4"), arg_3("7db0"), arg_3("d81d"), arg_3("14d9"), arg_3("fb6a"), arg_3("b0c0"), arg_3("d3b7"), arg_3("0643"), arg_3("2382"), arg_3("fffc"), arg_3("4e3e"), arg_3("a573"), arg_3("159b");
+    var v_4 = arg_3("1d40"),
+      v_5 = arg_3("a06e"),
+      v_6 = arg_3("b775"),
+      v_7 = arg_3("a78e"),
+      v_8 = arg_3.n(v_7),
+      v_9 = arg_3("89a5"),
+      v_10 = {
+        CN: {
+          title: "项目菜单配置",
+          desc: "列表为系统全量菜单，默认全部勾选。取消勾选要排除的菜单并保存后，勾选项立即纳入全局菜单池；普通角色授权时只能从全局菜单池中选择，管理员不受此限制。所有项目保存的配置合并构成全局菜单池。仅超级管理员可配置。",
+          limitedTip: "当前项目配置已纳入全局菜单池",
+          limitedDesc: "普通角色授权时只能从全局菜单池中选择，用户登录可见菜单也受全局菜单池限制；管理员不受此限制。取消勾选并保存即可排除菜单，清空配置后该项目不再向菜单池贡献菜单。",
+          currentProject: "当前项目",
+          currentProjectFallback: "当前项目",
+          noProject: "未获取到当前项目，请在页面顶部选择项目后重试",
+          refresh: "刷新",
+          clear: "清空配置",
+          clearConfirm: "确定清空当前项目的菜单配置吗？清空后该项目将不再向全局菜单池贡献菜单。",
+          loading: "加载中...",
+          selectAll: "全选",
+          unselectAll: "全不选",
+          selectedCount: "已选菜单数",
+          noCatalog: "未获取到系统菜单目录",
+          save: "保存配置",
+          unsaved: "有未保存的修改",
+          loadFail: "加载配置失败",
+          saveOk: "保存成功",
+          saveFail: "保存失败",
+          clearOk: "已清空配置"
         },
-        "US": {
-          "title": "Project Menu Configuration",
-          "desc": "The full system menu is listed and all items are checked by default. Uncheck menus to exclude them; once saved, the checked items immediately contribute to the global menu pool. Non-admin roles can only be granted menus from the pool; administrators are not restricted. All projects combine into the global pool. Admin only.",
-          "limitedTip": "This project is contributing to the global menu pool",
-          "limitedDesc": "Non-admin roles can only be granted menus from the global pool, and user-visible menus are limited by it; administrators are not restricted. Uncheck and save to exclude menus; clearing the config stops this project from contributing.",
-          "currentProject": "Current project",
-          "currentProjectFallback": "Current project",
-          "noProject": "No active project detected. Please select a project from the header.",
-          "refresh": "Refresh",
-          "clear": "Clear config",
-          "clearConfirm": "Clear menu config for the current project? This project will no longer contribute to the global menu pool.",
-          "loading": "Loading...",
-          "selectAll": "Select all",
-          "unselectAll": "Clear all",
-          "selectedCount": "Selected menus",
-          "noCatalog": "No menu catalog available",
-          "save": "Save config",
-          "unsaved": "Unsaved changes",
-          "loadFail": "Failed to load config",
-          "saveOk": "Saved",
-          "saveFail": "Failed to save",
-          "clearOk": "Config cleared"
+        US: {
+          title: "Project Menu Configuration",
+          desc: "The full system menu is listed and all items are checked by default. Uncheck menus to exclude them; once saved, the checked items immediately contribute to the global menu pool. Non-admin roles can only be granted menus from the pool; administrators are not restricted. All projects combine into the global pool. Admin only.",
+          limitedTip: "This project is contributing to the global menu pool",
+          limitedDesc: "Non-admin roles can only be granted menus from the global pool, and user-visible menus are limited by it; administrators are not restricted. Uncheck and save to exclude menus; clearing the config stops this project from contributing.",
+          currentProject: "Current project",
+          currentProjectFallback: "Current project",
+          noProject: "No active project detected. Please select a project from the header.",
+          refresh: "Refresh",
+          clear: "Clear config",
+          clearConfirm: "Clear menu config for the current project? This project will no longer contribute to the global menu pool.",
+          loading: "Loading...",
+          selectAll: "Select all",
+          unselectAll: "Clear all",
+          selectedCount: "Selected menus",
+          noCatalog: "No menu catalog available",
+          save: "Save config",
+          unsaved: "Unsaved changes",
+          loadFail: "Failed to load config",
+          saveOk: "Saved",
+          saveFail: "Failed to save",
+          clearOk: "Config cleared"
         }
       },
-      _0x1e8d4f = {
-        "name": "MenuManager",
-        "data": function () {
+      v_11 = {
+        name: "MenuManager",
+        data: function () {
           return {
-            "ui": _0x19a2d9["CN"],
-            "projectUuid": "",
-            "projectName": "",
-            "loading": !0x1,
-            "saving": !0x1,
-            "configured": !0x1,
-            "treeData": [],
-            "checkedKeys": [],
-            "halfKeys": [],
-            "catalogNodes": 0x0,
-            "dirty": !0x1
+            ui: v_10.CN,
+            projectUuid: "",
+            projectName: "",
+            loading: !1,
+            saving: !1,
+            configured: !1,
+            treeData: [],
+            checkedKeys: [],
+            halfKeys: [],
+            catalogNodes: 0,
+            dirty: !1
           };
         },
-        "computed": {
-          "totalNodes": function () {
-            var _0x590f78 = _0x4dfb40;
-            return this["catalogNodes"];
+        computed: {
+          totalNodes: function () {
+            return this.catalogNodes;
           }
         },
-        "created": function () {
-          var _0x50063e = _0x4dfb40,
-            _0x4baaf1 = (this["$store"]["state"]["setting"]["lang"] || "CN")["toUpperCase"]();
-          this["ui"] = 0x0 === _0x4baaf1["indexOf"]("US") || 0x0 === _0x4baaf1["indexOf"]("EN") ? _0x19a2d9["US"] : _0x19a2d9["CN"], this["initCurrentProject"]();
+        created: function () {
+          var v_27 = (this.$store.state.setting.lang || "CN").toUpperCase();
+          this.ui = 0 === v_27.indexOf("US") || 0 === v_27.indexOf("EN") ? v_10.US : v_10.CN, this.initCurrentProject();
         },
-        "methods": {
-          "initCurrentProject": function () {
-            var _0x1d838d = _0x4dfb40,
-              _0xb24d6 = this,
-              _0x5737a3 = Object(_0x4dfc41["d"])(_0x4dfc41["a"]["AUTH1"]) || "",
-              _0x1e77fb = _0x23990c["a"]["get"]("ProjectName") || "";
-            _0xb24d6["projectUuid"] = _0x5737a3, _0xb24d6["projectName"] = _0x1e77fb, Object(_0x56f06d["f"])()["then"](function (_0x4b3e07) {
-              var _0x928256 = _0x1d838d,
-                _0x4c6257 = (_0x4b3e07["data"] && _0x4b3e07["data"]["list"] ? _0x4b3e07["data"]["list"] : [])["map"](function (_0x52cf07) {
-                  var _0x464cab = _0x928256,
-                    _0x5d4968 = _0x52cf07["ProjectInfo"] || {};
-                  return {
-                    "uuid": _0x5d4968["uuid"] || _0x52cf07["uuid"] || "",
-                    "name": _0x5d4968["name"] || _0x52cf07["name"] || ""
-                  };
-                })["filter"](function (_0x450d78) {
-                  return !!_0x450d78["uuid"];
-                });
-              _0xb24d6["projectUuid"] || 0x1 !== _0x4c6257["length"] || (_0xb24d6["projectUuid"] = _0x4c6257[0x0]["uuid"], _0xb24d6["projectName"] = _0x4c6257[0x0]["name"]);
-              var _0x38aeee = _0x4c6257["find"](function (_0x5c89ad) {
-                var _0x199f2f = _0x928256;
-                return _0x5c89ad["uuid"] === _0xb24d6["projectUuid"];
+        methods: {
+          initCurrentProject: function () {
+            var v_29 = this,
+              v_30 = Object(v_6.d)(v_6.a.AUTH1) || "",
+              v_31 = v_8.a.get("ProjectName") || "";
+            v_29.projectUuid = v_30, v_29.projectName = v_31, Object(v_5.f)().then(function (arg_35) {
+              var v_36 = (arg_35.data && arg_35.data.list ? arg_35.data.list : []).map(function (arg_41) {
+                var v_42 = arg_41.ProjectInfo || {};
+                return {
+                  uuid: v_42.uuid || arg_41.uuid || "",
+                  name: v_42.name || arg_41.name || ""
+                };
+              }).filter(function (arg_45) {
+                return !!arg_45.uuid;
               });
-              _0x38aeee && _0x38aeee["name"] && (_0xb24d6["projectName"] = _0x38aeee["name"]), _0xb24d6["projectUuid"] && _0xb24d6["loadConfig"](_0xb24d6["projectUuid"]);
-            })["catch"](function () {
-              var _0x2b33d2 = _0x1d838d;
-              _0xb24d6["projectUuid"] && _0xb24d6["loadConfig"](_0xb24d6["projectUuid"]);
-            })["finally"](function () {
-              _0x5737a3 && Object(_0x4dfc41["h"])({
-                "token": _0x5737a3
-              }, _0x4dfc41["a"]["AUTH1"]);
+              v_29.projectUuid || 1 !== v_36.length || (v_29.projectUuid = v_36[0].uuid, v_29.projectName = v_36[0].name);
+              var v_37 = v_36.find(function (arg_47) {
+                return arg_47.uuid === v_29.projectUuid;
+              });
+              v_37 && v_37.name && (v_29.projectName = v_37.name), v_29.projectUuid && v_29.loadConfig(v_29.projectUuid);
+            }).catch(function () {
+              v_29.projectUuid && v_29.loadConfig(v_29.projectUuid);
+            }).finally(function () {
+              v_30 && Object(v_6.h)({
+                token: v_30
+              }, v_6.a.AUTH1);
             });
           },
-          "reload": function () {
-            this["initCurrentProject"]();
+          reload: function () {
+            this.initCurrentProject();
           },
-          "loadConfig": function (_0x4a86a1) {
-            var _0x3e50c6 = _0x4dfb40,
-              _0x1955a3 = this;
-            _0x1955a3["loading"] = !0x0, Object(_0x858200["bb"])({
-              "ProjectUuid": _0x4a86a1
-            })["then"](function (_0x50e09e) {
-              var _0xf507d6 = _0x3e50c6,
-                _0x3f96da = _0x50e09e["data"] || {};
-              if (0x0 == _0x3f96da["code"] || 0xc8 == _0x3f96da["code"]) {
-                _0x1955a3["configured"] = !!_0x3f96da["configured"];
-                var _0x375e30 = Array["isArray"](_0x3f96da["catalog"]) ? _0x3f96da["catalog"] : [],
-                  _0x2d6edb = _0x1955a3["buildTree"](_0x375e30, "");
-                _0x1955a3["treeData"] = _0x2d6edb["nodes"], _0x1955a3["catalogNodes"] = _0x2d6edb["count"], _0x1955a3["configured"] && Array["isArray"](_0x3f96da["menus"]) ? _0x1955a3["checkedKeys"] = _0x3f96da["menus"]["slice"]() : _0x1955a3["checkedKeys"] = _0x1955a3["collectLeaves"](_0x2d6edb["nodes"], []), _0x1955a3["halfKeys"] = [], _0x1955a3["dirty"] = !0x1;
-              } else _0x1955a3["$message"]["error"](_0x1955a3["ui"]["loadFail"]);
-            })["catch"](function () {
-              var _0x52d692 = _0x3e50c6;
-              _0x1955a3["$message"]["error"](_0x1955a3["ui"]["loadFail"]);
-            })["finally"](function () {
-              var _0x502280 = _0x3e50c6;
-              _0x1955a3["loading"] = !0x1;
+          loadConfig: function (arg_49) {
+            var v_50 = this;
+            v_50.loading = !0, Object(v_4.bb)({
+              ProjectUuid: arg_49
+            }).then(function (arg_53) {
+              var v_54 = arg_53.data || {};
+              if (0 == v_54.code || 200 == v_54.code) {
+                v_50.configured = !!v_54.configured;
+                var v_55 = Array.isArray(v_54.catalog) ? v_54.catalog : [],
+                  v_56 = v_50.buildTree(v_55, "");
+                v_50.treeData = v_56.nodes, v_50.catalogNodes = v_56.count, v_50.configured && Array.isArray(v_54.menus) ? v_50.checkedKeys = v_54.menus.slice() : v_50.checkedKeys = v_50.collectLeaves(v_56.nodes, []), v_50.halfKeys = [], v_50.dirty = !1;
+              } else v_50.$message.error(v_50.ui.loadFail);
+            }).catch(function () {
+              v_50.$message.error(v_50.ui.loadFail);
+            }).finally(function () {
+              v_50.loading = !1;
             });
           },
-          "buildTree": function (_0x18e11a, _0x1981d3) {
-            var _0xf808a2 = _0x4dfb40,
-              _0x595814 = this,
-              _0x1a18b5 = 0x0,
-              _0x370046 = function (_0x58966e, _0x35672f) {
-                return (_0x58966e || [])["map"](function (_0x3c4e70) {
-                  var _0x51c880 = a141_0x1c01,
-                    _0x2333f1 = _0x3c4e70["router"] || "",
-                    _0x52f51b = "root" === _0x2333f1 ? "" : _0x35672f ? _0x35672f + "/" + _0x2333f1 : "/" + _0x2333f1,
-                    _0x3a83d4 = _0x370046(_0x3c4e70["children"], _0x52f51b);
-                  return _0x1a18b5 += _0x52f51b ? 0x1 : 0x0, {
-                    "key": _0x52f51b,
-                    "title": _0x52f51b ? _0x595814["menuLabel"](_0x52f51b, _0x2333f1) : _0x2333f1,
-                    "children": _0x3a83d4["length"] ? _0x3a83d4 : void 0x0
+          buildTree: function (arg_61, arg_62) {
+            var v_63 = this,
+              v_64 = 0,
+              v_65 = function (arg_75, arg_76) {
+                return (arg_75 || []).map(function (arg_79) {
+                  var v_80 = arg_79.router || "",
+                    v_81 = "root" === v_80 ? "" : arg_76 ? arg_76 + "/" + v_80 : "/" + v_80,
+                    v_82 = v_65(arg_79.children, v_81);
+                  return v_64 += v_81 ? 1 : 0, {
+                    key: v_81,
+                    title: v_81 ? v_63.menuLabel(v_81, v_80) : v_80,
+                    children: v_82.length ? v_82 : void 0
                   };
                 });
               },
-              _0x1caab1 = _0x370046(_0x18e11a, _0x1981d3),
-              _0x5d4850 = _0x1caab1;
-            return 0x1 === _0x1caab1["length"] && "" === _0x1caab1[0x0]["key"] && (_0x5d4850 = _0x1caab1[0x0]["children"] || []), {
-              "nodes": _0x5d4850,
-              "count": _0x1a18b5
+              v_66 = v_65(arg_61, arg_62),
+              v_67 = v_66;
+            return 1 === v_66.length && "" === v_66[0].key && (v_67 = v_66[0].children || []), {
+              nodes: v_67,
+              count: v_64
             };
           },
-          "menuLabel": function (_0x5f58ea, _0x33bfcd) {
-            var _0x495f85 = Object(_0x3b3b07["b"])(_0x5f58ea),
-              _0x217db2 = "";
+          menuLabel: function (arg_87, arg_88) {
+            var v_89 = Object(v_9.b)(arg_87),
+              v_90 = "";
             try {
-              _0x217db2 = this["$t"](_0x495f85);
-            } catch (_0x3ed0bf) {
-              _0x217db2 = "";
+              v_90 = this.$t(v_89);
+            } catch (v_95) {
+              v_90 = "";
             }
-            return _0x217db2 && _0x217db2 !== _0x495f85 ? _0x217db2 : _0x33bfcd;
+            return v_90 && v_90 !== v_89 ? v_90 : arg_88;
           },
-          "onCheck": function (_0x14fb05, _0x41fa77) {
-            var _0x10eb3c = _0x4dfb40;
-            this["checkedKeys"] = _0x14fb05 || [], this["halfKeys"] = _0x41fa77 && _0x41fa77["halfCheckedKeys"] ? _0x41fa77["halfCheckedKeys"] : [], this["dirty"] = !0x0;
+          onCheck: function (arg_97, arg_98) {
+            this.checkedKeys = arg_97 || [], this.halfKeys = arg_98 && arg_98.halfCheckedKeys ? arg_98.halfCheckedKeys : [], this.dirty = !0;
           },
-          "collectLeaves": function (_0x1c2e1e, _0x45ff5a) {
-            var _0x578d45 = _0x4dfb40,
-              _0xf454fb = this;
-            return (_0x1c2e1e || [])["forEach"](function (_0x46abe0) {
-              var _0x31661 = _0x578d45;
-              _0x46abe0["children"] && _0x46abe0["children"]["length"] ? _0xf454fb["collectLeaves"](_0x46abe0["children"], _0x45ff5a) : _0x46abe0["key"] && _0x45ff5a["push"](_0x46abe0["key"]);
-            }), _0x45ff5a;
+          collectLeaves: function (arg_101, arg_102) {
+            var v_103 = this;
+            return (arg_101 || []).forEach(function (arg_107) {
+              arg_107.children && arg_107.children.length ? v_103.collectLeaves(arg_107.children, arg_102) : arg_107.key && arg_102.push(arg_107.key);
+            }), arg_102;
           },
-          "selectAll": function () {
-            var _0x2f1c8b = _0x4dfb40;
-            this["checkedKeys"] = this["collectLeaves"](this["treeData"], []), this["halfKeys"] = [], this["dirty"] = !0x0;
+          selectAll: function () {
+            this.checkedKeys = this.collectLeaves(this.treeData, []), this.halfKeys = [], this.dirty = !0;
           },
-          "unselectAll": function () {
-            var _0x5e5442 = _0x4dfb40;
-            this["checkedKeys"] = [], this["halfKeys"] = [], this["dirty"] = !0x0;
+          unselectAll: function () {
+            this.checkedKeys = [], this.halfKeys = [], this.dirty = !0;
           },
-          "clearAll": function () {
-            var _0x36c751 = _0x4dfb40,
-              _0x374c18 = this;
-            _0x374c18["projectUuid"] && (_0x374c18["saving"] = !0x0, Object(_0x858200["db"])({
-              "ProjectUuid": _0x374c18["projectUuid"],
-              "Menus": []
-            })["then"](function (_0x4e41f3) {
-              var _0x33c967 = _0x36c751;
-              !_0x4e41f3["data"] || 0x0 != _0x4e41f3["data"]["code"] && 0xc8 != _0x4e41f3["data"]["code"] ? _0x374c18["$message"]["error"](_0x374c18["ui"]["saveFail"]) : (_0x374c18["$message"]["success"](_0x374c18["ui"]["clearOk"]), _0x374c18["loadConfig"](_0x374c18["projectUuid"]));
-            })["catch"](function () {
-              var _0x27838a = _0x36c751;
-              _0x374c18["$message"]["error"](_0x374c18["ui"]["saveFail"]);
-            })["finally"](function () {
-              var _0x5862df = _0x36c751;
-              _0x374c18["saving"] = !0x1;
+          clearAll: function () {
+            var v_109 = this;
+            v_109.projectUuid && (v_109.saving = !0, Object(v_4.db)({
+              ProjectUuid: v_109.projectUuid,
+              Menus: []
+            }).then(function (arg_111) {
+              !arg_111.data || 0 != arg_111.data.code && 200 != arg_111.data.code ? v_109.$message.error(v_109.ui.saveFail) : (v_109.$message.success(v_109.ui.clearOk), v_109.loadConfig(v_109.projectUuid));
+            }).catch(function () {
+              v_109.$message.error(v_109.ui.saveFail);
+            }).finally(function () {
+              v_109.saving = !1;
             }));
           },
-          "save": function () {
-            var _0xe24804 = _0x4dfb40,
-              _0x6aed30 = this;
-            if (_0x6aed30["projectUuid"]) {
-              _0x6aed30["saving"] = !0x0;
-              var _0x3d7790 = _0x6aed30["checkedKeys"]["concat"](_0x6aed30["halfKeys"])["filter"](function (_0x4c5c27, _0x24c541, _0xed31f0) {
-                var _0xdf17a1 = _0xe24804;
-                return !!_0x4c5c27 && _0xed31f0["indexOf"](_0x4c5c27) === _0x24c541;
+          save: function () {
+            var v_113 = this;
+            if (v_113.projectUuid) {
+              v_113.saving = !0;
+              var v_114 = v_113.checkedKeys.concat(v_113.halfKeys).filter(function (arg_117, arg_118, arg_119) {
+                return !!arg_117 && arg_119.indexOf(arg_117) === arg_118;
               });
-              Object(_0x858200["db"])({
-                "ProjectUuid": _0x6aed30["projectUuid"],
-                "Menus": _0x3d7790
-              })["then"](function (_0x271b6f) {
-                var _0x31b6b4 = _0xe24804;
-                !_0x271b6f["data"] || 0x0 != _0x271b6f["data"]["code"] && 0xc8 != _0x271b6f["data"]["code"] ? _0x6aed30["$message"]["error"](_0x6aed30["ui"]["saveFail"]) : (_0x6aed30["$message"]["success"](_0x6aed30["ui"]["saveOk"]), _0x6aed30["dirty"] = !0x1, _0x6aed30["configured"] = !0x0);
-              })["catch"](function () {
-                var _0x481568 = _0xe24804;
-                _0x6aed30["$message"]["error"](_0x6aed30["ui"]["saveFail"]);
-              })["finally"](function () {
-                _0x6aed30["saving"] = !0x1;
+              Object(v_4.db)({
+                ProjectUuid: v_113.projectUuid,
+                Menus: v_114
+              }).then(function (arg_123) {
+                !arg_123.data || 0 != arg_123.data.code && 200 != arg_123.data.code ? v_113.$message.error(v_113.ui.saveFail) : (v_113.$message.success(v_113.ui.saveOk), v_113.dirty = !1, v_113.configured = !0);
+              }).catch(function () {
+                v_113.$message.error(v_113.ui.saveFail);
+              }).finally(function () {
+                v_113.saving = !1;
               });
             }
           }
         }
       },
-      _0xd9c027 = (_0x2d3c85("ba7c"), _0x2d3c85("2877")),
-      _0x4db0f3 = Object(_0xd9c027["a"])(_0x1e8d4f, function () {
-        var _0x695f52 = _0x4dfb40,
-          _0x27714d = this,
-          _0x194ab8 = _0x27714d["_self"]["_c"];
-        return _0x194ab8("a-card", [_0x194ab8("div", {
-          "staticClass": "mm-head"
-        }, [_0x194ab8("div", {
-          "staticClass": "mm-title"
-        }, [_0x27714d["_v"](_0x27714d["_s"](_0x27714d["ui"]["title"]))]), _0x194ab8("div", {
-          "staticClass": "mm-desc"
-        }, [_0x27714d["_v"](_0x27714d["_s"](_0x27714d["ui"]["desc"]))])]), _0x27714d["configured"] ? _0x194ab8("a-alert", {
-          "staticClass": "mm-alert",
-          "attrs": {
-            "type": "warning",
+      v_12 = (arg_3("ba7c"), arg_3("2877")),
+      v_13 = Object(v_12.a)(v_11, function () {
+        var v_125 = this,
+          v_126 = v_125._self._c;
+        return v_126("a-card", [v_126("div", {
+          staticClass: "mm-head"
+        }, [v_126("div", {
+          staticClass: "mm-title"
+        }, [v_125._v(v_125._s(v_125.ui.title))]), v_126("div", {
+          staticClass: "mm-desc"
+        }, [v_125._v(v_125._s(v_125.ui.desc))])]), v_125.configured ? v_126("a-alert", {
+          staticClass: "mm-alert",
+          attrs: {
+            type: "warning",
             "show-icon": "",
-            "message": _0x27714d["ui"]["limitedTip"],
-            "description": _0x27714d["ui"]["limitedDesc"]
+            message: v_125.ui.limitedTip,
+            description: v_125.ui.limitedDesc
           }
-        }) : _0x27714d["_e"](), _0x194ab8("a-space", {
-          "staticClass": "mm-toolbar"
-        }, [_0x194ab8("span", {
-          "staticClass": "mm-current-project"
-        }, [_0x194ab8("a-icon", {
-          "attrs": {
-            "type": "database"
+        }) : v_125._e(), v_126("a-space", {
+          staticClass: "mm-toolbar"
+        }, [v_126("span", {
+          staticClass: "mm-current-project"
+        }, [v_126("a-icon", {
+          attrs: {
+            type: "database"
           }
-        }), _0x194ab8("b", [_0x27714d["_v"](_0x27714d["_s"](_0x27714d["projectName"] || _0x27714d["ui"]["currentProjectFallback"]))])], 0x1), _0x194ab8("a-button", {
-          "attrs": {
-            "type": "default",
-            "icon": "sync",
-            "loading": _0x27714d["loading"]
+        }), v_126("b", [v_125._v(v_125._s(v_125.projectName || v_125.ui.currentProjectFallback))])], 1), v_126("a-button", {
+          attrs: {
+            type: "default",
+            icon: "sync",
+            loading: v_125.loading
           },
-          "on": {
-            "click": _0x27714d["reload"]
+          on: {
+            click: v_125.reload
           }
-        }, [_0x27714d["_v"](_0x27714d["_s"](_0x27714d["ui"]["refresh"]))]), _0x194ab8("a-popconfirm", {
-          "attrs": {
-            "title": _0x27714d["ui"]["clearConfirm"]
+        }, [v_125._v(v_125._s(v_125.ui.refresh))]), v_126("a-popconfirm", {
+          attrs: {
+            title: v_125.ui.clearConfirm
           },
-          "on": {
-            "confirm": _0x27714d["clearAll"]
+          on: {
+            confirm: v_125.clearAll
           }
-        }, [_0x194ab8("a-button", {
-          "attrs": {
-            "type": "danger",
-            "icon": "delete",
-            "disabled": !_0x27714d["projectUuid"]
+        }, [v_126("a-button", {
+          attrs: {
+            type: "danger",
+            icon: "delete",
+            disabled: !v_125.projectUuid
           }
-        }, [_0x27714d["_v"](_0x27714d["_s"](_0x27714d["ui"]["clear"]))])], 0x1)], 0x1), _0x194ab8("a-spin", {
-          "attrs": {
-            "spinning": _0x27714d["loading"],
-            "tip": _0x27714d["ui"]["loading"]
+        }, [v_125._v(v_125._s(v_125.ui.clear))])], 1)], 1), v_126("a-spin", {
+          attrs: {
+            spinning: v_125.loading,
+            tip: v_125.ui.loading
           }
-        }, [_0x27714d["projectUuid"] ? _0x194ab8("div", {
-          "staticClass": "mm-body"
-        }, [_0x194ab8("div", {
-          "staticClass": "mm-tree-toolbar"
-        }, [_0x194ab8("a-button", {
-          "attrs": {
-            "type": "link",
-            "size": "small"
+        }, [v_125.projectUuid ? v_126("div", {
+          staticClass: "mm-body"
+        }, [v_126("div", {
+          staticClass: "mm-tree-toolbar"
+        }, [v_126("a-button", {
+          attrs: {
+            type: "link",
+            size: "small"
           },
-          "on": {
-            "click": _0x27714d["selectAll"]
+          on: {
+            click: v_125.selectAll
           }
-        }, [_0x27714d["_v"](_0x27714d["_s"](_0x27714d["ui"]["selectAll"]))]), _0x194ab8("a-divider", {
-          "attrs": {
-            "type": "vertical"
+        }, [v_125._v(v_125._s(v_125.ui.selectAll))]), v_126("a-divider", {
+          attrs: {
+            type: "vertical"
           }
-        }), _0x194ab8("a-button", {
-          "attrs": {
-            "type": "link",
-            "size": "small"
+        }), v_126("a-button", {
+          attrs: {
+            type: "link",
+            size: "small"
           },
-          "on": {
-            "click": _0x27714d["unselectAll"]
+          on: {
+            click: v_125.unselectAll
           }
-        }, [_0x27714d["_v"](_0x27714d["_s"](_0x27714d["ui"]["unselectAll"]))]), _0x194ab8("span", {
-          "staticClass": "mm-count"
-        }, [_0x27714d["_v"](_0x27714d["_s"](_0x27714d["ui"]["selectedCount"]) + ": "), _0x194ab8("b", [_0x27714d["_v"](_0x27714d["_s"](_0x27714d["checkedKeys"]["length"]))]), _0x27714d["_v"](" / " + _0x27714d["_s"](_0x27714d["totalNodes"]))])], 0x1), _0x194ab8("div", {
-          "staticClass": "mm-tree-wrap"
-        }, [_0x27714d["treeData"]["length"] ? _0x194ab8("a-tree", {
-          "attrs": {
-            "checkable": "",
-            "defaultExpandAll": !0x0,
-            "tree-data": _0x27714d["treeData"],
-            "checkedKeys": _0x27714d["checkedKeys"]
+        }, [v_125._v(v_125._s(v_125.ui.unselectAll))]), v_126("span", {
+          staticClass: "mm-count"
+        }, [v_125._v(v_125._s(v_125.ui.selectedCount) + ": "), v_126("b", [v_125._v(v_125._s(v_125.checkedKeys.length))]), v_125._v(" / " + v_125._s(v_125.totalNodes))])], 1), v_126("div", {
+          staticClass: "mm-tree-wrap"
+        }, [v_125.treeData.length ? v_126("a-tree", {
+          attrs: {
+            checkable: "",
+            defaultExpandAll: !0,
+            "tree-data": v_125.treeData,
+            checkedKeys: v_125.checkedKeys
           },
-          "on": {
-            "check": _0x27714d["onCheck"]
+          on: {
+            check: v_125.onCheck
           }
-        }) : _0x194ab8("a-empty", {
-          "attrs": {
-            "description": _0x27714d["ui"]["noCatalog"]
+        }) : v_126("a-empty", {
+          attrs: {
+            description: v_125.ui.noCatalog
           }
-        })], 0x1), _0x194ab8("div", {
-          "staticClass": "mm-footer"
-        }, [_0x194ab8("a-button", {
-          "attrs": {
-            "type": "primary",
-            "icon": "save",
-            "loading": _0x27714d["saving"],
-            "disabled": !_0x27714d["projectUuid"]
+        })], 1), v_126("div", {
+          staticClass: "mm-footer"
+        }, [v_126("a-button", {
+          attrs: {
+            type: "primary",
+            icon: "save",
+            loading: v_125.saving,
+            disabled: !v_125.projectUuid
           },
-          "on": {
-            "click": _0x27714d["save"]
+          on: {
+            click: v_125.save
           }
-        }, [_0x27714d["_v"](" " + _0x27714d["_s"](_0x27714d["ui"]["save"]) + " ")]), _0x27714d["dirty"] ? _0x194ab8("span", {
-          "staticClass": "mm-dirty"
-        }, [_0x27714d["_v"](_0x27714d["_s"](_0x27714d["ui"]["unsaved"]))]) : _0x27714d["_e"]()], 0x1)]) : _0x194ab8("div", {
-          "staticClass": "mm-empty"
-        }, [_0x194ab8("a-empty", {
-          "attrs": {
-            "description": _0x27714d["ui"]["noProject"]
+        }, [v_125._v(" " + v_125._s(v_125.ui.save) + " ")]), v_125.dirty ? v_126("span", {
+          staticClass: "mm-dirty"
+        }, [v_125._v(v_125._s(v_125.ui.unsaved))]) : v_125._e()], 1)]) : v_126("div", {
+          staticClass: "mm-empty"
+        }, [v_126("a-empty", {
+          attrs: {
+            description: v_125.ui.noProject
           }
-        })], 0x1)])], 0x1);
-      }, [], !0x1, null, "17a9edc1", null);
-    _0x375703["default"] = _0x4db0f3["exports"];
+        })], 1)])], 1);
+      }, [], !1, null, "17a9edc1", null);
+    arg_2.default = v_13.exports;
   },
-  "a316": function (_0x5d191d, _0x3a0580, _0x2a98f6) {},
-  "ba7c": function (_0x5e5c01, _0xdb3f20, _0x272751) {
+  a316: function (arg_129, arg_130, arg_131) {},
+  ba7c: function (arg_135, arg_136, arg_137) {
     'use strict';
 
-    var _0x19c834 = a141_0x5e904c;
-    _0x272751("a316");
+    arg_137("a316");
   }
 }]);

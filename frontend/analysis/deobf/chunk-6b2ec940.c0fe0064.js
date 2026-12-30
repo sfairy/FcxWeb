@@ -1,1029 +1,910 @@
-var a109_0x2c2521 = function () {
-    var _0x344e82 = !![];
-    return function (_0x57c386, _0x489e0f) {
-      var _0x30e3e6 = _0x344e82 ? function () {
-        var _0x502b75 = a109_0x2ab1;
-        if (_0x489e0f) {
-          var _0x1a336b = _0x489e0f["apply"](_0x57c386, arguments);
-          return _0x489e0f = null, _0x1a336b;
-        }
-      } : function () {};
-      return _0x344e82 = ![], _0x30e3e6;
-    };
-  }(),
-  a109_0x58aecb = a109_0x2c2521(this, function () {
-    var _0x7e28a = a109_0x2ab1,
-      _0x55c1c1 = function () {
-        var _0x3c48da = a109_0x2ab1,
-          _0x79e579;
-        try {
-          _0x79e579 = Function("return (function() " + "{}.constructor(\"return this\")( )" + ");")();
-        } catch (_0x3bc96e) {
-          _0x79e579 = window;
-        }
-        return _0x79e579;
-      },
-      _0x58364b = _0x55c1c1(),
-      _0x808484 = _0x58364b["console"] = _0x58364b["console"] || {},
-      _0x3e2d90 = ["log", "warn", "info", "error", "exception", "table", "trace"];
-    for (var _0x3a4e3c = 0x0; _0x3a4e3c < _0x3e2d90["length"]; _0x3a4e3c++) {
-      var _0x58f775 = a109_0x2c2521["constructor"]["prototype"]["bind"](a109_0x2c2521),
-        _0x180832 = _0x3e2d90[_0x3a4e3c],
-        _0x15f054 = _0x808484[_0x180832] || _0x58f775;
-      _0x58f775["__proto__"] = a109_0x2c2521["bind"](a109_0x2c2521), _0x58f775["toString"] = _0x15f054["toString"]["bind"](_0x15f054), _0x808484[_0x180832] = _0x58f775;
-    }
-  });
-a109_0x58aecb(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"]([["chunk-6b2ec940"], {
-  "4f0b": function (_0x51ed51, _0x1d814d, _0x3313c1) {},
-  "8a21": function (_0x2759fb, _0x9d6eb5, _0x1c2c4c) {
+(window.webpackJsonp = window.webpackJsonp || []).push([["chunk-6b2ec940"], {
+  "4f0b": function (arg_1, arg_2, arg_3) {},
+  "8a21": function (arg_7, arg_8, arg_9) {
     'use strict';
 
-    var _0x198746 = a109_0x1262a7;
-    _0x1c2c4c["d"](_0x9d6eb5, "a", function () {
-      return _0x126165;
+    arg_9.d(arg_8, "a", function () {
+      return v_12;
     });
-    var _0x1961b9 = _0x1c2c4c("7424"),
-      _0x2ccead = _0x1c2c4c("b775"),
-      _0x126165 = {
-        "options": function () {
-          var _0x3311f1 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEOPTIONS"], _0x2ccead["b"]["POST"]);
+    var v_10 = arg_9("7424"),
+      v_11 = arg_9("b775"),
+      v_12 = {
+        options: function () {
+          return Object(v_11.g)(v_10.MAINTENANCEOPTIONS, v_11.b.POST);
         },
-        "stats": function () {
-          var _0x237fe9 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCESTATS"], _0x2ccead["b"]["POST"]);
+        stats: function () {
+          return Object(v_11.g)(v_10.MAINTENANCESTATS, v_11.b.POST);
         },
-        "planList": function (_0x2ab592) {
-          var _0x2a42da = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEPLANLIST"], _0x2ccead["b"]["POST"], _0x2ab592);
+        planList: function (arg_19) {
+          return Object(v_11.g)(v_10.MAINTENANCEPLANLIST, v_11.b.POST, arg_19);
         },
-        "planAdd": function (_0x3828f2) {
-          var _0x50dff1 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEPLANADD"], _0x2ccead["b"]["POST"], _0x3828f2);
+        planAdd: function (arg_21) {
+          return Object(v_11.g)(v_10.MAINTENANCEPLANADD, v_11.b.POST, arg_21);
         },
-        "planEdit": function (_0x54bca0) {
-          var _0x4264e0 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEPLANEDIT"], _0x2ccead["b"]["POST"], _0x54bca0);
+        planEdit: function (arg_23) {
+          return Object(v_11.g)(v_10.MAINTENANCEPLANEDIT, v_11.b.POST, arg_23);
         },
-        "planDelete": function (_0x24ec05) {
-          var _0x1ccdc2 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEPLANDELETE"], _0x2ccead["b"]["POST"], _0x24ec05);
+        planDelete: function (arg_25) {
+          return Object(v_11.g)(v_10.MAINTENANCEPLANDELETE, v_11.b.POST, arg_25);
         },
-        "repairList": function (_0x2b5f1f) {
-          var _0x375b55 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEREPAIRLIST"], _0x2ccead["b"]["POST"], _0x2b5f1f);
+        repairList: function (arg_27) {
+          return Object(v_11.g)(v_10.MAINTENANCEREPAIRLIST, v_11.b.POST, arg_27);
         },
-        "repairAdd": function (_0x2c6b36) {
-          var _0x15e966 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEREPAIRADD"], _0x2ccead["b"]["POST"], _0x2c6b36);
+        repairAdd: function (arg_29) {
+          return Object(v_11.g)(v_10.MAINTENANCEREPAIRADD, v_11.b.POST, arg_29);
         },
-        "repairDelete": function (_0x3855b5) {
-          var _0x2e0f26 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEREPAIRDELETE"], _0x2ccead["b"]["POST"], _0x3855b5);
+        repairDelete: function (arg_31) {
+          return Object(v_11.g)(v_10.MAINTENANCEREPAIRDELETE, v_11.b.POST, arg_31);
         },
-        "repairCreateOrder": function (_0x1ed14b) {
-          var _0x148e07 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEREPAIRCREATEORDER"], _0x2ccead["b"]["POST"], _0x1ed14b);
+        repairCreateOrder: function (arg_33) {
+          return Object(v_11.g)(v_10.MAINTENANCEREPAIRCREATEORDER, v_11.b.POST, arg_33);
         },
-        "workOrderList": function (_0x10af79) {
-          var _0x18eca9 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEWORKORDERLIST"], _0x2ccead["b"]["POST"], _0x10af79);
+        workOrderList: function (arg_35) {
+          return Object(v_11.g)(v_10.MAINTENANCEWORKORDERLIST, v_11.b.POST, arg_35);
         },
-        "workOrderEdit": function (_0x436732) {
-          var _0x4d1e22 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEWORKORDEREDIT"], _0x2ccead["b"]["POST"], _0x436732);
+        workOrderEdit: function (arg_37) {
+          return Object(v_11.g)(v_10.MAINTENANCEWORKORDEREDIT, v_11.b.POST, arg_37);
         },
-        "workOrderDelete": function (_0x7ee7b6) {
-          var _0x7a931 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEWORKORDERDELETE"], _0x2ccead["b"]["POST"], _0x7ee7b6);
+        workOrderDelete: function (arg_39) {
+          return Object(v_11.g)(v_10.MAINTENANCEWORKORDERDELETE, v_11.b.POST, arg_39);
         },
-        "myWorkOrderList": function (_0x3287b8) {
-          var _0x1e736a = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEMYWORKORDERLIST"], _0x2ccead["b"]["POST"], _0x3287b8);
+        myWorkOrderList: function (arg_41) {
+          return Object(v_11.g)(v_10.MAINTENANCEMYWORKORDERLIST, v_11.b.POST, arg_41);
         },
-        "myWorkOrderEdit": function (_0x1dcd76) {
-          var _0x2c1480 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEMYWORKORDEREDIT"], _0x2ccead["b"]["POST"], _0x1dcd76);
+        myWorkOrderEdit: function (arg_43) {
+          return Object(v_11.g)(v_10.MAINTENANCEMYWORKORDEREDIT, v_11.b.POST, arg_43);
         },
-        "archiveList": function (_0xc1a536) {
-          var _0x19aaaf = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEARCHIVELIST"], _0x2ccead["b"]["POST"], _0xc1a536);
+        archiveList: function (arg_45) {
+          return Object(v_11.g)(v_10.MAINTENANCEARCHIVELIST, v_11.b.POST, arg_45);
         },
-        "archiveAdd": function (_0xba78ef) {
-          var _0x6f2175 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEARCHIVEADD"], _0x2ccead["b"]["POST"], _0xba78ef);
+        archiveAdd: function (arg_47) {
+          return Object(v_11.g)(v_10.MAINTENANCEARCHIVEADD, v_11.b.POST, arg_47);
         },
-        "archiveEdit": function (_0x5233b0) {
-          var _0x5f3aab = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEARCHIVEEDIT"], _0x2ccead["b"]["POST"], _0x5233b0);
+        archiveEdit: function (arg_49) {
+          return Object(v_11.g)(v_10.MAINTENANCEARCHIVEEDIT, v_11.b.POST, arg_49);
         },
-        "archiveDelete": function (_0x49a528) {
-          var _0x36ce03 = _0x198746;
-          return Object(_0x2ccead["g"])(_0x1961b9["MAINTENANCEARCHIVEDELETE"], _0x2ccead["b"]["POST"], _0x49a528);
+        archiveDelete: function (arg_51) {
+          return Object(v_11.g)(v_10.MAINTENANCEARCHIVEDELETE, v_11.b.POST, arg_51);
         }
       };
   },
-  "e041": function (_0x41fe10, _0x2be326, _0x4071f1) {
+  e041: function (arg_53, arg_54, arg_55) {
     'use strict';
 
-    var _0x4d91b0 = a109_0x1262a7;
-    _0x4071f1("4f0b");
+    arg_55("4f0b");
   },
-  "e913": function (_0x87e7ec, _0x4bb365, _0x102ab3) {
+  e913: function (arg_59, arg_60, arg_61) {
     'use strict';
 
-    var _0x180645 = a109_0x1262a7;
-    _0x102ab3["r"](_0x4bb365), _0x102ab3("b0c0");
-    var _0x135e3e = _0x102ab3("2909"),
-      _0x34e404 = _0x102ab3("5530"),
-      _0x5024f1 = (_0x102ab3("4de4"), _0x102ab3("d81d"), _0x102ab3("14d9"), _0x102ab3("fb6a"), _0x102ab3("a9e3"), _0x102ab3("b680"), _0x102ab3("d3b7"), _0x102ab3("0643"), _0x102ab3("2382"), _0x102ab3("a573"), _0x102ab3("313e")),
-      _0x8e93a0 = _0x102ab3("1d40"),
-      _0x593330 = _0x102ab3("3d15"),
-      _0x521a02 = _0x102ab3("8a21"),
-      _0x31b9e9 = _0x102ab3("2f62"),
-      _0x3ec14b = {},
-      _0x351d2a = !0x1,
-      _0x587fec = function (_0x2efa07, _0x2f7f72) {
-        var _0x52f4a0 = _0x180645,
-          _0x379a34 = "1.23452384164.123412416";
-        null !== document["getElementById"](_0x379a34) && document["body"]["removeChild"](document["getElementById"](_0x379a34)), function () {
-          var _0x166e8b = _0x52f4a0;
-          if (!_0x351d2a) {
-            var _0x195d6a = document["createElement"]("style");
-            _0x195d6a["id"] = "wm-anim-styles", _0x195d6a["textContent"] = "@keyframes wm-breathe {  0%, 100% { opacity: 0.85; border-color: rgba(24, 144, 255, 0.10); box-shadow: 0 4px 12px rgba(20, 35, 52, 0.06); }  50% { opacity: 1; border-color: rgba(24, 144, 255, 0.55); box-shadow: 0 6px 24px rgba(24, 144, 255, 0.18); }}@keyframes wm-text-glow {  0%, 100% { text-shadow: 0 0 0 transparent, 0 1px 0 rgba(255,255,255,0.50); color: rgba(46,55,70,0.72); }  50% { text-shadow: 0 0 14px rgba(24,144,255,0.35), 0 0 4px rgba(24,144,255,0.20), 0 1px 0 rgba(255,255,255,0.55); color: rgba(24,100,220,0.85); }}.wm-container {  animation: wm-breathe 3s ease-in-out infinite;}.wm-text {  animation: wm-text-glow 2.5s ease-in-out infinite;}", document["head"]["appendChild"](_0x195d6a), _0x351d2a = !0x0;
+    arg_61.r(arg_60), arg_61("b0c0");
+    var v_62 = arg_61("2909"),
+      v_63 = arg_61("5530"),
+      v_64 = (arg_61("4de4"), arg_61("d81d"), arg_61("14d9"), arg_61("fb6a"), arg_61("a9e3"), arg_61("b680"), arg_61("d3b7"), arg_61("0643"), arg_61("2382"), arg_61("a573"), arg_61("313e")),
+      v_65 = arg_61("1d40"),
+      v_66 = arg_61("3d15"),
+      v_67 = arg_61("8a21"),
+      v_68 = arg_61("2f62"),
+      v_69 = {},
+      v_70 = !1,
+      v_71 = function (arg_97, arg_98) {
+        var v_99 = "1.23452384164.123412416";
+        null !== document.getElementById(v_99) && document.body.removeChild(document.getElementById(v_99)), function () {
+          if (!v_70) {
+            var v_107 = document.createElement("style");
+            v_107.id = "wm-anim-styles", v_107.textContent = "@keyframes wm-breathe {  0%, 100% { opacity: 0.85; border-color: rgba(24, 144, 255, 0.10); box-shadow: 0 4px 12px rgba(20, 35, 52, 0.06); }  50% { opacity: 1; border-color: rgba(24, 144, 255, 0.55); box-shadow: 0 6px 24px rgba(24, 144, 255, 0.18); }}@keyframes wm-text-glow {  0%, 100% { text-shadow: 0 0 0 transparent, 0 1px 0 rgba(255,255,255,0.50); color: rgba(46,55,70,0.72); }  50% { text-shadow: 0 0 14px rgba(24,144,255,0.35), 0 0 4px rgba(24,144,255,0.20), 0 1px 0 rgba(255,255,255,0.55); color: rgba(24,100,220,0.85); }}.wm-container {  animation: wm-breathe 3s ease-in-out infinite;}.wm-text {  animation: wm-text-glow 2.5s ease-in-out infinite;}", document.head.appendChild(v_107), v_70 = !0;
           }
         }();
-        var _0x58f9db = document["createElement"]("div");
-        _0x58f9db["id"] = _0x379a34, _0x58f9db["className"] = "wm-container", _0x58f9db["innerHTML"] = "<div class=\"wm-text\">" + _0x2efa07 + "</div><div class=\"wm-text\">" + _0x2f7f72 + "</div>", _0x58f9db["style"]["pointerEvents"] = "none", _0x58f9db["style"]["right"] = "18px", _0x58f9db["style"]["bottom"] = "18px", _0x58f9db["style"]["position"] = "fixed", _0x58f9db["style"]["zIndex"] = "100000", _0x58f9db["style"]["padding"] = "8px 12px", _0x58f9db["style"]["border"] = "1px solid rgba(24,144,255,0.28)", _0x58f9db["style"]["borderRadius"] = "6px", _0x58f9db["style"]["background"] = "rgba(255,255,255,0.75)", _0x58f9db["style"]["boxShadow"] = "0 6px 18px rgba(20,35,52,0.12)", _0x58f9db["style"]["backdropFilter"] = "blur(6px)", _0x58f9db["style"]["color"] = "rgba(46,55,70,0.72)", _0x58f9db["style"]["fontSize"] = "12px", _0x58f9db["style"]["fontWeight"] = "600", _0x58f9db["style"]["letterSpacing"] = "0.3px", _0x58f9db["style"]["lineHeight"] = "1.35", _0x58f9db["style"]["textAlign"] = "right", _0x58f9db["style"]["userSelect"] = "none", _0x58f9db["style"]["opacity"] = "1";
-        var _0x5e5414 = document["getElementById"]("WaterMarkShow");
-        return null != _0x5e5414 && _0x5e5414["appendChild"](_0x58f9db), _0x379a34;
+        var v_100 = document.createElement("div");
+        v_100.id = v_99, v_100.className = "wm-container", v_100.innerHTML = "<div class=\"wm-text\">" + arg_97 + "</div><div class=\"wm-text\">" + arg_98 + "</div>", v_100.style.pointerEvents = "none", v_100.style.right = "18px", v_100.style.bottom = "18px", v_100.style.position = "fixed", v_100.style.zIndex = "100000", v_100.style.padding = "8px 12px", v_100.style.border = "1px solid rgba(24,144,255,0.28)", v_100.style.borderRadius = "6px", v_100.style.background = "rgba(255,255,255,0.75)", v_100.style.boxShadow = "0 6px 18px rgba(20,35,52,0.12)", v_100.style.backdropFilter = "blur(6px)", v_100.style.color = "rgba(46,55,70,0.72)", v_100.style.fontSize = "12px", v_100.style.fontWeight = "600", v_100.style.letterSpacing = "0.3px", v_100.style.lineHeight = "1.35", v_100.style.textAlign = "right", v_100.style.userSelect = "none", v_100.style.opacity = "1";
+        var v_101 = document.getElementById("WaterMarkShow");
+        return null != v_101 && v_101.appendChild(v_100), v_99;
       };
-    _0x3ec14b["set"] = function (_0xbab74f, _0x5e7171) {
-      var _0x577130 = _0x180645,
-        _0x1b665c = _0x587fec(_0xbab74f, _0x5e7171);
+    v_69.set = function (arg_109, arg_110) {
+      var v_111 = v_71(arg_109, arg_110);
       setInterval(function () {
-        var _0x1e51d9 = a109_0x2ab1;
-        null === document["getElementById"](_0x1b665c) && (_0x1b665c = _0x587fec(_0xbab74f, _0x5e7171));
-      }, 0x1f4), window["onresize"] = function () {
-        _0x587fec(_0xbab74f, _0x5e7171);
+        null === document.getElementById(v_111) && (v_111 = v_71(arg_109, arg_110));
+      }, 500), window.onresize = function () {
+        v_71(arg_109, arg_110);
       };
     };
-    var _0x4f2da1 = _0x3ec14b,
-      _0x922911 = _0x102ab3("cadb"),
-      _0x4c5652 = {
-        "name": "Analysis",
-        "i18n": _0x102ab3("89fe"),
-        "data": function () {
-          var _0x472204 = _0x180645;
+    var v_72 = v_69,
+      v_73 = arg_61("cadb"),
+      v_74 = {
+        name: "Analysis",
+        i18n: arg_61("89fe"),
+        data: function () {
           return {
-            "loading": !0x0,
-            "OptLoading": !0x0,
-            "echartsViewOnline": null,
-            "echartsViewTrend": null,
-            "refreshTimer": null,
-            "clockTimer": null,
-            "nowLabel": "--",
-            "runtimeOpen": !0x1,
-            "cpuHistoryLimit": 0x14,
-            "cpuHistoryLabels": [],
-            "cpuHistoryValues": [],
-            "memHistoryLimit": 0x14,
-            "memHistoryLabels": [],
-            "memHistoryValues": [],
-            "optionOnlineDonut": {
-              "animation": !0x1,
-              "polar": {
-                "radius": ["86%", "70%"],
-                "center": ["50%", "50%"]
+            loading: !0,
+            OptLoading: !0,
+            echartsViewOnline: null,
+            echartsViewTrend: null,
+            refreshTimer: null,
+            clockTimer: null,
+            nowLabel: "--",
+            runtimeOpen: !1,
+            cpuHistoryLimit: 20,
+            cpuHistoryLabels: [],
+            cpuHistoryValues: [],
+            memHistoryLimit: 20,
+            memHistoryLabels: [],
+            memHistoryValues: [],
+            optionOnlineDonut: {
+              animation: !1,
+              polar: {
+                radius: ["86%", "70%"],
+                center: ["50%", "50%"]
               },
-              "angleAxis": {
-                "max": 0x64,
-                "show": !0x1
+              angleAxis: {
+                max: 100,
+                show: !1
               },
-              "radiusAxis": {
-                "type": "category",
-                "show": !0x0,
-                "axisLabel": {
-                  "show": !0x1
+              radiusAxis: {
+                type: "category",
+                show: !0,
+                axisLabel: {
+                  show: !1
                 },
-                "axisLine": {
-                  "show": !0x1
+                axisLine: {
+                  show: !1
                 },
-                "axisTick": {
-                  "show": !0x1
+                axisTick: {
+                  show: !1
                 }
               },
-              "series": [{
-                "type": "bar",
-                "roundCap": !0x0,
-                "barWidth": 0xc,
-                "showBackground": !0x0,
-                "backgroundStyle": {
-                  "color": "#eef1f3"
+              series: [{
+                type: "bar",
+                roundCap: !0,
+                barWidth: 12,
+                showBackground: !0,
+                backgroundStyle: {
+                  color: "#eef1f3"
                 },
-                "data": [0x0],
-                "coordinateSystem": "polar",
-                "itemStyle": {
-                  "normal": {
-                    "color": "#13c2c2"
+                data: [0],
+                coordinateSystem: "polar",
+                itemStyle: {
+                  normal: {
+                    color: "#13c2c2"
                   }
                 }
               }]
             },
-            "optionTrend": {
-              "animation": !0x1,
-              "grid": {
-                "top": 0x12,
-                "left": 0x8,
-                "right": 0xc,
-                "bottom": 0xa,
-                "containLabel": !0x0
+            optionTrend: {
+              animation: !1,
+              grid: {
+                top: 18,
+                left: 8,
+                right: 12,
+                bottom: 10,
+                containLabel: !0
               },
-              "tooltip": {
-                "trigger": "axis"
+              tooltip: {
+                trigger: "axis"
               },
-              "xAxis": {
-                "type": "category",
-                "boundaryGap": !0x1,
-                "data": [],
-                "axisLine": {
-                  "lineStyle": {
-                    "color": "#eef1f3"
+              xAxis: {
+                type: "category",
+                boundaryGap: !1,
+                data: [],
+                axisLine: {
+                  lineStyle: {
+                    color: "#eef1f3"
                   }
                 },
-                "axisLabel": {
-                  "color": "rgba(0,0,0,0.35)",
-                  "fontSize": 0xa
+                axisLabel: {
+                  color: "rgba(0,0,0,0.35)",
+                  fontSize: 10
                 }
               },
-              "yAxis": {
-                "type": "value",
-                "min": 0x0,
-                "max": 0x64,
-                "splitNumber": 0x4,
-                "axisLabel": {
-                  "color": "rgba(0,0,0,0.35)",
-                  "fontSize": 0xa,
-                  "formatter": "{value}%"
+              yAxis: {
+                type: "value",
+                min: 0,
+                max: 100,
+                splitNumber: 4,
+                axisLabel: {
+                  color: "rgba(0,0,0,0.35)",
+                  fontSize: 10,
+                  formatter: "{value}%"
                 },
-                "splitLine": {
-                  "lineStyle": {
-                    "color": "#f4f6f8"
+                splitLine: {
+                  lineStyle: {
+                    color: "#f4f6f8"
                   }
                 }
               },
-              "series": [{
-                "name": "CPU",
-                "type": "line",
-                "smooth": !0x0,
-                "symbol": "none",
-                "data": [],
-                "lineStyle": {
-                  "width": 0x2,
-                  "color": "#13c2c2"
+              series: [{
+                name: "CPU",
+                type: "line",
+                smooth: !0,
+                symbol: "none",
+                data: [],
+                lineStyle: {
+                  width: 2,
+                  color: "#13c2c2"
                 },
-                "areaStyle": {
-                  "color": "rgba(19, 194, 194, 0.14)"
+                areaStyle: {
+                  color: "rgba(19, 194, 194, 0.14)"
                 }
               }, {
-                "name": "MEM",
-                "type": "line",
-                "smooth": !0x0,
-                "symbol": "none",
-                "data": [],
-                "lineStyle": {
-                  "width": 0x2,
-                  "color": "#08979c",
-                  "type": "dashed"
+                name: "MEM",
+                type: "line",
+                smooth: !0,
+                symbol: "none",
+                data: [],
+                lineStyle: {
+                  width: 2,
+                  color: "#08979c",
+                  type: "dashed"
                 },
-                "areaStyle": {
-                  "color": "rgba(8, 151, 156, 0.08)"
+                areaStyle: {
+                  color: "rgba(8, 151, 156, 0.08)"
                 }
               }]
             },
-            "SystemInfo": {
-              "CpuInfo": {
-                "Number": 0x0,
-                "Cores": 0x0,
-                "UsedPercent": ["00.00"],
-                "Load": {
-                  "load1": 0x0,
-                  "load5": 0x0,
-                  "load15": 0x0
+            SystemInfo: {
+              CpuInfo: {
+                Number: 0,
+                Cores: 0,
+                UsedPercent: ["00.00"],
+                Load: {
+                  load1: 0,
+                  load5: 0,
+                  load15: 0
                 }
               },
-              "DiskInfo": {
-                "total": 0x28,
-                "free": 0x14,
-                "used": 0xa,
-                "usedPercent": 0x0
+              DiskInfo: {
+                total: 40,
+                free: 20,
+                used: 10,
+                usedPercent: 0
               },
-              "MemInfo": {
-                "available": 0x0,
-                "free": 0x0,
-                "goUsed": 0x0,
-                "total": 0x0,
-                "used": 0x0,
-                "usedPercent": 0x0
+              MemInfo: {
+                available: 0,
+                free: 0,
+                goUsed: 0,
+                total: 0,
+                used: 0,
+                usedPercent: 0
               },
-              "HostInfo": {
-                "hostname": "DESKTOP-VDQD76M",
-                "uptime": 0x0,
-                "bootTime": 0x0,
-                "procs": 0x0,
-                "os": "windows",
-                "platform": "Microsoft Windows 10 Pro",
-                "platformFamily": "Standalone Workstation",
-                "platformVersion": "10.0.19045",
-                "kernelVersion": "10.0.19045",
-                "kernelArch": "x86_64",
-                "virtualizationSystem": "",
-                "virtualizationRole": "",
-                "hostId": ""
+              HostInfo: {
+                hostname: "DESKTOP-VDQD76M",
+                uptime: 0,
+                bootTime: 0,
+                procs: 0,
+                os: "windows",
+                platform: "Microsoft Windows 10 Pro",
+                platformFamily: "Standalone Workstation",
+                platformVersion: "10.0.19045",
+                kernelVersion: "10.0.19045",
+                kernelArch: "x86_64",
+                virtualizationSystem: "",
+                virtualizationRole: "",
+                hostId: ""
               },
-              "NetWork": {
-                "Receive": 0x0,
-                "Sent": 0x0
+              NetWork: {
+                Receive: 0,
+                Sent: 0
               },
-              "TimeZone": "Asia/Shanghai",
-              "Goroutine": 0x0,
-              "AppCount": 0x0,
-              "DeviceCount": 0x0,
-              "DeviceOffCount": 0x0,
-              "AlarmCount": 0x0,
-              "DataCount": 0x0,
-              "VideoCount": 0x0
+              TimeZone: "Asia/Shanghai",
+              Goroutine: 0,
+              AppCount: 0,
+              DeviceCount: 0,
+              DeviceOffCount: 0,
+              AlarmCount: 0,
+              DataCount: 0,
+              VideoCount: 0
             },
-            "IsLicense": !0x0,
-            "lastUpdatedLabel": "--",
-            "todoOrders": [],
-            "alarms": [],
-            "todoCount": 0x0,
-            "overdueCount": 0x0,
-            "L": {
-              "dashboard": "数据驾驶舱",
-              "refresh": "刷新",
-              "deviceStatus": "设备运行状态",
-              "onlineRate": "设备在线率",
-              "online": "在线",
-              "offline": "离线",
-              "throughput": "资源吞吐趋势",
-              "sampleHint": "近 20 次采样",
-              "todoOrders": "待办工单",
-              "realtimeAlarm": "实时告警",
-              "quickEntry": "快捷入口",
-              "commonUse": "常用功能",
-              "viewAll": "查看全部",
-              "noOrder": "暂无待办工单",
-              "noAlarm": "暂无实时告警",
-              "expand": "展开",
-              "collapse": "收起",
-              "videoDetection": "视频检测模型",
-              "videoDetectionDesc": "AI 视频分析",
-              "report": "数据报表",
-              "reportDesc": "查看统计报表",
-              "alarmCenter": "实时告警",
-              "alarmDesc": "监控当前告警",
-              "myOrder": "我的工单",
-              "myOrderDesc": "处理待办工单",
-              "accessDevice": "接入设备",
-              "onlineDevice": "在线设备",
-              "dataPoint": "实时数据点",
-              "todayAlarm": "今日告警",
-              "todoOrder": "待办工单",
-              "runDuration": "服务运行时长",
-              "pri1": "低",
-              "pri2": "中",
-              "pri3": "高",
-              "lv0": "提示",
-              "lv1": "次要",
-              "lv2": "重要",
-              "lv3": "紧急",
-              "lv4": "致命"
+            IsLicense: !0,
+            lastUpdatedLabel: "--",
+            todoOrders: [],
+            alarms: [],
+            todoCount: 0,
+            overdueCount: 0,
+            L: {
+              dashboard: "数据驾驶舱",
+              refresh: "刷新",
+              deviceStatus: "设备运行状态",
+              onlineRate: "设备在线率",
+              online: "在线",
+              offline: "离线",
+              throughput: "资源吞吐趋势",
+              sampleHint: "近 20 次采样",
+              todoOrders: "待办工单",
+              realtimeAlarm: "实时告警",
+              quickEntry: "快捷入口",
+              commonUse: "常用功能",
+              viewAll: "查看全部",
+              noOrder: "暂无待办工单",
+              noAlarm: "暂无实时告警",
+              expand: "展开",
+              collapse: "收起",
+              videoDetection: "视频检测模型",
+              videoDetectionDesc: "AI 视频分析",
+              report: "数据报表",
+              reportDesc: "查看统计报表",
+              alarmCenter: "实时告警",
+              alarmDesc: "监控当前告警",
+              myOrder: "我的工单",
+              myOrderDesc: "处理待办工单",
+              accessDevice: "接入设备",
+              onlineDevice: "在线设备",
+              dataPoint: "实时数据点",
+              todayAlarm: "今日告警",
+              todoOrder: "待办工单",
+              runDuration: "服务运行时长",
+              pri1: "低",
+              pri2: "中",
+              pri3: "高",
+              lv0: "提示",
+              lv1: "次要",
+              lv2: "重要",
+              lv3: "紧急",
+              lv4: "致命"
             }
           };
         },
-        "computed": Object(_0x34e404["a"])(Object(_0x34e404["a"])({}, Object(_0x31b9e9["e"])("setting", ["langList", "isMobile", "systemVersion", "ProtectedID"])), {}, {
-          "deviceCount": function () {
-            return Number(this["SystemInfo"]["DeviceCount"] || 0x0);
+        computed: Object(v_63.a)(Object(v_63.a)({}, Object(v_68.e)("setting", ["langList", "isMobile", "systemVersion", "ProtectedID"])), {}, {
+          deviceCount: function () {
+            return Number(this.SystemInfo.DeviceCount || 0);
           },
-          "offlineCount": function () {
-            var _0x578b14 = _0x180645;
-            return Number(this["SystemInfo"]["DeviceOffCount"] || 0x0);
+          offlineCount: function () {
+            return Number(this.SystemInfo.DeviceOffCount || 0);
           },
-          "onlineCount": function () {
-            var _0x3cc2d7 = _0x180645;
-            return Math["max"](this["deviceCount"] - this["offlineCount"], 0x0);
+          onlineCount: function () {
+            return Math.max(this.deviceCount - this.offlineCount, 0);
           },
-          "onlineRatePct": function () {
-            var _0xd51be3 = _0x180645;
-            return this["deviceCount"] ? (this["onlineCount"] / this["deviceCount"] * 0x64)["toFixed"](0x1) : 0x0;
+          onlineRatePct: function () {
+            return this.deviceCount ? (this.onlineCount / this.deviceCount * 100).toFixed(1) : 0;
           },
-          "cpuPercent": function () {
-            var _0x443aa4 = _0x180645;
-            return parseFloat(this["SystemInfo"]["CpuInfo"]["UsedPercent"][0x0]) || 0x0;
+          cpuPercent: function () {
+            return parseFloat(this.SystemInfo.CpuInfo.UsedPercent[0]) || 0;
           },
-          "memPercent": function () {
-            var _0x167d3f = _0x180645;
-            return Number(this["SystemInfo"]["MemInfo"]["usedPercent"]) || 0x0;
+          memPercent: function () {
+            return Number(this.SystemInfo.MemInfo.usedPercent) || 0;
           },
-          "diskPercent": function () {
-            var _0x239d30 = _0x180645;
-            return Number(this["SystemInfo"]["DiskInfo"]["usedPercent"]) || 0x0;
+          diskPercent: function () {
+            return Number(this.SystemInfo.DiskInfo.usedPercent) || 0;
           },
-          "kpiList": function () {
-            var _0x136a6d = _0x180645,
-              _0x3c3ea6 = this["SystemInfo"],
-              _0x8d3bb4 = this["systemVersion"] || "";
+          kpiList: function () {
+            var v_115 = this.SystemInfo,
+              v_116 = this.systemVersion || "";
             return [{
-              "label": this["L"]["accessDevice"],
-              "value": this["deviceCount"],
-              "unit": this["L"]["online"],
-              "icon": "appstore",
-              "footNum": String(_0x3c3ea6["AppCount"] || 0x0),
-              "footText": " 个应用",
-              "footTone": "ok"
+              label: this.L.accessDevice,
+              value: this.deviceCount,
+              unit: this.L.online,
+              icon: "appstore",
+              footNum: String(v_115.AppCount || 0),
+              footText: " 个应用",
+              footTone: "ok"
             }, {
-              "label": this["L"]["onlineDevice"],
-              "value": this["onlineCount"],
-              "unit": this["L"]["online"],
-              "icon": "laptop",
-              "footNum": this["onlineRatePct"] + "%",
-              "footText": " 在线率",
-              "footTone": "ok"
+              label: this.L.onlineDevice,
+              value: this.onlineCount,
+              unit: this.L.online,
+              icon: "laptop",
+              footNum: this.onlineRatePct + "%",
+              footText: " 在线率",
+              footTone: "ok"
             }, {
-              "label": this["L"]["dataPoint"],
-              "value": _0x3c3ea6["DataCount"] || 0x0,
-              "unit": "点",
-              "icon": "database",
-              "footNum": String(_0x3c3ea6["VideoCount"] || 0x0),
-              "footText": " 路视频",
-              "footTone": ""
+              label: this.L.dataPoint,
+              value: v_115.DataCount || 0,
+              unit: "点",
+              icon: "database",
+              footNum: String(v_115.VideoCount || 0),
+              footText: " 路视频",
+              footTone: ""
             }, {
-              "label": this["L"]["todayAlarm"],
-              "value": _0x3c3ea6["AlarmCount"] || 0x0,
-              "unit": "条",
-              "icon": "exclamation-circle",
-              "footNum": "▲",
-              "footText": " 实时告警",
-              "footTone": "down"
+              label: this.L.todayAlarm,
+              value: v_115.AlarmCount || 0,
+              unit: "条",
+              icon: "exclamation-circle",
+              footNum: "▲",
+              footText: " 实时告警",
+              footTone: "down"
             }, {
-              "label": this["L"]["todoOrder"],
-              "value": this["todoCount"],
-              "unit": "单",
-              "icon": "tool",
-              "footNum": String(this["overdueCount"]),
-              "footText": " 单已超时",
-              "footTone": "down"
+              label: this.L.todoOrder,
+              value: this.todoCount,
+              unit: "单",
+              icon: "tool",
+              footNum: String(this.overdueCount),
+              footText: " 单已超时",
+              footTone: "down"
             }, {
-              "label": this["L"]["runDuration"],
-              "value": (Number(_0x3c3ea6["HostInfo"]["uptime"] || 0x0) / 0x18)["toFixed"](0x0),
-              "unit": "天",
-              "icon": "clock-circle",
-              "footNum": _0x8d3bb4 ? "版本 " + _0x8d3bb4 : "",
-              "footText": "",
-              "footTone": ""
+              label: this.L.runDuration,
+              value: (Number(v_115.HostInfo.uptime || 0) / 24).toFixed(0),
+              unit: "天",
+              icon: "clock-circle",
+              footNum: v_116 ? "版本 " + v_116 : "",
+              footText: "",
+              footTone: ""
             }];
           },
-          "quickList": function () {
-            var _0x3ab649 = _0x180645;
+          quickList: function () {
             return [{
-              "name": this["L"]["videoDetection"],
-              "desc": this["L"]["videoDetectionDesc"],
-              "icon": "deployment-unit",
-              "key": "videoDetection"
+              name: this.L.videoDetection,
+              desc: this.L.videoDetectionDesc,
+              icon: "deployment-unit",
+              key: "videoDetection"
             }, {
-              "name": this["L"]["report"],
-              "desc": this["L"]["reportDesc"],
-              "icon": "bar-chart",
-              "key": "report"
+              name: this.L.report,
+              desc: this.L.reportDesc,
+              icon: "bar-chart",
+              key: "report"
             }, {
-              "name": this["L"]["alarmCenter"],
-              "desc": this["L"]["alarmDesc"],
-              "icon": "alert",
-              "key": "alarm"
+              name: this.L.alarmCenter,
+              desc: this.L.alarmDesc,
+              icon: "alert",
+              key: "alarm"
             }, {
-              "name": this["L"]["myOrder"],
-              "desc": this["L"]["myOrderDesc"],
-              "icon": "schedule",
-              "key": "myOrder"
+              name: this.L.myOrder,
+              desc: this.L.myOrderDesc,
+              icon: "schedule",
+              key: "myOrder"
             }];
           }
         }),
-        "watch": {
+        watch: {
           "$i18n.locale": function () {
-            var _0x1adc9f = _0x180645;
-            this["updateChartLocale"]();
+            this.updateChartLocale();
           }
         },
-        "methods": {
-          "formatSiteTimeZone": function (_0x348934) {
-            var _0x228262 = _0x180645;
-            return Object(_0x922911["c"])(_0x348934, this["$i18n"]["locale"]);
+        methods: {
+          formatSiteTimeZone: function (arg_119) {
+            return Object(v_73.c)(arg_119, this.$i18n.locale);
           },
-          "createPercentTooltipFormatter": function (_0x3d6522) {
-            var _0x37218d = this;
-            return function (_0x44eaf8) {
-              var _0x42def1 = a109_0x2ab1;
-              return _0x44eaf8["length"] ? _0x44eaf8[0x0]["axisValue"] + "<br/>" + _0x37218d["$t"](_0x3d6522) + ": " + _0x44eaf8[0x0]["value"] + "%" : "";
+          createPercentTooltipFormatter: function (arg_121) {
+            var v_122 = this;
+            return function (arg_125) {
+              return arg_125.length ? arg_125[0].axisValue + "<br/>" + v_122.$t(arg_121) + ": " + arg_125[0].value + "%" : "";
             };
           },
-          "updateChartLocale": function () {
-            var _0x1e1d12 = _0x180645;
-            this["optionTrend"]["series"][0x0]["name"] = this["$t"]("dashBoard.CPU"), this["optionTrend"]["series"][0x1]["name"] = this["$t"]("dashBoard.MemoryShort"), this["echartsViewTrend"] && this["echartsViewTrend"]["setOption"](this["optionTrend"], !0x0);
+          updateChartLocale: function () {
+            this.optionTrend.series[0].name = this.$t("dashBoard.CPU"), this.optionTrend.series[1].name = this.$t("dashBoard.MemoryShort"), this.echartsViewTrend && this.echartsViewTrend.setOption(this.optionTrend, !0);
           },
-          "startClock": function () {
-            var _0x10e7ec = _0x180645,
-              _0x9076e4 = this;
-            this["stopClock"](), this["updateClock"](), this["clockTimer"] = setInterval(function () {
-              var _0x221524 = _0x10e7ec;
-              return _0x9076e4["updateClock"]();
-            }, 0x3e8);
+          startClock: function () {
+            var v_127 = this;
+            this.stopClock(), this.updateClock(), this.clockTimer = setInterval(function () {
+              return v_127.updateClock();
+            }, 1000);
           },
-          "stopClock": function () {
-            var _0x4007e9 = _0x180645;
-            this["clockTimer"] && (clearInterval(this["clockTimer"]), this["clockTimer"] = null);
+          stopClock: function () {
+            this.clockTimer && (clearInterval(this.clockTimer), this.clockTimer = null);
           },
-          "updateClock": function () {
-            var _0x19e8d8 = _0x180645;
-            this["nowLabel"] = Object(_0x922911["a"])(Date["now"](), "MM-DD HH:mm:ss");
+          updateClock: function () {
+            this.nowLabel = Object(v_73.a)(Date.now(), "MM-DD HH:mm:ss");
           },
-          "updateCpuChart": function (_0x58264d) {
-            var _0x4e0c57 = _0x180645,
-              _0x3a9559 = Number(parseFloat(_0x58264d)["toFixed"](0x2));
-            this["cpuHistoryLabels"]["push"](this["getCurrentTimeLabel"]()), this["cpuHistoryValues"]["push"](_0x3a9559), this["cpuHistoryLabels"]["length"] > this["cpuHistoryLimit"] && (this["cpuHistoryLabels"]["shift"](), this["cpuHistoryValues"]["shift"]());
+          updateCpuChart: function (arg_129) {
+            var v_130 = Number(parseFloat(arg_129).toFixed(2));
+            this.cpuHistoryLabels.push(this.getCurrentTimeLabel()), this.cpuHistoryValues.push(v_130), this.cpuHistoryLabels.length > this.cpuHistoryLimit && (this.cpuHistoryLabels.shift(), this.cpuHistoryValues.shift());
           },
-          "updateMemChart": function (_0x188ae5) {
-            var _0x3b605f = _0x180645,
-              _0x40e7bd = Number(parseFloat(_0x188ae5)["toFixed"](0x2));
-            this["memHistoryLabels"]["push"](this["getCurrentTimeLabel"]()), this["memHistoryValues"]["push"](_0x40e7bd), this["memHistoryLabels"]["length"] > this["memHistoryLimit"] && (this["memHistoryLabels"]["shift"](), this["memHistoryValues"]["shift"]());
+          updateMemChart: function (arg_133) {
+            var v_134 = Number(parseFloat(arg_133).toFixed(2));
+            this.memHistoryLabels.push(this.getCurrentTimeLabel()), this.memHistoryValues.push(v_134), this.memHistoryLabels.length > this.memHistoryLimit && (this.memHistoryLabels.shift(), this.memHistoryValues.shift());
           },
-          "updateTrend": function () {
-            var _0x2c86bd = _0x180645;
-            this["optionTrend"]["xAxis"]["data"] = Object(_0x135e3e["a"])(this["cpuHistoryLabels"]), this["optionTrend"]["series"][0x0]["data"] = Object(_0x135e3e["a"])(this["cpuHistoryValues"]), this["optionTrend"]["series"][0x1]["data"] = Object(_0x135e3e["a"])(this["memHistoryValues"]), this["echartsViewTrend"] && this["echartsViewTrend"]["setOption"](this["optionTrend"], !0x0);
+          updateTrend: function () {
+            this.optionTrend.xAxis.data = Object(v_62.a)(this.cpuHistoryLabels), this.optionTrend.series[0].data = Object(v_62.a)(this.cpuHistoryValues), this.optionTrend.series[1].data = Object(v_62.a)(this.memHistoryValues), this.echartsViewTrend && this.echartsViewTrend.setOption(this.optionTrend, !0);
           },
-          "getCurrentTimeLabel": function () {
-            var _0x486987 = _0x180645;
-            return Object(_0x922911["a"])(Date["now"](), "HH:mm:ss");
+          getCurrentTimeLabel: function () {
+            return Object(v_73.a)(Date.now(), "HH:mm:ss");
           },
-          "startAutoRefresh": function () {
-            var _0x3186b4 = _0x180645,
-              _0x3b3b6a = this;
-            this["stopAutoRefresh"](), this["refreshTimer"] = setInterval(function () {
-              var _0x37c8d5 = _0x3186b4;
-              _0x3b3b6a["GetSystemAnalysis"]();
-            }, 0xbb8);
+          startAutoRefresh: function () {
+            var v_137 = this;
+            this.stopAutoRefresh(), this.refreshTimer = setInterval(function () {
+              v_137.GetSystemAnalysis();
+            }, 3000);
           },
-          "stopAutoRefresh": function () {
-            var _0x3d6036 = _0x180645;
-            this["refreshTimer"] && (clearInterval(this["refreshTimer"]), this["refreshTimer"] = null);
+          stopAutoRefresh: function () {
+            this.refreshTimer && (clearInterval(this.refreshTimer), this.refreshTimer = null);
           },
-          "resizeCharts": function () {
-            var _0x4d2246 = _0x180645,
-              _0x1fb5d4 = this;
-            this["$nextTick"](function () {
-              var _0x4248e = _0x4d2246;
-              _0x1fb5d4["echartsViewOnline"] && _0x1fb5d4["echartsViewOnline"]["resize"](), _0x1fb5d4["echartsViewTrend"] && _0x1fb5d4["echartsViewTrend"]["resize"]();
+          resizeCharts: function () {
+            var v_139 = this;
+            this.$nextTick(function () {
+              v_139.echartsViewOnline && v_139.echartsViewOnline.resize(), v_139.echartsViewTrend && v_139.echartsViewTrend.resize();
             });
           },
-          "GetSystemAnalysis": function () {
-            var _0x288ece = _0x180645,
-              _0x489dc2 = arguments["length"] > 0x0 && void 0x0 !== arguments[0x0] && arguments[0x0],
-              _0x283491 = this;
-            _0x489dc2 && (_0x283491["OptLoading"] = !0x0), Object(_0x8e93a0["u"])()["then"](function (_0x3a17f0) {
-              var _0x5769af = _0x288ece;
-              _0x489dc2 && (_0x283491["OptLoading"] = !0x1);
-              var _0x2dcac3 = _0x3a17f0["data"]["list"];
-              _0x283491["SystemInfo"] = Object["assign"]({}, _0x283491["SystemInfo"], _0x2dcac3), _0x283491["SystemInfo"]["CpuInfo"]["UsedPercent"][0x0] = parseFloat(_0x283491["SystemInfo"]["CpuInfo"]["UsedPercent"][0x0])["toFixed"](0x2), _0x283491["SystemInfo"]["CpuInfo"]["Load"]["load1"] = parseFloat(_0x283491["SystemInfo"]["CpuInfo"]["Load"]["load1"])["toFixed"](0x2), _0x283491["SystemInfo"]["CpuInfo"]["Load"]["load5"] = parseFloat(_0x283491["SystemInfo"]["CpuInfo"]["Load"]["load5"])["toFixed"](0x2), _0x283491["SystemInfo"]["CpuInfo"]["Load"]["load15"] = parseFloat(_0x283491["SystemInfo"]["CpuInfo"]["Load"]["load15"])["toFixed"](0x2), _0x283491["SystemInfo"]["DiskInfo"]["total"] = (parseFloat(_0x283491["SystemInfo"]["DiskInfo"]["total"]) / 0x40000000)["toFixed"](0x0), _0x283491["SystemInfo"]["DiskInfo"]["free"] = (parseFloat(_0x283491["SystemInfo"]["DiskInfo"]["free"]) / 0x40000000)["toFixed"](0x0), _0x283491["SystemInfo"]["DiskInfo"]["used"] = (parseFloat(_0x283491["SystemInfo"]["DiskInfo"]["used"]) / 0x40000000)["toFixed"](0x0), _0x283491["SystemInfo"]["DiskInfo"]["usedPercent"] = parseFloat(_0x283491["SystemInfo"]["DiskInfo"]["usedPercent"])["toFixed"](0x0), _0x283491["SystemInfo"]["MemInfo"]["total"] = (parseFloat(_0x283491["SystemInfo"]["MemInfo"]["total"]) / 0x40000000)["toFixed"](0x0), _0x283491["SystemInfo"]["MemInfo"]["used"] = (parseFloat(_0x283491["SystemInfo"]["MemInfo"]["used"]) / 0x40000000)["toFixed"](0x0), _0x283491["SystemInfo"]["MemInfo"]["free"] = (parseFloat(_0x283491["SystemInfo"]["MemInfo"]["free"]) / 0x40000000)["toFixed"](0x0), _0x283491["SystemInfo"]["MemInfo"]["goUsed"] = (parseFloat(_0x283491["SystemInfo"]["MemInfo"]["goUsed"]) / 0x100000)["toFixed"](0x0), _0x283491["SystemInfo"]["MemInfo"]["usedPercent"] = parseFloat(_0x283491["SystemInfo"]["MemInfo"]["usedPercent"])["toFixed"](0x0), _0x283491["SystemInfo"]["NetWork"]["Receive"] = (parseFloat(_0x283491["SystemInfo"]["NetWork"]["Receive"]) / 0x100000)["toFixed"](0x0), _0x283491["SystemInfo"]["NetWork"]["Sent"] = (parseFloat(_0x283491["SystemInfo"]["NetWork"]["Sent"]) / 0x100000)["toFixed"](0x0), _0x283491["SystemInfo"]["HostInfo"]["uptime"] = (parseInt(_0x283491["SystemInfo"]["HostInfo"]["uptime"]) / 0xe10)["toFixed"](0x0), _0x283491["SystemInfo"]["HostInfo"]["bootTime"] = _0x283491["SystemInfo"]["BootTime"] || _0x283491["SystemInfo"]["HostInfo"]["bootTime"], _0x283491["updateCpuChart"](_0x283491["SystemInfo"]["CpuInfo"]["UsedPercent"][0x0]), _0x283491["updateMemChart"](_0x283491["SystemInfo"]["MemInfo"]["usedPercent"]), _0x283491["updateTrend"](), _0x283491["lastUpdatedLabel"] = _0x283491["getCurrentTimeLabel"](), _0x283491["optionOnlineDonut"]["series"][0x0]["data"][0x0] = Number(_0x283491["onlineRatePct"]), _0x283491["echartsViewOnline"] && _0x283491["echartsViewOnline"]["setOption"](_0x283491["optionOnlineDonut"], !0x0), _0x283491["resizeCharts"]();
-            })["catch"](function () {
-              _0x489dc2 && (_0x283491["OptLoading"] = !0x1);
+          GetSystemAnalysis: function () {
+            var v_141 = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
+              v_142 = this;
+            v_141 && (v_142.OptLoading = !0), Object(v_65.u)().then(function (arg_145) {
+              v_141 && (v_142.OptLoading = !1);
+              var v_146 = arg_145.data.list;
+              v_142.SystemInfo = Object.assign({}, v_142.SystemInfo, v_146), v_142.SystemInfo.CpuInfo.UsedPercent[0] = parseFloat(v_142.SystemInfo.CpuInfo.UsedPercent[0]).toFixed(2), v_142.SystemInfo.CpuInfo.Load.load1 = parseFloat(v_142.SystemInfo.CpuInfo.Load.load1).toFixed(2), v_142.SystemInfo.CpuInfo.Load.load5 = parseFloat(v_142.SystemInfo.CpuInfo.Load.load5).toFixed(2), v_142.SystemInfo.CpuInfo.Load.load15 = parseFloat(v_142.SystemInfo.CpuInfo.Load.load15).toFixed(2), v_142.SystemInfo.DiskInfo.total = (parseFloat(v_142.SystemInfo.DiskInfo.total) / 1073741824).toFixed(0), v_142.SystemInfo.DiskInfo.free = (parseFloat(v_142.SystemInfo.DiskInfo.free) / 1073741824).toFixed(0), v_142.SystemInfo.DiskInfo.used = (parseFloat(v_142.SystemInfo.DiskInfo.used) / 1073741824).toFixed(0), v_142.SystemInfo.DiskInfo.usedPercent = parseFloat(v_142.SystemInfo.DiskInfo.usedPercent).toFixed(0), v_142.SystemInfo.MemInfo.total = (parseFloat(v_142.SystemInfo.MemInfo.total) / 1073741824).toFixed(0), v_142.SystemInfo.MemInfo.used = (parseFloat(v_142.SystemInfo.MemInfo.used) / 1073741824).toFixed(0), v_142.SystemInfo.MemInfo.free = (parseFloat(v_142.SystemInfo.MemInfo.free) / 1073741824).toFixed(0), v_142.SystemInfo.MemInfo.goUsed = (parseFloat(v_142.SystemInfo.MemInfo.goUsed) / 1048576).toFixed(0), v_142.SystemInfo.MemInfo.usedPercent = parseFloat(v_142.SystemInfo.MemInfo.usedPercent).toFixed(0), v_142.SystemInfo.NetWork.Receive = (parseFloat(v_142.SystemInfo.NetWork.Receive) / 1048576).toFixed(0), v_142.SystemInfo.NetWork.Sent = (parseFloat(v_142.SystemInfo.NetWork.Sent) / 1048576).toFixed(0), v_142.SystemInfo.HostInfo.uptime = (parseInt(v_142.SystemInfo.HostInfo.uptime) / 3600).toFixed(0), v_142.SystemInfo.HostInfo.bootTime = v_142.SystemInfo.BootTime || v_142.SystemInfo.HostInfo.bootTime, v_142.updateCpuChart(v_142.SystemInfo.CpuInfo.UsedPercent[0]), v_142.updateMemChart(v_142.SystemInfo.MemInfo.usedPercent), v_142.updateTrend(), v_142.lastUpdatedLabel = v_142.getCurrentTimeLabel(), v_142.optionOnlineDonut.series[0].data[0] = Number(v_142.onlineRatePct), v_142.echartsViewOnline && v_142.echartsViewOnline.setOption(v_142.optionOnlineDonut, !0), v_142.resizeCharts();
+            }).catch(function () {
+              v_141 && (v_142.OptLoading = !1);
             });
           },
-          "loadOrders": function () {
-            var _0x415b0d = _0x180645,
-              _0x376d37 = this;
-            _0x521a02["a"]["myWorkOrderList"]({
-              "keyword": "",
-              "status": ""
-            })["then"](function (_0x57f216) {
-              var _0x3213a6 = _0x415b0d,
-                _0x4602e6 = _0x57f216["data"] || {},
-                _0xf73b9f = _0x4602e6["list"] || _0x4602e6["data"] || [],
-                _0x12ef1f = {
-                  "pending": _0x376d37["$t"]("maintenance.status.pending"),
-                  "assigned": _0x376d37["$t"]("maintenance.status.assigned"),
-                  "in_progress": _0x376d37["$t"]("maintenance.status.inProgress"),
-                  "paused": _0x376d37["$t"]("maintenance.status.paused"),
-                  "closed": _0x376d37["$t"]("maintenance.status.completed")
+          loadOrders: function () {
+            var v_149 = this;
+            v_67.a.myWorkOrderList({
+              keyword: "",
+              status: ""
+            }).then(function (arg_151) {
+              var v_152 = arg_151.data || {},
+                v_153 = v_152.list || v_152.data || [],
+                v_154 = {
+                  pending: v_149.$t("maintenance.status.pending"),
+                  assigned: v_149.$t("maintenance.status.assigned"),
+                  in_progress: v_149.$t("maintenance.status.inProgress"),
+                  paused: v_149.$t("maintenance.status.paused"),
+                  closed: v_149.$t("maintenance.status.completed")
                 },
-                _0x389646 = {
-                  0x1: _0x376d37["L"]["pri1"],
-                  0x2: _0x376d37["L"]["pri2"],
-                  0x3: _0x376d37["L"]["pri3"]
+                v_155 = {
+                  1: v_149.L.pri1,
+                  2: v_149.L.pri2,
+                  3: v_149.L.pri3
                 };
-              _0x376d37["todoOrders"] = _0xf73b9f["filter"](function (_0x74bf4) {
-                var _0x4b4a15 = _0x3213a6;
-                return "closed" !== _0x74bf4["status"];
-              })["slice"](0x0, 0x5)["map"](function (_0x1109ce) {
-                var _0x5583f0 = _0x3213a6;
+              v_149.todoOrders = v_153.filter(function (arg_161) {
+                return "closed" !== arg_161.status;
+              }).slice(0, 5).map(function (arg_163) {
                 return {
-                  "title": _0x1109ce["title"] || "-",
-                  "status": _0x1109ce["status"] || "pending",
-                  "statusText": _0x12ef1f[_0x1109ce["status"]] || _0x1109ce["status"] || "-",
-                  "device": _0x1109ce["device_name"] || "",
-                  "priorityText": _0x389646[_0x1109ce["priority"]] || ""
+                  title: arg_163.title || "-",
+                  status: arg_163.status || "pending",
+                  statusText: v_154[arg_163.status] || arg_163.status || "-",
+                  device: arg_163.device_name || "",
+                  priorityText: v_155[arg_163.priority] || ""
                 };
               });
-            })["catch"](function () {});
+            }).catch(function () {});
           },
-          "loadAlarms": function () {
-            var _0x2456f4 = _0x180645,
-              _0x477c1a = this;
-            Object(_0x593330["e"])({
-              "deviceList": [],
-              "dataList": []
-            })["then"](function (_0x28ef03) {
-              var _0x80c1e0 = a109_0x2ab1;
-              if (0x0 === _0x28ef03["data"]["code"] && Array["isArray"](_0x28ef03["data"]["list"])) {
-                var _0x123730 = {
-                  0x0: _0x477c1a["L"]["lv0"],
-                  0x1: _0x477c1a["L"]["lv1"],
-                  0x2: _0x477c1a["L"]["lv2"],
-                  0x3: _0x477c1a["L"]["lv3"],
-                  0x4: _0x477c1a["L"]["lv4"]
+          loadAlarms: function () {
+            var v_165 = this;
+            Object(v_66.e)({
+              deviceList: [],
+              dataList: []
+            }).then(function (arg_167) {
+              if (0 === arg_167.data.code && Array.isArray(arg_167.data.list)) {
+                var v_168 = {
+                  0: v_165.L.lv0,
+                  1: v_165.L.lv1,
+                  2: v_165.L.lv2,
+                  3: v_165.L.lv3,
+                  4: v_165.L.lv4
                 };
-                _0x477c1a["alarms"] = _0x28ef03["data"]["list"]["slice"](0x0, 0x5)["map"](function (_0x3338de) {
-                  var _0x42532a = _0x80c1e0,
-                    _0x1a2f67 = Number(void 0x0 !== _0x3338de["AlarmLevel"] ? _0x3338de["AlarmLevel"] : void 0x0 !== _0x3338de["alarmLevel"] ? _0x3338de["alarmLevel"] : 0x0);
+                v_165.alarms = arg_167.data.list.slice(0, 5).map(function (arg_171) {
+                  var v_172 = Number(void 0 !== arg_171.AlarmLevel ? arg_171.AlarmLevel : void 0 !== arg_171.alarmLevel ? arg_171.alarmLevel : 0);
                   return {
-                    "level": _0x1a2f67,
-                    "levelText": _0x123730[_0x1a2f67] || _0x123730[0x0],
-                    "name": _0x3338de["AlarmName"] || _0x3338de["name"] || "-",
-                    "value": _0x3338de["AlarmMessage"] || _0x3338de["message"] || "",
-                    "device": _0x3338de["DeviceName"] || _0x3338de["deviceName"] || "",
-                    "time": _0x3338de["HappenTime"] ? Object(_0x922911["a"])(_0x3338de["HappenTime"], "HH:mm:ss") : ""
+                    level: v_172,
+                    levelText: v_168[v_172] || v_168[0],
+                    name: arg_171.AlarmName || arg_171.name || "-",
+                    value: arg_171.AlarmMessage || arg_171.message || "",
+                    device: arg_171.DeviceName || arg_171.deviceName || "",
+                    time: arg_171.HappenTime ? Object(v_73.a)(arg_171.HappenTime, "HH:mm:ss") : ""
                   };
                 });
               }
-            })["catch"](function () {});
+            }).catch(function () {});
           },
-          "loadTodo": function () {
-            var _0x1d77af = _0x180645,
-              _0x4859fc = this;
-            _0x521a02["a"]["stats"]()["then"](function (_0x524923) {
-              var _0x524b15 = _0x1d77af,
-                _0x3bfaf1 = _0x524923["data"] || {},
-                _0x4c0081 = _0x3bfaf1["data"] && !Array["isArray"](_0x3bfaf1["data"]) ? _0x3bfaf1["data"] : _0x3bfaf1;
-              _0x4859fc["todoCount"] = Number(_0x4c0081["open_orders"] || 0x0), _0x4859fc["overdueCount"] = Number(_0x4c0081["overdue_plans"] || 0x0);
-            })["catch"](function () {});
+          loadTodo: function () {
+            var v_175 = this;
+            v_67.a.stats().then(function (arg_177) {
+              var v_178 = arg_177.data || {},
+                v_179 = v_178.data && !Array.isArray(v_178.data) ? v_178.data : v_178;
+              v_175.todoCount = Number(v_179.open_orders || 0), v_175.overdueCount = Number(v_179.overdue_plans || 0);
+            }).catch(function () {});
           },
-          "initMap": function () {
-            var _0x1e1131 = _0x180645,
-              _0xea4f6b = this;
-            this["echartsViewOnline"] && (this["echartsViewOnline"]["dispose"](), this["echartsViewOnline"] = null), this["echartsViewTrend"] && (this["echartsViewTrend"]["dispose"](), this["echartsViewTrend"] = null);
-            var _0x39102b = this["$refs"]["onlineDonut"],
-              _0x2906de = this["$refs"]["trendChart"];
-            _0x39102b && (this["echartsViewOnline"] = _0x5024f1["init"](_0x39102b, null), this["optionOnlineDonut"]["series"][0x0]["data"][0x0] = Number(this["onlineRatePct"]), this["echartsViewOnline"]["setOption"](this["optionOnlineDonut"], !0x0)), _0x2906de && (this["echartsViewTrend"] = _0x5024f1["init"](_0x2906de, null), this["updateChartLocale"](), this["updateTrend"](), this["echartsViewTrend"]["setOption"](this["optionTrend"], !0x0)), this["resizeCharts"](), setTimeout(function () {
-              var _0x17dcf2 = _0x1e1131;
-              return _0xea4f6b["resizeCharts"]();
-            }, 0x64);
+          initMap: function () {
+            var v_183 = this;
+            this.echartsViewOnline && (this.echartsViewOnline.dispose(), this.echartsViewOnline = null), this.echartsViewTrend && (this.echartsViewTrend.dispose(), this.echartsViewTrend = null);
+            var v_184 = this.$refs.onlineDonut,
+              v_185 = this.$refs.trendChart;
+            v_184 && (this.echartsViewOnline = v_64.init(v_184, null), this.optionOnlineDonut.series[0].data[0] = Number(this.onlineRatePct), this.echartsViewOnline.setOption(this.optionOnlineDonut, !0)), v_185 && (this.echartsViewTrend = v_64.init(v_185, null), this.updateChartLocale(), this.updateTrend(), this.echartsViewTrend.setOption(this.optionTrend, !0)), this.resizeCharts(), setTimeout(function () {
+              return v_183.resizeCharts();
+            }, 100);
           },
-          "GetSystemParams": function () {
-            var _0x3bbd93 = _0x180645,
-              _0x4e7abe = this;
-            Object(_0x8e93a0["D"])()["then"](function (_0x11e812) {
-              var _0x2b7e94 = _0x3bbd93;
-              _0x4e7abe["$store"]["state"]["setting"]["IsOEM"] = _0x11e812["data"]["list"]["IsOEM"], _0x4e7abe["IsLicense"] = _0x4e7abe["$store"]["state"]["setting"]["IsOEM"], _0x4e7abe["IsLicense"] || _0x4f2da1["set"]("www.ismctl.com", _0x4e7abe["$t"]("previewWatermark.trial"));
-            })["catch"](function () {});
+          GetSystemParams: function () {
+            var v_189 = this;
+            Object(v_65.D)().then(function (arg_191) {
+              v_189.$store.state.setting.IsOEM = arg_191.data.list.IsOEM, v_189.IsLicense = v_189.$store.state.setting.IsOEM, v_189.IsLicense || v_72.set("www.ismctl.com", v_189.$t("previewWatermark.trial"));
+            }).catch(function () {});
           },
-          "goAlarm": function () {
-            var _0x1ae83b = _0x180645;
-            this["$router"]["push"]("/Real-timeAlarm");
+          goAlarm: function () {
+            this.$router.push("/Real-timeAlarm");
           },
-          "goMyOrder": function () {
-            var _0x4297c7 = _0x180645;
-            this["$router"]["push"]("/MaintenanceMyWorkOrder");
+          goMyOrder: function () {
+            this.$router.push("/MaintenanceMyWorkOrder");
           },
-          "goProjectMgr": function () {
-            var _0x4b0102 = _0x180645;
-            this["$router"]["push"]("/Project");
+          goProjectMgr: function () {
+            this.$router.push("/Project");
           },
-          "goQuick": function (_0x25159a) {
-            var _0x46bc88 = _0x180645;
-            "videoDetection" === _0x25159a["key"] ? this["$router"]["push"]("/VideoManager/videoAnalysis") : "report" === _0x25159a["key"] ? this["$router"]["push"]("/Reporting") : "alarm" === _0x25159a["key"] ? this["goAlarm"]() : "myOrder" === _0x25159a["key"] && this["$router"]["push"]("/MaintenanceMyWorkOrder");
+          goQuick: function (arg_193) {
+            "videoDetection" === arg_193.key ? this.$router.push("/VideoManager/videoAnalysis") : "report" === arg_193.key ? this.$router.push("/Reporting") : "alarm" === arg_193.key ? this.goAlarm() : "myOrder" === arg_193.key && this.$router.push("/MaintenanceMyWorkOrder");
           },
-          "refreshDashboard": function () {
-            var _0x3319c1 = _0x180645,
-              _0x49a6e2 = this;
-            this["loadAlarms"](), this["loadTodo"](), this["$nextTick"](function () {
-              var _0x24bf04 = _0x3319c1;
-              _0x49a6e2["initMap"](), _0x49a6e2["GetSystemAnalysis"](!0x0), _0x49a6e2["startAutoRefresh"]();
-            }), this["loadOrders"]();
+          refreshDashboard: function () {
+            var v_195 = this;
+            this.loadAlarms(), this.loadTodo(), this.$nextTick(function () {
+              v_195.initMap(), v_195.GetSystemAnalysis(!0), v_195.startAutoRefresh();
+            }), this.loadOrders();
           }
         },
-        "created": function () {
-          var _0x4cf669 = _0x180645;
-          this["GetSystemParams"]();
+        created: function () {
+          this.GetSystemParams();
         },
-        "mounted": function () {
-          var _0x2a1cab = _0x180645;
-          this["startClock"](), this["refreshDashboard"]();
+        mounted: function () {
+          this.startClock(), this.refreshDashboard();
         },
-        "deactivated": function () {
-          var _0x270fe8 = _0x180645;
-          this["stopAutoRefresh"](), this["stopClock"]();
+        deactivated: function () {
+          this.stopAutoRefresh(), this.stopClock();
         },
-        "activated": function () {
-          var _0x135dde = _0x180645;
-          this["_hasBeenActivated"] && (this["startClock"](), this["refreshDashboard"]()), this["_hasBeenActivated"] = !0x0;
+        activated: function () {
+          this._hasBeenActivated && (this.startClock(), this.refreshDashboard()), this._hasBeenActivated = !0;
         },
-        "beforeDestroy": function () {
-          var _0x33e8c6 = _0x180645;
-          this["stopAutoRefresh"](), this["stopClock"](), this["echartsViewOnline"] && (this["echartsViewOnline"]["dispose"](), this["echartsViewOnline"] = null), this["echartsViewTrend"] && (this["echartsViewTrend"]["dispose"](), this["echartsViewTrend"] = null);
+        beforeDestroy: function () {
+          this.stopAutoRefresh(), this.stopClock(), this.echartsViewOnline && (this.echartsViewOnline.dispose(), this.echartsViewOnline = null), this.echartsViewTrend && (this.echartsViewTrend.dispose(), this.echartsViewTrend = null);
         }
       },
-      _0x310de2 = _0x4c5652,
-      _0x1c2d9f = (_0x102ab3("e041"), _0x102ab3("2877")),
-      _0x542e42 = Object(_0x1c2d9f["a"])(_0x310de2, function () {
-        var _0x3d1acc = _0x180645,
-          _0x576352 = this,
-          _0x4c8e98 = _0x576352["_self"]["_c"];
-        return _0x4c8e98("div", {
-          "staticClass": "ds-page",
-          "attrs": {
-            "id": "WaterMarkShow"
+      v_75 = v_74,
+      v_76 = (arg_61("e041"), arg_61("2877")),
+      v_77 = Object(v_76.a)(v_75, function () {
+        var v_197 = this,
+          v_198 = v_197._self._c;
+        return v_198("div", {
+          staticClass: "ds-page",
+          attrs: {
+            id: "WaterMarkShow"
           }
-        }, [_0x4c8e98("a-spin", {
-          "attrs": {
-            "tip": _0x576352["$t"]("dashBoard.loading"),
-            "size": "large",
-            "spinning": _0x576352["OptLoading"]
+        }, [v_198("a-spin", {
+          attrs: {
+            tip: v_197.$t("dashBoard.loading"),
+            size: "large",
+            spinning: v_197.OptLoading
           }
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-inner"
-        }, [_0x4c8e98("header", {
-          "staticClass": "ds-head"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-head-main"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-crumb"
-        }, [_0x576352["_v"]("工作台 / "), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["dashboard"]))])]), _0x4c8e98("h1", {
-          "staticClass": "ds-title"
-        }, [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["dashboard"]))])]), _0x4c8e98("div", {
-          "staticClass": "ds-head-side"
-        }, [_0x4c8e98("span", {
-          "staticClass": "ds-clock"
-        }, [_0x576352["_v"](_0x576352["_s"](_0x576352["nowLabel"]))]), _0x4c8e98("span", {
-          "staticClass": "ds-status"
-        }, [_0x4c8e98("i", {
-          "staticClass": "ds-dot"
-        }), _0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.live")))])])]), _0x4c8e98("section", {
-          "staticClass": "ds-kpis"
-        }, _0x576352["_l"](_0x576352["kpiList"], function (_0x4e2af2, _0x80d08a) {
-          var _0x5c58be = _0x3d1acc;
-          return _0x4c8e98("div", {
-            "key": _0x80d08a,
-            "staticClass": "ds-kpi",
-            "class": "kpi-" + _0x80d08a
-          }, [_0x4c8e98("div", {
-            "staticClass": "ds-kpi-h"
-          }, [_0x4c8e98("span", {
-            "staticClass": "ds-kpi-l"
-          }, [_0x576352["_v"](_0x576352["_s"](_0x4e2af2["label"]))]), _0x4c8e98("span", {
-            "staticClass": "ds-kpi-ic"
-          }, [_0x4c8e98("a-icon", {
-            "attrs": {
-              "type": _0x4e2af2["icon"]
+        }, [v_198("div", {
+          staticClass: "ds-inner"
+        }, [v_198("header", {
+          staticClass: "ds-head"
+        }, [v_198("div", {
+          staticClass: "ds-head-main"
+        }, [v_198("div", {
+          staticClass: "ds-crumb"
+        }, [v_197._v("工作台 / "), v_198("b", [v_197._v(v_197._s(v_197.L.dashboard))])]), v_198("h1", {
+          staticClass: "ds-title"
+        }, [v_197._v(v_197._s(v_197.L.dashboard))])]), v_198("div", {
+          staticClass: "ds-head-side"
+        }, [v_198("span", {
+          staticClass: "ds-clock"
+        }, [v_197._v(v_197._s(v_197.nowLabel))]), v_198("span", {
+          staticClass: "ds-status"
+        }, [v_198("i", {
+          staticClass: "ds-dot"
+        }), v_197._v(v_197._s(v_197.$t("dashBoard.live")))])])]), v_198("section", {
+          staticClass: "ds-kpis"
+        }, v_197._l(v_197.kpiList, function (arg_201, arg_202) {
+          return v_198("div", {
+            key: arg_202,
+            staticClass: "ds-kpi",
+            class: "kpi-" + arg_202
+          }, [v_198("div", {
+            staticClass: "ds-kpi-h"
+          }, [v_198("span", {
+            staticClass: "ds-kpi-l"
+          }, [v_197._v(v_197._s(arg_201.label))]), v_198("span", {
+            staticClass: "ds-kpi-ic"
+          }, [v_198("a-icon", {
+            attrs: {
+              type: arg_201.icon
             }
-          })], 0x1)]), _0x4c8e98("div", {
-            "staticClass": "ds-kpi-v"
-          }, [_0x576352["_v"](_0x576352["_s"](_0x4e2af2["value"])), _0x4c8e98("small", [_0x576352["_v"](_0x576352["_s"](_0x4e2af2["unit"]))])]), _0x4c8e98("div", {
-            "staticClass": "ds-kpi-f"
-          }, [_0x4c8e98("span", {
-            "class": "ft-" + _0x4e2af2["footTone"]
-          }, [_0x576352["_v"](_0x576352["_s"](_0x4e2af2["footNum"]))]), _0x576352["_v"](_0x576352["_s"](_0x4e2af2["footText"]))])]);
-        }), 0x0), _0x4c8e98("section", {
-          "staticClass": "ds-grid"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-card"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-card-h"
-        }, [_0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["deviceStatus"]))]), _0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.updated")) + " " + _0x576352["_s"](_0x576352["lastUpdatedLabel"]))])]), _0x4c8e98("div", {
-          "staticClass": "ds-card-b"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-donut-wrap"
-        }, [_0x4c8e98("div", {
-          "ref": "onlineDonut",
-          "staticClass": "ds-donut"
-        }), _0x4c8e98("div", {
-          "staticClass": "ds-donut-c"
-        }, [_0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["onlineRatePct"]) + "%")]), _0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["onlineRate"]))])])]), _0x4c8e98("div", {
-          "staticClass": "ds-dev-lg"
-        }, [_0x4c8e98("div", [_0x4c8e98("i", {
-          "staticClass": "lg-dot on"
-        }), _0x576352["_v"](_0x576352["_s"](_0x576352["L"]["online"]) + " "), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["onlineCount"]))])]), _0x4c8e98("div", [_0x4c8e98("i", {
-          "staticClass": "lg-dot off"
-        }), _0x576352["_v"](_0x576352["_s"](_0x576352["L"]["offline"]) + " "), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["offlineCount"]))])])]), _0x4c8e98("div", {
-          "staticClass": "ds-mini-hr"
-        }), _0x4c8e98("div", {
-          "staticClass": "ds-res"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-res-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"]("CPU")]), _0x4c8e98("div", {
-          "staticClass": "ds-res-bar"
-        }, [_0x4c8e98("i", {
-          "style": {
-            "width": _0x576352["cpuPercent"] + "%"
+          })], 1)]), v_198("div", {
+            staticClass: "ds-kpi-v"
+          }, [v_197._v(v_197._s(arg_201.value)), v_198("small", [v_197._v(v_197._s(arg_201.unit))])]), v_198("div", {
+            staticClass: "ds-kpi-f"
+          }, [v_198("span", {
+            class: "ft-" + arg_201.footTone
+          }, [v_197._v(v_197._s(arg_201.footNum))]), v_197._v(v_197._s(arg_201.footText))])]);
+        }), 0), v_198("section", {
+          staticClass: "ds-grid"
+        }, [v_198("div", {
+          staticClass: "ds-card"
+        }, [v_198("div", {
+          staticClass: "ds-card-h"
+        }, [v_198("b", [v_197._v(v_197._s(v_197.L.deviceStatus))]), v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.updated")) + " " + v_197._s(v_197.lastUpdatedLabel))])]), v_198("div", {
+          staticClass: "ds-card-b"
+        }, [v_198("div", {
+          staticClass: "ds-donut-wrap"
+        }, [v_198("div", {
+          ref: "onlineDonut",
+          staticClass: "ds-donut"
+        }), v_198("div", {
+          staticClass: "ds-donut-c"
+        }, [v_198("b", [v_197._v(v_197._s(v_197.onlineRatePct) + "%")]), v_198("span", [v_197._v(v_197._s(v_197.L.onlineRate))])])]), v_198("div", {
+          staticClass: "ds-dev-lg"
+        }, [v_198("div", [v_198("i", {
+          staticClass: "lg-dot on"
+        }), v_197._v(v_197._s(v_197.L.online) + " "), v_198("b", [v_197._v(v_197._s(v_197.onlineCount))])]), v_198("div", [v_198("i", {
+          staticClass: "lg-dot off"
+        }), v_197._v(v_197._s(v_197.L.offline) + " "), v_198("b", [v_197._v(v_197._s(v_197.offlineCount))])])]), v_198("div", {
+          staticClass: "ds-mini-hr"
+        }), v_198("div", {
+          staticClass: "ds-res"
+        }, [v_198("div", {
+          staticClass: "ds-res-row"
+        }, [v_198("span", [v_197._v("CPU")]), v_198("div", {
+          staticClass: "ds-res-bar"
+        }, [v_198("i", {
+          style: {
+            width: v_197.cpuPercent + "%"
           }
-        })]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["cpuPercent"]) + "%")])]), _0x4c8e98("div", {
-          "staticClass": "ds-res-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.MemoryShort")))]), _0x4c8e98("div", {
-          "staticClass": "ds-res-bar"
-        }, [_0x4c8e98("i", {
-          "staticClass": "g",
-          "style": {
-            "width": _0x576352["memPercent"] + "%"
+        })]), v_198("b", [v_197._v(v_197._s(v_197.cpuPercent) + "%")])]), v_198("div", {
+          staticClass: "ds-res-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.MemoryShort")))]), v_198("div", {
+          staticClass: "ds-res-bar"
+        }, [v_198("i", {
+          staticClass: "g",
+          style: {
+            width: v_197.memPercent + "%"
           }
-        })]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["memPercent"]) + "%")])]), _0x4c8e98("div", {
-          "staticClass": "ds-res-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.Disk")))]), _0x4c8e98("div", {
-          "staticClass": "ds-res-bar"
-        }, [_0x4c8e98("i", {
-          "staticClass": "o",
-          "style": {
-            "width": _0x576352["diskPercent"] + "%"
+        })]), v_198("b", [v_197._v(v_197._s(v_197.memPercent) + "%")])]), v_198("div", {
+          staticClass: "ds-res-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.Disk")))]), v_198("div", {
+          staticClass: "ds-res-bar"
+        }, [v_198("i", {
+          staticClass: "o",
+          style: {
+            width: v_197.diskPercent + "%"
           }
-        })]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["diskPercent"]) + "%")])])])])]), _0x4c8e98("div", {
-          "staticClass": "ds-card"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-card-h"
-        }, [_0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["throughput"]))]), _0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["sampleHint"]))])]), _0x4c8e98("div", {
-          "staticClass": "ds-card-b ds-chart-wrap"
-        }, [_0x4c8e98("div", {
-          "ref": "trendChart",
-          "staticClass": "ds-trend"
-        }), _0x4c8e98("div", {
-          "staticClass": "ds-lg2"
-        }, [_0x4c8e98("span", [_0x4c8e98("i", {
-          "staticClass": "lg-dot on"
-        }), _0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.CPU")))]), _0x4c8e98("span", [_0x4c8e98("i", {
-          "staticClass": "lg-dot cyan"
-        }), _0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.MemoryShort")))])])])]), _0x4c8e98("div", {
-          "staticClass": "ds-card"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-card-h"
-        }, [_0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["todoOrders"]))]), _0x4c8e98("a", {
-          "staticClass": "ds-link",
-          "on": {
-            "click": _0x576352["goMyOrder"]
+        })]), v_198("b", [v_197._v(v_197._s(v_197.diskPercent) + "%")])])])])]), v_198("div", {
+          staticClass: "ds-card"
+        }, [v_198("div", {
+          staticClass: "ds-card-h"
+        }, [v_198("b", [v_197._v(v_197._s(v_197.L.throughput))]), v_198("span", [v_197._v(v_197._s(v_197.L.sampleHint))])]), v_198("div", {
+          staticClass: "ds-card-b ds-chart-wrap"
+        }, [v_198("div", {
+          ref: "trendChart",
+          staticClass: "ds-trend"
+        }), v_198("div", {
+          staticClass: "ds-lg2"
+        }, [v_198("span", [v_198("i", {
+          staticClass: "lg-dot on"
+        }), v_197._v(v_197._s(v_197.$t("dashBoard.CPU")))]), v_198("span", [v_198("i", {
+          staticClass: "lg-dot cyan"
+        }), v_197._v(v_197._s(v_197.$t("dashBoard.MemoryShort")))])])])]), v_198("div", {
+          staticClass: "ds-card"
+        }, [v_198("div", {
+          staticClass: "ds-card-h"
+        }, [v_198("b", [v_197._v(v_197._s(v_197.L.todoOrders))]), v_198("a", {
+          staticClass: "ds-link",
+          on: {
+            click: v_197.goMyOrder
           }
-        }, [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["viewAll"]) + " →")])]), _0x4c8e98("div", {
-          "staticClass": "ds-card-b"
-        }, [_0x576352["todoOrders"]["length"] ? _0x4c8e98("div", {
-          "staticClass": "ds-plist"
-        }, _0x576352["_l"](_0x576352["todoOrders"], function (_0x17744a, _0x3c2b25) {
-          var _0x2c1ead = _0x3d1acc;
-          return _0x4c8e98("div", {
-            "key": _0x3c2b25,
-            "staticClass": "ds-pi",
-            "on": {
-              "click": _0x576352["goMyOrder"]
+        }, [v_197._v(v_197._s(v_197.L.viewAll) + " →")])]), v_198("div", {
+          staticClass: "ds-card-b"
+        }, [v_197.todoOrders.length ? v_198("div", {
+          staticClass: "ds-plist"
+        }, v_197._l(v_197.todoOrders, function (arg_205, arg_206) {
+          return v_198("div", {
+            key: arg_206,
+            staticClass: "ds-pi",
+            on: {
+              click: v_197.goMyOrder
             }
-          }, [_0x4c8e98("div", {
-            "staticClass": "ds-pi-ic",
-            "class": "pi-" + _0x3c2b25
-          }, [_0x4c8e98("a-icon", {
-            "attrs": {
-              "type": ["tool", "alert", "clock-circle", "schedule"][_0x3c2b25 % 0x4]
+          }, [v_198("div", {
+            staticClass: "ds-pi-ic",
+            class: "pi-" + arg_206
+          }, [v_198("a-icon", {
+            attrs: {
+              type: ["tool", "alert", "clock-circle", "schedule"][arg_206 % 4]
             }
-          })], 0x1), _0x4c8e98("div", {
-            "staticClass": "ds-pi-main"
-          }, [_0x4c8e98("div", {
-            "staticClass": "ds-pi-t"
-          }, [_0x4c8e98("b", {
-            "attrs": {
-              "title": _0x17744a["title"]
+          })], 1), v_198("div", {
+            staticClass: "ds-pi-main"
+          }, [v_198("div", {
+            staticClass: "ds-pi-t"
+          }, [v_198("b", {
+            attrs: {
+              title: arg_205.title
             }
-          }, [_0x576352["_v"](_0x576352["_s"](_0x17744a["title"]))]), _0x4c8e98("span", {
-            "class": "st-" + _0x17744a["status"]
-          }, [_0x576352["_v"](_0x576352["_s"](_0x17744a["statusText"]))])]), _0x4c8e98("div", {
-            "staticClass": "ds-pi-sub"
-          }, [_0x576352["_v"](_0x576352["_s"](_0x17744a["device"])), _0x17744a["priorityText"] ? _0x4c8e98("em", [_0x576352["_v"](" · " + _0x576352["_s"](_0x17744a["priorityText"]))]) : _0x576352["_e"]()])])]);
-        }), 0x0) : _0x4c8e98("div", {
-          "staticClass": "ds-empty"
-        }, [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["noOrder"]))])])])]), _0x4c8e98("section", {
-          "staticClass": "ds-grid2"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-card"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-card-h"
-        }, [_0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["realtimeAlarm"]))]), _0x4c8e98("a", {
-          "staticClass": "ds-link",
-          "on": {
-            "click": _0x576352["goAlarm"]
+          }, [v_197._v(v_197._s(arg_205.title))]), v_198("span", {
+            class: "st-" + arg_205.status
+          }, [v_197._v(v_197._s(arg_205.statusText))])]), v_198("div", {
+            staticClass: "ds-pi-sub"
+          }, [v_197._v(v_197._s(arg_205.device)), arg_205.priorityText ? v_198("em", [v_197._v(" · " + v_197._s(arg_205.priorityText))]) : v_197._e()])])]);
+        }), 0) : v_198("div", {
+          staticClass: "ds-empty"
+        }, [v_197._v(v_197._s(v_197.L.noOrder))])])])]), v_198("section", {
+          staticClass: "ds-grid2"
+        }, [v_198("div", {
+          staticClass: "ds-card"
+        }, [v_198("div", {
+          staticClass: "ds-card-h"
+        }, [v_198("b", [v_197._v(v_197._s(v_197.L.realtimeAlarm))]), v_198("a", {
+          staticClass: "ds-link",
+          on: {
+            click: v_197.goAlarm
           }
-        }, [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["viewAll"]) + " →")])]), _0x576352["alarms"]["length"] ? _0x4c8e98("div", {
-          "staticClass": "ds-alist"
-        }, _0x576352["_l"](_0x576352["alarms"], function (_0x358c0c, _0x1665e6) {
-          var _0x2499a4 = _0x3d1acc;
-          return _0x4c8e98("div", {
-            "key": _0x1665e6,
-            "staticClass": "ds-arow",
-            "on": {
-              "click": _0x576352["goAlarm"]
+        }, [v_197._v(v_197._s(v_197.L.viewAll) + " →")])]), v_197.alarms.length ? v_198("div", {
+          staticClass: "ds-alist"
+        }, v_197._l(v_197.alarms, function (arg_209, arg_210) {
+          return v_198("div", {
+            key: arg_210,
+            staticClass: "ds-arow",
+            on: {
+              click: v_197.goAlarm
             }
-          }, [_0x4c8e98("span", {
-            "staticClass": "ds-lv",
-            "class": "lv" + _0x358c0c["level"]
-          }, [_0x576352["_v"](_0x576352["_s"](_0x358c0c["levelText"]))]), _0x4c8e98("div", {
-            "staticClass": "ds-a-main"
-          }, [_0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"](_0x358c0c["name"])))]), _0x358c0c["value"] ? _0x4c8e98("span", [_0x576352["_v"](" · " + _0x576352["_s"](_0x576352["$t"](_0x358c0c["value"])))]) : _0x576352["_e"](), _0x4c8e98("div", {
-            "staticClass": "ds-a-dev"
-          }, [_0x576352["_v"](_0x576352["_s"](_0x358c0c["device"]))])]), _0x4c8e98("div", {
-            "staticClass": "ds-a-time"
-          }, [_0x576352["_v"](_0x576352["_s"](_0x358c0c["time"]))])]);
-        }), 0x0) : _0x4c8e98("div", {
-          "staticClass": "ds-empty"
-        }, [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["noAlarm"]))])]), _0x4c8e98("div", {
-          "staticClass": "ds-card"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-card-h"
-        }, [_0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["quickEntry"]))]), _0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["L"]["commonUse"]))])]), _0x4c8e98("div", {
-          "staticClass": "ds-quick"
-        }, _0x576352["_l"](_0x576352["quickList"], function (_0x188df0, _0x528c31) {
-          var _0x3b41f7 = _0x3d1acc;
-          return _0x4c8e98("div", {
-            "key": _0x528c31,
-            "staticClass": "ds-qi",
-            "on": {
-              "click": function (_0x412b3c) {
-                return _0x576352["goQuick"](_0x188df0);
+          }, [v_198("span", {
+            staticClass: "ds-lv",
+            class: "lv" + arg_209.level
+          }, [v_197._v(v_197._s(arg_209.levelText))]), v_198("div", {
+            staticClass: "ds-a-main"
+          }, [v_198("b", [v_197._v(v_197._s(v_197.$t(arg_209.name)))]), arg_209.value ? v_198("span", [v_197._v(" · " + v_197._s(v_197.$t(arg_209.value)))]) : v_197._e(), v_198("div", {
+            staticClass: "ds-a-dev"
+          }, [v_197._v(v_197._s(arg_209.device))])]), v_198("div", {
+            staticClass: "ds-a-time"
+          }, [v_197._v(v_197._s(arg_209.time))])]);
+        }), 0) : v_198("div", {
+          staticClass: "ds-empty"
+        }, [v_197._v(v_197._s(v_197.L.noAlarm))])]), v_198("div", {
+          staticClass: "ds-card"
+        }, [v_198("div", {
+          staticClass: "ds-card-h"
+        }, [v_198("b", [v_197._v(v_197._s(v_197.L.quickEntry))]), v_198("span", [v_197._v(v_197._s(v_197.L.commonUse))])]), v_198("div", {
+          staticClass: "ds-quick"
+        }, v_197._l(v_197.quickList, function (arg_213, arg_214) {
+          return v_198("div", {
+            key: arg_214,
+            staticClass: "ds-qi",
+            on: {
+              click: function (arg_217) {
+                return v_197.goQuick(arg_213);
               }
             }
-          }, [_0x4c8e98("div", {
-            "staticClass": "ds-qi-ic",
-            "class": "qi-" + _0x528c31
-          }, [_0x4c8e98("a-icon", {
-            "attrs": {
-              "type": _0x188df0["icon"]
+          }, [v_198("div", {
+            staticClass: "ds-qi-ic",
+            class: "qi-" + arg_214
+          }, [v_198("a-icon", {
+            attrs: {
+              type: arg_213.icon
             }
-          })], 0x1), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x188df0["name"]))]), _0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x188df0["desc"]))])]);
-        }), 0x0)])]), _0x4c8e98("section", {
-          "staticClass": "ds-runtime-sec"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-collapse-bar",
-          "on": {
-            "click": function (_0x1d4c04) {
-              var _0x46d466 = _0x3d1acc;
-              _0x576352["runtimeOpen"] = !_0x576352["runtimeOpen"];
+          })], 1), v_198("b", [v_197._v(v_197._s(arg_213.name))]), v_198("span", [v_197._v(v_197._s(arg_213.desc))])]);
+        }), 0)])]), v_198("section", {
+          staticClass: "ds-runtime-sec"
+        }, [v_198("div", {
+          staticClass: "ds-collapse-bar",
+          on: {
+            click: function (arg_219) {
+              v_197.runtimeOpen = !v_197.runtimeOpen;
             }
           }
-        }, [_0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.RuntimeInfo")))]), _0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["runtimeOpen"] ? _0x576352["L"]["collapse"] : _0x576352["L"]["expand"]) + " "), _0x4c8e98("a-icon", {
-          "attrs": {
-            "type": _0x576352["runtimeOpen"] ? "up" : "down"
+        }, [v_198("b", [v_197._v(v_197._s(v_197.$t("dashBoard.RuntimeInfo")))]), v_198("span", [v_197._v(v_197._s(v_197.runtimeOpen ? v_197.L.collapse : v_197.L.expand) + " "), v_198("a-icon", {
+          attrs: {
+            type: v_197.runtimeOpen ? "up" : "down"
           }
-        })], 0x1)]), _0x4c8e98("div", {
-          "directives": [{
-            "name": "show",
-            "rawName": "v-show",
-            "value": _0x576352["runtimeOpen"],
-            "expression": "runtimeOpen"
+        })], 1)]), v_198("div", {
+          directives: [{
+            name: "show",
+            rawName: "v-show",
+            value: v_197.runtimeOpen,
+            expression: "runtimeOpen"
           }],
-          "staticClass": "ds-card ds-runtime"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-runtime-grid"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-runtime-col"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.system")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["SystemInfo"]["HostInfo"]["platform"]))])]), _0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.BootTime")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["SystemInfo"]["HostInfo"]["bootTime"]))])]), _0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.RunTime")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["SystemInfo"]["HostInfo"]["uptime"]) + " " + _0x576352["_s"](_0x576352["$t"]("dashBoard.HourUnit")))])]), _0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.TimeZone")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["formatSiteTimeZone"](_0x576352["SystemInfo"]["TimeZone"])))])])]), _0x4c8e98("div", {
-          "staticClass": "ds-runtime-col"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.systemType")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["SystemInfo"]["HostInfo"]["kernelArch"]))])]), _0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.ProCount")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["SystemInfo"]["HostInfo"]["procs"]))])]), _0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.MacID")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["ProtectedID"]))])]), _0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("SystemUpgrade.Version")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["systemVersion"]))])])]), _0x4c8e98("div", {
-          "staticClass": "ds-runtime-col"
-        }, [_0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.Goroutine")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["SystemInfo"]["Goroutine"]))])]), _0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.netRecvied")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["SystemInfo"]["NetWork"]["Receive"]) + " MB")])]), _0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.netSend")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["SystemInfo"]["NetWork"]["Sent"]) + " MB")])]), _0x4c8e98("div", {
-          "staticClass": "ds-meta-row"
-        }, [_0x4c8e98("span", [_0x576352["_v"](_0x576352["_s"](_0x576352["$t"]("dashBoard.ProgramUsed")))]), _0x4c8e98("b", [_0x576352["_v"](_0x576352["_s"](_0x576352["SystemInfo"]["MemInfo"]["goUsed"]) + " MB")])])])])])])])])], 0x1);
-      }, [], !0x1, null, "d872e492", null);
-    _0x4bb365["default"] = _0x542e42["exports"];
+          staticClass: "ds-card ds-runtime"
+        }, [v_198("div", {
+          staticClass: "ds-runtime-grid"
+        }, [v_198("div", {
+          staticClass: "ds-runtime-col"
+        }, [v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.system")))]), v_198("b", [v_197._v(v_197._s(v_197.SystemInfo.HostInfo.platform))])]), v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.BootTime")))]), v_198("b", [v_197._v(v_197._s(v_197.SystemInfo.HostInfo.bootTime))])]), v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.RunTime")))]), v_198("b", [v_197._v(v_197._s(v_197.SystemInfo.HostInfo.uptime) + " " + v_197._s(v_197.$t("dashBoard.HourUnit")))])]), v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.TimeZone")))]), v_198("b", [v_197._v(v_197._s(v_197.formatSiteTimeZone(v_197.SystemInfo.TimeZone)))])])]), v_198("div", {
+          staticClass: "ds-runtime-col"
+        }, [v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.systemType")))]), v_198("b", [v_197._v(v_197._s(v_197.SystemInfo.HostInfo.kernelArch))])]), v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.ProCount")))]), v_198("b", [v_197._v(v_197._s(v_197.SystemInfo.HostInfo.procs))])]), v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.MacID")))]), v_198("b", [v_197._v(v_197._s(v_197.ProtectedID))])]), v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("SystemUpgrade.Version")))]), v_198("b", [v_197._v(v_197._s(v_197.systemVersion))])])]), v_198("div", {
+          staticClass: "ds-runtime-col"
+        }, [v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.Goroutine")))]), v_198("b", [v_197._v(v_197._s(v_197.SystemInfo.Goroutine))])]), v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.netRecvied")))]), v_198("b", [v_197._v(v_197._s(v_197.SystemInfo.NetWork.Receive) + " MB")])]), v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.netSend")))]), v_198("b", [v_197._v(v_197._s(v_197.SystemInfo.NetWork.Sent) + " MB")])]), v_198("div", {
+          staticClass: "ds-meta-row"
+        }, [v_198("span", [v_197._v(v_197._s(v_197.$t("dashBoard.ProgramUsed")))]), v_198("b", [v_197._v(v_197._s(v_197.SystemInfo.MemInfo.goUsed) + " MB")])])])])])])])])], 1);
+      }, [], !1, null, "d872e492", null);
+    arg_60.default = v_77.exports;
   }
 }]);

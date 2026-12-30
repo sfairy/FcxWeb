@@ -182,28 +182,161 @@ function deobfuscate(file, outFile) {
       d.init && d.init.type === 'Identifier' && decoderNames.has(d.init.name))) return false;
     return true;
   });
-  // Cleanup self-defending anti-debug blocks: variables initialized from IIFE containing 'constructor'/'debugger'
-  // Keep code safe: only drop top-level IIFEs containing anti-debug signatures.
+  // Cleanup self-defending anti-debug blocks. javascript-obfuscator inserts a top-level
+  // block of the shape: var X = function(){...}(); var Y = X(this, function(){...});
+  // followed by Y();. Drop any top-level statement before the webpack bootstrap that
+  // references Function("return / debugger / console overrides.
+  const antiDebugNames = new Set();
   ast.program.body = ast.program.body.filter(node => {
-    if (node.type === 'VariableDeclaration') {
-      const s = src.slice(node.start, node.end);
-      if (s.length > 200 && /constructor|debugger/.test(s) && !/function\s*\(/.test(s.replace(/return function/g,''))) return false;
+    if (node.type === 'FunctionDeclaration') return true;
+    // Use generated code so \xNN escapes in the raw source are decoded before matching.
+    let gen = '';
+    try { gen = generate(node, { comments: false }).code; } catch (_) { gen = src.slice(node.start, node.end); }
+    const isAnti = /debugger|Function\(\s*["']return|constructor\.prototype|\.constructor\.prototype|console.*(?:table|trace|exception)|\["constructor"\]/.test(gen) ||
+      (/\bconsole\b/.test(gen) && /\b(?:table|trace|exception)\b/.test(gen));
+    if (isAnti && gen.length < 8000) {
+      if (node.type === 'VariableDeclaration') {
+        for (const d of node.declarations) if (d.id.type === 'Identifier') antiDebugNames.add(d.id.name);
+      }
+      if (node.type === 'ExpressionStatement' && node.expression.type === 'CallExpression') {
+        const c = node.expression.callee;
+        if (c.type === 'Identifier') antiDebugNames.add(c.name);
+      }
+      return false;
     }
-    if (node.type === 'ExpressionStatement') {
-      const s = src.slice(node.start, node.end);
-      if (/debugger/.test(s) && s.length < 2000) return false;
+    if (node.type === 'ExpressionStatement' && node.expression.type === 'CallExpression') {
+      const c = node.expression.callee;
+      if (c.type === 'Identifier' && antiDebugNames.has(c.name)) return false;
     }
     return true;
   });
-  // Normalize StringLiteral raw escapes (\xNN etc.) to readable UTF-8 strings.
-  traverse(ast, {
-    StringLiteral(p) { if (p.node.extra) { delete p.node.extra.raw; delete p.node.extra.rawValue; } }
+  // Remove now-dangling top-level variable declarations that only alias removed decoder/anti-debug names.
+  ast.program.body = ast.program.body.filter(node => {
+    if (node.type !== 'VariableDeclaration') return true;
+    const keep = node.declarations.filter(d => {
+      if (!d.init) return true;
+      if (d.init.type === 'Identifier' && (decoderNames.has(d.init.name) || antiDebugNames.has(d.init.name))) return false;
+      if (d.id.type === 'Identifier' && antiDebugNames.has(d.id.name)) return false;
+      return true;
+    });
+    node.declarations = keep;
+    return keep.length > 0;
   });
+  // Remove dangling decoder/anti-debug alias chains and leftover unbound calls.
+  const removedAliasNames = new Set();
+  const isScaffoldName = (name) => decoderNames.has(name) || antiDebugNames.has(name) || /^a1_0x[0-9a-f]+$/i.test(name);
+  for (let pass = 0; pass < 8; pass++) {
+    let removed = 0;
+    traverse(ast, { Program(p) { p.scope.crawl(); } });
+    traverse(ast, {
+      VariableDeclarator(p) {
+        if (p.node.id.type !== 'Identifier' || !p.node.init || p.node.init.type !== 'Identifier') return;
+        const initName = p.node.init.name;
+        const own = p.scope.getBinding(p.node.id.name);
+        const scaffoldInit = isScaffoldName(initName) || removedAliasNames.has(initName);
+        if (scaffoldInit && (!own || own.references === 0)) {
+          removedAliasNames.add(p.node.id.name);
+          const decl = p.parentPath.node;
+          decl.declarations = decl.declarations.filter(x => x !== p.node);
+          removed++;
+          if (decl.declarations.length === 0) p.parentPath.remove();
+        }
+      },
+      ExpressionStatement(p) {
+        let expr = p.node.expression;
+        const isScaffoldCall = (e) => e.type === 'CallExpression' && e.callee.type === 'Identifier' &&
+          (isScaffoldName(e.callee.name) || removedAliasNames.has(e.callee.name)) && !p.scope.getBinding(e.callee.name);
+        if (expr.type === 'SequenceExpression') {
+          const kept = expr.expressions.filter((e) => { if (isScaffoldCall(e)) { removed++; return false; } return true; });
+          if (kept.length === 0) { p.remove(); return; }
+          if (kept.length !== expr.expressions.length) {
+            expr.expressions = kept;
+            p.node.expression = kept.length === 1 ? kept[0] : expr;
+          }
+        } else if (isScaffoldCall(expr)) {
+          p.remove(); removed++;
+        }
+      }
+    });
+    if (!removed) break;
+  }
+  // Remove leftover references to removed scaffolding inside expressions safely.
+  traverse(ast, {
+    Identifier(p) {
+      // leave property keys and binding names alone
+      if (p.parentPath.isMemberExpression() && !p.parent.computed && p.parent.property === p.node) return;
+      if (p.parentPath.isObjectProperty() && p.parent.key === p.node && !p.parent.computed) return;
+      if (p.parentPath.isVariableDeclarator() && p.parent.id === p.node) return;
+      if (p.parentPath.isFunction() && (p.parent.id === p.node || p.parent.params.includes(p.node))) return;
+    }
+  });
+  // Normalize escapes / numeric hex raw and computed string member access.
+  traverse(ast, {
+    StringLiteral(p) {
+      if (p.node.extra) { delete p.node.extra.raw; delete p.node.extra.rawValue; }
+    },
+    NumericLiteral(p) {
+      if (p.node.extra) { delete p.node.extra.raw; delete p.node.extra.rawValue; }
+    },
+    MemberExpression(p) {
+      if (p.node.computed && p.node.property.type === 'StringLiteral') {
+        const name = p.node.property.value;
+        if (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(name)) {
+          p.node.computed = false;
+          p.node.property = t.identifier(name);
+        }
+      }
+    },
+    ObjectProperty(p) {
+      if (!p.node.computed && p.node.key.type === 'StringLiteral') {
+        const name = p.node.key.value;
+        if (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(name)) {
+          p.node.key = t.identifier(name);
+        }
+      }
+    },
+    ObjectMethod(p) {
+      if (!p.node.computed && p.node.key.type === 'StringLiteral') {
+        const name = p.node.key.value;
+        if (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(name)) {
+          p.node.key = t.identifier(name);
+        }
+      }
+    },
+  });
+  // Rename remaining obfuscator identifiers (_0xabc / a1_0xabc) to readable short names.
+  // Allocate globally unique names first to avoid scope.rename collisions while mutating scopes.
+  let renamed = 0;
+  let renameCounter = 0;
+  const obfRe = /^(?:[a-zA-Z0-9]+_)?_?0x[0-9a-fA-F]+$/;
+  const pendingRenames = [];
+  traverse(ast, {
+    Scopable(p) {
+      const scope = p.scope;
+      if (!scope) return;
+      for (const [name, binding] of Object.entries(scope.bindings)) {
+        if (!obfRe.test(name)) continue;
+        if (binding && binding.kind === 'module') continue;
+        const next = (binding && binding.kind === 'param' ? 'arg_' : 'v_') + (++renameCounter);
+        pendingRenames.push([scope, name, next]);
+      }
+    }
+  });
+  for (const [scope, name, next] of pendingRenames) {
+    if (!scope.bindings[name]) continue;
+    scope.rename(name, next);
+    renamed++;
+  }
   let code;
   try {
     code = generate(ast, { comments: true, jsescOption: { minimal: true } }, src).code;
   } catch (e) {
     return { file: path.basename(file), error: 'generate:' + String(e) };
+  }
+  try {
+    parser.parse(code, { sourceType: 'script', errorRecovery: false, allowReturnOutsideFunction: true });
+  } catch (e) {
+    return { file: path.basename(file), error: 'output-parse:' + String(e) };
   }
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, code);
@@ -221,6 +354,7 @@ function deobfuscate(file, outFile) {
     offset,
     replacements,
     unresolved,
+    renamed,
     apis: [...apiMatches].sort(),
     pascalRoutes: [...pascal].sort(),
   };

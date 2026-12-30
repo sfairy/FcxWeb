@@ -7,7 +7,7 @@ os.chdir(ROOT)
 C = 'contracts'
 os.makedirs(C, exist_ok=True)
 os.makedirs('docs/analysis', exist_ok=True)
-os.makedirs('backend/migrations', exist_ok=True)
+os.makedirs('backend/src/migrations', exist_ok=True)
 
 def dump(path, obj):
     with open(path, 'w') as f:
@@ -142,13 +142,13 @@ for t in tables:
     rows = cur.fetchall()
     # map table to backend model file(s)
     model_files = []
-    for mf in sorted(glob.glob('backend/models/*.go')):
+    for mf in sorted(glob.glob('backend/src/models/*.go')):
         try: s = open(mf, errors='replace').read()
         except: continue
         if re.search(r'["`\']' + re.escape(t) + r'["`\']', s) or re.search(r'TableName\(\).*?' + re.escape(t), s, re.S):
             model_files.append(mf)
     if not model_files:
-        for mf in sorted(glob.glob('backend/**/*.go', recursive=True)):
+        for mf in sorted(glob.glob('backend/src/**/*.go', recursive=True)):
             try: s = open(mf, errors='replace').read()
             except: continue
             if re.search(r'["`\']' + re.escape(t) + r'["`\']', s):
@@ -174,16 +174,16 @@ seen = set(); ordered = []
 for stmt in schema_sql:
     if stmt not in seen:
         seen.add(stmt); ordered.append(stmt)
-open('backend/migrations/schema.sql', 'w').write('\n'.join(ordered) + '\n')
-open('backend/migrations/seed.sql', 'w').write('\n'.join(seed_sql) + '\n')
+open('backend/src/migrations/schema.sql', 'w').write('\n'.join(ordered) + '\n')
+open('backend/src/migrations/seed.sql', 'w').write('\n'.join(seed_sql) + '\n')
 dump(f'{C}/db.json', {
     'source': db_path,
     'table_count': len(db_tables),
     'index_count': sum(t['index_count'] for t in db_tables),
     'view_count': conn.execute("select count(*) from sqlite_master where type='view'").fetchone()[0],
     'nonempty_tables': [{'name': t['name'], 'rows': t['row_count']} for t in db_tables if t['row_count']],
-    'schema_file': 'backend/migrations/schema.sql',
-    'seed_file': 'backend/migrations/seed.sql',
+    'schema_file': 'backend/src/migrations/schema.sql',
+    'seed_file': 'backend/src/migrations/seed.sql',
     'tables': db_tables,
 })
 
@@ -372,8 +372,8 @@ proto_cfgs = {
     'videoanalysis': ('RKNN/ONNX video analysis', ['yolomodels/yolov8n-face.onnx', 'vendorBin'], None, 'RKNN upload/inference, ONNX runtime'),
 }
 proto_files = collections.defaultdict(list)
-for p in glob.glob('backend/protocol/**/*.go', recursive=True):
-    rel = p[len('backend/'):]
+for p in glob.glob('backend/src/protocol/**/*.go', recursive=True):
+    rel = p[len('backend/src/'):]
     parts = rel.split('/')
     key = parts[1] if len(parts) > 1 else parts[0]
     proto_files[key].append(rel)
@@ -388,7 +388,7 @@ for key, (role, cfgs, port, note) in proto_cfgs.items():
         'implementation_files': sorted(proto_files.get(key, [])),
         'evidence_level': 'A', 'verification': 'compiled' if proto_files.get(key) else 'missing',
     })
-dump(f'{C}/protocols.json', {'source': ['ELF ISMServer/protocol/** symbols', 'conf/**', 'backend/protocol'], 'count': len(protocols), 'protocols': protocols})
+dump(f'{C}/protocols.json', {'source': ['ELF ISMServer/protocol/** symbols', 'conf/**', 'backend/src/protocol'], 'count': len(protocols), 'protocols': protocols})
 
 # ---------------- 5. assets inventory + files_and_assets.json ----------------
 sha_map = {}
@@ -441,7 +441,7 @@ dump(f'{C}/files_and_assets.json', {
 # ---------------- 6. symbol/file maps + coverage ledger ----------------
 elf_funcs = json.load(open(f'{C}/elf_functions.json'))['functions']
 # Build backend function index by file and declared names
-backend_files = sorted(glob.glob('backend/**/*.go', recursive=True))
+backend_files = sorted(glob.glob('backend/src/**/*.go', recursive=True))
 backend_text = {p: open(p, errors='replace').read() for p in backend_files}
 backend_basenames = collections.defaultdict(list)
 for p in backend_files: backend_basenames[os.path.basename(p)].append(p)
@@ -449,7 +449,7 @@ for p in backend_files: backend_basenames[os.path.basename(p)].append(p)
 file_map = []; missing_files = []
 for orig, info in files_contract.items():
     rel = orig[len('ISMServer/'):] if orig.startswith('ISMServer/') else orig
-    target = 'backend/' + rel
+    target = 'backend/src/' + rel
     exists = os.path.exists(target)
     alt = [] if exists else backend_basenames.get(os.path.basename(orig), [])
     rec = {'original': orig, 'implementation': target if exists else (alt[0] if alt else None),
@@ -464,46 +464,84 @@ dump('docs/analysis/file-map.json', {'source': 'contracts/elf_files.json', 'coun
 # function name extraction
 def sym_method(sym):
     base = sym.split('/')[-1]
-    m = re.match(r'^(?:\(\*?([A-Za-z0-9_]+)\)\.)?([A-Za-z0-9_]+)$', base)
-    if m: return m.group(1), m.group(2)
-    return None, base
+    wrapper = base.endswith('-fm')
+    if wrapper:
+        base = base[:-3]
+    m = re.search(r'\(\*?([A-Za-z0-9_]+)\)\.([A-Za-z0-9_]+)$', base)
+    if m:
+        return m.group(1), m.group(2), wrapper
+    rest = base.rsplit('.', 1)[-1] if '.' in base else base
+    return None, rest, wrapper
+
+def is_closure(name):
+    return bool(re.match(r'^(func|globfunc|deferwrap|gowrap|itabfunc)\d+', name or ''))
+
+# Global symbol implementation index (receiver-aware) across backend/*.go
+global_impl = {}
+for p in backend_files:
+    if p.endswith('_test.go'):
+        continue
+    txt = backend_text.get(p, '')
+    for m in re.finditer(r'func\s*\(\s*[^)]*?\b\*?([A-Za-z0-9_]+)\s*\)\s*([A-Za-z0-9_]+)\s*\(', txt):
+        global_impl.setdefault((m.group(1), m.group(2)), p)
+    for m in re.finditer(r'func\s+([A-Za-z0-9_]+)\s*\(', txt):
+        global_impl.setdefault((None, m.group(1)), p)
 
 symbol_map = []
 found_funcs = 0
+business_unverified = 0
 for fn in elf_funcs:
     sym = fn['symbol']
     files = fn.get('files') or {}
     orig_file = fn.get('file')
     if not orig_file or orig_file == '<autogenerated>' or not orig_file.startswith('ISMServer/'):
-        # pick first ISMServer source file in line table
         cand = [k for k in files if k.startswith('ISMServer/')]
         orig_file = cand[0] if cand else (orig_file or '<unknown>')
-    recv, name = sym_method(sym)
+    recv, name, wrapper = sym_method(sym)
     rel = orig_file[len('ISMServer/'):] if orig_file.startswith('ISMServer/') else orig_file
-    target = 'backend/' + rel
-    found = False; status = 'missing'
-    if os.path.exists(target):
+    target = 'backend/src/' + rel
+    found = False
+    status = 'missing'
+    if is_closure(name):
+        status = 'compiler-generated'
+    elif os.path.exists(target):
         txt = backend_text.get(target, '')
-        # receiver-aware search
         if recv:
-            pat = r'func\s*\([^)]*\*?' + re.escape(recv) + r'\)\s*' + re.escape(name) + r'\b'
+            pat = r'func\s*\([^)]*\b\*?' + re.escape(recv) + r'\s*\)\s*' + re.escape(name) + r'\b'
         else:
             pat = r'func\s+' + re.escape(name) + r'\b'
         if re.search(pat, txt) or (not recv and re.search(r'\b' + re.escape(name) + r'\s*:=|var\s+' + re.escape(name) + r'\b', txt)):
-            found = True; status = 'symbol-name-match'
+            found = True
+            status = ('wrapper-matched' if wrapper else 'symbol-name-match')
         else:
             status = 'file-present-symbol-unverified'
     elif backend_basenames.get(os.path.basename(orig_file)):
         target = backend_basenames[os.path.basename(orig_file)][0]
         status = 'relocated-file'
-    if found: found_funcs += 1
+    if not found and status != 'compiler-generated':
+        impl = global_impl.get((recv, name)) if recv else global_impl.get((None, name))
+        if impl:
+            target = impl
+            status = 'relocated-symbol'
+            found = True
+        elif not recv:
+            # package-level func referenced as value/bound var in file (e.g. init helpers) still may appear in another parsed form
+            for p2 in backend_files:
+                if target.endswith(os.path.basename(p2)) or p2 == target:
+                    continue
+    if wrapper and found:
+        pass
+    if found:
+        found_funcs += 1
+    elif status not in ('compiler-generated',):
+        business_unverified += 1
     symbol_map.append({'symbol': sym, 'receiver': recv, 'name': name,
-                       'original_file': orig_file, 'implementation_file': target if os.path.exists(target) or status=='relocated-file' else None,
+                       'original_file': orig_file, 'implementation_file': target if os.path.exists(target) or status in ('relocated-file','relocated-symbol') else None,
                        'pkg': fn.get('pkg'), 'line_range': [fn.get('start_line'), fn.get('end_line')],
                        'status': status, 'verified': False})
 dump('docs/analysis/symbol-map.json', {
     'source': 'contracts/elf_functions.json (pclntab/DWARF)',
-    'total_functions': len(symbol_map), 'name_matched': found_funcs,
+    'total_functions': len(symbol_map), 'name_matched': found_funcs, 'business_unverified': business_unverified,
     'status_counts': dict(collections.Counter(x['status'] for x in symbol_map)),
     'functions': symbol_map,
 })
@@ -549,9 +587,37 @@ dump('docs/analysis/coverage-ledger.json', {
     'assets': {'inventory': 'contracts/assets_inventory.json', 'file_count': assets['file_count']},
     'gaps': {
         'missing_source_files': missing_files,
-        'unverified_functions': len(symbol_map) - found_funcs,
+        'unverified_functions': len(symbol_map) - found_funcs, 'business_unverified': business_unverified,
         'unmatched_ui_pages': [x['path'] for x in page_cov if not x['chunk']],
         'note': 'verified=false means symbol/route/page contract exists but full behavioral parity tests are pending (P4-P6).',
     },
 })
+# routes_table.go：由 contracts/routes.json 生成（545 条，包含 / Main）
+def go_quote(s):
+    return json.dumps(s, ensure_ascii=False)
+
+rt_lines = [
+    '// Code generated from contracts/routes.json (ELF ISMServer/routers.init.0). DO NOT EDIT.',
+    'package routers',
+    '',
+    'type routeEntry struct {',
+    '\tPath string',
+    '\tController string',
+    '\tMapping string',
+    '}',
+    '',
+    'var originalRoutes = []routeEntry{',
+]
+for r in routes_out:
+    acts = r.get('actions') or []
+    if acts:
+        mapping = ';'.join((a.get('http') or '*') + ':' + (a.get('action') or '') for a in acts)
+    else:
+        mapping = '*:Index'
+    rt_lines.append('\t{Path: %s, Controller: %s, Mapping: %s},' % (go_quote(r['path']), go_quote(r['controller']), go_quote(mapping)))
+rt_lines.append('}')
+rt_lines.append('')
+with open('backend/src/routers/routes_table.go', 'w') as f:
+    f.write('\n'.join(rt_lines))
+print('wrote backend/src/routers/routes_table.go', len(routes_out))
 print('DONE contracts')

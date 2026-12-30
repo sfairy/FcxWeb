@@ -1,3021 +1,2762 @@
-var a21_0x3407c3 = function () {
-    var _0x24d6a4 = !![];
-    return function (_0x1ca675, _0x4d46ff) {
-      var _0x900a8e = _0x24d6a4 ? function () {
-        if (_0x4d46ff) {
-          var _0x4cb671 = _0x4d46ff["apply"](_0x1ca675, arguments);
-          return _0x4d46ff = null, _0x4cb671;
-        }
-      } : function () {};
-      return _0x24d6a4 = ![], _0x900a8e;
-    };
-  }(),
-  a21_0x4737b4 = a21_0x3407c3(this, function () {
-    var _0x4decfb = a21_0x44d0,
-      _0x294e76;
-    try {
-      var _0x45d1a5 = Function("return (function() " + "{}.constructor(\"return this\")( )" + ");");
-      _0x294e76 = _0x45d1a5();
-    } catch (_0x3ad7fa) {
-      _0x294e76 = window;
-    }
-    var _0x4cd69e = _0x294e76["console"] = _0x294e76["console"] || {},
-      _0xf9d4d0 = ["log", "warn", "info", "error", "exception", "table", "trace"];
-    for (var _0x38e181 = 0x0; _0x38e181 < _0xf9d4d0["length"]; _0x38e181++) {
-      var _0x25103a = a21_0x3407c3["constructor"]["prototype"]["bind"](a21_0x3407c3),
-        _0x4aae79 = _0xf9d4d0[_0x38e181],
-        _0x140cca = _0x4cd69e[_0x4aae79] || _0x25103a;
-      _0x25103a["__proto__"] = a21_0x3407c3["bind"](a21_0x3407c3), _0x25103a["toString"] = _0x140cca["toString"]["bind"](_0x140cca), _0x4cd69e[_0x4aae79] = _0x25103a;
-    }
-  });
-a21_0x4737b4(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"]([["chunk-195292e5"], {
-  "1ac2": function (_0x4b3fff, _0x525031, _0x406b2f) {},
-  0xa12: function (_0xbe3608, _0x524eb1, _0x1df0b7) {
+(window.webpackJsonp = window.webpackJsonp || []).push([["chunk-195292e5"], {
+  "1ac2": function (arg_1, arg_2, arg_3) {},
+  2578: function (arg_7, arg_8, arg_9) {
     'use strict';
 
-    _0x1df0b7("1ac2");
+    arg_9("1ac2");
   },
-  0xa73: function (_0x52c0e4, _0x5bab5f, _0x31cff6) {
+  2675: function (arg_13, arg_14, arg_15) {
     'use strict';
 
-    var _0x79e057 = a21_0x352dd2;
-    _0x31cff6("81fe");
+    arg_15("81fe");
   },
-  "28e6": function (_0x5ad3e1, _0x5a2ef9, _0x3bd8d0) {
+  "28e6": function (arg_19, arg_20, arg_21) {
     'use strict';
 
-    var _0x473372 = a21_0x352dd2;
-    _0x3bd8d0["d"](_0x5a2ef9, "a", function () {
-      return _0x5a770c;
-    }), _0x3bd8d0["d"](_0x5a2ef9, "b", function () {
-      return _0x37cd96;
+    arg_21.d(arg_20, "a", function () {
+      return v_30;
+    }), arg_21.d(arg_20, "b", function () {
+      return v_31;
     });
-    var _0xed3274 = _0x3bd8d0("b85c"),
-      _0x3f6884 = _0x3bd8d0("5530"),
-      _0x40309e = _0x3bd8d0("53ca"),
-      _0x5cadcf = (_0x3bd8d0("d9e2"), _0x3bd8d0("4de4"), _0x3bd8d0("caad"), _0x3bd8d0("d81d"), _0x3bd8d0("b0c0"), _0x3bd8d0("e9c4"), _0x3bd8d0("a9e3"), _0x3bd8d0("f00c"), _0x3bd8d0("b64b"), _0x3bd8d0("d3b7"), _0x3bd8d0("07ac"), _0x3bd8d0("ac1f"), _0x3bd8d0("00b4"), _0x3bd8d0("6062"), _0x3bd8d0("1e70"), _0x3bd8d0("79a4"), _0x3bd8d0("c1a1"), _0x3bd8d0("8b00"), _0x3bd8d0("a4e7"), _0x3bd8d0("1e5a"), _0x3bd8d0("72c3"), _0x3bd8d0("3ca3"), _0x3bd8d0("498a"), _0x3bd8d0("18a5"), _0x3bd8d0("cc71"), _0x3bd8d0("c5d0"), _0x3bd8d0("0643"), _0x3bd8d0("2382"), _0x3bd8d0("a573"), _0x3bd8d0("9a9a"), _0x3bd8d0("ddb0"), 0x3),
-      _0x31847c = {
-        "paperSize": "A4",
-        "orientation": "landscape",
-        "repeatHeader": !0x0,
-        "rowsPerPage": 0x0,
-        "headerText": "",
-        "footerText": ""
+    var v_22 = arg_21("b85c"),
+      v_23 = arg_21("5530"),
+      v_24 = arg_21("53ca"),
+      v_25 = (arg_21("d9e2"), arg_21("4de4"), arg_21("caad"), arg_21("d81d"), arg_21("b0c0"), arg_21("e9c4"), arg_21("a9e3"), arg_21("f00c"), arg_21("b64b"), arg_21("d3b7"), arg_21("07ac"), arg_21("ac1f"), arg_21("00b4"), arg_21("6062"), arg_21("1e70"), arg_21("79a4"), arg_21("c1a1"), arg_21("8b00"), arg_21("a4e7"), arg_21("1e5a"), arg_21("72c3"), arg_21("3ca3"), arg_21("498a"), arg_21("18a5"), arg_21("cc71"), arg_21("c5d0"), arg_21("0643"), arg_21("2382"), arg_21("a573"), arg_21("9a9a"), arg_21("ddb0"), 3),
+      v_26 = {
+        paperSize: "A4",
+        orientation: "landscape",
+        repeatHeader: !0,
+        rowsPerPage: 0,
+        headerText: "",
+        footerText: ""
       },
-      _0x55807e = {
-        "autoRefresh": !0x1,
-        "refreshSeconds": 0xa
+      v_27 = {
+        autoRefresh: !1,
+        refreshSeconds: 10
       };
-    function _0x3a6b53(_0x59815a) {
-      var _0x14cf77 = _0x473372;
-      return null !== _0x59815a && "object" === Object(_0x40309e["a"])(_0x59815a) && !Array["isArray"](_0x59815a);
+    function v_28(arg_45) {
+      return null !== arg_45 && "object" === Object(v_24.a)(arg_45) && !Array.isArray(arg_45);
     }
-    function _0x1b1dc2(_0x156e84, _0x39a014, _0x5a62c5, _0x610ee3) {
-      var _0x8a869b = _0x473372,
-        _0x4c0b6a = Number(_0x156e84);
-      return Number["isFinite"](_0x4c0b6a) ? Math["min"](Math["max"](Math["floor"](_0x4c0b6a), _0x39a014), _0x5a62c5) : _0x610ee3;
+    function v_29(arg_47, arg_48, arg_49, arg_50) {
+      var v_51 = Number(arg_47);
+      return Number.isFinite(v_51) ? Math.min(Math.max(Math.floor(v_51), arg_48), arg_49) : arg_50;
     }
-    function _0x5a770c(_0x2b4b0f) {
-      var _0x37a23c = _0x473372;
-      if (!_0x3a6b53(_0x2b4b0f)) throw new Error("报表模板必须是对象");
-      return _0x2b4b0f["dataset"] = _0x2b4b0f["dataset"] || "history", _0x2b4b0f["datasetOptions"] = _0x3a6b53(_0x2b4b0f["datasetOptions"]) ? Object(_0x3f6884["a"])({}, _0x2b4b0f["datasetOptions"]) : {}, _0x2b4b0f["datasetOptions"]["limit"] = _0x1b1dc2(_0x2b4b0f["datasetOptions"]["limit"], 0x1, 0x2710, 0xc8), _0x2b4b0f["bindings"] = _0x3a6b53(_0x2b4b0f["bindings"]) ? Object(_0x3f6884["a"])({}, _0x2b4b0f["bindings"]) : {}, _0x2b4b0f["bindings"]["detailRow"] = Math["max"](Math["floor"](Number(_0x2b4b0f["bindings"]["detailRow"]) || 0x2), 0x0), _0x2b4b0f["bindings"]["fields"] = Array["isArray"](_0x2b4b0f["bindings"]["fields"]) ? _0x2b4b0f["bindings"]["fields"] : [], _0x2b4b0f["datasetOptions"]["deviceUuidsText"] && !_0x2b4b0f["datasetOptions"]["deviceUuids"] && (_0x2b4b0f["datasetOptions"]["deviceUuids"] = _0x2b4b0f["datasetOptions"]["deviceUuidsText"]), _0x2b4b0f["datasetOptions"]["dataUuidsText"] && !_0x2b4b0f["datasetOptions"]["dataUuids"] && (_0x2b4b0f["datasetOptions"]["dataUuids"] = _0x2b4b0f["datasetOptions"]["dataUuidsText"]), delete _0x2b4b0f["datasetOptions"]["deviceUuidsText"], delete _0x2b4b0f["datasetOptions"]["dataUuidsText"], _0x2b4b0f["parameters"] = (Array["isArray"](_0x2b4b0f["parameters"]) ? _0x2b4b0f["parameters"] : [])["map"](function (_0x1d1b91) {
-        var _0x1ff890 = _0x37a23c;
-        if (!_0x3a6b53(_0x1d1b91) || !_0x1d1b91["name"]) return _0x1d1b91;
-        var _0x1b6f38 = Object(_0x3f6884["a"])({}, _0x1d1b91);
-        return void 0x0 !== _0x1b6f38["default"] && void 0x0 === _0x1b6f38["defaultValue"] && (_0x1b6f38["defaultValue"] = _0x1b6f38["default"]), delete _0x1b6f38["default"], Array["isArray"](_0x1b6f38["options"]) && (_0x1b6f38["options"] = function (_0x40dcb0) {
-          var _0x3daeb3 = _0x1ff890;
-          if (!Array["isArray"](_0x40dcb0["options"])) return [];
-          var _0x3d9636 = new Set();
-          return _0x40dcb0["options"]["map"](function (_0x4f85b6) {
-            var _0x1b021c = _0x3daeb3;
-            return _0x4f85b6 && "object" === Object(_0x40309e["a"])(_0x4f85b6) ? void 0x0 !== _0x4f85b6["value"] ? _0x4f85b6["value"] : _0x4f85b6["label"] : _0x4f85b6;
-          })["map"](function (_0x549873) {
-            var _0x315895 = _0x3daeb3;
-            return String(_0x549873)["trim"]();
-          })["filter"](function (_0x1ecda4) {
-            var _0x409509 = _0x3daeb3;
-            return _0x1ecda4 && !_0x3d9636["has"](_0x1ecda4) && _0x3d9636["add"](_0x1ecda4);
+    function v_30(arg_57) {
+      if (!v_28(arg_57)) throw new Error("报表模板必须是对象");
+      return arg_57.dataset = arg_57.dataset || "history", arg_57.datasetOptions = v_28(arg_57.datasetOptions) ? Object(v_23.a)({}, arg_57.datasetOptions) : {}, arg_57.datasetOptions.limit = v_29(arg_57.datasetOptions.limit, 1, 10000, 200), arg_57.bindings = v_28(arg_57.bindings) ? Object(v_23.a)({}, arg_57.bindings) : {}, arg_57.bindings.detailRow = Math.max(Math.floor(Number(arg_57.bindings.detailRow) || 2), 0), arg_57.bindings.fields = Array.isArray(arg_57.bindings.fields) ? arg_57.bindings.fields : [], arg_57.datasetOptions.deviceUuidsText && !arg_57.datasetOptions.deviceUuids && (arg_57.datasetOptions.deviceUuids = arg_57.datasetOptions.deviceUuidsText), arg_57.datasetOptions.dataUuidsText && !arg_57.datasetOptions.dataUuids && (arg_57.datasetOptions.dataUuids = arg_57.datasetOptions.dataUuidsText), delete arg_57.datasetOptions.deviceUuidsText, delete arg_57.datasetOptions.dataUuidsText, arg_57.parameters = (Array.isArray(arg_57.parameters) ? arg_57.parameters : []).map(function (arg_59) {
+        if (!v_28(arg_59) || !arg_59.name) return arg_59;
+        var v_60 = Object(v_23.a)({}, arg_59);
+        return void 0 !== v_60.default && void 0 === v_60.defaultValue && (v_60.defaultValue = v_60.default), delete v_60.default, Array.isArray(v_60.options) && (v_60.options = function (arg_63) {
+          if (!Array.isArray(arg_63.options)) return [];
+          var v_64 = new Set();
+          return arg_63.options.map(function (arg_67) {
+            return arg_67 && "object" === Object(v_24.a)(arg_67) ? void 0 !== arg_67.value ? arg_67.value : arg_67.label : arg_67;
+          }).map(function (arg_69) {
+            return String(arg_69).trim();
+          }).filter(function (arg_71) {
+            return arg_71 && !v_64.has(arg_71) && v_64.add(arg_71);
           });
-        }(_0x1b6f38)), _0x1b6f38;
-      })["filter"](function (_0x5c92e5) {
-        return _0x3a6b53(_0x5c92e5) && _0x5c92e5["name"];
-      }), _0x2b4b0f["charts"] = (Array["isArray"](_0x2b4b0f["charts"]) ? _0x2b4b0f["charts"] : [])["filter"](function (_0x4e26f9) {
-        return _0x3a6b53(_0x4e26f9) && (_0x4e26f9["id"] || _0x4e26f9["type"]);
-      })["map"](function (_0x35fa2f) {
-        var _0x518bc1 = _0x37a23c;
-        return Object(_0x3f6884["a"])(Object(_0x3f6884["a"])({}, _0x35fa2f), {}, {
-          "sheetId": _0x35fa2f["sheetId"] || "",
-          "type": _0x35fa2f["type"] || "line",
-          "categoryField": _0x35fa2f["categoryField"] || "",
-          "valueFields": Array["isArray"](_0x35fa2f["valueFields"]) ? _0x35fa2f["valueFields"] : [],
-          "anchor": _0x3a6b53(_0x35fa2f["anchor"]) ? _0x35fa2f["anchor"] : {
-            "rowSpan": 0xa,
-            "columnSpan": 0x5
+        }(v_60)), v_60;
+      }).filter(function (arg_73) {
+        return v_28(arg_73) && arg_73.name;
+      }), arg_57.charts = (Array.isArray(arg_57.charts) ? arg_57.charts : []).filter(function (arg_75) {
+        return v_28(arg_75) && (arg_75.id || arg_75.type);
+      }).map(function (arg_77) {
+        return Object(v_23.a)(Object(v_23.a)({}, arg_77), {}, {
+          sheetId: arg_77.sheetId || "",
+          type: arg_77.type || "line",
+          categoryField: arg_77.categoryField || "",
+          valueFields: Array.isArray(arg_77.valueFields) ? arg_77.valueFields : [],
+          anchor: v_28(arg_77.anchor) ? arg_77.anchor : {
+            rowSpan: 10,
+            columnSpan: 5
           }
         });
-      }), _0x2b4b0f["images"] = (Array["isArray"](_0x2b4b0f["images"]) ? _0x2b4b0f["images"] : [])["filter"](function (_0x442e1d) {
-        var _0x17e46c = _0x37a23c;
-        return _0x3a6b53(_0x442e1d) && "string" == typeof _0x442e1d["dataUrl"];
-      }), _0x2b4b0f["conditionalRules"] = (Array["isArray"](_0x2b4b0f["conditionalRules"]) ? _0x2b4b0f["conditionalRules"] : [])["filter"](function (_0x2de529) {
-        var _0xafde90 = _0x37a23c;
-        return _0x3a6b53(_0x2de529) && _0x2de529["field"];
-      })["map"](function (_0x5af1eb) {
-        var _0x50771e = _0x37a23c;
-        return Object(_0x3f6884["a"])(Object(_0x3f6884["a"])({}, _0x5af1eb), {}, {
-          "operator": _0x5af1eb["operator"] || "eq",
-          "value": void 0x0 === _0x5af1eb["value"] || null === _0x5af1eb["value"] ? "" : _0x5af1eb["value"],
-          "style": {
-            "color": _0x5af1eb["style"] && _0x5af1eb["style"]["color"] || "#cf1322",
-            "background": _0x5af1eb["style"] && _0x5af1eb["style"]["background"] || "#fff1f0",
-            "bold": Boolean(_0x5af1eb["style"] && _0x5af1eb["style"]["bold"]),
-            "italic": Boolean(_0x5af1eb["style"] && _0x5af1eb["style"]["italic"])
+      }), arg_57.images = (Array.isArray(arg_57.images) ? arg_57.images : []).filter(function (arg_79) {
+        return v_28(arg_79) && "string" == typeof arg_79.dataUrl;
+      }), arg_57.conditionalRules = (Array.isArray(arg_57.conditionalRules) ? arg_57.conditionalRules : []).filter(function (arg_81) {
+        return v_28(arg_81) && arg_81.field;
+      }).map(function (arg_83) {
+        return Object(v_23.a)(Object(v_23.a)({}, arg_83), {}, {
+          operator: arg_83.operator || "eq",
+          value: void 0 === arg_83.value || null === arg_83.value ? "" : arg_83.value,
+          style: {
+            color: arg_83.style && arg_83.style.color || "#cf1322",
+            background: arg_83.style && arg_83.style.background || "#fff1f0",
+            bold: Boolean(arg_83.style && arg_83.style.bold),
+            italic: Boolean(arg_83.style && arg_83.style.italic)
           },
-          "hideRow": Boolean(_0x5af1eb["hideRow"]),
-          "stopIfTrue": Boolean(_0x5af1eb["stopIfTrue"])
+          hideRow: Boolean(arg_83.hideRow),
+          stopIfTrue: Boolean(arg_83.stopIfTrue)
         });
-      }), _0x2b4b0f["runtime"] = Object(_0x3f6884["a"])(Object(_0x3f6884["a"])({}, _0x55807e), _0x3a6b53(_0x2b4b0f["runtime"]) ? _0x2b4b0f["runtime"] : {}), _0x2b4b0f["runtime"]["refreshSeconds"] = _0x1b1dc2(_0x2b4b0f["runtime"]["refreshSeconds"], 0x1, 0xe10, _0x55807e["refreshSeconds"]), _0x2b4b0f["runtime"]["autoRefresh"] = Boolean(_0x2b4b0f["runtime"]["autoRefresh"]), _0x2b4b0f["print"] = Object(_0x3f6884["a"])(Object(_0x3f6884["a"])({}, _0x31847c), _0x3a6b53(_0x2b4b0f["print"]) ? _0x2b4b0f["print"] : {}), _0x2b4b0f["print"]["rowsPerPage"] = _0x1b1dc2(_0x2b4b0f["print"]["rowsPerPage"], 0x0, 0x2710, 0x0), ["portrait", "landscape"]["includes"](_0x2b4b0f["print"]["orientation"]) || (_0x2b4b0f["print"]["orientation"] = _0x31847c["orientation"]), _0x2b4b0f["version"] = _0x5cadcf, _0x2b4b0f;
+      }), arg_57.runtime = Object(v_23.a)(Object(v_23.a)({}, v_27), v_28(arg_57.runtime) ? arg_57.runtime : {}), arg_57.runtime.refreshSeconds = v_29(arg_57.runtime.refreshSeconds, 1, 3600, v_27.refreshSeconds), arg_57.runtime.autoRefresh = Boolean(arg_57.runtime.autoRefresh), arg_57.print = Object(v_23.a)(Object(v_23.a)({}, v_26), v_28(arg_57.print) ? arg_57.print : {}), arg_57.print.rowsPerPage = v_29(arg_57.print.rowsPerPage, 0, 10000, 0), ["portrait", "landscape"].includes(arg_57.print.orientation) || (arg_57.print.orientation = v_26.orientation), arg_57.version = v_25, arg_57;
     }
-    function _0x37cd96(_0x29442a) {
-      var _0x417997 = _0x473372;
-      if (!_0x3a6b53(_0x29442a)) throw new Error("JSON 模板必须是对象");
-      if (new Blob([JSON["stringify"](_0x29442a)])["size"] > 0x800000) throw new Error("报表模板不能超过 8 MB");
-      for (var _0x2dec9a = 0x0, _0x578664 = ["datasetOptions", "bindings", "runtime", "print", "workbook"]; _0x2dec9a < _0x578664["length"]; _0x2dec9a++) {
-        var _0x11f107 = _0x578664[_0x2dec9a];
-        if (void 0x0 !== _0x29442a[_0x11f107] && !_0x3a6b53(_0x29442a[_0x11f107])) throw new Error("模板 "["concat"](_0x11f107, " 格式无效"));
+    function v_31(arg_85) {
+      if (!v_28(arg_85)) throw new Error("JSON 模板必须是对象");
+      if (new Blob([JSON.stringify(arg_85)]).size > 8388608) throw new Error("报表模板不能超过 8 MB");
+      for (var v_86 = 0, v_87 = ["datasetOptions", "bindings", "runtime", "print", "workbook"]; v_86 < v_87.length; v_86++) {
+        var v_88 = v_87[v_86];
+        if (void 0 !== arg_85[v_88] && !v_28(arg_85[v_88])) throw new Error("模板 ".concat(v_88, " 格式无效"));
       }
-      for (var _0x5c8d27 = 0x0, _0x2d1731 = ["parameters", "charts", "images", "conditionalRules"]; _0x5c8d27 < _0x2d1731["length"]; _0x5c8d27++) {
-        var _0x1ae912 = _0x2d1731[_0x5c8d27];
-        if (void 0x0 !== _0x29442a[_0x1ae912] && !Array["isArray"](_0x29442a[_0x1ae912])) throw new Error("模板 "["concat"](_0x1ae912, " 必须是数组"));
+      for (var v_89 = 0, v_90 = ["parameters", "charts", "images", "conditionalRules"]; v_89 < v_90.length; v_89++) {
+        var v_91 = v_90[v_89];
+        if (void 0 !== arg_85[v_91] && !Array.isArray(arg_85[v_91])) throw new Error("模板 ".concat(v_91, " 必须是数组"));
       }
-      if (void 0x0 !== _0x29442a["version"] && ("number" != typeof _0x29442a["version"] || !Number["isFinite"](_0x29442a["version"]) || _0x29442a["version"] < 0x1)) throw new Error("模板版本号无效");
-      if ("univer" !== _0x29442a["editor"] || !_0x29442a["workbook"] || !_0x3a6b53(_0x29442a["workbook"]["sheets"]) || !Object["keys"](_0x29442a["workbook"]["sheets"])["length"]) throw new Error("请选择包含工作表的 Univer 报表模板");
-      var _0x11d54f = _0x29442a["workbook"]["sheets"];
-      if (void 0x0 !== _0x29442a["workbook"]["sheetOrder"] && (!Array["isArray"](_0x29442a["workbook"]["sheetOrder"]) || _0x29442a["workbook"]["sheetOrder"]["some"](function (_0x1fed79) {
-        return !_0x11d54f[_0x1fed79];
+      if (void 0 !== arg_85.version && ("number" != typeof arg_85.version || !Number.isFinite(arg_85.version) || arg_85.version < 1)) throw new Error("模板版本号无效");
+      if ("univer" !== arg_85.editor || !arg_85.workbook || !v_28(arg_85.workbook.sheets) || !Object.keys(arg_85.workbook.sheets).length) throw new Error("请选择包含工作表的 Univer 报表模板");
+      var v_92 = arg_85.workbook.sheets;
+      if (void 0 !== arg_85.workbook.sheetOrder && (!Array.isArray(arg_85.workbook.sheetOrder) || arg_85.workbook.sheetOrder.some(function (arg_141) {
+        return !v_92[arg_141];
       }))) throw new Error("模板工作表顺序无效");
-      for (var _0x4903f6 = 0x0, _0x19a800 = Object["values"](_0x11d54f); _0x4903f6 < _0x19a800["length"]; _0x4903f6++) {
-        var _0x4ce03c = _0x19a800[_0x4903f6];
-        if (!_0x3a6b53(_0x4ce03c) || void 0x0 !== _0x4ce03c["cellData"] && !_0x3a6b53(_0x4ce03c["cellData"])) throw new Error("模板单元格格式无效");
+      for (var v_93 = 0, v_94 = Object.values(v_92); v_93 < v_94.length; v_93++) {
+        var v_95 = v_94[v_93];
+        if (!v_28(v_95) || void 0 !== v_95.cellData && !v_28(v_95.cellData)) throw new Error("模板单元格格式无效");
       }
-      var _0x3359c1,
-        _0x9708ee = new Set(),
-        _0x56e521 = Object(_0xed3274["a"])(_0x29442a["parameters"] || []);
+      var v_96,
+        v_97 = new Set(),
+        v_98 = Object(v_22.a)(arg_85.parameters || []);
       try {
-        for (_0x56e521["s"](); !(_0x3359c1 = _0x56e521["n"]())["done"];) {
-          var _0x58098c = _0x3359c1["value"];
-          if (!_0x3a6b53(_0x58098c) || !/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/["test"](_0x58098c["name"]) || _0x9708ee["has"](_0x58098c["name"])) throw new Error("模板参数名称无效或重复");
-          _0x9708ee["add"](_0x58098c["name"]);
+        for (v_98.s(); !(v_96 = v_98.n()).done;) {
+          var v_99 = v_96.value;
+          if (!v_28(v_99) || !/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(v_99.name) || v_97.has(v_99.name)) throw new Error("模板参数名称无效或重复");
+          v_97.add(v_99.name);
         }
-      } catch (_0x452366) {
-        _0x56e521["e"](_0x452366);
+      } catch (v_143) {
+        v_98.e(v_143);
       } finally {
-        _0x56e521["f"]();
+        v_98.f();
       }
-      var _0x557c2d,
-        _0xc1624d = new Set(["eq", "ne", "gt", "gte", "lt", "lte", "contains", "empty", "notEmpty"]),
-        _0x7e7653 = Object(_0xed3274["a"])(_0x29442a["conditionalRules"] || []);
+      var v_100,
+        v_101 = new Set(["eq", "ne", "gt", "gte", "lt", "lte", "contains", "empty", "notEmpty"]),
+        v_102 = Object(v_22.a)(arg_85.conditionalRules || []);
       try {
-        for (_0x7e7653["s"](); !(_0x557c2d = _0x7e7653["n"]())["done"];) {
-          var _0x18b10a = _0x557c2d["value"];
-          if (!(_0x3a6b53(_0x18b10a) && "string" == typeof _0x18b10a["field"] && _0x18b10a["field"]["trim"]() && _0xc1624d["has"](_0x18b10a["operator"] || "eq") && _0x3a6b53(_0x18b10a["style"]))) throw new Error("模板条件格式规则无效");
-          for (var _0x5046c1 = 0x0, _0x3857dc = ["background", "color"]; _0x5046c1 < _0x3857dc["length"]; _0x5046c1++) {
-            var _0x43e013 = _0x3857dc[_0x5046c1];
-            if (void 0x0 !== _0x18b10a["style"][_0x43e013] && !/^#[0-9a-f]{6}$/i["test"](_0x18b10a["style"][_0x43e013])) throw new Error("条件格式颜色必须是六位十六进制颜色");
+        for (v_102.s(); !(v_100 = v_102.n()).done;) {
+          var v_103 = v_100.value;
+          if (!(v_28(v_103) && "string" == typeof v_103.field && v_103.field.trim() && v_101.has(v_103.operator || "eq") && v_28(v_103.style))) throw new Error("模板条件格式规则无效");
+          for (var v_104 = 0, v_105 = ["background", "color"]; v_104 < v_105.length; v_104++) {
+            var v_106 = v_105[v_104];
+            if (void 0 !== v_103.style[v_106] && !/^#[0-9a-f]{6}$/i.test(v_103.style[v_106])) throw new Error("条件格式颜色必须是六位十六进制颜色");
           }
-          for (var _0x12d51c = 0x0, _0x171805 = ["bold", "italic", "stopIfTrue", "hideRow"]; _0x12d51c < _0x171805["length"]; _0x12d51c++) {
-            var _0x5f5c63 = _0x171805[_0x12d51c];
-            if (void 0x0 !== _0x18b10a[_0x5f5c63] && "boolean" != typeof _0x18b10a[_0x5f5c63]) throw new Error("条件格式选项必须是开关值");
-            if (void 0x0 !== _0x18b10a["style"][_0x5f5c63] && "boolean" != typeof _0x18b10a["style"][_0x5f5c63]) throw new Error("条件格式样式必须是开关值");
+          for (var v_107 = 0, v_108 = ["bold", "italic", "stopIfTrue", "hideRow"]; v_107 < v_108.length; v_107++) {
+            var v_109 = v_108[v_107];
+            if (void 0 !== v_103[v_109] && "boolean" != typeof v_103[v_109]) throw new Error("条件格式选项必须是开关值");
+            if (void 0 !== v_103.style[v_109] && "boolean" != typeof v_103.style[v_109]) throw new Error("条件格式样式必须是开关值");
           }
         }
-      } catch (_0x155460) {
-        _0x7e7653["e"](_0x155460);
+      } catch (v_145) {
+        v_102.e(v_145);
       } finally {
-        _0x7e7653["f"]();
+        v_102.f();
       }
-      var _0x2bd614,
-        _0x5b6e0c = Object(_0xed3274["a"])(_0x29442a["charts"] || []);
+      var v_110,
+        v_111 = Object(v_22.a)(arg_85.charts || []);
       try {
-        for (_0x5b6e0c["s"](); !(_0x2bd614 = _0x5b6e0c["n"]())["done"];) {
-          var _0x3b1b55 = _0x2bd614["value"];
-          if (!_0x3a6b53(_0x3b1b55) || void 0x0 !== _0x3b1b55["id"] && "string" != typeof _0x3b1b55["id"] || "string" != typeof (_0x3b1b55["title"] || "")) throw new Error("模板图表定义无效");
+        for (v_111.s(); !(v_110 = v_111.n()).done;) {
+          var v_112 = v_110.value;
+          if (!v_28(v_112) || void 0 !== v_112.id && "string" != typeof v_112.id || "string" != typeof (v_112.title || "")) throw new Error("模板图表定义无效");
         }
-      } catch (_0x5f54f2) {
-        _0x5b6e0c["e"](_0x5f54f2);
+      } catch (v_147) {
+        v_111.e(v_147);
       } finally {
-        _0x5b6e0c["f"]();
+        v_111.f();
       }
-      return _0x29442a;
+      return arg_85;
     }
   },
-  "3bef": function (_0x1cce33, _0x1eff42, _0xbbac29) {
+  "3bef": function (arg_149, arg_150, arg_151) {
     'use strict';
 
-    var _0x45a4f3 = a21_0x352dd2;
-    _0xbbac29("caad"), _0xbbac29("b0c0"), _0xbbac29("498a");
-    var _0x12da30 = _0xbbac29("53ca"),
-      _0x44d0c8 = _0xbbac29("2909"),
-      _0xda5b5d = _0xbbac29("c7eb"),
-      _0x5dafb0 = _0xbbac29("5530"),
-      _0x2c3841 = _0xbbac29("1da1"),
-      _0x442a75 = (_0xbbac29("d9e2"), _0xbbac29("99af"), _0xbbac29("cb29"), _0xbbac29("4de4"), _0xbbac29("a15b"), _0xbbac29("d81d"), _0xbbac29("fb6a"), _0xbbac29("4e82"), _0xbbac29("e9c4"), _0xbbac29("a9e3"), _0xbbac29("b64b"), _0xbbac29("d3b7"), _0xbbac29("ac1f"), _0xbbac29("00b4"), _0xbbac29("6062"), _0xbbac29("1e70"), _0xbbac29("79a4"), _0xbbac29("c1a1"), _0xbbac29("8b00"), _0xbbac29("a4e7"), _0xbbac29("1e5a"), _0xbbac29("72c3"), _0xbbac29("2532"), _0xbbac29("3ca3"), _0xbbac29("466d"), _0xbbac29("4d90"), _0xbbac29("5319"), _0xbbac29("1276"), _0xbbac29("0643"), _0xbbac29("2382"), _0xbbac29("4e3e"), _0xbbac29("a573"), _0xbbac29("159b"), _0xbbac29("ddb0"), _0xbbac29("2b3d"), _0xbbac29("bf19"), _0xbbac29("9861"), _0xbbac29("88a7"), _0xbbac29("271a"), _0xbbac29("5494"), _0xbbac29("41b1")),
-      _0x768c08 = (_0xbbac29("8ea8"), _0xbbac29("45d4")),
-      _0x255506 = {
-        "name": "CustomReportRuntimePanel",
-        "data": function () {
-          var _0xd9d3c3 = _0x45a4f3;
+    arg_151("caad"), arg_151("b0c0"), arg_151("498a");
+    var v_152 = arg_151("53ca"),
+      v_153 = arg_151("2909"),
+      v_154 = arg_151("c7eb"),
+      v_155 = arg_151("5530"),
+      v_156 = arg_151("1da1"),
+      v_157 = (arg_151("d9e2"), arg_151("99af"), arg_151("cb29"), arg_151("4de4"), arg_151("a15b"), arg_151("d81d"), arg_151("fb6a"), arg_151("4e82"), arg_151("e9c4"), arg_151("a9e3"), arg_151("b64b"), arg_151("d3b7"), arg_151("ac1f"), arg_151("00b4"), arg_151("6062"), arg_151("1e70"), arg_151("79a4"), arg_151("c1a1"), arg_151("8b00"), arg_151("a4e7"), arg_151("1e5a"), arg_151("72c3"), arg_151("2532"), arg_151("3ca3"), arg_151("466d"), arg_151("4d90"), arg_151("5319"), arg_151("1276"), arg_151("0643"), arg_151("2382"), arg_151("4e3e"), arg_151("a573"), arg_151("159b"), arg_151("ddb0"), arg_151("2b3d"), arg_151("bf19"), arg_151("9861"), arg_151("88a7"), arg_151("271a"), arg_151("5494"), arg_151("41b1")),
+      v_158 = (arg_151("8ea8"), arg_151("45d4")),
+      v_159 = {
+        name: "CustomReportRuntimePanel",
+        data: function () {
           return {
-            "visible": !0x1,
-            "activeTab": "events",
-            "templateUuid": "",
-            "templateName": "",
-            "events": [],
-            "runs": [],
-            "retention": {
-              "outputDays": 0x1e,
-              "runDays": 0x5a,
-              "fillDays": 0x5a,
-              "archiveEnabled": !0x1,
-              "archivePath": ""
+            visible: !1,
+            activeTab: "events",
+            templateUuid: "",
+            templateName: "",
+            events: [],
+            runs: [],
+            retention: {
+              outputDays: 30,
+              runDays: 90,
+              fillDays: 90,
+              archiveEnabled: !1,
+              archivePath: ""
             },
-            "eventsLoading": !0x1,
-            "runsLoading": !0x1,
-            "retentionSaving": !0x1,
-            "eventVisible": !0x1,
-            "eventSaving": !0x1,
-            "editingEvent": !0x1,
-            "executing": !0x1,
-            "runFormat": "xlsx",
-            "runParametersText": "",
-            "runParameterVisible": !0x1,
-            "runParameterDefinitions": [],
-            "runParameterValues": {},
-            "supportedFormats": ["xlsx", "csv", "json", "html", "pdf"],
-            "requestGeneration": 0x0,
-            "fillTargetPath": "",
-            "eventPeriodOffset": 0x0,
-            "eventTogglingUuid": "",
-            "jsonHelpVisible": !0x1,
-            "jsonHelpTarget": "event",
-            "runsPagination": {
-              "current": 0x1,
-              "pageSize": 0x8,
-              "total": 0x0,
-              "showSizeChanger": !0x0,
-              "pageSizeOptions": ["8", "16", "32"]
+            eventsLoading: !1,
+            runsLoading: !1,
+            retentionSaving: !1,
+            eventVisible: !1,
+            eventSaving: !1,
+            editingEvent: !1,
+            executing: !1,
+            runFormat: "xlsx",
+            runParametersText: "",
+            runParameterVisible: !1,
+            runParameterDefinitions: [],
+            runParameterValues: {},
+            supportedFormats: ["xlsx", "csv", "json", "html", "pdf"],
+            requestGeneration: 0,
+            fillTargetPath: "",
+            eventPeriodOffset: 0,
+            eventTogglingUuid: "",
+            jsonHelpVisible: !1,
+            jsonHelpTarget: "event",
+            runsPagination: {
+              current: 1,
+              pageSize: 8,
+              total: 0,
+              showSizeChanger: !0,
+              pageSizeOptions: ["8", "16", "32"]
             },
-            "archiveDirs": [],
-            "archiveParent": "",
-            "archiveDirsLoading": !0x1,
-            "scheduleMode": "daily",
-            "scheduleTime": "08:00",
-            "scheduleWeekdays": [0x1],
-            "scheduleMonthDay": 0x1,
-            "eventFormats": ["xlsx"],
-            "eventDraft": {
-              "uuid": "",
-              "templateUuid": "",
-              "name": "",
-              "eventType": "output",
-              "cronExpression": "0 0 8 * * *",
-              "intervalSeconds": 0x0,
-              "timeZone": "Asia/Shanghai",
-              "enabled": !0x0,
-              "outputFormats": "[]",
-              "recipients": "",
-              "config": ""
+            archiveDirs: [],
+            archiveParent: "",
+            archiveDirsLoading: !1,
+            scheduleMode: "daily",
+            scheduleTime: "08:00",
+            scheduleWeekdays: [1],
+            scheduleMonthDay: 1,
+            eventFormats: ["xlsx"],
+            eventDraft: {
+              uuid: "",
+              templateUuid: "",
+              name: "",
+              eventType: "output",
+              cronExpression: "0 0 8 * * *",
+              intervalSeconds: 0,
+              timeZone: "Asia/Shanghai",
+              enabled: !0,
+              outputFormats: "[]",
+              recipients: "",
+              config: ""
             }
           };
         },
-        "beforeDestroy": function () {
-          var _0x5b6286 = _0x45a4f3;
-          this["requestGeneration"] += 0x1;
+        beforeDestroy: function () {
+          this.requestGeneration += 1;
         },
-        "computed": {
-          "weekdayOptions": function () {
-            var _0x10478c = _0x45a4f3;
+        computed: {
+          weekdayOptions: function () {
             return [{
-              "value": 0x1,
-              "label": this["$t"]("customReport.runtimeMonday")
+              value: 1,
+              label: this.$t("customReport.runtimeMonday")
             }, {
-              "value": 0x2,
-              "label": this["$t"]("customReport.runtimeTuesday")
+              value: 2,
+              label: this.$t("customReport.runtimeTuesday")
             }, {
-              "value": 0x3,
-              "label": this["$t"]("customReport.runtimeWednesday")
+              value: 3,
+              label: this.$t("customReport.runtimeWednesday")
             }, {
-              "value": 0x4,
-              "label": this["$t"]("customReport.runtimeThursday")
+              value: 4,
+              label: this.$t("customReport.runtimeThursday")
             }, {
-              "value": 0x5,
-              "label": this["$t"]("customReport.runtimeFriday")
+              value: 5,
+              label: this.$t("customReport.runtimeFriday")
             }, {
-              "value": 0x6,
-              "label": this["$t"]("customReport.runtimeSaturday")
+              value: 6,
+              label: this.$t("customReport.runtimeSaturday")
             }, {
-              "value": 0x7,
-              "label": this["$t"]("customReport.runtimeSunday")
+              value: 7,
+              label: this.$t("customReport.runtimeSunday")
             }];
           },
-          "eventColumns": function () {
-            var _0x4ab249 = _0x45a4f3,
-              _0x163cde = this;
+          eventColumns: function () {
+            var v_177 = this;
             return [{
-              "title": this["$t"]("customReport.runtimeEventName"),
-              "dataIndex": "name",
-              "key": "name",
-              "width": 0xb4,
-              "ellipsis": !0x0
+              title: this.$t("customReport.runtimeEventName"),
+              dataIndex: "name",
+              key: "name",
+              width: 180,
+              ellipsis: !0
             }, {
-              "title": this["$t"]("customReport.runtimeEventType"),
-              "dataIndex": "eventType",
-              "key": "eventType",
-              "width": 0x64,
-              "align": "center"
+              title: this.$t("customReport.runtimeEventType"),
+              dataIndex: "eventType",
+              key: "eventType",
+              width: 100,
+              align: "center"
             }, {
-              "title": this["$t"]("customReport.runtimeSchedule"),
-              "key": "schedule",
-              "customRender": function (_0x26bdfc, _0x1219e6) {
-                var _0x3a7559 = _0x4ab249;
-                return _0x163cde["scheduleLabel"](_0x1219e6);
+              title: this.$t("customReport.runtimeSchedule"),
+              key: "schedule",
+              customRender: function (arg_179, arg_180) {
+                return v_177.scheduleLabel(arg_180);
               },
-              "width": 0x78,
-              "align": "center"
+              width: 120,
+              align: "center"
             }, {
-              "title": this["$t"]("customReport.runtimeEnable"),
-              "dataIndex": "enabled",
-              "key": "enabled",
-              "scopedSlots": {
-                "customRender": "enabled"
+              title: this.$t("customReport.runtimeEnable"),
+              dataIndex: "enabled",
+              key: "enabled",
+              scopedSlots: {
+                customRender: "enabled"
               },
-              "width": 0x46,
-              "align": "center"
+              width: 70,
+              align: "center"
             }, {
-              "title": this["$t"]("customReport.operation"),
-              "key": "actions",
-              "scopedSlots": {
-                "customRender": "actions"
+              title: this.$t("customReport.operation"),
+              key: "actions",
+              scopedSlots: {
+                customRender: "actions"
               },
-              "width": 0x82,
-              "align": "center"
+              width: 130,
+              align: "center"
             }];
           },
-          "runColumns": function () {
-            var _0x36c282 = _0x45a4f3;
+          runColumns: function () {
             return [{
-              "title": this["$t"]("customReport.runtimeStartTime"),
-              "dataIndex": "startedAt",
-              "key": "startedAt",
-              "width": 0xaa,
-              "customRender": function (_0x7d155d) {
-                var _0xf9365e = _0x36c282;
-                return _0x7d155d ? new Date(_0x7d155d)["toLocaleString"]() : "-";
+              title: this.$t("customReport.runtimeStartTime"),
+              dataIndex: "startedAt",
+              key: "startedAt",
+              width: 170,
+              customRender: function (arg_183) {
+                return arg_183 ? new Date(arg_183).toLocaleString() : "-";
               }
             }, {
-              "title": this["$t"]("customReport.runtimeStatus"),
-              "dataIndex": "status",
-              "key": "status",
-              "scopedSlots": {
-                "customRender": "status"
+              title: this.$t("customReport.runtimeStatus"),
+              dataIndex: "status",
+              key: "status",
+              scopedSlots: {
+                customRender: "status"
               },
-              "width": 0x50,
-              "align": "center"
+              width: 80,
+              align: "center"
             }, {
-              "title": this["$t"]("customReport.runtimeFormat"),
-              "dataIndex": "outputFormat",
-              "key": "outputFormat",
-              "width": 0x50,
-              "align": "center"
+              title: this.$t("customReport.runtimeFormat"),
+              dataIndex: "outputFormat",
+              key: "outputFormat",
+              width: 80,
+              align: "center"
             }, {
-              "title": this["$t"]("customReport.runtimeRows"),
-              "dataIndex": "rows",
-              "key": "rows",
-              "width": 0x46,
-              "align": "center"
+              title: this.$t("customReport.runtimeRows"),
+              dataIndex: "rows",
+              key: "rows",
+              width: 70,
+              align: "center"
             }, {
-              "title": this["$t"]("customReport.runtimeDuration"),
-              "dataIndex": "durationMs",
-              "key": "durationMs",
-              "width": 0x5a,
-              "align": "center",
-              "customRender": function (_0x8543a5) {
-                var _0x734ca = _0x36c282;
-                return ""["concat"](_0x8543a5 || 0x0, " ms");
+              title: this.$t("customReport.runtimeDuration"),
+              dataIndex: "durationMs",
+              key: "durationMs",
+              width: 90,
+              align: "center",
+              customRender: function (arg_185) {
+                return "".concat(arg_185 || 0, " ms");
               }
             }, {
-              "title": this["$t"]("customReport.runtimeOutput"),
-              "key": "output",
-              "scopedSlots": {
-                "customRender": "output"
+              title: this.$t("customReport.runtimeOutput"),
+              key: "output",
+              scopedSlots: {
+                customRender: "output"
               },
-              "width": 0x46,
-              "align": "center"
+              width: 70,
+              align: "center"
             }, {
-              "title": this["$t"]("customReport.runtimeError"),
-              "dataIndex": "error",
-              "key": "error",
-              "scopedSlots": {
-                "customRender": "error"
+              title: this.$t("customReport.runtimeError"),
+              dataIndex: "error",
+              key: "error",
+              scopedSlots: {
+                customRender: "error"
               },
-              "ellipsis": !0x0
+              ellipsis: !0
             }];
           },
-          "jsonHelpExampleText": function () {
-            var _0x43d588 = _0x45a4f3,
-              _0x315560 = this;
-            if (!this["runParameterDefinitions"]["length"]) return null;
-            var _0x707728 = this["runParameterDefinitions"]["map"](function (_0x8e169f) {
-              var _0x56153e = _0x43d588;
-              return "    "["concat"](JSON["stringify"](_0x8e169f["name"]), ": ")["concat"](JSON["stringify"](_0x315560["parameterExampleValue"](_0x8e169f)));
+          jsonHelpExampleText: function () {
+            var v_187 = this;
+            if (!this.runParameterDefinitions.length) return null;
+            var v_188 = this.runParameterDefinitions.map(function (arg_191) {
+              return "    ".concat(JSON.stringify(arg_191.name), ": ").concat(JSON.stringify(v_187.parameterExampleValue(arg_191)));
             });
-            return "event" === this["jsonHelpTarget"] ? "{\n  \"parameters\": {\n"["concat"](_0x707728["join"](",\n"), "\n  }\n}") : "{\n"["concat"](_0x707728["join"](",\n"), ",\n  \"periodOffset\": -1\n}");
+            return "event" === this.jsonHelpTarget ? "{\n  \"parameters\": {\n".concat(v_188.join(",\n"), "\n  }\n}") : "{\n".concat(v_188.join(",\n"), ",\n  \"periodOffset\": -1\n}");
           },
-          "timeZoneOptions": function () {
-            var _0x256594 = _0x45a4f3;
+          timeZoneOptions: function () {
             return [{
-              "value": "Asia/Shanghai",
-              "label": this["$t"]("customReport.timezoneAsiaShanghai")
+              value: "Asia/Shanghai",
+              label: this.$t("customReport.timezoneAsiaShanghai")
             }, {
-              "value": "Asia/Hong_Kong",
-              "label": this["$t"]("customReport.timezoneAsiaHongKong")
+              value: "Asia/Hong_Kong",
+              label: this.$t("customReport.timezoneAsiaHongKong")
             }, {
-              "value": "Asia/Taipei",
-              "label": this["$t"]("customReport.timezoneAsiaTaipei")
+              value: "Asia/Taipei",
+              label: this.$t("customReport.timezoneAsiaTaipei")
             }, {
-              "value": "Asia/Singapore",
-              "label": this["$t"]("customReport.timezoneAsiaSingapore")
+              value: "Asia/Singapore",
+              label: this.$t("customReport.timezoneAsiaSingapore")
             }, {
-              "value": "Asia/Tokyo",
-              "label": this["$t"]("customReport.timezoneAsiaTokyo")
+              value: "Asia/Tokyo",
+              label: this.$t("customReport.timezoneAsiaTokyo")
             }, {
-              "value": "Asia/Seoul",
-              "label": this["$t"]("customReport.timezoneAsiaSeoul")
+              value: "Asia/Seoul",
+              label: this.$t("customReport.timezoneAsiaSeoul")
             }, {
-              "value": "Asia/Bangkok",
-              "label": this["$t"]("customReport.timezoneAsiaBangkok")
+              value: "Asia/Bangkok",
+              label: this.$t("customReport.timezoneAsiaBangkok")
             }, {
-              "value": "Asia/Dubai",
-              "label": this["$t"]("customReport.timezoneAsiaDubai")
+              value: "Asia/Dubai",
+              label: this.$t("customReport.timezoneAsiaDubai")
             }, {
-              "value": "Asia/Kolkata",
-              "label": this["$t"]("customReport.timezoneAsiaKolkata")
+              value: "Asia/Kolkata",
+              label: this.$t("customReport.timezoneAsiaKolkata")
             }, {
-              "value": "UTC",
-              "label": this["$t"]("customReport.timezoneUTC")
+              value: "UTC",
+              label: this.$t("customReport.timezoneUTC")
             }, {
-              "value": "Europe/London",
-              "label": this["$t"]("customReport.timezoneEuropeLondon")
+              value: "Europe/London",
+              label: this.$t("customReport.timezoneEuropeLondon")
             }, {
-              "value": "Europe/Paris",
-              "label": this["$t"]("customReport.timezoneEuropeParis")
+              value: "Europe/Paris",
+              label: this.$t("customReport.timezoneEuropeParis")
             }, {
-              "value": "Europe/Berlin",
-              "label": this["$t"]("customReport.timezoneEuropeBerlin")
+              value: "Europe/Berlin",
+              label: this.$t("customReport.timezoneEuropeBerlin")
             }, {
-              "value": "Europe/Moscow",
-              "label": this["$t"]("customReport.timezoneEuropeMoscow")
+              value: "Europe/Moscow",
+              label: this.$t("customReport.timezoneEuropeMoscow")
             }, {
-              "value": "America/New_York",
-              "label": this["$t"]("customReport.timezoneAmericaNewYork")
+              value: "America/New_York",
+              label: this.$t("customReport.timezoneAmericaNewYork")
             }, {
-              "value": "America/Chicago",
-              "label": this["$t"]("customReport.timezoneAmericaChicago")
+              value: "America/Chicago",
+              label: this.$t("customReport.timezoneAmericaChicago")
             }, {
-              "value": "America/Denver",
-              "label": this["$t"]("customReport.timezoneAmericaDenver")
+              value: "America/Denver",
+              label: this.$t("customReport.timezoneAmericaDenver")
             }, {
-              "value": "America/Los_Angeles",
-              "label": this["$t"]("customReport.timezoneAmericaLosAngeles")
+              value: "America/Los_Angeles",
+              label: this.$t("customReport.timezoneAmericaLosAngeles")
             }, {
-              "value": "America/Sao_Paulo",
-              "label": this["$t"]("customReport.timezoneAmericaSaoPaulo")
+              value: "America/Sao_Paulo",
+              label: this.$t("customReport.timezoneAmericaSaoPaulo")
             }, {
-              "value": "Australia/Sydney",
-              "label": this["$t"]("customReport.timezoneAustraliaSydney")
+              value: "Australia/Sydney",
+              label: this.$t("customReport.timezoneAustraliaSydney")
             }];
           }
         },
-        "methods": {
-          "open": function (_0x26f2c9, _0x26e367) {
-            var _0xfdd36b = _0x45a4f3,
-              _0x1df609 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x30f782() {
-              var _0xf25efb = _0xfdd36b;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x4d4a61) {
-                var _0x2f914d = _0xf25efb;
-                for (;;) switch (_0x4d4a61["prev"] = _0x4d4a61["next"]) {
-                  case 0x0:
-                    if (_0x26f2c9) {
-                      _0x4d4a61["next"] = 0x2;
+        methods: {
+          open: function (arg_193, arg_194) {
+            var v_195 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_199() {
+              return Object(v_154.a)().wrap(function (arg_201) {
+                for (;;) switch (arg_201.prev = arg_201.next) {
+                  case 0:
+                    if (arg_193) {
+                      arg_201.next = 2;
                       break;
                     }
-                    return _0x4d4a61["abrupt"]("return");
-                  case 0x2:
-                    return _0x1df609["requestGeneration"] += 0x1, _0x1df609["templateUuid"] = _0x26f2c9, _0x1df609["templateName"] = _0x26e367 || "", _0x1df609["events"] = [], _0x1df609["runs"] = [], _0x1df609["runsPagination"] = Object(_0x5dafb0["a"])(Object(_0x5dafb0["a"])({}, _0x1df609["runsPagination"]), {}, {
-                      "current": 0x1,
-                      "total": 0x0
-                    }), _0x1df609["runParametersText"] = "", _0x1df609["runParameterVisible"] = !0x1, _0x1df609["runParameterDefinitions"] = [], _0x1df609["runParameterValues"] = {}, _0x1df609["eventVisible"] = !0x1, _0x1df609["visible"] = !0x0, _0x4d4a61["next"] = 0x10, Promise["all"]([_0x1df609["loadEvents"](), _0x1df609["loadRuns"](), _0x1df609["loadRetention"](), _0x1df609["loadRunParameters"]()]);
-                  case 0x10:
+                    return arg_201.abrupt("return");
+                  case 2:
+                    return v_195.requestGeneration += 1, v_195.templateUuid = arg_193, v_195.templateName = arg_194 || "", v_195.events = [], v_195.runs = [], v_195.runsPagination = Object(v_155.a)(Object(v_155.a)({}, v_195.runsPagination), {}, {
+                      current: 1,
+                      total: 0
+                    }), v_195.runParametersText = "", v_195.runParameterVisible = !1, v_195.runParameterDefinitions = [], v_195.runParameterValues = {}, v_195.eventVisible = !1, v_195.visible = !0, arg_201.next = 16, Promise.all([v_195.loadEvents(), v_195.loadRuns(), v_195.loadRetention(), v_195.loadRunParameters()]);
+                  case 16:
                   case "end":
-                    return _0x4d4a61["stop"]();
+                    return arg_201.stop();
                 }
-              }, _0x30f782);
+              }, v_199);
             }))();
           },
-          "loadRunParameters": function () {
-            var _0xdaa773 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x4332b() {
-              var _0x2bd202 = a21_0x44d0,
-                _0x44fc66,
-                _0x4f1ab0,
-                _0x2cbf31,
-                _0x2c1bc5,
-                _0x12b3f9,
-                _0x5c6b56;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x1b49a3) {
-                var _0xe70832 = _0x2bd202;
-                for (;;) switch (_0x1b49a3["prev"] = _0x1b49a3["next"]) {
-                  case 0x0:
-                    return _0x44fc66 = _0xdaa773["requestGeneration"], _0x1b49a3["prev"] = 0x1, _0x1b49a3["next"] = 0x4, Object(_0x442a75["p"])(_0xdaa773["templateUuid"]);
-                  case 0x4:
-                    if (_0x4f1ab0 = _0x1b49a3["sent"], _0x44fc66 === _0xdaa773["requestGeneration"]) {
-                      _0x1b49a3["next"] = 0x7;
+          loadRunParameters: function () {
+            var v_203 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_205() {
+              var v_206, v_207, v_208, v_209, v_210, v_211;
+              return Object(v_154.a)().wrap(function (arg_219) {
+                for (;;) switch (arg_219.prev = arg_219.next) {
+                  case 0:
+                    return v_206 = v_203.requestGeneration, arg_219.prev = 1, arg_219.next = 4, Object(v_157.p)(v_203.templateUuid);
+                  case 4:
+                    if (v_207 = arg_219.sent, v_206 === v_203.requestGeneration) {
+                      arg_219.next = 7;
                       break;
                     }
-                    return _0x1b49a3["abrupt"]("return");
-                  case 0x7:
-                    if ((_0x2cbf31 = _0x4f1ab0 && _0x4f1ab0["data"]) && 0x0 === Number(_0x2cbf31["code"]) && _0x2cbf31["data"]) {
-                      _0x1b49a3["next"] = 0xa;
+                    return arg_219.abrupt("return");
+                  case 7:
+                    if ((v_208 = v_207 && v_207.data) && 0 === Number(v_208.code) && v_208.data) {
+                      arg_219.next = 10;
                       break;
                     }
-                    return _0x1b49a3["abrupt"]("return");
-                  case 0xa:
-                    _0x2c1bc5 = "string" == typeof _0x2cbf31["data"]["schema"] ? JSON["parse"](_0x2cbf31["data"]["schema"]) : _0x2cbf31["data"]["schema"], _0x12b3f9 = Array["isArray"](_0x2c1bc5 && _0x2c1bc5["parameters"]) ? _0x2c1bc5["parameters"]["filter"](function (_0x4c242a) {
-                      var _0x36afd3 = _0xe70832;
-                      return _0x4c242a && _0x4c242a["name"];
-                    }) : [], _0x5c6b56 = {}, _0x12b3f9["forEach"](function (_0x39b15c) {
-                      var _0x38a7a6 = _0xe70832,
-                        _0x5ca322 = void 0x0 !== _0x39b15c["defaultValue"] ? _0x39b15c["defaultValue"] : void 0x0 !== _0x39b15c["default"] ? _0x39b15c["default"] : _0x39b15c["value"],
-                        _0x2eb8cf = String(_0x39b15c["type"] || "")["toLowerCase"]();
-                      _0x5c6b56[_0x39b15c["name"]] = "multiselect" === _0x2eb8cf ? Array["isArray"](_0x5ca322) ? _0x5ca322 : _0x5ca322 ? String(_0x5ca322)["split"](",")["map"](function (_0x2af8cd) {
-                        var _0x4dc576 = _0x38a7a6;
-                        return _0x2af8cd["trim"]();
-                      })["filter"](Boolean) : [] : "boolean" === _0x2eb8cf ? !0x0 === _0x5ca322 || 0x1 === _0x5ca322 || "true" === _0x5ca322 || "1" === _0x5ca322 : "number" === _0x2eb8cf && void 0x0 !== _0x5ca322 && "" !== _0x5ca322 ? Number(_0x5ca322) : void 0x0 !== _0x5ca322 ? _0x5ca322 : "";
-                    }), _0xdaa773["runParameterDefinitions"] = _0x12b3f9, _0xdaa773["runParameterValues"] = _0x5c6b56, _0x1b49a3["next"] = 0x15;
+                    return arg_219.abrupt("return");
+                  case 10:
+                    v_209 = "string" == typeof v_208.data.schema ? JSON.parse(v_208.data.schema) : v_208.data.schema, v_210 = Array.isArray(v_209 && v_209.parameters) ? v_209.parameters.filter(function (arg_221) {
+                      return arg_221 && arg_221.name;
+                    }) : [], v_211 = {}, v_210.forEach(function (arg_223) {
+                      var v_224 = void 0 !== arg_223.defaultValue ? arg_223.defaultValue : void 0 !== arg_223.default ? arg_223.default : arg_223.value,
+                        v_225 = String(arg_223.type || "").toLowerCase();
+                      v_211[arg_223.name] = "multiselect" === v_225 ? Array.isArray(v_224) ? v_224 : v_224 ? String(v_224).split(",").map(function (arg_229) {
+                        return arg_229.trim();
+                      }).filter(Boolean) : [] : "boolean" === v_225 ? !0 === v_224 || 1 === v_224 || "true" === v_224 || "1" === v_224 : "number" === v_225 && void 0 !== v_224 && "" !== v_224 ? Number(v_224) : void 0 !== v_224 ? v_224 : "";
+                    }), v_203.runParameterDefinitions = v_210, v_203.runParameterValues = v_211, arg_219.next = 21;
                     break;
-                  case 0x12:
-                    _0x1b49a3["prev"] = 0x12, _0x1b49a3["t0"] = _0x1b49a3["catch"](0x1), _0x44fc66 === _0xdaa773["requestGeneration"] && _0xdaa773["$message"]["warning"](_0xdaa773["$t"]("customReport.runtimeParamsLoadFailed"));
-                  case 0x15:
+                  case 18:
+                    arg_219.prev = 18, arg_219.t0 = arg_219.catch(1), v_206 === v_203.requestGeneration && v_203.$message.warning(v_203.$t("customReport.runtimeParamsLoadFailed"));
+                  case 21:
                   case "end":
-                    return _0x1b49a3["stop"]();
+                    return arg_219.stop();
                 }
-              }, _0x4332b, null, [[0x1, 0x12]]);
+              }, v_205, null, [[1, 18]]);
             }))();
           },
-          "loadEvents": function () {
-            var _0x39c08a = _0x45a4f3,
-              _0x2197a8 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0xf654b7() {
-              var _0x18bf33 = _0x39c08a,
-                _0xc89912,
-                _0x44b7ef,
-                _0x2c2542;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x898229) {
-                var _0x2c8b43 = _0x18bf33;
-                for (;;) switch (_0x898229["prev"] = _0x898229["next"]) {
-                  case 0x0:
-                    return _0xc89912 = _0x2197a8["requestGeneration"], _0x2197a8["eventsLoading"] = !0x0, _0x898229["prev"] = 0x2, _0x898229["next"] = 0x5, Object(_0x442a75["w"])(_0x2197a8["templateUuid"]);
-                  case 0x5:
-                    if (_0x44b7ef = _0x898229["sent"], _0xc89912 === _0x2197a8["requestGeneration"]) {
-                      _0x898229["next"] = 0x8;
+          loadEvents: function () {
+            var v_231 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_233() {
+              var v_234, v_235, v_236;
+              return Object(v_154.a)().wrap(function (arg_241) {
+                for (;;) switch (arg_241.prev = arg_241.next) {
+                  case 0:
+                    return v_234 = v_231.requestGeneration, v_231.eventsLoading = !0, arg_241.prev = 2, arg_241.next = 5, Object(v_157.w)(v_231.templateUuid);
+                  case 5:
+                    if (v_235 = arg_241.sent, v_234 === v_231.requestGeneration) {
+                      arg_241.next = 8;
                       break;
                     }
-                    return _0x898229["abrupt"]("return");
-                  case 0x8:
-                    if ((_0x2c2542 = _0x44b7ef && _0x44b7ef["data"]) && 0x0 === Number(_0x2c2542["code"])) {
-                      _0x898229["next"] = 0xb;
+                    return arg_241.abrupt("return");
+                  case 8:
+                    if ((v_236 = v_235 && v_235.data) && 0 === Number(v_236.code)) {
+                      arg_241.next = 11;
                       break;
                     }
-                    throw new Error(_0x2c2542 && _0x2c2542["error"] || _0x2197a8["$t"]("customReport.runtimeEventsLoadFailed"));
-                  case 0xb:
-                    _0x2197a8["events"] = Array["isArray"](_0x2c2542["list"]) ? _0x2c2542["list"] : [], _0x898229["next"] = 0x11;
+                    throw new Error(v_236 && v_236.error || v_231.$t("customReport.runtimeEventsLoadFailed"));
+                  case 11:
+                    v_231.events = Array.isArray(v_236.list) ? v_236.list : [], arg_241.next = 17;
                     break;
-                  case 0xe:
-                    _0x898229["prev"] = 0xe, _0x898229["t0"] = _0x898229["catch"](0x2), _0xc89912 === _0x2197a8["requestGeneration"] && _0x2197a8["$message"]["error"](_0x898229["t0"]["message"] || _0x2197a8["$t"]("customReport.runtimeEventsLoadFailed"));
-                  case 0x11:
-                    return _0x898229["prev"] = 0x11, _0xc89912 === _0x2197a8["requestGeneration"] && (_0x2197a8["eventsLoading"] = !0x1), _0x898229["finish"](0x11);
-                  case 0x14:
+                  case 14:
+                    arg_241.prev = 14, arg_241.t0 = arg_241.catch(2), v_234 === v_231.requestGeneration && v_231.$message.error(arg_241.t0.message || v_231.$t("customReport.runtimeEventsLoadFailed"));
+                  case 17:
+                    return arg_241.prev = 17, v_234 === v_231.requestGeneration && (v_231.eventsLoading = !1), arg_241.finish(17);
+                  case 20:
                   case "end":
-                    return _0x898229["stop"]();
+                    return arg_241.stop();
                 }
-              }, _0xf654b7, null, [[0x2, 0xe, 0x11, 0x14]]);
+              }, v_233, null, [[2, 14, 17, 20]]);
             }))();
           },
-          "loadRuns": function () {
-            var _0x3630f1 = _0x45a4f3,
-              _0x482132 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x5f590c() {
-              var _0x5966bd = _0x3630f1,
-                _0x3be6fc,
-                _0x13e209,
-                _0x2bdbff;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x19bef0) {
-                var _0xe04f38 = _0x5966bd;
-                for (;;) switch (_0x19bef0["prev"] = _0x19bef0["next"]) {
-                  case 0x0:
-                    return _0x3be6fc = _0x482132["requestGeneration"], _0x482132["runsLoading"] = !0x0, _0x19bef0["prev"] = 0x2, _0x19bef0["next"] = 0x5, Object(_0x442a75["y"])(_0x482132["templateUuid"], _0x482132["runsPagination"]["current"], _0x482132["runsPagination"]["pageSize"]);
-                  case 0x5:
-                    if (_0x13e209 = _0x19bef0["sent"], _0x3be6fc === _0x482132["requestGeneration"]) {
-                      _0x19bef0["next"] = 0x8;
+          loadRuns: function () {
+            var v_243 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_245() {
+              var v_246, v_247, v_248;
+              return Object(v_154.a)().wrap(function (arg_253) {
+                for (;;) switch (arg_253.prev = arg_253.next) {
+                  case 0:
+                    return v_246 = v_243.requestGeneration, v_243.runsLoading = !0, arg_253.prev = 2, arg_253.next = 5, Object(v_157.y)(v_243.templateUuid, v_243.runsPagination.current, v_243.runsPagination.pageSize);
+                  case 5:
+                    if (v_247 = arg_253.sent, v_246 === v_243.requestGeneration) {
+                      arg_253.next = 8;
                       break;
                     }
-                    return _0x19bef0["abrupt"]("return");
-                  case 0x8:
-                    if ((_0x2bdbff = _0x13e209 && _0x13e209["data"]) && 0x0 === Number(_0x2bdbff["code"])) {
-                      _0x19bef0["next"] = 0xb;
+                    return arg_253.abrupt("return");
+                  case 8:
+                    if ((v_248 = v_247 && v_247.data) && 0 === Number(v_248.code)) {
+                      arg_253.next = 11;
                       break;
                     }
-                    throw new Error(_0x2bdbff && _0x2bdbff["error"] || _0x482132["$t"]("customReport.runtimeRunsLoadFailed"));
-                  case 0xb:
-                    _0x482132["runs"] = Array["isArray"](_0x2bdbff["list"]) ? _0x2bdbff["list"] : [], _0x482132["runsPagination"] = Object(_0x5dafb0["a"])(Object(_0x5dafb0["a"])({}, _0x482132["runsPagination"]), {}, {
-                      "current": Number(_0x2bdbff["page"]) || _0x482132["runsPagination"]["current"],
-                      "pageSize": Number(_0x2bdbff["pageSize"]) || _0x482132["runsPagination"]["pageSize"],
-                      "total": Number(_0x2bdbff["total"]) || 0x0
-                    }), _0x19bef0["next"] = 0x12;
+                    throw new Error(v_248 && v_248.error || v_243.$t("customReport.runtimeRunsLoadFailed"));
+                  case 11:
+                    v_243.runs = Array.isArray(v_248.list) ? v_248.list : [], v_243.runsPagination = Object(v_155.a)(Object(v_155.a)({}, v_243.runsPagination), {}, {
+                      current: Number(v_248.page) || v_243.runsPagination.current,
+                      pageSize: Number(v_248.pageSize) || v_243.runsPagination.pageSize,
+                      total: Number(v_248.total) || 0
+                    }), arg_253.next = 18;
                     break;
-                  case 0xf:
-                    _0x19bef0["prev"] = 0xf, _0x19bef0["t0"] = _0x19bef0["catch"](0x2), _0x3be6fc === _0x482132["requestGeneration"] && _0x482132["$message"]["error"](_0x19bef0["t0"]["message"] || _0x482132["$t"]("customReport.runtimeRunsLoadFailed"));
-                  case 0x12:
-                    return _0x19bef0["prev"] = 0x12, _0x3be6fc === _0x482132["requestGeneration"] && (_0x482132["runsLoading"] = !0x1), _0x19bef0["finish"](0x12);
-                  case 0x15:
+                  case 15:
+                    arg_253.prev = 15, arg_253.t0 = arg_253.catch(2), v_246 === v_243.requestGeneration && v_243.$message.error(arg_253.t0.message || v_243.$t("customReport.runtimeRunsLoadFailed"));
+                  case 18:
+                    return arg_253.prev = 18, v_246 === v_243.requestGeneration && (v_243.runsLoading = !1), arg_253.finish(18);
+                  case 21:
                   case "end":
-                    return _0x19bef0["stop"]();
+                    return arg_253.stop();
                 }
-              }, _0x5f590c, null, [[0x2, 0xf, 0x12, 0x15]]);
+              }, v_245, null, [[2, 15, 18, 21]]);
             }))();
           },
-          "loadRetention": function () {
-            var _0x21a520 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x5b8a27() {
-              var _0x2c1a2e = a21_0x44d0,
-                _0x59ff98,
-                _0x1e91e3;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x23949d) {
-                var _0x1f2bb3 = _0x2c1a2e;
-                for (;;) switch (_0x23949d["prev"] = _0x23949d["next"]) {
-                  case 0x0:
-                    return _0x23949d["prev"] = 0x0, _0x23949d["next"] = 0x3, Object(_0x442a75["n"])();
-                  case 0x3:
-                    _0x59ff98 = _0x23949d["sent"], (_0x1e91e3 = _0x59ff98 && _0x59ff98["data"]) && 0x0 === Number(_0x1e91e3["code"]) && _0x1e91e3["data"] && (_0x21a520["retention"] = Object(_0x5dafb0["a"])(Object(_0x5dafb0["a"])({}, _0x21a520["retention"]), _0x1e91e3["data"])), _0x23949d["next"] = 0xb;
+          loadRetention: function () {
+            var v_255 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_257() {
+              var v_258, v_259;
+              return Object(v_154.a)().wrap(function (arg_263) {
+                for (;;) switch (arg_263.prev = arg_263.next) {
+                  case 0:
+                    return arg_263.prev = 0, arg_263.next = 3, Object(v_157.n)();
+                  case 3:
+                    v_258 = arg_263.sent, (v_259 = v_258 && v_258.data) && 0 === Number(v_259.code) && v_259.data && (v_255.retention = Object(v_155.a)(Object(v_155.a)({}, v_255.retention), v_259.data)), arg_263.next = 11;
                     break;
-                  case 0x8:
-                    _0x23949d["prev"] = 0x8, _0x23949d["t0"] = _0x23949d["catch"](0x0), _0x21a520["$message"]["error"](_0x23949d["t0"]["message"] || _0x21a520["$t"]("customReport.runtimeRetentionLoadFailed"));
-                  case 0xb:
+                  case 8:
+                    arg_263.prev = 8, arg_263.t0 = arg_263.catch(0), v_255.$message.error(arg_263.t0.message || v_255.$t("customReport.runtimeRetentionLoadFailed"));
+                  case 11:
                   case "end":
-                    return _0x23949d["stop"]();
+                    return arg_263.stop();
                 }
-              }, _0x5b8a27, null, [[0x0, 0x8]]);
+              }, v_257, null, [[0, 8]]);
             }))();
           },
-          "loadArchiveDirs": function (_0x4b404a) {
-            var _0x4f7e70 = _0x45a4f3,
-              _0x481a34 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x1d39ff() {
-              var _0x33dbb6 = _0x4f7e70,
-                _0x4c9a88,
-                _0x1b6522,
-                _0x231696;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x20ac54) {
-                var _0x1ca154 = _0x33dbb6;
-                for (;;) switch (_0x20ac54["prev"] = _0x20ac54["next"]) {
-                  case 0x0:
-                    return _0x481a34["archiveDirsLoading"] = !0x0, _0x20ac54["prev"] = 0x1, _0x20ac54["next"] = 0x4, Object(_0x442a75["q"])(_0x4b404a || "");
-                  case 0x4:
-                    if (_0x4c9a88 = _0x20ac54["sent"], (_0x1b6522 = _0x4c9a88 && _0x4c9a88["data"]) && 0x0 === Number(_0x1b6522["code"])) {
-                      _0x20ac54["next"] = 0x8;
+          loadArchiveDirs: function (arg_265) {
+            var v_266 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_269() {
+              var v_270, v_271, v_272;
+              return Object(v_154.a)().wrap(function (arg_277) {
+                for (;;) switch (arg_277.prev = arg_277.next) {
+                  case 0:
+                    return v_266.archiveDirsLoading = !0, arg_277.prev = 1, arg_277.next = 4, Object(v_157.q)(arg_265 || "");
+                  case 4:
+                    if (v_270 = arg_277.sent, (v_271 = v_270 && v_270.data) && 0 === Number(v_271.code)) {
+                      arg_277.next = 8;
                       break;
                     }
-                    throw new Error(_0x1b6522 && _0x1b6522["error"] ? _0x1b6522["error"] : _0x481a34["$t"]("customReport.runtimeDirLoadFailed"));
-                  case 0x8:
-                    _0x231696 = _0x1b6522["data"] || {}, _0x481a34["archiveDirs"] = Array["isArray"](_0x231696["dirs"]) ? _0x231696["dirs"] : [], _0x481a34["archiveParent"] = _0x231696["parent"] || "", _0x20ac54["next"] = 0x11;
+                    throw new Error(v_271 && v_271.error ? v_271.error : v_266.$t("customReport.runtimeDirLoadFailed"));
+                  case 8:
+                    v_272 = v_271.data || {}, v_266.archiveDirs = Array.isArray(v_272.dirs) ? v_272.dirs : [], v_266.archiveParent = v_272.parent || "", arg_277.next = 17;
                     break;
-                  case 0xd:
-                    _0x20ac54["prev"] = 0xd, _0x20ac54["t0"] = _0x20ac54["catch"](0x1), _0x481a34["archiveDirs"] = [], _0x481a34["archiveParent"] = "";
-                  case 0x11:
-                    return _0x20ac54["prev"] = 0x11, _0x481a34["archiveDirsLoading"] = !0x1, _0x20ac54["finish"](0x11);
-                  case 0x14:
+                  case 13:
+                    arg_277.prev = 13, arg_277.t0 = arg_277.catch(1), v_266.archiveDirs = [], v_266.archiveParent = "";
+                  case 17:
+                    return arg_277.prev = 17, v_266.archiveDirsLoading = !1, arg_277.finish(17);
+                  case 20:
                   case "end":
-                    return _0x20ac54["stop"]();
+                    return arg_277.stop();
                 }
-              }, _0x1d39ff, null, [[0x1, 0xd, 0x11, 0x14]]);
+              }, v_269, null, [[1, 13, 17, 20]]);
             }))();
           },
-          "changeArchivePath": function (_0x55b2df) {
-            var _0x1cc046 = _0x45a4f3,
-              _0x382d57 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x2053d1() {
-              var _0x45ab5c = _0x1cc046,
-                _0x330c85;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x39f615) {
-                var _0x5b0e41 = _0x45ab5c;
-                for (;;) switch (_0x39f615["prev"] = _0x39f615["next"]) {
-                  case 0x0:
-                    if (void 0x0 !== _0x55b2df && "" !== _0x55b2df) {
-                      _0x39f615["next"] = 0x5;
+          changeArchivePath: function (arg_279) {
+            var v_280 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_283() {
+              var v_284;
+              return Object(v_154.a)().wrap(function (arg_287) {
+                for (;;) switch (arg_287.prev = arg_287.next) {
+                  case 0:
+                    if (void 0 !== arg_279 && "" !== arg_279) {
+                      arg_287.next = 5;
                       break;
                     }
-                    return _0x382d57["retention"]["archivePath"] = "", _0x39f615["next"] = 0x4, _0x382d57["loadArchiveDirs"]("");
-                  case 0x4:
-                  case 0xa:
-                    return _0x39f615["abrupt"]("return");
-                  case 0x5:
-                    if ("__parent__" !== _0x55b2df) {
-                      _0x39f615["next"] = 0xb;
+                    return v_280.retention.archivePath = "", arg_287.next = 4, v_280.loadArchiveDirs("");
+                  case 4:
+                  case 10:
+                    return arg_287.abrupt("return");
+                  case 5:
+                    if ("__parent__" !== arg_279) {
+                      arg_287.next = 11;
                       break;
                     }
-                    return _0x330c85 = _0x382d57["archiveParent"], _0x382d57["retention"]["archivePath"] = "static/customReport" === _0x330c85 ? "" : _0x330c85, _0x39f615["next"] = 0xa, _0x382d57["loadArchiveDirs"](_0x330c85);
-                  case 0xb:
-                    return _0x382d57["retention"]["archivePath"] = _0x55b2df, _0x39f615["next"] = 0xe, _0x382d57["loadArchiveDirs"](_0x55b2df);
-                  case 0xe:
+                    return v_284 = v_280.archiveParent, v_280.retention.archivePath = "static/customReport" === v_284 ? "" : v_284, arg_287.next = 10, v_280.loadArchiveDirs(v_284);
+                  case 11:
+                    return v_280.retention.archivePath = arg_279, arg_287.next = 14, v_280.loadArchiveDirs(arg_279);
+                  case 14:
                   case "end":
-                    return _0x39f615["stop"]();
+                    return arg_287.stop();
                 }
-              }, _0x2053d1);
+              }, v_283);
             }))();
           },
-          "changeRunsPage": function (_0x5d41b4) {
-            var _0x5c2ca7 = _0x45a4f3;
-            this["runsPagination"] = Object(_0x5dafb0["a"])(Object(_0x5dafb0["a"])({}, this["runsPagination"]), {}, {
-              "current": _0x5d41b4["current"],
-              "pageSize": _0x5d41b4["pageSize"]
-            }), this["loadRuns"]();
+          changeRunsPage: function (arg_289) {
+            this.runsPagination = Object(v_155.a)(Object(v_155.a)({}, this.runsPagination), {}, {
+              current: arg_289.current,
+              pageSize: arg_289.pageSize
+            }), this.loadRuns();
           },
-          "openEvent": function () {
-            var _0x45945c = _0x45a4f3;
-            this["editingEvent"] = !0x1, this["eventFormats"] = ["xlsx"], this["fillTargetPath"] = "", this["eventPeriodOffset"] = 0x0, this["eventDraft"] = {
-              "uuid": "",
-              "templateUuid": this["templateUuid"],
-              "name": "",
-              "eventType": "output",
-              "cronExpression": "0 0 8 * * *",
-              "intervalSeconds": 0x0,
-              "timeZone": "Asia/Shanghai",
-              "enabled": !0x0,
-              "outputFormats": "[]",
-              "recipients": "",
-              "config": ""
-            }, this["scheduleMode"] = "daily", this["scheduleTime"] = "08:00", this["scheduleWeekdays"] = [0x1], this["scheduleMonthDay"] = 0x1, this["eventVisible"] = !0x0;
+          openEvent: function () {
+            this.editingEvent = !1, this.eventFormats = ["xlsx"], this.fillTargetPath = "", this.eventPeriodOffset = 0, this.eventDraft = {
+              uuid: "",
+              templateUuid: this.templateUuid,
+              name: "",
+              eventType: "output",
+              cronExpression: "0 0 8 * * *",
+              intervalSeconds: 0,
+              timeZone: "Asia/Shanghai",
+              enabled: !0,
+              outputFormats: "[]",
+              recipients: "",
+              config: ""
+            }, this.scheduleMode = "daily", this.scheduleTime = "08:00", this.scheduleWeekdays = [1], this.scheduleMonthDay = 1, this.eventVisible = !0;
           },
-          "editEvent": function (_0x4604a2) {
-            var _0x103157 = _0x45a4f3,
-              _0x1ba05b = this;
-            this["editingEvent"] = !0x0, this["eventDraft"] = Object(_0x5dafb0["a"])(Object(_0x5dafb0["a"])({}, _0x4604a2), {}, {
-              "timeZone": _0x4604a2["timeZone"] || "Asia/Shanghai",
-              "templateUuid": this["templateUuid"]
+          editEvent: function (arg_291) {
+            var v_292 = this;
+            this.editingEvent = !0, this.eventDraft = Object(v_155.a)(Object(v_155.a)({}, arg_291), {}, {
+              timeZone: arg_291.timeZone || "Asia/Shanghai",
+              templateUuid: this.templateUuid
             });
             try {
-              var _0x5067a4 = JSON["parse"](_0x4604a2["outputFormats"] || "[]");
-              this["eventFormats"] = Array["isArray"](_0x5067a4) ? _0x5067a4["filter"](function (_0x22a2b9) {
-                var _0x5c3b85 = _0x103157;
-                return _0x1ba05b["supportedFormats"]["includes"](_0x22a2b9);
+              var v_293 = JSON.parse(arg_291.outputFormats || "[]");
+              this.eventFormats = Array.isArray(v_293) ? v_293.filter(function (arg_299) {
+                return v_292.supportedFormats.includes(arg_299);
               }) : ["xlsx"];
-            } catch (_0x25f456) {
-              this["eventFormats"] = ["xlsx"];
+            } catch (v_301) {
+              this.eventFormats = ["xlsx"];
             }
             try {
-              var _0x1e483d = JSON["parse"](_0x4604a2["config"] || "{}") || {};
-              this["fillTargetPath"] = _0x1e483d["fill"] && _0x1e483d["fill"]["targetPath"] || _0x1e483d["target"] && _0x1e483d["target"]["path"] || _0x1e483d["fillTargetPath"] || _0x1e483d["targetPath"] || "", this["eventPeriodOffset"] = Number((_0x1e483d["parameters"] || _0x1e483d)["periodOffset"]) || 0x0;
-            } catch (_0x37a9d9) {
-              this["fillTargetPath"] = "", this["eventPeriodOffset"] = 0x0;
+              var v_294 = JSON.parse(arg_291.config || "{}") || {};
+              this.fillTargetPath = v_294.fill && v_294.fill.targetPath || v_294.target && v_294.target.path || v_294.fillTargetPath || v_294.targetPath || "", this.eventPeriodOffset = Number((v_294.parameters || v_294).periodOffset) || 0;
+            } catch (v_303) {
+              this.fillTargetPath = "", this.eventPeriodOffset = 0;
             }
-            this["parseSchedule"](_0x4604a2), this["eventVisible"] = !0x0;
+            this.parseSchedule(arg_291), this.eventVisible = !0;
           },
-          "parseSchedule": function () {
-            var _0x285cb3 = _0x45a4f3,
-              _0x32028f = arguments["length"] > 0x0 && void 0x0 !== arguments[0x0] ? arguments[0x0] : {},
-              _0xc204dc = Number(_0x32028f["intervalSeconds"]) || 0x0,
-              _0x3f316b = String(_0x32028f["cronExpression"] || "")["trim"]()["split"](/\s+/);
-            if (!_0x32028f["cronExpression"] && _0xc204dc > 0x0) this["scheduleMode"] = "interval";else {
-              if (0x6 === _0x3f316b["length"] && "0" === _0x3f316b[0x0] && "*" === _0x3f316b[0x3] && "*" === _0x3f316b[0x4]) {
-                var _0x19447c = ""["concat"](String(_0x3f316b[0x1])["padStart"](0x2, "0"), ":")["concat"](String(_0x3f316b[0x2])["padStart"](0x2, "0")),
-                  _0x1bfee4 = {
-                    "SUN": 0x7,
-                    "MON": 0x1,
-                    "TUE": 0x2,
-                    "WED": 0x3,
-                    "THU": 0x4,
-                    "FRI": 0x5,
-                    "SAT": 0x6
+          parseSchedule: function () {
+            var v_305 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+              v_306 = Number(v_305.intervalSeconds) || 0,
+              v_307 = String(v_305.cronExpression || "").trim().split(/\s+/);
+            if (!v_305.cronExpression && v_306 > 0) this.scheduleMode = "interval";else {
+              if (6 === v_307.length && "0" === v_307[0] && "*" === v_307[3] && "*" === v_307[4]) {
+                var v_308 = "".concat(String(v_307[1]).padStart(2, "0"), ":").concat(String(v_307[2]).padStart(2, "0")),
+                  v_309 = {
+                    SUN: 7,
+                    MON: 1,
+                    TUE: 2,
+                    WED: 3,
+                    THU: 4,
+                    FRI: 5,
+                    SAT: 6
                   };
-                if ("*" === _0x3f316b[0x5] && /^\d+$/["test"](_0x3f316b[0x1]) && /^\d+$/["test"](_0x3f316b[0x2])) return this["scheduleMode"] = "daily", void (this["scheduleTime"] = _0x19447c);
-                if ("*" !== _0x3f316b[0x5]) {
-                  var _0x4badb6 = _0x3f316b[0x5]["split"](",")["map"](function (_0x1e6050) {
-                    var _0x14de84 = _0x285cb3;
-                    return /^\d+$/["test"](_0x1e6050) ? 0x0 === Number(_0x1e6050) ? 0x7 : Number(_0x1e6050) : _0x1bfee4[String(_0x1e6050)["toUpperCase"]()];
-                  })["filter"](function (_0x1a158c) {
-                    return _0x1a158c >= 0x1 && _0x1a158c <= 0x7;
+                if ("*" === v_307[5] && /^\d+$/.test(v_307[1]) && /^\d+$/.test(v_307[2])) return this.scheduleMode = "daily", void (this.scheduleTime = v_308);
+                if ("*" !== v_307[5]) {
+                  var v_310 = v_307[5].split(",").map(function (arg_317) {
+                    return /^\d+$/.test(arg_317) ? 0 === Number(arg_317) ? 7 : Number(arg_317) : v_309[String(arg_317).toUpperCase()];
+                  }).filter(function (arg_319) {
+                    return arg_319 >= 1 && arg_319 <= 7;
                   });
-                  if (_0x4badb6["length"]) return this["scheduleMode"] = "weekly", this["scheduleWeekdays"] = Object(_0x44d0c8["a"])(new Set(_0x4badb6))["sort"](function (_0x2e5d5f, _0x2ee4a4) {
-                    return _0x2e5d5f - _0x2ee4a4;
-                  }), void (this["scheduleTime"] = _0x19447c);
+                  if (v_310.length) return this.scheduleMode = "weekly", this.scheduleWeekdays = Object(v_153.a)(new Set(v_310)).sort(function (arg_321, arg_322) {
+                    return arg_321 - arg_322;
+                  }), void (this.scheduleTime = v_308);
                 }
               }
-              if (0x6 === _0x3f316b["length"] && "0" === _0x3f316b[0x0] && "*" === _0x3f316b[0x5] && "*" === _0x3f316b[0x4] && /^\d+$/["test"](_0x3f316b[0x3]) && /^\d+$/["test"](_0x3f316b[0x1]) && /^\d+$/["test"](_0x3f316b[0x2])) return this["scheduleMode"] = "monthly", this["scheduleMonthDay"] = Math["min"](Math["max"](Number(_0x3f316b[0x3]), 0x1), 0x1f), void (this["scheduleTime"] = ""["concat"](String(_0x3f316b[0x1])["padStart"](0x2, "0"), ":")["concat"](String(_0x3f316b[0x2])["padStart"](0x2, "0")));
-              this["scheduleMode"] = "advanced";
+              if (6 === v_307.length && "0" === v_307[0] && "*" === v_307[5] && "*" === v_307[4] && /^\d+$/.test(v_307[3]) && /^\d+$/.test(v_307[1]) && /^\d+$/.test(v_307[2])) return this.scheduleMode = "monthly", this.scheduleMonthDay = Math.min(Math.max(Number(v_307[3]), 1), 31), void (this.scheduleTime = "".concat(String(v_307[1]).padStart(2, "0"), ":").concat(String(v_307[2]).padStart(2, "0")));
+              this.scheduleMode = "advanced";
             }
           },
-          "scheduleLabel": function () {
-            var _0x458cb1 = _0x45a4f3,
-              _0x165ac5 = arguments["length"] > 0x0 && void 0x0 !== arguments[0x0] ? arguments[0x0] : {};
-            if (!_0x165ac5["cronExpression"] && Number(_0x165ac5["intervalSeconds"]) > 0x0) return this["$t"]("customReport.runtimeScheduleLabelInterval", {
-              "seconds": _0x165ac5["intervalSeconds"]
+          scheduleLabel: function () {
+            var v_325 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+            if (!v_325.cronExpression && Number(v_325.intervalSeconds) > 0) return this.$t("customReport.runtimeScheduleLabelInterval", {
+              seconds: v_325.intervalSeconds
             });
-            var _0x22e6dd = String(_0x165ac5["cronExpression"] || "")["trim"]()["split"](/\s+/);
-            if (0x6 === _0x22e6dd["length"] && "0" === _0x22e6dd[0x0] && "*" === _0x22e6dd[0x3] && "*" === _0x22e6dd[0x4] && /^\d+$/["test"](_0x22e6dd[0x1]) && /^\d+$/["test"](_0x22e6dd[0x2])) {
-              var _0x556a01 = ""["concat"](String(_0x22e6dd[0x1])["padStart"](0x2, "0"), ":")["concat"](String(_0x22e6dd[0x2])["padStart"](0x2, "0"));
-              if ("*" === _0x22e6dd[0x5]) return this["$t"]("customReport.runtimeScheduleLabelDaily", {
-                "time": _0x556a01
+            var v_326 = String(v_325.cronExpression || "").trim().split(/\s+/);
+            if (6 === v_326.length && "0" === v_326[0] && "*" === v_326[3] && "*" === v_326[4] && /^\d+$/.test(v_326[1]) && /^\d+$/.test(v_326[2])) {
+              var v_327 = "".concat(String(v_326[1]).padStart(2, "0"), ":").concat(String(v_326[2]).padStart(2, "0"));
+              if ("*" === v_326[5]) return this.$t("customReport.runtimeScheduleLabelDaily", {
+                time: v_327
               });
-              var _0x4b367d = {
-                  0x1: this["$t"]("customReport.monday"),
-                  0x2: this["$t"]("customReport.tuesday"),
-                  0x3: this["$t"]("customReport.wednesday"),
-                  0x4: this["$t"]("customReport.thursday"),
-                  0x5: this["$t"]("customReport.friday"),
-                  0x6: this["$t"]("customReport.saturday"),
-                  0x0: this["$t"]("customReport.sunday")
+              var v_328 = {
+                  1: this.$t("customReport.monday"),
+                  2: this.$t("customReport.tuesday"),
+                  3: this.$t("customReport.wednesday"),
+                  4: this.$t("customReport.thursday"),
+                  5: this.$t("customReport.friday"),
+                  6: this.$t("customReport.saturday"),
+                  0: this.$t("customReport.sunday")
                 },
-                _0x254203 = _0x22e6dd[0x5]["split"](",")["map"](function (_0x1a1170) {
-                  return /^\d+$/["test"](_0x1a1170) ? _0x4b367d[0x0 === Number(_0x1a1170) ? 0x0 : Number(_0x1a1170)] : void 0x0;
-                })["filter"](Boolean);
-              if (_0x254203["length"]) return this["$t"]("customReport.runtimeScheduleLabelWeekly", {
-                "days": _0x254203["join"]("、"),
-                "time": _0x556a01
+                v_329 = v_326[5].split(",").map(function (arg_335) {
+                  return /^\d+$/.test(arg_335) ? v_328[0 === Number(arg_335) ? 0 : Number(arg_335)] : void 0;
+                }).filter(Boolean);
+              if (v_329.length) return this.$t("customReport.runtimeScheduleLabelWeekly", {
+                days: v_329.join("、"),
+                time: v_327
               });
             }
-            return 0x6 === _0x22e6dd["length"] && "0" === _0x22e6dd[0x0] && "*" === _0x22e6dd[0x5] && "*" === _0x22e6dd[0x4] && /^\d+$/["test"](_0x22e6dd[0x3]) && /^\d+$/["test"](_0x22e6dd[0x1]) && /^\d+$/["test"](_0x22e6dd[0x2]) ? this["$t"]("customReport.runtimeScheduleLabelMonthly", {
-              "day": Number(_0x22e6dd[0x3]),
-              "time": ""["concat"](String(_0x22e6dd[0x1])["padStart"](0x2, "0"), ":")["concat"](String(_0x22e6dd[0x2])["padStart"](0x2, "0"))
-            }) : _0x165ac5["cronExpression"] || this["$t"]("customReport.runtimeScheduleLabelNone");
+            return 6 === v_326.length && "0" === v_326[0] && "*" === v_326[5] && "*" === v_326[4] && /^\d+$/.test(v_326[3]) && /^\d+$/.test(v_326[1]) && /^\d+$/.test(v_326[2]) ? this.$t("customReport.runtimeScheduleLabelMonthly", {
+              day: Number(v_326[3]),
+              time: "".concat(String(v_326[1]).padStart(2, "0"), ":").concat(String(v_326[2]).padStart(2, "0"))
+            }) : v_325.cronExpression || this.$t("customReport.runtimeScheduleLabelNone");
           },
-          "buildSchedule": function () {
-            var _0x360e2d = _0x45a4f3;
-            if ("interval" === this["scheduleMode"]) return Number(this["eventDraft"]["intervalSeconds"]) >= 0x1 ? (this["eventDraft"]["cronExpression"] = "", this["eventDraft"]["intervalSeconds"] = Math["floor"](Number(this["eventDraft"]["intervalSeconds"])), !0x0) : (this["$message"]["warning"](this["$t"]("customReport.runtimeIntervalInvalid")), !0x1);
-            if (this["eventDraft"]["intervalSeconds"] = 0x0, "advanced" === this["scheduleMode"]) return !!this["eventDraft"]["cronExpression"] || (this["$message"]["warning"](this["$t"]("customReport.runtimeCronInvalid")), !0x1);
-            var _0x39fef1 = /^(\d{1,2}):(\d{1,2})$/["exec"](String(this["scheduleTime"] || ""));
-            if (!_0x39fef1 || Number(_0x39fef1[0x1]) > 0x17 || Number(_0x39fef1[0x2]) > 0x3b) return this["$message"]["warning"](this["$t"]("customReport.runtimeTimeInvalid")), !0x1;
-            var _0x40bb73 = String(Number(_0x39fef1[0x2]))["padStart"](0x2, "0"),
-              _0x38f347 = String(Number(_0x39fef1[0x1]))["padStart"](0x2, "0");
-            if ("daily" === this["scheduleMode"]) return this["eventDraft"]["cronExpression"] = "0 "["concat"](_0x40bb73, " ")["concat"](_0x38f347, " * * *"), !0x0;
-            if ("weekly" === this["scheduleMode"]) {
-              if (!this["scheduleWeekdays"]["length"]) return this["$message"]["warning"](this["$t"]("customReport.runtimeWeekdayRequired")), !0x1;
-              var _0x37611a = Object(_0x44d0c8["a"])(new Set(this["scheduleWeekdays"]))["sort"](function (_0x2e8e4e, _0x50bb5d) {
-                return _0x2e8e4e - _0x50bb5d;
-              })["map"](function (_0xda4063) {
-                return 0x7 === _0xda4063 ? 0x0 : _0xda4063;
-              })["join"](",");
-              return this["eventDraft"]["cronExpression"] = "0 "["concat"](_0x40bb73, " ")["concat"](_0x38f347, " * * ")["concat"](_0x37611a), !0x0;
+          buildSchedule: function () {
+            if ("interval" === this.scheduleMode) return Number(this.eventDraft.intervalSeconds) >= 1 ? (this.eventDraft.cronExpression = "", this.eventDraft.intervalSeconds = Math.floor(Number(this.eventDraft.intervalSeconds)), !0) : (this.$message.warning(this.$t("customReport.runtimeIntervalInvalid")), !1);
+            if (this.eventDraft.intervalSeconds = 0, "advanced" === this.scheduleMode) return !!this.eventDraft.cronExpression || (this.$message.warning(this.$t("customReport.runtimeCronInvalid")), !1);
+            var v_337 = /^(\d{1,2}):(\d{1,2})$/.exec(String(this.scheduleTime || ""));
+            if (!v_337 || Number(v_337[1]) > 23 || Number(v_337[2]) > 59) return this.$message.warning(this.$t("customReport.runtimeTimeInvalid")), !1;
+            var v_338 = String(Number(v_337[2])).padStart(2, "0"),
+              v_339 = String(Number(v_337[1])).padStart(2, "0");
+            if ("daily" === this.scheduleMode) return this.eventDraft.cronExpression = "0 ".concat(v_338, " ").concat(v_339, " * * *"), !0;
+            if ("weekly" === this.scheduleMode) {
+              if (!this.scheduleWeekdays.length) return this.$message.warning(this.$t("customReport.runtimeWeekdayRequired")), !1;
+              var v_340 = Object(v_153.a)(new Set(this.scheduleWeekdays)).sort(function (arg_347, arg_348) {
+                return arg_347 - arg_348;
+              }).map(function (arg_351) {
+                return 7 === arg_351 ? 0 : arg_351;
+              }).join(",");
+              return this.eventDraft.cronExpression = "0 ".concat(v_338, " ").concat(v_339, " * * ").concat(v_340), !0;
             }
-            if ("monthly" === this["scheduleMode"]) {
-              var _0x1fc01e = Math["min"](Math["max"](Number(this["scheduleMonthDay"]) || 0x1, 0x1), 0x1f);
-              return this["eventDraft"]["cronExpression"] = "0 "["concat"](_0x40bb73, " ")["concat"](_0x38f347, " ")["concat"](_0x1fc01e, " * *"), !0x0;
+            if ("monthly" === this.scheduleMode) {
+              var v_341 = Math.min(Math.max(Number(this.scheduleMonthDay) || 1, 1), 31);
+              return this.eventDraft.cronExpression = "0 ".concat(v_338, " ").concat(v_339, " ").concat(v_341, " * *"), !0;
             }
-            return !0x0;
+            return !0;
           },
-          "saveEvent": function () {
-            var _0xca1f7f = _0x45a4f3,
-              _0xb56cfd = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x50e188() {
-              var _0x41cc11 = _0xca1f7f,
-                _0x9f815b,
-                _0xc3eab4,
-                _0x59cd8b,
-                _0x341565;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x11de53) {
-                var _0x37ce79 = _0x41cc11;
-                for (;;) switch (_0x11de53["prev"] = _0x11de53["next"]) {
-                  case 0x0:
-                    if (!_0xb56cfd["eventSaving"]) {
-                      _0x11de53["next"] = 0x2;
+          saveEvent: function () {
+            var v_353 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_355() {
+              var v_356, v_357, v_358, v_359;
+              return Object(v_154.a)().wrap(function (arg_365) {
+                for (;;) switch (arg_365.prev = arg_365.next) {
+                  case 0:
+                    if (!v_353.eventSaving) {
+                      arg_365.next = 2;
                       break;
                     }
-                    return _0x11de53["abrupt"]("return");
-                  case 0x2:
-                    if (_0xb56cfd["eventDraft"]["name"]) {
-                      _0x11de53["next"] = 0x5;
+                    return arg_365.abrupt("return");
+                  case 2:
+                    if (v_353.eventDraft.name) {
+                      arg_365.next = 5;
                       break;
                     }
-                    return _0xb56cfd["$message"]["warning"](_0xb56cfd["$t"]("customReport.runtimeEventNameRequired")), _0x11de53["abrupt"]("return");
-                  case 0x5:
-                    if (_0xb56cfd["buildSchedule"]()) {
-                      _0x11de53["next"] = 0x7;
+                    return v_353.$message.warning(v_353.$t("customReport.runtimeEventNameRequired")), arg_365.abrupt("return");
+                  case 5:
+                    if (v_353.buildSchedule()) {
+                      arg_365.next = 7;
                       break;
                     }
-                    return _0x11de53["abrupt"]("return");
-                  case 0x7:
-                    if (_0xb56cfd["eventFormats"]["length"]) {
-                      _0x11de53["next"] = 0xa;
+                    return arg_365.abrupt("return");
+                  case 7:
+                    if (v_353.eventFormats.length) {
+                      arg_365.next = 10;
                       break;
                     }
-                    return _0xb56cfd["$message"]["warning"](_0xb56cfd["$t"]("customReport.runtimeOutputFormatRequired")), _0x11de53["abrupt"]("return");
-                  case 0xa:
-                    if ("fill" !== _0xb56cfd["eventDraft"]["eventType"] || _0xb56cfd["fillTargetPath"] && !/^(?:[a-z]:|[\\/])|(?:^|[\\/])\.\.(?:[\\/]|$)/i["test"](_0xb56cfd["fillTargetPath"])) {
-                      _0x11de53["next"] = 0xd;
+                    return v_353.$message.warning(v_353.$t("customReport.runtimeOutputFormatRequired")), arg_365.abrupt("return");
+                  case 10:
+                    if ("fill" !== v_353.eventDraft.eventType || v_353.fillTargetPath && !/^(?:[a-z]:|[\\/])|(?:^|[\\/])\.\.(?:[\\/]|$)/i.test(v_353.fillTargetPath)) {
+                      arg_365.next = 13;
                       break;
                     }
-                    return _0xb56cfd["$message"]["warning"](_0xb56cfd["$t"]("customReport.runtimeFillPathInvalid")), _0x11de53["abrupt"]("return");
-                  case 0xd:
-                    if (!("fill" === _0xb56cfd["eventDraft"]["eventType"] && _0xb56cfd["eventFormats"]["length"] > 0x1)) {
-                      _0x11de53["next"] = 0x10;
+                    return v_353.$message.warning(v_353.$t("customReport.runtimeFillPathInvalid")), arg_365.abrupt("return");
+                  case 13:
+                    if (!("fill" === v_353.eventDraft.eventType && v_353.eventFormats.length > 1)) {
+                      arg_365.next = 16;
                       break;
                     }
-                    return _0xb56cfd["$message"]["warning"](_0xb56cfd["$t"]("customReport.runtimeFillMultiFormat")), _0x11de53["abrupt"]("return");
-                  case 0x10:
-                    if (_0x11de53["prev"] = 0x10, (_0x9f815b = _0xb56cfd["eventDraft"]["config"] ? JSON["parse"](_0xb56cfd["eventDraft"]["config"]) : {}) && "object" === Object(_0x12da30["a"])(_0x9f815b) && !Array["isArray"](_0x9f815b)) {
-                      _0x11de53["next"] = 0x14;
+                    return v_353.$message.warning(v_353.$t("customReport.runtimeFillMultiFormat")), arg_365.abrupt("return");
+                  case 16:
+                    if (arg_365.prev = 16, (v_356 = v_353.eventDraft.config ? JSON.parse(v_353.eventDraft.config) : {}) && "object" === Object(v_152.a)(v_356) && !Array.isArray(v_356)) {
+                      arg_365.next = 20;
                       break;
                     }
                     throw new Error();
-                  case 0x14:
-                    if (void 0x0 === _0x9f815b["parameters"] || _0x9f815b["parameters"] && "object" === Object(_0x12da30["a"])(_0x9f815b["parameters"]) && !Array["isArray"](_0x9f815b["parameters"])) {
-                      _0x11de53["next"] = 0x16;
+                  case 20:
+                    if (void 0 === v_356.parameters || v_356.parameters && "object" === Object(v_152.a)(v_356.parameters) && !Array.isArray(v_356.parameters)) {
+                      arg_365.next = 22;
                       break;
                     }
                     throw new Error();
-                  case 0x16:
-                    _0x11de53["next"] = 0x1c;
+                  case 22:
+                    arg_365.next = 28;
                     break;
-                  case 0x18:
-                    return _0x11de53["prev"] = 0x18, _0x11de53["t0"] = _0x11de53["catch"](0x10), _0xb56cfd["$message"]["warning"](_0xb56cfd["$t"]("customReport.runtimeParamInvalid")), _0x11de53["abrupt"]("return");
-                  case 0x1c:
-                    if (_0x9f815b["parameters"] ? _0x9f815b["parameters"] = Object(_0x5dafb0["a"])(Object(_0x5dafb0["a"])({}, _0x9f815b["parameters"]), {}, {
-                      "periodOffset": _0xb56cfd["eventPeriodOffset"]
-                    }) : _0x9f815b["periodOffset"] = _0xb56cfd["eventPeriodOffset"], "fill" === _0xb56cfd["eventDraft"]["eventType"] && (_0x9f815b["fill"] = Object(_0x5dafb0["a"])(Object(_0x5dafb0["a"])({}, _0x9f815b["fill"] || {}), {}, {
-                      "targetPath": _0xb56cfd["fillTargetPath"]
-                    })), _0xb56cfd["eventSaving"] = !0x0, _0x11de53["prev"] = 0x1f, _0xc3eab4 = Object(_0x5dafb0["a"])(Object(_0x5dafb0["a"])({}, _0xb56cfd["eventDraft"]), {}, {
-                      "config": JSON["stringify"](_0x9f815b),
-                      "templateUuid": _0xb56cfd["templateUuid"],
-                      "intervalSeconds": Number(_0xb56cfd["eventDraft"]["intervalSeconds"]) || 0x0,
-                      "outputFormats": JSON["stringify"](_0xb56cfd["eventFormats"])
-                    }), !_0xb56cfd["editingEvent"]) {
-                      _0x11de53["next"] = 0x27;
+                  case 24:
+                    return arg_365.prev = 24, arg_365.t0 = arg_365.catch(16), v_353.$message.warning(v_353.$t("customReport.runtimeParamInvalid")), arg_365.abrupt("return");
+                  case 28:
+                    if (v_356.parameters ? v_356.parameters = Object(v_155.a)(Object(v_155.a)({}, v_356.parameters), {}, {
+                      periodOffset: v_353.eventPeriodOffset
+                    }) : v_356.periodOffset = v_353.eventPeriodOffset, "fill" === v_353.eventDraft.eventType && (v_356.fill = Object(v_155.a)(Object(v_155.a)({}, v_356.fill || {}), {}, {
+                      targetPath: v_353.fillTargetPath
+                    })), v_353.eventSaving = !0, arg_365.prev = 31, v_357 = Object(v_155.a)(Object(v_155.a)({}, v_353.eventDraft), {}, {
+                      config: JSON.stringify(v_356),
+                      templateUuid: v_353.templateUuid,
+                      intervalSeconds: Number(v_353.eventDraft.intervalSeconds) || 0,
+                      outputFormats: JSON.stringify(v_353.eventFormats)
+                    }), !v_353.editingEvent) {
+                      arg_365.next = 39;
                       break;
                     }
-                    return _0x11de53["next"] = 0x24, Object(_0x442a75["K"])(_0xb56cfd["eventDraft"]["uuid"], _0xc3eab4);
-                  case 0x24:
-                    _0x11de53["t1"] = _0x11de53["sent"], _0x11de53["next"] = 0x2a;
+                    return arg_365.next = 36, Object(v_157.K)(v_353.eventDraft.uuid, v_357);
+                  case 36:
+                    arg_365.t1 = arg_365.sent, arg_365.next = 42;
                     break;
-                  case 0x27:
-                    return _0x11de53["next"] = 0x29, Object(_0x442a75["c"])(_0xc3eab4);
-                  case 0x29:
-                    _0x11de53["t1"] = _0x11de53["sent"];
-                  case 0x2a:
-                    if (_0x59cd8b = _0x11de53["t1"], (_0x341565 = _0x59cd8b && _0x59cd8b["data"]) && 0x0 === Number(_0x341565["code"])) {
-                      _0x11de53["next"] = 0x2e;
+                  case 39:
+                    return arg_365.next = 41, Object(v_157.c)(v_357);
+                  case 41:
+                    arg_365.t1 = arg_365.sent;
+                  case 42:
+                    if (v_358 = arg_365.t1, (v_359 = v_358 && v_358.data) && 0 === Number(v_359.code)) {
+                      arg_365.next = 46;
                       break;
                     }
-                    throw new Error(_0x341565 && _0x341565["error"] || _0xb56cfd["$t"]("customReport.runtimeEventSaveFailed"));
-                  case 0x2e:
-                    return _0xb56cfd["eventVisible"] = !0x1, _0x11de53["next"] = 0x31, _0xb56cfd["loadEvents"]();
-                  case 0x31:
-                    _0xb56cfd["$emit"]("changed"), _0x11de53["next"] = 0x37;
+                    throw new Error(v_359 && v_359.error || v_353.$t("customReport.runtimeEventSaveFailed"));
+                  case 46:
+                    return v_353.eventVisible = !1, arg_365.next = 49, v_353.loadEvents();
+                  case 49:
+                    v_353.$emit("changed"), arg_365.next = 55;
                     break;
-                  case 0x34:
-                    _0x11de53["prev"] = 0x34, _0x11de53["t2"] = _0x11de53["catch"](0x1f), _0xb56cfd["$message"]["error"](_0x11de53["t2"]["message"] || _0xb56cfd["$t"]("customReport.runtimeEventSaveFailed"));
-                  case 0x37:
-                    return _0x11de53["prev"] = 0x37, _0xb56cfd["eventSaving"] = !0x1, _0x11de53["finish"](0x37);
-                  case 0x3a:
+                  case 52:
+                    arg_365.prev = 52, arg_365.t2 = arg_365.catch(31), v_353.$message.error(arg_365.t2.message || v_353.$t("customReport.runtimeEventSaveFailed"));
+                  case 55:
+                    return arg_365.prev = 55, v_353.eventSaving = !1, arg_365.finish(55);
+                  case 58:
                   case "end":
-                    return _0x11de53["stop"]();
+                    return arg_365.stop();
                 }
-              }, _0x50e188, null, [[0x10, 0x18], [0x1f, 0x34, 0x37, 0x3a]]);
+              }, v_355, null, [[16, 24], [31, 52, 55, 58]]);
             }))();
           },
-          "toggleEvent": function (_0x41c9d7) {
-            var _0x4ddcbb = _0x45a4f3,
-              _0x51b9e8 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x505b92() {
-              var _0x5d0fc2 = _0x4ddcbb,
-                _0x49095d,
-                _0x1a3f25,
-                _0x11bce0;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x90d4b) {
-                var _0x5271e4 = _0x5d0fc2;
-                for (;;) switch (_0x90d4b["prev"] = _0x90d4b["next"]) {
-                  case 0x0:
-                    if (_0x41c9d7 && !_0x51b9e8["eventTogglingUuid"]) {
-                      _0x90d4b["next"] = 0x2;
+          toggleEvent: function (arg_367) {
+            var v_368 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_371() {
+              var v_372, v_373, v_374;
+              return Object(v_154.a)().wrap(function (arg_379) {
+                for (;;) switch (arg_379.prev = arg_379.next) {
+                  case 0:
+                    if (arg_367 && !v_368.eventTogglingUuid) {
+                      arg_379.next = 2;
                       break;
                     }
-                    return _0x90d4b["abrupt"]("return");
-                  case 0x2:
-                    return _0x51b9e8["eventTogglingUuid"] = _0x41c9d7["uuid"], _0x90d4b["prev"] = 0x3, _0x49095d = Object(_0x5dafb0["a"])(Object(_0x5dafb0["a"])({}, _0x41c9d7), {}, {
-                      "enabled": !_0x41c9d7["enabled"],
-                      "templateUuid": _0x51b9e8["templateUuid"]
-                    }), _0x90d4b["next"] = 0x7, Object(_0x442a75["K"])(_0x41c9d7["uuid"], _0x49095d);
-                  case 0x7:
-                    if (_0x1a3f25 = _0x90d4b["sent"], (_0x11bce0 = _0x1a3f25 && _0x1a3f25["data"]) && 0x0 === Number(_0x11bce0["code"])) {
-                      _0x90d4b["next"] = 0xb;
+                    return arg_379.abrupt("return");
+                  case 2:
+                    return v_368.eventTogglingUuid = arg_367.uuid, arg_379.prev = 3, v_372 = Object(v_155.a)(Object(v_155.a)({}, arg_367), {}, {
+                      enabled: !arg_367.enabled,
+                      templateUuid: v_368.templateUuid
+                    }), arg_379.next = 7, Object(v_157.K)(arg_367.uuid, v_372);
+                  case 7:
+                    if (v_373 = arg_379.sent, (v_374 = v_373 && v_373.data) && 0 === Number(v_374.code)) {
+                      arg_379.next = 11;
                       break;
                     }
-                    throw new Error(_0x11bce0 && _0x11bce0["error"] || _0x51b9e8["$t"]("customReport.runtimeToggleFailed"));
-                  case 0xb:
-                    return _0x90d4b["next"] = 0xd, _0x51b9e8["loadEvents"]();
-                  case 0xd:
-                    _0x51b9e8["$emit"]("changed"), _0x51b9e8["$message"]["success"](_0x49095d["enabled"] ? _0x51b9e8["$t"]("customReport.runtimeEventEnabled") : _0x51b9e8["$t"]("customReport.runtimeEventDisabled")), _0x90d4b["next"] = 0x14;
+                    throw new Error(v_374 && v_374.error || v_368.$t("customReport.runtimeToggleFailed"));
+                  case 11:
+                    return arg_379.next = 13, v_368.loadEvents();
+                  case 13:
+                    v_368.$emit("changed"), v_368.$message.success(v_372.enabled ? v_368.$t("customReport.runtimeEventEnabled") : v_368.$t("customReport.runtimeEventDisabled")), arg_379.next = 20;
                     break;
-                  case 0x11:
-                    _0x90d4b["prev"] = 0x11, _0x90d4b["t0"] = _0x90d4b["catch"](0x3), _0x51b9e8["$message"]["error"](_0x90d4b["t0"]["message"] || _0x51b9e8["$t"]("customReport.runtimeToggleFailed"));
-                  case 0x14:
-                    return _0x90d4b["prev"] = 0x14, _0x51b9e8["eventTogglingUuid"] = "", _0x90d4b["finish"](0x14);
-                  case 0x17:
+                  case 17:
+                    arg_379.prev = 17, arg_379.t0 = arg_379.catch(3), v_368.$message.error(arg_379.t0.message || v_368.$t("customReport.runtimeToggleFailed"));
+                  case 20:
+                    return arg_379.prev = 20, v_368.eventTogglingUuid = "", arg_379.finish(20);
+                  case 23:
                   case "end":
-                    return _0x90d4b["stop"]();
+                    return arg_379.stop();
                 }
-              }, _0x505b92, null, [[0x3, 0x11, 0x14, 0x17]]);
+              }, v_371, null, [[3, 17, 20, 23]]);
             }))();
           },
-          "removeEvent": function (_0x370b16) {
-            var _0xca8281 = _0x45a4f3,
-              _0x3b7f09 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x3dd3b3() {
-              var _0x25be72 = _0xca8281,
-                _0x5c69ae,
-                _0x5aaad1;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x35527b) {
-                var _0x3e3282 = _0x25be72;
-                for (;;) switch (_0x35527b["prev"] = _0x35527b["next"]) {
-                  case 0x0:
-                    return _0x35527b["prev"] = 0x0, _0x35527b["next"] = 0x3, Object(_0x442a75["g"])(_0x370b16["uuid"]);
-                  case 0x3:
-                    if (_0x5c69ae = _0x35527b["sent"], (_0x5aaad1 = _0x5c69ae && _0x5c69ae["data"]) && 0x0 === Number(_0x5aaad1["code"])) {
-                      _0x35527b["next"] = 0x7;
+          removeEvent: function (arg_381) {
+            var v_382 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_385() {
+              var v_386, v_387;
+              return Object(v_154.a)().wrap(function (arg_391) {
+                for (;;) switch (arg_391.prev = arg_391.next) {
+                  case 0:
+                    return arg_391.prev = 0, arg_391.next = 3, Object(v_157.g)(arg_381.uuid);
+                  case 3:
+                    if (v_386 = arg_391.sent, (v_387 = v_386 && v_386.data) && 0 === Number(v_387.code)) {
+                      arg_391.next = 7;
                       break;
                     }
-                    throw new Error(_0x5aaad1 && _0x5aaad1["error"] ? _0x5aaad1["error"] : _0x3b7f09["$t"]("customReport.runtimeEventDeleteFailed"));
-                  case 0x7:
-                    return _0x35527b["next"] = 0x9, _0x3b7f09["loadEvents"]();
-                  case 0x9:
-                    _0x3b7f09["$emit"]("changed"), _0x35527b["next"] = 0xf;
+                    throw new Error(v_387 && v_387.error ? v_387.error : v_382.$t("customReport.runtimeEventDeleteFailed"));
+                  case 7:
+                    return arg_391.next = 9, v_382.loadEvents();
+                  case 9:
+                    v_382.$emit("changed"), arg_391.next = 15;
                     break;
-                  case 0xc:
-                    _0x35527b["prev"] = 0xc, _0x35527b["t0"] = _0x35527b["catch"](0x0), _0x3b7f09["$message"]["error"](_0x35527b["t0"]["message"] || _0x3b7f09["$t"]("customReport.runtimeEventDeleteFailed"));
-                  case 0xf:
+                  case 12:
+                    arg_391.prev = 12, arg_391.t0 = arg_391.catch(0), v_382.$message.error(arg_391.t0.message || v_382.$t("customReport.runtimeEventDeleteFailed"));
+                  case 15:
                   case "end":
-                    return _0x35527b["stop"]();
+                    return arg_391.stop();
                 }
-              }, _0x3dd3b3, null, [[0x0, 0xc]]);
+              }, v_385, null, [[0, 12]]);
             }))();
           },
-          "retry": function (_0x590039) {
-            var _0x2096da = _0x45a4f3,
-              _0x12a539 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x4a8223() {
-              var _0x2eadcf, _0x167ccc;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x1a9869) {
-                var _0x27df79 = a21_0x44d0;
-                for (;;) switch (_0x1a9869["prev"] = _0x1a9869["next"]) {
-                  case 0x0:
-                    return _0x1a9869["prev"] = 0x0, _0x1a9869["next"] = 0x3, Object(_0x442a75["F"])(_0x590039["uuid"]);
-                  case 0x3:
-                    if (_0x2eadcf = _0x1a9869["sent"], (_0x167ccc = _0x2eadcf && _0x2eadcf["data"]) && 0x0 === Number(_0x167ccc["code"])) {
-                      _0x1a9869["next"] = 0x7;
+          retry: function (arg_393) {
+            var v_394 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_397() {
+              var v_398, v_399;
+              return Object(v_154.a)().wrap(function (arg_403) {
+                for (;;) switch (arg_403.prev = arg_403.next) {
+                  case 0:
+                    return arg_403.prev = 0, arg_403.next = 3, Object(v_157.F)(arg_393.uuid);
+                  case 3:
+                    if (v_398 = arg_403.sent, (v_399 = v_398 && v_398.data) && 0 === Number(v_399.code)) {
+                      arg_403.next = 7;
                       break;
                     }
-                    throw new Error(_0x167ccc && _0x167ccc["error"] ? _0x167ccc["error"] : _0x12a539["$t"]("customReport.runtimeRunRetryFailed"));
-                  case 0x7:
-                    return _0x1a9869["next"] = 0x9, _0x12a539["loadRuns"]();
-                  case 0x9:
-                    _0x1a9869["next"] = 0xe;
+                    throw new Error(v_399 && v_399.error ? v_399.error : v_394.$t("customReport.runtimeRunRetryFailed"));
+                  case 7:
+                    return arg_403.next = 9, v_394.loadRuns();
+                  case 9:
+                    arg_403.next = 14;
                     break;
-                  case 0xb:
-                    _0x1a9869["prev"] = 0xb, _0x1a9869["t0"] = _0x1a9869["catch"](0x0), _0x12a539["$message"]["error"](_0x1a9869["t0"]["message"] || _0x12a539["$t"]("customReport.runtimeRunRetryFailed"));
-                  case 0xe:
+                  case 11:
+                    arg_403.prev = 11, arg_403.t0 = arg_403.catch(0), v_394.$message.error(arg_403.t0.message || v_394.$t("customReport.runtimeRunRetryFailed"));
+                  case 14:
                   case "end":
-                    return _0x1a9869["stop"]();
+                    return arg_403.stop();
                 }
-              }, _0x4a8223, null, [[0x0, 0xb]]);
+              }, v_397, null, [[0, 11]]);
             }))();
           },
-          "download": function (_0x12e923) {
-            var _0x11898d = _0x45a4f3,
-              _0x45c974 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x518671() {
-              var _0x5d5cec = _0x11898d,
-                _0x2d2f45,
-                _0x483d87,
-                _0x4fe51d,
-                _0xc204b0,
-                _0x54ce27,
-                _0x3db96a;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x1a69fa) {
-                var _0x381a9f = _0x5d5cec;
-                for (;;) switch (_0x1a69fa["prev"] = _0x1a69fa["next"]) {
-                  case 0x0:
-                    return _0x1a69fa["prev"] = 0x0, _0x1a69fa["next"] = 0x3, Object(_0x442a75["j"])(_0x12e923["uuid"]);
-                  case 0x3:
-                    _0x2d2f45 = _0x1a69fa["sent"], _0x483d87 = _0x2d2f45["data"] instanceof Blob ? _0x2d2f45["data"] : new Blob([_0x2d2f45["data"]]), _0x4fe51d = window["URL"]["createObjectURL"](_0x483d87), (_0xc204b0 = document["createElement"]("a"))["href"] = _0x4fe51d, _0x54ce27 = _0x45c974["templateName"] || _0x45c974["templateUuid"], _0x3db96a = new Date()["toISOString"]()["replace"](/[:.]/g, "-")["slice"](0x0, 0x13), _0xc204b0["download"] = ""["concat"](_0x54ce27, "_")["concat"](_0x3db96a, ".")["concat"](_0x12e923["outputFormat"] || "xlsx"), document["body"]["appendChild"](_0xc204b0), _0xc204b0["click"](), document["body"]["removeChild"](_0xc204b0), window["setTimeout"](function () {
-                      var _0x13e960 = _0x381a9f;
-                      return window["URL"]["revokeObjectURL"](_0x4fe51d);
-                    }, 0x0), _0x1a69fa["next"] = 0x14;
+          download: function (arg_405) {
+            var v_406 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_409() {
+              var v_410, v_411, v_412, v_413, v_414, v_415;
+              return Object(v_154.a)().wrap(function (arg_423) {
+                for (;;) switch (arg_423.prev = arg_423.next) {
+                  case 0:
+                    return arg_423.prev = 0, arg_423.next = 3, Object(v_157.j)(arg_405.uuid);
+                  case 3:
+                    v_410 = arg_423.sent, v_411 = v_410.data instanceof Blob ? v_410.data : new Blob([v_410.data]), v_412 = window.URL.createObjectURL(v_411), (v_413 = document.createElement("a")).href = v_412, v_414 = v_406.templateName || v_406.templateUuid, v_415 = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19), v_413.download = "".concat(v_414, "_").concat(v_415, ".").concat(arg_405.outputFormat || "xlsx"), document.body.appendChild(v_413), v_413.click(), document.body.removeChild(v_413), window.setTimeout(function () {
+                      return window.URL.revokeObjectURL(v_412);
+                    }, 0), arg_423.next = 20;
                     break;
-                  case 0x11:
-                    _0x1a69fa["prev"] = 0x11, _0x1a69fa["t0"] = _0x1a69fa["catch"](0x0), _0x45c974["$message"]["error"](_0x45c974["$t"]("customReport.runtimeRunDownloadFailed"));
-                  case 0x14:
+                  case 17:
+                    arg_423.prev = 17, arg_423.t0 = arg_423.catch(0), v_406.$message.error(v_406.$t("customReport.runtimeRunDownloadFailed"));
+                  case 20:
                   case "end":
-                    return _0x1a69fa["stop"]();
+                    return arg_423.stop();
                 }
-              }, _0x518671, null, [[0x0, 0x11]]);
+              }, v_409, null, [[0, 17]]);
             }))();
           },
-          "execute": function () {
-            var _0x1856d = _0x45a4f3,
-              _0x24fe09 = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0xc471d7() {
-              var _0x3b8af7 = _0x1856d,
-                _0x5aa154,
-                _0x305457,
-                _0x29a4ba,
-                _0x4099c0;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x1083e0) {
-                var _0x36f8e4 = _0x3b8af7;
-                for (;;) switch (_0x1083e0["prev"] = _0x1083e0["next"]) {
-                  case 0x0:
-                    if (!_0x24fe09["executing"]) {
-                      _0x1083e0["next"] = 0x2;
+          execute: function () {
+            var v_425 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_427() {
+              var v_428, v_429, v_430, v_431;
+              return Object(v_154.a)().wrap(function (arg_437) {
+                for (;;) switch (arg_437.prev = arg_437.next) {
+                  case 0:
+                    if (!v_425.executing) {
+                      arg_437.next = 2;
                       break;
                     }
-                    return _0x1083e0["abrupt"]("return");
-                  case 0x2:
-                    if (_0x5aa154 = {}, !_0x24fe09["runParametersText"]) {
-                      _0x1083e0["next"] = 0xe;
+                    return arg_437.abrupt("return");
+                  case 2:
+                    if (v_428 = {}, !v_425.runParametersText) {
+                      arg_437.next = 14;
                       break;
                     }
-                    if (_0x1083e0["prev"] = 0x4, (_0x5aa154 = JSON["parse"](_0x24fe09["runParametersText"])) && "object" === Object(_0x12da30["a"])(_0x5aa154) && !Array["isArray"](_0x5aa154)) {
-                      _0x1083e0["next"] = 0x8;
+                    if (arg_437.prev = 4, (v_428 = JSON.parse(v_425.runParametersText)) && "object" === Object(v_152.a)(v_428) && !Array.isArray(v_428)) {
+                      arg_437.next = 8;
                       break;
                     }
                     throw new Error();
-                  case 0x8:
-                    _0x1083e0["next"] = 0xe;
+                  case 8:
+                    arg_437.next = 14;
                     break;
-                  case 0xa:
-                    return _0x1083e0["prev"] = 0xa, _0x1083e0["t0"] = _0x1083e0["catch"](0x4), _0x24fe09["$message"]["warning"](_0x24fe09["$t"]("customReport.runtimeParamInvalid")), _0x1083e0["abrupt"]("return");
-                  case 0xe:
-                    _0x1083e0["prev"] = 0xe, _0x305457 = Object(_0x768c08["b"])({}, _0x24fe09["runParameterDefinitions"], Object(_0x5dafb0["a"])(Object(_0x5dafb0["a"])({}, _0x24fe09["runParameterValues"]), _0x5aa154)), _0x1083e0["next"] = 0x17;
+                  case 10:
+                    return arg_437.prev = 10, arg_437.t0 = arg_437.catch(4), v_425.$message.warning(v_425.$t("customReport.runtimeParamInvalid")), arg_437.abrupt("return");
+                  case 14:
+                    arg_437.prev = 14, v_429 = Object(v_158.b)({}, v_425.runParameterDefinitions, Object(v_155.a)(Object(v_155.a)({}, v_425.runParameterValues), v_428)), arg_437.next = 23;
                     break;
-                  case 0x12:
-                    return _0x1083e0["prev"] = 0x12, _0x1083e0["t1"] = _0x1083e0["catch"](0xe), _0x24fe09["$message"]["warning"](_0x1083e0["t1"]["message"] || _0x24fe09["$t"]("customReport.runtimeParamLoading")), _0x24fe09["runParameterVisible"] = !0x0, _0x1083e0["abrupt"]("return");
-                  case 0x17:
-                    return _0x24fe09["executing"] = !0x0, _0x1083e0["prev"] = 0x18, _0x1083e0["next"] = 0x1b, Object(_0x442a75["k"])(_0x24fe09["templateUuid"], {
-                      "format": _0x24fe09["runFormat"],
-                      "parameters": _0x305457
+                  case 18:
+                    return arg_437.prev = 18, arg_437.t1 = arg_437.catch(14), v_425.$message.warning(arg_437.t1.message || v_425.$t("customReport.runtimeParamLoading")), v_425.runParameterVisible = !0, arg_437.abrupt("return");
+                  case 23:
+                    return v_425.executing = !0, arg_437.prev = 24, arg_437.next = 27, Object(v_157.k)(v_425.templateUuid, {
+                      format: v_425.runFormat,
+                      parameters: v_429
                     });
-                  case 0x1b:
-                    if (_0x29a4ba = _0x1083e0["sent"], (_0x4099c0 = _0x29a4ba && _0x29a4ba["data"]) && 0x0 === Number(_0x4099c0["code"])) {
-                      _0x1083e0["next"] = 0x1f;
+                  case 27:
+                    if (v_430 = arg_437.sent, (v_431 = v_430 && v_430.data) && 0 === Number(v_431.code)) {
+                      arg_437.next = 31;
                       break;
                     }
-                    throw new Error(_0x24fe09["friendlyError"](_0x4099c0 && _0x4099c0["error"], _0x24fe09["$t"]("customReport.runtimeRunFailed")));
-                  case 0x1f:
-                    _0x24fe09["$message"]["success"](_0x24fe09["$t"]("customReport.runtimeRunGenerateSuccess")), _0x1083e0["next"] = 0x25;
+                    throw new Error(v_425.friendlyError(v_431 && v_431.error, v_425.$t("customReport.runtimeRunFailed")));
+                  case 31:
+                    v_425.$message.success(v_425.$t("customReport.runtimeRunGenerateSuccess")), arg_437.next = 37;
                     break;
-                  case 0x22:
-                    _0x1083e0["prev"] = 0x22, _0x1083e0["t2"] = _0x1083e0["catch"](0x18), _0x24fe09["$message"]["error"](_0x24fe09["friendlyError"](_0x1083e0["t2"], _0x24fe09["$t"]("customReport.runtimeRunGenerateFailed")));
-                  case 0x25:
-                    return _0x1083e0["prev"] = 0x25, _0x24fe09["executing"] = !0x1, _0x24fe09["runsPagination"]["current"] = 0x1, _0x1083e0["next"] = 0x2a, _0x24fe09["loadRuns"]();
-                  case 0x2a:
-                    return _0x1083e0["finish"](0x25);
-                  case 0x2b:
+                  case 34:
+                    arg_437.prev = 34, arg_437.t2 = arg_437.catch(24), v_425.$message.error(v_425.friendlyError(arg_437.t2, v_425.$t("customReport.runtimeRunGenerateFailed")));
+                  case 37:
+                    return arg_437.prev = 37, v_425.executing = !1, v_425.runsPagination.current = 1, arg_437.next = 42, v_425.loadRuns();
+                  case 42:
+                    return arg_437.finish(37);
+                  case 43:
                   case "end":
-                    return _0x1083e0["stop"]();
+                    return arg_437.stop();
                 }
-              }, _0xc471d7, null, [[0x4, 0xa], [0xe, 0x12], [0x18, 0x22, 0x25, 0x2b]]);
+              }, v_427, null, [[4, 10], [14, 18], [24, 34, 37, 43]]);
             }))();
           },
-          "saveRetention": function () {
-            var _0x17d31e = this;
-            return Object(_0x2c3841["a"])(Object(_0xda5b5d["a"])()["mark"](function _0x225225() {
-              var _0x5b76dd = a21_0x44d0,
-                _0x3840bf,
-                _0x19a9dc,
-                _0x3a7d67;
-              return Object(_0xda5b5d["a"])()["wrap"](function (_0x26d88f) {
-                var _0x36bc81 = _0x5b76dd;
-                for (;;) switch (_0x26d88f["prev"] = _0x26d88f["next"]) {
-                  case 0x0:
-                    return _0x17d31e["retentionSaving"] = !0x0, _0x26d88f["prev"] = 0x1, _0x3840bf = Object(_0x5dafb0["a"])(Object(_0x5dafb0["a"])({}, _0x17d31e["retention"]), {}, {
-                      "archivePath": ""
-                    }), _0x26d88f["next"] = 0x5, Object(_0x442a75["M"])(_0x3840bf);
-                  case 0x5:
-                    if (_0x19a9dc = _0x26d88f["sent"], (_0x3a7d67 = _0x19a9dc && _0x19a9dc["data"]) && 0x0 === Number(_0x3a7d67["code"])) {
-                      _0x26d88f["next"] = 0x9;
+          saveRetention: function () {
+            var v_439 = this;
+            return Object(v_156.a)(Object(v_154.a)().mark(function v_441() {
+              var v_442, v_443, v_444;
+              return Object(v_154.a)().wrap(function (arg_449) {
+                for (;;) switch (arg_449.prev = arg_449.next) {
+                  case 0:
+                    return v_439.retentionSaving = !0, arg_449.prev = 1, v_442 = Object(v_155.a)(Object(v_155.a)({}, v_439.retention), {}, {
+                      archivePath: ""
+                    }), arg_449.next = 5, Object(v_157.M)(v_442);
+                  case 5:
+                    if (v_443 = arg_449.sent, (v_444 = v_443 && v_443.data) && 0 === Number(v_444.code)) {
+                      arg_449.next = 9;
                       break;
                     }
-                    throw new Error(_0x3a7d67 && _0x3a7d67["error"] ? _0x3a7d67["error"] : _0x17d31e["$t"]("customReport.runtimeRetentionSaveFailed"));
-                  case 0x9:
-                    _0x17d31e["$message"]["success"](_0x17d31e["$t"]("customReport.runtimeRetentionSaveSuccess")), _0x26d88f["next"] = 0xf;
+                    throw new Error(v_444 && v_444.error ? v_444.error : v_439.$t("customReport.runtimeRetentionSaveFailed"));
+                  case 9:
+                    v_439.$message.success(v_439.$t("customReport.runtimeRetentionSaveSuccess")), arg_449.next = 15;
                     break;
-                  case 0xc:
-                    _0x26d88f["prev"] = 0xc, _0x26d88f["t0"] = _0x26d88f["catch"](0x1), _0x17d31e["$message"]["error"](_0x26d88f["t0"]["message"] || _0x17d31e["$t"]("customReport.runtimeRetentionSaveFailed"));
-                  case 0xf:
-                    return _0x26d88f["prev"] = 0xf, _0x17d31e["retentionSaving"] = !0x1, _0x26d88f["finish"](0xf);
-                  case 0x12:
+                  case 12:
+                    arg_449.prev = 12, arg_449.t0 = arg_449.catch(1), v_439.$message.error(arg_449.t0.message || v_439.$t("customReport.runtimeRetentionSaveFailed"));
+                  case 15:
+                    return arg_449.prev = 15, v_439.retentionSaving = !1, arg_449.finish(15);
+                  case 18:
                   case "end":
-                    return _0x26d88f["stop"]();
+                    return arg_449.stop();
                 }
-              }, _0x225225, null, [[0x1, 0xc, 0xf, 0x12]]);
+              }, v_441, null, [[1, 12, 15, 18]]);
             }))();
           },
-          "runColor": function (_0xfcbd6f) {
-            var _0x72e9da = _0x45a4f3;
-            return "success" === _0xfcbd6f ? "green" : "running" === _0xfcbd6f ? "blue" : "red";
+          runColor: function (arg_451) {
+            return "success" === arg_451 ? "green" : "running" === arg_451 ? "blue" : "red";
           },
-          "runText": function (_0x4a86b5) {
-            var _0x13d1fd = _0x45a4f3;
-            return "success" === _0x4a86b5 ? this["$t"]("customReport.runtimeRunStatusSuccess") : "running" === _0x4a86b5 ? this["$t"]("customReport.runtimeRunStatusRunning") : this["$t"]("customReport.runtimeRunStatusFailed");
+          runText: function (arg_453) {
+            return "success" === arg_453 ? this.$t("customReport.runtimeRunStatusSuccess") : "running" === arg_453 ? this.$t("customReport.runtimeRunStatusRunning") : this.$t("customReport.runtimeRunStatusFailed");
           },
-          "friendlyError": function (_0x38cc4a, _0x3ace4e) {
-            var _0x59154f = _0x45a4f3,
-              _0x371321 = _0x38cc4a && _0x38cc4a["message"] || _0x38cc4a || "";
-            if (/published version/i["test"](_0x371321)) return this["$t"]("customReport.runtimeRunNotPublished");
-            var _0x299233 = _0x371321["match"](/more than the configured (\d+) detail rows/i);
-            return _0x299233 ? this["$t"]("customReport.runtimeRunLimitExceeded", {
-              "limit": _0x299233[0x1]
-            }) : _0x371321 || _0x3ace4e;
+          friendlyError: function (arg_455, arg_456) {
+            var v_457 = arg_455 && arg_455.message || arg_455 || "";
+            if (/published version/i.test(v_457)) return this.$t("customReport.runtimeRunNotPublished");
+            var v_458 = v_457.match(/more than the configured (\d+) detail rows/i);
+            return v_458 ? this.$t("customReport.runtimeRunLimitExceeded", {
+              limit: v_458[1]
+            }) : v_457 || arg_456;
           },
-          "openJsonHelp": function (_0x50af7a) {
-            var _0x54edfb = _0x45a4f3;
-            this["jsonHelpTarget"] = _0x50af7a, this["jsonHelpVisible"] = !0x0;
+          openJsonHelp: function (arg_463) {
+            this.jsonHelpTarget = arg_463, this.jsonHelpVisible = !0;
           },
-          "parameterTypeText": function (_0x3b6b2d) {
-            var _0x544c3e = _0x45a4f3,
-              _0x521faa = String(_0x3b6b2d || "text")["toLowerCase"]();
+          parameterTypeText: function (arg_465) {
+            var v_466 = String(arg_465 || "text").toLowerCase();
             return {
-              "text": this["$t"]("customReport.parameterTypeText"),
-              "number": this["$t"]("customReport.parameterTypeNumber"),
-              "boolean": this["$t"]("customReport.parameterTypeBoolean"),
-              "date": this["$t"]("customReport.parameterTypeDate"),
-              "datetime": this["$t"]("customReport.parameterTypeDatetime"),
-              "select": this["$t"]("customReport.parameterTypeSelect"),
-              "multiselect": this["$t"]("customReport.parameterTypeMultiselect")
-            }[_0x521faa] || this["$t"]("customReport.parameterTypeText");
+              text: this.$t("customReport.parameterTypeText"),
+              number: this.$t("customReport.parameterTypeNumber"),
+              boolean: this.$t("customReport.parameterTypeBoolean"),
+              date: this.$t("customReport.parameterTypeDate"),
+              datetime: this.$t("customReport.parameterTypeDatetime"),
+              select: this.$t("customReport.parameterTypeSelect"),
+              multiselect: this.$t("customReport.parameterTypeMultiselect")
+            }[v_466] || this.$t("customReport.parameterTypeText");
           },
-          "parameterOptionsText": function (_0x4d6b9d) {
-            var _0x4a225d = _0x45a4f3;
-            return _0x4d6b9d["options"]["map"](function (_0x178c8d) {
-              var _0x4c09a9 = _0x4a225d;
-              return _0x178c8d && "object" === Object(_0x12da30["a"])(_0x178c8d) ? String(void 0x0 !== _0x178c8d["label"] ? _0x178c8d["label"] : _0x178c8d["value"]) : String(_0x178c8d);
-            })["join"]("、");
+          parameterOptionsText: function (arg_469) {
+            return arg_469.options.map(function (arg_471) {
+              return arg_471 && "object" === Object(v_152.a)(arg_471) ? String(void 0 !== arg_471.label ? arg_471.label : arg_471.value) : String(arg_471);
+            }).join("、");
           },
-          "parameterDefault": function (_0x39ff6c) {
-            var _0x1753c8 = _0x45a4f3;
-            return void 0x0 !== _0x39ff6c["defaultValue"] ? _0x39ff6c["defaultValue"] : _0x39ff6c["default"];
+          parameterDefault: function (arg_473) {
+            return void 0 !== arg_473.defaultValue ? arg_473.defaultValue : arg_473.default;
           },
-          "parameterExampleValue": function (_0xc542c6) {
-            var _0x234832 = _0x45a4f3,
-              _0x5d89a5 = String(_0xc542c6["type"] || "text")["toLowerCase"](),
-              _0x3eacec = Array["isArray"](_0xc542c6["options"]) && _0xc542c6["options"]["length"] ? _0xc542c6["options"][0x0] && "object" === Object(_0x12da30["a"])(_0xc542c6["options"][0x0]) ? _0xc542c6["options"][0x0]["value"] : _0xc542c6["options"][0x0] : void 0x0,
-              _0x60bae0 = this["parameterDefault"](_0xc542c6);
-            return "number" === _0x5d89a5 ? "number" == typeof _0x60bae0 ? _0x60bae0 : 0x64 : "boolean" === _0x5d89a5 ? "boolean" != typeof _0x60bae0 || _0x60bae0 : "date" === _0x5d89a5 ? "string" == typeof _0x60bae0 && _0x60bae0 ? _0x60bae0 : "2026-10-23" : "datetime" === _0x5d89a5 ? "string" == typeof _0x60bae0 && _0x60bae0 ? _0x60bae0 : "2026-10-23 08:00:00" : "multiselect" === _0x5d89a5 ? [void 0x0 !== _0x3eacec ? _0x3eacec : this["$t"]("customReport.parameterValueOptionOne")] : "select" === _0x5d89a5 ? void 0x0 !== _0x3eacec ? _0x3eacec : "string" == typeof _0x60bae0 && _0x60bae0 ? _0x60bae0 : this["$t"]("customReport.parameterValueOptionOne") : "string" == typeof _0x60bae0 && _0x60bae0 ? _0x60bae0 : this["$t"]("customReport.parameterValueExample");
+          parameterExampleValue: function (arg_475) {
+            var v_476 = String(arg_475.type || "text").toLowerCase(),
+              v_477 = Array.isArray(arg_475.options) && arg_475.options.length ? arg_475.options[0] && "object" === Object(v_152.a)(arg_475.options[0]) ? arg_475.options[0].value : arg_475.options[0] : void 0,
+              v_478 = this.parameterDefault(arg_475);
+            return "number" === v_476 ? "number" == typeof v_478 ? v_478 : 100 : "boolean" === v_476 ? "boolean" != typeof v_478 || v_478 : "date" === v_476 ? "string" == typeof v_478 && v_478 ? v_478 : "2026-10-23" : "datetime" === v_476 ? "string" == typeof v_478 && v_478 ? v_478 : "2026-10-23 08:00:00" : "multiselect" === v_476 ? [void 0 !== v_477 ? v_477 : this.$t("customReport.parameterValueOptionOne")] : "select" === v_476 ? void 0 !== v_477 ? v_477 : "string" == typeof v_478 && v_478 ? v_478 : this.$t("customReport.parameterValueOptionOne") : "string" == typeof v_478 && v_478 ? v_478 : this.$t("customReport.parameterValueExample");
           }
         }
       },
-      _0x11637d = _0x255506,
-      _0x542048 = (_0xbbac29("2675"), _0xbbac29("2877")),
-      _0x25a8c2 = Object(_0x542048["a"])(_0x11637d, function () {
-        var _0x1935b0 = _0x45a4f3,
-          _0x1bbe0c = this,
-          _0x4fb3b6 = _0x1bbe0c["_self"]["_c"];
-        return _0x4fb3b6("a-modal", {
-          "attrs": {
-            "title": _0x1bbe0c["$t"]("customReport.runtimeTitle"),
-            "footer": null,
-            "width": "min(920px, calc(100vw - 24px))",
+      v_160 = v_159,
+      v_161 = (arg_151("2675"), arg_151("2877")),
+      v_162 = Object(v_161.a)(v_160, function () {
+        var v_483 = this,
+          v_484 = v_483._self._c;
+        return v_484("a-modal", {
+          attrs: {
+            title: v_483.$t("customReport.runtimeTitle"),
+            footer: null,
+            width: "min(920px, calc(100vw - 24px))",
             "wrap-class-name": "custom-report-dialog"
           },
-          "model": {
-            "value": _0x1bbe0c["visible"],
-            "callback": function (_0x3ac956) {
-              var _0x203b6c = _0x1935b0;
-              _0x1bbe0c["visible"] = _0x3ac956;
+          model: {
+            value: v_483.visible,
+            callback: function (arg_487) {
+              v_483.visible = arg_487;
             },
-            "expression": "visible"
+            expression: "visible"
           }
-        }, [_0x4fb3b6("a-tabs", {
-          "attrs": {
-            "size": "small"
+        }, [v_484("a-tabs", {
+          attrs: {
+            size: "small"
           },
-          "model": {
-            "value": _0x1bbe0c["activeTab"],
-            "callback": function (_0x135dc5) {
-              var _0x433318 = _0x1935b0;
-              _0x1bbe0c["activeTab"] = _0x135dc5;
+          model: {
+            value: v_483.activeTab,
+            callback: function (arg_489) {
+              v_483.activeTab = arg_489;
             },
-            "expression": "activeTab"
+            expression: "activeTab"
           }
-        }, [_0x4fb3b6("a-tab-pane", {
-          "key": "events",
-          "attrs": {
-            "tab": _0x1bbe0c["$t"]("customReport.runtimeTabEvents")
+        }, [v_484("a-tab-pane", {
+          key: "events",
+          attrs: {
+            tab: v_483.$t("customReport.runtimeTabEvents")
           }
-        }, [_0x4fb3b6("div", {
-          "staticClass": "panel-toolbar"
-        }, [_0x4fb3b6("span", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeEventsHint")))]), _0x4fb3b6("a-button", {
-          "attrs": {
-            "type": "primary",
-            "icon": "plus"
+        }, [v_484("div", {
+          staticClass: "panel-toolbar"
+        }, [v_484("span", [v_483._v(v_483._s(v_483.$t("customReport.runtimeEventsHint")))]), v_484("a-button", {
+          attrs: {
+            type: "primary",
+            icon: "plus"
           },
-          "on": {
-            "click": _0x1bbe0c["openEvent"]
+          on: {
+            click: v_483.openEvent
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeNewEvent")))])], 0x1), _0x4fb3b6("a-alert", {
-          "staticClass": "runtime-mail-hint",
-          "attrs": {
-            "type": "info",
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeNewEvent")))])], 1), v_484("a-alert", {
+          staticClass: "runtime-mail-hint",
+          attrs: {
+            type: "info",
             "show-icon": "",
-            "message": _0x1bbe0c["$t"]("customReport.runtimeMailHint")
+            message: v_483.$t("customReport.runtimeMailHint")
           }
-        }), _0x4fb3b6("a-table", {
-          "attrs": {
-            "size": "small",
+        }), v_484("a-table", {
+          attrs: {
+            size: "small",
             "row-key": "uuid",
-            "columns": _0x1bbe0c["eventColumns"],
-            "data-source": _0x1bbe0c["events"],
-            "loading": _0x1bbe0c["eventsLoading"],
-            "pagination": {
-              "pageSize": 0x6
+            columns: v_483.eventColumns,
+            "data-source": v_483.events,
+            loading: v_483.eventsLoading,
+            pagination: {
+              pageSize: 6
             }
           },
-          "scopedSlots": _0x1bbe0c["_u"]([{
-            "key": "enabled",
-            "fn": function (_0x147553, _0x5778a9) {
-              var _0x5a9f13 = _0x1935b0;
-              return [_0x4fb3b6("a-switch", {
-                "attrs": {
-                  "checked": _0x147553,
-                  "size": "small",
-                  "disabled": _0x1bbe0c["eventTogglingUuid"] === _0x5778a9["uuid"]
+          scopedSlots: v_483._u([{
+            key: "enabled",
+            fn: function (arg_491, arg_492) {
+              return [v_484("a-switch", {
+                attrs: {
+                  checked: arg_491,
+                  size: "small",
+                  disabled: v_483.eventTogglingUuid === arg_492.uuid
                 },
-                "on": {
-                  "change": function (_0x17f064) {
-                    var _0x1ada3f = _0x5a9f13;
-                    return _0x1bbe0c["toggleEvent"](_0x5778a9);
+                on: {
+                  change: function (arg_495) {
+                    return v_483.toggleEvent(arg_492);
                   }
                 }
               })];
             }
           }, {
-            "key": "actions",
-            "fn": function (_0x51d373, _0x7fdfa4) {
-              var _0x36b04e = _0x1935b0;
-              return [_0x4fb3b6("span", {
-                "staticStyle": {
-                  "display": "inline-flex",
-                  "gap": "8px",
+            key: "actions",
+            fn: function (arg_497, arg_498) {
+              return [v_484("span", {
+                staticStyle: {
+                  display: "inline-flex",
+                  gap: "8px",
                   "align-items": "center"
                 }
-              }, [_0x4fb3b6("a-button", {
-                "attrs": {
-                  "type": "link",
-                  "icon": "edit"
+              }, [v_484("a-button", {
+                attrs: {
+                  type: "link",
+                  icon: "edit"
                 },
-                "on": {
-                  "click": function (_0x40d920) {
-                    var _0x259130 = _0x36b04e;
-                    return _0x1bbe0c["editEvent"](_0x7fdfa4);
+                on: {
+                  click: function (arg_501) {
+                    return v_483.editEvent(arg_498);
                   }
                 }
-              }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.edit")))]), _0x4fb3b6("a-popconfirm", {
-                "attrs": {
-                  "title": _0x1bbe0c["$t"]("customReport.runtimeDeleteConfirm")
+              }, [v_483._v(v_483._s(v_483.$t("customReport.edit")))]), v_484("a-popconfirm", {
+                attrs: {
+                  title: v_483.$t("customReport.runtimeDeleteConfirm")
                 },
-                "on": {
-                  "confirm": function (_0x29d1c1) {
-                    return _0x1bbe0c["removeEvent"](_0x7fdfa4);
+                on: {
+                  confirm: function (arg_503) {
+                    return v_483.removeEvent(arg_498);
                   }
                 }
-              }, [_0x4fb3b6("a-button", {
-                "attrs": {
-                  "type": "link",
-                  "danger": "",
-                  "icon": "delete"
+              }, [v_484("a-button", {
+                attrs: {
+                  type: "link",
+                  danger: "",
+                  icon: "delete"
                 }
-              }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.delete")))])], 0x1)], 0x1)];
+              }, [v_483._v(v_483._s(v_483.$t("customReport.delete")))])], 1)], 1)];
             }
           }])
-        })], 0x1), _0x4fb3b6("a-tab-pane", {
-          "key": "runs",
-          "attrs": {
-            "tab": _0x1bbe0c["$t"]("customReport.runtimeTabRuns")
+        })], 1), v_484("a-tab-pane", {
+          key: "runs",
+          attrs: {
+            tab: v_483.$t("customReport.runtimeTabRuns")
           }
-        }, [_0x4fb3b6("div", {
-          "staticClass": "panel-toolbar"
-        }, [_0x4fb3b6("span", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeRunsCount", {
-          "total": _0x1bbe0c["runsPagination"]["total"]
-        })))]), _0x4fb3b6("div", {
-          "staticClass": "panel-actions"
-        }, [_0x4fb3b6("a-select", {
-          "staticStyle": {
-            "width": "95px"
+        }, [v_484("div", {
+          staticClass: "panel-toolbar"
+        }, [v_484("span", [v_483._v(v_483._s(v_483.$t("customReport.runtimeRunsCount", {
+          total: v_483.runsPagination.total
+        })))]), v_484("div", {
+          staticClass: "panel-actions"
+        }, [v_484("a-select", {
+          staticStyle: {
+            width: "95px"
           },
-          "model": {
-            "value": _0x1bbe0c["runFormat"],
-            "callback": function (_0x5cdd1d) {
-              var _0x10b7e7 = _0x1935b0;
-              _0x1bbe0c["runFormat"] = _0x5cdd1d;
+          model: {
+            value: v_483.runFormat,
+            callback: function (arg_505) {
+              v_483.runFormat = arg_505;
             },
-            "expression": "runFormat"
+            expression: "runFormat"
           }
-        }, _0x1bbe0c["_l"](_0x1bbe0c["supportedFormats"], function (_0x533977) {
-          var _0x14a03f = _0x1935b0;
-          return _0x4fb3b6("a-select-option", {
-            "key": _0x533977,
-            "attrs": {
-              "value": _0x533977
+        }, v_483._l(v_483.supportedFormats, function (arg_507) {
+          return v_484("a-select-option", {
+            key: arg_507,
+            attrs: {
+              value: arg_507
             }
-          }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x533977["toUpperCase"]()))]);
-        }), 0x1), _0x4fb3b6("a-button", {
-          "attrs": {
-            "icon": "setting"
+          }, [v_483._v(v_483._s(arg_507.toUpperCase()))]);
+        }), 1), v_484("a-button", {
+          attrs: {
+            icon: "setting"
           },
-          "on": {
-            "click": function (_0x55e3f9) {
-              var _0x276f2c = _0x1935b0;
-              _0x1bbe0c["runParameterVisible"] = !0x0;
+          on: {
+            click: function (arg_509) {
+              v_483.runParameterVisible = !0;
             }
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeRunParams")))]), _0x4fb3b6("a-button", {
-          "attrs": {
-            "type": "primary",
-            "icon": "play-circle",
-            "loading": _0x1bbe0c["executing"]
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeRunParams")))]), v_484("a-button", {
+          attrs: {
+            type: "primary",
+            icon: "play-circle",
+            loading: v_483.executing
           },
-          "on": {
-            "click": _0x1bbe0c["execute"]
+          on: {
+            click: v_483.execute
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeExecute")))]), _0x4fb3b6("a-button", {
-          "attrs": {
-            "icon": "reload",
-            "loading": _0x1bbe0c["runsLoading"]
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeExecute")))]), v_484("a-button", {
+          attrs: {
+            icon: "reload",
+            loading: v_483.runsLoading
           },
-          "on": {
-            "click": _0x1bbe0c["loadRuns"]
+          on: {
+            click: v_483.loadRuns
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeRefresh")))])], 0x1)]), _0x4fb3b6("a-table", {
-          "attrs": {
-            "size": "small",
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeRefresh")))])], 1)]), v_484("a-table", {
+          attrs: {
+            size: "small",
             "row-key": "uuid",
-            "columns": _0x1bbe0c["runColumns"],
-            "data-source": _0x1bbe0c["runs"],
-            "loading": _0x1bbe0c["runsLoading"],
-            "pagination": _0x1bbe0c["runsPagination"]
+            columns: v_483.runColumns,
+            "data-source": v_483.runs,
+            loading: v_483.runsLoading,
+            pagination: v_483.runsPagination
           },
-          "on": {
-            "change": _0x1bbe0c["changeRunsPage"]
+          on: {
+            change: v_483.changeRunsPage
           },
-          "scopedSlots": _0x1bbe0c["_u"]([{
-            "key": "status",
-            "fn": function (_0x5f6da6) {
-              var _0x11dd16 = _0x1935b0;
-              return [_0x4fb3b6("a-tag", {
-                "attrs": {
-                  "color": _0x1bbe0c["runColor"](_0x5f6da6)
+          scopedSlots: v_483._u([{
+            key: "status",
+            fn: function (arg_511) {
+              return [v_484("a-tag", {
+                attrs: {
+                  color: v_483.runColor(arg_511)
                 }
-              }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["runText"](_0x5f6da6)))])];
+              }, [v_483._v(v_483._s(v_483.runText(arg_511)))])];
             }
           }, {
-            "key": "output",
-            "fn": function (_0x5b8787, _0xeb3de6) {
-              var _0x16a24e = _0x1935b0;
-              return [_0xeb3de6["outputPath"] ? _0x4fb3b6("a", {
-                "on": {
-                  "click": function (_0x2e785a) {
-                    var _0x47d676 = _0x16a24e;
-                    return _0x1bbe0c["download"](_0xeb3de6);
+            key: "output",
+            fn: function (arg_513, arg_514) {
+              return [arg_514.outputPath ? v_484("a", {
+                on: {
+                  click: function (arg_517) {
+                    return v_483.download(arg_514);
                   }
                 }
-              }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeDownload")))]) : _0x4fb3b6("span", [_0x1bbe0c["_v"]("-")])];
+              }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeDownload")))]) : v_484("span", [v_483._v("-")])];
             }
           }, {
-            "key": "error",
-            "fn": function (_0x3ba797) {
-              var _0x4e64f7 = _0x1935b0;
-              return [_0x4fb3b6("a-tooltip", {
-                "attrs": {
-                  "title": _0x3ba797 ? String(_0x3ba797) : ""
+            key: "error",
+            fn: function (arg_519) {
+              return [v_484("a-tooltip", {
+                attrs: {
+                  title: arg_519 ? String(arg_519) : ""
                 }
-              }, [_0x4fb3b6("span", {
-                "staticClass": "run-error"
-              }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x3ba797 ? this["friendlyError"](_0x3ba797, "-") : "-"))])])];
+              }, [v_484("span", {
+                staticClass: "run-error"
+              }, [v_483._v(v_483._s(arg_519 ? this.friendlyError(arg_519, "-") : "-"))])])];
             }
           }, {
-            "key": "actions",
-            "fn": function (_0x180891, _0x51e679) {
-              var _0x1561ee = _0x1935b0;
-              return ["failed" === _0x51e679["status"] ? _0x4fb3b6("a-button", {
-                "attrs": {
-                  "type": "link",
-                  "icon": "reload"
+            key: "actions",
+            fn: function (arg_521, arg_522) {
+              return ["failed" === arg_522.status ? v_484("a-button", {
+                attrs: {
+                  type: "link",
+                  icon: "reload"
                 },
-                "on": {
-                  "click": function (_0x310b05) {
-                    var _0x1be443 = _0x1561ee;
-                    return _0x1bbe0c["retry"](_0x51e679);
+                on: {
+                  click: function (arg_525) {
+                    return v_483.retry(arg_522);
                   }
                 }
-              }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeRetry")))]) : _0x1bbe0c["_e"]()];
+              }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeRetry")))]) : v_483._e()];
             }
           }])
-        })], 0x1), _0x4fb3b6("a-tab-pane", {
-          "key": "retention",
-          "attrs": {
-            "tab": _0x1bbe0c["$t"]("customReport.runtimeTabRetention")
+        })], 1), v_484("a-tab-pane", {
+          key: "retention",
+          attrs: {
+            tab: v_483.$t("customReport.runtimeTabRetention")
           }
-        }, [_0x4fb3b6("div", {
-          "staticClass": "retention-form"
-        }, [_0x4fb3b6("div", {
-          "staticClass": "retention-row"
-        }, [_0x4fb3b6("div", {
-          "staticClass": "retention-field"
-        }, [_0x4fb3b6("span", {
-          "staticClass": "retention-label"
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeRetentionOutputDays")))]), _0x4fb3b6("a-input-number", {
-          "staticClass": "retention-day-input",
-          "attrs": {
-            "min": 0x1,
-            "max": 0xe42
+        }, [v_484("div", {
+          staticClass: "retention-form"
+        }, [v_484("div", {
+          staticClass: "retention-row"
+        }, [v_484("div", {
+          staticClass: "retention-field"
+        }, [v_484("span", {
+          staticClass: "retention-label"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeRetentionOutputDays")))]), v_484("a-input-number", {
+          staticClass: "retention-day-input",
+          attrs: {
+            min: 1,
+            max: 3650
           },
-          "model": {
-            "value": _0x1bbe0c["retention"]["outputDays"],
-            "callback": function (_0x534e02) {
-              var _0x27d242 = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["retention"], "outputDays", _0x534e02);
+          model: {
+            value: v_483.retention.outputDays,
+            callback: function (arg_527) {
+              v_483.$set(v_483.retention, "outputDays", arg_527);
             },
-            "expression": "retention.outputDays"
+            expression: "retention.outputDays"
           }
-        }), _0x4fb3b6("span", {
-          "staticClass": "retention-unit"
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeDays")))])], 0x1), _0x4fb3b6("div", {
-          "staticClass": "retention-field"
-        }, [_0x4fb3b6("span", {
-          "staticClass": "retention-label"
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeRetentionRunDays")))]), _0x4fb3b6("a-input-number", {
-          "staticClass": "retention-day-input",
-          "attrs": {
-            "min": 0x1,
-            "max": 0xe42
+        }), v_484("span", {
+          staticClass: "retention-unit"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeDays")))])], 1), v_484("div", {
+          staticClass: "retention-field"
+        }, [v_484("span", {
+          staticClass: "retention-label"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeRetentionRunDays")))]), v_484("a-input-number", {
+          staticClass: "retention-day-input",
+          attrs: {
+            min: 1,
+            max: 3650
           },
-          "model": {
-            "value": _0x1bbe0c["retention"]["runDays"],
-            "callback": function (_0x4bfdd8) {
-              var _0x4b17dc = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["retention"], "runDays", _0x4bfdd8);
+          model: {
+            value: v_483.retention.runDays,
+            callback: function (arg_529) {
+              v_483.$set(v_483.retention, "runDays", arg_529);
             },
-            "expression": "retention.runDays"
+            expression: "retention.runDays"
           }
-        }), _0x4fb3b6("span", {
-          "staticClass": "retention-unit"
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeDays")))])], 0x1), _0x4fb3b6("div", {
-          "staticClass": "retention-field"
-        }, [_0x4fb3b6("span", {
-          "staticClass": "retention-label"
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeRetentionFillDays")))]), _0x4fb3b6("a-input-number", {
-          "staticClass": "retention-day-input",
-          "attrs": {
-            "min": 0x1,
-            "max": 0xe42
+        }), v_484("span", {
+          staticClass: "retention-unit"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeDays")))])], 1), v_484("div", {
+          staticClass: "retention-field"
+        }, [v_484("span", {
+          staticClass: "retention-label"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeRetentionFillDays")))]), v_484("a-input-number", {
+          staticClass: "retention-day-input",
+          attrs: {
+            min: 1,
+            max: 3650
           },
-          "model": {
-            "value": _0x1bbe0c["retention"]["fillDays"],
-            "callback": function (_0x35cefa) {
-              var _0x48c6e8 = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["retention"], "fillDays", _0x35cefa);
+          model: {
+            value: v_483.retention.fillDays,
+            callback: function (arg_531) {
+              v_483.$set(v_483.retention, "fillDays", arg_531);
             },
-            "expression": "retention.fillDays"
+            expression: "retention.fillDays"
           }
-        }), _0x4fb3b6("span", {
-          "staticClass": "retention-unit"
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeDays")))])], 0x1)]), _0x4fb3b6("div", {
-          "staticClass": "retention-row"
-        }, [_0x4fb3b6("a-checkbox", {
-          "model": {
-            "value": _0x1bbe0c["retention"]["archiveEnabled"],
-            "callback": function (_0x47b4ed) {
-              var _0x44cb74 = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["retention"], "archiveEnabled", _0x47b4ed);
+        }), v_484("span", {
+          staticClass: "retention-unit"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeDays")))])], 1)]), v_484("div", {
+          staticClass: "retention-row"
+        }, [v_484("a-checkbox", {
+          model: {
+            value: v_483.retention.archiveEnabled,
+            callback: function (arg_533) {
+              v_483.$set(v_483.retention, "archiveEnabled", arg_533);
             },
-            "expression": "retention.archiveEnabled"
+            expression: "retention.archiveEnabled"
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeArchiveEnabled")))]), _0x4fb3b6("a-button", {
-          "attrs": {
-            "type": "primary",
-            "loading": _0x1bbe0c["retentionSaving"]
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeArchiveEnabled")))]), v_484("a-button", {
+          attrs: {
+            type: "primary",
+            loading: v_483.retentionSaving
           },
-          "on": {
-            "click": _0x1bbe0c["saveRetention"]
+          on: {
+            click: v_483.saveRetention
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeSavePolicy")))])], 0x1)])])], 0x1), _0x4fb3b6("a-modal", {
-          "attrs": {
-            "title": _0x1bbe0c["$t"]("customReport.runtimeRunParams"),
-            "width": "min(520px, calc(100vw - 24px))",
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeSavePolicy")))])], 1)])])], 1), v_484("a-modal", {
+          attrs: {
+            title: v_483.$t("customReport.runtimeRunParams"),
+            width: "min(520px, calc(100vw - 24px))",
             "wrap-class-name": "custom-report-dialog"
           },
-          "on": {
-            "ok": function (_0x5a48c4) {
-              var _0x2e0c82 = _0x1935b0;
-              _0x1bbe0c["runParameterVisible"] = !0x1;
+          on: {
+            ok: function (arg_535) {
+              v_483.runParameterVisible = !1;
             }
           },
-          "model": {
-            "value": _0x1bbe0c["runParameterVisible"],
-            "callback": function (_0x53db92) {
-              var _0x453aa4 = _0x1935b0;
-              _0x1bbe0c["runParameterVisible"] = _0x53db92;
+          model: {
+            value: v_483.runParameterVisible,
+            callback: function (arg_537) {
+              v_483.runParameterVisible = arg_537;
             },
-            "expression": "runParameterVisible"
+            expression: "runParameterVisible"
           }
-        }, [_0x4fb3b6("a-form", {
-          "staticClass": "run-parameter-form",
-          "attrs": {
-            "layout": "vertical"
+        }, [v_484("a-form", {
+          staticClass: "run-parameter-form",
+          attrs: {
+            layout: "vertical"
           }
-        }, [_0x1bbe0c["_l"](_0x1bbe0c["runParameterDefinitions"], function (_0x32695a) {
-          var _0x3f3af3 = _0x1935b0;
-          return _0x4fb3b6("a-form-item", {
-            "key": _0x32695a["name"],
-            "attrs": {
-              "label": _0x32695a["label"] || _0x32695a["name"],
-              "required": _0x32695a["required"]
+        }, [v_483._l(v_483.runParameterDefinitions, function (arg_539) {
+          return v_484("a-form-item", {
+            key: arg_539.name,
+            attrs: {
+              label: arg_539.label || arg_539.name,
+              required: arg_539.required
             }
-          }, [Array["isArray"](_0x32695a["options"]) && _0x32695a["options"]["length"] ? _0x4fb3b6("a-select", {
-            "attrs": {
-              "mode": "multiselect" === String(_0x32695a["type"] || "")["toLowerCase"]() ? "multiple" : void 0x0,
+          }, [Array.isArray(arg_539.options) && arg_539.options.length ? v_484("a-select", {
+            attrs: {
+              mode: "multiselect" === String(arg_539.type || "").toLowerCase() ? "multiple" : void 0,
               "allow-clear": ""
             },
-            "model": {
-              "value": _0x1bbe0c["runParameterValues"][_0x32695a["name"]],
-              "callback": function (_0x1244de) {
-                var _0xfa7e85 = _0x3f3af3;
-                _0x1bbe0c["$set"](_0x1bbe0c["runParameterValues"], _0x32695a["name"], _0x1244de);
+            model: {
+              value: v_483.runParameterValues[arg_539.name],
+              callback: function (arg_541) {
+                v_483.$set(v_483.runParameterValues, arg_539.name, arg_541);
               },
-              "expression": "runParameterValues[parameter.name]"
+              expression: "runParameterValues[parameter.name]"
             }
-          }, _0x1bbe0c["_l"](_0x32695a["options"], function (_0x36903d) {
-            var _0x84aadd = _0x3f3af3;
-            return _0x4fb3b6("a-select-option", {
-              "key": String(void 0x0 !== _0x36903d["value"] ? _0x36903d["value"] : _0x36903d),
-              "attrs": {
-                "value": void 0x0 !== _0x36903d["value"] ? _0x36903d["value"] : _0x36903d
+          }, v_483._l(arg_539.options, function (arg_543) {
+            return v_484("a-select-option", {
+              key: String(void 0 !== arg_543.value ? arg_543.value : arg_543),
+              attrs: {
+                value: void 0 !== arg_543.value ? arg_543.value : arg_543
               }
-            }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](void 0x0 !== _0x36903d["label"] ? _0x36903d["label"] : _0x36903d))]);
-          }), 0x1) : "boolean" === String(_0x32695a["type"] || "")["toLowerCase"]() ? _0x4fb3b6("a-switch", {
-            "model": {
-              "value": _0x1bbe0c["runParameterValues"][_0x32695a["name"]],
-              "callback": function (_0x2b8177) {
-                var _0x33ec8d = _0x3f3af3;
-                _0x1bbe0c["$set"](_0x1bbe0c["runParameterValues"], _0x32695a["name"], _0x2b8177);
+            }, [v_483._v(v_483._s(void 0 !== arg_543.label ? arg_543.label : arg_543))]);
+          }), 1) : "boolean" === String(arg_539.type || "").toLowerCase() ? v_484("a-switch", {
+            model: {
+              value: v_483.runParameterValues[arg_539.name],
+              callback: function (arg_545) {
+                v_483.$set(v_483.runParameterValues, arg_539.name, arg_545);
               },
-              "expression": "runParameterValues[parameter.name]"
+              expression: "runParameterValues[parameter.name]"
             }
-          }) : "number" === String(_0x32695a["type"] || "")["toLowerCase"]() ? _0x4fb3b6("a-input-number", {
-            "staticStyle": {
-              "width": "100%"
+          }) : "number" === String(arg_539.type || "").toLowerCase() ? v_484("a-input-number", {
+            staticStyle: {
+              width: "100%"
             },
-            "model": {
-              "value": _0x1bbe0c["runParameterValues"][_0x32695a["name"]],
-              "callback": function (_0x29eee3) {
-                var _0x16ad95 = _0x3f3af3;
-                _0x1bbe0c["$set"](_0x1bbe0c["runParameterValues"], _0x32695a["name"], _0x29eee3);
+            model: {
+              value: v_483.runParameterValues[arg_539.name],
+              callback: function (arg_547) {
+                v_483.$set(v_483.runParameterValues, arg_539.name, arg_547);
               },
-              "expression": "runParameterValues[parameter.name]"
+              expression: "runParameterValues[parameter.name]"
             }
-          }) : ["date", "datetime"]["includes"](String(_0x32695a["type"] || "")["toLowerCase"]()) ? _0x4fb3b6("a-date-picker", {
-            "staticStyle": {
-              "width": "100%"
+          }) : ["date", "datetime"].includes(String(arg_539.type || "").toLowerCase()) ? v_484("a-date-picker", {
+            staticStyle: {
+              width: "100%"
             },
-            "attrs": {
-              "show-time": "datetime" === _0x32695a["type"],
-              "value-format": "datetime" === _0x32695a["type"] ? "YYYY-MM-DD HH:mm:ss" : "YYYY-MM-DD"
+            attrs: {
+              "show-time": "datetime" === arg_539.type,
+              "value-format": "datetime" === arg_539.type ? "YYYY-MM-DD HH:mm:ss" : "YYYY-MM-DD"
             },
-            "model": {
-              "value": _0x1bbe0c["runParameterValues"][_0x32695a["name"]],
-              "callback": function (_0x1b0ee1) {
-                var _0x35f4b2 = _0x3f3af3;
-                _0x1bbe0c["$set"](_0x1bbe0c["runParameterValues"], _0x32695a["name"], _0x1b0ee1);
+            model: {
+              value: v_483.runParameterValues[arg_539.name],
+              callback: function (arg_549) {
+                v_483.$set(v_483.runParameterValues, arg_539.name, arg_549);
               },
-              "expression": "runParameterValues[parameter.name]"
+              expression: "runParameterValues[parameter.name]"
             }
-          }) : _0x4fb3b6("a-input", {
-            "model": {
-              "value": _0x1bbe0c["runParameterValues"][_0x32695a["name"]],
-              "callback": function (_0x57ff56) {
-                var _0x5cb6ca = _0x3f3af3;
-                _0x1bbe0c["$set"](_0x1bbe0c["runParameterValues"], _0x32695a["name"], _0x57ff56);
+          }) : v_484("a-input", {
+            model: {
+              value: v_483.runParameterValues[arg_539.name],
+              callback: function (arg_551) {
+                v_483.$set(v_483.runParameterValues, arg_539.name, arg_551);
               },
-              "expression": "runParameterValues[parameter.name]"
+              expression: "runParameterValues[parameter.name]"
             }
-          })], 0x1);
-        }), _0x4fb3b6("a-form-item", [_0x4fb3b6("template", {
-          "slot": "label"
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeAdvJson")) + " "), _0x4fb3b6("a-icon", {
-          "staticClass": "json-help-trigger",
-          "attrs": {
-            "type": "question-circle",
-            "title": _0x1bbe0c["$t"]("customReport.runtimeViewDetail")
+          })], 1);
+        }), v_484("a-form-item", [v_484("template", {
+          slot: "label"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeAdvJson")) + " "), v_484("a-icon", {
+          staticClass: "json-help-trigger",
+          attrs: {
+            type: "question-circle",
+            title: v_483.$t("customReport.runtimeViewDetail")
           },
-          "on": {
-            "click": function (_0x7f914) {
-              var _0x23755b = _0x1935b0;
-              return _0x1bbe0c["openJsonHelp"]("run");
+          on: {
+            click: function (arg_553) {
+              return v_483.openJsonHelp("run");
             }
           }
-        })], 0x1), _0x4fb3b6("a-textarea", {
-          "attrs": {
-            "rows": 0x3,
-            "placeholder": _0x1bbe0c["$t"]("customReport.runtimeAdvJsonPlaceholder")
+        })], 1), v_484("a-textarea", {
+          attrs: {
+            rows: 3,
+            placeholder: v_483.$t("customReport.runtimeAdvJsonPlaceholder")
           },
-          "model": {
-            "value": _0x1bbe0c["runParametersText"],
-            "callback": function (_0x598950) {
-              var _0x34c28e = _0x1935b0;
-              _0x1bbe0c["runParametersText"] = "string" == typeof _0x598950 ? _0x598950["trim"]() : _0x598950;
+          model: {
+            value: v_483.runParametersText,
+            callback: function (arg_555) {
+              v_483.runParametersText = "string" == typeof arg_555 ? arg_555.trim() : arg_555;
             },
-            "expression": "runParametersText"
+            expression: "runParametersText"
           }
-        })], 0x2)], 0x2)], 0x1), _0x4fb3b6("a-modal", {
-          "attrs": {
-            "title": _0x1bbe0c["editingEvent"] ? _0x1bbe0c["$t"]("customReport.runtimeEditEvent") : _0x1bbe0c["$t"]("customReport.runtimeNewEvent"),
-            "confirm-loading": _0x1bbe0c["eventSaving"],
-            "width": "min(640px, calc(100vw - 32px))",
+        })], 2)], 2)], 1), v_484("a-modal", {
+          attrs: {
+            title: v_483.editingEvent ? v_483.$t("customReport.runtimeEditEvent") : v_483.$t("customReport.runtimeNewEvent"),
+            "confirm-loading": v_483.eventSaving,
+            width: "min(640px, calc(100vw - 32px))",
             "wrap-class-name": "custom-report-dialog"
           },
-          "on": {
-            "ok": _0x1bbe0c["saveEvent"]
+          on: {
+            ok: v_483.saveEvent
           },
-          "model": {
-            "value": _0x1bbe0c["eventVisible"],
-            "callback": function (_0xef6250) {
-              var _0x23e094 = _0x1935b0;
-              _0x1bbe0c["eventVisible"] = _0xef6250;
+          model: {
+            value: v_483.eventVisible,
+            callback: function (arg_557) {
+              v_483.eventVisible = arg_557;
             },
-            "expression": "eventVisible"
+            expression: "eventVisible"
           }
-        }, [_0x4fb3b6("a-form", {
-          "staticClass": "event-form",
-          "attrs": {
-            "layout": "vertical"
+        }, [v_484("a-form", {
+          staticClass: "event-form",
+          attrs: {
+            layout: "vertical"
           }
-        }, [_0x4fb3b6("a-row", {
-          "attrs": {
-            "gutter": 0xc
+        }, [v_484("a-row", {
+          attrs: {
+            gutter: 12
           }
-        }, [_0x4fb3b6("a-col", {
-          "attrs": {
-            "span": 0xe
+        }, [v_484("a-col", {
+          attrs: {
+            span: 14
           }
-        }, [_0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeEventName"),
-            "required": ""
+        }, [v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeEventName"),
+            required: ""
           }
-        }, [_0x4fb3b6("a-input", {
-          "model": {
-            "value": _0x1bbe0c["eventDraft"]["name"],
-            "callback": function (_0x1e694a) {
-              var _0x25fc57 = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["eventDraft"], "name", "string" == typeof _0x1e694a ? _0x1e694a["trim"]() : _0x1e694a);
+        }, [v_484("a-input", {
+          model: {
+            value: v_483.eventDraft.name,
+            callback: function (arg_559) {
+              v_483.$set(v_483.eventDraft, "name", "string" == typeof arg_559 ? arg_559.trim() : arg_559);
             },
-            "expression": "eventDraft.name"
+            expression: "eventDraft.name"
           }
-        })], 0x1)], 0x1), _0x4fb3b6("a-col", {
-          "attrs": {
-            "span": 0xa
+        })], 1)], 1), v_484("a-col", {
+          attrs: {
+            span: 10
           }
-        }, [_0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeEventType")
+        }, [v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeEventType")
           }
-        }, [_0x4fb3b6("a-radio-group", {
-          "staticClass": "event-type-group",
-          "model": {
-            "value": _0x1bbe0c["eventDraft"]["eventType"],
-            "callback": function (_0x2feb6b) {
-              var _0x1c4637 = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["eventDraft"], "eventType", _0x2feb6b);
+        }, [v_484("a-radio-group", {
+          staticClass: "event-type-group",
+          model: {
+            value: v_483.eventDraft.eventType,
+            callback: function (arg_561) {
+              v_483.$set(v_483.eventDraft, "eventType", arg_561);
             },
-            "expression": "eventDraft.eventType"
+            expression: "eventDraft.eventType"
           }
-        }, [_0x4fb3b6("a-radio-button", {
-          "attrs": {
-            "value": "output"
+        }, [v_484("a-radio-button", {
+          attrs: {
+            value: "output"
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeEventTypeOutput")))]), _0x4fb3b6("a-radio-button", {
-          "attrs": {
-            "value": "fill"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeEventTypeOutput")))]), v_484("a-radio-button", {
+          attrs: {
+            value: "fill"
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeEventTypeFill")))])], 0x1)], 0x1)], 0x1)], 0x1), _0x4fb3b6("a-row", {
-          "attrs": {
-            "gutter": 0xc
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeEventTypeFill")))])], 1)], 1)], 1)], 1), v_484("a-row", {
+          attrs: {
+            gutter: 12
           }
-        }, [_0x4fb3b6("a-col", {
-          "attrs": {
-            "span": 0x8
+        }, [v_484("a-col", {
+          attrs: {
+            span: 8
           }
-        }, [_0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeScheduleMode")
+        }, [v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeScheduleMode")
           }
-        }, [_0x4fb3b6("a-select", {
-          "model": {
-            "value": _0x1bbe0c["scheduleMode"],
-            "callback": function (_0x4fbe7d) {
-              var _0xc55b66 = _0x1935b0;
-              _0x1bbe0c["scheduleMode"] = _0x4fbe7d;
+        }, [v_484("a-select", {
+          model: {
+            value: v_483.scheduleMode,
+            callback: function (arg_563) {
+              v_483.scheduleMode = arg_563;
             },
-            "expression": "scheduleMode"
+            expression: "scheduleMode"
           }
-        }, [_0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": "daily"
+        }, [v_484("a-select-option", {
+          attrs: {
+            value: "daily"
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeScheduleDaily")))]), _0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": "weekly"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeScheduleDaily")))]), v_484("a-select-option", {
+          attrs: {
+            value: "weekly"
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeScheduleWeekly")))]), _0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": "monthly"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeScheduleWeekly")))]), v_484("a-select-option", {
+          attrs: {
+            value: "monthly"
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeScheduleMonthly")))]), _0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": "interval"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeScheduleMonthly")))]), v_484("a-select-option", {
+          attrs: {
+            value: "interval"
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeScheduleInterval")))]), _0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": "advanced"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeScheduleInterval")))]), v_484("a-select-option", {
+          attrs: {
+            value: "advanced"
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeScheduleAdvanced")))])], 0x1)], 0x1)], 0x1), _0x4fb3b6("a-col", {
-          "attrs": {
-            "span": 0x10
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeScheduleAdvanced")))])], 1)], 1)], 1), v_484("a-col", {
+          attrs: {
+            span: 16
           }
-        }, ["daily" === _0x1bbe0c["scheduleMode"] ? _0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeScheduleTime")
+        }, ["daily" === v_483.scheduleMode ? v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeScheduleTime")
           }
-        }, [_0x4fb3b6("a-input", {
-          "attrs": {
-            "placeholder": "08:00"
+        }, [v_484("a-input", {
+          attrs: {
+            placeholder: "08:00"
           },
-          "model": {
-            "value": _0x1bbe0c["scheduleTime"],
-            "callback": function (_0xac6c16) {
-              var _0x269280 = _0x1935b0;
-              _0x1bbe0c["scheduleTime"] = "string" == typeof _0xac6c16 ? _0xac6c16["trim"]() : _0xac6c16;
+          model: {
+            value: v_483.scheduleTime,
+            callback: function (arg_565) {
+              v_483.scheduleTime = "string" == typeof arg_565 ? arg_565.trim() : arg_565;
             },
-            "expression": "scheduleTime"
+            expression: "scheduleTime"
           }
-        })], 0x1) : "weekly" === _0x1bbe0c["scheduleMode"] ? _0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeScheduleTime")
+        })], 1) : "weekly" === v_483.scheduleMode ? v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeScheduleTime")
           }
-        }, [_0x4fb3b6("a-row", {
-          "attrs": {
-            "gutter": 0x8
+        }, [v_484("a-row", {
+          attrs: {
+            gutter: 8
           }
-        }, [_0x4fb3b6("a-col", {
-          "attrs": {
-            "span": 0xd
+        }, [v_484("a-col", {
+          attrs: {
+            span: 13
           }
-        }, [_0x4fb3b6("a-select", {
-          "attrs": {
-            "mode": "multiple",
-            "placeholder": _0x1bbe0c["$t"]("customReport.runtimeScheduleWeekdays")
+        }, [v_484("a-select", {
+          attrs: {
+            mode: "multiple",
+            placeholder: v_483.$t("customReport.runtimeScheduleWeekdays")
           },
-          "model": {
-            "value": _0x1bbe0c["scheduleWeekdays"],
-            "callback": function (_0xf2c7b0) {
-              var _0x4413ac = _0x1935b0;
-              _0x1bbe0c["scheduleWeekdays"] = _0xf2c7b0;
+          model: {
+            value: v_483.scheduleWeekdays,
+            callback: function (arg_567) {
+              v_483.scheduleWeekdays = arg_567;
             },
-            "expression": "scheduleWeekdays"
+            expression: "scheduleWeekdays"
           }
-        }, _0x1bbe0c["_l"](_0x1bbe0c["weekdayOptions"], function (_0x463a6f) {
-          var _0x252832 = _0x1935b0;
-          return _0x4fb3b6("a-select-option", {
-            "key": _0x463a6f["value"],
-            "attrs": {
-              "value": _0x463a6f["value"]
+        }, v_483._l(v_483.weekdayOptions, function (arg_569) {
+          return v_484("a-select-option", {
+            key: arg_569.value,
+            attrs: {
+              value: arg_569.value
             }
-          }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x463a6f["label"]))]);
-        }), 0x1)], 0x1), _0x4fb3b6("a-col", {
-          "attrs": {
-            "span": 0xb
+          }, [v_483._v(v_483._s(arg_569.label))]);
+        }), 1)], 1), v_484("a-col", {
+          attrs: {
+            span: 11
           }
-        }, [_0x4fb3b6("a-input", {
-          "attrs": {
-            "placeholder": "08:00"
+        }, [v_484("a-input", {
+          attrs: {
+            placeholder: "08:00"
           },
-          "model": {
-            "value": _0x1bbe0c["scheduleTime"],
-            "callback": function (_0x2a9b3f) {
-              var _0x2924e8 = _0x1935b0;
-              _0x1bbe0c["scheduleTime"] = "string" == typeof _0x2a9b3f ? _0x2a9b3f["trim"]() : _0x2a9b3f;
+          model: {
+            value: v_483.scheduleTime,
+            callback: function (arg_571) {
+              v_483.scheduleTime = "string" == typeof arg_571 ? arg_571.trim() : arg_571;
             },
-            "expression": "scheduleTime"
+            expression: "scheduleTime"
           }
-        })], 0x1)], 0x1)], 0x1) : "monthly" === _0x1bbe0c["scheduleMode"] ? _0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeScheduleTime")
+        })], 1)], 1)], 1) : "monthly" === v_483.scheduleMode ? v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeScheduleTime")
           }
-        }, [_0x4fb3b6("a-row", {
-          "attrs": {
-            "gutter": 0x8
+        }, [v_484("a-row", {
+          attrs: {
+            gutter: 8
           }
-        }, [_0x4fb3b6("a-col", {
-          "attrs": {
-            "span": 0xb
+        }, [v_484("a-col", {
+          attrs: {
+            span: 11
           }
-        }, [_0x4fb3b6("a-select", {
-          "attrs": {
+        }, [v_484("a-select", {
+          attrs: {
             "show-search": "",
             "option-filter-prop": "children"
           },
-          "model": {
-            "value": _0x1bbe0c["scheduleMonthDay"],
-            "callback": function (_0x19b616) {
-              _0x1bbe0c["scheduleMonthDay"] = _0x19b616;
+          model: {
+            value: v_483.scheduleMonthDay,
+            callback: function (arg_573) {
+              v_483.scheduleMonthDay = arg_573;
             },
-            "expression": "scheduleMonthDay"
+            expression: "scheduleMonthDay"
           }
-        }, _0x1bbe0c["_l"](0x1f, function (_0x32c762) {
-          var _0x530215 = _0x1935b0;
-          return _0x4fb3b6("a-select-option", {
-            "key": _0x32c762,
-            "attrs": {
-              "value": _0x32c762
+        }, v_483._l(31, function (arg_575) {
+          return v_484("a-select-option", {
+            key: arg_575,
+            attrs: {
+              value: arg_575
             }
-          }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeDay", {
-            "day": _0x32c762
+          }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeDay", {
+            day: arg_575
           })))]);
-        }), 0x1)], 0x1), _0x4fb3b6("a-col", {
-          "attrs": {
-            "span": 0xd
+        }), 1)], 1), v_484("a-col", {
+          attrs: {
+            span: 13
           }
-        }, [_0x4fb3b6("a-input", {
-          "attrs": {
-            "placeholder": "08:00"
+        }, [v_484("a-input", {
+          attrs: {
+            placeholder: "08:00"
           },
-          "model": {
-            "value": _0x1bbe0c["scheduleTime"],
-            "callback": function (_0x4ead19) {
-              var _0x30682b = _0x1935b0;
-              _0x1bbe0c["scheduleTime"] = "string" == typeof _0x4ead19 ? _0x4ead19["trim"]() : _0x4ead19;
+          model: {
+            value: v_483.scheduleTime,
+            callback: function (arg_577) {
+              v_483.scheduleTime = "string" == typeof arg_577 ? arg_577.trim() : arg_577;
             },
-            "expression": "scheduleTime"
+            expression: "scheduleTime"
           }
-        })], 0x1)], 0x1)], 0x1) : "interval" === _0x1bbe0c["scheduleMode"] ? _0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeIntervalSeconds")
+        })], 1)], 1)], 1) : "interval" === v_483.scheduleMode ? v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeIntervalSeconds")
           }
-        }, [_0x4fb3b6("a-input-number", {
-          "staticStyle": {
-            "width": "100%"
+        }, [v_484("a-input-number", {
+          staticStyle: {
+            width: "100%"
           },
-          "attrs": {
-            "min": 0x1,
-            "max": 0x1e13380
+          attrs: {
+            min: 1,
+            max: 31536000
           },
-          "model": {
-            "value": _0x1bbe0c["eventDraft"]["intervalSeconds"],
-            "callback": function (_0x19b752) {
-              var _0x5d74b6 = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["eventDraft"], "intervalSeconds", _0x19b752);
+          model: {
+            value: v_483.eventDraft.intervalSeconds,
+            callback: function (arg_579) {
+              v_483.$set(v_483.eventDraft, "intervalSeconds", arg_579);
             },
-            "expression": "eventDraft.intervalSeconds"
+            expression: "eventDraft.intervalSeconds"
           }
-        })], 0x1) : _0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeCronExpression")
+        })], 1) : v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeCronExpression")
           }
-        }, [_0x4fb3b6("a-input", {
-          "attrs": {
-            "placeholder": _0x1bbe0c["$t"]("customReport.runtimeCronPlaceholder")
+        }, [v_484("a-input", {
+          attrs: {
+            placeholder: v_483.$t("customReport.runtimeCronPlaceholder")
           },
-          "model": {
-            "value": _0x1bbe0c["eventDraft"]["cronExpression"],
-            "callback": function (_0x523252) {
-              var _0x3d18db = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["eventDraft"], "cronExpression", "string" == typeof _0x523252 ? _0x523252["trim"]() : _0x523252);
+          model: {
+            value: v_483.eventDraft.cronExpression,
+            callback: function (arg_581) {
+              v_483.$set(v_483.eventDraft, "cronExpression", "string" == typeof arg_581 ? arg_581.trim() : arg_581);
             },
-            "expression": "eventDraft.cronExpression"
+            expression: "eventDraft.cronExpression"
           }
-        })], 0x1)], 0x1)], 0x1), _0x4fb3b6("div", {
-          "staticClass": "event-form-hint"
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeScheduleHint")))]), _0x4fb3b6("a-row", {
-          "attrs": {
-            "gutter": 0xc
+        })], 1)], 1)], 1), v_484("div", {
+          staticClass: "event-form-hint"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeScheduleHint")))]), v_484("a-row", {
+          attrs: {
+            gutter: 12
           }
-        }, [_0x4fb3b6("a-col", {
-          "attrs": {
-            "span": 0xe
+        }, [v_484("a-col", {
+          attrs: {
+            span: 14
           }
-        }, [_0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeTimeZone")
+        }, [v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeTimeZone")
           }
-        }, [_0x4fb3b6("a-select", {
-          "attrs": {
+        }, [v_484("a-select", {
+          attrs: {
             "show-search": "",
             "allow-clear": "",
             "option-filter-prop": "children",
-            "dropdown-match-select-width": !0x1,
-            "placeholder": _0x1bbe0c["$t"]("customReport.runtimeTimeZonePlaceholder")
+            "dropdown-match-select-width": !1,
+            placeholder: v_483.$t("customReport.runtimeTimeZonePlaceholder")
           },
-          "model": {
-            "value": _0x1bbe0c["eventDraft"]["timeZone"],
-            "callback": function (_0x3b06a0) {
-              var _0x296a8c = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["eventDraft"], "timeZone", _0x3b06a0);
+          model: {
+            value: v_483.eventDraft.timeZone,
+            callback: function (arg_583) {
+              v_483.$set(v_483.eventDraft, "timeZone", arg_583);
             },
-            "expression": "eventDraft.timeZone"
+            expression: "eventDraft.timeZone"
           }
-        }, _0x1bbe0c["_l"](_0x1bbe0c["timeZoneOptions"], function (_0x32edce) {
-          var _0x27f334 = _0x1935b0;
-          return _0x4fb3b6("a-select-option", {
-            "key": _0x32edce["value"],
-            "attrs": {
-              "value": _0x32edce["value"]
+        }, v_483._l(v_483.timeZoneOptions, function (arg_585) {
+          return v_484("a-select-option", {
+            key: arg_585.value,
+            attrs: {
+              value: arg_585.value
             }
-          }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x32edce["label"]))]);
-        }), 0x1)], 0x1)], 0x1), _0x4fb3b6("a-col", {
-          "attrs": {
-            "span": 0xa
+          }, [v_483._v(v_483._s(arg_585.label))]);
+        }), 1)], 1)], 1), v_484("a-col", {
+          attrs: {
+            span: 10
           }
-        }, [_0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimePeriod")
+        }, [v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimePeriod")
           }
-        }, [_0x4fb3b6("a-select", {
-          "attrs": {
-            "dropdown-match-select-width": !0x1
+        }, [v_484("a-select", {
+          attrs: {
+            "dropdown-match-select-width": !1
           },
-          "model": {
-            "value": _0x1bbe0c["eventPeriodOffset"],
-            "callback": function (_0xc0e178) {
-              var _0x3525fa = _0x1935b0;
-              _0x1bbe0c["eventPeriodOffset"] = _0xc0e178;
+          model: {
+            value: v_483.eventPeriodOffset,
+            callback: function (arg_587) {
+              v_483.eventPeriodOffset = arg_587;
             },
-            "expression": "eventPeriodOffset"
+            expression: "eventPeriodOffset"
           }
-        }, [_0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": 0x0
+        }, [v_484("a-select-option", {
+          attrs: {
+            value: 0
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimePeriodCurrent")))]), _0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": -0x1
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimePeriodCurrent")))]), v_484("a-select-option", {
+          attrs: {
+            value: -1
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimePeriodPrevious")))]), [0x0, -0x1]["includes"](_0x1bbe0c["eventPeriodOffset"]) ? _0x1bbe0c["_e"]() : _0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": _0x1bbe0c["eventPeriodOffset"]
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimePeriodPrevious")))]), [0, -1].includes(v_483.eventPeriodOffset) ? v_483._e() : v_484("a-select-option", {
+          attrs: {
+            value: v_483.eventPeriodOffset
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimePeriodOffsetBy", {
-          "n": _0x1bbe0c["eventPeriodOffset"]
-        })))])], 0x1)], 0x1)], 0x1)], 0x1), _0x4fb3b6("div", {
-          "staticClass": "event-form-hint"
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimePeriodHint")))]), _0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeOutputFormat")
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimePeriodOffsetBy", {
+          n: v_483.eventPeriodOffset
+        })))])], 1)], 1)], 1)], 1), v_484("div", {
+          staticClass: "event-form-hint"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimePeriodHint")))]), v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeOutputFormat")
           }
-        }, [_0x4fb3b6("a-select", {
-          "attrs": {
-            "mode": "multiple"
+        }, [v_484("a-select", {
+          attrs: {
+            mode: "multiple"
           },
-          "model": {
-            "value": _0x1bbe0c["eventFormats"],
-            "callback": function (_0x5b857f) {
-              var _0x1ae404 = _0x1935b0;
-              _0x1bbe0c["eventFormats"] = _0x5b857f;
+          model: {
+            value: v_483.eventFormats,
+            callback: function (arg_589) {
+              v_483.eventFormats = arg_589;
             },
-            "expression": "eventFormats"
+            expression: "eventFormats"
           }
-        }, [_0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": "xlsx"
+        }, [v_484("a-select-option", {
+          attrs: {
+            value: "xlsx"
           }
-        }, [_0x1bbe0c["_v"]("Excel")]), _0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": "csv"
+        }, [v_483._v("Excel")]), v_484("a-select-option", {
+          attrs: {
+            value: "csv"
           }
-        }, [_0x1bbe0c["_v"]("CSV")]), _0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": "json"
+        }, [v_483._v("CSV")]), v_484("a-select-option", {
+          attrs: {
+            value: "json"
           }
-        }, [_0x1bbe0c["_v"]("JSON")]), _0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": "html"
+        }, [v_483._v("JSON")]), v_484("a-select-option", {
+          attrs: {
+            value: "html"
           }
-        }, [_0x1bbe0c["_v"]("HTML")]), _0x4fb3b6("a-select-option", {
-          "attrs": {
-            "value": "pdf"
+        }, [v_483._v("HTML")]), v_484("a-select-option", {
+          attrs: {
+            value: "pdf"
           }
-        }, [_0x1bbe0c["_v"]("PDF")])], 0x1)], 0x1), "output" === _0x1bbe0c["eventDraft"]["eventType"] ? _0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeRecipients")
+        }, [v_483._v("PDF")])], 1)], 1), "output" === v_483.eventDraft.eventType ? v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeRecipients")
           }
-        }, [_0x4fb3b6("a-input", {
-          "attrs": {
-            "placeholder": _0x1bbe0c["$t"]("customReport.runtimeRecipientsPlaceholder")
+        }, [v_484("a-input", {
+          attrs: {
+            placeholder: v_483.$t("customReport.runtimeRecipientsPlaceholder")
           },
-          "model": {
-            "value": _0x1bbe0c["eventDraft"]["recipients"],
-            "callback": function (_0x220109) {
-              var _0x4f1726 = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["eventDraft"], "recipients", "string" == typeof _0x220109 ? _0x220109["trim"]() : _0x220109);
+          model: {
+            value: v_483.eventDraft.recipients,
+            callback: function (arg_591) {
+              v_483.$set(v_483.eventDraft, "recipients", "string" == typeof arg_591 ? arg_591.trim() : arg_591);
             },
-            "expression": "eventDraft.recipients"
+            expression: "eventDraft.recipients"
           }
-        })], 0x1) : _0x1bbe0c["_e"](), "fill" === _0x1bbe0c["eventDraft"]["eventType"] ? _0x4fb3b6("a-form-item", {
-          "attrs": {
-            "label": _0x1bbe0c["$t"]("customReport.runtimeFillOutputFile"),
-            "required": ""
+        })], 1) : v_483._e(), "fill" === v_483.eventDraft.eventType ? v_484("a-form-item", {
+          attrs: {
+            label: v_483.$t("customReport.runtimeFillOutputFile"),
+            required: ""
           }
-        }, [_0x4fb3b6("a-input", {
-          "attrs": {
-            "placeholder": _0x1bbe0c["$t"]("customReport.runtimeFillOutputFileHint")
+        }, [v_484("a-input", {
+          attrs: {
+            placeholder: v_483.$t("customReport.runtimeFillOutputFileHint")
           },
-          "model": {
-            "value": _0x1bbe0c["fillTargetPath"],
-            "callback": function (_0x3edd7b) {
-              var _0x5a09a9 = _0x1935b0;
-              _0x1bbe0c["fillTargetPath"] = "string" == typeof _0x3edd7b ? _0x3edd7b["trim"]() : _0x3edd7b;
+          model: {
+            value: v_483.fillTargetPath,
+            callback: function (arg_593) {
+              v_483.fillTargetPath = "string" == typeof arg_593 ? arg_593.trim() : arg_593;
             },
-            "expression": "fillTargetPath"
+            expression: "fillTargetPath"
           }
-        })], 0x1) : _0x1bbe0c["_e"](), _0x4fb3b6("a-form-item", [_0x4fb3b6("template", {
-          "slot": "label"
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeEventConfigJson")) + " "), _0x4fb3b6("a-icon", {
-          "staticClass": "json-help-trigger",
-          "attrs": {
-            "type": "question-circle",
-            "title": _0x1bbe0c["$t"]("customReport.runtimeViewDetail")
+        })], 1) : v_483._e(), v_484("a-form-item", [v_484("template", {
+          slot: "label"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeEventConfigJson")) + " "), v_484("a-icon", {
+          staticClass: "json-help-trigger",
+          attrs: {
+            type: "question-circle",
+            title: v_483.$t("customReport.runtimeViewDetail")
           },
-          "on": {
-            "click": function (_0x5f4e99) {
-              var _0x20cf98 = _0x1935b0;
-              return _0x1bbe0c["openJsonHelp"]("event");
+          on: {
+            click: function (arg_595) {
+              return v_483.openJsonHelp("event");
             }
           }
-        })], 0x1), _0x4fb3b6("a-textarea", {
-          "attrs": {
-            "rows": 0x3,
-            "placeholder": _0x1bbe0c["$t"]("customReport.runtimeEventConfigPlaceholder")
+        })], 1), v_484("a-textarea", {
+          attrs: {
+            rows: 3,
+            placeholder: v_483.$t("customReport.runtimeEventConfigPlaceholder")
           },
-          "model": {
-            "value": _0x1bbe0c["eventDraft"]["config"],
-            "callback": function (_0x2a6f0b) {
-              var _0x5014f1 = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["eventDraft"], "config", "string" == typeof _0x2a6f0b ? _0x2a6f0b["trim"]() : _0x2a6f0b);
+          model: {
+            value: v_483.eventDraft.config,
+            callback: function (arg_597) {
+              v_483.$set(v_483.eventDraft, "config", "string" == typeof arg_597 ? arg_597.trim() : arg_597);
             },
-            "expression": "eventDraft.config"
+            expression: "eventDraft.config"
           }
-        })], 0x2), _0x4fb3b6("a-checkbox", {
-          "model": {
-            "value": _0x1bbe0c["eventDraft"]["enabled"],
-            "callback": function (_0x3b0bc2) {
-              var _0x5ddfa2 = _0x1935b0;
-              _0x1bbe0c["$set"](_0x1bbe0c["eventDraft"], "enabled", _0x3b0bc2);
+        })], 2), v_484("a-checkbox", {
+          model: {
+            value: v_483.eventDraft.enabled,
+            callback: function (arg_599) {
+              v_483.$set(v_483.eventDraft, "enabled", arg_599);
             },
-            "expression": "eventDraft.enabled"
+            expression: "eventDraft.enabled"
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeEnable")))])], 0x1)], 0x1), _0x4fb3b6("a-modal", {
-          "attrs": {
-            "title": _0x1bbe0c["$t"]("event" === _0x1bbe0c["jsonHelpTarget"] ? "customReport.runtimeJsonHelpTitleEvent" : "customReport.runtimeJsonHelpTitleRun"),
-            "footer": null,
-            "width": "min(640px, calc(100vw - 32px))",
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeEnable")))])], 1)], 1), v_484("a-modal", {
+          attrs: {
+            title: v_483.$t("event" === v_483.jsonHelpTarget ? "customReport.runtimeJsonHelpTitleEvent" : "customReport.runtimeJsonHelpTitleRun"),
+            footer: null,
+            width: "min(640px, calc(100vw - 32px))",
             "wrap-class-name": "custom-report-dialog"
           },
-          "model": {
-            "value": _0x1bbe0c["jsonHelpVisible"],
-            "callback": function (_0x1dabd4) {
-              var _0x522ce7 = _0x1935b0;
-              _0x1bbe0c["jsonHelpVisible"] = _0x1dabd4;
+          model: {
+            value: v_483.jsonHelpVisible,
+            callback: function (arg_601) {
+              v_483.jsonHelpVisible = arg_601;
             },
-            "expression": "jsonHelpVisible"
+            expression: "jsonHelpVisible"
           }
-        }, [_0x4fb3b6("div", {
-          "staticClass": "json-help-body"
-        }, ["event" === _0x1bbe0c["jsonHelpTarget"] ? [_0x4fb3b6("h4", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonPurpose")))]), _0x4fb3b6("p", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonPurposeEvent")))]), _0x4fb3b6("h4", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonFieldDesc")))]), _0x4fb3b6("ul", [_0x4fb3b6("li", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonFieldDescEvent1")))]), _0x4fb3b6("li", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonFieldDescEvent2")))]), _0x4fb3b6("li", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonFieldDescEvent3")))])]), _0x4fb3b6("h4", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonExample")))]), _0x1bbe0c["jsonHelpExampleText"] ? [_0x4fb3b6("p", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonExampleEvent")))]), _0x4fb3b6("pre", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["jsonHelpExampleText"]))])] : [_0x4fb3b6("p", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonNoParamsEvent")))])]] : [_0x4fb3b6("h4", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonPurpose")))]), _0x4fb3b6("p", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonPurposeRun")))]), _0x4fb3b6("h4", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonPriority")))]), _0x4fb3b6("p", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonPriorityDesc")))]), _0x4fb3b6("h4", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonFieldDesc")))]), _0x4fb3b6("ul", [_0x4fb3b6("li", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonFieldDescRun1")))]), _0x4fb3b6("li", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonFieldDescRun2")))])]), _0x4fb3b6("h4", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonExample")))]), _0x1bbe0c["jsonHelpExampleText"] ? [_0x4fb3b6("p", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonExampleRun")))]), _0x4fb3b6("pre", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["jsonHelpExampleText"]))])] : [_0x4fb3b6("p", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonNoParamsRun")))]), _0x4fb3b6("pre", [_0x1bbe0c["_v"]("{ \"periodOffset\": -1 }")])]], _0x4fb3b6("h4", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonParamDetail")))]), _0x4fb3b6("div", {
-          "staticClass": "json-help-params"
-        }, [_0x4fb3b6("div", {
-          "staticClass": "json-help-param"
-        }, [_0x4fb3b6("div", {
-          "staticClass": "json-help-param-head"
-        }, [_0x4fb3b6("b", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonPeriodOffset")))]), _0x4fb3b6("span", {
-          "staticClass": "json-help-param-name"
-        }, [_0x1bbe0c["_v"]("periodOffset")]), _0x4fb3b6("a-tag", {
-          "staticClass": "json-help-param-tag",
-          "attrs": {
-            "color": "cyan"
+        }, [v_484("div", {
+          staticClass: "json-help-body"
+        }, ["event" === v_483.jsonHelpTarget ? [v_484("h4", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonPurpose")))]), v_484("p", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonPurposeEvent")))]), v_484("h4", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonFieldDesc")))]), v_484("ul", [v_484("li", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonFieldDescEvent1")))]), v_484("li", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonFieldDescEvent2")))]), v_484("li", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonFieldDescEvent3")))])]), v_484("h4", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonExample")))]), v_483.jsonHelpExampleText ? [v_484("p", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonExampleEvent")))]), v_484("pre", [v_483._v(v_483._s(v_483.jsonHelpExampleText))])] : [v_484("p", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonNoParamsEvent")))])]] : [v_484("h4", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonPurpose")))]), v_484("p", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonPurposeRun")))]), v_484("h4", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonPriority")))]), v_484("p", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonPriorityDesc")))]), v_484("h4", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonFieldDesc")))]), v_484("ul", [v_484("li", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonFieldDescRun1")))]), v_484("li", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonFieldDescRun2")))])]), v_484("h4", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonExample")))]), v_483.jsonHelpExampleText ? [v_484("p", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonExampleRun")))]), v_484("pre", [v_483._v(v_483._s(v_483.jsonHelpExampleText))])] : [v_484("p", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonNoParamsRun")))]), v_484("pre", [v_483._v("{ \"periodOffset\": -1 }")])]], v_484("h4", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonParamDetail")))]), v_484("div", {
+          staticClass: "json-help-params"
+        }, [v_484("div", {
+          staticClass: "json-help-param"
+        }, [v_484("div", {
+          staticClass: "json-help-param-head"
+        }, [v_484("b", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonPeriodOffset")))]), v_484("span", {
+          staticClass: "json-help-param-name"
+        }, [v_483._v("periodOffset")]), v_484("a-tag", {
+          staticClass: "json-help-param-tag",
+          attrs: {
+            color: "cyan"
           }
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonBuiltin")))])], 0x1), _0x4fb3b6("div", {
-          "staticClass": "json-help-param-desc"
-        }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonPeriodOffsetDesc")))])]), _0x1bbe0c["_l"](_0x1bbe0c["runParameterDefinitions"], function (_0x27734f) {
-          var _0x3af333 = _0x1935b0;
-          return _0x4fb3b6("div", {
-            "key": _0x27734f["name"],
-            "staticClass": "json-help-param"
-          }, [_0x4fb3b6("div", {
-            "staticClass": "json-help-param-head"
-          }, [_0x4fb3b6("b", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x27734f["label"] || _0x27734f["name"]))]), _0x4fb3b6("span", {
-            "staticClass": "json-help-param-name"
-          }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x27734f["name"]))]), _0x27734f["required"] ? _0x4fb3b6("a-tag", {
-            "staticClass": "json-help-param-tag",
-            "attrs": {
-              "color": "red"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonBuiltin")))])], 1), v_484("div", {
+          staticClass: "json-help-param-desc"
+        }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonPeriodOffsetDesc")))])]), v_483._l(v_483.runParameterDefinitions, function (arg_603) {
+          return v_484("div", {
+            key: arg_603.name,
+            staticClass: "json-help-param"
+          }, [v_484("div", {
+            staticClass: "json-help-param-head"
+          }, [v_484("b", [v_483._v(v_483._s(arg_603.label || arg_603.name))]), v_484("span", {
+            staticClass: "json-help-param-name"
+          }, [v_483._v(v_483._s(arg_603.name))]), arg_603.required ? v_484("a-tag", {
+            staticClass: "json-help-param-tag",
+            attrs: {
+              color: "red"
             }
-          }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeRequired")))]) : _0x1bbe0c["_e"]()], 0x1), _0x4fb3b6("div", {
-            "staticClass": "json-help-param-desc"
-          }, [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonType")) + _0x1bbe0c["_s"](_0x1bbe0c["parameterTypeText"](_0x27734f["type"]))), Array["isArray"](_0x27734f["options"]) && _0x27734f["options"]["length"] ? [_0x1bbe0c["_v"]("；" + _0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonOptions")) + _0x1bbe0c["_s"](_0x1bbe0c["parameterOptionsText"](_0x27734f)))] : _0x1bbe0c["_e"](), void 0x0 !== _0x1bbe0c["parameterDefault"](_0x27734f) && "" !== _0x1bbe0c["parameterDefault"](_0x27734f) ? [_0x1bbe0c["_v"]("；" + _0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonDefault")) + _0x1bbe0c["_s"](_0x1bbe0c["parameterDefault"](_0x27734f)))] : _0x1bbe0c["_e"]()], 0x2)]);
-        })], 0x2), _0x1bbe0c["runParameterDefinitions"]["length"] ? _0x1bbe0c["_e"]() : _0x4fb3b6("p", [_0x1bbe0c["_v"](_0x1bbe0c["_s"](_0x1bbe0c["$t"]("customReport.runtimeJsonNoCustomParams")))])], 0x2)])], 0x1);
-      }, [], !0x1, null, "616412b6", null);
-    _0x1eff42["a"] = _0x25a8c2["exports"];
+          }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeRequired")))]) : v_483._e()], 1), v_484("div", {
+            staticClass: "json-help-param-desc"
+          }, [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonType")) + v_483._s(v_483.parameterTypeText(arg_603.type))), Array.isArray(arg_603.options) && arg_603.options.length ? [v_483._v("；" + v_483._s(v_483.$t("customReport.runtimeJsonOptions")) + v_483._s(v_483.parameterOptionsText(arg_603)))] : v_483._e(), void 0 !== v_483.parameterDefault(arg_603) && "" !== v_483.parameterDefault(arg_603) ? [v_483._v("；" + v_483._s(v_483.$t("customReport.runtimeJsonDefault")) + v_483._s(v_483.parameterDefault(arg_603)))] : v_483._e()], 2)]);
+        })], 2), v_483.runParameterDefinitions.length ? v_483._e() : v_484("p", [v_483._v(v_483._s(v_483.$t("customReport.runtimeJsonNoCustomParams")))])], 2)])], 1);
+      }, [], !1, null, "616412b6", null);
+    arg_150.a = v_162.exports;
   },
-  "81fe": function (_0x3ae087, _0x1bc35e, _0x3eea02) {},
-  "b6fc": function (_0x20a696, _0x28a892, _0x388077) {
+  "81fe": function (arg_605, arg_606, arg_607) {},
+  b6fc: function (arg_611, arg_612, arg_613) {
     'use strict';
 
-    var _0x123943 = a21_0x352dd2;
-    _0x388077("b0c0"), _0x388077("498a");
-    var _0x50160e = _0x388077("5530"),
-      _0x3ff47a = _0x388077("c7eb"),
-      _0x422f61 = _0x388077("1da1"),
-      _0x3a0277 = (_0x388077("d9e2"), _0x388077("99af"), _0x388077("7db0"), _0x388077("a9e3"), _0x388077("d3b7"), _0x388077("0643"), _0x388077("fffc"), _0x388077("41b1")),
-      _0x4b535e = (_0x388077("8ea8"), {
-        "name": "CustomReportDataSourceManager",
-        "data": function () {
-          var _0x136431 = _0x123943;
+    arg_613("b0c0"), arg_613("498a");
+    var v_614 = arg_613("5530"),
+      v_615 = arg_613("c7eb"),
+      v_616 = arg_613("1da1"),
+      v_617 = (arg_613("d9e2"), arg_613("99af"), arg_613("7db0"), arg_613("a9e3"), arg_613("d3b7"), arg_613("0643"), arg_613("fffc"), arg_613("41b1")),
+      v_618 = (arg_613("8ea8"), {
+        name: "CustomReportDataSourceManager",
+        data: function () {
           return {
-            "visible": !0x1,
-            "formVisible": !0x1,
-            "loading": !0x1,
-            "saving": !0x1,
-            "testing": !0x1,
-            "sources": [],
-            "drivers": [],
-            "draft": {
-              "name": "",
-              "driver": "mysql",
-              "version": "2",
-              "host": "",
-              "port": "",
-              "database": "",
-              "schema": "",
-              "username": "",
-              "password": "",
-              "filePath": "",
-              "enabled": !0x0
+            visible: !1,
+            formVisible: !1,
+            loading: !1,
+            saving: !1,
+            testing: !1,
+            sources: [],
+            drivers: [],
+            draft: {
+              name: "",
+              driver: "mysql",
+              version: "2",
+              host: "",
+              port: "",
+              database: "",
+              schema: "",
+              username: "",
+              password: "",
+              filePath: "",
+              enabled: !0
             },
-            "editingUuid": "",
-            "testState": "",
-            "testMessage": ""
+            editingUuid: "",
+            testState: "",
+            testMessage: ""
           };
         },
-        "computed": {
-          "columns": function () {
-            var _0x3bb4a3 = _0x123943;
+        computed: {
+          columns: function () {
             return [{
-              "title": this["$t"]("customReport.dataSourceName"),
-              "dataIndex": "name",
-              "key": "name"
+              title: this.$t("customReport.dataSourceName"),
+              dataIndex: "name",
+              key: "name"
             }, {
-              "title": this["$t"]("customReport.dataSourceType"),
-              "dataIndex": "driver",
-              "key": "driver",
-              "scopedSlots": {
-                "customRender": "driver"
+              title: this.$t("customReport.dataSourceType"),
+              dataIndex: "driver",
+              key: "driver",
+              scopedSlots: {
+                customRender: "driver"
               },
-              "width": 0x78
+              width: 120
             }, {
-              "title": this["$t"]("customReport.dataSourceEndpoint"),
-              "key": "endpoint",
-              "scopedSlots": {
-                "customRender": "endpoint"
+              title: this.$t("customReport.dataSourceEndpoint"),
+              key: "endpoint",
+              scopedSlots: {
+                customRender: "endpoint"
               }
             }, {
-              "title": this["$t"]("customReport.dataSourceStatus"),
-              "dataIndex": "enabled",
-              "key": "enabled",
-              "scopedSlots": {
-                "customRender": "enabled"
+              title: this.$t("customReport.dataSourceStatus"),
+              dataIndex: "enabled",
+              key: "enabled",
+              scopedSlots: {
+                customRender: "enabled"
               },
-              "width": 0x5a
+              width: 90
             }, {
-              "title": this["$t"]("customReport.operation"),
-              "key": "actions",
-              "scopedSlots": {
-                "customRender": "actions"
+              title: this.$t("customReport.operation"),
+              key: "actions",
+              scopedSlots: {
+                customRender: "actions"
               },
-              "width": 0x91
+              width: 145
             }];
           }
         },
-        "methods": {
-          "open": function () {
-            var _0x453b4c = _0x123943,
-              _0x1a86fc = this;
-            return Object(_0x422f61["a"])(Object(_0x3ff47a["a"])()["mark"](function _0xb5357d() {
-              return Object(_0x3ff47a["a"])()["wrap"](function (_0xac225) {
-                var _0x5bc3a2 = a21_0x44d0;
-                for (;;) switch (_0xac225["prev"] = _0xac225["next"]) {
-                  case 0x0:
-                    return _0x1a86fc["visible"] = !0x0, _0xac225["next"] = 0x3, _0x1a86fc["load"]();
-                  case 0x3:
+        methods: {
+          open: function () {
+            var v_631 = this;
+            return Object(v_616.a)(Object(v_615.a)().mark(function v_633() {
+              return Object(v_615.a)().wrap(function (arg_635) {
+                for (;;) switch (arg_635.prev = arg_635.next) {
+                  case 0:
+                    return v_631.visible = !0, arg_635.next = 3, v_631.load();
+                  case 3:
                   case "end":
-                    return _0xac225["stop"]();
+                    return arg_635.stop();
                 }
-              }, _0xb5357d);
+              }, v_633);
             }))();
           },
-          "close": function () {
-            var _0x5dd370 = _0x123943;
-            this["visible"] = !0x1, this["formVisible"] = !0x1;
+          close: function () {
+            this.visible = !1, this.formVisible = !1;
           },
-          "load": function () {
-            var _0x533f8b = _0x123943,
-              _0x30dadb = this;
-            return Object(_0x422f61["a"])(Object(_0x3ff47a["a"])()["mark"](function _0x225c59() {
-              var _0x317183 = _0x533f8b,
-                _0x2467dc,
-                _0x390436;
-              return Object(_0x3ff47a["a"])()["wrap"](function (_0x5dc520) {
-                var _0x1d291c = _0x317183;
-                for (;;) switch (_0x5dc520["prev"] = _0x5dc520["next"]) {
-                  case 0x0:
-                    return _0x30dadb["loading"] = !0x0, _0x5dc520["prev"] = 0x1, _0x5dc520["next"] = 0x4, Object(_0x3a0277["u"])();
-                  case 0x4:
-                    if (_0x2467dc = _0x5dc520["sent"], (_0x390436 = _0x2467dc && _0x2467dc["data"]) && 0x0 === Number(_0x390436["code"])) {
-                      _0x5dc520["next"] = 0x8;
+          load: function () {
+            var v_637 = this;
+            return Object(v_616.a)(Object(v_615.a)().mark(function v_639() {
+              var v_640, v_641;
+              return Object(v_615.a)().wrap(function (arg_645) {
+                for (;;) switch (arg_645.prev = arg_645.next) {
+                  case 0:
+                    return v_637.loading = !0, arg_645.prev = 1, arg_645.next = 4, Object(v_617.u)();
+                  case 4:
+                    if (v_640 = arg_645.sent, (v_641 = v_640 && v_640.data) && 0 === Number(v_641.code)) {
+                      arg_645.next = 8;
                       break;
                     }
-                    throw new Error(_0x390436 && _0x390436["error"] ? _0x390436["error"] : _0x30dadb["$t"]("customReport.operationFailed"));
-                  case 0x8:
-                    _0x30dadb["sources"] = Array["isArray"](_0x390436["sources"]) ? _0x390436["sources"] : [], _0x30dadb["drivers"] = Array["isArray"](_0x390436["drivers"]) ? _0x390436["drivers"] : [], _0x5dc520["next"] = 0xf;
+                    throw new Error(v_641 && v_641.error ? v_641.error : v_637.$t("customReport.operationFailed"));
+                  case 8:
+                    v_637.sources = Array.isArray(v_641.sources) ? v_641.sources : [], v_637.drivers = Array.isArray(v_641.drivers) ? v_641.drivers : [], arg_645.next = 15;
                     break;
-                  case 0xc:
-                    _0x5dc520["prev"] = 0xc, _0x5dc520["t0"] = _0x5dc520["catch"](0x1), _0x30dadb["$message"]["error"](_0x5dc520["t0"]["message"] || _0x30dadb["$t"]("customReport.operationFailed"));
-                  case 0xf:
-                    return _0x5dc520["prev"] = 0xf, _0x30dadb["loading"] = !0x1, _0x5dc520["finish"](0xf);
-                  case 0x12:
+                  case 12:
+                    arg_645.prev = 12, arg_645.t0 = arg_645.catch(1), v_637.$message.error(arg_645.t0.message || v_637.$t("customReport.operationFailed"));
+                  case 15:
+                    return arg_645.prev = 15, v_637.loading = !1, arg_645.finish(15);
+                  case 18:
                   case "end":
-                    return _0x5dc520["stop"]();
+                    return arg_645.stop();
                 }
-              }, _0x225c59, null, [[0x1, 0xc, 0xf, 0x12]]);
+              }, v_639, null, [[1, 12, 15, 18]]);
             }))();
           },
-          "openCreate": function () {
-            var _0x63b27a = _0x123943;
-            this["editingUuid"] = "", this["draft"] = {
-              "name": "",
-              "driver": "mysql",
-              "version": "2",
-              "host": "",
-              "port": "",
-              "database": "",
-              "schema": "",
-              "username": "",
-              "password": "",
-              "filePath": "",
-              "enabled": !0x0
-            }, this["resetTest"](), this["formVisible"] = !0x0;
+          openCreate: function () {
+            this.editingUuid = "", this.draft = {
+              name: "",
+              driver: "mysql",
+              version: "2",
+              host: "",
+              port: "",
+              database: "",
+              schema: "",
+              username: "",
+              password: "",
+              filePath: "",
+              enabled: !0
+            }, this.resetTest(), this.formVisible = !0;
           },
-          "openEdit": function (_0x355fff) {
-            var _0x18942b = _0x123943;
-            this["editingUuid"] = _0x355fff["uuid"], this["draft"] = Object(_0x50160e["a"])(Object(_0x50160e["a"])(Object(_0x50160e["a"])({}, {
-              "name": "",
-              "driver": "mysql",
-              "version": "2",
-              "host": "",
-              "port": "",
-              "database": "",
-              "schema": "",
-              "username": "",
-              "password": "",
-              "filePath": "",
-              "enabled": !0x0
-            }), _0x355fff), {}, {
-              "password": ""
-            }), this["resetTest"](), this["formVisible"] = !0x0;
+          openEdit: function (arg_647) {
+            this.editingUuid = arg_647.uuid, this.draft = Object(v_614.a)(Object(v_614.a)(Object(v_614.a)({}, {
+              name: "",
+              driver: "mysql",
+              version: "2",
+              host: "",
+              port: "",
+              database: "",
+              schema: "",
+              username: "",
+              password: "",
+              filePath: "",
+              enabled: !0
+            }), arg_647), {}, {
+              password: ""
+            }), this.resetTest(), this.formVisible = !0;
           },
-          "changeDriver": function () {
-            var _0x22338e = _0x123943;
-            this["resetTest"]();
+          changeDriver: function () {
+            this.resetTest();
           },
-          "resetTest": function () {
-            var _0x59a718 = _0x123943;
-            this["testState"] = "", this["testMessage"] = "";
+          resetTest: function () {
+            this.testState = "", this.testMessage = "";
           },
-          "resetDraft": function () {
-            var _0x192c09 = _0x123943;
-            this["formVisible"] = !0x1, this["draft"] = {
-              "name": "",
-              "driver": "mysql",
-              "version": "2",
-              "host": "",
-              "port": "",
-              "database": "",
-              "schema": "",
-              "username": "",
-              "password": "",
-              "filePath": "",
-              "enabled": !0x0
-            }, this["editingUuid"] = "", this["resetTest"]();
+          resetDraft: function () {
+            this.formVisible = !1, this.draft = {
+              name: "",
+              driver: "mysql",
+              version: "2",
+              host: "",
+              port: "",
+              database: "",
+              schema: "",
+              username: "",
+              password: "",
+              filePath: "",
+              enabled: !0
+            }, this.editingUuid = "", this.resetTest();
           },
-          "payload": function () {
-            var _0x104c2f = _0x123943;
-            return Object(_0x50160e["a"])(Object(_0x50160e["a"])({}, this["draft"]), {}, {
-              "uuid": this["editingUuid"]
+          payload: function () {
+            return Object(v_614.a)(Object(v_614.a)({}, this.draft), {}, {
+              uuid: this.editingUuid
             });
           },
-          "defaultPort": function (_0x2dd2b5, _0x531df8) {
-            var _0x23475a = _0x123943;
-            return "influxdb" === _0x2dd2b5 ? "3" === _0x531df8 ? "8181" : "8086" : {
-              "mysql": "3306",
-              "postgres": "5432",
-              "sqlserver": "1433",
-              "clickhouse": "9000",
-              "taos": "6041"
-            }[_0x2dd2b5] || "";
+          defaultPort: function (arg_649, arg_650) {
+            return "influxdb" === arg_649 ? "3" === arg_650 ? "8181" : "8086" : {
+              mysql: "3306",
+              postgres: "5432",
+              sqlserver: "1433",
+              clickhouse: "9000",
+              taos: "6041"
+            }[arg_649] || "";
           },
-          "validate": function () {
-            var _0x3c229f = _0x123943;
-            if (!this["draft"]["name"]) return this["$t"]("customReport.dataSourceNameRequired");
-            if ("sqlite" === this["draft"]["driver"]) {
-              if (!this["draft"]["filePath"]) return this["$t"]("customReport.dataSourceFilePathRequired");
+          validate: function () {
+            if (!this.draft.name) return this.$t("customReport.dataSourceNameRequired");
+            if ("sqlite" === this.draft.driver) {
+              if (!this.draft.filePath) return this.$t("customReport.dataSourceFilePathRequired");
             } else {
-              if ("influxdb" === this["draft"]["driver"]) {
-                if (!this["draft"]["host"] || !this["draft"]["database"] || "3" !== this["draft"]["version"] && !this["draft"]["schema"] || !this["draft"]["password"] && !this["editingUuid"]) return this["$t"]("customReport.dataSourceInfluxRequired");
+              if ("influxdb" === this.draft.driver) {
+                if (!this.draft.host || !this.draft.database || "3" !== this.draft.version && !this.draft.schema || !this.draft.password && !this.editingUuid) return this.$t("customReport.dataSourceInfluxRequired");
               } else {
-                if (!this["draft"]["host"] || !this["draft"]["database"]) return this["$t"]("customReport.dataSourceHostDbRequired");
+                if (!this.draft.host || !this.draft.database) return this.$t("customReport.dataSourceHostDbRequired");
               }
             }
             return "";
           },
-          "testConnection": function () {
-            var _0x2eb3d3 = _0x123943,
-              _0x5220de = this;
-            return Object(_0x422f61["a"])(Object(_0x3ff47a["a"])()["mark"](function _0x342555() {
-              var _0x35b218 = _0x2eb3d3,
-                _0x5667c2,
-                _0x3ee805,
-                _0x29618a;
-              return Object(_0x3ff47a["a"])()["wrap"](function (_0x444fef) {
-                var _0x28e267 = _0x35b218;
-                for (;;) switch (_0x444fef["prev"] = _0x444fef["next"]) {
-                  case 0x0:
-                    if (!(_0x5667c2 = _0x5220de["validate"]())) {
-                      _0x444fef["next"] = 0x4;
+          testConnection: function () {
+            var v_653 = this;
+            return Object(v_616.a)(Object(v_615.a)().mark(function v_655() {
+              var v_656, v_657, v_658;
+              return Object(v_615.a)().wrap(function (arg_663) {
+                for (;;) switch (arg_663.prev = arg_663.next) {
+                  case 0:
+                    if (!(v_656 = v_653.validate())) {
+                      arg_663.next = 4;
                       break;
                     }
-                    return _0x5220de["$message"]["warning"](_0x5667c2), _0x444fef["abrupt"]("return");
-                  case 0x4:
-                    return _0x5220de["testing"] = !0x0, _0x5220de["resetTest"](), _0x444fef["prev"] = 0x6, _0x444fef["next"] = 0x9, Object(_0x3a0277["H"])(_0x5220de["payload"]());
-                  case 0x9:
-                    if (_0x3ee805 = _0x444fef["sent"], (_0x29618a = _0x3ee805 && _0x3ee805["data"]) && 0x0 === Number(_0x29618a["code"])) {
-                      _0x444fef["next"] = 0xd;
+                    return v_653.$message.warning(v_656), arg_663.abrupt("return");
+                  case 4:
+                    return v_653.testing = !0, v_653.resetTest(), arg_663.prev = 6, arg_663.next = 9, Object(v_617.H)(v_653.payload());
+                  case 9:
+                    if (v_657 = arg_663.sent, (v_658 = v_657 && v_657.data) && 0 === Number(v_658.code)) {
+                      arg_663.next = 13;
                       break;
                     }
-                    throw new Error(_0x29618a && _0x29618a["error"] ? _0x29618a["error"] : _0x5220de["$t"]("customReport.dataSourceTestFailed"));
-                  case 0xd:
-                    _0x5220de["testState"] = "success", _0x5220de["testMessage"] = _0x5220de["$t"]("customReport.dataSourceTestSuccess"), _0x444fef["next"] = 0x15;
+                    throw new Error(v_658 && v_658.error ? v_658.error : v_653.$t("customReport.dataSourceTestFailed"));
+                  case 13:
+                    v_653.testState = "success", v_653.testMessage = v_653.$t("customReport.dataSourceTestSuccess"), arg_663.next = 21;
                     break;
-                  case 0x11:
-                    _0x444fef["prev"] = 0x11, _0x444fef["t0"] = _0x444fef["catch"](0x6), _0x5220de["testState"] = "error", _0x5220de["testMessage"] = _0x444fef["t0"]["message"] || _0x5220de["$t"]("customReport.dataSourceTestFailed");
-                  case 0x15:
-                    return _0x444fef["prev"] = 0x15, _0x5220de["testing"] = !0x1, _0x444fef["finish"](0x15);
-                  case 0x18:
+                  case 17:
+                    arg_663.prev = 17, arg_663.t0 = arg_663.catch(6), v_653.testState = "error", v_653.testMessage = arg_663.t0.message || v_653.$t("customReport.dataSourceTestFailed");
+                  case 21:
+                    return arg_663.prev = 21, v_653.testing = !1, arg_663.finish(21);
+                  case 24:
                   case "end":
-                    return _0x444fef["stop"]();
+                    return arg_663.stop();
                 }
-              }, _0x342555, null, [[0x6, 0x11, 0x15, 0x18]]);
+              }, v_655, null, [[6, 17, 21, 24]]);
             }))();
           },
-          "save": function () {
-            var _0x193fb2 = _0x123943,
-              _0x172433 = this;
-            return Object(_0x422f61["a"])(Object(_0x3ff47a["a"])()["mark"](function _0x158752() {
-              var _0x191607 = _0x193fb2,
-                _0x31012b,
-                _0x47a4f5,
-                _0x2acfaa,
-                _0x4b2a3b;
-              return Object(_0x3ff47a["a"])()["wrap"](function (_0x315e42) {
-                var _0x33fcf8 = _0x191607;
-                for (;;) switch (_0x315e42["prev"] = _0x315e42["next"]) {
-                  case 0x0:
-                    if (!(_0x31012b = _0x172433["validate"]())) {
-                      _0x315e42["next"] = 0x4;
+          save: function () {
+            var v_665 = this;
+            return Object(v_616.a)(Object(v_615.a)().mark(function v_667() {
+              var v_668, v_669, v_670, v_671;
+              return Object(v_615.a)().wrap(function (arg_677) {
+                for (;;) switch (arg_677.prev = arg_677.next) {
+                  case 0:
+                    if (!(v_668 = v_665.validate())) {
+                      arg_677.next = 4;
                       break;
                     }
-                    return _0x172433["$message"]["warning"](_0x31012b), _0x315e42["abrupt"]("return");
-                  case 0x4:
-                    if (_0x172433["saving"] = !0x0, _0x315e42["prev"] = 0x5, _0x47a4f5 = _0x172433["payload"](), !_0x172433["editingUuid"]) {
-                      _0x315e42["next"] = 0xd;
+                    return v_665.$message.warning(v_668), arg_677.abrupt("return");
+                  case 4:
+                    if (v_665.saving = !0, arg_677.prev = 5, v_669 = v_665.payload(), !v_665.editingUuid) {
+                      arg_677.next = 13;
                       break;
                     }
-                    return _0x315e42["next"] = 0xa, Object(_0x3a0277["J"])(_0x172433["editingUuid"], _0x47a4f5);
-                  case 0xa:
-                    _0x315e42["t0"] = _0x315e42["sent"], _0x315e42["next"] = 0x10;
+                    return arg_677.next = 10, Object(v_617.J)(v_665.editingUuid, v_669);
+                  case 10:
+                    arg_677.t0 = arg_677.sent, arg_677.next = 16;
                     break;
-                  case 0xd:
-                    return _0x315e42["next"] = 0xf, Object(_0x3a0277["b"])(_0x47a4f5);
-                  case 0xf:
-                    _0x315e42["t0"] = _0x315e42["sent"];
-                  case 0x10:
-                    if (_0x2acfaa = _0x315e42["t0"], (_0x4b2a3b = _0x2acfaa && _0x2acfaa["data"]) && 0x0 === Number(_0x4b2a3b["code"])) {
-                      _0x315e42["next"] = 0x14;
+                  case 13:
+                    return arg_677.next = 15, Object(v_617.b)(v_669);
+                  case 15:
+                    arg_677.t0 = arg_677.sent;
+                  case 16:
+                    if (v_670 = arg_677.t0, (v_671 = v_670 && v_670.data) && 0 === Number(v_671.code)) {
+                      arg_677.next = 20;
                       break;
                     }
-                    throw new Error(_0x4b2a3b && _0x4b2a3b["error"] ? _0x4b2a3b["error"] : _0x172433["$t"]("customReport.operationFailed"));
-                  case 0x14:
-                    return _0x172433["$message"]["success"](_0x172433["$t"]("customReport.dataSourceSaved")), _0x172433["resetDraft"](), _0x315e42["next"] = 0x18, _0x172433["load"]();
-                  case 0x18:
-                    _0x172433["$emit"]("changed"), _0x315e42["next"] = 0x1e;
+                    throw new Error(v_671 && v_671.error ? v_671.error : v_665.$t("customReport.operationFailed"));
+                  case 20:
+                    return v_665.$message.success(v_665.$t("customReport.dataSourceSaved")), v_665.resetDraft(), arg_677.next = 24, v_665.load();
+                  case 24:
+                    v_665.$emit("changed"), arg_677.next = 30;
                     break;
-                  case 0x1b:
-                    _0x315e42["prev"] = 0x1b, _0x315e42["t1"] = _0x315e42["catch"](0x5), _0x172433["$message"]["error"](_0x315e42["t1"]["message"] || _0x172433["$t"]("customReport.operationFailed"));
-                  case 0x1e:
-                    return _0x315e42["prev"] = 0x1e, _0x172433["saving"] = !0x1, _0x315e42["finish"](0x1e);
-                  case 0x21:
+                  case 27:
+                    arg_677.prev = 27, arg_677.t1 = arg_677.catch(5), v_665.$message.error(arg_677.t1.message || v_665.$t("customReport.operationFailed"));
+                  case 30:
+                    return arg_677.prev = 30, v_665.saving = !1, arg_677.finish(30);
+                  case 33:
                   case "end":
-                    return _0x315e42["stop"]();
+                    return arg_677.stop();
                 }
-              }, _0x158752, null, [[0x5, 0x1b, 0x1e, 0x21]]);
+              }, v_667, null, [[5, 27, 30, 33]]);
             }))();
           },
-          "remove": function (_0x25d691) {
-            var _0x5b6c20 = _0x123943,
-              _0x1f1568 = this;
-            return Object(_0x422f61["a"])(Object(_0x3ff47a["a"])()["mark"](function _0x34733e() {
-              var _0x1aa17e = _0x5b6c20,
-                _0x188fe1,
-                _0x5af3ba;
-              return Object(_0x3ff47a["a"])()["wrap"](function (_0x1122ce) {
-                var _0x54b853 = _0x1aa17e;
-                for (;;) switch (_0x1122ce["prev"] = _0x1122ce["next"]) {
-                  case 0x0:
-                    return _0x1122ce["prev"] = 0x0, _0x1122ce["next"] = 0x3, Object(_0x3a0277["f"])(_0x25d691["uuid"]);
-                  case 0x3:
-                    if (_0x188fe1 = _0x1122ce["sent"], (_0x5af3ba = _0x188fe1 && _0x188fe1["data"]) && 0x0 === Number(_0x5af3ba["code"])) {
-                      _0x1122ce["next"] = 0x7;
+          remove: function (arg_679) {
+            var v_680 = this;
+            return Object(v_616.a)(Object(v_615.a)().mark(function v_683() {
+              var v_684, v_685;
+              return Object(v_615.a)().wrap(function (arg_689) {
+                for (;;) switch (arg_689.prev = arg_689.next) {
+                  case 0:
+                    return arg_689.prev = 0, arg_689.next = 3, Object(v_617.f)(arg_679.uuid);
+                  case 3:
+                    if (v_684 = arg_689.sent, (v_685 = v_684 && v_684.data) && 0 === Number(v_685.code)) {
+                      arg_689.next = 7;
                       break;
                     }
-                    throw new Error(_0x5af3ba && _0x5af3ba["error"] ? _0x5af3ba["error"] : _0x1f1568["$t"]("customReport.operationFailed"));
-                  case 0x7:
-                    return _0x1f1568["$message"]["success"](_0x1f1568["$t"]("customReport.dataSourceDeleted")), _0x1122ce["next"] = 0xa, _0x1f1568["load"]();
-                  case 0xa:
-                    _0x1f1568["$emit"]("changed"), _0x1122ce["next"] = 0x10;
+                    throw new Error(v_685 && v_685.error ? v_685.error : v_680.$t("customReport.operationFailed"));
+                  case 7:
+                    return v_680.$message.success(v_680.$t("customReport.dataSourceDeleted")), arg_689.next = 10, v_680.load();
+                  case 10:
+                    v_680.$emit("changed"), arg_689.next = 16;
                     break;
-                  case 0xd:
-                    _0x1122ce["prev"] = 0xd, _0x1122ce["t0"] = _0x1122ce["catch"](0x0), _0x1f1568["$message"]["error"](_0x1122ce["t0"]["message"] || _0x1f1568["$t"]("customReport.operationFailed"));
-                  case 0x10:
+                  case 13:
+                    arg_689.prev = 13, arg_689.t0 = arg_689.catch(0), v_680.$message.error(arg_689.t0.message || v_680.$t("customReport.operationFailed"));
+                  case 16:
                   case "end":
-                    return _0x1122ce["stop"]();
+                    return arg_689.stop();
                 }
-              }, _0x34733e, null, [[0x0, 0xd]]);
+              }, v_683, null, [[0, 13]]);
             }))();
           },
-          "driverLabel": function (_0xa4519c) {
-            var _0x36818a = _0x123943,
-              _0xb86f15 = this["drivers"]["find"](function (_0x26dd72) {
-                var _0x36551d = _0x36818a;
-                return _0x26dd72["value"] === _0xa4519c;
-              });
-            return _0xb86f15 ? _0xb86f15["label"] : _0xa4519c;
+          driverLabel: function (arg_691) {
+            var v_692 = this.drivers.find(function (arg_695) {
+              return arg_695.value === arg_691;
+            });
+            return v_692 ? v_692.label : arg_691;
           },
-          "endpoint": function (_0x3f6609) {
-            var _0x21d538 = _0x123943;
-            if ("sqlite" === _0x3f6609["driver"]) return _0x3f6609["filePath"] || "-";
-            var _0x58aa7d = ""["concat"](_0x3f6609["host"] || "-")["concat"](_0x3f6609["port"] ? ":"["concat"](_0x3f6609["port"]) : "");
-            return "influxdb" === _0x3f6609["driver"] ? ""["concat"](_0x58aa7d, " / ")["concat"](_0x3f6609["schema"] || "-", " / ")["concat"](_0x3f6609["database"] || "-") : ""["concat"](_0x58aa7d, " / ")["concat"](_0x3f6609["database"] || "-");
+          endpoint: function (arg_697) {
+            if ("sqlite" === arg_697.driver) return arg_697.filePath || "-";
+            var v_698 = "".concat(arg_697.host || "-").concat(arg_697.port ? ":".concat(arg_697.port) : "");
+            return "influxdb" === arg_697.driver ? "".concat(v_698, " / ").concat(arg_697.schema || "-", " / ").concat(arg_697.database || "-") : "".concat(v_698, " / ").concat(arg_697.database || "-");
           }
         }
       }),
-      _0xb286e6 = (_0x388077("2578"), _0x388077("2877")),
-      _0x3216d9 = Object(_0xb286e6["a"])(_0x4b535e, function () {
-        var _0x22c10a = _0x123943,
-          _0x1d57ee = this,
-          _0x4d7751 = _0x1d57ee["_self"]["_c"];
-        return _0x4d7751("div", [_0x4d7751("a-modal", {
-          "attrs": {
-            "title": _0x1d57ee["$t"]("customReport.dataSourceManager"),
-            "footer": null,
-            "width": "min(820px, calc(100vw - 32px))",
+      v_619 = (arg_613("2578"), arg_613("2877")),
+      v_620 = Object(v_619.a)(v_618, function () {
+        var v_701 = this,
+          v_702 = v_701._self._c;
+        return v_702("div", [v_702("a-modal", {
+          attrs: {
+            title: v_701.$t("customReport.dataSourceManager"),
+            footer: null,
+            width: "min(820px, calc(100vw - 32px))",
             "wrap-class-name": "custom-report-dialog"
           },
-          "on": {
-            "cancel": _0x1d57ee["close"]
+          on: {
+            cancel: v_701.close
           },
-          "model": {
-            "value": _0x1d57ee["visible"],
-            "callback": function (_0x1478ef) {
-              var _0x19ef99 = _0x22c10a;
-              _0x1d57ee["visible"] = _0x1478ef;
+          model: {
+            value: v_701.visible,
+            callback: function (arg_705) {
+              v_701.visible = arg_705;
             },
-            "expression": "visible"
+            expression: "visible"
           }
-        }, [_0x4d7751("div", {
-          "staticClass": "source-manager-toolbar"
-        }, [_0x4d7751("span", [_0x1d57ee["_v"](_0x1d57ee["_s"](_0x1d57ee["$t"]("customReport.dataSourceDesc")))]), _0x4d7751("a-button", {
-          "attrs": {
-            "type": "primary",
-            "icon": "plus"
+        }, [v_702("div", {
+          staticClass: "source-manager-toolbar"
+        }, [v_702("span", [v_701._v(v_701._s(v_701.$t("customReport.dataSourceDesc")))]), v_702("a-button", {
+          attrs: {
+            type: "primary",
+            icon: "plus"
           },
-          "on": {
-            "click": _0x1d57ee["openCreate"]
+          on: {
+            click: v_701.openCreate
           }
-        }, [_0x1d57ee["_v"](_0x1d57ee["_s"](_0x1d57ee["$t"]("customReport.dataSourceNew")))])], 0x1), _0x4d7751("a-table", {
-          "attrs": {
-            "size": "small",
+        }, [v_701._v(v_701._s(v_701.$t("customReport.dataSourceNew")))])], 1), v_702("a-table", {
+          attrs: {
+            size: "small",
             "row-key": "uuid",
-            "columns": _0x1d57ee["columns"],
-            "data-source": _0x1d57ee["sources"],
-            "loading": _0x1d57ee["loading"],
-            "pagination": {
-              "pageSize": 0x6
+            columns: v_701.columns,
+            "data-source": v_701.sources,
+            loading: v_701.loading,
+            pagination: {
+              pageSize: 6
             }
           },
-          "scopedSlots": _0x1d57ee["_u"]([{
-            "key": "driver",
-            "fn": function (_0x5aa3b0) {
-              var _0x6807e8 = _0x22c10a;
-              return [_0x1d57ee["_v"](_0x1d57ee["_s"](_0x1d57ee["driverLabel"](_0x5aa3b0)))];
+          scopedSlots: v_701._u([{
+            key: "driver",
+            fn: function (arg_707) {
+              return [v_701._v(v_701._s(v_701.driverLabel(arg_707)))];
             }
           }, {
-            "key": "endpoint",
-            "fn": function (_0x58bd6a, _0x17e1ed) {
-              var _0x43a4f9 = _0x22c10a;
-              return [_0x4d7751("span", [_0x1d57ee["_v"](_0x1d57ee["_s"](_0x1d57ee["endpoint"](_0x17e1ed)))])];
+            key: "endpoint",
+            fn: function (arg_709, arg_710) {
+              return [v_702("span", [v_701._v(v_701._s(v_701.endpoint(arg_710)))])];
             }
           }, {
-            "key": "enabled",
-            "fn": function (_0x4d7ff2) {
-              var _0x494059 = _0x22c10a;
-              return [_0x4d7751("a-tag", {
-                "attrs": {
-                  "color": _0x4d7ff2 ? "green" : "default"
+            key: "enabled",
+            fn: function (arg_713) {
+              return [v_702("a-tag", {
+                attrs: {
+                  color: arg_713 ? "green" : "default"
                 }
-              }, [_0x1d57ee["_v"](_0x1d57ee["_s"](_0x4d7ff2 ? _0x1d57ee["$t"]("customReport.dataSourceEnabled") : _0x1d57ee["$t"]("customReport.dataSourceDisabled")))])];
+              }, [v_701._v(v_701._s(arg_713 ? v_701.$t("customReport.dataSourceEnabled") : v_701.$t("customReport.dataSourceDisabled")))])];
             }
           }, {
-            "key": "actions",
-            "fn": function (_0x8c28dc, _0x26b84a) {
-              var _0x24376d = _0x22c10a;
-              return [_0x4d7751("a-button", {
-                "attrs": {
-                  "type": "link",
-                  "icon": "edit"
+            key: "actions",
+            fn: function (arg_715, arg_716) {
+              return [v_702("a-button", {
+                attrs: {
+                  type: "link",
+                  icon: "edit"
                 },
-                "on": {
-                  "click": function (_0x21061b) {
-                    var _0x5d143b = _0x24376d;
-                    return _0x1d57ee["openEdit"](_0x26b84a);
+                on: {
+                  click: function (arg_719) {
+                    return v_701.openEdit(arg_716);
                   }
                 }
-              }, [_0x1d57ee["_v"](_0x1d57ee["_s"](_0x1d57ee["$t"]("customReport.edit")))]), _0x4d7751("a-popconfirm", {
-                "attrs": {
-                  "title": _0x1d57ee["$t"]("customReport.dataSourceDeleteConfirm", {
-                    "name": _0x26b84a["name"]
+              }, [v_701._v(v_701._s(v_701.$t("customReport.edit")))]), v_702("a-popconfirm", {
+                attrs: {
+                  title: v_701.$t("customReport.dataSourceDeleteConfirm", {
+                    name: arg_716.name
                   })
                 },
-                "on": {
-                  "confirm": function (_0x478839) {
-                    var _0x3a4e26 = _0x24376d;
-                    return _0x1d57ee["remove"](_0x26b84a);
+                on: {
+                  confirm: function (arg_721) {
+                    return v_701.remove(arg_716);
                   }
                 }
-              }, [_0x4d7751("a-button", {
-                "attrs": {
-                  "type": "link",
-                  "danger": "",
-                  "icon": "delete"
+              }, [v_702("a-button", {
+                attrs: {
+                  type: "link",
+                  danger: "",
+                  icon: "delete"
                 }
-              }, [_0x1d57ee["_v"](_0x1d57ee["_s"](_0x1d57ee["$t"]("customReport.delete")))])], 0x1)];
+              }, [v_701._v(v_701._s(v_701.$t("customReport.delete")))])], 1)];
             }
           }])
-        }, [_0x4d7751("template", {
-          "slot": "emptyText"
-        }, [_0x4d7751("a-empty", {
-          "attrs": {
-            "description": _0x1d57ee["$t"]("customReport.dataSourceEmpty")
+        }, [v_702("template", {
+          slot: "emptyText"
+        }, [v_702("a-empty", {
+          attrs: {
+            description: v_701.$t("customReport.dataSourceEmpty")
           }
-        })], 0x1)], 0x2)], 0x1), _0x4d7751("a-modal", {
-          "attrs": {
-            "title": _0x1d57ee["editingUuid"] ? _0x1d57ee["$t"]("customReport.dataSourceEdit") : _0x1d57ee["$t"]("customReport.dataSourceNew"),
-            "confirm-loading": _0x1d57ee["saving"],
-            "width": "min(680px, calc(100vw - 32px))",
+        })], 1)], 2)], 1), v_702("a-modal", {
+          attrs: {
+            title: v_701.editingUuid ? v_701.$t("customReport.dataSourceEdit") : v_701.$t("customReport.dataSourceNew"),
+            "confirm-loading": v_701.saving,
+            width: "min(680px, calc(100vw - 32px))",
             "wrap-class-name": "custom-report-dialog"
           },
-          "on": {
-            "ok": _0x1d57ee["save"],
-            "cancel": _0x1d57ee["resetDraft"]
+          on: {
+            ok: v_701.save,
+            cancel: v_701.resetDraft
           },
-          "model": {
-            "value": _0x1d57ee["formVisible"],
-            "callback": function (_0xa3f85a) {
-              _0x1d57ee["formVisible"] = _0xa3f85a;
+          model: {
+            value: v_701.formVisible,
+            callback: function (arg_723) {
+              v_701.formVisible = arg_723;
             },
-            "expression": "formVisible"
+            expression: "formVisible"
           }
-        }, [_0x4d7751("a-form", {
-          "staticClass": "source-form",
-          "attrs": {
-            "layout": "vertical"
+        }, [v_702("a-form", {
+          staticClass: "source-form",
+          attrs: {
+            layout: "vertical"
           }
-        }, [_0x4d7751("div", {
-          "staticClass": "source-form-grid"
-        }, [_0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourceName"),
-            "required": ""
+        }, [v_702("div", {
+          staticClass: "source-form-grid"
+        }, [v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourceName"),
+            required: ""
           }
-        }, [_0x4d7751("a-input", {
-          "attrs": {
-            "placeholder": _0x1d57ee["$t"]("customReport.dataSourceNamePlaceholder")
+        }, [v_702("a-input", {
+          attrs: {
+            placeholder: v_701.$t("customReport.dataSourceNamePlaceholder")
           },
-          "model": {
-            "value": _0x1d57ee["draft"]["name"],
-            "callback": function (_0x1e3bbd) {
-              var _0x408fa2 = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "name", "string" == typeof _0x1e3bbd ? _0x1e3bbd["trim"]() : _0x1e3bbd);
+          model: {
+            value: v_701.draft.name,
+            callback: function (arg_725) {
+              v_701.$set(v_701.draft, "name", "string" == typeof arg_725 ? arg_725.trim() : arg_725);
             },
-            "expression": "draft.name"
+            expression: "draft.name"
           }
-        })], 0x1), _0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourceType"),
-            "required": ""
+        })], 1), v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourceType"),
+            required: ""
           }
-        }, [_0x4d7751("a-select", {
-          "on": {
-            "change": _0x1d57ee["changeDriver"]
+        }, [v_702("a-select", {
+          on: {
+            change: v_701.changeDriver
           },
-          "model": {
-            "value": _0x1d57ee["draft"]["driver"],
-            "callback": function (_0x48c380) {
-              var _0x4326a0 = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "driver", _0x48c380);
+          model: {
+            value: v_701.draft.driver,
+            callback: function (arg_727) {
+              v_701.$set(v_701.draft, "driver", arg_727);
             },
-            "expression": "draft.driver"
+            expression: "draft.driver"
           }
-        }, _0x1d57ee["_l"](_0x1d57ee["drivers"], function (_0x328bcb) {
-          var _0x58dac0 = _0x22c10a;
-          return _0x4d7751("a-select-option", {
-            "key": _0x328bcb["value"],
-            "attrs": {
-              "value": _0x328bcb["value"]
+        }, v_701._l(v_701.drivers, function (arg_729) {
+          return v_702("a-select-option", {
+            key: arg_729.value,
+            attrs: {
+              value: arg_729.value
             }
-          }, [_0x1d57ee["_v"](" " + _0x1d57ee["_s"](_0x328bcb["label"]) + " ")]);
-        }), 0x1)], 0x1)], 0x1), "sqlite" === _0x1d57ee["draft"]["driver"] ? [_0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourceFilePath"),
-            "required": ""
+          }, [v_701._v(" " + v_701._s(arg_729.label) + " ")]);
+        }), 1)], 1)], 1), "sqlite" === v_701.draft.driver ? [v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourceFilePath"),
+            required: ""
           }
-        }, [_0x4d7751("a-input", {
-          "attrs": {
-            "placeholder": _0x1d57ee["$t"]("customReport.dataSourceFilePathPlaceholder")
+        }, [v_702("a-input", {
+          attrs: {
+            placeholder: v_701.$t("customReport.dataSourceFilePathPlaceholder")
           },
-          "model": {
-            "value": _0x1d57ee["draft"]["filePath"],
-            "callback": function (_0x360e25) {
-              var _0x3ccef4 = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "filePath", "string" == typeof _0x360e25 ? _0x360e25["trim"]() : _0x360e25);
+          model: {
+            value: v_701.draft.filePath,
+            callback: function (arg_731) {
+              v_701.$set(v_701.draft, "filePath", "string" == typeof arg_731 ? arg_731.trim() : arg_731);
             },
-            "expression": "draft.filePath"
+            expression: "draft.filePath"
           }
-        })], 0x1)] : "influxdb" === _0x1d57ee["draft"]["driver"] ? [_0x4d7751("a-form-item", {
-          "attrs": {
-            "label": "InfluxDB version"
+        })], 1)] : "influxdb" === v_701.draft.driver ? [v_702("a-form-item", {
+          attrs: {
+            label: "InfluxDB version"
           }
-        }, [_0x4d7751("a-select", {
-          "model": {
-            "value": _0x1d57ee["draft"]["version"],
-            "callback": function (_0x33262e) {
-              var _0x57f7c5 = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "version", _0x33262e);
+        }, [v_702("a-select", {
+          model: {
+            value: v_701.draft.version,
+            callback: function (arg_733) {
+              v_701.$set(v_701.draft, "version", arg_733);
             },
-            "expression": "draft.version"
+            expression: "draft.version"
           }
-        }, [_0x4d7751("a-select-option", {
-          "attrs": {
-            "value": "2"
+        }, [v_702("a-select-option", {
+          attrs: {
+            value: "2"
           }
-        }, [_0x1d57ee["_v"]("InfluxDB 2.x (Flux)")]), _0x4d7751("a-select-option", {
-          "attrs": {
-            "value": "3"
+        }, [v_701._v("InfluxDB 2.x (Flux)")]), v_702("a-select-option", {
+          attrs: {
+            value: "3"
           }
-        }, [_0x1d57ee["_v"]("InfluxDB 3.x (InfluxQL)")])], 0x1)], 0x1), _0x4d7751("div", {
-          "staticClass": "source-form-grid"
-        }, [_0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourceHost"),
-            "required": ""
+        }, [v_701._v("InfluxDB 3.x (InfluxQL)")])], 1)], 1), v_702("div", {
+          staticClass: "source-form-grid"
+        }, [v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourceHost"),
+            required: ""
           }
-        }, [_0x4d7751("a-input", {
-          "attrs": {
-            "placeholder": _0x1d57ee["$t"]("customReport.dataSourceHostPlaceholder")
+        }, [v_702("a-input", {
+          attrs: {
+            placeholder: v_701.$t("customReport.dataSourceHostPlaceholder")
           },
-          "model": {
-            "value": _0x1d57ee["draft"]["host"],
-            "callback": function (_0x254095) {
-              var _0x37f02a = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "host", "string" == typeof _0x254095 ? _0x254095["trim"]() : _0x254095);
+          model: {
+            value: v_701.draft.host,
+            callback: function (arg_735) {
+              v_701.$set(v_701.draft, "host", "string" == typeof arg_735 ? arg_735.trim() : arg_735);
             },
-            "expression": "draft.host"
+            expression: "draft.host"
           }
-        })], 0x1), _0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourcePort")
+        })], 1), v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourcePort")
           }
-        }, [_0x4d7751("a-input", {
-          "attrs": {
-            "placeholder": _0x1d57ee["defaultPort"](_0x1d57ee["draft"]["driver"], _0x1d57ee["draft"]["version"])
+        }, [v_702("a-input", {
+          attrs: {
+            placeholder: v_701.defaultPort(v_701.draft.driver, v_701.draft.version)
           },
-          "model": {
-            "value": _0x1d57ee["draft"]["port"],
-            "callback": function (_0x1e6fc1) {
-              var _0x5a2107 = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "port", "string" == typeof _0x1e6fc1 ? _0x1e6fc1["trim"]() : _0x1e6fc1);
+          model: {
+            value: v_701.draft.port,
+            callback: function (arg_737) {
+              v_701.$set(v_701.draft, "port", "string" == typeof arg_737 ? arg_737.trim() : arg_737);
             },
-            "expression": "draft.port"
+            expression: "draft.port"
           }
-        })], 0x1)], 0x1), _0x4d7751("div", {
-          "staticClass": "source-form-grid"
-        }, [_0x4d7751("a-form-item", {
-          "attrs": {
-            "label": "3" === _0x1d57ee["draft"]["version"] ? "Database" : _0x1d57ee["$t"]("customReport.dataSourceBucket"),
-            "required": ""
+        })], 1)], 1), v_702("div", {
+          staticClass: "source-form-grid"
+        }, [v_702("a-form-item", {
+          attrs: {
+            label: "3" === v_701.draft.version ? "Database" : v_701.$t("customReport.dataSourceBucket"),
+            required: ""
           }
-        }, [_0x4d7751("a-input", {
-          "model": {
-            "value": _0x1d57ee["draft"]["database"],
-            "callback": function (_0x4ee3a9) {
-              var _0x12753e = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "database", "string" == typeof _0x4ee3a9 ? _0x4ee3a9["trim"]() : _0x4ee3a9);
+        }, [v_702("a-input", {
+          model: {
+            value: v_701.draft.database,
+            callback: function (arg_739) {
+              v_701.$set(v_701.draft, "database", "string" == typeof arg_739 ? arg_739.trim() : arg_739);
             },
-            "expression": "draft.database"
+            expression: "draft.database"
           }
-        })], 0x1), "3" !== _0x1d57ee["draft"]["version"] ? _0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourceOrg"),
-            "required": ""
+        })], 1), "3" !== v_701.draft.version ? v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourceOrg"),
+            required: ""
           }
-        }, [_0x4d7751("a-input", {
-          "model": {
-            "value": _0x1d57ee["draft"]["schema"],
-            "callback": function (_0x46ad4c) {
-              var _0x49d639 = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "schema", "string" == typeof _0x46ad4c ? _0x46ad4c["trim"]() : _0x46ad4c);
+        }, [v_702("a-input", {
+          model: {
+            value: v_701.draft.schema,
+            callback: function (arg_741) {
+              v_701.$set(v_701.draft, "schema", "string" == typeof arg_741 ? arg_741.trim() : arg_741);
             },
-            "expression": "draft.schema"
+            expression: "draft.schema"
           }
-        })], 0x1) : _0x1d57ee["_e"]()], 0x1), _0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourceToken"),
-            "required": ""
+        })], 1) : v_701._e()], 1), v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourceToken"),
+            required: ""
           }
-        }, [_0x4d7751("a-input-password", {
-          "attrs": {
-            "placeholder": _0x1d57ee["editingUuid"] ? _0x1d57ee["$t"]("customReport.dataSourcePasswordKeep") : _0x1d57ee["$t"]("customReport.dataSourceTokenPlaceholder")
+        }, [v_702("a-input-password", {
+          attrs: {
+            placeholder: v_701.editingUuid ? v_701.$t("customReport.dataSourcePasswordKeep") : v_701.$t("customReport.dataSourceTokenPlaceholder")
           },
-          "model": {
-            "value": _0x1d57ee["draft"]["password"],
-            "callback": function (_0xaa7893) {
-              var _0x4604a6 = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "password", _0xaa7893);
+          model: {
+            value: v_701.draft.password,
+            callback: function (arg_743) {
+              v_701.$set(v_701.draft, "password", arg_743);
             },
-            "expression": "draft.password"
+            expression: "draft.password"
           }
-        })], 0x1)] : [_0x4d7751("div", {
-          "staticClass": "source-form-grid source-form-grid-3"
-        }, [_0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourceHost"),
-            "required": ""
+        })], 1)] : [v_702("div", {
+          staticClass: "source-form-grid source-form-grid-3"
+        }, [v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourceHost"),
+            required: ""
           }
-        }, [_0x4d7751("a-input", {
-          "attrs": {
-            "placeholder": _0x1d57ee["$t"]("customReport.dataSourceHostPlaceholderDB")
+        }, [v_702("a-input", {
+          attrs: {
+            placeholder: v_701.$t("customReport.dataSourceHostPlaceholderDB")
           },
-          "model": {
-            "value": _0x1d57ee["draft"]["host"],
-            "callback": function (_0x4f1cf9) {
-              var _0xb3d5cf = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "host", "string" == typeof _0x4f1cf9 ? _0x4f1cf9["trim"]() : _0x4f1cf9);
+          model: {
+            value: v_701.draft.host,
+            callback: function (arg_745) {
+              v_701.$set(v_701.draft, "host", "string" == typeof arg_745 ? arg_745.trim() : arg_745);
             },
-            "expression": "draft.host"
+            expression: "draft.host"
           }
-        })], 0x1), _0x4d7751("a-form-item", {
-          "attrs": {
-            "label": "taos" === _0x1d57ee["draft"]["driver"] ? _0x1d57ee["$t"]("customReport.dataSourceWsPort") : _0x1d57ee["$t"]("customReport.dataSourcePort")
+        })], 1), v_702("a-form-item", {
+          attrs: {
+            label: "taos" === v_701.draft.driver ? v_701.$t("customReport.dataSourceWsPort") : v_701.$t("customReport.dataSourcePort")
           }
-        }, [_0x4d7751("a-input", {
-          "attrs": {
-            "placeholder": _0x1d57ee["defaultPort"](_0x1d57ee["draft"]["driver"])
+        }, [v_702("a-input", {
+          attrs: {
+            placeholder: v_701.defaultPort(v_701.draft.driver)
           },
-          "model": {
-            "value": _0x1d57ee["draft"]["port"],
-            "callback": function (_0x44210e) {
-              var _0x196992 = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "port", "string" == typeof _0x44210e ? _0x44210e["trim"]() : _0x44210e);
+          model: {
+            value: v_701.draft.port,
+            callback: function (arg_747) {
+              v_701.$set(v_701.draft, "port", "string" == typeof arg_747 ? arg_747.trim() : arg_747);
             },
-            "expression": "draft.port"
+            expression: "draft.port"
           }
-        })], 0x1), _0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourceDatabase"),
-            "required": ""
+        })], 1), v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourceDatabase"),
+            required: ""
           }
-        }, [_0x4d7751("a-input", {
-          "model": {
-            "value": _0x1d57ee["draft"]["database"],
-            "callback": function (_0x24aae) {
-              var _0x36cdb5 = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "database", "string" == typeof _0x24aae ? _0x24aae["trim"]() : _0x24aae);
+        }, [v_702("a-input", {
+          model: {
+            value: v_701.draft.database,
+            callback: function (arg_749) {
+              v_701.$set(v_701.draft, "database", "string" == typeof arg_749 ? arg_749.trim() : arg_749);
             },
-            "expression": "draft.database"
+            expression: "draft.database"
           }
-        })], 0x1)], 0x1), _0x4d7751("div", {
-          "staticClass": "source-form-grid",
-          "class": {
-            "source-form-grid-3": "clickhouse" !== _0x1d57ee["draft"]["driver"]
+        })], 1)], 1), v_702("div", {
+          staticClass: "source-form-grid",
+          class: {
+            "source-form-grid-3": "clickhouse" !== v_701.draft.driver
           }
-        }, ["clickhouse" !== _0x1d57ee["draft"]["driver"] ? _0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourceSchema")
+        }, ["clickhouse" !== v_701.draft.driver ? v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourceSchema")
           }
-        }, [_0x4d7751("a-input", {
-          "model": {
-            "value": _0x1d57ee["draft"]["schema"],
-            "callback": function (_0xd78f4b) {
-              var _0x55ae1b = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "schema", "string" == typeof _0xd78f4b ? _0xd78f4b["trim"]() : _0xd78f4b);
+        }, [v_702("a-input", {
+          model: {
+            value: v_701.draft.schema,
+            callback: function (arg_751) {
+              v_701.$set(v_701.draft, "schema", "string" == typeof arg_751 ? arg_751.trim() : arg_751);
             },
-            "expression": "draft.schema"
+            expression: "draft.schema"
           }
-        })], 0x1) : _0x1d57ee["_e"](), _0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourceUsername")
+        })], 1) : v_701._e(), v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourceUsername")
           }
-        }, [_0x4d7751("a-input", {
-          "model": {
-            "value": _0x1d57ee["draft"]["username"],
-            "callback": function (_0x4f867f) {
-              var _0x7d5ba7 = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "username", "string" == typeof _0x4f867f ? _0x4f867f["trim"]() : _0x4f867f);
+        }, [v_702("a-input", {
+          model: {
+            value: v_701.draft.username,
+            callback: function (arg_753) {
+              v_701.$set(v_701.draft, "username", "string" == typeof arg_753 ? arg_753.trim() : arg_753);
             },
-            "expression": "draft.username"
+            expression: "draft.username"
           }
-        })], 0x1), _0x4d7751("a-form-item", {
-          "attrs": {
-            "label": _0x1d57ee["$t"]("customReport.dataSourcePassword")
+        })], 1), v_702("a-form-item", {
+          attrs: {
+            label: v_701.$t("customReport.dataSourcePassword")
           }
-        }, [_0x4d7751("a-input-password", {
-          "attrs": {
-            "placeholder": _0x1d57ee["editingUuid"] ? _0x1d57ee["$t"]("customReport.dataSourcePasswordKeep") : ""
+        }, [v_702("a-input-password", {
+          attrs: {
+            placeholder: v_701.editingUuid ? v_701.$t("customReport.dataSourcePasswordKeep") : ""
           },
-          "model": {
-            "value": _0x1d57ee["draft"]["password"],
-            "callback": function (_0xb3b170) {
-              var _0xb6f7b6 = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "password", _0xb3b170);
+          model: {
+            value: v_701.draft.password,
+            callback: function (arg_755) {
+              v_701.$set(v_701.draft, "password", arg_755);
             },
-            "expression": "draft.password"
+            expression: "draft.password"
           }
-        })], 0x1)], 0x1)], _0x4d7751("a-checkbox", {
-          "model": {
-            "value": _0x1d57ee["draft"]["enabled"],
-            "callback": function (_0x4fcdf8) {
-              var _0x5a386f = _0x22c10a;
-              _0x1d57ee["$set"](_0x1d57ee["draft"], "enabled", _0x4fcdf8);
+        })], 1)], 1)], v_702("a-checkbox", {
+          model: {
+            value: v_701.draft.enabled,
+            callback: function (arg_757) {
+              v_701.$set(v_701.draft, "enabled", arg_757);
             },
-            "expression": "draft.enabled"
+            expression: "draft.enabled"
           }
-        }, [_0x1d57ee["_v"](_0x1d57ee["_s"](_0x1d57ee["$t"]("customReport.dataSourceEnable")))])], 0x2), _0x4d7751("div", {
-          "staticClass": "source-form-footer"
-        }, [_0x4d7751("span", {
-          "class": "success" === _0x1d57ee["testState"] ? "test-success" : "test-error"
-        }, [_0x1d57ee["_v"](_0x1d57ee["_s"](_0x1d57ee["testMessage"]))]), _0x4d7751("a-button", {
-          "attrs": {
-            "icon": "api",
-            "loading": _0x1d57ee["testing"]
+        }, [v_701._v(v_701._s(v_701.$t("customReport.dataSourceEnable")))])], 2), v_702("div", {
+          staticClass: "source-form-footer"
+        }, [v_702("span", {
+          class: "success" === v_701.testState ? "test-success" : "test-error"
+        }, [v_701._v(v_701._s(v_701.testMessage))]), v_702("a-button", {
+          attrs: {
+            icon: "api",
+            loading: v_701.testing
           },
-          "on": {
-            "click": _0x1d57ee["testConnection"]
+          on: {
+            click: v_701.testConnection
           }
-        }, [_0x1d57ee["_v"](_0x1d57ee["_s"](_0x1d57ee["$t"]("customReport.dataSourceTestConnection")))])], 0x1)], 0x1)], 0x1);
-      }, [], !0x1, null, "4edf2fca", null);
-    _0x28a892["a"] = _0x3216d9["exports"];
+        }, [v_701._v(v_701._s(v_701.$t("customReport.dataSourceTestConnection")))])], 1)], 1)], 1);
+      }, [], !1, null, "4edf2fca", null);
+    arg_612.a = v_620.exports;
   }
 }]);

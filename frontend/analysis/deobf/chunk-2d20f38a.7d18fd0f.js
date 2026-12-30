@@ -1,362 +1,330 @@
-var a50_0x429846 = function () {
-    var _0x12450a = !![];
-    return function (_0x3351ff, _0x1fa377) {
-      var _0xadbe37 = _0x12450a ? function () {
-        var _0x56235e = a50_0x3d6f;
-        if (_0x1fa377) {
-          var _0x205683 = _0x1fa377["apply"](_0x3351ff, arguments);
-          return _0x1fa377 = null, _0x205683;
-        }
-      } : function () {};
-      return _0x12450a = ![], _0xadbe37;
-    };
-  }(),
-  a50_0x1a9f4f = a50_0x429846(this, function () {
-    var _0x19aa94 = a50_0x3d6f,
-      _0x1390cb;
-    try {
-      var _0x3ed8e0 = Function("return (function() " + "{}.constructor(\"return this\")( )" + ");");
-      _0x1390cb = _0x3ed8e0();
-    } catch (_0x2e8328) {
-      _0x1390cb = window;
-    }
-    var _0x1a6957 = _0x1390cb["console"] = _0x1390cb["console"] || {},
-      _0x43edc1 = ["log", "warn", "info", "error", "exception", "table", "trace"];
-    for (var _0x4601dd = 0x0; _0x4601dd < _0x43edc1["length"]; _0x4601dd++) {
-      var _0x2c00bb = a50_0x429846["constructor"]["prototype"]["bind"](a50_0x429846),
-        _0xbfd4d5 = _0x43edc1[_0x4601dd],
-        _0x95f4c = _0x1a6957[_0xbfd4d5] || _0x2c00bb;
-      _0x2c00bb["__proto__"] = a50_0x429846["bind"](a50_0x429846), _0x2c00bb["toString"] = _0x95f4c["toString"]["bind"](_0x95f4c), _0x1a6957[_0xbfd4d5] = _0x2c00bb;
-    }
-  });
-a50_0x1a9f4f(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"]([["chunk-2d20f38a"], {
-  "b369": function (_0x2506dc, _0x65fa36, _0x1d9313) {
+(window.webpackJsonp = window.webpackJsonp || []).push([["chunk-2d20f38a"], {
+  b369: function (arg_1, arg_2, arg_3) {
     'use strict';
 
-    var _0x363421 = a50_0x3ecb29;
-    _0x1d9313["d"](_0x65fa36, "b", function () {
-      return _0x5834a0;
-    }), _0x1d9313["d"](_0x65fa36, "a", function () {
-      return _0x418f9e;
-    }), _0x1d9313("a630"), _0x1d9313("a15b"), _0x1d9313("d81d"), _0x1d9313("b0c0"), _0x1d9313("ac1f"), _0x1d9313("00b4"), _0x1d9313("3ca3"), _0x1d9313("5319"), _0x1d9313("a573");
-    var _0x4f1126 = {
-        "action": ["操作", "选择要执行的操作。"],
-        "addChar": ["追加字符", "发送数据时在末尾追加的字符，例如 \\r\\n。"],
-        "address": ["地址", "目标地址或寄存器地址。"],
-        "allMatches": ["全部匹配", "开启为 AND 逻辑，关闭为 OR 逻辑。"],
-        "allowBinary": ["允许二进制消息", "是否允许接收二进制消息。"],
-        "allowCors": ["允许跨域", "是否启用跨域资源共享（CORS）。"],
-        "allowText": ["允许文本消息", "是否允许接收文本消息。"],
-        "append": ["追加写入", "开启后追加到文件末尾，关闭后覆盖文件。"],
-        "args": ["参数", "工具或命令参数，支持消息和元数据变量。"],
-        "auth": ["认证模式", "选择匿名、用户名或证书认证。"],
-        "authPassword": ["认证密码", "认证使用的密码或令牌。"],
-        "authPemFile": ["认证私钥文件", "SSH PEM 私钥文件路径。"],
-        "authToken": ["认证令牌", "连接服务使用的认证令牌。"],
-        "authType": ["认证类型", "选择 SSH、密码或令牌认证。"],
-        "authUser": ["认证用户", "认证使用的用户名。"],
-        "autoAck": ["自动确认", "是否自动确认收到的消息。"],
-        "autoDelete": ["自动删除", "没有绑定对象时是否自动删除。"],
-        "basePath": ["基础路径", "服务端点使用的根路径。"],
-        "baudRate": ["波特率", "串口波特率，例如 9600 或 115200。"],
-        "body": ["请求体", "自定义请求体模板，留空时使用消息 JSON。"],
-        "caFile": ["CA 证书", "TLS 使用的 CA 证书文件路径。"],
-        "cases": ["条件分支", "按顺序判断的条件和连接关系列表。"],
-        "certFile": ["证书文件", "TLS 客户端或服务端证书文件路径。"],
-        "certKeyFile": ["证书私钥", "TLS 证书对应的私钥文件路径。"],
-        "channel": ["通道", "消息发布、订阅或路由使用的通道名称。"],
-        "channelId": ["通道 ID", "目标通道 ID，支持消息和元数据变量。"],
-        "channelType": ["通道类型", "目标通道的类型。"],
-        "charset": ["字符集", "连接使用的字符集，默认 UTF-8。"],
-        "checkAllKeys": ["检查全部字段", "开启时全部字段都必须存在，关闭时存在任意字段即可。"],
-        "checkInterval": ["检查间隔（毫秒）", "连接健康检查的时间间隔。"],
-        "cleanSession": ["清理会话", "连接时是否清除之前的会话状态。"],
-        "clientId": ["客户端 ID", "客户端唯一标识，留空时自动生成。"],
-        "cmd": ["命令", "要执行的命令，支持消息和元数据变量。"],
-        "collection": ["集合", "数据库集合名称，支持消息和元数据变量。"],
-        "command": ["查询命令", "要执行的查询语句，支持消息和元数据变量。"],
-        "condition": ["循环条件", "每次循环前判断的布尔表达式。"],
-        "connectTimeout": ["连接超时（秒）", "建立连接允许等待的最长时间。"],
-        "content": ["内容", "要写入或发送的内容，支持消息和元数据变量。"],
-        "data": ["数据", "要发送或处理的数据。"],
-        "dataBits": ["数据位", "串口每个字符的数据位数。"],
-        "dataNames": ["数据字段", "要检查的消息数据字段，多个字段用逗号分隔。"],
-        "dataType": ["数据类型", "读取、发送或输出数据使用的格式。"],
-        "database": ["数据库", "数据库名称，支持消息和元数据变量。"],
-        "db": ["数据库索引", "Redis 数据库索引，默认 0。"],
-        "dbs": ["数据库列表", "需要监听的数据库，留空表示全部。"],
-        "defaultIntent": ["默认意图", "没有匹配结果时返回的意图。"],
-        "delay": ["延迟（秒）", "消息进入可处理状态前等待的秒数。"],
-        "delayMs": ["延迟（毫秒）", "消息延迟时长，支持数值或元数据表达式。"],
-        "delimiter": ["分隔符", "拆分数据包使用的自定义分隔字节。"],
-        "directory": ["目录", "本地仓库或操作目标目录。"],
-        "do": ["执行目标", "每次循环执行的节点 ID 或 chain:子流程ID。"],
-        "doc": ["文档", "插入或更新使用的文档内容，支持变量替换。"],
-        "driverName": ["数据库驱动", "数据库驱动名称，例如 MySQL、PostgreSQL 或 SQLite。"],
-        "dsn": ["连接字符串", "数据库连接 DSN。"],
-        "dtr": ["DTR 信号", "串口数据终端就绪信号。"],
-        "durable": ["持久化", "服务重启后是否保留该对象。"],
-        "email": ["邮件内容", "邮件发件人、收件人、主题和正文配置。"],
-        "enableProxy": ["启用代理", "是否通过代理服务器发送请求。"],
-        "enableTls": ["启用 TLS", "是否启用 TLS 加密连接。"],
-        "encode": ["编码方式", "数据编码方式，例如十六进制或 Base64。"],
-        "encodingConfig": ["编码配置", "数据编码和字节序配置。"],
-        "endTime": ["结束时间", "结束时间过滤条件。"],
-        "exchange": ["交换机", "RabbitMQ 交换机名称。"],
-        "exchangeType": ["交换机类型", "RabbitMQ 交换机类型，例如 direct、topic 或 fanout。"],
-        "excludeTables": ["排除表", "需要排除的数据库表正则表达式。"],
-        "executionPath": ["执行路径", "外部程序的执行文件路径。"],
-        "expr": ["表达式", "用于判断或转换消息的表达式，可使用 msg、metadata 和 type。"],
-        "extend": ["扩展输出", "开启后直接转发子流程输出，关闭后合并输出。"],
-        "fetch": ["邮件获取配置", "需要获取的邮件内容和附件配置。"],
-        "fieldName": ["字段名称", "要处理的字段，支持点路径。"],
-        "filter": ["过滤条件", "数据库查询或消息处理使用的过滤条件。"],
-        "flavor": ["数据库类型", "数据库实现类型，例如 MySQL 或 MariaDB。"],
-        "fromOldest": ["从最早位置开始", "开启后从最早日志同步，关闭后从最新位置开始。"],
-        "functionName": ["函数名称", "服务端已注册的函数名称。"],
-        "getOne": ["仅返回一条", "开启后只返回第一条记录。"],
-        "groupId": ["消费组 ID", "消息消费者所属的消费组。"],
-        "headers": ["请求头", "请求或消息使用的自定义头信息。"],
-        "heartbeat": ["心跳间隔", "发送心跳的时间间隔。"],
-        "heartbeatData": ["心跳数据", "心跳包内容，支持十六进制格式。"],
-        "heartbeatInterval": ["心跳间隔（秒）", "心跳发送间隔，0 表示不发送。"],
-        "host": ["主机地址", "远程服务器主机名或 IP 地址。"],
-        "images": ["图片", "多模态模型使用的图片地址列表，支持变量。"],
-        "includeTables": ["包含表", "需要监听的数据库表正则表达式。"],
-        "input": ["输入表达式", "用户输入表达式，支持消息和元数据变量。"],
-        "insecureSkipVerify": ["跳过 TLS 校验", "开启后跳过 HTTPS 证书验证，不建议在生产环境使用。"],
-        "intents": ["意图列表", "用于分类匹配的预定义意图。"],
-        "intentsFile": ["意图文件", "外部 YAML 或 JSON 意图配置文件路径。"],
-        "interval": ["执行间隔", "读取间隔或 Cron 表达式。"],
-        "isNew": ["新建元数据", "开启后创建新的元数据，关闭后修改现有元数据。"],
-        "items": ["缓存项", "需要写入缓存的项目列表。"],
-        "jobId": ["任务 ID", "目标任务 ID，支持元数据变量。"],
-        "jsScript": ["JavaScript 脚本", "处理消息的 JavaScript 脚本，可使用 msg、metadata 和 msgType。"],
-        "key": ["键", "认证、分区或消息使用的键值。"],
-        "keys": ["键列表", "需要查询或删除的键列表。"],
-        "kickBound": ["踢出数量", "执行踢出操作时处理的消息数量。"],
-        "limit": ["数量限制", "最多返回或处理的记录数量，0 表示不限制。"],
-        "lookbackMinutes": ["查询时间范围（分钟）", "历史节点向前查询的时间范围，单位为分钟。"],
-        "absoluteDeadband": ["绝对死区", "数值变化达到该绝对值时才判定为变化，0 表示不限制。"],
-        "allowNull": ["允许空值", "开启后空值可以通过质量检查。"],
-        "continueOnError": ["出错后继续", "某个目标写入失败后是否继续写入其余目标。"],
-        "emitInitial": ["发送初始状态", "流程发布后是否立即发送一次设备当前状态。"],
-        "expectedValue": ["期望反馈值", "反馈点达到该值时确认成功；留空时使用实际写入值。"],
-        "feedbackDataUuid": ["反馈数据点 UUID", "用于确认写入结果的数据点；留空时使用命令数据点。"],
-        "feedbackDeviceUuid": ["反馈设备 UUID", "反馈点所属设备；留空时使用命令设备。"],
-        "maxAgeSeconds": ["最大数据年龄（秒）", "数据时间戳超过该时长时判定质量不确定，0 表示不检查。"],
-        "maxRatePerSecond": ["最大变化速率", "每秒变化量超过该值时判定质量异常，0 表示不检查。"],
-        "maxSamples": ["最大样本数", "单个数据点窗口内最多保留的样本数量。"],
-        "maxSilenceMs": ["最长静默时间（毫秒）", "即使数值未变化，超过该时长也重新输出一次，0 表示不启用。"],
-        "minIntervalMs": ["最小输出间隔（毫秒）", "两次变化输出之间必须满足的最短间隔。"],
-        "minSamples": ["最少样本数", "窗口达到该样本数量后才输出统计结果。"],
-        "outputs": ["输出目标", "配置需要批量写入的设备、数据点和值表达式。"],
-        "percentDeadband": ["百分比死区", "相对前值的变化百分比达到该值时才判定为变化，0 表示不限制。"],
-        "pollIntervalMs": ["反馈轮询间隔（毫秒）", "写入后读取反馈点的时间间隔。"],
-        "requireNumeric": ["要求数值", "开启后非数值数据会被判定为质量异常。"],
-        "retries": ["重试次数", "确认超时后重新写入命令的次数。"],
-        "retryDelayMs": ["重试延迟（毫秒）", "每次重新写入命令前等待的时间。"],
-        "timeoutMs": ["确认超时（毫秒）", "单次写入等待反馈确认的最长时间。"],
-        "timeoutSeconds": ["超时阈值（秒）", "数据点在该时间内未更新时触发超时关系。"],
-        "tolerance": ["数值容差", "反馈值与期望值的绝对误差不超过该值即确认成功。"],
-        "windowSeconds": ["窗口时长（秒）", "滑动或滚动统计窗口的时间长度。"],
-        "log": ["记录输出", "是否将执行输出写入调试日志。"],
-        "mapping": ["字段映射", "目标字段与表达式的映射对象。"],
-        "matchNum": ["匹配数量", "必须匹配指定关系的节点数量，0 表示全部。"],
-        "matchRelationType": ["匹配关系", "需要匹配的关系类型。"],
-        "maxPacketSize": ["最大数据包", "允许接收的数据包最大长度。"],
-        "maxParallelRequestsCount": ["最大并发请求数", "连接池允许的最大并发请求数，0 表示不限制。"],
-        "maxPendingMsgs": ["最大等待消息数", "延迟队列允许等待的最大消息数量。"],
-        "maxReconnectInterval": ["最大重连间隔", "连接失败后的最大重连间隔。"],
-        "maxRequestSize": ["最大请求大小", "允许接收的请求体最大长度。"],
-        "maxRetries": ["最大重试次数", "操作失败后允许重试的最大次数。"],
-        "maxRunning": ["最大并发执行数", "允许同时运行的任务数量。"],
-        "maxStep": ["最大推理步数", "智能体可以执行的最大推理和工具调用轮数。"],
-        "maxTokens": ["最大令牌数", "模型允许生成的最大输出令牌数，0 使用模型默认值。"],
-        "maxToolOutputLength": ["工具输出最大长度", "超过该长度时截断工具输出，防止上下文溢出。"],
-        "mergeToMap": ["合并为对象", "开启后按节点名称将输出合并为对象。"],
-        "message": ["消息", "提交、标签或操作使用的说明消息。"],
-        "messages": ["对话消息", "模型对话上下文的消息列表。"],
-        "metadataNames": ["元数据字段", "要检查的元数据字段，多个字段用逗号分隔。"],
-        "method": ["方法", "要调用的服务方法名称。"],
-        "metricExpr": ["指标表达式", "从消息中提取指标的 JSON 表达式。"],
-        "metrics": ["指标配置", "自定义指标配置列表。"],
-        "minGap": ["最小分差", "最佳和次佳意图得分必须达到的最小差值。"],
-        "mode": ["执行模式", "组件的执行或结果处理模式。"],
-        "model": ["模型", "要使用的模型名称。"],
-        "n": ["图片数量", "每次生成的图片数量。"],
-        "name": ["名称", "服务或对象名称。"],
-        "noEncrypt": ["不加密", "是否禁止加密消息。"],
-        "noPersist": ["不持久化", "是否禁止持久化消息。"],
-        "nodeId": ["节点 ID", "要读取或操作的目标节点 ID。"],
-        "nodeIds": ["节点 ID 列表", "需要读取、等待或匹配的节点 ID 列表。"],
-        "one": ["仅操作一条", "开启后只操作一条文档，关闭后操作全部匹配文档。"],
-        "opType": ["操作类型", "数据库操作类型，例如查询、插入、更新或删除。"],
-        "options": ["选项", "组件需要查询或执行的选项列表。"],
-        "outputMode": ["输出模式", "选择合并到元数据或替换消息数据。"],
-        "overwrite": ["覆盖等待消息", "开启后新消息覆盖旧消息，关闭后依次排队。"],
-        "packetMode": ["分包模式", "网络数据包的拆分方式。"],
-        "packetSize": ["数据包大小", "固定包长或长度字段配置。"],
-        "param": ["函数参数", "传给函数的参数，支持消息和元数据变量。"],
-        "params": ["参数配置", "组件执行使用的参数列表或对象。"],
-        "parity": ["校验位", "串口奇偶校验方式。"],
-        "partition": ["分区", "消息分区编号，-1 表示自动选择。"],
-        "password": ["密码", "连接或身份认证使用的密码。"],
-        "path": ["路径", "文件或目录路径，支持 ${metadata.key} 和 ${msg.key} 变量替换。"],
-        "pattern": ["匹配模式", "要添加或处理的文件匹配模式。"],
-        "pauseTime": ["暂停时间（秒）", "暂停处理指定对象的秒数。"],
-        "periodInSeconds": ["周期（秒）", "固定执行周期，单位为秒。"],
-        "periodInSecondsPattern": ["周期表达式", "使用消息或元数据计算执行周期。"],
-        "pingInterval": ["Ping 间隔（秒）", "连接心跳 Ping 的时间间隔。"],
-        "policy": ["安全策略", "连接使用的安全策略。"],
-        "poolSize": ["连接池大小", "连接池允许的最大连接数量。"],
-        "port": ["端口", "目标服务器端口。"],
-        "postAction": ["后续操作", "获取邮件后执行的操作配置。"],
-        "pri": ["优先级", "消息优先级，数值越小优先级越高。"],
-        "prompt": ["提示词", "模型使用的提示词，支持变量替换。"],
-        "protoVersion": ["协议版本", "通信协议版本。"],
-        "protocol": ["网络协议", "连接使用的网络或导出协议。"],
-        "proxyHost": ["代理服务器", "代理服务器地址。"],
-        "proxyPassword": ["代理密码", "代理认证密码。"],
-        "proxyPort": ["代理端口", "代理服务器端口。"],
-        "proxyScheme": ["代理协议", "代理协议，例如 HTTP、HTTPS 或 SOCKS5。"],
-        "proxyUrl": ["代理地址", "代理服务器 URL。"],
-        "proxyUser": ["代理用户名", "代理认证用户名。"],
-        "proxyUsername": ["代理用户名", "代理认证用户名。"],
-        "pythonPath": ["Python 路径", "Python 解释器路径，留空时使用系统 PATH。"],
-        "qos": ["服务质量", "MQTT QoS 等级：0、1 或 2。"],
-        "quality": ["图片质量", "生成图片的质量等级。"],
-        "quantity": ["数量", "需要读取或写入的数量。"],
-        "range": ["遍历范围", "要遍历的数据、数值范围或表达式。"],
-        "readTimeout": ["读取超时（秒）", "读取数据允许等待的最长时间，0 表示不限制。"],
-        "readTimeoutMs": ["请求超时（毫秒）", "请求允许等待的最长时间。"],
-        "reconnect": ["自动重连", "连接断开后是否自动重新连接。"],
-        "reconnectInterval": ["重连间隔（秒）", "连接断开后的重连等待时间，0 表示不重连。"],
-        "recursive": ["递归处理", "是否递归处理子目录中的文件。"],
-        "redDot": ["显示红点", "是否在接收端显示未读红点。"],
-        "refSpecs": ["推送引用", "Git 推送使用的引用规则，多个规则用逗号分隔。"],
-        "reference": ["Git 引用", "要使用的分支或标签引用。"],
-        "regType": ["寄存器类型", "选择保持寄存器或输入寄存器。"],
-        "replaceData": ["替换消息数据", "开启后使用执行结果替换原消息数据。"],
-        "repository": ["仓库地址", "Git 仓库 URL。"],
-        "request": ["请求数据", "调用服务时发送的初始请求数据。"],
-        "requestMethod": ["请求方法", "HTTP 请求方法，例如 GET、POST、PUT 或 DELETE。"],
-        "requestTimeout": ["请求超时（毫秒）", "整个请求允许等待的最长时间。"],
-        "response_format": ["响应格式", "图片生成接口返回 URL 或 Base64 数据。"],
-        "restEndpointUrlPattern": ["请求地址", "HTTP 请求 URL，支持消息、元数据和全局变量。"],
-        "rts": ["RTS 信号", "串口请求发送信号。"],
-        "rtuConfig": ["RTU 配置", "Modbus RTU 串口连接配置。"],
-        "sasl": ["SASL 认证", "消息服务使用的 SASL 认证配置。"],
-        "script": ["脚本", "要执行的 Lua、Python 或其他脚本内容及文件路径。"],
-        "search": ["邮件搜索条件", "用于筛选邮件的搜索条件。"],
-        "server": ["服务器地址", "目标服务的连接或监听地址。"],
-        "service": ["服务名称", "要调用的服务名称。"],
-        "signature": ["签名", "Git 提交或标签使用的签名信息。"],
-        "size": ["图片尺寸", "生成图片的宽高尺寸。"],
-        "smtpHost": ["SMTP 服务器", "SMTP 邮件服务器地址。"],
-        "smtpPort": ["SMTP 端口", "SMTP 服务器端口，默认 25。"],
-        "splitKey": ["拆分键", "拆包使用的字符、分隔符或固定长度。"],
-        "splitTimeout": ["拆分超时（毫秒）", "等待一个完整数据包的最长时间。"],
-        "splitType": ["拆分方式", "选择按字符、超时或固定长度拆分。"],
-        "sql": ["SQL 语句", "SQL 查询或转换语句，支持消息和元数据变量。"],
-        "startChar": ["起始字符", "数据包可选的起始字符。"],
-        "startTime": ["开始时间", "开始时间过滤条件。"],
-        "stopBits": ["停止位", "串口停止位数量。"],
-        "style": ["图片风格", "生成图片使用的视觉风格。"],
-        "subName": ["订阅名称", "消息订阅名称。"],
-        "subType": ["订阅类型", "消息订阅的分发类型。"],
-        "syncOnce": ["仅同步发送", "开启后消息只发送给当前在线用户。"],
-        "systemPrompt": ["系统提示词", "定义模型行为和回答风格的系统提示词。"],
-        "tag": ["标签", "要创建的 Git 标签名称。"],
-        "targetId": ["目标流程 ID", "要执行的子流程 ID。"],
-        "tcpConfig": ["TCP 配置", "Modbus TCP 连接配置。"],
-        "tellChain": ["执行完整流程", "开启后执行完整流程，关闭后只执行目标节点。"],
-        "temperature": ["温度参数", "模型生成的随机性参数，数值越低结果越稳定。"],
-        "template": ["模板", "文本模板内容，支持消息和元数据变量。"],
-        "threshold": ["匹配阈值", "接受意图匹配所需的最小相似度。"],
-        "timeout": ["超时时间", "操作允许等待的最长时间。"],
-        "tls": ["TLS 配置", "TLS 加密和证书配置。"],
-        "token": ["认证令牌", "登录或连接服务使用的令牌。"],
-        "toolFilter": ["工具过滤器", "限制智能体可注册或调用的工具，支持通配符。"],
-        "toolName": ["工具名称", "要调用的远程 MCP 工具名称。"],
-        "tools": ["工具列表", "智能体可使用的工具配置。"],
-        "topic": ["主题", "消息发布或订阅主题，支持变量替换。"],
-        "ttr": ["处理时限（秒）", "工作器处理任务允许使用的最长时间。"],
-        "tube": ["管道", "Beanstalkd 管道名称，支持变量替换。"],
-        "tubesets": ["管道列表", "需要监听的 Beanstalkd 管道名称列表。"],
-        "uid": ["用户 ID", "登录或发送消息使用的用户 ID。"],
-        "unitId": ["单元 ID", "Modbus 从站单元 ID。"],
-        "url": ["API 地址", "模型或外部 API 的基础地址。"],
-        "useSystemProxyProperties": ["使用系统代理", "使用系统环境变量中的代理配置。"],
-        "user": ["用户名", "连接服务使用的用户名。"],
-        "username": ["用户名", "连接或身份认证使用的用户名。"],
-        "value": ["值", "需要读取、写入或传递的值。"],
-        "version": ["版本", "服务使用的版本号。"],
-        "whenKeyNotFound": ["键不存在时", "选择忽略、报错或返回默认值。"],
-        "withoutRequestBody": ["不发送请求体", "开启后不发送 HTTP 请求体。"],
-        "writeTimeout": ["写入超时（秒）", "写入响应允许等待的最长时间。"],
-        "concurrency": ["最大并发数", "服务允许同时处理的最大请求数量。"],
-        "disableKeepalive": ["禁用长连接", "是否关闭 HTTP Keep-Alive。"],
-        "idleTimeout": ["空闲超时（秒）", "空闲连接保持的最长时间。"],
-        "deviceUuid": ["设备 UUID", "ISM 目标设备的 UUID。"],
-        "dataUuid": ["数据点 UUID", "ISM 目标数据点的 UUID。"],
-        "dataUuids": ["数据点 UUID 列表", "选择一个或多个 ISM 数据点。"],
-        "min": ["最小值", "低于该值时判定为质量异常；留空表示不限制。"],
-        "max": ["最大值", "高于该值时判定为质量异常；留空表示不限制。"]
+    arg_3.d(arg_2, "b", function () {
+      return v_8;
+    }), arg_3.d(arg_2, "a", function () {
+      return v_9;
+    }), arg_3("a630"), arg_3("a15b"), arg_3("d81d"), arg_3("b0c0"), arg_3("ac1f"), arg_3("00b4"), arg_3("3ca3"), arg_3("5319"), arg_3("a573");
+    var v_4 = {
+        action: ["操作", "选择要执行的操作。"],
+        addChar: ["追加字符", "发送数据时在末尾追加的字符，例如 \\r\\n。"],
+        address: ["地址", "目标地址或寄存器地址。"],
+        allMatches: ["全部匹配", "开启为 AND 逻辑，关闭为 OR 逻辑。"],
+        allowBinary: ["允许二进制消息", "是否允许接收二进制消息。"],
+        allowCors: ["允许跨域", "是否启用跨域资源共享（CORS）。"],
+        allowText: ["允许文本消息", "是否允许接收文本消息。"],
+        append: ["追加写入", "开启后追加到文件末尾，关闭后覆盖文件。"],
+        args: ["参数", "工具或命令参数，支持消息和元数据变量。"],
+        auth: ["认证模式", "选择匿名、用户名或证书认证。"],
+        authPassword: ["认证密码", "认证使用的密码或令牌。"],
+        authPemFile: ["认证私钥文件", "SSH PEM 私钥文件路径。"],
+        authToken: ["认证令牌", "连接服务使用的认证令牌。"],
+        authType: ["认证类型", "选择 SSH、密码或令牌认证。"],
+        authUser: ["认证用户", "认证使用的用户名。"],
+        autoAck: ["自动确认", "是否自动确认收到的消息。"],
+        autoDelete: ["自动删除", "没有绑定对象时是否自动删除。"],
+        basePath: ["基础路径", "服务端点使用的根路径。"],
+        baudRate: ["波特率", "串口波特率，例如 9600 或 115200。"],
+        body: ["请求体", "自定义请求体模板，留空时使用消息 JSON。"],
+        caFile: ["CA 证书", "TLS 使用的 CA 证书文件路径。"],
+        cases: ["条件分支", "按顺序判断的条件和连接关系列表。"],
+        certFile: ["证书文件", "TLS 客户端或服务端证书文件路径。"],
+        certKeyFile: ["证书私钥", "TLS 证书对应的私钥文件路径。"],
+        channel: ["通道", "消息发布、订阅或路由使用的通道名称。"],
+        channelId: ["通道 ID", "目标通道 ID，支持消息和元数据变量。"],
+        channelType: ["通道类型", "目标通道的类型。"],
+        charset: ["字符集", "连接使用的字符集，默认 UTF-8。"],
+        checkAllKeys: ["检查全部字段", "开启时全部字段都必须存在，关闭时存在任意字段即可。"],
+        checkInterval: ["检查间隔（毫秒）", "连接健康检查的时间间隔。"],
+        cleanSession: ["清理会话", "连接时是否清除之前的会话状态。"],
+        clientId: ["客户端 ID", "客户端唯一标识，留空时自动生成。"],
+        cmd: ["命令", "要执行的命令，支持消息和元数据变量。"],
+        collection: ["集合", "数据库集合名称，支持消息和元数据变量。"],
+        command: ["查询命令", "要执行的查询语句，支持消息和元数据变量。"],
+        condition: ["循环条件", "每次循环前判断的布尔表达式。"],
+        connectTimeout: ["连接超时（秒）", "建立连接允许等待的最长时间。"],
+        content: ["内容", "要写入或发送的内容，支持消息和元数据变量。"],
+        data: ["数据", "要发送或处理的数据。"],
+        dataBits: ["数据位", "串口每个字符的数据位数。"],
+        dataNames: ["数据字段", "要检查的消息数据字段，多个字段用逗号分隔。"],
+        dataType: ["数据类型", "读取、发送或输出数据使用的格式。"],
+        database: ["数据库", "数据库名称，支持消息和元数据变量。"],
+        db: ["数据库索引", "Redis 数据库索引，默认 0。"],
+        dbs: ["数据库列表", "需要监听的数据库，留空表示全部。"],
+        defaultIntent: ["默认意图", "没有匹配结果时返回的意图。"],
+        delay: ["延迟（秒）", "消息进入可处理状态前等待的秒数。"],
+        delayMs: ["延迟（毫秒）", "消息延迟时长，支持数值或元数据表达式。"],
+        delimiter: ["分隔符", "拆分数据包使用的自定义分隔字节。"],
+        directory: ["目录", "本地仓库或操作目标目录。"],
+        do: ["执行目标", "每次循环执行的节点 ID 或 chain:子流程ID。"],
+        doc: ["文档", "插入或更新使用的文档内容，支持变量替换。"],
+        driverName: ["数据库驱动", "数据库驱动名称，例如 MySQL、PostgreSQL 或 SQLite。"],
+        dsn: ["连接字符串", "数据库连接 DSN。"],
+        dtr: ["DTR 信号", "串口数据终端就绪信号。"],
+        durable: ["持久化", "服务重启后是否保留该对象。"],
+        email: ["邮件内容", "邮件发件人、收件人、主题和正文配置。"],
+        enableProxy: ["启用代理", "是否通过代理服务器发送请求。"],
+        enableTls: ["启用 TLS", "是否启用 TLS 加密连接。"],
+        encode: ["编码方式", "数据编码方式，例如十六进制或 Base64。"],
+        encodingConfig: ["编码配置", "数据编码和字节序配置。"],
+        endTime: ["结束时间", "结束时间过滤条件。"],
+        exchange: ["交换机", "RabbitMQ 交换机名称。"],
+        exchangeType: ["交换机类型", "RabbitMQ 交换机类型，例如 direct、topic 或 fanout。"],
+        excludeTables: ["排除表", "需要排除的数据库表正则表达式。"],
+        executionPath: ["执行路径", "外部程序的执行文件路径。"],
+        expr: ["表达式", "用于判断或转换消息的表达式，可使用 msg、metadata 和 type。"],
+        extend: ["扩展输出", "开启后直接转发子流程输出，关闭后合并输出。"],
+        fetch: ["邮件获取配置", "需要获取的邮件内容和附件配置。"],
+        fieldName: ["字段名称", "要处理的字段，支持点路径。"],
+        filter: ["过滤条件", "数据库查询或消息处理使用的过滤条件。"],
+        flavor: ["数据库类型", "数据库实现类型，例如 MySQL 或 MariaDB。"],
+        fromOldest: ["从最早位置开始", "开启后从最早日志同步，关闭后从最新位置开始。"],
+        functionName: ["函数名称", "服务端已注册的函数名称。"],
+        getOne: ["仅返回一条", "开启后只返回第一条记录。"],
+        groupId: ["消费组 ID", "消息消费者所属的消费组。"],
+        headers: ["请求头", "请求或消息使用的自定义头信息。"],
+        heartbeat: ["心跳间隔", "发送心跳的时间间隔。"],
+        heartbeatData: ["心跳数据", "心跳包内容，支持十六进制格式。"],
+        heartbeatInterval: ["心跳间隔（秒）", "心跳发送间隔，0 表示不发送。"],
+        host: ["主机地址", "远程服务器主机名或 IP 地址。"],
+        images: ["图片", "多模态模型使用的图片地址列表，支持变量。"],
+        includeTables: ["包含表", "需要监听的数据库表正则表达式。"],
+        input: ["输入表达式", "用户输入表达式，支持消息和元数据变量。"],
+        insecureSkipVerify: ["跳过 TLS 校验", "开启后跳过 HTTPS 证书验证，不建议在生产环境使用。"],
+        intents: ["意图列表", "用于分类匹配的预定义意图。"],
+        intentsFile: ["意图文件", "外部 YAML 或 JSON 意图配置文件路径。"],
+        interval: ["执行间隔", "读取间隔或 Cron 表达式。"],
+        isNew: ["新建元数据", "开启后创建新的元数据，关闭后修改现有元数据。"],
+        items: ["缓存项", "需要写入缓存的项目列表。"],
+        jobId: ["任务 ID", "目标任务 ID，支持元数据变量。"],
+        jsScript: ["JavaScript 脚本", "处理消息的 JavaScript 脚本，可使用 msg、metadata 和 msgType。"],
+        key: ["键", "认证、分区或消息使用的键值。"],
+        keys: ["键列表", "需要查询或删除的键列表。"],
+        kickBound: ["踢出数量", "执行踢出操作时处理的消息数量。"],
+        limit: ["数量限制", "最多返回或处理的记录数量，0 表示不限制。"],
+        lookbackMinutes: ["查询时间范围（分钟）", "历史节点向前查询的时间范围，单位为分钟。"],
+        absoluteDeadband: ["绝对死区", "数值变化达到该绝对值时才判定为变化，0 表示不限制。"],
+        allowNull: ["允许空值", "开启后空值可以通过质量检查。"],
+        continueOnError: ["出错后继续", "某个目标写入失败后是否继续写入其余目标。"],
+        emitInitial: ["发送初始状态", "流程发布后是否立即发送一次设备当前状态。"],
+        expectedValue: ["期望反馈值", "反馈点达到该值时确认成功；留空时使用实际写入值。"],
+        feedbackDataUuid: ["反馈数据点 UUID", "用于确认写入结果的数据点；留空时使用命令数据点。"],
+        feedbackDeviceUuid: ["反馈设备 UUID", "反馈点所属设备；留空时使用命令设备。"],
+        maxAgeSeconds: ["最大数据年龄（秒）", "数据时间戳超过该时长时判定质量不确定，0 表示不检查。"],
+        maxRatePerSecond: ["最大变化速率", "每秒变化量超过该值时判定质量异常，0 表示不检查。"],
+        maxSamples: ["最大样本数", "单个数据点窗口内最多保留的样本数量。"],
+        maxSilenceMs: ["最长静默时间（毫秒）", "即使数值未变化，超过该时长也重新输出一次，0 表示不启用。"],
+        minIntervalMs: ["最小输出间隔（毫秒）", "两次变化输出之间必须满足的最短间隔。"],
+        minSamples: ["最少样本数", "窗口达到该样本数量后才输出统计结果。"],
+        outputs: ["输出目标", "配置需要批量写入的设备、数据点和值表达式。"],
+        percentDeadband: ["百分比死区", "相对前值的变化百分比达到该值时才判定为变化，0 表示不限制。"],
+        pollIntervalMs: ["反馈轮询间隔（毫秒）", "写入后读取反馈点的时间间隔。"],
+        requireNumeric: ["要求数值", "开启后非数值数据会被判定为质量异常。"],
+        retries: ["重试次数", "确认超时后重新写入命令的次数。"],
+        retryDelayMs: ["重试延迟（毫秒）", "每次重新写入命令前等待的时间。"],
+        timeoutMs: ["确认超时（毫秒）", "单次写入等待反馈确认的最长时间。"],
+        timeoutSeconds: ["超时阈值（秒）", "数据点在该时间内未更新时触发超时关系。"],
+        tolerance: ["数值容差", "反馈值与期望值的绝对误差不超过该值即确认成功。"],
+        windowSeconds: ["窗口时长（秒）", "滑动或滚动统计窗口的时间长度。"],
+        log: ["记录输出", "是否将执行输出写入调试日志。"],
+        mapping: ["字段映射", "目标字段与表达式的映射对象。"],
+        matchNum: ["匹配数量", "必须匹配指定关系的节点数量，0 表示全部。"],
+        matchRelationType: ["匹配关系", "需要匹配的关系类型。"],
+        maxPacketSize: ["最大数据包", "允许接收的数据包最大长度。"],
+        maxParallelRequestsCount: ["最大并发请求数", "连接池允许的最大并发请求数，0 表示不限制。"],
+        maxPendingMsgs: ["最大等待消息数", "延迟队列允许等待的最大消息数量。"],
+        maxReconnectInterval: ["最大重连间隔", "连接失败后的最大重连间隔。"],
+        maxRequestSize: ["最大请求大小", "允许接收的请求体最大长度。"],
+        maxRetries: ["最大重试次数", "操作失败后允许重试的最大次数。"],
+        maxRunning: ["最大并发执行数", "允许同时运行的任务数量。"],
+        maxStep: ["最大推理步数", "智能体可以执行的最大推理和工具调用轮数。"],
+        maxTokens: ["最大令牌数", "模型允许生成的最大输出令牌数，0 使用模型默认值。"],
+        maxToolOutputLength: ["工具输出最大长度", "超过该长度时截断工具输出，防止上下文溢出。"],
+        mergeToMap: ["合并为对象", "开启后按节点名称将输出合并为对象。"],
+        message: ["消息", "提交、标签或操作使用的说明消息。"],
+        messages: ["对话消息", "模型对话上下文的消息列表。"],
+        metadataNames: ["元数据字段", "要检查的元数据字段，多个字段用逗号分隔。"],
+        method: ["方法", "要调用的服务方法名称。"],
+        metricExpr: ["指标表达式", "从消息中提取指标的 JSON 表达式。"],
+        metrics: ["指标配置", "自定义指标配置列表。"],
+        minGap: ["最小分差", "最佳和次佳意图得分必须达到的最小差值。"],
+        mode: ["执行模式", "组件的执行或结果处理模式。"],
+        model: ["模型", "要使用的模型名称。"],
+        n: ["图片数量", "每次生成的图片数量。"],
+        name: ["名称", "服务或对象名称。"],
+        noEncrypt: ["不加密", "是否禁止加密消息。"],
+        noPersist: ["不持久化", "是否禁止持久化消息。"],
+        nodeId: ["节点 ID", "要读取或操作的目标节点 ID。"],
+        nodeIds: ["节点 ID 列表", "需要读取、等待或匹配的节点 ID 列表。"],
+        one: ["仅操作一条", "开启后只操作一条文档，关闭后操作全部匹配文档。"],
+        opType: ["操作类型", "数据库操作类型，例如查询、插入、更新或删除。"],
+        options: ["选项", "组件需要查询或执行的选项列表。"],
+        outputMode: ["输出模式", "选择合并到元数据或替换消息数据。"],
+        overwrite: ["覆盖等待消息", "开启后新消息覆盖旧消息，关闭后依次排队。"],
+        packetMode: ["分包模式", "网络数据包的拆分方式。"],
+        packetSize: ["数据包大小", "固定包长或长度字段配置。"],
+        param: ["函数参数", "传给函数的参数，支持消息和元数据变量。"],
+        params: ["参数配置", "组件执行使用的参数列表或对象。"],
+        parity: ["校验位", "串口奇偶校验方式。"],
+        partition: ["分区", "消息分区编号，-1 表示自动选择。"],
+        password: ["密码", "连接或身份认证使用的密码。"],
+        path: ["路径", "文件或目录路径，支持 ${metadata.key} 和 ${msg.key} 变量替换。"],
+        pattern: ["匹配模式", "要添加或处理的文件匹配模式。"],
+        pauseTime: ["暂停时间（秒）", "暂停处理指定对象的秒数。"],
+        periodInSeconds: ["周期（秒）", "固定执行周期，单位为秒。"],
+        periodInSecondsPattern: ["周期表达式", "使用消息或元数据计算执行周期。"],
+        pingInterval: ["Ping 间隔（秒）", "连接心跳 Ping 的时间间隔。"],
+        policy: ["安全策略", "连接使用的安全策略。"],
+        poolSize: ["连接池大小", "连接池允许的最大连接数量。"],
+        port: ["端口", "目标服务器端口。"],
+        postAction: ["后续操作", "获取邮件后执行的操作配置。"],
+        pri: ["优先级", "消息优先级，数值越小优先级越高。"],
+        prompt: ["提示词", "模型使用的提示词，支持变量替换。"],
+        protoVersion: ["协议版本", "通信协议版本。"],
+        protocol: ["网络协议", "连接使用的网络或导出协议。"],
+        proxyHost: ["代理服务器", "代理服务器地址。"],
+        proxyPassword: ["代理密码", "代理认证密码。"],
+        proxyPort: ["代理端口", "代理服务器端口。"],
+        proxyScheme: ["代理协议", "代理协议，例如 HTTP、HTTPS 或 SOCKS5。"],
+        proxyUrl: ["代理地址", "代理服务器 URL。"],
+        proxyUser: ["代理用户名", "代理认证用户名。"],
+        proxyUsername: ["代理用户名", "代理认证用户名。"],
+        pythonPath: ["Python 路径", "Python 解释器路径，留空时使用系统 PATH。"],
+        qos: ["服务质量", "MQTT QoS 等级：0、1 或 2。"],
+        quality: ["图片质量", "生成图片的质量等级。"],
+        quantity: ["数量", "需要读取或写入的数量。"],
+        range: ["遍历范围", "要遍历的数据、数值范围或表达式。"],
+        readTimeout: ["读取超时（秒）", "读取数据允许等待的最长时间，0 表示不限制。"],
+        readTimeoutMs: ["请求超时（毫秒）", "请求允许等待的最长时间。"],
+        reconnect: ["自动重连", "连接断开后是否自动重新连接。"],
+        reconnectInterval: ["重连间隔（秒）", "连接断开后的重连等待时间，0 表示不重连。"],
+        recursive: ["递归处理", "是否递归处理子目录中的文件。"],
+        redDot: ["显示红点", "是否在接收端显示未读红点。"],
+        refSpecs: ["推送引用", "Git 推送使用的引用规则，多个规则用逗号分隔。"],
+        reference: ["Git 引用", "要使用的分支或标签引用。"],
+        regType: ["寄存器类型", "选择保持寄存器或输入寄存器。"],
+        replaceData: ["替换消息数据", "开启后使用执行结果替换原消息数据。"],
+        repository: ["仓库地址", "Git 仓库 URL。"],
+        request: ["请求数据", "调用服务时发送的初始请求数据。"],
+        requestMethod: ["请求方法", "HTTP 请求方法，例如 GET、POST、PUT 或 DELETE。"],
+        requestTimeout: ["请求超时（毫秒）", "整个请求允许等待的最长时间。"],
+        response_format: ["响应格式", "图片生成接口返回 URL 或 Base64 数据。"],
+        restEndpointUrlPattern: ["请求地址", "HTTP 请求 URL，支持消息、元数据和全局变量。"],
+        rts: ["RTS 信号", "串口请求发送信号。"],
+        rtuConfig: ["RTU 配置", "Modbus RTU 串口连接配置。"],
+        sasl: ["SASL 认证", "消息服务使用的 SASL 认证配置。"],
+        script: ["脚本", "要执行的 Lua、Python 或其他脚本内容及文件路径。"],
+        search: ["邮件搜索条件", "用于筛选邮件的搜索条件。"],
+        server: ["服务器地址", "目标服务的连接或监听地址。"],
+        service: ["服务名称", "要调用的服务名称。"],
+        signature: ["签名", "Git 提交或标签使用的签名信息。"],
+        size: ["图片尺寸", "生成图片的宽高尺寸。"],
+        smtpHost: ["SMTP 服务器", "SMTP 邮件服务器地址。"],
+        smtpPort: ["SMTP 端口", "SMTP 服务器端口，默认 25。"],
+        splitKey: ["拆分键", "拆包使用的字符、分隔符或固定长度。"],
+        splitTimeout: ["拆分超时（毫秒）", "等待一个完整数据包的最长时间。"],
+        splitType: ["拆分方式", "选择按字符、超时或固定长度拆分。"],
+        sql: ["SQL 语句", "SQL 查询或转换语句，支持消息和元数据变量。"],
+        startChar: ["起始字符", "数据包可选的起始字符。"],
+        startTime: ["开始时间", "开始时间过滤条件。"],
+        stopBits: ["停止位", "串口停止位数量。"],
+        style: ["图片风格", "生成图片使用的视觉风格。"],
+        subName: ["订阅名称", "消息订阅名称。"],
+        subType: ["订阅类型", "消息订阅的分发类型。"],
+        syncOnce: ["仅同步发送", "开启后消息只发送给当前在线用户。"],
+        systemPrompt: ["系统提示词", "定义模型行为和回答风格的系统提示词。"],
+        tag: ["标签", "要创建的 Git 标签名称。"],
+        targetId: ["目标流程 ID", "要执行的子流程 ID。"],
+        tcpConfig: ["TCP 配置", "Modbus TCP 连接配置。"],
+        tellChain: ["执行完整流程", "开启后执行完整流程，关闭后只执行目标节点。"],
+        temperature: ["温度参数", "模型生成的随机性参数，数值越低结果越稳定。"],
+        template: ["模板", "文本模板内容，支持消息和元数据变量。"],
+        threshold: ["匹配阈值", "接受意图匹配所需的最小相似度。"],
+        timeout: ["超时时间", "操作允许等待的最长时间。"],
+        tls: ["TLS 配置", "TLS 加密和证书配置。"],
+        token: ["认证令牌", "登录或连接服务使用的令牌。"],
+        toolFilter: ["工具过滤器", "限制智能体可注册或调用的工具，支持通配符。"],
+        toolName: ["工具名称", "要调用的远程 MCP 工具名称。"],
+        tools: ["工具列表", "智能体可使用的工具配置。"],
+        topic: ["主题", "消息发布或订阅主题，支持变量替换。"],
+        ttr: ["处理时限（秒）", "工作器处理任务允许使用的最长时间。"],
+        tube: ["管道", "Beanstalkd 管道名称，支持变量替换。"],
+        tubesets: ["管道列表", "需要监听的 Beanstalkd 管道名称列表。"],
+        uid: ["用户 ID", "登录或发送消息使用的用户 ID。"],
+        unitId: ["单元 ID", "Modbus 从站单元 ID。"],
+        url: ["API 地址", "模型或外部 API 的基础地址。"],
+        useSystemProxyProperties: ["使用系统代理", "使用系统环境变量中的代理配置。"],
+        user: ["用户名", "连接服务使用的用户名。"],
+        username: ["用户名", "连接或身份认证使用的用户名。"],
+        value: ["值", "需要读取、写入或传递的值。"],
+        version: ["版本", "服务使用的版本号。"],
+        whenKeyNotFound: ["键不存在时", "选择忽略、报错或返回默认值。"],
+        withoutRequestBody: ["不发送请求体", "开启后不发送 HTTP 请求体。"],
+        writeTimeout: ["写入超时（秒）", "写入响应允许等待的最长时间。"],
+        concurrency: ["最大并发数", "服务允许同时处理的最大请求数量。"],
+        disableKeepalive: ["禁用长连接", "是否关闭 HTTP Keep-Alive。"],
+        idleTimeout: ["空闲超时（秒）", "空闲连接保持的最长时间。"],
+        deviceUuid: ["设备 UUID", "ISM 目标设备的 UUID。"],
+        dataUuid: ["数据点 UUID", "ISM 目标数据点的 UUID。"],
+        dataUuids: ["数据点 UUID 列表", "选择一个或多个 ISM 数据点。"],
+        min: ["最小值", "低于该值时判定为质量异常；留空表示不限制。"],
+        max: ["最大值", "高于该值时判定为质量异常；留空表示不限制。"]
       },
-      _0x2f0d15 = {
+      v_5 = {
         "ai/agent": {
-          "key": ["API 密钥", "访问模型服务使用的 API 密钥。"],
-          "params": ["模型参数", "模型生成参数，例如温度和最大令牌数。"]
+          key: ["API 密钥", "访问模型服务使用的 API 密钥。"],
+          params: ["模型参数", "模型生成参数，例如温度和最大令牌数。"]
         },
         "ai/createImage": {
-          "key": ["API 密钥", "访问图片生成服务使用的 API 密钥。"]
+          key: ["API 密钥", "访问图片生成服务使用的 API 密钥。"]
         },
         "ai/intent": {
-          "key": ["API 密钥", "访问大语言模型服务使用的 API 密钥。"]
+          key: ["API 密钥", "访问大语言模型服务使用的 API 密钥。"]
         },
         "ai/llm": {
-          "key": ["API 密钥", "访问大语言模型服务使用的 API 密钥。"],
-          "params": ["模型参数", "模型生成参数，例如温度和最大令牌数。"]
+          key: ["API 密钥", "访问大语言模型服务使用的 API 密钥。"],
+          params: ["模型参数", "模型生成参数，例如温度和最大令牌数。"]
         },
         "ai/localIntent": {
-          "key": ["API 密钥", "访问向量模型服务使用的 API 密钥。"]
+          key: ["API 密钥", "访问向量模型服务使用的 API 密钥。"]
         },
         "x/kafkaProducer": {
-          "key": ["消息键", "Kafka 消息分区键，支持消息和元数据变量。"]
+          key: ["消息键", "Kafka 消息分区键，支持消息和元数据变量。"]
         },
         "x/pulsarClient": {
-          "key": ["消息键", "Pulsar 消息键，支持消息和元数据变量。"]
+          key: ["消息键", "Pulsar 消息键，支持消息和元数据变量。"]
         },
         "x/rabbitmqClient": {
-          "key": ["路由键", "RabbitMQ 路由键，支持消息和元数据变量。"]
+          key: ["路由键", "RabbitMQ 路由键，支持消息和元数据变量。"]
         },
         "ism/deviceOutput": {
-          "value": ["写入值或表达式", "支持 ${msg.value}、${metadata.key}；留空时转发当前消息。"]
+          value: ["写入值或表达式", "支持 ${msg.value}、${metadata.key}；留空时转发当前消息。"]
         },
         "ism/deviceBatchOutput": {
-          "value": ["写入值或表达式", "支持 ${msg.value}、${msg.values[\"数据点UUID\"]} 和 ${metadata.key}。"]
+          value: ["写入值或表达式", "支持 ${msg.value}、${msg.values[\"数据点UUID\"]} 和 ${metadata.key}。"]
         },
         "ism/derivedDataOutput": {
-          "value": ["派生值或表达式", "支持 ${msg.value}、聚合字段和元数据表达式。"]
+          value: ["派生值或表达式", "支持 ${msg.value}、聚合字段和元数据表达式。"]
         },
         "ism/writeAndConfirm": {
-          "value": ["命令值或表达式", "写入命令点的值，支持消息和元数据表达式。"]
+          value: ["命令值或表达式", "写入命令点的值，支持消息和元数据表达式。"]
         },
         "ism/windowAggregate": {
-          "mode": ["窗口模式", "滑动窗口持续保留时段内样本；滚动窗口输出后清空样本。"]
+          mode: ["窗口模式", "滑动窗口持续保留时段内样本；滚动窗口输出后清空样本。"]
         },
         "endpoint/opcua": {
-          "mode": ["安全模式", "OPC UA 安全模式，例如无、签名或签名并加密。"]
+          mode: ["安全模式", "OPC UA 安全模式，例如无、签名或签名并加密。"]
         },
         "x/opcuaRead": {
-          "mode": ["安全模式", "OPC UA 安全模式，例如无、签名或签名并加密。"]
+          mode: ["安全模式", "OPC UA 安全模式，例如无、签名或签名并加密。"]
         },
         "x/opcuaWrite": {
-          "mode": ["安全模式", "OPC UA 安全模式，例如无、签名或签名并加密。"]
+          mode: ["安全模式", "OPC UA 安全模式，例如无、签名或签名并加密。"]
         }
       },
-      _0x3aba35 = {
+      v_6 = {
         "万": "萬",
         "与": "與",
         "专": "專",
@@ -979,59 +947,55 @@ a50_0x1a9f4f(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"](
         "里": "裡",
         "台": "臺"
       };
-    function _0xab3837(_0x2353d6) {
-      var _0x30e4cd = _0x363421;
-      return Array["from"](_0x2353d6 || "")["map"](function (_0x5a8c5b) {
-        return _0x3aba35[_0x5a8c5b] || _0x5a8c5b;
-      })["join"]("");
+    function v_7(arg_19) {
+      return Array.from(arg_19 || "").map(function (arg_21) {
+        return v_6[arg_21] || arg_21;
+      }).join("");
     }
-    function _0x5834a0(_0x45618e, _0x11b4a1, _0x30eecf) {
-      if ("US" === _0x45618e) return null == _0x30eecf ? "" : String(_0x30eecf);
-      var _0x5ef5f6 = null == _0x11b4a1 ? null == _0x30eecf ? "" : String(_0x30eecf) : String(_0x11b4a1);
-      return "HK" === _0x45618e ? _0xab3837(_0x5ef5f6) : _0x5ef5f6;
+    function v_8(arg_23, arg_24, arg_25) {
+      if ("US" === arg_23) return null == arg_25 ? "" : String(arg_25);
+      var v_26 = null == arg_24 ? null == arg_25 ? "" : String(arg_25) : String(arg_24);
+      return "HK" === arg_23 ? v_7(v_26) : v_26;
     }
-    function _0x418f9e(_0x30a474, _0x19abad, _0x198cf0, _0x54867b) {
-      var _0xb448e3 = _0x363421;
-      if ("US" === _0x30a474) {
-        var _0x38cb2c = "label" === _0x54867b ? _0x198cf0["label"] : _0x198cf0["desc"];
-        return _0x38cb2c && !/[\u3400-\u9fff]/["test"](String(_0x38cb2c)) ? _0x38cb2c : "label" === _0x54867b ? function (_0x1fb0ae) {
-          var _0x4c7ddd = _0xb448e3,
-            _0x473972 = {
-              "api": "API",
-              "authPemFile": "Auth PEM File",
-              "caFile": "CA File",
-              "certKeyFile": "Cert Key File",
-              "clientId": "Client ID",
-              "db": "DB Index",
-              "dsn": "DSN",
-              "dtr": "DTR",
-              "groupId": "Group ID",
-              "jobId": "Job ID",
-              "nodeId": "Node ID",
-              "nodeIds": "Node IDs",
-              "qos": "QoS",
-              "rts": "RTS",
-              "rtuConfig": "RTU Config",
-              "sasl": "SASL Auth",
-              "smtpHost": "SMTP Host",
-              "smtpPort": "SMTP Port",
-              "sql": "SQL",
-              "tcpConfig": "TCP Config",
-              "tls": "TLS",
-              "uid": "UID",
-              "unitId": "Unit ID",
-              "url": "API URL"
-            };
-          return _0x473972[_0x1fb0ae["name"]] ? _0x473972[_0x1fb0ae["name"]] : String(_0x1fb0ae["name"] || "")["replace"](/_/g, " ")["replace"](/([a-z0-9])([A-Z])/g, "$1 $2")["replace"](/\b\w/g, function (_0x4fc23b) {
-            var _0x59a65c = _0x4c7ddd;
-            return _0x4fc23b["toUpperCase"]();
+    function v_9(arg_31, arg_32, arg_33, arg_34) {
+      if ("US" === arg_31) {
+        var v_35 = "label" === arg_34 ? arg_33.label : arg_33.desc;
+        return v_35 && !/[\u3400-\u9fff]/.test(String(v_35)) ? v_35 : "label" === arg_34 ? function (arg_45) {
+          var v_46 = {
+            api: "API",
+            authPemFile: "Auth PEM File",
+            caFile: "CA File",
+            certKeyFile: "Cert Key File",
+            clientId: "Client ID",
+            db: "DB Index",
+            dsn: "DSN",
+            dtr: "DTR",
+            groupId: "Group ID",
+            jobId: "Job ID",
+            nodeId: "Node ID",
+            nodeIds: "Node IDs",
+            qos: "QoS",
+            rts: "RTS",
+            rtuConfig: "RTU Config",
+            sasl: "SASL Auth",
+            smtpHost: "SMTP Host",
+            smtpPort: "SMTP Port",
+            sql: "SQL",
+            tcpConfig: "TCP Config",
+            tls: "TLS",
+            uid: "UID",
+            unitId: "Unit ID",
+            url: "API URL"
+          };
+          return v_46[arg_45.name] ? v_46[arg_45.name] : String(arg_45.name || "").replace(/_/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/\b\w/g, function (arg_49) {
+            return arg_49.toUpperCase();
           });
-        }(_0x198cf0) : "";
+        }(arg_33) : "";
       }
-      var _0x4e7fa1 = _0x2f0d15[_0x19abad] && _0x2f0d15[_0x19abad][_0x198cf0["name"]] || _0x4f1126[_0x198cf0["name"]];
-      if (!_0x4e7fa1) return "";
-      var _0x15ee4f = _0x4e7fa1["label" === _0x54867b ? 0x0 : 0x1];
-      return "HK" === _0x30a474 ? _0xab3837(_0x15ee4f) : _0x15ee4f;
+      var v_36 = v_5[arg_32] && v_5[arg_32][arg_33.name] || v_4[arg_33.name];
+      if (!v_36) return "";
+      var v_37 = v_36["label" === arg_34 ? 0 : 1];
+      return "HK" === arg_31 ? v_7(v_37) : v_37;
     }
   }
 }]);

@@ -1,1720 +1,1519 @@
-var a41_0x2bec21 = function () {
-    var _0x3c4736 = !![];
-    return function (_0x392153, _0x55d0bf) {
-      var _0x2f72b2 = _0x3c4736 ? function () {
-        var _0x9a4a6f = a41_0x4c1c;
-        if (_0x55d0bf) {
-          var _0x4a8f56 = _0x55d0bf["apply"](_0x392153, arguments);
-          return _0x55d0bf = null, _0x4a8f56;
-        }
-      } : function () {};
-      return _0x3c4736 = ![], _0x2f72b2;
-    };
-  }(),
-  a41_0x5ce4fb = a41_0x2bec21(this, function () {
-    var _0x49fcea = a41_0x4c1c,
-      _0x34ebd9 = function () {
-        var _0x2d4994 = a41_0x4c1c,
-          _0x1ec921;
-        try {
-          _0x1ec921 = Function("return (function() " + "{}.constructor(\"return this\")( )" + ");")();
-        } catch (_0x300211) {
-          _0x1ec921 = window;
-        }
-        return _0x1ec921;
-      },
-      _0x56bb76 = _0x34ebd9(),
-      _0x39abad = _0x56bb76["console"] = _0x56bb76["console"] || {},
-      _0x11a014 = ["log", "warn", "info", "error", "exception", "table", "trace"];
-    for (var _0x4c8f98 = 0x0; _0x4c8f98 < _0x11a014["length"]; _0x4c8f98++) {
-      var _0x2038dd = a41_0x2bec21["constructor"]["prototype"]["bind"](a41_0x2bec21),
-        _0x3a0222 = _0x11a014[_0x4c8f98],
-        _0xaa564b = _0x39abad[_0x3a0222] || _0x2038dd;
-      _0x2038dd["__proto__"] = a41_0x2bec21["bind"](a41_0x2bec21), _0x2038dd["toString"] = _0xaa564b["toString"]["bind"](_0xaa564b), _0x39abad[_0x3a0222] = _0x2038dd;
-    }
-  });
-a41_0x5ce4fb(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"]([["chunk-2c16622c"], {
-  0xf8e: function (_0x347c57, _0x2c8ea0, _0x27461e) {
+(window.webpackJsonp = window.webpackJsonp || []).push([["chunk-2c16622c"], {
+  3982: function (arg_1, arg_2, arg_3) {
     'use strict';
 
-    var _0xcb1f5c = a41_0x5c9a72;
-    _0x27461e("a5aa");
+    arg_3("a5aa");
   },
-  "75d7": function (_0x303278, _0x1ec9ea, _0x5c643a) {
+  "75d7": function (arg_7, arg_8, arg_9) {
     'use strict';
 
-    var _0xdff841 = a41_0x5c9a72;
-    _0x5c643a["r"](_0x1ec9ea), _0x5c643a("99af"), _0x5c643a("caad"), _0x5c643a("14d9"), _0x5c643a("b0c0");
-    var _0x4d9cb7 = _0x5c643a("ade3"),
-      _0x57ea19 = _0x5c643a("c7eb"),
-      _0x6da63f = _0x5c643a("1da1"),
-      _0x376a8c = _0x5c643a("2909"),
-      _0x4a4cc1 = _0x5c643a("5530"),
-      _0x361c3c = _0x5c643a("53ca"),
-      _0xf32511 = (_0x5c643a("a4d3"), _0x5c643a("e01a"), _0x5c643a("d9e2"), _0x5c643a("4de4"), _0x5c643a("7db0"), _0x5c643a("a630"), _0x5c643a("a15b"), _0x5c643a("d81d"), _0x5c643a("13d5"), _0x5c643a("4e82"), _0x5c643a("e9c4"), _0x5c643a("a9e3"), _0x5c643a("f00c"), _0x5c643a("b64b"), _0x5c643a("d3b7"), _0x5c643a("ac1f"), _0x5c643a("6062"), _0x5c643a("1e70"), _0x5c643a("79a4"), _0x5c643a("c1a1"), _0x5c643a("8b00"), _0x5c643a("a4e7"), _0x5c643a("1e5a"), _0x5c643a("72c3"), _0x5c643a("3ca3"), _0x5c643a("5319"), _0x5c643a("1276"), _0x5c643a("2ca0"), _0x5c643a("498a"), _0x5c643a("18a5"), _0x5c643a("cc71"), _0x5c643a("0643"), _0x5c643a("2382"), _0x5c643a("fffc"), _0x5c643a("4e3e"), _0x5c643a("a573"), _0x5c643a("9d4a"), _0x5c643a("159b"), _0x5c643a("ddb0"), _0x5c643a("2b3d"), _0x5c643a("bf19"), _0x5c643a("9861"), _0x5c643a("88a7"), _0x5c643a("271a"), _0x5c643a("5494"), _0x5c643a("8f16")),
-      _0x357e89 = _0x5c643a("913d"),
-      _0x58fcb1 = (_0x5c643a("8ea8"), _0x5c643a("41b1")),
-      _0x27f597 = _0x5c643a("1f00"),
-      _0x176cac = _0x5c643a("45d4"),
-      _0x1c7648 = _0x5c643a("2a66"),
-      _0x57b4fa = _0x5c643a("18df");
-    _0x5c643a("2e97");
-    function _0xddc570(_0x2eacf0) {
-      var _0x43d4e8 = _0xdff841;
-      return String(null == _0x2eacf0 ? "" : _0x2eacf0)["replace"](/&/g, "&amp;")["replace"](/</g, "&lt;")["replace"](/>/g, "&gt;")["replace"](/"/g, "&quot;")["replace"](/'/g, "&#39;");
+    arg_9.r(arg_8), arg_9("99af"), arg_9("caad"), arg_9("14d9"), arg_9("b0c0");
+    var v_10 = arg_9("ade3"),
+      v_11 = arg_9("c7eb"),
+      v_12 = arg_9("1da1"),
+      v_13 = arg_9("2909"),
+      v_14 = arg_9("5530"),
+      v_15 = arg_9("53ca"),
+      v_16 = (arg_9("a4d3"), arg_9("e01a"), arg_9("d9e2"), arg_9("4de4"), arg_9("7db0"), arg_9("a630"), arg_9("a15b"), arg_9("d81d"), arg_9("13d5"), arg_9("4e82"), arg_9("e9c4"), arg_9("a9e3"), arg_9("f00c"), arg_9("b64b"), arg_9("d3b7"), arg_9("ac1f"), arg_9("6062"), arg_9("1e70"), arg_9("79a4"), arg_9("c1a1"), arg_9("8b00"), arg_9("a4e7"), arg_9("1e5a"), arg_9("72c3"), arg_9("3ca3"), arg_9("5319"), arg_9("1276"), arg_9("2ca0"), arg_9("498a"), arg_9("18a5"), arg_9("cc71"), arg_9("0643"), arg_9("2382"), arg_9("fffc"), arg_9("4e3e"), arg_9("a573"), arg_9("9d4a"), arg_9("159b"), arg_9("ddb0"), arg_9("2b3d"), arg_9("bf19"), arg_9("9861"), arg_9("88a7"), arg_9("271a"), arg_9("5494"), arg_9("8f16")),
+      v_17 = arg_9("913d"),
+      v_18 = (arg_9("8ea8"), arg_9("41b1")),
+      v_19 = arg_9("1f00"),
+      v_20 = arg_9("45d4"),
+      v_21 = arg_9("2a66"),
+      v_22 = arg_9("18df");
+    arg_9("2e97");
+    function v_23(arg_65) {
+      return String(null == arg_65 ? "" : arg_65).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
-    function _0xfc0793(_0x4b70a1) {
-      var _0x5452f6 = _0xdff841,
-        _0x1a53f0 = _0x4b70a1 && "object" === Object(_0x361c3c["a"])(_0x4b70a1) ? _0x4b70a1["rgb"] : _0x4b70a1;
-      return "string" == typeof _0x1a53f0 ? _0x1a53f0 : "";
+    function v_24(arg_67) {
+      var v_68 = arg_67 && "object" === Object(v_15.a)(arg_67) ? arg_67.rgb : arg_67;
+      return "string" == typeof v_68 ? v_68 : "";
     }
-    var _0x56a5d6 = {
-        "A2": 0x1a4,
-        "A3": 0x129,
-        "A4": 0xd2,
-        "A5": 0x94,
-        "A6": 0x69,
-        "Letter": 0xd8
+    var v_25 = {
+        A2: 420,
+        A3: 297,
+        A4: 210,
+        A5: 148,
+        A6: 105,
+        Letter: 216
       },
-      _0x2c749b = {
-        "A2": 0x252,
-        "A3": 0x1a4,
-        "A4": 0x129,
-        "A5": 0xd2,
-        "A6": 0x94,
-        "Letter": 0x117
+      v_26 = {
+        A2: 594,
+        A3: 420,
+        A4: 297,
+        A5: 210,
+        A6: 148,
+        Letter: 279
       };
-    function _0x298abe(_0x2ad0ee) {
-      var _0x40726e = _0xdff841,
-        _0x317123 = _0x2ad0ee && _0x2ad0ee["columnData"] ? _0x2ad0ee["columnData"] : {},
-        _0x4fb49b = -0x1;
-      return Object["keys"](_0x2ad0ee && _0x2ad0ee["cellData"] ? _0x2ad0ee["cellData"] : {})["forEach"](function (_0x4f98bf) {
-        var _0x47874b = _0x40726e;
-        Object["keys"](_0x2ad0ee["cellData"][_0x4f98bf] || {})["forEach"](function (_0x44e281) {
-          var _0x226a58 = _0x47874b;
-          _0x4fb49b = Math["max"](_0x4fb49b, Number(_0x44e281));
+    function v_27(arg_71) {
+      var v_72 = arg_71 && arg_71.columnData ? arg_71.columnData : {},
+        v_73 = -1;
+      return Object.keys(arg_71 && arg_71.cellData ? arg_71.cellData : {}).forEach(function (arg_77) {
+        Object.keys(arg_71.cellData[arg_77] || {}).forEach(function (arg_79) {
+          v_73 = Math.max(v_73, Number(arg_79));
         });
-      }), Object["keys"](_0x317123)["forEach"](function (_0x107ed9) {
-        _0x4fb49b = Math["max"](_0x4fb49b, Number(_0x107ed9));
-      }), (Array["isArray"](_0x2ad0ee && _0x2ad0ee["mergeData"]) ? _0x2ad0ee["mergeData"] : [])["forEach"](function (_0x594ebb) {
-        _0x4fb49b = Math["max"](_0x4fb49b, Number(_0x594ebb["endColumn"]));
-      }), _0x4fb49b < 0x0 ? [] : Array["from"]({
-        "length": _0x4fb49b + 0x1
-      }, function (_0x111e37, _0x2dbf5b) {
-        var _0xb6aa65 = _0x40726e;
-        return Math["max"](Number((_0x317123[_0x2dbf5b] || _0x317123[String(_0x2dbf5b)] || {})["w"] || _0x2ad0ee && _0x2ad0ee["defaultColumnWidth"] || 0x78), 0x30);
+      }), Object.keys(v_72).forEach(function (arg_81) {
+        v_73 = Math.max(v_73, Number(arg_81));
+      }), (Array.isArray(arg_71 && arg_71.mergeData) ? arg_71.mergeData : []).forEach(function (arg_83) {
+        v_73 = Math.max(v_73, Number(arg_83.endColumn));
+      }), v_73 < 0 ? [] : Array.from({
+        length: v_73 + 1
+      }, function (arg_85, arg_86) {
+        return Math.max(Number((v_72[arg_86] || v_72[String(arg_86)] || {}).w || arg_71 && arg_71.defaultColumnWidth || 120), 48);
       });
     }
-    function _0x181fb2(_0x3c3fdc, _0x4ca602) {
-      return function (_0x396760, _0xf9db9a) {
-        var _0x4d1e49 = a41_0x4c1c;
-        if (!_0xf9db9a) return {};
-        if ("object" === Object(_0x361c3c["a"])(_0xf9db9a)) return _0xf9db9a;
-        var _0x4f22e8 = _0x396760["styles"] || {};
-        return Array["isArray"](_0x4f22e8) ? _0x4f22e8[Number(_0xf9db9a)] || {} : _0x4f22e8[_0xf9db9a] || _0x4f22e8[String(_0xf9db9a)] || _0x4f22e8[Number(_0xf9db9a)] || {};
-      }(_0x3c3fdc, _0x4ca602);
+    function v_28(arg_89, arg_90) {
+      return function (arg_93, arg_94) {
+        if (!arg_94) return {};
+        if ("object" === Object(v_15.a)(arg_94)) return arg_94;
+        var v_95 = arg_93.styles || {};
+        return Array.isArray(v_95) ? v_95[Number(arg_94)] || {} : v_95[arg_94] || v_95[String(arg_94)] || v_95[Number(arg_94)] || {};
+      }(arg_89, arg_90);
     }
-    function _0x3f6e71(_0x452915, _0x401a90, _0x57fe21, _0x28194e) {
-      var _0x6a5233 = _0xdff841,
-        _0x2da649 = Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, _0x181fb2(_0x452915, _0x28194e)), _0x181fb2(_0x452915, _0x57fe21)), _0x181fb2(_0x452915, _0x401a90)),
-        _0x57de78 = [],
-        _0x1def8b = _0x2da649["ff"] || _0x2da649["eastAsiaFontFamily"],
-        _0x56f5dc = _0xfc0793(_0x2da649["cl"]),
-        _0x28b855 = _0xfc0793(_0x2da649["bg"]),
-        _0x72165b = {
-          0x1: "left",
-          0x2: "center",
-          0x3: "right"
-        }[_0x2da649["ht"]],
-        _0x17320b = {
-          0x1: "top",
-          0x2: "middle",
-          0x3: "bottom"
-        }[_0x2da649["vt"]];
-      _0x1def8b && _0x57de78["push"]("font-family:"["concat"](_0xddc570(_0x1def8b))), _0x2da649["fs"] && _0x57de78["push"]("font-size:"["concat"](Number(_0x2da649["fs"]), "pt")), 0x1 === _0x2da649["bl"] && _0x57de78["push"]("font-weight:700"), 0x1 === _0x2da649["it"] && _0x57de78["push"]("font-style:italic"), _0x56f5dc && _0x57de78["push"]("color:"["concat"](_0xddc570(_0x56f5dc))), _0x28b855 && _0x57de78["push"]("background-color:"["concat"](_0xddc570(_0x28b855))), _0x72165b && _0x57de78["push"]("text-align:"["concat"](_0x72165b)), _0x17320b && _0x57de78["push"]("vertical-align:"["concat"](_0x17320b)), 0x3 === _0x2da649["tb"] && _0x57de78["push"]("white-space:normal;word-break:break-word"), _0x2da649["ul"] && 0x1 === _0x2da649["ul"]["s"] && _0x57de78["push"]("text-decoration:underline"), _0x2da649["st"] && 0x1 === _0x2da649["st"]["s"] && _0x57de78["push"]("text-decoration:line-through");
-      var _0x5e1ca0 = {
-        "t": "top",
-        "r": "right",
-        "b": "bottom",
-        "l": "left"
+    function v_29(arg_99, arg_100, arg_101, arg_102) {
+      var v_103 = Object(v_14.a)(Object(v_14.a)(Object(v_14.a)({}, v_28(arg_99, arg_102)), v_28(arg_99, arg_101)), v_28(arg_99, arg_100)),
+        v_104 = [],
+        v_105 = v_103.ff || v_103.eastAsiaFontFamily,
+        v_106 = v_24(v_103.cl),
+        v_107 = v_24(v_103.bg),
+        v_108 = {
+          1: "left",
+          2: "center",
+          3: "right"
+        }[v_103.ht],
+        v_109 = {
+          1: "top",
+          2: "middle",
+          3: "bottom"
+        }[v_103.vt];
+      v_105 && v_104.push("font-family:".concat(v_23(v_105))), v_103.fs && v_104.push("font-size:".concat(Number(v_103.fs), "pt")), 1 === v_103.bl && v_104.push("font-weight:700"), 1 === v_103.it && v_104.push("font-style:italic"), v_106 && v_104.push("color:".concat(v_23(v_106))), v_107 && v_104.push("background-color:".concat(v_23(v_107))), v_108 && v_104.push("text-align:".concat(v_108)), v_109 && v_104.push("vertical-align:".concat(v_109)), 3 === v_103.tb && v_104.push("white-space:normal;word-break:break-word"), v_103.ul && 1 === v_103.ul.s && v_104.push("text-decoration:underline"), v_103.st && 1 === v_103.st.s && v_104.push("text-decoration:line-through");
+      var v_110 = {
+        t: "top",
+        r: "right",
+        b: "bottom",
+        l: "left"
       };
-      return Object["keys"](_0x5e1ca0)["forEach"](function (_0x4a3a11) {
-        var _0xc3ebbd = _0x6a5233,
-          _0x2591cd = _0x2da649["bd"] && _0x2da649["bd"][_0x4a3a11];
-        if (_0x2591cd && _0x2591cd["s"]) {
-          var _0x443ae1 = _0xfc0793(_0x2591cd["cl"]) || "#d9dfe8";
-          _0x57de78["push"]("border-"["concat"](_0x5e1ca0[_0x4a3a11], ":1px solid ")["concat"](_0xddc570(_0x443ae1)));
+      return Object.keys(v_110).forEach(function (arg_123) {
+        var v_124 = v_103.bd && v_103.bd[arg_123];
+        if (v_124 && v_124.s) {
+          var v_125 = v_24(v_124.cl) || "#d9dfe8";
+          v_104.push("border-".concat(v_110[arg_123], ":1px solid ").concat(v_23(v_125)));
         }
-      }), _0x57de78["join"](";");
+      }), v_104.join(";");
     }
-    function _0x3d94eb(_0x146771) {
-      var _0x2a298a = _0xdff841;
-      return _0x146771 ? Object["prototype"]["hasOwnProperty"]["call"](_0x146771, "v") && null !== _0x146771["v"] && void 0x0 !== _0x146771["v"] ? "object" === Object(_0x361c3c["a"])(_0x146771["v"]) ? JSON["stringify"](_0x146771["v"]) : String(_0x146771["v"]) : _0x146771["p"] && _0x146771["p"]["body"] && "string" == typeof _0x146771["p"]["body"]["dataStream"] ? _0x146771["p"]["body"]["dataStream"]["replace"](/\r\n$/, "") : _0x146771["f"] || "" : "";
+    function v_30(arg_129) {
+      return arg_129 ? Object.prototype.hasOwnProperty.call(arg_129, "v") && null !== arg_129.v && void 0 !== arg_129.v ? "object" === Object(v_15.a)(arg_129.v) ? JSON.stringify(arg_129.v) : String(arg_129.v) : arg_129.p && arg_129.p.body && "string" == typeof arg_129.p.body.dataStream ? arg_129.p.body.dataStream.replace(/\r\n$/, "") : arg_129.f || "" : "";
     }
-    function _0x2648ef(_0x41b0c8, _0x239cd1, _0x3b1545, _0x4ed80a, _0x599fd9, _0x466189) {
-      var _0x18cc95 = _0xdff841,
-        _0x3fd104 = arguments["length"] > 0x6 && void 0x0 !== arguments[0x6] && arguments[0x6];
-      if (!_0x239cd1 || _0x239cd1["freeform"]) {
-        if (!_0x239cd1) return "left:0;top:0;width:"["concat"](_0x599fd9, "px;height:")["concat"](_0x466189, "px");
-        var _0x59203c = Math["max"](Number(_0x41b0c8["rowHeader"] && _0x41b0c8["rowHeader"]["width"]) || 0x2e, 0x0),
-          _0x1a60b3 = Math["max"](Number(_0x41b0c8["columnHeader"] && _0x41b0c8["columnHeader"]["height"]) || 0x14, 0x0),
-          _0x4f0838 = Number(_0x239cd1["left"]) - _0x59203c,
-          _0x17952a = Number(_0x239cd1["top"]) - _0x1a60b3,
-          _0x327a07 = Number(_0x239cd1["width"]) || _0x599fd9,
-          _0x414093 = Number(_0x239cd1["height"]) || _0x466189;
-        return "left:"["concat"](_0x4f0838, "px;top:")["concat"](_0x17952a, "px;width:")["concat"](_0x327a07, "px;height:")["concat"](_0x414093, "px");
+    function v_31(arg_131, arg_132, arg_133, arg_134, arg_135, arg_136) {
+      var v_137 = arguments.length > 6 && void 0 !== arguments[6] && arguments[6];
+      if (!arg_132 || arg_132.freeform) {
+        if (!arg_132) return "left:0;top:0;width:".concat(arg_135, "px;height:").concat(arg_136, "px");
+        var v_138 = Math.max(Number(arg_131.rowHeader && arg_131.rowHeader.width) || 46, 0),
+          v_139 = Math.max(Number(arg_131.columnHeader && arg_131.columnHeader.height) || 20, 0),
+          v_140 = Number(arg_132.left) - v_138,
+          v_141 = Number(arg_132.top) - v_139,
+          v_142 = Number(arg_132.width) || arg_135,
+          v_143 = Number(arg_132.height) || arg_136;
+        return "left:".concat(v_140, "px;top:").concat(v_141, "px;width:").concat(v_142, "px;height:").concat(v_143, "px");
       }
-      var _0x52bbd8 = _0x41b0c8["rowData"] || {},
-        _0x300776 = _0x41b0c8["columnData"] || {},
-        _0x546e67 = Math["max"](Number(_0x239cd1["row"]) || 0x0, 0x0),
-        _0x23d4a4 = Math["max"](Number(_0x3b1545) || 0x0, 0x0);
-      !_0x3fd104 && _0x546e67 > _0x23d4a4 && (_0x546e67 += Math["max"]((Number(_0x4ed80a) || 0x1) - 0x1, 0x0));
-      for (var _0x36bb02 = Math["max"](Number(_0x239cd1["column"]) || 0x0, 0x0), _0x5120fb = Math["max"](Number(_0x239cd1["rowSpan"]) || 0x1, 0x1), _0x14ed2f = Math["max"](Number(_0x239cd1["columnSpan"]) || 0x1, 0x1), _0x190255 = function (_0x3ee837) {
-          var _0x2e2a3e = _0x18cc95,
-            _0x3608a5 = _0x52bbd8[_0x3ee837] || _0x52bbd8[String(_0x3ee837)] || {};
-          return 0x1 === Number(_0x3608a5["hd"]) ? 0x0 : Math["max"](Number(_0x3608a5["h"] || _0x41b0c8["defaultRowHeight"]) || 0x1c, 0x1);
-        }, _0x4e5310 = function (_0x5a84a5) {
-          var _0x29e5ef = _0x18cc95;
-          return Math["max"](Number((_0x300776[_0x5a84a5] || {})["w"] || _0x41b0c8["defaultColumnWidth"]) || 0x78, 0x1);
-        }, _0x3f544a = 0x0, _0x491348 = 0x0, _0x1b6eba = 0x0, _0x27fb21 = 0x0, _0x43dbcd = 0x0; _0x43dbcd < _0x546e67; _0x43dbcd += 0x1) _0x3f544a += _0x190255(_0x43dbcd);
-      for (var _0x27be88 = 0x0; _0x27be88 < _0x5120fb; _0x27be88 += 0x1) _0x1b6eba += _0x190255(_0x546e67 + _0x27be88);
-      for (var _0x219751 = 0x0; _0x219751 < _0x36bb02; _0x219751 += 0x1) _0x491348 += _0x4e5310(_0x219751);
-      for (var _0x30624e = 0x0; _0x30624e < _0x14ed2f; _0x30624e += 0x1) _0x27fb21 += _0x4e5310(_0x36bb02 + _0x30624e);
-      var _0x49f947 = Number(_0x239cd1["width"]) || _0x27fb21 || _0x599fd9,
-        _0x3c8008 = Number(_0x239cd1["height"]) || _0x1b6eba || _0x466189;
-      return "left:"["concat"](_0x491348, "px;top:")["concat"](_0x3f544a, "px;width:")["concat"](_0x49f947, "px;height:")["concat"](_0x3c8008, "px");
+      var v_144 = arg_131.rowData || {},
+        v_145 = arg_131.columnData || {},
+        v_146 = Math.max(Number(arg_132.row) || 0, 0),
+        v_147 = Math.max(Number(arg_133) || 0, 0);
+      !v_137 && v_146 > v_147 && (v_146 += Math.max((Number(arg_134) || 1) - 1, 0));
+      for (var v_148 = Math.max(Number(arg_132.column) || 0, 0), v_149 = Math.max(Number(arg_132.rowSpan) || 1, 1), v_150 = Math.max(Number(arg_132.columnSpan) || 1, 1), v_151 = function (arg_195) {
+          var v_196 = v_144[arg_195] || v_144[String(arg_195)] || {};
+          return 1 === Number(v_196.hd) ? 0 : Math.max(Number(v_196.h || arg_131.defaultRowHeight) || 28, 1);
+        }, v_152 = function (arg_199) {
+          return Math.max(Number((v_145[arg_199] || {}).w || arg_131.defaultColumnWidth) || 120, 1);
+        }, v_153 = 0, v_154 = 0, v_155 = 0, v_156 = 0, v_157 = 0; v_157 < v_146; v_157 += 1) v_153 += v_151(v_157);
+      for (var v_158 = 0; v_158 < v_149; v_158 += 1) v_155 += v_151(v_146 + v_158);
+      for (var v_159 = 0; v_159 < v_148; v_159 += 1) v_154 += v_152(v_159);
+      for (var v_160 = 0; v_160 < v_150; v_160 += 1) v_156 += v_152(v_148 + v_160);
+      var v_161 = Number(arg_132.width) || v_156 || arg_135,
+        v_162 = Number(arg_132.height) || v_155 || arg_136;
+      return "left:".concat(v_154, "px;top:").concat(v_153, "px;width:").concat(v_161, "px;height:").concat(v_162, "px");
     }
-    var _0x30eaf6 = {
-        "name": "CustomReportPreview",
-        "components": {
-          "ReportQueryControls": _0xf32511["a"],
-          "CustomReportExternalControls": _0x357e89["a"]
+    var v_32 = {
+        name: "CustomReportPreview",
+        components: {
+          ReportQueryControls: v_16.a,
+          CustomReportExternalControls: v_17.a
         },
-        "data": function () {
-          var _0x2d7ee1 = _0xdff841;
+        data: function () {
           return {
-            "report": {},
-            "schema": {},
-            "fieldCatalog": [],
-            "rawRows": [],
-            "rows": [],
-            "dataset": "history",
-            "loading": !0x1,
-            "exporting": !0x1,
-            "runtimeEditing": !0x1,
-            "savingLayout": !0x1,
-            "refreshTimer": null,
-            "univerPreviewEditor": null,
-            "univerReady": !0x1,
-            "previewGeneration": 0x0,
-            "reportLoaded": !0x1,
-            "reportLoadingPromise": null,
-            "reportLoadGeneration": 0x0,
-            "dataGeneration": 0x0,
-            "viewActive": !0x0,
-            "loadedReportKey": "",
-            "dataLoaded": !0x1,
-            "queryError": "",
-            "queryTruncated": !0x1,
-            "sourceRows": 0x0,
-            "resultSignature": "",
-            "runtimeWorkbook": null,
-            "runtimeLayoutSnapshot": null,
-            "runtimeLayoutBaseline": "",
-            "showQueryModal": !0x1,
-            "queryDialogSnapshot": null,
-            "query": {
-              "deviceUuids": [],
-              "dataUuids": [],
-              "range": "last24h",
-              "limit": 0xc8,
-              "groupBy": "none",
-              "aggregate": "none",
-              "aggregateField": "dataValue",
-              "sampleIntervalSeconds": 0x0
+            report: {},
+            schema: {},
+            fieldCatalog: [],
+            rawRows: [],
+            rows: [],
+            dataset: "history",
+            loading: !1,
+            exporting: !1,
+            runtimeEditing: !1,
+            savingLayout: !1,
+            refreshTimer: null,
+            univerPreviewEditor: null,
+            univerReady: !1,
+            previewGeneration: 0,
+            reportLoaded: !1,
+            reportLoadingPromise: null,
+            reportLoadGeneration: 0,
+            dataGeneration: 0,
+            viewActive: !0,
+            loadedReportKey: "",
+            dataLoaded: !1,
+            queryError: "",
+            queryTruncated: !1,
+            sourceRows: 0,
+            resultSignature: "",
+            runtimeWorkbook: null,
+            runtimeLayoutSnapshot: null,
+            runtimeLayoutBaseline: "",
+            showQueryModal: !1,
+            queryDialogSnapshot: null,
+            query: {
+              deviceUuids: [],
+              dataUuids: [],
+              range: "last24h",
+              limit: 200,
+              groupBy: "none",
+              aggregate: "none",
+              aggregateField: "dataValue",
+              sampleIntervalSeconds: 0
             },
-            "parameters": {}
+            parameters: {}
           };
         },
-        "computed": {
-          "queryDirty": function () {
-            var _0x4ca578 = _0xdff841;
-            return this["dataLoaded"] && this["resultSignature"] !== JSON["stringify"]([this["query"], this["parameters"]]);
+        computed: {
+          queryDirty: function () {
+            return this.dataLoaded && this.resultSignature !== JSON.stringify([this.query, this.parameters]);
           },
-          "canOutput": function () {
-            var _0x171098 = _0xdff841;
-            return this["dataLoaded"] && !this["loading"] && !this["queryError"] && !this["queryDirty"] && !this["exporting"];
+          canOutput: function () {
+            return this.dataLoaded && !this.loading && !this.queryError && !this.queryDirty && !this.exporting;
           },
-          "queryStatus": function () {
-            var _0xddaafa = _0xdff841;
-            if (this["loading"]) return this["$t"]("customReport.previewQuerying");
-            if (this["queryError"]) return this["$t"]("customReport.previewQueryFailed");
-            if (!this["dataLoaded"]) return this["$t"]("customReport.previewNotQueried");
-            var _0x488766 = this["queryTruncated"] ? this["$t"]("customReport.previewLoadedPartial") : this["$t"]("customReport.previewLoadedComplete"),
-              _0x36946d = ""["concat"](_0x488766, "：")["concat"](this["rows"]["length"], " ")["concat"](this["$t"]("customReport.previewRows"));
-            return this["sourceRows"] > this["rows"]["length"] && (_0x36946d += "，"["concat"](this["$t"]("customReport.previewFromSource"), " ")["concat"](this["sourceRows"], " ")["concat"](this["$t"]("customReport.previewRecords"))), _0x36946d;
+          queryStatus: function () {
+            if (this.loading) return this.$t("customReport.previewQuerying");
+            if (this.queryError) return this.$t("customReport.previewQueryFailed");
+            if (!this.dataLoaded) return this.$t("customReport.previewNotQueried");
+            var v_201 = this.queryTruncated ? this.$t("customReport.previewLoadedPartial") : this.$t("customReport.previewLoadedComplete"),
+              v_202 = "".concat(v_201, "：").concat(this.rows.length, " ").concat(this.$t("customReport.previewRows"));
+            return this.sourceRows > this.rows.length && (v_202 += "，".concat(this.$t("customReport.previewFromSource"), " ").concat(this.sourceRows, " ").concat(this.$t("customReport.previewRecords"))), v_202;
           },
-          "numericFields": function () {
-            var _0x145005 = _0xdff841;
-            return this["fields"]["filter"](function (_0x3bd0ae) {
-              var _0x4a854e = _0x145005;
-              return ["number", "numeric", "integer", "float"]["includes"](String(_0x3bd0ae["type"])["toLowerCase"]());
+          numericFields: function () {
+            return this.fields.filter(function (arg_205) {
+              return ["number", "numeric", "integer", "float"].includes(String(arg_205.type).toLowerCase());
             });
           },
-          "parameterDefinitions": function () {
-            var _0xa1fa68 = _0xdff841,
-              _0x13071d = this,
-              _0x6f081b = this["schema"]["parameters"] || this["schema"]["parameterDefinitions"] || [];
-            return Array["isArray"](_0x6f081b) ? _0x6f081b["filter"](function (_0x384e28) {
-              var _0x1fe0e4 = _0xa1fa68;
-              return _0x384e28 && _0x384e28["name"];
-            })["map"](function (_0x25bd07) {
-              var _0x4570ef = _0xa1fa68;
-              return Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, _0x25bd07), {}, {
-                "options": _0x13071d["normaliseParameterOptions"](_0x25bd07["options"])
+          parameterDefinitions: function () {
+            var v_207 = this,
+              v_208 = this.schema.parameters || this.schema.parameterDefinitions || [];
+            return Array.isArray(v_208) ? v_208.filter(function (arg_211) {
+              return arg_211 && arg_211.name;
+            }).map(function (arg_213) {
+              return Object(v_14.a)(Object(v_14.a)({}, arg_213), {}, {
+                options: v_207.normaliseParameterOptions(arg_213.options)
               });
-            }) : _0x6f081b && "object" === Object(_0x361c3c["a"])(_0x6f081b) ? Object["keys"](_0x6f081b)["map"](function (_0x2148c7) {
-              var _0x50684c = _0xa1fa68,
-                _0x4ced8c = _0x6f081b[_0x2148c7];
-              return _0x4ced8c && "object" === Object(_0x361c3c["a"])(_0x4ced8c) && !Array["isArray"](_0x4ced8c) ? Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, _0x4ced8c), {}, {
-                "name": _0x2148c7,
-                "options": _0x13071d["normaliseParameterOptions"](_0x4ced8c["options"])
+            }) : v_208 && "object" === Object(v_15.a)(v_208) ? Object.keys(v_208).map(function (arg_215) {
+              var v_216 = v_208[arg_215];
+              return v_216 && "object" === Object(v_15.a)(v_216) && !Array.isArray(v_216) ? Object(v_14.a)(Object(v_14.a)({}, v_216), {}, {
+                name: arg_215,
+                options: v_207.normaliseParameterOptions(v_216.options)
               }) : {
-                "name": _0x2148c7,
-                "label": _0x2148c7,
-                "default": _0x4ced8c,
-                "options": []
+                name: arg_215,
+                label: arg_215,
+                default: v_216,
+                options: []
               };
             }) : [];
           },
-          "fields": function () {
-            var _0x1c6e79 = _0xdff841;
-            return Array["isArray"](this["schema"]["datasetFields"]) ? this["schema"]["datasetFields"] : this["fieldCatalog"]["length"] ? this["fieldCatalog"] : this["schema"]["bindings"] && this["schema"]["bindings"]["fields"] || [];
+          fields: function () {
+            return Array.isArray(this.schema.datasetFields) ? this.schema.datasetFields : this.fieldCatalog.length ? this.fieldCatalog : this.schema.bindings && this.schema.bindings.fields || [];
           },
-          "isBandSchema": function () {
-            var _0x7ec341 = _0xdff841;
-            return Number(this["schema"]["version"]) >= 0x2 && !(!this["schema"]["bands"] || !this["schema"]["bands"]["detail"]);
+          isBandSchema: function () {
+            return Number(this.schema.version) >= 2 && !(!this.schema.bands || !this.schema.bands.detail);
           },
-          "isUniverSchema": function () {
-            var _0x225703 = _0xdff841;
-            return "univer" === this["schema"]["editor"] && !!this["schema"]["workbook"];
+          isUniverSchema: function () {
+            return "univer" === this.schema.editor && !!this.schema.workbook;
           },
-          "publishedMode": function () {
-            var _0x3c3ecc = _0xdff841;
-            return "published" === this["$route"]["query"]["mode"];
+          publishedMode: function () {
+            return "published" === this.$route.query.mode;
           },
-          "layoutDirty": function () {
-            var _0x4ddd5b = _0xdff841;
-            if (!this["runtimeLayoutSnapshot"] || !this["runtimeLayoutBaseline"]) return !0x1;
+          layoutDirty: function () {
+            if (!this.runtimeLayoutSnapshot || !this.runtimeLayoutBaseline) return !1;
             try {
-              return JSON["stringify"](this["runtimeLayoutSnapshot"]) !== this["runtimeLayoutBaseline"];
-            } catch (_0x36f245) {
-              return !0x0;
+              return JSON.stringify(this.runtimeLayoutSnapshot) !== this.runtimeLayoutBaseline;
+            } catch (v_219) {
+              return !0;
             }
           },
-          "isExternalDataset": function () {
-            return String(this["dataset"] || "")["startsWith"]("external:");
+          isExternalDataset: function () {
+            return String(this.dataset || "").startsWith("external:");
           },
-          "header": function () {
-            var _0x543faa = _0xdff841;
-            return Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, {
-              "title": "",
-              "subtitle": ""
-            }), this["schema"]["bands"] && this["schema"]["bands"]["pageHeader"] || {});
+          header: function () {
+            return Object(v_14.a)(Object(v_14.a)({}, {
+              title: "",
+              subtitle: ""
+            }), this.schema.bands && this.schema.bands.pageHeader || {});
           },
-          "footer": function () {
-            var _0x5ccb0e = _0xdff841;
-            return Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, {
-              "text": ""
-            }), this["schema"]["bands"] && this["schema"]["bands"]["pageFooter"] || {});
+          footer: function () {
+            return Object(v_14.a)(Object(v_14.a)({}, {
+              text: ""
+            }), this.schema.bands && this.schema.bands.pageFooter || {});
           },
-          "detailColumns": function () {
-            var _0x4b7c82 = _0xdff841;
-            return this["isBandSchema"] && ((this["schema"]["bands"] || {})["detail"] || {})["columns"] || [];
+          detailColumns: function () {
+            return this.isBandSchema && ((this.schema.bands || {}).detail || {}).columns || [];
           },
-          "staticCells": function () {
-            var _0x5bff5d = _0xdff841;
-            return (this["schema"]["cells"] || [])["filter"](function (_0x2b5e20) {
-              var _0x4d7ca9 = _0x5bff5d;
-              return "field" !== _0x2b5e20["type"];
+          staticCells: function () {
+            return (this.schema.cells || []).filter(function (arg_221) {
+              return "field" !== arg_221.type;
             });
           },
-          "sheetStyle": function () {
-            var _0x2e3e23 = _0xdff841,
-              _0x32d645 = this["schema"]["page"] || {};
+          sheetStyle: function () {
+            var v_223 = this.schema.page || {};
             return {
-              "gridTemplateColumns": "repeat("["concat"](_0x32d645["columns"] || 0xc, ", ")["concat"](_0x32d645["colWidth"] || 0x78, "px)"),
-              "gridTemplateRows": "repeat("["concat"](_0x32d645["rows"] || 0x16, ", ")["concat"](_0x32d645["rowHeight"] || 0x1c, "px)")
+              gridTemplateColumns: "repeat(".concat(v_223.columns || 12, ", ").concat(v_223.colWidth || 120, "px)"),
+              gridTemplateRows: "repeat(".concat(v_223.rows || 22, ", ").concat(v_223.rowHeight || 28, "px)")
             };
           },
-          "legacyColumns": function () {
-            var _0x10edb3 = _0xdff841;
-            return (this["schema"]["cells"] || [])["filter"](function (_0x4e56ae) {
-              var _0x36aa67 = _0x10edb3;
-              return "field" === _0x4e56ae["type"] && _0x4e56ae["field"];
-            })["sort"](function (_0x1e11d9, _0x38e499) {
-              var _0x2af1f1 = _0x10edb3;
-              return _0x1e11d9["col"] - _0x38e499["col"];
-            })["map"](function (_0x1d8b7b) {
-              var _0x5e471f = _0x10edb3;
+          legacyColumns: function () {
+            return (this.schema.cells || []).filter(function (arg_225) {
+              return "field" === arg_225.type && arg_225.field;
+            }).sort(function (arg_227, arg_228) {
+              return arg_227.col - arg_228.col;
+            }).map(function (arg_231) {
               return {
-                "title": _0x1d8b7b["field"],
-                "dataIndex": _0x1d8b7b["field"],
-                "key": ""["concat"](_0x1d8b7b["field"], "-")["concat"](_0x1d8b7b["col"])
+                title: arg_231.field,
+                dataIndex: arg_231.field,
+                key: "".concat(arg_231.field, "-").concat(arg_231.col)
               };
             });
           },
-          "univerPreview": function () {
-            var _0x1994da = _0xdff841;
-            return this["isUniverSchema"] ? Object(_0x27f597["a"])(this["runtimeSchema"](), this["rows"]) : {
-              "rows": [],
-              "columnCount": 0x0
+          univerPreview: function () {
+            return this.isUniverSchema ? Object(v_19.a)(this.runtimeSchema(), this.rows) : {
+              rows: [],
+              columnCount: 0
             };
           },
-          "exportMatrix": function () {
-            var _0x52f495 = _0xdff841,
-              _0x450d4c = this;
-            return this["isUniverSchema"] ? Object(_0x27f597["b"])(this["runtimeSchema"](), this["rows"]) : this["isBandSchema"] ? [[this["header"]["title"] || this["report"]["name"] || ""], this["detailColumns"]["map"](function (_0x5c2e85) {
-              var _0x5cc5a5 = _0x52f495;
-              return _0x5c2e85["label"] || _0x5c2e85["field"];
-            })]["concat"](Object(_0x376a8c["a"])(this["rows"]["map"](function (_0x25e1b7) {
-              var _0x494cb3 = _0x52f495;
-              return _0x450d4c["detailColumns"]["map"](function (_0x7bb905) {
-                var _0x35d061 = _0x494cb3;
-                return _0x25e1b7[_0x7bb905["field"]];
+          exportMatrix: function () {
+            var v_233 = this;
+            return this.isUniverSchema ? Object(v_19.b)(this.runtimeSchema(), this.rows) : this.isBandSchema ? [[this.header.title || this.report.name || ""], this.detailColumns.map(function (arg_235) {
+              return arg_235.label || arg_235.field;
+            })].concat(Object(v_13.a)(this.rows.map(function (arg_237) {
+              return v_233.detailColumns.map(function (arg_239) {
+                return arg_237[arg_239.field];
               });
-            }))) : [[this["report"]["name"] || ""], this["legacyColumns"]["map"](function (_0x154135) {
-              var _0x5f1c8c = _0x52f495;
-              return _0x154135["title"];
-            })]["concat"](Object(_0x376a8c["a"])(this["rows"]["map"](function (_0x55f8c3) {
-              var _0x4883f8 = _0x52f495;
-              return _0x450d4c["legacyColumns"]["map"](function (_0x4c0b0a) {
-                var _0x303dff = _0x4883f8;
-                return _0x55f8c3[_0x4c0b0a["dataIndex"]];
+            }))) : [[this.report.name || ""], this.legacyColumns.map(function (arg_241) {
+              return arg_241.title;
+            })].concat(Object(v_13.a)(this.rows.map(function (arg_243) {
+              return v_233.legacyColumns.map(function (arg_245) {
+                return arg_243[arg_245.dataIndex];
               });
             })));
           }
         },
-        "mounted": function () {
-          this["loadReport"]();
+        mounted: function () {
+          this.loadReport();
         },
-        "activated": function () {
-          var _0x372a10 = _0xdff841;
-          this["reportLoaded"] && this["loadReport"]();
+        activated: function () {
+          this.reportLoaded && this.loadReport();
         },
-        "watch": {
+        watch: {
           "$route.params.uuid": function () {
-            var _0x40e4b3 = _0xdff841;
-            this["loadReport"]();
+            this.loadReport();
           },
           "$route.query.mode": function () {
-            var _0x190203 = _0xdff841;
-            this["loadReport"]();
+            this.loadReport();
           }
         },
-        "beforeDestroy": function () {
-          var _0x13225f = _0xdff841;
-          this["reportLoadGeneration"] += 0x1, this["dataGeneration"] += 0x1, this["clearRefreshTimer"](), this["destroyUniverPreview"]();
+        beforeDestroy: function () {
+          this.reportLoadGeneration += 1, this.dataGeneration += 1, this.clearRefreshTimer(), this.destroyUniverPreview();
         },
-        "methods": {
-          "loadReport": function () {
-            var _0x14c0bd = this;
-            return Object(_0x6da63f["a"])(Object(_0x57ea19["a"])()["mark"](function _0x31135e() {
-              var _0x1f6281 = a41_0x4c1c,
-                _0x3d183a,
-                _0x561910;
-              return Object(_0x57ea19["a"])()["wrap"](function (_0x44d1ee) {
-                var _0x16e77f = _0x1f6281;
-                for (;;) switch (_0x44d1ee["prev"] = _0x44d1ee["next"]) {
-                  case 0x0:
-                    return _0x3d183a = _0x14c0bd["reportLoadGeneration"] + 0x1, _0x14c0bd["reportLoadGeneration"] = _0x3d183a, _0x14c0bd["dataGeneration"] += 0x1, _0x14c0bd["loading"] = !0x1, _0x14c0bd["clearRefreshTimer"](), _0x14c0bd["runtimeEditing"] = !0x1, _0x14c0bd["runtimeWorkbook"] = null, _0x14c0bd["runtimeLayoutSnapshot"] = null, _0x14c0bd["runtimeLayoutBaseline"] = "", _0x14c0bd["showQueryModal"] = !0x1, _0x14c0bd["queryDialogSnapshot"] = null, _0x561910 = Object(_0x6da63f["a"])(Object(_0x57ea19["a"])()["mark"](function _0x3240b4() {
-                      var _0x59a283 = _0x16e77f,
-                        _0x5a04ce,
-                        _0x4cfdcd,
-                        _0x1064da,
-                        _0x40ca1e,
-                        _0x1d22c2;
-                      return Object(_0x57ea19["a"])()["wrap"](function (_0x54bc6d) {
-                        var _0x5d5e03 = _0x59a283;
-                        for (;;) switch (_0x54bc6d["prev"] = _0x54bc6d["next"]) {
-                          case 0x0:
-                            return _0x14c0bd["reportLoaded"] = !0x1, _0x14c0bd["dataLoaded"] = !0x1, _0x14c0bd["queryError"] = "", _0x14c0bd["queryTruncated"] = !0x1, _0x14c0bd["sourceRows"] = 0x0, _0x14c0bd["resultSignature"] = "", _0x14c0bd["rawRows"] = [], _0x14c0bd["rows"] = [], _0x14c0bd["destroyUniverPreview"](), _0x54bc6d["next"] = 0xb, Object(_0x58fcb1["l"])(_0x14c0bd["$route"]["params"]["uuid"]);
-                          case 0xb:
-                            if (_0x5a04ce = _0x54bc6d["sent"], _0x3d183a === _0x14c0bd["reportLoadGeneration"]) {
-                              _0x54bc6d["next"] = 0xe;
+        methods: {
+          loadReport: function () {
+            var v_247 = this;
+            return Object(v_12.a)(Object(v_11.a)().mark(function v_249() {
+              var v_250, v_251;
+              return Object(v_11.a)().wrap(function (arg_255) {
+                for (;;) switch (arg_255.prev = arg_255.next) {
+                  case 0:
+                    return v_250 = v_247.reportLoadGeneration + 1, v_247.reportLoadGeneration = v_250, v_247.dataGeneration += 1, v_247.loading = !1, v_247.clearRefreshTimer(), v_247.runtimeEditing = !1, v_247.runtimeWorkbook = null, v_247.runtimeLayoutSnapshot = null, v_247.runtimeLayoutBaseline = "", v_247.showQueryModal = !1, v_247.queryDialogSnapshot = null, v_251 = Object(v_12.a)(Object(v_11.a)().mark(function v_257() {
+                      var v_258, v_259, v_260, v_261, v_262;
+                      return Object(v_11.a)().wrap(function (arg_269) {
+                        for (;;) switch (arg_269.prev = arg_269.next) {
+                          case 0:
+                            return v_247.reportLoaded = !1, v_247.dataLoaded = !1, v_247.queryError = "", v_247.queryTruncated = !1, v_247.sourceRows = 0, v_247.resultSignature = "", v_247.rawRows = [], v_247.rows = [], v_247.destroyUniverPreview(), arg_269.next = 11, Object(v_18.l)(v_247.$route.params.uuid);
+                          case 11:
+                            if (v_258 = arg_269.sent, v_250 === v_247.reportLoadGeneration) {
+                              arg_269.next = 14;
                               break;
                             }
-                            return _0x54bc6d["abrupt"]("return");
-                          case 0xe:
-                            _0x14c0bd["report"] = _0x5a04ce["data"] && _0x5a04ce["data"]["data"] ? _0x5a04ce["data"]["data"] : {};
+                            return arg_269.abrupt("return");
+                          case 14:
+                            v_247.report = v_258.data && v_258.data.data ? v_258.data.data : {};
                             try {
-                              _0x14c0bd["schema"] = JSON["parse"](_0x14c0bd["report"]["schema"] || "{}");
-                            } catch (_0x3705f1) {
-                              _0x14c0bd["schema"] = {};
+                              v_247.schema = JSON.parse(v_247.report.schema || "{}");
+                            } catch (v_271) {
+                              v_247.schema = {};
                             }
-                            if ("published" !== _0x14c0bd["$route"]["query"]["mode"]) {
-                              _0x54bc6d["next"] = 0x1a;
+                            if ("published" !== v_247.$route.query.mode) {
+                              arg_269.next = 26;
                               break;
                             }
-                            return _0x54bc6d["next"] = 0x13, Object(_0x58fcb1["p"])(_0x14c0bd["report"]["uuid"]);
-                          case 0x13:
-                            if (_0x4cfdcd = _0x54bc6d["sent"], _0x3d183a === _0x14c0bd["reportLoadGeneration"]) {
-                              _0x54bc6d["next"] = 0x16;
+                            return arg_269.next = 19, Object(v_18.p)(v_247.report.uuid);
+                          case 19:
+                            if (v_259 = arg_269.sent, v_250 === v_247.reportLoadGeneration) {
+                              arg_269.next = 22;
                               break;
                             }
-                            return _0x54bc6d["abrupt"]("return");
-                          case 0x16:
-                            if ((_0x1064da = _0x4cfdcd && _0x4cfdcd["data"]) && 0x0 === Number(_0x1064da["code"]) && _0x1064da["data"]) {
-                              _0x54bc6d["next"] = 0x19;
+                            return arg_269.abrupt("return");
+                          case 22:
+                            if ((v_260 = v_259 && v_259.data) && 0 === Number(v_260.code) && v_260.data) {
+                              arg_269.next = 25;
                               break;
                             }
-                            throw new Error(_0x14c0bd["$t"]("customReport.previewVersionReadFailed"));
-                          case 0x19:
-                            _0x14c0bd["schema"] = "string" == typeof _0x1064da["data"]["schema"] ? JSON["parse"](_0x1064da["data"]["schema"]) : _0x1064da["data"]["schema"];
-                          case 0x1a:
-                            return _0x14c0bd["savedWorkbookSnapshot"] = "", _0x40ca1e = _0x14c0bd["schema"]["datasetOptions"] || {}, _0x14c0bd["dataset"] = _0x14c0bd["schema"]["dataset"] || "history", _0x14c0bd["initialiseParameters"](_0x40ca1e), _0x14c0bd["query"] = Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, _0x14c0bd["query"]), _0x40ca1e), {}, {
-                              "deviceUuids": _0x40ca1e["deviceUuids"] || _0x40ca1e["deviceUuidsText"] || [],
-                              "dataUuids": _0x40ca1e["dataUuids"] || _0x40ca1e["dataUuidsText"] || [],
-                              "range": _0x40ca1e["range"] || "last24h",
-                              "limit": Number(_0x40ca1e["limit"]) || 0xc8
-                            }), delete _0x14c0bd["query"]["deviceUuidsText"], delete _0x14c0bd["query"]["dataUuidsText"], _0x54bc6d["prev"] = 0x21, _0x54bc6d["next"] = 0x24, Object(_0x58fcb1["m"])(_0x14c0bd["dataset"], {
-                              "table": _0x14c0bd["query"]["externalTable"]
+                            throw new Error(v_247.$t("customReport.previewVersionReadFailed"));
+                          case 25:
+                            v_247.schema = "string" == typeof v_260.data.schema ? JSON.parse(v_260.data.schema) : v_260.data.schema;
+                          case 26:
+                            return v_247.savedWorkbookSnapshot = "", v_261 = v_247.schema.datasetOptions || {}, v_247.dataset = v_247.schema.dataset || "history", v_247.initialiseParameters(v_261), v_247.query = Object(v_14.a)(Object(v_14.a)(Object(v_14.a)({}, v_247.query), v_261), {}, {
+                              deviceUuids: v_261.deviceUuids || v_261.deviceUuidsText || [],
+                              dataUuids: v_261.dataUuids || v_261.dataUuidsText || [],
+                              range: v_261.range || "last24h",
+                              limit: Number(v_261.limit) || 200
+                            }), delete v_247.query.deviceUuidsText, delete v_247.query.dataUuidsText, arg_269.prev = 33, arg_269.next = 36, Object(v_18.m)(v_247.dataset, {
+                              table: v_247.query.externalTable
                             });
-                          case 0x24:
-                            _0x1d22c2 = _0x54bc6d["sent"], _0x14c0bd["fieldCatalog"] = _0x1d22c2["data"] && Array["isArray"](_0x1d22c2["data"]["fields"]) ? _0x1d22c2["data"]["fields"] : [], _0x54bc6d["next"] = 0x2b;
+                          case 36:
+                            v_262 = arg_269.sent, v_247.fieldCatalog = v_262.data && Array.isArray(v_262.data.fields) ? v_262.data.fields : [], arg_269.next = 43;
                             break;
-                          case 0x28:
-                            _0x54bc6d["prev"] = 0x28, _0x54bc6d["t0"] = _0x54bc6d["catch"](0x21), _0x14c0bd["fieldCatalog"] = [];
-                          case 0x2b:
-                            if (_0x3d183a === _0x14c0bd["reportLoadGeneration"]) {
-                              _0x54bc6d["next"] = 0x2d;
+                          case 40:
+                            arg_269.prev = 40, arg_269.t0 = arg_269.catch(33), v_247.fieldCatalog = [];
+                          case 43:
+                            if (v_250 === v_247.reportLoadGeneration) {
+                              arg_269.next = 45;
                               break;
                             }
-                            return _0x54bc6d["abrupt"]("return");
-                          case 0x2d:
-                            return _0x54bc6d["next"] = 0x2f, _0x14c0bd["loadData"]();
-                          case 0x2f:
-                            if (_0x3d183a === _0x14c0bd["reportLoadGeneration"]) {
-                              _0x54bc6d["next"] = 0x31;
+                            return arg_269.abrupt("return");
+                          case 45:
+                            return arg_269.next = 47, v_247.loadData();
+                          case 47:
+                            if (v_250 === v_247.reportLoadGeneration) {
+                              arg_269.next = 49;
                               break;
                             }
-                            return _0x54bc6d["abrupt"]("return");
-                          case 0x31:
-                            _0x14c0bd["scheduleRefresh"](), _0x14c0bd["reportLoaded"] = !0x0;
-                          case 0x33:
+                            return arg_269.abrupt("return");
+                          case 49:
+                            v_247.scheduleRefresh(), v_247.reportLoaded = !0;
+                          case 51:
                           case "end":
-                            return _0x54bc6d["stop"]();
+                            return arg_269.stop();
                         }
-                      }, _0x3240b4, null, [[0x21, 0x28]]);
-                    }))(), _0x14c0bd["reportLoadingPromise"] = _0x561910, _0x44d1ee["prev"] = 0xd, _0x44d1ee["next"] = 0x10, _0x561910;
-                  case 0x10:
-                    _0x44d1ee["next"] = 0x15;
+                      }, v_257, null, [[33, 40]]);
+                    }))(), v_247.reportLoadingPromise = v_251, arg_255.prev = 13, arg_255.next = 16, v_251;
+                  case 16:
+                    arg_255.next = 21;
                     break;
-                  case 0x12:
-                    _0x44d1ee["prev"] = 0x12, _0x44d1ee["t0"] = _0x44d1ee["catch"](0xd), _0x14c0bd["$message"]["error"](_0x14c0bd["$t"]("customReport.previewLoadFailed"));
-                  case 0x15:
-                    return _0x44d1ee["prev"] = 0x15, _0x14c0bd["reportLoadingPromise"] === _0x561910 && (_0x14c0bd["reportLoadingPromise"] = null), _0x44d1ee["finish"](0x15);
-                  case 0x18:
+                  case 18:
+                    arg_255.prev = 18, arg_255.t0 = arg_255.catch(13), v_247.$message.error(v_247.$t("customReport.previewLoadFailed"));
+                  case 21:
+                    return arg_255.prev = 21, v_247.reportLoadingPromise === v_251 && (v_247.reportLoadingPromise = null), arg_255.finish(21);
+                  case 24:
                   case "end":
-                    return _0x44d1ee["stop"]();
+                    return arg_255.stop();
                 }
-              }, _0x31135e, null, [[0xd, 0x12, 0x15, 0x18]]);
+              }, v_249, null, [[13, 18, 21, 24]]);
             }))();
           },
-          "normaliseParameterOptions": function (_0x564bbe) {
-            var _0x35fa5e = _0xdff841;
-            return Array["isArray"](_0x564bbe) ? _0x564bbe["map"](function (_0x19ebc2) {
-              var _0x23f077 = _0x35fa5e;
-              return _0x19ebc2 && "object" === Object(_0x361c3c["a"])(_0x19ebc2) ? _0x19ebc2 : {
-                "value": _0x19ebc2,
-                "label": _0x19ebc2
+          normaliseParameterOptions: function (arg_273) {
+            return Array.isArray(arg_273) ? arg_273.map(function (arg_275) {
+              return arg_275 && "object" === Object(v_15.a)(arg_275) ? arg_275 : {
+                value: arg_275,
+                label: arg_275
               };
             }) : [];
           },
-          "initialiseParameters": function () {
-            var _0x2835a0 = _0xdff841,
-              _0x33bbea = arguments["length"] > 0x0 && void 0x0 !== arguments[0x0] ? arguments[0x0] : {},
-              _0x482c46 = {};
-            this["parameterDefinitions"]["forEach"](function (_0x200a94) {
-              var _0x17c4a8 = _0x2835a0,
-                _0x4ad7b6 = void 0x0 !== _0x33bbea[_0x200a94["name"]] ? _0x33bbea[_0x200a94["name"]] : void 0x0 !== _0x200a94["defaultValue"] ? _0x200a94["defaultValue"] : void 0x0 !== _0x200a94["default"] ? _0x200a94["default"] : _0x200a94["value"];
-              "multiselect" === String(_0x200a94["type"] || "")["toLowerCase"]() && "string" == typeof _0x4ad7b6 ? _0x482c46[_0x200a94["name"]] = _0x4ad7b6["split"](/[,，\n]/)["map"](function (_0x2d5ee2) {
-                var _0x2df8a2 = _0x17c4a8;
-                return _0x2d5ee2["trim"]();
-              })["filter"](Boolean) : _0x482c46[_0x200a94["name"]] = void 0x0 === _0x4ad7b6 ? "boolean" !== String(_0x200a94["type"] || "")["toLowerCase"]() && "" : _0x4ad7b6;
-            }), this["parameters"] = _0x482c46;
+          initialiseParameters: function () {
+            var v_277 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+              v_278 = {};
+            this.parameterDefinitions.forEach(function (arg_281) {
+              var v_282 = void 0 !== v_277[arg_281.name] ? v_277[arg_281.name] : void 0 !== arg_281.defaultValue ? arg_281.defaultValue : void 0 !== arg_281.default ? arg_281.default : arg_281.value;
+              "multiselect" === String(arg_281.type || "").toLowerCase() && "string" == typeof v_282 ? v_278[arg_281.name] = v_282.split(/[,，\n]/).map(function (arg_285) {
+                return arg_285.trim();
+              }).filter(Boolean) : v_278[arg_281.name] = void 0 === v_282 ? "boolean" !== String(arg_281.type || "").toLowerCase() && "" : v_282;
+            }), this.parameters = v_278;
           },
-          "parameterizedQuery": function () {
-            var _0x7b66dc = _0xdff841,
-              _0x3cf993 = this;
-            return Object["keys"](this["parameters"] || {})["reduce"](function (_0x5220c2, _0x1fe085) {
-              var _0x35fb7a = _0x3cf993["parameters"][_0x1fe085];
-              return null == _0x35fb7a || "" === _0x35fb7a ? _0x5220c2 : Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, _0x5220c2), {}, Object(_0x4d9cb7["a"])({}, _0x1fe085, _0x35fb7a));
-            }, Object(_0x4a4cc1["a"])({}, this["query"]));
+          parameterizedQuery: function () {
+            var v_287 = this;
+            return Object.keys(this.parameters || {}).reduce(function (arg_289, arg_290) {
+              var v_291 = v_287.parameters[arg_290];
+              return null == v_291 || "" === v_291 ? arg_289 : Object(v_14.a)(Object(v_14.a)({}, arg_289), {}, Object(v_10.a)({}, arg_290, v_291));
+            }, Object(v_14.a)({}, this.query));
           },
-          "openQueryDialog": function () {
-            var _0x3b0d96 = _0xdff841;
-            this["queryDialogSnapshot"] = {
-              "query": JSON["parse"](JSON["stringify"](this["query"])),
-              "parameters": JSON["parse"](JSON["stringify"](this["parameters"]))
-            }, this["showQueryModal"] = !0x0;
+          openQueryDialog: function () {
+            this.queryDialogSnapshot = {
+              query: JSON.parse(JSON.stringify(this.query)),
+              parameters: JSON.parse(JSON.stringify(this.parameters))
+            }, this.showQueryModal = !0;
           },
-          "cancelQueryDialog": function () {
-            var _0x184a19 = _0xdff841;
-            this["loading"] && (this["dataGeneration"] += 0x1, this["loading"] = !0x1), this["queryDialogSnapshot"] && (this["query"] = this["queryDialogSnapshot"]["query"], this["parameters"] = this["queryDialogSnapshot"]["parameters"]), this["queryDialogSnapshot"] = null, this["showQueryModal"] = !0x1;
+          cancelQueryDialog: function () {
+            this.loading && (this.dataGeneration += 1, this.loading = !1), this.queryDialogSnapshot && (this.query = this.queryDialogSnapshot.query, this.parameters = this.queryDialogSnapshot.parameters), this.queryDialogSnapshot = null, this.showQueryModal = !1;
           },
-          "applyQueryDialog": function () {
-            var _0x1e2c32 = _0xdff841,
-              _0x565de5 = this;
-            return Object(_0x6da63f["a"])(Object(_0x57ea19["a"])()["mark"](function _0x28767a() {
-              var _0xa381a = _0x1e2c32,
-                _0x215b8e;
-              return Object(_0x57ea19["a"])()["wrap"](function (_0x3a55e8) {
-                var _0x23a5ae = _0xa381a;
-                for (;;) switch (_0x3a55e8["prev"] = _0x3a55e8["next"]) {
-                  case 0x0:
-                    return _0x215b8e = _0x565de5["queryDialogSnapshot"], _0x3a55e8["next"] = 0x3, _0x565de5["loadData"]();
-                  case 0x3:
-                    if (_0x3a55e8["t0"] = _0x3a55e8["sent"], !_0x3a55e8["t0"]) {
-                      _0x3a55e8["next"] = 0x6;
+          applyQueryDialog: function () {
+            var v_295 = this;
+            return Object(v_12.a)(Object(v_11.a)().mark(function v_297() {
+              var v_298;
+              return Object(v_11.a)().wrap(function (arg_301) {
+                for (;;) switch (arg_301.prev = arg_301.next) {
+                  case 0:
+                    return v_298 = v_295.queryDialogSnapshot, arg_301.next = 3, v_295.loadData();
+                  case 3:
+                    if (arg_301.t0 = arg_301.sent, !arg_301.t0) {
+                      arg_301.next = 6;
                       break;
                     }
-                    _0x3a55e8["t0"] = _0x565de5["queryDialogSnapshot"] === _0x215b8e;
-                  case 0x6:
-                    if (!_0x3a55e8["t0"]) {
-                      _0x3a55e8["next"] = 0x9;
+                    arg_301.t0 = v_295.queryDialogSnapshot === v_298;
+                  case 6:
+                    if (!arg_301.t0) {
+                      arg_301.next = 9;
                       break;
                     }
-                    _0x565de5["queryDialogSnapshot"] = null, _0x565de5["showQueryModal"] = !0x1;
-                  case 0x9:
+                    v_295.queryDialogSnapshot = null, v_295.showQueryModal = !1;
+                  case 9:
                   case "end":
-                    return _0x3a55e8["stop"]();
+                    return arg_301.stop();
                 }
-              }, _0x28767a);
+              }, v_297);
             }))();
           },
-          "destroyUniverPreview": function () {
-            var _0x17a500 = _0xdff841;
-            this["previewGeneration"] += 0x1, this["univerPreviewEditor"] && (this["univerPreviewEditor"]["destroy"](), this["univerPreviewEditor"] = null), this["univerReady"] = !0x1;
+          destroyUniverPreview: function () {
+            this.previewGeneration += 1, this.univerPreviewEditor && (this.univerPreviewEditor.destroy(), this.univerPreviewEditor = null), this.univerReady = !1;
           },
-          "mountUniverPreview": function () {
-            var _0x471274 = _0xdff841,
-              _0x3d9f74 = this;
-            return Object(_0x6da63f["a"])(Object(_0x57ea19["a"])()["mark"](function _0x540de6() {
-              var _0x21bf6c = _0x471274,
-                _0x4d1c94,
-                _0x2137d8,
-                _0xc08fc5,
-                _0x45530b;
-              return Object(_0x57ea19["a"])()["wrap"](function (_0x443a29) {
-                var _0x378848 = _0x21bf6c;
-                for (;;) switch (_0x443a29["prev"] = _0x443a29["next"]) {
-                  case 0x0:
-                    if (_0x3d9f74["isUniverSchema"]) {
-                      _0x443a29["next"] = 0x2;
+          mountUniverPreview: function () {
+            var v_303 = this;
+            return Object(v_12.a)(Object(v_11.a)().mark(function v_305() {
+              var v_306, v_307, v_308, v_309;
+              return Object(v_11.a)().wrap(function (arg_315) {
+                for (;;) switch (arg_315.prev = arg_315.next) {
+                  case 0:
+                    if (v_303.isUniverSchema) {
+                      arg_315.next = 2;
                       break;
                     }
-                    return _0x443a29["abrupt"]("return");
-                  case 0x2:
-                    return _0x443a29["next"] = 0x4, _0x3d9f74["$nextTick"]();
-                  case 0x4:
-                    if (_0x3d9f74["$refs"]["univerPreviewContainer"]) {
-                      _0x443a29["next"] = 0x6;
+                    return arg_315.abrupt("return");
+                  case 2:
+                    return arg_315.next = 4, v_303.$nextTick();
+                  case 4:
+                    if (v_303.$refs.univerPreviewContainer) {
+                      arg_315.next = 6;
                       break;
                     }
-                    return _0x443a29["abrupt"]("return");
-                  case 0x6:
-                    return _0x4d1c94 = _0x3d9f74["previewGeneration"] + 0x1, _0x3d9f74["previewGeneration"] = _0x4d1c94, _0x3d9f74["univerPreviewEditor"] && (_0x3d9f74["univerPreviewEditor"]["destroy"](), _0x3d9f74["univerPreviewEditor"] = null), _0x3d9f74["univerReady"] = !0x1, _0x3d9f74["$refs"]["univerPreviewContainer"]["innerHTML"] = "", _0x443a29["prev"] = 0xb, _0x443a29["next"] = 0xe, Promise["all"]([_0x5c643a["e"]("vendor"), _0x5c643a["e"]("chunk-2d0c0e80"), _0x5c643a["e"]("chunk-2d2293e8")])["then"](_0x5c643a["bind"](null, "447a"));
-                  case 0xe:
-                    return _0x2137d8 = _0x443a29["sent"], _0xc08fc5 = _0x2137d8["createReportPreview"], _0x443a29["next"] = 0x12, _0xc08fc5(_0x3d9f74["$refs"]["univerPreviewContainer"], _0x3d9f74["runtimeLayoutSnapshot"] || _0x3d9f74["runtimeWorkbook"] ? Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, _0x3d9f74["schema"]), _0x3d9f74["runtimeLayoutSnapshot"] || {}), {}, {
-                      "workbook": _0x3d9f74["runtimeWorkbook"] || _0x3d9f74["runtimeLayoutSnapshot"] && _0x3d9f74["runtimeLayoutSnapshot"]["workbook"] || _0x3d9f74["schema"]["workbook"],
-                      "previewExpanded": !0x0
-                    }) : _0x3d9f74["schema"], _0x3d9f74["rows"], {
-                      "overlayContainer": _0x3d9f74["$refs"]["univerPreviewOverlay"],
-                      "editable": _0x3d9f74["runtimeEditing"],
-                      "onWarn": function (_0x5158d7) {
-                        var _0x2570ba = _0x378848;
-                        return _0x3d9f74["$message"]["warning"](String(_0x5158d7 || "")["replace"](/^\[Univer\] /, ""), 0x3);
+                    return arg_315.abrupt("return");
+                  case 6:
+                    return v_306 = v_303.previewGeneration + 1, v_303.previewGeneration = v_306, v_303.univerPreviewEditor && (v_303.univerPreviewEditor.destroy(), v_303.univerPreviewEditor = null), v_303.univerReady = !1, v_303.$refs.univerPreviewContainer.innerHTML = "", arg_315.prev = 11, arg_315.next = 14, Promise.all([arg_9.e("vendor"), arg_9.e("chunk-2d0c0e80"), arg_9.e("chunk-2d2293e8")]).then(arg_9.bind(null, "447a"));
+                  case 14:
+                    return v_307 = arg_315.sent, v_308 = v_307.createReportPreview, arg_315.next = 18, v_308(v_303.$refs.univerPreviewContainer, v_303.runtimeLayoutSnapshot || v_303.runtimeWorkbook ? Object(v_14.a)(Object(v_14.a)(Object(v_14.a)({}, v_303.schema), v_303.runtimeLayoutSnapshot || {}), {}, {
+                      workbook: v_303.runtimeWorkbook || v_303.runtimeLayoutSnapshot && v_303.runtimeLayoutSnapshot.workbook || v_303.schema.workbook,
+                      previewExpanded: !0
+                    }) : v_303.schema, v_303.rows, {
+                      overlayContainer: v_303.$refs.univerPreviewOverlay,
+                      editable: v_303.runtimeEditing,
+                      onWarn: function (arg_317) {
+                        return v_303.$message.warning(String(arg_317 || "").replace(/^\[Univer\] /, ""), 3);
                       }
                     });
-                  case 0x12:
-                    if (_0x45530b = _0x443a29["sent"], _0x4d1c94 === _0x3d9f74["previewGeneration"]) {
-                      _0x443a29["next"] = 0x16;
+                  case 18:
+                    if (v_309 = arg_315.sent, v_306 === v_303.previewGeneration) {
+                      arg_315.next = 22;
                       break;
                     }
-                    return _0x45530b["destroy"](), _0x443a29["abrupt"]("return");
-                  case 0x16:
-                    _0x3d9f74["univerPreviewEditor"] = _0x45530b, _0x3d9f74["univerReady"] = !0x0, _0x443a29["next"] = 0x1d;
+                    return v_309.destroy(), arg_315.abrupt("return");
+                  case 22:
+                    v_303.univerPreviewEditor = v_309, v_303.univerReady = !0, arg_315.next = 29;
                     break;
-                  case 0x1a:
-                    _0x443a29["prev"] = 0x1a, _0x443a29["t0"] = _0x443a29["catch"](0xb), _0x3d9f74["$message"]["error"](_0x3d9f74["$t"]("customReport.previewPreviewLoadFailed"));
-                  case 0x1d:
+                  case 26:
+                    arg_315.prev = 26, arg_315.t0 = arg_315.catch(11), v_303.$message.error(v_303.$t("customReport.previewPreviewLoadFailed"));
+                  case 29:
                   case "end":
-                    return _0x443a29["stop"]();
+                    return arg_315.stop();
                 }
-              }, _0x540de6, null, [[0xb, 0x1a]]);
+              }, v_305, null, [[11, 26]]);
             }))();
           },
-          "cellStyle": function (_0x266ffb) {
-            var _0x28e5ee = _0xdff841;
+          cellStyle: function (arg_319) {
             return {
-              "gridColumn": (_0x266ffb["col"] || 0x0) + 0x1,
-              "gridRow": (_0x266ffb["row"] || 0x0) + 0x1,
-              "fontSize": ""["concat"](_0x266ffb["fontSize"] || 0xd, "px"),
-              "textAlign": _0x266ffb["align"] || "left",
-              "fontWeight": _0x266ffb["bold"] ? 0x2bc : 0x190,
-              "color": _0x266ffb["color"] || "#262626",
-              "background": _0x266ffb["background"] || "#fff"
+              gridColumn: (arg_319.col || 0) + 1,
+              gridRow: (arg_319.row || 0) + 1,
+              fontSize: "".concat(arg_319.fontSize || 13, "px"),
+              textAlign: arg_319.align || "left",
+              fontWeight: arg_319.bold ? 700 : 400,
+              color: arg_319.color || "#262626",
+              background: arg_319.background || "#fff"
             };
           },
-          "renderCell": function (_0x1a8a14) {
-            var _0xef235c = _0xdff841;
-            return "formula" === _0x1a8a14["type"] ? this["evaluate"](_0x1a8a14["expression"]) : _0x1a8a14["text"] || "";
+          renderCell: function (arg_321) {
+            return "formula" === arg_321.type ? this.evaluate(arg_321.expression) : arg_321.text || "";
           },
-          "evaluate": function (_0x1f67ae) {
-            var _0x3080fc = _0xdff841,
-              _0x591675 = this;
-            return _0x1f67ae ? Object(_0x57b4fa["b"])(_0x1f67ae, Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, Object(_0x57b4fa["a"])(this["rows"], Number(this["schema"]["bindings"] && this["schema"]["bindings"]["detailRow"]) || 0x2, {
-              "identityFields": [(this["schema"]["datasetOptions"] || {})["externalDataColumn"]]
+          evaluate: function (arg_323) {
+            var v_324 = this;
+            return arg_323 ? Object(v_22.b)(arg_323, Object(v_14.a)(Object(v_14.a)({}, Object(v_22.a)(this.rows, Number(this.schema.bindings && this.schema.bindings.detailRow) || 2, {
+              identityFields: [(this.schema.datasetOptions || {}).externalDataColumn]
             })), {}, {
-              "getName": function (_0x1260bb) {
-                var _0x2a43c5 = _0x3080fc,
-                  _0x338bcd = /^(?:param|parameters)\.(.+)$/i["exec"](String(_0x1260bb || ""));
-                if (_0x338bcd) {
-                  var _0x5e9b33 = Object["keys"](_0x591675["parameters"] || {})["find"](function (_0x39165f) {
-                    var _0x2fbe20 = _0x2a43c5;
-                    return _0x39165f["toLowerCase"]() === _0x338bcd[0x1]["toLowerCase"]();
+              getName: function (arg_327) {
+                var v_328 = /^(?:param|parameters)\.(.+)$/i.exec(String(arg_327 || ""));
+                if (v_328) {
+                  var v_329 = Object.keys(v_324.parameters || {}).find(function (arg_333) {
+                    return arg_333.toLowerCase() === v_328[1].toLowerCase();
                   });
-                  return void 0x0 === _0x5e9b33 ? "#NAME?" : _0x591675["parameters"][_0x5e9b33];
+                  return void 0 === v_329 ? "#NAME?" : v_324.parameters[v_329];
                 }
-                return _0x591675["rows"]["map"](function (_0x438e33) {
-                  return _0x438e33[_0x1260bb];
-                })["filter"](function (_0x1bc243) {
-                  return null != _0x1bc243 && "" !== _0x1bc243;
+                return v_324.rows.map(function (arg_335) {
+                  return arg_335[arg_327];
+                }).filter(function (arg_337) {
+                  return null != arg_337 && "" !== arg_337;
                 });
               }
             })) : "";
           },
-          "formatValue": function (_0x107c66) {
-            var _0x37a632 = _0xdff841;
-            return null == _0x107c66 || "" === _0x107c66 ? "-" : "object" === Object(_0x361c3c["a"])(_0x107c66) ? _0x107c66 instanceof Date ? _0x107c66["toLocaleString"]() : JSON["stringify"](_0x107c66) : String(_0x107c66);
+          formatValue: function (arg_339) {
+            return null == arg_339 || "" === arg_339 ? "-" : "object" === Object(v_15.a)(arg_339) ? arg_339 instanceof Date ? arg_339.toLocaleString() : JSON.stringify(arg_339) : String(arg_339);
           },
-          "toggleRuntimeEditing": function () {
-            var _0x10a016 = _0xdff841,
-              _0x5ab631 = this;
-            return Object(_0x6da63f["a"])(Object(_0x57ea19["a"])()["mark"](function _0x553681() {
-              var _0x36cde9 = _0x10a016,
-                _0x441216;
-              return Object(_0x57ea19["a"])()["wrap"](function (_0x51530f) {
-                var _0x237bd4 = _0x36cde9;
-                for (;;) switch (_0x51530f["prev"] = _0x51530f["next"]) {
-                  case 0x0:
-                    if (_0x5ab631["runtimeEditing"]) {
-                      _0x51530f["next"] = 0xd;
+          toggleRuntimeEditing: function () {
+            var v_341 = this;
+            return Object(v_12.a)(Object(v_11.a)().mark(function v_343() {
+              var v_344;
+              return Object(v_11.a)().wrap(function (arg_347) {
+                for (;;) switch (arg_347.prev = arg_347.next) {
+                  case 0:
+                    if (v_341.runtimeEditing) {
+                      arg_347.next = 13;
                       break;
                     }
-                    return _0x5ab631["runtimeWorkbook"] = JSON["parse"](JSON["stringify"](_0x5ab631["schema"]["workbook"])), _0x5ab631["runtimeLayoutSnapshot"] = JSON["parse"](JSON["stringify"](_0x5ab631["schema"])), _0x5ab631["runtimeEditing"] = !0x0, _0x51530f["next"] = 0x6, _0x5ab631["mountUniverPreview"]();
-                  case 0x6:
-                    return _0x51530f["next"] = 0x8, _0x5ab631["captureRuntimeLayout"]();
-                  case 0x8:
-                    return _0x441216 = _0x51530f["sent"], _0x5ab631["runtimeLayoutSnapshot"] = _0x441216, _0x5ab631["runtimeWorkbook"] = _0x441216["workbook"], _0x5ab631["runtimeLayoutBaseline"] = JSON["stringify"](_0x441216), _0x51530f["abrupt"]("return");
-                  case 0xd:
-                    return _0x51530f["next"] = 0xf, _0x5ab631["captureRuntimeLayout"]();
-                  case 0xf:
-                    if (_0x5ab631["runtimeLayoutSnapshot"] = _0x51530f["sent"], _0x5ab631["runtimeWorkbook"] = _0x5ab631["runtimeLayoutSnapshot"]["workbook"], _0x5ab631["runtimeEditing"] = !_0x5ab631["runtimeEditing"], !_0x5ab631["isUniverSchema"]) {
-                      _0x51530f["next"] = 0x15;
+                    return v_341.runtimeWorkbook = JSON.parse(JSON.stringify(v_341.schema.workbook)), v_341.runtimeLayoutSnapshot = JSON.parse(JSON.stringify(v_341.schema)), v_341.runtimeEditing = !0, arg_347.next = 6, v_341.mountUniverPreview();
+                  case 6:
+                    return arg_347.next = 8, v_341.captureRuntimeLayout();
+                  case 8:
+                    return v_344 = arg_347.sent, v_341.runtimeLayoutSnapshot = v_344, v_341.runtimeWorkbook = v_344.workbook, v_341.runtimeLayoutBaseline = JSON.stringify(v_344), arg_347.abrupt("return");
+                  case 13:
+                    return arg_347.next = 15, v_341.captureRuntimeLayout();
+                  case 15:
+                    if (v_341.runtimeLayoutSnapshot = arg_347.sent, v_341.runtimeWorkbook = v_341.runtimeLayoutSnapshot.workbook, v_341.runtimeEditing = !v_341.runtimeEditing, !v_341.isUniverSchema) {
+                      arg_347.next = 21;
                       break;
                     }
-                    return _0x51530f["next"] = 0x15, _0x5ab631["mountUniverPreview"]();
-                  case 0x15:
+                    return arg_347.next = 21, v_341.mountUniverPreview();
+                  case 21:
                   case "end":
-                    return _0x51530f["stop"]();
+                    return arg_347.stop();
                 }
-              }, _0x553681);
+              }, v_343);
             }))();
           },
-          "captureRuntimeLayout": function () {
-            var _0xd63b90 = _0xdff841,
-              _0x263a92 = this;
-            return Object(_0x6da63f["a"])(Object(_0x57ea19["a"])()["mark"](function _0x3bd657() {
-              var _0x234986, _0x20ebfa, _0x49b5e3;
-              return Object(_0x57ea19["a"])()["wrap"](function (_0x2ccfad) {
-                var _0x3551a2 = a41_0x4c1c;
-                for (;;) switch (_0x2ccfad["prev"] = _0x2ccfad["next"]) {
-                  case 0x0:
-                    if (!_0x263a92["univerPreviewEditor"] || "function" != typeof _0x263a92["univerPreviewEditor"]["save"]) {
-                      _0x2ccfad["next"] = 0x6;
+          captureRuntimeLayout: function () {
+            var v_349 = this;
+            return Object(v_12.a)(Object(v_11.a)().mark(function v_351() {
+              var v_352, v_353, v_354;
+              return Object(v_11.a)().wrap(function (arg_359) {
+                for (;;) switch (arg_359.prev = arg_359.next) {
+                  case 0:
+                    if (!v_349.univerPreviewEditor || "function" != typeof v_349.univerPreviewEditor.save) {
+                      arg_359.next = 6;
                       break;
                     }
-                    return _0x2ccfad["next"] = 0x3, _0x263a92["univerPreviewEditor"]["save"]({
-                      "dataset": _0x263a92["dataset"],
-                      "datasetOptions": _0x263a92["schema"]["datasetOptions"],
-                      "parameters": _0x263a92["schema"]["parameters"],
-                      "print": _0x263a92["schema"]["print"],
-                      "runtime": _0x263a92["schema"]["runtime"]
+                    return arg_359.next = 3, v_349.univerPreviewEditor.save({
+                      dataset: v_349.dataset,
+                      datasetOptions: v_349.schema.datasetOptions,
+                      parameters: v_349.schema.parameters,
+                      print: v_349.schema.print,
+                      runtime: v_349.schema.runtime
                     });
-                  case 0x3:
-                    if (!(_0x234986 = _0x2ccfad["sent"]) || !_0x234986["workbook"]) {
-                      _0x2ccfad["next"] = 0x6;
+                  case 3:
+                    if (!(v_352 = arg_359.sent) || !v_352.workbook) {
+                      arg_359.next = 6;
                       break;
                     }
-                    return _0x2ccfad["abrupt"]("return", _0x234986);
-                  case 0x6:
-                    return _0x20ebfa = _0x263a92["univerPreviewEditor"] && _0x263a92["univerPreviewEditor"]["getWorkbook"](), _0x49b5e3 = _0x20ebfa && "function" == typeof _0x20ebfa["save"] ? _0x20ebfa["save"]() : _0x263a92["runtimeWorkbook"], _0x2ccfad["abrupt"]("return", Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, _0x263a92["runtimeLayoutSnapshot"] || _0x263a92["schema"]), {}, {
-                      "workbook": _0x49b5e3
+                    return arg_359.abrupt("return", v_352);
+                  case 6:
+                    return v_353 = v_349.univerPreviewEditor && v_349.univerPreviewEditor.getWorkbook(), v_354 = v_353 && "function" == typeof v_353.save ? v_353.save() : v_349.runtimeWorkbook, arg_359.abrupt("return", Object(v_14.a)(Object(v_14.a)({}, v_349.runtimeLayoutSnapshot || v_349.schema), {}, {
+                      workbook: v_354
                     }));
-                  case 0x9:
+                  case 9:
                   case "end":
-                    return _0x2ccfad["stop"]();
+                    return arg_359.stop();
                 }
-              }, _0x3bd657);
+              }, v_351);
             }))();
           },
-          "saveRuntimeLayout": function () {
-            var _0x8dcecf = _0xdff841,
-              _0x260b2e = this;
-            return Object(_0x6da63f["a"])(Object(_0x57ea19["a"])()["mark"](function _0x2db6b8() {
-              var _0x56edd0 = _0x8dcecf,
-                _0x30382c,
-                _0x193a19,
-                _0x186890;
-              return Object(_0x57ea19["a"])()["wrap"](function (_0xa30d98) {
-                var _0x2c70c8 = _0x56edd0;
-                for (;;) switch (_0xa30d98["prev"] = _0xa30d98["next"]) {
-                  case 0x0:
-                    if (!_0x260b2e["savingLayout"] && !_0x260b2e["runtimeEditing"] && _0x260b2e["layoutDirty"] && !_0x260b2e["publishedMode"] && _0x260b2e["report"]["uuid"]) {
-                      _0xa30d98["next"] = 0x2;
+          saveRuntimeLayout: function () {
+            var v_361 = this;
+            return Object(v_12.a)(Object(v_11.a)().mark(function v_363() {
+              var v_364, v_365, v_366;
+              return Object(v_11.a)().wrap(function (arg_371) {
+                for (;;) switch (arg_371.prev = arg_371.next) {
+                  case 0:
+                    if (!v_361.savingLayout && !v_361.runtimeEditing && v_361.layoutDirty && !v_361.publishedMode && v_361.report.uuid) {
+                      arg_371.next = 2;
                       break;
                     }
-                    return _0xa30d98["abrupt"]("return");
-                  case 0x2:
-                    return delete (_0x30382c = Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, _0x260b2e["schema"]), _0x260b2e["runtimeLayoutSnapshot"] || {}), {}, {
-                      "workbook": _0x260b2e["runtimeWorkbook"]
-                    }))["previewExpanded"], _0x260b2e["savingLayout"] = !0x0, _0xa30d98["prev"] = 0x5, _0xa30d98["next"] = 0x8, Object(_0x58fcb1["I"])(_0x260b2e["report"]["uuid"], {
-                      "name": _0x260b2e["report"]["name"],
-                      "description": _0x260b2e["report"]["description"] || "",
-                      "groupUuid": _0x260b2e["report"]["groupUuid"] || "",
-                      "status": "draft",
-                      "schema": _0x30382c
+                    return arg_371.abrupt("return");
+                  case 2:
+                    return delete (v_364 = Object(v_14.a)(Object(v_14.a)(Object(v_14.a)({}, v_361.schema), v_361.runtimeLayoutSnapshot || {}), {}, {
+                      workbook: v_361.runtimeWorkbook
+                    })).previewExpanded, v_361.savingLayout = !0, arg_371.prev = 5, arg_371.next = 8, Object(v_18.I)(v_361.report.uuid, {
+                      name: v_361.report.name,
+                      description: v_361.report.description || "",
+                      groupUuid: v_361.report.groupUuid || "",
+                      status: "draft",
+                      schema: v_364
                     });
-                  case 0x8:
-                    if (_0x193a19 = _0xa30d98["sent"], (_0x186890 = _0x193a19 && _0x193a19["data"]) && 0x0 === Number(_0x186890["code"]) && _0x186890["data"]) {
-                      _0xa30d98["next"] = 0xc;
+                  case 8:
+                    if (v_365 = arg_371.sent, (v_366 = v_365 && v_365.data) && 0 === Number(v_366.code) && v_366.data) {
+                      arg_371.next = 12;
                       break;
                     }
-                    throw new Error(_0x186890 && (_0x186890["error"] || _0x186890["msg"]) || _0x260b2e["$t"]("customReport.previewLayoutSaveFailed"));
-                  case 0xc:
-                    return _0x260b2e["report"] = _0x186890["data"], _0x260b2e["schema"] = _0x30382c, _0x260b2e["runtimeWorkbook"] = null, _0x260b2e["runtimeLayoutSnapshot"] = null, _0x260b2e["runtimeLayoutBaseline"] = "", _0xa30d98["next"] = 0x13, _0x260b2e["mountUniverPreview"]();
-                  case 0x13:
-                    _0x260b2e["$message"]["success"](_0x260b2e["$t"]("customReport.previewLayoutSavedAsDraft")), _0xa30d98["next"] = 0x19;
+                    throw new Error(v_366 && (v_366.error || v_366.msg) || v_361.$t("customReport.previewLayoutSaveFailed"));
+                  case 12:
+                    return v_361.report = v_366.data, v_361.schema = v_364, v_361.runtimeWorkbook = null, v_361.runtimeLayoutSnapshot = null, v_361.runtimeLayoutBaseline = "", arg_371.next = 19, v_361.mountUniverPreview();
+                  case 19:
+                    v_361.$message.success(v_361.$t("customReport.previewLayoutSavedAsDraft")), arg_371.next = 25;
                     break;
-                  case 0x16:
-                    _0xa30d98["prev"] = 0x16, _0xa30d98["t0"] = _0xa30d98["catch"](0x5), _0x260b2e["$message"]["error"](_0xa30d98["t0"]["message"] || _0x260b2e["$t"]("customReport.previewLayoutSaveFailed"));
-                  case 0x19:
-                    return _0xa30d98["prev"] = 0x19, _0x260b2e["savingLayout"] = !0x1, _0xa30d98["finish"](0x19);
-                  case 0x1c:
+                  case 22:
+                    arg_371.prev = 22, arg_371.t0 = arg_371.catch(5), v_361.$message.error(arg_371.t0.message || v_361.$t("customReport.previewLayoutSaveFailed"));
+                  case 25:
+                    return arg_371.prev = 25, v_361.savingLayout = !1, arg_371.finish(25);
+                  case 28:
                   case "end":
-                    return _0xa30d98["stop"]();
+                    return arg_371.stop();
                 }
-              }, _0x2db6b8, null, [[0x5, 0x16, 0x19, 0x1c]]);
+              }, v_363, null, [[5, 22, 25, 28]]);
             }))();
           },
-          "handleExportMenu": function (_0x478f52) {
-            var _0x58623c = _0xdff841;
-            "pdf" === _0x478f52["key"] ? this["printReport"]() : this["exportReport"](_0x478f52["key"]);
+          handleExportMenu: function (arg_373) {
+            "pdf" === arg_373.key ? this.printReport() : this.exportReport(arg_373.key);
           },
-          "runtimeSchema": function () {
-            var _0x410473 = _0xdff841;
-            if (!this["isUniverSchema"]) return Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, this["schema"]), {}, {
-              "parameterValues": Object(_0x4a4cc1["a"])({}, this["parameters"])
+          runtimeSchema: function () {
+            if (!this.isUniverSchema) return Object(v_14.a)(Object(v_14.a)({}, this.schema), {}, {
+              parameterValues: Object(v_14.a)({}, this.parameters)
             });
-            var _0xdb0f88 = this["univerPreviewEditor"] && "function" == typeof this["univerPreviewEditor"]["getWorkbook"] ? this["univerPreviewEditor"]["getWorkbook"]() : null,
-              _0x52b00c = _0xdb0f88 && "function" == typeof _0xdb0f88["save"] ? _0xdb0f88["save"]() : this["runtimeWorkbook"];
-            return _0x52b00c ? Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, this["schema"]), {}, {
-              "parameterValues": Object(_0x4a4cc1["a"])({}, this["parameters"]),
-              "workbook": _0x52b00c,
-              "previewExpanded": !0x0
-            }) : Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, this["schema"]), {}, {
-              "parameterValues": Object(_0x4a4cc1["a"])({}, this["parameters"])
+            var v_375 = this.univerPreviewEditor && "function" == typeof this.univerPreviewEditor.getWorkbook ? this.univerPreviewEditor.getWorkbook() : null,
+              v_376 = v_375 && "function" == typeof v_375.save ? v_375.save() : this.runtimeWorkbook;
+            return v_376 ? Object(v_14.a)(Object(v_14.a)({}, this.schema), {}, {
+              parameterValues: Object(v_14.a)({}, this.parameters),
+              workbook: v_376,
+              previewExpanded: !0
+            }) : Object(v_14.a)(Object(v_14.a)({}, this.schema), {}, {
+              parameterValues: Object(v_14.a)({}, this.parameters)
             });
           },
-          "loadData": function () {
-            var _0x473444 = _0xdff841,
-              _0x37f377 = this;
-            return Object(_0x6da63f["a"])(Object(_0x57ea19["a"])()["mark"](function _0x27e5fc() {
-              var _0x26617b = _0x473444,
-                _0xf0d590,
-                _0x567997,
-                _0x13ca0a,
-                _0x213324,
-                _0x56958c,
-                _0x556ff1,
-                _0x56e06d;
-              return Object(_0x57ea19["a"])()["wrap"](function (_0x47aaee) {
-                var _0xefd00a = _0x26617b;
-                for (;;) switch (_0x47aaee["prev"] = _0x47aaee["next"]) {
-                  case 0x0:
-                    if (!_0x37f377["loading"]) {
-                      _0x47aaee["next"] = 0x2;
+          loadData: function () {
+            var v_379 = this;
+            return Object(v_12.a)(Object(v_11.a)().mark(function v_381() {
+              var v_382, v_383, v_384, v_385, v_386, v_387, v_388;
+              return Object(v_11.a)().wrap(function (arg_397) {
+                for (;;) switch (arg_397.prev = arg_397.next) {
+                  case 0:
+                    if (!v_379.loading) {
+                      arg_397.next = 2;
                       break;
                     }
-                    return _0x47aaee["abrupt"]("return", !0x1);
-                  case 0x2:
-                    if (_0xf0d590 = ++_0x37f377["dataGeneration"], _0x567997 = _0x37f377["parameterizedQuery"](), !(_0x13ca0a = _0x37f377["parameterDefinitions"]["find"](function (_0x57cee7) {
-                      var _0x14499b = _0xefd00a;
-                      return _0x57cee7["required"] && (void 0x0 === _0x37f377["parameters"][_0x57cee7["name"]] || null === _0x37f377["parameters"][_0x57cee7["name"]] || "" === _0x37f377["parameters"][_0x57cee7["name"]] || Array["isArray"](_0x37f377["parameters"][_0x57cee7["name"]]) && 0x0 === _0x37f377["parameters"][_0x57cee7["name"]]["length"]);
+                    return arg_397.abrupt("return", !1);
+                  case 2:
+                    if (v_382 = ++v_379.dataGeneration, v_383 = v_379.parameterizedQuery(), !(v_384 = v_379.parameterDefinitions.find(function (arg_399) {
+                      return arg_399.required && (void 0 === v_379.parameters[arg_399.name] || null === v_379.parameters[arg_399.name] || "" === v_379.parameters[arg_399.name] || Array.isArray(v_379.parameters[arg_399.name]) && 0 === v_379.parameters[arg_399.name].length);
                     }))) {
-                      _0x47aaee["next"] = 0x8;
+                      arg_397.next = 8;
                       break;
                     }
-                    return _0x37f377["$message"]["warning"](_0x37f377["$t"]("customReport.previewPleaseFill", {
-                      "name": _0x13ca0a["label"] || _0x13ca0a["name"]
-                    })), _0x47aaee["abrupt"]("return", !0x1);
-                  case 0x8:
-                    if (!_0x37f377["isExternalDataset"] || _0x567997["externalTable"] || _0x567997["externalSql"]) {
-                      _0x47aaee["next"] = 0xb;
+                    return v_379.$message.warning(v_379.$t("customReport.previewPleaseFill", {
+                      name: v_384.label || v_384.name
+                    })), arg_397.abrupt("return", !1);
+                  case 8:
+                    if (!v_379.isExternalDataset || v_383.externalTable || v_383.externalSql) {
+                      arg_397.next = 11;
                       break;
                     }
-                    return _0x37f377["$message"]["warning"](_0x37f377["$t"]("customReport.previewSelectExternalTable")), _0x47aaee["abrupt"]("return", !0x1);
-                  case 0xb:
-                    if ("realtime" === _0x37f377["dataset"] || "custom" !== _0x567997["periodType"] || _0x567997["startTime"] && _0x567997["endTime"]) {
-                      _0x47aaee["next"] = 0xe;
+                    return v_379.$message.warning(v_379.$t("customReport.previewSelectExternalTable")), arg_397.abrupt("return", !1);
+                  case 11:
+                    if ("realtime" === v_379.dataset || "custom" !== v_383.periodType || v_383.startTime && v_383.endTime) {
+                      arg_397.next = 14;
                       break;
                     }
-                    return _0x37f377["$message"]["warning"](_0x37f377["$t"]("customReport.previewSelectTimeRange")), _0x47aaee["abrupt"]("return", !0x1);
-                  case 0xe:
-                    if (!(_0x567997["sampleIntervalSeconds"] > 0x0 && _0x567997["aggregate"] && "none" !== _0x567997["aggregate"])) {
-                      _0x47aaee["next"] = 0x11;
+                    return v_379.$message.warning(v_379.$t("customReport.previewSelectTimeRange")), arg_397.abrupt("return", !1);
+                  case 14:
+                    if (!(v_383.sampleIntervalSeconds > 0 && v_383.aggregate && "none" !== v_383.aggregate)) {
+                      arg_397.next = 17;
                       break;
                     }
-                    return _0x37f377["$message"]["warning"](_0x37f377["$t"]("customReport.previewSampleAndAggExclusive")), _0x47aaee["abrupt"]("return", !0x1);
-                  case 0x11:
-                    return _0x37f377["loading"] = !0x0, _0x37f377["queryError"] = "", _0x47aaee["prev"] = 0x13, _0x47aaee["next"] = 0x16, Object(_0x58fcb1["D"])(Object(_0x176cac["a"])(_0x37f377["dataset"], _0x567997, {
-                      "range": _0x567997["range"]
+                    return v_379.$message.warning(v_379.$t("customReport.previewSampleAndAggExclusive")), arg_397.abrupt("return", !1);
+                  case 17:
+                    return v_379.loading = !0, v_379.queryError = "", arg_397.prev = 19, arg_397.next = 22, Object(v_18.D)(Object(v_20.a)(v_379.dataset, v_383, {
+                      range: v_383.range
                     }));
-                  case 0x16:
-                    if (_0x213324 = _0x47aaee["sent"], _0xf0d590 === _0x37f377["dataGeneration"]) {
-                      _0x47aaee["next"] = 0x19;
+                  case 22:
+                    if (v_385 = arg_397.sent, v_382 === v_379.dataGeneration) {
+                      arg_397.next = 25;
                       break;
                     }
-                    return _0x47aaee["abrupt"]("return");
-                  case 0x19:
-                    if ((_0x56958c = _0x213324 && _0x213324["data"]) && 0x0 === Number(_0x56958c["code"])) {
-                      _0x47aaee["next"] = 0x1d;
+                    return arg_397.abrupt("return");
+                  case 25:
+                    if ((v_386 = v_385 && v_385.data) && 0 === Number(v_386.code)) {
+                      arg_397.next = 29;
                       break;
                     }
-                    throw _0x556ff1 = _0x56958c && void 0x0 !== _0x56958c["code"] ? _0x37f377["$t"]("customReport.previewFailedCode", {
-                      "code": _0x56958c["code"]
-                    }) : "", new Error(_0x556ff1 || _0x37f377["$t"]("customReport.previewDataQueryFailed"));
-                  case 0x1d:
-                    if (Array["isArray"](_0x56958c["rows"])) {
-                      _0x47aaee["next"] = 0x1f;
+                    throw v_387 = v_386 && void 0 !== v_386.code ? v_379.$t("customReport.previewFailedCode", {
+                      code: v_386.code
+                    }) : "", new Error(v_387 || v_379.$t("customReport.previewDataQueryFailed"));
+                  case 29:
+                    if (Array.isArray(v_386.rows)) {
+                      arg_397.next = 31;
                       break;
                     }
-                    throw new Error(_0x37f377["$t"]("customReport.previewDataQueryNoRows"));
-                  case 0x1f:
-                    if (_0x56e06d = _0x56958c["rows"]["map"](function (_0x961220, _0x4e5280) {
-                      return Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, _0x961220), {}, {
-                        "_row": _0x4e5280
+                    throw new Error(v_379.$t("customReport.previewDataQueryNoRows"));
+                  case 31:
+                    if (v_388 = v_386.rows.map(function (arg_401, arg_402) {
+                      return Object(v_14.a)(Object(v_14.a)({}, arg_401), {}, {
+                        _row: arg_402
                       });
-                    }), !_0x567997["aggregate"] || "none" === _0x567997["aggregate"] || _0x56958c["aggregated"]) {
-                      _0x47aaee["next"] = 0x22;
+                    }), !v_383.aggregate || "none" === v_383.aggregate || v_386.aggregated) {
+                      arg_397.next = 34;
                       break;
                     }
-                    throw new Error(_0x37f377["$t"]("customReport.previewStatsIncomplete"));
-                  case 0x22:
-                    if (_0x37f377["rawRows"] = _0x56e06d, _0x37f377["runtimeWorkbook"] = null, _0x37f377["query"] = Object(_0x4a4cc1["a"])(Object(_0x4a4cc1["a"])({}, _0x37f377["query"]), _0x567997), _0x37f377["rows"] = _0x56958c["aggregated"] ? _0x56e06d : Object(_0x1c7648["a"])(_0x56e06d, _0x567997), _0x37f377["sourceRows"] = Number(_0x56958c["sourceRows"]) || _0x56e06d["length"], _0x37f377["queryTruncated"] = Boolean(_0x56958c["truncated"] || !0x1 === _0x56958c["complete"]), _0x37f377["dataLoaded"] = !0x0, _0x37f377["resultSignature"] = JSON["stringify"]([_0x37f377["query"], _0x37f377["parameters"]]), !_0x37f377["isUniverSchema"]) {
-                      _0x47aaee["next"] = 0x2d;
+                    throw new Error(v_379.$t("customReport.previewStatsIncomplete"));
+                  case 34:
+                    if (v_379.rawRows = v_388, v_379.runtimeWorkbook = null, v_379.query = Object(v_14.a)(Object(v_14.a)({}, v_379.query), v_383), v_379.rows = v_386.aggregated ? v_388 : Object(v_21.a)(v_388, v_383), v_379.sourceRows = Number(v_386.sourceRows) || v_388.length, v_379.queryTruncated = Boolean(v_386.truncated || !1 === v_386.complete), v_379.dataLoaded = !0, v_379.resultSignature = JSON.stringify([v_379.query, v_379.parameters]), !v_379.isUniverSchema) {
+                      arg_397.next = 45;
                       break;
                     }
-                    return _0x47aaee["next"] = 0x2d, _0x37f377["mountUniverPreview"]();
-                  case 0x2d:
-                    return _0x47aaee["abrupt"]("return", !0x0);
-                  case 0x30:
-                    if (_0x47aaee["prev"] = 0x30, _0x47aaee["t0"] = _0x47aaee["catch"](0x13), _0xf0d590 === _0x37f377["dataGeneration"]) {
-                      _0x47aaee["next"] = 0x34;
+                    return arg_397.next = 45, v_379.mountUniverPreview();
+                  case 45:
+                    return arg_397.abrupt("return", !0);
+                  case 48:
+                    if (arg_397.prev = 48, arg_397.t0 = arg_397.catch(19), v_382 === v_379.dataGeneration) {
+                      arg_397.next = 52;
                       break;
                     }
-                    return _0x47aaee["abrupt"]("return");
-                  case 0x34:
-                    return _0x37f377["rawRows"] = [], _0x37f377["rows"] = [], _0x37f377["sourceRows"] = 0x0, _0x37f377["queryTruncated"] = !0x1, _0x37f377["dataLoaded"] = !0x1, _0x37f377["resultSignature"] = "", _0x37f377["queryError"] = _0x47aaee["t0"]["message"] || _0x37f377["$t"]("customReport.previewDataQueryFailed"), _0x37f377["isUniverSchema"] && _0x37f377["destroyUniverPreview"](), _0x37f377["$message"]["error"](_0x47aaee["t0"]["message"] || _0x37f377["$t"]("customReport.previewDataLoadFailed")), _0x47aaee["abrupt"]("return", !0x1);
-                  case 0x3e:
-                    return _0x47aaee["prev"] = 0x3e, _0xf0d590 === _0x37f377["dataGeneration"] && (_0x37f377["loading"] = !0x1), _0x47aaee["finish"](0x3e);
-                  case 0x41:
+                    return arg_397.abrupt("return");
+                  case 52:
+                    return v_379.rawRows = [], v_379.rows = [], v_379.sourceRows = 0, v_379.queryTruncated = !1, v_379.dataLoaded = !1, v_379.resultSignature = "", v_379.queryError = arg_397.t0.message || v_379.$t("customReport.previewDataQueryFailed"), v_379.isUniverSchema && v_379.destroyUniverPreview(), v_379.$message.error(arg_397.t0.message || v_379.$t("customReport.previewDataLoadFailed")), arg_397.abrupt("return", !1);
+                  case 62:
+                    return arg_397.prev = 62, v_382 === v_379.dataGeneration && (v_379.loading = !1), arg_397.finish(62);
+                  case 65:
                   case "end":
-                    return _0x47aaee["stop"]();
+                    return arg_397.stop();
                 }
-              }, _0x27e5fc, null, [[0x13, 0x30, 0x3e, 0x41]]);
+              }, v_381, null, [[19, 48, 62, 65]]);
             }))();
           },
-          "scheduleRefresh": function () {
-            var _0xb05eae = _0xdff841,
-              _0x1b1d6d = this;
-            this["clearRefreshTimer"]();
-            var _0x1ac370 = this["schema"]["runtime"] || {};
-            if (_0x1ac370["autoRefresh"]) {
-              var _0xee652b = Math["min"](Math["max"](Number(_0x1ac370["refreshSeconds"]) || 0xa, 0x1), 0xe10);
-              this["refreshTimer"] = window["setInterval"](function () {
-                var _0x2434ec = _0xb05eae;
-                _0x1b1d6d["showQueryModal"] || _0x1b1d6d["loading"] || _0x1b1d6d["loadData"]();
-              }, 0x3e8 * _0xee652b);
+          scheduleRefresh: function () {
+            var v_405 = this;
+            this.clearRefreshTimer();
+            var v_406 = this.schema.runtime || {};
+            if (v_406.autoRefresh) {
+              var v_407 = Math.min(Math.max(Number(v_406.refreshSeconds) || 10, 1), 3600);
+              this.refreshTimer = window.setInterval(function () {
+                v_405.showQueryModal || v_405.loading || v_405.loadData();
+              }, 1000 * v_407);
             }
           },
-          "clearRefreshTimer": function () {
-            var _0x1f1ff3 = _0xdff841;
-            this["refreshTimer"] && (window["clearInterval"](this["refreshTimer"]), this["refreshTimer"] = null);
+          clearRefreshTimer: function () {
+            this.refreshTimer && (window.clearInterval(this.refreshTimer), this.refreshTimer = null);
           },
-          "downloadText": function (_0x5109b2, _0x2d9315, _0x449f38) {
-            var _0x39f6cc = _0xdff841,
-              _0x291f7d = new Blob([_0x5109b2], {
-                "type": _0x449f38
+          downloadText: function (arg_411, arg_412, arg_413) {
+            var v_414 = new Blob([arg_411], {
+                type: arg_413
               }),
-              _0x22427c = window["URL"]["createObjectURL"](_0x291f7d),
-              _0x40fdd5 = document["createElement"]("a");
-            _0x40fdd5["href"] = _0x22427c, _0x40fdd5["download"] = ""["concat"]((this["report"]["name"] || "custom-report")["replace"](/[\\/:*?"<>|]/g, "-"), ".")["concat"](_0x2d9315), document["body"]["appendChild"](_0x40fdd5), _0x40fdd5["click"](), document["body"]["removeChild"](_0x40fdd5), window["setTimeout"](function () {
-              var _0x2210d3 = _0x39f6cc;
-              return window["URL"]["revokeObjectURL"](_0x22427c);
-            }, 0x0);
+              v_415 = window.URL.createObjectURL(v_414),
+              v_416 = document.createElement("a");
+            v_416.href = v_415, v_416.download = "".concat((this.report.name || "custom-report").replace(/[\\/:*?"<>|]/g, "-"), ".").concat(arg_412), document.body.appendChild(v_416), v_416.click(), document.body.removeChild(v_416), window.setTimeout(function () {
+              return window.URL.revokeObjectURL(v_415);
+            }, 0);
           },
-          "exportMatrixForText": function () {
-            var _0x435bbd = _0xdff841;
-            return this["isUniverSchema"] ? Object(_0x27f597["b"])(this["runtimeSchema"](), this["rows"]) : this["exportMatrix"];
+          exportMatrixForText: function () {
+            return this.isUniverSchema ? Object(v_19.b)(this.runtimeSchema(), this.rows) : this.exportMatrix;
           },
-          "exportReport": function () {
-            var _0x12f23a = _0xdff841,
-              _0x58114d = arguments,
-              _0x7038ff = this;
-            return Object(_0x6da63f["a"])(Object(_0x57ea19["a"])()["mark"](function _0x160aa4() {
-              var _0x41691e = _0x12f23a,
-                _0x4fa7a6,
-                _0xf64fe9,
-                _0x5da9bf,
-                _0xa11049;
-              return Object(_0x57ea19["a"])()["wrap"](function (_0x311638) {
-                var _0x339f8 = _0x41691e;
-                for (;;) switch (_0x311638["prev"] = _0x311638["next"]) {
-                  case 0x0:
-                    if (_0x4fa7a6 = _0x58114d["length"] > 0x0 && void 0x0 !== _0x58114d[0x0] ? _0x58114d[0x0] : "xlsx", _0x7038ff["exporting"] = !0x0, _0x311638["prev"] = 0x2, _0xf64fe9 = _0x7038ff["exportMatrixForText"](), "json" !== _0x4fa7a6) {
-                      _0x311638["next"] = 0x8;
+          exportReport: function () {
+            var v_423 = arguments,
+              v_424 = this;
+            return Object(v_12.a)(Object(v_11.a)().mark(function v_427() {
+              var v_428, v_429, v_430, v_431;
+              return Object(v_11.a)().wrap(function (arg_437) {
+                for (;;) switch (arg_437.prev = arg_437.next) {
+                  case 0:
+                    if (v_428 = v_423.length > 0 && void 0 !== v_423[0] ? v_423[0] : "xlsx", v_424.exporting = !0, arg_437.prev = 2, v_429 = v_424.exportMatrixForText(), "json" !== v_428) {
+                      arg_437.next = 8;
                       break;
                     }
-                    return _0x7038ff["downloadText"](JSON["stringify"](_0xf64fe9, null, 0x2), "json", "application/json;charset=utf-8"), _0x7038ff["$message"]["success"](_0x7038ff["$t"]("customReport.previewJsonExportSuccess")), _0x311638["abrupt"]("return");
-                  case 0x8:
-                    if ("csv" !== _0x4fa7a6) {
-                      _0x311638["next"] = 0xd;
+                    return v_424.downloadText(JSON.stringify(v_429, null, 2), "json", "application/json;charset=utf-8"), v_424.$message.success(v_424.$t("customReport.previewJsonExportSuccess")), arg_437.abrupt("return");
+                  case 8:
+                    if ("csv" !== v_428) {
+                      arg_437.next = 13;
                       break;
                     }
-                    return _0x5da9bf = _0xf64fe9["map"](function (_0x5587b3) {
-                      var _0x4912bb = _0x339f8;
-                      return (Array["isArray"](_0x5587b3) ? _0x5587b3 : [_0x5587b3])["map"](function (_0x1c8066) {
-                        var _0x1d796f = _0x4912bb,
-                          _0x53b271 = null == _0x1c8066 ? "" : String(_0x1c8066);
-                        return "\""["concat"](_0x53b271["replace"](/"/g, "\"\""), "\"");
-                      })["join"](",");
-                    })["join"]("\n"), _0x7038ff["downloadText"]("﻿"["concat"](_0x5da9bf), "csv", "text/csv;charset=utf-8"), _0x7038ff["$message"]["success"](_0x7038ff["$t"]("customReport.previewCsvExportSuccess")), _0x311638["abrupt"]("return");
-                  case 0xd:
-                    return _0x311638["next"] = 0xf, _0x5c643a["e"]("chunk-2d0e506d")["then"](_0x5c643a["bind"](null, "9374"));
-                  case 0xf:
-                    if (_0xa11049 = _0x311638["sent"], !_0x7038ff["isUniverSchema"]) {
-                      _0x311638["next"] = 0x15;
+                    return v_430 = v_429.map(function (arg_439) {
+                      return (Array.isArray(arg_439) ? arg_439 : [arg_439]).map(function (arg_441) {
+                        var v_442 = null == arg_441 ? "" : String(arg_441);
+                        return "\"".concat(v_442.replace(/"/g, "\"\""), "\"");
+                      }).join(",");
+                    }).join("\n"), v_424.downloadText("﻿".concat(v_430), "csv", "text/csv;charset=utf-8"), v_424.$message.success(v_424.$t("customReport.previewCsvExportSuccess")), arg_437.abrupt("return");
+                  case 13:
+                    return arg_437.next = 15, arg_9.e("chunk-2d0e506d").then(arg_9.bind(null, "9374"));
+                  case 15:
+                    if (v_431 = arg_437.sent, !v_424.isUniverSchema) {
+                      arg_437.next = 21;
                       break;
                     }
-                    return _0x311638["next"] = 0x13, _0xa11049["exportReportWorkbook"](_0x7038ff["report"]["name"] || "custom-report", _0x7038ff["runtimeSchema"](), _0x7038ff["rows"]);
-                  case 0x13:
-                    _0x311638["next"] = 0x17;
+                    return arg_437.next = 19, v_431.exportReportWorkbook(v_424.report.name || "custom-report", v_424.runtimeSchema(), v_424.rows);
+                  case 19:
+                    arg_437.next = 23;
                     break;
-                  case 0x15:
-                    return _0x311638["next"] = 0x17, _0xa11049["exportReportTable"](_0x7038ff["report"]["name"] || "custom-report", _0x7038ff["exportMatrix"]);
-                  case 0x17:
-                    _0x7038ff["$message"]["success"](_0x7038ff["$t"]("customReport.previewExportSuccess")), _0x311638["next"] = 0x1d;
+                  case 21:
+                    return arg_437.next = 23, v_431.exportReportTable(v_424.report.name || "custom-report", v_424.exportMatrix);
+                  case 23:
+                    v_424.$message.success(v_424.$t("customReport.previewExportSuccess")), arg_437.next = 29;
                     break;
-                  case 0x1a:
-                    _0x311638["prev"] = 0x1a, _0x311638["t0"] = _0x311638["catch"](0x2), _0x7038ff["$message"]["error"](_0x7038ff["$t"]("customReport.previewExportFailed"));
-                  case 0x1d:
-                    return _0x311638["prev"] = 0x1d, _0x7038ff["exporting"] = !0x1, _0x311638["finish"](0x1d);
-                  case 0x20:
+                  case 26:
+                    arg_437.prev = 26, arg_437.t0 = arg_437.catch(2), v_424.$message.error(v_424.$t("customReport.previewExportFailed"));
+                  case 29:
+                    return arg_437.prev = 29, v_424.exporting = !1, arg_437.finish(29);
+                  case 32:
                   case "end":
-                    return _0x311638["stop"]();
+                    return arg_437.stop();
                 }
-              }, _0x160aa4, null, [[0x2, 0x1a, 0x1d, 0x20]]);
+              }, v_427, null, [[2, 26, 29, 32]]);
             }))();
           },
-          "printReport": function () {
-            var _0x1e0b54 = _0xdff841,
-              _0x33f3ee = this,
-              _0x36ddbf = this["$el"]["querySelector"](".preview-page"),
-              _0x249855 = window["open"]("", "_blank");
-            if (_0x249855) {
-              _0x249855["opener"] = null;
-              var _0x2aa6c6 = _0x249855["document"];
-              _0x2aa6c6["open"](), _0x2aa6c6["write"]("<!doctype html><html><head><meta charset=\"utf-8\"><title></title></head><body></body></html>"), _0x2aa6c6["close"](), document["querySelectorAll"]("link[rel=\"stylesheet\"], style")["forEach"](function (_0x32bc50) {
-                var _0x363c5a = _0x1e0b54;
-                _0x2aa6c6["head"]["appendChild"](_0x32bc50["cloneNode"](!0x0));
+          printReport: function () {
+            var v_445 = this,
+              v_446 = this.$el.querySelector(".preview-page"),
+              v_447 = window.open("", "_blank");
+            if (v_447) {
+              v_447.opener = null;
+              var v_448 = v_447.document;
+              v_448.open(), v_448.write("<!doctype html><html><head><meta charset=\"utf-8\"><title></title></head><body></body></html>"), v_448.close(), document.querySelectorAll("link[rel=\"stylesheet\"], style").forEach(function (arg_493) {
+                v_448.head.appendChild(arg_493.cloneNode(!0));
               });
-              var _0x948039 = _0x2aa6c6["createElement"]("style"),
-                _0x17bc6c = new Set(["A2", "A3", "A4", "A5", "A6", "Letter"])["has"](this["schema"]["print"] && this["schema"]["print"]["paperSize"]) ? this["schema"]["print"]["paperSize"] : "A4",
-                _0x1c4b0f = this["schema"]["print"] && "portrait" === this["schema"]["print"]["orientation"] ? "portrait" : "landscape",
-                _0x5df98b = function (_0x5c0521, _0x1f4c31) {
-                  var _0x324b8c = _0x1e0b54,
-                    _0x41cc90 = "portrait" === _0x1f4c31 ? _0x56a5d6[_0x5c0521] || 0xd2 : _0x2c749b[_0x5c0521] || 0x129;
-                  return Math["max"](0x60 * (_0x41cc90 - 0x14) / 25.4, 0x1);
-                }(_0x17bc6c, _0x1c4b0f);
-              _0x948039["textContent"] = "\n        @page { size: "["concat"](_0x17bc6c, " ")["concat"](_0x1c4b0f, "; margin: 0 !important; }\n        html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }\n        .preview-page { min-height: 0 !important; padding: 10mm !important; overflow: visible !important; }\n        .univer-preview, .univer-preview-container { height: auto !important; min-height: 0 !important; overflow: visible !important; }\n        html, body, .print-workbook-table, .print-workbook-table td {\n          -webkit-print-color-adjust: exact !important;\n          print-color-adjust: exact !important;\n        }\n        .print-workbook-table { width: 100%; min-width: 100%; border-collapse: collapse; table-layout: fixed; }\n        .print-workbook-table td { min-height: 28px; padding: 6px 8px; border: 1px solid #d9dfe8; white-space: nowrap; overflow: hidden; }\n        .print-sheet { position: relative; padding: 10mm; overflow: hidden; break-after: page; page-break-after: always; min-height: 100%;}\n        .print-sheet:last-child { break-after: auto; page-break-after: auto; }\n        .print-sheet-inner { position: relative; }\n        .print-chart { margin: 16px 0; break-inside: avoid; page-break-inside: avoid; text-align: center; }\n        .print-chart img { display: block; width: 100%; height: 100%; object-fit: contain; }\n        .print-page-header, .print-page-footer { color: #52606d; font-size: 10pt; text-align: center; padding-left: 10mm; padding-right: 10mm; }\n.print-page-header { padding-top: 6mm; margin-bottom: 6mm; }\n.print-page-footer { margin-top: 6mm; padding-bottom: 6mm; }\n        .print-empty { padding: 24px; color: #8c8c8c; text-align: center; }\n      "), _0x2aa6c6["head"]["appendChild"](_0x948039);
-              var _0x54e764 = _0x2aa6c6["createElement"]("div");
-              if (this["isUniverSchema"]) {
-                var _0x4b4500 = this["runtimeSchema"](),
-                  _0x28d475 = Object(_0x27f597["c"])(_0x4b4500, this["rows"]),
-                  _0x2724ea = _0x28d475 && Array["isArray"](_0x28d475["sheetOrder"]) && _0x28d475["sheetOrder"]["length"] ? _0x28d475["sheetOrder"] : _0x28d475 && _0x28d475["sheets"] ? Object["keys"](_0x28d475["sheets"]) : [],
-                  _0x544845 = Number(_0x4b4500["bindings"] && _0x4b4500["bindings"]["detailRow"]) || 0x2,
-                  _0x730cd0 = !_0x4b4500["print"] || !0x1 !== _0x4b4500["print"]["repeatHeader"],
-                  _0x3c56d7 = Number(_0x4b4500["print"] && _0x4b4500["print"]["rowsPerPage"]) || 0x0;
-                _0x54e764["innerHTML"] = _0x2724ea["length"] ? _0x2724ea["map"](function (_0x4b28e6) {
-                  var _0x40c378 = _0x1e0b54,
-                    _0x39a309 = _0x28d475["sheets"][_0x4b28e6];
-                  if (!_0x39a309) return "";
-                  var _0xc877aa = function (_0x342686) {
-                      var _0x13349b = _0x40c378;
-                      return _0x298abe(_0x342686)["reduce"](function (_0x52579d, _0x391f33) {
-                        return _0x52579d + _0x391f33;
-                      }, 0x0);
-                    }(_0x39a309),
-                    _0x1cf433 = _0xc877aa > 0x0 ? _0x5df98b / _0xc877aa : 0x1;
-                  return "<section class=\"print-sheet\" data-sheet-id=\""["concat"](_0xddc570(_0x4b28e6), "\" data-scale=\"")["concat"](_0x1cf433, "\"><div class=\"print-sheet-inner\" style=\"width:")["concat"](_0xc877aa, "px\">")["concat"](function (_0x563728, _0x51fbac) {
-                    var _0x3059c2 = _0x40c378,
-                      _0x5cbd2e = arguments["length"] > 0x2 && void 0x0 !== arguments[0x2] ? arguments[0x2] : 0x2,
-                      _0x5d7643 = !(arguments["length"] > 0x3 && void 0x0 !== arguments[0x3]) || arguments[0x3],
-                      _0x4c39f3 = arguments["length"] > 0x4 && void 0x0 !== arguments[0x4] ? arguments[0x4] : 0x0,
-                      _0x453608 = arguments["length"] > 0x5 ? arguments[0x5] : void 0x0,
-                      _0x27fae6 = _0x51fbac["cellData"] || {},
-                      _0x7def27 = _0x51fbac["rowData"] || {},
-                      _0x316a96 = _0x51fbac["columnData"] || {},
-                      _0xba4952 = _0x51fbac["mergeData"] || [],
-                      _0x487b91 = {},
-                      _0x28b3b9 = -0x1,
-                      _0x3c046a = -0x1;
-                    if (Object["keys"](_0x27fae6)["forEach"](function (_0x182836) {
-                      var _0x4a6095 = _0x3059c2,
-                        _0x339255 = Number(_0x182836);
-                      _0x28b3b9 = Math["max"](_0x28b3b9, _0x339255), Object["keys"](_0x27fae6[_0x182836] || {})["forEach"](function (_0x120250) {
-                        _0x3c046a = Math["max"](_0x3c046a, Number(_0x120250));
+              var v_449 = v_448.createElement("style"),
+                v_450 = new Set(["A2", "A3", "A4", "A5", "A6", "Letter"]).has(this.schema.print && this.schema.print.paperSize) ? this.schema.print.paperSize : "A4",
+                v_451 = this.schema.print && "portrait" === this.schema.print.orientation ? "portrait" : "landscape",
+                v_452 = function (arg_495, arg_496) {
+                  var v_497 = "portrait" === arg_496 ? v_25[arg_495] || 210 : v_26[arg_495] || 297;
+                  return Math.max(96 * (v_497 - 20) / 25.4, 1);
+                }(v_450, v_451);
+              v_449.textContent = "\n        @page { size: ".concat(v_450, " ").concat(v_451, "; margin: 0 !important; }\n        html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }\n        .preview-page { min-height: 0 !important; padding: 10mm !important; overflow: visible !important; }\n        .univer-preview, .univer-preview-container { height: auto !important; min-height: 0 !important; overflow: visible !important; }\n        html, body, .print-workbook-table, .print-workbook-table td {\n          -webkit-print-color-adjust: exact !important;\n          print-color-adjust: exact !important;\n        }\n        .print-workbook-table { width: 100%; min-width: 100%; border-collapse: collapse; table-layout: fixed; }\n        .print-workbook-table td { min-height: 28px; padding: 6px 8px; border: 1px solid #d9dfe8; white-space: nowrap; overflow: hidden; }\n        .print-sheet { position: relative; padding: 10mm; overflow: hidden; break-after: page; page-break-after: always; min-height: 100%;}\n        .print-sheet:last-child { break-after: auto; page-break-after: auto; }\n        .print-sheet-inner { position: relative; }\n        .print-chart { margin: 16px 0; break-inside: avoid; page-break-inside: avoid; text-align: center; }\n        .print-chart img { display: block; width: 100%; height: 100%; object-fit: contain; }\n        .print-page-header, .print-page-footer { color: #52606d; font-size: 10pt; text-align: center; padding-left: 10mm; padding-right: 10mm; }\n.print-page-header { padding-top: 6mm; margin-bottom: 6mm; }\n.print-page-footer { margin-top: 6mm; padding-bottom: 6mm; }\n        .print-empty { padding: 24px; color: #8c8c8c; text-align: center; }\n      "), v_448.head.appendChild(v_449);
+              var v_453 = v_448.createElement("div");
+              if (this.isUniverSchema) {
+                var v_454 = this.runtimeSchema(),
+                  v_455 = Object(v_19.c)(v_454, this.rows),
+                  v_456 = v_455 && Array.isArray(v_455.sheetOrder) && v_455.sheetOrder.length ? v_455.sheetOrder : v_455 && v_455.sheets ? Object.keys(v_455.sheets) : [],
+                  v_457 = Number(v_454.bindings && v_454.bindings.detailRow) || 2,
+                  v_458 = !v_454.print || !1 !== v_454.print.repeatHeader,
+                  v_459 = Number(v_454.print && v_454.print.rowsPerPage) || 0;
+                v_453.innerHTML = v_456.length ? v_456.map(function (arg_501) {
+                  var v_502 = v_455.sheets[arg_501];
+                  if (!v_502) return "";
+                  var v_503 = function (arg_509) {
+                      return v_27(arg_509).reduce(function (arg_511, arg_512) {
+                        return arg_511 + arg_512;
+                      }, 0);
+                    }(v_502),
+                    v_504 = v_503 > 0 ? v_452 / v_503 : 1;
+                  return "<section class=\"print-sheet\" data-sheet-id=\"".concat(v_23(arg_501), "\" data-scale=\"").concat(v_504, "\"><div class=\"print-sheet-inner\" style=\"width:").concat(v_503, "px\">").concat(function (arg_515, arg_516) {
+                    var v_517 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 2,
+                      v_518 = !(arguments.length > 3 && void 0 !== arguments[3]) || arguments[3],
+                      v_519 = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : 0,
+                      v_520 = arguments.length > 5 ? arguments[5] : void 0,
+                      v_521 = arg_516.cellData || {},
+                      v_522 = arg_516.rowData || {},
+                      v_523 = arg_516.columnData || {},
+                      v_524 = arg_516.mergeData || [],
+                      v_525 = {},
+                      v_526 = -1,
+                      v_527 = -1;
+                    if (Object.keys(v_521).forEach(function (arg_579) {
+                      var v_580 = Number(arg_579);
+                      v_526 = Math.max(v_526, v_580), Object.keys(v_521[arg_579] || {}).forEach(function (arg_583) {
+                        v_527 = Math.max(v_527, Number(arg_583));
                       });
-                    }), Object["keys"](_0x7def27)["forEach"](function (_0x4bdc22) {
-                      var _0x157585 = _0x3059c2;
-                      _0x28b3b9 = Math["max"](_0x28b3b9, Number(_0x4bdc22));
-                    }), Object["keys"](_0x316a96)["forEach"](function (_0x5f08fc) {
-                      var _0x282189 = _0x3059c2;
-                      _0x3c046a = Math["max"](_0x3c046a, Number(_0x5f08fc));
-                    }), _0xba4952["forEach"](function (_0x31b2ad) {
-                      var _0x5cd499 = _0x3059c2,
-                        _0x46389e = Number(_0x31b2ad["startRow"]),
-                        _0x45c0be = Number(_0x31b2ad["startColumn"]),
-                        _0x4f4972 = Number(_0x31b2ad["endRow"]),
-                        _0x8945db = Number(_0x31b2ad["endColumn"]);
-                      if (Number["isFinite"](_0x46389e) && Number["isFinite"](_0x45c0be)) {
-                        _0x28b3b9 = Math["max"](_0x28b3b9, _0x4f4972), _0x3c046a = Math["max"](_0x3c046a, _0x8945db), _0x487b91[""["concat"](_0x46389e, ":")["concat"](_0x45c0be)] = {
-                          "rowspan": Math["max"](_0x4f4972 - _0x46389e + 0x1, 0x1),
-                          "colspan": Math["max"](_0x8945db - _0x45c0be + 0x1, 0x1)
+                    }), Object.keys(v_522).forEach(function (arg_585) {
+                      v_526 = Math.max(v_526, Number(arg_585));
+                    }), Object.keys(v_523).forEach(function (arg_587) {
+                      v_527 = Math.max(v_527, Number(arg_587));
+                    }), v_524.forEach(function (arg_589) {
+                      var v_590 = Number(arg_589.startRow),
+                        v_591 = Number(arg_589.startColumn),
+                        v_592 = Number(arg_589.endRow),
+                        v_593 = Number(arg_589.endColumn);
+                      if (Number.isFinite(v_590) && Number.isFinite(v_591)) {
+                        v_526 = Math.max(v_526, v_592), v_527 = Math.max(v_527, v_593), v_525["".concat(v_590, ":").concat(v_591)] = {
+                          rowspan: Math.max(v_592 - v_590 + 1, 1),
+                          colspan: Math.max(v_593 - v_591 + 1, 1)
                         };
-                        for (var _0x468778 = _0x46389e; _0x468778 <= _0x4f4972; _0x468778 += 0x1) for (var _0x167ba2 = _0x45c0be; _0x167ba2 <= _0x8945db; _0x167ba2 += 0x1) _0x468778 === _0x46389e && _0x167ba2 === _0x45c0be || (_0x487b91[""["concat"](_0x468778, ":")["concat"](_0x167ba2)] = null);
+                        for (var v_594 = v_590; v_594 <= v_592; v_594 += 1) for (var v_595 = v_591; v_595 <= v_593; v_595 += 1) v_594 === v_590 && v_595 === v_591 || (v_525["".concat(v_594, ":").concat(v_595)] = null);
                       }
-                    }), _0x28b3b9 < 0x0 || _0x3c046a < 0x0) return "<div class=\"print-empty\">"["concat"](_0x453608("customReport.previewTemplateEmpty"), "</div>");
-                    var _0x57d3e0 = _0x298abe(_0x51fbac);
-                    if (!_0x57d3e0["length"]) return "<div class=\"print-empty\">"["concat"](_0x453608("customReport.previewTemplateEmpty"), "</div>");
-                    for (var _0x1536cc = _0x57d3e0["map"](function (_0x350692) {
-                        var _0x95af68 = _0x3059c2;
-                        return "<col style=\"width:"["concat"](_0x350692, "px\">");
-                      })["join"](""), _0x4291cb = [], _0x3dc6e7 = [], _0x461183 = 0x0; _0x461183 <= _0x28b3b9; _0x461183 += 0x1) {
-                      var _0x436b3c = _0x7def27[_0x461183] || _0x7def27[String(_0x461183)] || {};
-                      if (0x1 !== Number(_0x436b3c["hd"])) {
-                        for (var _0x38d5f0 = _0x27fae6[_0x461183] || {}, _0x460bd2 = Number(_0x436b3c["h"] || _0x51fbac["defaultRowHeight"] || 0x1c), _0x3fd467 = [], _0x4b788c = 0x0; _0x4b788c <= _0x3c046a; _0x4b788c += 0x1) {
-                          var _0x1b2826 = _0x487b91[""["concat"](_0x461183, ":")["concat"](_0x4b788c)];
-                          if (null !== _0x1b2826) {
-                            var _0x4b8455 = _0x38d5f0[_0x4b788c] || _0x38d5f0[String(_0x4b788c)] || {},
-                              _0x11a553 = _0x316a96[_0x4b788c] || _0x316a96[String(_0x4b788c)] || {},
-                              _0x572f7e = _0x3f6e71(_0x563728, _0x4b8455["s"], _0x436b3c["s"], _0x11a553["s"]),
-                              _0x1429ce = _0x1b2826 || {
-                                "colspan": 0x1,
-                                "rowspan": 0x1
+                    }), v_526 < 0 || v_527 < 0) return "<div class=\"print-empty\">".concat(v_520("customReport.previewTemplateEmpty"), "</div>");
+                    var v_528 = v_27(arg_516);
+                    if (!v_528.length) return "<div class=\"print-empty\">".concat(v_520("customReport.previewTemplateEmpty"), "</div>");
+                    for (var v_529 = v_528.map(function (arg_603) {
+                        return "<col style=\"width:".concat(arg_603, "px\">");
+                      }).join(""), v_530 = [], v_531 = [], v_532 = 0; v_532 <= v_526; v_532 += 1) {
+                      var v_533 = v_522[v_532] || v_522[String(v_532)] || {};
+                      if (1 !== Number(v_533.hd)) {
+                        for (var v_534 = v_521[v_532] || {}, v_535 = Number(v_533.h || arg_516.defaultRowHeight || 28), v_536 = [], v_537 = 0; v_537 <= v_527; v_537 += 1) {
+                          var v_538 = v_525["".concat(v_532, ":").concat(v_537)];
+                          if (null !== v_538) {
+                            var v_539 = v_534[v_537] || v_534[String(v_537)] || {},
+                              v_540 = v_523[v_537] || v_523[String(v_537)] || {},
+                              v_541 = v_29(arg_515, v_539.s, v_533.s, v_540.s),
+                              v_542 = v_538 || {
+                                colspan: 1,
+                                rowspan: 1
                               },
-                              _0xe31dd8 = ["style=\""["concat"](_0x572f7e, "\""), _0x1429ce["colspan"] > 0x1 ? "colspan=\""["concat"](_0x1429ce["colspan"], "\"") : "", _0x1429ce["rowspan"] > 0x1 ? "rowspan=\""["concat"](_0x1429ce["rowspan"], "\"") : ""]["filter"](Boolean)["join"](" ");
-                            _0x3fd467["push"]("<td "["concat"](_0xe31dd8, ">")["concat"](_0xddc570(_0x3d94eb(_0x4b8455)), "</td>"));
+                              v_543 = ["style=\"".concat(v_541, "\""), v_542.colspan > 1 ? "colspan=\"".concat(v_542.colspan, "\"") : "", v_542.rowspan > 1 ? "rowspan=\"".concat(v_542.rowspan, "\"") : ""].filter(Boolean).join(" ");
+                            v_536.push("<td ".concat(v_543, ">").concat(v_23(v_30(v_539)), "</td>"));
                           }
                         }
-                        var _0x354858 = _0x461183 - _0x5cbd2e,
-                          _0x58d685 = _0x461183 >= _0x5cbd2e && _0x4c39f3 > 0x0 && _0x354858 > 0x0 && _0x354858 % _0x4c39f3 == 0x0 ? ";break-before:page;page-break-before:always" : "",
-                          _0x11f653 = "<tr style=\"height:"["concat"](_0x460bd2, "px")["concat"](_0x58d685, "\">")["concat"](_0x3fd467["join"](""), "</tr>");
-                        _0x5d7643 && _0x461183 < _0x5cbd2e ? _0x4291cb["push"](_0x11f653) : _0x3dc6e7["push"](_0x11f653);
+                        var v_544 = v_532 - v_517,
+                          v_545 = v_532 >= v_517 && v_519 > 0 && v_544 > 0 && v_544 % v_519 == 0 ? ";break-before:page;page-break-before:always" : "",
+                          v_546 = "<tr style=\"height:".concat(v_535, "px").concat(v_545, "\">").concat(v_536.join(""), "</tr>");
+                        v_518 && v_532 < v_517 ? v_530.push(v_546) : v_531.push(v_546);
                       }
                     }
-                    return "<table class=\"print-workbook-table\"><colgroup>"["concat"](_0x1536cc, "</colgroup>")["concat"](_0x4291cb["length"] ? "<thead>"["concat"](_0x4291cb["join"](""), "</thead>") : "", "<tbody>")["concat"](_0x3dc6e7["join"](""), "</tbody></table>");
-                  }(_0x28d475, _0x39a309, _0x544845, _0x730cd0, _0x3c56d7, _0x33f3ee["$t"]), "</div></section>");
-                })["join"]("") : "<div class=\"print-empty\">"["concat"](this["$t"]("customReport.previewTemplateEmpty"), "</div>");
-                var _0x2a56da = this["univerPreviewEditor"] && "function" == typeof this["univerPreviewEditor"]["getChartImages"] ? this["univerPreviewEditor"]["getChartImages"]() : [],
-                  _0x4b0b2d = function (_0x2943a5) {
-                    var _0x5345d2 = _0x1e0b54,
-                      _0x4190af = _0x2943a5 || _0x2724ea[0x0];
-                    return _0x4190af ? _0x54e764["querySelector"](".print-sheet[data-sheet-id=\""["concat"](_0xddc570(_0x4190af), "\"] .print-sheet-inner")) : null;
+                    return "<table class=\"print-workbook-table\"><colgroup>".concat(v_529, "</colgroup>").concat(v_530.length ? "<thead>".concat(v_530.join(""), "</thead>") : "", "<tbody>").concat(v_531.join(""), "</tbody></table>");
+                  }(v_455, v_502, v_457, v_458, v_459, v_445.$t), "</div></section>");
+                }).join("") : "<div class=\"print-empty\">".concat(this.$t("customReport.previewTemplateEmpty"), "</div>");
+                var v_460 = this.univerPreviewEditor && "function" == typeof this.univerPreviewEditor.getChartImages ? this.univerPreviewEditor.getChartImages() : [],
+                  v_461 = function (arg_605) {
+                    var v_606 = arg_605 || v_456[0];
+                    return v_606 ? v_453.querySelector(".print-sheet[data-sheet-id=\"".concat(v_23(v_606), "\"] .print-sheet-inner")) : null;
                   };
-                _0x2a56da["forEach"](function (_0x5bef0e) {
-                  var _0x4d78fb = _0x1e0b54;
-                  if (_0x5bef0e && _0x5bef0e["dataUrl"]) {
-                    var _0x5b8343 = _0x2aa6c6["createElement"]("div");
-                    _0x5b8343["className"] = "print-chart";
-                    var _0x4d64b6 = _0x5bef0e["sheetId"] ? _0x28d475["sheets"][_0x5bef0e["sheetId"]] : _0x28d475["sheets"][_0x2724ea[0x0]];
-                    _0x5b8343["style"]["cssText"] = "position:absolute;margin:0;"["concat"](_0x2648ef(_0x4d64b6 || {}, _0x5bef0e["chart"] && _0x5bef0e["chart"]["anchor"], _0x544845, _0x33f3ee["rows"]["length"], 0x230, 0x12c, _0x4b4500["previewExpanded"]));
-                    var _0x4d9cb5 = _0x2aa6c6["createElement"]("img");
-                    _0x4d9cb5["src"] = _0x5bef0e["dataUrl"], _0x4d9cb5["alt"] = _0x5bef0e["chart"] && _0x5bef0e["chart"]["title"] ? _0x5bef0e["chart"]["title"] : "", _0x5b8343["appendChild"](_0x4d9cb5), (_0x4b0b2d(_0x5bef0e["sheetId"]) || _0x54e764)["appendChild"](_0x5b8343);
+                v_460.forEach(function (arg_609) {
+                  if (arg_609 && arg_609.dataUrl) {
+                    var v_610 = v_448.createElement("div");
+                    v_610.className = "print-chart";
+                    var v_611 = arg_609.sheetId ? v_455.sheets[arg_609.sheetId] : v_455.sheets[v_456[0]];
+                    v_610.style.cssText = "position:absolute;margin:0;".concat(v_31(v_611 || {}, arg_609.chart && arg_609.chart.anchor, v_457, v_445.rows.length, 560, 300, v_454.previewExpanded));
+                    var v_612 = v_448.createElement("img");
+                    v_612.src = arg_609.dataUrl, v_612.alt = arg_609.chart && arg_609.chart.title ? arg_609.chart.title : "", v_610.appendChild(v_612), (v_461(arg_609.sheetId) || v_453).appendChild(v_610);
                   }
-                }), (this["univerPreviewEditor"] && "function" == typeof this["univerPreviewEditor"]["getImages"] ? this["univerPreviewEditor"]["getImages"]() : [])["forEach"](function (_0x1dd29d) {
-                  var _0x48974d = _0x1e0b54;
-                  if (_0x1dd29d && _0x1dd29d["dataUrl"]) {
-                    var _0x31523b = _0x2aa6c6["createElement"]("div");
-                    _0x31523b["className"] = "print-chart";
-                    var _0x4a0e87 = _0x1dd29d["sheetId"] || _0x2724ea[0x0],
-                      _0x48fdf1 = _0x28d475["sheets"][_0x4a0e87];
-                    _0x31523b["style"]["cssText"] = "position:absolute;margin:0;"["concat"](_0x2648ef(_0x48fdf1 || {}, _0x1dd29d["anchor"], _0x544845, _0x33f3ee["rows"]["length"], 0x168, 0xf0, _0x4b4500["previewExpanded"]));
-                    var _0x5df98e = _0x2aa6c6["createElement"]("img");
-                    _0x5df98e["src"] = _0x1dd29d["dataUrl"], _0x5df98e["alt"] = _0x1dd29d["name"] || _0x33f3ee["$t"]("customReport.previewReportImage"), _0x31523b["appendChild"](_0x5df98e), (_0x4b0b2d(_0x4a0e87) || _0x54e764)["appendChild"](_0x31523b);
+                }), (this.univerPreviewEditor && "function" == typeof this.univerPreviewEditor.getImages ? this.univerPreviewEditor.getImages() : []).forEach(function (arg_617) {
+                  if (arg_617 && arg_617.dataUrl) {
+                    var v_618 = v_448.createElement("div");
+                    v_618.className = "print-chart";
+                    var v_619 = arg_617.sheetId || v_456[0],
+                      v_620 = v_455.sheets[v_619];
+                    v_618.style.cssText = "position:absolute;margin:0;".concat(v_31(v_620 || {}, arg_617.anchor, v_457, v_445.rows.length, 360, 240, v_454.previewExpanded));
+                    var v_621 = v_448.createElement("img");
+                    v_621.src = arg_617.dataUrl, v_621.alt = arg_617.name || v_445.$t("customReport.previewReportImage"), v_618.appendChild(v_621), (v_461(v_619) || v_453).appendChild(v_618);
                   }
                 });
-              } else _0x54e764["appendChild"](_0x36ddbf["cloneNode"](!0x0));
-              if (_0x2aa6c6["body"]["appendChild"](_0x54e764), this["isUniverSchema"]) {
-                var _0x3a8f96 = function (_0x14d7f0, _0x1c1906) {
-                    var _0x3e31e1 = _0x1e0b54,
-                      _0x2e3103 = "portrait" === _0x1c1906 ? _0x2c749b[_0x14d7f0] || 0x129 : _0x56a5d6[_0x14d7f0] || 0xd2;
-                    return Math["max"](0x60 * (_0x2e3103 - 0x14) / 25.4, 0x1);
-                  }(_0x17bc6c, _0x1c4b0f),
-                  _0x2fb1cd = [];
-                Array["from"](_0x54e764["querySelectorAll"](".print-sheet"))["forEach"](function (_0x1547ae) {
-                  var _0xb8c72b = _0x1e0b54,
-                    _0xf6c44b = _0x1547ae["querySelector"](".print-sheet-inner");
-                  if (_0xf6c44b) {
-                    var _0x1b4c91 = Number(_0x1547ae["dataset"]["scale"]) || 0x1,
-                      _0x5950b1 = Number(_0xf6c44b["offsetHeight"]) || 0x0;
-                    Array["from"](_0xf6c44b["children"])["forEach"](function (_0x365cac) {
-                      var _0x16e8ed = _0xb8c72b;
-                      _0x5950b1 = Math["max"](_0x5950b1, (Number(_0x365cac["offsetTop"]) || 0x0) + (Number(_0x365cac["offsetHeight"]) || 0x0));
+              } else v_453.appendChild(v_446.cloneNode(!0));
+              if (v_448.body.appendChild(v_453), this.isUniverSchema) {
+                var v_462 = function (arg_627, arg_628) {
+                    var v_629 = "portrait" === arg_628 ? v_26[arg_627] || 297 : v_25[arg_627] || 210;
+                    return Math.max(96 * (v_629 - 20) / 25.4, 1);
+                  }(v_450, v_451),
+                  v_463 = [];
+                Array.from(v_453.querySelectorAll(".print-sheet")).forEach(function (arg_633) {
+                  var v_634 = arg_633.querySelector(".print-sheet-inner");
+                  if (v_634) {
+                    var v_635 = Number(arg_633.dataset.scale) || 1,
+                      v_636 = Number(v_634.offsetHeight) || 0;
+                    Array.from(v_634.children).forEach(function (arg_651) {
+                      v_636 = Math.max(v_636, (Number(arg_651.offsetTop) || 0) + (Number(arg_651.offsetHeight) || 0));
                     });
-                    var _0x244eba = _0x3a8f96 / _0x1b4c91,
-                      _0x4c046d = Math["max"](Math["ceil"](_0x5950b1 / _0x244eba), 0x1);
-                    _0x1547ae["innerHTML"] = "";
-                    for (var _0xe2f176 = 0x0; _0xe2f176 < _0x4c046d; _0xe2f176 += 0x1) {
-                      var _0x3880ce = _0x2aa6c6["createElement"]("section");
-                      _0x3880ce["className"] = "print-sheet", _0x3880ce["style"]["height"] = ""["concat"](_0x3a8f96, "px");
-                      var _0x289ce6 = _0xf6c44b["cloneNode"](!0x0);
-                      _0x289ce6["style"]["transform"] = "scale("["concat"](_0x1b4c91, ") translateY(-")["concat"](_0xe2f176 * _0x244eba, "px)"), _0x3880ce["appendChild"](_0x289ce6), _0x2fb1cd["push"](_0x3880ce);
+                    var v_637 = v_462 / v_635,
+                      v_638 = Math.max(Math.ceil(v_636 / v_637), 1);
+                    arg_633.innerHTML = "";
+                    for (var v_639 = 0; v_639 < v_638; v_639 += 1) {
+                      var v_640 = v_448.createElement("section");
+                      v_640.className = "print-sheet", v_640.style.height = "".concat(v_462, "px");
+                      var v_641 = v_634.cloneNode(!0);
+                      v_641.style.transform = "scale(".concat(v_635, ") translateY(-").concat(v_639 * v_637, "px)"), v_640.appendChild(v_641), v_463.push(v_640);
                     }
-                    _0x1547ae["remove"]();
+                    arg_633.remove();
                   }
-                }), _0x2fb1cd["forEach"](function (_0x2ef76a) {
-                  var _0x231cfc = _0x1e0b54;
-                  return _0x54e764["appendChild"](_0x2ef76a);
+                }), v_463.forEach(function (arg_653) {
+                  return v_453.appendChild(arg_653);
                 });
               }
-              var _0x20b987 = this["schema"]["print"] && this["schema"]["print"]["headerText"],
-                _0x5cb769 = this["schema"]["print"] && this["schema"]["print"]["footerText"];
-              if (_0x20b987) {
-                var _0x1c6018 = _0x2aa6c6["createElement"]("div");
-                _0x1c6018["className"] = "print-page-header", _0x1c6018["textContent"] = _0x20b987, _0x54e764["insertBefore"](_0x1c6018, _0x54e764["firstChild"]);
+              var v_464 = this.schema.print && this.schema.print.headerText,
+                v_465 = this.schema.print && this.schema.print.footerText;
+              if (v_464) {
+                var v_466 = v_448.createElement("div");
+                v_466.className = "print-page-header", v_466.textContent = v_464, v_453.insertBefore(v_466, v_453.firstChild);
               }
-              if (_0x5cb769) {
-                var _0x1c6fcc = _0x2aa6c6["createElement"]("div");
-                _0x1c6fcc["className"] = "print-page-footer", _0x1c6fcc["textContent"] = _0x5cb769, _0x54e764["appendChild"](_0x1c6fcc);
+              if (v_465) {
+                var v_467 = v_448.createElement("div");
+                v_467.className = "print-page-footer", v_467.textContent = v_465, v_453.appendChild(v_467);
               }
-              _0x2aa6c6["body"]["appendChild"](_0x54e764), _0x249855["addEventListener"]("afterprint", function () {
-                var _0x5e2076 = _0x1e0b54;
-                _0x249855["closed"] || _0x249855["close"]();
+              v_448.body.appendChild(v_453), v_447.addEventListener("afterprint", function () {
+                v_447.closed || v_447.close();
               }, {
-                "once": !0x0
+                once: !0
               });
-              var _0x5722d2 = _0x2aa6c6["fonts"] && _0x2aa6c6["fonts"]["ready"] ? _0x2aa6c6["fonts"]["ready"] : Promise["resolve"]();
-              Promise["all"]([_0x5722d2]["concat"](Object(_0x376a8c["a"])(Array["from"](_0x2aa6c6["images"])["map"](function (_0x56432d) {
-                var _0xf17e8a = _0x1e0b54;
-                return _0x56432d["complete"] ? Promise["resolve"]() : new Promise(function (_0x121683) {
-                  var _0x9d8ea2 = _0xf17e8a;
-                  _0x56432d["addEventListener"]("load", _0x121683, {
-                    "once": !0x0
-                  }), _0x56432d["addEventListener"]("error", _0x121683, {
-                    "once": !0x0
+              var v_468 = v_448.fonts && v_448.fonts.ready ? v_448.fonts.ready : Promise.resolve();
+              Promise.all([v_468].concat(Object(v_13.a)(Array.from(v_448.images).map(function (arg_655) {
+                return arg_655.complete ? Promise.resolve() : new Promise(function (arg_657) {
+                  arg_655.addEventListener("load", arg_657, {
+                    once: !0
+                  }), arg_655.addEventListener("error", arg_657, {
+                    once: !0
                   });
                 });
-              }))))["then"](function () {
-                var _0x46695e = _0x1e0b54;
-                return window["setTimeout"](function () {
-                  var _0x4a43a0 = _0x46695e;
-                  _0x249855["closed"] || (_0x249855["focus"](), _0x249855["print"]());
-                }, 0x64);
+              })))).then(function () {
+                return window.setTimeout(function () {
+                  v_447.closed || (v_447.focus(), v_447.print());
+                }, 100);
               });
-            } else this["$message"]["warning"](this["$t"]("customReport.previewPrintBlocked"));
+            } else this.$message.warning(this.$t("customReport.previewPrintBlocked"));
           }
         }
       },
-      _0x534a4e = _0x30eaf6,
-      _0x50af45 = (_0x5c643a("3982"), _0x5c643a("2877")),
-      _0x34b283 = Object(_0x50af45["a"])(_0x534a4e, function () {
-        var _0x2a1497 = _0xdff841,
-          _0x379952 = this,
-          _0xec1ae7 = _0x379952["_self"]["_c"];
-        return _0xec1ae7("div", {
-          "staticClass": "report-preview"
-        }, [_0xec1ae7("div", {
-          "staticClass": "preview-toolbar"
-        }, [_0xec1ae7("a-button", {
-          "attrs": {
-            "icon": "arrow-left"
+      v_33 = v_32,
+      v_34 = (arg_9("3982"), arg_9("2877")),
+      v_35 = Object(v_34.a)(v_33, function () {
+        var v_659 = this,
+          v_660 = v_659._self._c;
+        return v_660("div", {
+          staticClass: "report-preview"
+        }, [v_660("div", {
+          staticClass: "preview-toolbar"
+        }, [v_660("a-button", {
+          attrs: {
+            icon: "arrow-left"
           },
-          "on": {
-            "click": function (_0x5d7ad8) {
-              var _0x117a99 = _0x2a1497;
-              return _0x379952["$router"]["push"]("/CustomReport");
+          on: {
+            click: function (arg_663) {
+              return v_659.$router.push("/CustomReport");
             }
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.back")))]), _0xec1ae7("strong", [_0x379952["_v"](_0x379952["_s"](_0x379952["report"]["name"] || _0x379952["$t"]("customReport.previewTitle")))]), _0xec1ae7("a-button", {
-          "attrs": {
-            "icon": "filter"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.back")))]), v_660("strong", [v_659._v(v_659._s(v_659.report.name || v_659.$t("customReport.previewTitle")))]), v_660("a-button", {
+          attrs: {
+            icon: "filter"
           },
-          "on": {
-            "click": _0x379952["openQueryDialog"]
+          on: {
+            click: v_659.openQueryDialog
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.menuData")))]), _0xec1ae7("a-button", {
-          "attrs": {
-            "icon": "reload",
-            "loading": _0x379952["loading"],
-            "disabled": _0x379952["showQueryModal"]
+        }, [v_659._v(v_659._s(v_659.$t("customReport.menuData")))]), v_660("a-button", {
+          attrs: {
+            icon: "reload",
+            loading: v_659.loading,
+            disabled: v_659.showQueryModal
           },
-          "on": {
-            "click": _0x379952["loadData"]
+          on: {
+            click: v_659.loadData
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewQuery")))]), _0xec1ae7("span", {
-          "staticClass": "preview-toolbar-divider",
-          "attrs": {
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewQuery")))]), v_660("span", {
+          staticClass: "preview-toolbar-divider",
+          attrs: {
             "aria-hidden": "true"
           }
-        }), _0x379952["isUniverSchema"] ? _0xec1ae7("a-button", {
-          "attrs": {
-            "icon": _0x379952["runtimeEditing"] ? "lock" : "edit"
+        }), v_659.isUniverSchema ? v_660("a-button", {
+          attrs: {
+            icon: v_659.runtimeEditing ? "lock" : "edit"
           },
-          "on": {
-            "click": _0x379952["toggleRuntimeEditing"]
+          on: {
+            click: v_659.toggleRuntimeEditing
           }
-        }, [_0x379952["_v"](" " + _0x379952["_s"](_0x379952["runtimeEditing"] ? _0x379952["$t"]("customReport.previewFinishAdjust") : _0x379952["$t"]("customReport.previewAdjustLayout")) + " ")]) : _0x379952["_e"](), _0x379952["isUniverSchema"] && !_0x379952["publishedMode"] ? _0xec1ae7("a-button", {
-          "attrs": {
-            "icon": "save",
-            "loading": _0x379952["savingLayout"],
-            "disabled": _0x379952["runtimeEditing"] || !_0x379952["layoutDirty"]
+        }, [v_659._v(" " + v_659._s(v_659.runtimeEditing ? v_659.$t("customReport.previewFinishAdjust") : v_659.$t("customReport.previewAdjustLayout")) + " ")]) : v_659._e(), v_659.isUniverSchema && !v_659.publishedMode ? v_660("a-button", {
+          attrs: {
+            icon: "save",
+            loading: v_659.savingLayout,
+            disabled: v_659.runtimeEditing || !v_659.layoutDirty
           },
-          "on": {
-            "click": _0x379952["saveRuntimeLayout"]
+          on: {
+            click: v_659.saveRuntimeLayout
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewSaveLayout")))]) : _0x379952["_e"](), _0xec1ae7("a-dropdown", [_0xec1ae7("a-button", {
-          "attrs": {
-            "icon": "download",
-            "loading": _0x379952["exporting"],
-            "disabled": !_0x379952["canOutput"]
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewSaveLayout")))]) : v_659._e(), v_660("a-dropdown", [v_660("a-button", {
+          attrs: {
+            icon: "download",
+            loading: v_659.exporting,
+            disabled: !v_659.canOutput
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewExportBtn"))), _0xec1ae7("a-icon", {
-          "attrs": {
-            "type": "down"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewExportBtn"))), v_660("a-icon", {
+          attrs: {
+            type: "down"
           }
-        })], 0x1), _0xec1ae7("a-menu", {
-          "attrs": {
-            "slot": "overlay"
+        })], 1), v_660("a-menu", {
+          attrs: {
+            slot: "overlay"
           },
-          "on": {
-            "click": _0x379952["handleExportMenu"]
+          on: {
+            click: v_659.handleExportMenu
           },
-          "slot": "overlay"
-        }, [_0xec1ae7("a-menu-item", {
-          "key": "xlsx"
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewExportExcel")))]), _0xec1ae7("a-menu-item", {
-          "key": "csv"
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewExportCSV")))]), _0xec1ae7("a-menu-item", {
-          "key": "json"
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewExportJSON")))]), _0xec1ae7("a-menu-item", {
-          "key": "pdf"
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewExportPDF")))])], 0x1)], 0x1), _0xec1ae7("a-button", {
-          "attrs": {
-            "icon": "printer",
-            "disabled": !_0x379952["canOutput"]
+          slot: "overlay"
+        }, [v_660("a-menu-item", {
+          key: "xlsx"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewExportExcel")))]), v_660("a-menu-item", {
+          key: "csv"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewExportCSV")))]), v_660("a-menu-item", {
+          key: "json"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewExportJSON")))]), v_660("a-menu-item", {
+          key: "pdf"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewExportPDF")))])], 1)], 1), v_660("a-button", {
+          attrs: {
+            icon: "printer",
+            disabled: !v_659.canOutput
           },
-          "on": {
-            "click": _0x379952["printReport"]
+          on: {
+            click: v_659.printReport
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewPrint")))])], 0x1), _0xec1ae7("a-modal", {
-          "attrs": {
-            "title": _0x379952["$t"]("customReport.menuData"),
-            "width": "min(980px, calc(100vw - 32px))",
-            "footer": null,
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewPrint")))])], 1), v_660("a-modal", {
+          attrs: {
+            title: v_659.$t("customReport.menuData"),
+            width: "min(980px, calc(100vw - 32px))",
+            footer: null,
             "wrap-class-name": "custom-report-dialog"
           },
-          "on": {
-            "cancel": _0x379952["cancelQueryDialog"]
+          on: {
+            cancel: v_659.cancelQueryDialog
           },
-          "model": {
-            "value": _0x379952["showQueryModal"],
-            "callback": function (_0x5beb27) {
-              var _0x248487 = _0x2a1497;
-              _0x379952["showQueryModal"] = _0x5beb27;
+          model: {
+            value: v_659.showQueryModal,
+            callback: function (arg_665) {
+              v_659.showQueryModal = arg_665;
             },
-            "expression": "showQueryModal"
+            expression: "showQueryModal"
           }
-        }, [_0x379952["parameterDefinitions"]["length"] ? _0xec1ae7("div", {
-          "staticClass": "preview-parameters"
-        }, [_0xec1ae7("div", {
-          "staticClass": "preview-parameters-title"
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.runtimeRunParams")))]), _0xec1ae7("div", {
-          "staticClass": "preview-parameters-grid"
-        }, _0x379952["_l"](_0x379952["parameterDefinitions"], function (_0x4f9211) {
-          var _0x3043d0 = _0x2a1497;
-          return _0xec1ae7("div", {
-            "key": _0x4f9211["name"],
-            "staticClass": "preview-parameter"
-          }, [_0xec1ae7("span", {
-            "staticClass": "preview-parameter-label"
-          }, [_0x379952["_v"](" " + _0x379952["_s"](_0x4f9211["label"] || _0x4f9211["name"])), _0x4f9211["required"] ? _0xec1ae7("em", [_0x379952["_v"]("*")]) : _0x379952["_e"]()]), _0x4f9211["options"] && _0x4f9211["options"]["length"] ? _0xec1ae7("a-select", {
-            "staticClass": "preview-parameter-control",
-            "attrs": {
-              "size": "small",
+        }, [v_659.parameterDefinitions.length ? v_660("div", {
+          staticClass: "preview-parameters"
+        }, [v_660("div", {
+          staticClass: "preview-parameters-title"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.runtimeRunParams")))]), v_660("div", {
+          staticClass: "preview-parameters-grid"
+        }, v_659._l(v_659.parameterDefinitions, function (arg_667) {
+          return v_660("div", {
+            key: arg_667.name,
+            staticClass: "preview-parameter"
+          }, [v_660("span", {
+            staticClass: "preview-parameter-label"
+          }, [v_659._v(" " + v_659._s(arg_667.label || arg_667.name)), arg_667.required ? v_660("em", [v_659._v("*")]) : v_659._e()]), arg_667.options && arg_667.options.length ? v_660("a-select", {
+            staticClass: "preview-parameter-control",
+            attrs: {
+              size: "small",
               "allow-clear": "",
-              "mode": "multiselect" === String(_0x4f9211["type"] || "")["toLowerCase"]() ? "multiple" : void 0x0
+              mode: "multiselect" === String(arg_667.type || "").toLowerCase() ? "multiple" : void 0
             },
-            "model": {
-              "value": _0x379952["parameters"][_0x4f9211["name"]],
-              "callback": function (_0x403eab) {
-                var _0x2af1f6 = _0x3043d0;
-                _0x379952["$set"](_0x379952["parameters"], _0x4f9211["name"], _0x403eab);
+            model: {
+              value: v_659.parameters[arg_667.name],
+              callback: function (arg_669) {
+                v_659.$set(v_659.parameters, arg_667.name, arg_669);
               },
-              "expression": "parameters[parameter.name]"
+              expression: "parameters[parameter.name]"
             }
-          }, _0x379952["_l"](_0x4f9211["options"], function (_0x13308e) {
-            var _0x45de12 = _0x3043d0;
-            return _0xec1ae7("a-select-option", {
-              "key": String(void 0x0 !== _0x13308e["value"] ? _0x13308e["value"] : _0x13308e),
-              "attrs": {
-                "value": void 0x0 !== _0x13308e["value"] ? _0x13308e["value"] : _0x13308e
+          }, v_659._l(arg_667.options, function (arg_671) {
+            return v_660("a-select-option", {
+              key: String(void 0 !== arg_671.value ? arg_671.value : arg_671),
+              attrs: {
+                value: void 0 !== arg_671.value ? arg_671.value : arg_671
               }
-            }, [_0x379952["_v"](" " + _0x379952["_s"](void 0x0 !== _0x13308e["label"] ? _0x13308e["label"] : _0x13308e) + " ")]);
-          }), 0x1) : "boolean" === String(_0x4f9211["type"] || "")["toLowerCase"]() ? _0xec1ae7("a-switch", {
-            "attrs": {
-              "size": "small"
+            }, [v_659._v(" " + v_659._s(void 0 !== arg_671.label ? arg_671.label : arg_671) + " ")]);
+          }), 1) : "boolean" === String(arg_667.type || "").toLowerCase() ? v_660("a-switch", {
+            attrs: {
+              size: "small"
             },
-            "model": {
-              "value": _0x379952["parameters"][_0x4f9211["name"]],
-              "callback": function (_0x3ab285) {
-                var _0x43d794 = _0x3043d0;
-                _0x379952["$set"](_0x379952["parameters"], _0x4f9211["name"], _0x3ab285);
+            model: {
+              value: v_659.parameters[arg_667.name],
+              callback: function (arg_673) {
+                v_659.$set(v_659.parameters, arg_667.name, arg_673);
               },
-              "expression": "parameters[parameter.name]"
+              expression: "parameters[parameter.name]"
             }
-          }) : ["number", "integer", "float"]["includes"](String(_0x4f9211["type"] || "")["toLowerCase"]()) ? _0xec1ae7("a-input-number", {
-            "staticClass": "preview-parameter-control",
-            "attrs": {
-              "size": "small"
+          }) : ["number", "integer", "float"].includes(String(arg_667.type || "").toLowerCase()) ? v_660("a-input-number", {
+            staticClass: "preview-parameter-control",
+            attrs: {
+              size: "small"
             },
-            "model": {
-              "value": _0x379952["parameters"][_0x4f9211["name"]],
-              "callback": function (_0x2fe56f) {
-                var _0x54790a = _0x3043d0;
-                _0x379952["$set"](_0x379952["parameters"], _0x4f9211["name"], _0x2fe56f);
+            model: {
+              value: v_659.parameters[arg_667.name],
+              callback: function (arg_675) {
+                v_659.$set(v_659.parameters, arg_667.name, arg_675);
               },
-              "expression": "parameters[parameter.name]"
+              expression: "parameters[parameter.name]"
             }
-          }) : ["date", "datetime", "date-time"]["includes"](String(_0x4f9211["type"] || "")["toLowerCase"]()) ? _0xec1ae7("a-date-picker", {
-            "staticClass": "preview-parameter-control",
-            "attrs": {
-              "size": "small",
-              "show-time": "date" !== String(_0x4f9211["type"] || "")["toLowerCase"](),
-              "value-format": "date" === String(_0x4f9211["type"] || "")["toLowerCase"]() ? "YYYY-MM-DD" : "YYYY-MM-DD HH:mm:ss"
+          }) : ["date", "datetime", "date-time"].includes(String(arg_667.type || "").toLowerCase()) ? v_660("a-date-picker", {
+            staticClass: "preview-parameter-control",
+            attrs: {
+              size: "small",
+              "show-time": "date" !== String(arg_667.type || "").toLowerCase(),
+              "value-format": "date" === String(arg_667.type || "").toLowerCase() ? "YYYY-MM-DD" : "YYYY-MM-DD HH:mm:ss"
             },
-            "model": {
-              "value": _0x379952["parameters"][_0x4f9211["name"]],
-              "callback": function (_0x17a061) {
-                var _0x741be2 = _0x3043d0;
-                _0x379952["$set"](_0x379952["parameters"], _0x4f9211["name"], _0x17a061);
+            model: {
+              value: v_659.parameters[arg_667.name],
+              callback: function (arg_677) {
+                v_659.$set(v_659.parameters, arg_667.name, arg_677);
               },
-              "expression": "parameters[parameter.name]"
+              expression: "parameters[parameter.name]"
             }
-          }) : _0xec1ae7("a-input", {
-            "staticClass": "preview-parameter-control",
-            "attrs": {
-              "size": "small"
+          }) : v_660("a-input", {
+            staticClass: "preview-parameter-control",
+            attrs: {
+              size: "small"
             },
-            "model": {
-              "value": _0x379952["parameters"][_0x4f9211["name"]],
-              "callback": function (_0x345b35) {
-                var _0x97a5d1 = _0x3043d0;
-                _0x379952["$set"](_0x379952["parameters"], _0x4f9211["name"], _0x345b35);
+            model: {
+              value: v_659.parameters[arg_667.name],
+              callback: function (arg_679) {
+                v_659.$set(v_659.parameters, arg_667.name, arg_679);
               },
-              "expression": "parameters[parameter.name]"
+              expression: "parameters[parameter.name]"
             }
-          })], 0x1);
-        }), 0x0)]) : _0x379952["_e"](), _0xec1ae7("div", {
-          "staticClass": "preview-filters"
-        }, [_0xec1ae7("report-query-controls", {
-          "attrs": {
-            "dataset": _0x379952["dataset"]
+          })], 1);
+        }), 0)]) : v_659._e(), v_660("div", {
+          staticClass: "preview-filters"
+        }, [v_660("report-query-controls", {
+          attrs: {
+            dataset: v_659.dataset
           },
-          "model": {
-            "value": _0x379952["query"],
-            "callback": function (_0x4c6ad7) {
-              var _0x54f65e = _0x2a1497;
-              _0x379952["query"] = _0x4c6ad7;
+          model: {
+            value: v_659.query,
+            callback: function (arg_681) {
+              v_659.query = arg_681;
             },
-            "expression": "query"
+            expression: "query"
           }
-        })], 0x1), _0x379952["isExternalDataset"] ? _0xec1ae7("custom-report-external-controls", {
-          "attrs": {
-            "dataset": _0x379952["dataset"]
+        })], 1), v_659.isExternalDataset ? v_660("custom-report-external-controls", {
+          attrs: {
+            dataset: v_659.dataset
           },
-          "on": {
-            "fields": function (_0x235cce) {
-              var _0x3dc736 = _0x2a1497;
-              _0x379952["fieldCatalog"] = _0x235cce;
+          on: {
+            fields: function (arg_683) {
+              v_659.fieldCatalog = arg_683;
             }
           },
-          "model": {
-            "value": _0x379952["query"],
-            "callback": function (_0x13e9e6) {
-              var _0x20007c = _0x2a1497;
-              _0x379952["query"] = _0x13e9e6;
+          model: {
+            value: v_659.query,
+            callback: function (arg_685) {
+              v_659.query = arg_685;
             },
-            "expression": "query"
+            expression: "query"
           }
-        }) : _0x379952["_e"](), _0x379952["isUniverSchema"] || _0x379952["isExternalDataset"] ? _0xec1ae7("div", {
-          "staticClass": "preview-aggregation"
-        }, [_0xec1ae7("div", {
-          "staticClass": "preview-aggregate-control"
-        }, [_0xec1ae7("label", [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewGroupBy")))]), _0xec1ae7("a-select", {
-          "attrs": {
-            "size": "small",
-            "disabled": "none" === _0x379952["query"]["aggregate"]
+        }) : v_659._e(), v_659.isUniverSchema || v_659.isExternalDataset ? v_660("div", {
+          staticClass: "preview-aggregation"
+        }, [v_660("div", {
+          staticClass: "preview-aggregate-control"
+        }, [v_660("label", [v_659._v(v_659._s(v_659.$t("customReport.previewGroupBy")))]), v_660("a-select", {
+          attrs: {
+            size: "small",
+            disabled: "none" === v_659.query.aggregate
           },
-          "model": {
-            "value": _0x379952["query"]["groupBy"],
-            "callback": function (_0x2172c1) {
-              var _0x22f013 = _0x2a1497;
-              _0x379952["$set"](_0x379952["query"], "groupBy", _0x2172c1);
+          model: {
+            value: v_659.query.groupBy,
+            callback: function (arg_687) {
+              v_659.$set(v_659.query, "groupBy", arg_687);
             },
-            "expression": "query.groupBy"
+            expression: "query.groupBy"
           }
-        }, [_0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "none"
+        }, [v_660("a-select-option", {
+          attrs: {
+            value: "none"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.groupByNone")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "device"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.groupByNone")))]), v_660("a-select-option", {
+          attrs: {
+            value: "device"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewGroupByDevice")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "data"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewGroupByDevice")))]), v_660("a-select-option", {
+          attrs: {
+            value: "data"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewGroupByData")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "hour"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewGroupByData")))]), v_660("a-select-option", {
+          attrs: {
+            value: "hour"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.groupByHour")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "day"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.groupByHour")))]), v_660("a-select-option", {
+          attrs: {
+            value: "day"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.groupByDay")))])], 0x1)], 0x1), _0xec1ae7("div", {
-          "staticClass": "preview-aggregate-control"
-        }, [_0xec1ae7("label", [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewAggregate")))]), _0xec1ae7("a-select", {
-          "attrs": {
-            "size": "small"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.groupByDay")))])], 1)], 1), v_660("div", {
+          staticClass: "preview-aggregate-control"
+        }, [v_660("label", [v_659._v(v_659._s(v_659.$t("customReport.previewAggregate")))]), v_660("a-select", {
+          attrs: {
+            size: "small"
           },
-          "model": {
-            "value": _0x379952["query"]["aggregate"],
-            "callback": function (_0x2848e8) {
-              var _0x2e1ce5 = _0x2a1497;
-              _0x379952["$set"](_0x379952["query"], "aggregate", _0x2848e8);
+          model: {
+            value: v_659.query.aggregate,
+            callback: function (arg_689) {
+              v_659.$set(v_659.query, "aggregate", arg_689);
             },
-            "expression": "query.aggregate"
+            expression: "query.aggregate"
           }
-        }, [_0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "none"
+        }, [v_660("a-select-option", {
+          attrs: {
+            value: "none"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewDetail")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "count"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewDetail")))]), v_660("a-select-option", {
+          attrs: {
+            value: "count"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.aggregateCount")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "sum"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.aggregateCount")))]), v_660("a-select-option", {
+          attrs: {
+            value: "sum"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.aggregateSum")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "avg"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.aggregateSum")))]), v_660("a-select-option", {
+          attrs: {
+            value: "avg"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.aggregateAvg")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "min"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.aggregateAvg")))]), v_660("a-select-option", {
+          attrs: {
+            value: "min"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.aggregateMin")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "max"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.aggregateMin")))]), v_660("a-select-option", {
+          attrs: {
+            value: "max"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.aggregateMax")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "first"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.aggregateMax")))]), v_660("a-select-option", {
+          attrs: {
+            value: "first"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.aggregateFirst")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "last"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.aggregateFirst")))]), v_660("a-select-option", {
+          attrs: {
+            value: "last"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.aggregateLast")))]), _0xec1ae7("a-select-option", {
-          "attrs": {
-            "value": "delta"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.aggregateLast")))]), v_660("a-select-option", {
+          attrs: {
+            value: "delta"
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewAggregateDelta")))])], 0x1)], 0x1), _0xec1ae7("div", {
-          "staticClass": "preview-aggregate-control"
-        }, [_0xec1ae7("label", [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewAggregateField")))]), _0xec1ae7("a-select", {
-          "attrs": {
-            "size": "small",
-            "disabled": "none" === _0x379952["query"]["aggregate"] || "count" === _0x379952["query"]["aggregate"]
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewAggregateDelta")))])], 1)], 1), v_660("div", {
+          staticClass: "preview-aggregate-control"
+        }, [v_660("label", [v_659._v(v_659._s(v_659.$t("customReport.previewAggregateField")))]), v_660("a-select", {
+          attrs: {
+            size: "small",
+            disabled: "none" === v_659.query.aggregate || "count" === v_659.query.aggregate
           },
-          "model": {
-            "value": _0x379952["query"]["aggregateField"],
-            "callback": function (_0x46534a) {
-              var _0x429785 = _0x2a1497;
-              _0x379952["$set"](_0x379952["query"], "aggregateField", _0x46534a);
+          model: {
+            value: v_659.query.aggregateField,
+            callback: function (arg_691) {
+              v_659.$set(v_659.query, "aggregateField", arg_691);
             },
-            "expression": "query.aggregateField"
+            expression: "query.aggregateField"
           }
-        }, _0x379952["_l"](_0x379952["numericFields"], function (_0x4e766a) {
-          var _0x2d3ca4 = _0x2a1497;
-          return _0xec1ae7("a-select-option", {
-            "key": _0x4e766a["name"],
-            "attrs": {
-              "value": _0x4e766a["name"]
+        }, v_659._l(v_659.numericFields, function (arg_693) {
+          return v_660("a-select-option", {
+            key: arg_693.name,
+            attrs: {
+              value: arg_693.name
             }
-          }, [_0x379952["_v"](" " + _0x379952["_s"](_0x4e766a["label"] || _0x4e766a["name"]) + " ")]);
-        }), 0x1)], 0x1)]) : _0x379952["_e"](), _0xec1ae7("div", {
-          "staticClass": "query-modal-footer"
-        }, [_0xec1ae7("span", [_0x379952["_v"](_0x379952["_s"](_0x379952["queryStatus"]))]), _0xec1ae7("div", {
-          "staticClass": "query-modal-actions"
-        }, [_0xec1ae7("a-button", {
-          "on": {
-            "click": _0x379952["cancelQueryDialog"]
+          }, [v_659._v(" " + v_659._s(arg_693.label || arg_693.name) + " ")]);
+        }), 1)], 1)]) : v_659._e(), v_660("div", {
+          staticClass: "query-modal-footer"
+        }, [v_660("span", [v_659._v(v_659._s(v_659.queryStatus))]), v_660("div", {
+          staticClass: "query-modal-actions"
+        }, [v_660("a-button", {
+          on: {
+            click: v_659.cancelQueryDialog
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.cancel")))]), _0xec1ae7("a-button", {
-          "attrs": {
-            "type": "primary",
-            "icon": "reload",
-            "loading": _0x379952["loading"]
+        }, [v_659._v(v_659._s(v_659.$t("customReport.cancel")))]), v_660("a-button", {
+          attrs: {
+            type: "primary",
+            icon: "reload",
+            loading: v_659.loading
           },
-          "on": {
-            "click": _0x379952["applyQueryDialog"]
+          on: {
+            click: v_659.applyQueryDialog
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.previewQueryData")))])], 0x1)])], 0x1), _0xec1ae7("div", {
-          "staticClass": "preview-query-status",
-          "attrs": {
-            "aria-live": _0x379952["loading"] ? "off" : "polite"
+        }, [v_659._v(v_659._s(v_659.$t("customReport.previewQueryData")))])], 1)])], 1), v_660("div", {
+          staticClass: "preview-query-status",
+          attrs: {
+            "aria-live": v_659.loading ? "off" : "polite"
           }
-        }, [_0x379952["_v"](" " + _0x379952["_s"](_0x379952["queryStatus"]) + " ")]), _0x379952["queryError"] ? _0xec1ae7("a-alert", {
-          "staticClass": "preview-result-alert",
-          "attrs": {
-            "type": "error",
+        }, [v_659._v(" " + v_659._s(v_659.queryStatus) + " ")]), v_659.queryError ? v_660("a-alert", {
+          staticClass: "preview-result-alert",
+          attrs: {
+            type: "error",
             "show-icon": "",
-            "message": _0x379952["queryError"]
+            message: v_659.queryError
           }
-        }) : _0x379952["queryTruncated"] ? _0xec1ae7("a-alert", {
-          "staticClass": "preview-result-alert",
-          "attrs": {
-            "type": "warning",
+        }) : v_659.queryTruncated ? v_660("a-alert", {
+          staticClass: "preview-result-alert",
+          attrs: {
+            type: "warning",
             "show-icon": "",
-            "message": _0x379952["$t"]("customReport.previewQueryTruncated")
+            message: v_659.$t("customReport.previewQueryTruncated")
           }
-        }) : _0x379952["queryDirty"] ? _0xec1ae7("a-alert", {
-          "staticClass": "preview-result-alert",
-          "attrs": {
-            "type": "info",
+        }) : v_659.queryDirty ? v_660("a-alert", {
+          staticClass: "preview-result-alert",
+          attrs: {
+            type: "info",
             "show-icon": "",
-            "message": _0x379952["$t"]("customReport.previewQueryDirty")
+            message: v_659.$t("customReport.previewQueryDirty")
           }
-        }) : _0x379952["_e"](), _0xec1ae7("div", {
-          "staticClass": "preview-page"
-        }, [_0x379952["isBandSchema"] ? [_0xec1ae7("section", {
-          "staticClass": "preview-band preview-header-band"
-        }, [_0xec1ae7("h1", [_0x379952["_v"](_0x379952["_s"](_0x379952["header"]["title"] || _0x379952["report"]["name"]))]), _0x379952["header"]["subtitle"] ? _0xec1ae7("p", [_0x379952["_v"](_0x379952["_s"](_0x379952["header"]["subtitle"]))]) : _0x379952["_e"]()]), _0xec1ae7("section", {
-          "staticClass": "preview-band detail-preview-band"
-        }, [_0x379952["detailColumns"]["length"] ? _0xec1ae7("table", {
-          "staticClass": "preview-table"
-        }, [_0xec1ae7("thead", [_0xec1ae7("tr", _0x379952["_l"](_0x379952["detailColumns"], function (_0x2d37fb) {
-          var _0x494456 = _0x2a1497;
-          return _0xec1ae7("th", {
-            "key": _0x2d37fb["id"],
-            "style": {
-              "width": ""["concat"](_0x2d37fb["width"], "px"),
-              "textAlign": _0x2d37fb["align"]
+        }) : v_659._e(), v_660("div", {
+          staticClass: "preview-page"
+        }, [v_659.isBandSchema ? [v_660("section", {
+          staticClass: "preview-band preview-header-band"
+        }, [v_660("h1", [v_659._v(v_659._s(v_659.header.title || v_659.report.name))]), v_659.header.subtitle ? v_660("p", [v_659._v(v_659._s(v_659.header.subtitle))]) : v_659._e()]), v_660("section", {
+          staticClass: "preview-band detail-preview-band"
+        }, [v_659.detailColumns.length ? v_660("table", {
+          staticClass: "preview-table"
+        }, [v_660("thead", [v_660("tr", v_659._l(v_659.detailColumns, function (arg_695) {
+          return v_660("th", {
+            key: arg_695.id,
+            style: {
+              width: "".concat(arg_695.width, "px"),
+              textAlign: arg_695.align
             }
-          }, [_0x379952["_v"](" " + _0x379952["_s"](_0x2d37fb["label"] || _0x2d37fb["field"]) + " ")]);
-        }), 0x0)]), _0xec1ae7("tbody", [_0x379952["_l"](_0x379952["rows"], function (_0x116ff1) {
-          var _0x122466 = _0x2a1497;
-          return _0xec1ae7("tr", {
-            "key": _0x116ff1["_row"]
-          }, _0x379952["_l"](_0x379952["detailColumns"], function (_0xdccda2) {
-            var _0x586510 = _0x122466;
-            return _0xec1ae7("td", {
-              "key": ""["concat"](_0x116ff1["_row"], "-")["concat"](_0xdccda2["id"]),
-              "style": {
-                "textAlign": _0xdccda2["align"]
+          }, [v_659._v(" " + v_659._s(arg_695.label || arg_695.field) + " ")]);
+        }), 0)]), v_660("tbody", [v_659._l(v_659.rows, function (arg_697) {
+          return v_660("tr", {
+            key: arg_697._row
+          }, v_659._l(v_659.detailColumns, function (arg_699) {
+            return v_660("td", {
+              key: "".concat(arg_697._row, "-").concat(arg_699.id),
+              style: {
+                textAlign: arg_699.align
               }
-            }, [_0x379952["_v"](" " + _0x379952["_s"](_0x379952["formatValue"](_0x116ff1[_0xdccda2["field"]])) + " ")]);
-          }), 0x0);
-        }), _0x379952["rows"]["length"] ? _0x379952["_e"]() : _0xec1ae7("tr", [_0xec1ae7("td", {
-          "staticClass": "empty-cell",
-          "attrs": {
-            "colspan": _0x379952["detailColumns"]["length"]
+            }, [v_659._v(" " + v_659._s(v_659.formatValue(arg_697[arg_699.field])) + " ")]);
+          }), 0);
+        }), v_659.rows.length ? v_659._e() : v_660("tr", [v_660("td", {
+          staticClass: "empty-cell",
+          attrs: {
+            colspan: v_659.detailColumns.length
           }
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["$t"]("customReport.noData")))])])], 0x2)]) : _0xec1ae7("a-empty", {
-          "attrs": {
-            "description": _0x379952["$t"]("customReport.previewNoDetailFields")
+        }, [v_659._v(v_659._s(v_659.$t("customReport.noData")))])])], 2)]) : v_660("a-empty", {
+          attrs: {
+            description: v_659.$t("customReport.previewNoDetailFields")
           }
-        })], 0x1), _0x379952["footer"]["text"] ? _0xec1ae7("section", {
-          "staticClass": "preview-band preview-footer-band"
-        }, [_0x379952["_v"](_0x379952["_s"](_0x379952["footer"]["text"]))]) : _0x379952["_e"]()] : _0x379952["isUniverSchema"] ? [_0xec1ae7("section", {
-          "staticClass": "univer-preview"
-        }, [_0xec1ae7("div", {
-          "staticClass": "univer-preview-stage"
-        }, [_0xec1ae7("div", {
-          "ref": "univerPreviewContainer",
-          "staticClass": "univer-preview-container"
-        }), _0xec1ae7("div", {
-          "ref": "univerPreviewOverlay",
-          "staticClass": "univer-preview-overlay"
-        })]), _0x379952["univerReady"] || _0x379952["loading"] ? _0x379952["_e"]() : _0xec1ae7("a-empty", {
-          "attrs": {
-            "description": _0x379952["$t"]("customReport.previewNoContent")
+        })], 1), v_659.footer.text ? v_660("section", {
+          staticClass: "preview-band preview-footer-band"
+        }, [v_659._v(v_659._s(v_659.footer.text))]) : v_659._e()] : v_659.isUniverSchema ? [v_660("section", {
+          staticClass: "univer-preview"
+        }, [v_660("div", {
+          staticClass: "univer-preview-stage"
+        }, [v_660("div", {
+          ref: "univerPreviewContainer",
+          staticClass: "univer-preview-container"
+        }), v_660("div", {
+          ref: "univerPreviewOverlay",
+          staticClass: "univer-preview-overlay"
+        })]), v_659.univerReady || v_659.loading ? v_659._e() : v_660("a-empty", {
+          attrs: {
+            description: v_659.$t("customReport.previewNoContent")
           }
-        })], 0x1)] : [_0x379952["staticCells"]["length"] ? _0xec1ae7("div", {
-          "staticClass": "report-sheet",
-          "style": _0x379952["sheetStyle"]
-        }, _0x379952["_l"](_0x379952["staticCells"], function (_0x19af7d) {
-          var _0x2465aa = _0x2a1497;
-          return _0xec1ae7("div", {
-            "key": _0x19af7d["key"],
-            "staticClass": "report-cell",
-            "style": _0x379952["cellStyle"](_0x19af7d)
-          }, ["line" === _0x19af7d["type"] ? _0xec1ae7("span", {
-            "staticClass": "cell-line"
-          }) : _0xec1ae7("span", [_0x379952["_v"](_0x379952["_s"](_0x379952["renderCell"](_0x19af7d)))])]);
-        }), 0x0) : _0x379952["_e"](), _0x379952["legacyColumns"]["length"] ? _0xec1ae7("a-table", {
-          "attrs": {
-            "bordered": "",
-            "size": "small",
-            "columns": _0x379952["legacyColumns"],
-            "data-source": _0x379952["rows"],
+        })], 1)] : [v_659.staticCells.length ? v_660("div", {
+          staticClass: "report-sheet",
+          style: v_659.sheetStyle
+        }, v_659._l(v_659.staticCells, function (arg_701) {
+          return v_660("div", {
+            key: arg_701.key,
+            staticClass: "report-cell",
+            style: v_659.cellStyle(arg_701)
+          }, ["line" === arg_701.type ? v_660("span", {
+            staticClass: "cell-line"
+          }) : v_660("span", [v_659._v(v_659._s(v_659.renderCell(arg_701)))])]);
+        }), 0) : v_659._e(), v_659.legacyColumns.length ? v_660("a-table", {
+          attrs: {
+            bordered: "",
+            size: "small",
+            columns: v_659.legacyColumns,
+            "data-source": v_659.rows,
             "row-key": "_row"
           }
-        }) : _0x379952["staticCells"]["length"] ? _0x379952["_e"]() : _0xec1ae7("a-empty", {
-          "attrs": {
-            "description": _0x379952["$t"]("customReport.previewNoContent")
+        }) : v_659.staticCells.length ? v_659._e() : v_660("a-empty", {
+          attrs: {
+            description: v_659.$t("customReport.previewNoContent")
           }
-        })]], 0x2)], 0x1);
-      }, [], !0x1, null, "6f968acf", null);
-    _0x1ec9ea["default"] = _0x34b283["exports"];
+        })]], 2)], 1);
+      }, [], !1, null, "6f968acf", null);
+    arg_8.default = v_35.exports;
   },
-  "a5aa": function (_0x4edc0e, _0x439fba, _0x4d7666) {}
+  a5aa: function (arg_703, arg_704, arg_705) {}
 }]);

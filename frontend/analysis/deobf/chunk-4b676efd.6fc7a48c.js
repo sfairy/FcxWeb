@@ -1,2088 +1,1881 @@
-var a79_0x4abddb = function () {
-    var _0x442e63 = !![];
-    return function (_0x7128d8, _0x1973a6) {
-      var _0x4aae9a = _0x442e63 ? function () {
-        var _0x200e76 = a79_0x1d35;
-        if (_0x1973a6) {
-          var _0xe76651 = _0x1973a6["apply"](_0x7128d8, arguments);
-          return _0x1973a6 = null, _0xe76651;
-        }
-      } : function () {};
-      return _0x442e63 = ![], _0x4aae9a;
-    };
-  }(),
-  a79_0x479ea6 = a79_0x4abddb(this, function () {
-    var _0x2eea2e = a79_0x1d35,
-      _0x247490;
-    try {
-      var _0x558dfb = Function("return (function() " + "{}.constructor(\"return this\")( )" + ");");
-      _0x247490 = _0x558dfb();
-    } catch (_0xfd58b9) {
-      _0x247490 = window;
-    }
-    var _0x28a9ba = _0x247490["console"] = _0x247490["console"] || {},
-      _0x5be68c = ["log", "warn", "info", "error", "exception", "table", "trace"];
-    for (var _0x395fff = 0x0; _0x395fff < _0x5be68c["length"]; _0x395fff++) {
-      var _0x59f6fc = a79_0x4abddb["constructor"]["prototype"]["bind"](a79_0x4abddb),
-        _0x571f82 = _0x5be68c[_0x395fff],
-        _0x470295 = _0x28a9ba[_0x571f82] || _0x59f6fc;
-      _0x59f6fc["__proto__"] = a79_0x4abddb["bind"](a79_0x4abddb), _0x59f6fc["toString"] = _0x470295["toString"]["bind"](_0x470295), _0x28a9ba[_0x571f82] = _0x59f6fc;
-    }
-  });
-a79_0x479ea6(), (window["webpackJsonp"] = window["webpackJsonp"] || [])["push"]([["chunk-4b676efd"], {
-  "03ddc": function (_0x4478f9, _0xffd4a7, _0x50b2fc) {},
-  "2a48": function (_0x57610f, _0x24348c, _0x42289a) {
+(window.webpackJsonp = window.webpackJsonp || []).push([["chunk-4b676efd"], {
+  "03ddc": function (arg_1, arg_2, arg_3) {},
+  "2a48": function (arg_7, arg_8, arg_9) {
     'use strict';
 
-    var _0x437ee4 = a79_0x1610e9;
-    _0x42289a["d"](_0x24348c, "s", function () {
-      return _0x271e47;
-    }), _0x42289a["d"](_0x24348c, "p", function () {
-      return _0x350e85;
-    }), _0x42289a["d"](_0x24348c, "n", function () {
-      return _0x1b26ad;
-    }), _0x42289a["d"](_0x24348c, "j", function () {
-      return _0x53d43e;
-    }), _0x42289a["d"](_0x24348c, "k", function () {
-      return _0x2c42e1;
-    }), _0x42289a["d"](_0x24348c, "d", function () {
-      return _0x180959;
-    }), _0x42289a["d"](_0x24348c, "l", function () {
-      return _0x835c67;
-    }), _0x42289a["d"](_0x24348c, "g", function () {
-      return _0x43c713;
-    }), _0x42289a["d"](_0x24348c, "m", function () {
-      return _0x5e61f1;
-    }), _0x42289a["d"](_0x24348c, "f", function () {
-      return _0x8f9e23;
-    }), _0x42289a["d"](_0x24348c, "q", function () {
-      return _0x176224;
-    }), _0x42289a["d"](_0x24348c, "o", function () {
-      return _0x5ddcc9;
-    }), _0x42289a["d"](_0x24348c, "i", function () {
-      return _0x10afdd;
-    }), _0x42289a["d"](_0x24348c, "h", function () {
-      return _0x492646;
-    }), _0x42289a["d"](_0x24348c, "t", function () {
-      return _0x3d257d;
-    }), _0x42289a["d"](_0x24348c, "r", function () {
-      return _0x285f90;
-    }), _0x42289a["d"](_0x24348c, "e", function () {
-      return _0x162b96;
-    }), _0x42289a["d"](_0x24348c, "c", function () {
-      return _0x4a87f6;
-    }), _0x42289a["d"](_0x24348c, "b", function () {
-      return _0x26710b;
-    }), _0x42289a["d"](_0x24348c, "a", function () {
-      return _0x25f272;
+    arg_9.d(arg_8, "s", function () {
+      return v_14;
+    }), arg_9.d(arg_8, "p", function () {
+      return v_16;
+    }), arg_9.d(arg_8, "n", function () {
+      return v_18;
+    }), arg_9.d(arg_8, "j", function () {
+      return v_20;
+    }), arg_9.d(arg_8, "k", function () {
+      return v_22;
+    }), arg_9.d(arg_8, "d", function () {
+      return v_24;
+    }), arg_9.d(arg_8, "l", function () {
+      return v_26;
+    }), arg_9.d(arg_8, "g", function () {
+      return v_28;
+    }), arg_9.d(arg_8, "m", function () {
+      return v_30;
+    }), arg_9.d(arg_8, "f", function () {
+      return v_32;
+    }), arg_9.d(arg_8, "q", function () {
+      return v_34;
+    }), arg_9.d(arg_8, "o", function () {
+      return v_36;
+    }), arg_9.d(arg_8, "i", function () {
+      return v_38;
+    }), arg_9.d(arg_8, "h", function () {
+      return v_40;
+    }), arg_9.d(arg_8, "t", function () {
+      return v_42;
+    }), arg_9.d(arg_8, "r", function () {
+      return v_44;
+    }), arg_9.d(arg_8, "e", function () {
+      return v_46;
+    }), arg_9.d(arg_8, "c", function () {
+      return v_48;
+    }), arg_9.d(arg_8, "b", function () {
+      return v_50;
+    }), arg_9.d(arg_8, "a", function () {
+      return v_52;
     });
-    var _0x1bb807 = _0x42289a("c7eb"),
-      _0x5589e1 = _0x42289a("1da1"),
-      _0x554eb6 = _0x42289a("7424"),
-      _0x442dec = _0x42289a("b775");
-    function _0x271e47(_0x55ffde) {
-      var _0x542bff = _0x437ee4;
-      return _0x4b1860["apply"](this, arguments);
+    var v_10 = arg_9("c7eb"),
+      v_11 = arg_9("1da1"),
+      v_12 = arg_9("7424"),
+      v_13 = arg_9("b775");
+    function v_14(arg_101) {
+      return v_15.apply(this, arguments);
     }
-    function _0x4b1860() {
-      var _0x25951d = _0x437ee4;
-      return (_0x4b1860 = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x14447b(_0xb12a3b) {
-        var _0x49e18b = _0x25951d;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x530ee7) {
-          var _0x4800d5 = _0x49e18b;
-          for (;;) switch (_0x530ee7["prev"] = _0x530ee7["next"]) {
-            case 0x0:
-              return _0x530ee7["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["VIDEOLIST"], _0x442dec["b"]["POST"], _0xb12a3b));
-            case 0x1:
+    function v_15() {
+      return (v_15 = Object(v_11.a)(Object(v_10.a)().mark(function v_104(arg_103) {
+        return Object(v_10.a)().wrap(function (arg_107) {
+          for (;;) switch (arg_107.prev = arg_107.next) {
+            case 0:
+              return arg_107.abrupt("return", Object(v_13.g)(v_12.VIDEOLIST, v_13.b.POST, arg_103));
+            case 1:
             case "end":
-              return _0x530ee7["stop"]();
+              return arg_107.stop();
           }
-        }, _0x14447b);
-      })))["apply"](this, arguments);
+        }, v_104);
+      }))).apply(this, arguments);
     }
-    function _0x350e85() {
-      var _0x4fb6db = _0x437ee4;
-      return _0x368052["apply"](this, arguments);
+    function v_16() {
+      return v_17.apply(this, arguments);
     }
-    function _0x368052() {
-      var _0x8e09f0 = _0x437ee4;
-      return (_0x368052 = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x1b3f7a() {
-        var _0x509f74 = _0x8e09f0;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x49a266) {
-          var _0x3e4a02 = _0x509f74;
-          for (;;) switch (_0x49a266["prev"] = _0x49a266["next"]) {
-            case 0x0:
-              return _0x49a266["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["VIDEOANALYSISMODELLIST"], _0x442dec["b"]["POST"]));
-            case 0x1:
+    function v_17() {
+      return (v_17 = Object(v_11.a)(Object(v_10.a)().mark(function v_109() {
+        return Object(v_10.a)().wrap(function (arg_111) {
+          for (;;) switch (arg_111.prev = arg_111.next) {
+            case 0:
+              return arg_111.abrupt("return", Object(v_13.g)(v_12.VIDEOANALYSISMODELLIST, v_13.b.POST));
+            case 1:
             case "end":
-              return _0x49a266["stop"]();
+              return arg_111.stop();
           }
-        }, _0x1b3f7a);
-      })))["apply"](this, arguments);
+        }, v_109);
+      }))).apply(this, arguments);
     }
-    function _0x1b26ad(_0xd111c6) {
-      return _0x323f5b["apply"](this, arguments);
+    function v_18(arg_113) {
+      return v_19.apply(this, arguments);
     }
-    function _0x323f5b() {
-      var _0x335583 = _0x437ee4;
-      return (_0x323f5b = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x433e16(_0x5ed96b) {
-        var _0x35463f = _0x335583;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x2b899c) {
-          var _0x4c49f3 = _0x35463f;
-          for (;;) switch (_0x2b899c["prev"] = _0x2b899c["next"]) {
-            case 0x0:
-              return _0x2b899c["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["VIDEOANALYSISMODELUPLOAD"], _0x442dec["b"]["POST"], _0x5ed96b));
-            case 0x1:
+    function v_19() {
+      return (v_19 = Object(v_11.a)(Object(v_10.a)().mark(function v_116(arg_115) {
+        return Object(v_10.a)().wrap(function (arg_119) {
+          for (;;) switch (arg_119.prev = arg_119.next) {
+            case 0:
+              return arg_119.abrupt("return", Object(v_13.g)(v_12.VIDEOANALYSISMODELUPLOAD, v_13.b.POST, arg_115));
+            case 1:
             case "end":
-              return _0x2b899c["stop"]();
+              return arg_119.stop();
           }
-        }, _0x433e16);
-      })))["apply"](this, arguments);
+        }, v_116);
+      }))).apply(this, arguments);
     }
-    function _0x53d43e(_0x3d876f) {
-      var _0x3cd517 = _0x437ee4;
-      return _0x719ed6["apply"](this, arguments);
+    function v_20(arg_121) {
+      return v_21.apply(this, arguments);
     }
-    function _0x719ed6() {
-      var _0x1ffb6d = _0x437ee4;
-      return (_0x719ed6 = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x8872df(_0x259aeb) {
-        var _0x30d734 = _0x1ffb6d;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x4e9318) {
-          var _0x177745 = _0x30d734;
-          for (;;) switch (_0x4e9318["prev"] = _0x4e9318["next"]) {
-            case 0x0:
-              return _0x4e9318["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["VIDEOANALYSISMODELENABLE"], _0x442dec["b"]["POST"], _0x259aeb));
-            case 0x1:
+    function v_21() {
+      return (v_21 = Object(v_11.a)(Object(v_10.a)().mark(function v_124(arg_123) {
+        return Object(v_10.a)().wrap(function (arg_127) {
+          for (;;) switch (arg_127.prev = arg_127.next) {
+            case 0:
+              return arg_127.abrupt("return", Object(v_13.g)(v_12.VIDEOANALYSISMODELENABLE, v_13.b.POST, arg_123));
+            case 1:
             case "end":
-              return _0x4e9318["stop"]();
+              return arg_127.stop();
           }
-        }, _0x8872df);
-      })))["apply"](this, arguments);
+        }, v_124);
+      }))).apply(this, arguments);
     }
-    function _0x2c42e1(_0x41529c) {
-      var _0x5ea4f8 = _0x437ee4;
-      return _0x54f97c["apply"](this, arguments);
+    function v_22(arg_129) {
+      return v_23.apply(this, arguments);
     }
-    function _0x54f97c() {
-      var _0xaaed14 = _0x437ee4;
-      return (_0x54f97c = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x4042c0(_0xc217eb) {
-        var _0x43f7bc = _0xaaed14;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x466778) {
-          var _0x2cebb4 = _0x43f7bc;
-          for (;;) switch (_0x466778["prev"] = _0x466778["next"]) {
-            case 0x0:
-              return _0x466778["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["VIDEOANALYSISMODELSETTINGS"], _0x442dec["b"]["POST"], _0xc217eb));
-            case 0x1:
+    function v_23() {
+      return (v_23 = Object(v_11.a)(Object(v_10.a)().mark(function v_132(arg_131) {
+        return Object(v_10.a)().wrap(function (arg_135) {
+          for (;;) switch (arg_135.prev = arg_135.next) {
+            case 0:
+              return arg_135.abrupt("return", Object(v_13.g)(v_12.VIDEOANALYSISMODELSETTINGS, v_13.b.POST, arg_131));
+            case 1:
             case "end":
-              return _0x466778["stop"]();
+              return arg_135.stop();
           }
-        }, _0x4042c0);
-      })))["apply"](this, arguments);
+        }, v_132);
+      }))).apply(this, arguments);
     }
-    function _0x180959(_0x89534b) {
-      var _0xeb3ccc = _0x437ee4;
-      return _0x2e058b["apply"](this, arguments);
+    function v_24(arg_137) {
+      return v_25.apply(this, arguments);
     }
-    function _0x2e058b() {
-      var _0x3c6098 = _0x437ee4;
-      return (_0x2e058b = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x3e25e0(_0x18dd5b) {
-        var _0x55b284 = _0x3c6098;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0xb14c14) {
-          var _0x5a0649 = _0x55b284;
-          for (;;) switch (_0xb14c14["prev"] = _0xb14c14["next"]) {
-            case 0x0:
-              return _0xb14c14["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["VIDEOANALYSISMODELDELETE"], _0x442dec["b"]["POST"], _0x18dd5b));
-            case 0x1:
+    function v_25() {
+      return (v_25 = Object(v_11.a)(Object(v_10.a)().mark(function v_140(arg_139) {
+        return Object(v_10.a)().wrap(function (arg_143) {
+          for (;;) switch (arg_143.prev = arg_143.next) {
+            case 0:
+              return arg_143.abrupt("return", Object(v_13.g)(v_12.VIDEOANALYSISMODELDELETE, v_13.b.POST, arg_139));
+            case 1:
             case "end":
-              return _0xb14c14["stop"]();
+              return arg_143.stop();
           }
-        }, _0x3e25e0);
-      })))["apply"](this, arguments);
+        }, v_140);
+      }))).apply(this, arguments);
     }
-    function _0x835c67(_0x350de0) {
-      var _0x3989c0 = _0x437ee4;
-      return _0x3d9ab7["apply"](this, arguments);
+    function v_26(arg_145) {
+      return v_27.apply(this, arguments);
     }
-    function _0x3d9ab7() {
-      var _0x2041aa = _0x437ee4;
-      return (_0x3d9ab7 = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x3819ab(_0x2f208d) {
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x54a857) {
-          var _0x54b0bb = a79_0x1d35;
-          for (;;) switch (_0x54a857["prev"] = _0x54a857["next"]) {
-            case 0x0:
-              return _0x54a857["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["VIDEOANALYSISCHANNELMODELS"], _0x442dec["b"]["POST"], _0x2f208d));
-            case 0x1:
+    function v_27() {
+      return (v_27 = Object(v_11.a)(Object(v_10.a)().mark(function v_148(arg_147) {
+        return Object(v_10.a)().wrap(function (arg_151) {
+          for (;;) switch (arg_151.prev = arg_151.next) {
+            case 0:
+              return arg_151.abrupt("return", Object(v_13.g)(v_12.VIDEOANALYSISCHANNELMODELS, v_13.b.POST, arg_147));
+            case 1:
             case "end":
-              return _0x54a857["stop"]();
+              return arg_151.stop();
           }
-        }, _0x3819ab);
-      })))["apply"](this, arguments);
+        }, v_148);
+      }))).apply(this, arguments);
     }
-    function _0x43c713(_0x3cdb24) {
-      var _0x305054 = _0x437ee4;
-      return _0x15662d["apply"](this, arguments);
+    function v_28(arg_153) {
+      return v_29.apply(this, arguments);
     }
-    function _0x15662d() {
-      var _0x5d4251 = _0x437ee4;
-      return (_0x15662d = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x2e986f(_0x65d081) {
-        var _0x77206a = a79_0x1d35;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x791154) {
-          var _0x5ae100 = _0x77206a;
-          for (;;) switch (_0x791154["prev"] = _0x791154["next"]) {
-            case 0x0:
-              return _0x791154["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["HISTORYVIDEOLIST"], _0x442dec["b"]["POST"], _0x65d081));
-            case 0x1:
+    function v_29() {
+      return (v_29 = Object(v_11.a)(Object(v_10.a)().mark(function v_156(arg_155) {
+        return Object(v_10.a)().wrap(function (arg_159) {
+          for (;;) switch (arg_159.prev = arg_159.next) {
+            case 0:
+              return arg_159.abrupt("return", Object(v_13.g)(v_12.HISTORYVIDEOLIST, v_13.b.POST, arg_155));
+            case 1:
             case "end":
-              return _0x791154["stop"]();
+              return arg_159.stop();
           }
-        }, _0x2e986f);
-      })))["apply"](this, arguments);
+        }, v_156);
+      }))).apply(this, arguments);
     }
-    function _0x5e61f1(_0xab8e9b) {
-      var _0x519838 = _0x437ee4;
-      return _0x2ea170["apply"](this, arguments);
+    function v_30(arg_161) {
+      return v_31.apply(this, arguments);
     }
-    function _0x2ea170() {
-      var _0x4f76f4 = _0x437ee4;
-      return (_0x2ea170 = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x5a7883(_0x57898a) {
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x1041d9) {
-          var _0x4a4176 = a79_0x1d35;
-          for (;;) switch (_0x1041d9["prev"] = _0x1041d9["next"]) {
-            case 0x0:
-              return _0x1041d9["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["SNAPHISTORYIMAGESLIST"], _0x442dec["b"]["POST"], _0x57898a));
-            case 0x1:
+    function v_31() {
+      return (v_31 = Object(v_11.a)(Object(v_10.a)().mark(function v_164(arg_163) {
+        return Object(v_10.a)().wrap(function (arg_167) {
+          for (;;) switch (arg_167.prev = arg_167.next) {
+            case 0:
+              return arg_167.abrupt("return", Object(v_13.g)(v_12.SNAPHISTORYIMAGESLIST, v_13.b.POST, arg_163));
+            case 1:
             case "end":
-              return _0x1041d9["stop"]();
+              return arg_167.stop();
           }
-        }, _0x5a7883);
-      })))["apply"](this, arguments);
+        }, v_164);
+      }))).apply(this, arguments);
     }
-    function _0x8f9e23(_0x2a4bf2) {
-      var _0x3202b3 = _0x437ee4;
-      return _0x16676b["apply"](this, arguments);
+    function v_32(arg_169) {
+      return v_33.apply(this, arguments);
     }
-    function _0x16676b() {
-      var _0x303658 = _0x437ee4;
-      return (_0x16676b = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x12ad96(_0x10ce7f) {
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x4c805a) {
-          var _0x4b293d = a79_0x1d35;
-          for (;;) switch (_0x4c805a["prev"] = _0x4c805a["next"]) {
-            case 0x0:
-              return _0x4c805a["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["HISTORYIMAGESLIST"], _0x442dec["b"]["POST"], _0x10ce7f));
-            case 0x1:
+    function v_33() {
+      return (v_33 = Object(v_11.a)(Object(v_10.a)().mark(function v_172(arg_171) {
+        return Object(v_10.a)().wrap(function (arg_175) {
+          for (;;) switch (arg_175.prev = arg_175.next) {
+            case 0:
+              return arg_175.abrupt("return", Object(v_13.g)(v_12.HISTORYIMAGESLIST, v_13.b.POST, arg_171));
+            case 1:
             case "end":
-              return _0x4c805a["stop"]();
+              return arg_175.stop();
           }
-        }, _0x12ad96);
-      })))["apply"](this, arguments);
+        }, v_172);
+      }))).apply(this, arguments);
     }
-    function _0x176224(_0x3dec54) {
-      return _0x356fdb["apply"](this, arguments);
+    function v_34(arg_177) {
+      return v_35.apply(this, arguments);
     }
-    function _0x356fdb() {
-      var _0x199956 = _0x437ee4;
-      return (_0x356fdb = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x5902c2(_0x122075) {
-        var _0x3b2a01 = _0x199956;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x3c7293) {
-          var _0x3fe625 = _0x3b2a01;
-          for (;;) switch (_0x3c7293["prev"] = _0x3c7293["next"]) {
-            case 0x0:
-              return _0x3c7293["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["VIDEODEL"], _0x442dec["b"]["POST"], _0x122075));
-            case 0x1:
+    function v_35() {
+      return (v_35 = Object(v_11.a)(Object(v_10.a)().mark(function v_180(arg_179) {
+        return Object(v_10.a)().wrap(function (arg_183) {
+          for (;;) switch (arg_183.prev = arg_183.next) {
+            case 0:
+              return arg_183.abrupt("return", Object(v_13.g)(v_12.VIDEODEL, v_13.b.POST, arg_179));
+            case 1:
             case "end":
-              return _0x3c7293["stop"]();
+              return arg_183.stop();
           }
-        }, _0x5902c2);
-      })))["apply"](this, arguments);
+        }, v_180);
+      }))).apply(this, arguments);
     }
-    function _0x5ddcc9(_0x760f44) {
-      var _0x1dc03e = _0x437ee4;
-      return _0x3b9ff5["apply"](this, arguments);
+    function v_36(arg_185) {
+      return v_37.apply(this, arguments);
     }
-    function _0x3b9ff5() {
-      var _0xed613b = _0x437ee4;
-      return (_0x3b9ff5 = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x2c409b(_0xae736f) {
-        var _0x6f8ad5 = _0xed613b;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x4ed2e1) {
-          var _0x16f9e0 = _0x6f8ad5;
-          for (;;) switch (_0x4ed2e1["prev"] = _0x4ed2e1["next"]) {
-            case 0x0:
-              return _0x4ed2e1["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["VIDEOADD"], _0x442dec["b"]["POST"], _0xae736f));
-            case 0x1:
+    function v_37() {
+      return (v_37 = Object(v_11.a)(Object(v_10.a)().mark(function v_188(arg_187) {
+        return Object(v_10.a)().wrap(function (arg_191) {
+          for (;;) switch (arg_191.prev = arg_191.next) {
+            case 0:
+              return arg_191.abrupt("return", Object(v_13.g)(v_12.VIDEOADD, v_13.b.POST, arg_187));
+            case 1:
             case "end":
-              return _0x4ed2e1["stop"]();
+              return arg_191.stop();
           }
-        }, _0x2c409b);
-      })))["apply"](this, arguments);
+        }, v_188);
+      }))).apply(this, arguments);
     }
-    function _0x10afdd() {
-      var _0x56625c = _0x437ee4;
-      return _0x4be8cb["apply"](this, arguments);
+    function v_38() {
+      return v_39.apply(this, arguments);
     }
-    function _0x4be8cb() {
-      var _0xa5399b = _0x437ee4;
-      return (_0x4be8cb = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0xc7e59e() {
-        var _0xacffd4 = _0xa5399b;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x23f30e) {
-          var _0x335757 = _0xacffd4;
-          for (;;) switch (_0x23f30e["prev"] = _0x23f30e["next"]) {
-            case 0x0:
-              return _0x23f30e["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["LOCALCAMERALIST"], _0x442dec["b"]["POST"]));
-            case 0x1:
+    function v_39() {
+      return (v_39 = Object(v_11.a)(Object(v_10.a)().mark(function v_193() {
+        return Object(v_10.a)().wrap(function (arg_195) {
+          for (;;) switch (arg_195.prev = arg_195.next) {
+            case 0:
+              return arg_195.abrupt("return", Object(v_13.g)(v_12.LOCALCAMERALIST, v_13.b.POST));
+            case 1:
             case "end":
-              return _0x23f30e["stop"]();
+              return arg_195.stop();
           }
-        }, _0xc7e59e);
-      })))["apply"](this, arguments);
+        }, v_193);
+      }))).apply(this, arguments);
     }
-    function _0x492646(_0x49a10e) {
-      var _0x3e28d7 = _0x437ee4;
-      return _0xc551fc["apply"](this, arguments);
+    function v_40(arg_197) {
+      return v_41.apply(this, arguments);
     }
-    function _0xc551fc() {
-      var _0x52d7b9 = _0x437ee4;
-      return (_0xc551fc = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x3141da(_0x4ec141) {
-        var _0x10c79f = _0x52d7b9;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x5c74c0) {
-          var _0x2de43e = _0x10c79f;
-          for (;;) switch (_0x5c74c0["prev"] = _0x5c74c0["next"]) {
-            case 0x0:
-              return _0x5c74c0["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["LOCALCAMERAADD"], _0x442dec["b"]["POST"], _0x4ec141));
-            case 0x1:
+    function v_41() {
+      return (v_41 = Object(v_11.a)(Object(v_10.a)().mark(function v_200(arg_199) {
+        return Object(v_10.a)().wrap(function (arg_203) {
+          for (;;) switch (arg_203.prev = arg_203.next) {
+            case 0:
+              return arg_203.abrupt("return", Object(v_13.g)(v_12.LOCALCAMERAADD, v_13.b.POST, arg_199));
+            case 1:
             case "end":
-              return _0x5c74c0["stop"]();
+              return arg_203.stop();
           }
-        }, _0x3141da);
-      })))["apply"](this, arguments);
+        }, v_200);
+      }))).apply(this, arguments);
     }
-    function _0x3d257d(_0x5d84ba) {
-      var _0x5eb911 = _0x437ee4;
-      return _0x2ec4a3["apply"](this, arguments);
+    function v_42(arg_205) {
+      return v_43.apply(this, arguments);
     }
-    function _0x2ec4a3() {
-      var _0x28db81 = _0x437ee4;
-      return (_0x2ec4a3 = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x381f50(_0x445fb6) {
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x44d681) {
-          var _0xa862e3 = a79_0x1d35;
-          for (;;) switch (_0x44d681["prev"] = _0x44d681["next"]) {
-            case 0x0:
-              return _0x44d681["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["VIDEORECORDSETTING"], _0x442dec["b"]["POST"], _0x445fb6));
-            case 0x1:
+    function v_43() {
+      return (v_43 = Object(v_11.a)(Object(v_10.a)().mark(function v_208(arg_207) {
+        return Object(v_10.a)().wrap(function (arg_211) {
+          for (;;) switch (arg_211.prev = arg_211.next) {
+            case 0:
+              return arg_211.abrupt("return", Object(v_13.g)(v_12.VIDEORECORDSETTING, v_13.b.POST, arg_207));
+            case 1:
             case "end":
-              return _0x44d681["stop"]();
+              return arg_211.stop();
           }
-        }, _0x381f50);
-      })))["apply"](this, arguments);
+        }, v_208);
+      }))).apply(this, arguments);
     }
-    function _0x285f90(_0x50262d) {
-      var _0xe32da1 = _0x437ee4;
-      return _0xcfa104["apply"](this, arguments);
+    function v_44(arg_213) {
+      return v_45.apply(this, arguments);
     }
-    function _0xcfa104() {
-      var _0x2a37a7 = _0x437ee4;
-      return (_0xcfa104 = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x58d853(_0x552f0d) {
-        var _0x377d76 = _0x2a37a7;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x20bf0a) {
-          var _0x2412af = _0x377d76;
-          for (;;) switch (_0x20bf0a["prev"] = _0x20bf0a["next"]) {
-            case 0x0:
-              return _0x20bf0a["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["VIDEOEDIT"], _0x442dec["b"]["POST"], _0x552f0d));
-            case 0x1:
+    function v_45() {
+      return (v_45 = Object(v_11.a)(Object(v_10.a)().mark(function v_216(arg_215) {
+        return Object(v_10.a)().wrap(function (arg_219) {
+          for (;;) switch (arg_219.prev = arg_219.next) {
+            case 0:
+              return arg_219.abrupt("return", Object(v_13.g)(v_12.VIDEOEDIT, v_13.b.POST, arg_215));
+            case 1:
             case "end":
-              return _0x20bf0a["stop"]();
+              return arg_219.stop();
           }
-        }, _0x58d853);
-      })))["apply"](this, arguments);
+        }, v_216);
+      }))).apply(this, arguments);
     }
-    function _0x162b96(_0xc4e0c4) {
-      var _0x494555 = _0x437ee4;
-      return _0x4e14bc["apply"](this, arguments);
+    function v_46(arg_221) {
+      return v_47.apply(this, arguments);
     }
-    function _0x4e14bc() {
-      var _0x401e5e = _0x437ee4;
-      return (_0x4e14bc = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x3d96a6(_0x28b547) {
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x280200) {
-          var _0x2ad8a1 = a79_0x1d35;
-          for (;;) switch (_0x280200["prev"] = _0x280200["next"]) {
-            case 0x0:
-              return _0x280200["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["GETVIDEOSTATUS"], _0x442dec["b"]["POST"], _0x28b547));
-            case 0x1:
+    function v_47() {
+      return (v_47 = Object(v_11.a)(Object(v_10.a)().mark(function v_224(arg_223) {
+        return Object(v_10.a)().wrap(function (arg_227) {
+          for (;;) switch (arg_227.prev = arg_227.next) {
+            case 0:
+              return arg_227.abrupt("return", Object(v_13.g)(v_12.GETVIDEOSTATUS, v_13.b.POST, arg_223));
+            case 1:
             case "end":
-              return _0x280200["stop"]();
+              return arg_227.stop();
           }
-        }, _0x3d96a6);
-      })))["apply"](this, arguments);
+        }, v_224);
+      }))).apply(this, arguments);
     }
-    function _0x4a87f6(_0x24c8bf) {
-      var _0x27ba30 = _0x437ee4;
-      return _0x1c699c["apply"](this, arguments);
+    function v_48(arg_229) {
+      return v_49.apply(this, arguments);
     }
-    function _0x1c699c() {
-      var _0x26b7aa = _0x437ee4;
-      return (_0x1c699c = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x18ebb0(_0x358c58) {
-        var _0x2abad6 = _0x26b7aa;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x5f27ff) {
-          var _0x1b496a = _0x2abad6;
-          for (;;) switch (_0x5f27ff["prev"] = _0x5f27ff["next"]) {
-            case 0x0:
-              return _0x5f27ff["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["SETVIDEOSTOPORSTART"], _0x442dec["b"]["POST"], _0x358c58));
-            case 0x1:
+    function v_49() {
+      return (v_49 = Object(v_11.a)(Object(v_10.a)().mark(function v_232(arg_231) {
+        return Object(v_10.a)().wrap(function (arg_235) {
+          for (;;) switch (arg_235.prev = arg_235.next) {
+            case 0:
+              return arg_235.abrupt("return", Object(v_13.g)(v_12.SETVIDEOSTOPORSTART, v_13.b.POST, arg_231));
+            case 1:
             case "end":
-              return _0x5f27ff["stop"]();
+              return arg_235.stop();
           }
-        }, _0x18ebb0);
-      })))["apply"](this, arguments);
+        }, v_232);
+      }))).apply(this, arguments);
     }
-    function _0x26710b(_0x3633df) {
-      var _0x3c02f6 = _0x437ee4;
-      return _0x1f3727["apply"](this, arguments);
+    function v_50(arg_237) {
+      return v_51.apply(this, arguments);
     }
-    function _0x1f3727() {
-      var _0x5a6307 = _0x437ee4;
-      return (_0x1f3727 = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x888809(_0x45f047) {
-        var _0x86b105 = a79_0x1d35;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x364c63) {
-          var _0x4e906a = _0x86b105;
-          for (;;) switch (_0x364c63["prev"] = _0x364c63["next"]) {
-            case 0x0:
-              return _0x364c63["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["PTZCONTROL"], _0x442dec["b"]["POST"], _0x45f047));
-            case 0x1:
+    function v_51() {
+      return (v_51 = Object(v_11.a)(Object(v_10.a)().mark(function v_240(arg_239) {
+        return Object(v_10.a)().wrap(function (arg_243) {
+          for (;;) switch (arg_243.prev = arg_243.next) {
+            case 0:
+              return arg_243.abrupt("return", Object(v_13.g)(v_12.PTZCONTROL, v_13.b.POST, arg_239));
+            case 1:
             case "end":
-              return _0x364c63["stop"]();
+              return arg_243.stop();
           }
-        }, _0x888809);
-      })))["apply"](this, arguments);
+        }, v_240);
+      }))).apply(this, arguments);
     }
-    function _0x25f272(_0x91c01b) {
-      var _0xef24c4 = _0x437ee4;
-      return _0x4f99fc["apply"](this, arguments);
+    function v_52(arg_245) {
+      return v_53.apply(this, arguments);
     }
-    function _0x4f99fc() {
-      var _0x193f8f = _0x437ee4;
-      return (_0x4f99fc = Object(_0x5589e1["a"])(Object(_0x1bb807["a"])()["mark"](function _0x584ebe(_0x25dc98) {
-        var _0x4fd7a8 = _0x193f8f;
-        return Object(_0x1bb807["a"])()["wrap"](function (_0x4c1d92) {
-          var _0x17eaa5 = _0x4fd7a8;
-          for (;;) switch (_0x4c1d92["prev"] = _0x4c1d92["next"]) {
-            case 0x0:
-              return _0x4c1d92["abrupt"]("return", Object(_0x442dec["g"])(_0x554eb6["GETGB28181VIDEOLIST"], _0x442dec["b"]["POST"], _0x25dc98));
-            case 0x1:
+    function v_53() {
+      return (v_53 = Object(v_11.a)(Object(v_10.a)().mark(function v_248(arg_247) {
+        return Object(v_10.a)().wrap(function (arg_251) {
+          for (;;) switch (arg_251.prev = arg_251.next) {
+            case 0:
+              return arg_251.abrupt("return", Object(v_13.g)(v_12.GETGB28181VIDEOLIST, v_13.b.POST, arg_247));
+            case 1:
             case "end":
-              return _0x4c1d92["stop"]();
+              return arg_251.stop();
           }
-        }, _0x584ebe);
-      })))["apply"](this, arguments);
+        }, v_248);
+      }))).apply(this, arguments);
     }
   },
-  0xd1a: function (_0x397458, _0x1f7cd5, _0x357c0e) {
+  3354: function (arg_253, arg_254, arg_255) {
     'use strict';
 
-    var _0x4c7575 = a79_0x1610e9;
-    _0x357c0e["d"](_0x1f7cd5, "c", function () {
-      return _0xe425f2;
-    }), _0x357c0e["d"](_0x1f7cd5, "b", function () {
-      return _0x1da418;
-    }), _0x357c0e["d"](_0x1f7cd5, "a", function () {
-      return _0x59e623;
-    }), _0x357c0e["d"](_0x1f7cd5, "d", function () {
-      return _0x1c1a1d;
-    }), _0x357c0e("99af"), _0x357c0e("a15b"), _0x357c0e("d81d"), _0x357c0e("d3b7"), _0x357c0e("ac1f"), _0x357c0e("00b4"), _0x357c0e("25f0"), _0x357c0e("3ca3"), _0x357c0e("466d"), _0x357c0e("5319"), _0x357c0e("841c"), _0x357c0e("a573"), _0x357c0e("ddb0"), _0x357c0e("2b3d"), _0x357c0e("bf19"), _0x357c0e("9861"), _0x357c0e("88a7"), _0x357c0e("271a"), _0x357c0e("5494");
-    function _0x3ff0ab() {
-      var _0x19bb65 = _0x4c7575;
-      return "undefined" != typeof window && "https:" === window["location"]["protocol"];
+    arg_255.d(arg_254, "c", function () {
+      return v_258;
+    }), arg_255.d(arg_254, "b", function () {
+      return v_259;
+    }), arg_255.d(arg_254, "a", function () {
+      return v_260;
+    }), arg_255.d(arg_254, "d", function () {
+      return v_261;
+    }), arg_255("99af"), arg_255("a15b"), arg_255("d81d"), arg_255("d3b7"), arg_255("ac1f"), arg_255("00b4"), arg_255("25f0"), arg_255("3ca3"), arg_255("466d"), arg_255("5319"), arg_255("841c"), arg_255("a573"), arg_255("ddb0"), arg_255("2b3d"), arg_255("bf19"), arg_255("9861"), arg_255("88a7"), arg_255("271a"), arg_255("5494");
+    function v_256() {
+      return "undefined" != typeof window && "https:" === window.location.protocol;
     }
-    function _0x4c62a2(_0x596e72) {
-      var _0x2fd926 = _0x4c7575;
-      return String(_0x596e72 || "")["replace"](/\/+$/, "");
+    function v_257(arg_271) {
+      return String(arg_271 || "").replace(/\/+$/, "");
     }
-    function _0xe425f2(_0x421fe6, _0x238d67) {
-      var _0x23c6ea = _0x4c7575,
-        _0x4ef2f1 = _0x4c62a2(_0x421fe6 || window["location"]["host"])["replace"](/^(?:webrtcs?|https?):\/\//i, ""),
-        _0x536ca6 = _0x3ff0ab() ? "webrtcs" : "webrtc";
-      return ""["concat"](_0x536ca6, "://")["concat"](_0x4ef2f1, "/webrtcstream/")["concat"](encodeURIComponent(_0x238d67));
+    function v_258(arg_273, arg_274) {
+      var v_275 = v_257(arg_273 || window.location.host).replace(/^(?:webrtcs?|https?):\/\//i, ""),
+        v_276 = v_256() ? "webrtcs" : "webrtc";
+      return "".concat(v_276, "://").concat(v_275, "/webrtcstream/").concat(encodeURIComponent(arg_274));
     }
-    function _0x1da418(_0xaa3d13) {
-      var _0x33094d = _0x4c7575;
-      if ("string" != typeof _0xaa3d13 || "" === _0xaa3d13) return _0xaa3d13;
-      var _0x31ca9a = new URL(_0xaa3d13["replace"](/^\/+/, ""), ""["concat"](window["location"]["origin"], "/"));
-      return _0x3ff0ab() && "http:" === _0x31ca9a["protocol"] && _0x31ca9a["host"] === window["location"]["host"] && (_0x31ca9a["protocol"] = "https:"), _0x31ca9a["toString"]();
+    function v_259(arg_281) {
+      if ("string" != typeof arg_281 || "" === arg_281) return arg_281;
+      var v_282 = new URL(arg_281.replace(/^\/+/, ""), "".concat(window.location.origin, "/"));
+      return v_256() && "http:" === v_282.protocol && v_282.host === window.location.host && (v_282.protocol = "https:"), v_282.toString();
     }
-    function _0x59e623(_0x338d54, _0x5748e7) {
-      var _0x2de83d = _0x4c7575,
-        _0x2fb848 = String(_0x5748e7 || "")["split"]("/")["map"](encodeURIComponent)["join"]("/"),
-        _0x459672 = "hdl/"["concat"](_0x2fb848, ".flv"),
-        _0x5b5816 = _0x4c62a2(_0x338d54);
-      return !_0x3ff0ab() || /^https:\/\//i["test"](_0x5b5816) ? ""["concat"](_0x5b5816, "/")["concat"](_0x459672) : ""["concat"](window["location"]["origin"], "/gb28181/")["concat"](_0x459672);
+    function v_260(arg_285, arg_286) {
+      var v_287 = String(arg_286 || "").split("/").map(encodeURIComponent).join("/"),
+        v_288 = "hdl/".concat(v_287, ".flv"),
+        v_289 = v_257(arg_285);
+      return !v_256() || /^https:\/\//i.test(v_289) ? "".concat(v_289, "/").concat(v_288) : "".concat(window.location.origin, "/gb28181/").concat(v_288);
     }
-    function _0x1c1a1d(_0x1023e5) {
-      var _0x175354 = _0x4c7575;
-      if (!_0x3ff0ab() || "string" != typeof _0x1023e5 || !/^http:\/\//i["test"](_0x1023e5)) return _0x1023e5;
+    function v_261(arg_295) {
+      if (!v_256() || "string" != typeof arg_295 || !/^http:\/\//i.test(arg_295)) return arg_295;
       try {
-        var _0x54f2f4 = new URL(_0x1023e5),
-          _0x1143d6 = _0x54f2f4["pathname"]["match"](/\/hdl\/(.+?\.flv)$/i);
-        return _0x1143d6 ? ""["concat"](window["location"]["origin"], "/gb28181/hdl/")["concat"](_0x1143d6[0x1])["concat"](_0x54f2f4["search"]) : _0x1023e5;
-      } catch (_0x113784) {
-        return _0x1023e5;
+        var v_296 = new URL(arg_295),
+          v_297 = v_296.pathname.match(/\/hdl\/(.+?\.flv)$/i);
+        return v_297 ? "".concat(window.location.origin, "/gb28181/hdl/").concat(v_297[1]).concat(v_296.search) : arg_295;
+      } catch (v_301) {
+        return arg_295;
       }
     }
   },
-  0x237d: function (_0x120a1f, _0x4ced93, _0xed40cc) {
+  9085: function (arg_303, arg_304, arg_305) {
     'use strict';
 
-    var _0x1198bf = a79_0x1610e9;
-    _0xed40cc("03ddc");
+    arg_305("03ddc");
   },
-  "91b8": function (_0x312911, _0x5894da, _0x35121b) {
+  "91b8": function (arg_309, arg_310, arg_311) {
     'use strict';
 
-    var _0x17d7e0 = a79_0x1610e9;
-    _0x35121b["r"](_0x5894da), _0x35121b("caad"), _0x35121b("b0c0"), _0x35121b("2532");
-    var _0x12e606 = _0x35121b("c7eb"),
-      _0x1f116b = _0x35121b("1da1"),
-      _0xad5de8 = _0x35121b("5530"),
-      _0x35d824 = (_0x35121b("d9e2"), _0x35121b("4de4"), _0x35121b("7db0"), _0x35121b("d81d"), _0x35121b("14d9"), _0x35121b("fb6a"), _0x35121b("a9e3"), _0x35121b("d3b7"), _0x35121b("25f0"), _0x35121b("6062"), _0x35121b("1e70"), _0x35121b("79a4"), _0x35121b("c1a1"), _0x35121b("8b00"), _0x35121b("a4e7"), _0x35121b("1e5a"), _0x35121b("72c3"), _0x35121b("3ca3"), _0x35121b("4d90"), _0x35121b("498a"), _0x35121b("0643"), _0x35121b("2382"), _0x35121b("fffc"), _0x35121b("4e3e"), _0x35121b("a573"), _0x35121b("159b"), _0x35121b("ddb0"), _0x35121b("2a48")),
-      _0x1a81c8 = _0x35121b("2f62"),
-      _0x44201f = _0x35121b("3354"),
-      _0x36b808 = _0x35121b("1d40"),
-      _0x2fc203 = {
-        "name": "VideoManager",
-        "i18n": _0x35121b("89fe"),
-        "components": {},
-        "data": function () {
-          var _0x494f92 = _0x17d7e0;
+    arg_311.r(arg_310), arg_311("caad"), arg_311("b0c0"), arg_311("2532");
+    var v_312 = arg_311("c7eb"),
+      v_313 = arg_311("1da1"),
+      v_314 = arg_311("5530"),
+      v_315 = (arg_311("d9e2"), arg_311("4de4"), arg_311("7db0"), arg_311("d81d"), arg_311("14d9"), arg_311("fb6a"), arg_311("a9e3"), arg_311("d3b7"), arg_311("25f0"), arg_311("6062"), arg_311("1e70"), arg_311("79a4"), arg_311("c1a1"), arg_311("8b00"), arg_311("a4e7"), arg_311("1e5a"), arg_311("72c3"), arg_311("3ca3"), arg_311("4d90"), arg_311("498a"), arg_311("0643"), arg_311("2382"), arg_311("fffc"), arg_311("4e3e"), arg_311("a573"), arg_311("159b"), arg_311("ddb0"), arg_311("2a48")),
+      v_316 = arg_311("2f62"),
+      v_317 = arg_311("3354"),
+      v_318 = arg_311("1d40"),
+      v_319 = {
+        name: "VideoManager",
+        i18n: arg_311("89fe"),
+        components: {},
+        data: function () {
           return {
-            "editVisible": !0x1,
-            "AddForm": this["$form"]["createForm"](this),
-            "EditForm": this["$form"]["createForm"](this),
-            "radioValue": 0x1,
-            "visible": !0x1,
-            "addVisible": !0x1,
-            "messageShowLoad": !0x1,
-            "videoList": [],
-            "analysisModelList": [],
-            "loadingAnalysisModels": !0x1,
-            "savingEditVideo": !0x1,
-            "editAnalysisModels": [],
-            "editUuid": "",
-            "IsRecord": !0x1,
-            "localCameraVisible": !0x1,
-            "loadingLocalCameras": !0x1,
-            "addingLocalCamera": !0x1,
-            "localCameraList": [],
-            "localCameraForm": this["$form"]["createForm"](this),
-            "selectedLocalDevice": null,
-            "localCameraNameEdited": !0x1,
-            "localRecordEnabled": !0x1,
-            "localResolutionOptions": ["320x240", "640x480", "1280x720", "1920x1080"],
-            "localCameraColumns": [{
-              "width": "68%",
-              "dataIndex": "name",
-              "scopedSlots": {
-                "customRender": "deviceName",
-                "title": "configComponent.video.LocalCameraDeviceName"
+            editVisible: !1,
+            AddForm: this.$form.createForm(this),
+            EditForm: this.$form.createForm(this),
+            radioValue: 1,
+            visible: !1,
+            addVisible: !1,
+            messageShowLoad: !1,
+            videoList: [],
+            analysisModelList: [],
+            loadingAnalysisModels: !1,
+            savingEditVideo: !1,
+            editAnalysisModels: [],
+            editUuid: "",
+            IsRecord: !1,
+            localCameraVisible: !1,
+            loadingLocalCameras: !1,
+            addingLocalCamera: !1,
+            localCameraList: [],
+            localCameraForm: this.$form.createForm(this),
+            selectedLocalDevice: null,
+            localCameraNameEdited: !1,
+            localRecordEnabled: !1,
+            localResolutionOptions: ["320x240", "640x480", "1280x720", "1920x1080"],
+            localCameraColumns: [{
+              width: "68%",
+              dataIndex: "name",
+              scopedSlots: {
+                customRender: "deviceName",
+                title: "configComponent.video.LocalCameraDeviceName"
               }
             }, {
-              "width": "32%",
-              "dataIndex": "path",
-              "scopedSlots": {
-                "customRender": "devicePath",
-                "title": "configComponent.video.LocalCameraDevicePath"
-              }
-            }],
-            "columns": [{
-              "width": "10%",
-              "slotName": "configComponent.video.TableVideoName",
-              "scopedSlots": {
-                "customRender": "Name",
-                "title": "configComponent.video.TableVideoName"
-              },
-              "dataIndex": "Name"
-            }, {
-              "slotName": "configComponent.video.TableVideoIP",
-              "width": "10%",
-              "scopedSlots": {
-                "customRender": "IP",
-                "title": "configComponent.video.TableVideoIP"
-              },
-              "dataIndex": "ip"
-            }, {
-              "slotName": "configComponent.video.TableVideoPort",
-              "width": "5%",
-              "scopedSlots": {
-                "customRender": "Port",
-                "title": "configComponent.video.TableVideoPort"
-              },
-              "dataIndex": "port"
-            }, {
-              "slotName": "configComponent.video.GBCode",
-              "width": "13%",
-              "scopedSlots": {
-                "customRender": "GBCode",
-                "title": "configComponent.video.GBCode"
-              },
-              "dataIndex": "GBCode"
-            }, {
-              "slotName": "configComponent.video.TableVideoUser",
-              "width": "10%",
-              "scopedSlots": {
-                "customRender": "User",
-                "title": "configComponent.video.TableVideoUser"
-              },
-              "dataIndex": "user"
-            }, {
-              "slotName": "configComponent.video.TableVideoPassword",
-              "width": "10%",
-              "scopedSlots": {
-                "customRender": "Password",
-                "title": "configComponent.video.TableVideoPassword"
-              },
-              "dataIndex": "password"
-            }, {
-              "slotName": "configComponent.video.TableVideoStatus",
-              "width": "5%",
-              "scopedSlots": {
-                "customRender": "Status",
-                "title": "configComponent.video.TableVideoStatus"
-              },
-              "dataIndex": "status"
-            }, {
-              "slotName": "VideoAI.channelModels",
-              "width": "22%",
-              "scopedSlots": {
-                "customRender": "Models",
-                "title": "VideoAI.channelModels"
-              }
-            }, {
-              "slotName": "configComponent.video.TableVideoOpt",
-              "width": "20%",
-              "scopedSlots": {
-                "customRender": "Opt",
-                "title": "configComponent.video.TableVideoOpt"
+              width: "32%",
+              dataIndex: "path",
+              scopedSlots: {
+                customRender: "devicePath",
+                title: "configComponent.video.LocalCameraDevicePath"
               }
             }],
-            "pagination": {
-              "pageSize": 0xf,
-              "showSizeChanger": !0x0
+            columns: [{
+              width: "10%",
+              slotName: "configComponent.video.TableVideoName",
+              scopedSlots: {
+                customRender: "Name",
+                title: "configComponent.video.TableVideoName"
+              },
+              dataIndex: "Name"
+            }, {
+              slotName: "configComponent.video.TableVideoIP",
+              width: "10%",
+              scopedSlots: {
+                customRender: "IP",
+                title: "configComponent.video.TableVideoIP"
+              },
+              dataIndex: "ip"
+            }, {
+              slotName: "configComponent.video.TableVideoPort",
+              width: "5%",
+              scopedSlots: {
+                customRender: "Port",
+                title: "configComponent.video.TableVideoPort"
+              },
+              dataIndex: "port"
+            }, {
+              slotName: "configComponent.video.GBCode",
+              width: "13%",
+              scopedSlots: {
+                customRender: "GBCode",
+                title: "configComponent.video.GBCode"
+              },
+              dataIndex: "GBCode"
+            }, {
+              slotName: "configComponent.video.TableVideoUser",
+              width: "10%",
+              scopedSlots: {
+                customRender: "User",
+                title: "configComponent.video.TableVideoUser"
+              },
+              dataIndex: "user"
+            }, {
+              slotName: "configComponent.video.TableVideoPassword",
+              width: "10%",
+              scopedSlots: {
+                customRender: "Password",
+                title: "configComponent.video.TableVideoPassword"
+              },
+              dataIndex: "password"
+            }, {
+              slotName: "configComponent.video.TableVideoStatus",
+              width: "5%",
+              scopedSlots: {
+                customRender: "Status",
+                title: "configComponent.video.TableVideoStatus"
+              },
+              dataIndex: "status"
+            }, {
+              slotName: "VideoAI.channelModels",
+              width: "22%",
+              scopedSlots: {
+                customRender: "Models",
+                title: "VideoAI.channelModels"
+              }
+            }, {
+              slotName: "configComponent.video.TableVideoOpt",
+              width: "20%",
+              scopedSlots: {
+                customRender: "Opt",
+                title: "configComponent.video.TableVideoOpt"
+              }
+            }],
+            pagination: {
+              pageSize: 15,
+              showSizeChanger: !0
             }
           };
         },
-        "computed": Object(_0xad5de8["a"])(Object(_0xad5de8["a"])({}, Object(_0x1a81c8["e"])("setting", ["videoServer"])), {}, {
-          "enabledAnalysisModels": function () {
-            var _0x234139 = _0x17d7e0;
-            return this["analysisModelList"]["filter"](function (_0x23b729) {
-              var _0x1a87db = _0x234139;
-              return _0x23b729["enabled"];
+        computed: Object(v_314.a)(Object(v_314.a)({}, Object(v_316.e)("setting", ["videoServer"])), {}, {
+          enabledAnalysisModels: function () {
+            return this.analysisModelList.filter(function (arg_337) {
+              return arg_337.enabled;
             });
           }
         }),
-        "authorize": {
-          "delVideo": "delete"
+        authorize: {
+          delVideo: "delete"
         },
-        "mounted": function () {
-          var _0x44e58c = _0x17d7e0;
-          this["getSystemVideoList"](), this["loadAnalysisModels"](), this["_justMounted"] = !0x0;
+        mounted: function () {
+          this.getSystemVideoList(), this.loadAnalysisModels(), this._justMounted = !0;
         },
-        "activated": function () {
-          var _0x4d4d9b = _0x17d7e0,
-            _0x225aa6 = this;
-          this["_justMounted"] ? this["_justMounted"] = !0x1 : this["loadAnalysisModels"]()["then"](function () {
-            var _0x2a4117 = _0x4d4d9b;
-            return _0x225aa6["getSystemVideoList"]();
+        activated: function () {
+          var v_339 = this;
+          this._justMounted ? this._justMounted = !1 : this.loadAnalysisModels().then(function () {
+            return v_339.getSystemVideoList();
           });
         },
-        "created": function () {},
-        "watch": {},
-        "methods": {
-          "validateEditIp": function (_0x2c0c2a, _0x4dd0c1, _0x46ecba) {
-            var _0x4cf43e = _0x17d7e0;
-            0x0 !== (this["EditForm"]["getFieldValue"]("RtspUrl") || "")["indexOf"]("localcam://") ? null != _0x4dd0c1 && "" !== String(_0x4dd0c1)["trim"]() ? _0x46ecba() : _0x46ecba(new Error(this["$t"]("configComponent.video.TableVideoIP") + " is required")) : _0x46ecba();
+        created: function () {},
+        watch: {},
+        methods: {
+          validateEditIp: function (arg_341, arg_342, arg_343) {
+            0 !== (this.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") ? null != arg_342 && "" !== String(arg_342).trim() ? arg_343() : arg_343(new Error(this.$t("configComponent.video.TableVideoIP") + " is required")) : arg_343();
           },
-          "validateEditPort": function (_0xb7632d, _0x5b204c, _0x41c36f) {
-            var _0x543e41 = _0x17d7e0;
-            0x0 !== (this["EditForm"]["getFieldValue"]("RtspUrl") || "")["indexOf"]("localcam://") ? null != _0x5b204c && "" !== String(_0x5b204c)["trim"]() ? _0x41c36f() : _0x41c36f(new Error(this["$t"]("configComponent.video.TableVideoPort") + " is required")) : _0x41c36f();
+          validateEditPort: function (arg_347, arg_348, arg_349) {
+            0 !== (this.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") ? null != arg_348 && "" !== String(arg_348).trim() ? arg_349() : arg_349(new Error(this.$t("configComponent.video.TableVideoPort") + " is required")) : arg_349();
           },
-          "onGBEnableChange": function (_0x2ebf49, _0xfa5816) {
-            var _0x2ca4fb = _0x17d7e0;
-            if (_0x2ebf49) {
-              var _0x43007a = "edit" === _0xfa5816 ? this["EditForm"] : this["AddForm"];
-              _0x43007a && _0x43007a["getFieldValue"] && _0x43007a["getFieldValue"]("GBCode") || this["genGBCode"](_0xfa5816);
+          onGBEnableChange: function (arg_353, arg_354) {
+            if (arg_353) {
+              var v_355 = "edit" === arg_354 ? this.EditForm : this.AddForm;
+              v_355 && v_355.getFieldValue && v_355.getFieldValue("GBCode") || this.genGBCode(arg_354);
             }
           },
-          "genGBCode": function (_0x2d3891) {
-            var _0x4d035a = _0x17d7e0,
-              _0x1f6299 = this;
-            Object(_0x36b808["o"])()["then"](function (_0x27502a) {
-              var _0x559e1f = _0x4d035a;
-              if (0x0 == _0x27502a["data"]["code"] && _0x27502a["data"]["result"]) {
-                var _0x141af4 = _0x27502a["data"]["result"]["codePrefix"] || "";
-                if (0xd == _0x141af4["length"]) {
-                  var _0x247b22 = {};
-                  _0x1f6299["videoList"]["forEach"](function (_0xa3bc38) {
-                    var _0x400b7f = _0x559e1f;
-                    _0xa3bc38["GBCode"] && (_0x247b22[_0xa3bc38["GBCode"]] = !0x0);
+          genGBCode: function (arg_359) {
+            var v_360 = this;
+            Object(v_318.o)().then(function (arg_363) {
+              if (0 == arg_363.data.code && arg_363.data.result) {
+                var v_364 = arg_363.data.result.codePrefix || "";
+                if (13 == v_364.length) {
+                  var v_365 = {};
+                  v_360.videoList.forEach(function (arg_375) {
+                    arg_375.GBCode && (v_365[arg_375.GBCode] = !0);
                   });
-                  for (var _0x759d83 = "", _0x6e305c = 0x0; _0x6e305c < 0x32; _0x6e305c++) {
-                    var _0x35d370 = String(Math["floor"](0x989680 * Math["random"]()))["padStart"](0x7, "0");
-                    if (!_0x247b22[_0x759d83 = _0x141af4 + _0x35d370]) break;
+                  for (var v_366 = "", v_367 = 0; v_367 < 50; v_367++) {
+                    var v_368 = String(Math.floor(10000000 * Math.random())).padStart(7, "0");
+                    if (!v_365[v_366 = v_364 + v_368]) break;
                   }
-                  ("edit" === _0x2d3891 ? _0x1f6299["EditForm"] : _0x1f6299["AddForm"])["setFieldsValue"]({
-                    "GBCode": _0x759d83
+                  ("edit" === arg_359 ? v_360.EditForm : v_360.AddForm).setFieldsValue({
+                    GBCode: v_366
                   });
-                } else _0x1f6299["$message"]["error"](_0x1f6299["$t"]("configComponent.video.GBPrefixInvalid"), 0x3);
-              } else _0x1f6299["$message"]["error"](_0x1f6299["$t"]("configComponent.video.GBGenFail"), 0x3);
-            })["catch"](function (_0x46b423) {
-              var _0x1435b2 = _0x4d035a;
-              _0x1f6299["$message"]["error"](_0x1f6299["$t"]("loginPage.serverError"), 0x3);
+                } else v_360.$message.error(v_360.$t("configComponent.video.GBPrefixInvalid"), 3);
+              } else v_360.$message.error(v_360.$t("configComponent.video.GBGenFail"), 3);
+            }).catch(function (arg_377) {
+              v_360.$message.error(v_360.$t("loginPage.serverError"), 3);
             });
           },
-          "loadAnalysisModels": function () {
-            var _0x49aea4 = _0x17d7e0,
-              _0x3773c1 = this;
-            return Object(_0x1f116b["a"])(Object(_0x12e606["a"])()["mark"](function _0x27c2c1() {
-              var _0x224c85 = _0x49aea4,
-                _0x425fdd;
-              return Object(_0x12e606["a"])()["wrap"](function (_0x5cec94) {
-                var _0x1c780e = _0x224c85;
-                for (;;) switch (_0x5cec94["prev"] = _0x5cec94["next"]) {
-                  case 0x0:
-                    return _0x3773c1["loadingAnalysisModels"] = !0x0, _0x5cec94["prev"] = 0x1, _0x5cec94["next"] = 0x4, Object(_0x35d824["p"])();
-                  case 0x4:
-                    if ((_0x425fdd = _0x5cec94["sent"])["data"] && 0x0 === _0x425fdd["data"]["code"]) {
-                      _0x5cec94["next"] = 0x8;
+          loadAnalysisModels: function () {
+            var v_379 = this;
+            return Object(v_313.a)(Object(v_312.a)().mark(function v_381() {
+              var v_382;
+              return Object(v_312.a)().wrap(function (arg_385) {
+                for (;;) switch (arg_385.prev = arg_385.next) {
+                  case 0:
+                    return v_379.loadingAnalysisModels = !0, arg_385.prev = 1, arg_385.next = 4, Object(v_315.p)();
+                  case 4:
+                    if ((v_382 = arg_385.sent).data && 0 === v_382.data.code) {
+                      arg_385.next = 8;
                       break;
                     }
-                    return _0x3773c1["$message"]["error"](_0x425fdd["data"] && _0x425fdd["data"]["msg"] ? _0x425fdd["data"]["msg"] : _0x3773c1["$t"]("VideoAI.operationFailed")), _0x5cec94["abrupt"]("return");
-                  case 0x8:
-                    _0x3773c1["analysisModelList"] = _0x425fdd["data"]["list"] || [], _0x3773c1["applyDefaultChannelModels"](), _0x5cec94["next"] = 0xf;
+                    return v_379.$message.error(v_382.data && v_382.data.msg ? v_382.data.msg : v_379.$t("VideoAI.operationFailed")), arg_385.abrupt("return");
+                  case 8:
+                    v_379.analysisModelList = v_382.data.list || [], v_379.applyDefaultChannelModels(), arg_385.next = 15;
                     break;
-                  case 0xc:
-                    _0x5cec94["prev"] = 0xc, _0x5cec94["t0"] = _0x5cec94["catch"](0x1), _0x3773c1["$message"]["error"](_0x3773c1["$t"]("VideoAI.operationFailed"));
-                  case 0xf:
-                    return _0x5cec94["prev"] = 0xf, _0x3773c1["loadingAnalysisModels"] = !0x1, _0x5cec94["finish"](0xf);
-                  case 0x12:
+                  case 12:
+                    arg_385.prev = 12, arg_385.t0 = arg_385.catch(1), v_379.$message.error(v_379.$t("VideoAI.operationFailed"));
+                  case 15:
+                    return arg_385.prev = 15, v_379.loadingAnalysisModels = !1, arg_385.finish(15);
+                  case 18:
                   case "end":
-                    return _0x5cec94["stop"]();
+                    return arg_385.stop();
                 }
-              }, _0x27c2c1, null, [[0x1, 0xc, 0xf, 0x12]]);
+              }, v_381, null, [[1, 12, 15, 18]]);
             }))();
           },
-          "applyDefaultChannelModels": function () {
-            var _0xe58453 = _0x17d7e0,
-              _0x36fd5d = this,
-              _0x4c34e7 = this["enabledAnalysisModels"]["map"](function (_0x1954f) {
-                var _0x4104f5 = _0xe58453;
-                return _0x1954f["name"];
+          applyDefaultChannelModels: function () {
+            var v_387 = this,
+              v_388 = this.enabledAnalysisModels.map(function (arg_391) {
+                return arg_391.name;
               });
-            this["videoList"]["forEach"](function (_0x83cd5e) {
-              var _0x5b3e2a = _0xe58453;
-              _0x83cd5e["AnalysisModelsConfigured"] || _0x36fd5d["$set"](_0x83cd5e, "AnalysisModels", _0x4c34e7["slice"]());
+            this.videoList.forEach(function (arg_393) {
+              arg_393.AnalysisModelsConfigured || v_387.$set(arg_393, "AnalysisModels", v_388.slice());
             });
           },
-          "updateChannelModelSelection": function (_0x1f9060, _0x49b433) {
-            var _0x2d705a = _0x17d7e0;
-            this["$set"](_0x1f9060, "AnalysisModels", _0x49b433["slice"]());
+          updateChannelModelSelection: function (arg_395, arg_396) {
+            this.$set(arg_395, "AnalysisModels", arg_396.slice());
           },
-          "saveChannelModels": function (_0x2992ee, _0x3be583) {
-            var _0x8d5d1b = _0x17d7e0,
-              _0x13de2a = arguments,
-              _0x38b628 = this;
-            return Object(_0x1f116b["a"])(Object(_0x12e606["a"])()["mark"](function _0x136501() {
-              var _0x17d034, _0x2396f3, _0x12602d, _0x1003e8, _0x1f0117;
-              return Object(_0x12e606["a"])()["wrap"](function (_0x360256) {
-                var _0x1cc9d7 = a79_0x1d35;
-                for (;;) switch (_0x360256["prev"] = _0x360256["next"]) {
-                  case 0x0:
-                    return _0x17d034 = !(_0x13de2a["length"] > 0x2 && void 0x0 !== _0x13de2a[0x2]) || _0x13de2a[0x2], _0x2396f3 = new Set(_0x38b628["enabledAnalysisModels"]["map"](function (_0x5ac3de) {
-                      var _0x4c495d = _0x1cc9d7;
-                      return _0x5ac3de["name"];
-                    })), _0x12602d = (_0x3be583 || [])["filter"](function (_0xeb90d1) {
-                      var _0x20e4bc = _0x1cc9d7;
-                      return _0x2396f3["has"](_0xeb90d1);
-                    }), _0x360256["prev"] = 0x3, _0x360256["next"] = 0x6, Object(_0x35d824["l"])({
-                      "uuid": _0x2992ee,
-                      "models": _0x12602d
+          saveChannelModels: function (arg_399, arg_400) {
+            var v_401 = arguments,
+              v_402 = this;
+            return Object(v_313.a)(Object(v_312.a)().mark(function v_407() {
+              var v_408, v_409, v_410, v_411, v_412;
+              return Object(v_312.a)().wrap(function (arg_419) {
+                for (;;) switch (arg_419.prev = arg_419.next) {
+                  case 0:
+                    return v_408 = !(v_401.length > 2 && void 0 !== v_401[2]) || v_401[2], v_409 = new Set(v_402.enabledAnalysisModels.map(function (arg_421) {
+                      return arg_421.name;
+                    })), v_410 = (arg_400 || []).filter(function (arg_423) {
+                      return v_409.has(arg_423);
+                    }), arg_419.prev = 3, arg_419.next = 6, Object(v_315.l)({
+                      uuid: arg_399,
+                      models: v_410
                     });
-                  case 0x6:
-                    if (!(_0x1003e8 = _0x360256["sent"])["data"] || 0x0 !== _0x1003e8["data"]["code"]) {
-                      _0x360256["next"] = 0xe;
+                  case 6:
+                    if (!(v_411 = arg_419.sent).data || 0 !== v_411.data.code) {
+                      arg_419.next = 14;
                       break;
                     }
-                    return (_0x1f0117 = _0x38b628["videoList"]["find"](function (_0x2b9151) {
-                      return _0x2b9151["uuid"] === _0x2992ee;
-                    })) && (_0x38b628["$set"](_0x1f0117, "AnalysisModels", _0x12602d["slice"]()), _0x38b628["$set"](_0x1f0117, "SavedAnalysisModels", _0x12602d["slice"]()), _0x38b628["$set"](_0x1f0117, "AnalysisModelsConfigured", !0x0)), _0x17d034 && _0x38b628["$message"]["success"](_0x38b628["$t"]("VideoAI.saveSuccess")), _0x360256["abrupt"]("return", !0x0);
-                  case 0xe:
-                    _0x38b628["$message"]["error"](_0x1003e8["data"] && _0x1003e8["data"]["msg"] ? _0x1003e8["data"]["msg"] : _0x38b628["$t"]("VideoAI.operationFailed"));
-                  case 0xf:
-                    _0x360256["next"] = 0x14;
+                    return (v_412 = v_402.videoList.find(function (arg_425) {
+                      return arg_425.uuid === arg_399;
+                    })) && (v_402.$set(v_412, "AnalysisModels", v_410.slice()), v_402.$set(v_412, "SavedAnalysisModels", v_410.slice()), v_402.$set(v_412, "AnalysisModelsConfigured", !0)), v_408 && v_402.$message.success(v_402.$t("VideoAI.saveSuccess")), arg_419.abrupt("return", !0);
+                  case 14:
+                    v_402.$message.error(v_411.data && v_411.data.msg ? v_411.data.msg : v_402.$t("VideoAI.operationFailed"));
+                  case 15:
+                    arg_419.next = 20;
                     break;
-                  case 0x11:
-                    _0x360256["prev"] = 0x11, _0x360256["t0"] = _0x360256["catch"](0x3), _0x38b628["$message"]["error"](_0x38b628["$t"]("VideoAI.operationFailed"));
-                  case 0x14:
-                    return _0x360256["abrupt"]("return", !0x1);
-                  case 0x15:
+                  case 17:
+                    arg_419.prev = 17, arg_419.t0 = arg_419.catch(3), v_402.$message.error(v_402.$t("VideoAI.operationFailed"));
+                  case 20:
+                    return arg_419.abrupt("return", !1);
+                  case 21:
                   case "end":
-                    return _0x360256["stop"]();
+                    return arg_419.stop();
                 }
-              }, _0x136501, null, [[0x3, 0x11]]);
+              }, v_407, null, [[3, 17]]);
             }))();
           },
-          "goToEdit": function (_0x5a10d9) {
-            var _0x3892cc = _0x17d7e0;
-            this["editUuid"] = _0x5a10d9["uuid"];
-            var _0x301f42 = this;
-            this["editVisible"] = !0x0, this["loadAnalysisModels"](), this["IsRecord"] = _0x5a10d9["IsRecord"], this["editAnalysisModels"] = (_0x5a10d9["AnalysisModels"] || [])["slice"](), this["$message"]["loading"](this["$t"]("monitor.loading"), 0.5), setTimeout(function () {
-              var _0x345ea6 = _0x3892cc;
-              _0x301f42["EditForm"]["setFieldsValue"]({
-                "name": _0x5a10d9["Name"],
-                "ip": _0x5a10d9["ip"],
-                "port": _0x5a10d9["port"]["toString"](),
-                "user": _0x5a10d9["user"],
-                "password": _0x5a10d9["password"],
-                "RtspUrl": _0x5a10d9["url"],
-                "RecordInter": _0x5a10d9["RecordInter"]["toString"](),
-                "GBCode": _0x5a10d9["GBCode"],
-                "GBEnable": 0x1 === _0x5a10d9["GBEnable"],
-                "GBCodec": _0x5a10d9["GBCodec"] || "h264"
+          goToEdit: function (arg_427) {
+            this.editUuid = arg_427.uuid;
+            var v_428 = this;
+            this.editVisible = !0, this.loadAnalysisModels(), this.IsRecord = arg_427.IsRecord, this.editAnalysisModels = (arg_427.AnalysisModels || []).slice(), this.$message.loading(this.$t("monitor.loading"), 0.5), setTimeout(function () {
+              v_428.EditForm.setFieldsValue({
+                name: arg_427.Name,
+                ip: arg_427.ip,
+                port: arg_427.port.toString(),
+                user: arg_427.user,
+                password: arg_427.password,
+                RtspUrl: arg_427.url,
+                RecordInter: arg_427.RecordInter.toString(),
+                GBCode: arg_427.GBCode,
+                GBEnable: 1 === arg_427.GBEnable,
+                GBCodec: arg_427.GBCodec || "h264"
               });
-            }, 0x1f4);
+            }, 500);
           },
-          "editVideoAction": function () {
-            var _0x49cea5 = _0x17d7e0,
-              _0x167f52 = this,
-              _0x4289c4 = this;
-            this["EditForm"]["validateFields"](function (_0x493540) {
-              var _0xc94b2e = _0x49cea5;
-              if (!_0x493540) {
-                if (_0x167f52["EditForm"]["getFieldValue"]("GBEnable") && !_0x167f52["EditForm"]["getFieldValue"]("GBCode")) return void _0x4289c4["$message"]["warning"](_0x4289c4["$t"]("configComponent.video.GBCodeRequired"), 0x3);
-                _0x4289c4["savingEditVideo"] = !0x0;
-                var _0x79fd8e = {
-                  "uuid": _0x4289c4["editUuid"],
-                  "data": {
-                    "name": _0x167f52["EditForm"]["getFieldValue"]("name"),
-                    "ip": _0x167f52["EditForm"]["getFieldValue"]("ip") || "",
-                    "port": parseInt(_0x167f52["EditForm"]["getFieldValue"]("port")) || 0x0,
-                    "user": _0x167f52["EditForm"]["getFieldValue"]("user"),
-                    "password": _0x167f52["EditForm"]["getFieldValue"]("password"),
-                    "StreamURL": _0x167f52["EditForm"]["getFieldValue"]("RtspUrl"),
-                    "IsRecord": _0x167f52["EditForm"]["getFieldValue"]("IsRecord") ? 0x1 : 0x2,
-                    "RecordInter": parseInt(_0x167f52["EditForm"]["getFieldValue"]("RecordInter")),
-                    "GBCode": _0x167f52["EditForm"]["getFieldValue"]("GBCode") || "",
-                    "GBEnable": _0x167f52["EditForm"]["getFieldValue"]("GBEnable") ? 0x1 : 0x0,
-                    "GBCodec": _0x167f52["EditForm"]["getFieldValue"]("GBCodec") || "h264"
+          editVideoAction: function () {
+            var v_431 = this,
+              v_432 = this;
+            this.EditForm.validateFields(function (arg_435) {
+              if (!arg_435) {
+                if (v_431.EditForm.getFieldValue("GBEnable") && !v_431.EditForm.getFieldValue("GBCode")) return void v_432.$message.warning(v_432.$t("configComponent.video.GBCodeRequired"), 3);
+                v_432.savingEditVideo = !0;
+                var v_436 = {
+                  uuid: v_432.editUuid,
+                  data: {
+                    name: v_431.EditForm.getFieldValue("name"),
+                    ip: v_431.EditForm.getFieldValue("ip") || "",
+                    port: parseInt(v_431.EditForm.getFieldValue("port")) || 0,
+                    user: v_431.EditForm.getFieldValue("user"),
+                    password: v_431.EditForm.getFieldValue("password"),
+                    StreamURL: v_431.EditForm.getFieldValue("RtspUrl"),
+                    IsRecord: v_431.EditForm.getFieldValue("IsRecord") ? 1 : 2,
+                    RecordInter: parseInt(v_431.EditForm.getFieldValue("RecordInter")),
+                    GBCode: v_431.EditForm.getFieldValue("GBCode") || "",
+                    GBEnable: v_431.EditForm.getFieldValue("GBEnable") ? 1 : 0,
+                    GBCodec: v_431.EditForm.getFieldValue("GBCodec") || "h264"
                   }
                 };
-                Object(_0x35d824["r"])(_0x79fd8e)["then"](function () {
-                  var _0x5b6689 = _0xc94b2e,
-                    _0xd1887e = Object(_0x1f116b["a"])(Object(_0x12e606["a"])()["mark"](function _0x160a4f(_0x1617f4) {
-                      var _0x2088f0 = _0x5b6689;
-                      return Object(_0x12e606["a"])()["wrap"](function (_0x529ada) {
-                        var _0x22676e = _0x2088f0;
-                        for (;;) switch (_0x529ada["prev"] = _0x529ada["next"]) {
-                          case 0x0:
-                            if (0x0 != _0x1617f4["data"]["code"]) {
-                              _0x529ada["next"] = 0xc;
-                              break;
-                            }
-                            return _0x529ada["next"] = 0x3, _0x4289c4["saveChannelModels"](_0x4289c4["editUuid"], _0x4289c4["editAnalysisModels"], !0x1);
-                          case 0x3:
-                            if (_0x529ada["sent"]) {
-                              _0x529ada["next"] = 0x7;
-                              break;
-                            }
-                            return _0x4289c4["getSystemVideoList"](), _0x529ada["abrupt"]("return");
-                          case 0x7:
-                            _0x4289c4["getSystemVideoList"](), _0x4289c4["$message"]["success"](_0x4289c4["$t"]("alarm.trigger.EditSuccess")), _0x4289c4["editVisible"] = !0x1, _0x529ada["next"] = 0xd;
+                Object(v_315.r)(v_436).then(function () {
+                  var v_439 = Object(v_313.a)(Object(v_312.a)().mark(function v_442(arg_441) {
+                    return Object(v_312.a)().wrap(function (arg_445) {
+                      for (;;) switch (arg_445.prev = arg_445.next) {
+                        case 0:
+                          if (0 != arg_441.data.code) {
+                            arg_445.next = 12;
                             break;
-                          case 0xc:
-                            _0x4289c4["$message"]["error"](_0x4289c4["$t"]("VideoManager.EditFailed"));
-                          case 0xd:
-                          case "end":
-                            return _0x529ada["stop"]();
-                        }
-                      }, _0x160a4f);
-                    }));
-                  return function (_0x1d6135) {
-                    var _0x339e30 = _0x5b6689;
-                    return _0xd1887e["apply"](this, arguments);
+                          }
+                          return arg_445.next = 3, v_432.saveChannelModels(v_432.editUuid, v_432.editAnalysisModels, !1);
+                        case 3:
+                          if (arg_445.sent) {
+                            arg_445.next = 7;
+                            break;
+                          }
+                          return v_432.getSystemVideoList(), arg_445.abrupt("return");
+                        case 7:
+                          v_432.getSystemVideoList(), v_432.$message.success(v_432.$t("alarm.trigger.EditSuccess")), v_432.editVisible = !1, arg_445.next = 13;
+                          break;
+                        case 12:
+                          v_432.$message.error(v_432.$t("VideoManager.EditFailed"));
+                        case 13:
+                        case "end":
+                          return arg_445.stop();
+                      }
+                    }, v_442);
+                  }));
+                  return function (arg_447) {
+                    return v_439.apply(this, arguments);
                   };
-                }())["catch"](function () {
-                  var _0x4318e5 = _0xc94b2e;
-                  _0x4289c4["$message"]["error"](_0x4289c4["$t"]("VideoManager.EditFailed"));
-                })["finally"](function () {
-                  _0x4289c4["savingEditVideo"] = !0x1;
+                }()).catch(function () {
+                  v_432.$message.error(v_432.$t("VideoManager.EditFailed"));
+                }).finally(function () {
+                  v_432.savingEditVideo = !1;
                 });
               }
             });
           },
-          "AddVideoAction": function () {
-            var _0x5f4b89 = _0x17d7e0,
-              _0x47918a = this,
-              _0x271928 = this;
-            this["AddForm"]["validateFields"](function (_0x58202a) {
-              var _0x9dba5b = _0x5f4b89;
-              if (!_0x58202a) {
-                if (_0x47918a["AddForm"]["getFieldValue"]("GBEnable") && !_0x47918a["AddForm"]["getFieldValue"]("GBCode")) return void _0x47918a["$message"]["warning"](_0x47918a["$t"]("configComponent.video.GBCodeRequired"), 0x3);
-                var _0x20a457 = {
-                  "name": _0x47918a["AddForm"]["getFieldValue"]("name"),
-                  "ip": _0x47918a["AddForm"]["getFieldValue"]("ip"),
-                  "port": parseInt(_0x47918a["AddForm"]["getFieldValue"]("port")),
-                  "user": _0x47918a["AddForm"]["getFieldValue"]("user"),
-                  "password": _0x47918a["AddForm"]["getFieldValue"]("password"),
-                  "url": _0x47918a["AddForm"]["getFieldValue"]("RtspUrl"),
-                  "IsRecord": _0x47918a["AddForm"]["getFieldValue"]("IsRecord") ? 0x1 : 0x2,
-                  "RecordInter": parseInt(_0x47918a["AddForm"]["getFieldValue"]("RecordInter")),
-                  "GBCode": _0x47918a["AddForm"]["getFieldValue"]("GBCode") || "",
-                  "GBEnable": _0x47918a["AddForm"]["getFieldValue"]("GBEnable") ? 0x1 : 0x0,
-                  "GBCodec": _0x47918a["AddForm"]["getFieldValue"]("GBCodec") || "h264"
+          AddVideoAction: function () {
+            var v_449 = this,
+              v_450 = this;
+            this.AddForm.validateFields(function (arg_453) {
+              if (!arg_453) {
+                if (v_449.AddForm.getFieldValue("GBEnable") && !v_449.AddForm.getFieldValue("GBCode")) return void v_449.$message.warning(v_449.$t("configComponent.video.GBCodeRequired"), 3);
+                var v_454 = {
+                  name: v_449.AddForm.getFieldValue("name"),
+                  ip: v_449.AddForm.getFieldValue("ip"),
+                  port: parseInt(v_449.AddForm.getFieldValue("port")),
+                  user: v_449.AddForm.getFieldValue("user"),
+                  password: v_449.AddForm.getFieldValue("password"),
+                  url: v_449.AddForm.getFieldValue("RtspUrl"),
+                  IsRecord: v_449.AddForm.getFieldValue("IsRecord") ? 1 : 2,
+                  RecordInter: parseInt(v_449.AddForm.getFieldValue("RecordInter")),
+                  GBCode: v_449.AddForm.getFieldValue("GBCode") || "",
+                  GBEnable: v_449.AddForm.getFieldValue("GBEnable") ? 1 : 0,
+                  GBCodec: v_449.AddForm.getFieldValue("GBCodec") || "h264"
                 };
-                Object(_0x35d824["o"])(_0x20a457)["then"](function (_0x4453fc) {
-                  var _0x30c02f = _0x9dba5b;
-                  0x0 == _0x4453fc["data"]["code"] ? (_0x271928["getSystemVideoList"](), _0x271928["addVisible"] = !0x1) : _0x271928["$message"]["success"](_0x271928["$t"]("alarm.trigger.AddFailed"));
+                Object(v_315.o)(v_454).then(function (arg_457) {
+                  0 == arg_457.data.code ? (v_450.getSystemVideoList(), v_450.addVisible = !1) : v_450.$message.success(v_450.$t("alarm.trigger.AddFailed"));
                 });
               }
             });
           },
-          "getSystemVideoList": function () {
-            var _0x3d1337 = _0x17d7e0,
-              _0x4d99a9 = this;
-            _0x4d99a9["messageShowLoad"] = !0x0, _0x4d99a9["videoList"] = [], Object(_0x35d824["s"])()["then"](function (_0x2f22e1) {
-              var _0x4d868e = _0x3d1337;
-              if (null != _0x2f22e1["data"]["list"]) {
-                for (var _0xbd1a1c = {}, _0x420a02 = 0x0; _0x420a02 < _0x2f22e1["data"]["list"]["length"]; _0x420a02++) _0xbd1a1c["key"] = _0x2f22e1["data"]["list"][_0x420a02]["Uuid"], _0xbd1a1c["ip"] = _0x2f22e1["data"]["list"][_0x420a02]["Ip"], _0xbd1a1c["Name"] = _0x2f22e1["data"]["list"][_0x420a02]["Name"], _0xbd1a1c["port"] = _0x2f22e1["data"]["list"][_0x420a02]["Port"], _0xbd1a1c["password"] = _0x2f22e1["data"]["list"][_0x420a02]["Password"], _0xbd1a1c["user"] = _0x2f22e1["data"]["list"][_0x420a02]["User"], _0xbd1a1c["status"] = _0x2f22e1["data"]["list"][_0x420a02]["Status"], _0xbd1a1c["uuid"] = _0x2f22e1["data"]["list"][_0x420a02]["Uuid"], _0xbd1a1c["url"] = _0x2f22e1["data"]["list"][_0x420a02]["StreamURL"], _0xbd1a1c["isUsed"] = _0x2f22e1["data"]["list"][_0x420a02]["IsUsed"], _0xbd1a1c["uuid"] = _0x2f22e1["data"]["list"][_0x420a02]["Uuid"], _0xbd1a1c["IsRecord"] = 0x1 == _0x2f22e1["data"]["list"][_0x420a02]["IsRecord"], _0xbd1a1c["RecordInter"] = _0x2f22e1["data"]["list"][_0x420a02]["RecordInter"], _0xbd1a1c["GBCode"] = _0x2f22e1["data"]["list"][_0x420a02]["GBCode"] || "", _0xbd1a1c["GBEnable"] = _0x2f22e1["data"]["list"][_0x420a02]["GBEnable"] || 0x0, _0xbd1a1c["GBCodec"] = _0x2f22e1["data"]["list"][_0x420a02]["GBCodec"] || "h264", _0xbd1a1c["isLocalCamera"] = 0x0 === (_0x2f22e1["data"]["list"][_0x420a02]["StreamURL"] || "")["indexOf"]("localcam://"), _0xbd1a1c["AnalysisModelsConfigured"] = !!_0x2f22e1["data"]["list"][_0x420a02]["AnalysisModelsConfigured"], _0xbd1a1c["SavedAnalysisModels"] = (_0x2f22e1["data"]["list"][_0x420a02]["AnalysisModels"] || [])["slice"](), _0xbd1a1c["AnalysisModels"] = _0xbd1a1c["AnalysisModelsConfigured"] ? _0xbd1a1c["SavedAnalysisModels"]["slice"]() : _0x4d99a9["enabledAnalysisModels"]["map"](function (_0x27d499) {
-                  return _0x27d499["name"];
-                }), _0x4d99a9["videoList"]["push"](_0xbd1a1c), _0xbd1a1c = {};
-                _0x4d99a9["applyDefaultChannelModels"]();
+          getSystemVideoList: function () {
+            var v_459 = this;
+            v_459.messageShowLoad = !0, v_459.videoList = [], Object(v_315.s)().then(function (arg_461) {
+              if (null != arg_461.data.list) {
+                for (var v_462 = {}, v_463 = 0; v_463 < arg_461.data.list.length; v_463++) v_462.key = arg_461.data.list[v_463].Uuid, v_462.ip = arg_461.data.list[v_463].Ip, v_462.Name = arg_461.data.list[v_463].Name, v_462.port = arg_461.data.list[v_463].Port, v_462.password = arg_461.data.list[v_463].Password, v_462.user = arg_461.data.list[v_463].User, v_462.status = arg_461.data.list[v_463].Status, v_462.uuid = arg_461.data.list[v_463].Uuid, v_462.url = arg_461.data.list[v_463].StreamURL, v_462.isUsed = arg_461.data.list[v_463].IsUsed, v_462.uuid = arg_461.data.list[v_463].Uuid, v_462.IsRecord = 1 == arg_461.data.list[v_463].IsRecord, v_462.RecordInter = arg_461.data.list[v_463].RecordInter, v_462.GBCode = arg_461.data.list[v_463].GBCode || "", v_462.GBEnable = arg_461.data.list[v_463].GBEnable || 0, v_462.GBCodec = arg_461.data.list[v_463].GBCodec || "h264", v_462.isLocalCamera = 0 === (arg_461.data.list[v_463].StreamURL || "").indexOf("localcam://"), v_462.AnalysisModelsConfigured = !!arg_461.data.list[v_463].AnalysisModelsConfigured, v_462.SavedAnalysisModels = (arg_461.data.list[v_463].AnalysisModels || []).slice(), v_462.AnalysisModels = v_462.AnalysisModelsConfigured ? v_462.SavedAnalysisModels.slice() : v_459.enabledAnalysisModels.map(function (arg_467) {
+                  return arg_467.name;
+                }), v_459.videoList.push(v_462), v_462 = {};
+                v_459.applyDefaultChannelModels();
               }
-              _0x4d99a9["messageShowLoad"] = !0x1;
-            })["catch"](function (_0x5196f9) {
-              var _0x3c6ce1 = _0x3d1337;
-              _0x4d99a9["messageShowLoad"] = !0x1;
+              v_459.messageShowLoad = !1;
+            }).catch(function (arg_469) {
+              v_459.messageShowLoad = !1;
             });
           },
-          "showModal": function () {
-            var _0x35508 = _0x17d7e0;
-            this["visible"] = !0x0;
+          showModal: function () {
+            this.visible = !0;
           },
-          "selectVideo": function (_0x18b995, _0x546bf0, _0x3847e4) {
-            var _0x3ba4ab = _0x17d7e0,
-              _0x2eb770 = "";
-            _0x2eb770 = 0x1 == _0x18b995 ? Object(_0x44201f["c"])(this["videoServer"], _0x546bf0) : _0x546bf0, this["$emit"]("onSelectVideo", {
-              "type": _0x18b995,
-              "key": _0x546bf0,
-              "url": _0x2eb770,
-              "name": _0x3847e4
-            }), this["visible"] = !0x1;
+          selectVideo: function (arg_471, arg_472, arg_473) {
+            var v_474 = "";
+            v_474 = 1 == arg_471 ? Object(v_317.c)(this.videoServer, arg_472) : arg_472, this.$emit("onSelectVideo", {
+              type: arg_471,
+              key: arg_472,
+              url: v_474,
+              name: arg_473
+            }), this.visible = !1;
           },
-          "delVideo": function (_0x2e886a) {
-            var _0x39900f = _0x17d7e0,
-              _0x53b4e0 = this,
-              _0x502671 = {
-                "uuid": _0x2e886a
+          delVideo: function (arg_479) {
+            var v_480 = this,
+              v_481 = {
+                uuid: arg_479
               };
-            Object(_0x35d824["q"])(_0x502671)["then"](function (_0x1e622b) {
-              var _0x192fb1 = _0x39900f;
-              0x0 == _0x1e622b["data"]["code"] ? (_0x53b4e0["getSystemVideoList"](), _0x53b4e0["$message"]["success"](_0x53b4e0["$t"]("component.systemImageModel.delImageSuccess"))) : _0x53b4e0["$message"]["error"](_0x53b4e0["$t"]("component.systemImageModel.delImageFailed"));
+            Object(v_315.q)(v_481).then(function (arg_485) {
+              0 == arg_485.data.code ? (v_480.getSystemVideoList(), v_480.$message.success(v_480.$t("component.systemImageModel.delImageSuccess"))) : v_480.$message.error(v_480.$t("component.systemImageModel.delImageFailed"));
             });
           },
-          "StopOrStartVideo": function (_0x1c61f7, _0x302f97) {
-            var _0x2a78bc = _0x17d7e0,
-              _0x375090 = this,
-              _0x2681d6 = {
-                "uuid": _0x302f97,
-                "data": {
-                  "IsUsed": _0x1c61f7
+          StopOrStartVideo: function (arg_487, arg_488) {
+            var v_489 = this,
+              v_490 = {
+                uuid: arg_488,
+                data: {
+                  IsUsed: arg_487
                 }
               };
-            Object(_0x35d824["c"])(_0x2681d6)["then"](function (_0x1ec44b) {
-              var _0x1c1611 = _0x2a78bc;
-              0x0 == _0x1ec44b["data"]["code"] ? (_0x375090["getSystemVideoList"](), _0x375090["$message"]["success"](_0x375090["$t"]("monitor.OptResultSuccess"))) : _0x375090["$message"]["success"](_0x375090["$t"]("monitor.OptResultFailed"));
+            Object(v_315.c)(v_490).then(function (arg_495) {
+              0 == arg_495.data.code ? (v_489.getSystemVideoList(), v_489.$message.success(v_489.$t("monitor.OptResultSuccess"))) : v_489.$message.success(v_489.$t("monitor.OptResultFailed"));
             });
           },
-          "handleCancel": function () {
-            var _0x2a666e = _0x17d7e0;
-            this["visible"] = !0x1;
+          handleCancel: function () {
+            this.visible = !1;
           },
-          "openLocalCameraModal": function () {
-            var _0x2cc587 = _0x17d7e0;
-            this["localCameraVisible"] = !0x0, this["localCameraForm"]["resetFields"](), this["selectedLocalDevice"] = null, this["localCameraNameEdited"] = !0x1, this["localRecordEnabled"] = !0x1, this["loadLocalCameras"]();
+          openLocalCameraModal: function () {
+            this.localCameraVisible = !0, this.localCameraForm.resetFields(), this.selectedLocalDevice = null, this.localCameraNameEdited = !1, this.localRecordEnabled = !1, this.loadLocalCameras();
           },
-          "loadLocalCameras": function () {
-            var _0x18a8c4 = _0x17d7e0,
-              _0x357e98 = this;
-            return Object(_0x1f116b["a"])(Object(_0x12e606["a"])()["mark"](function _0x4d87f8() {
-              var _0x404af1 = _0x18a8c4,
-                _0x95d928;
-              return Object(_0x12e606["a"])()["wrap"](function (_0x38253b) {
-                var _0x177f67 = _0x404af1;
-                for (;;) switch (_0x38253b["prev"] = _0x38253b["next"]) {
-                  case 0x0:
-                    return _0x357e98["loadingLocalCameras"] = !0x0, _0x38253b["prev"] = 0x1, _0x38253b["next"] = 0x4, Object(_0x35d824["i"])();
-                  case 0x4:
-                    (_0x95d928 = _0x38253b["sent"])["data"] && 0x0 === _0x95d928["data"]["code"] ? (_0x357e98["localCameraList"] = _0x95d928["data"]["list"] || [], !_0x357e98["selectedLocalDevice"] && _0x357e98["localCameraList"]["length"] && _0x357e98["selectLocalDevice"](_0x357e98["localCameraList"][0x0])) : _0x357e98["$message"]["error"](_0x95d928["data"] && _0x95d928["data"]["msg"] ? _0x95d928["data"]["msg"] : _0x357e98["$t"]("VideoAI.operationFailed")), _0x38253b["next"] = 0xb;
+          loadLocalCameras: function () {
+            var v_497 = this;
+            return Object(v_313.a)(Object(v_312.a)().mark(function v_499() {
+              var v_500;
+              return Object(v_312.a)().wrap(function (arg_503) {
+                for (;;) switch (arg_503.prev = arg_503.next) {
+                  case 0:
+                    return v_497.loadingLocalCameras = !0, arg_503.prev = 1, arg_503.next = 4, Object(v_315.i)();
+                  case 4:
+                    (v_500 = arg_503.sent).data && 0 === v_500.data.code ? (v_497.localCameraList = v_500.data.list || [], !v_497.selectedLocalDevice && v_497.localCameraList.length && v_497.selectLocalDevice(v_497.localCameraList[0])) : v_497.$message.error(v_500.data && v_500.data.msg ? v_500.data.msg : v_497.$t("VideoAI.operationFailed")), arg_503.next = 11;
                     break;
-                  case 0x8:
-                    _0x38253b["prev"] = 0x8, _0x38253b["t0"] = _0x38253b["catch"](0x1), _0x357e98["$message"]["error"](_0x357e98["$t"]("VideoAI.operationFailed"));
-                  case 0xb:
-                    return _0x38253b["prev"] = 0xb, _0x357e98["loadingLocalCameras"] = !0x1, _0x38253b["finish"](0xb);
-                  case 0xe:
+                  case 8:
+                    arg_503.prev = 8, arg_503.t0 = arg_503.catch(1), v_497.$message.error(v_497.$t("VideoAI.operationFailed"));
+                  case 11:
+                    return arg_503.prev = 11, v_497.loadingLocalCameras = !1, arg_503.finish(11);
+                  case 14:
                   case "end":
-                    return _0x38253b["stop"]();
+                    return arg_503.stop();
                 }
-              }, _0x4d87f8, null, [[0x1, 0x8, 0xb, 0xe]]);
+              }, v_499, null, [[1, 8, 11, 14]]);
             }))();
           },
-          "selectLocalDevice": function (_0x53fba3) {
-            var _0x332dc6 = _0x17d7e0;
-            this["selectedLocalDevice"] = _0x53fba3, _0x53fba3 && !this["localCameraNameEdited"] && this["localCameraForm"]["setFieldsValue"]({
-              "name": _0x53fba3["name"] || _0x53fba3["id"]
+          selectLocalDevice: function (arg_505) {
+            this.selectedLocalDevice = arg_505, arg_505 && !this.localCameraNameEdited && this.localCameraForm.setFieldsValue({
+              name: arg_505.name || arg_505.id
             });
           },
-          "onLocalCameraNameChange": function () {
-            var _0xd76281 = _0x17d7e0;
-            this["localCameraNameEdited"] = !0x0;
+          onLocalCameraNameChange: function () {
+            this.localCameraNameEdited = !0;
           },
-          "selectLocalCameraRow": function (_0x2c4054) {
-            var _0xc573 = this;
+          selectLocalCameraRow: function (arg_507) {
+            var v_508 = this;
             return {
-              "on": {
-                "click": function () {
-                  var _0x4f717a = a79_0x1d35;
-                  return _0xc573["selectLocalDevice"](_0x2c4054);
+              on: {
+                click: function () {
+                  return v_508.selectLocalDevice(arg_507);
                 }
               }
             };
           },
-          "localCameraRowClassName": function (_0x2c6cbc) {
-            var _0x1afabe = _0x17d7e0;
-            return this["selectedLocalDevice"] && this["selectedLocalDevice"]["id"] === _0x2c6cbc["id"] ? "local-camera-row-selected" : "";
+          localCameraRowClassName: function (arg_511) {
+            return this.selectedLocalDevice && this.selectedLocalDevice.id === arg_511.id ? "local-camera-row-selected" : "";
           },
-          "addLocalCameraAction": function () {
-            var _0x5e1894 = _0x17d7e0,
-              _0x2c1489 = this;
-            this["selectedLocalDevice"] ? this["localCameraForm"]["validateFields"](function (_0x1e60d3, _0x31a2f0) {
-              var _0x3319b0 = _0x5e1894;
-              if (!_0x1e60d3) {
-                var _0x2a2993 = (_0x31a2f0["resolution"] || "640x480")["split"]("x"),
-                  _0x51bda6 = {
-                    "Name": _0x31a2f0["name"],
-                    "DeviceID": _0x2c1489["selectedLocalDevice"]["id"],
-                    "Width": parseInt(_0x2a2993[0x0], 0xa) || 0x280,
-                    "Height": parseInt(_0x2a2993[0x1], 0xa) || 0x1e0,
-                    "FPS": Number(_0x31a2f0["fps"]) || 0x19,
-                    "Kbps": Number(_0x31a2f0["kbps"]) || 0x0,
-                    "IsRecord": _0x31a2f0["IsRecord"] ? 0x1 : 0x2,
-                    "RecordInter": _0x31a2f0["IsRecord"] && Number(_0x31a2f0["RecordInter"]) || 0x3c
+          addLocalCameraAction: function () {
+            var v_513 = this;
+            this.selectedLocalDevice ? this.localCameraForm.validateFields(function (arg_515, arg_516) {
+              if (!arg_515) {
+                var v_517 = (arg_516.resolution || "640x480").split("x"),
+                  v_518 = {
+                    Name: arg_516.name,
+                    DeviceID: v_513.selectedLocalDevice.id,
+                    Width: parseInt(v_517[0], 10) || 640,
+                    Height: parseInt(v_517[1], 10) || 480,
+                    FPS: Number(arg_516.fps) || 25,
+                    Kbps: Number(arg_516.kbps) || 0,
+                    IsRecord: arg_516.IsRecord ? 1 : 2,
+                    RecordInter: arg_516.IsRecord && Number(arg_516.RecordInter) || 60
                   };
-                _0x2c1489["addingLocalCamera"] = !0x0, Object(_0x35d824["h"])(_0x51bda6)["then"](function (_0x2fb461) {
-                  var _0xf7526e = _0x3319b0;
-                  _0x2fb461["data"] && 0x0 === _0x2fb461["data"]["code"] ? (_0x2c1489["localCameraVisible"] = !0x1, _0x2c1489["getSystemVideoList"](), _0x2c1489["$message"]["success"](_0x2c1489["$t"]("configComponent.video.LocalCameraAddSuccess"))) : _0x2c1489["$message"]["error"](_0x2fb461["data"] && _0x2fb461["data"]["msg"] ? _0x2fb461["data"]["msg"] : _0x2c1489["$t"]("alarm.trigger.AddFailed"));
-                })["catch"](function () {
-                  var _0x1e9c07 = _0x3319b0;
-                  _0x2c1489["$message"]["error"](_0x2c1489["$t"]("alarm.trigger.AddFailed"));
-                })["finally"](function () {
-                  var _0x3c8eaf = _0x3319b0;
-                  _0x2c1489["addingLocalCamera"] = !0x1;
+                v_513.addingLocalCamera = !0, Object(v_315.h)(v_518).then(function (arg_523) {
+                  arg_523.data && 0 === arg_523.data.code ? (v_513.localCameraVisible = !1, v_513.getSystemVideoList(), v_513.$message.success(v_513.$t("configComponent.video.LocalCameraAddSuccess"))) : v_513.$message.error(arg_523.data && arg_523.data.msg ? arg_523.data.msg : v_513.$t("alarm.trigger.AddFailed"));
+                }).catch(function () {
+                  v_513.$message.error(v_513.$t("alarm.trigger.AddFailed"));
+                }).finally(function () {
+                  v_513.addingLocalCamera = !1;
                 });
               }
-            }) : this["$message"]["warning"](this["$t"]("configComponent.video.LocalCameraSelectDevice"));
+            }) : this.$message.warning(this.$t("configComponent.video.LocalCameraSelectDevice"));
           },
-          "setVideoRecord": function (_0x340b93, _0x20fe32) {
-            var _0x5aa283 = _0x17d7e0,
-              _0xe61bfa = this;
-            Object(_0x35d824["t"])({
-              "uuid": _0x340b93["uuid"],
-              "IsRecord": _0x20fe32,
-              "RecordInter": Number(_0x340b93["RecordInter"]) || 0x3c
-            })["then"](function (_0x2131f8) {
-              var _0x387681 = _0x5aa283;
-              _0x2131f8["data"] && 0x0 === _0x2131f8["data"]["code"] ? (_0xe61bfa["getSystemVideoList"](), _0xe61bfa["$message"]["success"](_0xe61bfa["$t"]("monitor.OptResultSuccess"))) : _0xe61bfa["$message"]["error"](_0xe61bfa["$t"]("monitor.OptResultFailed"));
-            })["catch"](function () {
-              var _0x3e096f = _0x5aa283;
-              _0xe61bfa["$message"]["error"](_0xe61bfa["$t"]("monitor.OptResultFailed"));
+          setVideoRecord: function (arg_525, arg_526) {
+            var v_527 = this;
+            Object(v_315.t)({
+              uuid: arg_525.uuid,
+              IsRecord: arg_526,
+              RecordInter: Number(arg_525.RecordInter) || 60
+            }).then(function (arg_531) {
+              arg_531.data && 0 === arg_531.data.code ? (v_527.getSystemVideoList(), v_527.$message.success(v_527.$t("monitor.OptResultSuccess"))) : v_527.$message.error(v_527.$t("monitor.OptResultFailed"));
+            }).catch(function () {
+              v_527.$message.error(v_527.$t("monitor.OptResultFailed"));
             });
           }
         }
       },
-      _0x562479 = _0x2fc203,
-      _0x150f1d = (_0x35121b("9085"), _0x35121b("2877")),
-      _0x17503f = Object(_0x150f1d["a"])(_0x562479, function () {
-        var _0x5b817b = _0x17d7e0,
-          _0x1df688 = this,
-          _0x47726d = _0x1df688["_self"]["_c"];
-        return _0x47726d("a-card", {
-          "staticClass": "video-manager-card"
-        }, [_0x47726d("div", {
-          "staticClass": "video-toolbar"
-        }, [_0x47726d("a-button", {
-          "attrs": {
-            "type": "primary",
-            "icon": "plus"
+      v_320 = v_319,
+      v_321 = (arg_311("9085"), arg_311("2877")),
+      v_322 = Object(v_321.a)(v_320, function () {
+        var v_533 = this,
+          v_534 = v_533._self._c;
+        return v_534("a-card", {
+          staticClass: "video-manager-card"
+        }, [v_534("div", {
+          staticClass: "video-toolbar"
+        }, [v_534("a-button", {
+          attrs: {
+            type: "primary",
+            icon: "plus"
           },
-          "on": {
-            "click": function (_0x556c48) {
-              var _0x10e32b = _0x5b817b;
-              _0x1df688["addVisible"] = !0x0;
+          on: {
+            click: function (arg_537) {
+              v_533.addVisible = !0;
             }
           }
-        }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("configComponent.video.AddVideo")) + " ")]), _0x47726d("a-button", {
-          "attrs": {
-            "type": "default",
-            "icon": "video-camera"
+        }, [v_533._v(" " + v_533._s(v_533.$t("configComponent.video.AddVideo")) + " ")]), v_534("a-button", {
+          attrs: {
+            type: "default",
+            icon: "video-camera"
           },
-          "on": {
-            "click": function (_0x4c1fe2) {
-              var _0x10bd66 = _0x5b817b;
-              return _0x1df688["openLocalCameraModal"]();
+          on: {
+            click: function (arg_539) {
+              return v_533.openLocalCameraModal();
             }
           }
-        }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("configComponent.video.AddLocalCamera")) + " ")]), _0x47726d("a-button", {
-          "attrs": {
-            "disabled": _0x1df688["messageShowLoad"],
-            "type": "default",
-            "icon": "reload"
+        }, [v_533._v(" " + v_533._s(v_533.$t("configComponent.video.AddLocalCamera")) + " ")]), v_534("a-button", {
+          attrs: {
+            disabled: v_533.messageShowLoad,
+            type: "default",
+            icon: "reload"
           },
-          "on": {
-            "click": function (_0x2b61cb) {
-              var _0x3d35ac = _0x5b817b;
-              return _0x1df688["getSystemVideoList"]();
+          on: {
+            click: function (arg_541) {
+              return v_533.getSystemVideoList();
             }
           }
-        }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("configComponent.video.VideoRefresh")) + " ")])], 0x1), _0x47726d("div", {
-          "staticClass": "video-table-wrap"
-        }, [_0x47726d("a-table", {
-          "staticClass": "video-table",
-          "attrs": {
-            "rowKey": "Name",
-            "pagination": _0x1df688["pagination"],
-            "columns": _0x1df688["columns"],
-            "data-source": _0x1df688["videoList"]
+        }, [v_533._v(" " + v_533._s(v_533.$t("configComponent.video.VideoRefresh")) + " ")])], 1), v_534("div", {
+          staticClass: "video-table-wrap"
+        }, [v_534("a-table", {
+          staticClass: "video-table",
+          attrs: {
+            rowKey: "Name",
+            pagination: v_533.pagination,
+            columns: v_533.columns,
+            "data-source": v_533.videoList
           },
-          "scopedSlots": _0x1df688["_u"]([{
-            "key": "Name",
-            "fn": function (_0x2533e7, _0x2890bd) {
-              var _0x30b631 = _0x5b817b;
-              return _0x47726d("span", {}, [_0x47726d("span", [_0x1df688["_v"](_0x1df688["_s"](_0x2890bd["Name"]))]), _0x2890bd["isLocalCamera"] ? _0x47726d("a-tag", {
-                "staticStyle": {
+          scopedSlots: v_533._u([{
+            key: "Name",
+            fn: function (arg_543, arg_544) {
+              return v_534("span", {}, [v_534("span", [v_533._v(v_533._s(arg_544.Name))]), arg_544.isLocalCamera ? v_534("a-tag", {
+                staticStyle: {
                   "margin-left": "4px"
                 },
-                "attrs": {
-                  "color": "blue"
+                attrs: {
+                  color: "blue"
                 }
-              }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("configComponent.video.LocalCameraTag")) + " ")]) : _0x1df688["_e"]()], 0x1);
+              }, [v_533._v(" " + v_533._s(v_533.$t("configComponent.video.LocalCameraTag")) + " ")]) : v_533._e()], 1);
             }
           }, {
-            "key": "Status",
-            "fn": function (_0x323897) {
-              var _0x3f0489 = _0x5b817b;
-              return _0x47726d("span", {}, [0x1 == _0x323897 ? _0x47726d("a-tag", {
-                "attrs": {
-                  "color": "green"
+            key: "Status",
+            fn: function (arg_547) {
+              return v_534("span", {}, [1 == arg_547 ? v_534("a-tag", {
+                attrs: {
+                  color: "green"
                 }
-              }, [_0x1df688["_v"](_0x1df688["_s"](_0x1df688["$t"]("configComponent.video.VideoOnline")))]) : _0x47726d("a-tag", {
-                "attrs": {
-                  "color": "red"
+              }, [v_533._v(v_533._s(v_533.$t("configComponent.video.VideoOnline")))]) : v_534("a-tag", {
+                attrs: {
+                  color: "red"
                 }
-              }, [_0x1df688["_v"](_0x1df688["_s"](_0x1df688["$t"]("configComponent.video.VideoOffline")))])], 0x1);
+              }, [v_533._v(v_533._s(v_533.$t("configComponent.video.VideoOffline")))])], 1);
             }
           }, {
-            "key": "GBCode",
-            "fn": function (_0x37b14a, _0x3353a9) {
-              var _0x79c9e3 = _0x5b817b;
-              return _0x47726d("span", {}, [_0x3353a9["GBCode"] ? [_0x47726d("span", [_0x1df688["_v"](_0x1df688["_s"](_0x3353a9["GBCode"]))]), 0x1 === _0x3353a9["GBEnable"] ? _0x47726d("a-tag", {
-                "staticStyle": {
+            key: "GBCode",
+            fn: function (arg_549, arg_550) {
+              return v_534("span", {}, [arg_550.GBCode ? [v_534("span", [v_533._v(v_533._s(arg_550.GBCode))]), 1 === arg_550.GBEnable ? v_534("a-tag", {
+                staticStyle: {
                   "margin-left": "4px"
                 },
-                "attrs": {
-                  "color": "blue"
+                attrs: {
+                  color: "blue"
                 }
-              }, [_0x1df688["_v"](_0x1df688["_s"](_0x3353a9["GBCodec"] || "h264"))]) : _0x1df688["_e"]()] : _0x47726d("span", {
-                "staticStyle": {
-                  "color": "#999"
+              }, [v_533._v(v_533._s(arg_550.GBCodec || "h264"))]) : v_533._e()] : v_534("span", {
+                staticStyle: {
+                  color: "#999"
                 }
-              }, [_0x1df688["_v"]("-")])], 0x2);
+              }, [v_533._v("-")])], 2);
             }
           }, {
-            "key": "Models",
-            "fn": function (_0x280448, _0x411a9b) {
-              var _0x9217ed = _0x5b817b;
-              return _0x47726d("div", {
-                "staticClass": "channel-model-cell"
-              }, [_0x411a9b["AnalysisModels"] && _0x411a9b["AnalysisModels"]["length"] ? _0x47726d("div", {
-                "staticClass": "model-display"
-              }, [_0x47726d("div", {
-                "staticClass": "model-display-list"
-              }, _0x1df688["_l"](_0x411a9b["AnalysisModels"], function (_0x51d1ea) {
-                var _0x410ca1 = _0x9217ed;
-                return _0x47726d("a-tag", {
-                  "key": _0x51d1ea,
-                  "attrs": {
-                    "color": "cyan"
+            key: "Models",
+            fn: function (arg_553, arg_554) {
+              return v_534("div", {
+                staticClass: "channel-model-cell"
+              }, [arg_554.AnalysisModels && arg_554.AnalysisModels.length ? v_534("div", {
+                staticClass: "model-display"
+              }, [v_534("div", {
+                staticClass: "model-display-list"
+              }, v_533._l(arg_554.AnalysisModels, function (arg_557) {
+                return v_534("a-tag", {
+                  key: arg_557,
+                  attrs: {
+                    color: "cyan"
                   }
-                }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x51d1ea) + " ")]);
-              }), 0x1)]) : _0x47726d("span", {
-                "staticClass": "model-display-empty"
-              }, [_0x1df688["_v"](_0x1df688["_s"](_0x1df688["$t"]("VideoAI.emptySelection")))])]);
+                }, [v_533._v(" " + v_533._s(arg_557) + " ")]);
+              }), 1)]) : v_534("span", {
+                staticClass: "model-display-empty"
+              }, [v_533._v(v_533._s(v_533.$t("VideoAI.emptySelection")))])]);
             }
           }, {
-            "key": "Opt",
-            "fn": function (_0x1e8d37, _0x2a1a56) {
-              var _0xf1cce4 = _0x5b817b;
-              return _0x47726d("div", {
-                "staticClass": "video-actions"
-              }, [_0x47726d("a-button", {
-                "attrs": {
-                  "type": "link",
-                  "size": "small",
-                  "icon": "edit"
+            key: "Opt",
+            fn: function (arg_559, arg_560) {
+              return v_534("div", {
+                staticClass: "video-actions"
+              }, [v_534("a-button", {
+                attrs: {
+                  type: "link",
+                  size: "small",
+                  icon: "edit"
                 },
-                "on": {
-                  "click": function (_0x718328) {
-                    var _0x16abb5 = _0xf1cce4;
-                    return _0x1df688["goToEdit"](_0x2a1a56);
+                on: {
+                  click: function (arg_563) {
+                    return v_533.goToEdit(arg_560);
                   }
                 }
-              }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("monitor.nodeEdit")) + " ")]), _0x2a1a56["IsRecord"] ? _0x47726d("a-popconfirm", {
-                "attrs": {
-                  "title": _0x1df688["$t"]("configComponent.video.StopRecordConfirm"),
-                  "ok-text": _0x1df688["$t"]("component.systemImageModel.delImageYes"),
-                  "cancel-text": _0x1df688["$t"]("component.systemImageModel.delImageNo")
+              }, [v_533._v(" " + v_533._s(v_533.$t("monitor.nodeEdit")) + " ")]), arg_560.IsRecord ? v_534("a-popconfirm", {
+                attrs: {
+                  title: v_533.$t("configComponent.video.StopRecordConfirm"),
+                  "ok-text": v_533.$t("component.systemImageModel.delImageYes"),
+                  "cancel-text": v_533.$t("component.systemImageModel.delImageNo")
                 },
-                "on": {
-                  "confirm": function (_0xedc45c) {
-                    var _0x37e108 = _0xf1cce4;
-                    return _0x1df688["setVideoRecord"](_0x2a1a56, 0x2);
+                on: {
+                  confirm: function (arg_565) {
+                    return v_533.setVideoRecord(arg_560, 2);
                   }
                 }
-              }, [_0x47726d("a-icon", {
-                "staticStyle": {
-                  "color": "red"
+              }, [v_534("a-icon", {
+                staticStyle: {
+                  color: "red"
                 },
-                "attrs": {
-                  "slot": "icon",
-                  "type": "question-circle-o"
+                attrs: {
+                  slot: "icon",
+                  type: "question-circle-o"
                 },
-                "slot": "icon"
-              }), _0x47726d("a-button", {
-                "staticClass": "warning-action",
-                "attrs": {
-                  "type": "link",
-                  "size": "small",
-                  "icon": "pause"
+                slot: "icon"
+              }), v_534("a-button", {
+                staticClass: "warning-action",
+                attrs: {
+                  type: "link",
+                  size: "small",
+                  icon: "pause"
                 }
-              }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("configComponent.video.StopRecord")) + " ")])], 0x1) : _0x47726d("a-button", {
-                "staticClass": "success-action",
-                "attrs": {
-                  "type": "link",
-                  "size": "small",
-                  "icon": "video-camera"
+              }, [v_533._v(" " + v_533._s(v_533.$t("configComponent.video.StopRecord")) + " ")])], 1) : v_534("a-button", {
+                staticClass: "success-action",
+                attrs: {
+                  type: "link",
+                  size: "small",
+                  icon: "video-camera"
                 },
-                "on": {
-                  "click": function (_0x3e49e3) {
-                    return _0x1df688["setVideoRecord"](_0x2a1a56, 0x1);
+                on: {
+                  click: function (arg_567) {
+                    return v_533.setVideoRecord(arg_560, 1);
                   }
                 }
-              }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("configComponent.video.StartRecord")) + " ")]), _0x47726d("a-popconfirm", {
-                "attrs": {
-                  "title": _0x1df688["$t"]("configComponent.video.DelVideoConfirm"),
-                  "ok-text": _0x1df688["$t"]("component.systemImageModel.delImageYes"),
-                  "cancel-text": _0x1df688["$t"]("component.systemImageModel.delImageNo")
+              }, [v_533._v(" " + v_533._s(v_533.$t("configComponent.video.StartRecord")) + " ")]), v_534("a-popconfirm", {
+                attrs: {
+                  title: v_533.$t("configComponent.video.DelVideoConfirm"),
+                  "ok-text": v_533.$t("component.systemImageModel.delImageYes"),
+                  "cancel-text": v_533.$t("component.systemImageModel.delImageNo")
                 },
-                "on": {
-                  "confirm": function (_0x17ef42) {
-                    var _0x46b962 = _0xf1cce4;
-                    return _0x1df688["delVideo"](_0x2a1a56["uuid"]);
+                on: {
+                  confirm: function (arg_569) {
+                    return v_533.delVideo(arg_560.uuid);
                   }
                 }
-              }, [_0x47726d("a-icon", {
-                "staticStyle": {
-                  "color": "red"
+              }, [v_534("a-icon", {
+                staticStyle: {
+                  color: "red"
                 },
-                "attrs": {
-                  "slot": "icon",
-                  "type": "question-circle-o"
+                attrs: {
+                  slot: "icon",
+                  type: "question-circle-o"
                 },
-                "slot": "icon"
-              }), _0x47726d("a-button", {
-                "staticClass": "danger-action",
-                "attrs": {
-                  "type": "link",
-                  "size": "small",
-                  "icon": "delete"
+                slot: "icon"
+              }), v_534("a-button", {
+                staticClass: "danger-action",
+                attrs: {
+                  type: "link",
+                  size: "small",
+                  icon: "delete"
                 }
-              }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("configComponent.video.DelVideo")) + " ")])], 0x1), _0x2a1a56["isUsed"] ? _0x1df688["_e"]() : _0x47726d("a-popconfirm", {
-                "attrs": {
-                  "title": _0x1df688["$t"]("monitor.NotUseTips"),
-                  "ok-text": _0x1df688["$t"]("component.systemImageModel.delImageYes"),
-                  "cancel-text": _0x1df688["$t"]("component.systemImageModel.delImageNo")
+              }, [v_533._v(" " + v_533._s(v_533.$t("configComponent.video.DelVideo")) + " ")])], 1), arg_560.isUsed ? v_533._e() : v_534("a-popconfirm", {
+                attrs: {
+                  title: v_533.$t("monitor.NotUseTips"),
+                  "ok-text": v_533.$t("component.systemImageModel.delImageYes"),
+                  "cancel-text": v_533.$t("component.systemImageModel.delImageNo")
                 },
-                "on": {
-                  "confirm": function (_0x31d8ac) {
-                    var _0x5d133c = _0xf1cce4;
-                    return _0x1df688["StopOrStartVideo"](0x1, _0x2a1a56["uuid"]);
+                on: {
+                  confirm: function (arg_571) {
+                    return v_533.StopOrStartVideo(1, arg_560.uuid);
                   }
                 }
-              }, [_0x47726d("a-button", {
-                "staticClass": "warning-action",
-                "attrs": {
-                  "type": "link",
-                  "size": "small",
-                  "icon": "stop"
+              }, [v_534("a-button", {
+                staticClass: "warning-action",
+                attrs: {
+                  type: "link",
+                  size: "small",
+                  icon: "stop"
                 }
-              }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("monitor.NotUse")) + " ")])], 0x1), _0x2a1a56["isUsed"] ? _0x47726d("a-button", {
-                "staticClass": "success-action",
-                "attrs": {
-                  "type": "link",
-                  "size": "small",
-                  "icon": "play-circle"
+              }, [v_533._v(" " + v_533._s(v_533.$t("monitor.NotUse")) + " ")])], 1), arg_560.isUsed ? v_534("a-button", {
+                staticClass: "success-action",
+                attrs: {
+                  type: "link",
+                  size: "small",
+                  icon: "play-circle"
                 },
-                "on": {
-                  "click": function (_0x2a02f2) {
-                    var _0x11cb23 = _0xf1cce4;
-                    return _0x1df688["StopOrStartVideo"](0x0, _0x2a1a56["uuid"]);
+                on: {
+                  click: function (arg_573) {
+                    return v_533.StopOrStartVideo(0, arg_560.uuid);
                   }
                 }
-              }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("monitor.HadUse")) + " ")]) : _0x1df688["_e"]()], 0x1);
+              }, [v_533._v(" " + v_533._s(v_533.$t("monitor.HadUse")) + " ")]) : v_533._e()], 1);
             }
           }])
-        }, [_0x1df688["_l"](_0x1df688["columns"], function (_0x3f658d, _0x1910b0) {
-          var _0x5e2aa8 = _0x5b817b;
-          return _0x47726d("template", {
-            "slot": _0x3f658d["slotName"]
-          }, [_0x47726d("span", {
-            "key": _0x1910b0
-          }, [_0x1df688["_v"](_0x1df688["_s"](_0x1df688["$t"](_0x3f658d["slotName"])))])]);
-        })], 0x2)], 0x1), _0x47726d("a-modal", {
-          "attrs": {
-            "title": _0x1df688["$t"]("configComponent.video.AddVideo")
+        }, [v_533._l(v_533.columns, function (arg_575, arg_576) {
+          return v_534("template", {
+            slot: arg_575.slotName
+          }, [v_534("span", {
+            key: arg_576
+          }, [v_533._v(v_533._s(v_533.$t(arg_575.slotName)))])]);
+        })], 2)], 1), v_534("a-modal", {
+          attrs: {
+            title: v_533.$t("configComponent.video.AddVideo")
           },
-          "on": {
-            "ok": _0x1df688["AddVideoAction"]
+          on: {
+            ok: v_533.AddVideoAction
           },
-          "model": {
-            "value": _0x1df688["addVisible"],
-            "callback": function (_0x111469) {
-              var _0x2b0b3f = _0x5b817b;
-              _0x1df688["addVisible"] = _0x111469;
+          model: {
+            value: v_533.addVisible,
+            callback: function (arg_579) {
+              v_533.addVisible = arg_579;
             },
-            "expression": "addVisible"
+            expression: "addVisible"
           }
-        }, [_0x47726d("a-form", {
-          "attrs": {
-            "form": _0x1df688["AddForm"],
+        }, [v_534("a-form", {
+          attrs: {
+            form: v_533.AddForm,
             "label-col": {
-              "span": 0x7
+              span: 7
             },
             "wrapper-col": {
-              "span": 0xc
+              span: 12
             }
           }
-        }, [_0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.TableVideoName")
+        }, [v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.TableVideoName")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["name", {
-              "rules": [{
-                "required": !0x0
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["name", {
+              rules: [{
+                required: !0
               }]
             }],
-            "expression": "[\n              'name',\n              { rules: [{ required: true}] },\n            ]"
+            expression: "[\n              'name',\n              { rules: [{ required: true}] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.TableVideoIP")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.TableVideoIP")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["ip", {
-              "rules": [{
-                "required": !0x0
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["ip", {
+              rules: [{
+                required: !0
               }]
             }],
-            "expression": "[\n              'ip',\n              { rules: [{ required: true}] },\n            ]"
+            expression: "[\n              'ip',\n              { rules: [{ required: true}] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.TableVideoPort")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.TableVideoPort")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["port", {
-              "rules": [{
-                "required": !0x0
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["port", {
+              rules: [{
+                required: !0
               }]
             }],
-            "expression": "[\n              'port',\n              { rules: [{ required: true}] },\n            ]"
+            expression: "[\n              'port',\n              { rules: [{ required: true}] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.RtspUrl")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.RtspUrl")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["RtspUrl", {
-              "rules": [{
-                "required": !0x0
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["RtspUrl", {
+              rules: [{
+                required: !0
               }]
             }],
-            "expression": "[\n              'RtspUrl',\n              { rules: [{ required: true}] },\n            ]"
+            expression: "[\n              'RtspUrl',\n              { rules: [{ required: true}] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.TableVideoUser")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.TableVideoUser")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["user", {
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["user", {
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'user',\n              { rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'user',\n              { rules: [{ required: false}] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.TableVideoPassword")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.TableVideoPassword")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["password", {
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["password", {
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'password',\n              { rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'password',\n              { rules: [{ required: false}] },\n            ]"
           }],
-          "attrs": {
-            "type": "password"
+          attrs: {
+            type: "password"
           }
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.IsRecord")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.IsRecord")
           }
-        }, [_0x47726d("a-checkbox", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["IsRecord", {
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-checkbox", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["IsRecord", {
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'IsRecord',\n              { rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'IsRecord',\n              { rules: [{ required: false}] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.RecordInter")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.RecordInter")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["RecordInter", {
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["RecordInter", {
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'RecordInter',\n              { rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'RecordInter',\n              { rules: [{ required: false}] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.GBEnable")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.GBEnable")
           }
-        }, [_0x47726d("a-checkbox", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["GBEnable", {
-              "valuePropName": "checked",
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-checkbox", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["GBEnable", {
+              valuePropName: "checked",
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'GBEnable',\n              { valuePropName: 'checked', rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'GBEnable',\n              { valuePropName: 'checked', rules: [{ required: false}] },\n            ]"
           }],
-          "on": {
-            "change": function (_0x57b599) {
-              var _0x2c682f = _0x5b817b;
-              return _0x1df688["onGBEnableChange"](_0x57b599, "add");
+          on: {
+            change: function (arg_581) {
+              return v_533.onGBEnableChange(arg_581, "add");
             }
           }
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.GBCode")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.GBCode")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["GBCode", {
-              "rules": [{
-                "required": !0x1,
-                "max": 0x14,
-                "message": "国标编码最多20位"
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["GBCode", {
+              rules: [{
+                required: !1,
+                max: 20,
+                message: "国标编码最多20位"
               }]
             }],
-            "expression": "[\n              'GBCode',\n              { rules: [{ required: false, max: 20, message: '国标编码最多20位' }] },\n            ]"
+            expression: "[\n              'GBCode',\n              { rules: [{ required: false, max: 20, message: '国标编码最多20位' }] },\n            ]"
           }],
-          "attrs": {
-            "placeholder": "20位国标通道编码"
+          attrs: {
+            placeholder: "20位国标通道编码"
           }
-        }, [_0x47726d("a-button", {
-          "attrs": {
-            "slot": "addonAfter",
-            "type": "link",
-            "icon": "reload"
+        }, [v_534("a-button", {
+          attrs: {
+            slot: "addonAfter",
+            type: "link",
+            icon: "reload"
           },
-          "on": {
-            "click": function (_0x4babbc) {
-              var _0x22e599 = _0x5b817b;
-              return _0x1df688["genGBCode"]("add");
+          on: {
+            click: function (arg_583) {
+              return v_533.genGBCode("add");
             }
           },
-          "slot": "addonAfter"
-        }, [_0x1df688["_v"](_0x1df688["_s"](_0x1df688["$t"]("configComponent.video.GBGen")))])], 0x1)], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.GBCodec")
+          slot: "addonAfter"
+        }, [v_533._v(v_533._s(v_533.$t("configComponent.video.GBGen")))])], 1)], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.GBCodec")
           }
-        }, [_0x47726d("a-select", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["GBCodec", {
-              "initialValue": "h264",
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-select", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["GBCodec", {
+              initialValue: "h264",
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'GBCodec',\n              { initialValue: 'h264', rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'GBCodec',\n              { initialValue: 'h264', rules: [{ required: false}] },\n            ]"
           }],
-          "staticStyle": {
-            "width": "100%"
+          staticStyle: {
+            width: "100%"
           }
-        }, [_0x47726d("a-select-option", {
-          "attrs": {
-            "value": "h264"
+        }, [v_534("a-select-option", {
+          attrs: {
+            value: "h264"
           }
-        }, [_0x1df688["_v"]("H264")]), _0x47726d("a-select-option", {
-          "attrs": {
-            "value": "h265"
+        }, [v_533._v("H264")]), v_534("a-select-option", {
+          attrs: {
+            value: "h265"
           }
-        }, [_0x1df688["_v"]("H265")])], 0x1)], 0x1)], 0x1)], 0x1), _0x47726d("a-modal", {
-          "attrs": {
-            "title": _0x1df688["$t"]("configComponent.video.AddVideo"),
-            "width": 0x2a8,
-            "confirm-loading": _0x1df688["savingEditVideo"]
+        }, [v_533._v("H265")])], 1)], 1)], 1)], 1), v_534("a-modal", {
+          attrs: {
+            title: v_533.$t("configComponent.video.AddVideo"),
+            width: 680,
+            "confirm-loading": v_533.savingEditVideo
           },
-          "on": {
-            "ok": _0x1df688["editVideoAction"]
+          on: {
+            ok: v_533.editVideoAction
           },
-          "model": {
-            "value": _0x1df688["editVisible"],
-            "callback": function (_0x3a0bb6) {
-              var _0x401589 = _0x5b817b;
-              _0x1df688["editVisible"] = _0x3a0bb6;
+          model: {
+            value: v_533.editVisible,
+            callback: function (arg_585) {
+              v_533.editVisible = arg_585;
             },
-            "expression": "editVisible"
+            expression: "editVisible"
           }
-        }, [_0x47726d("a-form", {
-          "attrs": {
-            "form": _0x1df688["EditForm"],
+        }, [v_534("a-form", {
+          attrs: {
+            form: v_533.EditForm,
             "label-col": {
-              "span": 0x7
+              span: 7
             },
             "wrapper-col": {
-              "span": 0xc
+              span: 12
             }
           }
-        }, [_0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.TableVideoName")
+        }, [v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.TableVideoName")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["name", {
-              "rules": [{
-                "required": !0x0
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["name", {
+              rules: [{
+                required: !0
               }]
             }],
-            "expression": "[\n              'name',\n              { rules: [{ required: true}] },\n            ]"
+            expression: "[\n              'name',\n              { rules: [{ required: true}] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.TableVideoIP")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.TableVideoIP")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["ip", {
-              "rules": [{
-                "validator": _0x1df688["validateEditIp"]
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["ip", {
+              rules: [{
+                validator: v_533.validateEditIp
               }]
             }],
-            "expression": "[\n              'ip',\n              { rules: [{ validator: validateEditIp }] },\n            ]"
+            expression: "[\n              'ip',\n              { rules: [{ validator: validateEditIp }] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.TableVideoPort")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.TableVideoPort")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["port", {
-              "rules": [{
-                "validator": _0x1df688["validateEditPort"]
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["port", {
+              rules: [{
+                validator: v_533.validateEditPort
               }]
             }],
-            "expression": "[\n              'port',\n              { rules: [{ validator: validateEditPort }] },\n            ]"
+            expression: "[\n              'port',\n              { rules: [{ validator: validateEditPort }] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.RtspUrl")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.RtspUrl")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["RtspUrl", {
-              "rules": [{
-                "required": !0x0
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["RtspUrl", {
+              rules: [{
+                required: !0
               }]
             }],
-            "expression": "[\n              'RtspUrl',\n              { rules: [{ required: true}] },\n            ]"
+            expression: "[\n              'RtspUrl',\n              { rules: [{ required: true}] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.TableVideoUser")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.TableVideoUser")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["user", {
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["user", {
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'user',\n              { rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'user',\n              { rules: [{ required: false}] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.TableVideoPassword")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.TableVideoPassword")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["password", {
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["password", {
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'password',\n              { rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'password',\n              { rules: [{ required: false}] },\n            ]"
           }],
-          "attrs": {
-            "type": "password"
+          attrs: {
+            type: "password"
           }
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.IsRecord")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.IsRecord")
           }
-        }, [_0x47726d("a-checkbox", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["IsRecord", {
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-checkbox", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["IsRecord", {
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'IsRecord',\n              { rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'IsRecord',\n              { rules: [{ required: false}] },\n            ]"
           }],
-          "model": {
-            "value": _0x1df688["IsRecord"],
-            "callback": function (_0x55bf47) {
-              var _0x543e39 = _0x5b817b;
-              _0x1df688["IsRecord"] = _0x55bf47;
+          model: {
+            value: v_533.IsRecord,
+            callback: function (arg_587) {
+              v_533.IsRecord = arg_587;
             },
-            "expression": "IsRecord"
+            expression: "IsRecord"
           }
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.RecordInter")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.RecordInter")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["RecordInter", {
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["RecordInter", {
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'RecordInter',\n              { rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'RecordInter',\n              { rules: [{ required: false}] },\n            ]"
           }]
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.GBEnable")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.GBEnable")
           }
-        }, [_0x47726d("a-checkbox", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["GBEnable", {
-              "valuePropName": "checked",
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-checkbox", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["GBEnable", {
+              valuePropName: "checked",
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'GBEnable',\n              { valuePropName: 'checked', rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'GBEnable',\n              { valuePropName: 'checked', rules: [{ required: false}] },\n            ]"
           }],
-          "on": {
-            "change": function (_0x522581) {
-              var _0x351b5e = _0x5b817b;
-              return _0x1df688["onGBEnableChange"](_0x522581, "edit");
+          on: {
+            change: function (arg_589) {
+              return v_533.onGBEnableChange(arg_589, "edit");
             }
           }
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.GBCode")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.GBCode")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["GBCode", {
-              "rules": [{
-                "required": !0x1,
-                "max": 0x14,
-                "message": "国标编码最多20位"
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["GBCode", {
+              rules: [{
+                required: !1,
+                max: 20,
+                message: "国标编码最多20位"
               }]
             }],
-            "expression": "[\n              'GBCode',\n              { rules: [{ required: false, max: 20, message: '国标编码最多20位' }] },\n            ]"
+            expression: "[\n              'GBCode',\n              { rules: [{ required: false, max: 20, message: '国标编码最多20位' }] },\n            ]"
           }],
-          "attrs": {
-            "placeholder": "20位国标通道编码"
+          attrs: {
+            placeholder: "20位国标通道编码"
           }
-        }, [_0x47726d("a-button", {
-          "attrs": {
-            "slot": "addonAfter",
-            "type": "link",
-            "icon": "reload"
+        }, [v_534("a-button", {
+          attrs: {
+            slot: "addonAfter",
+            type: "link",
+            icon: "reload"
           },
-          "on": {
-            "click": function (_0x22748d) {
-              var _0x50215b = _0x5b817b;
-              return _0x1df688["genGBCode"]("edit");
+          on: {
+            click: function (arg_591) {
+              return v_533.genGBCode("edit");
             }
           },
-          "slot": "addonAfter"
-        }, [_0x1df688["_v"](_0x1df688["_s"](_0x1df688["$t"]("configComponent.video.GBGen")))])], 0x1)], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.GBCodec")
+          slot: "addonAfter"
+        }, [v_533._v(v_533._s(v_533.$t("configComponent.video.GBGen")))])], 1)], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.GBCodec")
           }
-        }, [_0x47726d("a-select", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["GBCodec", {
-              "initialValue": "h264",
-              "rules": [{
-                "required": !0x1
+        }, [v_534("a-select", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["GBCodec", {
+              initialValue: "h264",
+              rules: [{
+                required: !1
               }]
             }],
-            "expression": "[\n              'GBCodec',\n              { initialValue: 'h264', rules: [{ required: false}] },\n            ]"
+            expression: "[\n              'GBCodec',\n              { initialValue: 'h264', rules: [{ required: false}] },\n            ]"
           }],
-          "staticStyle": {
-            "width": "100%"
+          staticStyle: {
+            width: "100%"
           }
-        }, [_0x47726d("a-select-option", {
-          "attrs": {
-            "value": "h264"
+        }, [v_534("a-select-option", {
+          attrs: {
+            value: "h264"
           }
-        }, [_0x1df688["_v"]("H264")]), _0x47726d("a-select-option", {
-          "attrs": {
-            "value": "h265"
+        }, [v_533._v("H264")]), v_534("a-select-option", {
+          attrs: {
+            value: "h265"
           }
-        }, [_0x1df688["_v"]("H265")])], 0x1)], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("VideoAI.channelModels")
+        }, [v_533._v("H265")])], 1)], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("VideoAI.channelModels")
           }
-        }, [_0x1df688["analysisModelList"]["length"] ? _0x47726d("div", {
-          "staticClass": "edit-model-selection"
-        }, [_0x47726d("a-checkbox-group", {
-          "attrs": {
-            "disabled": _0x1df688["loadingAnalysisModels"]
+        }, [v_533.analysisModelList.length ? v_534("div", {
+          staticClass: "edit-model-selection"
+        }, [v_534("a-checkbox-group", {
+          attrs: {
+            disabled: v_533.loadingAnalysisModels
           },
-          "model": {
-            "value": _0x1df688["editAnalysisModels"],
-            "callback": function (_0x3572ee) {
-              var _0x3f6904 = _0x5b817b;
-              _0x1df688["editAnalysisModels"] = _0x3572ee;
+          model: {
+            value: v_533.editAnalysisModels,
+            callback: function (arg_593) {
+              v_533.editAnalysisModels = arg_593;
             },
-            "expression": "editAnalysisModels"
+            expression: "editAnalysisModels"
           }
-        }, _0x1df688["_l"](_0x1df688["analysisModelList"], function (_0x37b3ee) {
-          var _0x49c139 = _0x5b817b;
-          return _0x47726d("a-checkbox", {
-            "key": _0x37b3ee["name"],
-            "attrs": {
-              "value": _0x37b3ee["name"],
-              "disabled": !_0x37b3ee["enabled"] && !_0x1df688["editAnalysisModels"]["includes"](_0x37b3ee["name"])
+        }, v_533._l(v_533.analysisModelList, function (arg_595) {
+          return v_534("a-checkbox", {
+            key: arg_595.name,
+            attrs: {
+              value: arg_595.name,
+              disabled: !arg_595.enabled && !v_533.editAnalysisModels.includes(arg_595.name)
             }
-          }, [_0x47726d("span", [_0x1df688["_v"](_0x1df688["_s"](_0x37b3ee["name"]))]), _0x37b3ee["enabled"] ? _0x1df688["_e"]() : _0x47726d("span", {
-            "staticClass": "edit-model-disabled"
-          }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("VideoAI.disabled")) + " ")])]);
-        }), 0x1), _0x47726d("div", {
-          "staticClass": "edit-model-hint"
-        }, [_0x1df688["_v"](_0x1df688["_s"](_0x1df688["$t"]("VideoAI.emptySelection")))])], 0x1) : _0x47726d("a-empty", {
-          "attrs": {
-            "description": _0x1df688["$t"]("VideoAI.noModels")
+          }, [v_534("span", [v_533._v(v_533._s(arg_595.name))]), arg_595.enabled ? v_533._e() : v_534("span", {
+            staticClass: "edit-model-disabled"
+          }, [v_533._v(" " + v_533._s(v_533.$t("VideoAI.disabled")) + " ")])]);
+        }), 1), v_534("div", {
+          staticClass: "edit-model-hint"
+        }, [v_533._v(v_533._s(v_533.$t("VideoAI.emptySelection")))])], 1) : v_534("a-empty", {
+          attrs: {
+            description: v_533.$t("VideoAI.noModels")
           }
-        })], 0x1)], 0x1)], 0x1), _0x47726d("a-modal", {
-          "attrs": {
-            "title": _0x1df688["$t"]("configComponent.video.AddLocalCamera"),
-            "width": 0x280,
-            "confirm-loading": _0x1df688["addingLocalCamera"]
+        })], 1)], 1)], 1), v_534("a-modal", {
+          attrs: {
+            title: v_533.$t("configComponent.video.AddLocalCamera"),
+            width: 640,
+            "confirm-loading": v_533.addingLocalCamera
           },
-          "on": {
-            "ok": _0x1df688["addLocalCameraAction"]
+          on: {
+            ok: v_533.addLocalCameraAction
           },
-          "model": {
-            "value": _0x1df688["localCameraVisible"],
-            "callback": function (_0x14d247) {
-              var _0x4d2737 = _0x5b817b;
-              _0x1df688["localCameraVisible"] = _0x14d247;
+          model: {
+            value: v_533.localCameraVisible,
+            callback: function (arg_597) {
+              v_533.localCameraVisible = arg_597;
             },
-            "expression": "localCameraVisible"
+            expression: "localCameraVisible"
           }
-        }, [_0x47726d("div", {
-          "staticClass": "local-camera-body"
-        }, [_0x47726d("div", {
-          "staticClass": "local-camera-toolbar"
-        }, [_0x47726d("span", {
-          "staticClass": "local-camera-title"
-        }, [_0x1df688["_v"](_0x1df688["_s"](_0x1df688["$t"]("configComponent.video.LocalCameraDevices")))]), _0x47726d("a-button", {
-          "attrs": {
-            "size": "small",
-            "icon": "reload",
-            "loading": _0x1df688["loadingLocalCameras"]
+        }, [v_534("div", {
+          staticClass: "local-camera-body"
+        }, [v_534("div", {
+          staticClass: "local-camera-toolbar"
+        }, [v_534("span", {
+          staticClass: "local-camera-title"
+        }, [v_533._v(v_533._s(v_533.$t("configComponent.video.LocalCameraDevices")))]), v_534("a-button", {
+          attrs: {
+            size: "small",
+            icon: "reload",
+            loading: v_533.loadingLocalCameras
           },
-          "on": {
-            "click": _0x1df688["loadLocalCameras"]
+          on: {
+            click: v_533.loadLocalCameras
           }
-        }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x1df688["$t"]("configComponent.video.LocalCameraRefresh")) + " ")])], 0x1), _0x47726d("a-table", {
-          "staticClass": "local-camera-table",
-          "attrs": {
-            "rowKey": "id",
-            "size": "small",
-            "pagination": !0x1,
-            "columns": _0x1df688["localCameraColumns"],
-            "data-source": _0x1df688["localCameraList"],
-            "loading": _0x1df688["loadingLocalCameras"],
-            "customRow": _0x1df688["selectLocalCameraRow"],
-            "rowClassName": _0x1df688["localCameraRowClassName"]
+        }, [v_533._v(" " + v_533._s(v_533.$t("configComponent.video.LocalCameraRefresh")) + " ")])], 1), v_534("a-table", {
+          staticClass: "local-camera-table",
+          attrs: {
+            rowKey: "id",
+            size: "small",
+            pagination: !1,
+            columns: v_533.localCameraColumns,
+            "data-source": v_533.localCameraList,
+            loading: v_533.loadingLocalCameras,
+            customRow: v_533.selectLocalCameraRow,
+            rowClassName: v_533.localCameraRowClassName
           },
-          "scopedSlots": _0x1df688["_u"]([{
-            "key": "deviceName",
-            "fn": function (_0x218b85, _0x52aec1) {
-              var _0x31f9da = _0x5b817b;
-              return [_0x47726d("span", {
-                "staticClass": "local-camera-path",
-                "attrs": {
-                  "title": _0x52aec1["name"] || _0x52aec1["id"]
+          scopedSlots: v_533._u([{
+            key: "deviceName",
+            fn: function (arg_599, arg_600) {
+              return [v_534("span", {
+                staticClass: "local-camera-path",
+                attrs: {
+                  title: arg_600.name || arg_600.id
                 }
-              }, [_0x1df688["selectedLocalDevice"] && _0x1df688["selectedLocalDevice"]["id"] === _0x52aec1["id"] ? _0x47726d("a-icon", {
-                "staticClass": "local-camera-check",
-                "attrs": {
-                  "type": "check-circle",
-                  "theme": "filled"
+              }, [v_533.selectedLocalDevice && v_533.selectedLocalDevice.id === arg_600.id ? v_534("a-icon", {
+                staticClass: "local-camera-check",
+                attrs: {
+                  type: "check-circle",
+                  theme: "filled"
                 }
-              }) : _0x1df688["_e"](), _0x1df688["_v"](_0x1df688["_s"](_0x52aec1["name"] || _0x52aec1["id"]) + " ")], 0x1)];
+              }) : v_533._e(), v_533._v(v_533._s(arg_600.name || arg_600.id) + " ")], 1)];
             }
           }, {
-            "key": "devicePath",
-            "fn": function (_0x3dc551, _0x56ea5c) {
-              var _0x3e34f9 = _0x5b817b;
-              return [_0x47726d("span", {
-                "staticClass": "local-camera-path",
-                "attrs": {
-                  "title": _0x56ea5c["path"] || _0x56ea5c["id"]
+            key: "devicePath",
+            fn: function (arg_603, arg_604) {
+              return [v_534("span", {
+                staticClass: "local-camera-path",
+                attrs: {
+                  title: arg_604.path || arg_604.id
                 }
-              }, [_0x1df688["_v"](_0x1df688["_s"](_0x56ea5c["label"] || _0x56ea5c["path"] || _0x56ea5c["id"]))])];
+              }, [v_533._v(v_533._s(arg_604.label || arg_604.path || arg_604.id))])];
             }
           }])
-        }, [_0x1df688["_l"](_0x1df688["localCameraColumns"], function (_0x4e7be8, _0x3ccf32) {
-          var _0x4099b5 = _0x5b817b;
-          return _0x47726d("template", {
-            "slot": _0x4e7be8["scopedSlots"]["title"]
-          }, [_0x47726d("span", {
-            "key": _0x3ccf32
-          }, [_0x1df688["_v"](_0x1df688["_s"](_0x1df688["$t"](_0x4e7be8["scopedSlots"]["title"])))])]);
-        })], 0x2), _0x1df688["loadingLocalCameras"] || 0x0 !== _0x1df688["localCameraList"]["length"] ? _0x1df688["_e"]() : _0x47726d("a-empty", {
-          "attrs": {
-            "description": _0x1df688["$t"]("configComponent.video.LocalCameraNoDevices")
+        }, [v_533._l(v_533.localCameraColumns, function (arg_607, arg_608) {
+          return v_534("template", {
+            slot: arg_607.scopedSlots.title
+          }, [v_534("span", {
+            key: arg_608
+          }, [v_533._v(v_533._s(v_533.$t(arg_607.scopedSlots.title)))])]);
+        })], 2), v_533.loadingLocalCameras || 0 !== v_533.localCameraList.length ? v_533._e() : v_534("a-empty", {
+          attrs: {
+            description: v_533.$t("configComponent.video.LocalCameraNoDevices")
           }
-        }), _0x47726d("a-form", {
-          "staticClass": "local-camera-form",
-          "attrs": {
-            "form": _0x1df688["localCameraForm"],
+        }), v_534("a-form", {
+          staticClass: "local-camera-form",
+          attrs: {
+            form: v_533.localCameraForm,
             "label-col": {
-              "span": 0x7
+              span: 7
             },
             "wrapper-col": {
-              "span": 0xe
+              span: 14
             }
           }
-        }, [_0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.TableVideoName")
+        }, [v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.TableVideoName")
           }
-        }, [_0x47726d("a-input", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["name", {
-              "rules": [{
-                "required": !0x0,
-                "message": _0x1df688["$t"]("configComponent.video.LocalCameraNameRequired")
+        }, [v_534("a-input", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["name", {
+              rules: [{
+                required: !0,
+                message: v_533.$t("configComponent.video.LocalCameraNameRequired")
               }]
             }],
-            "expression": "[\n              'name',\n              { rules: [{ required: true, message: $t('configComponent.video.LocalCameraNameRequired') }] },\n            ]"
+            expression: "[\n              'name',\n              { rules: [{ required: true, message: $t('configComponent.video.LocalCameraNameRequired') }] },\n            ]"
           }],
-          "on": {
-            "change": _0x1df688["onLocalCameraNameChange"]
+          on: {
+            change: v_533.onLocalCameraNameChange
           }
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.LocalCameraResolution")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.LocalCameraResolution")
           }
-        }, [_0x47726d("a-select", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["resolution", {
-              "initialValue": "640x480"
+        }, [v_534("a-select", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["resolution", {
+              initialValue: "640x480"
             }],
-            "expression": "['resolution', { initialValue: '640x480' }]"
+            expression: "['resolution', { initialValue: '640x480' }]"
           }]
-        }, _0x1df688["_l"](_0x1df688["localResolutionOptions"], function (_0x32d765) {
-          var _0x56c55f = _0x5b817b;
-          return _0x47726d("a-select-option", {
-            "key": _0x32d765,
-            "attrs": {
-              "value": _0x32d765
+        }, v_533._l(v_533.localResolutionOptions, function (arg_611) {
+          return v_534("a-select-option", {
+            key: arg_611,
+            attrs: {
+              value: arg_611
             }
-          }, [_0x1df688["_v"](" " + _0x1df688["_s"](_0x32d765) + " ")]);
-        }), 0x1)], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.LocalCameraFPS")
+          }, [v_533._v(" " + v_533._s(arg_611) + " ")]);
+        }), 1)], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.LocalCameraFPS")
           }
-        }, [_0x47726d("a-select", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["fps", {
-              "initialValue": 0x19
+        }, [v_534("a-select", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["fps", {
+              initialValue: 25
             }],
-            "expression": "['fps', { initialValue: 25 }]"
+            expression: "['fps', { initialValue: 25 }]"
           }]
-        }, [_0x47726d("a-select-option", {
-          "attrs": {
-            "value": 0xa
+        }, [v_534("a-select-option", {
+          attrs: {
+            value: 10
           }
-        }, [_0x1df688["_v"]("10")]), _0x47726d("a-select-option", {
-          "attrs": {
-            "value": 0xf
+        }, [v_533._v("10")]), v_534("a-select-option", {
+          attrs: {
+            value: 15
           }
-        }, [_0x1df688["_v"]("15")]), _0x47726d("a-select-option", {
-          "attrs": {
-            "value": 0x14
+        }, [v_533._v("15")]), v_534("a-select-option", {
+          attrs: {
+            value: 20
           }
-        }, [_0x1df688["_v"]("20")]), _0x47726d("a-select-option", {
-          "attrs": {
-            "value": 0x19
+        }, [v_533._v("20")]), v_534("a-select-option", {
+          attrs: {
+            value: 25
           }
-        }, [_0x1df688["_v"]("25")]), _0x47726d("a-select-option", {
-          "attrs": {
-            "value": 0x1e
+        }, [v_533._v("25")]), v_534("a-select-option", {
+          attrs: {
+            value: 30
           }
-        }, [_0x1df688["_v"]("30")])], 0x1)], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.LocalCameraKbps")
+        }, [v_533._v("30")])], 1)], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.LocalCameraKbps")
           }
-        }, [_0x47726d("a-input-number", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["kbps", {
-              "initialValue": 0x0
+        }, [v_534("a-input-number", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["kbps", {
+              initialValue: 0
             }],
-            "expression": "['kbps', { initialValue: 0 }]"
+            expression: "['kbps', { initialValue: 0 }]"
           }],
-          "attrs": {
-            "min": 0x0,
-            "max": 0x2710,
-            "step": 0x64
+          attrs: {
+            min: 0,
+            max: 10000,
+            step: 100
           }
-        })], 0x1), _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.IsRecord")
+        })], 1), v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.IsRecord")
           }
-        }, [_0x47726d("a-checkbox", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["IsRecord", {
-              "valuePropName": "checked",
-              "initialValue": !0x1
+        }, [v_534("a-checkbox", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["IsRecord", {
+              valuePropName: "checked",
+              initialValue: !1
             }],
-            "expression": "['IsRecord', { valuePropName: 'checked', initialValue: false }]"
+            expression: "['IsRecord', { valuePropName: 'checked', initialValue: false }]"
           }],
-          "on": {
-            "change": function (_0xd89d3d) {
-              var _0x468dc0 = _0x5b817b;
-              return _0x1df688["localRecordEnabled"] = _0xd89d3d["target"]["checked"];
+          on: {
+            change: function (arg_613) {
+              return v_533.localRecordEnabled = arg_613.target.checked;
             }
           }
-        })], 0x1), _0x1df688["localRecordEnabled"] ? _0x47726d("a-form-item", {
-          "attrs": {
-            "label": _0x1df688["$t"]("configComponent.video.RecordInter")
+        })], 1), v_533.localRecordEnabled ? v_534("a-form-item", {
+          attrs: {
+            label: v_533.$t("configComponent.video.RecordInter")
           }
-        }, [_0x47726d("a-input-number", {
-          "directives": [{
-            "name": "decorator",
-            "rawName": "v-decorator",
-            "value": ["RecordInter", {
-              "initialValue": 0x3c
+        }, [v_534("a-input-number", {
+          directives: [{
+            name: "decorator",
+            rawName: "v-decorator",
+            value: ["RecordInter", {
+              initialValue: 60
             }],
-            "expression": "['RecordInter', { initialValue: 60 }]"
+            expression: "['RecordInter', { initialValue: 60 }]"
           }],
-          "attrs": {
-            "min": 0xa,
-            "max": 0xe10
+          attrs: {
+            min: 10,
+            max: 3600
           }
-        }), _0x47726d("span", {
-          "staticClass": "local-camera-unit"
-        }, [_0x1df688["_v"](_0x1df688["_s"](_0x1df688["$t"]("configComponent.video.LocalCameraUnitSeconds")))])], 0x1) : _0x1df688["_e"]()], 0x1)], 0x1)])], 0x1);
-      }, [], !0x1, null, "f9a13b60", null);
-    _0x5894da["default"] = _0x17503f["exports"];
+        }), v_534("span", {
+          staticClass: "local-camera-unit"
+        }, [v_533._v(v_533._s(v_533.$t("configComponent.video.LocalCameraUnitSeconds")))])], 1) : v_533._e()], 1)], 1)])], 1);
+      }, [], !1, null, "f9a13b60", null);
+    arg_310.default = v_322.exports;
   }
 }]);

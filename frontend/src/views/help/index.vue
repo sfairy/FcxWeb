@@ -1,29 +1,33 @@
 <template>
-  <!-- 帮助 —— 路由 Help（/Help），amis 渲染 -->
-  <AmisPage :schema="schema" />
+<div :style="{height:height+&quot;px&quot;,width:width+&quot;px&quot;}">
+  <iframe src="https://www.yuque.com/jiahangseng-qsywc/zzwr7r" width="100%" height="100%" frameborder="0" scrolling="yes">
+  </iframe>
+</div>
 </template>
 
-<script>
-import AmisPage from "@/components/AmisPage.vue"
-
+<script>import * as module_17 from "@/utils/modules/2877.js";
+import * as __inline_89fe from "@/constants/modules/89fe.js";
+import * as __inline_4acf from "@/constants/modules/4acf.js";
 export default {
   name: "help",
-  components: { AmisPage },
-  data() {
+  data: function () {
     return {
-      // 页面 schema（amis SDK 渲染；按路由名生成）
-      schema: {
-  "type": "page",
-  "title": "帮助",
-  "body": {
-    "type": "page",
-    "body": {
-      "type": "tpl",
-      "tpl": "<div class='text-center text-muted' style='padding:48px 0'>帮助 —— 路由 Help 暂无对应后端控制器，待补充实现</div>"
+      width: 1024,
+      height: 768
+    };
+  },
+  mounted: function () {
+    this.width = window.innerWidth - 260;
+    this.height = window.innerHeight;
+  },
+  methods: {
+    handleAnchorClick: function (param25, param26) {
+      param25.preventDefault();
+      document.getElementById(param26.href).scrollIntoView({
+        block: "start",
+        behavior: "smooth"
+      });
     }
   }
-}
-    }
-  }
-}
-</script>
+};</script>
+<style src="@/styles/chunks/chunk-4ff7b317.css"></style>

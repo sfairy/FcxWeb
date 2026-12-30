@@ -1,5 +1,5 @@
  M .DS_Store
- M backend/go.mod
+ M backend/src/go.mod
 ?? backend/analysis/deps_audit.json
 ?? backend/analysis/orig_routes.json
 ?? docs/
