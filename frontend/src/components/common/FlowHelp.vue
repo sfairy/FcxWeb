@@ -700,4 +700,213 @@ export default {
     }
   }
 };</script>
-<style src="@legacy-styles/chunks/chunk-413b5da0.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-413b5da0.css */
+.help-page {
+  height: calc(100vh - 122px);
+  min-height: 620px;
+  background: #fff;
+  overflow: hidden;
+}
+.help-page.standalone-help {
+  height: 100vh;
+  min-height: 560px;
+}
+.help-header {
+  height: 52px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border-bottom: 1px solid #dfe5ea;
+}
+.help-header strong {
+  font-size: 15px;
+}
+.help-search {
+  width: 320px;
+  margin-left: auto;
+}
+.help-body {
+  height: calc(100% - 52px);
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+.help-nav {
+  overflow-y: auto;
+  border-right: 1px solid #dfe5ea;
+  background: #f7f9fb;
+  padding: 8px;
+}
+.nav-title {
+  padding: 8px 9px 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #596b78;
+}
+.nav-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 7px 9px;
+  cursor: pointer;
+  text-align: left;
+}
+.nav-item.active,
+.nav-item:hover {
+  background: #e6f7ff;
+  color: #0759a5;
+}
+.help-detail {
+  width: 100%;
+  min-width: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 18px 24px 40px;
+}
+.detail-title {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e9ec;
+  padding-bottom: 12px;
+}
+.detail-title h1 {
+  display: inline;
+  margin: 0 12px 0 0;
+  font-size: 22px;
+}
+.detail-title code {
+  color: #607d8b;
+}
+.example-page section,
+.help-detail section {
+  margin-top: 22px;
+}
+.example-page h2,
+.help-detail h2 {
+  font-size: 15px;
+  margin: 0 0 9px;
+}
+.example-page li,
+.example-page p,
+.help-detail li,
+.help-detail p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.muted {
+  color: #6f7f89;
+}
+.relations {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 6px;
+}
+.example-page pre,
+.help-detail pre {
+  margin: 0;
+  padding: 14px;
+  background: #17212b;
+  color: #e8edf1;
+  border-radius: 4px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.example-page {
+  width: 100%;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  height: calc(100% - 52px);
+  overflow-y: auto;
+  padding: 18px 28px 48px;
+}
+.example-intro {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  border-bottom: 1px solid #e5e9ec;
+  padding-bottom: 14px;
+}
+.example-intro h1 {
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+.sample-flow {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto auto auto;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 10px;
+  padding: 18px;
+  background: #f7f9fb;
+  border: 1px solid #dfe5ea;
+}
+.sample-flow span {
+  padding: 8px 12px;
+  border: 1px solid #91b7cf;
+  background: #fff;
+  border-radius: 4px;
+}
+.sample-flow em {
+  grid-column: 3/8;
+  font-style: normal;
+  color: #5b6f7d;
+}
+.example-page .ant-alert {
+  margin-top: 8px;
+}
+.relation-detail {
+  margin: 10px 0 0;
+  border-top: 1px solid #e5e9ec;
+}
+.relation-detail > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  border-bottom: 1px solid #e5e9ec;
+  padding: 8px 0;
+}
+.relation-detail dd,
+.relation-detail dt {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.relation-detail code {
+  color: #135f52;
+}
+.flow-route {
+  white-space: pre-wrap;
+}
+.help-detail h3 {
+  margin: 18px 0 8px;
+  font-size: 13px;
+}
+.help-detail .ant-table {
+  font-size: 12px;
+}
+.help-detail .ant-table-tbody > tr > td,
+.help-detail .ant-table-thead > tr > th {
+  padding: 8px 10px;
+}
+</style>

@@ -18,11 +18,7 @@ module.exports = {
   },
   configureWebpack: {
     resolve: {
-      alias: {
-        "@": path.resolve(__dirname, "src"),
-        // 历史构建产物（原项目编译后的 chunk CSS）统一存放在根 dist/legacy，不进入源码树。
-        "@legacy-styles": path.resolve(__dirname, "../dist/legacy/styles")
-      }
+      alias: { "@": path.resolve(__dirname, "src") }
     }
   }
 }

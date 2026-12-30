@@ -127,5 +127,15 @@ export default {
     }
   }
 };</script>
-<style src="@legacy-styles/chunks/chunk-08048f9e.css"></style>
-<style src="@legacy-styles/chunks/chunk-aee4c028.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-08048f9e.css */
+.secondary {
+  margin-left: 8px;
+}
+</style>
+<style>
+/* 反编译自原项目编译样式 chunk-aee4c028.css */
+.operator {
+  margin-bottom: 16px;
+}
+</style>

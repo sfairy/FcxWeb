@@ -799,4 +799,26 @@ export default {
     }
   }
 };</script>
-<style src="@legacy-styles/chunks/chunk-aee62f38.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-aee62f38.css */
+.operator {
+  margin-bottom: 16px;
+}
+.full-width {
+  width: 100%;
+}
+.drawer-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 10px 16px;
+  text-align: right;
+  background: #fff;
+  border-top: 1px solid #e9e9e9;
+  z-index: 1;
+}
+.footer-action {
+  margin-right: 8px;
+}
+</style>

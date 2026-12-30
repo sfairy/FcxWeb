@@ -196,4 +196,195 @@ export default {
     }
   }
 };</script>
-<style src="@legacy-styles/chunks/chunk-1a3d0350.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-1a3d0350.css */
+.week-mode {
+  overflow: hidden;
+  -webkit-filter: invert(80%);
+  filter: invert(80%);
+}
+.beauty-scroll {
+  -ms-overflow-style: none;
+  position: relative;
+}
+.beauty-scroll::-webkit-scrollbar {
+  width: 3px;
+  height: 1px;
+}
+.beauty-scroll::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #13c2c2;
+}
+.beauty-scroll::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
+  border-radius: 3px;
+  background: #87e8de;
+}
+.ant-cascader-menu,
+.ant-select-dropdown-menu,
+.ant-select-tree {
+  -ms-overflow-style: none;
+}
+.ant-cascader-menu::-webkit-scrollbar,
+.ant-select-dropdown-menu::-webkit-scrollbar,
+.ant-select-tree::-webkit-scrollbar {
+  width: 3px;
+  height: 1px;
+}
+.ant-cascader-menu::-webkit-scrollbar-thumb,
+.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
+.ant-select-tree::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #13c2c2;
+}
+.ant-cascader-menu::-webkit-scrollbar-track,
+.ant-select-dropdown-menu::-webkit-scrollbar-track,
+.ant-select-tree::-webkit-scrollbar-track {
+  border-radius: 3px;
+  background: #87e8de;
+}
+.ant-cascader-menu::-webkit-scrollbar-button,
+.ant-select-dropdown-menu::-webkit-scrollbar-button,
+.ant-select-tree::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.split-right:not(:last-child) {
+  border-right: 1px solid rgba(98, 98, 98, 0.2);
+}
+.disabled {
+  cursor: not-allowed;
+  color: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+#nprogress {
+  pointer-events: none;
+}
+#nprogress .bar {
+  background: #13c2c2;
+  position: fixed;
+  z-index: 1031;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+#nprogress .peg {
+  display: block;
+  position: absolute;
+  right: 0;
+  width: 100px;
+  height: 100%;
+  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
+  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
+  opacity: 1;
+  -webkit-transform: rotate(3deg) translateY(-4px);
+  transform: rotate(3deg) translateY(-4px);
+}
+#nprogress .spinner {
+  display: block;
+  position: fixed;
+  z-index: 1031;
+  top: 15px;
+  right: 15px;
+}
+#nprogress .spinner-icon {
+  width: 18px;
+  height: 18px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  border-top-color: #13c2c2;
+  border-left-color: #13c2c2;
+  border-radius: 50%;
+  -webkit-animation: nprogress-spinner-41aa2498 0.4s linear infinite;
+  animation: nprogress-spinner-41aa2498 0.4s linear infinite;
+}
+.nprogress-custom-parent {
+  overflow: hidden;
+  position: relative;
+}
+.nprogress-custom-parent #nprogress .bar,
+.nprogress-custom-parent #nprogress .spinner {
+  position: absolute;
+}
+@-webkit-keyframes nprogress-spinner-41aa2498 {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(1turn);
+  }
+}
+@keyframes nprogress-spinner-41aa2498 {
+  0% {
+    -webkit-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(1turn);
+    transform: rotate(1turn);
+  }
+}
+.video-alarm-filters {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.video-alarm-device-select {
+  min-width: 260px;
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 280px;
+  flex: 1 1 280px;
+}
+.video-alarm-date-range {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 1 390px;
+  flex: 0 1 390px;
+}
+.video-alarm-thumbnail-button {
+  position: relative;
+  display: block;
+  width: 112px;
+  height: 68px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #d9d9d9;
+  background: #f5f5f5;
+  cursor: -webkit-zoom-in;
+  cursor: zoom-in;
+}
+.video-alarm-thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+.video-alarm-thumbnail-icon {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+.video-alarm-no-image {
+  color: rgba(0, 0, 0, 0.45);
+}
+.video-alarm-preview-image {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  margin: 0 auto;
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+</style>

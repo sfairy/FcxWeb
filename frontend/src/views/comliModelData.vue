@@ -557,4 +557,25 @@ export default {
     }
   }
 };</script>
-<style src="@legacy-styles/chunks/chunk-21af628d.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-21af628d.css */
+.operator {
+  margin-bottom: 16px;
+}
+.full {
+  width: 100%;
+}
+.footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 10px 16px;
+  text-align: right;
+  background: #fff;
+  border-top: 1px solid #e8e8e8;
+}
+.save {
+  margin-right: 8px;
+}
+</style>

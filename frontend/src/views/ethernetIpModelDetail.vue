@@ -142,4 +142,9 @@ export default {
     }
   }
 };</script>
-<style src="@legacy-styles/chunks/chunk-ae9c44ec.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-ae9c44ec.css */
+.secondary {
+  margin-left: 8px;
+}
+</style>

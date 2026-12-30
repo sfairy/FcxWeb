@@ -214,4 +214,9 @@ export default {
     }
   }
 };</script>
-<style src="@legacy-styles/chunks/chunk-775e92b5.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-775e92b5.css */
+.ant-form-item {
+  margin-bottom: 2px;
+}
+</style>

@@ -1,3 +1,5 @@
+import "./styles/vendor.css"
+import "./styles/app.css"
 // 应用入口：装配 Vue、ant-design-vue、路由、状态管理、权限指令与全局样式。
 import Vue from "vue"
 import Antd from "ant-design-vue"

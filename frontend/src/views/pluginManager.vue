@@ -431,4 +431,9 @@ export default {
     }
   }
 };</script>
-<style src="@legacy-styles/chunks/chunk-2d946314.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-2d946314.css */
+.plugin-manager {
+  padding: 8px;
+}
+</style>

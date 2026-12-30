@@ -150,4 +150,9 @@ export default {
     }
   }
 };</script>
-<style src="@legacy-styles/chunks/chunk-1c60adb0.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-1c60adb0.css */
+.secondary {
+  margin-left: 8px;
+}
+</style>

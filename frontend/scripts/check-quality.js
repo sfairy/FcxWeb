@@ -146,13 +146,11 @@ if (!fs.existsSync(modulesPath)) {
 }
 stats.modules = moduleStats
 
-// 5. Router pages and chunk CSS: every route page loads its chunk CSS; all referenced chunk CSS files exist.
-const CHUNK_CSS_DIR = path.resolve(ROOT, "../dist/legacy/styles/chunks")
+// 5. Router pages and inline styles: every route view is a flat SFC file with decompiled inline <style> source.
 const routerText = read(path.join(SRC, "router/index.js"))
 const routeLines = routerText.split("\n")
 let routeCount = 0
-let chunkCssChecked = 0
-let chunkCssMissing = 0
+let styledRouteCount = 0
 for (const line of routeLines) {
   const imp = line.match(/import\("@\/views\/([^"]+)\.vue"\)/)
   if (!imp) continue
@@ -164,29 +162,23 @@ for (const line of routeLines) {
     continue
   }
   const text = read(viewFile)
-  const styles = [...text.matchAll(/<style[^>]+src="@legacy-styles\/chunks\/([^"]+\.css)"/g)].map((m) => m[1])
-  if (!styles.length) fail(`route view has no chunk CSS: ${viewRel}`)
-  for (const css of styles) {
-    if (!fs.existsSync(path.join(CHUNK_CSS_DIR, css))) {
-      fail(`missing chunk CSS file ${css} referenced by ${viewRel}`)
-      chunkCssMissing++
-    }
+  const styleBlocks = [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1].trim()).filter(Boolean)
+  if (!styleBlocks.length) {
+    fail(`route view has no inline source style: ${viewRel}`)
+    continue
   }
-  const chunkMatch = line.match(/"chunk":\s*"([^"]+)"/)
-  const nameMatch = line.match(/"name":\s*"([^"]+)"/) || line.match(/\bname:\s*"([^"]+)"/)
-  if (chunkMatch && chunkMatch[1]) {
-    const id = chunkMatch[1].replace(/\.js$/, "").split(".")[0]
-    const expected = `${id}.css`
-    chunkCssChecked++
-    if (!styles.includes(expected)) fail(`route ${(nameMatch && nameMatch[1]) || viewRel} expects ${expected}, has [${styles.join(",")}]`)
+  styledRouteCount++
+}
+// No view/component may reference compiled chunk styles from dist/legacy.
+let legacyStyleRefs = 0
+for (const f of codeFiles) {
+  const text = read(f)
+  if (/@legacy-styles\/|@\/styles\/chunks\//.test(text)) {
+    fail(`compiled chunk style reference remains in ${path.relative(SRC, f)}`)
+    legacyStyleRefs++
   }
 }
-stats.routes = { routeCount, chunkCssChecked, chunkCssMissing }
-const allChunkCss = fs.readdirSync(CHUNK_CSS_DIR).filter((f) => f.endsWith(".css"))
-stats.chunkCssFiles = allChunkCss.length
-// NOTE: chunk-CSS file *count* is not a pass/fail gate — webpack chunking is non-deterministic
-// (same build alternates between 151/152 files). CSS health is asserted in section 9.6 via
-// dist/index.html reference integrity instead.
+stats.routes = { routeCount, styledRouteCount, legacyStyleRefs }
 
 // 6. UI<->API contract parity: every page->API edge in contracts/ui_routes.json must resolve to a
 //    backend route in contracts/routes.json, and every backend route it resolves to must carry the

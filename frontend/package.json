@@ -5,7 +5,7 @@
   "description": "ISMServer 管理端前端（由 static/js 混淆产物、conf/MenuConfig.json 与 views/index.html 逆向还原）",
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build && node scripts/assemble-dist.js",
+    "build": "vue-cli-service build",
     "lint": "vue-cli-service lint",
     "prepare:static": "node scripts/link-static.js",
     "check:pages": "node scripts/check-pages.js",

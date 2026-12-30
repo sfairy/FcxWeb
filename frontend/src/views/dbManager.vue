@@ -444,4 +444,198 @@ export default {
   },
   watch: {}
 };</script>
-<style src="@legacy-styles/chunks/chunk-7ba2c7b0.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-7ba2c7b0.css */
+.week-mode {
+  overflow: hidden;
+  -webkit-filter: invert(80%);
+  filter: invert(80%);
+}
+.beauty-scroll {
+  -ms-overflow-style: none;
+  position: relative;
+}
+.beauty-scroll::-webkit-scrollbar {
+  width: 3px;
+  height: 1px;
+}
+.beauty-scroll::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #13c2c2;
+}
+.beauty-scroll::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0);
+  border-radius: 3px;
+  background: #87e8de;
+}
+.ant-cascader-menu,
+.ant-select-dropdown-menu,
+.ant-select-tree {
+  -ms-overflow-style: none;
+}
+.ant-cascader-menu::-webkit-scrollbar,
+.ant-select-dropdown-menu::-webkit-scrollbar,
+.ant-select-tree::-webkit-scrollbar {
+  width: 3px;
+  height: 1px;
+}
+.ant-cascader-menu::-webkit-scrollbar-thumb,
+.ant-select-dropdown-menu::-webkit-scrollbar-thumb,
+.ant-select-tree::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #13c2c2;
+}
+.ant-cascader-menu::-webkit-scrollbar-track,
+.ant-select-dropdown-menu::-webkit-scrollbar-track,
+.ant-select-tree::-webkit-scrollbar-track {
+  border-radius: 3px;
+  background: #87e8de;
+}
+.ant-cascader-menu::-webkit-scrollbar-button,
+.ant-select-dropdown-menu::-webkit-scrollbar-button,
+.ant-select-tree::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.split-right:not(:last-child) {
+  border-right: 1px solid rgba(98, 98, 98, 0.2);
+}
+.disabled {
+  cursor: not-allowed;
+  color: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+#nprogress {
+  pointer-events: none;
+}
+#nprogress .bar {
+  background: #13c2c2;
+  position: fixed;
+  z-index: 1031;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+#nprogress .peg {
+  display: block;
+  position: absolute;
+  right: 0;
+  width: 100px;
+  height: 100%;
+  -webkit-box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
+  box-shadow: 0 0 10px #13c2c2, 0 0 5px #13c2c2;
+  opacity: 1;
+  -webkit-transform: rotate(3deg) translateY(-4px);
+  transform: rotate(3deg) translateY(-4px);
+}
+#nprogress .spinner {
+  display: block;
+  position: fixed;
+  z-index: 1031;
+  top: 15px;
+  right: 15px;
+}
+#nprogress .spinner-icon {
+  width: 18px;
+  height: 18px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  border-top-color: #13c2c2;
+  border-left-color: #13c2c2;
+  border-radius: 50%;
+  -webkit-animation: nprogress-spinner-f2146fb6 0.4s linear infinite;
+  animation: nprogress-spinner-f2146fb6 0.4s linear infinite;
+}
+.nprogress-custom-parent {
+  overflow: hidden;
+  position: relative;
+}
+.nprogress-custom-parent #nprogress .bar,
+.nprogress-custom-parent #nprogress .spinner {
+  position: absolute;
+}
+@-webkit-keyframes nprogress-spinner-f2146fb6 {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(1turn);
+  }
+}
+@keyframes nprogress-spinner-f2146fb6 {
+  0% {
+    -webkit-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(1turn);
+    transform: rotate(1turn);
+  }
+}
+.ant-table-thead > tr > th {
+  padding: 10px 10px;
+  overflow-wrap: break-word;
+}
+.ant-table-tbody > tr > td {
+  padding: 7px 5px;
+  overflow-wrap: break-word;
+}
+.ant-table-thead > tr > th {
+  color: #909399;
+  font-weight: 500;
+  text-align: left;
+  -webkit-transition: background 0.3s ease;
+  transition: background 0.3s ease;
+}
+.ant-form-item {
+  margin-bottom: 5px;
+}
+.page-header-index-wide {
+  padding: 20px;
+}
+.account-settings-info-main {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 100%;
+  overflow: auto;
+}
+.account-settings-info-main.mobile {
+  display: block;
+}
+.account-settings-info-main.mobile .account-settings-info-left {
+  border-right: unset;
+  border-bottom: 1px solid #e8e8e8;
+  width: 100%;
+  height: 50px;
+  overflow-x: auto;
+  overflow-y: scroll;
+}
+.account-settings-info-main.mobile .account-settings-info-right {
+  padding: 20px 40px;
+}
+.account-settings-info-main .account-settings-info-left {
+  border-right: 1px solid #e8e8e8;
+  width: 224px;
+}
+.account-settings-info-main .account-settings-info-right {
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1;
+  flex: 1 1;
+  padding: 8px 40px;
+}
+.account-settings-info-main .account-settings-info-right .account-settings-info-title {
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  margin-bottom: 12px;
+}
+.account-settings-info-main .account-settings-info-right .account-settings-info-view {
+  padding-top: 12px;
+}
+</style>

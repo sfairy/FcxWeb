@@ -84,5 +84,15 @@ export default {
     }
   }
 };</script>
-<style src="@legacy-styles/chunks/chunk-aee4c028.css"></style>
-<style src="@legacy-styles/chunks/chunk-52d7c5de.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-aee4c028.css */
+.operator {
+  margin-bottom: 16px;
+}
+</style>
+<style>
+/* 反编译自原项目编译样式 chunk-52d7c5de.css */
+.secondary {
+  margin-left: 8px;
+}
+</style>

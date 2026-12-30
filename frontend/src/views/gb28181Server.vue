@@ -576,4 +576,13 @@ export default {
     }
   }
 };</script>
-<style src="@legacy-styles/chunks/chunk-61158677.css"></style>
+<style>
+/* 反编译自原项目编译样式 chunk-61158677.css */
+.gb28181-form {
+  padding: 20px 24px 8px;
+  max-width: 920px;
+}
+.gb28181-form .ant-form-item {
+  margin-bottom: 18px;
+}
+</style>
