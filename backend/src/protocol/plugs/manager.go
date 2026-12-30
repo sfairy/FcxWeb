@@ -203,7 +203,7 @@ func (manager *PluginManager) List() []pluginRegistryEntry {
 	defer manager.mu.Unlock()
 	out := make([]pluginRegistryEntry, len(manager.registry.Plugins))
 	copy(out, manager.registry.Plugins)
-	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
+	sort.Slice(out, func(i, count int) bool { return out[i].ID < out[count].ID })
 	return out
 }
 

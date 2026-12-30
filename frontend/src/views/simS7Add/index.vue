@@ -38,7 +38,7 @@
           <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
             <a-button type="primary" htmlType="submit">
               {{ $t("dataModel.add") }}</a-button>
-              <a-button style="margin-left: 8px" @click="(event243) => (onBlackCLK())">
+              <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
                 {{ $t("dataModel.back") }}</a-button>
               </a-form-item>
             </a-form>
@@ -46,13 +46,9 @@
         </a-spin>
 </template>
 
-<script>import * as module_182 from "@/constants/modules/456a.js";
-import * as module_183 from "@/api/services/ff68.js";
-import * as module_185 from "@/utils/modules/2877.js";
-import * as __inline_63c5 from "@/api/services/63c5.js";
-import * as __inline_ff68 from "@/api/services/ff68.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_0046 from "@/constants/modules/0046.js";
+<script>import * as displayModelApi from "@/api/services/displayModelApi.js";
+import * as s7Api from "@/api/services/s7Api.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "SimS7ModelAdd",
   data: function () {
@@ -78,62 +74,62 @@ export default {
   methods: {
     getConfigurationModel: function () {
       this.configurationModel = [];
-      var vm195 = this;
-      module_182.p({
+      var componentInstance = this;
+      displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (param197) {
-        var record198 = {};
-        if (null != param197.data.list) {
-          for (var local199 = 0; local199 < param197.data.list.length; local199++) {
-            record198.name = param197.data.list[local199].name;
-            record198.description = param197.data.list[local199].description;
-            record198.uuid = param197.data.list[local199].displayUid;
-            vm195.configurationModel.push(record198);
-            record198 = {};
+      }).then(function (response) {
+        var resultRecord = {};
+        if (null != response.data.list) {
+          for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+            resultRecord.name = response.data.list[numericValue].name;
+            resultRecord.description = response.data.list[numericValue].description;
+            resultRecord.uuid = response.data.list[numericValue].displayUid;
+            componentInstance.configurationModel.push(resultRecord);
+            resultRecord = {};
           }
         }
       });
     },
-    GetDisplayPage: function (param203) {
-      var record204 = {
-          muid: param203
+    GetDisplayPage: function (itemValue) {
+      var muidRecord = {
+          muid: itemValue
         },
-        vm205 = this;
-      module_182.q(record204).then(function (param209) {
-        if (vm205.displayPageList = [], param209.data.code == 0) {
-          var local210 = param209.data.layer;
-          if (local210.length > 0) for (var local211 = 0; local211 < local210.length; local211++) {
-            var record212 = {};
-            record212.label = local210[local211].PageName;
-            record212.value = local210[local211].PageId;
-            record212.pageType = local210[local211].PageType;
-            record212.pageModelUuid = local210[local211].modelId;
-            vm205.displayPageList.push(record212);
+        componentInstance2 = this;
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response2) {
+        if (componentInstance2.displayPageList = [], response2.data.code == 0) {
+          var layerValue = response2.data.layer;
+          if (layerValue.length > 0) for (var numericValue2 = 0; numericValue2 < layerValue.length; numericValue2++) {
+            var resultRecord2 = {};
+            resultRecord2.label = layerValue[numericValue2].PageName;
+            resultRecord2.value = layerValue[numericValue2].PageId;
+            resultRecord2.pageType = layerValue[numericValue2].PageType;
+            resultRecord2.pageModelUuid = layerValue[numericValue2].modelId;
+            componentInstance2.displayPageList.push(resultRecord2);
           }
         }
       });
     },
-    onSubmit: function (param217) {
-      var vm218 = this;
-      param217.preventDefault();
-      var vm219 = this;
-      this.form.validateFields(function (param223) {
-        if (!param223) {
-          vm218.messageShowLoad = true;
-          var record224 = {
-            name: vm218.form.getFieldValue("name"),
-            dec: vm218.form.getFieldValue("dec"),
+    onSubmit: function (event) {
+      var componentInstance3 = this;
+      event.preventDefault();
+      var componentInstance4 = this;
+      this.form.validateFields(function (currentValue) {
+        if (!currentValue) {
+          componentInstance3.messageShowLoad = true;
+          var entityRecord = {
+            name: componentInstance3.form.getFieldValue("name"),
+            dec: componentInstance3.form.getFieldValue("dec"),
             type: 15,
-            DataFormat: vm218.form.getFieldValue("DataFormat"),
-            configUid: vm218.form.getFieldValue("configurationModel"),
-            PageUUID: vm218.form.getFieldValue("configurationPageUUID")
+            DataFormat: componentInstance3.form.getFieldValue("DataFormat"),
+            configUid: componentInstance3.form.getFieldValue("configurationModel"),
+            PageUUID: componentInstance3.form.getFieldValue("configurationPageUUID")
           };
-          module_183.a(record224).then(function (param227) {
-            vm219.messageShowLoad = false;
-            param227.data.code == 2002 && (vm219.$message.success(vm219.$t("dataModel.modelAddSuccess"), 3), vm219.$router.push("/DeviceModel/SiemensS7Model"));
+          s7Api.addS7Model(entityRecord).then(function (response3) {
+            componentInstance4.messageShowLoad = false;
+            response3.data.code == 2002 && (componentInstance4.$message.success(componentInstance4.$t("dataModel.modelAddSuccess"), 3), componentInstance4.$router.push("/DeviceModel/SiemensS7Model"));
           }).catch(function () {
-            vm219.messageShowLoad = false;
-            vm219.$message.error(vm219.$t("loginPage.serverError"), 3);
+            componentInstance4.messageShowLoad = false;
+            componentInstance4.$message.error(componentInstance4.$t("loginPage.serverError"), 3);
           });
         }
       });
@@ -141,8 +137,8 @@ export default {
     onBlackCLK: function () {
       this.$router.push("/DeviceModel/SiemensS7Model");
     },
-    handleSelectChange: function (param229) {
-      this.modbusConnectType = param229;
+    handleSelectChange: function (fieldValue) {
+      this.modbusConnectType = fieldValue;
     }
   }
 };</script>

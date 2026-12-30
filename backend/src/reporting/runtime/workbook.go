@@ -63,13 +63,13 @@ func prepareWorkbookSnapshot(wb *workbook, bindings map[string]Value) {
 		return
 	}
 	for i := range wb.Sheets {
-		for j := range wb.Sheets[i].Rows {
-			for k := range wb.Sheets[i].Rows[j] {
-				c := &wb.Sheets[i].Rows[j][k]
-				if c.Formula != "" {
-					c.Value = evalWorkbookFormula(c.Formula, bindings)
-				} else if c.Text != "" && isCellReference(c.Text) {
-					c.Value = lookupBinding(bindings, c.Text)
+		for key := range wb.Sheets[i].Rows {
+			for key2 := range wb.Sheets[i].Rows[key] {
+				item := &wb.Sheets[i].Rows[key][key2]
+				if item.Formula != "" {
+					item.Value = evalWorkbookFormula(item.Formula, bindings)
+				} else if item.Text != "" && isCellReference(item.Text) {
+					item.Value = lookupBinding(bindings, item.Text)
 				}
 			}
 		}
@@ -105,8 +105,8 @@ func evalFormulaWithBindings(formula string, bindings map[string]Value) (Value, 
 // tagsFromBindings 绑定 → tags 映射（SCADA 函数替换用）。
 func tagsFromBindings(bindings map[string]Value) map[string]map[string]Value {
 	out := make(map[string]map[string]Value, len(bindings))
-	for k, v := range bindings {
-		out[k] = map[string]Value{"value": v}
+	for key, value := range bindings {
+		out[key] = map[string]Value{"value": value}
 	}
 	return out
 }
@@ -116,8 +116,8 @@ func evalArith(expr string) (Value, error) {
 	if out, err := native.EvalExpression(expr, map[string]interface{}{}); err == nil {
 		return out, nil
 	}
-	tokens := strings.FieldsFunc(expr, func(r rune) bool {
-		return r == '+' || r == '-' || r == '*' || r == '/' || r == ' ' || r == '(' || r == ')'
+	tokens := strings.FieldsFunc(expr, func(data rune) bool {
+		return data == '+' || data == '-' || data == '*' || data == '/' || data == ' ' || data == '(' || data == ')'
 	})
 	if len(tokens) == 1 {
 		return tokens[0], nil
@@ -128,8 +128,8 @@ func evalArith(expr string) (Value, error) {
 
 // lookupBinding 按单元格引用/字段名取绑定值。
 func lookupBinding(bindings map[string]Value, ref string) Value {
-	if v, ok := bindings[ref]; ok {
-		return v
+	if item, ok := bindings[ref]; ok {
+		return item
 	}
 	return nil
 }
@@ -140,61 +140,61 @@ func resolveWorkbookField(bindings map[string]Value, field string) Value {
 }
 
 // normalizeWorkbookValue 值归一化（数字转字符串显示、空值处理）。
-func normalizeWorkbookValue(v Value) string {
-	if v == nil {
+func normalizeWorkbookValue(value Value) string {
+	if value == nil {
 		return ""
 	}
-	switch x := v.(type) {
+	switch value2 := value.(type) {
 	case string:
-		return strings.TrimSpace(x)
+		return strings.TrimSpace(value2)
 	case float64:
-		return fmt.Sprintf("%g", x)
+		return fmt.Sprintf("%g", value2)
 	case int:
-		return fmt.Sprintf("%d", x)
+		return fmt.Sprintf("%d", value2)
 	case int64:
-		return fmt.Sprintf("%d", x)
+		return fmt.Sprintf("%d", value2)
 	case bool:
-		if x {
+		if value2 {
 			return "TRUE"
 		}
 		return "FALSE"
 	default:
-		return fmt.Sprintf("%v", x)
+		return fmt.Sprintf("%v", value2)
 	}
 }
 
 // workbookCellText 单元格文本（绑定引用优先，其次公式，最后原始文本）。
-func workbookCellText(c *workbookCell, bindings map[string]Value) string {
-	if c == nil {
+func workbookCellText(workbookCell2 *workbookCell, bindings map[string]Value) string {
+	if workbookCell2 == nil {
 		return ""
 	}
-	if c.Text != "" && isCellReference(c.Text) {
-		return normalizeWorkbookValue(lookupBinding(bindings, c.Text))
+	if workbookCell2.Text != "" && isCellReference(workbookCell2.Text) {
+		return normalizeWorkbookValue(lookupBinding(bindings, workbookCell2.Text))
 	}
-	if c.Formula != "" {
-		return normalizeWorkbookValue(evalWorkbookFormula(c.Formula, bindings))
+	if workbookCell2.Formula != "" {
+		return normalizeWorkbookValue(evalWorkbookFormula(workbookCell2.Formula, bindings))
 	}
-	return c.Text
+	return workbookCell2.Text
 }
 
 // renderWorkbookCell 渲染单元格（文本 + 条件规则覆盖样式）。
-func renderWorkbookCell(c *workbookCell, bindings map[string]Value) string {
-	if c == nil {
+func renderWorkbookCell(workbookCell2 *workbookCell, bindings map[string]Value) string {
+	if workbookCell2 == nil {
 		return ""
 	}
-	applyWorkbookConditionalRules(c, bindings)
-	return workbookCellText(c, bindings)
+	applyWorkbookConditionalRules(workbookCell2, bindings)
+	return workbookCellText(workbookCell2, bindings)
 }
 
 // applyWorkbookConditionalRules 应用条件格式规则（首个命中生效）。
-func applyWorkbookConditionalRules(c *workbookCell, bindings map[string]Value) {
-	if c == nil || len(c.CondRules) == 0 {
+func applyWorkbookConditionalRules(workbookCell2 *workbookCell, bindings map[string]Value) {
+	if workbookCell2 == nil || len(workbookCell2.CondRules) == 0 {
 		return
 	}
-	text := workbookCellText(c, bindings)
-	for _, r := range c.CondRules {
-		if r.Cond == "" || strings.Contains(text, r.Cond) {
-			c.Style = r.Style
+	text := workbookCellText(workbookCell2, bindings)
+	for _, value := range workbookCell2.CondRules {
+		if value.Cond == "" || strings.Contains(text, value.Cond) {
+			workbookCell2.Style = value.Style
 			return
 		}
 	}
@@ -253,8 +253,8 @@ func workbookOutputMatrix(wb *workbook, bindings map[string]Value) [][]string {
 		rows := make([][]string, 0, len(sheet.Rows))
 		for _, row := range sheet.Rows {
 			cols := make([]string, 0, len(row))
-			for j := range row {
-				cols = append(cols, renderWorkbookCell(&row[j], bindings))
+			for key := range row {
+				cols = append(cols, renderWorkbookCell(&row[key], bindings))
 			}
 			rows = append(rows, cols)
 		}
@@ -268,17 +268,17 @@ func workbookSheetOrder(wb *workbook) {
 	if wb == nil {
 		return
 	}
-	sort.SliceStable(wb.Sheets, func(i, j int) bool {
-		if wb.Sheets[i].Order != wb.Sheets[j].Order {
-			return wb.Sheets[i].Order < wb.Sheets[j].Order
+	sort.SliceStable(wb.Sheets, func(i, count int) bool {
+		if wb.Sheets[i].Order != wb.Sheets[count].Order {
+			return wb.Sheets[i].Order < wb.Sheets[count].Order
 		}
-		return wb.Sheets[i].Name < wb.Sheets[j].Name
+		return wb.Sheets[i].Name < wb.Sheets[count].Name
 	})
 }
 
 // workbookAlignment 对齐归一化（left/center/right，未知回退 left）。
-func workbookAlignment(s string) string {
-	switch strings.ToLower(strings.TrimSpace(s)) {
+func workbookAlignment(text string) string {
+	switch strings.ToLower(strings.TrimSpace(text)) {
 	case "center":
 		return "center"
 	case "right":
@@ -289,8 +289,8 @@ func workbookAlignment(s string) string {
 }
 
 // workbookBorder 边框归一化（thin/medium/thick/none）。
-func workbookBorder(s string) string {
-	switch strings.ToLower(strings.TrimSpace(s)) {
+func workbookBorder(text string) string {
+	switch strings.ToLower(strings.TrimSpace(text)) {
 	case "medium":
 		return "medium"
 	case "thick":
@@ -303,10 +303,10 @@ func workbookBorder(s string) string {
 }
 
 // workbookColor 颜色归一化（#RRGGBB，未知回退空）。
-func workbookColor(s string) string {
-	s = strings.TrimSpace(s)
-	if strings.HasPrefix(s, "#") && len(s) == 7 {
-		return s
+func workbookColor(text string) string {
+	text = strings.TrimSpace(text)
+	if strings.HasPrefix(text, "#") && len(text) == 7 {
+		return text
 	}
 	return ""
 }
@@ -326,8 +326,8 @@ func writeWorkbookSheet(sb *strings.Builder, sheet workbookSheet, bindings map[s
 	expandWorkbookSheet(&sheet)
 	for _, row := range sheet.Rows {
 		cols := make([]string, 0, len(row))
-		for j := range row {
-			cols = append(cols, renderWorkbookCell(&row[j], bindings))
+		for key := range row {
+			cols = append(cols, renderWorkbookCell(&row[key], bindings))
 		}
 		sb.WriteString(strings.Join(cols, "\t"))
 		sb.WriteString("\n")

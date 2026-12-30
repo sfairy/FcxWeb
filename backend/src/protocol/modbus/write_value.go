@@ -343,69 +343,69 @@ type ModbusCtl struct {
 }
 
 // order 按序号返回待下发条目，保证下发顺序稳定。
-func (q *modbusReadbackQueue) order() []modbusReadbackEntry {
-	q.mu.Lock()
-	defer q.mu.Unlock()
-	if len(q.entries) == 0 {
+func (modbusReadbackQueue2 *modbusReadbackQueue) order() []modbusReadbackEntry {
+	modbusReadbackQueue2.mu.Lock()
+	defer modbusReadbackQueue2.mu.Unlock()
+	if len(modbusReadbackQueue2.entries) == 0 {
 		return nil
 	}
-	out := make([]modbusReadbackEntry, len(q.entries))
-	copy(out, q.entries)
-	sort.SliceStable(out, func(i, j int) bool { return out[i].Seq < out[j].Seq })
+	out := make([]modbusReadbackEntry, len(modbusReadbackQueue2.entries))
+	copy(out, modbusReadbackQueue2.entries)
+	sort.SliceStable(out, func(i, count int) bool { return out[i].Seq < out[count].Seq })
 	return out
 }
 
 // pending 取出并清除一个待回读请求。
-func (q *modbusReadbackQueue) pending() (int, modbusReadbackRequest, bool) {
-	q.mu.Lock()
-	defer q.mu.Unlock()
-	for addr, req := range q.waiting {
-		delete(q.waiting, addr)
+func (modbusReadbackQueue2 *modbusReadbackQueue) pending() (int, modbusReadbackRequest, bool) {
+	modbusReadbackQueue2.mu.Lock()
+	defer modbusReadbackQueue2.mu.Unlock()
+	for addr, req := range modbusReadbackQueue2.waiting {
+		delete(modbusReadbackQueue2.waiting, addr)
 		return addr, req, true
 	}
 	return 0, modbusReadbackRequest{}, false
 }
 
 // request 提交一次保序回读请求。
-func (q *modbusReadbackQueue) request(req modbusReadbackRequest) uint64 {
-	q.mu.Lock()
-	defer q.mu.Unlock()
-	if q.waiting == nil {
-		q.waiting = make(map[int]modbusReadbackRequest)
+func (modbusReadbackQueue2 *modbusReadbackQueue) request(req modbusReadbackRequest) uint64 {
+	modbusReadbackQueue2.mu.Lock()
+	defer modbusReadbackQueue2.mu.Unlock()
+	if modbusReadbackQueue2.waiting == nil {
+		modbusReadbackQueue2.waiting = make(map[int]modbusReadbackRequest)
 	}
-	q.seq++
-	q.waiting[req.PointAddr] = req
-	if q.capacity > 0 && len(q.entries) >= q.capacity {
-		q.entries = q.entries[1:]
+	modbusReadbackQueue2.seq++
+	modbusReadbackQueue2.waiting[req.PointAddr] = req
+	if modbusReadbackQueue2.capacity > 0 && len(modbusReadbackQueue2.entries) >= modbusReadbackQueue2.capacity {
+		modbusReadbackQueue2.entries = modbusReadbackQueue2.entries[1:]
 	}
-	seq := q.seq
-	q.entries = append(q.entries, modbusReadbackEntry{Seq: seq, Request: req})
+	seq := modbusReadbackQueue2.seq
+	modbusReadbackQueue2.entries = append(modbusReadbackQueue2.entries, modbusReadbackEntry{Seq: seq, Request: req})
 	return seq
 }
 
 // recordResult 记录一次回读结果，供写值校验使用。
-func (q *modbusReadbackQueue) recordResult(pointAddr int, expected uint16, actual []uint16) modbusReadbackRecord {
-	q.mu.Lock()
-	defer q.mu.Unlock()
-	if q.lastResult == nil {
-		q.lastResult = make(map[int]modbusReadbackRecord)
+func (modbusReadbackQueue2 *modbusReadbackQueue) recordResult(pointAddr int, expected uint16, actual []uint16) modbusReadbackRecord {
+	modbusReadbackQueue2.mu.Lock()
+	defer modbusReadbackQueue2.mu.Unlock()
+	if modbusReadbackQueue2.lastResult == nil {
+		modbusReadbackQueue2.lastResult = make(map[int]modbusReadbackRecord)
 	}
 	entry := modbusReadbackRecord{PointAddr: pointAddr, Expected: expected, VerifiedAt: time.Now()}
 	if len(actual) > 0 {
 		entry.Actual = actual[0]
 		entry.Verified = actual[0] == expected
 	}
-	q.lastResult[pointAddr] = entry
+	modbusReadbackQueue2.lastResult[pointAddr] = entry
 	return entry
 }
 
 // reset 清空回读队列。
-func (q *modbusReadbackQueue) reset() {
-	q.mu.Lock()
-	defer q.mu.Unlock()
-	q.entries = nil
-	q.waiting = nil
-	q.lastResult = nil
+func (modbusReadbackQueue2 *modbusReadbackQueue) reset() {
+	modbusReadbackQueue2.mu.Lock()
+	defer modbusReadbackQueue2.mu.Unlock()
+	modbusReadbackQueue2.entries = nil
+	modbusReadbackQueue2.waiting = nil
+	modbusReadbackQueue2.lastResult = nil
 }
 
 // ClearRealData 清空实时数据缓存与写值上下文。

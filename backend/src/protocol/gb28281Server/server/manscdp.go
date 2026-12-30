@@ -6,9 +6,9 @@ import (
 
 // canonicalManscdpCmd 归一化 manscdp 指令为规范形式。
 func canonicalManscdpCmd(cmd string) string {
-	c := strings.ToUpper(strings.TrimSpace(cmd))
-	c = strings.ReplaceAll(c, "LIVE", "REALPLAY")
-	switch c {
+	text := strings.ToUpper(strings.TrimSpace(cmd))
+	text = strings.ReplaceAll(text, "LIVE", "REALPLAY")
+	switch text {
 	case "PTZCONTROL":
 		return "PTZControl"
 	case "DEVICECONTROL":
@@ -20,5 +20,5 @@ func canonicalManscdpCmd(cmd string) string {
 	case "SUBSCRIBE":
 		return "Subscribe"
 	}
-	return c
+	return text
 }

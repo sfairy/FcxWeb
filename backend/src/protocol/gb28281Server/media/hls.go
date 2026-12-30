@@ -29,7 +29,7 @@ type HLSManager struct {
 
 // NewHLSManager 创建 HLS 管理器：segDur 分片时长。
 func NewHLSManager(segDur time.Duration) *HLSManager {
-	m := &HLSManager{
+	hLSManager := &HLSManager{
 		drivers: map[string]*hlsWriter{},
 		dir:     filepath.Join(os.TempDir(), "ism-hls"),
 		segDur:  segDur,
@@ -37,185 +37,185 @@ func NewHLSManager(segDur time.Duration) *HLSManager {
 		lastAct: map[string]time.Time{},
 		stopCh:  make(chan struct{}),
 	}
-	_ = os.MkdirAll(m.dir, 0o755)
-	return m
+	_ = os.MkdirAll(hLSManager.dir, 0o755)
+	return hLSManager
 }
 
 // writer 返回流对应的 hlsWriter，不存在则创建。
-func (m *HLSManager) writer(id string) *hlsWriter {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	m.lastAct[id] = time.Now()
-	w, ok := m.drivers[id]
+func (hLSManager *HLSManager) writer(id string) *hlsWriter {
+	hLSManager.mu.Lock()
+	defer hLSManager.mu.Unlock()
+	hLSManager.lastAct[id] = time.Now()
+	item, ok := hLSManager.drivers[id]
 	if !ok {
-		w = newHLSWriter(filepath.Join(m.dir, sanitizeKey(id)), m.segDur)
-		m.drivers[id] = w
+		item = newHLSWriter(filepath.Join(hLSManager.dir, sanitizeKey(id)), hLSManager.segDur)
+		hLSManager.drivers[id] = item
 	}
-	return w
+	return item
 }
 
 // touch 更新流的活跃时间。
-func (m *HLSManager) touch(id string) {
-	m.mu.Lock()
-	m.lastAct[id] = time.Now()
-	m.mu.Unlock()
+func (hLSManager *HLSManager) touch(id string) {
+	hLSManager.mu.Lock()
+	hLSManager.lastAct[id] = time.Now()
+	hLSManager.mu.Unlock()
 }
 
 // WriteFrame 将帧复用为 TS 追加到流当前分片缓冲。
-func (m *HLSManager) WriteFrame(id string, f PSFrame, pts90 uint64) error {
-	w := m.writer(id)
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	if w.mux == nil {
-		w.mux = NewTSMuxer(0x100, 0x101)
+func (hLSManager *HLSManager) WriteFrame(id string, pSFrame PSFrame, pts90 uint64) error {
+	value := hLSManager.writer(id)
+	value.mu.Lock()
+	defer value.mu.Unlock()
+	if value.mux == nil {
+		value.mux = NewTSMuxer(0x100, 0x101)
 	}
-	if err := w.mux.WriteFrame(f, pts90); err != nil {
+	if err := value.mux.WriteFrame(pSFrame, pts90); err != nil {
 		return err
 	}
-	out, err := w.flush()
+	out, err := value.flush()
 	if err != nil {
 		return err
 	}
-	w.curTS = append(w.curTS, out...)
+	value.curTS = append(value.curTS, out...)
 	return nil
 }
 
 // Start 启动后台周期任务：分片 flush 与过期流回收。
-func (m *HLSManager) Start() {
-	m.wg.Add(1)
+func (hLSManager *HLSManager) Start() {
+	hLSManager.wg.Add(1)
 	go func() {
-		defer m.wg.Done()
-		m.idleLoop()
+		defer hLSManager.wg.Done()
+		hLSManager.idleLoop()
 	}()
-	m.wg.Add(1)
+	hLSManager.wg.Add(1)
 	go func() {
-		defer m.wg.Done()
-		m.writeLoop()
+		defer hLSManager.wg.Done()
+		hLSManager.writeLoop()
 	}()
 }
 
-func (m *HLSManager) idleLoop() {
-	t := time.NewTicker(30 * time.Second)
-	defer t.Stop()
+func (hLSManager *HLSManager) idleLoop() {
+	value := time.NewTicker(30 * time.Second)
+	defer value.Stop()
 	for {
 		select {
-		case <-m.stopCh:
+		case <-hLSManager.stopCh:
 			return
-		case <-t.C:
+		case <-value.C:
 			now := time.Now()
-			m.mu.Lock()
-			for id, act := range m.lastAct {
-				if now.Sub(act) > m.idle {
-					delete(m.lastAct, id)
-					delete(m.drivers, id)
-					os.RemoveAll(filepath.Join(m.dir, sanitizeKey(id)))
+			hLSManager.mu.Lock()
+			for id, act := range hLSManager.lastAct {
+				if now.Sub(act) > hLSManager.idle {
+					delete(hLSManager.lastAct, id)
+					delete(hLSManager.drivers, id)
+					os.RemoveAll(filepath.Join(hLSManager.dir, sanitizeKey(id)))
 				}
 			}
-			m.mu.Unlock()
+			hLSManager.mu.Unlock()
 		}
 	}
 }
 
-func (m *HLSManager) writeLoop() {
-	t := time.NewTicker(m.segDur)
-	defer t.Stop()
+func (hLSManager *HLSManager) writeLoop() {
+	value := time.NewTicker(hLSManager.segDur)
+	defer value.Stop()
 	for {
 		select {
-		case <-m.stopCh:
+		case <-hLSManager.stopCh:
 			return
-		case <-t.C:
-			m.mu.Lock()
-			ws := make([]*hlsWriter, 0, len(m.drivers))
-			for _, w := range m.drivers {
-				ws = append(ws, w)
+		case <-value.C:
+			hLSManager.mu.Lock()
+			ws := make([]*hlsWriter, 0, len(hLSManager.drivers))
+			for _, value2 := range hLSManager.drivers {
+				ws = append(ws, value2)
 			}
-			m.mu.Unlock()
-			for _, w := range ws {
-				w.mu.Lock()
-				_ = w.flushLocked()
-				w.mu.Unlock()
+			hLSManager.mu.Unlock()
+			for _, value3 := range ws {
+				value3.mu.Lock()
+				_ = value3.flushLocked()
+				value3.mu.Unlock()
 			}
 		}
 	}
 }
 
 // Stop 停止后台任务。
-func (m *HLSManager) Stop() {
-	m.once.Do(func() { close(m.stopCh) })
-	m.wg.Wait()
+func (hLSManager *HLSManager) Stop() {
+	hLSManager.once.Do(func() { close(hLSManager.stopCh) })
+	hLSManager.wg.Wait()
 }
 
 // StopAll 停止并清空全部分片。
-func (m *HLSManager) StopAll() {
-	m.Stop()
-	m.mu.Lock()
-	for id := range m.drivers {
-		os.RemoveAll(filepath.Join(m.dir, sanitizeKey(id)))
+func (hLSManager *HLSManager) StopAll() {
+	hLSManager.Stop()
+	hLSManager.mu.Lock()
+	for id := range hLSManager.drivers {
+		os.RemoveAll(filepath.Join(hLSManager.dir, sanitizeKey(id)))
 	}
-	m.drivers = map[string]*hlsWriter{}
-	m.mu.Unlock()
+	hLSManager.drivers = map[string]*hlsWriter{}
+	hLSManager.mu.Unlock()
 }
 
 // WaitReady 等待目录就绪。
-func (m *HLSManager) WaitReady(timeout time.Duration) error {
+func (hLSManager *HLSManager) WaitReady(timeout time.Duration) error {
 	deadline := time.Now().Add(timeout)
 	for time.Now().Before(deadline) {
-		if err := os.MkdirAll(m.dir, 0o755); err == nil {
+		if err := os.MkdirAll(hLSManager.dir, 0o755); err == nil {
 			return nil
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
-	return fmt.Errorf("media: hls dir not ready: %s", m.dir)
+	return fmt.Errorf("media: hls dir not ready: %s", hLSManager.dir)
 }
 
 // ServeHTTP 提供 HLS 播放：/hls/{id}/index.m3u8 与 /hls/{id}/seg-N.ts。
-func (m *HLSManager) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	rest := strings.TrimPrefix(r.URL.Path, "/hls/")
+func (hLSManager *HLSManager) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
+	rest := strings.TrimPrefix(request.URL.Path, "/hls/")
 	idx := strings.Index(rest, "/")
 	if idx <= 0 {
-		http.NotFound(w, r)
+		http.NotFound(writer, request)
 		return
 	}
 	id, sub := rest[:idx], rest[idx+1:]
-	m.touch(id)
-	path := filepath.Join(m.dir, sanitizeKey(id), filepath.Clean("/"+sub))
-	if !strings.HasPrefix(path, filepath.Clean(m.dir)+string(os.PathSeparator)) {
-		http.Error(w, "bad path", http.StatusBadRequest)
+	hLSManager.touch(id)
+	path := filepath.Join(hLSManager.dir, sanitizeKey(id), filepath.Clean("/"+sub))
+	if !strings.HasPrefix(path, filepath.Clean(hLSManager.dir)+string(os.PathSeparator)) {
+		http.Error(writer, "bad path", http.StatusBadRequest)
 		return
 	}
 	if strings.HasSuffix(sub, ".m3u8") {
-		w.Header().Set("Content-Type", "application/vnd.apple.mpegurl")
+		writer.Header().Set("Content-Type", "application/vnd.apple.mpegurl")
 	} else {
-		w.Header().Set("Content-Type", "video/mp2t")
+		writer.Header().Set("Content-Type", "video/mp2t")
 	}
-	http.ServeFile(w, r, path)
+	http.ServeFile(writer, request, path)
 }
 
 // sanitizeKey 将流 ID 安全化为目录名。
 func sanitizeKey(id string) string {
-	var b strings.Builder
-	for _, r := range id {
+	var builder strings.Builder
+	for _, value := range id {
 		switch {
-		case r >= 'a' && r <= 'z', r >= 'A' && r <= 'Z', r >= '0' && r <= '9', r == '-', r == '_':
-			b.WriteRune(r)
+		case value >= 'a' && value <= 'z', value >= 'A' && value <= 'Z', value >= '0' && value <= '9', value == '-', value == '_':
+			builder.WriteRune(value)
 		default:
-			b.WriteByte('_')
+			builder.WriteByte('_')
 		}
 	}
-	if b.Len() == 0 {
+	if builder.Len() == 0 {
 		return "stream"
 	}
-	return b.String()
+	return builder.String()
 }
 
 // sanitize 去除路径穿越与不可见字符。
-func sanitize(s string) string {
-	s = strings.ReplaceAll(s, "..", "")
-	s = strings.Map(func(r rune) rune {
-		if r < 0x20 || r == 0x7F {
+func sanitize(text string) string {
+	text = strings.ReplaceAll(text, "..", "")
+	text = strings.Map(func(data rune) rune {
+		if data < 0x20 || data == 0x7F {
 			return -1
 		}
-		return r
-	}, s)
-	return s
+		return data
+	}, text)
+	return text
 }

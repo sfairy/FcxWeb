@@ -68,17 +68,17 @@ func resolveAIConfPath() string {
 type flexibleInt int
 
 // UnmarshalJSON 实现 json.Unmarshaler：数字或可转数字的字符串均可。
-func (f *flexibleInt) UnmarshalJSON(b []byte) error {
-	s := strings.Trim(strings.TrimSpace(string(b)), `"`)
-	if s == "" {
-		*f = 0
+func (flexibleInt2 *flexibleInt) UnmarshalJSON(payload []byte) error {
+	text := strings.Trim(strings.TrimSpace(string(payload)), `"`)
+	if text == "" {
+		*flexibleInt2 = 0
 		return nil
 	}
-	n, err := strconv.Atoi(s)
+	number, err := strconv.Atoi(text)
 	if err != nil {
 		return err
 	}
-	*f = flexibleInt(n)
+	*flexibleInt2 = flexibleInt(number)
 	return nil
 }
 
@@ -86,38 +86,38 @@ func (f *flexibleInt) UnmarshalJSON(b []byte) error {
 type stringOrSlice []string
 
 // UnmarshalJSON 实现 json.Unmarshaler：字符串按换行/逗号切分，数组直通。
-func (s *stringOrSlice) UnmarshalJSON(b []byte) error {
-	t := strings.TrimSpace(string(b))
-	if t == "" {
-		*s = nil
+func (stringOrSlice2 *stringOrSlice) UnmarshalJSON(payload []byte) error {
+	text := strings.TrimSpace(string(payload))
+	if text == "" {
+		*stringOrSlice2 = nil
 		return nil
 	}
-	if strings.HasPrefix(t, "[") {
+	if strings.HasPrefix(text, "[") {
 		var arr []string
-		if err := json.Unmarshal(b, &arr); err != nil {
+		if err := json.Unmarshal(payload, &arr); err != nil {
 			return err
 		}
-		*s = arr
+		*stringOrSlice2 = arr
 		return nil
 	}
 	var str string
-	if err := json.Unmarshal(b, &str); err != nil {
+	if err := json.Unmarshal(payload, &str); err != nil {
 		return err
 	}
-	*s = stringValueList(str)
+	*stringOrSlice2 = stringValueList(str)
 	return nil
 }
 
 // stringValueList 按逗号/分号/换行切分字符串并去空项。
-func stringValueList(s string) []string {
-	s = strings.ReplaceAll(s, ";", ",")
-	s = strings.ReplaceAll(s, "\n", ",")
-	s = strings.ReplaceAll(s, "\r", ",")
-	parts := strings.Split(s, ",")
+func stringValueList(text string) []string {
+	text = strings.ReplaceAll(text, ";", ",")
+	text = strings.ReplaceAll(text, "\n", ",")
+	text = strings.ReplaceAll(text, "\r", ",")
+	parts := strings.Split(text, ",")
 	out := make([]string, 0, len(parts))
-	for _, p := range parts {
-		if p = strings.TrimSpace(p); p != "" {
-			out = append(out, p)
+	for _, value := range parts {
+		if value = strings.TrimSpace(value); value != "" {
+			out = append(out, value)
 		}
 	}
 	return out
@@ -125,11 +125,11 @@ func stringValueList(s string) []string {
 
 // CheckSum 计算文件 MD5（os.ReadFile + md5）。
 func CheckSum(path string) (string, error) {
-	b, err := os.ReadFile(path)
+	content, err := os.ReadFile(path)
 	if err != nil {
 		return "", err
 	}
-	return md5Hex(b), nil
+	return md5Hex(content), nil
 }
 
 // CopyFile 复制文件（含权限位）。
@@ -167,19 +167,19 @@ func GetDiskInfo() map[string]interface{} {
 	if err == nil {
 		lines := strings.Split(strings.TrimSpace(string(out)), "\n")
 		if len(lines) >= 2 {
-			f := strings.Fields(lines[len(lines)-1])
-			if len(f) >= 4 {
-				total, _ := strconv.ParseInt(f[1], 10, 64)
-				used, _ := strconv.ParseInt(f[2], 10, 64)
-				free, _ := strconv.ParseInt(f[3], 10, 64)
+			parts := strings.Fields(lines[len(lines)-1])
+			if len(parts) >= 4 {
+				total, _ := strconv.ParseInt(parts[1], 10, 64)
+				used, _ := strconv.ParseInt(parts[2], 10, 64)
+				free, _ := strconv.ParseInt(parts[3], 10, 64)
 				info["total"] = total * 1024
 				info["used"] = used * 1024
 				info["free"] = free * 1024
 				if total > 0 {
 					info["usedPercent"] = used * 100 / total
 				}
-				if len(f) >= 6 {
-					info["path"] = f[len(f)-1]
+				if len(parts) >= 6 {
+					info["path"] = parts[len(parts)-1]
 				}
 			}
 		}
@@ -248,8 +248,8 @@ func GetNetStatusInfo() []map[string]interface{} {
 	for _, i := range ifaces {
 		item := map[string]interface{}{"name": i.Name, "up": i.Flags&net.FlagUp != 0, "ips": []string{}, "mac": i.HardwareAddr.String()}
 		addrs, _ := i.Addrs()
-		for _, a := range addrs {
-			if ipnet, ok := a.(*net.IPNet); ok {
+		for _, value := range addrs {
+			if ipnet, ok := value.(*net.IPNet); ok {
 				item["ips"] = append(item["ips"].([]string), ipnet.IP.String())
 			}
 		}
@@ -275,28 +275,28 @@ func IsAuthentication() bool {
 
 // licenseExpired 读取授权文件并判断是否过期（复用 license.CheckLicense 语义）。
 func licenseExpired() bool {
-	b, err := os.ReadFile("conf/license.json")
+	content, err := os.ReadFile("conf/license.json")
 	if err != nil {
 		return true
 	}
-	var m map[string]interface{}
-	if json.Unmarshal(b, &m) != nil {
+	var mapping map[string]interface{}
+	if json.Unmarshal(content, &mapping) != nil {
 		return true
 	}
-	exp, _ := m["expire"].(string)
+	exp, _ := mapping["expire"].(string)
 	if exp == "" {
 		return true
 	}
-	t, err := time.Parse(time.RFC3339, exp)
+	timestamp, err := time.Parse(time.RFC3339, exp)
 	if err != nil {
 		return true
 	}
-	return isExpired(t)
+	return isExpired(timestamp)
 }
 
 // isExpired 判断时间是否已过期（保留当天）。
-func isExpired(t time.Time) bool {
-	return time.Now().After(t.Add(24*time.Hour - time.Second))
+func isExpired(timestamp time.Time) bool {
+	return time.Now().After(timestamp.Add(24*time.Hour - time.Second))
 }
 
 // SM4Decrypt SM4-ECB 解密（gmsm 实现；PKCS7 去填充由 unPaddingLastGroup 处理）。
@@ -304,7 +304,7 @@ func SM4Decrypt(key, data []byte) ([]byte, error) {
 	if len(key) != 16 {
 		return nil, fmt.Errorf("SM4 密钥长度必须为 16 字节")
 	}
-	c, err := sm4.NewCipher(key)
+	value, err := sm4.NewCipher(key)
 	if err != nil {
 		return nil, err
 	}
@@ -314,7 +314,7 @@ func SM4Decrypt(key, data []byte) ([]byte, error) {
 	out := make([]byte, len(data))
 	bs := sm4.BlockSize
 	for i := 0; i < len(data); i += bs {
-		c.Decrypt(out[i:i+bs], data[i:i+bs])
+		value.Decrypt(out[i:i+bs], data[i:i+bs])
 	}
 	return out, nil
 }
@@ -324,33 +324,33 @@ func unPaddingLastGroup(data []byte) []byte {
 	if len(data) == 0 {
 		return data
 	}
-	n := int(data[len(data)-1])
-	if n <= 0 || n > sm4.BlockSize || n > len(data) {
+	value := int(data[len(data)-1])
+	if value <= 0 || value > sm4.BlockSize || value > len(data) {
 		return data
 	}
-	return data[:len(data)-n]
+	return data[:len(data)-value]
 }
 
 // getMd5String 计算字符串 MD5 十六进制。
-func getMd5String(s string) string { return md5Hex([]byte(s)) }
+func getMd5String(text string) string { return md5Hex([]byte(text)) }
 
 // md5Hex 计算字节切片 MD5 十六进制。
-func md5Hex(b []byte) string {
-	h := md5.Sum(b)
-	return hex.EncodeToString(h[:])
+func md5Hex(payload []byte) string {
+	value := md5.Sum(payload)
+	return hex.EncodeToString(value[:])
 }
 
 // generateCpuMachineCode 基于 CPU 信息生成机器码（Linux /proc/cpuinfo Serial，回退 hostid）。
 func generateCpuMachineCode() (string, error) {
 	if runtime.GOOS == "linux" {
-		if b, err := exec.Command("sh", "-c", "cat /proc/cpuinfo | grep -i serial | head -1").Output(); err == nil {
-			if s := strings.TrimSpace(string(b)); s != "" {
-				return getMd5String(s), nil
+		if value, err := exec.Command("sh", "-c", "cat /proc/cpuinfo | grep -i serial | head -1").Output(); err == nil {
+			if text := strings.TrimSpace(string(value)); text != "" {
+				return getMd5String(text), nil
 			}
 		}
 	}
-	if b, err := exec.Command("sh", "-c", "hostid").Output(); err == nil {
-		return getMd5String(strings.TrimSpace(string(b))), nil
+	if value2, err := exec.Command("sh", "-c", "hostid").Output(); err == nil {
+		return getMd5String(strings.TrimSpace(string(value2))), nil
 	}
 	return "", fmt.Errorf("无法获取 CPU 机器码")
 }
@@ -380,19 +380,19 @@ func ZipFiles(zipPath string, paths []string) error {
 	if err := os.MkdirAll(filepath.Dir(zipPath), 0o755); err != nil {
 		return err
 	}
-	f, err := os.Create(zipPath)
+	file, err := os.Create(zipPath)
 	if err != nil {
 		return err
 	}
-	defer f.Close()
-	w := zip.NewWriter(f)
-	defer w.Close()
-	for _, p := range paths {
-		err := filepath.Walk(p, func(path string, fi os.FileInfo, err error) error {
+	defer file.Close()
+	value := zip.NewWriter(file)
+	defer value.Close()
+	for _, value2 := range paths {
+		err := filepath.Walk(value2, func(path string, fi os.FileInfo, err error) error {
 			if err != nil || fi.IsDir() {
 				return err
 			}
-			rel, rerr := filepath.Rel(filepath.Dir(p), path)
+			rel, rerr := filepath.Rel(filepath.Dir(value2), path)
 			if rerr != nil {
 				rel = filepath.Base(path)
 			}
@@ -402,7 +402,7 @@ func ZipFiles(zipPath string, paths []string) error {
 			}
 			fh.Name = filepath.ToSlash(rel)
 			fh.Method = zip.Deflate
-			dst, derr := w.CreateHeader(fh)
+			dst, derr := value.CreateHeader(fh)
 			if derr != nil {
 				return derr
 			}
@@ -422,28 +422,28 @@ func ZipFiles(zipPath string, paths []string) error {
 }
 
 // addPackageIdentifierReplacement 向替换表追加一条包标识替换。
-func addPackageIdentifierReplacement(m map[string]string, k, v string) {
-	if k == "" {
+func addPackageIdentifierReplacement(mapping map[string]string, text, text2 string) {
+	if text == "" {
 		return
 	}
-	m[k] = v
+	mapping[text] = text2
 }
 
 // applyIdentifierReplacements 按替换表批量替换文本中的标识符。
 func applyIdentifierReplacements(text string, repl map[string]string) string {
-	for k, v := range repl {
-		text = strings.ReplaceAll(text, k, v)
+	for key, value := range repl {
+		text = strings.ReplaceAll(text, key, value)
 	}
 	return text
 }
 
 // applyIdentifierReplacementsToEncodedText 对 base64 编码文本做标识替换后再编码。
 func applyIdentifierReplacementsToEncodedText(encoded string, repl map[string]string) string {
-	b, err := decodeBase64Lenient(encoded)
+	value, err := decodeBase64Lenient(encoded)
 	if err != nil {
 		return encoded
 	}
-	return encodeBase64Strict([]byte(applyIdentifierReplacements(string(b), repl)))
+	return encodeBase64Strict([]byte(applyIdentifierReplacements(string(value), repl)))
 }
 
 // collectPackageIdentifierReplacementsFromText 从文本收集包标识替换表
@@ -461,11 +461,11 @@ func collectPackageIdentifierReplacementsFromText(text string) map[string]string
 
 // collectPackageIdentifierReplacementsFromEncodedText base64 文本版的标识替换收集。
 func collectPackageIdentifierReplacementsFromEncodedText(encoded string) map[string]string {
-	b, err := decodeBase64Lenient(encoded)
+	value, err := decodeBase64Lenient(encoded)
 	if err != nil {
 		return map[string]string{}
 	}
-	return collectPackageIdentifierReplacementsFromText(string(b))
+	return collectPackageIdentifierReplacementsFromText(string(value))
 }
 
 // buildCPUInfo 采集 CPU 信息（Linux /proc/stat + /proc/cpuinfo 摘要）。
@@ -478,8 +478,8 @@ func buildCPUInfo() map[string]interface{} {
 		info["percent"] = st.CPUPercent
 	}
 	if runtime.GOOS == "linux" {
-		if b, err := os.ReadFile("/proc/cpuinfo"); err == nil {
-			for _, line := range strings.Split(string(b), "\n") {
+		if content, err := os.ReadFile("/proc/cpuinfo"); err == nil {
+			for _, line := range strings.Split(string(content), "\n") {
 				if strings.HasPrefix(line, "model name") {
 					if i := strings.Index(line, ":"); i > 0 {
 						info["model"] = strings.TrimSpace(line[i+1:])
@@ -503,13 +503,13 @@ func buildMemInfo() map[string]interface{} {
 		return info
 	}
 	if runtime.GOOS == "linux" {
-		if b, err := os.ReadFile("/proc/meminfo"); err == nil {
+		if content, err := os.ReadFile("/proc/meminfo"); err == nil {
 			kv := map[string]int64{}
-			for _, line := range strings.Split(string(b), "\n") {
-				f := strings.Fields(line)
-				if len(f) >= 2 {
-					v, _ := strconv.ParseInt(f[1], 10, 64)
-					kv[strings.TrimSuffix(f[0], ":")] = v
+			for _, line := range strings.Split(string(content), "\n") {
+				parts := strings.Fields(line)
+				if len(parts) >= 2 {
+					number, _ := strconv.ParseInt(parts[1], 10, 64)
+					kv[strings.TrimSuffix(parts[0], ":")] = number
 				}
 			}
 			total, available := kv["MemTotal"], kv["MemAvailable"]
@@ -536,9 +536,9 @@ func builtInSkillPrompt() string {
 }
 
 // clearModelBase 清除视频分析模型基线字段。
-func clearModelBase(m map[string]interface{}) {
-	delete(m, "base")
-	delete(m, "baseline")
+func clearModelBase(mapping map[string]interface{}) {
+	delete(mapping, "base")
+	delete(mapping, "baseline")
 }
 
 // convertWindowsToIANA Windows 时区名转 IANA（常见映射，未命中原样返回）。
@@ -546,7 +546,7 @@ func convertWindowsToIANA(name string) string {
 	if name == "" {
 		return "Asia/Shanghai"
 	}
-	m := map[string]string{
+	mapping := map[string]string{
 		"China Standard Time":            "Asia/Shanghai",
 		"Tokyo Standard Time":            "Asia/Tokyo",
 		"Singapore Standard Time":        "Asia/Singapore",
@@ -556,8 +556,8 @@ func convertWindowsToIANA(name string) string {
 		"Pacific Standard Time":          "America/Los_Angeles",
 		"UTC":                            "UTC",
 	}
-	if v, ok := m[name]; ok {
-		return v
+	if item, ok := mapping[name]; ok {
+		return item
 	}
 	return name
 }
@@ -578,8 +578,8 @@ func currentServerHost() string {
 // dashboardMemoryUsage 返回仪表盘用内存占用百分比。
 func dashboardMemoryUsage() float64 {
 	if ms := sampleMemory(); ms != nil {
-		if p, ok := ms["usedPercent"].(int64); ok {
-			return float64(p)
+		if count, ok := ms["usedPercent"].(int64); ok {
+			return float64(count)
 		}
 	}
 	return 0
@@ -614,12 +614,12 @@ func downloadFile(url, dst string) error {
 	if err = os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
 		return err
 	}
-	f, err := os.Create(dst)
+	file, err := os.Create(dst)
 	if err != nil {
 		return err
 	}
-	defer f.Close()
-	_, err = io.Copy(f, resp.Body)
+	defer file.Close()
+	_, err = io.Copy(file, resp.Body)
 	return err
 }
 
@@ -628,14 +628,14 @@ func ensureOneTicketParam(query string) string {
 	parts := strings.Split(query, "&")
 	out := make([]string, 0, len(parts))
 	seen := false
-	for _, p := range parts {
-		if strings.HasPrefix(p, "ticket=") {
+	for _, value := range parts {
+		if strings.HasPrefix(value, "ticket=") {
 			if seen {
 				continue
 			}
 			seen = true
 		}
-		out = append(out, p)
+		out = append(out, value)
 	}
 	return strings.Join(out, "&")
 }
@@ -648,15 +648,15 @@ func extractDirective(text string) map[string]string {
 		if i < 0 {
 			break
 		}
-		j := strings.Index(text[i:], "-->")
-		if j < 0 {
+		value := strings.Index(text[i:], "-->")
+		if value < 0 {
 			break
 		}
-		body := text[i+len("<!--DIRECTIVE:") : i+j]
-		text = text[i+j+3:]
-		k := strings.Index(body, "=")
-		if k > 0 {
-			out[strings.TrimSpace(body[:k])] = strings.TrimSpace(body[k+1:])
+		body := text[i+len("<!--DIRECTIVE:") : i+value]
+		text = text[i+value+3:]
+		value2 := strings.Index(body, "=")
+		if value2 > 0 {
+			out[strings.TrimSpace(body[:value2])] = strings.TrimSpace(body[value2+1:])
 		}
 	}
 	return out
@@ -664,9 +664,9 @@ func extractDirective(text string) map[string]string {
 
 // findLVGLRuntimeConfigPath 在常见位置查找 LVGL 运行时配置文件。
 func findLVGLRuntimeConfigPath() string {
-	for _, p := range []string{"conf/lvgl_runtime.conf", "conf/lvglRuntime.json", "data/lvgl_runtime.conf"} {
-		if _, err := os.Stat(p); err == nil {
-			return p
+	for _, value := range []string{"conf/lvgl_runtime.conf", "conf/lvglRuntime.json", "data/lvgl_runtime.conf"} {
+		if _, err := os.Stat(value); err == nil {
+			return value
 		}
 	}
 	return ""
@@ -678,8 +678,8 @@ func firstLocalIPv4() string {
 	if err != nil {
 		return "127.0.0.1"
 	}
-	for _, a := range addrs {
-		if ipnet, ok := a.(*net.IPNet); ok && !ipnet.IP.IsLoopback() && ipnet.IP.To4() != nil {
+	for _, value := range addrs {
+		if ipnet, ok := value.(*net.IPNet); ok && !ipnet.IP.IsLoopback() && ipnet.IP.To4() != nil {
 			return ipnet.IP.String()
 		}
 	}
@@ -689,9 +689,9 @@ func firstLocalIPv4() string {
 // formatDataSourceList 把数据源配置列表格式化为「名称(类型)」摘要。
 func formatDataSourceList(list []map[string]interface{}) []string {
 	out := make([]string, 0, len(list))
-	for _, m := range list {
-		name, _ := m["name"].(string)
-		typ, _ := m["type"].(string)
+	for _, value := range list {
+		name, _ := value["name"].(string)
+		typ, _ := value["type"].(string)
 		if typ == "" {
 			out = append(out, name)
 			continue
@@ -702,17 +702,17 @@ func formatDataSourceList(list []map[string]interface{}) []string {
 }
 
 // formatFileSize 字节数转人类可读文件大小。
-func formatFileSize(n int64) string {
+func formatFileSize(count int64) string {
 	const unit = 1024
-	if n < unit {
-		return fmt.Sprintf("%d B", n)
+	if count < unit {
+		return fmt.Sprintf("%d B", count)
 	}
 	div, exp := int64(unit), 0
-	for m := n / unit; m >= unit; m /= unit {
+	for value := count / unit; value >= unit; value /= unit {
 		div *= unit
 		exp++
 	}
-	return fmt.Sprintf("%.1f %cB", float64(n)/float64(div), "KMGTPE"[exp])
+	return fmt.Sprintf("%.1f %cB", float64(count)/float64(div), "KMGTPE"[exp])
 }
 
 // getICMP 发起 ICMP 探测（无特权时回退 TCP ping）。
@@ -736,9 +736,9 @@ func getNetworkInfo() map[string]interface{} {
 
 // getTicket 从请求查询串提取 ticket（供 SSO 跳转）。
 func getTicket(query string) string {
-	for _, p := range strings.Split(query, "&") {
-		if strings.HasPrefix(p, "ticket=") {
-			return strings.TrimPrefix(p, "ticket=")
+	for _, value := range strings.Split(query, "&") {
+		if strings.HasPrefix(value, "ticket=") {
+			return strings.TrimPrefix(value, "ticket=")
 		}
 	}
 	return ""
@@ -756,7 +756,7 @@ func hasAnalysisModelReference(analysisModels string) bool {
 }
 
 // hasGBChannelAnalysisModelReference 判断国标通道分析配置是否引用模型。
-func hasGBChannelAnalysisModelReference(s string) bool { return hasAnalysisModelReference(s) }
+func hasGBChannelAnalysisModelReference(text string) bool { return hasAnalysisModelReference(text) }
 
 // init 包级初始化：预热 AI 配置缓存（失败静默，运行期按需重读）。
 func init() {
@@ -787,24 +787,24 @@ func loadAIConfig() (config.AIConfig, error) {
 
 // openAIConfig 打开 ai.conf 的可写 ini 句柄（保存配置用；失败返回 nil）。
 func openAIConfig() *ini.File {
-	f, err := ini.Load(resolveAIConfPath())
+	value, err := ini.Load(resolveAIConfPath())
 	if err != nil {
 		return nil
 	}
-	return f
+	return value
 }
 
 // saveAIConfig 保存 AI 配置到 conf/ai.conf（enabled/baseurl/apikey/model/models 等）。
 func saveAIConfig(cfg map[string]string) error {
-	f := openAIConfig()
-	if f == nil {
-		f = ini.Empty()
+	value := openAIConfig()
+	if value == nil {
+		value = ini.Empty()
 	}
-	sec := f.Section("")
-	for k, v := range cfg {
-		sec.Key(k).SetValue(v)
+	sec := value.Section("")
+	for key, value2 := range cfg {
+		sec.Key(key).SetValue(value2)
 	}
-	return f.SaveTo(resolveAIConfPath())
+	return value.SaveTo(resolveAIConfPath())
 }
 
 // loadMCPContext 组装 MCP 工具上下文（ai.conf mcptoolargs/mcpurl 缺省时返回空）。
@@ -824,8 +824,8 @@ func loadMCPContext() map[string]interface{} {
 // loadSkillPrompt 加载指定技能提示词（conf/skill/<name>；缺失回退内置兜底）。
 func loadSkillPrompt(name string) string {
 	path := filepath.Join(resolveSkillDir(), name)
-	if b, err := os.ReadFile(path); err == nil && len(b) > 0 {
-		return string(b)
+	if content, err := os.ReadFile(path); err == nil && len(content) > 0 {
+		return string(content)
 	}
 	return builtInSkillPrompt()
 }
@@ -837,9 +837,9 @@ func skillPromptCandidates() []string {
 		return nil
 	}
 	var out []string
-	for _, e := range entries {
-		if !e.IsDir() && strings.HasSuffix(e.Name(), ".md") {
-			out = append(out, filepath.Join(skillDir, e.Name()))
+	for _, value := range entries {
+		if !value.IsDir() && strings.HasSuffix(value.Name(), ".md") {
+			out = append(out, filepath.Join(skillDir, value.Name()))
 		}
 	}
 	sort.Strings(out)
@@ -855,25 +855,25 @@ func modelInfo(path string) map[string]interface{} {
 }
 
 // parseClassNamesForm 解析类名表单（逗号/换行分隔字符串 → 去重切片）。
-func parseClassNamesForm(s string) []string {
-	src := stringValueList(s)
+func parseClassNamesForm(text string) []string {
+	src := stringValueList(text)
 	seen := map[string]bool{}
 	out := make([]string, 0, len(src))
-	for _, v := range src {
-		if !seen[v] {
-			seen[v] = true
-			out = append(out, v)
+	for _, value := range src {
+		if !seen[value] {
+			seen[value] = true
+			out = append(out, value)
 		}
 	}
 	return out
 }
 
 // parseRuntimeLogTime 解析运行日志时间字段（多格式回退）。
-func parseRuntimeLogTime(s string) time.Time {
+func parseRuntimeLogTime(text string) time.Time {
 	layouts := []string{time.RFC3339, "2006-01-02 15:04:05", "2006-01-02T15:04:05", "2006/01/02 15:04:05"}
-	for _, l := range layouts {
-		if t, err := time.ParseInLocation(l, s, time.Local); err == nil {
-			return t
+	for _, value := range layouts {
+		if timestamp, err := time.ParseInLocation(value, text, time.Local); err == nil {
+			return timestamp
 		}
 	}
 	return time.Time{}
@@ -891,11 +891,11 @@ func ping(host string, timeout time.Duration) bool {
 
 // sendICMPRequest 无特权 ICMP 回显请求（原始套接字不可用时返回 false）。
 func sendICMPRequest(host string, timeout time.Duration) bool {
-	c, err := net.DialTimeout("ip4:icmp", host, timeout)
+	value, err := net.DialTimeout("ip4:icmp", host, timeout)
 	if err != nil {
 		return false
 	}
-	defer c.Close()
+	defer value.Close()
 	return true
 }
 
@@ -906,9 +906,9 @@ func postLVGLRuntimeDeploy(cfg map[string]interface{}, payload map[string]interf
 	if host == "" || port == 0 {
 		return fmt.Errorf("LVGL 运行时未配置")
 	}
-	b, _ := json.Marshal(payload)
+	payload2, _ := json.Marshal(payload)
 	url := fmt.Sprintf("http://%s:%d/deploy", host, port)
-	resp, err := http.Post(url, "application/json", strings.NewReader(string(b)))
+	resp, err := http.Post(url, "application/json", strings.NewReader(string(payload2)))
 	if err != nil {
 		return err
 	}
@@ -923,8 +923,8 @@ func postLVGLRuntimeDeploy(cfg map[string]interface{}, payload map[string]interf
 func buildLVGLRuntimeDatabaseSync(cfg map[string]interface{}) map[string]interface{} {
 	host, _ := cfg["host"].(string)
 	interval := 60
-	if v, ok := cfg["syncInterval"].(int); ok && v > 0 {
-		interval = v
+	if count, ok := cfg["syncInterval"].(int); ok && count > 0 {
+		interval = count
 	}
 	return map[string]interface{}{
 		"type":     "database-sync",
@@ -960,9 +960,9 @@ func readDirFile(dir string, recursive bool) []string {
 	})
 	if !recursive && len(out) > 0 {
 		var top []string
-		for _, p := range out {
-			if filepath.Dir(p) == dir {
-				top = append(top, p)
+		for _, value := range out {
+			if filepath.Dir(value) == dir {
+				top = append(top, value)
 			}
 		}
 		return top
@@ -979,9 +979,9 @@ func realtimeSnapshot() map[string]common.PointValue {
 func remoteSnapshotPoints() map[string]common.PointValue {
 	snap := common.RealDataSnapshot()
 	out := make(map[string]common.PointValue, len(snap))
-	for k, v := range snap {
-		if v.Remote {
-			out[k] = v
+	for key, value := range snap {
+		if value.Remote {
+			out[key] = value
 		}
 	}
 	return out
@@ -989,8 +989,8 @@ func remoteSnapshotPoints() map[string]common.PointValue {
 
 // replaceSkillPlaceholders 替换技能提示词中的 {{占位符}}。
 func replaceSkillPlaceholders(text string, values map[string]string) string {
-	for k, v := range values {
-		text = strings.ReplaceAll(text, "{{"+k+"}}", v)
+	for key, value := range values {
+		text = strings.ReplaceAll(text, "{{"+key+"}}", value)
 	}
 	return text
 }
@@ -1034,25 +1034,25 @@ func sampleCPUPercent() float64 {
 
 // readProcCpuJiffies 读取 /proc/stat 首行聚合 jiffies。
 func readProcCpuJiffies() (idle, total uint64, ok bool) {
-	b, err := os.ReadFile("/proc/stat")
+	content, err := os.ReadFile("/proc/stat")
 	if err != nil {
 		return 0, 0, false
 	}
-	line, _, _ := strings.Cut(string(b), "\n")
-	f := strings.Fields(line)
-	if len(f) < 8 || f[0] != "cpu" {
+	line, _, _ := strings.Cut(string(content), "\n")
+	parts := strings.Fields(line)
+	if len(parts) < 8 || parts[0] != "cpu" {
 		return 0, 0, false
 	}
 	var sum uint64
 	idle = 0
-	for i, v := range f[1:] {
-		n, err := strconv.ParseUint(v, 10, 64)
+	for i, value := range parts[1:] {
+		number, err := strconv.ParseUint(value, 10, 64)
 		if err != nil {
 			return 0, 0, false
 		}
-		sum += n
+		sum += number
 		if i == 3 {
-			idle = n
+			idle = number
 		}
 	}
 	return idle, sum, true
@@ -1061,13 +1061,13 @@ func readProcCpuJiffies() (idle, total uint64, ok bool) {
 // sampleMemory 读取内存占用（Linux /proc/meminfo；其他平台基于 runtime 近似）。
 func sampleMemory() map[string]interface{} {
 	if runtime.GOOS == "linux" {
-		if b, err := os.ReadFile("/proc/meminfo"); err == nil {
+		if content, err := os.ReadFile("/proc/meminfo"); err == nil {
 			kv := map[string]int64{}
-			for _, line := range strings.Split(string(b), "\n") {
-				f := strings.Fields(line)
-				if len(f) >= 2 {
-					v, _ := strconv.ParseInt(f[1], 10, 64)
-					kv[strings.TrimSuffix(f[0], ":")] = v
+			for _, line := range strings.Split(string(content), "\n") {
+				parts := strings.Fields(line)
+				if len(parts) >= 2 {
+					number, _ := strconv.ParseInt(parts[1], 10, 64)
+					kv[strings.TrimSuffix(parts[0], ":")] = number
 				}
 			}
 			total, available := kv["MemTotal"]*1024, kv["MemAvailable"]*1024
@@ -1108,35 +1108,35 @@ func splitInsertValues(values string) [][]string {
 		fields = append(fields, strings.TrimSpace(cur.String()))
 		cur.Reset()
 	}
-	for _, r := range values {
+	for _, value := range values {
 		switch {
 		case inQuote:
-			cur.WriteRune(r)
-			if r == quote {
+			cur.WriteRune(value)
+			if value == quote {
 				inQuote = false
 			}
-		case r == '\'' || r == '"':
+		case value == '\'' || value == '"':
 			inQuote = true
-			quote = r
-			cur.WriteRune(r)
-		case r == '(':
+			quote = value
+			cur.WriteRune(value)
+		case value == '(':
 			depth++
 			if depth > 1 {
-				cur.WriteRune(r)
+				cur.WriteRune(value)
 			}
-		case r == ')':
+		case value == ')':
 			depth--
 			if depth == 0 {
 				flushField()
 				rows = append(rows, fields)
 				fields = nil
 			} else {
-				cur.WriteRune(r)
+				cur.WriteRune(value)
 			}
-		case r == ',' && depth == 1:
+		case value == ',' && depth == 1:
 			flushField()
 		case depth > 0:
-			cur.WriteRune(r)
+			cur.WriteRune(value)
 		}
 	}
 	return rows
@@ -1169,11 +1169,11 @@ func treeNodeAllowedByMap(nodeID string, allowed map[string]bool) bool {
 
 // writeLVGLRuntimeConfig 写入 LVGL 运行时配置文件。
 func writeLVGLRuntimeConfig(path string, cfg map[string]interface{}) error {
-	b, err := json.MarshalIndent(cfg, "", "  ")
+	payload, err := json.MarshalIndent(cfg, "", "  ")
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(path, b, 0o644)
+	return os.WriteFile(path, payload, 0o644)
 }
 
 // writeLimitedFile 限长写入文件（超过 max 字节截断）。
@@ -1187,22 +1187,22 @@ func writeLimitedFile(path string, data []byte, max int64) error {
 // convertMultimodalParts 把多模态消息 parts（文本/图片 URL）转为 OpenAI 兼容 content 数组。
 func convertMultimodalParts(parts []interface{}) []map[string]interface{} {
 	out := make([]map[string]interface{}, 0, len(parts))
-	for _, p := range parts {
-		switch v := p.(type) {
+	for _, value := range parts {
+		switch value2 := value.(type) {
 		case string:
-			out = append(out, map[string]interface{}{"type": "text", "text": v})
+			out = append(out, map[string]interface{}{"type": "text", "text": value2})
 		case map[string]interface{}:
-			if s, ok := v["text"].(string); ok && v["image"] == nil && v["image_url"] == nil {
-				out = append(out, map[string]interface{}{"type": "text", "text": s})
+			if text, ok := value2["text"].(string); ok && value2["image"] == nil && value2["image_url"] == nil {
+				out = append(out, map[string]interface{}{"type": "text", "text": text})
 				continue
 			}
-			if u, ok := v["image"].(string); ok {
-				out = append(out, map[string]interface{}{"type": "image_url", "image_url": map[string]string{"url": u}})
+			if text2, ok := value2["image"].(string); ok {
+				out = append(out, map[string]interface{}{"type": "image_url", "image_url": map[string]string{"url": text2}})
 				continue
 			}
-			out = append(out, v)
+			out = append(out, value2)
 		default:
-			out = append(out, map[string]interface{}{"type": "text", "text": fmt.Sprint(p)})
+			out = append(out, map[string]interface{}{"type": "text", "text": fmt.Sprint(value)})
 		}
 	}
 	return out
@@ -1214,16 +1214,16 @@ func logf(format string, args ...interface{}) {
 }
 
 // decodeBase64Lenient 宽容 base64 解码（自动补 padding）。
-func decodeBase64Lenient(s string) ([]byte, error) {
-	s = strings.TrimSpace(s)
-	if m := len(s) % 4; m != 0 {
-		s += strings.Repeat("=", 4-m)
+func decodeBase64Lenient(text string) ([]byte, error) {
+	text = strings.TrimSpace(text)
+	if value := len(text) % 4; value != 0 {
+		text += strings.Repeat("=", 4-value)
 	}
-	return b64.StdEncoding.DecodeString(s)
+	return b64.StdEncoding.DecodeString(text)
 }
 
 // encodeBase64Strict 标准 base64 编码。
-func encodeBase64Strict(b []byte) string { return b64.StdEncoding.EncodeToString(b) }
+func encodeBase64Strict(payload []byte) string { return b64.StdEncoding.EncodeToString(payload) }
 
 // cryptoRandRead 读取加密随机字节（crypto/rand 包装）。
-func cryptoRandRead(b []byte) (int, error) { return rand.Read(b) }
+func cryptoRandRead(payload []byte) (int, error) { return rand.Read(payload) }

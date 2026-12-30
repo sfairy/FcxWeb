@@ -24,8 +24,8 @@ func configString(key, def string) string {
 	if err != nil || sec == nil {
 		return def
 	}
-	if v := strings.TrimSpace(sec.Key(key).String()); v != "" {
-		return v
+	if text := strings.TrimSpace(sec.Key(key).String()); text != "" {
+		return text
 	}
 	return def
 }
@@ -50,7 +50,7 @@ var (
 
 // GetToken 获取企业微信 access_token（带本地缓存，提前 5 分钟刷新）。
 // 返回 token 与错误信息。
-func (w *WeChat) GetToken(corpid, corpSecret string) (string, string) {
+func (weChat *WeChat) GetToken(corpid, corpSecret string) (string, string) {
 	if strings.TrimSpace(corpid) == "" || strings.TrimSpace(corpSecret) == "" {
 		corpid = configString("wechat_corp_id", "")
 		corpSecret = configString("wechat_corp_secret", "")

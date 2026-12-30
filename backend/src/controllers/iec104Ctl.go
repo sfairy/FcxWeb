@@ -23,90 +23,90 @@ type IEC104ModelController struct {
 // ---------- IEC104ModelController ----------
 
 // ModelDataAdd 新增 IEC104 设备模型点位数据
-func (c *IEC104ModelController) ModelDataAdd() {
-	var m models.Iec104DevicesDataModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (iEC104ModelController *IEC104ModelController) ModelDataAdd() {
+	var iec104DevicesDataModel models.Iec104DevicesDataModel
+	if err := json.Unmarshal(iEC104ModelController.Ctx.Input.RequestBody, &iec104DevicesDataModel); err != nil {
+		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		iEC104ModelController.ServeJSON()
 		return
 	}
-	m.ID = 0
-	if err := m.Create(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	iec104DevicesDataModel.ID = 0
+	if err := iec104DevicesDataModel.Create(); err != nil {
+		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		iEC104ModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": m}
-	c.ServeJSON()
+	iEC104ModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": iec104DevicesDataModel}
+	iEC104ModelController.ServeJSON()
 }
 
 // ModelDataDel 删除 IEC104 设备模型点位数据
-func (c *IEC104ModelController) ModelDataDel() {
-	id := c.GetString("id")
+func (iEC104ModelController *IEC104ModelController) ModelDataDel() {
+	id := iEC104ModelController.GetString("id")
 	if id == "" {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
-		c.ServeJSON()
+		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
+		iEC104ModelController.ServeJSON()
 		return
 	}
-	m, err := models.FindIec104DevicesDataModelByID(id)
+	value, err := models.FindIec104DevicesDataModelByID(id)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		iEC104ModelController.ServeJSON()
 		return
 	}
-	if err := m.Delete(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := value.Delete(); err != nil {
+		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		iEC104ModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	iEC104ModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	iEC104ModelController.ServeJSON()
 }
 
 // ModelDataEdit 编辑 IEC104 设备模型点位数据
-func (c *IEC104ModelController) ModelDataEdit() {
-	var m models.Iec104DevicesDataModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (iEC104ModelController *IEC104ModelController) ModelDataEdit() {
+	var iec104DevicesDataModel models.Iec104DevicesDataModel
+	if err := json.Unmarshal(iEC104ModelController.Ctx.Input.RequestBody, &iec104DevicesDataModel); err != nil {
+		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		iEC104ModelController.ServeJSON()
 		return
 	}
-	old, err := models.FindIec104DevicesDataModelByID(c.GetString("id"))
+	old, err := models.FindIec104DevicesDataModelByID(iEC104ModelController.GetString("id"))
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		iEC104ModelController.ServeJSON()
 		return
 	}
-	m.ID = old.ID
-	if err := m.Update(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	iec104DevicesDataModel.ID = old.ID
+	if err := iec104DevicesDataModel.Update(); err != nil {
+		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		iEC104ModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	iEC104ModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	iEC104ModelController.ServeJSON()
 }
 
 // ModelDataList 分页查询 IEC104 设备模型点位数据列表
-func (c *IEC104ModelController) ModelDataList() {
-	page, _ := c.GetInt("page", 1)
-	size, _ := c.GetInt("size", 20)
+func (iEC104ModelController *IEC104ModelController) ModelDataList() {
+	page, _ := iEC104ModelController.GetInt("page", 1)
+	size, _ := iEC104ModelController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if v := c.GetString("name"); v != "" {
-		filters["name"] = "~" + v
+	if value := iEC104ModelController.GetString("name"); value != "" {
+		filters["name"] = "~" + value
 	}
-	if v := c.GetString("uuid"); v != "" {
-		filters["uuid"] = v
+	if value2 := iEC104ModelController.GetString("uuid"); value2 != "" {
+		filters["uuid"] = value2
 	}
-	if v := c.GetString("muid"); v != "" {
-		filters["muid"] = v
+	if value3 := iEC104ModelController.GetString("muid"); value3 != "" {
+		filters["muid"] = value3
 	}
 	list, total, err := models.ListIec104DevicesDataModel(page, size, filters)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		iEC104ModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		iEC104ModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
-	c.ServeJSON()
+	iEC104ModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	iEC104ModelController.ServeJSON()
 }

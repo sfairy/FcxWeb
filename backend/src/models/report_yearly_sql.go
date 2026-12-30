@@ -9,11 +9,11 @@ import (
 // fetchSQLYearlyDifference SQL 后端年差分：按年表逐一扫描后作差
 func fetchSQLYearlyDifference(start, end time.Time, granularity historyGranularity) (HistoryDifferenceResult, error) {
 	var all []HistoryRow
-	for _, t := range yearlyHistoryTables(start, end) {
-		if isMissingYearlyHistoryTable(t) {
+	for _, value := range yearlyHistoryTables(start, end) {
+		if isMissingYearlyHistoryTable(value) {
 			continue
 		}
-		rows, err := scanYearlyHistoryRows(t, start, end)
+		rows, err := scanYearlyHistoryRows(value, start, end)
 		if err != nil {
 			continue
 		}
@@ -57,13 +57,13 @@ func scanYearlyHistoryRows(table string, start, end time.Time) ([]HistoryRow, er
 		return nil, err
 	}
 	out := make([]HistoryRow, 0, len(rows))
-	for _, r := range rows {
+	for _, value := range rows {
 		out = append(out, HistoryRow{
-			DeviceName: r.DeviceName,
-			DataName:   r.DataName,
-			Unit:       r.DataUnit,
-			Timestamp:  r.RecordTime,
-			Value:      r.DataValue,
+			DeviceName: value.DeviceName,
+			DataName:   value.DataName,
+			Unit:       value.DataUnit,
+			Timestamp:  value.RecordTime,
+			Value:      value.DataValue,
 		})
 	}
 	return out, nil
@@ -71,8 +71,8 @@ func scanYearlyHistoryRows(table string, start, end time.Time) ([]HistoryRow, er
 
 // yearlyHistoryQueryEnd 年表查询的结束时间（end 所在年最后一天 23:59:59）
 func yearlyHistoryQueryEnd(end time.Time) time.Time {
-	e := end.In(historyLoc)
-	return time.Date(e.Year(), e.Month(), e.Day(), 23, 59, 59, 0, historyLoc)
+	value := end.In(historyLoc)
+	return time.Date(value.Year(), value.Month(), value.Day(), 23, 59, 59, 0, historyLoc)
 }
 
 // yearlyHistoryTables 返回 [start, end] 覆盖的年表名（yyyy_history）
@@ -83,8 +83,8 @@ func yearlyHistoryTables(start, end time.Time) []string {
 	sy := start.In(historyLoc).Year()
 	ey := end.In(historyLoc).Year()
 	out := make([]string, 0, ey-sy+1)
-	for y := sy; y <= ey; y++ {
-		out = append(out, strconv.Itoa(y)+"_history")
+	for value := sy; value <= ey; value++ {
+		out = append(out, strconv.Itoa(value)+"_history")
 	}
 	return out
 }

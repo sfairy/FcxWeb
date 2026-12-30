@@ -74,20 +74,20 @@ func modbusCheckQuantity(fc byte, count int) error {
 // modbusFloat32 将两个 Modbus 寄存器按大端组装为 float32。
 // swap 为 true 时按低字在前（CDAB）解析。
 func modbusFloat32(hi, lo uint16, swap bool) float32 {
-	var b [4]byte
+	var items [4]byte
 	if swap {
-		binary.BigEndian.PutUint16(b[0:2], lo)
-		binary.BigEndian.PutUint16(b[2:4], hi)
+		binary.BigEndian.PutUint16(items[0:2], lo)
+		binary.BigEndian.PutUint16(items[2:4], hi)
 	} else {
-		binary.BigEndian.PutUint16(b[0:2], hi)
-		binary.BigEndian.PutUint16(b[2:4], lo)
+		binary.BigEndian.PutUint16(items[0:2], hi)
+		binary.BigEndian.PutUint16(items[2:4], lo)
 	}
-	return math.Float32frombits(binary.BigEndian.Uint32(b[:]))
+	return math.Float32frombits(binary.BigEndian.Uint32(items[:]))
 }
 
 // modbusFloat32Bytes 将 float32 拆为两个 Modbus 寄存器（大端，高字在前）。
-func modbusFloat32Bytes(v float32, swap bool) (uint16, uint16) {
-	bits := math.Float32bits(v)
+func modbusFloat32Bytes(count float32, swap bool) (uint16, uint16) {
+	bits := math.Float32bits(count)
 	hi := uint16(bits >> 16)
 	lo := uint16(bits)
 	if swap {
@@ -98,28 +98,28 @@ func modbusFloat32Bytes(v float32, swap bool) (uint16, uint16) {
 
 // modbusInt32 将两个寄存器组装为 int32（有符号）。
 func modbusInt32(hi, lo uint16, swap bool) int32 {
-	var b [4]byte
+	var items [4]byte
 	if swap {
-		binary.BigEndian.PutUint16(b[0:2], lo)
-		binary.BigEndian.PutUint16(b[2:4], hi)
+		binary.BigEndian.PutUint16(items[0:2], lo)
+		binary.BigEndian.PutUint16(items[2:4], hi)
 	} else {
-		binary.BigEndian.PutUint16(b[0:2], hi)
-		binary.BigEndian.PutUint16(b[2:4], lo)
+		binary.BigEndian.PutUint16(items[0:2], hi)
+		binary.BigEndian.PutUint16(items[2:4], lo)
 	}
-	return int32(binary.BigEndian.Uint32(b[:]))
+	return int32(binary.BigEndian.Uint32(items[:]))
 }
 
 // modbusFloat64 将四个寄存器组装为 float64。
-func modbusFloat64(w [4]uint16, swap bool) float64 {
-	var b [8]byte
-	order := []uint16{w[0], w[1], w[2], w[3]}
+func modbusFloat64(items [4]uint16, swap bool) float64 {
+	var items2 [8]byte
+	order := []uint16{items[0], items[1], items[2], items[3]}
 	if swap {
-		order = []uint16{w[3], w[2], w[1], w[0]}
+		order = []uint16{items[3], items[2], items[1], items[0]}
 	}
-	for i, v := range order {
-		binary.BigEndian.PutUint16(b[i*2:], v)
+	for i, value := range order {
+		binary.BigEndian.PutUint16(items2[i*2:], value)
 	}
-	return math.Float64frombits(binary.BigEndian.Uint64(b[:]))
+	return math.Float64frombits(binary.BigEndian.Uint64(items2[:]))
 }
 
 // modbusCoilFromBytes 从寄存器原始字节中取第 idx 个位（位寻址按字内低位在前）。
@@ -133,8 +133,8 @@ func modbusCoilFromBytes(raw []byte, idx int) bool {
 // modbusPackedCoils 将 []bool 打包为大端位域，每寄存器 16 位，低位在前。
 func modbusPackedCoils(vals []bool) []byte {
 	out := make([]byte, (len(vals)+15)/16*2)
-	for i, v := range vals {
-		if !v {
+	for i, value := range vals {
+		if !value {
 			continue
 		}
 		out[i/8] |= 1 << uint(i%8)
@@ -162,37 +162,37 @@ func modbusParseRegisterValues(raw []byte, pts []readRegisterPoint) ([]interface
 		return nil, errors.New("modbus: byte count not multiple of 2")
 	}
 	need := 0
-	for _, p := range pts {
-		need += int(p.Count) * 2
+	for _, value := range pts {
+		need += int(value.Count) * 2
 	}
 	if len(raw) < need {
 		return nil, errModbusAddressRange
 	}
 	out := make([]interface{}, 0, len(pts))
 	off := 0
-	for _, p := range pts {
-		seg := raw[off : off+int(p.Count)*2]
-		off += int(p.Count) * 2
+	for _, value2 := range pts {
+		seg := raw[off : off+int(value2.Count)*2]
+		off += int(value2.Count) * 2
 		switch {
-		case p.Count == 1 && p.Bytes <= 1:
+		case value2.Count == 1 && value2.Bytes <= 1:
 			out = append(out, seg[0] != 0)
-		case p.Count == 1:
+		case value2.Count == 1:
 			out = append(out, int64(binary.BigEndian.Uint16(seg)))
-		case p.Count == 2 && p.Bytes >= 8:
+		case value2.Count == 2 && value2.Bytes >= 8:
 			out = append(out, modbusFloat64([4]uint16{
 				binary.BigEndian.Uint16(seg[0:2]), binary.BigEndian.Uint16(seg[2:4]),
 				binary.BigEndian.Uint16(seg[4:6]), binary.BigEndian.Uint16(seg[6:8]),
-			}, p.Swap))
-		case p.Count == 2 && p.Bytes == 4 && !p.Swap && seg[3]&0x80 != 0:
+			}, value2.Swap))
+		case value2.Count == 2 && value2.Bytes == 4 && !value2.Swap && seg[3]&0x80 != 0:
 			out = append(out, int64(modbusInt32(binary.BigEndian.Uint16(seg[0:2]),
 				binary.BigEndian.Uint16(seg[2:4]), false)))
 		default:
 			hi := binary.BigEndian.Uint16(seg[0:2])
 			lo := binary.BigEndian.Uint16(seg[2:4])
-			if p.Bytes >= 8 {
-				out = append(out, modbusFloat64([4]uint16{hi, lo, 0, 0}, p.Swap))
+			if value2.Bytes >= 8 {
+				out = append(out, modbusFloat64([4]uint16{hi, lo, 0, 0}, value2.Swap))
 			} else {
-				out = append(out, float64(modbusFloat32(hi, lo, p.Swap)))
+				out = append(out, float64(modbusFloat32(hi, lo, value2.Swap)))
 			}
 		}
 	}

@@ -1,7 +1,7 @@
 <template>
 <div class="report-preview">
   <div class="preview-toolbar">
-    <a-button icon="arrow-left" @click="(event663) => ($router.push('/CustomReport'))">
+    <a-button icon="arrow-left" @click="(clickEvent) => ($router.push('/CustomReport'))">
       {{ $t("customReport.back") }}</a-button>
       <strong>
         {{ report.name||$t("customReport.previewTitle") }}</strong>
@@ -60,7 +60,7 @@
                             </report-query-controls>
                           </div>
                           <template v-if="isExternalDataset">
-                            <custom-report-external-controls :dataset="dataset" v-model="query" @fields="(event683) => { fieldCatalog=event683; }">
+                            <custom-report-external-controls :dataset="dataset" v-model="query" @fields="(fieldsEvent) => { fieldCatalog=fieldsEvent; }">
                             </custom-report-external-controls>
                           </template>
                           <template v-else>
@@ -168,8 +168,8 @@
                                                                                   </tr>
                                                                                 </thead>
                                                                                 <tbody>
-                                                                                  <template v-for="event697 in rows">
-                                                                                    <tr :key="event697._row">
+                                                                                  <template v-for="row2 in rows">
+                                                                                    <tr :key="row2._row">
                                                                                     </tr>
                                                                                   </template>
                                                                                   <template v-if="rows.length">
@@ -237,38 +237,29 @@
                                                                         </div>
 </template>
 
-<script>import * as module_10 from "@/utils/modules/ade3.js";
-import * as module_11 from "@/utils/runtime/c7eb.js";
-import * as module_12 from "@/utils/runtime/1da1.js";
-import * as module_13 from "@/utils/modules/2909.js";
-import * as module_14 from "@/constants/modules/5530.js";
-import * as module_15 from "@/utils/modules/53ca.js";
-import * as module_16 from "@/constants/modules/comp_8f16.js";
-import * as module_17 from "@/constants/modules/comp_913d.js";
-import * as module_18 from "@/api/services/41b1.js";
-import * as module_19 from "@/utils/modules/1f00.js";
-import * as module_20 from "@/utils/modules/45d4.js";
-import * as module_21 from "@/utils/modules/2a66.js";
-import * as module_22 from "@/utils/modules/18df.js";
-import * as module_34 from "@/utils/modules/2877.js";
-import * as __inline_8f16 from "@/utils/modules/8f16.js";
-import * as __inline_913d from "@/utils/modules/913d.js";
-import * as __inline_8ea8 from "@/constants/modules/8ea8.js";
-import * as __inline_41b1 from "@/api/services/41b1.js";
-import * as __inline_1f00 from "@/utils/modules/1f00.js";
-import * as __inline_45d4 from "@/utils/modules/45d4.js";
-import * as __inline_2a66 from "@/utils/modules/2a66.js";
-import * as __inline_18df from "@/utils/modules/18df.js";
-import * as __inline_2e97 from "@/utils/modules/2e97.js";
-import * as __inline_3982 from "@/constants/modules/3982.js";
-function fn23(param65) {
-  return String(null == param65 ? "" : param65).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+<script>import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import typeofValue from "@babel/runtime/helpers/esm/typeof";
+import ReportQueryControlsComponent from "@/components/report/ReportQueryControls.vue";
+import CustomReportExternalControlsComponent from "@/components/report/CustomReportExternalControls.vue";
+import * as customReportApi from "@/api/services/customReportApi.js";
+import * as spreadsheetFormulaEngine from "@/utils/modules/spreadsheetFormulaEngine.js";
+import * as chartRangeOptions from "@/utils/modules/chartRangeOptions.js";
+import * as historyDataSeries from "@/utils/modules/historyDataSeries.js";
+import * as formulaParser from "@/utils/modules/formulaParser.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+import * as reportExcelExporter from "@/utils/modules/reportExcelExporter.js";
+function stringResult(itemValue) {
+  return String(null == itemValue ? "" : itemValue).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
-function fn24(param67) {
-  var local68 = param67 && "object" === module_15.a(param67) ? param67.rgb : param67;
-  return "string" == typeof local68 ? local68 : "";
+function formattedText(rgbValue) {
+  var selectedValue = rgbValue && "object" === typeofValue(rgbValue) ? rgbValue.rgb : rgbValue;
+  return "string" == typeof selectedValue ? selectedValue : "";
 }
-var record25 = {
+var a2Record = {
     A2: 420,
     A3: 297,
     A4: 210,
@@ -276,7 +267,7 @@ var record25 = {
     A6: 105,
     Letter: 216
   },
-  record26 = {
+  a2Record2 = {
     A2: 594,
     A3: 420,
     A4: 297,
@@ -284,110 +275,110 @@ var record25 = {
     A6: 148,
     Letter: 279
   };
-function fn27(param71) {
-  var local72 = param71 && param71.columnData ? param71.columnData : {},
-    local73 = -1;
-  return Object.keys(param71 && param71.cellData ? param71.cellData : {}).forEach(function (param77) {
-    Object.keys(param71.cellData[param77] || {}).forEach(function (param79) {
-      local73 = Math.max(local73, Number(param79));
+function keysResult(columnDataValue) {
+  var selectedValue2 = columnDataValue && columnDataValue.columnData ? columnDataValue.columnData : {},
+    localValue = -1;
+  return Object.keys(columnDataValue && columnDataValue.cellData ? columnDataValue.cellData : {}).forEach(function (item) {
+    Object.keys(columnDataValue.cellData[item] || {}).forEach(function (item2) {
+      localValue = Math.max(localValue, Number(item2));
     });
-  }), Object.keys(local72).forEach(function (param81) {
-    local73 = Math.max(local73, Number(param81));
-  }), (Array.isArray(param71 && param71.mergeData) ? param71.mergeData : []).forEach(function (param83) {
-    local73 = Math.max(local73, Number(param83.endColumn));
-  }), local73 < 0 ? [] : Array.from({
-    length: local73 + 1
-  }, function (param85, param86) {
-    return Math.max(Number((local72[param86] || local72[String(param86)] || {}).w || param71 && param71.defaultColumnWidth || 120), 48);
+  }), Object.keys(selectedValue2).forEach(function (item3) {
+    localValue = Math.max(localValue, Number(item3));
+  }), (Array.isArray(columnDataValue && columnDataValue.mergeData) ? columnDataValue.mergeData : []).forEach(function (item4) {
+    localValue = Math.max(localValue, Number(item4.endColumn));
+  }), localValue < 0 ? [] : Array.from({
+    length: localValue + 1
+  }, function (currentValue, itemIndex) {
+    return Math.max(Number((selectedValue2[itemIndex] || selectedValue2[String(itemIndex)] || {}).w || columnDataValue && columnDataValue.defaultColumnWidth || 120), 48);
   });
 }
-function fn28(param89, param90) {
-  return function (param93, param94) {
-    if (!param94) return {};
-    if ("object" === module_15.a(param94)) return param94;
-    var local95 = param93.styles || {};
-    return Array.isArray(local95) ? local95[Number(param94)] || {} : local95[param94] || local95[String(param94)] || local95[Number(param94)] || {};
-  }(param89, param90);
+function functionResult(fieldValue, entryValue) {
+  return function (stylesValue, itemIndex2) {
+    if (!itemIndex2) return {};
+    if ("object" === typeofValue(itemIndex2)) return itemIndex2;
+    var selectedValue3 = stylesValue.styles || {};
+    return Array.isArray(selectedValue3) ? selectedValue3[Number(itemIndex2)] || {} : selectedValue3[itemIndex2] || selectedValue3[String(itemIndex2)] || selectedValue3[Number(itemIndex2)] || {};
+  }(fieldValue, entryValue);
 }
-function fn29(param99, param100, param101, param102) {
-  var local103 = module_14.a(module_14.a(module_14.a({}, fn28(param99, param102)), fn28(param99, param101)), fn28(param99, param100)),
-    list104 = [],
-    local105 = local103.ff || local103.eastAsiaFontFamily,
-    local106 = fn24(local103.cl),
-    local107 = fn24(local103.bg),
-    local108 = {
+function keysResult2(dataValue, optionValue, inputValue, resultValue) {
+  var computedValue = extendsHelper(extendsHelper(extendsHelper({}, functionResult(dataValue, resultValue)), functionResult(dataValue, inputValue)), functionResult(dataValue, optionValue)),
+    itemList = [],
+    selectedValue4 = computedValue.ff || computedValue.eastAsiaFontFamily,
+    computedValue2 = formattedText(computedValue.cl),
+    computedValue3 = formattedText(computedValue.bg),
+    memberValue = {
       1: "left",
       2: "center",
       3: "right"
-    }[local103.ht],
-    local109 = {
+    }[computedValue.ht],
+    memberValue2 = {
       1: "top",
       2: "middle",
       3: "bottom"
-    }[local103.vt];
-  local105 && list104.push("font-family:".concat(fn23(local105)));
-  local103.fs && list104.push("font-size:".concat(Number(local103.fs), "pt"));
-  local103.bl === 1 && list104.push("font-weight:700");
-  local103.it === 1 && list104.push("font-style:italic");
-  local106 && list104.push("color:".concat(fn23(local106)));
-  local107 && list104.push("background-color:".concat(fn23(local107)));
-  local108 && list104.push("text-align:".concat(local108));
-  local109 && list104.push("vertical-align:".concat(local109));
-  local103.tb === 3 && list104.push("white-space:normal;word-break:break-word");
-  local103.ul && local103.ul.s === 1 && list104.push("text-decoration:underline");
-  local103.st && local103.st.s === 1 && list104.push("text-decoration:line-through");
-  var record110 = {
+    }[computedValue.vt];
+  selectedValue4 && itemList.push("font-family:".concat(stringResult(selectedValue4)));
+  computedValue.fs && itemList.push("font-size:".concat(Number(computedValue.fs), "pt"));
+  computedValue.bl === 1 && itemList.push("font-weight:700");
+  computedValue.it === 1 && itemList.push("font-style:italic");
+  computedValue2 && itemList.push("color:".concat(stringResult(computedValue2)));
+  computedValue3 && itemList.push("background-color:".concat(stringResult(computedValue3)));
+  memberValue && itemList.push("text-align:".concat(memberValue));
+  memberValue2 && itemList.push("vertical-align:".concat(memberValue2));
+  computedValue.tb === 3 && itemList.push("white-space:normal;word-break:break-word");
+  computedValue.ul && computedValue.ul.s === 1 && itemList.push("text-decoration:underline");
+  computedValue.st && computedValue.st.s === 1 && itemList.push("text-decoration:line-through");
+  var tRecord = {
     t: "top",
     r: "right",
     b: "bottom",
     l: "left"
   };
-  return Object.keys(record110).forEach(function (param123) {
-    var local124 = local103.bd && local103.bd[param123];
-    if (local124 && local124.s) {
-      var local125 = fn24(local124.cl) || "#d9dfe8";
-      list104.push("border-".concat(record110[param123], ":1px solid ").concat(fn23(local125)));
+  return Object.keys(tRecord).forEach(function (item5) {
+    var selectedValue5 = computedValue.bd && computedValue.bd[item5];
+    if (selectedValue5 && selectedValue5.s) {
+      var selectedValue6 = formattedText(selectedValue5.cl) || "#d9dfe8";
+      itemList.push("border-".concat(tRecord[item5], ":1px solid ").concat(stringResult(selectedValue6)));
     }
-  }), list104.join(";");
+  }), itemList.join(";");
 }
-function fn30(param129) {
-  return param129 ? Object.prototype.hasOwnProperty.call(param129, "v") && null !== param129.v && void 0 !== param129.v ? "object" === module_15.a(param129.v) ? JSON.stringify(param129.v) : String(param129.v) : param129.p && param129.p.body && "string" == typeof param129.p.body.dataStream ? param129.p.body.dataStream.replace(/\r\n$/, "") : param129.f || "" : "";
+function resolveValue(vValue) {
+  return vValue ? Object.prototype.hasOwnProperty.call(vValue, "v") && null !== vValue.v && void 0 !== vValue.v ? "object" === typeofValue(vValue.v) ? JSON.stringify(vValue.v) : String(vValue.v) : vValue.p && vValue.p.body && "string" == typeof vValue.p.body.dataStream ? vValue.p.body.dataStream.replace(/\r\n$/, "") : vValue.f || "" : "";
 }
-function fn31(param131, param132, param133, param134, param135, param136) {
-  var local137 = arguments.length > 6 && void 0 !== arguments[6] && arguments[6];
-  if (!param132 || param132.freeform) {
-    if (!param132) return "left:0;top:0;width:".concat(param135, "px;height:").concat(param136, "px");
-    var local138 = Math.max(Number(param131.rowHeader && param131.rowHeader.width) || 46, 0),
-      local139 = Math.max(Number(param131.columnHeader && param131.columnHeader.height) || 20, 0),
-      local140 = Number(param132.left) - local138,
-      local141 = Number(param132.top) - local139,
-      local142 = Number(param132.width) || param135,
-      local143 = Number(param132.height) || param136;
-    return "left:".concat(local140, "px;top:").concat(local141, "px;width:").concat(local142, "px;height:").concat(local143, "px");
+function numberResult(rowHeaderValue, freeformValue, cellValue, rowValue, payloadValue, valueA) {
+  var selectedValue7 = arguments.length > 6 && void 0 !== arguments[6] && arguments[6];
+  if (!freeformValue || freeformValue.freeform) {
+    if (!freeformValue) return "left:0;top:0;width:".concat(payloadValue, "px;height:").concat(valueA, "px");
+    var maxValue = Math.max(Number(rowHeaderValue.rowHeader && rowHeaderValue.rowHeader.width) || 46, 0),
+      maxValue2 = Math.max(Number(rowHeaderValue.columnHeader && rowHeaderValue.columnHeader.height) || 20, 0),
+      computedValue4 = Number(freeformValue.left) - maxValue,
+      computedValue5 = Number(freeformValue.top) - maxValue2,
+      selectedValue8 = Number(freeformValue.width) || payloadValue,
+      selectedValue9 = Number(freeformValue.height) || valueA;
+    return "left:".concat(computedValue4, "px;top:").concat(computedValue5, "px;width:").concat(selectedValue8, "px;height:").concat(selectedValue9, "px");
   }
-  var local144 = param131.rowData || {},
-    local145 = param131.columnData || {},
-    local146 = Math.max(Number(param132.row) || 0, 0),
-    local147 = Math.max(Number(param133) || 0, 0);
-  !local137 && local146 > local147 && (local146 += Math.max((Number(param134) || 1) - 1, 0));
-  for (var local148 = Math.max(Number(param132.column) || 0, 0), local149 = Math.max(Number(param132.rowSpan) || 1, 1), local150 = Math.max(Number(param132.columnSpan) || 1, 1), handler151 = function (param195) {
-      var local196 = local144[param195] || local144[String(param195)] || {};
-      return Number(local196.hd) === 1 ? 0 : Math.max(Number(local196.h || param131.defaultRowHeight) || 28, 1);
-    }, handler152 = function (param199) {
-      return Math.max(Number((local145[param199] || {}).w || param131.defaultColumnWidth) || 120, 1);
-    }, local153 = 0, local154 = 0, local155 = 0, local156 = 0, local157 = 0; local157 < local146; local157 += 1) local153 += handler151(local157);
-  for (var local158 = 0; local158 < local149; local158 += 1) local155 += handler151(local146 + local158);
-  for (var local159 = 0; local159 < local148; local159 += 1) local154 += handler152(local159);
-  for (var local160 = 0; local160 < local150; local160 += 1) local156 += handler152(local148 + local160);
-  var local161 = Number(param132.width) || local156 || param135,
-    local162 = Number(param132.height) || local155 || param136;
-  return "left:".concat(local154, "px;top:").concat(local153, "px;width:").concat(local161, "px;height:").concat(local162, "px");
+  var selectedValue10 = rowHeaderValue.rowData || {},
+    selectedValue11 = rowHeaderValue.columnData || {},
+    maxValue3 = Math.max(Number(freeformValue.row) || 0, 0),
+    maxValue4 = Math.max(Number(cellValue) || 0, 0);
+  !selectedValue7 && maxValue3 > maxValue4 && (maxValue3 += Math.max((Number(rowValue) || 1) - 1, 0));
+  for (var maxValue5 = Math.max(Number(freeformValue.column) || 0, 0), maxValue6 = Math.max(Number(freeformValue.rowSpan) || 1, 1), maxValue7 = Math.max(Number(freeformValue.columnSpan) || 1, 1), handleAction = function (valueB) {
+      var selectedValue14 = selectedValue10[valueB] || selectedValue10[String(valueB)] || {};
+      return Number(selectedValue14.hd) === 1 ? 0 : Math.max(Number(selectedValue14.h || rowHeaderValue.defaultRowHeight) || 28, 1);
+    }, handleAction2 = function (valueC) {
+      return Math.max(Number((selectedValue11[valueC] || {}).w || rowHeaderValue.defaultColumnWidth) || 120, 1);
+    }, numericValue = 0, numericValue2 = 0, numericValue3 = 0, numericValue4 = 0, numericValue5 = 0; numericValue5 < maxValue3; numericValue5 += 1) numericValue += handleAction(numericValue5);
+  for (var numericValue6 = 0; numericValue6 < maxValue6; numericValue6 += 1) numericValue3 += handleAction(maxValue3 + numericValue6);
+  for (var numericValue7 = 0; numericValue7 < maxValue5; numericValue7 += 1) numericValue2 += handleAction2(numericValue7);
+  for (var numericValue8 = 0; numericValue8 < maxValue7; numericValue8 += 1) numericValue4 += handleAction2(maxValue5 + numericValue8);
+  var selectedValue12 = Number(freeformValue.width) || numericValue4 || payloadValue,
+    selectedValue13 = Number(freeformValue.height) || numericValue3 || valueA;
+  return "left:".concat(numericValue2, "px;top:").concat(numericValue, "px;width:").concat(selectedValue12, "px;height:").concat(selectedValue13, "px");
 }
 export default {
   name: "CustomReportPreview",
   components: {
-    ReportQueryControls: module_16.a,
-    CustomReportExternalControls: module_17.a
+    ReportQueryControls: ReportQueryControlsComponent,
+    CustomReportExternalControls: CustomReportExternalControlsComponent
   },
   data: function () {
     return {
@@ -445,33 +436,33 @@ export default {
       if (this.loading) return this.$t("customReport.previewQuerying");
       if (this.queryError) return this.$t("customReport.previewQueryFailed");
       if (!this.dataLoaded) return this.$t("customReport.previewNotQueried");
-      var local201 = this.queryTruncated ? this.$t("customReport.previewLoadedPartial") : this.$t("customReport.previewLoadedComplete"),
-        local202 = "".concat(local201, "：").concat(this.rows.length, " ").concat(this.$t("customReport.previewRows"));
-      return this.sourceRows > this.rows.length && (local202 += "，".concat(this.$t("customReport.previewFromSource"), " ").concat(this.sourceRows, " ").concat(this.$t("customReport.previewRecords"))), local202;
+      var selectedValue15 = this.queryTruncated ? this.$t("customReport.previewLoadedPartial") : this.$t("customReport.previewLoadedComplete"),
+        derivedList = "".concat(selectedValue15, "：").concat(this.rows.length, " ").concat(this.$t("customReport.previewRows"));
+      return this.sourceRows > this.rows.length && (derivedList += "，".concat(this.$t("customReport.previewFromSource"), " ").concat(this.sourceRows, " ").concat(this.$t("customReport.previewRecords"))), derivedList;
     },
     numericFields: function () {
-      return this.fields.filter(function (param205) {
-        return ["number", "numeric", "integer", "float"].includes(String(param205.type).toLowerCase());
+      return this.fields.filter(function (item6) {
+        return ["number", "numeric", "integer", "float"].includes(String(item6.type).toLowerCase());
       });
     },
     parameterDefinitions: function () {
-      var vm207 = this,
-        local208 = this.schema.parameters || this.schema.parameterDefinitions || [];
-      return Array.isArray(local208) ? local208.filter(function (param211) {
-        return param211 && param211.name;
-      }).map(function (param213) {
-        return module_14.a(module_14.a({}, param213), {}, {
-          options: vm207.normaliseParameterOptions(param213.options)
+      var componentInstance = this,
+        selectedValue16 = this.schema.parameters || this.schema.parameterDefinitions || [];
+      return Array.isArray(selectedValue16) ? selectedValue16.filter(function (item7) {
+        return item7 && item7.name;
+      }).map(function (item8) {
+        return extendsHelper(extendsHelper({}, item8), {}, {
+          options: componentInstance.normaliseParameterOptions(item8.options)
         });
-      }) : local208 && "object" === module_15.a(local208) ? Object.keys(local208).map(function (param215) {
-        var local216 = local208[param215];
-        return local216 && "object" === module_15.a(local216) && !Array.isArray(local216) ? module_14.a(module_14.a({}, local216), {}, {
-          name: param215,
-          options: vm207.normaliseParameterOptions(local216.options)
+      }) : selectedValue16 && "object" === typeofValue(selectedValue16) ? Object.keys(selectedValue16).map(function (item9) {
+        var item9Value = selectedValue16[item9];
+        return item9Value && "object" === typeofValue(item9Value) && !Array.isArray(item9Value) ? extendsHelper(extendsHelper({}, item9Value), {}, {
+          name: item9,
+          options: componentInstance.normaliseParameterOptions(item9Value.options)
         }) : {
-          name: param215,
-          label: param215,
-          default: local216,
+          name: item9,
+          label: item9,
+          default: item9Value,
           options: []
         };
       }) : [];
@@ -492,7 +483,7 @@ export default {
       if (!this.runtimeLayoutSnapshot || !this.runtimeLayoutBaseline) return false;
       try {
         return JSON.stringify(this.runtimeLayoutSnapshot) !== this.runtimeLayoutBaseline;
-      } catch (local219) {
+      } catch (localValue2) {
         return true;
       }
     },
@@ -500,13 +491,13 @@ export default {
       return String(this.dataset || "").startsWith("external:");
     },
     header: function () {
-      return module_14.a(module_14.a({}, {
+      return extendsHelper(extendsHelper({}, {
         title: "",
         subtitle: ""
       }), this.schema.bands && this.schema.bands.pageHeader || {});
     },
     footer: function () {
-      return module_14.a(module_14.a({}, {
+      return extendsHelper(extendsHelper({}, {
         text: ""
       }), this.schema.bands && this.schema.bands.pageFooter || {});
     },
@@ -514,49 +505,49 @@ export default {
       return this.isBandSchema && ((this.schema.bands || {}).detail || {}).columns || [];
     },
     staticCells: function () {
-      return (this.schema.cells || []).filter(function (param221) {
-        return "field" !== param221.type;
+      return (this.schema.cells || []).filter(function (item10) {
+        return "field" !== item10.type;
       });
     },
     sheetStyle: function () {
-      var local223 = this.schema.page || {};
+      var selectedValue17 = this.schema.page || {};
       return {
-        gridTemplateColumns: "repeat(".concat(local223.columns || 12, ", ").concat(local223.colWidth || 120, "px)"),
-        gridTemplateRows: "repeat(".concat(local223.rows || 22, ", ").concat(local223.rowHeight || 28, "px)")
+        gridTemplateColumns: "repeat(".concat(selectedValue17.columns || 12, ", ").concat(selectedValue17.colWidth || 120, "px)"),
+        gridTemplateRows: "repeat(".concat(selectedValue17.rows || 22, ", ").concat(selectedValue17.rowHeight || 28, "px)")
       };
     },
     legacyColumns: function () {
-      return (this.schema.cells || []).filter(function (param225) {
-        return "field" === param225.type && param225.field;
-      }).sort(function (param227, param228) {
-        return param227.col - param228.col;
-      }).map(function (param231) {
+      return (this.schema.cells || []).filter(function (item11) {
+        return "field" === item11.type && item11.field;
+      }).sort(function (leftItem, leftItem2) {
+        return leftItem.col - leftItem2.col;
+      }).map(function (item12) {
         return {
-          title: param231.field,
-          dataIndex: param231.field,
-          key: "".concat(param231.field, "-").concat(param231.col)
+          title: item12.field,
+          dataIndex: item12.field,
+          key: "".concat(item12.field, "-").concat(item12.col)
         };
       });
     },
     univerPreview: function () {
-      return this.isUniverSchema ? module_19.a(this.runtimeSchema(), this.rows) : {
+      return this.isUniverSchema ? spreadsheetFormulaEngine.getFirstSheetTableModel(this.runtimeSchema(), this.rows) : {
         rows: [],
         columnCount: 0
       };
     },
     exportMatrix: function () {
-      var vm233 = this;
-      return this.isUniverSchema ? module_19.b(this.runtimeSchema(), this.rows) : this.isBandSchema ? [[this.header.title || this.report.name || ""], this.detailColumns.map(function (param235) {
-        return param235.label || param235.field;
-      })].concat(module_13.a(this.rows.map(function (param237) {
-        return vm233.detailColumns.map(function (param239) {
-          return param237[param239.field];
+      var componentInstance2 = this;
+      return this.isUniverSchema ? spreadsheetFormulaEngine.flattenSheetRowsToArray(this.runtimeSchema(), this.rows) : this.isBandSchema ? [[this.header.title || this.report.name || ""], this.detailColumns.map(function (item13) {
+        return item13.label || item13.field;
+      })].concat(toConsumableArray(this.rows.map(function (item14) {
+        return componentInstance2.detailColumns.map(function (item15) {
+          return item14[item15.field];
         });
-      }))) : [[this.report.name || ""], this.legacyColumns.map(function (param241) {
-        return param241.title;
-      })].concat(module_13.a(this.rows.map(function (param243) {
-        return vm233.legacyColumns.map(function (param245) {
-          return param243[param245.dataIndex];
+      }))) : [[this.report.name || ""], this.legacyColumns.map(function (item16) {
+        return item16.title;
+      })].concat(toConsumableArray(this.rows.map(function (item17) {
+        return componentInstance2.legacyColumns.map(function (item18) {
+          return item17[item18.dataIndex];
         });
       })));
     }
@@ -583,132 +574,132 @@ export default {
   },
   methods: {
     loadReport: function () {
-      var vm247 = this;
-      return module_12.a(module_11.a().mark(function fn249() {
-        var local250, local251;
-        return module_11.a().wrap(function (param255) {
-          for (;;) switch (param255.prev = param255.next) {
+      var componentInstance3 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
+        var localValue3, localValue4;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return local250 = vm247.reportLoadGeneration + 1, vm247.reportLoadGeneration = local250, vm247.dataGeneration += 1, vm247.loading = false, vm247.clearRefreshTimer(), vm247.runtimeEditing = false, vm247.runtimeWorkbook = null, vm247.runtimeLayoutSnapshot = null, vm247.runtimeLayoutBaseline = "", vm247.showQueryModal = false, vm247.queryDialogSnapshot = null, local251 = module_12.a(module_11.a().mark(function fn257() {
-                var local258, local259, local260, local261, local262;
-                return module_11.a().wrap(function (param269) {
-                  for (;;) switch (param269.prev = param269.next) {
+              return localValue3 = componentInstance3.reportLoadGeneration + 1, componentInstance3.reportLoadGeneration = localValue3, componentInstance3.dataGeneration += 1, componentInstance3.loading = false, componentInstance3.clearRefreshTimer(), componentInstance3.runtimeEditing = false, componentInstance3.runtimeWorkbook = null, componentInstance3.runtimeLayoutSnapshot = null, componentInstance3.runtimeLayoutBaseline = "", componentInstance3.showQueryModal = false, componentInstance3.queryDialogSnapshot = null, localValue4 = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue3() {
+                var localValue5, localValue6, localValue7, localValue8, localValue9;
+                return regeneratorRuntime.a().wrap(function (prevValue2) {
+                  for (;;) switch (prevValue2.prev = prevValue2.next) {
                     case 0:
-                      return vm247.reportLoaded = false, vm247.dataLoaded = false, vm247.queryError = "", vm247.queryTruncated = false, vm247.sourceRows = 0, vm247.resultSignature = "", vm247.rawRows = [], vm247.rows = [], vm247.destroyUniverPreview(), param269.next = 11, module_18.l(vm247.$route.params.uuid);
+                      return componentInstance3.reportLoaded = false, componentInstance3.dataLoaded = false, componentInstance3.queryError = "", componentInstance3.queryTruncated = false, componentInstance3.sourceRows = 0, componentInstance3.resultSignature = "", componentInstance3.rawRows = [], componentInstance3.rows = [], componentInstance3.destroyUniverPreview(), prevValue2.next = 11, customReportApi.customReportTemplate2(componentInstance3.$route.params.uuid);
                     case 11:
-                      if (local258 = param269.sent, local250 === vm247.reportLoadGeneration) {
-                        param269.next = 14;
+                      if (localValue5 = prevValue2.sent, localValue3 === componentInstance3.reportLoadGeneration) {
+                        prevValue2.next = 14;
                         break;
                       }
-                      return param269.abrupt("return");
+                      return prevValue2.abrupt("return");
                     case 14:
-                      vm247.report = local258.data && local258.data.data ? local258.data.data : {};
+                      componentInstance3.report = localValue5.data && localValue5.data.data ? localValue5.data.data : {};
                       try {
-                        vm247.schema = JSON.parse(vm247.report.schema || "{}");
-                      } catch (local271) {
-                        vm247.schema = {};
+                        componentInstance3.schema = JSON.parse(componentInstance3.report.schema || "{}");
+                      } catch (localValue10) {
+                        componentInstance3.schema = {};
                       }
-                      if ("published" !== vm247.$route.query.mode) {
-                        param269.next = 26;
+                      if ("published" !== componentInstance3.$route.query.mode) {
+                        prevValue2.next = 26;
                         break;
                       }
-                      return param269.next = 19, module_18.p(vm247.report.uuid);
+                      return prevValue2.next = 19, customReportApi.customReportTemplate7(componentInstance3.report.uuid);
                     case 19:
-                      if (local259 = param269.sent, local250 === vm247.reportLoadGeneration) {
-                        param269.next = 22;
+                      if (localValue6 = prevValue2.sent, localValue3 === componentInstance3.reportLoadGeneration) {
+                        prevValue2.next = 22;
                         break;
                       }
-                      return param269.abrupt("return");
+                      return prevValue2.abrupt("return");
                     case 22:
-                      if ((local260 = local259 && local259.data) && Number(local260.code) === 0 && local260.data) {
-                        param269.next = 25;
+                      if ((localValue7 = localValue6 && localValue6.data) && Number(localValue7.code) === 0 && localValue7.data) {
+                        prevValue2.next = 25;
                         break;
                       }
-                      throw new Error(vm247.$t("customReport.previewVersionReadFailed"));
+                      throw new Error(componentInstance3.$t("customReport.previewVersionReadFailed"));
                     case 25:
-                      vm247.schema = "string" == typeof local260.data.schema ? JSON.parse(local260.data.schema) : local260.data.schema;
+                      componentInstance3.schema = "string" == typeof localValue7.data.schema ? JSON.parse(localValue7.data.schema) : localValue7.data.schema;
                     case 26:
-                      return vm247.savedWorkbookSnapshot = "", local261 = vm247.schema.datasetOptions || {}, vm247.dataset = vm247.schema.dataset || "history", vm247.initialiseParameters(local261), vm247.query = module_14.a(module_14.a(module_14.a({}, vm247.query), local261), {}, {
-                        deviceUuids: local261.deviceUuids || local261.deviceUuidsText || [],
-                        dataUuids: local261.dataUuids || local261.dataUuidsText || [],
-                        range: local261.range || "last24h",
-                        limit: Number(local261.limit) || 200
-                      }), delete vm247.query.deviceUuidsText, delete vm247.query.dataUuidsText, param269.prev = 33, param269.next = 36, module_18.m(vm247.dataset, {
-                        table: vm247.query.externalTable
+                      return componentInstance3.savedWorkbookSnapshot = "", localValue8 = componentInstance3.schema.datasetOptions || {}, componentInstance3.dataset = componentInstance3.schema.dataset || "history", componentInstance3.initialiseParameters(localValue8), componentInstance3.query = extendsHelper(extendsHelper(extendsHelper({}, componentInstance3.query), localValue8), {}, {
+                        deviceUuids: localValue8.deviceUuids || localValue8.deviceUuidsText || [],
+                        dataUuids: localValue8.dataUuids || localValue8.dataUuidsText || [],
+                        range: localValue8.range || "last24h",
+                        limit: Number(localValue8.limit) || 200
+                      }), delete componentInstance3.query.deviceUuidsText, delete componentInstance3.query.dataUuidsText, prevValue2.prev = 33, prevValue2.next = 36, customReportApi.customReportDatasetFields(componentInstance3.dataset, {
+                        table: componentInstance3.query.externalTable
                       });
                     case 36:
-                      local262 = param269.sent;
-                      vm247.fieldCatalog = local262.data && Array.isArray(local262.data.fields) ? local262.data.fields : [];
-                      param269.next = 43;
+                      localValue9 = prevValue2.sent;
+                      componentInstance3.fieldCatalog = localValue9.data && Array.isArray(localValue9.data.fields) ? localValue9.data.fields : [];
+                      prevValue2.next = 43;
                       break;
                     case 40:
-                      param269.prev = 40;
-                      param269.t0 = param269.catch(33);
-                      vm247.fieldCatalog = [];
+                      prevValue2.prev = 40;
+                      prevValue2.t0 = prevValue2.catch(33);
+                      componentInstance3.fieldCatalog = [];
                     case 43:
-                      if (local250 === vm247.reportLoadGeneration) {
-                        param269.next = 45;
+                      if (localValue3 === componentInstance3.reportLoadGeneration) {
+                        prevValue2.next = 45;
                         break;
                       }
-                      return param269.abrupt("return");
+                      return prevValue2.abrupt("return");
                     case 45:
-                      return param269.next = 47, vm247.loadData();
+                      return prevValue2.next = 47, componentInstance3.loadData();
                     case 47:
-                      if (local250 === vm247.reportLoadGeneration) {
-                        param269.next = 49;
+                      if (localValue3 === componentInstance3.reportLoadGeneration) {
+                        prevValue2.next = 49;
                         break;
                       }
-                      return param269.abrupt("return");
+                      return prevValue2.abrupt("return");
                     case 49:
-                      vm247.scheduleRefresh();
-                      vm247.reportLoaded = true;
+                      componentInstance3.scheduleRefresh();
+                      componentInstance3.reportLoaded = true;
                     case 51:
                     case "end":
-                      return param269.stop();
+                      return prevValue2.stop();
                   }
-                }, fn257, null, [[33, 40]]);
-              }))(), vm247.reportLoadingPromise = local251, param255.prev = 13, param255.next = 16, local251;
+                }, resolveValue3, null, [[33, 40]]);
+              }))(), componentInstance3.reportLoadingPromise = localValue4, prevValue.prev = 13, prevValue.next = 16, localValue4;
             case 16:
-              param255.next = 21;
+              prevValue.next = 21;
               break;
             case 18:
-              param255.prev = 18;
-              param255.t0 = param255.catch(13);
-              vm247.$message.error(vm247.$t("customReport.previewLoadFailed"));
+              prevValue.prev = 18;
+              prevValue.t0 = prevValue.catch(13);
+              componentInstance3.$message.error(componentInstance3.$t("customReport.previewLoadFailed"));
             case 21:
-              return param255.prev = 21, vm247.reportLoadingPromise === local251 && (vm247.reportLoadingPromise = null), param255.finish(21);
+              return prevValue.prev = 21, componentInstance3.reportLoadingPromise === localValue4 && (componentInstance3.reportLoadingPromise = null), prevValue.finish(21);
             case 24:
             case "end":
-              return param255.stop();
+              return prevValue.stop();
           }
-        }, fn249, null, [[13, 18, 21, 24]]);
+        }, resolveValue2, null, [[13, 18, 21, 24]]);
       }))();
     },
-    normaliseParameterOptions: function (param273) {
-      return Array.isArray(param273) ? param273.map(function (param275) {
-        return param275 && "object" === module_15.a(param275) ? param275 : {
-          value: param275,
-          label: param275
+    normaliseParameterOptions: function (mapValue) {
+      return Array.isArray(mapValue) ? mapValue.map(function (item19) {
+        return item19 && "object" === typeofValue(item19) ? item19 : {
+          value: item19,
+          label: item19
         };
       }) : [];
     },
     initialiseParameters: function () {
-      var local277 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-        record278 = {};
-      this.parameterDefinitions.forEach(function (param281) {
-        var local282 = void 0 !== local277[param281.name] ? local277[param281.name] : void 0 !== param281.defaultValue ? param281.defaultValue : void 0 !== param281.default ? param281.default : param281.value;
-        "multiselect" === String(param281.type || "").toLowerCase() && "string" == typeof local282 ? record278[param281.name] = local282.split(/[,，\n]/).map(function (param285) {
-          return param285.trim();
-        }).filter(Boolean) : record278[param281.name] = void 0 === local282 ? "boolean" !== String(param281.type || "").toLowerCase() && "" : local282;
+      var selectedValue18 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+        resultRecord = {};
+      this.parameterDefinitions.forEach(function (item20) {
+        var selectedValue19 = void 0 !== selectedValue18[item20.name] ? selectedValue18[item20.name] : void 0 !== item20.defaultValue ? item20.defaultValue : void 0 !== item20.default ? item20.default : item20.value;
+        "multiselect" === String(item20.type || "").toLowerCase() && "string" == typeof selectedValue19 ? resultRecord[item20.name] = selectedValue19.split(/[,，\n]/).map(function (item21) {
+          return item21.trim();
+        }).filter(Boolean) : resultRecord[item20.name] = void 0 === selectedValue19 ? "boolean" !== String(item20.type || "").toLowerCase() && "" : selectedValue19;
       });
-      this.parameters = record278;
+      this.parameters = resultRecord;
     },
     parameterizedQuery: function () {
-      var vm287 = this;
-      return Object.keys(this.parameters || {}).reduce(function (param289, param290) {
-        var local291 = vm287.parameters[param290];
-        return null == local291 || "" === local291 ? param289 : module_14.a(module_14.a({}, param289), {}, module_10.a({}, param290, local291));
-      }, module_14.a({}, this.query));
+      var componentInstance4 = this;
+      return Object.keys(this.parameters || {}).reduce(function (accumulator, currentItem) {
+        var currentItemValue = componentInstance4.parameters[currentItem];
+        return null == currentItemValue || "" === currentItemValue ? accumulator : extendsHelper(extendsHelper({}, accumulator), {}, objectSpread({}, currentItem, currentItemValue));
+      }, extendsHelper({}, this.query));
     },
     openQueryDialog: function () {
       this.queryDialogSnapshot = {
@@ -724,31 +715,31 @@ export default {
       this.showQueryModal = false;
     },
     applyQueryDialog: function () {
-      var vm295 = this;
-      return module_12.a(module_11.a().mark(function fn297() {
-        var local298;
-        return module_11.a().wrap(function (param301) {
-          for (;;) switch (param301.prev = param301.next) {
+      var componentInstance5 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue4() {
+        var localValue11;
+        return regeneratorRuntime.a().wrap(function (prevValue3) {
+          for (;;) switch (prevValue3.prev = prevValue3.next) {
             case 0:
-              return local298 = vm295.queryDialogSnapshot, param301.next = 3, vm295.loadData();
+              return localValue11 = componentInstance5.queryDialogSnapshot, prevValue3.next = 3, componentInstance5.loadData();
             case 3:
-              if (param301.t0 = param301.sent, !param301.t0) {
-                param301.next = 6;
+              if (prevValue3.t0 = prevValue3.sent, !prevValue3.t0) {
+                prevValue3.next = 6;
                 break;
               }
-              param301.t0 = vm295.queryDialogSnapshot === local298;
+              prevValue3.t0 = componentInstance5.queryDialogSnapshot === localValue11;
             case 6:
-              if (!param301.t0) {
-                param301.next = 9;
+              if (!prevValue3.t0) {
+                prevValue3.next = 9;
                 break;
               }
-              vm295.queryDialogSnapshot = null;
-              vm295.showQueryModal = false;
+              componentInstance5.queryDialogSnapshot = null;
+              componentInstance5.showQueryModal = false;
             case 9:
             case "end":
-              return param301.stop();
+              return prevValue3.stop();
           }
-        }, fn297);
+        }, resolveValue4);
       }))();
     },
     destroyUniverPreview: function () {
@@ -757,618 +748,618 @@ export default {
       this.univerReady = false;
     },
     mountUniverPreview: function () {
-      var vm303 = this;
-      return module_12.a(module_11.a().mark(function fn305() {
-        var local306, local307, local308, local309;
-        return module_11.a().wrap(function (param315) {
-          for (;;) switch (param315.prev = param315.next) {
+      var componentInstance6 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue5() {
+        var localValue12, localValue13, localValue14, localValue15;
+        return regeneratorRuntime.a().wrap(function (prevValue4) {
+          for (;;) switch (prevValue4.prev = prevValue4.next) {
             case 0:
-              if (vm303.isUniverSchema) {
-                param315.next = 2;
+              if (componentInstance6.isUniverSchema) {
+                prevValue4.next = 2;
                 break;
               }
-              return param315.abrupt("return");
+              return prevValue4.abrupt("return");
             case 2:
-              return param315.next = 4, vm303.$nextTick();
+              return prevValue4.next = 4, componentInstance6.$nextTick();
             case 4:
-              if (vm303.$refs.univerPreviewContainer) {
-                param315.next = 6;
+              if (componentInstance6.$refs.univerPreviewContainer) {
+                prevValue4.next = 6;
                 break;
               }
-              return param315.abrupt("return");
+              return prevValue4.abrupt("return");
             case 6:
-              return local306 = vm303.previewGeneration + 1, vm303.previewGeneration = local306, vm303.univerPreviewEditor && (vm303.univerPreviewEditor.destroy(), vm303.univerPreviewEditor = null), vm303.univerReady = false, vm303.$refs.univerPreviewContainer.innerHTML = "", param315.prev = 11, param315.next = 14, Promise.resolve(module_447a);
+              return localValue12 = componentInstance6.previewGeneration + 1, componentInstance6.previewGeneration = localValue12, componentInstance6.univerPreviewEditor && (componentInstance6.univerPreviewEditor.destroy(), componentInstance6.univerPreviewEditor = null), componentInstance6.univerReady = false, componentInstance6.$refs.univerPreviewContainer.innerHTML = "", prevValue4.prev = 11, prevValue4.next = 14, Promise.resolve(module_447a);
             case 14:
-              return local307 = param315.sent, local308 = local307.createReportPreview, param315.next = 18, local308(vm303.$refs.univerPreviewContainer, vm303.runtimeLayoutSnapshot || vm303.runtimeWorkbook ? module_14.a(module_14.a(module_14.a({}, vm303.schema), vm303.runtimeLayoutSnapshot || {}), {}, {
-                workbook: vm303.runtimeWorkbook || vm303.runtimeLayoutSnapshot && vm303.runtimeLayoutSnapshot.workbook || vm303.schema.workbook,
+              return localValue13 = prevValue4.sent, localValue14 = localValue13.createReportPreview, prevValue4.next = 18, localValue14(componentInstance6.$refs.univerPreviewContainer, componentInstance6.runtimeLayoutSnapshot || componentInstance6.runtimeWorkbook ? extendsHelper(extendsHelper(extendsHelper({}, componentInstance6.schema), componentInstance6.runtimeLayoutSnapshot || {}), {}, {
+                workbook: componentInstance6.runtimeWorkbook || componentInstance6.runtimeLayoutSnapshot && componentInstance6.runtimeLayoutSnapshot.workbook || componentInstance6.schema.workbook,
                 previewExpanded: true
-              }) : vm303.schema, vm303.rows, {
-                overlayContainer: vm303.$refs.univerPreviewOverlay,
-                editable: vm303.runtimeEditing,
-                onWarn: function (param317) {
-                  return vm303.$message.warning(String(param317 || "").replace(/^\[Univer\] /, ""), 3);
+              }) : componentInstance6.schema, componentInstance6.rows, {
+                overlayContainer: componentInstance6.$refs.univerPreviewOverlay,
+                editable: componentInstance6.runtimeEditing,
+                onWarn: function (valueD) {
+                  return componentInstance6.$message.warning(String(valueD || "").replace(/^\[Univer\] /, ""), 3);
                 }
               });
             case 18:
-              if (local309 = param315.sent, local306 === vm303.previewGeneration) {
-                param315.next = 22;
+              if (localValue15 = prevValue4.sent, localValue12 === componentInstance6.previewGeneration) {
+                prevValue4.next = 22;
                 break;
               }
-              return local309.destroy(), param315.abrupt("return");
+              return localValue15.destroy(), prevValue4.abrupt("return");
             case 22:
-              vm303.univerPreviewEditor = local309;
-              vm303.univerReady = true;
-              param315.next = 29;
+              componentInstance6.univerPreviewEditor = localValue15;
+              componentInstance6.univerReady = true;
+              prevValue4.next = 29;
               break;
             case 26:
-              param315.prev = 26;
-              param315.t0 = param315.catch(11);
-              vm303.$message.error(vm303.$t("customReport.previewPreviewLoadFailed"));
+              prevValue4.prev = 26;
+              prevValue4.t0 = prevValue4.catch(11);
+              componentInstance6.$message.error(componentInstance6.$t("customReport.previewPreviewLoadFailed"));
             case 29:
             case "end":
-              return param315.stop();
+              return prevValue4.stop();
           }
-        }, fn305, null, [[11, 26]]);
+        }, resolveValue5, null, [[11, 26]]);
       }))();
     },
-    cellStyle: function (param319) {
+    cellStyle: function (colValue) {
       return {
-        gridColumn: (param319.col || 0) + 1,
-        gridRow: (param319.row || 0) + 1,
-        fontSize: "".concat(param319.fontSize || 13, "px"),
-        textAlign: param319.align || "left",
-        fontWeight: param319.bold ? 700 : 400,
-        color: param319.color || "#262626",
-        background: param319.background || "#fff"
+        gridColumn: (colValue.col || 0) + 1,
+        gridRow: (colValue.row || 0) + 1,
+        fontSize: "".concat(colValue.fontSize || 13, "px"),
+        textAlign: colValue.align || "left",
+        fontWeight: colValue.bold ? 700 : 400,
+        color: colValue.color || "#262626",
+        background: colValue.background || "#fff"
       };
     },
-    renderCell: function (param321) {
-      return "formula" === param321.type ? this.evaluate(param321.expression) : param321.text || "";
+    renderCell: function (record) {
+      return "formula" === record.type ? this.evaluate(record.expression) : record.text || "";
     },
-    evaluate: function (param323) {
-      var vm324 = this;
-      return param323 ? module_22.b(param323, module_14.a(module_14.a({}, module_22.a(this.rows, Number(this.schema.bindings && this.schema.bindings.detailRow) || 2, {
+    evaluate: function (valueE) {
+      var componentInstance7 = this;
+      return valueE ? formulaParser.evaluateFormulaExpression(valueE, extendsHelper(extendsHelper({}, formulaParser.createFieldDisplayResolver(this.rows, Number(this.schema.bindings && this.schema.bindings.detailRow) || 2, {
         identityFields: [(this.schema.datasetOptions || {}).externalDataColumn]
       })), {}, {
-        getName: function (param327) {
-          var local328 = /^(?:param|parameters)\.(.+)$/i.exec(String(param327 || ""));
-          if (local328) {
-            var local329 = Object.keys(vm324.parameters || {}).find(function (param333) {
-              return param333.toLowerCase() === local328[1].toLowerCase();
+        getName: function (valueF) {
+          var execValue = /^(?:param|parameters)\.(.+)$/i.exec(String(valueF || ""));
+          if (execValue) {
+            var findValue = Object.keys(componentInstance7.parameters || {}).find(function (item22) {
+              return item22.toLowerCase() === execValue[1].toLowerCase();
             });
-            return void 0 === local329 ? "#NAME?" : vm324.parameters[local329];
+            return void 0 === findValue ? "#NAME?" : componentInstance7.parameters[findValue];
           }
-          return vm324.rows.map(function (param335) {
-            return param335[param327];
-          }).filter(function (param337) {
-            return null != param337 && "" !== param337;
+          return componentInstance7.rows.map(function (item23) {
+            return item23[valueF];
+          }).filter(function (item24) {
+            return null != item24 && "" !== item24;
           });
         }
       })) : "";
     },
-    formatValue: function (param339) {
-      return null == param339 || "" === param339 ? "-" : "object" === module_15.a(param339) ? param339 instanceof Date ? param339.toLocaleString() : JSON.stringify(param339) : String(param339);
+    formatValue: function (toLocaleStringValue) {
+      return null == toLocaleStringValue || "" === toLocaleStringValue ? "-" : "object" === typeofValue(toLocaleStringValue) ? toLocaleStringValue instanceof Date ? toLocaleStringValue.toLocaleString() : JSON.stringify(toLocaleStringValue) : String(toLocaleStringValue);
     },
     toggleRuntimeEditing: function () {
-      var vm341 = this;
-      return module_12.a(module_11.a().mark(function fn343() {
-        var local344;
-        return module_11.a().wrap(function (param347) {
-          for (;;) switch (param347.prev = param347.next) {
+      var componentInstance8 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue6() {
+        var localValue16;
+        return regeneratorRuntime.a().wrap(function (prevValue5) {
+          for (;;) switch (prevValue5.prev = prevValue5.next) {
             case 0:
-              if (vm341.runtimeEditing) {
-                param347.next = 13;
+              if (componentInstance8.runtimeEditing) {
+                prevValue5.next = 13;
                 break;
               }
-              return vm341.runtimeWorkbook = JSON.parse(JSON.stringify(vm341.schema.workbook)), vm341.runtimeLayoutSnapshot = JSON.parse(JSON.stringify(vm341.schema)), vm341.runtimeEditing = true, param347.next = 6, vm341.mountUniverPreview();
+              return componentInstance8.runtimeWorkbook = JSON.parse(JSON.stringify(componentInstance8.schema.workbook)), componentInstance8.runtimeLayoutSnapshot = JSON.parse(JSON.stringify(componentInstance8.schema)), componentInstance8.runtimeEditing = true, prevValue5.next = 6, componentInstance8.mountUniverPreview();
             case 6:
-              return param347.next = 8, vm341.captureRuntimeLayout();
+              return prevValue5.next = 8, componentInstance8.captureRuntimeLayout();
             case 8:
-              return local344 = param347.sent, vm341.runtimeLayoutSnapshot = local344, vm341.runtimeWorkbook = local344.workbook, vm341.runtimeLayoutBaseline = JSON.stringify(local344), param347.abrupt("return");
+              return localValue16 = prevValue5.sent, componentInstance8.runtimeLayoutSnapshot = localValue16, componentInstance8.runtimeWorkbook = localValue16.workbook, componentInstance8.runtimeLayoutBaseline = JSON.stringify(localValue16), prevValue5.abrupt("return");
             case 13:
-              return param347.next = 15, vm341.captureRuntimeLayout();
+              return prevValue5.next = 15, componentInstance8.captureRuntimeLayout();
             case 15:
-              if (vm341.runtimeLayoutSnapshot = param347.sent, vm341.runtimeWorkbook = vm341.runtimeLayoutSnapshot.workbook, vm341.runtimeEditing = !vm341.runtimeEditing, !vm341.isUniverSchema) {
-                param347.next = 21;
+              if (componentInstance8.runtimeLayoutSnapshot = prevValue5.sent, componentInstance8.runtimeWorkbook = componentInstance8.runtimeLayoutSnapshot.workbook, componentInstance8.runtimeEditing = !componentInstance8.runtimeEditing, !componentInstance8.isUniverSchema) {
+                prevValue5.next = 21;
                 break;
               }
-              return param347.next = 21, vm341.mountUniverPreview();
+              return prevValue5.next = 21, componentInstance8.mountUniverPreview();
             case 21:
             case "end":
-              return param347.stop();
+              return prevValue5.stop();
           }
-        }, fn343);
+        }, resolveValue6);
       }))();
     },
     captureRuntimeLayout: function () {
-      var vm349 = this;
-      return module_12.a(module_11.a().mark(function fn351() {
-        var local352, local353, local354;
-        return module_11.a().wrap(function (param359) {
-          for (;;) switch (param359.prev = param359.next) {
+      var componentInstance9 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue7() {
+        var localValue17, localValue18, localValue19;
+        return regeneratorRuntime.a().wrap(function (prevValue6) {
+          for (;;) switch (prevValue6.prev = prevValue6.next) {
             case 0:
-              if (!vm349.univerPreviewEditor || "function" != typeof vm349.univerPreviewEditor.save) {
-                param359.next = 6;
+              if (!componentInstance9.univerPreviewEditor || "function" != typeof componentInstance9.univerPreviewEditor.save) {
+                prevValue6.next = 6;
                 break;
               }
-              return param359.next = 3, vm349.univerPreviewEditor.save({
-                dataset: vm349.dataset,
-                datasetOptions: vm349.schema.datasetOptions,
-                parameters: vm349.schema.parameters,
-                print: vm349.schema.print,
-                runtime: vm349.schema.runtime
+              return prevValue6.next = 3, componentInstance9.univerPreviewEditor.save({
+                dataset: componentInstance9.dataset,
+                datasetOptions: componentInstance9.schema.datasetOptions,
+                parameters: componentInstance9.schema.parameters,
+                print: componentInstance9.schema.print,
+                runtime: componentInstance9.schema.runtime
               });
             case 3:
-              if (!(local352 = param359.sent) || !local352.workbook) {
-                param359.next = 6;
+              if (!(localValue17 = prevValue6.sent) || !localValue17.workbook) {
+                prevValue6.next = 6;
                 break;
               }
-              return param359.abrupt("return", local352);
+              return prevValue6.abrupt("return", localValue17);
             case 6:
-              return local353 = vm349.univerPreviewEditor && vm349.univerPreviewEditor.getWorkbook(), local354 = local353 && "function" == typeof local353.save ? local353.save() : vm349.runtimeWorkbook, param359.abrupt("return", module_14.a(module_14.a({}, vm349.runtimeLayoutSnapshot || vm349.schema), {}, {
-                workbook: local354
+              return localValue18 = componentInstance9.univerPreviewEditor && componentInstance9.univerPreviewEditor.getWorkbook(), localValue19 = localValue18 && "function" == typeof localValue18.save ? localValue18.save() : componentInstance9.runtimeWorkbook, prevValue6.abrupt("return", extendsHelper(extendsHelper({}, componentInstance9.runtimeLayoutSnapshot || componentInstance9.schema), {}, {
+                workbook: localValue19
               }));
             case 9:
             case "end":
-              return param359.stop();
+              return prevValue6.stop();
           }
-        }, fn351);
+        }, resolveValue7);
       }))();
     },
     saveRuntimeLayout: function () {
-      var vm361 = this;
-      return module_12.a(module_11.a().mark(function fn363() {
-        var local364, local365, local366;
-        return module_11.a().wrap(function (param371) {
-          for (;;) switch (param371.prev = param371.next) {
+      var componentInstance10 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue8() {
+        var localValue20, localValue21, localValue22;
+        return regeneratorRuntime.a().wrap(function (prevValue7) {
+          for (;;) switch (prevValue7.prev = prevValue7.next) {
             case 0:
-              if (!vm361.savingLayout && !vm361.runtimeEditing && vm361.layoutDirty && !vm361.publishedMode && vm361.report.uuid) {
-                param371.next = 2;
+              if (!componentInstance10.savingLayout && !componentInstance10.runtimeEditing && componentInstance10.layoutDirty && !componentInstance10.publishedMode && componentInstance10.report.uuid) {
+                prevValue7.next = 2;
                 break;
               }
-              return param371.abrupt("return");
+              return prevValue7.abrupt("return");
             case 2:
-              return delete (local364 = module_14.a(module_14.a(module_14.a({}, vm361.schema), vm361.runtimeLayoutSnapshot || {}), {}, {
-                workbook: vm361.runtimeWorkbook
-              })).previewExpanded, vm361.savingLayout = true, param371.prev = 5, param371.next = 8, module_18.I(vm361.report.uuid, {
-                name: vm361.report.name,
-                description: vm361.report.description || "",
-                groupUuid: vm361.report.groupUuid || "",
+              return delete (localValue20 = extendsHelper(extendsHelper(extendsHelper({}, componentInstance10.schema), componentInstance10.runtimeLayoutSnapshot || {}), {}, {
+                workbook: componentInstance10.runtimeWorkbook
+              })).previewExpanded, componentInstance10.savingLayout = true, prevValue7.prev = 5, prevValue7.next = 8, customReportApi.customReportTemplate3(componentInstance10.report.uuid, {
+                name: componentInstance10.report.name,
+                description: componentInstance10.report.description || "",
+                groupUuid: componentInstance10.report.groupUuid || "",
                 status: "draft",
-                schema: local364
+                schema: localValue20
               });
             case 8:
-              if (local365 = param371.sent, (local366 = local365 && local365.data) && Number(local366.code) === 0 && local366.data) {
-                param371.next = 12;
+              if (localValue21 = prevValue7.sent, (localValue22 = localValue21 && localValue21.data) && Number(localValue22.code) === 0 && localValue22.data) {
+                prevValue7.next = 12;
                 break;
               }
-              throw new Error(local366 && (local366.error || local366.msg) || vm361.$t("customReport.previewLayoutSaveFailed"));
+              throw new Error(localValue22 && (localValue22.error || localValue22.msg) || componentInstance10.$t("customReport.previewLayoutSaveFailed"));
             case 12:
-              return vm361.report = local366.data, vm361.schema = local364, vm361.runtimeWorkbook = null, vm361.runtimeLayoutSnapshot = null, vm361.runtimeLayoutBaseline = "", param371.next = 19, vm361.mountUniverPreview();
+              return componentInstance10.report = localValue22.data, componentInstance10.schema = localValue20, componentInstance10.runtimeWorkbook = null, componentInstance10.runtimeLayoutSnapshot = null, componentInstance10.runtimeLayoutBaseline = "", prevValue7.next = 19, componentInstance10.mountUniverPreview();
             case 19:
-              vm361.$message.success(vm361.$t("customReport.previewLayoutSavedAsDraft"));
-              param371.next = 25;
+              componentInstance10.$message.success(componentInstance10.$t("customReport.previewLayoutSavedAsDraft"));
+              prevValue7.next = 25;
               break;
             case 22:
-              param371.prev = 22;
-              param371.t0 = param371.catch(5);
-              vm361.$message.error(param371.t0.message || vm361.$t("customReport.previewLayoutSaveFailed"));
+              prevValue7.prev = 22;
+              prevValue7.t0 = prevValue7.catch(5);
+              componentInstance10.$message.error(prevValue7.t0.message || componentInstance10.$t("customReport.previewLayoutSaveFailed"));
             case 25:
-              return param371.prev = 25, vm361.savingLayout = false, param371.finish(25);
+              return prevValue7.prev = 25, componentInstance10.savingLayout = false, prevValue7.finish(25);
             case 28:
             case "end":
-              return param371.stop();
+              return prevValue7.stop();
           }
-        }, fn363, null, [[5, 22, 25, 28]]);
+        }, resolveValue8, null, [[5, 22, 25, 28]]);
       }))();
     },
-    handleExportMenu: function (param373) {
-      "pdf" === param373.key ? this.printReport() : this.exportReport(param373.key);
+    handleExportMenu: function (recordData) {
+      "pdf" === recordData.key ? this.printReport() : this.exportReport(recordData.key);
     },
     runtimeSchema: function () {
-      if (!this.isUniverSchema) return module_14.a(module_14.a({}, this.schema), {}, {
-        parameterValues: module_14.a({}, this.parameters)
+      if (!this.isUniverSchema) return extendsHelper(extendsHelper({}, this.schema), {}, {
+        parameterValues: extendsHelper({}, this.parameters)
       });
-      var local375 = this.univerPreviewEditor && "function" == typeof this.univerPreviewEditor.getWorkbook ? this.univerPreviewEditor.getWorkbook() : null,
-        local376 = local375 && "function" == typeof local375.save ? local375.save() : this.runtimeWorkbook;
-      return local376 ? module_14.a(module_14.a({}, this.schema), {}, {
-        parameterValues: module_14.a({}, this.parameters),
-        workbook: local376,
+      var selectedValue20 = this.univerPreviewEditor && "function" == typeof this.univerPreviewEditor.getWorkbook ? this.univerPreviewEditor.getWorkbook() : null,
+        selectedValue21 = selectedValue20 && "function" == typeof selectedValue20.save ? selectedValue20.save() : this.runtimeWorkbook;
+      return selectedValue21 ? extendsHelper(extendsHelper({}, this.schema), {}, {
+        parameterValues: extendsHelper({}, this.parameters),
+        workbook: selectedValue21,
         previewExpanded: true
-      }) : module_14.a(module_14.a({}, this.schema), {}, {
-        parameterValues: module_14.a({}, this.parameters)
+      }) : extendsHelper(extendsHelper({}, this.schema), {}, {
+        parameterValues: extendsHelper({}, this.parameters)
       });
     },
     loadData: function () {
-      var vm379 = this;
-      return module_12.a(module_11.a().mark(function fn381() {
-        var local382, local383, local384, local385, local386, local387, local388;
-        return module_11.a().wrap(function (param397) {
-          for (;;) switch (param397.prev = param397.next) {
+      var componentInstance11 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue9() {
+        var localValue23, localValue24, localValue25, localValue26, localValue27, localValue28, localValue29;
+        return regeneratorRuntime.a().wrap(function (prevValue8) {
+          for (;;) switch (prevValue8.prev = prevValue8.next) {
             case 0:
-              if (!vm379.loading) {
-                param397.next = 2;
+              if (!componentInstance11.loading) {
+                prevValue8.next = 2;
                 break;
               }
-              return param397.abrupt("return", false);
+              return prevValue8.abrupt("return", false);
             case 2:
-              if (local382 = ++vm379.dataGeneration, local383 = vm379.parameterizedQuery(), !(local384 = vm379.parameterDefinitions.find(function (param399) {
-                return param399.required && (void 0 === vm379.parameters[param399.name] || null === vm379.parameters[param399.name] || "" === vm379.parameters[param399.name] || Array.isArray(vm379.parameters[param399.name]) && vm379.parameters[param399.name].length === 0);
+              if (localValue23 = ++componentInstance11.dataGeneration, localValue24 = componentInstance11.parameterizedQuery(), !(localValue25 = componentInstance11.parameterDefinitions.find(function (item25) {
+                return item25.required && (void 0 === componentInstance11.parameters[item25.name] || null === componentInstance11.parameters[item25.name] || "" === componentInstance11.parameters[item25.name] || Array.isArray(componentInstance11.parameters[item25.name]) && componentInstance11.parameters[item25.name].length === 0);
               }))) {
-                param397.next = 8;
+                prevValue8.next = 8;
                 break;
               }
-              return vm379.$message.warning(vm379.$t("customReport.previewPleaseFill", {
-                name: local384.label || local384.name
-              })), param397.abrupt("return", false);
+              return componentInstance11.$message.warning(componentInstance11.$t("customReport.previewPleaseFill", {
+                name: localValue25.label || localValue25.name
+              })), prevValue8.abrupt("return", false);
             case 8:
-              if (!vm379.isExternalDataset || local383.externalTable || local383.externalSql) {
-                param397.next = 11;
+              if (!componentInstance11.isExternalDataset || localValue24.externalTable || localValue24.externalSql) {
+                prevValue8.next = 11;
                 break;
               }
-              return vm379.$message.warning(vm379.$t("customReport.previewSelectExternalTable")), param397.abrupt("return", false);
+              return componentInstance11.$message.warning(componentInstance11.$t("customReport.previewSelectExternalTable")), prevValue8.abrupt("return", false);
             case 11:
-              if ("realtime" === vm379.dataset || "custom" !== local383.periodType || local383.startTime && local383.endTime) {
-                param397.next = 14;
+              if ("realtime" === componentInstance11.dataset || "custom" !== localValue24.periodType || localValue24.startTime && localValue24.endTime) {
+                prevValue8.next = 14;
                 break;
               }
-              return vm379.$message.warning(vm379.$t("customReport.previewSelectTimeRange")), param397.abrupt("return", false);
+              return componentInstance11.$message.warning(componentInstance11.$t("customReport.previewSelectTimeRange")), prevValue8.abrupt("return", false);
             case 14:
-              if (!(local383.sampleIntervalSeconds > 0 && local383.aggregate && "none" !== local383.aggregate)) {
-                param397.next = 17;
+              if (!(localValue24.sampleIntervalSeconds > 0 && localValue24.aggregate && "none" !== localValue24.aggregate)) {
+                prevValue8.next = 17;
                 break;
               }
-              return vm379.$message.warning(vm379.$t("customReport.previewSampleAndAggExclusive")), param397.abrupt("return", false);
+              return componentInstance11.$message.warning(componentInstance11.$t("customReport.previewSampleAndAggExclusive")), prevValue8.abrupt("return", false);
             case 17:
-              return vm379.loading = true, vm379.queryError = "", param397.prev = 19, param397.next = 22, module_18.D(module_20.a(vm379.dataset, local383, {
-                range: local383.range
+              return componentInstance11.loading = true, componentInstance11.queryError = "", prevValue8.prev = 19, prevValue8.next = 22, customReportApi.customReportDatasetPreview(chartRangeOptions.buildChartRangeParams(componentInstance11.dataset, localValue24, {
+                range: localValue24.range
               }));
             case 22:
-              if (local385 = param397.sent, local382 === vm379.dataGeneration) {
-                param397.next = 25;
+              if (localValue26 = prevValue8.sent, localValue23 === componentInstance11.dataGeneration) {
+                prevValue8.next = 25;
                 break;
               }
-              return param397.abrupt("return");
+              return prevValue8.abrupt("return");
             case 25:
-              if ((local386 = local385 && local385.data) && Number(local386.code) === 0) {
-                param397.next = 29;
+              if ((localValue27 = localValue26 && localValue26.data) && Number(localValue27.code) === 0) {
+                prevValue8.next = 29;
                 break;
               }
-              throw local387 = local386 && void 0 !== local386.code ? vm379.$t("customReport.previewFailedCode", {
-                code: local386.code
-              }) : "", new Error(local387 || vm379.$t("customReport.previewDataQueryFailed"));
+              throw localValue28 = localValue27 && void 0 !== localValue27.code ? componentInstance11.$t("customReport.previewFailedCode", {
+                code: localValue27.code
+              }) : "", new Error(localValue28 || componentInstance11.$t("customReport.previewDataQueryFailed"));
             case 29:
-              if (Array.isArray(local386.rows)) {
-                param397.next = 31;
+              if (Array.isArray(localValue27.rows)) {
+                prevValue8.next = 31;
                 break;
               }
-              throw new Error(vm379.$t("customReport.previewDataQueryNoRows"));
+              throw new Error(componentInstance11.$t("customReport.previewDataQueryNoRows"));
             case 31:
-              if (local388 = local386.rows.map(function (param401, param402) {
-                return module_14.a(module_14.a({}, param401), {}, {
-                  _row: param402
+              if (localValue29 = localValue27.rows.map(function (item26, itemIndex3) {
+                return extendsHelper(extendsHelper({}, item26), {}, {
+                  _row: itemIndex3
                 });
-              }), !local383.aggregate || "none" === local383.aggregate || local386.aggregated) {
-                param397.next = 34;
+              }), !localValue24.aggregate || "none" === localValue24.aggregate || localValue27.aggregated) {
+                prevValue8.next = 34;
                 break;
               }
-              throw new Error(vm379.$t("customReport.previewStatsIncomplete"));
+              throw new Error(componentInstance11.$t("customReport.previewStatsIncomplete"));
             case 34:
-              if (vm379.rawRows = local388, vm379.runtimeWorkbook = null, vm379.query = module_14.a(module_14.a({}, vm379.query), local383), vm379.rows = local386.aggregated ? local388 : module_21.a(local388, local383), vm379.sourceRows = Number(local386.sourceRows) || local388.length, vm379.queryTruncated = Boolean(local386.truncated || false === local386.complete), vm379.dataLoaded = true, vm379.resultSignature = JSON.stringify([vm379.query, vm379.parameters]), !vm379.isUniverSchema) {
-                param397.next = 45;
+              if (componentInstance11.rawRows = localValue29, componentInstance11.runtimeWorkbook = null, componentInstance11.query = extendsHelper(extendsHelper({}, componentInstance11.query), localValue24), componentInstance11.rows = localValue27.aggregated ? localValue29 : historyDataSeries.buildHistoryDataSeries(localValue29, localValue24), componentInstance11.sourceRows = Number(localValue27.sourceRows) || localValue29.length, componentInstance11.queryTruncated = Boolean(localValue27.truncated || false === localValue27.complete), componentInstance11.dataLoaded = true, componentInstance11.resultSignature = JSON.stringify([componentInstance11.query, componentInstance11.parameters]), !componentInstance11.isUniverSchema) {
+                prevValue8.next = 45;
                 break;
               }
-              return param397.next = 45, vm379.mountUniverPreview();
+              return prevValue8.next = 45, componentInstance11.mountUniverPreview();
             case 45:
-              return param397.abrupt("return", true);
+              return prevValue8.abrupt("return", true);
             case 48:
-              if (param397.prev = 48, param397.t0 = param397.catch(19), local382 === vm379.dataGeneration) {
-                param397.next = 52;
+              if (prevValue8.prev = 48, prevValue8.t0 = prevValue8.catch(19), localValue23 === componentInstance11.dataGeneration) {
+                prevValue8.next = 52;
                 break;
               }
-              return param397.abrupt("return");
+              return prevValue8.abrupt("return");
             case 52:
-              return vm379.rawRows = [], vm379.rows = [], vm379.sourceRows = 0, vm379.queryTruncated = false, vm379.dataLoaded = false, vm379.resultSignature = "", vm379.queryError = param397.t0.message || vm379.$t("customReport.previewDataQueryFailed"), vm379.isUniverSchema && vm379.destroyUniverPreview(), vm379.$message.error(param397.t0.message || vm379.$t("customReport.previewDataLoadFailed")), param397.abrupt("return", false);
+              return componentInstance11.rawRows = [], componentInstance11.rows = [], componentInstance11.sourceRows = 0, componentInstance11.queryTruncated = false, componentInstance11.dataLoaded = false, componentInstance11.resultSignature = "", componentInstance11.queryError = prevValue8.t0.message || componentInstance11.$t("customReport.previewDataQueryFailed"), componentInstance11.isUniverSchema && componentInstance11.destroyUniverPreview(), componentInstance11.$message.error(prevValue8.t0.message || componentInstance11.$t("customReport.previewDataLoadFailed")), prevValue8.abrupt("return", false);
             case 62:
-              return param397.prev = 62, local382 === vm379.dataGeneration && (vm379.loading = false), param397.finish(62);
+              return prevValue8.prev = 62, localValue23 === componentInstance11.dataGeneration && (componentInstance11.loading = false), prevValue8.finish(62);
             case 65:
             case "end":
-              return param397.stop();
+              return prevValue8.stop();
           }
-        }, fn381, null, [[19, 48, 62, 65]]);
+        }, resolveValue9, null, [[19, 48, 62, 65]]);
       }))();
     },
     scheduleRefresh: function () {
-      var vm405 = this;
+      var componentInstance12 = this;
       this.clearRefreshTimer();
-      var local406 = this.schema.runtime || {};
-      if (local406.autoRefresh) {
-        var local407 = Math.min(Math.max(Number(local406.refreshSeconds) || 10, 1), 3600);
+      var selectedValue22 = this.schema.runtime || {};
+      if (selectedValue22.autoRefresh) {
+        var minValue = Math.min(Math.max(Number(selectedValue22.refreshSeconds) || 10, 1), 3600);
         this.refreshTimer = window.setInterval(function () {
-          vm405.showQueryModal || vm405.loading || vm405.loadData();
-        }, 1000 * local407);
+          componentInstance12.showQueryModal || componentInstance12.loading || componentInstance12.loadData();
+        }, 1000 * minValue);
       }
     },
     clearRefreshTimer: function () {
       this.refreshTimer && (window.clearInterval(this.refreshTimer), this.refreshTimer = null);
     },
-    downloadText: function (param411, param412, param413) {
-      var instance414 = new Blob([param411], {
-          type: param413
+    downloadText: function (valueG, valueH, valueJ) {
+      var blobInstance = new Blob([valueG], {
+          type: valueJ
         }),
-        local415 = window.URL.createObjectURL(instance414),
-        local416 = document.createElement("a");
-      local416.href = local415;
-      local416.download = "".concat((this.report.name || "custom-report").replace(/[\\/:*?"<>|]/g, "-"), ".").concat(param412);
-      document.body.appendChild(local416);
-      local416.click();
-      document.body.removeChild(local416);
+        createObjectURLValue = window.URL.createObjectURL(blobInstance),
+        createElementValue = document.createElement("a");
+      createElementValue.href = createObjectURLValue;
+      createElementValue.download = "".concat((this.report.name || "custom-report").replace(/[\\/:*?"<>|]/g, "-"), ".").concat(valueH);
+      document.body.appendChild(createElementValue);
+      createElementValue.click();
+      document.body.removeChild(createElementValue);
       window.setTimeout(function () {
-        return window.URL.revokeObjectURL(local415);
+        return window.URL.revokeObjectURL(createObjectURLValue);
       }, 0);
     },
     exportMatrixForText: function () {
-      return this.isUniverSchema ? module_19.b(this.runtimeSchema(), this.rows) : this.exportMatrix;
+      return this.isUniverSchema ? spreadsheetFormulaEngine.flattenSheetRowsToArray(this.runtimeSchema(), this.rows) : this.exportMatrix;
     },
     exportReport: function () {
-      var local423 = arguments,
-        vm424 = this;
-      return module_12.a(module_11.a().mark(function fn427() {
-        var local428, local429, local430, local431;
-        return module_11.a().wrap(function (param437) {
-          for (;;) switch (param437.prev = param437.next) {
+      var localValue30 = arguments,
+        componentInstance13 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue10() {
+        var localValue31, localValue32, localValue33, localValue34;
+        return regeneratorRuntime.a().wrap(function (prevValue9) {
+          for (;;) switch (prevValue9.prev = prevValue9.next) {
             case 0:
-              if (local428 = local423.length > 0 && void 0 !== local423[0] ? local423[0] : "xlsx", vm424.exporting = true, param437.prev = 2, local429 = vm424.exportMatrixForText(), "json" !== local428) {
-                param437.next = 8;
+              if (localValue31 = localValue30.length > 0 && void 0 !== localValue30[0] ? localValue30[0] : "xlsx", componentInstance13.exporting = true, prevValue9.prev = 2, localValue32 = componentInstance13.exportMatrixForText(), "json" !== localValue31) {
+                prevValue9.next = 8;
                 break;
               }
-              return vm424.downloadText(JSON.stringify(local429, null, 2), "json", "application/json;charset=utf-8"), vm424.$message.success(vm424.$t("customReport.previewJsonExportSuccess")), param437.abrupt("return");
+              return componentInstance13.downloadText(JSON.stringify(localValue32, null, 2), "json", "application/json;charset=utf-8"), componentInstance13.$message.success(componentInstance13.$t("customReport.previewJsonExportSuccess")), prevValue9.abrupt("return");
             case 8:
-              if ("csv" !== local428) {
-                param437.next = 13;
+              if ("csv" !== localValue31) {
+                prevValue9.next = 13;
                 break;
               }
-              return local430 = local429.map(function (param439) {
-                return (Array.isArray(param439) ? param439 : [param439]).map(function (param441) {
-                  var local442 = null == param441 ? "" : String(param441);
-                  return "\"".concat(local442.replace(/"/g, "\"\""), "\"");
+              return localValue33 = localValue32.map(function (item27) {
+                return (Array.isArray(item27) ? item27 : [item27]).map(function (item28) {
+                  var selectedValue23 = null == item28 ? "" : String(item28);
+                  return "\"".concat(selectedValue23.replace(/"/g, "\"\""), "\"");
                 }).join(",");
-              }).join("\n"), vm424.downloadText("﻿".concat(local430), "csv", "text/csv;charset=utf-8"), vm424.$message.success(vm424.$t("customReport.previewCsvExportSuccess")), param437.abrupt("return");
+              }).join("\n"), componentInstance13.downloadText("﻿".concat(localValue33), "csv", "text/csv;charset=utf-8"), componentInstance13.$message.success(componentInstance13.$t("customReport.previewCsvExportSuccess")), prevValue9.abrupt("return");
             case 13:
-              return param437.next = 15, Promise.resolve(module_9374);
+              return prevValue9.next = 15, Promise.resolve(reportExcelExporter);
             case 15:
-              if (local431 = param437.sent, !vm424.isUniverSchema) {
-                param437.next = 21;
+              if (localValue34 = prevValue9.sent, !componentInstance13.isUniverSchema) {
+                prevValue9.next = 21;
                 break;
               }
-              return param437.next = 19, local431.exportReportWorkbook(vm424.report.name || "custom-report", vm424.runtimeSchema(), vm424.rows);
+              return prevValue9.next = 19, localValue34.exportReportWorkbook(componentInstance13.report.name || "custom-report", componentInstance13.runtimeSchema(), componentInstance13.rows);
             case 19:
-              param437.next = 23;
+              prevValue9.next = 23;
               break;
             case 21:
-              return param437.next = 23, local431.exportReportTable(vm424.report.name || "custom-report", vm424.exportMatrix);
+              return prevValue9.next = 23, localValue34.exportReportTable(componentInstance13.report.name || "custom-report", componentInstance13.exportMatrix);
             case 23:
-              vm424.$message.success(vm424.$t("customReport.previewExportSuccess"));
-              param437.next = 29;
+              componentInstance13.$message.success(componentInstance13.$t("customReport.previewExportSuccess"));
+              prevValue9.next = 29;
               break;
             case 26:
-              param437.prev = 26;
-              param437.t0 = param437.catch(2);
-              vm424.$message.error(vm424.$t("customReport.previewExportFailed"));
+              prevValue9.prev = 26;
+              prevValue9.t0 = prevValue9.catch(2);
+              componentInstance13.$message.error(componentInstance13.$t("customReport.previewExportFailed"));
             case 29:
-              return param437.prev = 29, vm424.exporting = false, param437.finish(29);
+              return prevValue9.prev = 29, componentInstance13.exporting = false, prevValue9.finish(29);
             case 32:
             case "end":
-              return param437.stop();
+              return prevValue9.stop();
           }
-        }, fn427, null, [[2, 26, 29, 32]]);
+        }, resolveValue10, null, [[2, 26, 29, 32]]);
       }))();
     },
     printReport: function () {
-      var vm445 = this,
-        local446 = this.$el.querySelector(".preview-page"),
-        local447 = window.open("", "_blank");
-      if (local447) {
-        local447.opener = null;
-        var local448 = local447.document;
-        local448.open();
-        local448.write("<!doctype html><html><head><meta charset=\"utf-8\"><title></title></head><body></body></html>");
-        local448.close();
-        document.querySelectorAll("link[rel=\"stylesheet\"], style").forEach(function (param493) {
-          local448.head.appendChild(param493.cloneNode(true));
+      var componentInstance14 = this,
+        querySelectorValue = this.$el.querySelector(".preview-page"),
+        openValue = window.open("", "_blank");
+      if (openValue) {
+        openValue.opener = null;
+        var documentValue = openValue.document;
+        documentValue.open();
+        documentValue.write("<!doctype html><html><head><meta charset=\"utf-8\"><title></title></head><body></body></html>");
+        documentValue.close();
+        document.querySelectorAll("link[rel=\"stylesheet\"], style").forEach(function (item29) {
+          documentValue.head.appendChild(item29.cloneNode(true));
         });
-        var local449 = local448.createElement("style"),
-          local450 = new Set(["A2", "A3", "A4", "A5", "A6", "Letter"]).has(this.schema.print && this.schema.print.paperSize) ? this.schema.print.paperSize : "A4",
-          local451 = this.schema.print && "portrait" === this.schema.print.orientation ? "portrait" : "landscape",
-          local452 = function (param495, param496) {
-            var local497 = "portrait" === param496 ? record25[param495] || 210 : record26[param495] || 297;
-            return Math.max(96 * (local497 - 20) / 25.4, 1);
-          }(local450, local451);
-        local449.textContent = "\n        @page { size: ".concat(local450, " ").concat(local451, "; margin: 0 !important; }\n        html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }\n        .preview-page { min-height: 0 !important; padding: 10mm !important; overflow: visible !important; }\n        .univer-preview, .univer-preview-container { height: auto !important; min-height: 0 !important; overflow: visible !important; }\n        html, body, .print-workbook-table, .print-workbook-table td {\n          -webkit-print-color-adjust: exact !important;\n          print-color-adjust: exact !important;\n        }\n        .print-workbook-table { width: 100%; min-width: 100%; border-collapse: collapse; table-layout: fixed; }\n        .print-workbook-table td { min-height: 28px; padding: 6px 8px; border: 1px solid #d9dfe8; white-space: nowrap; overflow: hidden; }\n        .print-sheet { position: relative; padding: 10mm; overflow: hidden; break-after: page; page-break-after: always; min-height: 100%;}\n        .print-sheet:last-child { break-after: auto; page-break-after: auto; }\n        .print-sheet-inner { position: relative; }\n        .print-chart { margin: 16px 0; break-inside: avoid; page-break-inside: avoid; text-align: center; }\n        .print-chart img { display: block; width: 100%; height: 100%; object-fit: contain; }\n        .print-page-header, .print-page-footer { color: #52606d; font-size: 10pt; text-align: center; padding-left: 10mm; padding-right: 10mm; }\n.print-page-header { padding-top: 6mm; margin-bottom: 6mm; }\n.print-page-footer { margin-top: 6mm; padding-bottom: 6mm; }\n        .print-empty { padding: 24px; color: #8c8c8c; text-align: center; }\n      ");
-        local448.head.appendChild(local449);
-        var local453 = local448.createElement("div");
+        var createElementValue2 = documentValue.createElement("style"),
+          selectedValue24 = new Set(["A2", "A3", "A4", "A5", "A6", "Letter"]).has(this.schema.print && this.schema.print.paperSize) ? this.schema.print.paperSize : "A4",
+          selectedValue25 = this.schema.print && "portrait" === this.schema.print.orientation ? "portrait" : "landscape",
+          computedValue6 = function (valueK, itemIndex4) {
+            var selectedValue34 = "portrait" === itemIndex4 ? a2Record[valueK] || 210 : a2Record2[valueK] || 297;
+            return Math.max(96 * (selectedValue34 - 20) / 25.4, 1);
+          }(selectedValue24, selectedValue25);
+        createElementValue2.textContent = "\n        @page { size: ".concat(selectedValue24, " ").concat(selectedValue25, "; margin: 0 !important; }\n        html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }\n        .preview-page { min-height: 0 !important; padding: 10mm !important; overflow: visible !important; }\n        .univer-preview, .univer-preview-container { height: auto !important; min-height: 0 !important; overflow: visible !important; }\n        html, body, .print-workbook-table, .print-workbook-table td {\n          -webkit-print-color-adjust: exact !important;\n          print-color-adjust: exact !important;\n        }\n        .print-workbook-table { width: 100%; min-width: 100%; border-collapse: collapse; table-layout: fixed; }\n        .print-workbook-table td { min-height: 28px; padding: 6px 8px; border: 1px solid #d9dfe8; white-space: nowrap; overflow: hidden; }\n        .print-sheet { position: relative; padding: 10mm; overflow: hidden; break-after: page; page-break-after: always; min-height: 100%;}\n        .print-sheet:last-child { break-after: auto; page-break-after: auto; }\n        .print-sheet-inner { position: relative; }\n        .print-chart { margin: 16px 0; break-inside: avoid; page-break-inside: avoid; text-align: center; }\n        .print-chart img { display: block; width: 100%; height: 100%; object-fit: contain; }\n        .print-page-header, .print-page-footer { color: #52606d; font-size: 10pt; text-align: center; padding-left: 10mm; padding-right: 10mm; }\n.print-page-header { padding-top: 6mm; margin-bottom: 6mm; }\n.print-page-footer { margin-top: 6mm; padding-bottom: 6mm; }\n        .print-empty { padding: 24px; color: #8c8c8c; text-align: center; }\n      ");
+        documentValue.head.appendChild(createElementValue2);
+        var createElementValue3 = documentValue.createElement("div");
         if (this.isUniverSchema) {
-          var local454 = this.runtimeSchema(),
-            local455 = module_19.c(local454, this.rows),
-            local456 = local455 && Array.isArray(local455.sheetOrder) && local455.sheetOrder.length ? local455.sheetOrder : local455 && local455.sheets ? Object.keys(local455.sheets) : [],
-            local457 = Number(local454.bindings && local454.bindings.detailRow) || 2,
-            local458 = !local454.print || false !== local454.print.repeatHeader,
-            local459 = Number(local454.print && local454.print.rowsPerPage) || 0;
-          local453.innerHTML = local456.length ? local456.map(function (param501) {
-            var local502 = local455.sheets[param501];
-            if (!local502) return "";
-            var local503 = function (param509) {
-                return fn27(param509).reduce(function (param511, param512) {
-                  return param511 + param512;
+          var runtimeSchemaValue = this.runtimeSchema(),
+            buildSheetRenderStateValue = spreadsheetFormulaEngine.buildSheetRenderState(runtimeSchemaValue, this.rows),
+            selectedValue26 = buildSheetRenderStateValue && Array.isArray(buildSheetRenderStateValue.sheetOrder) && buildSheetRenderStateValue.sheetOrder.length ? buildSheetRenderStateValue.sheetOrder : buildSheetRenderStateValue && buildSheetRenderStateValue.sheets ? Object.keys(buildSheetRenderStateValue.sheets) : [],
+            selectedValue27 = Number(runtimeSchemaValue.bindings && runtimeSchemaValue.bindings.detailRow) || 2,
+            selectedValue28 = !runtimeSchemaValue.print || false !== runtimeSchemaValue.print.repeatHeader,
+            selectedValue29 = Number(runtimeSchemaValue.print && runtimeSchemaValue.print.rowsPerPage) || 0;
+          createElementValue3.innerHTML = selectedValue26.length ? selectedValue26.map(function (item30) {
+            var item30Value = buildSheetRenderStateValue.sheets[item30];
+            if (!item30Value) return "";
+            var computedValue8 = function (valueL) {
+                return keysResult(valueL).reduce(function (accumulator2, currentItem2) {
+                  return accumulator2 + currentItem2;
                 }, 0);
-              }(local502),
-              local504 = local503 > 0 ? local452 / local503 : 1;
-            return "<section class=\"print-sheet\" data-sheet-id=\"".concat(fn23(param501), "\" data-scale=\"").concat(local504, "\"><div class=\"print-sheet-inner\" style=\"width:").concat(local503, "px\">").concat(function (param515, param516) {
-              var local517 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 2,
-                local518 = !(arguments.length > 3 && void 0 !== arguments[3]) || arguments[3],
-                local519 = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : 0,
-                local520 = arguments.length > 5 ? arguments[5] : void 0,
-                local521 = param516.cellData || {},
-                local522 = param516.rowData || {},
-                local523 = param516.columnData || {},
-                local524 = param516.mergeData || [],
-                record525 = {},
-                local526 = -1,
-                local527 = -1;
-              if (Object.keys(local521).forEach(function (param579) {
-                var local580 = Number(param579);
-                local526 = Math.max(local526, local580);
-                Object.keys(local521[param579] || {}).forEach(function (param583) {
-                  local527 = Math.max(local527, Number(param583));
+              }(item30Value),
+              selectedValue35 = computedValue8 > 0 ? computedValue6 / computedValue8 : 1;
+            return "<section class=\"print-sheet\" data-sheet-id=\"".concat(stringResult(item30), "\" data-scale=\"").concat(selectedValue35, "\"><div class=\"print-sheet-inner\" style=\"width:").concat(computedValue8, "px\">").concat(function (valueM, itemIndex5) {
+              var selectedValue36 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 2,
+                selectedValue37 = !(arguments.length > 3 && void 0 !== arguments[3]) || arguments[3],
+                selectedValue38 = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : 0,
+                selectedValue39 = arguments.length > 5 ? arguments[5] : void 0,
+                selectedValue40 = itemIndex5.cellData || {},
+                selectedValue41 = itemIndex5.rowData || {},
+                selectedValue42 = itemIndex5.columnData || {},
+                selectedValue43 = itemIndex5.mergeData || [],
+                resultRecord2 = {},
+                localValue35 = -1,
+                localValue36 = -1;
+              if (Object.keys(selectedValue40).forEach(function (item31) {
+                var numericValue12 = Number(item31);
+                localValue35 = Math.max(localValue35, numericValue12);
+                Object.keys(selectedValue40[item31] || {}).forEach(function (item32) {
+                  localValue36 = Math.max(localValue36, Number(item32));
                 });
-              }), Object.keys(local522).forEach(function (param585) {
-                local526 = Math.max(local526, Number(param585));
-              }), Object.keys(local523).forEach(function (param587) {
-                local527 = Math.max(local527, Number(param587));
-              }), local524.forEach(function (param589) {
-                var local590 = Number(param589.startRow),
-                  local591 = Number(param589.startColumn),
-                  local592 = Number(param589.endRow),
-                  local593 = Number(param589.endColumn);
-                if (Number.isFinite(local590) && Number.isFinite(local591)) {
-                  local526 = Math.max(local526, local592);
-                  local527 = Math.max(local527, local593);
-                  record525["".concat(local590, ":").concat(local591)] = {
-                    rowspan: Math.max(local592 - local590 + 1, 1),
-                    colspan: Math.max(local593 - local591 + 1, 1)
+              }), Object.keys(selectedValue41).forEach(function (item33) {
+                localValue35 = Math.max(localValue35, Number(item33));
+              }), Object.keys(selectedValue42).forEach(function (item34) {
+                localValue36 = Math.max(localValue36, Number(item34));
+              }), selectedValue43.forEach(function (item35) {
+                var numericValue13 = Number(item35.startRow),
+                  numericValue14 = Number(item35.startColumn),
+                  numericValue15 = Number(item35.endRow),
+                  numericValue16 = Number(item35.endColumn);
+                if (Number.isFinite(numericValue13) && Number.isFinite(numericValue14)) {
+                  localValue35 = Math.max(localValue35, numericValue15);
+                  localValue36 = Math.max(localValue36, numericValue16);
+                  resultRecord2["".concat(numericValue13, ":").concat(numericValue14)] = {
+                    rowspan: Math.max(numericValue15 - numericValue13 + 1, 1),
+                    colspan: Math.max(numericValue16 - numericValue14 + 1, 1)
                   };
-                  for (var local594 = local590; local594 <= local592; local594 += 1) for (var local595 = local591; local595 <= local593; local595 += 1) local594 === local590 && local595 === local591 || (record525["".concat(local594, ":").concat(local595)] = null);
+                  for (var localValue37 = numericValue13; localValue37 <= numericValue15; localValue37 += 1) for (var localValue38 = numericValue14; localValue38 <= numericValue16; localValue38 += 1) localValue37 === numericValue13 && localValue38 === numericValue14 || (resultRecord2["".concat(localValue37, ":").concat(localValue38)] = null);
                 }
-              }), local526 < 0 || local527 < 0) return "<div class=\"print-empty\">".concat(local520("customReport.previewTemplateEmpty"), "</div>");
-              var local528 = fn27(param516);
-              if (!local528.length) return "<div class=\"print-empty\">".concat(local520("customReport.previewTemplateEmpty"), "</div>");
-              for (var local529 = local528.map(function (param603) {
-                  return "<col style=\"width:".concat(param603, "px\">");
-                }).join(""), list530 = [], list531 = [], local532 = 0; local532 <= local526; local532 += 1) {
-                var local533 = local522[local532] || local522[String(local532)] || {};
-                if (Number(local533.hd) !== 1) {
-                  for (var local534 = local521[local532] || {}, local535 = Number(local533.h || param516.defaultRowHeight || 28), list536 = [], local537 = 0; local537 <= local527; local537 += 1) {
-                    var local538 = record525["".concat(local532, ":").concat(local537)];
-                    if (null !== local538) {
-                      var local539 = local534[local537] || local534[String(local537)] || {},
-                        local540 = local523[local537] || local523[String(local537)] || {},
-                        local541 = fn29(param515, local539.s, local533.s, local540.s),
-                        local542 = local538 || {
+              }), localValue35 < 0 || localValue36 < 0) return "<div class=\"print-empty\">".concat(selectedValue39("customReport.previewTemplateEmpty"), "</div>");
+              var computedValue9 = keysResult(itemIndex5);
+              if (!computedValue9.length) return "<div class=\"print-empty\">".concat(selectedValue39("customReport.previewTemplateEmpty"), "</div>");
+              for (var joinedText = computedValue9.map(function (item36) {
+                  return "<col style=\"width:".concat(item36, "px\">");
+                }).join(""), itemList3 = [], itemList4 = [], numericValue9 = 0; numericValue9 <= localValue35; numericValue9 += 1) {
+                var selectedValue44 = selectedValue41[numericValue9] || selectedValue41[String(numericValue9)] || {};
+                if (Number(selectedValue44.hd) !== 1) {
+                  for (var selectedValue45 = selectedValue40[numericValue9] || {}, numericValue10 = Number(selectedValue44.h || itemIndex5.defaultRowHeight || 28), itemList5 = [], numericValue11 = 0; numericValue11 <= localValue36; numericValue11 += 1) {
+                    var memberValue3 = resultRecord2["".concat(numericValue9, ":").concat(numericValue11)];
+                    if (null !== memberValue3) {
+                      var selectedValue46 = selectedValue45[numericValue11] || selectedValue45[String(numericValue11)] || {},
+                        selectedValue47 = selectedValue42[numericValue11] || selectedValue42[String(numericValue11)] || {},
+                        computedValue10 = keysResult2(valueM, selectedValue46.s, selectedValue44.s, selectedValue47.s),
+                        selectedValue48 = memberValue3 || {
                           colspan: 1,
                           rowspan: 1
                         },
-                        local543 = ["style=\"".concat(local541, "\""), local542.colspan > 1 ? "colspan=\"".concat(local542.colspan, "\"") : "", local542.rowspan > 1 ? "rowspan=\"".concat(local542.rowspan, "\"") : ""].filter(Boolean).join(" ");
-                      list536.push("<td ".concat(local543, ">").concat(fn23(fn30(local539)), "</td>"));
+                        joinedText2 = ["style=\"".concat(computedValue10, "\""), selectedValue48.colspan > 1 ? "colspan=\"".concat(selectedValue48.colspan, "\"") : "", selectedValue48.rowspan > 1 ? "rowspan=\"".concat(selectedValue48.rowspan, "\"") : ""].filter(Boolean).join(" ");
+                      itemList5.push("<td ".concat(joinedText2, ">").concat(stringResult(resolveValue(selectedValue46)), "</td>"));
                     }
                   }
-                  var local544 = local532 - local517,
-                    local545 = local532 >= local517 && local519 > 0 && local544 > 0 && local544 % local519 == 0 ? ";break-before:page;page-break-before:always" : "",
-                    local546 = "<tr style=\"height:".concat(local535, "px").concat(local545, "\">").concat(list536.join(""), "</tr>");
-                  local518 && local532 < local517 ? list530.push(local546) : list531.push(local546);
+                  var computedValue11 = numericValue9 - selectedValue36,
+                    selectedValue49 = numericValue9 >= selectedValue36 && selectedValue38 > 0 && computedValue11 > 0 && computedValue11 % selectedValue38 == 0 ? ";break-before:page;page-break-before:always" : "",
+                    derivedList2 = "<tr style=\"height:".concat(numericValue10, "px").concat(selectedValue49, "\">").concat(itemList5.join(""), "</tr>");
+                  selectedValue37 && numericValue9 < selectedValue36 ? itemList3.push(derivedList2) : itemList4.push(derivedList2);
                 }
               }
-              return "<table class=\"print-workbook-table\"><colgroup>".concat(local529, "</colgroup>").concat(list530.length ? "<thead>".concat(list530.join(""), "</thead>") : "", "<tbody>").concat(list531.join(""), "</tbody></table>");
-            }(local455, local502, local457, local458, local459, vm445.$t), "</div></section>");
+              return "<table class=\"print-workbook-table\"><colgroup>".concat(joinedText, "</colgroup>").concat(itemList3.length ? "<thead>".concat(itemList3.join(""), "</thead>") : "", "<tbody>").concat(itemList4.join(""), "</tbody></table>");
+            }(buildSheetRenderStateValue, item30Value, selectedValue27, selectedValue28, selectedValue29, componentInstance14.$t), "</div></section>");
           }).join("") : "<div class=\"print-empty\">".concat(this.$t("customReport.previewTemplateEmpty"), "</div>");
-          var local460 = this.univerPreviewEditor && "function" == typeof this.univerPreviewEditor.getChartImages ? this.univerPreviewEditor.getChartImages() : [],
-            handler461 = function (param605) {
-              var local606 = param605 || local456[0];
-              return local606 ? local453.querySelector(".print-sheet[data-sheet-id=\"".concat(fn23(local606), "\"] .print-sheet-inner")) : null;
+          var selectedValue30 = this.univerPreviewEditor && "function" == typeof this.univerPreviewEditor.getChartImages ? this.univerPreviewEditor.getChartImages() : [],
+            handleAction3 = function (valueN) {
+              var selectedValue50 = valueN || selectedValue26[0];
+              return selectedValue50 ? createElementValue3.querySelector(".print-sheet[data-sheet-id=\"".concat(stringResult(selectedValue50), "\"] .print-sheet-inner")) : null;
             };
-          local460.forEach(function (param609) {
-            if (param609 && param609.dataUrl) {
-              var local610 = local448.createElement("div");
-              local610.className = "print-chart";
-              var local611 = param609.sheetId ? local455.sheets[param609.sheetId] : local455.sheets[local456[0]];
-              local610.style.cssText = "position:absolute;margin:0;".concat(fn31(local611 || {}, param609.chart && param609.chart.anchor, local457, vm445.rows.length, 560, 300, local454.previewExpanded));
-              var local612 = local448.createElement("img");
-              local612.src = param609.dataUrl;
-              local612.alt = param609.chart && param609.chart.title ? param609.chart.title : "";
-              local610.appendChild(local612);
-              (handler461(param609.sheetId) || local453).appendChild(local610);
+          selectedValue30.forEach(function (item37) {
+            if (item37 && item37.dataUrl) {
+              var createElementValue6 = documentValue.createElement("div");
+              createElementValue6.className = "print-chart";
+              var selectedValue51 = item37.sheetId ? buildSheetRenderStateValue.sheets[item37.sheetId] : buildSheetRenderStateValue.sheets[selectedValue26[0]];
+              createElementValue6.style.cssText = "position:absolute;margin:0;".concat(numberResult(selectedValue51 || {}, item37.chart && item37.chart.anchor, selectedValue27, componentInstance14.rows.length, 560, 300, runtimeSchemaValue.previewExpanded));
+              var createElementValue7 = documentValue.createElement("img");
+              createElementValue7.src = item37.dataUrl;
+              createElementValue7.alt = item37.chart && item37.chart.title ? item37.chart.title : "";
+              createElementValue6.appendChild(createElementValue7);
+              (handleAction3(item37.sheetId) || createElementValue3).appendChild(createElementValue6);
             }
           });
-          (this.univerPreviewEditor && "function" == typeof this.univerPreviewEditor.getImages ? this.univerPreviewEditor.getImages() : []).forEach(function (param617) {
-            if (param617 && param617.dataUrl) {
-              var local618 = local448.createElement("div");
-              local618.className = "print-chart";
-              var local619 = param617.sheetId || local456[0],
-                local620 = local455.sheets[local619];
-              local618.style.cssText = "position:absolute;margin:0;".concat(fn31(local620 || {}, param617.anchor, local457, vm445.rows.length, 360, 240, local454.previewExpanded));
-              var local621 = local448.createElement("img");
-              local621.src = param617.dataUrl;
-              local621.alt = param617.name || vm445.$t("customReport.previewReportImage");
-              local618.appendChild(local621);
-              (handler461(local619) || local453).appendChild(local618);
+          (this.univerPreviewEditor && "function" == typeof this.univerPreviewEditor.getImages ? this.univerPreviewEditor.getImages() : []).forEach(function (item38) {
+            if (item38 && item38.dataUrl) {
+              var createElementValue8 = documentValue.createElement("div");
+              createElementValue8.className = "print-chart";
+              var selectedValue52 = item38.sheetId || selectedValue26[0],
+                selectedValue52Value = buildSheetRenderStateValue.sheets[selectedValue52];
+              createElementValue8.style.cssText = "position:absolute;margin:0;".concat(numberResult(selectedValue52Value || {}, item38.anchor, selectedValue27, componentInstance14.rows.length, 360, 240, runtimeSchemaValue.previewExpanded));
+              var createElementValue9 = documentValue.createElement("img");
+              createElementValue9.src = item38.dataUrl;
+              createElementValue9.alt = item38.name || componentInstance14.$t("customReport.previewReportImage");
+              createElementValue8.appendChild(createElementValue9);
+              (handleAction3(selectedValue52) || createElementValue3).appendChild(createElementValue8);
             }
           });
-        } else local453.appendChild(local446.cloneNode(true));
-        if (local448.body.appendChild(local453), this.isUniverSchema) {
-          var local462 = function (param627, param628) {
-              var local629 = "portrait" === param628 ? record26[param627] || 297 : record25[param627] || 210;
-              return Math.max(96 * (local629 - 20) / 25.4, 1);
-            }(local450, local451),
-            list463 = [];
-          Array.from(local453.querySelectorAll(".print-sheet")).forEach(function (param633) {
-            var local634 = param633.querySelector(".print-sheet-inner");
-            if (local634) {
-              var local635 = Number(param633.dataset.scale) || 1,
-                local636 = Number(local634.offsetHeight) || 0;
-              Array.from(local634.children).forEach(function (param651) {
-                local636 = Math.max(local636, (Number(param651.offsetTop) || 0) + (Number(param651.offsetHeight) || 0));
+        } else createElementValue3.appendChild(querySelectorValue.cloneNode(true));
+        if (documentValue.body.appendChild(createElementValue3), this.isUniverSchema) {
+          var computedValue7 = function (valueP, itemIndex6) {
+              var selectedValue53 = "portrait" === itemIndex6 ? a2Record2[valueP] || 297 : a2Record[valueP] || 210;
+              return Math.max(96 * (selectedValue53 - 20) / 25.4, 1);
+            }(selectedValue24, selectedValue25),
+            itemList2 = [];
+          Array.from(createElementValue3.querySelectorAll(".print-sheet")).forEach(function (item39) {
+            var querySelectorValue2 = item39.querySelector(".print-sheet-inner");
+            if (querySelectorValue2) {
+              var selectedValue54 = Number(item39.dataset.scale) || 1,
+                selectedValue55 = Number(querySelectorValue2.offsetHeight) || 0;
+              Array.from(querySelectorValue2.children).forEach(function (item40) {
+                selectedValue55 = Math.max(selectedValue55, (Number(item40.offsetTop) || 0) + (Number(item40.offsetHeight) || 0));
               });
-              var local637 = local462 / local635,
-                local638 = Math.max(Math.ceil(local636 / local637), 1);
-              param633.innerHTML = "";
-              for (var local639 = 0; local639 < local638; local639 += 1) {
-                var local640 = local448.createElement("section");
-                local640.className = "print-sheet";
-                local640.style.height = "".concat(local462, "px");
-                var local641 = local634.cloneNode(true);
-                local641.style.transform = "scale(".concat(local635, ") translateY(-").concat(local639 * local637, "px)");
-                local640.appendChild(local641);
-                list463.push(local640);
+              var computedValue12 = computedValue7 / selectedValue54,
+                maxValue8 = Math.max(Math.ceil(selectedValue55 / computedValue12), 1);
+              item39.innerHTML = "";
+              for (var numericValue17 = 0; numericValue17 < maxValue8; numericValue17 += 1) {
+                var createElementValue10 = documentValue.createElement("section");
+                createElementValue10.className = "print-sheet";
+                createElementValue10.style.height = "".concat(computedValue7, "px");
+                var cloneNodeValue = querySelectorValue2.cloneNode(true);
+                cloneNodeValue.style.transform = "scale(".concat(selectedValue54, ") translateY(-").concat(numericValue17 * computedValue12, "px)");
+                createElementValue10.appendChild(cloneNodeValue);
+                itemList2.push(createElementValue10);
               }
-              param633.remove();
+              item39.remove();
             }
           });
-          list463.forEach(function (param653) {
-            return local453.appendChild(param653);
+          itemList2.forEach(function (item41) {
+            return createElementValue3.appendChild(item41);
           });
         }
-        var local464 = this.schema.print && this.schema.print.headerText,
-          local465 = this.schema.print && this.schema.print.footerText;
-        if (local464) {
-          var local466 = local448.createElement("div");
-          local466.className = "print-page-header";
-          local466.textContent = local464;
-          local453.insertBefore(local466, local453.firstChild);
+        var selectedValue31 = this.schema.print && this.schema.print.headerText,
+          selectedValue32 = this.schema.print && this.schema.print.footerText;
+        if (selectedValue31) {
+          var createElementValue4 = documentValue.createElement("div");
+          createElementValue4.className = "print-page-header";
+          createElementValue4.textContent = selectedValue31;
+          createElementValue3.insertBefore(createElementValue4, createElementValue3.firstChild);
         }
-        if (local465) {
-          var local467 = local448.createElement("div");
-          local467.className = "print-page-footer";
-          local467.textContent = local465;
-          local453.appendChild(local467);
+        if (selectedValue32) {
+          var createElementValue5 = documentValue.createElement("div");
+          createElementValue5.className = "print-page-footer";
+          createElementValue5.textContent = selectedValue32;
+          createElementValue3.appendChild(createElementValue5);
         }
-        local448.body.appendChild(local453);
-        local447.addEventListener("afterprint", function () {
-          local447.closed || local447.close();
+        documentValue.body.appendChild(createElementValue3);
+        openValue.addEventListener("afterprint", function () {
+          openValue.closed || openValue.close();
         }, {
           once: true
         });
-        var local468 = local448.fonts && local448.fonts.ready ? local448.fonts.ready : Promise.resolve();
-        Promise.all([local468].concat(module_13.a(Array.from(local448.images).map(function (param655) {
-          return param655.complete ? Promise.resolve() : new Promise(function (param657) {
-            param655.addEventListener("load", param657, {
+        var selectedValue33 = documentValue.fonts && documentValue.fonts.ready ? documentValue.fonts.ready : Promise.resolve();
+        Promise.all([selectedValue33].concat(toConsumableArray(Array.from(documentValue.images).map(function (item42) {
+          return item42.complete ? Promise.resolve() : new Promise(function (valueQ) {
+            item42.addEventListener("load", valueQ, {
               once: true
             });
-            param655.addEventListener("error", param657, {
+            item42.addEventListener("error", valueQ, {
               once: true
             });
           });
         })))).then(function () {
           return window.setTimeout(function () {
-            local447.closed || (local447.focus(), local447.print());
+            openValue.closed || (openValue.focus(), openValue.print());
           }, 100);
         });
       } else this.$message.warning(this.$t("customReport.previewPrintBlocked"));

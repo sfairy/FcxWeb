@@ -119,8 +119,10 @@ if (!fs.existsSync(modulesPath)) {
   fail("missing docs/analysis/frontend-modules.json")
 } else {
   const manifest = JSON.parse(read(modulesPath))
-  const unrecovered = manifest.modules.filter((m) => m.status !== "recovered")
+  const removedShims = manifest.modules.filter((m) => m.status === "shim_removed")
+  const unrecovered = manifest.modules.filter((m) => m.status !== "recovered" && m.status !== "shim_removed")
   const missingFiles = manifest.modules.filter((m) => {
+    if (m.status === "shim_removed") return false
     if (!m.recoveredPath) return true
     return !fs.existsSync(path.join(SRC, m.recoveredPath)) && !fs.existsSync(path.join(ROOT, "src", m.recoveredPath))
   })
@@ -132,6 +134,7 @@ if (!fs.existsSync(modulesPath)) {
     listed: manifest.modules.length,
     chunkCount: manifest.chunk_count,
     unrecovered: unrecovered.length,
+    removedShims: removedShims.length,
     missingFiles: missingFiles.map((m) => m.moduleId).slice(0, 10),
     unresolvedExternal: unresolved.length
   }
@@ -334,8 +337,8 @@ stats.components = { total: compFiles.length, dead: deadComponents }
 // 9.3 Template-region `&quot;` residue (template = text before first `<script`), split dynamic/static.
 //     Dynamic-bound attrs must be 0; static-attr hits must be in the exact file:line whitelist below.
 const QUOT_ENTITY_WHITELIST = new Set([
-  "views/aIConfig/index.vue:92", // 4x static placeholder: literal text {&quot;key&quot;:&quot;value&quot;} decoded by compiler
-  "views/customReportPreview/index.vue:265" // script region: replace(/"/g, "&quot;") HTML-escape helper
+  "views/aiConfig/index.vue:92", // 4x static placeholder: literal text {&quot;key&quot;:&quot;value&quot;} decoded by compiler
+  "views/customReportPreview/index.vue:256" // script region: replace(/"/g, "&quot;") HTML-escape helper
 ])
 let refEntityCount = 0
 let slotPropsIfCount = 0
@@ -390,31 +393,108 @@ for (const f of codeFiles) {
   }
 }
 if (entityUnexpected) fail(`unexpected template &quot; residue: ${entityExamples.join(", ")}`)
-// 9.5 Shim registry integrity: every compatibility-shim file under constants/modules & utils/modules
-// (marker: exports isCompatibilityModule, or header declares itself a "compatibility shim")
-// must be listed in shim-whitelist.json.
+// 9.5 Compatibility shims must be completely removed: active allow-list must be empty and
+// no source file may declare itself a compatibility module / shim.
 const whitelistPath = path.join(ROOT, "../docs/analysis/shim-whitelist.json")
-let shimStats = { shimFiles: 0, unregistered: 0 }
+let shimStats = { shimFiles: 0, activeWhitelistEntries: 0, removedArchived: 0 }
 if (!fs.existsSync(whitelistPath)) {
   fail("missing docs/analysis/shim-whitelist.json")
 } else {
   const whitelist = JSON.parse(read(whitelistPath))
-  const registered = new Set([...(whitelist.constants || []), ...(whitelist.utils || [])].map((e) => e.moduleId))
-  const unregistered = []
-  let shimFiles = 0
-  for (const dir of ["constants/modules", "utils/modules"]) {
-    const base = path.join(SRC, dir)
-    if (!fs.existsSync(base)) continue
-    for (const f of walk(base).filter((x) => x.endsWith(".js"))) {
-      const text = read(f)
-      if (!text.includes("isCompatibilityModule") && !text.includes("compatibility shim")) continue
-      shimFiles++
-      const moduleId = path.basename(f, ".js")
-      if (!registered.has(moduleId)) unregistered.push(moduleId)
+  const activeEntries = [...(whitelist.constants || []), ...(whitelist.utils || [])]
+  const shimHits = []
+  for (const f of codeFiles) {
+    const rel = path.relative(SRC, f)
+    if (rel.startsWith("locales/")) continue
+    const text = read(f)
+    if (text.includes("isCompatibilityModule") || /compatibility shim/i.test(text)) shimHits.push(rel)
+  }
+  shimStats = {
+    shimFiles: shimHits.length,
+    shimFilesSample: shimHits.slice(0, 10),
+    activeWhitelistEntries: activeEntries.length,
+    removedArchived: (whitelist.removedCount != null ? whitelist.removedCount : 0)
+  }
+  if (shimHits.length) fail(`compatibility shim files remain: ${shimHits.slice(0, 10).join(", ")}`)
+  if (activeEntries.length) fail(`active shim-whitelist entries remain: ${activeEntries.length}`)
+}
+
+// 9.7 Semantic refactor gate:
+//  - no hex-named module files, no chunk/Recovered duplicate component suffixes, no comp_* aliases;
+//  - view directories are canonical lowerCamelCase;
+//  - no synthetic identifiers (paramN/localN/vmN/module_N/recordN/handlerN/fnN/eventN/listN/
+//    instanceN/valueN/errorN/slotProps*/slotIndex*), __inline_/__req_/__cjs_export_/__interopDefault.
+const syntheticRE = /^(?:param|local|vm|module|record|handler|fn|event|list|instance|value|error|slotProps|slotIndex)\d+$/
+const legacyFilenameHits = []
+let semanticFileCount = 0
+for (const f of allFiles) {
+  const base = path.basename(f)
+  const rel = path.relative(SRC, f).split(path.sep).join("/")
+  if (/^[0-9a-f]{4,5}\.js$/.test(base)) legacyFilenameHits.push(rel)
+  if (/__chunk_/.test(base) || /^Recovered_daf8_/.test(base) || /^comp_[0-9a-f]+/.test(base)) legacyFilenameHits.push(rel)
+  semanticFileCount++
+}
+if (legacyFilenameHits.length) fail(`legacy filenames remain: ${legacyFilenameHits.slice(0, 10).join(", ")}`)
+const nonCanonicalViewDirs = fs.readdirSync(path.join(SRC, "views"), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !/^[a-z][a-zA-Z0-9]*$/.test(entry.name))
+  .map((entry) => entry.name)
+if (nonCanonicalViewDirs.length) fail(`non-canonical view directories: ${nonCanonicalViewDirs.join(", ")}`)
+
+const babelParser = require("@babel/parser")
+const syntheticHits = []
+let parsedScripts = 0
+function scanIdentifiers(node, visit) {
+  if (!node || typeof node !== "object") return
+  if (Array.isArray(node)) { for (const item of node) scanIdentifiers(item, visit); return }
+  if (node.type === "Identifier" && typeof node.name === "string") visit(node.name)
+  for (const key of Object.keys(node)) {
+    if (key === "loc" || key === "start" || key === "end" || key === "leadingComments" || key === "trailingComments") continue
+    const value = node[key]
+    if (value && typeof value === "object") scanIdentifiers(value, visit)
+  }
+}
+function checkIdentifierName(name, rel) {
+  if (syntheticRE.test(name) || name.startsWith("__inline_") || name.startsWith("__req_") ||
+      name.startsWith("__cjs_export_") || name === "__interopDefault") {
+    syntheticHits.push(`${rel}:${name}`)
+  }
+}
+for (const f of codeFiles) {
+  const rel = path.relative(SRC, f).split(path.sep).join("/")
+  if (rel.startsWith("locales/")) continue
+  const text = read(f)
+  const scripts = []
+  if (f.endsWith(".vue")) {
+    const re = /<script[^>]*>([\s\S]*?)<\/script>/g
+    let m
+    while ((m = re.exec(text))) scripts.push(m[1])
+    const template = text.split(/<script/)[0]
+    const templateHits = template.match(/\b(?:event\d+|slotProps\d*|slotIndex\d*)\b/g)
+    if (templateHits) syntheticHits.push(`${rel}:template:${templateHits[0]}`)
+  } else {
+    scripts.push(text)
+  }
+  for (const script of scripts) {
+    try {
+      const ast = babelParser.parse(script, {
+        sourceType: "module",
+        allowReturnOutsideFunction: true,
+        plugins: ["dynamicImport", "optionalChaining", "nullishCoalescingOperator", "classProperties", "objectRestSpread", "jsx"]
+      })
+      parsedScripts++
+      scanIdentifiers(ast, (name) => checkIdentifierName(name, rel))
+    } catch (e) {
+      fail(`semantic gate parse error ${rel}: ${e.message}`)
     }
   }
-  shimStats = { shimFiles, unregistered: unregistered.length, unregisteredIds: unregistered }
-  if (unregistered.length) fail(`shim modules not in shim-whitelist.json: ${unregistered.join(", ")}`)
+}
+if (syntheticHits.length) fail(`synthetic identifiers remain: ${syntheticHits.slice(0, 10).join(", ")}`)
+stats.semantic = {
+  filesScanned: semanticFileCount,
+  parsedScripts,
+  legacyFilenames: legacyFilenameHits.length,
+  nonCanonicalViewDirs: nonCanonicalViewDirs.length,
+  syntheticIdentifiers: syntheticHits.length
 }
 // 9.6 Dist CSS reference integrity: every CSS href in dist/index.html must exist on disk (replaces the flaky "≥152 chunk CSS files" heuristic).
 const distIndex = path.join(ROOT, "dist/index.html")

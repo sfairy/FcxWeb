@@ -2,7 +2,7 @@
 <div>
   <a-card style="min-height: 400px">
     <a-space class="operator">
-      <a-button type="primary" @click="(event267) => { RegisterVisible=true,isEdit=false; }">
+      <a-button type="primary" @click="(clickEvent) => { RegisterVisible=true,isEdit=false; }">
         <a-icon type="plus">
         </a-icon>
         {{ " "+$t("dataModel.opcuaModel.AddNodeID") }}</a-button>
@@ -12,7 +12,7 @@
             </a-icon>
             {{ " "+$t("dataModel.opcuaModel.ImportNodeID") }}</a-button>
           </a-upload>
-          <a-button type="default" @click="(event269) => (onBlackCLK())">
+          <a-button type="default" @click="(clickEvent2) => (onBlackCLK())">
             <a-icon type="backward">
             </a-icon>
             {{ " "+$t("dataModel.opcuaModel.Back") }}</a-button>
@@ -33,99 +33,99 @@
                 </a-space>
                 <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
                   <a-table :pagination="pagination" rowKey="name" :columns="registerGroupColumns" :data-source="registerGroupDataSource" class="ant-table-tbody">
-                    <template v-for="(event311, event312) in registerGroupColumns">
+                    <template v-for="(vforEvent, vforEvent2) in registerGroupColumns">
                       <template>
-                        <span :key="event312">
-                          {{ $t(event311.slotName) }}</span>
+                        <span :key="vforEvent2">
+                          {{ $t(vforEvent.slotName) }}</span>
                         </template>
                       </template>
-                      <template #filterDropdown="slotProps">
+                      <template #filterDropdown="slotScope">
                         <div style="padding: 8px">
-                          <a-input :placeholder="'Search '.concat(slotProps.column.dataIndex)" :value="(slotProps.selectedKeys || [])[0]" v-ant-ref="function(event283){return searchInput=event283;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(event285) => (slotProps.setSelectedKeys([event285.target.value]))" @pressEnter="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
+                          <a-input :placeholder="'Search '.concat(slotScope.column.dataIndex)" :value="(slotScope.selectedKeys || [])[0]" v-ant-ref="function(vantrefEvent){return searchInput=vantrefEvent;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(changeEvent) => (slotScope.setSelectedKeys([changeEvent.target.value]))" @pressEnter="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
                           </a-input>
-                          <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
+                          <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
                             {{ " "+$t("readData.Search")+" " }}</a-button>
-                            <a-button size="small" style="width: 90px" @click="() => (handleReset(slotProps.clearFilters))">
+                            <a-button size="small" style="width: 90px" @click="() => (handleReset(slotScope.clearFilters))">
                               {{ " "+$t("readData.Reset")+" " }}</a-button>
                             </div>
                           </template>
-                          <template #filterIcon="slotProps">
-                            <a-icon :style="{color:slotProps?'#108ee9':void 0}" type="search">
+                          <template #filterIcon="slotScope">
+                            <a-icon :style="{color:slotScope?'#108ee9':void 0}" type="search">
                             </a-icon>
                           </template>
-                          <template #name="slotProps">
+                          <template #name="slotScope">
                             <template v-if="searchText&&searchedColumn==='name'">
                               <span>
-                                <template v-for="(event297, event298) in slotProps.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
-                                  <template v-if="event297.toLowerCase()===searchText.toLowerCase()">
-                                    <mark :key="event298" class="highlight">
-                                      {{ $t(event297) }}</mark>
+                                <template v-for="(vforEvent3, vforEvent4) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
+                                  <template v-if="vforEvent3.toLowerCase()===searchText.toLowerCase()">
+                                    <mark :key="vforEvent4" class="highlight">
+                                      {{ $t(vforEvent3) }}</mark>
                                     </template>
                                     <template v-else>
-                                      {{ $t(event297) }}</template>
+                                      {{ $t(vforEvent3) }}</template>
                                     </template>
                                   </span>
                                 </template>
                                 <template v-else>
-                                  {{ " "+$t(slotProps)+" " }}</template>
+                                  {{ " "+$t(slotScope)+" " }}</template>
                                 </template>
-                                <template #NodeIDDataType="slotProps">
-                                  <template v-if="1==slotProps.text">
+                                <template #NodeIDDataType="slotScope">
+                                  <template v-if="1==slotScope.text">
                                     <span>
                                       Boolean</span>
                                     </template>
                                     <template v-else>
-                                      <template v-if="2==slotProps.text">
+                                      <template v-if="2==slotScope.text">
                                         <span>
                                           SByte</span>
                                         </template>
                                         <template v-else>
-                                          <template v-if="3==slotProps.text">
+                                          <template v-if="3==slotScope.text">
                                             <span>
                                               Byte</span>
                                             </template>
                                             <template v-else>
-                                              <template v-if="4==slotProps.text">
+                                              <template v-if="4==slotScope.text">
                                                 <span>
                                                   Int16</span>
                                                 </template>
                                                 <template v-else>
-                                                  <template v-if="5==slotProps.text">
+                                                  <template v-if="5==slotScope.text">
                                                     <span>
                                                       UInt16</span>
                                                     </template>
                                                     <template v-else>
-                                                      <template v-if="6==slotProps.text">
+                                                      <template v-if="6==slotScope.text">
                                                         <span>
                                                           Int32</span>
                                                         </template>
                                                         <template v-else>
-                                                          <template v-if="7==slotProps.text">
+                                                          <template v-if="7==slotScope.text">
                                                             <span>
                                                               UInt32</span>
                                                             </template>
                                                             <template v-else>
-                                                              <template v-if="8==slotProps.text">
+                                                              <template v-if="8==slotScope.text">
                                                                 <span>
                                                                   Int64</span>
                                                                 </template>
                                                                 <template v-else>
-                                                                  <template v-if="9==slotProps.text">
+                                                                  <template v-if="9==slotScope.text">
                                                                     <span>
                                                                       UInt64</span>
                                                                     </template>
                                                                     <template v-else>
-                                                                      <template v-if="10==slotProps.text">
+                                                                      <template v-if="10==slotScope.text">
                                                                         <span>
                                                                           Float</span>
                                                                         </template>
                                                                         <template v-else>
-                                                                          <template v-if="11==slotProps.text">
+                                                                          <template v-if="11==slotScope.text">
                                                                             <span>
                                                                               Double</span>
                                                                             </template>
                                                                             <template v-else>
-                                                                              <template v-if="12==slotProps.text">
+                                                                              <template v-if="12==slotScope.text">
                                                                                 <span>
                                                                                   String</span>
                                                                                 </template>
@@ -143,18 +143,18 @@
                                                             </template>
                                                           </template>
                                                         </template>
-                                                        <template #auth="slotProps">
-                                                          <template v-if="'ReadOnly'==slotProps">
+                                                        <template #auth="slotScope">
+                                                          <template v-if="'ReadOnly'==slotScope">
                                                             <span>
                                                               ReadOnly</span>
                                                             </template>
                                                             <template v-else>
-                                                              <template v-if="'ReadWrite'==slotProps">
+                                                              <template v-if="'ReadWrite'==slotScope">
                                                                 <span>
                                                                   ReadWrite</span>
                                                                 </template>
                                                                 <template v-else>
-                                                                  <template v-if="'WriteOnly'==slotProps">
+                                                                  <template v-if="'WriteOnly'==slotScope">
                                                                     <span>
                                                                       WriteOnly</span>
                                                                     </template>
@@ -163,15 +163,15 @@
                                                                   </template>
                                                                 </template>
                                                               </template>
-                                                              <template #action="slotProps">
+                                                              <template #action="slotScope">
                                                                 <div class="editable-row-operations">
                                                                   <span>
-                                                                    <a @click="() => (edit(slotIndex))">
+                                                                    <a @click="() => (edit(slotData))">
                                                                       <a-icon type="edit">
                                                                       </a-icon>
                                                                       {{ " "+$t("dataModel.opcuaModel.NodeIDEdit") }}</a>
                                                                     </span>
-                                                                    <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event309) => (deleteRecord(slotIndex.uuid,slotIndex.muid))">
+                                                                    <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData.uuid,slotData.muid))">
                                                                       <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                                       </a-icon>
                                                                       <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -392,29 +392,26 @@
                                                                                                                                 <a-button key="submit" :style="{marginRight:'8px'}" type="primary" @click="AddNodeId">
                                                                                                                                   {{ " "+$t("component.deviceDataModel.submit")+" " }}</a-button>
                                                                                                                                 </template>
-                                                                                                                                <a-button key="back" @click="(event315) => { RegisterVisible=false; }">
+                                                                                                                                <a-button key="back" @click="(clickEvent3) => { RegisterVisible=false; }">
                                                                                                                                   {{ " "+$t("component.deviceDataModel.cancel")+" " }}</a-button>
                                                                                                                                 </div>
                                                                                                                               </a-drawer>
                                                                                                                             </div>
 </template>
 
-<script>import * as module_120 from "@/utils/modules/2909.js";
-import * as module_121 from "@/utils/runtime/c7eb.js";
-import * as module_122 from "@/utils/modules/53ca.js";
-import * as module_123 from "@/utils/runtime/1da1.js";
-import * as module_124 from "@/api/services/8448.js";
-import * as module_125 from "@/constants/routes.js";
-import * as module_126 from "@/utils/modules/e39e.js";
-import * as module_129 from "@/utils/modules/2877.js";
-import * as __inline_8448 from "@/api/services/8448.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_bb1f from "@/constants/modules/bb1f.js";
-var list127 = [];
+<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import typeofValue from "@babel/runtime/helpers/esm/typeof";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as opcuaApi from "@/api/services/opcuaApi.js";
+import * as routes from "@/constants/routes.js";
+import * as excelExportUtils from "@/utils/modules/excelExportUtils.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+var itemList = [];
 export default {
   name: "OpcuaModelNodeID",
   data: function () {
-    var vm145 = this;
+    var componentInstance = this;
     return {
       isEdit: false,
       pagination: {
@@ -427,8 +424,8 @@ export default {
         "权限(ReadOnly,ReadWrite)": "auth",
         "类型": {
           field: "type",
-          callback: function (param147) {
-            switch (param147) {
+          callback: function (value) {
+            switch (value) {
               case "1":
                 return "Boolean";
               case "2":
@@ -460,8 +457,8 @@ export default {
         "转换关系": "conversionExpression",
         "是否告警(是,否)": {
           field: "alarm",
-          callback: function (param149) {
-            switch (param149) {
+          callback: function (itemValue) {
+            switch (itemValue) {
               case 0:
                 return "否";
               case 1:
@@ -471,8 +468,8 @@ export default {
         },
         "告警等级(提示、次要、重要、紧急、致命)": {
           field: "alarmLevel",
-          callback: function (param151) {
-            switch (param151) {
+          callback: function (currentValue) {
+            switch (currentValue) {
               case 0:
                 return "提示";
               case 1:
@@ -490,8 +487,8 @@ export default {
         "告警消除消息": "AlarmClearMessage",
         "是否存储(是,否)": {
           field: "record",
-          callback: function (param153) {
-            switch (param153) {
+          callback: function (fieldValue) {
+            switch (fieldValue) {
               case 0:
                 return "否";
               case 1:
@@ -501,8 +498,8 @@ export default {
         },
         "存储类型(变化存储、定时存储、即时存储)": {
           field: "RecordType",
-          callback: function (param155) {
-            switch (param155) {
+          callback: function (entryValue) {
+            switch (entryValue) {
               case 0:
                 return "变化存储";
               case 1:
@@ -523,12 +520,12 @@ export default {
         " value ": " utf- 8 "
       }]],
       exportName: "opcua数据模板",
-      localUpgradeUrl: module_125.LOCALUPGATEDATAMODEL + "/" + this.$route.params.uid,
+      localUpgradeUrl: routes.LOCALUPGATEDATAMODEL + "/" + this.$route.params.uid,
       searchText: "",
       searchInput: null,
       searchedColumn: "",
       DataRecordType: 0,
-      importUrl: module_125.ImportNodeID + "/" + this.$route.params.uid,
+      importUrl: routes.ImportNodeID + "/" + this.$route.params.uid,
       registerGroupListTable: true,
       error: "",
       NodeIDAccessLevel: [],
@@ -556,12 +553,12 @@ export default {
         },
         width: "15%",
         dataIndex: "name",
-        onFilter: function (param157, param158) {
-          return param158.name.toString().toLowerCase().includes(param157.toLowerCase());
+        onFilter: function (toLowerCaseValue, recordData) {
+          return recordData.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
         },
-        onFilterDropdownVisibleChange: function (param161) {
-          param161 && setTimeout(function () {
-            vm145.searchInput.focus();
+        onFilterDropdownVisibleChange: function (dataValue) {
+          dataValue && setTimeout(function () {
+            componentInstance.searchInput.focus();
           }, 0);
         }
       }, {
@@ -598,7 +595,7 @@ export default {
           customRender: "action"
         }
       }],
-      dataSource: list127,
+      dataSource: itemList,
       registerGroupDataSource: [],
       selectedRows: []
     };
@@ -615,60 +612,60 @@ export default {
   },
   methods: {
     handleExport: function () {
-      var vm163 = this;
-      return module_123.a(module_121.a().mark(function fn165() {
-        var local166;
-        return module_121.a().wrap(function (param169) {
-          for (;;) switch (param169.prev = param169.next) {
+      var componentInstance2 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        var localValue;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return local166 = vm163.registerGroupDataSource.map(function (param171) {
-                var record172 = {};
-                for (var local173 in vm163.json_fields_cn) {
-                  var local174 = vm163.json_fields_cn[local173];
-                  if ("string" == typeof local174) record172[local173] = param171[local174];else {
-                    if ("object" === module_122.a(local174) && local174.field) {
-                      var local175 = param171[local174.field];
-                      local174.callback ? record172[local173] = local174.callback(local175) : record172[local173] = local175;
+              return localValue = componentInstance2.registerGroupDataSource.map(function (item) {
+                var resultRecord = {};
+                for (var localValue2 in componentInstance2.json_fields_cn) {
+                  var localValue2Value = componentInstance2.json_fields_cn[localValue2];
+                  if ("string" == typeof localValue2Value) resultRecord[localValue2] = item[localValue2Value];else {
+                    if ("object" === typeofValue(localValue2Value) && localValue2Value.field) {
+                      var memberValue = item[localValue2Value.field];
+                      localValue2Value.callback ? resultRecord[localValue2] = localValue2Value.callback(memberValue) : resultRecord[localValue2] = memberValue;
                     }
                   }
                 }
-                return record172;
-              }), param169.next = 3, module_126.b(local166, vm163.json_fields_cn, vm163.exportName, "", false);
+                return resultRecord;
+              }), prevValue.next = 3, excelExportUtils.cloneExportDescriptor(localValue, componentInstance2.json_fields_cn, componentInstance2.exportName, "", false);
             case 3:
             case "end":
-              return param169.stop();
+              return prevValue.stop();
           }
-        }, fn165);
+        }, resolveValue);
       }))();
     },
-    isSpec: function (param181) {
-      return /[~!@#$%^&*<>|'-]/gi.test(param181);
+    isSpec: function (optionValue) {
+      return /[~!@#$%^&*<>|'-]/gi.test(optionValue);
     },
-    isValidateTxtNonSpec: function (param183, param184, param185) {
-      if (null != param184 && "" !== param184) {
-        var local186 = param184.charAt(0);
-        this.isSpec(param184) || -1 !== param184.indexOf(" ") || !isNaN(parseFloat(local186)) && isFinite(local186) ? param185(new Error(this.$t("status.noSpecialCharOrSpace"))) : param185();
-      } else param185();
+    isValidateTxtNonSpec: function (inputValue, charAtValue, resultValue) {
+      if (null != charAtValue && "" !== charAtValue) {
+        var charAtValue2 = charAtValue.charAt(0);
+        this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? resultValue(new Error(this.$t("status.noSpecialCharOrSpace"))) : resultValue();
+      } else resultValue();
     },
-    localUpgradeCharge: function (param191) {
-      if (this.dataSource = [], this.messageShowLoad = true, "done" === param191.file.status) {
+    localUpgradeCharge: function (fileValue) {
+      if (this.dataSource = [], this.messageShowLoad = true, "done" === fileValue.file.status) {
         this.$message.destroy();
-        var local192 = param191.file.response;
-        local192.Code == 0 ? (this.$message.success("".concat(param191.file.name, " ") + this.$t("dataModel.importSuccess")), this.NodeIdList()) : -2 == local192.Code ? this.$message.error("".concat(param191.file.name, " ") + this.$t("dataModel.FormatError")) : this.$message.error("".concat(param191.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
-      } else param191.file.status;
+        var responseValue = fileValue.file.response;
+        responseValue.Code == 0 ? (this.$message.success("".concat(fileValue.file.name, " ") + this.$t("dataModel.importSuccess")), this.NodeIdList()) : -2 == responseValue.Code ? this.$message.error("".concat(fileValue.file.name, " ") + this.$t("dataModel.FormatError")) : this.$message.error("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
+      } else fileValue.file.status;
       this.messageShowLoad = false;
     },
-    handleSearch: function (param195, param196, param197) {
-      param196();
-      this.searchText = param195[0];
-      this.searchedColumn = param197;
+    handleSearch: function (selectedValue, cellValue, rowValue) {
+      cellValue();
+      this.searchText = selectedValue[0];
+      this.searchedColumn = rowValue;
     },
-    handleReset: function (param201) {
-      param201();
+    handleReset: function (payloadValue) {
+      payloadValue();
       this.searchText = "";
     },
-    chargeDataRecordType: function (param203) {
-      this.DataRecordType = parseInt(param203);
+    chargeDataRecordType: function (valueA) {
+      this.DataRecordType = parseInt(valueA);
     },
     beforeUpload: function () {
       this.$message.loading({
@@ -677,16 +674,16 @@ export default {
         duration: 0
       });
     },
-    nodeidImport: function (param205) {
+    nodeidImport: function (fileValue2) {
       this.dataSource = [];
-      var vm206 = this;
-      if (this.messageShowLoad = true, "done" === param205.file.status) {
-        var local207 = param205.file.response;
-        vm206.$message.destroy();
-        local207.Code == 0 ? (this.NodeIdList(), this.$message.success(this.$t("dataModel.opcuaModel.ImportNodeIDSuccess")), setTimeout(function () {
-          vm206.$message.destroy();
+      var componentInstance3 = this;
+      if (this.messageShowLoad = true, "done" === fileValue2.file.status) {
+        var responseValue2 = fileValue2.file.response;
+        componentInstance3.$message.destroy();
+        responseValue2.Code == 0 ? (this.NodeIdList(), this.$message.success(this.$t("dataModel.opcuaModel.ImportNodeIDSuccess")), setTimeout(function () {
+          componentInstance3.$message.destroy();
         }, 1000)) : (this.$message.error(this.$t("dataModel.opcuaModel.ImportNodeIDFailed")), setTimeout(function () {
-          vm206.$message.destroy();
+          componentInstance3.$message.destroy();
         }, 1000));
       }
       this.messageShowLoad = false;
@@ -694,158 +691,158 @@ export default {
     onClose: function () {
       this.RegisterVisible = false;
     },
-    edit: function (param211) {
-      var vm212 = this;
+    edit: function (recordItem) {
+      var componentInstance4 = this;
       this.isEdit = true;
       this.RegisterVisible = true;
-      this.editingKey = param211.uuid;
-      this.alarmStatus = param211.alarm;
-      this.recordStatus = param211.record;
+      this.editingKey = recordItem.uuid;
+      this.alarmStatus = recordItem.alarm;
+      this.recordStatus = recordItem.record;
       this.ShowRegisterLoading = true;
-      this.DataRecordType = param211.RecordType;
-      param211.recordInterval == 0 && (param211.recordInterval = 1);
+      this.DataRecordType = recordItem.RecordType;
+      recordItem.recordInterval == 0 && (recordItem.recordInterval = 1);
       setTimeout(function () {
-        vm212.RegisterForm.setFieldsValue({
-          NodeIDName: param211.name,
-          NodeIDPath: param211.NodeIDPath,
-          NodeIDDataType: param211.type,
-          NodeIDAccessLevel: param211.auth,
-          dataUnit: param211.unit,
-          NodeIDDec: param211.Description,
-          ConversionExpression: param211.conversionExpression
+        componentInstance4.RegisterForm.setFieldsValue({
+          NodeIDName: recordItem.name,
+          NodeIDPath: recordItem.NodeIDPath,
+          NodeIDDataType: recordItem.type,
+          NodeIDAccessLevel: recordItem.auth,
+          dataUnit: recordItem.unit,
+          NodeIDDec: recordItem.Description,
+          ConversionExpression: recordItem.conversionExpression
         });
-        param211.alarm == 1 ? vm212.RegisterForm.setFieldsValue({
-          dataAlarm: param211.alarm.toString(),
-          AlarmLevel: param211.alarmLevel.toString(),
-          dataRecord: param211.record.toString(),
-          AlarmMessage: param211.AlarmMessage,
-          AlarmClearMessage: param211.AlarmClearMessage
-        }) : param211.record == 1 ? vm212.RegisterForm.setFieldsValue({
-          dataAlarm: param211.alarm.toString(),
-          dataRecord: param211.record.toString(),
-          dataRecordType: param211.RecordType.toString(),
-          dataRecordChargeValue: param211.RecordDataCharge.toString(),
-          dataRecordTime: param211.recordInterval.toString()
-        }) : vm212.RegisterForm.setFieldsValue({
-          dataRecord: param211.record.toString(),
-          dataAlarm: param211.alarm.toString()
+        recordItem.alarm == 1 ? componentInstance4.RegisterForm.setFieldsValue({
+          dataAlarm: recordItem.alarm.toString(),
+          AlarmLevel: recordItem.alarmLevel.toString(),
+          dataRecord: recordItem.record.toString(),
+          AlarmMessage: recordItem.AlarmMessage,
+          AlarmClearMessage: recordItem.AlarmClearMessage
+        }) : recordItem.record == 1 ? componentInstance4.RegisterForm.setFieldsValue({
+          dataAlarm: recordItem.alarm.toString(),
+          dataRecord: recordItem.record.toString(),
+          dataRecordType: recordItem.RecordType.toString(),
+          dataRecordChargeValue: recordItem.RecordDataCharge.toString(),
+          dataRecordTime: recordItem.recordInterval.toString()
+        }) : componentInstance4.RegisterForm.setFieldsValue({
+          dataRecord: recordItem.record.toString(),
+          dataAlarm: recordItem.alarm.toString()
         });
-        vm212.ShowRegisterLoading = false;
+        componentInstance4.ShowRegisterLoading = false;
       }, 500);
       this.editVisible = true;
     },
     save: function () {
-      var vm215 = this;
-      this.RegisterForm.validateFields(function (param217) {
-        if (!param217) {
-          var record218 = {
-            uuid: vm215.editingKey,
-            muid: vm215.$route.params.uid,
+      var componentInstance5 = this;
+      this.RegisterForm.validateFields(function (valueB) {
+        if (!valueB) {
+          var uuidRecord = {
+            uuid: componentInstance5.editingKey,
+            muid: componentInstance5.$route.params.uid,
             data: {
-              name: vm215.RegisterForm.getFieldValue("NodeIDName"),
-              NodeIDPath: vm215.RegisterForm.getFieldValue("NodeIDPath"),
-              auth: vm215.RegisterForm.getFieldValue("NodeIDAccessLevel"),
-              type: vm215.RegisterForm.getFieldValue("NodeIDDataType"),
-              unit: vm215.RegisterForm.getFieldValue("dataUnit"),
-              conversionExpression: vm215.RegisterForm.getFieldValue("ConversionExpression"),
-              alarm: parseInt(vm215.RegisterForm.getFieldValue("dataAlarm")),
-              record: parseInt(vm215.RegisterForm.getFieldValue("dataRecord")),
-              Description: vm215.RegisterForm.getFieldValue("NodeIDDec")
+              name: componentInstance5.RegisterForm.getFieldValue("NodeIDName"),
+              NodeIDPath: componentInstance5.RegisterForm.getFieldValue("NodeIDPath"),
+              auth: componentInstance5.RegisterForm.getFieldValue("NodeIDAccessLevel"),
+              type: componentInstance5.RegisterForm.getFieldValue("NodeIDDataType"),
+              unit: componentInstance5.RegisterForm.getFieldValue("dataUnit"),
+              conversionExpression: componentInstance5.RegisterForm.getFieldValue("ConversionExpression"),
+              alarm: parseInt(componentInstance5.RegisterForm.getFieldValue("dataAlarm")),
+              record: parseInt(componentInstance5.RegisterForm.getFieldValue("dataRecord")),
+              Description: componentInstance5.RegisterForm.getFieldValue("NodeIDDec")
             }
           };
-          record218.data.alarm == 1 && (record218.data.alarmLevel = parseInt(vm215.RegisterForm.getFieldValue("AlarmLevel")), record218.data.AlarmMessage = vm215.RegisterForm.getFieldValue("AlarmMessage"), record218.data.AlarmClearMessage = vm215.RegisterForm.getFieldValue("AlarmClearMessage"));
-          record218.data.record == 1 && (record218.data.recordInterval = parseInt(vm215.RegisterForm.getFieldValue("dataRecordTime")), record218.data.RecordType = parseInt(vm215.RegisterForm.getFieldValue("dataRecordType")), record218.data.recordInterval = parseInt(vm215.RegisterForm.getFieldValue("dataRecordTime")), record218.data.RecordDataCharge = vm215.RegisterForm.getFieldValue("dataRecordChargeValue") ? vm215.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
-          var local219 = vm215;
-          module_124.f(record218).then(function (param223) {
-            if (param223.data.code == 2002) {
-              var local224 = module_120.a(local219.registerGroupDataSource),
-                local225 = local224.filter(function (param229) {
-                  return local219.editingKey === param229.uuid;
+          uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstance5.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstance5.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstance5.RegisterForm.getFieldValue("AlarmClearMessage"));
+          uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstance5.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstance5.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstance5.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstance5.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstance5.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
+          var localValue3 = componentInstance5;
+          opcuaApi.opcuaModelNodeIDEdit(uuidRecord).then(function (response2) {
+            if (response2.data.code == 2002) {
+              var computedValue = toConsumableArray(localValue3.registerGroupDataSource),
+                memberValue2 = computedValue.filter(function (item2) {
+                  return localValue3.editingKey === item2.uuid;
                 })[0];
-              local225 && (local225.name = local219.RegisterForm.getFieldValue("NodeIDName"), local225.NodeIDPath = local219.RegisterForm.getFieldValue("NodeIDPath"), local225.auth = local219.RegisterForm.getFieldValue("NodeIDAccessLevel"), local225.type = local219.RegisterForm.getFieldValue("NodeIDDataType"), local225.unit = local219.RegisterForm.getFieldValue("dataUnit"), local225.Description = local219.RegisterForm.getFieldValue("NodeIDDec"), local225.conversionExpression = local219.RegisterForm.getFieldValue("ConversionExpression"), local225.alarm = parseInt(local219.RegisterForm.getFieldValue("dataAlarm")), local225.alarmLevel = parseInt(local219.RegisterForm.getFieldValue("AlarmLevel")), local225.AlarmMessage = local219.RegisterForm.getFieldValue("AlarmMessage"), local225.AlarmClearMessage = local219.RegisterForm.getFieldValue("AlarmClearMessage"), local225.record = parseInt(local219.RegisterForm.getFieldValue("dataRecord")), local225.RecordType = parseInt(local219.RegisterForm.getFieldValue("dataRecordType")), local225.recordInterval = parseInt(local219.RegisterForm.getFieldValue("dataRecordTime")), local225.RecordDataCharge = local219.RegisterForm.getFieldValue("dataRecordChargeValue") ? local219.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", local219.registerGroupDataSource = local224);
-              local219.$message.success(local219.$t("dataModel.saveSuccess"));
-              local219.RegisterVisible = false;
-            } else local219.$message.error(local219.$t("dataModel.saveFailed"));
+              memberValue2 && (memberValue2.name = localValue3.RegisterForm.getFieldValue("NodeIDName"), memberValue2.NodeIDPath = localValue3.RegisterForm.getFieldValue("NodeIDPath"), memberValue2.auth = localValue3.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValue2.type = localValue3.RegisterForm.getFieldValue("NodeIDDataType"), memberValue2.unit = localValue3.RegisterForm.getFieldValue("dataUnit"), memberValue2.Description = localValue3.RegisterForm.getFieldValue("NodeIDDec"), memberValue2.conversionExpression = localValue3.RegisterForm.getFieldValue("ConversionExpression"), memberValue2.alarm = parseInt(localValue3.RegisterForm.getFieldValue("dataAlarm")), memberValue2.alarmLevel = parseInt(localValue3.RegisterForm.getFieldValue("AlarmLevel")), memberValue2.AlarmMessage = localValue3.RegisterForm.getFieldValue("AlarmMessage"), memberValue2.AlarmClearMessage = localValue3.RegisterForm.getFieldValue("AlarmClearMessage"), memberValue2.record = parseInt(localValue3.RegisterForm.getFieldValue("dataRecord")), memberValue2.RecordType = parseInt(localValue3.RegisterForm.getFieldValue("dataRecordType")), memberValue2.recordInterval = parseInt(localValue3.RegisterForm.getFieldValue("dataRecordTime")), memberValue2.RecordDataCharge = localValue3.RegisterForm.getFieldValue("dataRecordChargeValue") ? localValue3.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", localValue3.registerGroupDataSource = computedValue);
+              localValue3.$message.success(localValue3.$t("dataModel.saveSuccess"));
+              localValue3.RegisterVisible = false;
+            } else localValue3.$message.error(localValue3.$t("dataModel.saveFailed"));
           });
         }
       });
     },
     NodeIdList: function () {
       this.messageShowLoad = true;
-      var record231 = {
+      var muidRecord = {
         muid: this.$route.params.uid
       };
       this.RegisterVisible = false;
-      var vm232 = this;
-      vm232.registerGroupDataSource = [];
-      module_124.g(record231).then(function (param235) {
-        vm232.messageShowLoad = false;
-        param235.data.code == 0 && (vm232.registerGroupDataSource = param235.data.list);
+      var componentInstance6 = this;
+      componentInstance6.registerGroupDataSource = [];
+      opcuaApi.opcuaModelNodeIDList(muidRecord).then(function (response3) {
+        componentInstance6.messageShowLoad = false;
+        response3.data.code == 0 && (componentInstance6.registerGroupDataSource = response3.data.list);
       }).catch(function () {
-        vm232.messageShowLoad = false;
-        vm232.$message.error(vm232.$t("loginPage.serverError"), 3);
+        componentInstance6.messageShowLoad = false;
+        componentInstance6.$message.error(componentInstance6.$t("loginPage.serverError"), 3);
       });
     },
     AddNodeId: function () {
-      var vm237 = this;
-      this.RegisterForm.validateFields(function (param239) {
-        if (!param239) {
-          vm237.messageShowLoad = true;
-          var record240 = {
-            muid: vm237.$route.params.uid,
+      var componentInstance7 = this;
+      this.RegisterForm.validateFields(function (valueC) {
+        if (!valueC) {
+          componentInstance7.messageShowLoad = true;
+          var muidRecord2 = {
+            muid: componentInstance7.$route.params.uid,
             modeltype: 3,
-            name: vm237.RegisterForm.getFieldValue("NodeIDName"),
-            NodeIDPath: vm237.RegisterForm.getFieldValue("NodeIDPath"),
-            auth: vm237.RegisterForm.getFieldValue("NodeIDAccessLevel"),
-            type: vm237.RegisterForm.getFieldValue("NodeIDDataType"),
-            unit: vm237.RegisterForm.getFieldValue("dataUnit"),
-            conversionExpression: vm237.RegisterForm.getFieldValue("ConversionExpression"),
-            alarm: parseInt(vm237.RegisterForm.getFieldValue("dataAlarm")),
-            alarmLevel: parseInt(vm237.RegisterForm.getFieldValue("AlarmLevel")),
-            AlarmMessage: vm237.RegisterForm.getFieldValue("AlarmMessage"),
-            AlarmClearMessage: vm237.RegisterForm.getFieldValue("AlarmClearMessage"),
-            record: parseInt(vm237.RegisterForm.getFieldValue("dataRecord")),
-            RecordType: vm237.RegisterForm.getFieldValue("dataRecordType") ? parseInt(vm237.RegisterForm.getFieldValue("dataRecordType")) : 0,
-            recordInterval: vm237.RegisterForm.getFieldValue("dataRecordTime") ? parseInt(vm237.RegisterForm.getFieldValue("dataRecordTime")) : 0,
-            RecordDataCharge: vm237.RegisterForm.getFieldValue("dataRecordChargeValue") ? vm237.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "",
-            Description: vm237.RegisterForm.getFieldValue("NodeIDDec")
+            name: componentInstance7.RegisterForm.getFieldValue("NodeIDName"),
+            NodeIDPath: componentInstance7.RegisterForm.getFieldValue("NodeIDPath"),
+            auth: componentInstance7.RegisterForm.getFieldValue("NodeIDAccessLevel"),
+            type: componentInstance7.RegisterForm.getFieldValue("NodeIDDataType"),
+            unit: componentInstance7.RegisterForm.getFieldValue("dataUnit"),
+            conversionExpression: componentInstance7.RegisterForm.getFieldValue("ConversionExpression"),
+            alarm: parseInt(componentInstance7.RegisterForm.getFieldValue("dataAlarm")),
+            alarmLevel: parseInt(componentInstance7.RegisterForm.getFieldValue("AlarmLevel")),
+            AlarmMessage: componentInstance7.RegisterForm.getFieldValue("AlarmMessage"),
+            AlarmClearMessage: componentInstance7.RegisterForm.getFieldValue("AlarmClearMessage"),
+            record: parseInt(componentInstance7.RegisterForm.getFieldValue("dataRecord")),
+            RecordType: componentInstance7.RegisterForm.getFieldValue("dataRecordType") ? parseInt(componentInstance7.RegisterForm.getFieldValue("dataRecordType")) : 0,
+            recordInterval: componentInstance7.RegisterForm.getFieldValue("dataRecordTime") ? parseInt(componentInstance7.RegisterForm.getFieldValue("dataRecordTime")) : 0,
+            RecordDataCharge: componentInstance7.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstance7.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "",
+            Description: componentInstance7.RegisterForm.getFieldValue("NodeIDDec")
           };
-          vm237.RegisterVisible = false;
-          var local241 = vm237;
-          module_124.d(record240).then(function (param245) {
-            local241.messageShowLoad = false;
-            param245.data.code == 2002 ? (local241.NodeIdList(), local241.$message.success(local241.$t("dataModel.saveSuccess"))) : param245.data.code == 2001 ? local241.$message.error(local241.$t("dataModel.modbusModel.RegisterExist")) : local241.$message.error(local241.$t("dataModel.saveFailed"));
+          componentInstance7.RegisterVisible = false;
+          var localValue4 = componentInstance7;
+          opcuaApi.opcuaModelNodeIDAdd(muidRecord2).then(function (response4) {
+            localValue4.messageShowLoad = false;
+            response4.data.code == 2002 ? (localValue4.NodeIdList(), localValue4.$message.success(localValue4.$t("dataModel.saveSuccess"))) : response4.data.code == 2001 ? localValue4.$message.error(localValue4.$t("dataModel.modbusModel.RegisterExist")) : localValue4.$message.error(localValue4.$t("dataModel.saveFailed"));
           }).catch(function () {
-            local241.messageShowLoad = false;
-            local241.$message.error(local241.$t("loginPage.serverError"), 3);
+            localValue4.messageShowLoad = false;
+            localValue4.$message.error(localValue4.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    deleteRecord: function (param247, param248) {
-      var vm249 = this,
-        record250 = {
-          uuid: param247,
-          muid: param248
+    deleteRecord: function (valueD, valueE) {
+      var componentInstance8 = this,
+        uuidRecord2 = {
+          uuid: valueD,
+          muid: valueE
         };
-      module_124.e(record250).then(function (param255) {
-        param255.data.code == 200 ? (vm249.$message.success(vm249.$t("dataModel.deleteSuccess")), vm249.NodeIdList()) : vm249.$message.error(vm249.$t("dataModel.deleteFailed"));
+      opcuaApi.opcuaModelNodeIDDel(uuidRecord2).then(function (response5) {
+        response5.data.code == 200 ? (componentInstance8.$message.success(componentInstance8.$t("dataModel.deleteSuccess")), componentInstance8.NodeIdList()) : componentInstance8.$message.error(componentInstance8.$t("dataModel.deleteFailed"));
       });
     },
     onBlackCLK: function () {
       this.$router.push("/DeviceModel/OPCUAModel");
     },
-    alarmCharge: function (param257) {
-      this.alarmStatus = parseInt(param257);
-      var vm258 = this;
+    alarmCharge: function (valueF) {
+      this.alarmStatus = parseInt(valueF);
+      var componentInstance9 = this;
       this.$nextTick(function () {
-        vm258.RegisterForm.setFieldsValue({
+        componentInstance9.RegisterForm.setFieldsValue({
           AlarmLevel: "0"
         });
       });
     },
-    recordCharge: function (param261) {
-      this.recordStatus = parseInt(param261);
+    recordCharge: function (valueG) {
+      this.recordStatus = parseInt(valueG);
     }
   }
 };</script>

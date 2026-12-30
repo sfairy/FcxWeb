@@ -26,15 +26,15 @@ type WSConn struct {
 }
 
 // wsUpgrade 执行 WebSocket 握手。
-func wsUpgrade(w http.ResponseWriter, r *http.Request) (*WSConn, error) {
-	if !strings.EqualFold(r.Header.Get("Upgrade"), "websocket") {
+func wsUpgrade(writer http.ResponseWriter, request *http.Request) (*WSConn, error) {
+	if !strings.EqualFold(request.Header.Get("Upgrade"), "websocket") {
 		return nil, errors.New("not a websocket upgrade request")
 	}
-	key := r.Header.Get("Sec-Websocket-Key")
+	key := request.Header.Get("Sec-Websocket-Key")
 	if key == "" {
 		return nil, errors.New("missing Sec-WebSocket-Key")
 	}
-	hj, ok := w.(http.Hijacker)
+	hj, ok := writer.(http.Hijacker)
 	if !ok {
 		return nil, errors.New("hijack unsupported")
 	}
@@ -42,11 +42,11 @@ func wsUpgrade(w http.ResponseWriter, r *http.Request) (*WSConn, error) {
 	if err != nil {
 		return nil, err
 	}
-	h := sha1.Sum([]byte(key + wsGUID))
+	value := sha1.Sum([]byte(key + wsGUID))
 	resp := "HTTP/1.1 101 Switching Protocols\r\n" +
 		"Upgrade: websocket\r\n" +
 		"Connection: Upgrade\r\n" +
-		"Sec-WebSocket-Accept: " + base64.StdEncoding.EncodeToString(h[:]) + "\r\n\r\n"
+		"Sec-WebSocket-Accept: " + base64.StdEncoding.EncodeToString(value[:]) + "\r\n\r\n"
 	if _, err := conn.Write([]byte(resp)); err != nil {
 		conn.Close()
 		return nil, err
@@ -55,34 +55,34 @@ func wsUpgrade(w http.ResponseWriter, r *http.Request) (*WSConn, error) {
 }
 
 // Close 关闭连接。
-func (c *WSConn) Close() error { return c.conn.Close() }
+func (wSConn *WSConn) Close() error { return wSConn.conn.Close() }
 
 // wsWriteFrame 写二进制数据帧（服务端帧不掩码）。
-func wsWriteFrame(c *WSConn, data []byte) error {
+func wsWriteFrame(wSConn *WSConn, data []byte) error {
 	hdr := []byte{0x82} // FIN + binary
-	n := len(data)
+	count := len(data)
 	switch {
-	case n < 126:
-		hdr = append(hdr, byte(n))
-	case n < 65536:
-		hdr = append(hdr, 126, byte(n>>8), byte(n))
+	case count < 126:
+		hdr = append(hdr, byte(count))
+	case count < 65536:
+		hdr = append(hdr, 126, byte(count>>8), byte(count))
 	default:
 		tmp := make([]byte, 8)
-		binary.BigEndian.PutUint64(tmp, uint64(n))
+		binary.BigEndian.PutUint64(tmp, uint64(count))
 		hdr = append(hdr, 127)
 		hdr = append(hdr, tmp...)
 	}
-	if _, err := c.conn.Write(hdr); err != nil {
+	if _, err := wSConn.conn.Write(hdr); err != nil {
 		return err
 	}
-	_, err := c.conn.Write(data)
+	_, err := wSConn.conn.Write(data)
 	return err
 }
 
 // wsReadClose 读取并处理控制帧；返回 err 表示连接应终止。
 // 服务端在写循环中周期调用以感知客户端关闭。
-func wsReadClose(c *WSConn) error {
-	b0, err := c.br.ReadByte()
+func wsReadClose(wSConn *WSConn) error {
+	b0, err := wSConn.br.ReadByte()
 	if err != nil {
 		return err
 	}

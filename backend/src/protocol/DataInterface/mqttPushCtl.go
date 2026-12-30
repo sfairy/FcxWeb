@@ -49,52 +49,52 @@ type MqttPushCtl struct {
 }
 
 // MqttClientConnect 建立到 Broker 的连接（失败时按重试间隔退避）。
-func (c *MqttPushCtl) MqttClientConnect(ctx context.Context) error {
-	host := strings.TrimSpace(c.Host)
+func (mqttPushCtl *MqttPushCtl) MqttClientConnect(ctx context.Context) error {
+	host := strings.TrimSpace(mqttPushCtl.Host)
 	if host == "" {
 		return errors.New("mqtt: broker host is empty")
 	}
-	port := strings.TrimSpace(c.Port)
+	port := strings.TrimSpace(mqttPushCtl.Port)
 	if port == "" {
 		port = "1883"
 	}
 	broker := fmt.Sprintf("tcp://%s:%s", host, port)
-	clientID := c.ClientID
+	clientID := mqttPushCtl.ClientID
 	if clientID == "" {
 		clientID = "ism_" + randomHex(6)
 	}
 	opts := mqtt.NewClientOptions().
 		AddBroker(broker).
 		SetClientID(clientID).
-		SetUsername(c.User).
-		SetPassword(c.Password).
+		SetUsername(mqttPushCtl.User).
+		SetPassword(mqttPushCtl.Password).
 		SetAutoReconnect(true).
 		SetConnectTimeout(10 * time.Second).
 		SetKeepAlive(30 * time.Second).
 		SetOnConnectHandler(func(mqtt.Client) {
-			c.onMqttConnect()
+			mqttPushCtl.onMqttConnect()
 		}).
 		SetConnectionLostHandler(func(_ mqtt.Client, err error) {
-			c.onConnectionLost(err)
+			mqttPushCtl.onConnectionLost(err)
 		})
-	opts.OnConnect = func(cl mqtt.Client) { c.onMqttConnect() }
+	opts.OnConnect = func(cl mqtt.Client) { mqttPushCtl.onMqttConnect() }
 
-	c.mu.Lock()
-	c.Opts = mqttPushOpts{Broker: broker, ClientID: clientID, Reconnect: 5 * time.Second}
-	c.mu.Unlock()
+	mqttPushCtl.mu.Lock()
+	mqttPushCtl.Opts = mqttPushOpts{Broker: broker, ClientID: clientID, Reconnect: 5 * time.Second}
+	mqttPushCtl.mu.Unlock()
 	mqttPushRuntimeStateMu.Lock()
-	mqttPushRuntimeCtl = c
+	mqttPushRuntimeCtl = mqttPushCtl
 	mqttPushRuntimeStateMu.Unlock()
 
 	client := mqtt.NewClient(opts)
 	if token := client.Connect(); token.Wait() && token.Error() != nil {
-		c.onConnectionLost(token.Error())
+		mqttPushCtl.onConnectionLost(token.Error())
 		return token.Error()
 	}
-	c.mu.Lock()
-	c.client = client
-	c.Connected = true
-	c.mu.Unlock()
+	mqttPushCtl.mu.Lock()
+	mqttPushCtl.client = client
+	mqttPushCtl.Connected = true
+	mqttPushCtl.mu.Unlock()
 
 	go func() {
 		<-ctx.Done()
@@ -103,17 +103,17 @@ func (c *MqttPushCtl) MqttClientConnect(ctx context.Context) error {
 	return nil
 }
 
-func randomHex(n int) string {
-	b := make([]byte, n)
-	if _, err := rand.Read(b); err != nil {
+func randomHex(count int) string {
+	items := make([]byte, count)
+	if _, err := rand.Read(items); err != nil {
 		return "ismclient"
 	}
-	return hex.EncodeToString(b)
+	return hex.EncodeToString(items)
 }
 
 // MqttPushPthread 运行推送线程：循环取点、组包、发布，直至通道关闭。
-func (c *MqttPushCtl) MqttPushPthread(ctx context.Context) error {
-	interval := c.Interval
+func (mqttPushCtl *MqttPushCtl) MqttPushPthread(ctx context.Context) error {
+	interval := mqttPushCtl.Interval
 	if interval <= 0 {
 		interval = time.Second
 	}
@@ -124,27 +124,27 @@ func (c *MqttPushCtl) MqttPushPthread(ctx context.Context) error {
 		case <-ctx.Done():
 			return nil
 		case <-ticker.C:
-			c.publishOnce()
+			mqttPushCtl.publishOnce()
 		}
 	}
 }
 
-func (c *MqttPushCtl) publishOnce() {
-	c.mu.Lock()
-	client := c.client
-	connected := c.Connected
-	c.mu.Unlock()
+func (mqttPushCtl *MqttPushCtl) publishOnce() {
+	mqttPushCtl.mu.Lock()
+	client := mqttPushCtl.client
+	connected := mqttPushCtl.Connected
+	mqttPushCtl.mu.Unlock()
 	if client == nil || !connected || !client.IsConnected() {
 		return
 	}
-	subjects := c.Subjects
+	subjects := mqttPushCtl.Subjects
 	if len(subjects) == 0 {
 		subjects = []string{"/ism/data"}
 	}
-	if len(c.Templates) == 0 {
+	if len(mqttPushCtl.Templates) == 0 {
 		return
 	}
-	for i, tpl := range c.Templates {
+	for i, tpl := range mqttPushCtl.Templates {
 		payload := renderTemplate(tpl)
 		topic := subjects[i%len(subjects)]
 		token := client.Publish(topic, 0, false, payload)
@@ -159,32 +159,32 @@ func (c *MqttPushCtl) publishOnce() {
 }
 
 // onMqttConnect 连接成功回调：重置重试计数并记录状态。
-func (c *MqttPushCtl) onMqttConnect() {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.Connected = true
-	c.Retry = 0
-	c.LastErr = nil
+func (mqttPushCtl *MqttPushCtl) onMqttConnect() {
+	mqttPushCtl.mu.Lock()
+	defer mqttPushCtl.mu.Unlock()
+	mqttPushCtl.Connected = true
+	mqttPushCtl.Retry = 0
+	mqttPushCtl.LastErr = nil
 }
 
 // onConnectionLost 连接断开回调：标记断开并按退避策略重连。
-func (c *MqttPushCtl) onConnectionLost(err error) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.Connected = false
-	c.LastErr = err
-	c.Retry++
+func (mqttPushCtl *MqttPushCtl) onConnectionLost(err error) {
+	mqttPushCtl.mu.Lock()
+	defer mqttPushCtl.mu.Unlock()
+	mqttPushCtl.Connected = false
+	mqttPushCtl.LastErr = err
+	mqttPushCtl.Retry++
 }
 
 // ErrMqttPushClosed 表示 MQTT 推送通道已关闭。
 var ErrMqttPushClosed = errors.New("mqtt push: channel closed")
 
 // UrlPushPthread 运行 URL 推送线程：按间隔取模板并 POST 至配置的 URL。
-func (c *UrlPushCtl) UrlPushPthread(ctx context.Context) error {
-	interval := c.Interval
+func (urlPushCtl *UrlPushCtl) UrlPushPthread(ctx context.Context) error {
+	interval := urlPushCtl.Interval
 	if interval <= 0 {
-		if c.Batch > 0 {
-			interval = time.Duration(c.Batch) * time.Millisecond
+		if urlPushCtl.Batch > 0 {
+			interval = time.Duration(urlPushCtl.Batch) * time.Millisecond
 		} else {
 			interval = time.Second
 		}
@@ -196,20 +196,20 @@ func (c *UrlPushCtl) UrlPushPthread(ctx context.Context) error {
 		case <-ctx.Done():
 			return nil
 		case <-ticker.C:
-			c.pushOnce()
+			urlPushCtl.pushOnce()
 		}
 	}
 }
 
-func (c *UrlPushCtl) pushOnce() {
-	endpoints := c.Endpoints
-	if len(endpoints) == 0 && c.URL != "" {
-		endpoints = []string{c.URL}
+func (urlPushCtl *UrlPushCtl) pushOnce() {
+	endpoints := urlPushCtl.Endpoints
+	if len(endpoints) == 0 && urlPushCtl.URL != "" {
+		endpoints = []string{urlPushCtl.URL}
 	}
-	if len(endpoints) == 0 || len(c.Templates) == 0 {
+	if len(endpoints) == 0 || len(urlPushCtl.Templates) == 0 {
 		return
 	}
-	for i, tpl := range c.Templates {
+	for i, tpl := range urlPushCtl.Templates {
 		payload := renderTemplate(tpl)
 		for _, ep := range endpoints {
 			endpoint := ep
@@ -220,7 +220,7 @@ func (c *UrlPushCtl) pushOnce() {
 				log.Printf("[URLPush] invalid endpoint %q: %v", endpoint, err)
 				continue
 			}
-			if err := postURLPush(endpoint, c.Method, payload, c.Headers, c.Cookies); err != nil {
+			if err := postURLPush(endpoint, urlPushCtl.Method, payload, urlPushCtl.Headers, urlPushCtl.Cookies); err != nil {
 				log.Printf("[URLPush] post %s failed: %v", endpoint, err)
 			}
 		}

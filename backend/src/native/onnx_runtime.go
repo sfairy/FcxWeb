@@ -52,19 +52,19 @@ func NewOnnxDetector(modelPath string, inputNames, outputNames []string, inputSh
 		return nil, errors.New("onnxruntime model has no inputs or outputs")
 	}
 	shape := make(ort.Shape, 0, len(ins[0].Dimensions))
-	for _, d := range ins[0].Dimensions {
-		if d <= 0 {
-			d = 1
+	for _, value := range ins[0].Dimensions {
+		if value <= 0 {
+			value = 1
 		}
-		shape = append(shape, d)
+		shape = append(shape, value)
 	}
 	inName := []string{ins[0].Name}
 	if len(inputNames) > 0 {
 		inName = inputNames
 	}
 	outName := make([]string, 0, len(outs))
-	for _, o := range outs {
-		outName = append(outName, o.Name)
+	for _, value2 := range outs {
+		outName = append(outName, value2.Name)
 	}
 	if len(outputNames) > 0 {
 		outName = outputNames
@@ -82,72 +82,72 @@ func NewOnnxDetector(modelPath string, inputNames, outputNames []string, inputSh
 }
 
 // InputShape returns the tensor shape configured for the model input.
-func (d *OnnxDetector) InputShape() []int64 {
-	if d == nil || d.input == nil {
+func (onnxDetector *OnnxDetector) InputShape() []int64 {
+	if onnxDetector == nil || onnxDetector.input == nil {
 		return nil
 	}
-	return append([]int64(nil), d.input.GetShape()...)
+	return append([]int64(nil), onnxDetector.input.GetShape()...)
 }
 
 // RunWithFloat32 copies normalized data into the model input tensor, runs the
 // session and returns the flattened first output tensor.
-func (d *OnnxDetector) RunWithFloat32(input []float32) ([]float32, error) {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	if d == nil || d.session == nil || d.closed {
+func (onnxDetector *OnnxDetector) RunWithFloat32(input []float32) ([]float32, error) {
+	onnxDetector.mu.Lock()
+	defer onnxDetector.mu.Unlock()
+	if onnxDetector == nil || onnxDetector.session == nil || onnxDetector.closed {
 		return nil, errors.New("onnx: session closed")
 	}
-	dst := d.input.GetData()
+	dst := onnxDetector.input.GetData()
 	if len(input) != len(dst) {
 		return nil, fmt.Errorf("onnx: input size mismatch: got %d want %d", len(input), len(dst))
 	}
 	copy(dst, input)
-	outputs := make([]ort.Value, len(d.outName))
-	if err := d.session.Run([]ort.Value{d.input}, outputs); err != nil {
+	outputs := make([]ort.Value, len(onnxDetector.outName))
+	if err := onnxDetector.session.Run([]ort.Value{onnxDetector.input}, outputs); err != nil {
 		return nil, fmt.Errorf("onnx: run: %w", err)
 	}
 	defer func() {
-		for _, v := range outputs {
-			if v != nil {
-				_ = v.Destroy()
+		for _, value := range outputs {
+			if value != nil {
+				_ = value.Destroy()
 			}
 		}
 	}()
 	if len(outputs) == 0 || outputs[0] == nil {
 		return nil, errors.New("onnx: empty output")
 	}
-	t, ok := outputs[0].(*ort.Tensor[float32])
+	value2, ok := outputs[0].(*ort.Tensor[float32])
 	if !ok {
 		return nil, fmt.Errorf("onnx: unexpected output tensor type %T", outputs[0])
 	}
-	return append([]float32(nil), t.GetData()...), nil
+	return append([]float32(nil), value2.GetData()...), nil
 }
 
 // Run preserves the legacy helper: runs the model with the current input data.
-func (d *OnnxDetector) Run() error {
-	if d == nil {
+func (onnxDetector *OnnxDetector) Run() error {
+	if onnxDetector == nil {
 		return errors.New("onnx: nil detector")
 	}
-	_, err := d.RunWithFloat32(d.input.GetData())
+	_, err := onnxDetector.RunWithFloat32(onnxDetector.input.GetData())
 	return err
 }
 
-func (d *OnnxDetector) Destroy() {
-	if d == nil {
+func (onnxDetector *OnnxDetector) Destroy() {
+	if onnxDetector == nil {
 		return
 	}
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	if d.closed {
+	onnxDetector.mu.Lock()
+	defer onnxDetector.mu.Unlock()
+	if onnxDetector.closed {
 		return
 	}
-	d.closed = true
-	if d.session != nil {
-		_ = d.session.Destroy()
-		d.session = nil
+	onnxDetector.closed = true
+	if onnxDetector.session != nil {
+		_ = onnxDetector.session.Destroy()
+		onnxDetector.session = nil
 	}
-	if d.input != nil {
-		_ = d.input.Destroy()
-		d.input = nil
+	if onnxDetector.input != nil {
+		_ = onnxDetector.input.Destroy()
+		onnxDetector.input = nil
 	}
 }

@@ -71,10 +71,10 @@ func NewWriter(write WriteFunc, read ReadFunc) *Writer {
 func cacheKey(deviceKey, pointKey string) string { return deviceKey + "::" + pointKey }
 
 // Write 写入设备点位。成功时更新本地缓存。
-func (w *Writer) Write(deviceKey, pointKey, value string) (bool, error) {
-	w.mu.RLock()
-	write := w.write
-	w.mu.RUnlock()
+func (writer *Writer) Write(deviceKey, pointKey, value string) (bool, error) {
+	writer.mu.RLock()
+	write := writer.write
+	writer.mu.RUnlock()
 	if write == nil {
 		return false, context.DeadlineExceeded
 	}
@@ -82,22 +82,22 @@ func (w *Writer) Write(deviceKey, pointKey, value string) (bool, error) {
 	if !ok {
 		return false, err
 	}
-	w.mu.Lock()
-	if w.localCache == nil {
-		w.localCache = make(map[string]string)
+	writer.mu.Lock()
+	if writer.localCache == nil {
+		writer.localCache = make(map[string]string)
 	}
-	w.localCache[cacheKey(deviceKey, pointKey)] = value
-	w.mu.Unlock()
+	writer.localCache[cacheKey(deviceKey, pointKey)] = value
+	writer.mu.Unlock()
 	return true, err
 }
 
 // ReadCurrentValue 回读设备点位当前值。
 // 底层读通道不可用时回退到本地缓存的最近写入值。
-func (w *Writer) ReadCurrentValue(deviceKey, pointKey string) (string, bool, error) {
-	w.mu.RLock()
-	read := w.read
-	cached := w.localCache[cacheKey(deviceKey, pointKey)]
-	w.mu.RUnlock()
+func (writer *Writer) ReadCurrentValue(deviceKey, pointKey string) (string, bool, error) {
+	writer.mu.RLock()
+	read := writer.read
+	cached := writer.localCache[cacheKey(deviceKey, pointKey)]
+	writer.mu.RUnlock()
 
 	if read == nil {
 		if cached != "" {
@@ -105,7 +105,7 @@ func (w *Writer) ReadCurrentValue(deviceKey, pointKey string) (string, bool, err
 		}
 		return "", false, context.DeadlineExceeded
 	}
-	v, ok, err := read(deviceKey, pointKey)
+	value, ok, err := read(deviceKey, pointKey)
 	if err != nil {
 		return "", false, err
 	}
@@ -115,14 +115,14 @@ func (w *Writer) ReadCurrentValue(deviceKey, pointKey string) (string, bool, err
 		}
 		return "", false, nil
 	}
-	return v, true, nil
+	return value, true, nil
 }
 
 // WriteForFeedback 写入并回读确认：在 timeout 窗口内轮询回读直到值匹配。
 // 无回读通道时写入成功即视为确认。
-func (w *Writer) WriteForFeedback(deviceKey, pointKey, value string, timeout time.Duration, tolerance string) SetResult {
+func (writer *Writer) WriteForFeedback(deviceKey, pointKey, value string, timeout time.Duration, tolerance string) SetResult {
 	res := SetResult{At: time.Now()}
-	ok, err := w.Write(deviceKey, pointKey, value)
+	ok, err := writer.Write(deviceKey, pointKey, value)
 	if err != nil {
 		res.ErrorMessage = err.Error()
 		return res
@@ -132,10 +132,10 @@ func (w *Writer) WriteForFeedback(deviceKey, pointKey, value string, timeout tim
 		return res
 	}
 
-	deadline := time.Now().Add(w.timeoutOr(timeout))
+	deadline := time.Now().Add(writer.timeoutOr(timeout))
 	interval := 300 * time.Millisecond
 	for {
-		actual, okr, rerr := w.ReadCurrentValue(deviceKey, pointKey)
+		actual, okr, rerr := writer.ReadCurrentValue(deviceKey, pointKey)
 		if rerr != nil {
 			res.ErrorMessage = rerr.Error()
 			return res
@@ -157,44 +157,44 @@ func (w *Writer) WriteForFeedback(deviceKey, pointKey, value string, timeout tim
 }
 
 // timeoutOr 取超时值，非正数返回默认值。
-func (w *Writer) timeoutOr(d time.Duration) time.Duration {
-	if d > 0 {
-		return d
+func (writer *Writer) timeoutOr(duration time.Duration) time.Duration {
+	if duration > 0 {
+		return duration
 	}
-	return w.defaultTimeout
+	return writer.defaultTimeout
 }
 
 // parseFloat 解析浮点串。
-func parseFloat(s string) (float64, bool) {
-	if s == "" {
+func parseFloat(text string) (float64, bool) {
+	if text == "" {
 		return 0, false
 	}
-	v, err := strconv.ParseFloat(s, 64)
+	number, err := strconv.ParseFloat(text, 64)
 	if err != nil {
 		return 0, false
 	}
-	return v, true
+	return number, true
 }
 
 // valuesMatch 数值优先、字符串兜底的值比较。
 func valuesMatch(expected, actual, tolerance string) bool {
-	e := strings.TrimSpace(expected)
-	a := strings.TrimSpace(actual)
-	if e == a {
+	text := strings.TrimSpace(expected)
+	text2 := strings.TrimSpace(actual)
+	if text == text2 {
 		return true
 	}
-	ev, eok := parseFloat(e)
-	av, aok := parseFloat(a)
+	ev, eok := parseFloat(text)
+	av, aok := parseFloat(text2)
 	if !eok || !aok {
 		return false
 	}
 	tol := 1e-9
-	if t, ok := parseFloat(strings.TrimSpace(tolerance)); ok {
-		tol = t
+	if value, ok := parseFloat(strings.TrimSpace(tolerance)); ok {
+		tol = value
 	}
-	d := ev - av
-	if d < 0 {
-		d = -d
+	value2 := ev - av
+	if value2 < 0 {
+		value2 = -value2
 	}
-	return d <= tol
+	return value2 <= tol
 }

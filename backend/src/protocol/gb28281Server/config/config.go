@@ -39,28 +39,28 @@ type CascadeConfig struct {
 }
 
 // DisplayName 返回级联显示名称：优先取配置名称，缺省回退到上级平台 ID，再回退“级联平台”。
-func (c *CascadeConfig) DisplayName() string {
-	if c == nil {
+func (cascadeConfig *CascadeConfig) DisplayName() string {
+	if cascadeConfig == nil {
 		return "级联平台"
 	}
-	if v := strings.TrimSpace(c.Name); v != "" {
-		return v
+	if text := strings.TrimSpace(cascadeConfig.Name); text != "" {
+		return text
 	}
-	if v := strings.TrimSpace(c.ParentId); v != "" {
-		return "上级平台-" + v
+	if text2 := strings.TrimSpace(cascadeConfig.ParentId); text2 != "" {
+		return "上级平台-" + text2
 	}
 	return "级联平台"
 }
 
 // DisplayManufacturer 返回级联厂商：优先取配置厂商，缺省回退为本机 Realm。
-func (c *CascadeConfig) DisplayManufacturer() string {
-	if c == nil {
+func (cascadeConfig *CascadeConfig) DisplayManufacturer() string {
+	if cascadeConfig == nil {
 		return ""
 	}
-	if v := strings.TrimSpace(c.Manufacturer); v != "" {
-		return v
+	if text := strings.TrimSpace(cascadeConfig.Manufacturer); text != "" {
+		return text
 	}
-	return strings.TrimSpace(c.Realm)
+	return strings.TrimSpace(cascadeConfig.Realm)
 }
 
 // Config GB28181 服务端配置。
@@ -104,18 +104,18 @@ type Config struct {
 
 // EffectiveMediaIP 返回流媒体对外 IP：显式配置优先，缺省按 SIP 监听地址推导
 // （0.0.0.0 视为本机，用首个非回环 IPv4 兜底）。
-func (c *Config) EffectiveMediaIP() string {
-	if c == nil {
+func (config *Config) EffectiveMediaIP() string {
+	if config == nil {
 		return ""
 	}
-	if v := strings.TrimSpace(c.MediaIp); v != "" {
-		return v
+	if text := strings.TrimSpace(config.MediaIp); text != "" {
+		return text
 	}
 	ip := ""
-	if host, _, err := net.SplitHostPort(strings.TrimSpace(c.SipIp)); err == nil {
+	if host, _, err := net.SplitHostPort(strings.TrimSpace(config.SipIp)); err == nil {
 		ip = host
 	} else {
-		ip = strings.TrimSpace(c.SipIp)
+		ip = strings.TrimSpace(config.SipIp)
 	}
 	if ip == "" || ip == "0.0.0.0" || ip == "::" || ip == "127.0.0.1" {
 		return firstLocalIPv4()
@@ -125,17 +125,17 @@ func (c *Config) EffectiveMediaIP() string {
 
 // PasswordFor 按 GB28181 规范派生摘要密码：MD5(realm<->username<->password)。
 // GB28181 规定 realm 与 username 按字典序参与摘要，此处两种顺序取小者拼接域。
-func (c *Config) PasswordFor(username, password string) string {
+func (config *Config) PasswordFor(username, password string) string {
 	realm := ""
-	if c != nil {
-		realm = c.Realm
+	if config != nil {
+		realm = config.Realm
 	}
 	realm = strings.TrimSpace(realm)
 	sum := md5.New()
-	a := fmt.Sprintf("%s<%s<%s", realm, strings.TrimSpace(username), password)
-	b := fmt.Sprintf("%s<%s<%s", strings.TrimSpace(username), realm, password)
+	text := fmt.Sprintf("%s<%s<%s", realm, strings.TrimSpace(username), password)
+	text2 := fmt.Sprintf("%s<%s<%s", strings.TrimSpace(username), realm, password)
 	// GB28181: realm 与 domain 按序拼接后摘要
-	first, second := a, b
+	first, second := text, text2
 	if second < first {
 		first, second = second, first
 	}
@@ -145,34 +145,34 @@ func (c *Config) PasswordFor(username, password string) string {
 }
 
 // Validate 校验配置合法性：SIP 端口/媒体端口区间/录像目录必填，级联启用时校验上级参数。
-func (c *Config) Validate() error {
-	if c == nil {
+func (config *Config) Validate() error {
+	if config == nil {
 		return fmt.Errorf("config: 配置为空")
 	}
-	if !c.Enable {
+	if !config.Enable {
 		return nil
 	}
-	if c.SipPort <= 0 || c.SipPort > 65535 {
-		return fmt.Errorf("config: SIP 端口非法 %d", c.SipPort)
+	if config.SipPort <= 0 || config.SipPort > 65535 {
+		return fmt.Errorf("config: SIP 端口非法 %d", config.SipPort)
 	}
-	if c.ServerId == "" {
+	if config.ServerId == "" {
 		return fmt.Errorf("config: 本机国标编号为空")
 	}
-	if c.Realm == "" {
+	if config.Realm == "" {
 		return fmt.Errorf("config: SIP 域为空")
 	}
-	if c.MediaPortStart <= 0 || c.MediaPortEnd < c.MediaPortStart {
-		return fmt.Errorf("config: 媒体端口区间非法 [%d,%d]", c.MediaPortStart, c.MediaPortEnd)
+	if config.MediaPortStart <= 0 || config.MediaPortEnd < config.MediaPortStart {
+		return fmt.Errorf("config: 媒体端口区间非法 [%d,%d]", config.MediaPortStart, config.MediaPortEnd)
 	}
-	if c.RecordEnable && strings.TrimSpace(c.RecordPath) == "" {
+	if config.RecordEnable && strings.TrimSpace(config.RecordPath) == "" {
 		return fmt.Errorf("config: 启用录像时录像目录不能为空")
 	}
-	if c.Cascade.Enable {
-		if c.Cascade.ParentId == "" || c.Cascade.ParentIp == "" {
+	if config.Cascade.Enable {
+		if config.Cascade.ParentId == "" || config.Cascade.ParentIp == "" {
 			return fmt.Errorf("config: 级联启用时上级平台 ID/IP 不能为空")
 		}
-		if c.Cascade.ParentPort <= 0 || c.Cascade.ParentPort > 65535 {
-			return fmt.Errorf("config: 级联上级平台端口非法 %d", c.Cascade.ParentPort)
+		if config.Cascade.ParentPort <= 0 || config.Cascade.ParentPort > 65535 {
+			return fmt.Errorf("config: 级联上级平台端口非法 %d", config.Cascade.ParentPort)
 		}
 	}
 	return nil
@@ -224,7 +224,7 @@ var (
 func LoadConfig() (*Config, error) {
 	loadMu.Lock()
 	defer loadMu.Unlock()
-	b, err := os.ReadFile(defaultConfigPath())
+	content, err := os.ReadFile(defaultConfigPath())
 	if err != nil {
 		if os.IsNotExist(err) {
 			loaded = DefaultConfig()
@@ -235,7 +235,7 @@ func LoadConfig() (*Config, error) {
 		return loaded, loadErr
 	}
 	cfg := DefaultConfig()
-	if err := json.Unmarshal(b, cfg); err != nil {
+	if err := json.Unmarshal(content, cfg); err != nil {
 		loadErr = err
 		return loaded, loadErr
 	}
@@ -257,11 +257,11 @@ func LoadConfig() (*Config, error) {
 }
 
 // SaveConfig 原子写回配置文件。
-func SaveConfig(c *Config) error {
-	if c == nil {
+func SaveConfig(config *Config) error {
+	if config == nil {
 		return fmt.Errorf("config: 配置为空")
 	}
-	b, err := json.MarshalIndent(c, "", "  ")
+	payload, err := json.MarshalIndent(config, "", "  ")
 	if err != nil {
 		return err
 	}
@@ -270,7 +270,7 @@ func SaveConfig(c *Config) error {
 		return err
 	}
 	tmp := path + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o644); err != nil {
+	if err := os.WriteFile(tmp, payload, 0o644); err != nil {
 		return err
 	}
 	return os.Rename(tmp, path)
@@ -284,11 +284,11 @@ func firstLocalIPv4() string {
 	}
 	for _, addr := range addrs {
 		var ip net.IP
-		switch v := addr.(type) {
+		switch value := addr.(type) {
 		case *net.IPNet:
-			ip = v.IP
+			ip = value.IP
 		case *net.IPAddr:
-			ip = v.IP
+			ip = value.IP
 		}
 		if ip4 := ip.To4(); ip4 != nil && !ip4.IsLoopback() {
 			return ip4.String()

@@ -316,9 +316,9 @@ func buildAndRegisterAddressSpace(srv *server.Server) error {
 		)
 		pnRef := pn
 		vn.SetReadValueHandler(func(session *server.Session, req ua.ReadValueID) ua.DataValue {
-			v := pnRef.readCurrentValue()
-			t := time.Now()
-			return ua.NewDataValue(v, ua.Good, t, 0, t, 0)
+			value2 := pnRef.readCurrentValue()
+			now2 := time.Now()
+			return ua.NewDataValue(value2, ua.Good, now2, 0, now2, 0)
 		})
 		vn.SetWriteValueHandler(func(session *server.Session, req ua.WriteValue) (ua.DataValue, ua.StatusCode) {
 			if err := writePublishedNodeValue(pnRef, req.Value.Value); err != nil {
@@ -350,10 +350,10 @@ func loadOpcAddressRows() []opcAddressRow {
 		return nil
 	}
 	var rows []opcAddressRow
-	q := models.DB.Table("device_real_data AS r").
+	value := models.DB.Table("device_real_data AS r").
 		Select("r.uuid AS uuid, r.model_data_uuid AS model_data_uuid, r.muid AS muid, r.device_uuid AS device_uuid, r.name AS name, COALESCE(d.name, '') AS device_name, r.value AS value, r.type AS type, r.auth AS auth").
 		Joins("LEFT JOIN devices_model AS d ON d.uuid = r.muid AND d.project_uuid = r.project_uuid")
-	if err := q.Scan(&rows).Error; err != nil {
+	if err := value.Scan(&rows).Error; err != nil {
 		log.Printf("[opcuapub] load points failed: %v", err)
 		return nil
 	}
@@ -362,20 +362,20 @@ func loadOpcAddressRows() []opcAddressRow {
 
 // opcuaValueAndType 根据当前字符串值推断 OPC UA 值类型。
 func opcuaValueAndType(raw string) (any, string) {
-	s := strings.TrimSpace(raw)
-	if s == "" {
+	text := strings.TrimSpace(raw)
+	if text == "" {
 		return "", "String"
 	}
-	if f, err := strconv.ParseFloat(s, 64); err == nil {
-		return f, "Double"
+	if number, err := strconv.ParseFloat(text, 64); err == nil {
+		return number, "Double"
 	}
-	if strings.EqualFold(s, "true") {
+	if strings.EqualFold(text, "true") {
 		return true, "Boolean"
 	}
-	if strings.EqualFold(s, "false") {
+	if strings.EqualFold(text, "false") {
 		return false, "Boolean"
 	}
-	return s, "String"
+	return text, "String"
 }
 
 // opcuaDataTypeNodeID 将数据类型名映射到 UA DataType 节点 ID。
@@ -409,16 +409,16 @@ func updateRealValueBySource(node *publishNode, value any) error {
 	if node == nil {
 		return nil
 	}
-	s := anyToString(value)
+	value2 := anyToString(value)
 	if models.DB != nil && node.sourceKey != "" {
 		now := time.Now()
 		if err := models.DB.Model(&models.DeviceRealData{}).
 			Where("model_data_uuid = ? OR uuid = ?", node.sourceKey, node.sourceKey).
-			Updates(map[string]any{"value": s, "updated_at": now}).Error; err != nil {
+			Updates(map[string]any{"value": value2, "updated_at": now}).Error; err != nil {
 			return err
 		}
 	}
-	common.SetRealPoint("", node.sourceKey, s, numericAsFloat64(value), common.QualityGood, time.Now(), false, 0)
+	common.SetRealPoint("", node.sourceKey, value2, numericAsFloat64(value), common.QualityGood, time.Now(), false, 0)
 	return nil
 }
 
@@ -434,18 +434,18 @@ func opcuaRefreshLoop(srv *server.Server, stopCh <-chan struct{}) {
 			RefreshPublishedNodes()
 			opcPublishedMu.RLock()
 			nodes := make([]*publishNode, 0, len(publishedTree))
-			for _, n := range publishedTree {
-				nodes = append(nodes, n)
+			for _, value := range publishedTree {
+				nodes = append(nodes, value)
 			}
 			opcPublishedMu.RUnlock()
-			for _, n := range nodes {
-				v := n.readCurrentValue()
+			for _, value2 := range nodes {
+				value3 := value2.readCurrentValue()
 				opcRuntimeMu.Lock()
-				vn := opcVarNodes[fmt.Sprintf("ns=2;s=%s", n.nodeID)]
+				vn := opcVarNodes[fmt.Sprintf("ns=2;s=%s", value2.nodeID)]
 				opcRuntimeMu.Unlock()
 				if vn != nil {
 					now := time.Now()
-					vn.SetValue(ua.NewDataValue(v, ua.Good, now, 0, now, 0))
+					vn.SetValue(ua.NewDataValue(value3, ua.Good, now, 0, now, 0))
 				}
 			}
 			_ = srv

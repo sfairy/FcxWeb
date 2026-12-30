@@ -35,59 +35,79 @@ type LocalDevicesCHHistoryData struct {
 }
 
 // GetDataUuid 返回数据点 UUID。
-func (d LocalDevicesHistoryData) GetDataUuid() string { return d.DataUuid }
+func (localDevicesHistoryData LocalDevicesHistoryData) GetDataUuid() string {
+	return localDevicesHistoryData.DataUuid
+}
 
 // GetDataName 返回数据点名称。
-func (d LocalDevicesHistoryData) GetDataName() string { return d.DataName }
+func (localDevicesHistoryData LocalDevicesHistoryData) GetDataName() string {
+	return localDevicesHistoryData.DataName
+}
 
 // GetDeviceName 返回所属设备名称。
-func (d LocalDevicesHistoryData) GetDeviceName() string { return d.DeviceName }
+func (localDevicesHistoryData LocalDevicesHistoryData) GetDeviceName() string {
+	return localDevicesHistoryData.DeviceName
+}
 
 // GetDataValue 返回记录值。
-func (d LocalDevicesHistoryData) GetDataValue() string { return d.DataValue }
+func (localDevicesHistoryData LocalDevicesHistoryData) GetDataValue() string {
+	return localDevicesHistoryData.DataValue
+}
 
 // GetRecordTime 返回记录时间。
-func (d LocalDevicesHistoryData) GetRecordTime() time.Time { return d.RecordTime }
+func (localDevicesHistoryData LocalDevicesHistoryData) GetRecordTime() time.Time {
+	return localDevicesHistoryData.RecordTime
+}
 
 // GetDataUuid 返回 ClickHouse 数据点 UUID。
-func (d LocalDevicesCHHistoryData) GetDataUuid() string { return d.DataUuid }
+func (localDevicesCHHistoryData LocalDevicesCHHistoryData) GetDataUuid() string {
+	return localDevicesCHHistoryData.DataUuid
+}
 
 // GetDataName 返回 ClickHouse 数据点名称。
-func (d LocalDevicesCHHistoryData) GetDataName() string { return d.DataName }
+func (localDevicesCHHistoryData LocalDevicesCHHistoryData) GetDataName() string {
+	return localDevicesCHHistoryData.DataName
+}
 
 // GetDeviceName 返回 ClickHouse 设备名称。
-func (d LocalDevicesCHHistoryData) GetDeviceName() string { return d.DeviceName }
+func (localDevicesCHHistoryData LocalDevicesCHHistoryData) GetDeviceName() string {
+	return localDevicesCHHistoryData.DeviceName
+}
 
 // GetDataValue 返回 ClickHouse 记录值。
-func (d LocalDevicesCHHistoryData) GetDataValue() string { return d.DataValue }
+func (localDevicesCHHistoryData LocalDevicesCHHistoryData) GetDataValue() string {
+	return localDevicesCHHistoryData.DataValue
+}
 
 // GetRecordTime 返回 ClickHouse 记录时间。
-func (d LocalDevicesCHHistoryData) GetRecordTime() time.Time { return d.RecordTime }
+func (localDevicesCHHistoryData LocalDevicesCHHistoryData) GetRecordTime() time.Time {
+	return localDevicesCHHistoryData.RecordTime
+}
 
 // getReportRequestUserUuid 取当前报表请求的用户 UUID：
 // JWT claims 优先，其次 Authorization/session/query 中的 user_uuid。
-func getReportRequestUserUuid(c *web.Controller) string {
-	if c == nil {
+func getReportRequestUserUuid(controller *web.Controller) string {
+	if controller == nil {
 		return ""
 	}
-	if c.Ctx != nil && c.Ctx.Request != nil {
-		if cl := middleware.GetClaims(c.Ctx.Request); cl != nil && strings.TrimSpace(cl.UUID) != "" {
+	if controller.Ctx != nil && controller.Ctx.Request != nil {
+		if cl := middleware.GetClaims(controller.Ctx.Request); cl != nil && strings.TrimSpace(cl.UUID) != "" {
 			return strings.TrimSpace(cl.UUID)
 		}
 	}
-	if c.Ctx != nil {
-		if tok := middleware.JwtToken(c.Ctx); tok != "" {
+	if controller.Ctx != nil {
+		if tok := middleware.JwtToken(controller.Ctx); tok != "" {
 			if cl, err := middleware.ParseToken(tok); err == nil && strings.TrimSpace(cl.UUID) != "" {
 				return strings.TrimSpace(cl.UUID)
 			}
 		}
 	}
-	if v := strings.TrimSpace(c.GetString("user_uuid")); v != "" {
-		return v
+	if text := strings.TrimSpace(controller.GetString("user_uuid")); text != "" {
+		return text
 	}
-	if s := c.GetSession("user_uuid"); s != nil {
-		if v := strings.TrimSpace(fmt.Sprint(s)); v != "" {
-			return v
+	if value := controller.GetSession("user_uuid"); value != nil {
+		if text2 := strings.TrimSpace(fmt.Sprint(value)); text2 != "" {
+			return text2
 		}
 	}
 	return ""
@@ -95,27 +115,27 @@ func getReportRequestUserUuid(c *web.Controller) string {
 
 // AutoAlignToSlice 把「单值/逗号或换行分隔/数组」三种形态的输入统一为切片：
 // 供 flexibleInt/stringOrSlice 之外的松散配置字段使用。
-func AutoAlignToSlice(v interface{}) []string {
-	switch t := v.(type) {
+func AutoAlignToSlice(value interface{}) []string {
+	switch value2 := value.(type) {
 	case nil:
 		return nil
 	case []string:
-		return t
+		return value2
 	case []interface{}:
-		out := make([]string, 0, len(t))
-		for _, e := range t {
-			out = append(out, fmt.Sprint(e))
+		out := make([]string, 0, len(value2))
+		for _, value3 := range value2 {
+			out = append(out, fmt.Sprint(value3))
 		}
 		return out
 	case string:
 		clean := func(part string) string { return strings.TrimSpace(part) }
-		parts := stringValueList(t)
+		parts := stringValueList(value2)
 		for i := range parts {
 			parts[i] = clean(parts[i])
 		}
 		return parts
 	default:
-		return stringValueList(fmt.Sprint(t))
+		return stringValueList(fmt.Sprint(value2))
 	}
 }
 

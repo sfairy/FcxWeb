@@ -37,23 +37,17 @@
     <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
       <a-button type="primary" htmlType="submit">
         {{ $t("dataModel.add") }}</a-button>
-        <a-button style="margin-left: 8px" @click="(event63) => (onBlackCLK())">
+        <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
           {{ $t("dataModel.back") }}</a-button>
         </a-form-item>
       </a-form>
     </a-card>
 </template>
 
-<script>import * as module_10 from "@/constants/modules/600d.js";
-import * as module_11 from "@/constants/modules/comp_daf8.js";
-import * as module_12 from "@/api/services/abcc.js";
-import * as module_14 from "@/utils/modules/2877.js";
-import * as __inline_52ae from "@/api/services/52ae.js";
-import * as __inline_028b from "@/constants/modules/028b.js";
-import * as __inline_daf8 from "@/constants/modules/daf8.js";
-import * as __inline_abcc from "@/api/services/abcc.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_da00 from "@/constants/modules/da00.js";
+<script>import * as monitorApi from "@/api/services/monitorApi.js";
+import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
+import * as staticDataApi from "@/api/services/staticDataApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "StaticModelDetail",
   data: function () {
@@ -68,7 +62,7 @@ export default {
     };
   },
   components: {
-    Mtextarea: module_11.a
+    Mtextarea: TextareaWithCountComponent
   },
   computed: {
     desc: function () {
@@ -92,49 +86,49 @@ export default {
     this.getSupportDevice();
   },
   methods: {
-    isSpec: function (param25) {
-      return /[~!@#$%^&*<>|'-]/gi.test(param25);
+    isSpec: function (itemValue) {
+      return /[~!@#$%^&*<>|'-]/gi.test(itemValue);
     },
-    isValidateTxtNonSpec: function (param27, param28, param29) {
-      if (null != param28 && "" !== param28) {
-        var local30 = param28.charAt(0);
-        this.isSpec(param28) || -1 !== param28.indexOf(" ") || !isNaN(parseFloat(local30)) && isFinite(local30) ? param29(new Error(this.$t("status.noSpecialCharOrSpace"))) : param29();
-      } else param29();
+    isValidateTxtNonSpec: function (currentValue, charAtValue, fieldValue) {
+      if (null != charAtValue && "" !== charAtValue) {
+        var charAtValue2 = charAtValue.charAt(0);
+        this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? fieldValue(new Error(this.$t("status.noSpecialCharOrSpace"))) : fieldValue();
+      } else fieldValue();
     },
     getSupportDevice: function () {
-      var vm35 = this;
-      module_10.m().then(function (param37) {
-        for (var local38 = 0; local38 < param37.data.list.length; local38++) param37.data.list[local38].type != 7 && param37.data.list[local38].type != 6 && vm35.supportDeviceList.push(param37.data.list[local38]);
-        vm35.supportDeviceList.push({
+      var componentInstance = this;
+      monitorApi.supportDevice().then(function (response) {
+        for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && componentInstance.supportDeviceList.push(response.data.list[numericValue]);
+        componentInstance.supportDeviceList.push({
           name: "dataModel.static.DataDevicePublic",
           type: "158"
         });
       });
     },
-    onSubmit: function (param41) {
-      var vm42 = this;
-      param41.preventDefault();
-      this.form.validateFields(function (param45) {
-        if (!param45) {
-          vm42.logging = true;
-          var record46 = {
-            Name: vm42.form.getFieldValue("name"),
-            DataDeviceType: parseInt(vm42.form.getFieldValue("DataDeviceType")),
-            DataType: parseInt(vm42.form.getFieldValue("DataType")),
-            DataDefaultValue: vm42.form.getFieldValue("DataDefaultValue"),
-            DataUnit: vm42.form.getFieldValue("DataUnit"),
-            DataDescription: vm42.form.getFieldValue("description")
+    onSubmit: function (event) {
+      var componentInstance2 = this;
+      event.preventDefault();
+      this.form.validateFields(function (entryValue) {
+        if (!entryValue) {
+          componentInstance2.logging = true;
+          var nameRecord = {
+            Name: componentInstance2.form.getFieldValue("name"),
+            DataDeviceType: parseInt(componentInstance2.form.getFieldValue("DataDeviceType")),
+            DataType: parseInt(componentInstance2.form.getFieldValue("DataType")),
+            DataDefaultValue: componentInstance2.form.getFieldValue("DataDefaultValue"),
+            DataUnit: componentInstance2.form.getFieldValue("DataUnit"),
+            DataDescription: componentInstance2.form.getFieldValue("description")
           };
-          module_12.b(record46).then(vm42.addResponse);
+          staticDataApi.addStaticData(nameRecord).then(componentInstance2.addResponse);
         }
       });
     },
     onBlackCLK: function () {
       this.$router.push("/DeviceModel/SystemData");
     },
-    addResponse: function (param49) {
+    addResponse: function (response2) {
       this.logging = false;
-      param49.data.code == 0 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.$router.push("/DeviceModel/SystemData")) : param49.data.code == 3001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
+      response2.data.code == 0 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.$router.push("/DeviceModel/SystemData")) : response2.data.code == 3001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
     }
   }
 };</script>

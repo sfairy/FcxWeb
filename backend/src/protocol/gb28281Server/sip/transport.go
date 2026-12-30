@@ -54,14 +54,14 @@ type Transport struct {
 
 // NewTransport 创建传输层并启动 UDP/TCP 循环。
 func NewTransport(bind string, handler func(*Message, string)) (*Transport, error) {
-	t := &Transport{
+	transport := &Transport{
 		peers:     map[string]*Peer{},
 		txs:       map[string]*TxRecord{},
 		responses: map[string]*Message{},
 		handler:   handler,
 		done:      make(chan struct{}),
 	}
-	t.binding = bind
+	transport.binding = bind
 	host, port, err := splitHostPort(bind, "0.0.0.0:5060")
 	if err != nil {
 		return nil, err
@@ -74,20 +74,20 @@ func NewTransport(bind string, handler func(*Message, string)) (*Transport, erro
 	if err != nil {
 		return nil, err
 	}
-	t.udpConn = uc
-	t.localAddr = uc.LocalAddr()
+	transport.udpConn = uc
+	transport.localAddr = uc.LocalAddr()
 	// TCP 监听同端口
 	la, err := net.Listen("tcp", net.JoinHostPort(host, port))
 	if err == nil {
-		t.tcpLn = la
+		transport.tcpLn = la
 	}
-	t.wg.Add(1)
-	go t.readUDPLoop()
-	if t.tcpLn != nil {
-		t.wg.Add(1)
-		go t.acceptTCPLoop()
+	transport.wg.Add(1)
+	go transport.readUDPLoop()
+	if transport.tcpLn != nil {
+		transport.wg.Add(1)
+		go transport.acceptTCPLoop()
 	}
-	return t, nil
+	return transport, nil
 }
 
 func splitHostPort(bind, def string) (string, string, error) {
@@ -103,149 +103,149 @@ func splitHostPort(bind, def string) (string, string, error) {
 }
 
 // LocalAddr 返回本地监听地址。
-func (t *Transport) LocalAddr() net.Addr { return t.localAddr }
+func (transport *Transport) LocalAddr() net.Addr { return transport.localAddr }
 
 // LocalHost 返回本地 host（探测出口或监听地址）。
-func (t *Transport) LocalHost() string {
-	if t.localAddr != nil {
-		return localHost(t.localAddr.String())
+func (transport *Transport) LocalHost() string {
+	if transport.localAddr != nil {
+		return localHost(transport.localAddr.String())
 	}
 	return "127.0.0.1"
 }
 
 // Protocol 返回主协议名（udp）。
-func (t *Transport) Protocol() string { return "udp" }
+func (transport *Transport) Protocol() string { return "udp" }
 
 // SetParseErrorHandler 设置解析错误回调。
-func (t *Transport) SetParseErrorHandler(fn func(*Message, error)) {
-	t.mu.Lock()
-	t.parseErr = fn
-	t.mu.Unlock()
+func (transport *Transport) SetParseErrorHandler(fn func(*Message, error)) {
+	transport.mu.Lock()
+	transport.parseErr = fn
+	transport.mu.Unlock()
 }
 
 // SetTCPCloseHandler 设置 TCP 断连回调。
-func (t *Transport) SetTCPCloseHandler(fn func(string)) {
-	t.mu.Lock()
-	t.tcpClose = fn
-	t.mu.Unlock()
+func (transport *Transport) SetTCPCloseHandler(fn func(string)) {
+	transport.mu.Lock()
+	transport.tcpClose = fn
+	transport.mu.Unlock()
 }
 
 // RegisterPeer 登记 TCP 对端（同一地址旧连接被替换）。
-func (t *Transport) RegisterPeer(addr string, c net.Conn) {
-	t.mu.Lock()
-	t.peers[addrKey(addr)] = &Peer{Addr: addr, Conn: c}
-	t.mu.Unlock()
+func (transport *Transport) RegisterPeer(addr string, conn net.Conn) {
+	transport.mu.Lock()
+	transport.peers[addrKey(addr)] = &Peer{Addr: addr, Conn: conn}
+	transport.mu.Unlock()
 }
 
 func addrKey(addr string) string { return strings.ReplaceAll(addr, " ", "") }
 
 // readUDPLoop UDP 主收包循环。
-func (t *Transport) readUDPLoop() {
-	defer t.wg.Done()
+func (transport *Transport) readUDPLoop() {
+	defer transport.wg.Done()
 	buf := make([]byte, 65535)
 	for {
 		select {
-		case <-t.done:
+		case <-transport.done:
 			return
 		default:
 		}
-		_ = t.udpConn.SetReadDeadline(time.Now().Add(2 * time.Second))
-		n, remote, err := t.udpConn.ReadFromUDP(buf)
+		_ = transport.udpConn.SetReadDeadline(time.Now().Add(2 * time.Second))
+		value, remote, err := transport.udpConn.ReadFromUDP(buf)
 		if err != nil {
 			if ne, ok := err.(net.Error); ok && ne.Timeout() {
 				continue
 			}
 			select {
-			case <-t.done:
+			case <-transport.done:
 				return
 			default:
 				continue
 			}
 		}
-		msg, perr := Parse(buf[:n])
+		msg, perr := Parse(buf[:value])
 		if perr != nil {
-			t.mu.RLock()
-			fn := t.parseErr
-			t.mu.RUnlock()
+			transport.mu.RLock()
+			fn := transport.parseErr
+			transport.mu.RUnlock()
 			if fn != nil {
 				fn(msg, perr)
 			}
 			continue
 		}
-		t.deliver(msg, remote.String())
+		transport.deliver(msg, remote.String())
 	}
 }
 
 // deliver 应用 rport/received 并把消息交给业务 handler。
-func (t *Transport) deliver(msg *Message, remote string) {
+func (transport *Transport) deliver(msg *Message, remote string) {
 	if GetViaParam(msg.header("Via"), "received") == "" {
-		h := msg.ViaHost()
-		if h != "" {
-			if _, _, err := net.SplitHostPort(h); err == nil && !sameHost(h, remote) {
+		value := msg.ViaHost()
+		if value != "" {
+			if _, _, err := net.SplitHostPort(value); err == nil && !sameHost(value, remote) {
 				SetViaParam(msg.header("Via"), "received", hostOf(remote))
 			}
 		}
 	}
-	t.mu.RLock()
-	fn := t.handler
-	t.mu.RUnlock()
+	transport.mu.RLock()
+	fn := transport.handler
+	transport.mu.RUnlock()
 	if fn != nil {
 		fn(msg, remote)
 	}
 }
 
-func sameHost(a, b string) bool {
-	ha, _, _ := net.SplitHostPort(a)
-	hb, _, _ := net.SplitHostPort(b)
+func sameHost(text, text2 string) bool {
+	ha, _, _ := net.SplitHostPort(text)
+	hb, _, _ := net.SplitHostPort(text2)
 	return ha == hb
 }
 
 func hostOf(addr string) string {
-	h, _, err := net.SplitHostPort(addr)
+	value, _, err := net.SplitHostPort(addr)
 	if err != nil {
 		return addr
 	}
-	return h
+	return value
 }
 
 // acceptTCPLoop 接受 TCP 连接并为每个连接启动读循环。
-func (t *Transport) acceptTCPLoop() {
-	defer t.wg.Done()
+func (transport *Transport) acceptTCPLoop() {
+	defer transport.wg.Done()
 	for {
-		c, err := t.tcpLn.Accept()
+		value, err := transport.tcpLn.Accept()
 		if err != nil {
 			select {
-			case <-t.done:
+			case <-transport.done:
 				return
 			default:
 				return
 			}
 		}
-		t.wg.Add(1)
+		transport.wg.Add(1)
 		go func() {
-			defer t.wg.Done()
-			t.readTCPConn(c)
+			defer transport.wg.Done()
+			transport.readTCPConn(value)
 		}()
 	}
 }
 
 // readTCPConn 单连接消息读循环：按 SIP 帧定界解析并分发。
-func (t *Transport) readTCPConn(c net.Conn) {
-	addr := c.RemoteAddr().String()
-	t.RegisterPeer(addr, c)
-	br := bufio.NewReader(c)
+func (transport *Transport) readTCPConn(conn net.Conn) {
+	addr := conn.RemoteAddr().String()
+	transport.RegisterPeer(addr, conn)
+	br := bufio.NewReader(conn)
 	defer func() {
-		c.Close()
-		t.mu.RLock()
-		fn := t.tcpClose
-		t.mu.RUnlock()
+		conn.Close()
+		transport.mu.RLock()
+		fn := transport.tcpClose
+		transport.mu.RUnlock()
 		if fn != nil {
 			fn(addr)
 		}
 	}()
 	for {
 		select {
-		case <-t.done:
+		case <-transport.done:
 			return
 		default:
 		}
@@ -255,15 +255,15 @@ func (t *Transport) readTCPConn(c net.Conn) {
 		}
 		msg, perr := Parse(data)
 		if perr != nil {
-			t.mu.RLock()
-			fn := t.parseErr
-			t.mu.RUnlock()
+			transport.mu.RLock()
+			fn := transport.parseErr
+			transport.mu.RUnlock()
 			if fn != nil {
 				fn(msg, perr)
 			}
 			continue
 		}
-		t.deliver(msg, addr)
+		transport.deliver(msg, addr)
 	}
 }
 
@@ -299,42 +299,42 @@ func readSIPFrame(br *bufio.Reader) ([]byte, error) {
 }
 
 // readFull 从 r 读满 n 字节。
-func readFull(r io.Reader, n int) ([]byte, error) {
-	buf := make([]byte, n)
-	_, err := io.ReadFull(r, buf)
+func readFull(reader io.Reader, count int) ([]byte, error) {
+	buf := make([]byte, count)
+	_, err := io.ReadFull(reader, buf)
 	return buf, err
 }
 
 // Send 发送消息：请求登记事务并按 via transport 选 UDP/TCP；响应查缓存重传。
-func (t *Transport) Send(ctx context.Context, m *Message) error {
+func (transport2 *Transport) Send(ctx context.Context, message *Message) error {
 	select {
 	case <-ctx.Done():
 		return ctx.Err()
 	default:
 	}
-	if m.IsRequest {
-		br := ViaBranch(m.header("Via"))
+	if message.IsRequest {
+		br := ViaBranch(message.header("Via"))
 		rec := &TxRecord{
 			Branch:   br,
-			CallID:   m.CallID(),
-			Req:      m,
+			CallID:   message.CallID(),
+			Req:      message,
 			State:    "calling",
 			Deadline: time.Now().Add(30 * time.Second),
 		}
-		t.mu.Lock()
-		t.txs[br] = rec
-		t.mu.Unlock()
+		transport2.mu.Lock()
+		transport2.txs[br] = rec
+		transport2.mu.Unlock()
 	}
-	transport := GetViaParam(m.header("Via"), "transport")
+	transport := GetViaParam(message.header("Via"), "transport")
 	if transport == "TCP" || transport == "tls" {
-		return t.sendTCP(m)
+		return transport2.sendTCP(message)
 	}
-	return t.sendUDP(m)
+	return transport2.sendUDP(message)
 }
 
-func (t *Transport) sendUDP(m *Message) error {
-	data := Encode(m)
-	dst := m.header("Via")
+func (transport *Transport) sendUDP(message *Message) error {
+	data := Encode(message)
+	dst := message.header("Via")
 	dst = strings.TrimPrefix(strings.TrimPrefix(dst, "SIP/2.0/UDP"), "SIP/2.0/")
 	if i := strings.Index(dst, ";"); i >= 0 {
 		dst = dst[:i]
@@ -344,108 +344,108 @@ func (t *Transport) sendUDP(m *Message) error {
 	if err != nil {
 		return err
 	}
-	_, err = t.udpConn.WriteToUDP(data, ua)
+	_, err = transport.udpConn.WriteToUDP(data, ua)
 	return err
 }
 
-func (t *Transport) sendTCP(m *Message) error {
-	data := Encode(m)
-	t.mu.RLock()
-	var c net.Conn
-	for _, p := range t.peers {
-		c = p.Conn
+func (transport *Transport) sendTCP(message *Message) error {
+	data := Encode(message)
+	transport.mu.RLock()
+	var conn net.Conn
+	for _, value := range transport.peers {
+		conn = value.Conn
 		break
 	}
-	t.mu.RUnlock()
-	if c == nil {
-		return t.dialTCPAndSend(m.header("Via"), data)
+	transport.mu.RUnlock()
+	if conn == nil {
+		return transport.dialTCPAndSend(message.header("Via"), data)
 	}
-	_, err := c.Write(data)
+	_, err := conn.Write(data)
 	return err
 }
 
-func (t *Transport) dialTCPAndSend(via string, data []byte) error {
+func (transport *Transport) dialTCPAndSend(via string, data []byte) error {
 	host := strings.TrimPrefix(strings.TrimPrefix(via, "SIP/2.0/TCP"), "SIP/2.0/")
 	if i := strings.Index(host, ";"); i >= 0 {
 		host = host[:i]
 	}
-	c, err := net.DialTimeout("tcp", strings.TrimSpace(host), 3*time.Second)
+	value, err := net.DialTimeout("tcp", strings.TrimSpace(host), 3*time.Second)
 	if err != nil {
 		return err
 	}
 	go func() {
-		defer c.Close()
-		_, _ = c.Write(data)
+		defer value.Close()
+		_, _ = value.Write(data)
 	}()
 	return nil
 }
 
 // CacheResponse 缓存已发响应（key=branch）。
-func (t *Transport) CacheResponse(resp *Message) {
+func (transport *Transport) CacheResponse(resp *Message) {
 	br := ViaBranch(resp.header("Via"))
 	if br == "" {
 		return
 	}
-	t.mu.Lock()
-	t.responses[br] = resp
-	t.mu.Unlock()
+	transport.mu.Lock()
+	transport.responses[br] = resp
+	transport.mu.Unlock()
 }
 
 // CachedResponse 返回缓存响应（重传用）。
-func (t *Transport) CachedResponse(branch string) (*Message, bool) {
-	t.mu.RLock()
-	defer t.mu.RUnlock()
-	r, ok := t.responses[branch]
-	return r, ok
+func (transport *Transport) CachedResponse(branch string) (*Message, bool) {
+	transport.mu.RLock()
+	defer transport.mu.RUnlock()
+	item, ok := transport.responses[branch]
+	return item, ok
 }
 
 // RemoveTransaction 移除事务记录。
-func (t *Transport) RemoveTransaction(branch string) {
-	t.mu.Lock()
-	delete(t.txs, branch)
-	t.mu.Unlock()
+func (transport *Transport) RemoveTransaction(branch string) {
+	transport.mu.Lock()
+	delete(transport.txs, branch)
+	transport.mu.Unlock()
 }
 
 // ExpireTransactions 清理过期事务（后台周期调用）。
-func (t *Transport) ExpireTransactions() {
+func (transport *Transport) ExpireTransactions() {
 	now := time.Now()
-	t.mu.Lock()
-	for br, rec := range t.txs {
+	transport.mu.Lock()
+	for br, rec := range transport.txs {
 		if now.After(rec.Deadline) {
-			delete(t.txs, br)
+			delete(transport.txs, br)
 		}
 	}
-	n := len(t.txs)
-	t.mu.Unlock()
-	log.Printf("sip: %d active transactions", n)
+	count := len(transport.txs)
+	transport.mu.Unlock()
+	log.Printf("sip: %d active transactions", count)
 }
 
 // Close 停止全部循环。
-func (t *Transport) Close() {
-	t.once.Do(func() {
-		close(t.done)
-		if t.udpConn != nil {
-			t.udpConn.Close()
+func (transport *Transport) Close() {
+	transport.once.Do(func() {
+		close(transport.done)
+		if transport.udpConn != nil {
+			transport.udpConn.Close()
 		}
-		if t.tcpLn != nil {
-			t.tcpLn.Close()
+		if transport.tcpLn != nil {
+			transport.tcpLn.Close()
 		}
-		t.mu.RLock()
-		for _, p := range t.peers {
-			p.Conn.Close()
+		transport.mu.RLock()
+		for _, value := range transport.peers {
+			value.Conn.Close()
 		}
-		t.mu.RUnlock()
+		transport.mu.RUnlock()
 	})
-	t.wg.Wait()
+	transport.wg.Wait()
 }
 
-func atoiTrim(s string) int {
-	n := 0
-	for _, r := range strings.TrimSpace(s) {
-		if r < '0' || r > '9' {
+func atoiTrim(text string) int {
+	number := 0
+	for _, value := range strings.TrimSpace(text) {
+		if value < '0' || value > '9' {
 			return 0
 		}
-		n = n*10 + int(r-'0')
+		number = number*10 + int(value-'0')
 	}
-	return n
+	return number
 }

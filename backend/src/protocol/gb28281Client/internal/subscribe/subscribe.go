@@ -26,20 +26,20 @@ type Query struct {
 }
 
 // ContentType 返回该查询对应的 XML 根标签名。
-func (q *Query) ContentType() string {
-	if q == nil || q.CmdType == "" {
+func (query *Query) ContentType() string {
+	if query == nil || query.CmdType == "" {
 		return "Query"
 	}
-	return q.CmdType
+	return query.CmdType
 }
 
 // Data 返回序列化后的查询 XML 正文。
-func (q *Query) Data() []byte {
-	b, err := xml.Marshal(q)
+func (query *Query) Data() []byte {
+	value, err := xml.Marshal(query)
 	if err != nil {
 		return nil
 	}
-	return b
+	return value
 }
 
 // catalogNotify 为目录订阅通知（CmdType=Catalog）的载荷。
@@ -52,15 +52,15 @@ type catalogNotify struct {
 }
 
 // ContentType 返回 XML 根标签名。
-func (c *catalogNotify) ContentType() string { return "Response" }
+func (catalogNotify2 *catalogNotify) ContentType() string { return "Response" }
 
 // Data 返回序列化后的通知 XML 正文。
-func (c *catalogNotify) Data() []byte {
-	b, err := xml.Marshal(c)
+func (catalogNotify2 *catalogNotify) Data() []byte {
+	value, err := xml.Marshal(catalogNotify2)
 	if err != nil {
 		return nil
 	}
-	return b
+	return value
 }
 
 // deviceStatusNotify 为设备状态订阅通知（CmdType=DeviceStatus）的载荷。
@@ -82,15 +82,15 @@ type deviceStatusInfo struct {
 }
 
 // ContentType 返回 XML 根标签名。
-func (d *deviceStatusNotify) ContentType() string { return "Notify" }
+func (deviceStatusNotify2 *deviceStatusNotify) ContentType() string { return "Notify" }
 
 // Data 返回序列化后的通知 XML 正文。
-func (d *deviceStatusNotify) Data() []byte {
-	b, err := xml.Marshal(d)
+func (deviceStatusNotify2 *deviceStatusNotify) Data() []byte {
+	value, err := xml.Marshal(deviceStatusNotify2)
 	if err != nil {
 		return nil
 	}
-	return b
+	return value
 }
 
 // mobilePositionNotify 为移动位置订阅通知（CmdType=MobilePosition）的载荷。
@@ -114,15 +114,15 @@ type mobilePosition struct {
 }
 
 // ContentType 返回 XML 根标签名。
-func (m *mobilePositionNotify) ContentType() string { return "Notify" }
+func (mobilePositionNotify2 *mobilePositionNotify) ContentType() string { return "Notify" }
 
 // Data 返回序列化后的通知 XML 正文。
-func (m *mobilePositionNotify) Data() []byte {
-	b, err := xml.Marshal(m)
+func (mobilePositionNotify2 *mobilePositionNotify) Data() []byte {
+	value, err := xml.Marshal(mobilePositionNotify2)
 	if err != nil {
 		return nil
 	}
-	return b
+	return value
 }
 
 // deviceItem 为目录树中的一个设备/通道条目。
@@ -202,16 +202,16 @@ type parseEnvelope struct {
 // Parse 解析订阅通知/查询报文：返回根标签、CmdType、SN 与设备条目列表。
 func Parse(data []byte) (root, cmdType, sn, deviceID string, devices []deviceItem, err error) {
 	var env parseEnvelope
-	if e := xml.Unmarshal(data, &env); e != nil {
-		return "", "", "", "", nil, e
+	if value := xml.Unmarshal(data, &env); value != nil {
+		return "", "", "", "", nil, value
 	}
 	switch env.CmdType {
 	case "Catalog":
-		var c catalogNotify
-		if e := xml.Unmarshal(data, &c); e != nil {
-			return env.XMLName.Local, env.CmdType, env.Sn, env.DeviceID, nil, e
+		var catalogNotify2 catalogNotify
+		if value2 := xml.Unmarshal(data, &catalogNotify2); value2 != nil {
+			return env.XMLName.Local, env.CmdType, env.Sn, env.DeviceID, nil, value2
 		}
-		return env.XMLName.Local, env.CmdType, env.Sn, env.DeviceID, c.DeviceList, nil
+		return env.XMLName.Local, env.CmdType, env.Sn, env.DeviceID, catalogNotify2.DeviceList, nil
 	default:
 		return env.XMLName.Local, env.CmdType, env.Sn, env.DeviceID, nil, nil
 	}
@@ -230,10 +230,10 @@ func SubscriptionInterval(expires int) int {
 }
 
 // IntervalFromHeader 从 Expires 头文本解析订阅有效期。
-func IntervalFromHeader(v string) int {
-	n, err := strconv.Atoi(strings.TrimSpace(v))
+func IntervalFromHeader(text string) int {
+	number, err := strconv.Atoi(strings.TrimSpace(text))
 	if err != nil {
 		return SubscriptionInterval(0)
 	}
-	return SubscriptionInterval(n)
+	return SubscriptionInterval(number)
 }

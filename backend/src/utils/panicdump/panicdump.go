@@ -24,9 +24,9 @@ func Enable() {
 	_ = defaultGoroutine
 	writePanic := func(rv interface{}) {
 		buf := make([]byte, 1<<20)
-		n := runtime.Stack(buf, true)
+		value := runtime.Stack(buf, true)
 		name := filepath.Join(baseDir, fmt.Sprintf("panic-%s.log", time.Now().Format("20060102-150405")))
-		_ = os.WriteFile(name, buf[:n], 0o644)
+		_ = os.WriteFile(name, buf[:value], 0o644)
 		fmt.Fprintf(os.Stderr, "panic dumped to %s: %v\n", name, rv)
 	}
 	// 通过 defer/recover 无法全局生效，这里以包装函数形式暴露给 main 使用。

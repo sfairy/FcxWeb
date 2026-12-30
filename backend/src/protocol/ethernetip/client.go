@@ -98,12 +98,12 @@ func EthernetIPCloseChan() {
 
 // TestDeviceConnection 探测设备连接（通过 CIP 读取链路状态对象验证链路）。
 func TestDeviceConnection(addr string) error {
-	s := newSession(addr)
-	defer func() { _ = s.Close() }()
-	if err := s.connect(); err != nil {
+	value := newSession(addr)
+	defer func() { _ = value.Close() }()
+	if err := value.connect(); err != nil {
 		return err
 	}
-	_, err := s.readTag("Test")
+	_, err := value.readTag("Test")
 	return err
 }
 
@@ -117,8 +117,8 @@ func ValidateDeviceConfig(addr string, nodes []EthernetIPNode) error {
 	if err := validateEIPAddr(addr); err != nil {
 		return err
 	}
-	for _, n := range nodes {
-		if strings.TrimSpace(n.Tag) == "" {
+	for _, value := range nodes {
+		if strings.TrimSpace(value.Tag) == "" {
 			return errEIPArgs
 		}
 	}
@@ -148,16 +148,16 @@ func errorString(err error) string {
 }
 
 // ethernetIPBitFromUnsigned 从无符号整数的第 bit 位取布尔。
-func ethernetIPBitFromUnsigned(v uint32, bit int) bool {
+func ethernetIPBitFromUnsigned(count uint32, bit int) bool {
 	if bit < 0 || bit > 31 {
 		return false
 	}
-	return v&(1<<uint(bit)) != 0
+	return count&(1<<uint(bit)) != 0
 }
 
 // ethernetIPBitValue 布尔转无符号位值（0/1）。
-func ethernetIPBitValue(b bool) uint32 {
-	if b {
+func ethernetIPBitValue(ok bool) uint32 {
+	if ok {
 		return 1
 	}
 	return 0
@@ -167,12 +167,12 @@ func ethernetIPBitValue(b bool) uint32 {
 func ethernetIPDeviceSession(deviceKey, addr string) *ethernetIPSession {
 	eipSessionsMu.Lock()
 	defer eipSessionsMu.Unlock()
-	s, ok := eipSessions[deviceKey]
+	item, ok := eipSessions[deviceKey]
 	if !ok {
-		s = newSession(addr)
-		eipSessions[deviceKey] = s
+		item = newSession(addr)
+		eipSessions[deviceKey] = item
 	}
-	return s
+	return item
 }
 
 // eipSessions 进程级会话表：deviceKey → 会话。
@@ -183,29 +183,29 @@ var (
 
 // ethernetIPReadExample 读取示例：返回 "tag=value" 列表。
 func ethernetIPReadExample(addr string, tags []string) []string {
-	s := newSession(addr)
-	defer func() { _ = s.Close() }()
+	value := newSession(addr)
+	defer func() { _ = value.Close() }()
 	var out []string
 	for _, tag := range tags {
-		if v, err := s.readTag(tag); err == nil {
-			out = appendEthernetIPReadResult(out, tag, v)
+		if value2, err := value.readTag(tag); err == nil {
+			out = appendEthernetIPReadResult(out, tag, value2)
 		}
 	}
 	return out
 }
 
 // ethernetIPReadValueString 读取标签值并格式化字符串（数值保留原始串）。
-func ethernetIPReadValueString(s *ethernetIPSession, tag string) string {
-	v, err := s.readTag(tag)
+func ethernetIPReadValueString(ethernetIPSession2 *ethernetIPSession, tag string) string {
+	value, err := ethernetIPSession2.readTag(tag)
 	if err != nil {
 		return ""
 	}
-	return v
+	return value
 }
 
 // ethernetIPWriteValue 写入标签值。
-func ethernetIPWriteValue(s *ethernetIPSession, tag, value string) error {
-	return s.writeTag(tag, value)
+func ethernetIPWriteValue(ethernetIPSession2 *ethernetIPSession, tag, value string) error {
+	return ethernetIPSession2.writeTag(tag, value)
 }
 
 // isEthernetIPChanClosed 判断关闭通道是否已有信号。
@@ -229,8 +229,8 @@ func loadEnabledEthernetIPDevice() []EthernetIPNode {
 		return nil
 	}
 	nodes := make([]EthernetIPNode, 0, len(points))
-	for _, p := range points {
-		nodes = append(nodes, EthernetIPNode{Addr: p.Auth, Tag: p.TagName, Type: p.Type})
+	for _, value := range points {
+		nodes = append(nodes, EthernetIPNode{Addr: value.Auth, Tag: value.TagName, Type: value.Type})
 	}
 	return nodes
 }
@@ -258,27 +258,27 @@ func newClient(addr string) *ethernetIPSession {
 
 // normalizeEthernetIPAlarmValue 归一化报警值（解析失败按 0）。
 func normalizeEthernetIPAlarmValue(value string) float64 {
-	f, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	number, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
 	if err != nil {
 		return 0
 	}
-	return f
+	return number
 }
 
 // normalizedFailedTimes 规整失败计数。
-func normalizedFailedTimes(n int) int {
-	if n < 0 {
+func normalizedFailedTimes(count int) int {
+	if count < 0 {
 		return 0
 	}
-	return n
+	return count
 }
 
 // normalizedInterval 规整轮询间隔（非正取默认）。
-func normalizedInterval(d time.Duration) time.Duration {
-	if d <= 0 {
+func normalizedInterval(duration time.Duration) time.Duration {
+	if duration <= 0 {
 		return eipGatherInterval
 	}
-	return d
+	return duration
 }
 
 // parseEthernetIPConfig 解析设备配置：地址与节点列表。
@@ -300,34 +300,34 @@ func queueEthernetIPDerivedData(deviceUUID, pointUUID, value string, numeric flo
 }
 
 // readEthernetIPBit 读单个位（读整字取位）。
-func readEthernetIPBit(s *ethernetIPSession, tag string, bit int) (bool, error) {
-	v, err := s.readTag(tag)
+func readEthernetIPBit(ethernetIPSession2 *ethernetIPSession, tag string, bit int) (bool, error) {
+	value, err := ethernetIPSession2.readTag(tag)
 	if err != nil {
 		return false, err
 	}
-	u, err := strconv.ParseUint(strings.TrimSpace(v), 10, 32)
+	number, err := strconv.ParseUint(strings.TrimSpace(value), 10, 32)
 	if err != nil {
 		return false, err
 	}
-	return ethernetIPBitFromUnsigned(uint32(u), bit), nil
+	return ethernetIPBitFromUnsigned(uint32(number), bit), nil
 }
 
 // readEthernetIPNodes 批量读取节点。
-func readEthernetIPNodes(s *ethernetIPSession, nodes []EthernetIPNode) (map[string]string, error) {
+func readEthernetIPNodes(ethernetIPSession2 *ethernetIPSession, nodes []EthernetIPNode) (map[string]string, error) {
 	out := map[string]string{}
-	for _, n := range nodes {
-		v, err := s.readTag(n.Tag)
+	for _, value := range nodes {
+		value2, err := ethernetIPSession2.readTag(value.Tag)
 		if err != nil {
 			return out, err
 		}
-		out[n.Tag] = v
+		out[value.Tag] = value2
 	}
 	return out, nil
 }
 
 // readEthernetIPTag 读取一个标签值。
-func readEthernetIPTag(s *ethernetIPSession, tag string) (string, error) {
-	return s.readTag(tag)
+func readEthernetIPTag(ethernetIPSession2 *ethernetIPSession, tag string) (string, error) {
+	return ethernetIPSession2.readTag(tag)
 }
 
 // runEthernetIPDevice 运行单台设备采集：轮询读标签，断线按退避重连。
@@ -387,8 +387,8 @@ func eipBackoff(attempt int) time.Duration {
 }
 
 // setEthernetIPBitValue 写单个位（读改写整字）。
-func setEthernetIPBitValue(s *ethernetIPSession, tag string, bit int, value bool) error {
-	current, err := readEthernetIPBit(s, tag, bit)
+func setEthernetIPBitValue(ethernetIPSession2 *ethernetIPSession, tag string, bit int, value bool) error {
+	current, err := readEthernetIPBit(ethernetIPSession2, tag, bit)
 	if err != nil {
 		return err
 	}
@@ -396,7 +396,7 @@ func setEthernetIPBitValue(s *ethernetIPSession, tag string, bit int, value bool
 		return nil
 	}
 	next := ethernetIPBitValue(current) | ethernetIPBitValue(value)<<uint(bit)
-	return s.writeTag(tag, strconv.FormatUint(uint64(next), 10))
+	return ethernetIPSession2.writeTag(tag, strconv.FormatUint(uint64(next), 10))
 }
 
 // setEthernetIPOffline 标记设备离线。
@@ -419,11 +419,11 @@ func splitEthernetIPBitTag(tag string) (string, int, error) {
 }
 
 // waitEthernetIP 按间隔等待或提前退出。
-func waitEthernetIP(d time.Duration, done <-chan struct{}) bool {
-	if d <= 0 {
+func waitEthernetIP(duration time.Duration, done <-chan struct{}) bool {
+	if duration <= 0 {
 		return true
 	}
-	timer := time.NewTimer(d)
+	timer := time.NewTimer(duration)
 	defer timer.Stop()
 	select {
 	case <-timer.C:
@@ -436,8 +436,8 @@ func waitEthernetIP(d time.Duration, done <-chan struct{}) bool {
 }
 
 // writeEthernetIPBit 写单个位。
-func writeEthernetIPBit(s *ethernetIPSession, tag string, bit int, value bool) error {
-	return setEthernetIPBitValue(s, tag, bit, value)
+func writeEthernetIPBit(ethernetIPSession2 *ethernetIPSession, tag string, bit int, value bool) error {
+	return setEthernetIPBitValue(ethernetIPSession2, tag, bit, value)
 }
 
 // validateEIPAddr 校验地址（host:port）。
@@ -514,78 +514,78 @@ func buildCIPSymbolPath(tag string) []byte {
 }
 
 // Close 关闭会话。
-func (s *ethernetIPSession) Close() error {
-	if s == nil {
+func (ethernetIPSession2 *ethernetIPSession) Close() error {
+	if ethernetIPSession2 == nil {
 		return nil
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.connected = false
-	if s.conn != nil {
-		err := s.conn.Close()
-		s.conn = nil
+	ethernetIPSession2.mu.Lock()
+	defer ethernetIPSession2.mu.Unlock()
+	ethernetIPSession2.connected = false
+	if ethernetIPSession2.conn != nil {
+		err := ethernetIPSession2.conn.Close()
+		ethernetIPSession2.conn = nil
 		return err
 	}
 	return nil
 }
 
 // connect 建立 TCP 连接。
-func (s *ethernetIPSession) connect() error {
-	if s == nil {
+func (ethernetIPSession2 *ethernetIPSession) connect() error {
+	if ethernetIPSession2 == nil {
 		return errEIPClosed
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.connected && s.conn != nil {
+	ethernetIPSession2.mu.Lock()
+	defer ethernetIPSession2.mu.Unlock()
+	if ethernetIPSession2.connected && ethernetIPSession2.conn != nil {
 		return nil
 	}
-	conn, err := net.DialTimeout("tcp", s.addr, 3*time.Second)
+	conn, err := net.DialTimeout("tcp", ethernetIPSession2.addr, 3*time.Second)
 	if err != nil {
 		return err
 	}
-	s.conn = conn
-	s.connected = true
+	ethernetIPSession2.conn = conn
+	ethernetIPSession2.connected = true
 	return nil
 }
 
 // readTag 读取标签值：必须建立真实 CIP 连接后经协议读取，未连接返回错误。
-func (s *ethernetIPSession) readTag(tag string) (string, error) {
-	if s == nil {
+func (ethernetIPSession2 *ethernetIPSession) readTag(tag string) (string, error) {
+	if ethernetIPSession2 == nil {
 		return "", errEIPClosed
 	}
-	if s.readErr != nil {
-		return "", s.readErr
+	if ethernetIPSession2.readErr != nil {
+		return "", ethernetIPSession2.readErr
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.conn == nil || !s.connected {
+	ethernetIPSession2.mu.Lock()
+	defer ethernetIPSession2.mu.Unlock()
+	if ethernetIPSession2.conn == nil || !ethernetIPSession2.connected {
 		return "", errors.New("ethernetip: not connected")
 	}
-	v, err := s.readTagLocked(tag)
+	value, err := ethernetIPSession2.readTagLocked(tag)
 	if err == nil {
-		if s.tags == nil {
-			s.tags = map[string]string{}
+		if ethernetIPSession2.tags == nil {
+			ethernetIPSession2.tags = map[string]string{}
 		}
-		s.tags[tag] = v
+		ethernetIPSession2.tags[tag] = value
 	}
-	return v, err
+	return value, err
 }
 
 // readTagLocked 经连接读取标签（调用方持锁）。
-func (s *ethernetIPSession) readTagLocked(tag string) (string, error) {
+func (ethernetIPSession2 *ethernetIPSession) readTagLocked(tag string) (string, error) {
 	req := buildEIPRequest(cipCmdRead, buildCIPSymbolPath(tag), nil)
-	_ = s.conn.SetDeadline(time.Now().Add(3 * time.Second))
-	if _, err := s.conn.Write(req); err != nil {
-		s.disconnectLocked()
+	_ = ethernetIPSession2.conn.SetDeadline(time.Now().Add(3 * time.Second))
+	if _, err := ethernetIPSession2.conn.Write(req); err != nil {
+		ethernetIPSession2.disconnectLocked()
 		return "", err
 	}
 	buf := make([]byte, 64)
-	n, err := s.conn.Read(buf)
+	value, err := ethernetIPSession2.conn.Read(buf)
 	if err != nil {
-		s.disconnectLocked()
+		ethernetIPSession2.disconnectLocked()
 		return "", err
 	}
-	body, _, err := parseEIPResponse(buf[:n])
+	body, _, err := parseEIPResponse(buf[:value])
 	if err != nil {
 		return "", err
 	}
@@ -593,30 +593,30 @@ func (s *ethernetIPSession) readTagLocked(tag string) (string, error) {
 }
 
 // writeTag 写入标签值：必须建立真实 CIP 连接后经协议写入，未连接返回错误。
-func (s *ethernetIPSession) writeTag(tag, value string) error {
-	if s == nil {
+func (ethernetIPSession2 *ethernetIPSession) writeTag(tag, value string) error {
+	if ethernetIPSession2 == nil {
 		return errEIPClosed
 	}
-	if s.writeErr != nil {
-		return s.writeErr
+	if ethernetIPSession2.writeErr != nil {
+		return ethernetIPSession2.writeErr
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.conn == nil || !s.connected {
+	ethernetIPSession2.mu.Lock()
+	defer ethernetIPSession2.mu.Unlock()
+	if ethernetIPSession2.conn == nil || !ethernetIPSession2.connected {
 		return errors.New("ethernetip: not connected")
 	}
-	f, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	number, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
 	data := make([]byte, 4)
-	binary.LittleEndian.PutUint32(data, uint32(int32(f)))
+	binary.LittleEndian.PutUint32(data, uint32(int32(number)))
 	req := buildEIPRequest(cipCmdWrite, buildCIPSymbolPath(tag), data)
-	_ = s.conn.SetDeadline(time.Now().Add(3 * time.Second))
-	if _, err := s.conn.Write(req); err != nil {
-		s.disconnectLocked()
+	_ = ethernetIPSession2.conn.SetDeadline(time.Now().Add(3 * time.Second))
+	if _, err := ethernetIPSession2.conn.Write(req); err != nil {
+		ethernetIPSession2.disconnectLocked()
 		return err
 	}
-	if s.tags == nil {
-		s.tags = map[string]string{}
+	if ethernetIPSession2.tags == nil {
+		ethernetIPSession2.tags = map[string]string{}
 	}
-	s.tags[tag] = strings.TrimSpace(value)
+	ethernetIPSession2.tags[tag] = strings.TrimSpace(value)
 	return nil
 }

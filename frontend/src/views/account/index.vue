@@ -4,12 +4,12 @@
     <div :class="{mobile:isMobile}" class="account-settings-info-main">
       <div class="account-settings-info-left">
         <a-menu :class="['avatar-menu']" :style="{border:'0',width:isMobile?'560px':'auto'}" :mode="isMobile?'horizontal':'inline'" :selectedKeys="selectedKeys" type="inner">
-          <a-menu-item key="/account/settings/basic" :class="'basic'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(event275) => (onOpenChange('basic'))">
+          <a-menu-item key="/account/settings/basic" :class="'basic'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(clickEvent) => (onOpenChange('basic'))">
             {{ " "+$t("account.settings.menuMap.basic")+" " }}</a-menu-item>
-            <a-menu-item key="/account/settings/security" :class="'security'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(event277) => (onOpenChange('security'))">
+            <a-menu-item key="/account/settings/security" :class="'security'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(clickEvent2) => (onOpenChange('security'))">
               {{ " "+$t("account.settings.menuMap.security")+" " }}</a-menu-item>
               <template v-if="isAdmin">
-                <a-menu-item key="/account/settings/device" :class="'device'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(event279) => (onOpenChange('device'))">
+                <a-menu-item key="/account/settings/device" :class="'device'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(clickEvent3) => (onOpenChange('device'))">
                   设备安全</a-menu-item>
                 </template>
                 <template v-else>
@@ -41,36 +41,26 @@
       </div>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_68 from "@/constants/modules/5530.js";
-import * as module_69 from "@/constants/modules/a78e.js";
-import * as module_71 from "@/constants/routes.js";
-import * as module_73 from "@/utils/modules/2877.js";
-import * as module_75 from "@/constants/modules/93d6.js";
-import * as module_76 from "@/constants/modules/2f62.js";
-import * as module_77 from "@/api/services/b775.js";
-import * as module_79 from "@/constants/modules/e1e9.js";
-import * as module_80 from "@/constants/modules/8237.js";
-import * as module_82 from "@/utils/modules/df9b.js";
-import * as module_84 from "@/constants/modules/57f9.js";
-import * as module_85 from "@/constants/modules/89fe.js";
-import * as module_86 from "@/constants/modules/9b8a.js";
-import * as module_88 from "@/constants/modules/263e.js";
-import * as __inline_7e79 from "@/mixins/7e79.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_49a0 from "@/constants/modules/49a0.js";
-import * as __inline_e1e9 from "@/constants/modules/e1e9.js";
-import * as __inline_df9b from "@/utils/modules/df9b.js";
-import * as __inline_57f9 from "@/constants/modules/57f9.js";
-import * as __inline_9b8a from "@/constants/modules/9b8a.js";
-import * as __inline_263e from "@/constants/modules/263e.js";
-const local70 = __interopDefault(module_69);
-const local81 = __interopDefault(module_80);
-var record72 = {
+<script>import { interopDefault } from "@/utils/runtime.js";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as cookie from "@/constants/modules/cookie.js";
+import * as routes from "@/constants/routes.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+import * as userAuthApi from "@/api/services/userAuthApi.js";
+import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as request from "@/api/services/request.js";
+import * as md5 from "@/constants/modules/md5.js";
+import * as passwordPolicy from "@/utils/modules/passwordPolicy.js";
+import * as i18n2 from "@/constants/modules/i18n.js";
+import * as vueCropperModule from "@/mixins/vueCropper.js";
+import * as i18nModule from "@/constants/modules/i18n.js";
+const computedValue = interopDefault(cookie);
+const computedValue2 = interopDefault(md5);
+var componentsRecord = {
     components: {
-      VueCropper: __inline_7e79.VueCropper
+      VueCropper: vueCropperModule.VueCropper
     },
-    i18n: __inline_89fe,
+    i18n: i18nModule,
     data: function () {
       return {
         visible: false,
@@ -78,7 +68,7 @@ var record72 = {
         confirmLoading: false,
         fileList: [],
         uploading: false,
-        uploadUrl: module_71.UPLOADUSERAVATAR,
+        uploadUrl: routes.UPLOADUSERAVATAR,
         fileName: "",
         isMobile: false,
         options: {
@@ -92,9 +82,9 @@ var record72 = {
       };
     },
     methods: {
-      edit: function (param113) {
+      edit: function (itemValue) {
         this.visible = true;
-        this.id = param113;
+        this.id = itemValue;
       },
       close: function () {
         this.id = null;
@@ -103,9 +93,9 @@ var record72 = {
       cancelHandel: function () {
         this.close();
       },
-      changeScale: function (param115) {
-        param115 = param115 || 1;
-        this.$refs.cropper.changeScale(param115);
+      changeScale: function (currentValue) {
+        currentValue = currentValue || 1;
+        this.$refs.cropper.changeScale(currentValue);
       },
       rotateLeft: function () {
         this.$refs.cropper.rotateLeft();
@@ -113,60 +103,60 @@ var record72 = {
       rotateRight: function () {
         this.$refs.cropper.rotateRight();
       },
-      beforeUpload: function (param117) {
-        var vm118 = this;
-        this.fileName = param117.name;
-        var instance119 = new FileReader();
-        return instance119.readAsDataURL(param117), instance119.onload = function () {
-          vm118.options.img = instance119.result;
+      beforeUpload: function (record) {
+        var componentInstance = this;
+        this.fileName = record.name;
+        var fileReaderInstance = new FileReader();
+        return fileReaderInstance.readAsDataURL(record), fileReaderInstance.onload = function () {
+          componentInstance.options.img = fileReaderInstance.result;
         }, false;
       },
-      finish: function (param123) {
-        var vm124 = this,
-          vm125 = this,
-          instance126 = new FormData();
-        "blob" === param123 ? this.$refs.cropper.getCropBlob(function (param131) {
-          var local132 = window.URL.createObjectURL(param131);
-          vm124.model = true;
-          vm124.modelSrc = local132;
-          instance126.append("file", param131, vm124.fileName);
-          vm124.$http.post(vm124.uploadUrl, instance126, {
+      finish: function (entryValue) {
+        var componentInstance2 = this,
+          componentInstance3 = this,
+          formData = new FormData();
+        "blob" === entryValue ? this.$refs.cropper.getCropBlob(function (optionValue) {
+          var createObjectURLValue = window.URL.createObjectURL(optionValue);
+          componentInstance2.model = true;
+          componentInstance2.modelSrc = createObjectURLValue;
+          formData.append("file", optionValue, componentInstance2.fileName);
+          componentInstance2.$http.post(componentInstance2.uploadUrl, formData, {
             contentType: false,
             processData: false,
             headers: {
-              Authorization: local70.a.get("Authorization"),
+              Authorization: computedValue.a.get("Authorization"),
               "Content-Type": "application/x-www-form-urlencoded"
             }
-          }).then(function (param135) {
-            var local136 = param135.data;
-            local136.code === 2002 ? (vm125.$message.success(vm125.$t("account.settings.basic.UploadAvatarSuccess")), vm125.$emit("UploadAvatarFinish", local136.path), vm124.visible = false) : vm125.$message.error(vm125.$t("account.settings.basic.UploadAvatarFailed"));
+          }).then(function (response) {
+            var dataValue = response.data;
+            dataValue.code === 2002 ? (componentInstance3.$message.success(componentInstance3.$t("account.settings.basic.UploadAvatarSuccess")), componentInstance3.$emit("UploadAvatarFinish", dataValue.path), componentInstance2.visible = false) : componentInstance3.$message.error(componentInstance3.$t("account.settings.basic.UploadAvatarFailed"));
           });
-        }) : this.$refs.cropper.getCropData(function (param139) {
-          vm124.model = true;
-          vm124.modelSrc = param139;
+        }) : this.$refs.cropper.getCropData(function (inputValue) {
+          componentInstance2.model = true;
+          componentInstance2.modelSrc = inputValue;
         });
       },
-      realTime: function (param141) {
-        this.previews = param141;
+      realTime: function (resultValue) {
+        this.previews = resultValue;
       }
     }
   },
-  local74 = module_73.a(record72, function () {
-    var vm143 = this,
-      local144 = vm143._self._c;
-    return local144("a-modal", {
+  componentOptions = componentNormalizer.normalizeComponent(componentsRecord, function () {
+    var componentInstance4 = this,
+      cValue = componentInstance4._self._c;
+    return cValue("a-modal", {
       attrs: {
-        title: vm143.$t("account.settings.basic.EditAvatar"),
-        visible: vm143.visible,
+        title: componentInstance4.$t("account.settings.basic.EditAvatar"),
+        visible: componentInstance4.visible,
         maskClosable: false,
-        confirmLoading: vm143.confirmLoading,
+        confirmLoading: componentInstance4.confirmLoading,
         width: 800,
         footer: null
       },
       on: {
-        cancel: vm143.cancelHandel
+        cancel: componentInstance4.cancelHandel
       }
-    }, [local144("a-row", [local144("a-col", {
+    }, [cValue("a-row", [cValue("a-col", {
       style: {
         height: "350px"
       },
@@ -174,20 +164,20 @@ var record72 = {
         xs: 24,
         md: 12
       }
-    }, [local144("vue-cropper", {
+    }, [cValue("vue-cropper", {
       ref: "cropper",
       attrs: {
-        img: vm143.options.img,
+        img: componentInstance4.options.img,
         info: true,
-        autoCrop: vm143.options.autoCrop,
-        autoCropWidth: vm143.options.autoCropWidth,
-        autoCropHeight: vm143.options.autoCropHeight,
-        fixedBox: vm143.options.fixedBox
+        autoCrop: componentInstance4.options.autoCrop,
+        autoCropWidth: componentInstance4.options.autoCropWidth,
+        autoCropHeight: componentInstance4.options.autoCropHeight,
+        fixedBox: componentInstance4.options.fixedBox
       },
       on: {
-        realTime: vm143.realTime
+        realTime: componentInstance4.realTime
       }
-    })], 1), local144("a-col", {
+    })], 1), cValue("a-col", {
       style: {
         height: "350px"
       },
@@ -195,29 +185,29 @@ var record72 = {
         xs: 24,
         md: 12
       }
-    }, [local144("div", {
+    }, [cValue("div", {
       staticClass: "avatar-upload-preview"
-    }, [local144("img", {
-      style: vm143.previews.img,
+    }, [cValue("img", {
+      style: componentInstance4.previews.img,
       attrs: {
-        src: vm143.previews.url
+        src: componentInstance4.previews.url
       }
-    })])])], 1), local144("br"), local144("a-row", [local144("a-col", {
+    })])])], 1), cValue("br"), cValue("a-row", [cValue("a-col", {
       attrs: {
         lg: 2,
         md: 2
       }
-    }, [local144("a-upload", {
+    }, [cValue("a-upload", {
       attrs: {
         name: "file",
-        beforeUpload: vm143.beforeUpload,
+        beforeUpload: componentInstance4.beforeUpload,
         showUploadList: false
       }
-    }, [local144("a-button", {
+    }, [cValue("a-button", {
       attrs: {
         icon: "upload"
       }
-    }, [vm143._v(vm143._s(vm143.$t("account.settings.basic.SelectAvatar")))])], 1)], 1), local144("a-col", {
+    }, [componentInstance4._v(componentInstance4._s(componentInstance4.$t("account.settings.basic.SelectAvatar")))])], 1)], 1), cValue("a-col", {
       attrs: {
         lg: {
           span: 1,
@@ -225,16 +215,16 @@ var record72 = {
         },
         md: 2
       }
-    }, [local144("a-button", {
+    }, [cValue("a-button", {
       attrs: {
         icon: "plus"
       },
       on: {
-        click: function (param147) {
-          return vm143.changeScale(1);
+        click: function (selectedValue) {
+          return componentInstance4.changeScale(1);
         }
       }
-    })], 1), local144("a-col", {
+    })], 1), cValue("a-col", {
       attrs: {
         lg: {
           span: 1,
@@ -242,16 +232,16 @@ var record72 = {
         },
         md: 2
       }
-    }, [local144("a-button", {
+    }, [cValue("a-button", {
       attrs: {
         icon: "minus"
       },
       on: {
-        click: function (param149) {
-          return vm143.changeScale(-1);
+        click: function (cellValue) {
+          return componentInstance4.changeScale(-1);
         }
       }
-    })], 1), local144("a-col", {
+    })], 1), cValue("a-col", {
       attrs: {
         lg: {
           span: 1,
@@ -259,14 +249,14 @@ var record72 = {
         },
         md: 2
       }
-    }, [local144("a-button", {
+    }, [cValue("a-button", {
       attrs: {
         icon: "undo"
       },
       on: {
-        click: vm143.rotateLeft
+        click: componentInstance4.rotateLeft
       }
-    })], 1), local144("a-col", {
+    })], 1), cValue("a-col", {
       attrs: {
         lg: {
           span: 1,
@@ -274,14 +264,14 @@ var record72 = {
         },
         md: 2
       }
-    }, [local144("a-button", {
+    }, [cValue("a-button", {
       attrs: {
         icon: "redo"
       },
       on: {
-        click: vm143.rotateRight
+        click: componentInstance4.rotateRight
       }
-    })], 1), local144("a-col", {
+    })], 1), cValue("a-col", {
       attrs: {
         lg: {
           span: 2,
@@ -289,22 +279,22 @@ var record72 = {
         },
         md: 2
       }
-    }, [local144("a-button", {
+    }, [cValue("a-button", {
       attrs: {
         type: "primary"
       },
       on: {
-        click: function (param151) {
-          return vm143.finish("blob");
+        click: function (rowValue) {
+          return componentInstance4.finish("blob");
         }
       }
-    }, [vm143._v(vm143._s(vm143.$t("account.settings.basic.AvatarSave")))])], 1)], 1)], 1);
+    }, [componentInstance4._v(componentInstance4._s(componentInstance4.$t("account.settings.basic.AvatarSave")))])], 1)], 1)], 1);
   }, [], false, null, "49f2e7fe", null).exports,
-  record78 = {
+  componentOptions2 = {
     name: "BasicSetting",
-    i18n: __inline_89fe,
+    i18n: i18nModule,
     components: {
-      AvatarModal: local74
+      AvatarModal: componentOptions
     },
     data: function () {
       return {
@@ -327,7 +317,7 @@ var record72 = {
         }
       };
     },
-    computed: module_68.a(module_68.a({}, module_76.c("account", ["user"])), {}, {
+    computed: extendsHelper(extendsHelper({}, vuexHelpers.mapGetters("account", ["user"])), {}, {
       isAdmin: function () {
         return this.user && ("Admin" === this.user.Role || "Admin" === this.user.role);
       }
@@ -335,66 +325,66 @@ var record72 = {
     created: function () {
       this.GetUserInfo();
     },
-    methods: module_68.a(module_68.a({}, module_76.d("account", ["setUser"])), {}, {
+    methods: extendsHelper(extendsHelper({}, vuexHelpers.mapActions("account", ["setUser"])), {}, {
       GetUserInfo: function () {
-        var vm153 = this;
+        var componentInstance5 = this;
         this.messageShowLoad = true;
-        module_75.e().then(function (param155) {
-          if (param155.data.code == 200) {
-            var local156 = param155.data.info;
-            vm153.option.img = local156.avatar;
-            var record157 = {
-              job: local156.job,
-              name: local156.name,
-              phone: local156.phone,
-              profile: local156.profile,
-              email: local156.email
+        userAuthApi.getUserInfo().then(function (response2) {
+          if (response2.data.code == 200) {
+            var infoValue = response2.data.info;
+            componentInstance5.option.img = infoValue.avatar;
+            var jobRecord = {
+              job: infoValue.job,
+              name: infoValue.name,
+              phone: infoValue.phone,
+              profile: infoValue.profile,
+              email: infoValue.email
             };
-            vm153.isAdmin && (record157.UserName = local156.Username);
-            vm153.EditForm.setFieldsValue(record157);
+            componentInstance5.isAdmin && (jobRecord.UserName = infoValue.Username);
+            componentInstance5.EditForm.setFieldsValue(jobRecord);
           }
-        }).finally(function (param161) {
-          vm153.messageShowLoad = false;
+        }).finally(function (payloadValue) {
+          componentInstance5.messageShowLoad = false;
         });
       },
       SetUserInfo: function () {
-        var vm163 = this,
-          vm164 = this;
-        this.EditForm.validateFields(function (param167) {
-          if (!param167) {
-            var record168 = {
-              Username: vm163.isAdmin ? vm163.EditForm.getFieldValue("UserName") : void 0,
-              job: vm163.EditForm.getFieldValue("job"),
-              name: vm163.EditForm.getFieldValue("name"),
-              phone: vm163.EditForm.getFieldValue("phone"),
-              profile: vm163.EditForm.getFieldValue("profile"),
-              email: vm163.EditForm.getFieldValue("email")
+        var componentInstance6 = this,
+          componentInstance7 = this;
+        this.EditForm.validateFields(function (valueA) {
+          if (!valueA) {
+            var usernameRecord = {
+              Username: componentInstance6.isAdmin ? componentInstance6.EditForm.getFieldValue("UserName") : void 0,
+              job: componentInstance6.EditForm.getFieldValue("job"),
+              name: componentInstance6.EditForm.getFieldValue("name"),
+              phone: componentInstance6.EditForm.getFieldValue("phone"),
+              profile: componentInstance6.EditForm.getFieldValue("profile"),
+              email: componentInstance6.EditForm.getFieldValue("email")
             };
-            vm164.messageShowLoad = true;
-            module_75.f(record168).then(function (param171) {
-              param171.data.code == 200 ? (param171.data.token && param171.data.expireAt && module_77.h({
-                token: param171.data.token,
-                expireAt: param171.data.expireAt
-              }), param171.data.user && vm164.setUser(Object.assign({}, vm164.user, param171.data.user)), vm164.$message.success(vm164.$t("account.settings.basic.UserUpdateSuccess"))) : vm164.$message.error(param171.data.code == 1001 ? vm164.$t("account.settings.UserAdd.AddUserExist") : vm164.$t("account.settings.basic.UserUpdateFailed"));
-            }).catch(function (param173) {
-              vm164.messageShowLoad = false;
-              vm164.$message.error(vm164.$t("account.settings.basic.UserUpdateFailed"));
-            }).finally(function (param175) {
-              vm164.messageShowLoad = false;
+            componentInstance7.messageShowLoad = true;
+            userAuthApi.setUserInfo(usernameRecord).then(function (response3) {
+              response3.data.code == 200 ? (response3.data.token && response3.data.expireAt && request.setAuthToken({
+                token: response3.data.token,
+                expireAt: response3.data.expireAt
+              }), response3.data.user && componentInstance7.setUser(Object.assign({}, componentInstance7.user, response3.data.user)), componentInstance7.$message.success(componentInstance7.$t("account.settings.basic.UserUpdateSuccess"))) : componentInstance7.$message.error(response3.data.code == 1001 ? componentInstance7.$t("account.settings.UserAdd.AddUserExist") : componentInstance7.$t("account.settings.basic.UserUpdateFailed"));
+            }).catch(function (valueB) {
+              componentInstance7.messageShowLoad = false;
+              componentInstance7.$message.error(componentInstance7.$t("account.settings.basic.UserUpdateFailed"));
+            }).finally(function (valueC) {
+              componentInstance7.messageShowLoad = false;
             });
           }
         });
       },
-      setAvatar: function (param177) {
-        this.option.img = param177;
+      setAvatar: function (valueD) {
+        this.option.img = valueD;
         this.user.avatar = this.option.img;
         this.setUser(this.user);
       }
     })
   },
-  record83 = {
+  componentOptions3 = {
     name: "SecuritySetting",
-    i18n: __inline_89fe,
+    i18n: i18nModule,
     data: function () {
       return {
         isMobile: false,
@@ -404,43 +394,43 @@ var record72 = {
     },
     methods: {
       SetUserPassword: function () {
-        var vm185 = this,
-          vm186 = this;
-        this.EditForm.validateFields(function (param189) {
-          if (!param189) {
-            var record190 = {
-              oldPassword: local81.a(vm185.EditForm.getFieldValue("OldPassword")),
-              newPassword: local81.a(vm185.EditForm.getFieldValue("ConfirmPassword"))
+        var componentInstance8 = this,
+          componentInstance9 = this;
+        this.EditForm.validateFields(function (valueE) {
+          if (!valueE) {
+            var oldPasswordRecord = {
+              oldPassword: computedValue2.a(componentInstance8.EditForm.getFieldValue("OldPassword")),
+              newPassword: computedValue2.a(componentInstance8.EditForm.getFieldValue("ConfirmPassword"))
             };
-            vm186.messageShowLoad = true;
-            module_75.g(record190).then(function (param193) {
-              param193.data.code == 200 ? vm186.$message.success(vm186.$t("account.settings.security.PasswordUpdateSuccess")) : vm186.$message.error(vm186.$t("account.settings.security.PasswordUpdateFailed"));
-            }).catch(function (param195) {
-              vm186.messageShowLoad = false;
-              vm186.$message.error(vm186.$t("account.settings.security.PasswordUpdateFailed"));
-            }).finally(function (param197) {
-              vm186.messageShowLoad = false;
+            componentInstance9.messageShowLoad = true;
+            userAuthApi.setUserPassword(oldPasswordRecord).then(function (response4) {
+              response4.data.code == 200 ? componentInstance9.$message.success(componentInstance9.$t("account.settings.security.PasswordUpdateSuccess")) : componentInstance9.$message.error(componentInstance9.$t("account.settings.security.PasswordUpdateFailed"));
+            }).catch(function (valueF) {
+              componentInstance9.messageShowLoad = false;
+              componentInstance9.$message.error(componentInstance9.$t("account.settings.security.PasswordUpdateFailed"));
+            }).finally(function (valueG) {
+              componentInstance9.messageShowLoad = false;
             });
           }
         });
       },
-      handleConfirmBlur: function (param199) {
-        var local200 = param199.target.value;
-        this.confirmDirty = this.confirmDirty || !!local200;
+      handleConfirmBlur: function (event) {
+        var fieldValue = event.target.value;
+        this.confirmDirty = this.confirmDirty || !!fieldValue;
       },
-      compareToFirstPassword: function (param203, param204, param205) {
-        var local206 = this.EditForm;
-        param204 && param204 !== local206.getFieldValue("NewPassword") ? param205(this.$t("account.settings.security.PasswordNotSame")) : param205();
+      compareToFirstPassword: function (valueH, valueJ, valueK) {
+        var editFormValue = this.EditForm;
+        valueJ && valueJ !== editFormValue.getFieldValue("NewPassword") ? valueK(this.$t("account.settings.security.PasswordNotSame")) : valueK();
       },
-      validateToNextPassword: function (param211, param212, param213) {
-        var local214 = this.EditForm;
-        param212 && this.confirmDirty && local214.validateFields(["ConfirmPassword"], {
+      validateToNextPassword: function (valueL, valueM, valueN) {
+        var editFormValue2 = this.EditForm;
+        valueM && this.confirmDirty && editFormValue2.validateFields(["ConfirmPassword"], {
           force: true
         });
-        param213();
+        valueN();
       },
-      validatePasswordComplexityRule: function (param219, param220, param221) {
-        param220 && !module_82.a(param220) ? param221(this.$t("account.settings.security.password-complexity")) : param221();
+      validatePasswordComplexityRule: function (valueP, valueQ, valueR) {
+        valueQ && !passwordPolicy.isValidStrongPassword(valueQ) ? valueR(this.$t("account.settings.security.password-complexity")) : valueR();
       }
     }
   };
@@ -470,11 +460,18 @@ export default {
     };
   },
   components: {
-    BasicSetting: module_79,
-    SecuritySetting: module_84,
-    DeviceSecurity: module_86
+    BasicSetting: componentOptions2,
+    SecuritySetting: componentOptions3,
+    DeviceSecurity: {
+      name: "DeviceSecurity",
+      render: function (h) {
+        return h("div", {
+          class: "device-security"
+        });
+      }
+    }
   },
-  computed: module_68.a(module_68.a({}, module_76.c("account", ["user"])), {}, {
+  computed: extendsHelper(extendsHelper({}, vuexHelpers.mapGetters("account", ["user"])), {}, {
     isAdmin: function () {
       return this.user && ("Admin" === this.user.Role || "Admin" === this.user.role);
     }
@@ -483,16 +480,16 @@ export default {
     this.updateMenu();
   },
   methods: {
-    onOpenChange: function (param265) {
-      this.openKeys = param265;
+    onOpenChange: function (valueS) {
+      this.openKeys = valueS;
     },
     updateMenu: function () {
-      var local267 = this.$route.matched.concat();
-      this.selectedKeys = [local267.pop().path];
+      var derivedList = this.$route.matched.concat();
+      this.selectedKeys = [derivedList.pop().path];
     }
   },
   watch: {
-    $route: function (param269) {
+    $route: function (valueT) {
       this.updateMenu();
     }
   }

@@ -77,7 +77,7 @@ func DecodeSL651Frame(frame []byte) (*SL651Frame, error) {
 	if len(frame) < sl651AddrLen+12+1+1 {
 		return nil, errSL651Frame
 	}
-	f := &SL651Frame{
+	sL651Frame := &SL651Frame{
 		Addr:     strings.TrimSpace(string(frame[:sl651AddrLen])),
 		Password: strings.TrimSpace(string(frame[sl651AddrLen : sl651AddrLen+12])),
 		Fn:       frame[sl651AddrLen+12],
@@ -86,20 +86,20 @@ func DecodeSL651Frame(frame []byte) (*SL651Frame, error) {
 	if len(frame) > sl651AddrLen+14 {
 		body := frame[sl651AddrLen+14:]
 		if len(body) >= 8 {
-			f.Time = sl651BCDTime(body)
-			f.Body = body[8:]
+			sL651Frame.Time = sl651BCDTime(body)
+			sL651Frame.Body = body[8:]
 		} else {
-			f.Time = sl651BCDTime(frame[sl651AddrLen+14:])
+			sL651Frame.Time = sl651BCDTime(frame[sl651AddrLen+14:])
 		}
 	}
-	return f, nil
+	return sL651Frame, nil
 }
 
 // SL651CRC16 CRC-16/IBM（Modbus 多项式，兼容旧站点报文）。
 func SL651CRC16(data []byte) uint16 {
 	crc := uint16(0xFFFF)
-	for _, b := range data {
-		crc ^= uint16(b)
+	for _, value := range data {
+		crc ^= uint16(value)
 		for i := 0; i < 8; i++ {
 			if crc&1 != 0 {
 				crc = crc>>1 ^ 0xA001
@@ -132,8 +132,8 @@ func SL651ReloadStations() {
 		return
 	}
 	next := make(map[string]models.Sl651DevicesDataModel, len(list))
-	for _, s := range list {
-		next[strings.TrimSpace(s.Identifier)] = s
+	for _, value := range list {
+		next[strings.TrimSpace(value.Identifier)] = value
 	}
 	stations = next
 }
@@ -141,8 +141,8 @@ func SL651ReloadStations() {
 // sl651Checksum 逐字节异或校验和。
 func sl651Checksum(data []byte) byte {
 	sum := byte(0)
-	for _, b := range data {
-		sum ^= b
+	for _, value := range data {
+		sum ^= value
 	}
 	return sum
 }
@@ -181,30 +181,30 @@ func applySL651Conversion(value float64, expression string) float64 {
 	parts := strings.Split(expression, "*")
 	switch len(parts) {
 	case 1:
-		if k, err := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64); err == nil {
-			return value * k
+		if number, err := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64); err == nil {
+			return value * number
 		}
 	case 2:
-		k, err1 := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64)
-		b, err2 := strconv.ParseFloat(strings.TrimPrefix(strings.TrimSpace(parts[1]), "+"), 64)
+		number2, err1 := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64)
+		number3, err2 := strconv.ParseFloat(strings.TrimPrefix(strings.TrimSpace(parts[1]), "+"), 64)
 		if err1 == nil && err2 == nil {
-			return value*k + b
+			return value*number2 + number3
 		}
 	}
 	return value
 }
 
 // asciiByte 取字符串第 i 个字符（越界返回 0）。
-func asciiByte(s string, i int) byte {
-	if i < 0 || i >= len(s) {
+func asciiByte(text string, i int) byte {
+	if i < 0 || i >= len(text) {
 		return 0
 	}
-	return s[i]
+	return text[i]
 }
 
 // bcdDigits 把 BCD 字节解出两位十进制数字。
-func bcdDigits(b byte) (hi, lo int) {
-	return int(b >> 4), int(b & 0x0F)
+func bcdDigits(data byte) (hi, lo int) {
+	return int(data >> 4), int(data & 0x0F)
 }
 
 // decodeSL651ASCIIFrame 解码 ASCII 十六进制正文为字节序列。
@@ -213,28 +213,28 @@ func decodeSL651ASCIIFrame(body []byte) []byte {
 }
 
 // digitsOnly 仅保留数字字符。
-func digitsOnly(s string) string {
-	var b strings.Builder
-	for _, r := range s {
-		if r >= '0' && r <= '9' {
-			b.WriteRune(r)
+func digitsOnly(text string) string {
+	var builder strings.Builder
+	for _, value := range text {
+		if value >= '0' && value <= '9' {
+			builder.WriteRune(value)
 		}
 	}
-	return b.String()
+	return builder.String()
 }
 
 // hexUpper 转大写十六进制串。
-func hexUpper(b []byte) string {
-	return strings.ToUpper(fmt.Sprintf("%X", b))
+func hexUpper(payload []byte) string {
+	return strings.ToUpper(fmt.Sprintf("%X", payload))
 }
 
 // isHex4 判断是否为 4 位十六进制串。
-func isHex4(s string) bool {
-	if len(s) != 4 {
+func isHex4(text string) bool {
+	if len(text) != 4 {
 		return false
 	}
-	for _, r := range s {
-		if !((r >= '0' && r <= '9') || (r >= 'a' && r <= 'f') || (r >= 'A' && r <= 'F')) {
+	for _, value := range text {
+		if !((value >= '0' && value <= '9') || (value >= 'a' && value <= 'f') || (value >= 'A' && value <= 'F')) {
 			return false
 		}
 	}
@@ -242,8 +242,8 @@ func isHex4(s string) bool {
 }
 
 // mustBCD 按 BCD 解析字节，非法数字返回错误。
-func mustBCD(b byte) (int, error) {
-	hi, lo := bcdDigits(b)
+func mustBCD(data byte) (int, error) {
+	hi, lo := bcdDigits(data)
 	if hi > 9 || lo > 9 {
 		return 0, errSL651Frame
 	}
@@ -269,36 +269,36 @@ const sl651ReadPoll = 200 * time.Millisecond
 
 // sl651HandleFrame 处理一帧：解码 → 登录/心跳应答 → 数据入库实时总线。
 func sl651HandleFrame(frame []byte) error {
-	f, err := DecodeSL651Frame(frame)
+	value, err := DecodeSL651Frame(frame)
 	if err != nil {
 		return err
 	}
-	station, ok := sl651LookupStation(f.Addr)
+	station, ok := sl651LookupStation(value.Addr)
 	if !ok {
 		return errSL651Args
 	}
-	switch f.Fn {
+	switch value.Fn {
 	case sl651FnLogin, sl651FnLinkTest:
-		sl651SendAck(station.Auth, f.Addr)
-		common.SetDeviceStatus(f.Addr, true, "")
+		sl651SendAck(station.Auth, value.Addr)
+		common.SetDeviceStatus(value.Addr, true, "")
 	case sl651FnReport, sl651FnData, sl651FnAddQuery:
-		values, verr := sl651ExtractValues(f.Body, station)
+		values, verr := sl651ExtractValues(value.Body, station)
 		if verr != nil {
 			return verr
 		}
 		sl651PublishValues(station, values)
-		common.SetDeviceStatus(f.Addr, true, "")
+		common.SetDeviceStatus(value.Addr, true, "")
 	default:
-		return fmt.Errorf("sl651: unsupported fn 0x%02X", f.Fn)
+		return fmt.Errorf("sl651: unsupported fn 0x%02X", value.Fn)
 	}
 	return nil
 }
 
 // sl651LookupStation 按站地址查询站点配置。
 func sl651LookupStation(addr string) (models.Sl651DevicesDataModel, bool) {
-	for _, s := range sl651StationList() {
-		if strings.TrimSpace(s.Identifier) == strings.TrimSpace(addr) {
-			return s, true
+	for _, value := range sl651StationList() {
+		if strings.TrimSpace(value.Identifier) == strings.TrimSpace(addr) {
+			return value, true
 		}
 	}
 	return models.Sl651DevicesDataModel{}, false
@@ -329,16 +329,16 @@ func sl651IsChanClose() bool {
 // sl651MergePacket 合并多包报文：按观测时间拼接元素值。
 func sl651MergePacket(packets [][]byte) []byte {
 	var out []byte
-	for _, p := range packets {
-		out = append(out, p...)
+	for _, value := range packets {
+		out = append(out, value...)
 	}
 	return out
 }
 
 // sl651PublishValues 把元素值写入实时数据总线。
 func sl651PublishValues(station models.Sl651DevicesDataModel, values map[string]float64) {
-	for name, v := range values {
-		common.SetRealPoint(station.Identifier, name, strconv.FormatFloat(v, 'f', -1, 64), v, common.QualityGood, time.Now(), true, time.Minute)
+	for name, value := range values {
+		common.SetRealPoint(station.Identifier, name, strconv.FormatFloat(value, 'f', -1, 64), value, common.QualityGood, time.Now(), true, time.Minute)
 	}
 }
 
@@ -377,20 +377,20 @@ func sl651ServeListener(addr string) error {
 		sl651ClientMu.Lock()
 		sl651Clients[key] = conn
 		sl651ClientMu.Unlock()
-		go func(c net.Conn) {
+		go func(conn2 net.Conn) {
 			defer func() {
 				sl651ClientMu.Lock()
 				delete(sl651Clients, key)
 				sl651ClientMu.Unlock()
-				_ = c.Close()
+				_ = conn2.Close()
 			}()
 			scanner := &SL651FrameScanner{}
 			buf := make([]byte, 4096)
 			for !sl651IsChanClose() {
-				_ = c.SetReadDeadline(time.Now().Add(90 * time.Second))
-				n, err := c.Read(buf)
-				if n > 0 {
-					scanner.Push(buf[:n])
+				_ = conn2.SetReadDeadline(time.Now().Add(90 * time.Second))
+				value, err := conn2.Read(buf)
+				if value > 0 {
+					scanner.Push(buf[:value])
 					for {
 						frame := scanner.TryReadFrame()
 						if frame == nil {
@@ -424,52 +424,52 @@ func sl651ExtractValues(body []byte, station models.Sl651DevicesDataModel) (map[
 	// 正文 = 2 字节元素代码 + 4 字节 BCD 数值（摘录结构）
 	for i := 0; i+6 <= len(body); i += 6 {
 		code := binary.BigEndian.Uint16(body[i : i+2])
-		v, ok := sl651BCDValue(body[i+2 : i+6])
+		value, ok := sl651BCDValue(body[i+2 : i+6])
 		if !ok {
 			continue
 		}
-		values[sl651ElementName(code)] = applySL651Conversion(v, station.ConversionExpression)
+		values[sl651ElementName(code)] = applySL651Conversion(value, station.ConversionExpression)
 	}
 	return values, nil
 }
 
 // Push 把一段新收到的字节追加进扫描缓冲区（供连接线程调用）。
-func (s *SL651FrameScanner) Push(data []byte) {
-	if s == nil || len(data) == 0 {
+func (sL651FrameScanner *SL651FrameScanner) Push(data []byte) {
+	if sL651FrameScanner == nil || len(data) == 0 {
 		return
 	}
-	s.mu.Lock()
-	s.buf.Write(data)
-	s.mu.Unlock()
+	sL651FrameScanner.mu.Lock()
+	sL651FrameScanner.buf.Write(data)
+	sL651FrameScanner.mu.Unlock()
 }
 
 // TryReadFrame 从缓冲区尝试解出一帧 SL651：
 // 以标识位 0x7E 定界（首个 7E 到下一个 7E 之间为一帧），
 // 校验和验证通过后返回帧体（不含标识位）并消费该段缓冲；
 // 缓冲区不足一帧或校验失败返回 nil（失败段被丢弃等待下一帧）。
-func (s *SL651FrameScanner) TryReadFrame() []byte {
-	if s == nil {
+func (sL651FrameScanner *SL651FrameScanner) TryReadFrame() []byte {
+	if sL651FrameScanner == nil {
 		return nil
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	raw := s.buf.Bytes()
+	sL651FrameScanner.mu.Lock()
+	defer sL651FrameScanner.mu.Unlock()
+	raw := sL651FrameScanner.buf.Bytes()
 	// 定位起始标识位
 	start := -1
-	for i, b := range raw {
-		if b == sl651LinkFlag {
+	for i, value := range raw {
+		if value == sl651LinkFlag {
 			start = i
 			break
 		}
 	}
 	if start < 0 {
 		// 无起始标识：丢弃全部垃圾字节
-		s.buf.Reset()
+		sL651FrameScanner.buf.Reset()
 		return nil
 	}
 	if start > 0 {
-		s.buf.Next(start)
-		raw = s.buf.Bytes()
+		sL651FrameScanner.buf.Next(start)
+		raw = sL651FrameScanner.buf.Bytes()
 	}
 	// 定位结束标识位（下一帧的起始 7E）
 	end := -1
@@ -484,7 +484,7 @@ func (s *SL651FrameScanner) TryReadFrame() []byte {
 		return nil
 	}
 	frame := raw[:end]
-	s.buf.Next(end)
+	sL651FrameScanner.buf.Next(end)
 	if len(frame) < 2 {
 		// 帧过短，视为残帧丢弃
 		return nil
@@ -492,8 +492,8 @@ func (s *SL651FrameScanner) TryReadFrame() []byte {
 	// 校验和验证：帧体逐字节异或（SL651 链路层 CS 校验），
 	// 末字节为异或校验和，不匹配则丢弃。
 	sum := byte(0)
-	for _, b := range frame[:len(frame)-1] {
-		sum ^= b
+	for _, value2 := range frame[:len(frame)-1] {
+		sum ^= value2
 	}
 	if sum != frame[len(frame)-1] {
 		return nil

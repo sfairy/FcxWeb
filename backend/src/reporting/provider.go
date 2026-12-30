@@ -34,31 +34,31 @@ func NewDatasetRegistry() *DatasetRegistry {
 }
 
 // RegisterDatasetProvider 注册数据集 provider（重复注册覆盖）。
-func (r *DatasetRegistry) RegisterDatasetProvider(name, desc string, p datasetProvider) {
-	if r == nil || p == nil {
+func (datasetRegistry *DatasetRegistry) RegisterDatasetProvider(name, desc string, datasetProvider2 datasetProvider) {
+	if datasetRegistry == nil || datasetProvider2 == nil {
 		return
 	}
 	name = strings.TrimSpace(name)
 	if name == "" {
 		return
 	}
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if r.items == nil {
-		r.items = map[string]datasetItem{}
+	datasetRegistry.mu.Lock()
+	defer datasetRegistry.mu.Unlock()
+	if datasetRegistry.items == nil {
+		datasetRegistry.items = map[string]datasetItem{}
 	}
-	r.items[name] = datasetItem{p: p, desc: desc}
+	datasetRegistry.items[name] = datasetItem{p: datasetProvider2, desc: desc}
 }
 
 // Datasets 返回全部已注册数据集名称（升序）。
-func (r *DatasetRegistry) Datasets() []string {
-	if r == nil {
+func (datasetRegistry *DatasetRegistry) Datasets() []string {
+	if datasetRegistry == nil {
 		return nil
 	}
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-	out := make([]string, 0, len(r.items))
-	for name := range r.items {
+	datasetRegistry.mu.RLock()
+	defer datasetRegistry.mu.RUnlock()
+	out := make([]string, 0, len(datasetRegistry.items))
+	for name := range datasetRegistry.items {
 		out = append(out, name)
 	}
 	sortStrings(out)
@@ -66,18 +66,18 @@ func (r *DatasetRegistry) Datasets() []string {
 }
 
 // DatasetDescriptor 返回 (名称 → 描述) 目录（Catalog 的函数式入口）。
-func (r *DatasetRegistry) DatasetDescriptor() map[string]string {
-	return r.Catalog()
+func (datasetRegistry *DatasetRegistry) DatasetDescriptor() map[string]string {
+	return datasetRegistry.Catalog()
 }
 
 // DatasetProvider 按名称返回 provider 是否存在（存在性检查 + 描述）。
-func (r *DatasetRegistry) DatasetProvider(name string) (datasetProvider, string) {
-	if r == nil {
+func (datasetRegistry *DatasetRegistry) DatasetProvider(name string) (datasetProvider, string) {
+	if datasetRegistry == nil {
 		return nil, ""
 	}
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-	it, ok := r.items[name]
+	datasetRegistry.mu.RLock()
+	defer datasetRegistry.mu.RUnlock()
+	it, ok := datasetRegistry.items[name]
 	if !ok {
 		return nil, ""
 	}
@@ -85,7 +85,7 @@ func (r *DatasetRegistry) DatasetProvider(name string) (datasetProvider, string)
 }
 
 // Fields 返回数据集字段清单：query 里带 fields 时透传，否则返回缺省历史字段。
-func (r *DatasetRegistry) Fields(query map[string]any) []string {
+func (datasetRegistry *DatasetRegistry) Fields(query map[string]any) []string {
 	if fields, ok := stringSliceOption(query, KeyFields); ok && len(fields) > 0 {
 		return fields
 	}
@@ -93,20 +93,20 @@ func (r *DatasetRegistry) Fields(query map[string]any) []string {
 }
 
 // NormalizeQuery 归一化查询条件：时间解析、分页/上限收敛、缺省补齐。
-func (r *DatasetRegistry) NormalizeQuery(query map[string]any) map[string]any {
-	q := cloneMap(query)
-	q[KeyStart] = normalizeQueryTime(q[KeyStart])
-	q[KeyEnd] = normalizeQueryTime(q[KeyEnd])
-	q[KeyLimit] = clampLimitOption(intOption(q, KeyLimit))
-	if _, ok := q[KeyPageSize]; !ok {
-		q[KeyPageSize] = 200
+func (datasetRegistry *DatasetRegistry) NormalizeQuery(query map[string]any) map[string]any {
+	value := cloneMap(query)
+	value[KeyStart] = normalizeQueryTime(value[KeyStart])
+	value[KeyEnd] = normalizeQueryTime(value[KeyEnd])
+	value[KeyLimit] = clampLimitOption(intOption(value, KeyLimit))
+	if _, ok := value[KeyPageSize]; !ok {
+		value[KeyPageSize] = 200
 	}
-	return q
+	return value
 }
 
 // ValidateAggregation 校验聚合参数：aggregation 允许
 // none/min/max/avg/sum/count/first/last + group_size 正整数。
-func (r *DatasetRegistry) ValidateAggregation(query map[string]any) error {
+func (datasetRegistry *DatasetRegistry) ValidateAggregation(query map[string]any) error {
 	agg := strings.ToLower(firstNonEmptyString(query, KeyAgg, "aggregation"))
 	switch agg {
 	case "", "none":
@@ -123,7 +123,7 @@ func (r *DatasetRegistry) ValidateAggregation(query map[string]any) error {
 
 // ValidateSampling 校验采样参数：sampling 允许 none/interval/extract，
 // interval 需配正 group_size。
-func (r *DatasetRegistry) ValidateSampling(query map[string]any) error {
+func (datasetRegistry *DatasetRegistry) ValidateSampling(query map[string]any) error {
 	mode := strings.ToLower(firstNonEmptyString(query, KeySample, "sampling"))
 	switch mode {
 	case "", "none":
@@ -140,7 +140,7 @@ func (r *DatasetRegistry) ValidateSampling(query map[string]any) error {
 
 // Query 按查询上下文路由到数据集 provider 执行查询；
 // 数据集未注册返回错误，聚合/采样参数非法直接拒绝。
-func (r *DatasetRegistry) Query(ctx context.Context, query map[string]any) (map[string]any, error) {
+func (datasetRegistry *DatasetRegistry) Query(ctx context.Context, query map[string]any) (map[string]any, error) {
 	if ctx == nil {
 		ctx = context.Background()
 	}
@@ -148,50 +148,50 @@ func (r *DatasetRegistry) Query(ctx context.Context, query map[string]any) (map[
 	if name == "" {
 		return nil, errInvalidQuery("reporting: 查询缺少 dataset")
 	}
-	if err := r.ValidateAggregation(query); err != nil {
+	if err := datasetRegistry.ValidateAggregation(query); err != nil {
 		return nil, err
 	}
-	if err := r.ValidateSampling(query); err != nil {
+	if err := datasetRegistry.ValidateSampling(query); err != nil {
 		return nil, err
 	}
-	p := r.provider(name)
-	if p == nil {
+	value := datasetRegistry.provider(name)
+	if value == nil {
 		return nil, errInvalidQuery("reporting: 数据集未注册 " + name)
 	}
-	q := r.NormalizeQuery(query)
-	return p.Query(ctx, q)
+	value2 := datasetRegistry.NormalizeQuery(query)
+	return value.Query(ctx, value2)
 }
 
 // NormalizeDataset 归一化数据集声明（schema.dataset 字符串或对象 → 查询 map）。
-func (r *DatasetRegistry) NormalizeDataset(dataset any) map[string]any {
-	q := map[string]any{}
-	switch d := dataset.(type) {
+func (datasetRegistry *DatasetRegistry) NormalizeDataset(dataset any) map[string]any {
+	mapping := map[string]any{}
+	switch value := dataset.(type) {
 	case string:
-		if s := strings.TrimSpace(d); s != "" {
-			q[KeyDataset] = s
+		if text := strings.TrimSpace(value); text != "" {
+			mapping[KeyDataset] = text
 		}
 	case map[string]any:
-		for k, v := range d {
-			q[strings.ToLower(strings.TrimSpace(k))] = v
+		for key, value2 := range value {
+			mapping[strings.ToLower(strings.TrimSpace(key))] = value2
 		}
 	}
-	return q
+	return mapping
 }
 
 // Preview 数据集预览：强制 limit（缺省 20）后执行查询。
-func (r *DatasetRegistry) Preview(ctx context.Context, query map[string]any) (map[string]any, error) {
-	q := r.NormalizeDataset(query[KeyDataset])
-	for k, v := range query {
-		if _, exists := q[k]; !exists {
-			q[k] = v
+func (datasetRegistry *DatasetRegistry) Preview(ctx context.Context, query map[string]any) (map[string]any, error) {
+	value := datasetRegistry.NormalizeDataset(query[KeyDataset])
+	for key, value2 := range query {
+		if _, exists := value[key]; !exists {
+			value[key] = value2
 		}
 	}
-	lim := intOption(q, KeyLimit)
+	lim := intOption(value, KeyLimit)
 	if lim < 1 || lim > 100 {
 		lim = 20
 	}
-	q[KeyLimit] = lim
-	return r.Query(ctx, q)
+	value[KeyLimit] = lim
+	return datasetRegistry.Query(ctx, value)
 }
 
 // globalRegistry 进程级默认注册表（init 挂载内置数据集 provider）。
@@ -212,111 +212,111 @@ func init() {
 type errInvalidQuery string
 
 // Error 实现 error。
-func (e errInvalidQuery) Error() string { return string(e) }
+func (errInvalidQuery2 errInvalidQuery) Error() string { return string(errInvalidQuery2) }
 
 // normalizeQueryTime 时间值归一化：支持 time.Time / RFC3339 / "2006-01-02 15:04:05" / 秒毫秒时间戳。
-func normalizeQueryTime(v any) time.Time {
-	switch t := v.(type) {
+func normalizeQueryTime(value any) time.Time {
+	switch value2 := value.(type) {
 	case time.Time:
-		return t
+		return value2
 	case string:
-		return parseQueryTimeAt(t)
+		return parseQueryTimeAt(value2)
 	case int64:
-		return timeFromUnix(t)
+		return timeFromUnix(value2)
 	case float64:
-		return timeFromUnix(int64(t))
+		return timeFromUnix(int64(value2))
 	}
 	return time.Time{}
 }
 
 // parseQueryTimeAt 解析时间字符串（多格式兜底）。
-func parseQueryTimeAt(s string) time.Time {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func parseQueryTimeAt(text string) time.Time {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return time.Time{}
 	}
 	for _, layout := range []string{time.RFC3339, "2006-01-02 15:04:05", "2006-01-02"} {
-		if t, err := time.ParseInLocation(layout, s, time.Local); err == nil {
-			return t
+		if timestamp, err := time.ParseInLocation(layout, text, time.Local); err == nil {
+			return timestamp
 		}
 	}
 	return time.Time{}
 }
 
 // timeFromUnix 秒/毫秒时间戳 → 时间。
-func timeFromUnix(n int64) time.Time {
-	if n <= 0 {
+func timeFromUnix(count int64) time.Time {
+	if count <= 0 {
 		return time.Time{}
 	}
-	if n > 1e12 { // 毫秒
-		return time.UnixMilli(n)
+	if count > 1e12 { // 毫秒
+		return time.UnixMilli(count)
 	}
-	return time.Unix(n, 0)
+	return time.Unix(count, 0)
 }
 
 // clampLimitOption 查询上限收敛（1..10000，缺省 1000）。
-func clampLimitOption(n int) int {
-	if n < 1 {
+func clampLimitOption(count int) int {
+	if count < 1 {
 		return 1000
 	}
-	if n > 10000 {
+	if count > 10000 {
 		return 10000
 	}
-	return n
+	return count
 }
 
 // intOption 从 map 取整型选项。
-func intOption(m map[string]any, key string) int {
-	switch v := m[key].(type) {
+func intOption(mapping map[string]any, key string) int {
+	switch value := mapping[key].(type) {
 	case int:
-		return v
+		return value
 	case int32:
-		return int(v)
+		return int(value)
 	case int64:
-		return int(v)
+		return int(value)
 	case float64:
-		return int(v)
+		return int(value)
 	case string:
-		n := 0
-		for _, c := range v {
-			if c < '0' || c > '9' {
+		number := 0
+		for _, value2 := range value {
+			if value2 < '0' || value2 > '9' {
 				return 0
 			}
-			n = n*10 + int(c-'0')
+			number = number*10 + int(value2-'0')
 		}
-		return n
+		return number
 	}
 	return 0
 }
 
 // stringOption 从 map 取字符串选项。
-func stringOption(m map[string]any, key string) string {
-	if s, ok := m[key].(string); ok {
-		return s
+func stringOption(mapping map[string]any, key string) string {
+	if text, ok := mapping[key].(string); ok {
+		return text
 	}
 	return ""
 }
 
 // firstNonEmptyString 依次取键，返回首个非空字符串。
-func firstNonEmptyString(m map[string]any, keys ...string) string {
-	for _, k := range keys {
-		if s := strings.TrimSpace(stringOption(m, k)); s != "" {
-			return s
+func firstNonEmptyString(mapping map[string]any, keys ...string) string {
+	for _, value := range keys {
+		if text := strings.TrimSpace(stringOption(mapping, value)); text != "" {
+			return text
 		}
 	}
 	return ""
 }
 
 // stringSliceOption 从 map 取字符串数组选项。
-func stringSliceOption(m map[string]any, key string) ([]string, bool) {
-	switch v := m[key].(type) {
+func stringSliceOption(mapping map[string]any, key string) ([]string, bool) {
+	switch value := mapping[key].(type) {
 	case []string:
-		return v, true
+		return value, true
 	case []any:
-		out := make([]string, 0, len(v))
-		for _, item := range v {
-			if s, ok := item.(string); ok {
-				out = append(out, s)
+		out := make([]string, 0, len(value))
+		for _, item := range value {
+			if text, ok := item.(string); ok {
+				out = append(out, text)
 			}
 		}
 		return out, true
@@ -325,19 +325,19 @@ func stringSliceOption(m map[string]any, key string) ([]string, bool) {
 }
 
 // cloneMap 浅拷贝查询 map。
-func cloneMap(m map[string]any) map[string]any {
-	out := make(map[string]any, len(m)+2)
-	for k, v := range m {
-		out[k] = v
+func cloneMap(mapping map[string]any) map[string]any {
+	out := make(map[string]any, len(mapping)+2)
+	for key, value := range mapping {
+		out[key] = value
 	}
 	return out
 }
 
 // sortStrings 升序排序（避免引入 sort 依赖点，手写插入排序即可满足小数据集）。
-func sortStrings(s []string) {
-	for i := 1; i < len(s); i++ {
-		for j := i; j > 0 && s[j] < s[j-1]; j-- {
-			s[j], s[j-1] = s[j-1], s[j]
+func sortStrings(items []string) {
+	for i := 1; i < len(items); i++ {
+		for value := i; value > 0 && items[value] < items[value-1]; value-- {
+			items[value], items[value-1] = items[value-1], items[value]
 		}
 	}
 }

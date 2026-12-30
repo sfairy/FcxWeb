@@ -19,8 +19,8 @@ func SaveSnapshot(dir, name string, frame []byte, dets []Detection) (string, err
 		return "", ErrNoFrame
 	}
 	bounds := img.Bounds()
-	for _, d := range dets {
-		drawDetectionBox(img, d, bounds)
+	for _, value := range dets {
+		drawDetectionBox(img, value, bounds)
 	}
 	if dir == "" {
 		dir = filepath.Join("record", "ai")
@@ -45,13 +45,13 @@ func decodeFrameToImage(frame []byte) *image.RGBA {
 	if img, err := jpeg.Decode(bytes.NewReader(frame)); err == nil {
 		return toRGBA(img)
 	}
-	w, h := rawFrameSize(len(frame))
-	out := image.NewRGBA(image.Rect(0, 0, w, h))
-	for y := 0; y < h; y++ {
-		for x := 0; x < w; x++ {
-			i := (y*w + x) % len(frame)
-			v := frame[i]
-			out.SetRGBA(x, y, color.RGBA{R: v, G: v, B: v, A: 255})
+	value, value2 := rawFrameSize(len(frame))
+	out := image.NewRGBA(image.Rect(0, 0, value, value2))
+	for number := 0; number < value2; number++ {
+		for number2 := 0; number2 < value; number2++ {
+			i := (number*value + number2) % len(frame)
+			item := frame[i]
+			out.SetRGBA(number2, number, color.RGBA{R: item, G: item, B: item, A: 255})
 		}
 	}
 	return out
@@ -59,20 +59,20 @@ func decodeFrameToImage(frame []byte) *image.RGBA {
 
 // toRGBA 将任意 image.Image 转为 *image.RGBA
 func toRGBA(src image.Image) *image.RGBA {
-	b := src.Bounds()
-	out := image.NewRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
-	for y := 0; y < b.Dy(); y++ {
-		for x := 0; x < b.Dx(); x++ {
-			out.SetRGBA(x, y, color.RGBAModel.Convert(src.At(b.Min.X+x, b.Min.Y+y)).(color.RGBA))
+	value := src.Bounds()
+	out := image.NewRGBA(image.Rect(0, 0, value.Dx(), value.Dy()))
+	for number := 0; number < value.Dy(); number++ {
+		for number2 := 0; number2 < value.Dx(); number2++ {
+			out.SetRGBA(number2, number, color.RGBAModel.Convert(src.At(value.Min.X+number2, value.Min.Y+number)).(color.RGBA))
 		}
 	}
 	return out
 }
 
 // rawFrameSize 按字节数推断帧尺寸（4:3 比例）
-func rawFrameSize(n int) (int, int) {
+func rawFrameSize(count int) (int, int) {
 	side := 64
-	for side*side*3 <= n && side < 640 {
+	for side*side*3 <= count && side < 640 {
 		side *= 2
 	}
 	return side, side * 3 / 4
@@ -80,10 +80,10 @@ func rawFrameSize(n int) (int, int) {
 
 // encodeJPEG 将图像以 JPEG 编码写出到指定路径
 func encodeJPEG(img image.Image, path string) error {
-	f, err := os.Create(path)
+	file, err := os.Create(path)
 	if err != nil {
 		return err
 	}
-	defer f.Close()
-	return jpeg.Encode(f, img, &jpeg.Options{Quality: 80})
+	defer file.Close()
+	return jpeg.Encode(file, img, &jpeg.Options{Quality: 80})
 }

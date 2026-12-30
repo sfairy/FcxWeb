@@ -21,26 +21,26 @@ type Subscription struct {
 }
 
 // IsTerminated 判断订阅是否已终止（Subscription-State: terminated）。
-func (s *Subscription) IsTerminated() bool {
-	return s != nil && strings.EqualFold(s.SubscriptionState, "terminated")
+func (subscription *Subscription) IsTerminated() bool {
+	return subscription != nil && strings.EqualFold(subscription.SubscriptionState, "terminated")
 }
 
 // Deadline 返回订阅到期时刻。
-func (s *Subscription) Deadline() time.Time {
-	if s == nil {
+func (subscription *Subscription) Deadline() time.Time {
+	if subscription == nil {
 		return time.Time{}
 	}
-	return s.ActiveAt.Add(time.Duration(s.Expires) * time.Second)
+	return subscription.ActiveAt.Add(time.Duration(subscription.Expires) * time.Second)
 }
 
 // RefreshAt 返回建议刷新时刻（到期前 refreshMarginSeconds 秒）。
-func (s *Subscription) RefreshAt() time.Time {
-	return s.Deadline().Add(-refreshMarginSeconds * time.Second)
+func (subscription *Subscription) RefreshAt() time.Time {
+	return subscription.Deadline().Add(-refreshMarginSeconds * time.Second)
 }
 
 // NewSubscription 依据报文头建立订阅状态。
 func NewSubscription(headers [][2]string, deviceID, event string) *Subscription {
-	s := &Subscription{
+	subscription := &Subscription{
 		SubscriptionID: headerValue(headers, "Subscription-State"),
 		Event:          event,
 		DeviceID:       deviceID,
@@ -49,26 +49,26 @@ func NewSubscription(headers [][2]string, deviceID, event string) *Subscription 
 	}
 	state := headerValue(headers, "Subscription-State")
 	if i := strings.Index(state, ";expires="); i >= 0 {
-		if n, err := strconv.Atoi(strings.TrimSpace(state[i+len(";expires="):])); err == nil {
-			s.Expires = n
+		if number, err := strconv.Atoi(strings.TrimSpace(state[i+len(";expires="):])); err == nil {
+			subscription.Expires = number
 		}
-	} else if n, err := strconv.Atoi(strings.TrimSpace(headerValue(headers, "Expires"))); err == nil {
-		s.Expires = n
+	} else if number2, err := strconv.Atoi(strings.TrimSpace(headerValue(headers, "Expires"))); err == nil {
+		subscription.Expires = number2
 	}
-	if s.SubscriptionID == "" {
-		s.SubscriptionID = headerValue(headers, "Event")
+	if subscription.SubscriptionID == "" {
+		subscription.SubscriptionID = headerValue(headers, "Event")
 	}
-	if i := strings.Index(s.SubscriptionID, ";"); i >= 0 {
-		s.SubscriptionID = s.SubscriptionID[:i]
+	if i := strings.Index(subscription.SubscriptionID, ";"); i >= 0 {
+		subscription.SubscriptionID = subscription.SubscriptionID[:i]
 	}
-	return s
+	return subscription
 }
 
 // headerValue 取第一个匹配头域值（大小写不敏感）。
 func headerValue(headers [][2]string, name string) string {
-	for _, h := range headers {
-		if strings.EqualFold(h[0], name) {
-			return h[1]
+	for _, value := range headers {
+		if strings.EqualFold(value[0], name) {
+			return value[1]
 		}
 	}
 	return ""

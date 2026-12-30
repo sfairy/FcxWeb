@@ -42,20 +42,20 @@ func LoadAnalysisModelsFromDB(raw string) []ModelSpec {
 	out := make([]ModelSpec, 0, 8)
 	seen := map[string]bool{}
 	add := func(list []ModelSpec, channel string) {
-		for _, m := range list {
+		for _, value := range list {
 			if channel != "" {
-				m.ChannelIDs = []string{channel}
+				value.ChannelIDs = []string{channel}
 			}
-			if strings.TrimSpace(m.ID) == "" || len(m.ChannelIDs) == 0 {
+			if strings.TrimSpace(value.ID) == "" || len(value.ChannelIDs) == 0 {
 				continue
 			}
-			for _, ch := range m.ChannelIDs {
-				key := m.ID + "|" + ch
+			for _, ch := range value.ChannelIDs {
+				key := value.ID + "|" + ch
 				if seen[key] {
 					continue
 				}
 				seen[key] = true
-				cp := m
+				cp := value
 				cp.ChannelIDs = []string{ch}
 				out = append(out, cp)
 			}
@@ -72,26 +72,26 @@ func LoadAnalysisModelsFromDB(raw string) []ModelSpec {
 			if strings.TrimSpace(cfg.ChannelId) == "" {
 				continue
 			}
-			for _, m := range parseAnalysisModels(cfg.Models, cfg.ChannelId) {
-				m.DeviceID = cfg.DeviceId
-				m.DeviceName = cfg.ChannelName
-				m.ProjectUUID = cfg.ProjectUuid
-				add([]ModelSpec{m}, cfg.ChannelId)
+			for _, value2 := range parseAnalysisModels(cfg.Models, cfg.ChannelId) {
+				value2.DeviceID = cfg.DeviceId
+				value2.DeviceName = cfg.ChannelName
+				value2.ProjectUUID = cfg.ProjectUuid
+				add([]ModelSpec{value2}, cfg.ChannelId)
 			}
 		}
 	}
 	var videos []models.ProjectVideoList
 	if err := db.Where("analysis_models IS NOT NULL AND analysis_models <> '' AND analysis_models <> '[]'").
 		Find(&videos).Error; err == nil {
-		for _, v := range videos {
-			if strings.TrimSpace(v.GbCode) == "" {
+		for _, value3 := range videos {
+			if strings.TrimSpace(value3.GbCode) == "" {
 				continue
 			}
-			for _, m := range parseAnalysisModels(v.AnalysisModels, v.GbCode) {
-				m.DeviceID = v.GbCode
-				m.DeviceName = v.Name
-				m.ProjectUUID = v.ProjectUuid
-				add([]ModelSpec{m}, v.GbCode)
+			for _, value4 := range parseAnalysisModels(value3.AnalysisModels, value3.GbCode) {
+				value4.DeviceID = value3.GbCode
+				value4.DeviceName = value3.Name
+				value4.ProjectUUID = value3.ProjectUuid
+				add([]ModelSpec{value4}, value3.GbCode)
 			}
 		}
 	}
@@ -141,9 +141,9 @@ func parseAnalysisModels(raw string, channel string) []ModelSpec {
 			continue
 		}
 		chans := make([]string, 0, len(it.Channels)+2)
-		for _, c := range it.Channels {
-			if strings.TrimSpace(c) != "" {
-				chans = append(chans, strings.TrimSpace(c))
+		for _, value := range it.Channels {
+			if strings.TrimSpace(value) != "" {
+				chans = append(chans, strings.TrimSpace(value))
 			}
 		}
 		if strings.TrimSpace(it.ChannelID) != "" {
@@ -177,9 +177,9 @@ func parseAnalysisModels(raw string, channel string) []ModelSpec {
 
 func nonEmptyChannels(chans []string, extra string) []string {
 	out := make([]string, 0, len(chans)+1)
-	for _, c := range chans {
-		if strings.TrimSpace(c) != "" {
-			out = append(out, strings.TrimSpace(c))
+	for _, value := range chans {
+		if strings.TrimSpace(value) != "" {
+			out = append(out, strings.TrimSpace(value))
 		}
 	}
 	if strings.TrimSpace(extra) != "" {
@@ -191,12 +191,12 @@ func nonEmptyChannels(chans []string, extra string) []string {
 func uniqueStrings(in []string) []string {
 	seen := make(map[string]bool, len(in))
 	out := make([]string, 0, len(in))
-	for _, s := range in {
-		if s == "" || seen[s] {
+	for _, value := range in {
+		if value == "" || seen[value] {
 			continue
 		}
-		seen[s] = true
-		out = append(out, s)
+		seen[value] = true
+		out = append(out, value)
 	}
 	return out
 }
@@ -206,7 +206,7 @@ type analysisRunner struct{}
 
 // Run 启动一路分析会话：创建 videoanalysis.Analyzer，注入码流包并阻塞运行，
 // 上下文取消时关闭分析器。码流由 PacketSource（GB28181 媒体 Hub）提供。
-func (r analysisRunner) Run(ctx context.Context, spec ModelSpec) error {
+func (analysisRunner2 analysisRunner) Run(ctx context.Context, spec ModelSpec) error {
 	channel := firstChannel(spec.ChannelIDs)
 	cfg := analysisConfigFor(spec, channel)
 	cfg.ModelPath = spec.ModelPath
@@ -246,11 +246,11 @@ func (r analysisRunner) Run(ctx context.Context, spec ModelSpec) error {
 		select {
 		case <-ctx.Done():
 			return nil
-		case p, ok := <-packets:
+		case value, ok := <-packets:
 			if !ok {
 				return nil
 			}
-			analyzer.Submit(p)
+			analyzer.Submit(value)
 		}
 	}
 }
@@ -267,9 +267,9 @@ func splitModelClasses(raw string) []string {
 	}
 	parts := strings.Split(raw, ",")
 	out := make([]string, 0, len(parts))
-	for _, p := range parts {
-		if p = strings.TrimSpace(p); p != "" {
-			out = append(out, p)
+	for _, value := range parts {
+		if value = strings.TrimSpace(value); value != "" {
+			out = append(out, value)
 		}
 	}
 	return out

@@ -42,8 +42,8 @@ func init() {
 
 // GetErrmsg 按错误码返回中文错误消息；未知错误码返回空串。
 func GetErrmsg(code string) string {
-	if m, ok := msgs[code]; ok {
-		return m
+	if item, ok := msgs[code]; ok {
+		return item
 	}
 	return ""
 }

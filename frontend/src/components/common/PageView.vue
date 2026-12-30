@@ -14,17 +14,12 @@
 </page-layout>
 </template>
 
-<script>import * as module_34 from "@/constants/modules/5530.js";
-import * as module_35 from "@/constants/modules/2f62.js";
-import * as module_37 from "@/utils/modules/2877.js";
-import * as module_39 from "@/utils/modules/89a5.js";
-import * as module_42 from "@/constants/modules/58be.js";
-import * as module_44 from "@/constants/modules/5985.js";
-import * as __inline_6d14 from "@/constants/modules/6d14.js";
-import * as __inline_58be from "@/constants/modules/58be.js";
-import * as __inline_7664 from "@/constants/modules/7664.js";
-import * as __inline_5985 from "@/constants/modules/5985.js";
-var record36 = {
+<script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+import * as menuStorage from "@/utils/modules/menuStorage.js";
+import * as pageToggleTransitionModule from "@/constants/modules/pageToggleTransition.js";
+var componentOptions = {
     name: "PageHeader",
     props: {
       title: {
@@ -44,51 +39,51 @@ var record36 = {
         required: false
       }
     },
-    computed: module_34.a({}, module_35.e("setting", ["layout", "showPageTitle", "pageWidth"])),
+    computed: extendsHelper({}, vuexHelpers.mapState("setting", ["layout", "showPageTitle", "pageWidth"])),
     mounted: function () {}
   },
-  local38 = module_37.a(record36, function () {
-    var vm59 = this,
-      local60 = vm59._self._c;
-    return local60("div", {
-      class: ["page-header", vm59.layout, vm59.pageWidth]
-    }, [local60("div", {
+  componentOptions2 = componentNormalizer.normalizeComponent(componentOptions, function () {
+    var componentInstance = this,
+      cValue = componentInstance._self._c;
+    return cValue("div", {
+      class: ["page-header", componentInstance.layout, componentInstance.pageWidth]
+    }, [cValue("div", {
       staticClass: "page-header-wide"
-    }, [local60("div", {
+    }, [cValue("div", {
       staticClass: "breadcrumb"
-    }, [local60("a-breadcrumb", vm59._l(vm59.breadcrumb, function (param63, param64) {
-      return local60("a-breadcrumb-item", {
-        key: param64
-      }, [local60("span", [vm59._v(vm59._s(param63))])]);
-    }), 1)], 1), local60("div", {
+    }, [cValue("a-breadcrumb", componentInstance._l(componentInstance.breadcrumb, function (value, itemIndex) {
+      return cValue("a-breadcrumb-item", {
+        key: itemIndex
+      }, [cValue("span", [componentInstance._v(componentInstance._s(value))])]);
+    }), 1)], 1), cValue("div", {
       staticClass: "detail"
-    }, [local60("div", {
+    }, [cValue("div", {
       staticClass: "main"
-    }, [local60("div", {
+    }, [cValue("div", {
       staticClass: "row"
-    }, [vm59.showPageTitle && vm59.title ? local60("h1", {
+    }, [componentInstance.showPageTitle && componentInstance.title ? cValue("h1", {
       staticClass: "title"
-    }, [vm59._v(vm59._s(vm59.title))]) : vm59._e(), local60("div", {
+    }, [componentInstance._v(componentInstance._s(componentInstance.title))]) : componentInstance._e(), cValue("div", {
       staticClass: "action"
-    }, [vm59._t("action")], 2)]), local60("div", {
+    }, [componentInstance._t("action")], 2)]), cValue("div", {
       staticClass: "row"
-    }, [this.$slots.content ? local60("div", {
+    }, [this.$slots.content ? cValue("div", {
       staticClass: "content"
-    }, [vm59.avatar ? local60("div", {
+    }, [componentInstance.avatar ? cValue("div", {
       staticClass: "avatar"
-    }, [local60("a-avatar", {
+    }, [cValue("a-avatar", {
       attrs: {
-        src: vm59.avatar,
+        src: componentInstance.avatar,
         size: 72
       }
-    })], 1) : vm59._e(), vm59._t("content")], 2) : vm59._e(), this.$slots.extra ? local60("div", {
+    })], 1) : componentInstance._e(), componentInstance._t("content")], 2) : componentInstance._e(), this.$slots.extra ? cValue("div", {
       staticClass: "extra"
-    }, [vm59._t("extra")], 2) : vm59._e()])])])])]);
+    }, [componentInstance._t("extra")], 2) : componentInstance._e()])])])])]);
   }, [], false, null, "1f76a225", null).exports,
-  record40 = {
+  componentOptions3 = {
     name: "PageLayout",
     components: {
-      PageHeader: local38
+      PageHeader: componentOptions2
     },
     props: ["desc", "logo", "title", "avatar", "linkList", "extraImage"],
     data: function () {
@@ -120,24 +115,24 @@ var record36 = {
     beforeDestroy: function () {
       this.updatePageHeight(0);
     },
-    computed: module_34.a(module_34.a({}, module_35.e("setting", ["layout", "multiPage", "pageMinHeight", "pageWidth", "customTitles"])), {}, {
+    computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["layout", "multiPage", "pageMinHeight", "pageWidth", "customTitles"])), {}, {
       pageTitle: function () {
-        var local67 = this.page && this.page.title;
-        return this.customTitle || local67 && this.$t(local67) || this.title || this.routeName;
+        var selectedValue = this.page && this.page.title;
+        return this.customTitle || selectedValue && this.$t(selectedValue) || this.title || this.routeName;
       },
       routeName: function () {
-        var local69 = this.$route;
-        return this.$t(module_39.b(local69.matched[local69.matched.length - 1].path));
+        var $routeValue = this.$route;
+        return this.$t(menuStorage.loadMenuStorage($routeValue.matched[$routeValue.matched.length - 1].path));
       },
       breadcrumb: function () {
-        var vm71 = this,
-          local72 = this.page,
-          local73 = local72 && local72.breadcrumb;
-        if (local73) {
-          var list74 = [];
-          return local73.forEach(function (param79) {
-            list74.push(vm71.$t(param79));
-          }), list74;
+        var componentInstance2 = this,
+          pageValue = this.page,
+          selectedValue2 = pageValue && pageValue.breadcrumb;
+        if (selectedValue2) {
+          var itemList = [];
+          return selectedValue2.forEach(function (item) {
+            itemList.push(componentInstance2.$t(item));
+          }), itemList;
         }
         return this.getRouteBreadcrumb();
       },
@@ -145,41 +140,41 @@ var record36 = {
         return this.multiPage ? 24 : 0;
       }
     }),
-    methods: module_34.a(module_34.a({}, module_35.d("setting", ["correctPageMinHeight"])), {}, {
+    methods: extendsHelper(extendsHelper({}, vuexHelpers.mapActions("setting", ["correctPageMinHeight"])), {}, {
       getRouteBreadcrumb: function () {
-        var vm81 = this,
-          local82 = this.$route.matched,
-          local83 = this.$route.path,
-          list84 = [];
-        local82.filter(function (param91) {
-          return local83.includes(param91.path);
-        }).forEach(function (param93) {
-          var local94 = param93.path.length === 0 ? "/home" : param93.path;
-          list84.push(vm81.$t(module_39.b(local94)));
+        var componentInstance3 = this,
+          matchedValue = this.$route.matched,
+          pathValue = this.$route.path,
+          itemList2 = [];
+        matchedValue.filter(function (item2) {
+          return pathValue.includes(item2.path);
+        }).forEach(function (item3) {
+          var selectedValue4 = item3.path.length === 0 ? "/home" : item3.path;
+          itemList2.push(componentInstance3.$t(menuStorage.loadMenuStorage(selectedValue4)));
         });
-        var local85 = this.page && this.page.title;
-        return (this.customTitle || local85) && (list84[list84.length - 1] = this.customTitle || local85), list84;
+        var selectedValue3 = this.page && this.page.title;
+        return (this.customTitle || selectedValue3) && (itemList2[itemList2.length - 1] = this.customTitle || selectedValue3), itemList2;
       },
       updatePageHeight: function () {
-        var local97 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : this.$refs.pageHeader.$el.offsetHeight + this.marginCorrect;
-        this.correctPageMinHeight(this.pageHeaderHeight - local97);
-        this.pageHeaderHeight = local97;
+        var selectedValue5 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : this.$refs.pageHeader.$el.offsetHeight + this.marginCorrect;
+        this.correctPageMinHeight(this.pageHeaderHeight - selectedValue5);
+        this.pageHeaderHeight = selectedValue5;
       }
     })
   },
-  local41 = record40;
+  localValue = componentOptions3;
 export default {
   name: "PageView",
   components: {
-    PageToggleTransition: __inline_7664.a,
-    PageLayout: module_42
+    PageToggleTransition: pageToggleTransitionModule.PageToggleTransition,
+    PageLayout: componentOptions3
   },
   data: function () {
     return {
       page: {}
     };
   },
-  computed: module_34.a(module_34.a({}, module_35.e("setting", ["isMobile", "multiPage", "animate"])), {}, {
+  computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["isMobile", "multiPage", "animate"])), {}, {
     desc: function () {
       return this.page.desc;
     },

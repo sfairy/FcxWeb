@@ -45,7 +45,7 @@ func newEncPSPacket(streamID byte) *encPSPacket {
 }
 
 // encPackHeader 编码 Pack Header（含 90kHz PCR）。
-func (e *encPSPacket) encPackHeader(pcr uint64) []byte {
+func (encPSPacket2 *encPSPacket) encPackHeader(pcr uint64) []byte {
 	out := make([]byte, 14)
 	out[0] = 0x00
 	out[1] = 0x00
@@ -65,19 +65,19 @@ func (e *encPSPacket) encPackHeader(pcr uint64) []byte {
 	// pack stuff length = 0
 	out[13] = 0xF8
 	out = append(out, psPadding, psPadding)
-	e.LastPCR = pcr
+	encPSPacket2.LastPCR = pcr
 	return out
 }
 
 // encSystemHeader 编码 System Header（含 PCR_PID 与视频流描述符）。
-func (e *encPSPacket) encSystemHeader() []byte {
+func (encPSPacket2 *encPSPacket) encSystemHeader() []byte {
 	// 描述符：stream_bound(stream_id, buffer size, bound repeat)
-	desc := []byte{0x0E, 0x06, e.StreamID, 0xA0, 0x00, 0xA0, 0x00}
+	desc := []byte{0x0E, 0x06, encPSPacket2.StreamID, 0xA0, 0x00, 0xA0, 0x00}
 	// program stream map 描述符
-	pmap := []byte{0x06, byte(2 + len(desc)), byte(e.PcrPID>>3) | 0xE0, byte(e.PcrPID) | 0x01<<7}
+	pmap := []byte{0x06, byte(2 + len(desc)), byte(encPSPacket2.PcrPID>>3) | 0xE0, byte(encPSPacket2.PcrPID) | 0x01<<7}
 	pmap = append(pmap, desc...)
 	// video stream 描述符（H.264 = 0x1B, H.265 = 0x24）
-	vs := []byte{0x02, 0x04, byte(e.VideoPID>>3) | 0xE0, byte(e.VideoPID) | 0x01<<7, 0x1B, 0x00}
+	vs := []byte{0x02, 0x04, byte(encPSPacket2.VideoPID>>3) | 0xE0, byte(encPSPacket2.VideoPID) | 0x01<<7, 0x1B, 0x00}
 	body := append(append([]byte{}, pmap...), vs...)
 	out := []byte{0x00, 0x00, 0x01, psSysStartPrefix}
 	out = append(out, byte(len(body)>>8), byte(len(body)))
@@ -86,15 +86,15 @@ func (e *encPSPacket) encSystemHeader() []byte {
 }
 
 // encProgramStreamMap 编码 PAT + PMT（节目关联/映射表）。
-func (e *encPSPacket) encProgramStreamMap() []byte {
+func (encPSPacket2 *encPSPacket) encProgramStreamMap() []byte {
 	// PMT：PCR_PID + 视频流描述
-	pcrHi := byte(0xE0 | (e.PcrPID>>8)&0x01)
-	pcrLo := byte(e.PcrPID & 0xFF)
+	pcrHi := byte(0xE0 | (encPSPacket2.PcrPID>>8)&0x01)
+	pcrLo := byte(encPSPacket2.PcrPID & 0xFF)
 	pmtBody := []byte{pcrHi, pcrLo}
 	pmtBody = append(pmtBody, 0xF0, 0x00) // program info length
 	// ES 描述：stream_type + elementary_PID + ES info length
-	vidHi := byte(0xE0 | (e.VideoPID>>8)&0x01)
-	vidLo := byte(e.VideoPID & 0xFF)
+	vidHi := byte(0xE0 | (encPSPacket2.VideoPID>>8)&0x01)
+	vidLo := byte(encPSPacket2.VideoPID & 0xFF)
 	pmtBody = append(pmtBody, 0x1B, vidHi, vidLo)
 	pmtBody = append(pmtBody, 0xF0, 0x00)
 	// CRC32 占位（MPEG-2 多项式）
@@ -102,36 +102,36 @@ func (e *encPSPacket) encProgramStreamMap() []byte {
 	pmtBody = append(pmtBody, byte(crc>>24), byte(crc>>16), byte(crc>>8), byte(crc))
 	// PMT 段头：table_id + section length
 	pmt := []byte{0xBC, 0xE0 | byte((len(pmtBody)+4)>>8), byte(len(pmtBody)+4) & 0xFF}
-	pmt = append(pmt, 0x01, byte(0xC1|e.PMTVer&0x3F)) // program_number
+	pmt = append(pmt, 0x01, byte(0xC1|encPSPacket2.PMTVer&0x3F)) // program_number
 	pmt = append(pmt, 0xE0|byte(psPmtPID>>8), byte(psPmtPID&0xFF))
-	pmt = append(pmt, byte(0xC1|e.PMTVer&0x3F), 0x00, 0xE0)
+	pmt = append(pmt, byte(0xC1|encPSPacket2.PMTVer&0x3F), 0x00, 0xE0)
 	pmt = append(pmt, pmtBody...)
 	// PAT：program_number -> PMT_PID
-	patBody := []byte{0x00, 0x01, byte(0xC1 | e.PMTVer&0x3F), 0xE0 | byte(psPmtPID>>8), byte(psPmtPID & 0xFF)}
+	patBody := []byte{0x00, 0x01, byte(0xC1 | encPSPacket2.PMTVer&0x3F), 0xE0 | byte(psPmtPID>>8), byte(psPmtPID & 0xFF)}
 	pcrc := mpegCRC32(patBody)
 	patBody = append(patBody, byte(pcrc>>24), byte(pcrc>>16), byte(pcrc>>8), byte(pcrc))
 	pat := []byte{0x00, 0xE0 | byte((len(patBody)+4)>>8), byte(len(patBody)+4) & 0xFF}
-	pat = append(pat, 0x00, 0x01, byte(0xC1|e.PMTVer&0x3F))
+	pat = append(pat, 0x00, 0x01, byte(0xC1|encPSPacket2.PMTVer&0x3F))
 	pat = append(pat, patBody...)
 
 	out := []byte{0x00, 0x00, 0x01, psProgramStreamMap, byte(len(pat) >> 8), byte(len(pat))}
 	out = append(out, pat...)
-	e.PMTVer++
+	encPSPacket2.PMTVer++
 	out = append(out, 0x00, 0x00, 0x01, 0xBC, byte(len(pmt)>>8), byte(len(pmt)))
 	out = append(out, pmt...)
 	return out
 }
 
 // pesStartCode 返回当前流对应的 PES 起始码前缀字节。
-func (e *encPSPacket) pesStartCode() byte {
-	if e.StreamID == psAudioStreamID {
+func (encPSPacket2 *encPSPacket) pesStartCode() byte {
+	if encPSPacket2.StreamID == psAudioStreamID {
 		return psAudioStreamID
 	}
 	return psVideoStreamID
 }
 
 // encPESPacket 将一段 ES 负载封装为 PES 包。
-func (e *encPSPacket) encPESPacket(payload []byte) []byte {
+func (encPSPacket2 *encPSPacket) encPESPacket(payload []byte) []byte {
 	if len(payload) == 0 {
 		return nil
 	}
@@ -146,17 +146,17 @@ func (e *encPSPacket) encPESPacket(payload []byte) []byte {
 	body = append(body, payload...)
 
 	out := make([]byte, 0, 9+len(body))
-	out = append(out, 0x00, 0x00, 0x01, e.pesStartCode())
+	out = append(out, 0x00, 0x00, 0x01, encPSPacket2.pesStartCode())
 	out = append(out, byte(len(body)>>8), byte(len(body)))
 	out = append(out, body...)
 	return out
 }
 
 // mpegCRC32 计算 MPEG-2 CRC32（多项式 0x04C11DB7，初始值 0xFFFFFFFF）。
-func mpegCRC32(b []byte) uint32 {
+func mpegCRC32(payload []byte) uint32 {
 	crc := uint32(0xFFFFFFFF)
-	for _, x := range b {
-		crc ^= uint32(x) << 24
+	for _, value := range payload {
+		crc ^= uint32(value) << 24
 		for i := 0; i < 8; i++ {
 			if crc&0x80000000 != 0 {
 				crc = crc<<1 ^ 0x04C11DB7
@@ -176,32 +176,32 @@ type bitsWriter struct {
 }
 
 // bitsInit 初始化位写入器。
-func bitsInit(w *bitsWriter) {
-	w.buf = w.buf[:0]
-	w.cur = 0
-	w.n = 0
+func bitsInit(bitsWriter2 *bitsWriter) {
+	bitsWriter2.buf = bitsWriter2.buf[:0]
+	bitsWriter2.cur = 0
+	bitsWriter2.n = 0
 }
 
 // bitsWrite 写入 n 位（值取低 n 位）。
-func bitsWrite(w *bitsWriter, value uint32, n int) {
-	for i := n - 1; i >= 0; i-- {
+func bitsWrite(bitsWriter2 *bitsWriter, value uint32, count int) {
+	for i := count - 1; i >= 0; i-- {
 		bit := byte((value >> uint(i)) & 1)
-		w.cur = w.cur<<1 | bit
-		w.n++
-		if w.n == 8 {
-			w.buf = append(w.buf, w.cur)
-			w.cur = 0
-			w.n = 0
+		bitsWriter2.cur = bitsWriter2.cur<<1 | bit
+		bitsWriter2.n++
+		if bitsWriter2.n == 8 {
+			bitsWriter2.buf = append(bitsWriter2.buf, bitsWriter2.cur)
+			bitsWriter2.cur = 0
+			bitsWriter2.n = 0
 		}
 	}
 }
 
 // flush 将不足一字的剩余位补 0 写出。
-func (w *bitsWriter) flush() {
-	if w.n > 0 {
-		w.buf = append(w.buf, w.cur<<(8-w.n))
-		w.cur = 0
-		w.n = 0
+func (bitsWriter2 *bitsWriter) flush() {
+	if bitsWriter2.n > 0 {
+		bitsWriter2.buf = append(bitsWriter2.buf, bitsWriter2.cur<<(8-bitsWriter2.n))
+		bitsWriter2.cur = 0
+		bitsWriter2.n = 0
 	}
 }
 
@@ -236,9 +236,9 @@ func extractAudioPES(ps []byte) [][]byte {
 }
 
 // minInt 返回两者较小值。
-func minInt(a, b int) int {
-	if a < b {
-		return a
+func minInt(count, count2 int) int {
+	if count < count2 {
+		return count
 	}
-	return b
+	return count2
 }

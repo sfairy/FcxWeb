@@ -148,7 +148,7 @@
                                                     </a-icon>
                                                     {{ datasetLabel }}</span>
                                                     <a-tooltip :title="$t('customReport.designerCollapseFieldPanel')">
-                                                      <a-button type="link" size="small" icon="left" :aria-label="$t('customReport.designerCollapseFieldPanel')" @click="(event1471) => (togglePanel('left'))">
+                                                      <a-button type="link" size="small" icon="left" :aria-label="$t('customReport.designerCollapseFieldPanel')" @click="(clickEvent) => (togglePanel('left'))">
                                                       </a-button>
                                                     </a-tooltip>
                                                   </div>
@@ -167,12 +167,12 @@
                                                           <a-input-search size="small" :placeholder="$t('customReport.designerSearchFields')" allow-clear="" v-model="fieldSearch" class="field-search">
                                                           </a-input-search>
                                                           <a-spin :spinning="fieldsLoading">
-                                                            <template v-for="event1475 in filteredFields">
-                                                              <div :key="event1475.name" :title="$t('customReport.designerInsertToCell')" class="resource-field" @click="(event1477) => (insertField(event1475))">
+                                                            <template v-for="field2 in filteredFields">
+                                                              <div :key="field2.name" :title="$t('customReport.designerInsertToCell')" class="resource-field" @click="(clickEvent2) => (insertField(field2))">
                                                                 <a-icon type="plus-circle">
                                                                 </a-icon>
                                                                 <span>
-                                                                  {{ event1475.label||event1475.name }}</span>
+                                                                  {{ field2.label||field2.name }}</span>
                                                                 </div>
                                                               </template>
                                                               <template v-if="filteredFields.length">
@@ -217,14 +217,14 @@
                                                               </a-tabs>
                                                             </aside>
                                                             <template v-if="leftPanelCollapsed">
-                                                              <button type="button" :title="$t('customReport.designerExpandFieldPanel')" :aria-label="$t('customReport.designerExpandFieldPanel')" class="collapsed-panel-toggle collapsed-panel-toggle-left" @click="(event1485) => (togglePanel('left'))">
+                                                              <button type="button" :title="$t('customReport.designerExpandFieldPanel')" :aria-label="$t('customReport.designerExpandFieldPanel')" class="collapsed-panel-toggle collapsed-panel-toggle-left" @click="(clickEvent3) => (togglePanel('left'))">
                                                                 <a-icon type="right">
                                                                 </a-icon>
                                                               </button>
                                                             </template>
                                                             <template v-else>
                                                             </template>
-                                                            <div role="separator" aria-orientation="vertical" :title="$t('customReport.designerDragFieldPanel')" v-show="!leftPanelCollapsed" class="panel-resizer panel-resizer-left" @mousedown="(event1487) => (startPanelResize('left',event1487))">
+                                                            <div role="separator" aria-orientation="vertical" :title="$t('customReport.designerDragFieldPanel')" v-show="!leftPanelCollapsed" class="panel-resizer panel-resizer-left" @mousedown="(mousedownEvent) => (startPanelResize('left',mousedownEvent))">
                                                             </div>
                                                             <main class="designer-center">
                                                               <section class="editor-panel">
@@ -268,10 +268,10 @@
                                                                     </div>
                                                                   </section>
                                                                 </main>
-                                                                <div role="separator" aria-orientation="vertical" :title="$t('customReport.designerDragPropsPanel')" v-show="!rightPanelCollapsed" class="panel-resizer panel-resizer-right" @mousedown="(event1489) => (startPanelResize('right',event1489))">
+                                                                <div role="separator" aria-orientation="vertical" :title="$t('customReport.designerDragPropsPanel')" v-show="!rightPanelCollapsed" class="panel-resizer panel-resizer-right" @mousedown="(mousedownEvent2) => (startPanelResize('right',mousedownEvent2))">
                                                                 </div>
                                                                 <template v-if="rightPanelCollapsed">
-                                                                  <button type="button" :title="$t('customReport.designerExpandPropsPanel')" :aria-label="$t('customReport.designerExpandPropsPanel')" class="collapsed-panel-toggle collapsed-panel-toggle-right" @click="(event1491) => (togglePanel('right'))">
+                                                                  <button type="button" :title="$t('customReport.designerExpandPropsPanel')" :aria-label="$t('customReport.designerExpandPropsPanel')" class="collapsed-panel-toggle collapsed-panel-toggle-right" @click="(clickEvent4) => (togglePanel('right'))">
                                                                     <a-icon type="left">
                                                                     </a-icon>
                                                                   </button>
@@ -283,11 +283,11 @@
                                                                     <span>
                                                                       {{ $t("customReport.designerProperties") }}</span>
                                                                       <a-tooltip :title="$t('customReport.designerCollapsePropsPanel')">
-                                                                        <a-button type="link" size="small" icon="right" :aria-label="$t('customReport.designerCollapsePropsPanel')" @click="(event1493) => (togglePanel('right'))">
+                                                                        <a-button type="link" size="small" icon="right" :aria-label="$t('customReport.designerCollapsePropsPanel')" @click="(clickEvent5) => (togglePanel('right'))">
                                                                         </a-button>
                                                                       </a-tooltip>
                                                                     </div>
-                                                                    <a-tabs size="small" :active-key="propertyTab" @change="(event1495) => { propertyTab=event1495; }">
+                                                                    <a-tabs size="small" :active-key="propertyTab" @change="(changeEvent) => { propertyTab=changeEvent; }">
                                                                       <a-tab-pane key="charts" :tab="$t('customReport.designerChartsTab')">
                                                                         <div class="chart-tools">
                                                                           <div class="chart-tools-controls">
@@ -558,7 +558,7 @@
                                                                                                                                                                 {{ previewLoading?$t("customReport.designerQuerying"):"".concat($t("customReport.sourceRowsText")," ").concat(previewSourceRows," ").concat($t("customReport.itemsUnit")," / ").concat($t("customReport.currentRowsText")," ").concat(previewRows.length," ").concat($t("customReport.itemsUnit")) }}
                                                                                                                                                               </span>
                                                                                                                                                               <div class="source-modal-actions">
-                                                                                                                                                                <a-button @click="(event1607) => { showDataSourcePanel=false; }">
+                                                                                                                                                                <a-button @click="(clickEvent6) => { showDataSourcePanel=false; }">
                                                                                                                                                                   {{ $t("customReport.designerCancel") }}</a-button>
                                                                                                                                                                   <a-button type="primary" icon="reload" :loading="previewLoading" @click="runDatasetQuery">
                                                                                                                                                                     {{ $t("customReport.designerQueryData") }}</a-button>
@@ -582,10 +582,10 @@
                                                                                                                                                               </custom-report-runtime-panel>
                                                                                                                                                               <a-modal :title="$t('customReport.designerVersionsTitle')" footer="" width="min(680px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" v-model="versionsVisible">
                                                                                                                                                                 <a-table size="small" row-key="uuid" :columns="versionColumns" :data-source="versions" :loading="versionsLoading" :pagination="{pageSize:6}">
-                                                                                                                                                                  <template #publishedAt="slotProps">
-                                                                                                                                                                    {{ formatDate(slotProps) }}</template>
-                                                                                                                                                                    <template #versionActions="slotProps">
-                                                                                                                                                                      <a-popconfirm :title="$t('customReport.designerVersionRestoreConfirm')" @confirm="(event1619) => (restoreVersion(slotProps))">
+                                                                                                                                                                  <template #publishedAt="slotScope">
+                                                                                                                                                                    {{ formatDate(slotScope) }}</template>
+                                                                                                                                                                    <template #versionActions="slotScope">
+                                                                                                                                                                      <a-popconfirm :title="$t('customReport.designerVersionRestoreConfirm')" @confirm="(confirmEvent) => (restoreVersion(slotScope))">
                                                                                                                                                                         <a-button type="link" icon="rollback">
                                                                                                                                                                           {{ $t("customReport.designerVersionRestore") }}</a-button>
                                                                                                                                                                         </a-popconfirm>
@@ -595,7 +595,7 @@
                                                                                                                                                                   <a-modal :title="$t('customReport.designerAiPromptTitle')" width="min(720px, calc(100vw - 32px))" wrap-class-name="custom-report-dialog" footer="" :mask-closable="!aiLoading" v-model="aiPromptVisible">
                                                                                                                                                                     <a-alert type="info" show-icon="" :message="$t('customReport.designerAiPromptTip')" class="ai-prompt-tip">
                                                                                                                                                                     </a-alert>
-                                                                                                                                                                    <a-textarea rows="4" :disabled="aiLoading" :placeholder="$t('customReport.designerAiPromptPlaceholder')" v-model="aiPrompt" @pressEnter="onAiPromptEnter" @paste.native="(event1623) => (onAiPaste.apply(null,arguments))">
+                                                                                                                                                                    <a-textarea rows="4" :disabled="aiLoading" :placeholder="$t('customReport.designerAiPromptPlaceholder')" v-model="aiPrompt" @pressEnter="onAiPromptEnter" @paste.native="(pasteEvent) => (onAiPaste.apply(null,arguments))">
                                                                                                                                                                     </a-textarea>
                                                                                                                                                                     <template v-if="aiPendingImages.length">
                                                                                                                                                                       <div class="ai-pending-images">
@@ -616,7 +616,7 @@
                                                                                                                                                                             </a-tooltip>
                                                                                                                                                                             <a-button type="primary" icon="thunderbolt" :loading="aiLoading" @click="generateAiReport">
                                                                                                                                                                               {{ " "+$t("customReport.designerAiGenerate")+" " }}</a-button>
-                                                                                                                                                                              <a-button :disabled="aiLoading" @click="(event1631) => { aiPromptVisible=false; }">
+                                                                                                                                                                              <a-button :disabled="aiLoading" @click="(clickEvent7) => { aiPromptVisible=false; }">
                                                                                                                                                                                 {{ $t("customReport.designerCancel") }}</a-button>
                                                                                                                                                                                 <template v-if="aiApplied">
                                                                                                                                                                                   <span class="ai-applied">
@@ -676,45 +676,32 @@
                                                                                                                                                                                           </div>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_656 from "@/utils/modules/2909.js";
-import * as module_657 from "@/utils/modules/53ca.js";
-import * as module_658 from "@/utils/runtime/c7eb.js";
-import * as module_659 from "@/utils/runtime/1da1.js";
-import * as module_660 from "@/constants/modules/5530.js";
-import * as module_661 from "@/constants/modules/comp_8f16.js";
-import * as module_662 from "@/constants/modules/comp_913d.js";
-import * as module_663 from "@/constants/modules/comp_b6fc.js";
-import * as module_664 from "@/constants/modules/comp_3bef.js";
-import * as module_665 from "@/constants/modules/c1df.js";
-import * as module_667 from "@/api/services/41b1.js";
-import * as module_668 from "@/utils/modules/45d4.js";
-import * as module_669 from "@/utils/modules/2a66.js";
-import * as module_670 from "@/utils/modules/9374.js";
-import * as module_671 from "@/utils/modules/28e6.js";
-import * as module_672 from "@/utils/modules/dd2d.js";
-import * as module_673 from "@/utils/modules/ce9d.js";
-import * as module_674 from "@/constants/modules/1432.js";
-import * as module_679 from "@/utils/modules/2877.js";
-import * as __inline_8f16 from "@/utils/modules/8f16.js";
-import * as __inline_913d from "@/utils/modules/913d.js";
-import * as __inline_b6fc from "@/utils/modules/b6fc.js";
-import * as __inline_3bef from "@/utils/modules/3bef.js";
-import * as __inline_8ea8 from "@/constants/modules/8ea8.js";
-import * as __inline_41b1 from "@/api/services/41b1.js";
-import * as __inline_45d4 from "@/utils/modules/45d4.js";
-import * as __inline_2a66 from "@/utils/modules/2a66.js";
-import * as __inline_9374 from "@/utils/modules/9374.js";
-import * as __inline_28e6 from "@/utils/modules/28e6.js";
-import * as __inline_dd2d from "@/utils/modules/dd2d.js";
-import * as __inline_ce9d from "@/utils/modules/ce9d.js";
-import * as __inline_802c from "@/constants/modules/802c.js";
-const local666 = __interopDefault(module_665);
-var handler675 = function () {
+<script>import { interopDefault } from "@/utils/runtime.js";
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+import typeofValue from "@babel/runtime/helpers/esm/typeof";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import ReportQueryControlsComponent from "@/components/report/ReportQueryControls.vue";
+import CustomReportExternalControlsComponent from "@/components/report/CustomReportExternalControls.vue";
+import CustomReportDataSourceManagerComponent from "@/components/report/CustomReportDataSourceManager.vue";
+import IndexComponent from "@/views/reporting/index.vue";
+import * as moment from "@/constants/modules/moment.js";
+import * as customReportApi from "@/api/services/customReportApi.js";
+import * as chartRangeOptions from "@/utils/modules/chartRangeOptions.js";
+import * as historyDataSeries from "@/utils/modules/historyDataSeries.js";
+import * as reportExcelExporter from "@/utils/modules/reportExcelExporter.js";
+import * as reportTemplateWorkbook from "@/utils/modules/reportTemplateWorkbook.js";
+import * as reportBindingUtils from "@/utils/modules/reportBindingUtils.js";
+import * as bindingExpressionResolver from "@/utils/modules/bindingExpressionResolver.js";
+import * as aiApi from "@/api/services/aiApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(moment);
+var handleAction = function () {
     return {
       range: "last24h",
       periodType: "day",
-      periodDate: local666.a().format("YYYY-MM-DD"),
+      periodDate: computedValue.a().format("YYYY-MM-DD"),
       periodOffset: 0,
       shiftName: "day",
       shift: {
@@ -737,7 +724,7 @@ var handler675 = function () {
       limit: 200
     };
   },
-  list676 = [{
+  itemList = [{
     group: "统计聚合",
     items: [{
       name: "SUM",
@@ -1021,10 +1008,10 @@ var handler675 = function () {
 export default {
   name: "CustomReportDesigner",
   components: {
-    ReportQueryControls: module_661.a,
-    CustomReportExternalControls: module_662.a,
-    CustomReportDataSourceManager: module_663.a,
-    CustomReportRuntimePanel: module_664.a
+    ReportQueryControls: ReportQueryControlsComponent,
+    CustomReportExternalControls: CustomReportExternalControlsComponent,
+    CustomReportDataSourceManager: CustomReportDataSourceManagerComponent,
+    CustomReportRuntimePanel: IndexComponent
   },
   data: function () {
     return {
@@ -1059,7 +1046,7 @@ export default {
       editor: null,
       charts: [],
       selectedChartId: "",
-      formulaDraft: list676[0].items[0].syntax,
+      formulaDraft: itemList[0].items[0].syntax,
       printOptions: {
         paperSize: "A4",
         orientation: "landscape",
@@ -1075,7 +1062,7 @@ export default {
       datasetOptions: {
         range: "last24h",
         periodType: "day",
-        periodDate: local666.a().format("YYYY-MM-DD"),
+        periodDate: computedValue.a().format("YYYY-MM-DD"),
         shiftName: "day",
         shift: {
           start: "08:00",
@@ -1133,17 +1120,17 @@ export default {
       return (Number(this.schema && this.schema.bindings && this.schema.bindings.detailRow) || 2) + 1;
     },
     aiContextText: function () {
-      var local709 = Array.isArray(this.fields) ? this.fields : [];
-      if (!local709.length) return this.$t("customReport.designerAiContextEmpty");
-      var local710 = local709.slice(0, 6).map(function (param715) {
-          return param715.label || param715.name;
+      var selectedValue = Array.isArray(this.fields) ? this.fields : [];
+      if (!selectedValue.length) return this.$t("customReport.designerAiContextEmpty");
+      var joinedText = selectedValue.slice(0, 6).map(function (item) {
+          return item.label || item.name;
         }).join("、"),
-        local711 = local709.length > 6 ? this.$t("customReport.designerAiContextMore", {
-          count: local709.length - 6
+        selectedValue2 = selectedValue.length > 6 ? this.$t("customReport.designerAiContextMore", {
+          count: selectedValue.length - 6
         }) : "";
       return this.$t("customReport.designerAiContextValue", {
-        count: local709.length,
-        fields: local710 + local711
+        count: selectedValue.length,
+        fields: joinedText + selectedValue2
       });
     },
     aiPlanCellCount: function () {
@@ -1152,22 +1139,22 @@ export default {
       if ("rows" === this.aiPlan.layout) return (this.aiPlan.columns || []).length;
       if ("panel" === this.aiPlan.layout) return (this.aiPlan.cards || []).length;
       if ("matrix" === this.aiPlan.layout) {
-        var local717 = module_672.b(this.aiPlan);
-        return (local717.rowFields || []).length + (local717.buckets || []).length;
+        var normalizeReportBindingLayoutValue = reportBindingUtils.normalizeReportBindingLayout(this.aiPlan);
+        return (normalizeReportBindingLayoutValue.rowFields || []).length + (normalizeReportBindingLayoutValue.buckets || []).length;
       }
       return 0;
     },
     aiPlanLayoutText: function () {
-      var local719 = this.aiPlan && this.aiPlan.layout;
-      if (!local719) return "";
-      var local720 = String(this.$i18n && this.$i18n.locale || "CN").toUpperCase(),
-        local721 = local720.indexOf("CN") === 0,
-        local722 = local720.indexOf("TW") >= 0 || local720.indexOf("HANT") >= 0;
+      var selectedValue3 = this.aiPlan && this.aiPlan.layout;
+      if (!selectedValue3) return "";
+      var normalizedText = String(this.$i18n && this.$i18n.locale || "CN").toUpperCase(),
+        computedValue2 = normalizedText.indexOf("CN") === 0,
+        selectedValue4 = normalizedText.indexOf("TW") >= 0 || normalizedText.indexOf("HANT") >= 0;
       return {
-        rows: local722 ? "時間縱向明細" : local721 ? "时间纵向明细" : "Row detail",
-        matrix: local722 ? "橫向時間矩陣" : local721 ? "横向时间矩阵" : "Time matrix",
-        panel: local722 ? "單值看板" : local721 ? "单值看板" : "Value panel"
-      }[local719] || local719;
+        rows: selectedValue4 ? "時間縱向明細" : computedValue2 ? "时间纵向明细" : "Row detail",
+        matrix: selectedValue4 ? "橫向時間矩陣" : computedValue2 ? "横向时间矩阵" : "Time matrix",
+        panel: selectedValue4 ? "單值看板" : computedValue2 ? "单值看板" : "Value panel"
+      }[selectedValue3] || selectedValue3;
     },
     aiPlanChartCount: function () {
       return this.aiPlan && Array.isArray(this.aiPlan.charts) ? this.aiPlan.charts.length : 0;
@@ -1182,12 +1169,12 @@ export default {
       if (!this.aiPlan) return "";
       try {
         return JSON.stringify(this.aiPlan, null, 2);
-      } catch (local727) {
+      } catch (localValue) {
         return "";
       }
     },
     formulaCatalogGroups: function () {
-      var record729 = {
+      var itemRecord = {
         "统计聚合": this.$t("customReport.designerFormulaGroupStat"),
         "逻辑判断": this.$t("customReport.formulaGroupLogic"),
         "文本处理": this.$t("customReport.formulaGroupText"),
@@ -1197,29 +1184,29 @@ export default {
         "点位取值": this.$t("customReport.formulaGroupTagValue"),
         "其他": this.$t("customReport.formulaGroupOther")
       };
-      return list676.map(function (param731) {
-        return module_660.a(module_660.a({}, param731), {}, {
-          group: record729[param731.group] || param731.group
+      return itemList.map(function (item2) {
+        return extendsHelper(extendsHelper({}, item2), {}, {
+          group: itemRecord[item2.group] || item2.group
         });
       });
     },
     catalogTextMap: function () {
-      var record733 = {};
-      return list676.forEach(function (param735) {
-        return param735.items.forEach(function (param737) {
-          record733[param737.syntax] = "".concat(param737.name, " ").concat(param737.desc, " ").concat(param737.syntax).toLowerCase();
+      var resultRecord = {};
+      return itemList.forEach(function (item3) {
+        return item3.items.forEach(function (item4) {
+          resultRecord[item4.syntax] = "".concat(item4.name, " ").concat(item4.desc, " ").concat(item4.syntax).toLowerCase();
         });
-      }), record733;
+      }), resultRecord;
     },
     selectedFormulaDoc: function () {
-      for (var vm739 = this, local740 = 0, local741 = list676; local740 < local741.length; local740++) {
-        var local742 = local741[local740],
-          local743 = local742.items.find(function (param749) {
-            return param749.syntax === vm739.formulaDraft;
+      for (var componentInstance = this, numericValue = 0, localValue2 = itemList; numericValue < localValue2.length; numericValue++) {
+        var numericValueValue = localValue2[numericValue],
+          findValue = numericValueValue.items.find(function (item5) {
+            return item5.syntax === componentInstance.formulaDraft;
           });
-        if (local743) return module_660.a(module_660.a({}, local743), {}, {
-          group: this.translateFormulaGroup(local742.group),
-          desc: this.translateFormulaDesc(local743.name, local743.desc)
+        if (findValue) return extendsHelper(extendsHelper({}, findValue), {}, {
+          group: this.translateFormulaGroup(numericValueValue.group),
+          desc: this.translateFormulaDesc(findValue.name, findValue.desc)
         });
       }
       return null;
@@ -1228,28 +1215,28 @@ export default {
       return this.selectedFormulaDoc ? this.adaptFormulaRows(this.selectedFormulaDoc.syntax) : "";
     },
     filteredFields: function () {
-      var local751 = this.fieldSearch.trim().toLowerCase();
-      return local751 ? this.fields.filter(function (param753) {
-        return "".concat(param753.label || "", " ").concat(param753.name || "").toLowerCase().includes(local751);
+      var normalizedText2 = this.fieldSearch.trim().toLowerCase();
+      return normalizedText2 ? this.fields.filter(function (item6) {
+        return "".concat(item6.label || "", " ").concat(item6.name || "").toLowerCase().includes(normalizedText2);
       }) : this.fields;
     },
     numericFields: function () {
-      return this.fields.filter(function (param755) {
-        return ["number", "numeric", "integer", "float"].includes(String(param755.type).toLowerCase());
+      return this.fields.filter(function (item7) {
+        return ["number", "numeric", "integer", "float"].includes(String(item7.type).toLowerCase());
       });
     },
     datasetLabel: function () {
-      var vm757 = this,
-        local758 = this.datasets.find(function (param761) {
-          return param761.name === vm757.dataset;
+      var componentInstance2 = this,
+        findValue2 = this.datasets.find(function (item8) {
+          return item8.name === componentInstance2.dataset;
         });
-      return local758 ? local758.label || local758.name : this.dataset;
+      return findValue2 ? findValue2.label || findValue2.name : this.dataset;
     },
     isExternalDataset: function () {
       return String(this.dataset || "").startsWith("external:");
     },
     periodLabel: function () {
-      var record763 = {
+      var shiftRecord = {
         shift: this.$t("customReport.periodShift"),
         day: this.$t("customReport.periodDay"),
         week: this.$t("customReport.periodWeek"),
@@ -1258,7 +1245,7 @@ export default {
         year: this.$t("customReport.periodYear"),
         custom: this.$t("customReport.periodCustom")
       };
-      return "realtime" === this.dataset ? this.$t("customReport.periodRealtime") : record763[this.datasetOptions.periodType] || this.$t("customReport.periodLast24h");
+      return "realtime" === this.dataset ? this.$t("customReport.periodRealtime") : shiftRecord[this.datasetOptions.periodType] || this.$t("customReport.periodLast24h");
     },
     versionColumns: function () {
       return [{
@@ -1320,14 +1307,14 @@ export default {
   methods: {
     restorePanelLayout: function () {
       try {
-        var local765 = JSON.parse(window.localStorage.getItem("customReportDesignerPanels") || "{}");
-        Number.isFinite(local765.leftPanelWidth) && (this.leftPanelWidth = Math.min(Math.max(local765.leftPanelWidth, 176), 420));
-        Number.isFinite(local765.rightPanelWidth) && (this.rightPanelWidth = Math.min(Math.max(local765.rightPanelWidth, 260), 500));
-        this.leftPanelCollapsed = Boolean(local765.leftPanelCollapsed);
-        this.rightPanelCollapsed = Boolean(local765.rightPanelCollapsed);
-      } catch (local767) {}
+        var parsedData = JSON.parse(window.localStorage.getItem("customReportDesignerPanels") || "{}");
+        Number.isFinite(parsedData.leftPanelWidth) && (this.leftPanelWidth = Math.min(Math.max(parsedData.leftPanelWidth, 176), 420));
+        Number.isFinite(parsedData.rightPanelWidth) && (this.rightPanelWidth = Math.min(Math.max(parsedData.rightPanelWidth, 260), 500));
+        this.leftPanelCollapsed = Boolean(parsedData.leftPanelCollapsed);
+        this.rightPanelCollapsed = Boolean(parsedData.rightPanelCollapsed);
+      } catch (localValue3) {}
     },
-    translateFormulaGroup: function (param769) {
+    translateFormulaGroup: function (itemValue) {
       return {
         "统计聚合": this.$t("customReport.designerFormulaGroupStat"),
         "逻辑判断": this.$t("customReport.formulaGroupLogic"),
@@ -1337,10 +1324,10 @@ export default {
         "查找引用": this.$t("customReport.formulaGroupLookup"),
         "点位取值": this.$t("customReport.formulaGroupTagValue"),
         "其他": this.$t("customReport.formulaGroupOther")
-      }[param769] || param769;
+      }[itemValue] || itemValue;
     },
-    translateFormulaDesc: function (param771, param772) {
-      var local773 = {
+    translateFormulaDesc: function (currentValue, fieldValue) {
+      var value3Value = {
         SUM: {
           CN: "区间内数值求和",
           US: "Sum of values in range",
@@ -1661,8 +1648,8 @@ export default {
           US: "Null value",
           HK: "空值"
         }
-      }[param771];
-      return local773 && (local773[this.$i18n && this.$i18n.locale ? this.$i18n.locale : "CN"] || local773.CN) || param772;
+      }[currentValue];
+      return value3Value && (value3Value[this.$i18n && this.$i18n.locale ? this.$i18n.locale : "CN"] || value3Value.CN) || fieldValue;
     },
     savePanelLayout: function () {
       try {
@@ -1672,7 +1659,7 @@ export default {
           leftPanelCollapsed: this.leftPanelCollapsed,
           rightPanelCollapsed: this.rightPanelCollapsed
         }));
-      } catch (local777) {}
+      } catch (localValue4) {}
     },
     refreshEditorLayout: function () {
       this.$nextTick(function () {
@@ -1681,29 +1668,29 @@ export default {
         });
       });
     },
-    togglePanel: function (param779) {
-      "left" === param779 ? this.leftPanelCollapsed = !this.leftPanelCollapsed : this.rightPanelCollapsed = !this.rightPanelCollapsed;
+    togglePanel: function (entryValue) {
+      "left" === entryValue ? this.leftPanelCollapsed = !this.leftPanelCollapsed : this.rightPanelCollapsed = !this.rightPanelCollapsed;
       this.savePanelLayout();
       this.refreshEditorLayout();
     },
-    startPanelResize: function (param781, param782) {
-      param782.button === 0 && this.$refs.designerBody && (param782.preventDefault(), this.resizingPanel = param781, document.body.classList.add("report-panel-resizing"), document.addEventListener("mousemove", this.resizePanel), document.addEventListener("mouseup", this.stopPanelResize));
+    startPanelResize: function (dataValue, event) {
+      event.button === 0 && this.$refs.designerBody && (event.preventDefault(), this.resizingPanel = dataValue, document.body.classList.add("report-panel-resizing"), document.addEventListener("mousemove", this.resizePanel), document.addEventListener("mouseup", this.stopPanelResize));
     },
-    resizePanel: function (param785) {
-      var local786 = this.$refs.designerBody;
-      if (local786 && this.resizingPanel) {
-        var local787 = local786.getBoundingClientRect().width,
-          local788 = 360 + ("left" === this.resizingPanel ? this.rightPanelCollapsed ? 0 : this.rightPanelWidth : this.leftPanelCollapsed ? 0 : this.leftPanelWidth);
-        "left" === this.resizingPanel ? this.leftPanelWidth = Math.min(Math.max(param785.clientX - local786.getBoundingClientRect().left, 176), Math.min(420, local787 - local788)) : this.rightPanelWidth = Math.min(Math.max(local786.getBoundingClientRect().right - param785.clientX, 260), Math.min(500, local787 - local788));
+    resizePanel: function (eventInfo) {
+      var designerBodyValue = this.$refs.designerBody;
+      if (designerBodyValue && this.resizingPanel) {
+        var widthValue = designerBodyValue.getBoundingClientRect().width,
+          combinedText = 360 + ("left" === this.resizingPanel ? this.rightPanelCollapsed ? 0 : this.rightPanelWidth : this.leftPanelCollapsed ? 0 : this.leftPanelWidth);
+        "left" === this.resizingPanel ? this.leftPanelWidth = Math.min(Math.max(eventInfo.clientX - designerBodyValue.getBoundingClientRect().left, 176), Math.min(420, widthValue - combinedText)) : this.rightPanelWidth = Math.min(Math.max(designerBodyValue.getBoundingClientRect().right - eventInfo.clientX, 260), Math.min(500, widthValue - combinedText));
         this.refreshEditorLayout();
       }
     },
     stopPanelResize: function () {
       this.resizingPanel && (this.resizingPanel = "", document.body.classList.remove("report-panel-resizing"), document.removeEventListener("mousemove", this.resizePanel), document.removeEventListener("mouseup", this.stopPanelResize), this.savePanelLayout(), this.refreshEditorLayout());
     },
-    handleDesignerMenu: function (param793) {
-      var vm794 = this,
-        record795 = {
+    handleDesignerMenu: function (record) {
+      var componentInstance3 = this,
+        requestRecord = {
           back: this.backToList,
           properties: this.openReportProperties,
           save: this.save,
@@ -1715,225 +1702,225 @@ export default {
           image: this.openImageImport,
           chart: this.openChartProperties,
           query: function () {
-            vm794.showDataSourcePanel = true;
+            componentInstance3.showDataSourcePanel = true;
           },
           preview: this.preview,
           publish: this.publish,
           sources: function () {
-            return vm794.$refs.dataSourceManager.open();
+            return componentInstance3.$refs.dataSourceManager.open();
           },
           versions: this.openVersions,
           runtime: function () {
-            return vm794.$refs.runtimePanel.open(vm794.report.uuid, vm794.report.name);
+            return componentInstance3.$refs.runtimePanel.open(componentInstance3.report.uuid, componentInstance3.report.name);
           }
         };
-      record795[param793.key] && record795[param793.key]();
+      requestRecord[record.key] && requestRecord[record.key]();
     },
     initializeDesigner: function () {
-      var vm799 = this;
-      return module_659.a(module_658.a().mark(function fn801() {
-        var local802;
-        return module_658.a().wrap(function (param805) {
-          for (;;) switch (param805.prev = param805.next) {
+      var componentInstance4 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        var localValue5;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return local802 = ++vm799.initializeGeneration, param805.prev = 1, vm799.clearRefreshTimer(), vm799.editor && vm799.editor.destroy(), vm799.editor = null, vm799.editorReady = false, vm799.invalidatePreview(), param805.next = 9, vm799.load(local802);
+              return localValue5 = ++componentInstance4.initializeGeneration, prevValue.prev = 1, componentInstance4.clearRefreshTimer(), componentInstance4.editor && componentInstance4.editor.destroy(), componentInstance4.editor = null, componentInstance4.editorReady = false, componentInstance4.invalidatePreview(), prevValue.next = 9, componentInstance4.load(localValue5);
             case 9:
-              if (local802 === vm799.initializeGeneration) {
-                param805.next = 11;
+              if (localValue5 === componentInstance4.initializeGeneration) {
+                prevValue.next = 11;
                 break;
               }
-              return param805.abrupt("return");
+              return prevValue.abrupt("return");
             case 11:
-              return param805.next = 13, vm799.loadDatasets();
+              return prevValue.next = 13, componentInstance4.loadDatasets();
             case 13:
-              return param805.next = 15, vm799.loadGroups();
+              return prevValue.next = 15, componentInstance4.loadGroups();
             case 15:
-              return param805.next = 17, vm799.loadSchemes();
+              return prevValue.next = 17, componentInstance4.loadSchemes();
             case 17:
-              if (local802 === vm799.initializeGeneration) {
-                param805.next = 19;
+              if (localValue5 === componentInstance4.initializeGeneration) {
+                prevValue.next = 19;
                 break;
               }
-              return param805.abrupt("return");
+              return prevValue.abrupt("return");
             case 19:
-              return param805.next = 21, vm799.loadFields();
+              return prevValue.next = 21, componentInstance4.loadFields();
             case 21:
-              if (local802 === vm799.initializeGeneration) {
-                param805.next = 23;
+              if (localValue5 === componentInstance4.initializeGeneration) {
+                prevValue.next = 23;
                 break;
               }
-              return param805.abrupt("return");
+              return prevValue.abrupt("return");
             case 23:
-              return param805.next = 25, vm799.loadPreviewRows();
+              return prevValue.next = 25, componentInstance4.loadPreviewRows();
             case 25:
-              if (local802 === vm799.initializeGeneration) {
-                param805.next = 27;
+              if (localValue5 === componentInstance4.initializeGeneration) {
+                prevValue.next = 27;
                 break;
               }
-              return param805.abrupt("return");
+              return prevValue.abrupt("return");
             case 27:
-              return param805.next = 29, vm799.$nextTick();
+              return prevValue.next = 29, componentInstance4.$nextTick();
             case 29:
-              return param805.next = 31, vm799.mountEditor(local802);
+              return prevValue.next = 31, componentInstance4.mountEditor(localValue5);
             case 31:
-              local802 === vm799.initializeGeneration && vm799.scheduleRefresh();
-              param805.next = 37;
+              localValue5 === componentInstance4.initializeGeneration && componentInstance4.scheduleRefresh();
+              prevValue.next = 37;
               break;
             case 34:
-              param805.prev = 34;
-              param805.t0 = param805.catch(1);
-              local802 === vm799.initializeGeneration && vm799.$message.error(vm799.$t("customReport.designerLoadReportFailed"));
+              prevValue.prev = 34;
+              prevValue.t0 = prevValue.catch(1);
+              localValue5 === componentInstance4.initializeGeneration && componentInstance4.$message.error(componentInstance4.$t("customReport.designerLoadReportFailed"));
             case 37:
             case "end":
-              return param805.stop();
+              return prevValue.stop();
           }
-        }, fn801, null, [[1, 34]]);
+        }, resolveValue, null, [[1, 34]]);
       }))();
     },
     load: function () {
-      var local807 = arguments,
-        vm808 = this;
-      return module_659.a(module_658.a().mark(function fn811() {
-        var local812, local813, local814, local815;
-        return module_658.a().wrap(function (param821) {
-          for (;;) switch (param821.prev = param821.next) {
+      var localValue6 = arguments,
+        componentInstance5 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
+        var localValue7, localValue8, localValue9, localValue10;
+        return regeneratorRuntime.a().wrap(function (prevValue2) {
+          for (;;) switch (prevValue2.prev = prevValue2.next) {
             case 0:
-              return local812 = local807.length > 0 && void 0 !== local807[0] ? local807[0] : vm808.initializeGeneration, param821.next = 3, module_667.l(vm808.$route.params.uuid);
+              return localValue7 = localValue6.length > 0 && void 0 !== localValue6[0] ? localValue6[0] : componentInstance5.initializeGeneration, prevValue2.next = 3, customReportApi.customReportTemplate2(componentInstance5.$route.params.uuid);
             case 3:
-              if (local813 = param821.sent, local812 === vm808.initializeGeneration) {
-                param821.next = 6;
+              if (localValue8 = prevValue2.sent, localValue7 === componentInstance5.initializeGeneration) {
+                prevValue2.next = 6;
                 break;
               }
-              return param821.abrupt("return");
+              return prevValue2.abrupt("return");
             case 6:
-              if ((local814 = local813 && local813.data) && Number(local814.code) === 0 && local814.data) {
-                param821.next = 9;
+              if ((localValue9 = localValue8 && localValue8.data) && Number(localValue9.code) === 0 && localValue9.data) {
+                prevValue2.next = 9;
                 break;
               }
-              throw new Error(local814 && (local814.error || local814.msg) || "报表不存在或无权访问");
+              throw new Error(localValue9 && (localValue9.error || localValue9.msg) || "报表不存在或无权访问");
             case 9:
-              vm808.report = local814.data;
-              param821.prev = 10;
-              vm808.schema = module_671.a("string" == typeof vm808.report.schema ? JSON.parse(vm808.report.schema) : vm808.report.schema || {});
-              param821.next = 17;
+              componentInstance5.report = localValue9.data;
+              prevValue2.prev = 10;
+              componentInstance5.schema = reportTemplateWorkbook.normalizeReportTemplate("string" == typeof componentInstance5.report.schema ? JSON.parse(componentInstance5.report.schema) : componentInstance5.report.schema || {});
+              prevValue2.next = 17;
               break;
             case 14:
-              throw param821.prev = 14, param821.t0 = param821.catch(10), new Error("报表模板损坏，请从有效版本恢复");
+              throw prevValue2.prev = 14, prevValue2.t0 = prevValue2.catch(10), new Error("报表模板损坏，请从有效版本恢复");
             case 17:
-              vm808.dataset = vm808.schema.dataset || "history";
-              vm808.schemeParameterValues = {};
-              vm808.datasetOptions = module_660.a(module_660.a({}, handler675()), vm808.schema.datasetOptions || {});
-              vm808.datasetOptions.deviceUuids = vm808.datasetOptions.deviceUuids || vm808.datasetOptions.deviceUuidsText || [];
-              vm808.datasetOptions.dataUuids = vm808.datasetOptions.dataUuids || vm808.datasetOptions.dataUuidsText || [];
-              delete vm808.datasetOptions.deviceUuidsText;
-              delete vm808.datasetOptions.dataUuidsText;
-              vm808.datasetOptions.limit = Number(vm808.datasetOptions.limit) || 200;
-              vm808.runtimeOptions = module_660.a({
+              componentInstance5.dataset = componentInstance5.schema.dataset || "history";
+              componentInstance5.schemeParameterValues = {};
+              componentInstance5.datasetOptions = extendsHelper(extendsHelper({}, handleAction()), componentInstance5.schema.datasetOptions || {});
+              componentInstance5.datasetOptions.deviceUuids = componentInstance5.datasetOptions.deviceUuids || componentInstance5.datasetOptions.deviceUuidsText || [];
+              componentInstance5.datasetOptions.dataUuids = componentInstance5.datasetOptions.dataUuids || componentInstance5.datasetOptions.dataUuidsText || [];
+              delete componentInstance5.datasetOptions.deviceUuidsText;
+              delete componentInstance5.datasetOptions.dataUuidsText;
+              componentInstance5.datasetOptions.limit = Number(componentInstance5.datasetOptions.limit) || 200;
+              componentInstance5.runtimeOptions = extendsHelper({
                 autoRefresh: false,
                 refreshSeconds: 10
-              }, vm808.schema.runtime || {});
-              vm808.runtimeOptions.refreshSeconds = Math.min(Math.max(Number(vm808.runtimeOptions.refreshSeconds) || 10, 1), 3600);
-              vm808.images = Array.isArray(vm808.schema.images) ? vm808.schema.images.map(function (param823) {
-                return module_660.a({}, param823);
+              }, componentInstance5.schema.runtime || {});
+              componentInstance5.runtimeOptions.refreshSeconds = Math.min(Math.max(Number(componentInstance5.runtimeOptions.refreshSeconds) || 10, 1), 3600);
+              componentInstance5.images = Array.isArray(componentInstance5.schema.images) ? componentInstance5.schema.images.map(function (item9) {
+                return extendsHelper({}, item9);
               }) : [];
-              vm808.printOptions = module_660.a(module_660.a({}, {
+              componentInstance5.printOptions = extendsHelper(extendsHelper({}, {
                 paperSize: "A4",
                 orientation: "landscape",
                 repeatHeader: true,
                 rowsPerPage: 0,
                 headerText: "",
                 footerText: ""
-              }), vm808.schema.print || {});
-              vm808.printOptions.rowsPerPage = Number(vm808.printOptions.rowsPerPage) || 0;
-              vm808.charts = Array.isArray(vm808.schema.charts) ? vm808.schema.charts.map(function (param825) {
-                return module_660.a({}, param825);
+              }), componentInstance5.schema.print || {});
+              componentInstance5.printOptions.rowsPerPage = Number(componentInstance5.printOptions.rowsPerPage) || 0;
+              componentInstance5.charts = Array.isArray(componentInstance5.schema.charts) ? componentInstance5.schema.charts.map(function (item10) {
+                return extendsHelper({}, item10);
               }) : [];
-              vm808.selectedChartId = "";
-              vm808.chartDraft = {
+              componentInstance5.selectedChartId = "";
+              componentInstance5.chartDraft = {
                 type: "line",
                 title: "趋势图",
                 categoryField: "recordTime",
                 valueFields: [],
                 showLabels: false
               };
-              (local815 = Array.isArray(vm808.schema.charts) ? vm808.schema.charts[0] : null) && (vm808.chartDraft = module_660.a(module_660.a({}, vm808.chartDraft), {}, {
-                type: local815.type || vm808.chartDraft.type,
-                title: local815.title || vm808.chartDraft.title,
-                categoryField: local815.categoryField || vm808.chartDraft.categoryField,
-                valueFields: Array.isArray(local815.valueFields) ? local815.valueFields.slice() : [],
-                showLabels: Boolean(local815.showLabels)
-              }), vm808.selectedChartId = local815.id || "");
-              vm808.parameters = vm808.normaliseParameters(vm808.schema.parameters);
-              vm808.conditionRules = vm808.normaliseConditionRules(vm808.schema.conditionalRules);
+              (localValue10 = Array.isArray(componentInstance5.schema.charts) ? componentInstance5.schema.charts[0] : null) && (componentInstance5.chartDraft = extendsHelper(extendsHelper({}, componentInstance5.chartDraft), {}, {
+                type: localValue10.type || componentInstance5.chartDraft.type,
+                title: localValue10.title || componentInstance5.chartDraft.title,
+                categoryField: localValue10.categoryField || componentInstance5.chartDraft.categoryField,
+                valueFields: Array.isArray(localValue10.valueFields) ? localValue10.valueFields.slice() : [],
+                showLabels: Boolean(localValue10.showLabels)
+              }), componentInstance5.selectedChartId = localValue10.id || "");
+              componentInstance5.parameters = componentInstance5.normaliseParameters(componentInstance5.schema.parameters);
+              componentInstance5.conditionRules = componentInstance5.normaliseConditionRules(componentInstance5.schema.conditionalRules);
             case 37:
             case "end":
-              return param821.stop();
+              return prevValue2.stop();
           }
-        }, fn811, null, [[10, 14]]);
+        }, resolveValue2, null, [[10, 14]]);
       }))();
     },
-    normaliseParameters: function (param827) {
-      return Array.isArray(param827) ? param827.filter(function (param829) {
-        return param829 && param829.name;
-      }).map(function (param831, param832) {
+    normaliseParameters: function (filterValue) {
+      return Array.isArray(filterValue) ? filterValue.filter(function (item11) {
+        return item11 && item11.name;
+      }).map(function (item12, itemIndex) {
         return {
-          name: String(param831.name),
-          label: param831.label || param831.name,
-          type: param831.type || "text",
-          required: Boolean(param831.required),
-          defaultValue: void 0 !== param831.defaultValue ? param831.defaultValue : void 0 !== param831.default ? param831.default : "",
-          optionsText: Array.isArray(param831.options) ? param831.options.join(",") : "",
-          _key: "".concat(param831.name, "-").concat(param832, "-").concat(Date.now())
+          name: String(item12.name),
+          label: item12.label || item12.name,
+          type: item12.type || "text",
+          required: Boolean(item12.required),
+          defaultValue: void 0 !== item12.defaultValue ? item12.defaultValue : void 0 !== item12.default ? item12.default : "",
+          optionsText: Array.isArray(item12.options) ? item12.options.join(",") : "",
+          _key: "".concat(item12.name, "-").concat(itemIndex, "-").concat(Date.now())
         };
       }) : [];
     },
     serialiseParameters: function () {
-      var instance835 = new Set();
-      return this.parameters.map(function (param837) {
-        var local838 = String(param837.name || "").trim();
-        if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(local838)) throw new Error("参数名无效：".concat(local838 || "空名称"));
-        if (instance835.has(local838)) throw new Error("参数名重复：".concat(local838));
-        instance835.add(local838);
-        var record839 = {
-          name: local838,
-          label: String(param837.label || local838).trim(),
-          type: param837.type || "text",
-          required: Boolean(param837.required),
-          defaultValue: param837.defaultValue
+      var valueSet = new Set();
+      return this.parameters.map(function (item13) {
+        var normalizedText3 = String(item13.name || "").trim();
+        if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedText3)) throw new Error("参数名无效：".concat(normalizedText3 || "空名称"));
+        if (valueSet.has(normalizedText3)) throw new Error("参数名重复：".concat(normalizedText3));
+        valueSet.add(normalizedText3);
+        var entityRecord = {
+          name: normalizedText3,
+          label: String(item13.label || normalizedText3).trim(),
+          type: item13.type || "text",
+          required: Boolean(item13.required),
+          defaultValue: item13.defaultValue
         };
-        return "select" !== record839.type && "multiSelect" !== record839.type || (record839.options = String(param837.optionsText || "").split(/[，,\n]/).map(function (param843) {
-          return param843.trim();
-        }).filter(Boolean)), record839;
+        return "select" !== entityRecord.type && "multiSelect" !== entityRecord.type || (entityRecord.options = String(item13.optionsText || "").split(/[，,\n]/).map(function (item14) {
+          return item14.trim();
+        }).filter(Boolean)), entityRecord;
       });
     },
-    normaliseConditionRules: function (param845) {
-      return (Array.isArray(param845) ? param845 : []).map(function (param847, param848) {
+    normaliseConditionRules: function (optionValue) {
+      return (Array.isArray(optionValue) ? optionValue : []).map(function (item15, itemIndex2) {
         return {
-          field: String(param847.field || ""),
-          operator: param847.operator || "eq",
-          value: void 0 === param847.value || null === param847.value ? "" : String(param847.value),
+          field: String(item15.field || ""),
+          operator: item15.operator || "eq",
+          value: void 0 === item15.value || null === item15.value ? "" : String(item15.value),
           style: {
-            color: param847.style && param847.style.color || "#cf1322",
-            background: param847.style && param847.style.background || "#fff1f0",
-            bold: Boolean(param847.style && param847.style.bold),
-            italic: Boolean(param847.style && param847.style.italic)
+            color: item15.style && item15.style.color || "#cf1322",
+            background: item15.style && item15.style.background || "#fff1f0",
+            bold: Boolean(item15.style && item15.style.bold),
+            italic: Boolean(item15.style && item15.style.italic)
           },
-          hideRow: Boolean(param847.hideRow),
-          stopIfTrue: Boolean(param847.stopIfTrue),
-          _key: param847._key || "condition-".concat(param848, "-").concat(Date.now())
+          hideRow: Boolean(item15.hideRow),
+          stopIfTrue: Boolean(item15.stopIfTrue),
+          _key: item15._key || "condition-".concat(itemIndex2, "-").concat(Date.now())
         };
       });
     },
     serialiseConditionRules: function () {
-      return this.conditionRules.map(function (param851, param852) {
-        if (!param851.field) throw new Error("第 ".concat(param852 + 1, " 条条件格式请选择字段"));
+      return this.conditionRules.map(function (item16, itemIndex3) {
+        if (!item16.field) throw new Error("第 ".concat(itemIndex3 + 1, " 条条件格式请选择字段"));
         return {
-          field: param851.field,
-          operator: param851.operator || "eq",
-          value: param851.value,
-          style: module_660.a({}, param851.style),
-          hideRow: Boolean(param851.hideRow),
-          stopIfTrue: Boolean(param851.stopIfTrue)
+          field: item16.field,
+          operator: item16.operator || "eq",
+          value: item16.value,
+          style: extendsHelper({}, item16.style),
+          hideRow: Boolean(item16.hideRow),
+          stopIfTrue: Boolean(item16.stopIfTrue)
         };
       });
     },
@@ -1953,23 +1940,23 @@ export default {
         _key: "condition-".concat(Date.now(), "-").concat(this.conditionRules.length)
       });
     },
-    removeConditionRule: function (param855) {
-      this.conditionRules.splice(param855, 1);
+    removeConditionRule: function (inputValue) {
+      this.conditionRules.splice(inputValue, 1);
     },
     addParameter: function () {
-      var local857 = this.parameters.length + 1;
+      var combinedText2 = this.parameters.length + 1;
       this.parameters.push({
-        name: "parameter".concat(local857),
-        label: "参数".concat(local857),
+        name: "parameter".concat(combinedText2),
+        label: "参数".concat(combinedText2),
         type: "text",
         required: false,
         defaultValue: "",
         optionsText: "",
-        _key: "parameter-".concat(Date.now(), "-").concat(local857)
+        _key: "parameter-".concat(Date.now(), "-").concat(combinedText2)
       });
     },
-    removeParameter: function (param859) {
-      this.parameters.splice(param859, 1);
+    removeParameter: function (resultValue) {
+      this.parameters.splice(resultValue, 1);
     },
     openAiPrompt: function () {
       this.aiError = "";
@@ -1977,420 +1964,420 @@ export default {
       this.aiPendingImages = [];
       this.aiPromptVisible = true;
     },
-    onAiPromptEnter: function (param861) {
-      param861 && param861.shiftKey || (param861 && param861.preventDefault(), this.generateAiReport());
+    onAiPromptEnter: function (eventPayload) {
+      eventPayload && eventPayload.shiftKey || (eventPayload && eventPayload.preventDefault(), this.generateAiReport());
     },
-    onAiPaste: function (param863) {
-      var vm864 = this,
-        local865 = param863.clipboardData,
-        local866 = local865 && local865.items;
-      if (local866 && local866.length) {
-        for (var list867 = [], local868 = 0; local868 < local866.length; local868++) {
-          var local869 = local866[local868];
-          if ("file" === local869.kind && String(local869.type || "").indexOf("image/") === 0) {
-            var local870 = local869.getAsFile();
-            local870 && list867.push(local870);
+    onAiPaste: function (eventData) {
+      var componentInstance6 = this,
+        clipboardDataValue = eventData.clipboardData,
+        selectedValue5 = clipboardDataValue && clipboardDataValue.items;
+      if (selectedValue5 && selectedValue5.length) {
+        for (var itemList2 = [], numericValue2 = 0; numericValue2 < selectedValue5.length; numericValue2++) {
+          var numericValue2Value = selectedValue5[numericValue2];
+          if ("file" === numericValue2Value.kind && String(numericValue2Value.type || "").indexOf("image/") === 0) {
+            var getAsFileValue = numericValue2Value.getAsFile();
+            getAsFileValue && itemList2.push(getAsFileValue);
           }
         }
-        list867.length && (param863.preventDefault(), list867.forEach(function (param879) {
-          return vm864.addAiImageFile(param879);
+        itemList2.length && (eventData.preventDefault(), itemList2.forEach(function (item17) {
+          return componentInstance6.addAiImageFile(item17);
         }));
       }
     },
     aiPickImage: function () {
       this.aiPendingImages.length >= this.maxImages ? this.$message.warning("最多附带 " + this.maxImages + " 张图片") : this.$refs.aiImageInput && this.$refs.aiImageInput.click();
     },
-    onAiImagePicked: function (param881) {
-      var vm882 = this;
-      (param881 && param881.target && param881.target.files ? Array.from(param881.target.files) : []).forEach(function (param885) {
-        return vm882.addAiImageFile(param885);
+    onAiImagePicked: function (eventObject) {
+      var componentInstance7 = this;
+      (eventObject && eventObject.target && eventObject.target.files ? Array.from(eventObject.target.files) : []).forEach(function (item18) {
+        return componentInstance7.addAiImageFile(item18);
       });
-      param881 && param881.target && (param881.target.value = "");
+      eventObject && eventObject.target && (eventObject.target.value = "");
     },
-    addAiImageFile: function (param887) {
-      var vm888 = this;
-      if (param887) {
+    addAiImageFile: function (recordData) {
+      var componentInstance8 = this;
+      if (recordData) {
         if (this.aiPendingImages.length >= this.maxImages) this.$message.warning("最多附带 " + this.maxImages + " 张图片");else {
-          if (-1 !== ["image/png", "image/jpeg", "image/gif", "image/webp"].indexOf(param887.type)) {
-            if (param887.size > this.maxImageBytes) this.$message.warning("单张图片不能超过 4MB，请压缩后重试");else {
-              var instance889 = new FileReader();
-              instance889.onload = function () {
-                vm888.aiPendingImages.length >= vm888.maxImages ? vm888.$message.warning("最多附带 " + vm888.maxImages + " 张图片") : vm888.aiPendingImages.push({
+          if (-1 !== ["image/png", "image/jpeg", "image/gif", "image/webp"].indexOf(recordData.type)) {
+            if (recordData.size > this.maxImageBytes) this.$message.warning("单张图片不能超过 4MB，请压缩后重试");else {
+              var fileReaderInstance = new FileReader();
+              fileReaderInstance.onload = function () {
+                componentInstance8.aiPendingImages.length >= componentInstance8.maxImages ? componentInstance8.$message.warning("最多附带 " + componentInstance8.maxImages + " 张图片") : componentInstance8.aiPendingImages.push({
                   id: "ai-img-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
-                  name: param887.name || "image",
-                  dataUrl: instance889.result
+                  name: recordData.name || "image",
+                  dataUrl: fileReaderInstance.result
                 });
               };
-              instance889.onerror = function () {
-                return vm888.$message.error("图片读取失败，请重试");
+              fileReaderInstance.onerror = function () {
+                return componentInstance8.$message.error("图片读取失败，请重试");
               };
-              instance889.readAsDataURL(param887);
+              fileReaderInstance.readAsDataURL(recordData);
             }
           } else this.$message.warning("只支持 PNG / JPG / GIF / WebP 图片");
         }
       }
     },
-    removeAiImage: function (param893) {
-      this.aiPendingImages = this.aiPendingImages.filter(function (param895) {
-        return param895.id !== param893;
+    removeAiImage: function (cellValue) {
+      this.aiPendingImages = this.aiPendingImages.filter(function (item19) {
+        return item19.id !== cellValue;
       });
     },
     buildAiContext: function () {
-      var local897 = (this.fields || []).map(function (param903) {
+      var derivedList = (this.fields || []).map(function (item20) {
           return {
-            name: param903.name,
-            label: param903.label || param903.name,
-            type: param903.type || ""
+            name: item20.name,
+            label: item20.label || item20.name,
+            type: item20.type || ""
           };
         }),
-        local898 = (this.parameters || []).map(function (param905) {
-          return param905.name;
+        derivedList2 = (this.parameters || []).map(function (item21) {
+          return item21.name;
         }).filter(Boolean),
-        list899 = ["数据集：".concat(this.dataset || "history"), "明细起始行：第 ".concat(this.detailRowNumber, " 行"), "字段数量：".concat(local897.length), "已有参数：".concat(local898.length ? local898.join("、") : "无"), "已有图表：".concat((this.charts || []).length, " 个"), "已有条件格式：".concat((this.conditionRules || []).length, " 条")];
+        itemList3 = ["数据集：".concat(this.dataset || "history"), "明细起始行：第 ".concat(this.detailRowNumber, " 行"), "字段数量：".concat(derivedList.length), "已有参数：".concat(derivedList2.length ? derivedList2.join("、") : "无"), "已有图表：".concat((this.charts || []).length, " 个"), "已有条件格式：".concat((this.conditionRules || []).length, " 条")];
       return {
         reportName: this.report && this.report.name ? this.report.name : "",
         detailStartRow: this.detailRowNumber,
-        fields: local897,
-        currentSummary: list899.join("；")
+        fields: derivedList,
+        currentSummary: itemList3.join("；")
       };
     },
     generateAiReport: function () {
-      var vm907 = this;
-      return module_659.a(module_658.a().mark(function fn909() {
-        var local910, local911, local912, local913, local914, local915;
-        return module_658.a().wrap(function (param923) {
-          for (;;) switch (param923.prev = param923.next) {
+      var componentInstance9 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue3() {
+        var localValue11, localValue12, localValue13, localValue14, localValue15, localValue16;
+        return regeneratorRuntime.a().wrap(function (prevValue3) {
+          for (;;) switch (prevValue3.prev = prevValue3.next) {
             case 0:
-              if (local910 = (vm907.aiPrompt || "").trim(), vm907.aiError = "", vm907.aiApplied = "", local910) {
-                param923.next = 6;
+              if (localValue11 = (componentInstance9.aiPrompt || "").trim(), componentInstance9.aiError = "", componentInstance9.aiApplied = "", localValue11) {
+                prevValue3.next = 6;
                 break;
               }
-              return vm907.aiError = vm907.$t("customReport.designerAiEmptyPrompt"), param923.abrupt("return");
+              return componentInstance9.aiError = componentInstance9.$t("customReport.designerAiEmptyPrompt"), prevValue3.abrupt("return");
             case 6:
-              return vm907.aiLoading = true, vm907.aiPlan = null, local911 = vm907.aiPendingImages.map(function (param925) {
-                return param925.dataUrl;
-              }), param923.prev = 9, param923.next = 12, module_674.f({
-                prompt: local910,
-                context: vm907.buildAiContext(),
-                images: local911
+              return componentInstance9.aiLoading = true, componentInstance9.aiPlan = null, localValue12 = componentInstance9.aiPendingImages.map(function (item22) {
+                return item22.dataUrl;
+              }), prevValue3.prev = 9, prevValue3.next = 12, aiApi.aiReportGenerate({
+                prompt: localValue11,
+                context: componentInstance9.buildAiContext(),
+                images: localValue12
               });
             case 12:
-              if (local912 = param923.sent, !(local913 = local912 && local912.data ? local912.data : local912) || void 0 === local913.code || Number(local913.code) === 0) {
-                param923.next = 17;
+              if (localValue13 = prevValue3.sent, !(localValue14 = localValue13 && localValue13.data ? localValue13.data : localValue13) || void 0 === localValue14.code || Number(localValue14.code) === 0) {
+                prevValue3.next = 17;
                 break;
               }
-              return vm907.aiError = vm907.$t("customReport.designerAiFail") + (local913.msg || ""), param923.abrupt("return");
+              return componentInstance9.aiError = componentInstance9.$t("customReport.designerAiFail") + (localValue14.msg || ""), prevValue3.abrupt("return");
             case 17:
-              if (local914 = local913 && "string" == typeof local913.result ? local913.result : JSON.stringify(local913 && local913.result || {}), local915 = vm907.parseAiPlan(local914)) {
-                param923.next = 22;
+              if (localValue15 = localValue14 && "string" == typeof localValue14.result ? localValue14.result : JSON.stringify(localValue14 && localValue14.result || {}), localValue16 = componentInstance9.parseAiPlan(localValue15)) {
+                prevValue3.next = 22;
                 break;
               }
-              return vm907.aiError = vm907.$t("customReport.designerAiParseFail"), param923.abrupt("return");
+              return componentInstance9.aiError = componentInstance9.$t("customReport.designerAiParseFail"), prevValue3.abrupt("return");
             case 22:
-              vm907.aiPlan = local915;
-              vm907.aiPendingImages = [];
-              param923.next = 29;
+              componentInstance9.aiPlan = localValue16;
+              componentInstance9.aiPendingImages = [];
+              prevValue3.next = 29;
               break;
             case 26:
-              param923.prev = 26;
-              param923.t0 = param923.catch(9);
-              vm907.aiError = vm907.$t("customReport.designerAiFail") + (param923.t0 && param923.t0.message ? param923.t0.message : param923.t0);
+              prevValue3.prev = 26;
+              prevValue3.t0 = prevValue3.catch(9);
+              componentInstance9.aiError = componentInstance9.$t("customReport.designerAiFail") + (prevValue3.t0 && prevValue3.t0.message ? prevValue3.t0.message : prevValue3.t0);
             case 29:
-              return param923.prev = 29, vm907.aiLoading = false, param923.finish(29);
+              return prevValue3.prev = 29, componentInstance9.aiLoading = false, prevValue3.finish(29);
             case 32:
             case "end":
-              return param923.stop();
+              return prevValue3.stop();
           }
-        }, fn909, null, [[9, 26, 29, 32]]);
+        }, resolveValue3, null, [[9, 26, 29, 32]]);
       }))();
     },
-    parseAiPlan: function (param927) {
-      if (!param927) return null;
-      var local928 = String(param927).trim(),
-        local929 = local928.match(/```(?:json)?\s*([\s\S]*?)```/i);
-      local929 && (local928 = local929[1].trim());
-      var local930 = local928.indexOf("{"),
-        local931 = local928.lastIndexOf("}");
-      if (-1 === local930 || local931 <= local930) return null;
+    parseAiPlan: function (rowValue) {
+      if (!rowValue) return null;
+      var normalizedText4 = String(rowValue).trim(),
+        matchValue = normalizedText4.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      matchValue && (normalizedText4 = matchValue[1].trim());
+      var indexOfValue = normalizedText4.indexOf("{"),
+        lastIndexOfValue = normalizedText4.lastIndexOf("}");
+      if (-1 === indexOfValue || lastIndexOfValue <= indexOfValue) return null;
       try {
-        var local932 = JSON.parse(local928.substring(local930, local931 + 1));
-        return local932 && "object" === module_657.a(local932) ? local932 : null;
-      } catch (local939) {
+        var parsedData2 = JSON.parse(normalizedText4.substring(indexOfValue, lastIndexOfValue + 1));
+        return parsedData2 && "object" === typeofValue(parsedData2) ? parsedData2 : null;
+      } catch (localValue17) {
         return null;
       }
     },
     applyAiReport: function () {
-      var vm941 = this;
-      return module_659.a(module_658.a().mark(function fn943() {
-        var local944, local945, local946, local947, local948, local949, local950, local951, local952, local953, local954, local955, local956, local957, local958, local959, local960, local961, local962, local963, local964, local965, local966, local967, local968, local969, local970, local971, local972, local973, local974, local975, local976, local977, local978;
-        return module_658.a().wrap(function (param1015) {
-          for (;;) switch (param1015.prev = param1015.next) {
+      var componentInstance10 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue4() {
+        var localValue18, localValue19, localValue20, localValue21, localValue22, localValue23, localValue24, localValue25, localValue26, localValue27, localValue28, localValue29, localValue30, localValue31, localValue32, localValue33, localValue34, localValue35, localValue36, localValue37, localValue38, localValue39, localValue40, localValue41, localValue42, localValue43, localValue44, localValue45, localValue46, localValue47, localValue48, localValue49, localValue50, localValue51, localValue52;
+        return regeneratorRuntime.a().wrap(function (prevValue4) {
+          for (;;) switch (prevValue4.prev = prevValue4.next) {
             case 0:
-              if (local944 = vm941.aiPlan) {
-                param1015.next = 3;
+              if (localValue18 = componentInstance10.aiPlan) {
+                prevValue4.next = 3;
                 break;
               }
-              return param1015.abrupt("return");
+              return prevValue4.abrupt("return");
             case 3:
-              if (local944.layout || !Array.isArray(local944.cells)) {
-                param1015.next = 8;
+              if (localValue18.layout || !Array.isArray(localValue18.cells)) {
+                prevValue4.next = 8;
                 break;
               }
-              if (!local944.cells.some(function (param1017) {
-                if (!param1017 || "string" != typeof param1017.value) return false;
-                var local1018 = Number((String(param1017.cell || "").match(/(\d+)\s*$/) || [])[1] || 0);
-                return local1018 > 0 && local1018 <= 2 && /^\{\{[\s\S]+\}\}$/.test(param1017.value.trim());
+              if (!localValue18.cells.some(function (item23) {
+                if (!item23 || "string" != typeof item23.value) return false;
+                var numericValue3 = Number((String(item23.cell || "").match(/(\d+)\s*$/) || [])[1] || 0);
+                return numericValue3 > 0 && numericValue3 <= 2 && /^\{\{[\s\S]+\}\}$/.test(item23.value.trim());
               })) {
-                param1015.next = 8;
+                prevValue4.next = 8;
                 break;
               }
-              return vm941.aiError = "AI 返回的是旧版逐格格式，表头会被写成变量。请重启后端服务加载新版提示词后重新生成。", param1015.abrupt("return");
+              return componentInstance10.aiError = "AI 返回的是旧版逐格格式，表头会被写成变量。请重启后端服务加载新版提示词后重新生成。", prevValue4.abrupt("return");
             case 8:
-              if ("matrix" === local944.layout && Array.isArray(vm941.previewRows) && vm941.previewRows.length && (local945 = Array.isArray(vm941.fields) ? vm941.fields : [], local946 = (local945.find(function (param1021) {
-                return /time|date/i.test(String(param1021.type || "")) || /time/i.test(String(param1021.name || ""));
-              }) || {}).name || "recordTime", local947 = local944.bucketPattern || {}, (local948 = module_673.a(vm941.previewRows, {
-                hourField: local946,
-                keyPrefix: local947.keyPrefix || "h",
-                labelPrefix: local947.labelPrefix || "",
-                labelSuffix: void 0 === local947.labelSuffix ? "h" : local947.labelSuffix,
-                width: local947.width
-              })) && (local949 = Number(local947.from), local950 = Number(local947.to), local951 = Number.isFinite(local949) && Number.isFinite(local950), local952 = local948.from, local953 = local948.to, local951 && (local952 = Math.min(local949, local952), local953 = Math.max(local950, local953)), local944.bucketPattern = {
-                from: local952,
-                to: local953,
-                keyPrefix: local947.keyPrefix || "h",
-                labelPrefix: local947.labelPrefix || "",
-                labelSuffix: void 0 === local947.labelSuffix ? "h" : local947.labelSuffix,
-                width: local947.width
-              }, delete local944.buckets)), !Array.isArray(vm941.fields) || !vm941.fields.length) {
-                param1015.next = 20;
+              if ("matrix" === localValue18.layout && Array.isArray(componentInstance10.previewRows) && componentInstance10.previewRows.length && (localValue19 = Array.isArray(componentInstance10.fields) ? componentInstance10.fields : [], localValue20 = (localValue19.find(function (item24) {
+                return /time|date/i.test(String(item24.type || "")) || /time/i.test(String(item24.name || ""));
+              }) || {}).name || "recordTime", localValue21 = localValue18.bucketPattern || {}, (localValue22 = bindingExpressionResolver.buildBindingHourBuckets(componentInstance10.previewRows, {
+                hourField: localValue20,
+                keyPrefix: localValue21.keyPrefix || "h",
+                labelPrefix: localValue21.labelPrefix || "",
+                labelSuffix: void 0 === localValue21.labelSuffix ? "h" : localValue21.labelSuffix,
+                width: localValue21.width
+              })) && (localValue23 = Number(localValue21.from), localValue24 = Number(localValue21.to), localValue25 = Number.isFinite(localValue23) && Number.isFinite(localValue24), localValue26 = localValue22.from, localValue27 = localValue22.to, localValue25 && (localValue26 = Math.min(localValue23, localValue26), localValue27 = Math.max(localValue24, localValue27)), localValue18.bucketPattern = {
+                from: localValue26,
+                to: localValue27,
+                keyPrefix: localValue21.keyPrefix || "h",
+                labelPrefix: localValue21.labelPrefix || "",
+                labelSuffix: void 0 === localValue21.labelSuffix ? "h" : localValue21.labelSuffix,
+                width: localValue21.width
+              }, delete localValue18.buckets)), !Array.isArray(componentInstance10.fields) || !componentInstance10.fields.length) {
+                prevValue4.next = 20;
                 break;
               }
-              if (local954 = new Set(vm941.fields.map(function (param1023) {
-                return param1023.name;
-              })), local955 = [], !Array.isArray(local944.columns)) {
-                param1015.next = 17;
+              if (localValue28 = new Set(componentInstance10.fields.map(function (item25) {
+                return item25.name;
+              })), localValue29 = [], !Array.isArray(localValue18.columns)) {
+                prevValue4.next = 17;
                 break;
               }
-              if (local944.columns = local944.columns.filter(function (param1025) {
-                return !(param1025 && param1025.key && !local954.has(String(param1025.key))) || (local955.push(String(param1025.key)), false);
-              }), local944.columns.length) {
-                param1015.next = 17;
+              if (localValue18.columns = localValue18.columns.filter(function (item26) {
+                return !(item26 && item26.key && !localValue28.has(String(item26.key))) || (localValue29.push(String(item26.key)), false);
+              }), localValue18.columns.length) {
+                prevValue4.next = 17;
                 break;
               }
-              return vm941.aiError = "AI 生成的列全部引用了不存在的字段（".concat(Array.from(new Set(local955)).join("、"), "），已中止应用。请重新生成或先用「获取字段」确认数据集字段。"), param1015.abrupt("return");
+              return componentInstance10.aiError = "AI 生成的列全部引用了不存在的字段（".concat(Array.from(new Set(localValue29)).join("、"), "），已中止应用。请重新生成或先用「获取字段」确认数据集字段。"), prevValue4.abrupt("return");
             case 17:
-              Array.isArray(local944.rowFields) && (local944.rowFields = local944.rowFields.filter(function (param1027) {
-                return !(param1027 && param1027.key && !local954.has(String(param1027.key))) || (local955.push(String(param1027.key)), false);
+              Array.isArray(localValue18.rowFields) && (localValue18.rowFields = localValue18.rowFields.filter(function (item27) {
+                return !(item27 && item27.key && !localValue28.has(String(item27.key))) || (localValue29.push(String(item27.key)), false);
               }));
-              Array.isArray(local944.cards) && (local944.cards = local944.cards.filter(function (param1029) {
-                return !(param1029 && param1029.key && !local954.has(String(param1029.key)) && !param1029.formula) || (local955.push(String(param1029.key)), false);
+              Array.isArray(localValue18.cards) && (localValue18.cards = localValue18.cards.filter(function (item28) {
+                return !(item28 && item28.key && !localValue28.has(String(item28.key)) && !item28.formula) || (localValue29.push(String(item28.key)), false);
               }));
-              local955.length && (local956 = Array.from(new Set(local955)), vm941.aiError = "已剔除不存在的字段：".concat(local956.join("、"), "（这些列不会出现在报表中）"));
+              localValue29.length && (localValue30 = Array.from(new Set(localValue29)), componentInstance10.aiError = "已剔除不存在的字段：".concat(localValue30.join("、"), "（这些列不会出现在报表中）"));
             case 20:
-              if (!vm941.editor || "number" == typeof vm941.editor.layoutVersion || "function" != typeof vm941.mountEditor) {
-                param1015.next = 33;
+              if (!componentInstance10.editor || "number" == typeof componentInstance10.editor.layoutVersion || "function" != typeof componentInstance10.mountEditor) {
+                prevValue4.next = 33;
                 break;
               }
               try {
-                "function" == typeof vm941.editor.destroy && vm941.editor.destroy();
-              } catch (local1031) {}
-              return vm941.editor = null, vm941.editorReady = false, (local957 = vm941.$refs && vm941.$refs.univerContainer) && (local957.innerHTML = ""), param1015.prev = 26, param1015.next = 29, vm941.mountEditor();
+                "function" == typeof componentInstance10.editor.destroy && componentInstance10.editor.destroy();
+              } catch (localValue53) {}
+              return componentInstance10.editor = null, componentInstance10.editorReady = false, (localValue31 = componentInstance10.$refs && componentInstance10.$refs.univerContainer) && (localValue31.innerHTML = ""), prevValue4.prev = 26, prevValue4.next = 29, componentInstance10.mountEditor();
             case 29:
-              param1015.next = 33;
+              prevValue4.next = 33;
               break;
             case 31:
-              param1015.prev = 31;
-              param1015.t0 = param1015.catch(26);
+              prevValue4.prev = 31;
+              prevValue4.t0 = prevValue4.catch(26);
             case 33:
-              if (vm941.editor && "function" == typeof vm941.editor.applyAICells) {
-                param1015.next = 36;
+              if (componentInstance10.editor && "function" == typeof componentInstance10.editor.applyAICells) {
+                prevValue4.next = 36;
                 break;
               }
-              return vm941.aiError = vm941.$t("customReport.designerAiNoEditor"), param1015.abrupt("return");
+              return componentInstance10.aiError = componentInstance10.$t("customReport.designerAiNoEditor"), prevValue4.abrupt("return");
             case 36:
-              if (local958 = 0, param1015.prev = 37, !local944.layout) {
-                param1015.next = 47;
+              if (localValue32 = 0, prevValue4.prev = 37, !localValue18.layout) {
+                prevValue4.next = 47;
                 break;
               }
-              if ("function" == typeof vm941.editor.applyLayout) {
-                param1015.next = 42;
+              if ("function" == typeof componentInstance10.editor.applyLayout) {
+                prevValue4.next = 42;
                 break;
               }
-              return vm941.aiError = "当前编辑器不支持新版布局渲染，请重新构建前端（npm run build）后重试。", param1015.abrupt("return");
+              return componentInstance10.aiError = "当前编辑器不支持新版布局渲染，请重新构建前端（npm run build）后重试。", prevValue4.abrupt("return");
             case 42:
-              local959 = vm941.editor.applyLayout(local944);
-              (local958 = local959 && local959.cells ? local959.cells : 0) ? local959 && local959.error : (local960 = local959 && local959.error ? "（".concat(local959.error, "）") : "", vm941.aiError = "AI 结构已解析，但未写入任何单元格，请检查返回的列配置后重试。" + local960);
-              param1015.next = 48;
+              localValue33 = componentInstance10.editor.applyLayout(localValue18);
+              (localValue32 = localValue33 && localValue33.cells ? localValue33.cells : 0) ? localValue33 && localValue33.error : (localValue34 = localValue33 && localValue33.error ? "（".concat(localValue33.error, "）") : "", componentInstance10.aiError = "AI 结构已解析，但未写入任何单元格，请检查返回的列配置后重试。" + localValue34);
+              prevValue4.next = 48;
               break;
             case 47:
-              "function" == typeof vm941.editor.applyAICells && (local961 = vm941.editor.applyAICells(local944), local958 = local961 && local961.cells ? local961.cells : 0);
+              "function" == typeof componentInstance10.editor.applyAICells && (localValue35 = componentInstance10.editor.applyAICells(localValue18), localValue32 = localValue35 && localValue35.cells ? localValue35.cells : 0);
             case 48:
-              param1015.next = 55;
+              prevValue4.next = 55;
               break;
             case 50:
-              param1015.prev = 50;
-              param1015.t1 = param1015.catch(37);
-              local962 = param1015.t1 && param1015.t1.message ? param1015.t1.message : String(param1015.t1);
-              vm941.aiError = "AI 结构已生成，但写入表格时出错：".concat(local962, "。请按 F12 查看 Console 中 [AI 报表] 的调用栈。");
-              local958 = 0;
+              prevValue4.prev = 50;
+              prevValue4.t1 = prevValue4.catch(37);
+              localValue36 = prevValue4.t1 && prevValue4.t1.message ? prevValue4.t1.message : String(prevValue4.t1);
+              componentInstance10.aiError = "AI 结构已生成，但写入表格时出错：".concat(localValue36, "。请按 F12 查看 Console 中 [AI 报表] 的调用栈。");
+              localValue32 = 0;
             case 55:
-              local944.reportName && !String(vm941.report.name || "").trim() && (vm941.report.name = local944.reportName);
-              local944.description && !String(vm941.report.description || "").trim() && (vm941.report.description = local944.description);
-              local963 = 0;
-              Array.isArray(local944.parameters) && local944.parameters.forEach(function (param1033) {
-                if (param1033 && param1033.name) {
-                  var local1034 = String(param1033.name).trim();
-                  /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(local1034) && ((vm941.parameters || []).some(function (param1037) {
-                    return param1037.name === local1034;
-                  }) || (vm941.parameters.push({
-                    name: local1034,
-                    label: param1033.label || local1034,
-                    type: param1033.type || "text",
-                    required: true === param1033.required,
-                    defaultValue: void 0 !== param1033.defaultValue && null !== param1033.defaultValue ? String(param1033.defaultValue) : "",
-                    optionsText: Array.isArray(param1033.options) ? param1033.options.join("\n") : "",
-                    _key: "parameter-ai-".concat(Date.now(), "-").concat(local963)
-                  }), local963++));
+              localValue18.reportName && !String(componentInstance10.report.name || "").trim() && (componentInstance10.report.name = localValue18.reportName);
+              localValue18.description && !String(componentInstance10.report.description || "").trim() && (componentInstance10.report.description = localValue18.description);
+              localValue37 = 0;
+              Array.isArray(localValue18.parameters) && localValue18.parameters.forEach(function (item29) {
+                if (item29 && item29.name) {
+                  var normalizedText5 = String(item29.name).trim();
+                  /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(normalizedText5) && ((componentInstance10.parameters || []).some(function (item30) {
+                    return item30.name === normalizedText5;
+                  }) || (componentInstance10.parameters.push({
+                    name: normalizedText5,
+                    label: item29.label || normalizedText5,
+                    type: item29.type || "text",
+                    required: true === item29.required,
+                    defaultValue: void 0 !== item29.defaultValue && null !== item29.defaultValue ? String(item29.defaultValue) : "",
+                    optionsText: Array.isArray(item29.options) ? item29.options.join("\n") : "",
+                    _key: "parameter-ai-".concat(Date.now(), "-").concat(localValue37)
+                  }), localValue37++));
                 }
               });
-              local964 = 0;
-              Array.isArray(local944.conditionalRules) && local944.conditionalRules.forEach(function (param1039) {
-                if (param1039 && param1039.field) {
-                  var local1040 = param1039.style && "object" === module_657.a(param1039.style) ? param1039.style : {};
-                  vm941.conditionRules.push({
-                    field: String(param1039.field),
-                    operator: param1039.operator || "eq",
-                    value: void 0 === param1039.value || null === param1039.value ? "" : String(param1039.value),
+              localValue38 = 0;
+              Array.isArray(localValue18.conditionalRules) && localValue18.conditionalRules.forEach(function (item31) {
+                if (item31 && item31.field) {
+                  var selectedValue6 = item31.style && "object" === typeofValue(item31.style) ? item31.style : {};
+                  componentInstance10.conditionRules.push({
+                    field: String(item31.field),
+                    operator: item31.operator || "eq",
+                    value: void 0 === item31.value || null === item31.value ? "" : String(item31.value),
                     style: {
-                      color: local1040.color || "#cf1322",
-                      background: local1040.background || "#fff1f0",
-                      bold: Boolean(local1040.bold),
-                      italic: Boolean(local1040.italic)
+                      color: selectedValue6.color || "#cf1322",
+                      background: selectedValue6.background || "#fff1f0",
+                      bold: Boolean(selectedValue6.bold),
+                      italic: Boolean(selectedValue6.italic)
                     },
-                    hideRow: Boolean(param1039.hideRow),
-                    stopIfTrue: Boolean(param1039.stopIfTrue),
-                    _key: "condition-ai-".concat(Date.now(), "-").concat(local964)
+                    hideRow: Boolean(item31.hideRow),
+                    stopIfTrue: Boolean(item31.stopIfTrue),
+                    _key: "condition-ai-".concat(Date.now(), "-").concat(localValue38)
                   });
-                  local964++;
+                  localValue38++;
                 }
               });
-              local965 = 0;
-              Array.isArray(local944.charts) && "function" == typeof vm941.editor.insertChart && (local944.charts.forEach(function (param1043) {
-                if (param1043 && "object" === module_657.a(param1043)) try {
-                  vm941.editor.insertChart({
-                    type: param1043.type || "line",
-                    title: param1043.title || "",
-                    categoryField: param1043.categoryField || "recordTime",
-                    valueFields: Array.isArray(param1043.valueFields) ? param1043.valueFields : []
+              localValue39 = 0;
+              Array.isArray(localValue18.charts) && "function" == typeof componentInstance10.editor.insertChart && (localValue18.charts.forEach(function (item32) {
+                if (item32 && "object" === typeofValue(item32)) try {
+                  componentInstance10.editor.insertChart({
+                    type: item32.type || "line",
+                    title: item32.title || "",
+                    categoryField: item32.categoryField || "recordTime",
+                    valueFields: Array.isArray(item32.valueFields) ? item32.valueFields : []
                   });
-                  local965++;
-                } catch (local1045) {}
-              }), local965 && "function" == typeof vm941.editor.getCharts && (vm941.charts = vm941.editor.getCharts()));
-              local966 = false;
-              local944.datasetOptions && "object" === module_657.a(local944.datasetOptions) && (local967 = ["day", "week", "month", "quarter", "year", "shift", "custom"], local968 = ["none", "device", "data", "hour", "day"], local969 = ["none", "count", "sum", "avg", "min", "max", "first", "last", "delta"], local970 = new Set((vm941.numericFields || []).map(function (param1047) {
-                return param1047.name;
-              })), local971 = {}, local944.datasetOptions.periodType && -1 !== local967.indexOf(local944.datasetOptions.periodType) && (local971.periodType = local944.datasetOptions.periodType, local966 = true), void 0 !== local944.datasetOptions.periodOffset && null !== local944.datasetOptions.periodOffset && (local972 = Number(local944.datasetOptions.periodOffset), Number.isFinite(local972) && (local971.periodOffset = local972, local966 = true)), local944.datasetOptions.groupBy && -1 !== local968.indexOf(local944.datasetOptions.groupBy) && (local971.groupBy = local944.datasetOptions.groupBy, local966 = true), local944.datasetOptions.aggregate && -1 !== local969.indexOf(local944.datasetOptions.aggregate) && (local971.aggregate = local944.datasetOptions.aggregate, local966 = true), local944.datasetOptions.aggregateField && "string" == typeof local944.datasetOptions.aggregateField && local970.has(local944.datasetOptions.aggregateField) && (local971.aggregateField = local944.datasetOptions.aggregateField, local966 = true), void 0 !== local944.datasetOptions.limit && null !== local944.datasetOptions.limit && (local973 = Number(local944.datasetOptions.limit), Number.isFinite(local973) && local973 >= 1 && local973 <= 1000 && (local971.limit = local973, local966 = true)), void 0 !== local944.datasetOptions.sampleIntervalSeconds && null !== local944.datasetOptions.sampleIntervalSeconds && (local974 = Number(local944.datasetOptions.sampleIntervalSeconds), Number.isFinite(local974) && local974 >= 0 && local974 <= 86400 && (local971.sampleIntervalSeconds = local974, local966 = true)), Object.keys(local971).length && (vm941.datasetOptions = Object.assign({}, vm941.datasetOptions, local971)));
-              local944.printOptions && "object" === module_657.a(local944.printOptions) && (local975 = ["A2", "A3", "A4", "A5", "A6", "Letter"], local976 = ["portrait", "landscape"], local977 = {}, local944.printOptions.paperSize && -1 !== local975.indexOf(local944.printOptions.paperSize) && (local977.paperSize = local944.printOptions.paperSize), local944.printOptions.orientation && -1 !== local976.indexOf(local944.printOptions.orientation) && (local977.orientation = local944.printOptions.orientation), "boolean" == typeof local944.printOptions.repeatHeader && (local977.repeatHeader = local944.printOptions.repeatHeader), void 0 !== local944.printOptions.rowsPerPage && null !== local944.printOptions.rowsPerPage && (local978 = Number(local944.printOptions.rowsPerPage), Number.isFinite(local978) && local978 >= 0 && local978 <= 10000 && (local977.rowsPerPage = local978)), "string" == typeof local944.printOptions.headerText && (local977.headerText = local944.printOptions.headerText), "string" == typeof local944.printOptions.footerText && (local977.footerText = local944.printOptions.footerText), Object.keys(local977).length && (vm941.printOptions = Object.assign({}, vm941.printOptions, local977)));
-              local966 && "function" == typeof vm941.loadPreviewRows && vm941.$nextTick(function () {
+                  localValue39++;
+                } catch (localValue54) {}
+              }), localValue39 && "function" == typeof componentInstance10.editor.getCharts && (componentInstance10.charts = componentInstance10.editor.getCharts()));
+              localValue40 = false;
+              localValue18.datasetOptions && "object" === typeofValue(localValue18.datasetOptions) && (localValue41 = ["day", "week", "month", "quarter", "year", "shift", "custom"], localValue42 = ["none", "device", "data", "hour", "day"], localValue43 = ["none", "count", "sum", "avg", "min", "max", "first", "last", "delta"], localValue44 = new Set((componentInstance10.numericFields || []).map(function (item33) {
+                return item33.name;
+              })), localValue45 = {}, localValue18.datasetOptions.periodType && -1 !== localValue41.indexOf(localValue18.datasetOptions.periodType) && (localValue45.periodType = localValue18.datasetOptions.periodType, localValue40 = true), void 0 !== localValue18.datasetOptions.periodOffset && null !== localValue18.datasetOptions.periodOffset && (localValue46 = Number(localValue18.datasetOptions.periodOffset), Number.isFinite(localValue46) && (localValue45.periodOffset = localValue46, localValue40 = true)), localValue18.datasetOptions.groupBy && -1 !== localValue42.indexOf(localValue18.datasetOptions.groupBy) && (localValue45.groupBy = localValue18.datasetOptions.groupBy, localValue40 = true), localValue18.datasetOptions.aggregate && -1 !== localValue43.indexOf(localValue18.datasetOptions.aggregate) && (localValue45.aggregate = localValue18.datasetOptions.aggregate, localValue40 = true), localValue18.datasetOptions.aggregateField && "string" == typeof localValue18.datasetOptions.aggregateField && localValue44.has(localValue18.datasetOptions.aggregateField) && (localValue45.aggregateField = localValue18.datasetOptions.aggregateField, localValue40 = true), void 0 !== localValue18.datasetOptions.limit && null !== localValue18.datasetOptions.limit && (localValue47 = Number(localValue18.datasetOptions.limit), Number.isFinite(localValue47) && localValue47 >= 1 && localValue47 <= 1000 && (localValue45.limit = localValue47, localValue40 = true)), void 0 !== localValue18.datasetOptions.sampleIntervalSeconds && null !== localValue18.datasetOptions.sampleIntervalSeconds && (localValue48 = Number(localValue18.datasetOptions.sampleIntervalSeconds), Number.isFinite(localValue48) && localValue48 >= 0 && localValue48 <= 86400 && (localValue45.sampleIntervalSeconds = localValue48, localValue40 = true)), Object.keys(localValue45).length && (componentInstance10.datasetOptions = Object.assign({}, componentInstance10.datasetOptions, localValue45)));
+              localValue18.printOptions && "object" === typeofValue(localValue18.printOptions) && (localValue49 = ["A2", "A3", "A4", "A5", "A6", "Letter"], localValue50 = ["portrait", "landscape"], localValue51 = {}, localValue18.printOptions.paperSize && -1 !== localValue49.indexOf(localValue18.printOptions.paperSize) && (localValue51.paperSize = localValue18.printOptions.paperSize), localValue18.printOptions.orientation && -1 !== localValue50.indexOf(localValue18.printOptions.orientation) && (localValue51.orientation = localValue18.printOptions.orientation), "boolean" == typeof localValue18.printOptions.repeatHeader && (localValue51.repeatHeader = localValue18.printOptions.repeatHeader), void 0 !== localValue18.printOptions.rowsPerPage && null !== localValue18.printOptions.rowsPerPage && (localValue52 = Number(localValue18.printOptions.rowsPerPage), Number.isFinite(localValue52) && localValue52 >= 0 && localValue52 <= 10000 && (localValue51.rowsPerPage = localValue52)), "string" == typeof localValue18.printOptions.headerText && (localValue51.headerText = localValue18.printOptions.headerText), "string" == typeof localValue18.printOptions.footerText && (localValue51.footerText = localValue18.printOptions.footerText), Object.keys(localValue51).length && (componentInstance10.printOptions = Object.assign({}, componentInstance10.printOptions, localValue51)));
+              localValue40 && "function" == typeof componentInstance10.loadPreviewRows && componentInstance10.$nextTick(function () {
                 try {
-                  vm941.loadPreviewRows();
-                } catch (local1049) {}
+                  componentInstance10.loadPreviewRows();
+                } catch (localValue55) {}
               });
-              vm941.aiApplied = vm941.$t("customReport.designerAiApplied", {
-                cells: local958,
-                charts: local965,
-                params: local963,
-                rules: local964
+              componentInstance10.aiApplied = componentInstance10.$t("customReport.designerAiApplied", {
+                cells: localValue32,
+                charts: localValue39,
+                params: localValue37,
+                rules: localValue38
               });
-              vm941.$message.success(vm941.aiApplied);
+              componentInstance10.$message.success(componentInstance10.aiApplied);
             case 69:
             case "end":
-              return param1015.stop();
+              return prevValue4.stop();
           }
-        }, fn943, null, [[26, 31], [37, 50]]);
+        }, resolveValue4, null, [[26, 31], [37, 50]]);
       }))();
     },
     loadFields: function () {
-      var vm1051 = this;
-      return module_659.a(module_658.a().mark(function fn1053() {
-        var local1054, local1055, local1056, local1057, local1058, local1059, local1060;
-        return module_658.a().wrap(function (param1069) {
-          for (;;) switch (param1069.prev = param1069.next) {
+      var componentInstance11 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue5() {
+        var localValue56, localValue57, localValue58, localValue59, localValue60, localValue61, localValue62;
+        return regeneratorRuntime.a().wrap(function (prevValue5) {
+          for (;;) switch (prevValue5.prev = prevValue5.next) {
             case 0:
-              return local1054 = ++vm1051.fieldsGeneration, vm1051.fieldsLoading = true, param1069.prev = 2, param1069.next = 5, module_667.m(vm1051.dataset, {
-                table: vm1051.datasetOptions.externalTable
+              return localValue56 = ++componentInstance11.fieldsGeneration, componentInstance11.fieldsLoading = true, prevValue5.prev = 2, prevValue5.next = 5, customReportApi.customReportDatasetFields(componentInstance11.dataset, {
+                table: componentInstance11.datasetOptions.externalTable
               });
             case 5:
-              if (local1055 = param1069.sent, local1054 === vm1051.fieldsGeneration) {
-                param1069.next = 8;
+              if (localValue57 = prevValue5.sent, localValue56 === componentInstance11.fieldsGeneration) {
+                prevValue5.next = 8;
                 break;
               }
-              return param1069.abrupt("return");
+              return prevValue5.abrupt("return");
             case 8:
-              if (local1055.data && Number(local1055.data.code) === 0) {
-                param1069.next = 10;
+              if (localValue57.data && Number(localValue57.data.code) === 0) {
+                prevValue5.next = 10;
                 break;
               }
               throw new Error("字段读取失败");
             case 10:
-              local1056 = local1055.data && Array.isArray(local1055.data.fields) ? local1055.data.fields : [];
-              vm1051.fields = local1056.filter(function (param1071) {
-                return !["deviceUuid", "modelDataUuid"].includes(String(param1071.name));
+              localValue58 = localValue57.data && Array.isArray(localValue57.data.fields) ? localValue57.data.fields : [];
+              componentInstance11.fields = localValue58.filter(function (item34) {
+                return !["deviceUuid", "modelDataUuid"].includes(String(item34.name));
               });
-              !vm1051.fields.length && vm1051.schema && Array.isArray(vm1051.schema.datasetFields) && vm1051.schema.datasetFields.length && (vm1051.fields = vm1051.schema.datasetFields);
+              !componentInstance11.fields.length && componentInstance11.schema && Array.isArray(componentInstance11.schema.datasetFields) && componentInstance11.schema.datasetFields.length && (componentInstance11.fields = componentInstance11.schema.datasetFields);
             case 13:
-              return param1069.prev = 13, local1054 === vm1051.fieldsGeneration && (vm1051.fieldsLoading = false), param1069.finish(13);
+              return prevValue5.prev = 13, localValue56 === componentInstance11.fieldsGeneration && (componentInstance11.fieldsLoading = false), prevValue5.finish(13);
             case 16:
-              vm1051.fields.some(function (param1073) {
-                return param1073.name === vm1051.chartDraft.categoryField;
-              }) || (local1057 = vm1051.fields.find(function (param1075) {
-                return /time|date/i.test(param1075.name);
-              }), vm1051.chartDraft.categoryField = local1057 ? local1057.name : vm1051.fields[0] && vm1051.fields[0].name || "");
-              vm1051.numericFields.some(function (param1077) {
-                return param1077.name === vm1051.datasetOptions.aggregateField;
-              }) || (vm1051.datasetOptions.aggregateField = vm1051.numericFields[0] ? vm1051.numericFields[0].name : "");
-              local1058 = new Set(vm1051.fields.map(function (param1079) {
-                return param1079.name;
+              componentInstance11.fields.some(function (item35) {
+                return item35.name === componentInstance11.chartDraft.categoryField;
+              }) || (localValue59 = componentInstance11.fields.find(function (item36) {
+                return /time|date/i.test(item36.name);
+              }), componentInstance11.chartDraft.categoryField = localValue59 ? localValue59.name : componentInstance11.fields[0] && componentInstance11.fields[0].name || "");
+              componentInstance11.numericFields.some(function (item37) {
+                return item37.name === componentInstance11.datasetOptions.aggregateField;
+              }) || (componentInstance11.datasetOptions.aggregateField = componentInstance11.numericFields[0] ? componentInstance11.numericFields[0].name : "");
+              localValue60 = new Set(componentInstance11.fields.map(function (item38) {
+                return item38.name;
               }));
-              (local1059 = (vm1051.chartDraft.valueFields || []).filter(function (param1081) {
-                return local1058.has(param1081);
-              })).length ? vm1051.chartDraft.valueFields = local1059 : (local1060 = vm1051.fields.filter(function (param1083) {
-                return "number" === param1083.type || "numeric" === param1083.type;
-              }).map(function (param1085) {
-                return param1085.name;
-              }), vm1051.chartDraft.valueFields = local1060.length ? local1060.slice(0, 2) : vm1051.fields[0] ? [vm1051.fields[0].name] : []);
-              vm1051.pruneConditionRules();
+              (localValue61 = (componentInstance11.chartDraft.valueFields || []).filter(function (item39) {
+                return localValue60.has(item39);
+              })).length ? componentInstance11.chartDraft.valueFields = localValue61 : (localValue62 = componentInstance11.fields.filter(function (item40) {
+                return "number" === item40.type || "numeric" === item40.type;
+              }).map(function (item41) {
+                return item41.name;
+              }), componentInstance11.chartDraft.valueFields = localValue62.length ? localValue62.slice(0, 2) : componentInstance11.fields[0] ? [componentInstance11.fields[0].name] : []);
+              componentInstance11.pruneConditionRules();
             case 22:
             case "end":
-              return param1069.stop();
+              return prevValue5.stop();
           }
-        }, fn1053, null, [[2,, 13, 16]]);
+        }, resolveValue5, null, [[2,, 13, 16]]);
       }))();
     },
     loadDatasets: function () {
-      var vm1087 = this;
-      return module_659.a(module_658.a().mark(function fn1089() {
-        var local1090, local1091;
-        return module_658.a().wrap(function (param1095) {
-          for (;;) switch (param1095.prev = param1095.next) {
+      var componentInstance12 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue6() {
+        var localValue63, localValue64;
+        return regeneratorRuntime.a().wrap(function (prevValue6) {
+          for (;;) switch (prevValue6.prev = prevValue6.next) {
             case 0:
-              return vm1087.datasetsLoading = true, param1095.prev = 1, param1095.next = 4, module_667.v();
+              return componentInstance12.datasetsLoading = true, prevValue6.prev = 1, prevValue6.next = 4, customReportApi.customReportDatasets();
             case 4:
-              local1090 = param1095.sent;
-              local1091 = local1090.data && Array.isArray(local1090.data.datasets) ? local1090.data.datasets : [];
-              vm1087.datasets = local1091.length ? local1091 : [{
+              localValue63 = prevValue6.sent;
+              localValue64 = localValue63.data && Array.isArray(localValue63.data.datasets) ? localValue63.data.datasets : [];
+              componentInstance12.datasets = localValue64.length ? localValue64 : [{
                 name: "history",
                 label: "历史数据"
               }, {
                 name: "alarm",
                 label: "历史告警"
               }];
-              param1095.next = 12;
+              prevValue6.next = 12;
               break;
             case 9:
-              param1095.prev = 9;
-              param1095.t0 = param1095.catch(1);
-              vm1087.datasets = [{
+              prevValue6.prev = 9;
+              prevValue6.t0 = prevValue6.catch(1);
+              componentInstance12.datasets = [{
                 name: "history",
                 label: "历史数据"
               }, {
@@ -2398,101 +2385,101 @@ export default {
                 label: "历史告警"
               }];
             case 12:
-              return param1095.prev = 12, vm1087.datasetsLoading = false, param1095.finish(12);
+              return prevValue6.prev = 12, componentInstance12.datasetsLoading = false, prevValue6.finish(12);
             case 15:
             case "end":
-              return param1095.stop();
+              return prevValue6.stop();
           }
-        }, fn1089, null, [[1, 9, 12, 15]]);
+        }, resolveValue6, null, [[1, 9, 12, 15]]);
       }))();
     },
     loadGroups: function () {
-      var vm1097 = this;
-      return module_659.a(module_658.a().mark(function fn1099() {
-        var local1100, local1101;
-        return module_658.a().wrap(function (param1105) {
-          for (;;) switch (param1105.prev = param1105.next) {
+      var componentInstance13 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue7() {
+        var localValue65, localValue66;
+        return regeneratorRuntime.a().wrap(function (prevValue7) {
+          for (;;) switch (prevValue7.prev = prevValue7.next) {
             case 0:
-              return param1105.prev = 0, param1105.next = 3, module_667.x();
+              return prevValue7.prev = 0, prevValue7.next = 3, customReportApi.customReportGroups();
             case 3:
-              local1100 = param1105.sent;
-              local1101 = local1100 && local1100.data;
-              vm1097.groups = local1101 && Number(local1101.code) === 0 && Array.isArray(local1101.list) ? local1101.list : [];
-              param1105.next = 11;
+              localValue65 = prevValue7.sent;
+              localValue66 = localValue65 && localValue65.data;
+              componentInstance13.groups = localValue66 && Number(localValue66.code) === 0 && Array.isArray(localValue66.list) ? localValue66.list : [];
+              prevValue7.next = 11;
               break;
             case 8:
-              param1105.prev = 8;
-              param1105.t0 = param1105.catch(0);
-              vm1097.groups = [];
+              prevValue7.prev = 8;
+              prevValue7.t0 = prevValue7.catch(0);
+              componentInstance13.groups = [];
             case 11:
             case "end":
-              return param1105.stop();
+              return prevValue7.stop();
           }
-        }, fn1099, null, [[0, 8]]);
+        }, resolveValue7, null, [[0, 8]]);
       }))();
     },
     loadSchemes: function () {
-      var vm1107 = this;
-      return module_659.a(module_658.a().mark(function fn1109() {
-        var local1110, local1111;
-        return module_658.a().wrap(function (param1115) {
-          for (;;) switch (param1115.prev = param1115.next) {
+      var componentInstance14 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue8() {
+        var localValue67, localValue68;
+        return regeneratorRuntime.a().wrap(function (prevValue8) {
+          for (;;) switch (prevValue8.prev = prevValue8.next) {
             case 0:
-              if (vm1107.report.uuid) {
-                param1115.next = 2;
+              if (componentInstance14.report.uuid) {
+                prevValue8.next = 2;
                 break;
               }
-              return param1115.abrupt("return");
+              return prevValue8.abrupt("return");
             case 2:
-              return vm1107.schemesLoading = true, param1115.prev = 3, param1115.next = 6, module_667.z(vm1107.report.uuid);
+              return componentInstance14.schemesLoading = true, prevValue8.prev = 3, prevValue8.next = 6, customReportApi.customReportSchemes(componentInstance14.report.uuid);
             case 6:
-              local1110 = param1115.sent;
-              local1111 = local1110 && local1110.data;
-              vm1107.schemes = local1111 && Number(local1111.code) === 0 && Array.isArray(local1111.list) ? local1111.list : [];
-              param1115.next = 14;
+              localValue67 = prevValue8.sent;
+              localValue68 = localValue67 && localValue67.data;
+              componentInstance14.schemes = localValue68 && Number(localValue68.code) === 0 && Array.isArray(localValue68.list) ? localValue68.list : [];
+              prevValue8.next = 14;
               break;
             case 11:
-              param1115.prev = 11;
-              param1115.t0 = param1115.catch(3);
-              vm1107.schemes = [];
+              prevValue8.prev = 11;
+              prevValue8.t0 = prevValue8.catch(3);
+              componentInstance14.schemes = [];
             case 14:
-              return param1115.prev = 14, vm1107.schemesLoading = false, param1115.finish(14);
+              return prevValue8.prev = 14, componentInstance14.schemesLoading = false, prevValue8.finish(14);
             case 17:
             case "end":
-              return param1115.stop();
+              return prevValue8.stop();
           }
-        }, fn1109, null, [[3, 11, 14, 17]]);
+        }, resolveValue8, null, [[3, 11, 14, 17]]);
       }))();
     },
-    applyScheme: function (param1117) {
-      var vm1118 = this;
-      return module_659.a(module_658.a().mark(function fn1121() {
-        var local1122, local1123, local1124, local1125;
-        return module_658.a().wrap(function (param1131) {
-          for (;;) switch (param1131.prev = param1131.next) {
+    applyScheme: function (payloadValue) {
+      var componentInstance15 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue9() {
+        var localValue69, localValue70, localValue71, localValue72;
+        return regeneratorRuntime.a().wrap(function (prevValue9) {
+          for (;;) switch (prevValue9.prev = prevValue9.next) {
             case 0:
-              if (local1122 = vm1118.schemes.find(function (param1133) {
-                return param1133.uuid === param1117;
+              if (localValue69 = componentInstance15.schemes.find(function (item42) {
+                return item42.uuid === payloadValue;
               })) {
-                param1131.next = 3;
+                prevValue9.next = 3;
                 break;
               }
-              return param1131.abrupt("return");
+              return prevValue9.abrupt("return");
             case 3:
-              if (local1123 = module_660.a(module_660.a({}, vm1118.datasetOptions), local1122.datasetOptions || {}), String(local1123.externalSql || "").trim() || (local1123.externalSql = vm1118.datasetOptions.externalSql || ""), local1124 = String(local1123.dataset || "") || vm1118.dataset, local1125 = local1124 !== vm1118.dataset, vm1118.dataset = local1124, vm1118.datasetOptions = local1123, vm1118.schemeParameterValues = module_660.a({}, local1122.parameterValues || {}), !local1125) {
-                param1131.next = 15;
+              if (localValue70 = extendsHelper(extendsHelper({}, componentInstance15.datasetOptions), localValue69.datasetOptions || {}), String(localValue70.externalSql || "").trim() || (localValue70.externalSql = componentInstance15.datasetOptions.externalSql || ""), localValue71 = String(localValue70.dataset || "") || componentInstance15.dataset, localValue72 = localValue71 !== componentInstance15.dataset, componentInstance15.dataset = localValue71, componentInstance15.datasetOptions = localValue70, componentInstance15.schemeParameterValues = extendsHelper({}, localValue69.parameterValues || {}), !localValue72) {
+                prevValue9.next = 15;
                 break;
               }
-              return vm1118.fieldSearch = "", param1131.next = 14, vm1118.loadFields();
+              return componentInstance15.fieldSearch = "", prevValue9.next = 14, componentInstance15.loadFields();
             case 14:
-              vm1118.editor && "function" == typeof vm1118.editor.setFields && vm1118.editor.setFields(vm1118.fields);
+              componentInstance15.editor && "function" == typeof componentInstance15.editor.setFields && componentInstance15.editor.setFields(componentInstance15.fields);
             case 15:
-              vm1118.loadPreviewRows();
+              componentInstance15.loadPreviewRows();
             case 16:
             case "end":
-              return param1131.stop();
+              return prevValue9.stop();
           }
-        }, fn1121);
+        }, resolveValue9);
       }))();
     },
     openSchemeSave: function () {
@@ -2500,128 +2487,128 @@ export default {
       this.schemeSaveVisible = true;
     },
     saveScheme: function () {
-      var vm1135 = this;
-      return module_659.a(module_658.a().mark(function fn1137() {
-        var local1138, local1139;
-        return module_658.a().wrap(function (param1143) {
-          for (;;) switch (param1143.prev = param1143.next) {
+      var componentInstance16 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue10() {
+        var localValue73, localValue74;
+        return regeneratorRuntime.a().wrap(function (prevValue10) {
+          for (;;) switch (prevValue10.prev = prevValue10.next) {
             case 0:
-              if (vm1135.schemeName) {
-                param1143.next = 3;
+              if (componentInstance16.schemeName) {
+                prevValue10.next = 3;
                 break;
               }
-              return vm1135.$message.warning(vm1135.$t("customReport.designerSchemeNameRequired")), param1143.abrupt("return");
+              return componentInstance16.$message.warning(componentInstance16.$t("customReport.designerSchemeNameRequired")), prevValue10.abrupt("return");
             case 3:
-              return vm1135.schemeSaving = true, param1143.prev = 4, param1143.next = 7, module_667.G({
-                uuid: vm1135.selectedSchemeUuid,
-                templateUuid: vm1135.report.uuid,
-                name: vm1135.schemeName,
-                datasetOptions: module_660.a(module_660.a({}, vm1135.datasetOptions), {}, {
-                  dataset: vm1135.dataset
+              return componentInstance16.schemeSaving = true, prevValue10.prev = 4, prevValue10.next = 7, customReportApi.customReportScheme({
+                uuid: componentInstance16.selectedSchemeUuid,
+                templateUuid: componentInstance16.report.uuid,
+                name: componentInstance16.schemeName,
+                datasetOptions: extendsHelper(extendsHelper({}, componentInstance16.datasetOptions), {}, {
+                  dataset: componentInstance16.dataset
                 }),
-                parameters: vm1135.parameters,
-                parameterValues: Object.keys(vm1135.schemeParameterValues || {}).length ? module_660.a({}, vm1135.schemeParameterValues) : vm1135.parameters.reduce(function (param1145, param1146) {
-                  return param1145[param1146.name] = param1146.defaultValue, param1145;
+                parameters: componentInstance16.parameters,
+                parameterValues: Object.keys(componentInstance16.schemeParameterValues || {}).length ? extendsHelper({}, componentInstance16.schemeParameterValues) : componentInstance16.parameters.reduce(function (accumulator, currentItem) {
+                  return accumulator[currentItem.name] = currentItem.defaultValue, accumulator;
                 }, {})
               });
             case 7:
-              if (local1138 = param1143.sent, (local1139 = local1138 && local1138.data) && Number(local1139.code) === 0) {
-                param1143.next = 11;
+              if (localValue73 = prevValue10.sent, (localValue74 = localValue73 && localValue73.data) && Number(localValue74.code) === 0) {
+                prevValue10.next = 11;
                 break;
               }
-              throw new Error(local1139 && local1139.error ? local1139.error : "方案保存失败");
+              throw new Error(localValue74 && localValue74.error ? localValue74.error : "方案保存失败");
             case 11:
-              return vm1135.schemeSaveVisible = false, param1143.next = 14, vm1135.loadSchemes();
+              return componentInstance16.schemeSaveVisible = false, prevValue10.next = 14, componentInstance16.loadSchemes();
             case 14:
-              local1139.data && local1139.data.uuid && (vm1135.selectedSchemeUuid = local1139.data.uuid);
-              vm1135.$message.success(vm1135.$t("customReport.designerSchemeSaved"));
-              param1143.next = 21;
+              localValue74.data && localValue74.data.uuid && (componentInstance16.selectedSchemeUuid = localValue74.data.uuid);
+              componentInstance16.$message.success(componentInstance16.$t("customReport.designerSchemeSaved"));
+              prevValue10.next = 21;
               break;
             case 18:
-              param1143.prev = 18;
-              param1143.t0 = param1143.catch(4);
-              vm1135.$message.error(param1143.t0.message || vm1135.$t("customReport.designerSchemeSaveFailed"));
+              prevValue10.prev = 18;
+              prevValue10.t0 = prevValue10.catch(4);
+              componentInstance16.$message.error(prevValue10.t0.message || componentInstance16.$t("customReport.designerSchemeSaveFailed"));
             case 21:
-              return param1143.prev = 21, vm1135.schemeSaving = false, param1143.finish(21);
+              return prevValue10.prev = 21, componentInstance16.schemeSaving = false, prevValue10.finish(21);
             case 24:
             case "end":
-              return param1143.stop();
+              return prevValue10.stop();
           }
-        }, fn1137, null, [[4, 18, 21, 24]]);
+        }, resolveValue10, null, [[4, 18, 21, 24]]);
       }))();
     },
     removeScheme: function () {
-      var vm1149 = this;
-      return module_659.a(module_658.a().mark(function fn1151() {
-        var local1152;
-        return module_658.a().wrap(function (param1155) {
-          for (;;) switch (param1155.prev = param1155.next) {
+      var componentInstance17 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue11() {
+        var localValue75;
+        return regeneratorRuntime.a().wrap(function (prevValue11) {
+          for (;;) switch (prevValue11.prev = prevValue11.next) {
             case 0:
-              if (local1152 = vm1149.schemes.find(function (param1157) {
-                return param1157.uuid === vm1149.selectedSchemeUuid;
+              if (localValue75 = componentInstance17.schemes.find(function (item43) {
+                return item43.uuid === componentInstance17.selectedSchemeUuid;
               })) {
-                param1155.next = 3;
+                prevValue11.next = 3;
                 break;
               }
-              return param1155.abrupt("return");
+              return prevValue11.abrupt("return");
             case 3:
-              vm1149.$confirm({
-                title: "删除方案“".concat(local1152.name, "”？"),
+              componentInstance17.$confirm({
+                title: "删除方案“".concat(localValue75.name, "”？"),
                 content: "删除后不可恢复",
                 onOk: function () {
-                  var local1159 = module_659.a(module_658.a().mark(function fn1161() {
-                    var local1162, local1163;
-                    return module_658.a().wrap(function (param1167) {
-                      for (;;) switch (param1167.prev = param1167.next) {
+                  var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue12() {
+                    var localValue76, localValue77;
+                    return regeneratorRuntime.a().wrap(function (prevValue12) {
+                      for (;;) switch (prevValue12.prev = prevValue12.next) {
                         case 0:
-                          return param1167.prev = 0, param1167.next = 3, module_667.i(local1152.uuid, vm1149.report.uuid);
+                          return prevValue12.prev = 0, prevValue12.next = 3, customReportApi.customReportSchemeDelete(localValue75.uuid, componentInstance17.report.uuid);
                         case 3:
-                          if (local1162 = param1167.sent, (local1163 = local1162 && local1162.data) && Number(local1163.code) === 0) {
-                            param1167.next = 7;
+                          if (localValue76 = prevValue12.sent, (localValue77 = localValue76 && localValue76.data) && Number(localValue77.code) === 0) {
+                            prevValue12.next = 7;
                             break;
                           }
-                          throw new Error(local1163 && local1163.error ? local1163.error : "方案删除失败");
+                          throw new Error(localValue77 && localValue77.error ? localValue77.error : "方案删除失败");
                         case 7:
-                          return vm1149.selectedSchemeUuid = void 0, param1167.next = 10, vm1149.loadSchemes();
+                          return componentInstance17.selectedSchemeUuid = void 0, prevValue12.next = 10, componentInstance17.loadSchemes();
                         case 10:
-                          param1167.next = 16;
+                          prevValue12.next = 16;
                           break;
                         case 12:
-                          throw param1167.prev = 12, param1167.t0 = param1167.catch(0), vm1149.$message.error(param1167.t0.message || vm1149.$t("customReport.designerSchemeDeleteFailed")), param1167.t0;
+                          throw prevValue12.prev = 12, prevValue12.t0 = prevValue12.catch(0), componentInstance17.$message.error(prevValue12.t0.message || componentInstance17.$t("customReport.designerSchemeDeleteFailed")), prevValue12.t0;
                         case 16:
                         case "end":
-                          return param1167.stop();
+                          return prevValue12.stop();
                       }
-                    }, fn1161, null, [[0, 12]]);
+                    }, resolveValue12, null, [[0, 12]]);
                   }));
                   return function () {
-                    return local1159.apply(this, arguments);
+                    return resolvedValue.apply(this, arguments);
                   };
                 }()
               });
             case 4:
             case "end":
-              return param1155.stop();
+              return prevValue11.stop();
           }
-        }, fn1151);
+        }, resolveValue11);
       }))();
     },
     onDataSourcesChanged: function () {
-      var vm1169 = this;
-      return module_659.a(module_658.a().mark(function fn1171() {
-        var local1172;
-        return module_658.a().wrap(function (param1175) {
-          for (;;) switch (param1175.prev = param1175.next) {
+      var componentInstance18 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue13() {
+        var localValue78;
+        return regeneratorRuntime.a().wrap(function (prevValue13) {
+          for (;;) switch (prevValue13.prev = prevValue13.next) {
             case 0:
-              return local1172 = vm1169.dataset, param1175.next = 3, vm1169.loadDatasets();
+              return localValue78 = componentInstance18.dataset, prevValue13.next = 3, componentInstance18.loadDatasets();
             case 3:
-              if (vm1169.datasets.some(function (param1177) {
-                return param1177.name === local1172;
+              if (componentInstance18.datasets.some(function (item44) {
+                return item44.name === localValue78;
               })) {
-                param1175.next = 10;
+                prevValue13.next = 10;
                 break;
               }
-              return vm1169.dataset = vm1169.datasets[0] ? vm1169.datasets[0].name : "history", vm1169.datasetOptions = module_660.a(module_660.a({}, vm1169.datasetOptions), {}, {
+              return componentInstance18.dataset = componentInstance18.datasets[0] ? componentInstance18.datasets[0].name : "history", componentInstance18.datasetOptions = extendsHelper(extendsHelper({}, componentInstance18.datasetOptions), {}, {
                 externalTable: "",
                 externalColumns: [],
                 externalTimeColumn: "",
@@ -2629,203 +2616,203 @@ export default {
                 externalDataColumn: "",
                 deviceUuids: [],
                 dataUuids: []
-              }), param1175.next = 8, vm1169.changeDataset();
+              }), prevValue13.next = 8, componentInstance18.changeDataset();
             case 8:
-              param1175.next = 15;
+              prevValue13.next = 15;
               break;
             case 10:
-              if (!String(local1172).startsWith("external:")) {
-                param1175.next = 15;
+              if (!String(localValue78).startsWith("external:")) {
+                prevValue13.next = 15;
                 break;
               }
-              return param1175.next = 13, vm1169.loadFields();
+              return prevValue13.next = 13, componentInstance18.loadFields();
             case 13:
-              return param1175.next = 15, vm1169.loadPreviewRows();
+              return prevValue13.next = 15, componentInstance18.loadPreviewRows();
             case 15:
             case "end":
-              return param1175.stop();
+              return prevValue13.stop();
           }
-        }, fn1171);
+        }, resolveValue13);
       }))();
     },
     pruneConditionRules: function () {
       if (this.conditionRules.length && this.fields.length) {
-        var instance1179 = new Set(this.fields.map(function (param1183) {
-            return param1183.name;
+        var valueSet2 = new Set(this.fields.map(function (item45) {
+            return item45.name;
           })),
-          list1180 = [];
-        this.conditionRules = this.conditionRules.filter(function (param1185) {
-          return !(param1185.field && !instance1179.has(param1185.field)) || (list1180.push(param1185.field), false);
+          itemList4 = [];
+        this.conditionRules = this.conditionRules.filter(function (item46) {
+          return !(item46.field && !valueSet2.has(item46.field)) || (itemList4.push(item46.field), false);
         });
-        list1180.length && this.$message.warning(this.$t("customReport.designerConditionFieldRemoved", {
-          fields: module_656.a(new Set(list1180)).join("、")
+        itemList4.length && this.$message.warning(this.$t("customReport.designerConditionFieldRemoved", {
+          fields: toConsumableArray(new Set(itemList4)).join("、")
         }));
       }
     },
-    applyExternalFields: function (param1187) {
-      var vm1188 = this;
-      if (this.fields = Array.isArray(param1187) ? param1187 : [], this.editor && "function" == typeof this.editor.setFields && this.editor.setFields(this.fields), !this.fields.some(function (param1193) {
-        return param1193.name === vm1188.chartDraft.categoryField;
+    applyExternalFields: function (valueA) {
+      var componentInstance19 = this;
+      if (this.fields = Array.isArray(valueA) ? valueA : [], this.editor && "function" == typeof this.editor.setFields && this.editor.setFields(this.fields), !this.fields.some(function (item47) {
+        return item47.name === componentInstance19.chartDraft.categoryField;
       })) {
-        var local1189 = this.fields.find(function (param1195) {
-          return /time|date/i.test(param1195.name);
+        var findValue3 = this.fields.find(function (item48) {
+          return /time|date/i.test(item48.name);
         });
-        this.chartDraft.categoryField = local1189 ? local1189.name : this.fields[0] && this.fields[0].name || "";
+        this.chartDraft.categoryField = findValue3 ? findValue3.name : this.fields[0] && this.fields[0].name || "";
       }
-      this.numericFields.some(function (param1197) {
-        return param1197.name === vm1188.datasetOptions.aggregateField;
+      this.numericFields.some(function (item49) {
+        return item49.name === componentInstance19.datasetOptions.aggregateField;
       }) || (this.datasetOptions.aggregateField = this.numericFields[0] ? this.numericFields[0].name : "");
       this.pruneConditionRules();
     },
     mountEditor: function () {
-      var local1199 = arguments,
-        vm1200 = this;
-      return module_659.a(module_658.a().mark(function fn1203() {
-        var local1204, local1205, local1206;
-        return module_658.a().wrap(function (param1211) {
-          for (;;) switch (param1211.prev = param1211.next) {
+      var localValue79 = arguments,
+        componentInstance20 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue14() {
+        var localValue80, localValue81, localValue82;
+        return regeneratorRuntime.a().wrap(function (prevValue14) {
+          for (;;) switch (prevValue14.prev = prevValue14.next) {
             case 0:
-              return local1204 = local1199.length > 0 && void 0 !== local1199[0] ? local1199[0] : vm1200.initializeGeneration, param1211.next = 3, Promise.resolve(module_447a);
+              return localValue80 = localValue79.length > 0 && void 0 !== localValue79[0] ? localValue79[0] : componentInstance20.initializeGeneration, prevValue14.next = 3, Promise.resolve(module_447a);
             case 3:
-              if (local1205 = param1211.sent, local1206 = local1205.createReportEditor, local1204 === vm1200.initializeGeneration && vm1200.$refs.univerContainer) {
-                param1211.next = 7;
+              if (localValue81 = prevValue14.sent, localValue82 = localValue81.createReportEditor, localValue80 === componentInstance20.initializeGeneration && componentInstance20.$refs.univerContainer) {
+                prevValue14.next = 7;
                 break;
               }
-              return param1211.abrupt("return");
+              return prevValue14.abrupt("return");
             case 7:
-              vm1200.editor = local1206(vm1200.$refs.univerContainer, vm1200.schema, {
-                fields: vm1200.fields,
-                title: vm1200.report.name,
-                previewRows: vm1200.previewRows,
-                overlayContainer: vm1200.$refs.chartOverlayContainer,
-                onChartSelect: function (param1213) {
-                  return vm1200.selectChart(param1213);
+              componentInstance20.editor = localValue82(componentInstance20.$refs.univerContainer, componentInstance20.schema, {
+                fields: componentInstance20.fields,
+                title: componentInstance20.report.name,
+                previewRows: componentInstance20.previewRows,
+                overlayContainer: componentInstance20.$refs.chartOverlayContainer,
+                onChartSelect: function (valueB) {
+                  return componentInstance20.selectChart(valueB);
                 },
-                onChartsChange: function (param1215) {
-                  vm1200.charts = param1215;
+                onChartsChange: function (valueC) {
+                  componentInstance20.charts = valueC;
                 },
-                onImagesChange: function (param1217) {
-                  vm1200.images = param1217;
+                onImagesChange: function (valueD) {
+                  componentInstance20.images = valueD;
                 },
-                onWarn: function (param1219) {
-                  return vm1200.$message.warning(String(param1219 || "").replace(/^\[Univer\] /, ""), 3);
+                onWarn: function (valueE) {
+                  return componentInstance20.$message.warning(String(valueE || "").replace(/^\[Univer\] /, ""), 3);
                 }
               });
-              vm1200.editorReady = true;
+              componentInstance20.editorReady = true;
             case 9:
             case "end":
-              return param1211.stop();
+              return prevValue14.stop();
           }
-        }, fn1203);
+        }, resolveValue14);
       }))();
     },
     changeDataset: function () {
-      var vm1221 = this;
-      return module_659.a(module_658.a().mark(function fn1223() {
-        return module_658.a().wrap(function (param1225) {
-          for (;;) switch (param1225.prev = param1225.next) {
+      var componentInstance21 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue15() {
+        return regeneratorRuntime.a().wrap(function (prevValue15) {
+          for (;;) switch (prevValue15.prev = prevValue15.next) {
             case 0:
-              return vm1221.invalidatePreview(), vm1221.fieldSearch = "", vm1221.selectedSchemeUuid = void 0, vm1221.schemeParameterValues = {}, vm1221.datasetOptions.dataUuids = [], vm1221.isExternalDataset || (vm1221.datasetOptions.externalTable = "", vm1221.datasetOptions.externalColumns = [], vm1221.datasetOptions.externalTimeColumn = "", vm1221.datasetOptions.externalDeviceColumn = "", vm1221.datasetOptions.externalDataColumn = "", vm1221.datasetOptions.externalSql = "", vm1221.datasetOptions.externalSqlMode = false), param1225.next = 8, vm1221.loadFields();
+              return componentInstance21.invalidatePreview(), componentInstance21.fieldSearch = "", componentInstance21.selectedSchemeUuid = void 0, componentInstance21.schemeParameterValues = {}, componentInstance21.datasetOptions.dataUuids = [], componentInstance21.isExternalDataset || (componentInstance21.datasetOptions.externalTable = "", componentInstance21.datasetOptions.externalColumns = [], componentInstance21.datasetOptions.externalTimeColumn = "", componentInstance21.datasetOptions.externalDeviceColumn = "", componentInstance21.datasetOptions.externalDataColumn = "", componentInstance21.datasetOptions.externalSql = "", componentInstance21.datasetOptions.externalSqlMode = false), prevValue15.next = 8, componentInstance21.loadFields();
             case 8:
-              return vm1221.editor && "function" == typeof vm1221.editor.setFields && vm1221.editor.setFields(vm1221.fields), param1225.next = 11, vm1221.loadPreviewRows();
+              return componentInstance21.editor && "function" == typeof componentInstance21.editor.setFields && componentInstance21.editor.setFields(componentInstance21.fields), prevValue15.next = 11, componentInstance21.loadPreviewRows();
             case 11:
-              vm1221.scheduleRefresh();
+              componentInstance21.scheduleRefresh();
             case 12:
             case "end":
-              return param1225.stop();
+              return prevValue15.stop();
           }
-        }, fn1223);
+        }, resolveValue15);
       }))();
     },
     loadPreviewRows: function () {
-      var vm1227 = this;
-      return module_659.a(module_658.a().mark(function fn1229() {
-        var local1230, local1231, local1232, local1233, local1234;
-        return module_658.a().wrap(function (param1241) {
-          for (;;) switch (param1241.prev = param1241.next) {
+      var componentInstance22 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue16() {
+        var localValue83, localValue84, localValue85, localValue86, localValue87;
+        return regeneratorRuntime.a().wrap(function (prevValue16) {
+          for (;;) switch (prevValue16.prev = prevValue16.next) {
             case 0:
-              if (local1230 = ++vm1227.previewQueryGeneration, vm1227.previewLoading = true, vm1227.previewError = "", param1241.prev = 3, local1231 = module_668.b(vm1227.datasetOptions, vm1227.serialiseParameters(), vm1227.schemeParameterValues), !vm1227.isExternalDataset || local1231.externalTable || local1231.externalSql) {
-                param1241.next = 7;
+              if (localValue83 = ++componentInstance22.previewQueryGeneration, componentInstance22.previewLoading = true, componentInstance22.previewError = "", prevValue16.prev = 3, localValue84 = chartRangeOptions.createChartRangeSelection(componentInstance22.datasetOptions, componentInstance22.serialiseParameters(), componentInstance22.schemeParameterValues), !componentInstance22.isExternalDataset || localValue84.externalTable || localValue84.externalSql) {
+                prevValue16.next = 7;
                 break;
               }
               throw new Error("请先选择外部数据表或输入 SQL 查询");
             case 7:
-              return param1241.next = 9, module_667.D(module_668.a(vm1227.dataset, module_660.a(module_660.a({}, local1231), {}, {
-                limit: local1231.limit
+              return prevValue16.next = 9, customReportApi.customReportDatasetPreview(chartRangeOptions.buildChartRangeParams(componentInstance22.dataset, extendsHelper(extendsHelper({}, localValue84), {}, {
+                limit: localValue84.limit
               }), {
-                range: local1231.range
+                range: localValue84.range
               }));
             case 9:
-              if (local1232 = param1241.sent, local1230 === vm1227.previewQueryGeneration) {
-                param1241.next = 12;
+              if (localValue85 = prevValue16.sent, localValue83 === componentInstance22.previewQueryGeneration) {
+                prevValue16.next = 12;
                 break;
               }
-              return param1241.abrupt("return", false);
+              return prevValue16.abrupt("return", false);
             case 12:
-              if ((local1233 = local1232 && local1232.data) && Number(local1233.code) === 0) {
-                param1241.next = 16;
+              if ((localValue86 = localValue85 && localValue85.data) && Number(localValue86.code) === 0) {
+                prevValue16.next = 16;
                 break;
               }
-              throw local1234 = local1233 && void 0 !== local1233.code ? "（错误码 ".concat(local1233.code, "）") : "", new Error(local1233 && (local1233.error || local1233.msg) || "数据预览失败".concat(local1234));
+              throw localValue87 = localValue86 && void 0 !== localValue86.code ? "（错误码 ".concat(localValue86.code, "）") : "", new Error(localValue86 && (localValue86.error || localValue86.msg) || "数据预览失败".concat(localValue87));
             case 16:
-              if (vm1227.rawPreviewRows = Array.isArray(local1233.rows) ? local1233.rows.map(function (param1243, param1244) {
-                return module_660.a(module_660.a({}, param1243), {}, {
-                  _row: param1244
+              if (componentInstance22.rawPreviewRows = Array.isArray(localValue86.rows) ? localValue86.rows.map(function (item50, itemIndex4) {
+                return extendsHelper(extendsHelper({}, item50), {}, {
+                  _row: itemIndex4
                 });
-              }) : [], vm1227.previewComplete = false !== local1233.complete && !local1233.truncated, vm1227.previewAggregated = Boolean(local1233.aggregated), vm1227.previewSourceRows = Number(local1233.sourceRows) || vm1227.rawPreviewRows.length, !local1231.aggregate || "none" === local1231.aggregate || vm1227.previewAggregated) {
-                param1241.next = 22;
+              }) : [], componentInstance22.previewComplete = false !== localValue86.complete && !localValue86.truncated, componentInstance22.previewAggregated = Boolean(localValue86.aggregated), componentInstance22.previewSourceRows = Number(localValue86.sourceRows) || componentInstance22.rawPreviewRows.length, !localValue84.aggregate || "none" === localValue84.aggregate || componentInstance22.previewAggregated) {
+                prevValue16.next = 22;
                 break;
               }
               throw new Error("统计服务未返回完整统计结果，请更新服务端后重试");
             case 22:
-              return vm1227.previewRows = vm1227.rawPreviewRows, vm1227.editor && vm1227.editor.updatePreviewRows && vm1227.editor.updatePreviewRows(vm1227.previewRows), param1241.abrupt("return", true);
+              return componentInstance22.previewRows = componentInstance22.rawPreviewRows, componentInstance22.editor && componentInstance22.editor.updatePreviewRows && componentInstance22.editor.updatePreviewRows(componentInstance22.previewRows), prevValue16.abrupt("return", true);
             case 27:
-              if (param1241.prev = 27, param1241.t0 = param1241.catch(3), local1230 === vm1227.previewQueryGeneration) {
-                param1241.next = 31;
+              if (prevValue16.prev = 27, prevValue16.t0 = prevValue16.catch(3), localValue83 === componentInstance22.previewQueryGeneration) {
+                prevValue16.next = 31;
                 break;
               }
-              return param1241.abrupt("return", false);
+              return prevValue16.abrupt("return", false);
             case 31:
-              return vm1227.rawPreviewRows = [], vm1227.previewRows = [], vm1227.editor && "function" == typeof vm1227.editor.updatePreviewRows && vm1227.editor.updatePreviewRows([]), vm1227.previewError = param1241.t0.message || "数据预览失败", param1241.abrupt("return", false);
+              return componentInstance22.rawPreviewRows = [], componentInstance22.previewRows = [], componentInstance22.editor && "function" == typeof componentInstance22.editor.updatePreviewRows && componentInstance22.editor.updatePreviewRows([]), componentInstance22.previewError = prevValue16.t0.message || "数据预览失败", prevValue16.abrupt("return", false);
             case 36:
-              return param1241.prev = 36, local1230 === vm1227.previewQueryGeneration && (vm1227.previewLoading = false), param1241.finish(36);
+              return prevValue16.prev = 36, localValue83 === componentInstance22.previewQueryGeneration && (componentInstance22.previewLoading = false), prevValue16.finish(36);
             case 39:
             case "end":
-              return param1241.stop();
+              return prevValue16.stop();
           }
-        }, fn1229, null, [[3, 27, 36, 39]]);
+        }, resolveValue16, null, [[3, 27, 36, 39]]);
       }))();
     },
     runDatasetQuery: function () {
-      var vm1247 = this;
-      return module_659.a(module_658.a().mark(function fn1249() {
-        return module_658.a().wrap(function (param1251) {
-          for (;;) switch (param1251.prev = param1251.next) {
+      var componentInstance23 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue17() {
+        return regeneratorRuntime.a().wrap(function (prevValue17) {
+          for (;;) switch (prevValue17.prev = prevValue17.next) {
             case 0:
-              return param1251.next = 2, vm1247.loadPreviewRows();
+              return prevValue17.next = 2, componentInstance23.loadPreviewRows();
             case 2:
-              if (!param1251.sent) {
-                param1251.next = 4;
+              if (!prevValue17.sent) {
+                prevValue17.next = 4;
                 break;
               }
-              vm1247.showDataSourcePanel = false;
+              componentInstance23.showDataSourcePanel = false;
             case 4:
             case "end":
-              return param1251.stop();
+              return prevValue17.stop();
           }
-        }, fn1249);
+        }, resolveValue17);
       }))();
     },
     updatePreviewTransform: function () {
-      var local1253 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : this.datasetOptions;
+      var selectedValue7 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : this.datasetOptions;
       if (!this.previewAggregated && this.previewComplete) {
-        var local1254 = this.parameters.reduce(function (param1257, param1258) {
-          return void 0 !== param1258.defaultValue && "" !== param1258.defaultValue && (param1257[param1258.name] = param1258.defaultValue), param1257;
-        }, module_660.a({}, this.schemeParameterValues));
-        this.previewRows = module_669.a(this.rawPreviewRows, local1253).map(function (param1261) {
-          return module_660.a(module_660.a({}, param1261), {}, {
-            param: local1254,
-            parameters: local1254
+        var reduceValue = this.parameters.reduce(function (accumulator2, currentItem2) {
+          return void 0 !== currentItem2.defaultValue && "" !== currentItem2.defaultValue && (accumulator2[currentItem2.name] = currentItem2.defaultValue), accumulator2;
+        }, extendsHelper({}, this.schemeParameterValues));
+        this.previewRows = historyDataSeries.buildHistoryDataSeries(this.rawPreviewRows, selectedValue7).map(function (item51) {
+          return extendsHelper(extendsHelper({}, item51), {}, {
+            param: reduceValue,
+            parameters: reduceValue
           });
         });
         this.editor && "function" == typeof this.editor.updatePreviewRows && this.editor.updatePreviewRows(this.previewRows);
@@ -2842,21 +2829,21 @@ export default {
       this.previewError = "";
       this.editor && this.editor.updatePreviewRows && this.editor.updatePreviewRows([]);
     },
-    insertField: function (param1263) {
-      this.editor && this.editor.insertField(param1263);
+    insertField: function (valueF) {
+      this.editor && this.editor.insertField(valueF);
     },
     insertFormula: function () {
       this.editor && "function" == typeof this.editor.insertFormula && this.editor.insertFormula(this.adaptFormulaRows(this.formulaDraft));
     },
-    adaptFormulaRows: function (param1265) {
-      var local1266 = this.detailRowNumber;
-      return String(param1265 || "").replace(/\b([A-Z]{1,3})3\b/g, function (param1269, param1270) {
-        return "".concat(param1270).concat(local1266);
+    adaptFormulaRows: function (valueG) {
+      var detailRowNumberValue = this.detailRowNumber;
+      return String(valueG || "").replace(/\b([A-Z]{1,3})3\b/g, function (leftItem, leftItem2) {
+        return "".concat(leftItem2).concat(detailRowNumberValue);
       });
     },
-    filterCatalogOption: function (param1273, param1274) {
-      var local1275 = param1274 && param1274.componentOptions && param1274.componentOptions.propsData ? param1274.componentOptions.propsData.value : "";
-      return (this.catalogTextMap[local1275] || "").includes(String(param1273 || "").trim().toLowerCase());
+    filterCatalogOption: function (valueH, componentOptionsValue) {
+      var selectedValue8 = componentOptionsValue && componentOptionsValue.componentOptions && componentOptionsValue.componentOptions.propsData ? componentOptionsValue.componentOptions.propsData.value : "";
+      return (this.catalogTextMap[selectedValue8] || "").includes(String(valueH || "").trim().toLowerCase());
     },
     freezeRows: function () {
       this.editor && this.editor.freezeRows && this.editor.freezeRows() || this.$message.info(this.$t("customReport.designerSelectFreezeRow"));
@@ -2869,46 +2856,46 @@ export default {
     },
     insertChart: function () {
       if (this.editor) try {
-        var local1279 = Boolean(this.selectedChartId),
-          local1280 = this.selectedChartId ? this.editor.updateChart(this.selectedChartId, module_660.a({}, this.chartDraft)) : this.editor.insertChart(module_660.a({}, this.chartDraft));
-        local1280 ? (this.charts = this.editor.getCharts(), this.selectedChartId = local1280.id, this.chartDraft = module_660.a(module_660.a(module_660.a({}, this.chartDraft), local1280), {}, {
-          valueFields: local1280.valueFields.slice()
-        }), this.$message.success(local1279 ? this.$t("customReport.designerChartUpdated") : this.$t("customReport.designerChartInserted"))) : this.$message.warning(this.$t("customReport.designerSelectArea"));
-      } catch (local1283) {
+        var booleanValue = Boolean(this.selectedChartId),
+          selectedValue9 = this.selectedChartId ? this.editor.updateChart(this.selectedChartId, extendsHelper({}, this.chartDraft)) : this.editor.insertChart(extendsHelper({}, this.chartDraft));
+        selectedValue9 ? (this.charts = this.editor.getCharts(), this.selectedChartId = selectedValue9.id, this.chartDraft = extendsHelper(extendsHelper(extendsHelper({}, this.chartDraft), selectedValue9), {}, {
+          valueFields: selectedValue9.valueFields.slice()
+        }), this.$message.success(booleanValue ? this.$t("customReport.designerChartUpdated") : this.$t("customReport.designerChartInserted"))) : this.$message.warning(this.$t("customReport.designerSelectArea"));
+      } catch (localValue88) {
         this.$message.error(this.$t("customReport.designerChartInsertFailed"));
       }
     },
     openChartProperties: function () {
-      var vm1285 = this;
+      var componentInstance24 = this;
       this.propertyTab = "charts";
       window.innerWidth <= 1180 && this.$nextTick(function () {
-        vm1285.$refs.properties && vm1285.$refs.properties.scrollIntoView({
+        componentInstance24.$refs.properties && componentInstance24.$refs.properties.scrollIntoView({
           behavior: "smooth",
           block: "nearest"
         });
       });
     },
     openReportProperties: function () {
-      var vm1287 = this;
+      var componentInstance25 = this;
       this.propertyTab = "report";
       window.innerWidth <= 1180 && this.$nextTick(function () {
-        vm1287.$refs.properties && vm1287.$refs.properties.scrollIntoView({
+        componentInstance25.$refs.properties && componentInstance25.$refs.properties.scrollIntoView({
           behavior: "smooth",
           block: "nearest"
         });
       });
     },
-    selectChart: function (param1289) {
-      param1289 ? (this.propertyTab = "charts", this.selectedChartId = param1289.id, this.chartDraft = module_660.a(module_660.a({}, this.chartDraft), {}, {
-        type: param1289.type || "line",
-        title: param1289.title || "",
-        categoryField: param1289.categoryField || "",
-        valueFields: Array.isArray(param1289.valueFields) ? param1289.valueFields.slice() : [],
-        showLabels: Boolean(param1289.showLabels)
+    selectChart: function (recordItem) {
+      recordItem ? (this.propertyTab = "charts", this.selectedChartId = recordItem.id, this.chartDraft = extendsHelper(extendsHelper({}, this.chartDraft), {}, {
+        type: recordItem.type || "line",
+        title: recordItem.title || "",
+        categoryField: recordItem.categoryField || "",
+        valueFields: Array.isArray(recordItem.valueFields) ? recordItem.valueFields.slice() : [],
+        showLabels: Boolean(recordItem.showLabels)
       })) : this.clearChartSelection();
     },
-    selectChartFromPanel: function (param1291) {
-      param1291 ? (this.selectChart(param1291), this.editor && "function" == typeof this.editor.selectChart && this.editor.selectChart(param1291.id)) : this.clearChartSelection();
+    selectChartFromPanel: function (recordInfo) {
+      recordInfo ? (this.selectChart(recordInfo), this.editor && "function" == typeof this.editor.selectChart && this.editor.selectChart(recordInfo.id)) : this.clearChartSelection();
     },
     clearChartSelection: function () {
       this.selectedChartId = "";
@@ -2921,522 +2908,522 @@ export default {
       };
     },
     save: function () {
-      var vm1293 = this;
-      return module_659.a(module_658.a().mark(function fn1295() {
-        var local1296, local1297, local1298, local1299, local1300, local1301, local1302, local1303;
-        return module_658.a().wrap(function (param1313) {
-          for (;;) switch (param1313.prev = param1313.next) {
+      var componentInstance26 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue18() {
+        var localValue89, localValue90, localValue91, localValue92, localValue93, localValue94, localValue95, localValue96;
+        return regeneratorRuntime.a().wrap(function (prevValue18) {
+          for (;;) switch (prevValue18.prev = prevValue18.next) {
             case 0:
-              if (vm1293.editor && !vm1293.saving) {
-                param1313.next = 2;
+              if (componentInstance26.editor && !componentInstance26.saving) {
+                prevValue18.next = 2;
                 break;
               }
-              return param1313.abrupt("return", false);
+              return prevValue18.abrupt("return", false);
             case 2:
-              if (vm1293.saving = true, param1313.prev = 3, String(vm1293.report.name || "").trim()) {
-                param1313.next = 6;
+              if (componentInstance26.saving = true, prevValue18.prev = 3, String(componentInstance26.report.name || "").trim()) {
+                prevValue18.next = 6;
                 break;
               }
               throw new Error("请输入报表名称");
             case 6:
-              return local1296 = vm1293.serialiseParameters(), local1297 = vm1293.serialiseConditionRules(), param1313.next = 10, vm1293.editor.save({
-                title: vm1293.report.name,
-                dataset: vm1293.dataset,
-                datasetOptions: vm1293.datasetOptions,
-                parameters: local1296,
-                print: vm1293.printOptions,
-                runtime: vm1293.runtimeOptions
+              return localValue89 = componentInstance26.serialiseParameters(), localValue90 = componentInstance26.serialiseConditionRules(), prevValue18.next = 10, componentInstance26.editor.save({
+                title: componentInstance26.report.name,
+                dataset: componentInstance26.dataset,
+                datasetOptions: componentInstance26.datasetOptions,
+                parameters: localValue89,
+                print: componentInstance26.printOptions,
+                runtime: componentInstance26.runtimeOptions
               });
             case 10:
-              if (local1298 = param1313.sent, local1299 = new Set(vm1293.fields.map(function (param1315) {
-                return param1315.name;
-              })), !(local1300 = (local1298.bindings && local1298.bindings.fields || []).map(function (param1317) {
-                return param1317.field || param1317.name || param1317.key;
-              }).filter(function (param1319) {
-                return param1319 && !local1299.has(param1319);
+              if (localValue91 = prevValue18.sent, localValue92 = new Set(componentInstance26.fields.map(function (item52) {
+                return item52.name;
+              })), !(localValue93 = (localValue91.bindings && localValue91.bindings.fields || []).map(function (item53) {
+                return item53.field || item53.name || item53.key;
+              }).filter(function (item54) {
+                return item54 && !localValue92.has(item54);
               })).length) {
-                param1313.next = 15;
+                prevValue18.next = 15;
                 break;
               }
-              throw new Error("当前数据集不存在字段：".concat(Array.from(new Set(local1300)).join("、")));
+              throw new Error("当前数据集不存在字段：".concat(Array.from(new Set(localValue93)).join("、")));
             case 15:
-              if (!(local1301 = local1297.map(function (param1321) {
-                return param1321.field;
-              }).filter(function (param1323) {
-                return !local1299.has(param1323);
+              if (!(localValue94 = localValue90.map(function (item55) {
+                return item55.field;
+              }).filter(function (item56) {
+                return !localValue92.has(item56);
               })).length) {
-                param1313.next = 18;
+                prevValue18.next = 18;
                 break;
               }
-              throw new Error("条件格式引用了当前数据集不存在的字段：".concat(Array.from(new Set(local1301)).join("、")));
+              throw new Error("条件格式引用了当前数据集不存在的字段：".concat(Array.from(new Set(localValue94)).join("、")));
             case 18:
-              if (!(local1302 = (local1298.charts || []).map(function (param1325) {
-                var local1326 = [param1325.categoryField].concat(module_656.a(Array.isArray(param1325.valueFields) ? param1325.valueFields : [])).filter(function (param1329) {
-                  return param1329;
-                }).filter(function (param1331) {
-                  return !local1299.has(param1331);
+              if (!(localValue95 = (localValue91.charts || []).map(function (item57) {
+                var derivedList3 = [item57.categoryField].concat(toConsumableArray(Array.isArray(item57.valueFields) ? item57.valueFields : [])).filter(function (item58) {
+                  return item58;
+                }).filter(function (item59) {
+                  return !localValue92.has(item59);
                 });
-                return local1326.length ? "“".concat(param1325.title || param1325.type || "未命名图表", "”缺少：").concat(Array.from(new Set(local1326)).join("、")) : "";
+                return derivedList3.length ? "“".concat(item57.title || item57.type || "未命名图表", "”缺少：").concat(Array.from(new Set(derivedList3)).join("、")) : "";
               }).filter(Boolean)).length) {
-                param1313.next = 21;
+                prevValue18.next = 21;
                 break;
               }
-              throw new Error("图表引用了当前数据集不存在的字段，请重新选择：".concat(local1302.join("；")));
+              throw new Error("图表引用了当前数据集不存在的字段，请重新选择：".concat(localValue95.join("；")));
             case 21:
-              return param1313.next = 23, module_667.I(vm1293.report.uuid, {
-                name: vm1293.report.name,
-                description: vm1293.report.description,
-                groupUuid: vm1293.report.groupUuid || "",
-                status: vm1293.report.status || "draft",
-                schema: module_660.a(module_660.a({}, local1298), {}, {
-                  parameters: local1296,
-                  conditionalRules: local1297,
-                  datasetFields: vm1293.fields,
-                  datasetOptions: module_660.a(module_660.a({}, vm1293.datasetOptions), {}, {
-                    limit: Number(vm1293.datasetOptions.limit) || 200
+              return prevValue18.next = 23, customReportApi.customReportTemplate3(componentInstance26.report.uuid, {
+                name: componentInstance26.report.name,
+                description: componentInstance26.report.description,
+                groupUuid: componentInstance26.report.groupUuid || "",
+                status: componentInstance26.report.status || "draft",
+                schema: extendsHelper(extendsHelper({}, localValue91), {}, {
+                  parameters: localValue89,
+                  conditionalRules: localValue90,
+                  datasetFields: componentInstance26.fields,
+                  datasetOptions: extendsHelper(extendsHelper({}, componentInstance26.datasetOptions), {}, {
+                    limit: Number(componentInstance26.datasetOptions.limit) || 200
                   }),
-                  runtime: module_660.a({}, vm1293.runtimeOptions),
-                  images: vm1293.images,
-                  print: module_660.a({}, vm1293.printOptions)
+                  runtime: extendsHelper({}, componentInstance26.runtimeOptions),
+                  images: componentInstance26.images,
+                  print: extendsHelper({}, componentInstance26.printOptions)
                 })
               });
             case 23:
-              if ((local1303 = param1313.sent).data && Number(local1303.data.code) === 0) {
-                param1313.next = 26;
+              if ((localValue96 = prevValue18.sent).data && Number(localValue96.data.code) === 0) {
+                prevValue18.next = 26;
                 break;
               }
-              throw new Error(local1303.data && (local1303.data.error || local1303.data.msg) || "保存失败");
+              throw new Error(localValue96.data && (localValue96.data.error || localValue96.data.msg) || "保存失败");
             case 26:
-              return local1303.data && local1303.data.data && (vm1293.report = module_660.a(module_660.a({}, vm1293.report), local1303.data.data)), vm1293.schema = module_660.a(module_660.a({}, local1298), {}, {
-                parameters: local1296,
-                conditionalRules: local1297,
-                datasetFields: vm1293.fields,
-                datasetOptions: module_660.a(module_660.a({}, vm1293.datasetOptions), {}, {
-                  limit: Number(vm1293.datasetOptions.limit) || 200
+              return localValue96.data && localValue96.data.data && (componentInstance26.report = extendsHelper(extendsHelper({}, componentInstance26.report), localValue96.data.data)), componentInstance26.schema = extendsHelper(extendsHelper({}, localValue91), {}, {
+                parameters: localValue89,
+                conditionalRules: localValue90,
+                datasetFields: componentInstance26.fields,
+                datasetOptions: extendsHelper(extendsHelper({}, componentInstance26.datasetOptions), {}, {
+                  limit: Number(componentInstance26.datasetOptions.limit) || 200
                 }),
-                runtime: module_660.a({}, vm1293.runtimeOptions),
-                images: vm1293.images,
-                print: module_660.a({}, vm1293.printOptions)
-              }), vm1293.$message.success(vm1293.$t("customReport.designerSaveSuccess")), param1313.abrupt("return", true);
+                runtime: extendsHelper({}, componentInstance26.runtimeOptions),
+                images: componentInstance26.images,
+                print: extendsHelper({}, componentInstance26.printOptions)
+              }), componentInstance26.$message.success(componentInstance26.$t("customReport.designerSaveSuccess")), prevValue18.abrupt("return", true);
             case 32:
-              return param1313.prev = 32, param1313.t0 = param1313.catch(3), vm1293.$message.error(param1313.t0.message || vm1293.$t("customReport.designerSaveFailed")), param1313.abrupt("return", false);
+              return prevValue18.prev = 32, prevValue18.t0 = prevValue18.catch(3), componentInstance26.$message.error(prevValue18.t0.message || componentInstance26.$t("customReport.designerSaveFailed")), prevValue18.abrupt("return", false);
             case 36:
-              return param1313.prev = 36, vm1293.saving = false, param1313.finish(36);
+              return prevValue18.prev = 36, componentInstance26.saving = false, prevValue18.finish(36);
             case 39:
             case "end":
-              return param1313.stop();
+              return prevValue18.stop();
           }
-        }, fn1295, null, [[3, 32, 36, 39]]);
+        }, resolveValue18, null, [[3, 32, 36, 39]]);
       }))();
     },
     publish: function () {
-      var vm1333 = this;
-      return module_659.a(module_658.a().mark(function fn1335() {
-        var local1336, local1337;
-        return module_658.a().wrap(function (param1341) {
-          for (;;) switch (param1341.prev = param1341.next) {
+      var componentInstance27 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue19() {
+        var localValue97, localValue98;
+        return regeneratorRuntime.a().wrap(function (prevValue19) {
+          for (;;) switch (prevValue19.prev = prevValue19.next) {
             case 0:
-              if (vm1333.editor && !vm1333.saving && !vm1333.publishing) {
-                param1341.next = 2;
+              if (componentInstance27.editor && !componentInstance27.saving && !componentInstance27.publishing) {
+                prevValue19.next = 2;
                 break;
               }
-              return param1341.abrupt("return", false);
+              return prevValue19.abrupt("return", false);
             case 2:
-              return param1341.next = 4, vm1333.save();
+              return prevValue19.next = 4, componentInstance27.save();
             case 4:
-              if (param1341.sent) {
-                param1341.next = 7;
+              if (prevValue19.sent) {
+                prevValue19.next = 7;
                 break;
               }
-              return param1341.abrupt("return", false);
+              return prevValue19.abrupt("return", false);
             case 7:
-              return vm1333.publishing = true, param1341.prev = 8, param1341.next = 11, module_667.E(vm1333.report.uuid);
+              return componentInstance27.publishing = true, prevValue19.prev = 8, prevValue19.next = 11, customReportApi.customReportTemplate4(componentInstance27.report.uuid);
             case 11:
-              if ((local1336 = param1341.sent).data && Number(local1336.data.code) === 0) {
-                param1341.next = 14;
+              if ((localValue97 = prevValue19.sent).data && Number(localValue97.data.code) === 0) {
+                prevValue19.next = 14;
                 break;
               }
-              throw new Error(local1336.data && (local1336.data.error || local1336.data.msg) || "发布失败");
+              throw new Error(localValue97.data && (localValue97.data.error || localValue97.data.msg) || "发布失败");
             case 14:
-              return (local1337 = local1336.data && local1336.data.data) && (vm1333.report = module_660.a(module_660.a({}, vm1333.report), local1337)), vm1333.$message.success(vm1333.$t("customReport.designerPublishSuccess")), param1341.abrupt("return", true);
+              return (localValue98 = localValue97.data && localValue97.data.data) && (componentInstance27.report = extendsHelper(extendsHelper({}, componentInstance27.report), localValue98)), componentInstance27.$message.success(componentInstance27.$t("customReport.designerPublishSuccess")), prevValue19.abrupt("return", true);
             case 20:
-              return param1341.prev = 20, param1341.t0 = param1341.catch(8), vm1333.$message.error(param1341.t0.message || vm1333.$t("customReport.designerPublishFailed")), param1341.abrupt("return", false);
+              return prevValue19.prev = 20, prevValue19.t0 = prevValue19.catch(8), componentInstance27.$message.error(prevValue19.t0.message || componentInstance27.$t("customReport.designerPublishFailed")), prevValue19.abrupt("return", false);
             case 24:
-              return param1341.prev = 24, vm1333.publishing = false, param1341.finish(24);
+              return prevValue19.prev = 24, componentInstance27.publishing = false, prevValue19.finish(24);
             case 27:
             case "end":
-              return param1341.stop();
+              return prevValue19.stop();
           }
-        }, fn1335, null, [[8, 20, 24, 27]]);
+        }, resolveValue19, null, [[8, 20, 24, 27]]);
       }))();
     },
     openVersions: function () {
-      var vm1343 = this;
-      return module_659.a(module_658.a().mark(function fn1345() {
-        var local1346, local1347;
-        return module_658.a().wrap(function (param1351) {
-          for (;;) switch (param1351.prev = param1351.next) {
+      var componentInstance28 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue20() {
+        var localValue99, localValue100;
+        return regeneratorRuntime.a().wrap(function (prevValue20) {
+          for (;;) switch (prevValue20.prev = prevValue20.next) {
             case 0:
-              return vm1343.versionsVisible = true, vm1343.versionsLoading = true, param1351.prev = 2, param1351.next = 5, module_667.A(vm1343.report.uuid);
+              return componentInstance28.versionsVisible = true, componentInstance28.versionsLoading = true, prevValue20.prev = 2, prevValue20.next = 5, customReportApi.customReportTemplate5(componentInstance28.report.uuid);
             case 5:
-              if (local1346 = param1351.sent, (local1347 = local1346 && local1346.data) && Number(local1347.code) === 0) {
-                param1351.next = 9;
+              if (localValue99 = prevValue20.sent, (localValue100 = localValue99 && localValue99.data) && Number(localValue100.code) === 0) {
+                prevValue20.next = 9;
                 break;
               }
               throw new Error("版本列表加载失败");
             case 9:
-              vm1343.versions = Array.isArray(local1347.list) ? local1347.list : [];
-              param1351.next = 15;
+              componentInstance28.versions = Array.isArray(localValue100.list) ? localValue100.list : [];
+              prevValue20.next = 15;
               break;
             case 12:
-              param1351.prev = 12;
-              param1351.t0 = param1351.catch(2);
-              vm1343.$message.error(param1351.t0.message || vm1343.$t("customReport.designerVersionLoadFailed"));
+              prevValue20.prev = 12;
+              prevValue20.t0 = prevValue20.catch(2);
+              componentInstance28.$message.error(prevValue20.t0.message || componentInstance28.$t("customReport.designerVersionLoadFailed"));
             case 15:
-              return param1351.prev = 15, vm1343.versionsLoading = false, param1351.finish(15);
+              return prevValue20.prev = 15, componentInstance28.versionsLoading = false, prevValue20.finish(15);
             case 18:
             case "end":
-              return param1351.stop();
+              return prevValue20.stop();
           }
-        }, fn1345, null, [[2, 12, 15, 18]]);
+        }, resolveValue20, null, [[2, 12, 15, 18]]);
       }))();
     },
-    restoreVersion: function (param1353) {
-      var vm1354 = this;
-      return module_659.a(module_658.a().mark(function fn1357() {
-        var local1358, local1359, local1360, local1361;
-        return module_658.a().wrap(function (param1367) {
-          for (;;) switch (param1367.prev = param1367.next) {
+    restoreVersion: function (recordEntry) {
+      var componentInstance29 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue21() {
+        var localValue101, localValue102, localValue103, localValue104;
+        return regeneratorRuntime.a().wrap(function (prevValue21) {
+          for (;;) switch (prevValue21.prev = prevValue21.next) {
             case 0:
-              return param1367.prev = 0, param1367.next = 3, module_667.o(vm1354.report.uuid, param1353.uuid);
+              return prevValue21.prev = 0, prevValue21.next = 3, customReportApi.customReportTemplate6(componentInstance29.report.uuid, recordEntry.uuid);
             case 3:
-              if (local1358 = param1367.sent, (local1359 = local1358 && local1358.data) && Number(local1359.code) === 0 && local1359.data) {
-                param1367.next = 7;
+              if (localValue101 = prevValue21.sent, (localValue102 = localValue101 && localValue101.data) && Number(localValue102.code) === 0 && localValue102.data) {
+                prevValue21.next = 7;
                 break;
               }
               throw new Error("版本读取失败");
             case 7:
-              return local1360 = "string" == typeof local1359.data.schema ? JSON.parse(local1359.data.schema) : local1359.data.schema, module_671.a(local1360), module_671.b(local1360), param1367.next = 12, module_667.I(vm1354.report.uuid, {
-                name: vm1354.report.name,
-                description: vm1354.report.description,
-                schema: local1360
+              return localValue103 = "string" == typeof localValue102.data.schema ? JSON.parse(localValue102.data.schema) : localValue102.data.schema, reportTemplateWorkbook.normalizeReportTemplate(localValue103), reportTemplateWorkbook.validateReportTemplate(localValue103), prevValue21.next = 12, customReportApi.customReportTemplate3(componentInstance29.report.uuid, {
+                name: componentInstance29.report.name,
+                description: componentInstance29.report.description,
+                schema: localValue103
               });
             case 12:
-              if ((local1361 = param1367.sent).data && Number(local1361.data.code) === 0) {
-                param1367.next = 15;
+              if ((localValue104 = prevValue21.sent).data && Number(localValue104.data.code) === 0) {
+                prevValue21.next = 15;
                 break;
               }
               throw new Error("版本恢复失败");
             case 15:
-              return vm1354.report = module_660.a(module_660.a({}, vm1354.report), local1361.data.data), vm1354.schema = local1360, vm1354.parameters = vm1354.normaliseParameters(vm1354.schema.parameters), vm1354.conditionRules = vm1354.normaliseConditionRules(vm1354.schema.conditionalRules), vm1354.editor && vm1354.editor.destroy(), vm1354.editor = null, vm1354.editorReady = false, vm1354.dataset = vm1354.schema.dataset || "history", vm1354.clearRefreshTimer(), vm1354.invalidatePreview(), vm1354.schemeParameterValues = {}, vm1354.selectedSchemeUuid = void 0, vm1354.datasetOptions = module_660.a(module_660.a({}, handler675()), vm1354.schema.datasetOptions || {}), vm1354.datasetOptions.deviceUuids = vm1354.datasetOptions.deviceUuids || vm1354.datasetOptions.deviceUuidsText || [], vm1354.datasetOptions.dataUuids = vm1354.datasetOptions.dataUuids || vm1354.datasetOptions.dataUuidsText || [], delete vm1354.datasetOptions.deviceUuidsText, delete vm1354.datasetOptions.dataUuidsText, vm1354.printOptions = module_660.a(module_660.a({}, {
+              return componentInstance29.report = extendsHelper(extendsHelper({}, componentInstance29.report), localValue104.data.data), componentInstance29.schema = localValue103, componentInstance29.parameters = componentInstance29.normaliseParameters(componentInstance29.schema.parameters), componentInstance29.conditionRules = componentInstance29.normaliseConditionRules(componentInstance29.schema.conditionalRules), componentInstance29.editor && componentInstance29.editor.destroy(), componentInstance29.editor = null, componentInstance29.editorReady = false, componentInstance29.dataset = componentInstance29.schema.dataset || "history", componentInstance29.clearRefreshTimer(), componentInstance29.invalidatePreview(), componentInstance29.schemeParameterValues = {}, componentInstance29.selectedSchemeUuid = void 0, componentInstance29.datasetOptions = extendsHelper(extendsHelper({}, handleAction()), componentInstance29.schema.datasetOptions || {}), componentInstance29.datasetOptions.deviceUuids = componentInstance29.datasetOptions.deviceUuids || componentInstance29.datasetOptions.deviceUuidsText || [], componentInstance29.datasetOptions.dataUuids = componentInstance29.datasetOptions.dataUuids || componentInstance29.datasetOptions.dataUuidsText || [], delete componentInstance29.datasetOptions.deviceUuidsText, delete componentInstance29.datasetOptions.dataUuidsText, componentInstance29.printOptions = extendsHelper(extendsHelper({}, {
                 paperSize: "A4",
                 orientation: "landscape",
                 repeatHeader: true,
                 rowsPerPage: 0,
                 headerText: "",
                 footerText: ""
-              }), vm1354.schema.print || {}), vm1354.printOptions.rowsPerPage = Number(vm1354.printOptions.rowsPerPage) || 0, vm1354.runtimeOptions = module_660.a({
+              }), componentInstance29.schema.print || {}), componentInstance29.printOptions.rowsPerPage = Number(componentInstance29.printOptions.rowsPerPage) || 0, componentInstance29.runtimeOptions = extendsHelper({
                 autoRefresh: false,
                 refreshSeconds: 10
-              }, vm1354.schema.runtime || {}), vm1354.images = Array.isArray(vm1354.schema.images) ? vm1354.schema.images.map(function (param1369) {
-                return module_660.a({}, param1369);
-              }) : [], vm1354.charts = Array.isArray(vm1354.schema.charts) ? vm1354.schema.charts : [], param1367.next = 39, vm1354.loadFields();
+              }, componentInstance29.schema.runtime || {}), componentInstance29.images = Array.isArray(componentInstance29.schema.images) ? componentInstance29.schema.images.map(function (item60) {
+                return extendsHelper({}, item60);
+              }) : [], componentInstance29.charts = Array.isArray(componentInstance29.schema.charts) ? componentInstance29.schema.charts : [], prevValue21.next = 39, componentInstance29.loadFields();
             case 39:
-              return param1367.next = 41, vm1354.loadPreviewRows();
+              return prevValue21.next = 41, componentInstance29.loadPreviewRows();
             case 41:
-              return param1367.next = 43, vm1354.$nextTick();
+              return prevValue21.next = 43, componentInstance29.$nextTick();
             case 43:
-              return param1367.next = 45, vm1354.mountEditor();
+              return prevValue21.next = 45, componentInstance29.mountEditor();
             case 45:
-              vm1354.scheduleRefresh();
-              vm1354.versionsVisible = false;
-              vm1354.$message.success(vm1354.$t("customReport.designerVersionRestored"));
-              param1367.next = 53;
+              componentInstance29.scheduleRefresh();
+              componentInstance29.versionsVisible = false;
+              componentInstance29.$message.success(componentInstance29.$t("customReport.designerVersionRestored"));
+              prevValue21.next = 53;
               break;
             case 50:
-              param1367.prev = 50;
-              param1367.t0 = param1367.catch(0);
-              vm1354.$message.error(param1367.t0.message || vm1354.$t("customReport.designerVersionRestoreFailed"));
+              prevValue21.prev = 50;
+              prevValue21.t0 = prevValue21.catch(0);
+              componentInstance29.$message.error(prevValue21.t0.message || componentInstance29.$t("customReport.designerVersionRestoreFailed"));
             case 53:
             case "end":
-              return param1367.stop();
+              return prevValue21.stop();
           }
-        }, fn1357, null, [[0, 50]]);
+        }, resolveValue21, null, [[0, 50]]);
       }))();
     },
-    formatDate: function (param1371) {
-      return param1371 ? new Date(param1371).toLocaleString() : "-";
+    formatDate: function (valueJ) {
+      return valueJ ? new Date(valueJ).toLocaleString() : "-";
     },
     backToList: function () {
       this.$router.push("/CustomReport");
     },
     copyTemplate: function () {
-      var vm1373 = this;
-      return module_659.a(module_658.a().mark(function fn1375() {
-        var local1376, local1377;
-        return module_658.a().wrap(function (param1381) {
-          for (;;) switch (param1381.prev = param1381.next) {
+      var componentInstance30 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue22() {
+        var localValue105, localValue106;
+        return regeneratorRuntime.a().wrap(function (prevValue22) {
+          for (;;) switch (prevValue22.prev = prevValue22.next) {
             case 0:
-              return param1381.next = 2, vm1373.save();
+              return prevValue22.next = 2, componentInstance30.save();
             case 2:
-              if (param1381.sent) {
-                param1381.next = 4;
+              if (prevValue22.sent) {
+                prevValue22.next = 4;
                 break;
               }
-              return param1381.abrupt("return");
+              return prevValue22.abrupt("return");
             case 4:
-              return param1381.prev = 4, param1381.next = 7, module_667.a({
-                name: "".concat(vm1373.report.name || "报表", " - 副本"),
-                description: vm1373.report.description || "",
-                schema: vm1373.schema
+              return prevValue22.prev = 4, prevValue22.next = 7, customReportApi.customReportTemplate({
+                name: "".concat(componentInstance30.report.name || "报表", " - 副本"),
+                description: componentInstance30.report.description || "",
+                schema: componentInstance30.schema
               });
             case 7:
-              if (local1376 = param1381.sent, (local1377 = local1376 && local1376.data) && Number(local1377.code) === 0 && local1377.data && local1377.data.uuid) {
-                param1381.next = 11;
+              if (localValue105 = prevValue22.sent, (localValue106 = localValue105 && localValue105.data) && Number(localValue106.code) === 0 && localValue106.data && localValue106.data.uuid) {
+                prevValue22.next = 11;
                 break;
               }
-              throw new Error(local1377 && local1377.msg || "模板复制失败");
+              throw new Error(localValue106 && localValue106.msg || "模板复制失败");
             case 11:
-              vm1373.$router.push("/CustomReportDesigner/".concat(local1377.data.uuid));
-              param1381.next = 17;
+              componentInstance30.$router.push("/CustomReportDesigner/".concat(localValue106.data.uuid));
+              prevValue22.next = 17;
               break;
             case 14:
-              param1381.prev = 14;
-              param1381.t0 = param1381.catch(4);
-              vm1373.$message.error(param1381.t0.message || vm1373.$t("customReport.designerCopyFailed"));
+              prevValue22.prev = 14;
+              prevValue22.t0 = prevValue22.catch(4);
+              componentInstance30.$message.error(prevValue22.t0.message || componentInstance30.$t("customReport.designerCopyFailed"));
             case 17:
             case "end":
-              return param1381.stop();
+              return prevValue22.stop();
           }
-        }, fn1375, null, [[4, 14]]);
+        }, resolveValue22, null, [[4, 14]]);
       }))();
     },
     openImport: function () {
       this.$refs.importInput && this.$refs.importInput.click();
     },
-    importTemplate: function (param1383) {
-      var vm1384 = this;
-      return module_659.a(module_658.a().mark(function fn1387() {
-        var local1388, local1389, local1390, local1391, local1392;
-        return module_658.a().wrap(function (param1399) {
-          for (;;) switch (param1399.prev = param1399.next) {
+    importTemplate: function (eventTarget) {
+      var componentInstance31 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue23() {
+        var localValue107, localValue108, localValue109, localValue110, localValue111;
+        return regeneratorRuntime.a().wrap(function (prevValue23) {
+          for (;;) switch (prevValue23.prev = prevValue23.next) {
             case 0:
-              if (local1388 = param1383.target, local1389 = local1388.files && local1388.files[0]) {
-                param1399.next = 4;
+              if (localValue107 = eventTarget.target, localValue108 = localValue107.files && localValue107.files[0]) {
+                prevValue23.next = 4;
                 break;
               }
-              return param1399.abrupt("return");
+              return prevValue23.abrupt("return");
             case 4:
-              return param1399.prev = 4, vm1384.clearRefreshTimer(), vm1384.invalidatePreview(), param1399.next = 9, Promise.resolve(module_569c);
+              return prevValue23.prev = 4, componentInstance31.clearRefreshTimer(), componentInstance31.invalidatePreview(), prevValue23.next = 9, Promise.resolve(module_569c);
             case 9:
-              return local1390 = param1399.sent, local1391 = local1390.importExcelTemplate, param1399.next = 13, local1391(local1389, vm1384.report.name);
+              return localValue109 = prevValue23.sent, localValue110 = localValue109.importExcelTemplate, prevValue23.next = 13, localValue110(localValue108, componentInstance31.report.name);
             case 13:
-              return local1392 = param1399.sent, vm1384.dataset = vm1384.dataset || local1392.dataset, vm1384.schema = module_660.a(module_660.a({}, local1392), {}, {
-                dataset: vm1384.dataset,
-                parameters: local1392.parameters || vm1384.schema.parameters || [],
-                conditionalRules: local1392.conditionalRules || vm1384.schema.conditionalRules || [],
-                datasetOptions: module_660.a(module_660.a({}, local1392.datasetOptions), vm1384.datasetOptions),
-                runtime: module_660.a({}, vm1384.runtimeOptions),
-                print: module_660.a({}, vm1384.printOptions)
-              }), vm1384.images = Array.isArray(local1392.images) ? local1392.images.map(function (param1401) {
-                return module_660.a({}, param1401);
-              }) : [], vm1384.parameters = vm1384.normaliseParameters(vm1384.schema.parameters), vm1384.conditionRules = vm1384.normaliseConditionRules(vm1384.schema.conditionalRules), vm1384.datasetOptions = module_660.a(module_660.a({}, vm1384.datasetOptions), vm1384.schema.datasetOptions), vm1384.datasetOptions.deviceUuids = vm1384.datasetOptions.deviceUuids || [], vm1384.datasetOptions.dataUuids = vm1384.datasetOptions.dataUuids || [], vm1384.editor && vm1384.editor.destroy(), vm1384.editor = null, vm1384.editorReady = false, param1399.next = 27, vm1384.loadFields();
+              return localValue111 = prevValue23.sent, componentInstance31.dataset = componentInstance31.dataset || localValue111.dataset, componentInstance31.schema = extendsHelper(extendsHelper({}, localValue111), {}, {
+                dataset: componentInstance31.dataset,
+                parameters: localValue111.parameters || componentInstance31.schema.parameters || [],
+                conditionalRules: localValue111.conditionalRules || componentInstance31.schema.conditionalRules || [],
+                datasetOptions: extendsHelper(extendsHelper({}, localValue111.datasetOptions), componentInstance31.datasetOptions),
+                runtime: extendsHelper({}, componentInstance31.runtimeOptions),
+                print: extendsHelper({}, componentInstance31.printOptions)
+              }), componentInstance31.images = Array.isArray(localValue111.images) ? localValue111.images.map(function (item61) {
+                return extendsHelper({}, item61);
+              }) : [], componentInstance31.parameters = componentInstance31.normaliseParameters(componentInstance31.schema.parameters), componentInstance31.conditionRules = componentInstance31.normaliseConditionRules(componentInstance31.schema.conditionalRules), componentInstance31.datasetOptions = extendsHelper(extendsHelper({}, componentInstance31.datasetOptions), componentInstance31.schema.datasetOptions), componentInstance31.datasetOptions.deviceUuids = componentInstance31.datasetOptions.deviceUuids || [], componentInstance31.datasetOptions.dataUuids = componentInstance31.datasetOptions.dataUuids || [], componentInstance31.editor && componentInstance31.editor.destroy(), componentInstance31.editor = null, componentInstance31.editorReady = false, prevValue23.next = 27, componentInstance31.loadFields();
             case 27:
-              return param1399.next = 29, vm1384.loadPreviewRows();
+              return prevValue23.next = 29, componentInstance31.loadPreviewRows();
             case 29:
-              return param1399.next = 31, vm1384.$nextTick();
+              return prevValue23.next = 31, componentInstance31.$nextTick();
             case 31:
-              return param1399.next = 33, vm1384.mountEditor();
+              return prevValue23.next = 33, componentInstance31.mountEditor();
             case 33:
-              vm1384.$message.success(vm1384.$t("customReport.designerExcelImported"));
-              param1399.next = 39;
+              componentInstance31.$message.success(componentInstance31.$t("customReport.designerExcelImported"));
+              prevValue23.next = 39;
               break;
             case 36:
-              param1399.prev = 36;
-              param1399.t0 = param1399.catch(4);
-              vm1384.$message.error(param1399.t0.message || vm1384.$t("customReport.designerExcelImportFailed"));
+              prevValue23.prev = 36;
+              prevValue23.t0 = prevValue23.catch(4);
+              componentInstance31.$message.error(prevValue23.t0.message || componentInstance31.$t("customReport.designerExcelImportFailed"));
             case 39:
-              return param1399.prev = 39, local1388.value = "", vm1384.scheduleRefresh(), param1399.finish(39);
+              return prevValue23.prev = 39, localValue107.value = "", componentInstance31.scheduleRefresh(), prevValue23.finish(39);
             case 43:
             case "end":
-              return param1399.stop();
+              return prevValue23.stop();
           }
-        }, fn1387, null, [[4, 36, 39, 43]]);
+        }, resolveValue23, null, [[4, 36, 39, 43]]);
       }))();
     },
     exportTemplate: function () {
-      var vm1403 = this;
-      return module_659.a(module_658.a().mark(function fn1405() {
-        return module_658.a().wrap(function (param1407) {
-          for (;;) switch (param1407.prev = param1407.next) {
+      var componentInstance32 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue24() {
+        return regeneratorRuntime.a().wrap(function (prevValue24) {
+          for (;;) switch (prevValue24.prev = prevValue24.next) {
             case 0:
-              return param1407.next = 2, vm1403.save();
+              return prevValue24.next = 2, componentInstance32.save();
             case 2:
-              if (param1407.sent) {
-                param1407.next = 4;
+              if (prevValue24.sent) {
+                prevValue24.next = 4;
                 break;
               }
-              return param1407.abrupt("return");
+              return prevValue24.abrupt("return");
             case 4:
-              return param1407.prev = 4, param1407.next = 7, module_670.exportReportWorkbook(vm1403.report.name || "报表模板", vm1403.schema, []);
+              return prevValue24.prev = 4, prevValue24.next = 7, reportExcelExporter.exportReportWorkbook(componentInstance32.report.name || "报表模板", componentInstance32.schema, []);
             case 7:
-              vm1403.$message.success(vm1403.$t("customReport.designerExported"));
-              param1407.next = 13;
+              componentInstance32.$message.success(componentInstance32.$t("customReport.designerExported"));
+              prevValue24.next = 13;
               break;
             case 10:
-              param1407.prev = 10;
-              param1407.t0 = param1407.catch(4);
-              vm1403.$message.error(param1407.t0.message || vm1403.$t("customReport.designerExportFailed"));
+              prevValue24.prev = 10;
+              prevValue24.t0 = prevValue24.catch(4);
+              componentInstance32.$message.error(prevValue24.t0.message || componentInstance32.$t("customReport.designerExportFailed"));
             case 13:
             case "end":
-              return param1407.stop();
+              return prevValue24.stop();
           }
-        }, fn1405, null, [[4, 10]]);
+        }, resolveValue24, null, [[4, 10]]);
       }))();
     },
     openJsonImport: function () {
       this.$refs.jsonInput && this.$refs.jsonInput.click();
     },
     exportSchemaJson: function () {
-      var vm1409 = this;
-      return module_659.a(module_658.a().mark(function fn1411() {
-        var local1412, local1413, local1414, local1415;
-        return module_658.a().wrap(function (param1421) {
-          for (;;) switch (param1421.prev = param1421.next) {
+      var componentInstance33 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue25() {
+        var localValue112, localValue113, localValue114, localValue115;
+        return regeneratorRuntime.a().wrap(function (prevValue25) {
+          for (;;) switch (prevValue25.prev = prevValue25.next) {
             case 0:
-              return param1421.next = 2, vm1409.save();
+              return prevValue25.next = 2, componentInstance33.save();
             case 2:
-              if (param1421.sent) {
-                param1421.next = 4;
+              if (prevValue25.sent) {
+                prevValue25.next = 4;
                 break;
               }
-              return param1421.abrupt("return");
+              return prevValue25.abrupt("return");
             case 4:
-              local1412 = JSON.stringify(vm1409.schema || {}, null, 2);
-              local1413 = new Blob([local1412], {
+              localValue112 = JSON.stringify(componentInstance33.schema || {}, null, 2);
+              localValue113 = new Blob([localValue112], {
                 type: "application/json;charset=utf-8"
               });
-              local1414 = window.URL.createObjectURL(local1413);
-              (local1415 = document.createElement("a")).href = local1414;
-              local1415.download = "".concat((vm1409.report.name || "custom-report").replace(/[\\/:*?"<>|]/g, "-"), ".json");
-              document.body.appendChild(local1415);
-              local1415.click();
-              document.body.removeChild(local1415);
+              localValue114 = window.URL.createObjectURL(localValue113);
+              (localValue115 = document.createElement("a")).href = localValue114;
+              localValue115.download = "".concat((componentInstance33.report.name || "custom-report").replace(/[\\/:*?"<>|]/g, "-"), ".json");
+              document.body.appendChild(localValue115);
+              localValue115.click();
+              document.body.removeChild(localValue115);
               window.setTimeout(function () {
-                return window.URL.revokeObjectURL(local1414);
+                return window.URL.revokeObjectURL(localValue114);
               }, 0);
             case 14:
             case "end":
-              return param1421.stop();
+              return prevValue25.stop();
           }
-        }, fn1411);
+        }, resolveValue25);
       }))();
     },
-    importSchemaJson: function (param1423) {
-      var vm1424 = this,
-        local1425 = param1423.target,
-        local1426 = local1425.files && local1425.files[0];
-      if (local1426) {
-        if (local1426.size > 8388608) return local1425.value = "", void this.$message.error(this.$t("customReport.designerExcelSizeLimit"));
-        var instance1427 = new FileReader();
-        instance1427.onload = module_659.a(module_658.a().mark(function fn1433() {
-          var local1434;
-          return module_658.a().wrap(function (param1437) {
-            for (;;) switch (param1437.prev = param1437.next) {
+    importSchemaJson: function (nodeEvent) {
+      var componentInstance34 = this,
+        targetValue = nodeEvent.target,
+        selectedValue10 = targetValue.files && targetValue.files[0];
+      if (selectedValue10) {
+        if (selectedValue10.size > 8388608) return targetValue.value = "", void this.$message.error(this.$t("customReport.designerExcelSizeLimit"));
+        var fileReaderInstance2 = new FileReader();
+        fileReaderInstance2.onload = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue26() {
+          var localValue116;
+          return regeneratorRuntime.a().wrap(function (prevValue26) {
+            for (;;) switch (prevValue26.prev = prevValue26.next) {
               case 0:
-                return param1437.prev = 0, local1434 = JSON.parse(String(instance1427.result || "{}")), module_671.a(local1434), module_671.b(local1434), vm1424.clearRefreshTimer(), vm1424.invalidatePreview(), vm1424.schema = local1434, vm1424.schemeParameterValues = {}, vm1424.selectedSchemeUuid = void 0, vm1424.parameters = vm1424.normaliseParameters(local1434.parameters), vm1424.conditionRules = vm1424.normaliseConditionRules(local1434.conditionalRules), vm1424.dataset = local1434.dataset || vm1424.dataset, vm1424.datasetOptions = module_660.a(module_660.a({}, handler675()), local1434.datasetOptions || {}), vm1424.runtimeOptions = module_660.a({
+                return prevValue26.prev = 0, localValue116 = JSON.parse(String(fileReaderInstance2.result || "{}")), reportTemplateWorkbook.normalizeReportTemplate(localValue116), reportTemplateWorkbook.validateReportTemplate(localValue116), componentInstance34.clearRefreshTimer(), componentInstance34.invalidatePreview(), componentInstance34.schema = localValue116, componentInstance34.schemeParameterValues = {}, componentInstance34.selectedSchemeUuid = void 0, componentInstance34.parameters = componentInstance34.normaliseParameters(localValue116.parameters), componentInstance34.conditionRules = componentInstance34.normaliseConditionRules(localValue116.conditionalRules), componentInstance34.dataset = localValue116.dataset || componentInstance34.dataset, componentInstance34.datasetOptions = extendsHelper(extendsHelper({}, handleAction()), localValue116.datasetOptions || {}), componentInstance34.runtimeOptions = extendsHelper({
                   autoRefresh: false,
                   refreshSeconds: 10
-                }, local1434.runtime || {}), vm1424.printOptions = module_660.a(module_660.a({}, {
+                }, localValue116.runtime || {}), componentInstance34.printOptions = extendsHelper(extendsHelper({}, {
                   paperSize: "A4",
                   orientation: "landscape",
                   repeatHeader: true,
                   rowsPerPage: 0,
                   headerText: "",
                   footerText: ""
-                }), local1434.print || {}), vm1424.images = Array.isArray(local1434.images) ? local1434.images : [], vm1424.charts = Array.isArray(local1434.charts) ? local1434.charts : [], vm1424.editor && vm1424.editor.destroy(), vm1424.editor = null, vm1424.editorReady = false, param1437.next = 22, vm1424.loadFields();
+                }), localValue116.print || {}), componentInstance34.images = Array.isArray(localValue116.images) ? localValue116.images : [], componentInstance34.charts = Array.isArray(localValue116.charts) ? localValue116.charts : [], componentInstance34.editor && componentInstance34.editor.destroy(), componentInstance34.editor = null, componentInstance34.editorReady = false, prevValue26.next = 22, componentInstance34.loadFields();
               case 22:
-                return param1437.next = 24, vm1424.loadPreviewRows();
+                return prevValue26.next = 24, componentInstance34.loadPreviewRows();
               case 24:
-                return param1437.next = 26, vm1424.$nextTick();
+                return prevValue26.next = 26, componentInstance34.$nextTick();
               case 26:
-                return param1437.next = 28, vm1424.mountEditor();
+                return prevValue26.next = 28, componentInstance34.mountEditor();
               case 28:
-                vm1424.scheduleRefresh();
-                vm1424.$message.success(vm1424.$t("customReport.designerJsonImported"));
-                param1437.next = 35;
+                componentInstance34.scheduleRefresh();
+                componentInstance34.$message.success(componentInstance34.$t("customReport.designerJsonImported"));
+                prevValue26.next = 35;
                 break;
               case 32:
-                param1437.prev = 32;
-                param1437.t0 = param1437.catch(0);
-                vm1424.$message.error(param1437.t0.message || vm1424.$t("customReport.designerJsonImportFailed"));
+                prevValue26.prev = 32;
+                prevValue26.t0 = prevValue26.catch(0);
+                componentInstance34.$message.error(prevValue26.t0.message || componentInstance34.$t("customReport.designerJsonImportFailed"));
               case 35:
-                return param1437.prev = 35, local1425.value = "", param1437.finish(35);
+                return prevValue26.prev = 35, targetValue.value = "", prevValue26.finish(35);
               case 38:
               case "end":
-                return param1437.stop();
+                return prevValue26.stop();
             }
-          }, fn1433, null, [[0, 32, 35, 38]]);
+          }, resolveValue26, null, [[0, 32, 35, 38]]);
         }));
-        instance1427.onerror = function () {
-          local1425.value = "";
-          vm1424.$message.error(vm1424.$t("customReport.designerJsonReadFailed"));
+        fileReaderInstance2.onerror = function () {
+          targetValue.value = "";
+          componentInstance34.$message.error(componentInstance34.$t("customReport.designerJsonReadFailed"));
         };
-        instance1427.readAsText(local1426, "utf-8");
+        fileReaderInstance2.readAsText(selectedValue10, "utf-8");
       }
     },
     openImageImport: function () {
       this.$refs.imageInput && this.$refs.imageInput.click();
     },
-    insertImageFile: function (param1439) {
-      var vm1440 = this,
-        local1441 = param1439.target,
-        local1442 = local1441.files && local1441.files[0];
-      if (local1442) {
-        if (this.images.reduce(function (param1449, param1450) {
-          return param1449 + 0.75 * String(param1450.dataUrl || "").length;
-        }, 0) + local1442.size > 5242880) return this.$message.warning(this.$t("customReport.designerImageSizeLimit")), void (local1441.value = "");
-        var instance1443 = new FileReader();
-        instance1443.onload = function () {
-          vm1440.editor && vm1440.editor.insertImage && (vm1440.editor.insertImage(instance1443.result, local1442.name), vm1440.$message.success(vm1440.$t("customReport.designerImageInserted")));
-          local1441.value = "";
+    insertImageFile: function (eventA) {
+      var componentInstance35 = this,
+        targetValue2 = eventA.target,
+        selectedValue11 = targetValue2.files && targetValue2.files[0];
+      if (selectedValue11) {
+        if (this.images.reduce(function (accumulator3, currentItem3) {
+          return accumulator3 + 0.75 * String(currentItem3.dataUrl || "").length;
+        }, 0) + selectedValue11.size > 5242880) return this.$message.warning(this.$t("customReport.designerImageSizeLimit")), void (targetValue2.value = "");
+        var fileReaderInstance3 = new FileReader();
+        fileReaderInstance3.onload = function () {
+          componentInstance35.editor && componentInstance35.editor.insertImage && (componentInstance35.editor.insertImage(fileReaderInstance3.result, selectedValue11.name), componentInstance35.$message.success(componentInstance35.$t("customReport.designerImageInserted")));
+          targetValue2.value = "";
         };
-        instance1443.onerror = function () {
-          vm1440.$message.error(vm1440.$t("customReport.designerImageReadFailed"));
-          local1441.value = "";
+        fileReaderInstance3.onerror = function () {
+          componentInstance35.$message.error(componentInstance35.$t("customReport.designerImageReadFailed"));
+          targetValue2.value = "";
         };
-        instance1443.readAsDataURL(local1442);
+        fileReaderInstance3.readAsDataURL(selectedValue11);
       }
     },
     scheduleRefresh: function () {
-      var vm1453 = this;
+      var componentInstance36 = this;
       if (this.clearRefreshTimer(), this.runtimeOptions.autoRefresh) {
-        var local1454 = Math.min(Math.max(Number(this.runtimeOptions.refreshSeconds) || 10, 1), 3600);
+        var minValue = Math.min(Math.max(Number(this.runtimeOptions.refreshSeconds) || 10, 1), 3600);
         this.refreshTimer = window.setInterval(function () {
-          vm1453.previewLoading || vm1453.loadPreviewRows();
-        }, 1000 * local1454);
+          componentInstance36.previewLoading || componentInstance36.loadPreviewRows();
+        }, 1000 * minValue);
       }
     },
     clearRefreshTimer: function () {
       this.refreshTimer && (window.clearInterval(this.refreshTimer), this.refreshTimer = null);
     },
     preview: function () {
-      var vm1457 = this;
-      return module_659.a(module_658.a().mark(function fn1459() {
-        var local1460, local1461;
-        return module_658.a().wrap(function (param1465) {
-          for (;;) switch (param1465.prev = param1465.next) {
+      var componentInstance37 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue27() {
+        var localValue117, localValue118;
+        return regeneratorRuntime.a().wrap(function (prevValue27) {
+          for (;;) switch (prevValue27.prev = prevValue27.next) {
             case 0:
-              return param1465.next = 2, vm1457.save();
+              return prevValue27.next = 2, componentInstance37.save();
             case 2:
-              param1465.sent && (local1460 = {
-                path: "/CustomReportPreview/".concat(vm1457.report.uuid)
-              }, (local1461 = window.open("about:blank", "_blank")) && (local1461.opener = null), local1461 && !local1461.closed ? local1461.location.replace(vm1457.$router.resolve(local1460).href) : vm1457.$router.push(local1460));
+              prevValue27.sent && (localValue117 = {
+                path: "/CustomReportPreview/".concat(componentInstance37.report.uuid)
+              }, (localValue118 = window.open("about:blank", "_blank")) && (localValue118.opener = null), localValue118 && !localValue118.closed ? localValue118.location.replace(componentInstance37.$router.resolve(localValue117).href) : componentInstance37.$router.push(localValue117));
             case 4:
             case "end":
-              return param1465.stop();
+              return prevValue27.stop();
           }
-        }, fn1459);
+        }, resolveValue27);
       }))();
     }
   }

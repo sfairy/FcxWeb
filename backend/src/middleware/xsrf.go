@@ -37,38 +37,38 @@ const (
 
 // genXSRFToken 生成随机 XSRF 令牌（32 位十六进制）。
 func genXSRFToken() string {
-	b := make([]byte, xsrfTokenLen)
-	if _, err := rand.Read(b); err != nil {
+	items := make([]byte, xsrfTokenLen)
+	if _, err := rand.Read(items); err != nil {
 		return ""
 	}
-	return hex.EncodeToString(b)
+	return hex.EncodeToString(items)
 }
 
 // requestXSRFToken 从请求提取 XSRF 令牌：请求头优先，其次表单字段。
-func requestXSRFToken(r *http.Request) string {
-	if v := strings.TrimSpace(r.Header.Get(xsrfHeaderName)); v != "" {
-		return v
+func requestXSRFToken(request *http.Request) string {
+	if text := strings.TrimSpace(request.Header.Get(xsrfHeaderName)); text != "" {
+		return text
 	}
-	if v := strings.TrimSpace(r.FormValue(xsrfFormName)); v != "" {
-		return v
+	if text2 := strings.TrimSpace(request.FormValue(xsrfFormName)); text2 != "" {
+		return text2
 	}
 	return ""
 }
 
 // cookieXSRFToken 从请求 cookie 提取 XSRF 令牌。
-func cookieXSRFToken(r *http.Request) string {
-	c, err := r.Cookie(xsrfCookieName)
+func cookieXSRFToken(request *http.Request) string {
+	value, err := request.Cookie(xsrfCookieName)
 	if err != nil {
 		return ""
 	}
-	return strings.TrimSpace(c.Value)
+	return strings.TrimSpace(value.Value)
 }
 
 // SessionName 会话 cookie 名（app.conf sessionname，缺省 ISMSession）。
 // 与 beego session 中间件共用同一 cookie 名。
 func SessionName() string {
-	if v := strings.TrimSpace(config.AppString("sessionname", "")); v != "" {
-		return v
+	if text := strings.TrimSpace(config.AppString("sessionname", "")); text != "" {
+		return text
 	}
 	return "ISMSession"
 }
@@ -120,8 +120,8 @@ func setXSRFCookie(ctx *bctx.Context, token string) {
 
 // xsrfExempt XSRF 白名单：与 routers.publicAPIs 口径一致。
 func xsrfExempt(path string) bool {
-	for _, p := range []string{"/v1/user/login", "/login", "/User/Login", "/routes", "/health", "/metrics", "/static/"} {
-		if strings.HasPrefix(path, p) {
+	for _, value := range []string{"/v1/user/login", "/login", "/User/Login", "/routes", "/health", "/metrics", "/static/"} {
+		if strings.HasPrefix(path, value) {
 			return true
 		}
 	}

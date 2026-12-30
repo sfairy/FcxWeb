@@ -42,11 +42,11 @@ func BuildIndex() *Index {
 
 // buildFile 解析单个 Markdown 文档入索引。
 func (ix *Index) buildFile(path string) {
-	b, err := os.ReadFile(path)
+	content, err := os.ReadFile(path)
 	if err != nil {
 		return
 	}
-	text := string(b)
+	text := string(content)
 	lines := strings.Split(text, "\n")
 	nextID := 1
 	catalog := ""
@@ -74,15 +74,15 @@ func (ix *Index) buildFile(path string) {
 	for _, line := range lines {
 		trimmed := strings.TrimSpace(line)
 		if strings.HasPrefix(trimmed, "#") {
-			if h, ok := splitHeading(trimmed); ok && !strings.HasPrefix(trimmed, "##") {
+			if value, ok := splitHeading(trimmed); ok && !strings.HasPrefix(trimmed, "##") {
 				flush()
-				catalog = compactText(h)
+				catalog = compactText(value)
 				continue
 			}
 		}
-		if h, ok := splitHeading(trimmed); ok {
+		if value2, ok := splitHeading(trimmed); ok {
 			flush()
-			heading = h
+			heading = value2
 			continue
 		}
 		if heading != "" {
@@ -114,23 +114,23 @@ func Resolve(query string, limit int) string {
 	ids := ix.Select(query, limit)
 	var parts []string
 	for _, id := range ids {
-		if t := ix.get(id); t != "" {
-			parts = append(parts, t)
+		if value := ix.get(id); value != "" {
+			parts = append(parts, value)
 		}
 	}
 	return strings.Join(parts, "\n\n")
 }
 
 // charCount 返回字符串的字符数（rune 计）。
-func charCount(s string) int { return utf8.RuneCountInString(s) }
+func charCount(text string) int { return utf8.RuneCountInString(text) }
 
 // compactText 压缩空白：多空格/空行归一，去首尾空白。
-func compactText(s string) string {
-	s = strings.ReplaceAll(s, "\t", " ")
+func compactText(text string) string {
+	text = strings.ReplaceAll(text, "\t", " ")
 	var lines []string
-	for _, l := range strings.Split(s, "\n") {
-		l = strings.TrimSpace(strings.Join(strings.Fields(l), " "))
-		lines = append(lines, l)
+	for _, value := range strings.Split(text, "\n") {
+		value = strings.TrimSpace(strings.Join(strings.Fields(value), " "))
+		lines = append(lines, value)
 	}
 	out := strings.Join(lines, "\n")
 	for strings.Contains(out, "\n\n") {
@@ -140,7 +140,7 @@ func compactText(s string) string {
 }
 
 // extractKeywords 抽取关键词：ASCII 词（≥3 字符）与连续汉字片段（≥2 字）。
-func extractKeywords(s string) []string {
+func extractKeywords(text string) []string {
 	var words []string
 	var sb strings.Builder
 	var han []rune
@@ -156,14 +156,14 @@ func extractKeywords(s string) []string {
 		}
 		sb.Reset()
 	}
-	for _, r := range s {
+	for _, value := range text {
 		switch {
-		case unicode.Is(unicode.Han, r):
+		case unicode.Is(unicode.Han, value):
 			flushWord()
-			han = append(han, r)
-		case unicode.IsLetter(r) || unicode.IsDigit(r):
+			han = append(han, value)
+		case unicode.IsLetter(value) || unicode.IsDigit(value):
 			flushHan()
-			sb.WriteRune(r)
+			sb.WriteRune(value)
 		default:
 			flushWord()
 			flushHan()
@@ -176,20 +176,20 @@ func extractKeywords(s string) []string {
 }
 
 // isNumericDotted 判断字符串是否为数字小节号（如 "3.2"、"12"）。
-func isNumericDotted(s string) bool {
-	if s == "" {
+func isNumericDotted(text string) bool {
+	if text == "" {
 		return false
 	}
-	parts := strings.Split(s, ".")
+	parts := strings.Split(text, ".")
 	if len(parts) > 3 {
 		return false
 	}
-	for _, p := range parts {
-		if p == "" {
+	for _, value := range parts {
+		if value == "" {
 			return false
 		}
-		for _, r := range p {
-			if !unicode.IsDigit(r) {
+		for _, value2 := range value {
+			if !unicode.IsDigit(value2) {
 				return false
 			}
 		}
@@ -207,8 +207,8 @@ func parseID(heading string) int {
 	num := strings.ReplaceAll(fields[0], ".", "")
 	// 控制位数：每段最多 2 位，避免 "3.10" 与 "3.1" 冲突时按原样拼接
 	id := 0
-	for _, r := range num {
-		id = id*10 + int(r-'0')
+	for _, value := range num {
+		id = id*10 + int(value-'0')
 	}
 	return id
 }
@@ -234,9 +234,9 @@ func splitHeading(line string) (string, bool) {
 }
 
 // containsString 切片包含判断。
-func containsString(list []string, s string) bool {
-	for _, v := range list {
-		if v == s {
+func containsString(list []string, text string) bool {
+	for _, value := range list {
+		if value == text {
 			return true
 		}
 	}

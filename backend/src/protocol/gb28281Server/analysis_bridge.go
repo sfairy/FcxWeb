@@ -44,19 +44,19 @@ func health() server.HealthStatus {
 
 // loadConfig 加载 GB28181 配置（缺省文件失败回退默认配置）。
 func loadConfig() *config.Config {
-	c, err := config.LoadConfig()
-	if err != nil || c == nil {
+	value, err := config.LoadConfig()
+	if err != nil || value == nil {
 		return config.DefaultConfig()
 	}
-	return c
+	return value
 }
 
 // saveConfig 保存配置（校验失败仅告警）。
-func saveConfig(c *config.Config) error {
-	if c == nil {
+func saveConfig(config2 *config.Config) error {
+	if config2 == nil {
 		return nil
 	}
-	return config.SaveConfig(c)
+	return config.SaveConfig(config2)
 }
 
 // reload 重载配置并更新分析管理器模型（配置变化后热生效）。
@@ -284,9 +284,9 @@ func SubscribePTZPosition(deviceID string, fn func(deviceID, position string)) f
 	ptzSubMu.Unlock()
 	return func() {
 		ptzSubMu.Lock()
-		for k := range ptzSubs {
-			if len(k) >= len(key)+1 && k[:len(key)+1] == key+":" {
-				delete(ptzSubs, k)
+		for key2 := range ptzSubs {
+			if len(key2) >= len(key)+1 && key2[:len(key)+1] == key+":" {
+				delete(ptzSubs, key2)
 			}
 		}
 		ptzSubMu.Unlock()
@@ -328,8 +328,8 @@ func gb28181CancelAlarmAutoClear(alarmID string) {
 		return
 	}
 	alarmClearMu.Lock()
-	if t, ok := alarmTimers[alarmID]; ok {
-		t.Stop()
+	if item, ok := alarmTimers[alarmID]; ok {
+		item.Stop()
 		delete(alarmTimers, alarmID)
 	}
 	alarmClearMu.Unlock()
@@ -355,12 +355,12 @@ func gb28181ScheduleAlarmAutoClear(alarmID string) {
 func gb28181DeviceRows() []string {
 	devices := DeviceCatalog()
 	out := make([]string, 0, len(devices))
-	for _, d := range devices {
+	for _, value := range devices {
 		state := "offline"
-		if d.Online {
+		if value.Online {
 			state = "online"
 		}
-		out = append(out, d.ID+"|"+d.Name+"|"+state)
+		out = append(out, value.ID+"|"+value.Name+"|"+state)
 	}
 	return out
 }
@@ -370,8 +370,8 @@ func gb28181RowMatches() bool { return len(gb28181DeviceRows()) > 0 }
 
 // gb28181Targets 级联目标平台列表。
 func gb28181Targets() []string {
-	if s := instance(); s != nil {
-		return s.CascadeTargets()
+	if value := instance(); value != nil {
+		return value.CascadeTargets()
 	}
 	return nil
 }
@@ -382,8 +382,8 @@ func pushGB28181PlatformAlarm(deviceID string, alarmType string) {
 		return
 	}
 	sent := 0
-	if s := instance(); s != nil {
-		sent = s.ForwardAlarmToCascade(deviceID, alarmType)
+	if value := instance(); value != nil {
+		sent = value.ForwardAlarmToCascade(deviceID, alarmType)
 	}
 	log.Printf("[gb28281Server] push platform alarm targets=%d sent=%d device=%s type=%s", len(gb28181Targets()), sent, deviceID, alarmType)
 }
@@ -400,8 +400,8 @@ func pushGB28181StatusAlarm(deviceID string, alarmType string) {
 // reconcileGB28181AlarmStateOnStart 启动时对账报警状态（清除残留告警）。
 func reconcileGB28181AlarmStateOnStart() {
 	alarmClearMu.Lock()
-	for id, t := range alarmTimers {
-		t.Stop()
+	for id, value := range alarmTimers {
+		value.Stop()
 		delete(alarmTimers, id)
 	}
 	alarmClearMu.Unlock()
@@ -409,6 +409,6 @@ func reconcileGB28181AlarmStateOnStart() {
 }
 
 // parseGB28181Time 解析 GB28181 时间字符串（YYYY-MM-DDThh:mm:ss）。
-func parseGB28181Time(s string) (time.Time, error) {
-	return time.Parse("2006-01-02T15:04:05", s)
+func parseGB28181Time(text string) (time.Time, error) {
+	return time.Parse("2006-01-02T15:04:05", text)
 }

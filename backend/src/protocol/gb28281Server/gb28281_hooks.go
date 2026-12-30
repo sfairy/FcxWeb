@@ -37,11 +37,11 @@ func handleGB28181StreamActive(deviceID, channelID string, active bool) {
 	if gbMgr != nil && channelID != "" {
 		gbMgr.Notify(channelID, "stream", active)
 	}
-	if s := instance(); s != nil && channelID != "" {
+	if value := instance(); value != nil && channelID != "" {
 		if active {
-			s.Hub().Publish("stream-active:"+channelID, []byte(deviceID))
+			value.Hub().Publish("stream-active:"+channelID, []byte(deviceID))
 		} else {
-			s.Hub().Publish("stream-inactive:"+channelID, []byte(deviceID))
+			value.Hub().Publish("stream-inactive:"+channelID, []byte(deviceID))
 		}
 	}
 	if active {
@@ -55,12 +55,12 @@ func handleGB28181DeviceOnline(deviceID string, online bool) {
 		return
 	}
 	log.Printf("[gb28281Server] device online=%v device=%s", online, deviceID)
-	s := instance()
+	value := instance()
 	if online {
-		if s != nil {
+		if value != nil {
 			go func() {
-				s.PushCatalogToCascade()
-				s.PushDeviceInfoToCascade(deviceID)
+				value.PushCatalogToCascade()
+				value.PushDeviceInfoToCascade(deviceID)
 			}()
 		}
 		dispatchAlarmEvent("DeviceOnline", deviceID, "online")
@@ -155,15 +155,15 @@ func updateGB28181DevicePosition(deviceID, data string) {
 			log.Printf("[gb28281Server] 位置入库失败: %v", err)
 		}
 	}
-	if s := instance(); s != nil && pos.Longitude != "" {
-		s.SendPositionNotify(deviceID, data)
+	if value := instance(); value != nil && pos.Longitude != "" {
+		value.SendPositionNotify(deviceID, data)
 	}
 }
 
 // mediaPacketSource 基于 gbMediaHub 的分析码流来源：按通道订阅 PS 帧转码流包。
 type mediaPacketSource struct{}
 
-func (m *mediaPacketSource) SubscribePackets(ctx context.Context, channelID, deviceID string) (<-chan videoanalysis.Packet, func(), error) {
+func (mediaPacketSource2 *mediaPacketSource) SubscribePackets(ctx context.Context, channelID, deviceID string) (<-chan videoanalysis.Packet, func(), error) {
 	out := make(chan videoanalysis.Packet, 128)
 	done := make(chan struct{})
 	var once sync.Once
@@ -203,23 +203,23 @@ func (m *mediaPacketSource) SubscribePackets(ctx context.Context, channelID, dev
 				return
 			case <-done:
 				return
-			case f, ok := <-sub.Frames():
+			case value, ok := <-sub.Frames():
 				if !ok {
 					return
 				}
-				if !f.IsVideo || len(f.Data) == 0 {
+				if !value.IsVideo || len(value.Data) == 0 {
 					continue
 				}
 				codec := "h264"
-				if f.Codec == 0x0C {
+				if value.Codec == 0x0C {
 					codec = "h265"
 				}
 				pkt := videoanalysis.Packet{
-					Data:     f.Data,
+					Data:     value.Data,
 					Codec:    codec,
-					PTS:      int64(f.PTS),
-					DTS:      int64(f.PTS),
-					KeyFrame: isAnnexBKeyFrame(f.Data, codec),
+					PTS:      int64(value.PTS),
+					DTS:      int64(value.PTS),
+					KeyFrame: isAnnexBKeyFrame(value.Data, codec),
 				}
 				select {
 				case out <- pkt:
@@ -250,13 +250,13 @@ func isAnnexBKeyFrame(data []byte, codec string) bool {
 			continue
 		}
 		if codec == "h265" {
-			t := (nal[0] >> 1) & 0x3F
-			if t >= 16 && t <= 21 || t == 32 || t == 33 || t == 34 {
+			value := (nal[0] >> 1) & 0x3F
+			if value >= 16 && value <= 21 || value == 32 || value == 33 || value == 34 {
 				return true
 			}
 		} else {
-			t := nal[0] & 0x1F
-			if t == 5 || t == 7 || t == 8 {
+			value2 := nal[0] & 0x1F
+			if value2 == 5 || value2 == 7 || value2 == 8 {
 				return true
 			}
 		}

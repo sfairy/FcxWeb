@@ -48,11 +48,11 @@ func Decode(data ...[]byte) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	b, err := xml.Marshal(env)
+	value, err := xml.Marshal(env)
 	if err != nil {
 		return "", err
 	}
-	return string(b), nil
+	return string(value), nil
 }
 
 // DecodeEnvelope 解析为 Envelope 结构。

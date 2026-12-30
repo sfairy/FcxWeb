@@ -20,7 +20,7 @@ type DeviceWriteSink interface {
 var writeSink DeviceWriteSink
 
 // SetWriteSink 注入写入通道。
-func SetWriteSink(s DeviceWriteSink) { writeSink = s }
+func SetWriteSink(deviceWriteSink DeviceWriteSink) { writeSink = deviceWriteSink }
 
 // writeAndConfirmNode 写入目标点位并等待回读确认。
 type writeAndConfirmNode struct {
@@ -28,14 +28,14 @@ type writeAndConfirmNode struct {
 }
 
 // OnMsg 写入点位后在超时窗口内轮询回读，输出确认结果消息。
-func (n *writeAndConfirmNode) OnMsg(ctx context.Context, msg Message) ([]Message, error) {
+func (writeAndConfirmNode2 *writeAndConfirmNode) OnMsg(ctx context.Context, msg Message) ([]Message, error) {
 	deviceKey, pointKey, value, ok := deviceWriteFromMessage(msg)
 	if !ok {
 		return nil, ErrWriteOutcomeUnknown()
 	}
-	timeout := time.Duration(configInt(n.cfg, "confirm_timeout_ms", 5000)) * time.Millisecond
-	delay := time.Duration(configInt(n.cfg, "confirm_interval_ms", 300)) * time.Millisecond
-	tolerance := n.str("tolerance", "")
+	timeout := time.Duration(configInt(writeAndConfirmNode2.cfg, "confirm_timeout_ms", 5000)) * time.Millisecond
+	delay := time.Duration(configInt(writeAndConfirmNode2.cfg, "confirm_interval_ms", 300)) * time.Millisecond
+	tolerance := writeAndConfirmNode2.str("tolerance", "")
 
 	payload := map[string]interface{}{
 		"device_key":   deviceKey,
@@ -50,12 +50,12 @@ func (n *writeAndConfirmNode) OnMsg(ctx context.Context, msg Message) ([]Message
 		if okw, err := writeSink.Write(deviceKey, pointKey, value); err != nil {
 			payload["error"] = err.Error()
 			payload["write_result"] = "error"
-			return []Message{{FlowUUID: msg.FlowUUID, NodeID: n.Type(), DataType: "confirm",
+			return []Message{{FlowUUID: msg.FlowUUID, NodeID: writeAndConfirmNode2.Type(), DataType: "confirm",
 				Key: pointKey, Value: value, Timestamp: time.Now(), Payload: payload, TellNext: true}}, nil
 		} else if !okw {
 			payload["write_result"] = "rejected"
 			payload["error"] = "写入被拒绝"
-			return []Message{{FlowUUID: msg.FlowUUID, NodeID: n.Type(), DataType: "confirm",
+			return []Message{{FlowUUID: msg.FlowUUID, NodeID: writeAndConfirmNode2.Type(), DataType: "confirm",
 				Key: pointKey, Value: value, Timestamp: time.Now(), Payload: payload, TellNext: true}}, nil
 		}
 		payload["write_result"] = "written"
@@ -85,11 +85,11 @@ func (n *writeAndConfirmNode) OnMsg(ctx context.Context, msg Message) ([]Message
 			return nil, ctx.Err()
 		}
 	}
-	return []Message{n.finishConfirmation(msg, deviceKey, pointKey, value, payload)}, nil
+	return []Message{writeAndConfirmNode2.finishConfirmation(msg, deviceKey, pointKey, value, payload)}, nil
 }
 
 // finishConfirmation 组装确认结果消息。
-func (n *writeAndConfirmNode) finishConfirmation(msg Message, deviceKey, pointKey, value string, payload map[string]interface{}) Message {
+func (writeAndConfirmNode2 *writeAndConfirmNode) finishConfirmation(msg Message, deviceKey, pointKey, value string, payload map[string]interface{}) Message {
 	confirmed, _ := payload["confirmed"].(bool)
 	dataType := "confirm"
 	if confirmed {
@@ -97,7 +97,7 @@ func (n *writeAndConfirmNode) finishConfirmation(msg Message, deviceKey, pointKe
 	}
 	return Message{
 		FlowUUID:  msg.FlowUUID,
-		NodeID:    n.Type(),
+		NodeID:    writeAndConfirmNode2.Type(),
 		DataType:  dataType,
 		Key:       pointKey,
 		Value:     value,
@@ -112,16 +112,16 @@ func configInt(cfg map[string]interface{}, key string, def int) int {
 	if cfg == nil {
 		return def
 	}
-	switch v := cfg[key].(type) {
+	switch value := cfg[key].(type) {
 	case int:
-		return v
+		return value
 	case int64:
-		return int(v)
+		return int(value)
 	case float64:
-		return int(v)
+		return int(value)
 	case string:
-		if n, err := strconv.Atoi(v); err == nil {
-			return n
+		if number, err := strconv.Atoi(value); err == nil {
+			return number
 		}
 	}
 	return def

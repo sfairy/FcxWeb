@@ -22,37 +22,37 @@ type baseNode struct {
 }
 
 // Type 返回节点类型。
-func (n *baseNode) Type() string { return n.nodeType }
+func (baseNode2 *baseNode) Type() string { return baseNode2.nodeType }
 
 // Init 初始化节点配置。
-func (n *baseNode) Init(ctx context.Context, cfg map[string]interface{}) error {
+func (baseNode2 *baseNode) Init(ctx context.Context, cfg map[string]interface{}) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	n.cfg = cfg
-	n.inited = true
+	baseNode2.cfg = cfg
+	baseNode2.inited = true
 	return nil
 }
 
 // Destroy 释放节点资源。
-func (n *baseNode) Destroy() {
-	n.cfg = nil
-	n.inited = false
+func (baseNode2 *baseNode) Destroy() {
+	baseNode2.cfg = nil
+	baseNode2.inited = false
 }
 
 // str 取字符串配置项。
-func (n *baseNode) str(key, def string) string {
-	if n.cfg == nil {
+func (baseNode2 *baseNode) str(key, def string) string {
+	if baseNode2.cfg == nil {
 		return def
 	}
-	if v, ok := n.cfg[key].(string); ok && v != "" {
-		return v
+	if text, ok := baseNode2.cfg[key].(string); ok && text != "" {
+		return text
 	}
 	return def
 }
 
 // dataKey 返回节点绑定的数据键。
-func (n *baseNode) dataKey() string { return n.str("data_key", "") }
+func (baseNode2 *baseNode) dataKey() string { return baseNode2.str("data_key", "") }
 
 // ErrNodeNotFound 节点未注册。
 func ErrNodeNotFound(id string) error {
@@ -65,9 +65,9 @@ func ErrWriteOutcomeUnknown() error {
 }
 
 // nowOrZero 时间归一：零值返回当前时间。
-func nowOrZero(t time.Time) time.Time {
-	if t.IsZero() {
+func nowOrZero(timestamp time.Time) time.Time {
+	if timestamp.IsZero() {
 		return time.Now()
 	}
-	return t
+	return timestamp
 }

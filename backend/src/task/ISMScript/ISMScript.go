@@ -59,18 +59,18 @@ func getAllScript() []*models.IsmScript {
 
 func runAllScripts() {
 	list := getAllScript()
-	for _, s := range list {
-		if s == nil || s.ScriptContent == "" {
+	for _, value := range list {
+		if value == nil || value.ScriptContent == "" {
 			continue
 		}
 		extra := map[string]interface{}{
-			"scriptName": s.ScriptName,
-			"scriptUuid": s.ScriptUuid,
-			"scriptType": s.ScriptType,
+			"scriptName": value.ScriptName,
+			"scriptUuid": value.ScriptUuid,
+			"scriptType": value.ScriptType,
 		}
-		res := ExecuteScript(s.ProjectUuid, s.ScriptContent, extra)
+		res := ExecuteScript(value.ProjectUuid, value.ScriptContent, extra)
 		if !res.Success {
-			log.Printf("[ISMScript] 脚本 %s(%s) 执行失败: %s", s.ScriptName, s.ScriptUuid, res.Error)
+			log.Printf("[ISMScript] 脚本 %s(%s) 执行失败: %s", value.ScriptName, value.ScriptUuid, res.Error)
 		}
 	}
 }

@@ -21,97 +21,97 @@ type IEC104SetDataRequest struct {
 
 // GatherIEC104DeviceData 执行一轮点表采集：从实时数据表刷新缓存，
 // 按值变化推送 I 帧（COT=周期循环），并按沿触发处理报警与历史缓存。
-func (c *IEC1045Ctl) GatherIEC104DeviceData() error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) GatherIEC104DeviceData() error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
-	c.mu.Lock()
-	if len(c.Points) == 0 {
-		c.mu.Unlock()
+	iEC1045Ctl.mu.Lock()
+	if len(iEC1045Ctl.Points) == 0 {
+		iEC1045Ctl.mu.Unlock()
 		return nil
 	}
-	points := make([]*Point, 0, len(c.Points))
-	for _, p := range c.Points {
-		points = append(points, p)
+	points := make([]*Point, 0, len(iEC1045Ctl.Points))
+	for _, value := range iEC1045Ctl.Points {
+		points = append(points, value)
 	}
-	c.mu.Unlock()
+	iEC1045Ctl.mu.Unlock()
 
 	db := models.DB
 	if db == nil {
 		return nil
 	}
-	for _, p := range points {
+	for _, value2 := range points {
 		var row models.DeviceRealData
-		err := db.Where("uuid = ? or model_data_uuid = ?", p.Key, p.Key).First(&row).Error
+		err := db.Where("uuid = ? or model_data_uuid = ?", value2.Key, value2.Key).First(&row).Error
 		if err != nil {
-			c.pushStaticDeviceOffline(p.IOA)
+			iEC1045Ctl.pushStaticDeviceOffline(value2.IOA)
 			continue
 		}
-		v, ok := pointValue(row.Value)
+		value3, ok := pointValue(row.Value)
 		if !ok {
 			continue
 		}
-		c.mu.Lock()
-		old, had := c.RealData[p.IOA]
-		c.RealData[p.IOA] = v
-		c.mu.Unlock()
-		if had && old == v {
+		iEC1045Ctl.mu.Lock()
+		old, had := iEC1045Ctl.RealData[value2.IOA]
+		iEC1045Ctl.RealData[value2.IOA] = value3
+		iEC1045Ctl.mu.Unlock()
+		if had && old == value3 {
 			continue
 		}
-		appendIEC104History(c, p.IOA, v)
-		if err := c.PushPoint(p, v); err != nil {
-			iec104RuntimeEvent("gather", p.Key, err)
+		appendIEC104History(iEC1045Ctl, value2.IOA, value3)
+		if err := iEC1045Ctl.PushPoint(value2, value3); err != nil {
+			iec104RuntimeEvent("gather", value2.Key, err)
 		}
 	}
 	return nil
 }
 
 // IEC104SetData 下发一次遥控/遥调：校验可写、写实时缓存并回确认。
-func (c *IEC1045Ctl) IEC104SetData(req IEC104SetDataRequest) error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) IEC104SetData(req IEC104SetDataRequest) error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
-	return c.IEC104SetDataContext(req)
+	return iEC1045Ctl.IEC104SetDataContext(req)
 }
 
 // IEC104SetDataContext 带上下文的遥控遥调下发：在 Delay 内等待对端确认，
 // 超时视为下发失败。
-func (c *IEC1045Ctl) IEC104SetDataContext(req IEC104SetDataRequest) error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) IEC104SetDataContext(req IEC104SetDataRequest) error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
-	c.mu.Lock()
-	p, ok := c.Points[req.IOA]
+	iEC1045Ctl.mu.Lock()
+	item, ok := iEC1045Ctl.Points[req.IOA]
 	if !ok {
-		c.mu.Unlock()
+		iEC1045Ctl.mu.Unlock()
 		return ErrPointNotFound
 	}
-	if !pointWritable(p.Auth) {
-		c.mu.Unlock()
+	if !pointWritable(item.Auth) {
+		iEC1045Ctl.mu.Unlock()
 		return ErrPointReadOnly
 	}
-	c.mu.Unlock()
+	iEC1045Ctl.mu.Unlock()
 
-	digital := p.TypeID == tiCSNDA1 || p.TypeID == tiCDCNA1
-	body := EncodeCommand(digital, false, p.YaoKong == 1, req.Value)
-	a := &ASDU{
-		TypeID:     p.TypeID,
+	digital := item.TypeID == tiCSNDA1 || item.TypeID == tiCDCNA1
+	body := EncodeCommand(digital, false, item.YaoKong == 1, req.Value)
+	aSDU := &ASDU{
+		TypeID:     item.TypeID,
 		VS:         1,
 		Cause:      cotActivation,
-		COMAddress: c.COMAddress,
+		COMAddress: iEC1045Ctl.COMAddress,
 		IOA:        req.IOA,
 		Body:       body,
 	}
-	if err := c.DelayAcquisitionCommandHandler(a); err != nil {
+	if err := iEC1045Ctl.DelayAcquisitionCommandHandler(aSDU); err != nil {
 		return err
 	}
 	if req.Delay > 0 {
 		deadline := time.Now().Add(req.Delay)
 		for time.Now().Before(deadline) {
-			c.mu.Lock()
-			v := c.RealData[req.IOA]
-			c.mu.Unlock()
-			if v == req.Value {
+			iEC1045Ctl.mu.Lock()
+			item2 := iEC1045Ctl.RealData[req.IOA]
+			iEC1045Ctl.mu.Unlock()
+			if item2 == req.Value {
 				return nil
 			}
 			time.Sleep(20 * time.Millisecond)
@@ -122,47 +122,47 @@ func (c *IEC1045Ctl) IEC104SetDataContext(req IEC104SetDataRequest) error {
 }
 
 // PushPoint 把一个信息体的当前值以 I 帧推送（COT=周期循环）。
-func (c *IEC1045Ctl) PushPoint(p *Point, v float64) error {
-	if c == nil || p == nil {
+func (iEC1045Ctl *IEC1045Ctl) PushPoint(point *Point, count float64) error {
+	if iEC1045Ctl == nil || point == nil {
 		return ErrCtlReleased
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.conn == nil {
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	if iEC1045Ctl.conn == nil {
 		return ErrNotConnected
 	}
-	if c.state != linkStarted {
+	if iEC1045Ctl.state != linkStarted {
 		return ErrDataNotStarted
 	}
 	var body []byte
-	switch p.TypeID {
+	switch point.TypeID {
 	case tiMSPNA1:
-		body = EncodeSinglePoint(v != 0)
+		body = EncodeSinglePoint(count != 0)
 	case tiMDPNA1:
 		dpi := byte(0)
-		if v != 0 {
+		if count != 0 {
 			dpi = 1
 		}
 		body = EncodeDoublePoint(dpi)
 	default:
-		b, err := EncodeMeasured(p.TypeID, v, time.Now(), 0)
+		value, err := EncodeMeasured(point.TypeID, count, time.Now(), 0)
 		if err != nil {
 			return err
 		}
-		body = b
+		body = value
 	}
-	return c.sendASDULocked(p.TypeID, 1, cotPeriodic, p.IOA, body)
+	return iEC1045Ctl.sendASDULocked(point.TypeID, 1, cotPeriodic, point.IOA, body)
 }
 
 // pointValue 把实时数据表的字符串值解析为浮点。
-func pointValue(s string) (float64, bool) {
-	if s == "" {
+func pointValue(text string) (float64, bool) {
+	if text == "" {
 		return 0, false
 	}
-	var v float64
-	n, err := fmt.Sscanf(strings.TrimSpace(s), "%g", &v)
-	if err != nil || n == 0 {
+	var count float64
+	value, err := fmt.Sscanf(strings.TrimSpace(text), "%g", &count)
+	if err != nil || value == 0 {
 		return 0, false
 	}
-	return v, true
+	return count, true
 }

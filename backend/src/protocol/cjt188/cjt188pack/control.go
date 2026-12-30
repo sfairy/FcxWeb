@@ -19,46 +19,46 @@ func NewControl(code byte) *Control {
 }
 
 // Encode 编码 1 字节控制码。
-func (c *Control) Encode() []byte {
-	v := c.Code & 0x3F
-	if c.Dir != 0 {
-		v |= 0x80
+func (control *Control) Encode() []byte {
+	value := control.Code & 0x3F
+	if control.Dir != 0 {
+		value |= 0x80
 	}
-	if c.Started {
-		v |= cjt188StartFlag
+	if control.Started {
+		value |= cjt188StartFlag
 	}
-	return []byte{v}
+	return []byte{value}
 }
 
 // Reset 复位控制码（复位功能 + 清除状态字节）。
-func (c *Control) Reset() {
-	c.Code = cjt188CtrlReset
-	c.CS = 0
-	c.Started = true
+func (control *Control) Reset() {
+	control.Code = cjt188CtrlReset
+	control.CS = 0
+	control.Started = true
 }
 
 // SetState 置位状态字节的第 idx 位。
-func (c *Control) SetState(idx uint, on bool) {
+func (control *Control) SetState(idx uint, on bool) {
 	if idx > 7 {
 		return
 	}
 	if on {
-		c.CS |= 1 << idx
+		control.CS |= 1 << idx
 		return
 	}
-	c.CS &^= 1 << idx
+	control.CS &^= 1 << idx
 }
 
 // SetStates 一次性写入完整状态字节。
-func (c *Control) SetStates(cs uint8) { c.CS = cs }
+func (control *Control) SetStates(cs uint8) { control.CS = cs }
 
 // IsState 判断状态字节第 idx 位。
-func (c *Control) IsState(idx uint) bool {
+func (control *Control) IsState(idx uint) bool {
 	if idx > 7 {
 		return false
 	}
-	return c.CS&(1<<idx) != 0
+	return control.CS&(1<<idx) != 0
 }
 
 // IsStates 判断状态字节是否命中给定掩码的全部位。
-func (c *Control) IsStates(mask uint8) bool { return c.CS&mask == mask }
+func (control *Control) IsStates(mask uint8) bool { return control.CS&mask == mask }

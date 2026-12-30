@@ -33,8 +33,8 @@ func Cjt188CheckCRCSum(frame []byte) bool {
 		return false
 	}
 	var sum byte
-	for _, b := range frame[:len(frame)-2] {
-		sum += b
+	for _, value := range frame[:len(frame)-2] {
+		sum += value
 	}
 	return sum == frame[len(frame)-2]
 }
@@ -91,14 +91,14 @@ func cjt188Logf(format string, args ...interface{}) {
 
 // Cjt188ModelReConnect 重建 concentrator 客户端连接（断线重连）。
 func Cjt188ModelReConnect() {
-	c := loadCjt188Client()
-	if c == nil {
+	value := loadCjt188Client()
+	if value == nil {
 		return
 	}
-	if c.IsConnected() {
+	if value.IsConnected() {
 		return
 	}
-	if err := c.Connect(); err != nil {
+	if err := value.Connect(); err != nil {
 		cjt188Logf("cjt188: reconnect failed: %v", err)
 	}
 }
@@ -181,9 +181,9 @@ func resetCJT188Chan() {
 }
 
 // storeCjt188Client 保存 concentrator 客户端。
-func storeCjt188Client(c *cjt188pack.RTUClientProvider) {
+func storeCjt188Client(rTUClientProvider *cjt188pack.RTUClientProvider) {
 	clientMu.Lock()
-	client = c
+	client = rTUClientProvider
 	clientMu.Unlock()
 }
 
@@ -193,11 +193,11 @@ func storeCjt188ClientMutex() *sync.Mutex {
 }
 
 // str2bytes 将字符串转为字节切片（空串返回 nil）。
-func str2bytes(s string) []byte {
-	if s == "" {
+func str2bytes(text string) []byte {
+	if text == "" {
 		return nil
 	}
-	return []byte(s)
+	return []byte(text)
 }
 
 // waitForGather 阻塞等待采集通道关闭（返回时通道已关闭）。
@@ -272,8 +272,8 @@ func cjt188PollDevices() {
 		}
 		if row.DataIdentification != "" {
 			found := false
-			for _, p := range dev.Points {
-				if p == row.DataIdentification {
+			for _, value := range dev.Points {
+				if value == row.DataIdentification {
 					found = true
 					break
 				}

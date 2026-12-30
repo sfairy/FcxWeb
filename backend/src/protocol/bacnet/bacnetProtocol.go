@@ -28,22 +28,22 @@ func bacnetCtl() *BacnetCtl {
 
 // BacnetCloseChan 关闭采集通道：停止采集循环并清空实时缓存。
 func BacnetCloseChan() {
-	c := bacnetCtl()
-	c.mu.Lock()
-	defer c.mu.Unlock()
+	value := bacnetCtl()
+	value.mu.Lock()
+	defer value.mu.Unlock()
 	if !bacnetClosed {
 		bacnetClosed = true
 		close(bacnetCh)
 		bacnetCh = nil
 	}
-	c.ClearRealData()
+	value.ClearRealData()
 }
 
 // BacnetGatherStart 启动 BACnet 采集服务（幂等）：
 // 装载设备点表 → 周期采集全部设备 → 写实时总线。
 func BacnetGatherStart() {
-	c := bacnetCtl()
-	if err := c.InitDeviceInfo(); err != nil {
+	value := bacnetCtl()
+	if err := value.InitDeviceInfo(); err != nil {
 		return
 	}
 	go func() {
@@ -54,21 +54,21 @@ func BacnetGatherStart() {
 			if isBacnetChanClose() {
 				return
 			}
-			c.mu.Lock()
-			names := make([]string, 0, len(c.Devices))
-			for n := range c.Devices {
-				names = append(names, n)
+			value.mu.Lock()
+			names := make([]string, 0, len(value.Devices))
+			for key := range value.Devices {
+				names = append(names, key)
 			}
-			c.mu.Unlock()
-			for _, n := range names {
-				if err := c.GatherBacnetDeviceData(n); err != nil {
+			value.mu.Unlock()
+			for _, value2 := range names {
+				if err := value.GatherBacnetDeviceData(value2); err != nil {
 					continue
 				}
-				c.mu.Lock()
-				for k, v := range c.RealData {
-					common.SetRealPoint("", k, formatBacnetValue(v), v, common.QualityGood, time.Now(), false, 0)
+				value.mu.Lock()
+				for key2, value3 := range value.RealData {
+					common.SetRealPoint("", key2, formatBacnetValue(value3), value3, common.QualityGood, time.Now(), false, 0)
 				}
-				c.mu.Unlock()
+				value.mu.Unlock()
 			}
 			select {
 			case <-bacnetCh:
@@ -81,32 +81,32 @@ func BacnetGatherStart() {
 }
 
 // formatBacnetValue 把采集值格式化为实时总线字符串。
-func formatBacnetValue(v float64) string {
-	return formatFloat(v)
+func formatBacnetValue(count float64) string {
+	return formatFloat(count)
 }
 
-func formatFloat(v float64) string {
+func formatFloat(count float64) string {
 	// 整数不带小数点，浮点保留 6 位
-	if v == float64(int64(v)) {
-		return itoa(int64(v))
+	if count == float64(int64(count)) {
+		return itoa(int64(count))
 	}
-	return ftoa(v)
+	return ftoa(count)
 }
 
-func itoa(v int64) string {
-	if v == 0 {
+func itoa(count int64) string {
+	if count == 0 {
 		return "0"
 	}
-	neg := v < 0
+	neg := count < 0
 	if neg {
-		v = -v
+		count = -count
 	}
 	var buf [20]byte
 	i := len(buf)
-	for v > 0 {
+	for count > 0 {
 		i--
-		buf[i] = byte('0' + v%10)
-		v /= 10
+		buf[i] = byte('0' + count%10)
+		count /= 10
 	}
 	if neg {
 		i--
@@ -115,32 +115,32 @@ func itoa(v int64) string {
 	return string(buf[i:])
 }
 
-func ftoa(v float64) string {
+func ftoa(count float64) string {
 	// 简单十进制展开（6 位有效小数）
-	neg := v < 0
+	neg := count < 0
 	if neg {
-		v = -v
+		count = -count
 	}
-	intPart := int64(v)
-	frac := v - float64(intPart)
-	s := itoa(intPart)
+	intPart := int64(count)
+	frac := count - float64(intPart)
+	value := itoa(intPart)
 	if frac <= 0 {
 		if neg {
-			return "-" + s
+			return "-" + value
 		}
-		return s
+		return value
 	}
 	const prec = 6
-	f := int64(frac * float64(prec))
-	fs := itoa(f)
+	value2 := int64(frac * float64(prec))
+	fs := itoa(value2)
 	for len(fs) < prec {
 		fs = "0" + fs
 	}
-	s += "." + fs
+	value += "." + fs
 	if neg {
-		s = "-" + s
+		value = "-" + value
 	}
-	return s
+	return value
 }
 
 // bacnetRuntimeEvent 记录一次运行事件（采集/写点/异常）。
@@ -154,9 +154,9 @@ func bacnetRuntimeEvent(format string, args ...any) {
 
 // resetBacnetChan 复位采集通道（关闭旧通道并重建），用于设备配置变更后重启采集。
 func resetBacnetChan() {
-	c := bacnetCtl()
-	c.mu.Lock()
-	defer c.mu.Unlock()
+	value := bacnetCtl()
+	value.mu.Lock()
+	defer value.mu.Unlock()
 	if bacnetCh != nil {
 		close(bacnetCh)
 	}
@@ -166,10 +166,10 @@ func resetBacnetChan() {
 
 // waitForGather 等待采集唤醒（新数据/复位/超时），返回是否被唤醒。
 func waitForGather() bool {
-	c := bacnetCtl()
-	c.mu.Lock()
+	value := bacnetCtl()
+	value.mu.Lock()
 	ch := bacnetCh
-	c.mu.Unlock()
+	value.mu.Unlock()
 	if ch == nil {
 		return false
 	}
@@ -183,8 +183,8 @@ func waitForGather() bool {
 
 // isBacnetChanClose 判断采集通道是否已关闭。
 func isBacnetChanClose() bool {
-	c := bacnetCtl()
-	c.mu.Lock()
-	defer c.mu.Unlock()
+	value := bacnetCtl()
+	value.mu.Lock()
+	defer value.mu.Unlock()
 	return bacnetClosed || bacnetCh == nil
 }

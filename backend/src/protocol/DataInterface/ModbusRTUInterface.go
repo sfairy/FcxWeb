@@ -160,8 +160,8 @@ type ModbusTcpPushDataCtl struct {
 
 func modbusCRC16(data []byte) uint16 {
 	var crc uint16 = 0xFFFF
-	for _, b := range data {
-		crc ^= uint16(b)
+	for _, value := range data {
+		crc ^= uint16(value)
 		for i := 0; i < 8; i++ {
 			if crc&1 != 0 {
 				crc = (crc >> 1) ^ 0xA001
@@ -213,34 +213,34 @@ func modbusParseRTUFrame(frame []byte) (unit uint8, fc byte, data []byte, ok boo
 }
 
 // StartModbusRTUServer 启动 RTU 从站；优先使用注入的 Conn（测试/复用连接），否则打开串口。
-func (c *ModbusRTUPushDataCtl) StartModbusRTUServer(ctx context.Context) error {
-	if c.Conn != nil {
-		return c.serveRTUConn(ctx, c.Conn)
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) StartModbusRTUServer(ctx context.Context) error {
+	if modbusRTUPushDataCtl.Conn != nil {
+		return modbusRTUPushDataCtl.serveRTUConn(ctx, modbusRTUPushDataCtl.Conn)
 	}
-	if c.Port == "" {
+	if modbusRTUPushDataCtl.Port == "" {
 		return errors.New("modbus rtu: serial port is empty")
 	}
-	baud := int(c.Baud)
+	baud := int(modbusRTUPushDataCtl.Baud)
 	if baud == 0 {
 		baud = 9600
 	}
-	size := byte(c.DataBit)
+	size := byte(modbusRTUPushDataCtl.DataBit)
 	if size == 0 {
 		size = 8
 	}
 	stopBits := serial.Stop1
-	if c.StopBit == 2 {
+	if modbusRTUPushDataCtl.StopBit == 2 {
 		stopBits = serial.Stop2
 	}
 	parity := serial.ParityNone
-	switch strings.ToUpper(strings.TrimSpace(c.VerifyBit)) {
+	switch strings.ToUpper(strings.TrimSpace(modbusRTUPushDataCtl.VerifyBit)) {
 	case "O", "ODD", "1":
 		parity = serial.ParityOdd
 	case "E", "EVEN", "2":
 		parity = serial.ParityEven
 	}
 	sp, err := serial.OpenPort(&serial.Config{
-		Name:        c.Port,
+		Name:        modbusRTUPushDataCtl.Port,
 		Baud:        baud,
 		Size:        size,
 		Parity:      parity,
@@ -248,34 +248,34 @@ func (c *ModbusRTUPushDataCtl) StartModbusRTUServer(ctx context.Context) error {
 		ReadTimeout: 200 * time.Millisecond,
 	})
 	if err != nil {
-		c.mu.Lock()
-		c.LastErr = err
-		c.ErrCount++
-		c.mu.Unlock()
-		log.Printf("[ModbusRTU] open %s failed: %v", c.Port, err)
+		modbusRTUPushDataCtl.mu.Lock()
+		modbusRTUPushDataCtl.LastErr = err
+		modbusRTUPushDataCtl.ErrCount++
+		modbusRTUPushDataCtl.mu.Unlock()
+		log.Printf("[ModbusRTU] open %s failed: %v", modbusRTUPushDataCtl.Port, err)
 		return err
 	}
 	defer sp.Close()
 
-	c.mu.Lock()
-	if c.Conn == nil {
+	modbusRTUPushDataCtl.mu.Lock()
+	if modbusRTUPushDataCtl.Conn == nil {
 		// 使用包装让串口满足 net.Conn 语义的读写
-		c.Conn = &serialNetConn{port: sp}
+		modbusRTUPushDataCtl.Conn = &serialNetConn{port: sp}
 	}
-	conn := c.Conn
-	c.mu.Unlock()
+	conn := modbusRTUPushDataCtl.Conn
+	modbusRTUPushDataCtl.mu.Unlock()
 
-	err = c.serveRTUConn(ctx, conn)
+	err = modbusRTUPushDataCtl.serveRTUConn(ctx, conn)
 	if err != nil && !errors.Is(err, net.ErrClosed) && !errors.Is(err, io.EOF) {
-		c.mu.Lock()
-		c.LastErr = err
-		c.ErrCount++
-		c.mu.Unlock()
+		modbusRTUPushDataCtl.mu.Lock()
+		modbusRTUPushDataCtl.LastErr = err
+		modbusRTUPushDataCtl.ErrCount++
+		modbusRTUPushDataCtl.mu.Unlock()
 	}
 	return err
 }
 
-func (c *ModbusRTUPushDataCtl) serveRTUConn(ctx context.Context, conn net.Conn) error {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) serveRTUConn(ctx context.Context, conn net.Conn) error {
 	go func() {
 		<-ctx.Done()
 		_ = conn.Close()
@@ -286,9 +286,9 @@ func (c *ModbusRTUPushDataCtl) serveRTUConn(ctx context.Context, conn net.Conn) 
 		if ctx.Err() != nil {
 			return nil
 		}
-		n, err := conn.Read(tmp)
-		if n > 0 {
-			buf = append(buf, tmp[:n]...)
+		value, err := conn.Read(tmp)
+		if value > 0 {
+			buf = append(buf, tmp[:value]...)
 			for len(buf) >= 8 {
 				need := modbusRTURequestLength(buf)
 				if need < 0 {
@@ -305,7 +305,7 @@ func (c *ModbusRTUPushDataCtl) serveRTUConn(ctx context.Context, conn net.Conn) 
 					continue
 				}
 				buf = buf[need:]
-				resp := c.handleRTUFrame(unit, fc, data)
+				resp := modbusRTUPushDataCtl.handleRTUFrame(unit, fc, data)
 				if len(resp) > 0 {
 					resp = modbusAppendCRC(resp)
 					if _, werr := conn.Write(resp); werr != nil {
@@ -329,7 +329,7 @@ func (c *ModbusRTUPushDataCtl) serveRTUConn(ctx context.Context, conn net.Conn) 
 	}
 }
 
-func (c *ModbusRTUPushDataCtl) handleRTUFrame(unit, fc byte, data []byte) []byte {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) handleRTUFrame(unit, fc byte, data []byte) []byte {
 	if len(data) < 4 {
 		return nil
 	}
@@ -342,17 +342,17 @@ func (c *ModbusRTUPushDataCtl) handleRTUFrame(unit, fc byte, data []byte) []byte
 	)
 	switch fc {
 	case modbusFCReadCoils:
-		resp, exc = c.ReadCoilsHander(req)
+		resp, exc = modbusRTUPushDataCtl.ReadCoilsHander(req)
 	case modbusFCReadDiscreteInputs:
-		resp, exc = c.ReadDiscreteInputsHander(req)
+		resp, exc = modbusRTUPushDataCtl.ReadDiscreteInputsHander(req)
 	case modbusFCReadInputRegisters:
-		resp, exc = c.ReadInputRegistersHander(req)
+		resp, exc = modbusRTUPushDataCtl.ReadInputRegistersHander(req)
 	case modbusFCReadHoldingRegisters:
-		resp, exc = c.ReadReadHoldingRegistersHander(req)
+		resp, exc = modbusRTUPushDataCtl.ReadReadHoldingRegistersHander(req)
 	case modbusFCWriteSingleCoil:
-		resp, exc = c.WriteSingleCoilHander(req, qty)
+		resp, exc = modbusRTUPushDataCtl.WriteSingleCoilHander(req, qty)
 	case modbusFCWriteSingleRegister:
-		resp, exc = c.WriteSingleHoldingRegisterHander(req, qty)
+		resp, exc = modbusRTUPushDataCtl.WriteSingleHoldingRegisterHander(req, qty)
 	case modbusFCWriteMultipleRegisters:
 		if len(data) < 5 {
 			return nil
@@ -365,7 +365,7 @@ func (c *ModbusRTUPushDataCtl) handleRTUFrame(unit, fc byte, data []byte) []byte
 		for i := 0; i < int(qty); i++ {
 			values[i] = binary.BigEndian.Uint16(data[5+i*2 : 7+i*2])
 		}
-		resp, exc = c.WriteMupRegisterHander(req, values)
+		resp, exc = modbusRTUPushDataCtl.WriteMupRegisterHander(req, values)
 	default:
 		exc = modbusExcIllegalFunction
 	}
@@ -383,16 +383,20 @@ type serialNetConn struct {
 	port *serial.Port
 }
 
-func (s *serialNetConn) Read(p []byte) (int, error)         { return s.port.Read(p) }
-func (s *serialNetConn) Write(p []byte) (int, error)        { return s.port.Write(p) }
-func (s *serialNetConn) Close() error                       { return s.port.Close() }
-func (s *serialNetConn) LocalAddr() net.Addr                { return serialAddr("local") }
-func (s *serialNetConn) RemoteAddr() net.Addr               { return serialAddr("remote") }
-func (s *serialNetConn) SetDeadline(t time.Time) error      { return nil }
-func (s *serialNetConn) SetReadDeadline(t time.Time) error  { return nil }
-func (s *serialNetConn) SetWriteDeadline(t time.Time) error { return nil }
+func (serialNetConn2 *serialNetConn) Read(payload []byte) (int, error) {
+	return serialNetConn2.port.Read(payload)
+}
+func (serialNetConn2 *serialNetConn) Write(payload []byte) (int, error) {
+	return serialNetConn2.port.Write(payload)
+}
+func (serialNetConn2 *serialNetConn) Close() error                               { return serialNetConn2.port.Close() }
+func (serialNetConn2 *serialNetConn) LocalAddr() net.Addr                        { return serialAddr("local") }
+func (serialNetConn2 *serialNetConn) RemoteAddr() net.Addr                       { return serialAddr("remote") }
+func (serialNetConn2 *serialNetConn) SetDeadline(timestamp time.Time) error      { return nil }
+func (serialNetConn2 *serialNetConn) SetReadDeadline(timestamp time.Time) error  { return nil }
+func (serialNetConn2 *serialNetConn) SetWriteDeadline(timestamp time.Time) error { return nil }
 
 type serialAddr string
 
-func (a serialAddr) Network() string { return "serial" }
-func (a serialAddr) String() string  { return string(a) }
+func (serialAddr2 serialAddr) Network() string { return "serial" }
+func (serialAddr2 serialAddr) String() string  { return string(serialAddr2) }

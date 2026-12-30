@@ -20,10 +20,10 @@ func validateUpstreamIEC104Frame(body []byte) error {
 }
 
 // upstreamWendy104Defaults 读取 wendy512/iec104 默认规约参数（k/w/t3）。
-func upstreamWendy104Defaults() (k, w uint16, idle time.Duration) {
-	s := wclient.NewSettings()
-	if s == nil || s.Cfg104 == nil {
+func upstreamWendy104Defaults() (count, count2 uint16, idle time.Duration) {
+	value := wclient.NewSettings()
+	if value == nil || value.Cfg104 == nil {
 		return defaultK, defaultW, defaultTestInterval
 	}
-	return s.Cfg104.SendUnAckLimitK, s.Cfg104.RecvUnAckLimitW, s.Cfg104.IdleTimeout3
+	return value.Cfg104.SendUnAckLimitK, value.Cfg104.RecvUnAckLimitW, value.Cfg104.IdleTimeout3
 }

@@ -9,8 +9,8 @@ import (
 )
 
 // V4L2 四字符码构造：v4l2_fourcc(a,b,c,d)。
-func v4l2FourCC(a, b, c, d byte) uint32 {
-	return uint32(a) | uint32(b)<<8 | uint32(c)<<16 | uint32(d)<<24
+func v4l2FourCC(data, data2, data3, data4 byte) uint32 {
+	return uint32(data) | uint32(data2)<<8 | uint32(data3)<<16 | uint32(data4)<<24
 }
 
 const (
@@ -45,8 +45,8 @@ type v4l2Format struct {
 }
 
 // Pix 返回联合体中的 v4l2_pix_format 视图。
-func (f *v4l2Format) Pix() *v4l2PixFormat {
-	return (*v4l2PixFormat)(unsafe.Pointer(&f.Fmt[0]))
+func (v4l2Format2 *v4l2Format) Pix() *v4l2PixFormat {
+	return (*v4l2PixFormat)(unsafe.Pointer(&v4l2Format2.Fmt[0]))
 }
 
 // v4l2FmtTypeVideoCapture 为 V4L2_BUF_TYPE_VIDEO_CAPTURE。
@@ -137,8 +137,8 @@ func makeV4L2BufABI(count uint32) v4l2RequestBuffers {
 
 // cstr 读取固定长度 C 字符数组直到 NUL。
 func cstr(buf []byte) string {
-	for i, b := range buf {
-		if b == 0 {
+	for i, value := range buf {
+		if value == 0 {
 			return string(buf[:i])
 		}
 	}

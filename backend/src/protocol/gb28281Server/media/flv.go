@@ -37,9 +37,9 @@ type FLVWriter struct {
 }
 
 // NewFLVWriter 创建 FLV 封装器（写入时自动带 FLV header 与 PreviousTagSize0）。
-func NewFLVWriter(w io.Writer) *FLVWriter {
+func NewFLVWriter(writer io.Writer) *FLVWriter {
 	hdr := []byte{flvSig0, flvSig1, flvSig2, flvVer, flvFlagsA | flvFlagsV, 0, 0, 0, 9}
-	return &FLVWriter{w: w, header: hdr}
+	return &FLVWriter{w: writer, header: hdr}
 }
 
 // WriteHeader 写入 FLV 文件头，幂等。
@@ -163,15 +163,15 @@ func (fw *FLVWriter) writeVideo(codec byte, data []byte, tsMs uint32) error {
 func buildAVCSequence(annexb []byte) ([]byte, error) {
 	nalus := splitAnnexB(annexb)
 	var sps, pps []byte
-	for _, n := range nalus {
-		if len(n) < 2 {
+	for _, value := range nalus {
+		if len(value) < 2 {
 			continue
 		}
-		switch n[0] & 0x1F {
+		switch value[0] & 0x1F {
 		case 7:
-			sps = n
+			sps = value
 		case 8:
-			pps = n
+			pps = value
 		}
 	}
 	if sps == nil || pps == nil {
@@ -191,17 +191,17 @@ func buildAVCSequence(annexb []byte) ([]byte, error) {
 func buildHEVCSequence(annexb []byte) ([]byte, error) {
 	nalus := splitAnnexB(annexb)
 	var vps, sps, pps []byte
-	for _, n := range nalus {
-		if len(n) < 2 {
+	for _, value := range nalus {
+		if len(value) < 2 {
 			continue
 		}
-		switch (n[0] >> 1) & 0x3F {
+		switch (value[0] >> 1) & 0x3F {
 		case 32:
-			vps = n
+			vps = value
 		case 33:
-			sps = n
+			sps = value
 		case 34:
-			pps = n
+			pps = value
 		}
 	}
 	if vps == nil || sps == nil || pps == nil {
@@ -236,14 +236,14 @@ func splitAnnexB(data []byte) [][]byte {
 	i := 0
 	start := -1
 	for i < len(data) {
-		n, ok := findStartCode(data[i:])
+		value, ok := findStartCode(data[i:])
 		if !ok {
 			break
 		}
 		if start >= 0 {
 			out = append(out, data[start:i])
 		}
-		i += n
+		i += value
 		start = i
 	}
 	if start >= 0 && start < len(data) {
@@ -265,15 +265,15 @@ func findStartCode(data []byte) (int, bool) {
 
 // isKeyFrame 判断 H264/H265 Annex-B 帧是否包含 IDR/IRAP（关键帧）。
 func isKeyFrame(data []byte) bool {
-	for _, n := range splitAnnexB(data) {
-		if len(n) < 2 {
+	for _, value := range splitAnnexB(data) {
+		if len(value) < 2 {
 			continue
 		}
-		if n[0]&0x1F == 5 { // H264 IDR
+		if value[0]&0x1F == 5 { // H264 IDR
 			return true
 		}
-		t := (n[0] >> 1) & 0x3F // H265
-		if (t >= 16 && t <= 21) || t == 32 {
+		value2 := (value[0] >> 1) & 0x3F // H265
+		if (value2 >= 16 && value2 <= 21) || value2 == 32 {
 			return true
 		}
 	}

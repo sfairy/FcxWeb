@@ -62,7 +62,7 @@ const (
 type Writer struct{}
 
 // Printf 以格式化方式输出历史数据写入日志。
-func (w *Writer) Printf(format string, args ...interface{}) {
+func (writer *Writer) Printf(format string, args ...interface{}) {
 	if format == "" {
 		return
 	}
@@ -71,8 +71,8 @@ func (w *Writer) Printf(format string, args ...interface{}) {
 
 // defaultWorkerCount 默认写协程数（符号 defaultHistoryWriteWorkerCount）
 func defaultHistoryWriteWorkerCount() int {
-	if n := config.AppInt("historywritecount", 0); n > 0 {
-		return n
+	if value := config.AppInt("historywritecount", 0); value > 0 {
+		return value
 	}
 	return 2
 }
@@ -310,12 +310,12 @@ func loadPointMeta(db *gorm.DB, deviceUUID, pointUUID string) pointMeta {
 	if err := db.Where("uuid = ?", pointUUID).Find(&points).Error; err != nil || len(points) == 0 {
 		return meta
 	}
-	p := points[0]
-	meta.projectUUID = p.ProjectUuid
-	meta.deviceName = p.DeviceName
-	meta.dataName = p.Name
-	meta.unit = p.DataUnit
-	if deviceUUID != "" && deviceUUID != p.DeviceUuid {
+	item := points[0]
+	meta.projectUUID = item.ProjectUuid
+	meta.deviceName = item.DeviceName
+	meta.dataName = item.Name
+	meta.unit = item.DataUnit
+	if deviceUUID != "" && deviceUUID != item.DeviceUuid {
 		var devices []*models.DevicesModel
 		if err := db.Where("uuid = ?", deviceUUID).Find(&devices).Error; err == nil && len(devices) > 0 {
 			meta.deviceName = devices[0].Name
@@ -458,7 +458,7 @@ func writeClickHouseHistoryData(batch *historyBatch) error {
 		return insertHistoryData(batch.records)
 	}
 	_ = conn.Exec(ctx, `CREATE TABLE IF NOT EXISTS devices_history_data_list (record_time DateTime, project_uuid String, device_uuid String, device_name String, data_uuid String, data_name String, data_value String, data_unit String) ENGINE = MergeTree ORDER BY (device_uuid, data_uuid, record_time)`)
-	b, err := conn.PrepareBatch(ctx, "INSERT INTO devices_history_data_list (record_time, project_uuid, device_uuid, device_name, data_uuid, data_name, data_value, data_unit)")
+	value, err := conn.PrepareBatch(ctx, "INSERT INTO devices_history_data_list (record_time, project_uuid, device_uuid, device_name, data_uuid, data_name, data_value, data_unit)")
 	if err != nil {
 		log.Printf("[historydata] ClickHouse prepare 失败: %v，%d 条历史降级内置 sqlite", err, len(batch.records))
 		return insertHistoryData(batch.records)
@@ -468,7 +468,7 @@ func writeClickHouseHistoryData(batch *historyBatch) error {
 		if rec == nil {
 			continue
 		}
-		if err := b.Append(rec.RecordTime, rec.ProjectUUID, rec.DeviceUUID, rec.DeviceName, rec.DataUUID, rec.DataName, rec.DataValue, rec.DataUnit); err != nil {
+		if err := value.Append(rec.RecordTime, rec.ProjectUUID, rec.DeviceUUID, rec.DeviceName, rec.DataUUID, rec.DataName, rec.DataValue, rec.DataUnit); err != nil {
 			log.Printf("[historydata] ClickHouse append 失败: %v，%d 条历史降级内置 sqlite", err, len(batch.records))
 			written = -1
 			break
@@ -478,7 +478,7 @@ func writeClickHouseHistoryData(batch *historyBatch) error {
 	if written < 0 {
 		return insertHistoryData(batch.records)
 	}
-	if err := b.Send(); err != nil {
+	if err := value.Send(); err != nil {
 		log.Printf("[historydata] ClickHouse 提交失败: %v，%d 条历史降级内置 sqlite", err, len(batch.records))
 		return insertHistoryData(batch.records)
 	}
@@ -487,8 +487,8 @@ func writeClickHouseHistoryData(batch *historyBatch) error {
 
 // envOr 返回环境变量或默认值。
 func envOr(key, def string) string {
-	if v := strings.TrimSpace(os.Getenv(key)); v != "" {
-		return v
+	if text := strings.TrimSpace(os.Getenv(key)); text != "" {
+		return text
 	}
 	return def
 }
@@ -598,8 +598,8 @@ func insertIdempotentHistoryRows(records []*common.HistoryDataRecord) error {
 
 // effectiveHistoryWriteBatchSize 单批插入条数
 func effectiveHistoryWriteBatchSize() int {
-	if n := config.AppInt("historywritebatchsize", 0); n > 0 {
-		return n
+	if value := config.AppInt("historywritebatchsize", 0); value > 0 {
+		return value
 	}
 	return 500
 }
@@ -632,11 +632,11 @@ func quarantineHistoryQueueEntry(records []*common.HistoryDataRecord) {
 
 // historyWriteRetryDelay 第 attempt 次重试的退避时长
 func historyWriteRetryDelay(attempt int) time.Duration {
-	d := time.Duration(attempt) * 5 * time.Second
-	if d > time.Minute {
-		d = time.Minute
+	value := time.Duration(attempt) * 5 * time.Second
+	if value > time.Minute {
+		value = time.Minute
 	}
-	return d
+	return value
 }
 
 // dispatchPostgresRetryBatches 重排到期批次（周期任务入口）
@@ -644,12 +644,12 @@ func dispatchPostgresRetryBatches() {
 	now := time.Now()
 	historyRetryMu.Lock()
 	var due []*historyBatch
-	for k, b := range historyRetry {
-		if now.Before(b.next) {
+	for key, value := range historyRetry {
+		if now.Before(value.next) {
 			continue
 		}
-		delete(historyRetry, k)
-		due = append(due, b)
+		delete(historyRetry, key)
+		due = append(due, value)
 	}
 	historyRetryMu.Unlock()
 	if len(due) == 0 {
@@ -921,9 +921,9 @@ func configureHistorySQLPool() {
 
 // parseClickHouseWriteTimeout 解析 ClickHouse 写超时配置
 func parseClickHouseWriteTimeout() time.Duration {
-	if v := config.AppString("clickhousewritetimeout", ""); v != "" {
-		if d, err := time.ParseDuration(v); err == nil && d > 0 {
-			return d
+	if value := config.AppString("clickhousewritetimeout", ""); value != "" {
+		if value2, err := time.ParseDuration(value); err == nil && value2 > 0 {
+			return value2
 		}
 	}
 	return 10 * time.Second
@@ -1016,8 +1016,8 @@ func quoteHistoryIdentifier(name string) string {
 }
 
 // formatTDengineTimestamp 格式化 TDengine 时间戳（毫秒）
-func formatTDengineTimestamp(t time.Time) string {
-	return strconv.FormatInt(t.UnixNano()/int64(time.Millisecond), 10)
+func formatTDengineTimestamp(timestamp time.Time) string {
+	return strconv.FormatInt(timestamp.UnixNano()/int64(time.Millisecond), 10)
 }
 
 // ---------------- 远端（PG/ClickHouse）写入变体：驱动缺失，降级本地 ----------------
@@ -1100,9 +1100,9 @@ func recordHistoryScanBatch(cursor *historyScanCursor, from, to time.Time, writt
 func dispatchHistoryDbRange(from, to time.Time, batchSize int) int {
 	cursor := &historyScanCursor{last: from}
 	ranges := cursor.scanRange(from, to, batchSize)
-	for _, r := range ranges {
+	for _, value := range ranges {
 		// 区间级派发：由扫描侧按区间补齐记录后入队（当前无补扫数据源时直接确认）
-		recordHistoryScanBatch(cursor, r[0], r[1], 0)
+		recordHistoryScanBatch(cursor, value[0], value[1], 0)
 	}
 	return len(ranges)
 }

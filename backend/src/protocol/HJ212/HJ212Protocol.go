@@ -87,15 +87,15 @@ func HJ212GatherStart() {
 			ctx := gatherCtx(ch)
 			ctl.mu.Lock()
 			devs := make([]*HJ212DeviceInfo, 0, len(ctl.Devices))
-			for _, d := range ctl.Devices {
-				devs = append(devs, d)
+			for _, value := range ctl.Devices {
+				devs = append(devs, value)
 			}
 			ctl.mu.Unlock()
 			if len(devs) == 0 {
 				devs = []*HJ212DeviceInfo{{MN: "dev", PW: defaultHJ212Password()}}
 			}
-			for _, d := range devs {
-				go ctl.HJ212DevicePthread(ctx, d)
+			for _, value2 := range devs {
+				go ctl.HJ212DevicePthread(ctx, value2)
 			}
 		}()
 	})
@@ -113,8 +113,8 @@ func defaultHJ212Password() string {
 
 // defaultHJ212ListenAddr HJ212 TCP 接入默认监听地址。
 func defaultHJ212ListenAddr() string {
-	if a := hj212ListenAddr(); a != "" {
-		return a
+	if value := hj212ListenAddr(); value != "" {
+		return value
 	}
 	return ":9801"
 }
@@ -155,9 +155,9 @@ func hj212RuntimeEvent(device string, online bool) {
 }
 
 // str2bytes 将字符串转为字节切片（空串返回 nil）。
-func str2bytes(s string) []byte {
-	if s == "" {
+func str2bytes(text string) []byte {
+	if text == "" {
 		return nil
 	}
-	return []byte(s)
+	return []byte(text)
 }

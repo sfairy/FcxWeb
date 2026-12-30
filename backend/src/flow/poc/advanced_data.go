@@ -10,7 +10,7 @@ import (
 )
 
 // formatFloat 以最短精度格式化浮点数。
-func formatFloat(v float64) string { return strconv.FormatFloat(v, 'f', -1, 64) }
+func formatFloat(count float64) string { return strconv.FormatFloat(count, 'f', -1, 64) }
 
 // NewDefinition 构建流程定义骨架（节点列表 + 连线）。
 func NewDefinition(name string, nodes []string) map[string]interface{} {
@@ -24,12 +24,12 @@ func NewDefinition(name string, nodes []string) map[string]interface{} {
 // ComponentForms 返回高级节点的可配置表单元数据（键为节点类型）。
 func ComponentForms() map[string][]string {
 	forms := map[string][]string{}
-	for _, t := range []string{
+	for _, value := range []string{
 		"realtimeAlarm", "historyAlarm", "alarmAction", "changeFilter", "dataQuality",
 		"derivedDataOutput", "deviceBatchOutput", "deviceStatusInput", "historyData",
 		"historyStats", "windowAggregate", "staleDetector", "writeAndConfirm",
 	} {
-		forms[t] = []string{"data_key", "expression", "threshold", "output_key"}
+		forms[value] = []string{"data_key", "expression", "threshold", "output_key"}
 	}
 	addAdvancedComponentForms(forms)
 	return forms
@@ -41,8 +41,8 @@ func aggregateGroupKey(msg Message, groupBy []string) string {
 		return msg.Key
 	}
 	parts := make([]string, 0, len(groupBy))
-	for _, g := range groupBy {
-		switch strings.ToLower(g) {
+	for _, value := range groupBy {
+		switch strings.ToLower(value) {
 		case "key", "":
 			parts = append(parts, msg.Key)
 		case "datatype", "data_type":
@@ -50,8 +50,8 @@ func aggregateGroupKey(msg Message, groupBy []string) string {
 		case "node":
 			parts = append(parts, msg.NodeID)
 		default:
-			if v, ok := msg.Payload[g]; ok {
-				parts = append(parts, toFirstString(v))
+			if item, ok := msg.Payload[value]; ok {
+				parts = append(parts, toFirstString(item))
 			}
 		}
 	}
@@ -69,13 +69,13 @@ func calculateWindowStats(values []float64) map[string]float64 {
 		return out
 	}
 	sum, min, max := 0.0, values[0], values[0]
-	for _, v := range values {
-		sum += v
-		if v < min {
-			min = v
+	for _, value := range values {
+		sum += value
+		if value < min {
+			min = value
 		}
-		if v > max {
-			max = v
+		if value > max {
+			max = value
 		}
 	}
 	out["sum"] = sum
@@ -95,9 +95,9 @@ func calculateHistoryStats(values []float64) map[string]float64 {
 	}
 	avg := stats["avg"]
 	var acc float64
-	for _, v := range values {
-		d := v - avg
-		acc += d * d
+	for _, value := range values {
+		value2 := value - avg
+		acc += value2 * value2
 	}
 	variance := acc / float64(len(values)-1)
 	stats["variance"] = variance
@@ -106,13 +106,13 @@ func calculateHistoryStats(values []float64) map[string]float64 {
 }
 
 // sqrt 牛顿迭代求平方根（避免额外依赖 math 之外的工具）。
-func sqrt(x float64) float64 {
-	if x <= 0 {
+func sqrt(count float64) float64 {
+	if count <= 0 {
 		return 0
 	}
-	guess := x
+	guess := count
 	for i := 0; i < 32; i++ {
-		next := (guess + x/guess) / 2
+		next := (guess + count/guess) / 2
 		if next == guess {
 			break
 		}
@@ -127,15 +127,15 @@ func configuredDataUUIDs(cfg map[string]interface{}) []string {
 	if cfg == nil {
 		return out
 	}
-	if v, ok := cfg["data_uuids"].([]interface{}); ok {
-		for _, item := range v {
-			if s := toFirstString(item); s != "" {
-				out = append(out, s)
+	if items, ok := cfg["data_uuids"].([]interface{}); ok {
+		for _, item := range items {
+			if value := toFirstString(item); value != "" {
+				out = append(out, value)
 			}
 		}
 	}
-	if v, ok := cfg["data_key"].(string); ok && v != "" {
-		out = append(out, v)
+	if text, ok := cfg["data_key"].(string); ok && text != "" {
+		out = append(out, text)
 	}
 	return out
 }
@@ -153,19 +153,19 @@ func messagePointKey(msg Message) string {
 	if msg.Key != "" {
 		return msg.Key
 	}
-	if v, ok := messagePayload(msg)["point_key"].(string); ok {
-		return v
+	if text, ok := messagePayload(msg)["point_key"].(string); ok {
+		return text
 	}
-	if v, ok := messagePayload(msg)["muid"].(string); ok {
-		return v
+	if text2, ok := messagePayload(msg)["muid"].(string); ok {
+		return text2
 	}
 	return ""
 }
 
 // payloadTimestamp 从负载中提取时间戳，缺失时返回消息时间。
 func payloadTimestamp(msg Message) time.Time {
-	if t, ok := messagePayload(msg)["timestamp"].(string); ok && t != "" {
-		if parsed, err := time.Parse(time.RFC3339, t); err == nil {
+	if text, ok := messagePayload(msg)["timestamp"].(string); ok && text != "" {
+		if parsed, err := time.Parse(time.RFC3339, text); err == nil {
 			return parsed
 		}
 	}
@@ -182,62 +182,62 @@ func replaceMessageData(msg Message, value string) Message {
 }
 
 // toFloat64 将任意负载值转换为 float64。
-func toFloat64(v interface{}) (float64, bool) {
-	switch t := v.(type) {
+func toFloat64(value interface{}) (float64, bool) {
+	switch value2 := value.(type) {
 	case float64:
-		return t, true
+		return value2, true
 	case float32:
-		return float64(t), true
+		return float64(value2), true
 	case int:
-		return float64(t), true
+		return float64(value2), true
 	case int64:
-		return float64(t), true
+		return float64(value2), true
 	case string:
-		return parseLooseFloat(t)
+		return parseLooseFloat(value2)
 	default:
 		return 0, false
 	}
 }
 
 // parseLooseFloat 宽松解析浮点串（去空白与百分号）。
-func parseLooseFloat(s string) (float64, bool) {
-	s = strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(s), "%"))
-	if s == "" {
+func parseLooseFloat(text string) (float64, bool) {
+	text = strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(text), "%"))
+	if text == "" {
 		return 0, false
 	}
-	f, err := strconv.ParseFloat(s, 64)
+	number, err := strconv.ParseFloat(text, 64)
 	if err != nil {
 		return 0, false
 	}
-	return f, true
+	return number, true
 }
 
 // firstString 取首个非空字符串。
 func firstString(values ...string) string {
-	for _, v := range values {
-		if strings.TrimSpace(v) != "" {
-			return v
+	for _, value := range values {
+		if strings.TrimSpace(value) != "" {
+			return value
 		}
 	}
 	return ""
 }
 
 // toFirstString 将负载值转为字符串。
-func toFirstString(v interface{}) string {
-	switch t := v.(type) {
+func toFirstString(value interface{}) string {
+	switch value2 := value.(type) {
 	case string:
-		return t
+		return value2
 	case float64:
-		return formatFloat(t)
+		return formatFloat(value2)
 	case bool:
-		if t {
+		if value2 {
 			return "1"
 		}
 		return "0"
 	case nil:
 		return ""
 	default:
-		return strings.TrimSpace(fmt.Sprint(v))
+		return strings.TrimSpace(fmt.Sprint(value))
 	}
 }
 
@@ -246,16 +246,16 @@ func firstValue(msg Message) string {
 	if msg.Value != "" {
 		return msg.Value
 	}
-	if v, ok := messagePayload(msg)["value"]; ok {
-		return toFirstString(v)
+	if item, ok := messagePayload(msg)["value"]; ok {
+		return toFirstString(item)
 	}
 	return ""
 }
 
 // containsString 判断列表中是否含指定项（忽略大小写与空白）。
 func containsString(list []string, target string) bool {
-	for _, s := range list {
-		if strings.EqualFold(strings.TrimSpace(s), strings.TrimSpace(target)) {
+	for _, value := range list {
+		if strings.EqualFold(strings.TrimSpace(value), strings.TrimSpace(target)) {
 			return true
 		}
 	}
@@ -264,9 +264,9 @@ func containsString(list []string, target string) bool {
 
 // selectFormField 按字段名从表单元数据中挑选字段，缺失时返回首个。
 func selectFormField(fields []string, name string) string {
-	for _, f := range fields {
-		if strings.EqualFold(f, name) {
-			return f
+	for _, value := range fields {
+		if strings.EqualFold(value, name) {
+			return value
 		}
 	}
 	if len(fields) > 0 {
@@ -288,12 +288,12 @@ func validateDataPointBinding(msg Message) error {
 
 // confirmFeedbackValue 从确认消息中提取反馈值。
 func confirmFeedbackValue(msg Message) (string, bool) {
-	v, ok := messagePayload(msg)["actual_value"]
+	item, ok := messagePayload(msg)["actual_value"]
 	if !ok {
 		return firstValue(msg), msg.Value != ""
 	}
-	s := toFirstString(v)
-	return s, s != ""
+	value := toFirstString(item)
+	return value, value != ""
 }
 
 // confirmedValue 判断确认消息中的回读值是否与期望值一致。
@@ -307,31 +307,31 @@ func confirmedValue(msg Message, expected, tolerance string) bool {
 
 // ValuesMatchFloat 数值/字符串宽松比较（供 poc 内部使用）。
 func ValuesMatchFloat(expected, actual, tolerance string) bool {
-	e := strings.TrimSpace(expected)
-	a := strings.TrimSpace(actual)
-	if e == a {
+	text := strings.TrimSpace(expected)
+	text2 := strings.TrimSpace(actual)
+	if text == text2 {
 		return true
 	}
-	ev, eok := toFloat64(e)
-	av, aok := toFloat64(a)
+	ev, eok := toFloat64(text)
+	av, aok := toFloat64(text2)
 	if !eok || !aok {
 		return false
 	}
 	tol := 1e-9
-	if t, ok := toFloat64(strings.TrimSpace(tolerance)); ok {
-		tol = t
+	if value, ok := toFloat64(strings.TrimSpace(tolerance)); ok {
+		tol = value
 	}
-	d := ev - av
-	if d < 0 {
-		d = -d
+	value2 := ev - av
+	if value2 < 0 {
+		value2 = -value2
 	}
-	return d <= tol
+	return value2 <= tol
 }
 
 // deviceWriteFromMessage 从消息中解析设备写入指令（device/point/value）。
 func deviceWriteFromMessage(msg Message) (deviceKey, pointKey, value string, ok bool) {
-	p := messagePayload(msg)
-	deviceKey = toFirstString(p["device_key"])
+	value2 := messagePayload(msg)
+	deviceKey = toFirstString(value2["device_key"])
 	if deviceKey == "" {
 		deviceKey = msg.Key
 	}

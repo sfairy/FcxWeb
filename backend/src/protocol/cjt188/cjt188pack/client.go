@@ -54,55 +54,55 @@ func NewClient() *client {
 }
 
 // SetConnect 设置连接建立方式。
-func (c *client) SetConnect(fn func() (net.Conn, error)) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.connectFn = fn
+func (client2 *client) SetConnect(fn func() (net.Conn, error)) {
+	client2.mu.Lock()
+	defer client2.mu.Unlock()
+	client2.connectFn = fn
 }
 
 // SetBeforeCode 设置在发送前插入的前导码（0 表示不插入）。
-func (c *client) SetBeforeCode(b byte) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.before = b
+func (client2 *client) SetBeforeCode(data byte) {
+	client2.mu.Lock()
+	defer client2.mu.Unlock()
+	client2.before = data
 }
 
 // SetTCPTimeout 设置读写超时。
-func (c *client) SetTCPTimeout(read, write time.Duration) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.readTO = read
-	c.writeTO = write
+func (client2 *client) SetTCPTimeout(read, write time.Duration) {
+	client2.mu.Lock()
+	defer client2.mu.Unlock()
+	client2.readTO = read
+	client2.writeTO = write
 }
 
 // SetLogProvider 设置日志后端与级别。
-func (c *client) SetLogProvider(p LogProvider, mode byte) {
-	if c.log == nil {
-		c.log = globalLogger
+func (client2 *client) SetLogProvider(logProvider LogProvider, mode byte) {
+	if client2.log == nil {
+		client2.log = globalLogger
 	}
-	c.log.SetLogProvider(p, mode)
+	client2.log.SetLogProvider(logProvider, mode)
 }
 
 // LogMode 返回当前日志级别。
-func (c *client) LogMode() byte {
-	if c.log == nil {
+func (client2 *client) LogMode() byte {
+	if client2.log == nil {
 		return logModeOff
 	}
-	return c.log.LogMode()
+	return client2.log.LogMode()
 }
 
 // setSerialConfig 应用串口配置（RTU 模式）。
-func (c *client) setSerialConfig(cfg *serialConfig) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.serial = newSerialPort(cfg)
+func (client2 *client) setSerialConfig(cfg *serialConfig) {
+	client2.mu.Lock()
+	defer client2.mu.Unlock()
+	client2.serial = newSerialPort(cfg)
 }
 
 // Connect 建立连接。
-func (c *client) Connect() error {
-	c.mu.Lock()
-	fn := c.connectFn
-	c.mu.Unlock()
+func (client2 *client) Connect() error {
+	client2.mu.Lock()
+	fn := client2.connectFn
+	client2.mu.Unlock()
 	if fn == nil {
 		return errNotConnected
 	}
@@ -110,93 +110,93 @@ func (c *client) Connect() error {
 	if err != nil {
 		return err
 	}
-	c.mu.Lock()
-	c.conn = conn
-	c.closed = false
-	c.mu.Unlock()
+	client2.mu.Lock()
+	client2.conn = conn
+	client2.closed = false
+	client2.mu.Unlock()
 	return nil
 }
 
 // close 关闭底层连接并标记。
-func (c *client) close() error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.conn == nil {
+func (client2 *client) close() error {
+	client2.mu.Lock()
+	defer client2.mu.Unlock()
+	if client2.conn == nil {
 		return nil
 	}
-	err := c.conn.Close()
-	c.conn = nil
-	c.closed = true
+	err := client2.conn.Close()
+	client2.conn = nil
+	client2.closed = true
 	return err
 }
 
 // Close 关闭客户端。
-func (c *client) Close() error { return c.close() }
+func (client2 *client) Close() error { return client2.close() }
 
 // isConnected 返回连接是否可用（内部使用）。
-func (c *client) isConnected() bool {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	return c.conn != nil && !c.closed
+func (client2 *client) isConnected() bool {
+	client2.mu.Lock()
+	defer client2.mu.Unlock()
+	return client2.conn != nil && !client2.closed
 }
 
 // IsConnected 返回连接是否可用。
-func (c *client) IsConnected() bool { return c.isConnected() }
+func (client2 *client) IsConnected() bool { return client2.isConnected() }
 
 // SendRawFrame 原样写出帧（不做前缀封装）。
-func (c *client) SendRawFrame(b []byte) (int, error) {
-	c.mu.Lock()
-	conn, to := c.conn, c.writeTO
-	c.mu.Unlock()
+func (client2 *client) SendRawFrame(payload []byte) (int, error) {
+	client2.mu.Lock()
+	conn, to := client2.conn, client2.writeTO
+	client2.mu.Unlock()
 	if conn == nil {
 		return 0, errNotConnected
 	}
 	_ = to
-	return conn.Write(b)
+	return conn.Write(payload)
 }
 
 // Send 写出经前缀封装后的帧。
-func (c *client) Send(p *Protocol) (int, error) {
-	c.mu.Lock()
-	pre, before := c.prefix, c.before
-	c.mu.Unlock()
-	frame := p.Encode()
+func (client2 *client) Send(protocol *Protocol) (int, error) {
+	client2.mu.Lock()
+	pre, before := client2.prefix, client2.before
+	client2.mu.Unlock()
+	frame := protocol.Encode()
 	if before != 0 {
 		frame = append([]byte{before}, frame...)
 	}
-	return c.SendRawFrame(pre.EncodePrefix(frame))
+	return client2.SendRawFrame(pre.EncodePrefix(frame))
 }
 
 // SendAndRead 发送请求并等待一帧响应。
-func (c *client) SendAndRead(p *Protocol) ([]byte, error) {
-	if _, err := c.Send(p); err != nil {
+func (client2 *client) SendAndRead(protocol *Protocol) ([]byte, error) {
+	if _, err := client2.Send(protocol); err != nil {
 		return nil, err
 	}
-	return c.ReadRawFrame()
+	return client2.ReadRawFrame()
 }
 
 // SendRawFrameAndRead 发送原始帧并等待响应帧。
-func (c *client) SendRawFrameAndRead(b []byte) ([]byte, error) {
-	if _, err := c.SendRawFrame(b); err != nil {
+func (client2 *client) SendRawFrameAndRead(payload []byte) ([]byte, error) {
+	if _, err := client2.SendRawFrame(payload); err != nil {
 		return nil, err
 	}
-	return c.ReadRawFrame()
+	return client2.ReadRawFrame()
 }
 
 // ReadRawFrame 读取一个完整原始帧。
-func (c *client) ReadRawFrame() ([]byte, error) {
-	c.mu.Lock()
-	conn := c.conn
-	c.mu.Unlock()
+func (client2 *client) ReadRawFrame() ([]byte, error) {
+	client2.mu.Lock()
+	conn := client2.conn
+	client2.mu.Unlock()
 	if conn == nil {
 		return nil, errNotConnected
 	}
 	buf := make([]byte, 256)
-	n, err := conn.Read(buf)
+	value, err := conn.Read(buf)
 	if err != nil {
 		return nil, err
 	}
-	frame, _, ok := findCjt188Frame(buf[:n])
+	frame, _, ok := findCjt188Frame(buf[:value])
 	if !ok {
 		return nil, errors.New("cjt188: incomplete frame")
 	}
@@ -204,8 +204,8 @@ func (c *client) ReadRawFrame() ([]byte, error) {
 }
 
 // Read 读取并解析一帧为协议对象。
-func (c *client) Read() (*Protocol, error) {
-	raw, err := c.ReadRawFrame()
+func (client2 *client) Read() (*Protocol, error) {
+	raw, err := client2.ReadRawFrame()
 	if err != nil {
 		return nil, err
 	}
@@ -213,12 +213,12 @@ func (c *client) Read() (*Protocol, error) {
 }
 
 // ReadWithBlock 阻塞读取直到收到完整帧或出错。
-func (c *client) ReadWithBlock(ctxDeadline time.Time) (*Protocol, error) {
+func (client2 *client) ReadWithBlock(ctxDeadline time.Time) (*Protocol, error) {
 	for time.Now().Before(ctxDeadline) {
-		if c.isConnected() {
-			p, err := c.Read()
+		if client2.isConnected() {
+			value, err := client2.Read()
 			if err == nil {
-				return p, nil
+				return value, nil
 			}
 		}
 		time.Sleep(10 * time.Millisecond)
@@ -227,8 +227,8 @@ func (c *client) ReadWithBlock(ctxDeadline time.Time) (*Protocol, error) {
 }
 
 // Broadcast 向所有已注册对端广播一帧（TCP 侧逐连接写出）。
-func (c *client) Broadcast(conns []net.Conn, p *Protocol) error {
-	frame := p.Encode()
+func (client2 *client) Broadcast(conns []net.Conn, protocol *Protocol) error {
+	frame := protocol.Encode()
 	for _, conn := range conns {
 		if conn == nil {
 			continue
@@ -245,13 +245,13 @@ func decodeProtocolFrame(raw []byte) (*Protocol, error) {
 	if err := validateCjt188Request(raw); err != nil {
 		return nil, err
 	}
-	p := &Protocol{}
-	copy(p.Addr[:], raw[1:1+cjt188AddrLen])
-	p.Ctrl = raw[1+cjt188AddrLen]
+	protocol := &Protocol{}
+	copy(protocol.Addr[:], raw[1:1+cjt188AddrLen])
+	protocol.Ctrl = raw[1+cjt188AddrLen]
 	dlen := int(raw[2+cjt188AddrLen])
-	p.Data = raw[3+cjt188AddrLen : 3+cjt188AddrLen+dlen]
-	p.Check = raw[3+cjt188AddrLen+dlen]
-	return p, nil
+	protocol.Data = raw[3+cjt188AddrLen : 3+cjt188AddrLen+dlen]
+	protocol.Check = raw[3+cjt188AddrLen+dlen]
+	return protocol, nil
 }
 
 // _ 保证 io 依赖用于流式实现兼容。

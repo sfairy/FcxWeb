@@ -25,13 +25,13 @@ func upstream61850Connect(addr string, timeout time.Duration) (io.Closer, bool, 
 	if timeout <= 0 {
 		timeout = 5 * time.Second
 	}
-	c := lib.NewIedClient(lib.ConnectTimeout(timeout), lib.RequestTimeout(timeout))
-	if err := c.Connect(host, port); err != nil {
+	value := lib.NewIedClient(lib.ConnectTimeout(timeout), lib.RequestTimeout(timeout))
+	if err := value.Connect(host, port); err != nil {
 		return nil, false, fmt.Errorf("iec61850: libiec61850 connect %s: %w", addr, err)
 	}
-	return closerFunc(func() error { c.Close(); return nil }), true, nil
+	return closerFunc(func() error { value.Close(); return nil }), true, nil
 }
 
 type closerFunc func() error
 
-func (f closerFunc) Close() error { return f() }
+func (closerFunc2 closerFunc) Close() error { return closerFunc2() }

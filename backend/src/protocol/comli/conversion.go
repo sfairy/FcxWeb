@@ -15,14 +15,14 @@ func applyConversion(value float64, expression string) float64 {
 	parts := strings.Split(expression, "*")
 	switch len(parts) {
 	case 1:
-		if k, err := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64); err == nil {
-			return value * k
+		if number, err := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64); err == nil {
+			return value * number
 		}
 	case 2:
-		k, err1 := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64)
-		b, err2 := strconv.ParseFloat(strings.TrimPrefix(strings.TrimSpace(parts[1]), "+"), 64)
+		number2, err1 := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64)
+		number3, err2 := strconv.ParseFloat(strings.TrimPrefix(strings.TrimSpace(parts[1]), "+"), 64)
 		if err1 == nil && err2 == nil {
-			return value*k + b
+			return value*number2 + number3
 		}
 	}
 	return value

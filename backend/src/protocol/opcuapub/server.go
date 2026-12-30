@@ -36,40 +36,40 @@ type publishNode struct {
 }
 
 // readCurrentValue 直接返回节点当前缓存值。
-func (n *publishNode) readCurrentValue() any {
-	if n == nil {
+func (publishNode2 *publishNode) readCurrentValue() any {
+	if publishNode2 == nil {
 		return nil
 	}
-	n.mu.RLock()
-	defer n.mu.RUnlock()
-	return n.value
+	publishNode2.mu.RLock()
+	defer publishNode2.mu.RUnlock()
+	return publishNode2.value
 }
 
 // readCurrentDataValue 返回当前值及其数据字符串形式：数值走 strconv，
 // 其它类型走 %v 格式化。
-func (n *publishNode) readCurrentDataValue() (any, string) {
-	v := n.readCurrentValue()
-	switch x := v.(type) {
+func (publishNode2 *publishNode) readCurrentDataValue() (any, string) {
+	value := publishNode2.readCurrentValue()
+	switch value2 := value.(type) {
 	case nil:
 		return nil, ""
 	case float64:
-		return v, strconv.FormatFloat(x, 'g', -1, 64)
+		return value, strconv.FormatFloat(value2, 'g', -1, 64)
 	case float32:
-		return v, strconv.FormatFloat(float64(x), 'g', -1, 32)
+		return value, strconv.FormatFloat(float64(value2), 'g', -1, 32)
 	case int64:
-		return v, strconv.FormatInt(x, 10)
+		return value, strconv.FormatInt(value2, 10)
 	case int:
-		return v, strconv.Itoa(x)
+		return value, strconv.Itoa(value2)
 	case uint64:
-		return v, strconv.FormatUint(x, 10)
+		return value, strconv.FormatUint(value2, 10)
 	case bool:
-		return v, strconv.FormatBool(x)
+		return value, strconv.FormatBool(value2)
 	case string:
-		return v, x
+		return value, value2
 	case time.Time:
-		return v, x.Format(time.RFC3339Nano)
+		return value, value2.Format(time.RFC3339Nano)
 	default:
-		return v, ""
+		return value, ""
 	}
 }
 
@@ -84,19 +84,19 @@ func RefreshPublishedNodes() {
 	snapshot := common.RealDataSnapshot()
 	publishedMu.RLock()
 	nodes := make([]*publishNode, 0, len(publishedTree))
-	for _, n := range publishedTree {
-		nodes = append(nodes, n)
+	for _, value := range publishedTree {
+		nodes = append(nodes, value)
 	}
 	publishedMu.RUnlock()
-	for _, n := range nodes {
-		v, found := snapshot[n.sourceKey]
+	for _, value2 := range nodes {
+		item, found := snapshot[value2.sourceKey]
 		if !found {
-			v, found = snapshot[n.nodeID]
+			item, found = snapshot[value2.nodeID]
 		}
 		if !found {
 			continue
 		}
-		updatePublishedNodeValue(n, v.Value, n.dataType)
+		updatePublishedNodeValue(value2, item.Value, value2.dataType)
 	}
 }
 
@@ -129,8 +129,8 @@ func buildServer() string {
 }
 
 // castValue 把任意值断言为目标数据类型值。
-func castValue(v any, dataType string) (any, bool) {
-	return normalizeOPCUAInput(v, dataType)
+func castValue(value any, dataType string) (any, bool) {
+	return normalizeOPCUAInput(value, dataType)
 }
 
 // fileExists 判断文件存在。
@@ -143,16 +143,16 @@ func fileExists(path string) bool {
 }
 
 // floatAsInt64 浮点转有符号 64 位（截断）。
-func floatAsInt64(f float64) int64 {
-	return int64(f)
+func floatAsInt64(count float64) int64 {
+	return int64(count)
 }
 
 // floatAsUint64 浮点转无符号 64 位（截断，负值归零）。
-func floatAsUint64(f float64) uint64 {
-	if f <= 0 {
+func floatAsUint64(count float64) uint64 {
+	if count <= 0 {
 		return 0
 	}
-	return uint64(f)
+	return uint64(count)
 }
 
 // generateServerCertificate 生成服务端证书（降级：返回空路径，日志提示）。
@@ -165,24 +165,24 @@ func generateServerCertificate(dir string) (string, string, error) {
 
 // getConfigBool 读配置布尔键。
 func getConfigBool(key string, def bool) bool {
-	v := strings.TrimSpace(getConfigValue(key))
-	if v == "" {
+	text := strings.TrimSpace(getConfigValue(key))
+	if text == "" {
 		return def
 	}
-	b, err := strconv.ParseBool(v)
+	value, err := strconv.ParseBool(text)
 	if err != nil {
 		return def
 	}
-	return b
+	return value
 }
 
 // getConfigString 读配置字符串键。
 func getConfigString(key string, def string) string {
-	v := strings.TrimSpace(getConfigValue(key))
-	if v == "" {
+	text := strings.TrimSpace(getConfigValue(key))
+	if text == "" {
 		return def
 	}
-	return v
+	return text
 }
 
 // getConfigValue 读原始配置值（app.conf）。
@@ -313,14 +313,14 @@ func mapIec61850DataType(dataType string) string { return mapDefaultDataType(dat
 
 // mapInitialValueForPublishData 发布数据初值映射。
 func mapInitialValueForPublishData(value, dataType string) any {
-	v, _ := normalizeOPCUAInput(value, dataType)
-	return v
+	value2, _ := normalizeOPCUAInput(value, dataType)
+	return value2
 }
 
 // mapInitialValueWithFins FINS 初值映射。
 func mapInitialValueWithFins(value string) any {
-	f, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
-	return f
+	number, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	return number
 }
 
 // mapModbusDataType Modbus 类型 → OPC UA 类型名。
@@ -342,67 +342,67 @@ func mapSnmpDataType(dataType string) string { return mapDefaultDataType(dataTyp
 func mapVirtualDataType(dataType string) string { return mapDefaultDataType(dataType) }
 
 // normalizeOPCUAInput 把输入值归一化到目标类型。
-func normalizeOPCUAInput(v any, dataType string) (any, bool) {
-	s := anyToString(v)
+func normalizeOPCUAInput(value any, dataType string) (any, bool) {
+	value2 := anyToString(value)
 	switch mapDefaultDataType(dataType) {
 	case "Boolean":
-		b, err := parseBool(s)
-		return b, err == nil
+		value3, err := parseBool(value2)
+		return value3, err == nil
 	case "SByte":
-		n, err := parseSByte(s)
-		return n, err == nil
+		value4, err := parseSByte(value2)
+		return value4, err == nil
 	case "Int16":
-		n, err := parseInt16(s)
-		return n, err == nil
+		value5, err := parseInt16(value2)
+		return value5, err == nil
 	case "UInt16":
-		n, err := parseUInt16(s)
-		return n, err == nil
+		value6, err := parseUInt16(value2)
+		return value6, err == nil
 	case "Int32":
-		n, err := parseInt32(s)
-		return n, err == nil
+		value7, err := parseInt32(value2)
+		return value7, err == nil
 	case "UInt32":
-		n, err := parseUInt32(s)
-		return n, err == nil
+		value8, err := parseUInt32(value2)
+		return value8, err == nil
 	case "Int64":
-		n, err := parseInt64(s)
-		return n, err == nil
+		value9, err := parseInt64(value2)
+		return value9, err == nil
 	case "UInt64":
-		n, err := parseUInt64(s)
-		return n, err == nil
+		value10, err := parseUInt64(value2)
+		return value10, err == nil
 	case "Float":
-		n, err := parseFloat32(s)
-		return n, err == nil
+		value11, err := parseFloat32(value2)
+		return value11, err == nil
 	case "Double":
-		n, err := parseFloat64(s)
-		return n, err == nil
+		value12, err := parseFloat64(value2)
+		return value12, err == nil
 	case "String":
-		return s, true
+		return value2, true
 	case "DateTime":
-		t, err := parseDateTime(s)
-		return t, err == nil
+		value13, err := parseDateTime(value2)
+		return value13, err == nil
 	}
-	return s, true
+	return value2, true
 }
 
 // anyToString 任意值转字符串。
-func anyToString(v any) string {
-	switch x := v.(type) {
+func anyToString(value any) string {
+	switch value2 := value.(type) {
 	case nil:
 		return ""
 	case string:
-		return x
+		return value2
 	case float64:
-		return strconv.FormatFloat(x, 'g', -1, 64)
+		return strconv.FormatFloat(value2, 'g', -1, 64)
 	case int:
-		return strconv.Itoa(x)
+		return strconv.Itoa(value2)
 	case int64:
-		return strconv.FormatInt(x, 10)
+		return strconv.FormatInt(value2, 10)
 	case uint64:
-		return strconv.FormatUint(x, 10)
+		return strconv.FormatUint(value2, 10)
 	case bool:
-		return strconv.FormatBool(x)
+		return strconv.FormatBool(value2)
 	}
-	return fmt.Sprintf("%v", v)
+	return fmt.Sprintf("%v", value)
 }
 
 // normalizeSecurityOption 归一化安全选项（无 uasc：仅支持 None）。
@@ -418,26 +418,26 @@ func normalizeWrittenValue(node *publishNode, value any) any {
 	if node == nil {
 		return value
 	}
-	v, _ := normalizeOPCUAInput(value, node.dataType)
-	return v
+	value2, _ := normalizeOPCUAInput(value, node.dataType)
+	return value2
 }
 
 // numericAsFloat64 数值转 float64。
-func numericAsFloat64(v any) float64 {
-	f, _ := strconv.ParseFloat(anyToString(v), 64)
-	return f
+func numericAsFloat64(value any) float64 {
+	number, _ := strconv.ParseFloat(anyToString(value), 64)
+	return number
 }
 
 // numericAsInt64 数值转 int64。
-func numericAsInt64(v any) int64 {
-	f, _ := strconv.ParseFloat(anyToString(v), 64)
-	return int64(f)
+func numericAsInt64(value any) int64 {
+	number, _ := strconv.ParseFloat(anyToString(value), 64)
+	return int64(number)
 }
 
 // numericAsUint64 数值转 uint64。
-func numericAsUint64(v any) uint64 {
-	f, _ := strconv.ParseFloat(anyToString(v), 64)
-	return floatAsUint64(f)
+func numericAsUint64(value any) uint64 {
+	number, _ := strconv.ParseFloat(anyToString(value), 64)
+	return floatAsUint64(number)
 }
 
 // numericCOMLIDataType COMLI 数值类型判定。
@@ -459,98 +459,98 @@ func isNumericType(dataType string) bool {
 }
 
 // parseBool 解析布尔。
-func parseBool(s string) (bool, error) {
-	s = strings.TrimSpace(strings.ToLower(s))
-	switch s {
+func parseBool(text string) (bool, error) {
+	text = strings.TrimSpace(strings.ToLower(text))
+	switch text {
 	case "1", "true", "on", "yes":
 		return true, nil
 	case "0", "false", "off", "no":
 		return false, nil
 	}
-	f, err := strconv.ParseFloat(s, 64)
+	number, err := strconv.ParseFloat(text, 64)
 	if err != nil {
 		return false, err
 	}
-	return f != 0, nil
+	return number != 0, nil
 }
 
 // parseBoolInput 解析布尔输入（失败按 false）。
-func parseBoolInput(v any) bool {
-	b, _ := parseBool(anyToString(v))
-	return b
+func parseBoolInput(value any) bool {
+	value2, _ := parseBool(anyToString(value))
+	return value2
 }
 
 // parseByte 解析单字节。
-func parseByte(s string) (int16, error) {
-	n, err := signedRange(s, math.MinInt8, math.MaxInt8)
-	return int16(n), err
+func parseByte(text string) (int16, error) {
+	value, err := signedRange(text, math.MinInt8, math.MaxInt8)
+	return int16(value), err
 }
 
 // parseDateTime 解析日期时间（RFC3339 或常见日期格式）。
-func parseDateTime(s string) (time.Time, error) {
-	s = strings.TrimSpace(s)
+func parseDateTime(text string) (time.Time, error) {
+	text = strings.TrimSpace(text)
 	for _, layout := range []string{time.RFC3339, "2006-01-02 15:04:05", "2006-01-02"} {
-		if t, err := time.Parse(layout, s); err == nil {
-			return t, nil
+		if timestamp, err := time.Parse(layout, text); err == nil {
+			return timestamp, nil
 		}
 	}
 	return time.Time{}, fmt.Errorf("opcuapub: invalid datetime")
 }
 
 // parseFloat32 解析 32 位浮点。
-func parseFloat32(s string) (float32, error) {
-	f, err := strconv.ParseFloat(strings.TrimSpace(s), 32)
-	return float32(f), err
+func parseFloat32(text string) (float32, error) {
+	number, err := strconv.ParseFloat(strings.TrimSpace(text), 32)
+	return float32(number), err
 }
 
 // parseFloat64 解析 64 位浮点。
-func parseFloat64(s string) (float64, error) {
-	return strconv.ParseFloat(strings.TrimSpace(s), 64)
+func parseFloat64(text string) (float64, error) {
+	return strconv.ParseFloat(strings.TrimSpace(text), 64)
 }
 
 // parseInt16 解析 16 位有符号。
-func parseInt16(s string) (int16, error) {
-	n, err := signedRange(s, math.MinInt16, math.MaxInt16)
-	return int16(n), err
+func parseInt16(text string) (int16, error) {
+	value, err := signedRange(text, math.MinInt16, math.MaxInt16)
+	return int16(value), err
 }
 
 // parseInt32 解析 32 位有符号。
-func parseInt32(s string) (int32, error) {
-	n, err := signedRange(s, math.MinInt32, math.MaxInt32)
-	return int32(n), err
+func parseInt32(text string) (int32, error) {
+	value, err := signedRange(text, math.MinInt32, math.MaxInt32)
+	return int32(value), err
 }
 
 // parseInt64 解析 64 位有符号。
-func parseInt64(s string) (int64, error) {
-	return strconv.ParseInt(strings.TrimSpace(s), 10, 64)
+func parseInt64(text string) (int64, error) {
+	return strconv.ParseInt(strings.TrimSpace(text), 10, 64)
 }
 
 // parsePublishedDateTime 解析发布节点日期时间。
-func parsePublishedDateTime(s string) (time.Time, error) {
-	return parseDateTime(s)
+func parsePublishedDateTime(text string) (time.Time, error) {
+	return parseDateTime(text)
 }
 
 // parseSByte 解析 8 位有符号。
-func parseSByte(s string) (int16, error) {
-	n, err := signedRange(s, math.MinInt8, math.MaxInt8)
-	return int16(n), err
+func parseSByte(text string) (int16, error) {
+	value, err := signedRange(text, math.MinInt8, math.MaxInt8)
+	return int16(value), err
 }
 
 // parseUInt16 解析 16 位无符号。
-func parseUInt16(s string) (uint16, error) {
-	u, err := strconv.ParseUint(strings.TrimSpace(s), 10, 16)
-	return uint16(u), err
+func parseUInt16(text string) (uint16, error) {
+	number, err := strconv.ParseUint(strings.TrimSpace(text), 10, 16)
+	return uint16(number), err
 }
 
 // parseUInt32 解析 32 位无符号。
-func parseUInt32(s string) (uint32, error) {
-	u, err := strconv.ParseUint(strings.TrimSpace(s), 10, 32)
-	return uint32(u), err
+func parseUInt32(text string) (uint32, error) {
+	number, err := strconv.ParseUint(strings.TrimSpace(text), 10, 32)
+	return uint32(number), err
 }
 
 // parseUInt64 解析 64 位无符号。
-func parseUInt64(s string) (uint64, error) {
-	return strconv.ParseUint(strings.TrimSpace(s), 10, 64)
+func parseUInt64(text string) (uint64, error) {
+	return strconv.ParseUint(strings.TrimSpace(text), 10, 64)
 }
 
 // publishedAccessLevel 发布节点访问级别：按类型决定可读/可写。
@@ -574,28 +574,28 @@ func resolveServerPKIPaths() (string, string) {
 
 // sanitizeName 清理节点名中的非法字符。
 func sanitizeName(name string) string {
-	var b strings.Builder
-	for _, r := range name {
+	var builder strings.Builder
+	for _, value := range name {
 		switch {
-		case r >= 'a' && r <= 'z', r >= 'A' && r <= 'Z', r >= '0' && r <= '9', r == '_', r == '-', r == '.':
-			b.WriteRune(r)
+		case value >= 'a' && value <= 'z', value >= 'A' && value <= 'Z', value >= '0' && value <= '9', value == '_', value == '-', value == '.':
+			builder.WriteRune(value)
 		default:
-			b.WriteRune('_')
+			builder.WriteRune('_')
 		}
 	}
-	return b.String()
+	return builder.String()
 }
 
 // signedRange 按有符号范围解析。
-func signedRange(s string, min, max float64) (int64, error) {
-	f, err := strconv.ParseFloat(strings.TrimSpace(s), 64)
+func signedRange(text string, min, max float64) (int64, error) {
+	number, err := strconv.ParseFloat(strings.TrimSpace(text), 64)
 	if err != nil {
 		return 0, err
 	}
-	if f < min || f > max {
+	if number < min || number > max {
 		return 0, fmt.Errorf("opcuapub: value out of range")
 	}
-	return int64(f), nil
+	return int64(number), nil
 }
 
 // strictPublishedDataType 严格发布类型：未知类型回退 Double。
@@ -621,9 +621,9 @@ func updatePublishedNodeValue(node *publishNode, value, dataType string) {
 	if node == nil {
 		return
 	}
-	v, _ := normalizeOPCUAInput(value, dataType)
+	value2, _ := normalizeOPCUAInput(value, dataType)
 	node.mu.Lock()
-	node.value = v
+	node.value = value2
 	node.ts = time.Now()
 	node.mu.Unlock()
 }
@@ -633,11 +633,11 @@ func writePublishedNodeValue(node *publishNode, value any) error {
 	if node == nil {
 		return fmt.Errorf("opcuapub: node closed")
 	}
-	v := normalizeWrittenValue(node, value)
+	value2 := normalizeWrittenValue(node, value)
 	node.mu.Lock()
-	node.value = v
+	node.value = value2
 	node.ts = time.Now()
 	node.mu.Unlock()
-	common.SetRealPoint("", node.nodeID, anyToString(v), numericAsFloat64(v), common.QualityGood, time.Now(), true, time.Second)
+	common.SetRealPoint("", node.nodeID, anyToString(value2), numericAsFloat64(value2), common.QualityGood, time.Now(), true, time.Second)
 	return nil
 }

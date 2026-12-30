@@ -37,11 +37,11 @@ func GetDeviceDataForProject(projectUUID, nodeID string) (string, error) {
 // GetDeviceRealData 读取设备点位实时值（含时间戳/质量）。
 func GetDeviceRealData(nodeID string) (common.PointValue, error) {
 	key := realDataPointKeyOf(nodeID)
-	p, ok := common.GetRealPoint("", key)
+	value, ok := common.GetRealPoint("", key)
 	if !ok {
 		return common.PointValue{}, fmt.Errorf("脚本: 点位 %s 无实时数据", nodeID)
 	}
-	return p, nil
+	return value, nil
 }
 
 // GetDeviceRealDataForProject 项目作用域读取实时值（含时间戳/质量）。
@@ -117,11 +117,11 @@ func GetModuleDeviceListForProject(projectUUID, moduleType string) ([]string, er
 
 // BitGet 取点位第 bit 位（0-based）。
 func BitGet(nodeID string, bit int) (bool, error) {
-	v, err := GetDeviceData(nodeID)
+	value, err := GetDeviceData(nodeID)
 	if err != nil {
 		return false, err
 	}
-	return bitGet(v, bit)
+	return bitGet(value, bit)
 }
 
 // BitGetForProject 项目作用域位读取。
@@ -131,11 +131,11 @@ func BitGetForProject(projectUUID, nodeID string, bit int) (bool, error) {
 
 // BitSet 置位/清位点位第 bit 位（写回）。
 func BitSet(nodeID string, bit int, on bool) error {
-	v, err := GetDeviceData(nodeID)
+	value, err := GetDeviceData(nodeID)
 	if err != nil {
 		return err
 	}
-	nv, err := bitSet(v, bit, on)
+	nv, err := bitSet(value, bit, on)
 	if err != nil {
 		return err
 	}
@@ -148,39 +148,39 @@ func BitSetForProject(projectUUID, nodeID string, bit int, on bool) error {
 }
 
 // bitGet 位读取核心：值按整数解析后取位。
-func bitGet(v string, bit int) (bool, error) {
+func bitGet(text string, bit int) (bool, error) {
 	if bit < 0 || bit > 63 {
 		return false, fmt.Errorf("脚本: 位号 %d 越界", bit)
 	}
-	var n int64
-	s := strings.TrimSpace(v)
-	if strings.EqualFold(s, "true") || s == "1" {
-		n = 1
-	} else if strings.EqualFold(s, "false") || s == "0" {
-		n = 0
-	} else if f, err := strconv.ParseFloat(s, 64); err == nil {
-		n = int64(f)
+	var count int64
+	text2 := strings.TrimSpace(text)
+	if strings.EqualFold(text2, "true") || text2 == "1" {
+		count = 1
+	} else if strings.EqualFold(text2, "false") || text2 == "0" {
+		count = 0
+	} else if number, err := strconv.ParseFloat(text2, 64); err == nil {
+		count = int64(number)
 	} else {
-		return false, fmt.Errorf("脚本: 值 %q 非数值", v)
+		return false, fmt.Errorf("脚本: 值 %q 非数值", text)
 	}
-	return n&(1<<bit) != 0, nil
+	return count&(1<<bit) != 0, nil
 }
 
 // bitSet 位置位/清位核心。
-func bitSet(v string, bit int, on bool) (string, error) {
+func bitSet(text string, bit int, on bool) (string, error) {
 	if bit < 0 || bit > 63 {
 		return "", fmt.Errorf("脚本: 位号 %d 越界", bit)
 	}
-	var n int64
-	if f, err := strconv.ParseFloat(strings.TrimSpace(v), 64); err == nil {
-		n = int64(f)
+	var count int64
+	if number, err := strconv.ParseFloat(strings.TrimSpace(text), 64); err == nil {
+		count = int64(number)
 	}
 	if on {
-		n |= 1 << bit
+		count |= 1 << bit
 	} else {
-		n &^= 1 << bit
+		count &^= 1 << bit
 	}
-	return strconv.FormatInt(n, 10), nil
+	return strconv.FormatInt(count, 10), nil
 }
 
 // ---- 外部动作 ----
@@ -209,8 +209,8 @@ func ExecCommand(cmd string) (string, error) {
 	if raw := strings.TrimSpace(os.Getenv("ISM_SCRIPT_EXEC_ALLOW")); raw != "" {
 		allow = nil
 		for _, item := range strings.Split(raw, ",") {
-			if v := strings.TrimSpace(item); v != "" {
-				allow = append(allow, filepath.Base(v))
+			if text2 := strings.TrimSpace(item); text2 != "" {
+				allow = append(allow, filepath.Base(text2))
 			}
 		}
 	}
@@ -226,8 +226,8 @@ func ExecCommand(cmd string) (string, error) {
 	}
 	path, err := exec.LookPath(fields[0])
 	if err != nil {
-		if p, lerr := exec.LookPath(bin); lerr == nil {
-			path = p
+		if value, lerr := exec.LookPath(bin); lerr == nil {
+			path = value
 		} else {
 			return "", fmt.Errorf("脚本: 未找到可执行文件 %s", bin)
 		}
@@ -255,25 +255,25 @@ func splitCommandArgs(cmd string) ([]string, error) {
 	quote := byte(0)
 	has := false
 	for i := 0; i < len(cmd); i++ {
-		c := cmd[i]
+		item := cmd[i]
 		switch {
 		case quote != 0:
-			if c == quote {
+			if item == quote {
 				quote = 0
 			} else {
-				cur.WriteByte(c)
+				cur.WriteByte(item)
 			}
-		case c == '\'' || c == '"':
-			quote = c
+		case item == '\'' || item == '"':
+			quote = item
 			has = true
-		case c == ' ' || c == '\t':
+		case item == ' ' || item == '\t':
 			if has || cur.Len() > 0 {
 				args = append(args, cur.String())
 				cur.Reset()
 				has = false
 			}
 		default:
-			cur.WriteByte(c)
+			cur.WriteByte(item)
 			has = true
 		}
 	}
@@ -297,8 +297,8 @@ func RequestRESTApi(method, rawURL string, body string) (string, error) {
 	default:
 		return "", fmt.Errorf("脚本: 不支持的 HTTP 方法 %s", method)
 	}
-	u, err := url.Parse(strings.TrimSpace(rawURL))
-	if err != nil || u == nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+	value, err := url.Parse(strings.TrimSpace(rawURL))
+	if err != nil || value == nil || (value.Scheme != "http" && value.Scheme != "https") || value.Host == "" {
 		return "", errors.New("脚本: 非法 URL")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
@@ -307,7 +307,7 @@ func RequestRESTApi(method, rawURL string, body string) (string, error) {
 	if body != "" {
 		reader = strings.NewReader(body)
 	}
-	req, err := http.NewRequestWithContext(ctx, method, u.String(), reader)
+	req, err := http.NewRequestWithContext(ctx, method, value.String(), reader)
 	if err != nil {
 		return "", err
 	}
@@ -374,11 +374,11 @@ func SnapImage(deviceID, path string) error {
 
 // scopedScriptDeviceValue 作用域点位值读取（实时缓存）。
 func scopedScriptDeviceValue(key string) (string, error) {
-	p, ok := common.GetRealPoint("", realDataPointKeyOf(key))
+	value, ok := common.GetRealPoint("", realDataPointKeyOf(key))
 	if !ok {
 		return "", fmt.Errorf("脚本: 点位 %s 无实时数据", key)
 	}
-	return p.Value, nil
+	return value.Value, nil
 }
 
 // setDeviceData 实时值写入（下发）。
@@ -411,15 +411,15 @@ func getDeviceData(key string, from, to time.Time) ([]models.DeviceRealData, err
 // historyRowsToRealData 将历史查询行映射为脚本兼容的 DeviceRealData 列表。
 func historyRowsToRealData(key string, rows []models.HistoryRow) []models.DeviceRealData {
 	out := make([]models.DeviceRealData, 0, len(rows))
-	for _, r := range rows {
+	for _, value := range rows {
 		rec := models.DeviceRealData{
-			Name:       r.DataName,
-			DeviceName: r.DeviceName,
+			Name:       value.DataName,
+			DeviceName: value.DeviceName,
 			Uuid:       key,
-			Value:      r.Value,
-			DataUnit:   r.Unit,
-			CreatedAt:  r.Timestamp,
-			UpdatedAt:  r.Timestamp,
+			Value:      value.Value,
+			DataUnit:   value.Unit,
+			CreatedAt:  value.Timestamp,
+			UpdatedAt:  value.Timestamp,
 		}
 		out = append(out, rec)
 	}
@@ -433,11 +433,11 @@ func getModuleDeviceList(moduleType, projectUUID string) ([]string, error) {
 		return nil, errors.New("脚本: 数据库未初始化")
 	}
 	var list []string
-	q := db.Model(&models.DeviceRealData{}).Select("device_id")
+	value := db.Model(&models.DeviceRealData{}).Select("device_id")
 	if projectUUID != "" {
-		q = q.Where("project_uuid = ?", projectUUID)
+		value = value.Where("project_uuid = ?", projectUUID)
 	}
-	if err := q.Pluck("device_id", &list).Error; err != nil {
+	if err := value.Pluck("device_id", &list).Error; err != nil {
 		return nil, err
 	}
 	return list, nil
@@ -453,8 +453,8 @@ func isRetryableRealDataUpdateError(err error) bool {
 	if err == nil {
 		return false
 	}
-	s := strings.ToLower(err.Error())
-	return strings.Contains(s, "timeout") || strings.Contains(s, "busy") || strings.Contains(s, "connection")
+	text := strings.ToLower(err.Error())
+	return strings.Contains(text, "timeout") || strings.Contains(text, "busy") || strings.Contains(text, "connection")
 }
 
 // publishControlNotice 发布控制通知（下发变更广播）。
@@ -472,11 +472,11 @@ func updateDeviceRealDataValue(key string, value any) error {
 }
 
 // sciToNormalWithPrecision 科学计数法转普通表示（保留精度位数）。
-func sciToNormalWithPrecision(v float64, precision int) string {
+func sciToNormalWithPrecision(count float64, precision int) string {
 	if precision <= 0 {
 		precision = 6
 	}
-	return strconv.FormatFloat(v, 'f', precision, 64)
+	return strconv.FormatFloat(count, 'f', precision, 64)
 }
 
 // init 校验脚本内置函数依赖的实时数据存储可用性。

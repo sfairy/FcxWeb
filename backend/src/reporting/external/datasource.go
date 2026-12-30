@@ -76,15 +76,15 @@ func columnsQuery(driver, table string) string {
 // inferColumns 从首行结果推断列名（列值为字符串时）。
 func inferColumns(row []any) []string {
 	cols := make([]string, 0, len(row))
-	for _, v := range row {
-		cols = append(cols, stringValue(v))
+	for _, value := range row {
+		cols = append(cols, stringValue(value))
 	}
 	return cols
 }
 
 // inferColumnType 按值推断列类型（int/float/bool/string）。
-func inferColumnType(v any) string {
-	switch v.(type) {
+func inferColumnType(value any) string {
+	switch value.(type) {
 	case int, int64, int32:
 		return "int"
 	case float64, float32:
@@ -97,31 +97,31 @@ func inferColumnType(v any) string {
 }
 
 // normalizeType 归一化类型名（大写去空格）。
-func normalizeType(s string) string {
-	return strings.ToUpper(strings.TrimSpace(s))
+func normalizeType(text string) string {
+	return strings.ToUpper(strings.TrimSpace(text))
 }
 
 // placeholder 按驱动返回占位符（sqlserver: @p1，其余: ?）。
-func placeholder(driver string, n int) string {
+func placeholder(driver string, count int) string {
 	if strings.ToLower(driver) == DriverSQLServer {
-		return fmt.Sprintf("@p%d", n)
+		return fmt.Sprintf("@p%d", count)
 	}
 	return "?"
 }
 
 // quoteIdentifier 引用标识符（双引号包裹，转义内部双引号）。
-func quoteIdentifier(s string) string {
-	return "\"" + strings.ReplaceAll(s, "\"", "\"\"") + "\""
+func quoteIdentifier(text string) string {
+	return "\"" + strings.ReplaceAll(text, "\"", "\"\"") + "\""
 }
 
 // validateIdentifier 标识符合法性：仅字母数字下划线，长度 1-63。
-func validateIdentifier(s string) bool {
-	if s == "" || len(s) > 63 {
+func validateIdentifier(text string) bool {
+	if text == "" || len(text) > 63 {
 		return false
 	}
-	for i := 0; i < len(s); i++ {
-		c := s[i]
-		if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_') {
+	for i := 0; i < len(text); i++ {
+		item := text[i]
+		if !(item >= 'a' && item <= 'z' || item >= 'A' && item <= 'Z' || item >= '0' && item <= '9' || item == '_') {
 			return false
 		}
 	}
@@ -129,18 +129,18 @@ func validateIdentifier(s string) bool {
 }
 
 // validateSourceIdentifier 源标识符校验（表/列名白名单字符）。
-func validateSourceIdentifier(s string) bool {
-	return validateIdentifier(s)
+func validateSourceIdentifier(text string) bool {
+	return validateIdentifier(text)
 }
 
 // uniqueIdentifiers 去重保序。
 func uniqueIdentifiers(items []string) []string {
 	seen := make(map[string]bool, len(items))
 	out := make([]string, 0, len(items))
-	for _, s := range items {
-		if !seen[s] {
-			seen[s] = true
-			out = append(out, s)
+	for _, value := range items {
+		if !seen[value] {
+			seen[value] = true
+			out = append(out, value)
 		}
 	}
 	return out
@@ -149,23 +149,23 @@ func uniqueIdentifiers(items []string) []string {
 // scanValues 扫描结果行值为字符串列表。
 func scanValues(row []any) []string {
 	out := make([]string, 0, len(row))
-	for _, v := range row {
-		out = append(out, stringValue(v))
+	for _, value := range row {
+		out = append(out, stringValue(value))
 	}
 	return out
 }
 
 // stringValue 任意值转字符串。
-func stringValue(v any) string {
-	switch x := v.(type) {
+func stringValue(value any) string {
+	switch value2 := value.(type) {
 	case string:
-		return x
+		return value2
 	case []byte:
-		return string(x)
+		return string(value2)
 	case nil:
 		return ""
 	default:
-		return fmt.Sprintf("%v", x)
+		return fmt.Sprintf("%v", value2)
 	}
 }
 
@@ -176,15 +176,15 @@ func fluxContainsFilter(flux string) bool {
 }
 
 // fluxString Flux 字符串值转义（单引号包裹）。
-func fluxString(s string) string {
-	return "'" + strings.ReplaceAll(s, "'", "\\'") + "'"
+func fluxString(text string) string {
+	return "'" + strings.ReplaceAll(text, "'", "\\'") + "'"
 }
 
 // fluxStringList Flux 字符串数组。
 func fluxStringList(items []string) string {
 	parts := make([]string, 0, len(items))
-	for _, s := range items {
-		parts = append(parts, fluxString(s))
+	for _, value := range items {
+		parts = append(parts, fluxString(value))
 	}
 	return "[" + strings.Join(parts, ", ") + "]"
 }

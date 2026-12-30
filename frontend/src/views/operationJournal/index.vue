@@ -74,33 +74,33 @@
                 </div>
                 <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
                   <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="Time">
-                    <template v-for="(event179, event180) in columns">
+                    <template v-for="(vforEvent, vforEvent2) in columns">
                       <template>
-                        <span :key="event180">
-                          {{ $t(event179.slotName) }}</span>
+                        <span :key="vforEvent2">
+                          {{ $t(vforEvent.slotName) }}</span>
                         </template>
                       </template>
-                      <template #Content="slotProps">
+                      <template #Content="slotScope">
                         <span>
-                          {{ " "+ContentSplit(slotProps,that)+" " }}</span>
+                          {{ " "+ContentSplit(slotScope,that)+" " }}</span>
                         </template>
-                        <template #Time="slotProps">
+                        <template #Time="slotScope">
                           <span>
-                            {{ " "+formatDate(slotProps)+" " }}</span>
+                            {{ " "+formatDate(slotScope)+" " }}</span>
                           </template>
-                          <template #JournalLevel="slotProps">
+                          <template #JournalLevel="slotScope">
                             <span>
-                              <template v-if="1001==slotProps.text">
+                              <template v-if="1001==slotScope.text">
                                 <span style="color: #44aaff">
                                   {{ " "+$t("journal.JournalLevelInfo")+" " }}</span>
                                 </template>
                                 <template v-else>
-                                  <template v-if="1003==slotProps.text">
+                                  <template v-if="1003==slotScope.text">
                                     <span style="color: #ed1329">
                                       {{ " "+$t("journal.JournalLevelError")+" " }}</span>
                                     </template>
                                     <template v-else>
-                                      <template v-if="1002==slotProps.text">
+                                      <template v-if="1002==slotScope.text">
                                         <span style="color: yellow">
                                           {{ " "+$t("journal.JournalLevelWarning")+" " }}</span>
                                         </template>
@@ -115,21 +115,17 @@
                           </a-card>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_62 from "@/utils/runtime/c7eb.js";
-import * as module_63 from "@/utils/runtime/1da1.js";
-import * as module_64 from "@/api/services/ca4c.js";
-import * as module_65 from "@/constants/modules/c1df.js";
-import * as module_67 from "@/utils/modules/7278.js";
-import * as module_68 from "@/utils/modules/cf45.js";
-import * as module_69 from "@/utils/modules/e39e.js";
-import * as module_70 from "@/constants/modules/89fe.js";
-import * as module_71 from "@/utils/modules/2877.js";
-import * as __inline_ca4c from "@/api/services/ca4c.js";
-import * as __inline_7278 from "@/utils/modules/7278.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_283f from "@/constants/modules/283f.js";
-const local66 = __interopDefault(module_65);
+<script>import { interopDefault } from "@/utils/runtime.js";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as runtimeLogApi from "@/api/services/runtimeLogApi.js";
+import * as moment2 from "@/constants/modules/moment.js";
+import * as dateRangeUtils from "@/utils/modules/dateRangeUtils.js";
+import * as dateFormat from "@/utils/modules/dateFormat.js";
+import * as excelExportUtils from "@/utils/modules/excelExportUtils.js";
+import * as i18n from "@/constants/modules/i18n.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(moment2);
 export default {
   name: "OperationLogger",
   components: {},
@@ -144,9 +140,9 @@ export default {
     }
   },
   data: function () {
-    var vm87 = this;
+    var componentInstance = this;
     return {
-      moment: local66.a,
+      moment: computedValue.a,
       pagination: {
         pageSize: 15,
         showSizeChanger: true
@@ -157,80 +153,80 @@ export default {
       json_fields_cn: {
         "内容": {
           field: "Content",
-          callback: function (param89) {
-            for (var local90 = param89.split("&"), local91 = "", local92 = 0; local92 < local90.length; local92++) local91 += local92 % 2 == 0 ? vm87.$t(local90[local92]) : local90[local92];
-            return local91;
+          callback: function (splitValue) {
+            for (var derivedList = splitValue.split("&"), textValue = "", numericValue = 0; numericValue < derivedList.length; numericValue++) textValue += numericValue % 2 == 0 ? componentInstance.$t(derivedList[numericValue]) : derivedList[numericValue];
+            return textValue;
           }
         },
         "时间": {
           field: "Time",
-          callback: function (param97) {
-            return module_68.a(param97, "yyyy-MM-dd hh:mm:ss");
+          callback: function (itemValue) {
+            return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         "等级": {
           field: "JournalLevel",
-          callback: function (param99) {
-            switch (param99) {
+          callback: function (currentValue) {
+            switch (currentValue) {
               case "1001":
-                return vm87.$t("journal.JournalLevelInfo");
+                return componentInstance.$t("journal.JournalLevelInfo");
               case "1002":
-                return vm87.$t("journal.JournalLevelError");
+                return componentInstance.$t("journal.JournalLevelError");
               case "1003":
-                return vm87.$t("journal.JournalLevelWarning");
+                return componentInstance.$t("journal.JournalLevelWarning");
             }
           }
         },
         "操作者": {
           field: "Operator",
-          callback: function (param101) {
-            return vm87.$t(param101);
+          callback: function (entryValue) {
+            return componentInstance.$t(entryValue);
           }
         },
         "请求信息": {
           field: "ClientInfo",
-          callback: function (param103) {
-            return vm87.$t(param103);
+          callback: function (dataValue) {
+            return componentInstance.$t(dataValue);
           }
         }
       },
       json_fields_en: {
         Content: {
           field: "Content",
-          callback: function (param105) {
-            for (var local106 = param105.split("&"), local107 = "", local108 = 0; local108 < local106.length; local108++) local107 += local108 % 2 == 0 ? vm87.$t(local106[local108]) : local106[local108];
-            return local107;
+          callback: function (splitValue2) {
+            for (var derivedList2 = splitValue2.split("&"), textValue2 = "", numericValue2 = 0; numericValue2 < derivedList2.length; numericValue2++) textValue2 += numericValue2 % 2 == 0 ? componentInstance.$t(derivedList2[numericValue2]) : derivedList2[numericValue2];
+            return textValue2;
           }
         },
         Time: {
           field: "Time",
-          callback: function (param113) {
-            return module_68.a(param113, "yyyy-MM-dd hh:mm:ss");
+          callback: function (optionValue) {
+            return dateFormat.formatDateTimeValue(optionValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         Level: {
           field: "JournalLevel",
-          callback: function (param115) {
-            switch (param115) {
+          callback: function (inputValue) {
+            switch (inputValue) {
               case "1001":
-                return vm87.$t("journal.JournalLevelInfo");
+                return componentInstance.$t("journal.JournalLevelInfo");
               case "1002":
-                return vm87.$t("journal.JournalLevelError");
+                return componentInstance.$t("journal.JournalLevelError");
               case "1003":
-                return vm87.$t("journal.JournalLevelWarning");
+                return componentInstance.$t("journal.JournalLevelWarning");
             }
           }
         },
         Operator: {
           field: "Operator",
-          callback: function (param117) {
-            return vm87.$t(param117);
+          callback: function (resultValue) {
+            return componentInstance.$t(resultValue);
           }
         },
         RequestInfo: {
           field: "ClientInfo",
-          callback: function (param119) {
-            return vm87.$t(param119);
+          callback: function (selectedValue) {
+            return componentInstance.$t(selectedValue);
           }
         }
       },
@@ -241,8 +237,8 @@ export default {
       }]],
       SelectDateType: "Day",
       SelectDevice: [],
-      SelectDateRange: local66.a().format("YYYY-MM-DD"),
-      DiyDateValue: module_67.b(),
+      SelectDateRange: computedValue.a().format("YYYY-MM-DD"),
+      DiyDateValue: dateRangeUtils.getDayDateRange(),
       SelectAlarmData: [],
       messageShowLoad: false,
       advanced: true,
@@ -300,67 +296,67 @@ export default {
   mounted: function () {
     "CN" == this.$i18n.locale ? this.json_fields = this.json_fields_cn : this.json_fields = this.json_fields_en;
     this.pagination.pageSize = this.ShowPageCount;
-    this.exportName = this.$t("journal.title") + "." + module_68.a(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
+    this.exportName = this.$t("journal.title") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
   },
   activated: function () {},
   filters: {
-    formatDate: function (param121) {
-      return module_68.a(param121, "yyyy-MM-dd hh:mm:ss");
+    formatDate: function (cellValue) {
+      return dateFormat.formatDateTimeValue(cellValue, "yyyy-MM-dd hh:mm:ss");
     },
-    ContentSplit: function (param123, param124) {
-      for (var local125 = param123.split("&"), local126 = "", local127 = 0; local127 < local125.length; local127++) local126 += local127 % 2 == 0 ? param124.$t(local125[local127]) : local125[local127];
-      return local126;
+    ContentSplit: function (splitValue3, $tValue) {
+      for (var derivedList3 = splitValue3.split("&"), textValue3 = "", numericValue3 = 0; numericValue3 < derivedList3.length; numericValue3++) textValue3 += numericValue3 % 2 == 0 ? $tValue.$t(derivedList3[numericValue3]) : derivedList3[numericValue3];
+      return textValue3;
     }
   },
   created: function () {},
   watch: {},
   methods: {
-    getCalendarContainer: function (param133) {
-      return param133.closest(".operation-log-component") || document.body;
+    getCalendarContainer: function (closestValue) {
+      return closestValue.closest(".operation-log-component") || document.body;
     },
-    chargeDateType: function (param135) {
-      var local136 = param135.target.value;
-      this.SelectDateRange = "Day" == local136 ? local66.a().format("YYYY-MM-DD") : "Weekly" == local136 ? module_67.c() : "Month" == local136 ? local66.a().format("YYYY-MM") : [local66.a().add(-1, "day"), local66.a()];
+    chargeDateType: function (event) {
+      var fieldValue = event.target.value;
+      this.SelectDateRange = "Day" == fieldValue ? computedValue.a().format("YYYY-MM-DD") : "Weekly" == fieldValue ? dateRangeUtils.getWeekDateRange() : "Month" == fieldValue ? computedValue.a().format("YYYY-MM") : [computedValue.a().add(-1, "day"), computedValue.a()];
     },
     handleExport: function () {
-      var vm139 = this;
-      return module_63.a(module_62.a().mark(function fn141() {
-        return module_62.a().wrap(function (param143) {
-          for (;;) switch (param143.prev = param143.next) {
+      var componentInstance2 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return vm139.isLoadExecl = true, vm139.loadExecl = vm139.$message.loading(vm139.$t("reporting.DataHistory.LoadingExecl"), 0), param143.prev = 2, param143.next = 5, module_69.a(vm139.dataSource, vm139.json_fields, vm139.exportName.replace(".xls", ""));
+              return componentInstance2.isLoadExecl = true, componentInstance2.loadExecl = componentInstance2.$message.loading(componentInstance2.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstance2.dataSource, componentInstance2.json_fields, componentInstance2.exportName.replace(".xls", ""));
             case 5:
-              return param143.prev = 5, vm139.$message.destroy(vm139.loadExecl), vm139.isLoadExecl = false, param143.finish(5);
+              return prevValue.prev = 5, componentInstance2.$message.destroy(componentInstance2.loadExecl), componentInstance2.isLoadExecl = false, prevValue.finish(5);
             case 9:
             case "end":
-              return param143.stop();
+              return prevValue.stop();
           }
-        }, fn141, null, [[2,, 5, 9]]);
+        }, resolveValue, null, [[2,, 5, 9]]);
       }))();
     },
-    filterOption: function (param145, param146) {
-      return param146.componentOptions.children[0].text.toLowerCase().indexOf(param145.toLowerCase()) >= 0;
+    filterOption: function (toLowerCaseValue, componentOptionsValue) {
+      return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
     },
-    onDateChange: function (param149, param150) {
-      this.SelectDateRange = param150;
+    onDateChange: function (rowValue, payloadValue) {
+      this.SelectDateRange = payloadValue;
     },
-    onCustomDateChange: function (param153) {
-      this.DiyDateValue = Array.isArray(param153) ? param153 : [];
-      this.SelectDateRange = module_67.a(this.DiyDateValue);
+    onCustomDateChange: function (valueA) {
+      this.DiyDateValue = Array.isArray(valueA) ? valueA : [];
+      this.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue);
     },
-    onWeeklyDateChange: function (param155, param156) {
-      this.SelectDateRange = param155 ? module_67.c(param155) : [];
+    onWeeklyDateChange: function (valueB, valueC) {
+      this.SelectDateRange = valueB ? dateRangeUtils.getWeekDateRange(valueB) : [];
     },
     QueryJournal: function () {
-      var vm159 = this;
-      vm159.dataSource = [];
-      var record160 = {
+      var componentInstance3 = this;
+      componentInstance3.dataSource = [];
+      var dateTypeRecord = {
         dateType: this.SelectDateType,
-        dateRange: "Diy" === this.SelectDateType ? module_67.a(this.DiyDateValue) : this.SelectDateRange
+        dateRange: "Diy" === this.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue) : this.SelectDateRange
       };
-      "" != record160.dateRange && "" != record160.dateRange[0] ? (this.messageShowLoad = true, module_64.a(record160).then(function (param163) {
-        param163.data.code == 0 && (vm159.dataSource = param163.data.list);
-        vm159.messageShowLoad = false;
+      "" != dateTypeRecord.dateRange && "" != dateTypeRecord.dateRange[0] ? (this.messageShowLoad = true, runtimeLogApi.getJournal(dateTypeRecord).then(function (response) {
+        response.data.code == 0 && (componentInstance3.dataSource = response.data.list);
+        componentInstance3.messageShowLoad = false;
       })) : this.$message.error(this.$t("reporting.AlarmHistory.SelectDateError"));
     }
   }

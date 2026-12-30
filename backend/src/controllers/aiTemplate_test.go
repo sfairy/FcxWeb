@@ -35,9 +35,9 @@ func TestMatchAi2DTemplate(t *testing.T) {
 	if matchAi2DTemplate("") != nil {
 		t.Fatal("空需求不应命中模板")
 	}
-	m := matchAi2DTemplate("帮我生成一个 Alarm Center 告警看板")
-	if m == nil || m.template["templateId"] != "tpl-alarm-center" {
-		t.Fatalf("告警需求应命中 tpl-alarm-center，实际 %+v", m)
+	value := matchAi2DTemplate("帮我生成一个 Alarm Center 告警看板")
+	if value == nil || value.template["templateId"] != "tpl-alarm-center" {
+		t.Fatalf("告警需求应命中 tpl-alarm-center，实际 %+v", value)
 	}
 }
 
@@ -76,11 +76,11 @@ func TestRenderAi2DTemplate(t *testing.T) {
 // TestScoreAi2DPage 校验打分与质量元数据填充。
 func TestScoreAi2DPage(t *testing.T) {
 	page := renderAi2DTemplate(findAi2DTemplateByID("tpl-alarm-center"), "Alarm Center", 0, 0)
-	q := scoreAi2DPage(page)
-	if q == nil || q.total <= 0 || q.level == "" {
-		t.Fatalf("打分异常: %+v", q)
+	value := scoreAi2DPage(page)
+	if value == nil || value.total <= 0 || value.level == "" {
+		t.Fatalf("打分异常: %+v", value)
 	}
-	fillAi2DQualityMeta(page, q)
+	fillAi2DQualityMeta(page, value)
 	if page["_quality"] == nil {
 		t.Fatal("未写入 _quality 元数据")
 	}

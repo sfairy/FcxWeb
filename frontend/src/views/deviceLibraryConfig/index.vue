@@ -12,7 +12,7 @@
               {{ $t("SystemParams.GB28181Server.TalkModeBroadcast") }}</a-select-option>
             </a-select>
             <template v-if="active">
-              <a-button size="small" type="danger" @click="(event767) => (stopTalk(false))">
+              <a-button size="small" type="danger" @click="(clickEvent) => (stopTalk(false))">
                 {{ " "+$t("SystemParams.GB28181Server.TalkStop")+" " }}</a-button>
               </template>
               <template v-else>
@@ -34,25 +34,24 @@
                 </div>
 </template>
 
-<script>import * as module_666 from "@/constants/modules/1d40.js";
-import * as module_671 from "@/utils/modules/2877.js";
-import * as __inline_5a70 from "@/constants/modules/5a70.js";
-var local667 = 160;
-function fn668(param683) {
-  var local684 = 0,
-    local685 = param683;
-  local685 < 0 ? local685 = -local685 : local684 = 128;
-  local685 > 32767 && (local685 = 32767);
-  local685 >>= 3;
-  for (var local686 = 0, local687 = 32; local686 < 7 && local685 >= local687;) {
-    local686++;
-    local687 <<= 1;
+<script>import * as systemApi from "@/api/services/systemApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+var numericValue = 160;
+function resolveValue(value) {
+  var numericValue2 = 0,
+    localValue = value;
+  localValue < 0 ? localValue = -localValue : numericValue2 = 128;
+  localValue > 32767 && (localValue = 32767);
+  localValue >>= 3;
+  for (var numericValue3 = 0, numericValue4 = 32; numericValue3 < 7 && localValue >= numericValue4;) {
+    numericValue3++;
+    numericValue4 <<= 1;
   }
-  return 85 ^ (local684 | local686 << 4 | local685 >> local686 + 1 & 15);
+  return 85 ^ (numericValue2 | numericValue3 << 4 | localValue >> numericValue3 + 1 & 15);
 }
-function fn669(param693) {
-  for (var local694 = "", local695 = 0; local695 < param693.length; local695 += 32768) local694 += String.fromCharCode.apply(null, param693.subarray(local695, local695 + 32768));
-  return btoa(local694);
+function btoaResult(lengthValue) {
+  for (var textValue = "", numericValue5 = 0; numericValue5 < lengthValue.length; numericValue5 += 32768) textValue += String.fromCharCode.apply(null, lengthValue.subarray(numericValue5, numericValue5 + 32768));
+  return btoa(textValue);
 }
 export default {
   name: "GB28181TalkPanel",
@@ -85,36 +84,36 @@ export default {
   },
   destroyed: function () {
     this.releaseAudio();
-    this.active && (this.active = false, module_666.W({
+    this.active && (this.active = false, systemApi.gb28181ServerStopTalk({
       deviceId: this.deviceId
     }).catch(function () {}));
   },
   methods: {
-    payloadOf: function (param699) {
-      return param699 && void 0 !== param699.data ? param699.data : param699;
+    payloadOf: function (response) {
+      return response && void 0 !== response.data ? response.data : response;
     },
     releaseAudio: function () {
       if (this.processor) {
         try {
           this.processor.disconnect();
-        } catch (local703) {}
+        } catch (localValue2) {}
         this.processor.onaudioprocess = null;
         this.processor = null;
       }
       if (this.source) {
         try {
           this.source.disconnect();
-        } catch (local705) {}
+        } catch (localValue3) {}
         this.source = null;
       }
-      if (this.stream && (this.stream.getTracks().forEach(function (param707) {
+      if (this.stream && (this.stream.getTracks().forEach(function (item) {
         try {
-          param707.stop();
-        } catch (local709) {}
+          item.stop();
+        } catch (localValue4) {}
       }), this.stream = null), this.audioContext) {
-        var local701 = this.audioContext;
+        var audioContextValue = this.audioContext;
         this.audioContext = null;
-        local701.close && local701.close().catch(function () {});
+        audioContextValue.close && audioContextValue.close().catch(function () {});
       }
       this.frame = [];
       this.queue = [];
@@ -123,7 +122,7 @@ export default {
       this.failCount = 0;
     },
     startTalk: function () {
-      var vm711 = this;
+      var componentInstance = this;
       !this.deviceId || this.starting || this.active || (this.error = "", navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? (this.starting = true, navigator.mediaDevices.getUserMedia({
         audio: {
           channelCount: 1,
@@ -131,82 +130,82 @@ export default {
           noiseSuppression: true,
           autoGainControl: true
         }
-      }).then(function (param713) {
-        return vm711.stream = param713, module_666.V({
-          deviceId: vm711.deviceId,
-          mode: vm711.talkMode
-        }).then(function (param715) {
-          var local716 = vm711.payloadOf(param715);
-          if (local716 && local716.code !== 0) throw new Error(local716.msg || local716.result || "start talk failed");
-          return param713;
+      }).then(function (itemValue) {
+        return componentInstance.stream = itemValue, systemApi.gb28181ServerStartTalk({
+          deviceId: componentInstance.deviceId,
+          mode: componentInstance.talkMode
+        }).then(function (currentValue) {
+          var payloadOfValue = componentInstance.payloadOf(currentValue);
+          if (payloadOfValue && payloadOfValue.code !== 0) throw new Error(payloadOfValue.msg || payloadOfValue.result || "start talk failed");
+          return itemValue;
         });
-      }).then(function (param719) {
-        var local720 = window.AudioContext || window.webkitAudioContext;
-        if (!local720) throw new Error("AudioContext unsupported");
-        var instance721 = new local720();
-        vm711.audioContext = instance721;
-        vm711.source = instance721.createMediaStreamSource(param719);
-        vm711.processor = instance721.createScriptProcessor(1024, 1, 1);
-        vm711.processor.onaudioprocess = vm711.onAudioProcess;
-        vm711.source.connect(vm711.processor);
-        vm711.processor.connect(instance721.destination);
-        vm711.active = true;
-        vm711.starting = false;
-        vm711.$emit("change", true);
-      }).catch(function (param725) {
-        vm711.releaseAudio();
-        vm711.starting = false;
-        vm711.active = false;
-        vm711.error = param725 && param725.message || vm711.$t("SystemParams.GB28181Server.TalkStartFailed");
+      }).then(function (fieldValue) {
+        var selectedValue = window.AudioContext || window.webkitAudioContext;
+        if (!selectedValue) throw new Error("AudioContext unsupported");
+        var selectedValueInstance = new selectedValue();
+        componentInstance.audioContext = selectedValueInstance;
+        componentInstance.source = selectedValueInstance.createMediaStreamSource(fieldValue);
+        componentInstance.processor = selectedValueInstance.createScriptProcessor(1024, 1, 1);
+        componentInstance.processor.onaudioprocess = componentInstance.onAudioProcess;
+        componentInstance.source.connect(componentInstance.processor);
+        componentInstance.processor.connect(selectedValueInstance.destination);
+        componentInstance.active = true;
+        componentInstance.starting = false;
+        componentInstance.$emit("change", true);
+      }).catch(function (messageValue) {
+        componentInstance.releaseAudio();
+        componentInstance.starting = false;
+        componentInstance.active = false;
+        componentInstance.error = messageValue && messageValue.message || componentInstance.$t("SystemParams.GB28181Server.TalkStartFailed");
       })) : this.error = this.$t("SystemParams.GB28181Server.TalkMicDenied"));
     },
-    onAudioProcess: function (param727) {
+    onAudioProcess: function (inputBufferValue) {
       if (this.active) {
-        var local728 = param727.inputBuffer.getChannelData(0);
-        if (local728 && local728.length && this.audioContext) {
-          for (var local729 = (this.audioContext.sampleRate || 44100) / 8000, local730 = this.resamplePos; local730 < local728.length;) {
-            var local731 = Math.floor(local730),
-              local732 = local730 - local731,
-              local733 = local728[local731] || 0,
-              local734 = void 0 !== local728[local731 + 1] ? local728[local731 + 1] : local733;
-            if (this.frame.push(Math.max(-1, Math.min(1, local733 + (local734 - local733) * local732))), this.frame.length >= local667) {
-              var local735 = this.frame.splice(0, local667);
+        var getChannelDataValue = inputBufferValue.inputBuffer.getChannelData(0);
+        if (getChannelDataValue && getChannelDataValue.length && this.audioContext) {
+          for (var computedValue = (this.audioContext.sampleRate || 44100) / 8000, resamplePosValue = this.resamplePos; resamplePosValue < getChannelDataValue.length;) {
+            var floorValue = Math.floor(resamplePosValue),
+              computedValue2 = resamplePosValue - floorValue,
+              selectedValue2 = getChannelDataValue[floorValue] || 0,
+              selectedValue3 = void 0 !== getChannelDataValue[floorValue + 1] ? getChannelDataValue[floorValue + 1] : selectedValue2;
+            if (this.frame.push(Math.max(-1, Math.min(1, selectedValue2 + (selectedValue3 - selectedValue2) * computedValue2))), this.frame.length >= numericValue) {
+              var spliceValue = this.frame.splice(0, numericValue);
               this.queue.length >= 5 && this.queue.shift();
-              this.queue.push(local735);
+              this.queue.push(spliceValue);
               this.flushQueue();
             }
-            local730 += local729;
+            resamplePosValue += computedValue;
           }
-          this.resamplePos = local730 - local728.length;
+          this.resamplePos = resamplePosValue - getChannelDataValue.length;
         }
       }
     },
     flushQueue: function () {
-      var vm745 = this;
+      var componentInstance2 = this;
       if (!this.sending && this.active && this.queue.length) {
-        for (var local746 = this.queue.shift(), instance747 = new Uint8Array(local667), local748 = 0; local748 < local667; local748++) instance747[local748] = fn668(Math.round(32767 * local746[local748]));
+        for (var shiftValue = this.queue.shift(), uint8ArrayInstance = new Uint8Array(numericValue), numericValue6 = 0; numericValue6 < numericValue; numericValue6++) uint8ArrayInstance[numericValue6] = resolveValue(Math.round(32767 * shiftValue[numericValue6]));
         this.sending = true;
-        module_666.J({
+        systemApi.gb28181ServerPushTalkAudio({
           deviceId: this.deviceId,
-          data: fn669(instance747)
-        }).then(function (param753) {
-          var local754 = vm745.payloadOf(param753);
-          local754 && local754.code === 0 ? vm745.failCount = 0 : vm745.failCount++;
+          data: btoaResult(uint8ArrayInstance)
+        }).then(function (entryValue) {
+          var payloadOfValue2 = componentInstance2.payloadOf(entryValue);
+          payloadOfValue2 && payloadOfValue2.code === 0 ? componentInstance2.failCount = 0 : componentInstance2.failCount++;
         }).catch(function () {
-          vm745.failCount++;
+          componentInstance2.failCount++;
         }).finally(function () {
-          vm745.sending = false;
-          vm745.active && vm745.queue.length && vm745.flushQueue();
+          componentInstance2.sending = false;
+          componentInstance2.active && componentInstance2.queue.length && componentInstance2.flushQueue();
         });
       }
     },
-    stopTalk: function (param757) {
+    stopTalk: function (dataValue) {
       if (this.active || this.starting) {
         this.active = false;
         this.releaseAudio();
-        var local758 = this.deviceId;
-        local758 && true !== param757 && (module_666.W({
-          deviceId: local758
+        var deviceIdValue = this.deviceId;
+        deviceIdValue && true !== dataValue && (systemApi.gb28181ServerStopTalk({
+          deviceId: deviceIdValue
         }).catch(function () {}), this.$emit("change", false));
       }
     }

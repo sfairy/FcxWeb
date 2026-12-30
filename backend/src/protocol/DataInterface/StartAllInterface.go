@@ -17,9 +17,9 @@ func StartAllInterface() {
 	}
 	for _, start := range workers {
 		wg.Add(1)
-		go func(f func()) {
+		go func(handler func()) {
 			defer wg.Done()
-			f()
+			handler()
 		}(start)
 	}
 	wg.Wait()

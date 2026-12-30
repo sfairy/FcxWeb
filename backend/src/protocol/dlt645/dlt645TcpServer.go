@@ -27,11 +27,11 @@ func stopDlt645TcpServer() {
 		_ = tcpListener.Close()
 		tcpListener = nil
 	}
-	for k, c := range tcpConns {
-		if c != nil {
-			_ = c.Close()
+	for key, value := range tcpConns {
+		if value != nil {
+			_ = value.Close()
 		}
-		delete(tcpConns, k)
+		delete(tcpConns, key)
 	}
 	tcpMu.Unlock()
 }
@@ -56,7 +56,7 @@ func Dlt645TcpServer(addr string) error {
 }
 
 // Dlt645TcpServerHandler 接受连接并逐条处理电表上行帧。
-func Dlt645TcpServerHandler(l net.Listener, ch chan struct{}) {
+func Dlt645TcpServerHandler(listener net.Listener, ch chan struct{}) {
 	defer func() {
 		tcpMu.Lock()
 		if tcpListener != nil {
@@ -66,7 +66,7 @@ func Dlt645TcpServerHandler(l net.Listener, ch chan struct{}) {
 		tcpMu.Unlock()
 	}()
 	for {
-		nc, err := l.Accept()
+		nc, err := listener.Accept()
 		if err != nil {
 			return
 		}
@@ -90,12 +90,12 @@ func dlt645ServeConn(nc net.Conn, ch chan struct{}) {
 	buf := make([]byte, 512)
 	for {
 		_ = nc.SetReadDeadline(time.Now().Add(60 * time.Second))
-		n, err := nc.Read(buf)
+		value, err := nc.Read(buf)
 		if err != nil {
 			deleteDlt645Conn(nc.RemoteAddr().String())
 			return
 		}
-		if _, _, _, derr := decodeDLT645(buf[:n]); derr != nil {
+		if _, _, _, derr := decodeDLT645(buf[:value]); derr != nil {
 			continue
 		}
 		select {
@@ -116,8 +116,8 @@ func deleteDlt645Conn(key string) {
 func getDlt645TcpServerConn(group string) (net.Conn, bool) {
 	tcpMu.Lock()
 	defer tcpMu.Unlock()
-	if c, ok := tcpConns[group]; ok {
-		return c, true
+	if item, ok := tcpConns[group]; ok {
+		return item, true
 	}
 	return nil, false
 }

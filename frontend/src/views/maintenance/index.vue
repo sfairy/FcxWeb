@@ -38,24 +38,24 @@
             </div>
             <div class="maintenance-summary">
             </div>
-            <a-table :loading="loading" :columns="columns" :data-source="list" :row-key="function(event319){return event319.uuid;}" :pagination="{pageSize:10}" size="middle">
-              <template #status="slotProps">
-                <a-tag :color="statusColor(slotProps)">
-                  {{ statusLabel(slotProps) }}</a-tag>
+            <a-table :loading="loading" :columns="columns" :data-source="list" :row-key="function(rowkeyEvent){return rowkeyEvent.uuid;}" :pagination="{pageSize:10}" size="middle">
+              <template #status="slotScope">
+                <a-tag :color="statusColor(slotScope)">
+                  {{ statusLabel(slotScope) }}</a-tag>
                 </template>
-                <template #priority="slotProps">
-                  <a-tag :color="priorityColor(slotProps)">
-                    {{ priorityLabel(slotProps) }}</a-tag>
+                <template #priority="slotScope">
+                  <a-tag :color="priorityColor(slotScope)">
+                    {{ priorityLabel(slotScope) }}</a-tag>
                   </template>
-                  <template #maintenanceTitle="slotProps">
-                    {{ " "+translateMaintenanceText(slotProps)+" " }}</template>
-                    <template #planCycle="slotProps">
-                      {{ " "+planCycleLabel(slotIndex)+" " }}</template>
-                      <template #alarms="slotProps">
-                        <template v-if="slotIndex.alarm_count">
-                          <a-tooltip :title="alarmSummary(slotIndex)">
+                  <template #maintenanceTitle="slotScope">
+                    {{ " "+translateMaintenanceText(slotScope)+" " }}</template>
+                    <template #planCycle="slotScope">
+                      {{ " "+planCycleLabel(slotData)+" " }}</template>
+                      <template #alarms="slotScope">
+                        <template v-if="slotData.alarm_count">
+                          <a-tooltip :title="alarmSummary(slotData)">
                             <span class="maintenance-alarm-count">
-                              {{ slotIndex.alarm_count }}</span>
+                              {{ slotData.alarm_count }}</span>
                             </a-tooltip>
                           </template>
                           <template v-else>
@@ -63,29 +63,29 @@
                               -</span>
                             </template>
                           </template>
-                          <template #dispatcher="slotProps">
-                            {{ " "+dispatcherLabel(slotProps)+" " }}</template>
-                            <template #actions="slotProps">
+                          <template #dispatcher="slotScope">
+                            {{ " "+dispatcherLabel(slotScope)+" " }}</template>
+                            <template #actions="slotScope">
                               <template v-if="canEdit">
-                                <a-button type="link" size="small" @click="(event339) => (openEdit(slotProps))">
+                                <a-button type="link" size="small" @click="(clickEvent) => (openEdit(slotScope))">
                                   {{ " "+$t("maintenance.edit")+" " }}</a-button>
                                 </template>
                                 <template v-else>
                                 </template>
-                                <template v-if="'repair'===mode&&canCreateOrder&&!slotProps.work_order_uuid">
-                                  <a-button type="link" size="small" @click="(event341) => (createOrder(slotProps))">
+                                <template v-if="'repair'===mode&&canCreateOrder&&!slotScope.work_order_uuid">
+                                  <a-button type="link" size="small" @click="(clickEvent2) => (createOrder(slotScope))">
                                     {{ " "+$t("maintenance.createOrder")+" " }}</a-button>
                                   </template>
                                   <template v-else>
-                                    <template v-if="'repair'===mode&&slotProps.work_order_uuid">
+                                    <template v-if="'repair'===mode&&slotScope.work_order_uuid">
                                       <span class="maintenance-order-created">
                                         {{ " "+$t("maintenance.orderCreated")+" " }}</span>
                                       </template>
                                       <template v-else>
                                       </template>
                                     </template>
-                                    <template v-if="canDeleteRecord(slotProps)">
-                                      <a-popconfirm :title="$t('maintenance.deleteConfirm')" @confirm="(event343) => (remove(slotProps))">
+                                    <template v-if="canDeleteRecord(slotScope)">
+                                      <a-popconfirm :title="$t('maintenance.deleteConfirm')" @confirm="(confirmEvent) => (remove(slotScope))">
                                         <a-button type="link" size="small" class="danger-link">
                                           {{ $t("maintenance.delete") }}</a-button>
                                         </a-popconfirm>
@@ -95,7 +95,7 @@
                                     </template>
                                   </a-table>
                                   <template v-if="'plan'===mode">
-                                    <a-drawer :title="editing?$t('maintenance.edit'):$t('maintenance.plan.create')" :visible="visible" width="560" :mask-closable="false" @close="(event345) => { visible=false; }">
+                                    <a-drawer :title="editing?$t('maintenance.edit'):$t('maintenance.plan.create')" :visible="visible" width="560" :mask-closable="false" @close="(closeEvent) => { visible=false; }">
                                       <a-form-model :model="form" :label-col="{span:7}" :wrapper-col="{span:16}">
                                         <a-form-model-item :label="$t('maintenance.plan.planName')" required="">
                                           <a-input v-model="form.title">
@@ -138,7 +138,7 @@
                                               </div>
                                             </a-form-model-item>
                                             <a-form-model-item :label="$t('maintenance.plan.startDate')" required="">
-                                              <a-date-picker :value="datePickerValue(form.start_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(event369) => (onDateChange('start_date',event369))">
+                                              <a-date-picker :value="datePickerValue(form.start_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(changeEvent) => (onDateChange('start_date',changeEvent))">
                                               </a-date-picker>
                                             </a-form-model-item>
                                             <a-form-model-item :wrapper-col="{span:16,offset:7}">
@@ -163,7 +163,7 @@
                                               </a-form-model-item>
                                             </a-form-model>
                                             <div class="maintenance-drawer-footer">
-                                              <a-button @click="(event385) => { visible=false; }">
+                                              <a-button @click="(clickEvent3) => { visible=false; }">
                                                 {{ $t("maintenance.plan.cancel") }}</a-button>
                                                 <a-button type="primary" :loading="saving" @click="save">
                                                   {{ $t("maintenance.plan.save") }}</a-button>
@@ -172,7 +172,7 @@
                                             </template>
                                             <template v-else>
                                               <template v-if="'repair'===mode">
-                                                <a-drawer :title="$t('maintenance.repair.create')" :visible="visible" width="960" :mask-closable="false" :body-style="{paddingBottom:'72px'}" @close="(event387) => { visible=false; }">
+                                                <a-drawer :title="$t('maintenance.repair.create')" :visible="visible" width="960" :mask-closable="false" :body-style="{paddingBottom:'72px'}" @close="(closeEvent2) => { visible=false; }">
                                                   <a-form-model :model="form" :label-col="{span:6}" :wrapper-col="{span:17}">
                                                     <a-form-model-item :label="$t('maintenance.repair.target')" required="">
                                                       <a-radio-group v-model="form.target_type" @change="onRepairTargetTypeChange">
@@ -206,10 +206,10 @@
                                                           </a-form-model-item>
                                                           <a-form-model-item :label="$t('maintenance.repair.uploadImages')">
                                                             <div class="repair-upload-list">
-                                                              <template v-for="(event401, event402) in form.images">
-                                                                <div :key="''.concat(event401.name,'-').concat(event402)" class="repair-image-item">
-                                                                  <img :src="event401.url" :alt="event401.name"/>
-                                                                  <a-button type="link" icon="close-circle" class="repair-image-remove" @click="(event405) => (removeRepairImage(event402))">
+                                                              <template v-for="(vforEvent, vforEvent2) in form.images">
+                                                                <div :key="''.concat(vforEvent.name,'-').concat(vforEvent2)" class="repair-image-item">
+                                                                  <img :src="vforEvent.url" :alt="vforEvent.name"/>
+                                                                  <a-button type="link" icon="close-circle" class="repair-image-remove" @click="(clickEvent4) => (removeRepairImage(vforEvent2))">
                                                                   </a-button>
                                                                 </div>
                                                               </template>
@@ -233,7 +233,7 @@
                                                             </a-form-model-item>
                                                           </a-form-model>
                                                           <div class="maintenance-drawer-footer">
-                                                            <a-button @click="(event409) => { visible=false; }">
+                                                            <a-button @click="(clickEvent5) => { visible=false; }">
                                                               {{ $t("maintenance.repair.cancel") }}</a-button>
                                                               <a-button type="primary" :loading="saving" @click="save">
                                                                 {{ $t("maintenance.repair.save") }}</a-button>
@@ -241,7 +241,7 @@
                                                             </a-drawer>
                                                           </template>
                                                           <template v-else>
-                                                            <a-modal :title="editing?$t('maintenance.edit'):createText" :visible="visible" :confirm-loading="saving" @ok="save" @cancel="(event411) => { visible=false; }">
+                                                            <a-modal :title="editing?$t('maintenance.edit'):createText" :visible="visible" :confirm-loading="saving" @ok="save" @cancel="(cancelEvent) => { visible=false; }">
                                                               <a-form-model :model="form" :label-col="{span:6}" :wrapper-col="{span:17}">
                                                                 <template v-if="needsDevice&&'plan'!==mode">
                                                                   <a-form-model-item :label="$t('maintenance.fields.device')">
@@ -291,7 +291,7 @@
                                                                       </template>
                                                                       <template v-if="'workOrder'===mode">
                                                                         <a-form-model-item :label="$t('maintenance.fields.nextDate')">
-                                                                          <a-date-picker :value="datePickerValue(form.scheduled_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(event427) => (onDateChange('scheduled_date',event427))">
+                                                                          <a-date-picker :value="datePickerValue(form.scheduled_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(changeEvent2) => (onDateChange('scheduled_date',changeEvent2))">
                                                                           </a-date-picker>
                                                                         </a-form-model-item>
                                                                       </template>
@@ -319,11 +319,11 @@
                                                                           </a-input>
                                                                         </a-form-model-item>
                                                                         <a-form-model-item :label="$t('maintenance.fields.installDate')">
-                                                                          <a-date-picker :value="datePickerValue(form.install_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(event439) => (onDateChange('install_date',event439))">
+                                                                          <a-date-picker :value="datePickerValue(form.install_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(changeEvent3) => (onDateChange('install_date',changeEvent3))">
                                                                           </a-date-picker>
                                                                         </a-form-model-item>
                                                                         <a-form-model-item :label="$t('maintenance.fields.expireDate')">
-                                                                          <a-date-picker :value="datePickerValue(form.expire_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(event441) => (onDateChange('expire_date',event441))">
+                                                                          <a-date-picker :value="datePickerValue(form.expire_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(changeEvent4) => (onDateChange('expire_date',changeEvent4))">
                                                                           </a-date-picker>
                                                                         </a-form-model-item>
                                                                       </template>
@@ -344,17 +344,15 @@
                                                             </a-card>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_10 from "@/utils/modules/53ca.js";
-import * as module_11 from "@/constants/modules/5530.js";
-import * as module_12 from "@/utils/modules/3835.js";
-import * as module_13 from "@/constants/modules/600d.js";
-import * as module_14 from "@/api/services/8a21.js";
-import * as module_15 from "@/constants/modules/c1df.js";
-import * as module_19 from "@/utils/modules/2877.js";
-import * as __inline_8a21 from "@/api/services/8a21.js";
-import * as __inline_f1ea from "@/constants/modules/f1ea.js";
-const local16 = __interopDefault(module_15);
+<script>import { interopDefault } from "@/utils/runtime.js";
+import typeofValue from "@babel/runtime/helpers/esm/typeof";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";
+import * as monitorApi from "@/api/services/monitorApi.js";
+import * as maintenanceApi from "@/api/services/maintenanceApi.js";
+import * as moment from "@/constants/modules/moment.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(moment);
 export default {
   name: "MaintenancePage",
   data: function () {
@@ -423,14 +421,14 @@ export default {
   },
   computed: {
     mode: function () {
-      var local35 = this.$route.path || "";
-      if (local35.endsWith("/MaintenancePlan")) return "plan";
-      if (local35.endsWith("/MaintenanceRepair")) return "repair";
-      if (local35.endsWith("/MaintenanceWorkOrder")) return "workOrder";
-      if (local35.endsWith("/MaintenanceMyWorkOrder")) return "myWorkOrder";
-      if (local35.endsWith("/MaintenanceDeviceArchive")) return "archive";
-      var local36 = this.$route.name || "";
-      return "维保计划" === local36 ? "plan" : "维保报修" === local36 ? "repair" : "工单管理" === local36 ? "workOrder" : "我的工单" === local36 ? "myWorkOrder" : "archive";
+      var selectedValue = this.$route.path || "";
+      if (selectedValue.endsWith("/MaintenancePlan")) return "plan";
+      if (selectedValue.endsWith("/MaintenanceRepair")) return "repair";
+      if (selectedValue.endsWith("/MaintenanceWorkOrder")) return "workOrder";
+      if (selectedValue.endsWith("/MaintenanceMyWorkOrder")) return "myWorkOrder";
+      if (selectedValue.endsWith("/MaintenanceDeviceArchive")) return "archive";
+      var selectedValue2 = this.$route.name || "";
+      return "维保计划" === selectedValue2 ? "plan" : "维保报修" === selectedValue2 ? "repair" : "工单管理" === selectedValue2 ? "workOrder" : "我的工单" === selectedValue2 ? "myWorkOrder" : "archive";
     },
     title: function () {
       return this.translateMaintenanceText(this.$t("maintenance.titles.".concat(this.mode)));
@@ -439,8 +437,8 @@ export default {
       return "plan" === this.mode ? this.$t("maintenance.plan.create") : "repair" === this.mode ? this.$t("maintenance.submitRepair") : this.$t("maintenance.create");
     },
     isManager: function () {
-      return (this.$store.getters["account/roles"] || []).some(function (param39) {
-        return "Admin" === param39 || "Operator" === param39 || "Admin" === param39.id || "Operator" === param39.id;
+      return (this.$store.getters["account/roles"] || []).some(function (item) {
+        return "Admin" === item || "Operator" === item || "Admin" === item.id || "Operator" === item.id;
       });
     },
     canCreate: function () {
@@ -471,31 +469,31 @@ export default {
       return ["plan", "workOrder", "myWorkOrder", "archive"].includes(this.mode);
     },
     statusOptions: function () {
-      var vm41 = this;
+      var componentInstance = this;
       return {
         plan: [["active", "maintenance.status.active"], ["paused", "maintenance.status.paused"]],
         repair: [["pending", "maintenance.status.pending"], ["assigned", "maintenance.status.assigned"], ["closed", "maintenance.status.closed"]],
         workOrder: [["pending", "maintenance.status.pending"], ["assigned", "maintenance.status.assigned"], ["in_progress", "maintenance.status.inProgress"], ["paused", "maintenance.status.paused"], ["closed", "maintenance.status.completed"]],
         myWorkOrder: [["pending", "maintenance.status.pending"], ["assigned", "maintenance.status.assigned"], ["in_progress", "maintenance.status.inProgress"], ["paused", "maintenance.status.paused"], ["closed", "maintenance.status.completed"]],
         archive: [["active", "maintenance.status.active"], ["disabled", "maintenance.status.disabled"], ["scrapped", "maintenance.status.scrapped"]]
-      }[this.mode].map(function (param43) {
+      }[this.mode].map(function (item2) {
         return {
-          value: param43[0],
-          label: vm41.$t(param43[1])
+          value: item2[0],
+          label: componentInstance.$t(item2[1])
         };
       });
     },
     maintenanceUnits: function () {
-      var vm45 = this;
-      return ["day", "week", "month", "year"].map(function (param47) {
+      var componentInstance2 = this;
+      return ["day", "week", "month", "year"].map(function (item3) {
         return {
-          value: param47,
-          label: vm45.$t("maintenance.units.".concat(param47))
+          value: item3,
+          label: componentInstance2.$t("maintenance.units.".concat(item3))
         };
       });
     },
     summaryItems: function () {
-      var local49 = "US" === String(this.$i18n && this.$i18n.locale || "").toUpperCase() ? {
+      var selectedValue3 = "US" === String(this.$i18n && this.$i18n.locale || "").toUpperCase() ? {
         active_plans: "Active Plans",
         pending_repairs: "Pending Repairs",
         open_orders: "Open Work Orders",
@@ -506,31 +504,31 @@ export default {
         open_orders: "未完成工单",
         overdue_plans: "逾期计划"
       };
-      return Object.keys(local49).map(function (param51) {
+      return Object.keys(selectedValue3).map(function (item4) {
         return {
-          key: param51,
-          label: local49[param51]
+          key: item4,
+          label: selectedValue3[item4]
         };
       });
     },
     deviceMap: function () {
-      var record53 = {};
-      this.devices.forEach(function (param57) {
-        param57.uuid && (record53[param57.uuid] = {
-          uuid: param57.uuid,
-          name: param57.name
+      var resultRecord = {};
+      this.devices.forEach(function (item5) {
+        item5.uuid && (resultRecord[item5.uuid] = {
+          uuid: item5.uuid,
+          name: item5.name
         });
       });
-      var handler54 = function (param59) {
-        (param59 || []).forEach(function (param61) {
-          param61.value && param61.value.type === 1 && param61.key && (record53[param61.key] = {
-            uuid: param61.key,
-            name: param61.text
+      var handleAction = function (itemValue) {
+        (itemValue || []).forEach(function (item6) {
+          item6.value && item6.value.type === 1 && item6.key && (resultRecord[item6.key] = {
+            uuid: item6.key,
+            name: item6.text
           });
-          handler54(param61.children);
+          handleAction(item6.children);
         });
       };
-      return handler54(this.deviceTree), record53;
+      return handleAction(this.deviceTree), resultRecord;
     },
     actionColumn: function () {
       return {
@@ -542,7 +540,7 @@ export default {
       };
     },
     columns: function () {
-      var list63 = [{
+      var itemList = [{
         title: this.$t("maintenance.fields.device"),
         dataIndex: "device_name",
         key: "device_name"
@@ -594,7 +592,7 @@ export default {
         scopedSlots: {
           customRender: "status"
         }
-      }, this.actionColumn] : "repair" === this.mode ? [].concat(list63, [{
+      }, this.actionColumn] : "repair" === this.mode ? [].concat(itemList, [{
         title: this.$t("maintenance.fields.reporter"),
         dataIndex: "reporter_name",
         key: "reporter_name"
@@ -605,7 +603,7 @@ export default {
         scopedSlots: {
           customRender: "priority"
         }
-      }, this.actionColumn]) : "workOrder" === this.mode || "myWorkOrder" === this.mode ? [].concat(list63, [{
+      }, this.actionColumn]) : "workOrder" === this.mode || "myWorkOrder" === this.mode ? [].concat(itemList, [{
         title: this.$t("maintenance.fields.nextDate"),
         dataIndex: "scheduled_date",
         key: "scheduled_date"
@@ -712,40 +710,40 @@ export default {
   },
   methods: {
     loadOptions: function () {
-      var vm65 = this;
-      Promise.all([module_14.a.options(), module_13.j().catch(function () {
+      var componentInstance3 = this;
+      Promise.all([maintenanceApi.actiona.options(), monitorApi.monitorTree().catch(function () {
         return {
           data: {}
         };
-      })]).then(function (param67) {
-        var local68 = module_12.a(param67, 2),
-          local69 = local68[0],
-          local70 = local68[1],
-          local71 = local69.data || {},
-          local72 = local71.data && !Array.isArray(local71.data) ? local71.data : local71.list && !Array.isArray(local71.list) ? local71.list : local71;
-        if (local72) {
-          vm65.devices = local72.devices || [];
-          var local73 = local70 && local70.data ? local70.data : {},
-            local74 = local73.code === 0 && Array.isArray(local73.list) ? local73.list : local72.device_tree || [];
-          vm65.deviceTree = vm65.decorateDeviceTree(local74);
-          vm65.archives = local72.archives || [];
-          vm65.organization = local72.organization || {};
-          vm65.users = local72.users || [];
-          vm65.applyAlarmPrefill(true);
+      })]).then(function (currentValue) {
+        var computedValue2 = slicedToArray(currentValue, 2),
+          memberValue = computedValue2[0],
+          memberValue2 = computedValue2[1],
+          selectedValue4 = memberValue.data || {},
+          selectedValue5 = selectedValue4.data && !Array.isArray(selectedValue4.data) ? selectedValue4.data : selectedValue4.list && !Array.isArray(selectedValue4.list) ? selectedValue4.list : selectedValue4;
+        if (selectedValue5) {
+          componentInstance3.devices = selectedValue5.devices || [];
+          var selectedValue6 = memberValue2 && memberValue2.data ? memberValue2.data : {},
+            selectedValue7 = selectedValue6.code === 0 && Array.isArray(selectedValue6.list) ? selectedValue6.list : selectedValue5.device_tree || [];
+          componentInstance3.deviceTree = componentInstance3.decorateDeviceTree(selectedValue7);
+          componentInstance3.archives = selectedValue5.archives || [];
+          componentInstance3.organization = selectedValue5.organization || {};
+          componentInstance3.users = selectedValue5.users || [];
+          componentInstance3.applyAlarmPrefill(true);
         }
       });
     },
     applyAlarmPrefill: function () {
-      var local83 = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
+      var selectedValue8 = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
       if ("repair" === this.mode) {
-        var local84 = this.$route.query || {},
-          local85 = String(local84.alarm_id || "");
-        if (local85) {
-          if ("1" === local84.alarm_prefill) {
-            var local86 = String(local84.device_uuid || ""),
-              local87 = "".concat(local85, ":").concat(local86);
-            if ((local83 || this.alarmPrefillKey !== local87) && (!(local83 && this.form.alarm_id === local85 && local86 && this.form.device_uuids && this.form.device_uuids.length) || this.form.device_uuids.includes(local86))) {
-              if (this.form.alarm_id !== local85) {
+        var selectedValue9 = this.$route.query || {},
+          stringValue = String(selectedValue9.alarm_id || "");
+        if (stringValue) {
+          if ("1" === selectedValue9.alarm_prefill) {
+            var stringValue2 = String(selectedValue9.device_uuid || ""),
+              derivedList = "".concat(stringValue, ":").concat(stringValue2);
+            if ((selectedValue8 || this.alarmPrefillKey !== derivedList) && (!(selectedValue8 && this.form.alarm_id === stringValue && stringValue2 && this.form.device_uuids && this.form.device_uuids.length) || this.form.device_uuids.includes(stringValue2))) {
+              if (this.form.alarm_id !== stringValue) {
                 this.form = {
                   uuid: "",
                   device_uuid: "",
@@ -785,67 +783,67 @@ export default {
                   remark: ""
                 };
                 this.editing = false;
-                var local88 = this.$store.getters["account/user"] || {};
-                this.form.reporter_name = local88.name || local88.Name || local88.username || local88.Username || "";
+                var selectedValue10 = this.$store.getters["account/user"] || {};
+                this.form.reporter_name = selectedValue10.name || selectedValue10.Name || selectedValue10.username || selectedValue10.Username || "";
               }
-              if (this.form.alarm_id = local85, !local86) return this.alarmPrefillKey = local87, this.visible = true, void this.clearAlarmPrefillQuery(local84);
-              var local89 = this.deviceMap[local86] || {
-                uuid: local86,
-                name: String(local84.device_name || "")
+              if (this.form.alarm_id = stringValue, !stringValue2) return this.alarmPrefillKey = derivedList, this.visible = true, void this.clearAlarmPrefillQuery(selectedValue9);
+              var selectedValue11 = this.deviceMap[stringValue2] || {
+                uuid: stringValue2,
+                name: String(selectedValue9.device_name || "")
               };
               this.form.target_type = "device_list";
-              this.form.target_uuid = local89.uuid;
-              this.form.target_name = local89.name;
-              this.form.device_uuid = local89.uuid;
-              this.form.device_name = local89.name;
-              this.form.device_uuids = [local89.uuid];
-              this.form.device_names = local89.name ? [local89.name] : [];
-              this.repairTreeKeys = [local89.uuid];
-              this.alarmPrefillKey = local87;
+              this.form.target_uuid = selectedValue11.uuid;
+              this.form.target_name = selectedValue11.name;
+              this.form.device_uuid = selectedValue11.uuid;
+              this.form.device_name = selectedValue11.name;
+              this.form.device_uuids = [selectedValue11.uuid];
+              this.form.device_names = selectedValue11.name ? [selectedValue11.name] : [];
+              this.repairTreeKeys = [selectedValue11.uuid];
+              this.alarmPrefillKey = derivedList;
               this.visible = true;
-              this.clearAlarmPrefillQuery(local84);
+              this.clearAlarmPrefillQuery(selectedValue9);
             }
-          } else this.clearAlarmPrefillQuery(local84);
+          } else this.clearAlarmPrefillQuery(selectedValue9);
         }
       }
     },
-    clearAlarmPrefillQuery: function (param97) {
-      var local98 = module_11.a({}, param97);
-      delete local98.alarm_id;
-      delete local98.device_uuid;
-      delete local98.device_name;
-      delete local98.alarm_prefill;
+    clearAlarmPrefillQuery: function (fieldValue) {
+      var computedValue3 = extendsHelper({}, fieldValue);
+      delete computedValue3.alarm_id;
+      delete computedValue3.device_uuid;
+      delete computedValue3.device_name;
+      delete computedValue3.alarm_prefill;
       this.$router.replace({
         path: this.$route.path,
-        query: local98
+        query: computedValue3
       });
     },
     load: function () {
-      var vm101 = this;
+      var componentInstance4 = this;
       this.loading = true;
-      var record102 = {
+      var keywordRecord = {
         keyword: this.keyword,
         status: this.status || ""
       };
-      "plan" === this.mode && (record102.target_type = this.planTargetType || "");
-      var local103 = module_14.a.archiveList;
-      "plan" === this.mode && (local103 = module_14.a.planList);
-      "repair" === this.mode && (local103 = module_14.a.repairList);
-      "workOrder" === this.mode && (local103 = module_14.a.workOrderList);
-      "myWorkOrder" === this.mode && (local103 = module_14.a.myWorkOrderList);
-      local103(record102).then(function (param107) {
-        var local108 = param107.data || {};
-        vm101.list = local108.list || local108.data || [];
+      "plan" === this.mode && (keywordRecord.target_type = this.planTargetType || "");
+      var archiveListValue = maintenanceApi.actiona.archiveList;
+      "plan" === this.mode && (archiveListValue = maintenanceApi.actiona.planList);
+      "repair" === this.mode && (archiveListValue = maintenanceApi.actiona.repairList);
+      "workOrder" === this.mode && (archiveListValue = maintenanceApi.actiona.workOrderList);
+      "myWorkOrder" === this.mode && (archiveListValue = maintenanceApi.actiona.myWorkOrderList);
+      archiveListValue(keywordRecord).then(function (response) {
+        var selectedValue12 = response.data || {};
+        componentInstance4.list = selectedValue12.list || selectedValue12.data || [];
       }).finally(function () {
-        vm101.loading = false;
+        componentInstance4.loading = false;
       });
     },
     loadStats: function () {
-      var vm111 = this;
-      module_14.a.stats().then(function (param113) {
-        var local114 = param113.data || {},
-          local115 = local114.data && !Array.isArray(local114.data) ? local114.data : local114;
-        vm111.stats = module_11.a(module_11.a({}, vm111.stats), local115 || {});
+      var componentInstance5 = this;
+      maintenanceApi.actiona.stats().then(function (response2) {
+        var selectedValue13 = response2.data || {},
+          selectedValue14 = selectedValue13.data && !Array.isArray(selectedValue13.data) ? selectedValue13.data : selectedValue13;
+        componentInstance5.stats = extendsHelper(extendsHelper({}, componentInstance5.stats), selectedValue14 || {});
       }).catch(function () {});
     },
     openCreate: function () {
@@ -887,16 +885,16 @@ export default {
         expire_date: "",
         remark: ""
       }, this.planTreeKeys = [], this.repairTreeKeys = [], "repair" === this.mode) {
-        var local119 = this.$store.getters["account/user"] || {};
-        this.form.reporter_name = local119.name || local119.Name || local119.username || local119.Username || "";
+        var selectedValue15 = this.$store.getters["account/user"] || {};
+        this.form.reporter_name = selectedValue15.name || selectedValue15.Name || selectedValue15.username || selectedValue15.Username || "";
       }
       this.form.status = this.statusOptions[0] && this.statusOptions[0].value;
-      "plan" === this.mode && (this.form.start_date = local16.a().format("YYYY-MM-DD"), this.form.next_date = this.form.start_date);
+      "plan" === this.mode && (this.form.start_date = computedValue.a().format("YYYY-MM-DD"), this.form.next_date = this.form.start_date);
       this.visible = true;
     },
-    openEdit: function (param121) {
+    openEdit: function (imagesValue) {
       this.editing = true;
-      this.form = module_11.a(module_11.a({}, {
+      this.form = extendsHelper(extendsHelper({}, {
         uuid: "",
         device_uuid: "",
         device_name: "",
@@ -933,22 +931,22 @@ export default {
         install_date: "",
         expire_date: "",
         remark: ""
-      }), param121);
-      this.form.images = this.parseImages(param121.images);
-      "plan" === this.mode ? (this.form.target_type = param121.target_type || "device_list", this.form.target_uuid = param121.target_uuid || param121.archive_uuid || param121.device_uuid || "", this.form.target_name = param121.target_name || param121.device_name || "", this.form.device_uuids = this.parseList(param121.device_uuids), "device_list" === this.form.target_type && this.form.device_uuids.length === 0 && this.form.target_uuid && (this.form.device_uuids = [this.form.target_uuid]), this.form.device_names = this.parseList(param121.device_names), "device_list" === this.form.target_type && this.form.device_names.length === 0 && this.form.target_name && (this.form.device_names = [this.form.target_name]), this.planTreeKeys = this.form.device_uuids.slice(), "device_archive" === this.form.target_type && (this.planTreeKeys = []), this.form.start_date = param121.start_date || param121.next_date || "", this.form.warranty_value = Number(param121.warranty_value || 0), this.form.cycle_value = Number(param121.cycle_value || 1), this.form.dispatch_advance_value = Number(param121.dispatch_advance_value || 1)) : "repair" === this.mode && (this.form.target_type = param121.target_type || "device_list", this.form.target_uuid = param121.target_uuid || param121.archive_uuid || param121.device_uuid || "", this.form.target_name = param121.target_name || param121.device_name || "", this.form.device_uuids = this.parseList(param121.device_uuids), this.form.device_uuids.length === 0 && this.form.device_uuid && (this.form.device_uuids = [this.form.device_uuid]), this.repairTreeKeys = "device_list" === this.form.target_type ? this.form.device_uuids.slice() : []);
+      }), imagesValue);
+      this.form.images = this.parseImages(imagesValue.images);
+      "plan" === this.mode ? (this.form.target_type = imagesValue.target_type || "device_list", this.form.target_uuid = imagesValue.target_uuid || imagesValue.archive_uuid || imagesValue.device_uuid || "", this.form.target_name = imagesValue.target_name || imagesValue.device_name || "", this.form.device_uuids = this.parseList(imagesValue.device_uuids), "device_list" === this.form.target_type && this.form.device_uuids.length === 0 && this.form.target_uuid && (this.form.device_uuids = [this.form.target_uuid]), this.form.device_names = this.parseList(imagesValue.device_names), "device_list" === this.form.target_type && this.form.device_names.length === 0 && this.form.target_name && (this.form.device_names = [this.form.target_name]), this.planTreeKeys = this.form.device_uuids.slice(), "device_archive" === this.form.target_type && (this.planTreeKeys = []), this.form.start_date = imagesValue.start_date || imagesValue.next_date || "", this.form.warranty_value = Number(imagesValue.warranty_value || 0), this.form.cycle_value = Number(imagesValue.cycle_value || 1), this.form.dispatch_advance_value = Number(imagesValue.dispatch_advance_value || 1)) : "repair" === this.mode && (this.form.target_type = imagesValue.target_type || "device_list", this.form.target_uuid = imagesValue.target_uuid || imagesValue.archive_uuid || imagesValue.device_uuid || "", this.form.target_name = imagesValue.target_name || imagesValue.device_name || "", this.form.device_uuids = this.parseList(imagesValue.device_uuids), this.form.device_uuids.length === 0 && this.form.device_uuid && (this.form.device_uuids = [this.form.device_uuid]), this.repairTreeKeys = "device_list" === this.form.target_type ? this.form.device_uuids.slice() : []);
       this.visible = true;
     },
-    syncDevice: function (param123) {
-      var local124 = this.devices.find(function (param127) {
-        return param127.uuid === param123;
+    syncDevice: function (entryValue) {
+      var findValue = this.devices.find(function (item7) {
+        return item7.uuid === entryValue;
       });
-      this.form.device_name = local124 ? local124.name : "";
+      this.form.device_name = findValue ? findValue.name : "";
     },
-    syncAssignee: function (param129) {
-      var local130 = this.users.find(function (param133) {
-        return param133.uuid === param129;
+    syncAssignee: function (dataValue) {
+      var findValue2 = this.users.find(function (item8) {
+        return item8.uuid === dataValue;
       });
-      this.form.assignee_name = local130 ? local130.name || local130.username : "";
+      this.form.assignee_name = findValue2 ? findValue2.name || findValue2.username : "";
     },
     onPlanTargetTypeChange: function () {
       this.form.target_uuid = "";
@@ -961,41 +959,41 @@ export default {
       this.form.archive_uuid = "";
       this.form.archive_name = "";
     },
-    syncPlanTarget: function (param135) {
+    syncPlanTarget: function (optionValue) {
       if ("device_archive" === this.form.target_type) {
-        var local136 = this.archives.find(function (param141) {
-          return param141.uuid === param135;
+        var findValue3 = this.archives.find(function (item9) {
+          return item9.uuid === optionValue;
         });
-        this.form.archive_uuid = local136 ? local136.uuid : "";
-        this.form.archive_name = local136 ? local136.device_name : "";
-        this.form.target_name = local136 ? local136.device_name : "";
-        this.form.device_uuid = local136 ? local136.device_uuid : "";
-        this.form.device_name = local136 ? local136.device_name : "";
+        this.form.archive_uuid = findValue3 ? findValue3.uuid : "";
+        this.form.archive_name = findValue3 ? findValue3.device_name : "";
+        this.form.target_name = findValue3 ? findValue3.device_name : "";
+        this.form.device_uuid = findValue3 ? findValue3.device_uuid : "";
+        this.form.device_name = findValue3 ? findValue3.device_name : "";
       } else {
-        var local137 = this.devices.find(function (param143) {
-          return param143.uuid === param135;
+        var findValue4 = this.devices.find(function (item10) {
+          return item10.uuid === optionValue;
         });
-        this.form.device_uuid = local137 ? local137.uuid : "";
-        this.form.device_name = local137 ? local137.name : "";
-        this.form.target_name = local137 ? local137.name : "";
+        this.form.device_uuid = findValue4 ? findValue4.uuid : "";
+        this.form.device_name = findValue4 ? findValue4.name : "";
+        this.form.target_name = findValue4 ? findValue4.name : "";
         this.form.archive_uuid = "";
         this.form.archive_name = "";
       }
     },
-    syncPlanTargets: function (param145) {
-      var vm146 = this,
-        local147 = this.getSelectedDeviceUuids(param145),
-        local148 = local147.map(function (param153) {
-          return vm146.deviceMap[param153];
-        }).filter(Boolean).map(function (param155) {
-          return param155.name;
+    syncPlanTargets: function (inputValue) {
+      var componentInstance6 = this,
+        getSelectedDeviceUuidsValue = this.getSelectedDeviceUuids(inputValue),
+        derivedList2 = getSelectedDeviceUuidsValue.map(function (item11) {
+          return componentInstance6.deviceMap[item11];
+        }).filter(Boolean).map(function (item12) {
+          return item12.name;
         });
-      this.form.device_uuids = local147;
-      this.form.device_names = local148;
-      this.form.target_uuid = local147[0] || "";
-      this.form.target_name = local148.join(", ");
-      this.form.device_uuid = local147[0] || "";
-      this.form.device_name = local148[0] || "";
+      this.form.device_uuids = getSelectedDeviceUuidsValue;
+      this.form.device_names = derivedList2;
+      this.form.target_uuid = getSelectedDeviceUuidsValue[0] || "";
+      this.form.target_name = derivedList2.join(", ");
+      this.form.device_uuid = getSelectedDeviceUuidsValue[0] || "";
+      this.form.device_name = derivedList2[0] || "";
     },
     onRepairTargetTypeChange: function () {
       this.form.target_uuid = "";
@@ -1008,230 +1006,230 @@ export default {
       this.form.device_names = [];
       this.repairTreeKeys = [];
     },
-    syncRepairTargets: function (param157) {
-      var vm158 = this,
-        local159 = this.getSelectedDeviceUuids(param157),
-        local160 = local159.map(function (param165) {
-          return vm158.deviceMap[param165];
-        }).filter(Boolean).map(function (param167) {
-          return param167.name;
+    syncRepairTargets: function (resultValue) {
+      var componentInstance7 = this,
+        getSelectedDeviceUuidsValue2 = this.getSelectedDeviceUuids(resultValue),
+        derivedList3 = getSelectedDeviceUuidsValue2.map(function (item13) {
+          return componentInstance7.deviceMap[item13];
+        }).filter(Boolean).map(function (item14) {
+          return item14.name;
         });
-      this.form.device_uuids = local159;
-      this.form.device_names = local160;
-      this.form.device_uuid = local159[0] || "";
-      this.form.device_name = local160[0] || "";
-      this.form.target_uuid = local159[0] || "";
-      this.form.target_name = local160.join(", ");
+      this.form.device_uuids = getSelectedDeviceUuidsValue2;
+      this.form.device_names = derivedList3;
+      this.form.device_uuid = getSelectedDeviceUuidsValue2[0] || "";
+      this.form.device_name = derivedList3[0] || "";
+      this.form.target_uuid = getSelectedDeviceUuidsValue2[0] || "";
+      this.form.target_name = derivedList3.join(", ");
       this.form.archive_uuid = "";
       this.form.archive_name = "";
     },
-    syncRepairArchive: function (param169) {
-      var local170 = this.archives.find(function (param173) {
-        return param173.uuid === param169;
+    syncRepairArchive: function (cellValue) {
+      var findValue5 = this.archives.find(function (item15) {
+        return item15.uuid === cellValue;
       });
-      this.form.archive_uuid = local170 ? local170.uuid : "";
-      this.form.archive_name = local170 ? local170.device_name : "";
-      this.form.target_uuid = local170 ? local170.uuid : "";
-      this.form.target_name = local170 ? local170.device_name : "";
-      this.form.device_uuid = local170 ? local170.device_uuid : "";
-      this.form.device_name = local170 ? local170.device_name : "";
-      this.form.device_uuids = local170 && local170.device_uuid ? [local170.device_uuid] : [];
-      this.form.device_names = local170 && local170.device_name ? [local170.device_name] : [];
+      this.form.archive_uuid = findValue5 ? findValue5.uuid : "";
+      this.form.archive_name = findValue5 ? findValue5.device_name : "";
+      this.form.target_uuid = findValue5 ? findValue5.uuid : "";
+      this.form.target_name = findValue5 ? findValue5.device_name : "";
+      this.form.device_uuid = findValue5 ? findValue5.device_uuid : "";
+      this.form.device_name = findValue5 ? findValue5.device_name : "";
+      this.form.device_uuids = findValue5 && findValue5.device_uuid ? [findValue5.device_uuid] : [];
+      this.form.device_names = findValue5 && findValue5.device_name ? [findValue5.device_name] : [];
       this.repairTreeKeys = [];
     },
-    parseImages: function (param175) {
-      if (Array.isArray(param175)) return param175;
-      if (!param175) return [];
+    parseImages: function (rowValue) {
+      if (Array.isArray(rowValue)) return rowValue;
+      if (!rowValue) return [];
       try {
-        var local176 = JSON.parse(param175);
-        return Array.isArray(local176) ? local176 : [];
-      } catch (local179) {
+        var parsedData = JSON.parse(rowValue);
+        return Array.isArray(parsedData) ? parsedData : [];
+      } catch (localValue) {
         return [];
       }
     },
-    beforeRepairUpload: function (param181) {
-      var vm182 = this,
-        local183 = String(param181.type || "").toLowerCase(),
-        local184 = String(param181.name || "").toLowerCase().split(".").pop();
-      if (!["image/jpeg", "image/png"].includes(local183) && !["jpg", "jpeg", "png"].includes(local184)) return this.$message.error(this.$t("maintenance.repair.invalidImageType")), false;
-      if (param181.size > 5242880) return this.$message.error(this.$t("maintenance.repair.invalidImageSize")), false;
+    beforeRepairUpload: function (record) {
+      var componentInstance8 = this,
+        normalizedText = String(record.type || "").toLowerCase(),
+        popValue = String(record.name || "").toLowerCase().split(".").pop();
+      if (!["image/jpeg", "image/png"].includes(normalizedText) && !["jpg", "jpeg", "png"].includes(popValue)) return this.$message.error(this.$t("maintenance.repair.invalidImageType")), false;
+      if (record.size > 5242880) return this.$message.error(this.$t("maintenance.repair.invalidImageSize")), false;
       if (this.form.images.length >= 5) return this.$message.warning(this.$t("maintenance.repair.maxImages")), false;
-      var instance185 = new FileReader();
-      return instance185.onload = function (param191) {
-        vm182.form.images.length < 5 && vm182.form.images.push({
-          name: param181.name,
-          url: param191.target.result
+      var fileReaderInstance = new FileReader();
+      return fileReaderInstance.onload = function (event) {
+        componentInstance8.form.images.length < 5 && componentInstance8.form.images.push({
+          name: record.name,
+          url: event.target.result
         });
-      }, instance185.onerror = function () {
-        return vm182.$message.error(vm182.$t("maintenance.repair.imageReadFailed"));
-      }, instance185.readAsDataURL(param181), false;
+      }, fileReaderInstance.onerror = function () {
+        return componentInstance8.$message.error(componentInstance8.$t("maintenance.repair.imageReadFailed"));
+      }, fileReaderInstance.readAsDataURL(record), false;
     },
-    removeRepairImage: function (param193) {
-      this.form.images.splice(param193, 1);
+    removeRepairImage: function (payloadValue) {
+      this.form.images.splice(payloadValue, 1);
     },
-    decorateDeviceTree: function (param195) {
-      var vm196 = this;
-      return (param195 || []).map(function (param199) {
-        return module_11.a(module_11.a({}, param199), {}, {
-          children: vm196.decorateDeviceTree(param199.children)
+    decorateDeviceTree: function (valueA) {
+      var componentInstance9 = this;
+      return (valueA || []).map(function (item16) {
+        return extendsHelper(extendsHelper({}, item16), {}, {
+          children: componentInstance9.decorateDeviceTree(item16.children)
         });
       });
     },
-    getSelectedDeviceUuids: function (param201) {
-      var instance202 = new Set(Array.isArray(param201) ? param201 : []),
-        list203 = [],
-        record204 = {},
-        handler205 = function (param213) {
-          (param213 || []).forEach(function (param215) {
-            (param215.value || {}).type === 1 && param215.key && !record204[param215.key] && (record204[param215.key] = true, list203.push(param215.key));
-            handler205(param215.children);
+    getSelectedDeviceUuids: function (valueB) {
+      var valueSet = new Set(Array.isArray(valueB) ? valueB : []),
+        itemList2 = [],
+        resultRecord2 = {},
+        handleAction2 = function (valueC) {
+          (valueC || []).forEach(function (item17) {
+            (item17.value || {}).type === 1 && item17.key && !resultRecord2[item17.key] && (resultRecord2[item17.key] = true, itemList2.push(item17.key));
+            handleAction2(item17.children);
           });
         },
-        handler206 = function (param217) {
-          (param217 || []).forEach(function (param219) {
-            instance202.has(param219.key) && (param219.value && param219.value.type === 1 ? record204[param219.key] || (record204[param219.key] = true, list203.push(param219.key)) : handler205(param219.children));
-            handler206(param219.children);
+        handleAction3 = function (valueD) {
+          (valueD || []).forEach(function (item18) {
+            valueSet.has(item18.key) && (item18.value && item18.value.type === 1 ? resultRecord2[item18.key] || (resultRecord2[item18.key] = true, itemList2.push(item18.key)) : handleAction2(item18.children));
+            handleAction3(item18.children);
           });
         };
-      return handler206(this.deviceTree), list203;
+      return handleAction3(this.deviceTree), itemList2;
     },
-    parseList: function (param221) {
-      if (Array.isArray(param221)) return param221;
-      if (!param221) return [];
+    parseList: function (valueE) {
+      if (Array.isArray(valueE)) return valueE;
+      if (!valueE) return [];
       try {
-        var local222 = JSON.parse(param221);
-        return Array.isArray(local222) ? local222 : [param221];
-      } catch (local225) {
-        return String(param221).split(",").map(function (param227) {
-          return param227.trim();
+        var parsedData2 = JSON.parse(valueE);
+        return Array.isArray(parsedData2) ? parsedData2 : [valueE];
+      } catch (localValue2) {
+        return String(valueE).split(",").map(function (item19) {
+          return item19.trim();
         }).filter(Boolean);
       }
     },
-    datePickerValue: function (param229) {
-      return param229 ? local16.a(param229, "YYYY-MM-DD") : null;
+    datePickerValue: function (valueF) {
+      return valueF ? computedValue.a(valueF, "YYYY-MM-DD") : null;
     },
-    onDateChange: function (param231, param232) {
-      this.form[param231] = param232 ? param232.format("YYYY-MM-DD") : "";
-      "start_date" !== param231 || this.form.next_date || (this.form.next_date = this.form.start_date);
+    onDateChange: function (valueG, formatValue) {
+      this.form[valueG] = formatValue ? formatValue.format("YYYY-MM-DD") : "";
+      "start_date" !== valueG || this.form.next_date || (this.form.next_date = this.form.start_date);
     },
     save: function () {
-      var vm235 = this;
+      var componentInstance10 = this;
       if (("plan" !== this.mode || this.validatePlan()) && ("repair" !== this.mode || this.validateRepair())) {
-        var local236;
+        var localValue3;
         this.saving = true;
-        "plan" === this.mode && (local236 = this.editing ? module_14.a.planEdit : module_14.a.planAdd);
-        "repair" === this.mode && (local236 = module_14.a.repairAdd);
-        "workOrder" === this.mode && (local236 = module_14.a.workOrderEdit);
-        "myWorkOrder" === this.mode && (local236 = module_14.a.myWorkOrderEdit);
-        "archive" === this.mode && (local236 = this.editing ? module_14.a.archiveEdit : module_14.a.archiveAdd);
+        "plan" === this.mode && (localValue3 = this.editing ? maintenanceApi.actiona.planEdit : maintenanceApi.actiona.planAdd);
+        "repair" === this.mode && (localValue3 = maintenanceApi.actiona.repairAdd);
+        "workOrder" === this.mode && (localValue3 = maintenanceApi.actiona.workOrderEdit);
+        "myWorkOrder" === this.mode && (localValue3 = maintenanceApi.actiona.myWorkOrderEdit);
+        "archive" === this.mode && (localValue3 = this.editing ? maintenanceApi.actiona.archiveEdit : maintenanceApi.actiona.archiveAdd);
         "plan" === this.mode && (this.form.next_date = this.form.start_date, this.form.cycle_type = "".concat(this.form.cycle_value).concat(this.form.cycle_unit));
-        var local237 = module_11.a({}, this.form);
-        "plan" === this.mode && (local237.device_uuids = JSON.stringify(this.form.device_uuids || []), local237.device_names = JSON.stringify(this.form.device_names || []));
-        "repair" === this.mode && (local237.alarm_id = this.form.alarm_id ? Number(this.form.alarm_id) : 0, local237.device_uuids = JSON.stringify(this.form.device_uuids || []), local237.device_names = JSON.stringify(this.form.device_names || []), local237.images = JSON.stringify(this.form.images || []));
-        local236(local237).then(function () {
-          vm235.$message.success(vm235.$t("maintenance.saveSuccess"));
-          vm235.visible = false;
-          vm235.load();
-          vm235.loadStats();
+        var computedValue4 = extendsHelper({}, this.form);
+        "plan" === this.mode && (computedValue4.device_uuids = JSON.stringify(this.form.device_uuids || []), computedValue4.device_names = JSON.stringify(this.form.device_names || []));
+        "repair" === this.mode && (computedValue4.alarm_id = this.form.alarm_id ? Number(this.form.alarm_id) : 0, computedValue4.device_uuids = JSON.stringify(this.form.device_uuids || []), computedValue4.device_names = JSON.stringify(this.form.device_names || []), computedValue4.images = JSON.stringify(this.form.images || []));
+        localValue3(computedValue4).then(function () {
+          componentInstance10.$message.success(componentInstance10.$t("maintenance.saveSuccess"));
+          componentInstance10.visible = false;
+          componentInstance10.load();
+          componentInstance10.loadStats();
         }).catch(function () {
-          vm235.$message.error(vm235.$t("maintenance.saveFailed"));
+          componentInstance10.$message.error(componentInstance10.$t("maintenance.saveFailed"));
         }).finally(function () {
-          vm235.saving = false;
+          componentInstance10.saving = false;
         });
       }
     },
     validatePlan: function () {
-      var local241 = "device_list" === this.form.target_type ? this.form.device_uuids && this.form.device_uuids.length > 0 : this.form.target_uuid;
-      return this.form.title && local241 && this.form.start_date ? !(!this.form.cycle_value || this.form.cycle_value < 1) || (this.$message.warning(this.$t("maintenance.plan.invalidCycle")), false) : (this.$message.warning(this.$t("maintenance.plan.requiredFields")), false);
+      var selectedValue16 = "device_list" === this.form.target_type ? this.form.device_uuids && this.form.device_uuids.length > 0 : this.form.target_uuid;
+      return this.form.title && selectedValue16 && this.form.start_date ? !(!this.form.cycle_value || this.form.cycle_value < 1) || (this.$message.warning(this.$t("maintenance.plan.invalidCycle")), false) : (this.$message.warning(this.$t("maintenance.plan.requiredFields")), false);
     },
     validateRepair: function () {
       return !!(("device_archive" === this.form.target_type ? Boolean(this.form.target_uuid) : Boolean(this.form.device_uuids && this.form.device_uuids.length)) && String(this.form.title || "").trim() && String(this.form.description || "").trim() && String(this.form.reporter_name || "").trim()) || (this.$message.warning(this.$t("maintenance.repair.requiredFields")), false);
     },
-    remove: function (param243) {
-      var local244,
-        vm245 = this;
-      "plan" === this.mode && (local244 = module_14.a.planDelete);
-      "repair" === this.mode && (local244 = module_14.a.repairDelete);
-      "workOrder" === this.mode && (local244 = module_14.a.workOrderDelete);
-      "archive" === this.mode && (local244 = module_14.a.archiveDelete);
-      local244({
-        uuid: param243.uuid
-      }).then(function (param249) {
-        var local250 = param249 && param249.data ? Number(param249.data.code) : -1;
-        if (![0, 200].includes(local250)) throw new Error("maintenance delete failed");
-        vm245.$message.success(vm245.$t("maintenance.deleteSuccess"));
-        vm245.load();
-        vm245.loadStats();
+    remove: function (recordData) {
+      var localValue4,
+        componentInstance11 = this;
+      "plan" === this.mode && (localValue4 = maintenanceApi.actiona.planDelete);
+      "repair" === this.mode && (localValue4 = maintenanceApi.actiona.repairDelete);
+      "workOrder" === this.mode && (localValue4 = maintenanceApi.actiona.workOrderDelete);
+      "archive" === this.mode && (localValue4 = maintenanceApi.actiona.archiveDelete);
+      localValue4({
+        uuid: recordData.uuid
+      }).then(function (response3) {
+        var selectedValue17 = response3 && response3.data ? Number(response3.data.code) : -1;
+        if (![0, 200].includes(selectedValue17)) throw new Error("maintenance delete failed");
+        componentInstance11.$message.success(componentInstance11.$t("maintenance.deleteSuccess"));
+        componentInstance11.load();
+        componentInstance11.loadStats();
       }).catch(function () {
-        vm245.$message.error(vm245.$t("maintenance.deleteFailed"));
+        componentInstance11.$message.error(componentInstance11.$t("maintenance.deleteFailed"));
       });
     },
-    canDeleteRecord: function (param253) {
-      return !!this.canDelete && ("repair" !== this.mode || !param253.work_order_uuid);
+    canDeleteRecord: function (workOrderUuidValue) {
+      return !!this.canDelete && ("repair" !== this.mode || !workOrderUuidValue.work_order_uuid);
     },
-    createOrder: function (param255) {
-      var vm256 = this;
+    createOrder: function (recordItem) {
+      var componentInstance12 = this;
       this.$confirm({
         title: this.$t("maintenance.createOrder"),
         content: this.$t("maintenance.confirmCreateOrder"),
         onOk: function () {
-          return module_14.a.repairCreateOrder({
-            uuid: param255.uuid
+          return maintenanceApi.actiona.repairCreateOrder({
+            uuid: recordItem.uuid
           }).then(function () {
-            vm256.$message.success(vm256.$t("maintenance.orderCreated"));
-            vm256.load();
-            vm256.loadStats();
+            componentInstance12.$message.success(componentInstance12.$t("maintenance.orderCreated"));
+            componentInstance12.load();
+            componentInstance12.loadStats();
           }).catch(function () {
-            vm256.$message.error(vm256.$t("maintenance.createOrderFailed"));
+            componentInstance12.$message.error(componentInstance12.$t("maintenance.createOrderFailed"));
           });
         }
       });
     },
-    alarmSummary: function (param259) {
-      var vm260 = this;
-      return (Array.isArray(param259 && param259.alarms) ? param259.alarms : param259 && param259.alarms ? [param259.alarms] : []).map(function (param263) {
-        return param263 && "object" === module_10.a(param263) ? vm260.translateMaintenanceText(param263.alarm_name || param263.alarm_message || param263.name || param263.message || param263.title) : vm260.translateMaintenanceText(param263);
+    alarmSummary: function (alarmsValue) {
+      var componentInstance13 = this;
+      return (Array.isArray(alarmsValue && alarmsValue.alarms) ? alarmsValue.alarms : alarmsValue && alarmsValue.alarms ? [alarmsValue.alarms] : []).map(function (item20) {
+        return item20 && "object" === typeofValue(item20) ? componentInstance13.translateMaintenanceText(item20.alarm_name || item20.alarm_message || item20.name || item20.message || item20.title) : componentInstance13.translateMaintenanceText(item20);
       }).filter(Boolean).join(", ");
     },
-    dispatcherLabel: function (param265) {
-      return param265 ? "system" === param265 ? this.$t("maintenance.dispatcher.system") : param265 : "-";
+    dispatcherLabel: function (valueH) {
+      return valueH ? "system" === valueH ? this.$t("maintenance.dispatcher.system") : valueH : "-";
     },
-    translateMaintenanceText: function (param267) {
-      var local268 = this.extractMaintenanceText(param267);
-      return local268 ? this.$te(local268) && this.extractMaintenanceText(this.$t(local268)) || local268 : "";
+    translateMaintenanceText: function (valueJ) {
+      var extractMaintenanceTextValue = this.extractMaintenanceText(valueJ);
+      return extractMaintenanceTextValue ? this.$te(extractMaintenanceTextValue) && this.extractMaintenanceText(this.$t(extractMaintenanceTextValue)) || extractMaintenanceTextValue : "";
     },
-    extractMaintenanceText: function (param271) {
-      var vm272 = this;
-      if (null == param271) return "";
-      if ("string" == typeof param271 || "number" == typeof param271 || "boolean" == typeof param271) return String(param271);
-      if (Array.isArray(param271)) return param271.map(function (param283) {
-        return vm272.extractMaintenanceText(param283);
+    extractMaintenanceText: function (mapValue) {
+      var componentInstance14 = this;
+      if (null == mapValue) return "";
+      if ("string" == typeof mapValue || "number" == typeof mapValue || "boolean" == typeof mapValue) return String(mapValue);
+      if (Array.isArray(mapValue)) return mapValue.map(function (item21) {
+        return componentInstance14.extractMaintenanceText(item21);
       }).filter(Boolean).join(", ");
-      if ("object" === module_10.a(param271)) for (var local273 = 0, list274 = [this.mode, "name", "title", "label", "message", "text", "value", "alarm_name", "alarm_message"]; local273 < list274.length; local273++) {
-        var local275 = list274[local273];
-        if (Object.prototype.hasOwnProperty.call(param271, local275)) {
-          var local276 = this.extractMaintenanceText(param271[local275]);
-          if (local276) return local276;
+      if ("object" === typeofValue(mapValue)) for (var numericValue = 0, itemList3 = [this.mode, "name", "title", "label", "message", "text", "value", "alarm_name", "alarm_message"]; numericValue < itemList3.length; numericValue++) {
+        var numericValueValue = itemList3[numericValue];
+        if (Object.prototype.hasOwnProperty.call(mapValue, numericValueValue)) {
+          var extractMaintenanceTextValue2 = this.extractMaintenanceText(mapValue[numericValueValue]);
+          if (extractMaintenanceTextValue2) return extractMaintenanceTextValue2;
         }
       }
       return "";
     },
-    statusLabel: function (param285) {
-      var local286 = this.statusOptions.find(function (param289) {
-        return param289.value === param285;
+    statusLabel: function (valueK) {
+      var findValue6 = this.statusOptions.find(function (item22) {
+        return item22.value === valueK;
       });
-      return local286 ? local286.label : param285;
+      return findValue6 ? findValue6.label : valueK;
     },
-    cycleLabel: function (param291) {
-      return this.$t("maintenance.cycle.".concat(param291));
+    cycleLabel: function (valueL) {
+      return this.$t("maintenance.cycle.".concat(valueL));
     },
-    planCycleLabel: function (param293) {
-      if (!param293) return "";
-      var local294 = param293.cycle_value || 0,
-        local295 = param293.cycle_unit || "day";
-      return "".concat(local294, " ").concat(this.$t("maintenance.units.".concat(local295)));
+    planCycleLabel: function (cycleValueValue) {
+      if (!cycleValueValue) return "";
+      var selectedValue18 = cycleValueValue.cycle_value || 0,
+        selectedValue19 = cycleValueValue.cycle_unit || "day";
+      return "".concat(selectedValue18, " ").concat(this.$t("maintenance.units.".concat(selectedValue19)));
     },
-    statusColor: function (param299) {
+    statusColor: function (valueM) {
       return {
         active: "green",
         assigned: "blue",
@@ -1241,17 +1239,17 @@ export default {
         pending: "gold",
         disabled: "grey",
         scrapped: "red"
-      }[param299] || "blue";
+      }[valueM] || "blue";
     },
-    priorityLabel: function (param301) {
-      return this.$t("maintenance.priority.".concat(param301));
+    priorityLabel: function (valueN) {
+      return this.$t("maintenance.priority.".concat(valueN));
     },
-    priorityColor: function (param303) {
+    priorityColor: function (valueP) {
       return {
         low: "green",
         medium: "orange",
         high: "red"
-      }[param303] || "blue";
+      }[valueP] || "blue";
     }
   }
 };</script>

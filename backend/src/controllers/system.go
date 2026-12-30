@@ -16,14 +16,14 @@ import (
 
 // WriteSystemJournal 写系统级日志（journal_type=1 系统）
 func WriteSystemJournal(operator, content string) {
-	j := &models.SystemJournal{
+	systemJournal := &models.SystemJournal{
 		Content:     content,
 		Time:        time.Now(),
 		JournalType: 1,
 		Operator:    operator,
 		UserName:    operator,
 	}
-	_ = models.WriteJournalModel(j)
+	_ = models.WriteJournalModel(systemJournal)
 }
 
 // extractImageURL 从文本中提取第一个图片 URL（http(s) 图片链接）
@@ -47,24 +47,24 @@ func extractImageURL(text string) string {
 
 // loadHelpSystemPrompt 加载帮助系统提示词（conf/skill/ 目录，缺省内置）
 func loadHelpSystemPrompt() string {
-	if p := readHelpSystemPrompt(); p != "" {
-		return p
+	if value := readHelpSystemPrompt(); value != "" {
+		return value
 	}
 	return systemSkillPrompt("help")
 }
 
 // loadReportSystemPrompt 加载报告系统提示词（conf/skill/ 目录，缺省内置）
 func loadReportSystemPrompt() string {
-	if b, err := os.ReadFile(filepath.Join("conf", "skill", "report_prompt.txt")); err == nil {
-		return strings.TrimSpace(string(b))
+	if content, err := os.ReadFile(filepath.Join("conf", "skill", "report_prompt.txt")); err == nil {
+		return strings.TrimSpace(string(content))
 	}
 	return systemSkillPrompt("report")
 }
 
 // readHelpSystemPrompt 读取用户自定义帮助提示词文件（无则返回空串）
 func readHelpSystemPrompt() string {
-	if b, err := os.ReadFile(filepath.Join("conf", "skill", "help_prompt.txt")); err == nil {
-		return strings.TrimSpace(string(b))
+	if content, err := os.ReadFile(filepath.Join("conf", "skill", "help_prompt.txt")); err == nil {
+		return strings.TrimSpace(string(content))
 	}
 	return ""
 }
@@ -88,20 +88,20 @@ func systemSkillPrompt(kind string) string {
 }
 
 // itoa 整型转字符串（避免额外引入 strconv 到本文件既有导入冲突时的小工具）
-func itoa(v int) string {
-	if v == 0 {
+func itoa(count int) string {
+	if count == 0 {
 		return "0"
 	}
-	neg := v < 0
+	neg := count < 0
 	if neg {
-		v = -v
+		count = -count
 	}
 	var buf [20]byte
 	i := len(buf)
-	for v > 0 {
+	for count > 0 {
 		i--
-		buf[i] = byte('0' + v%10)
-		v /= 10
+		buf[i] = byte('0' + count%10)
+		count /= 10
 	}
 	if neg {
 		i--
@@ -245,8 +245,8 @@ func (ISMSystem *ISMSystem) ProjectMenuGetPool() {
 		var role models.RolesList
 		if err := models.EnsureDB().Where("role_name = ?", claims.Role).First(&role).Error; err == nil {
 			allowed := make(map[string]bool)
-			for _, k := range maintenanceJSONList(role.MenuPermission) {
-				allowed[k] = true
+			for _, value := range maintenanceJSONList(role.MenuPermission) {
+				allowed[value] = true
 			}
 			catalog = filterRoleMenu(catalog, allowed)
 		}

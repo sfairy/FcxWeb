@@ -1,6 +1,6 @@
 <template>
 <div ref="dataModel">
-  <a-modal :visible="dataModelDialog" :zIndex="modalZIndex||void 0" width="800px" :bodyStyle="{'min-height':'500px'}" footer="" :title="$t('component.deviceDataModel.title')" v-drag-modal="" @cancel="(event341) => { dataModelDialog=false; }">
+  <a-modal :visible="dataModelDialog" :zIndex="modalZIndex||void 0" width="800px" :bodyStyle="{'min-height':'500px'}" footer="" :title="$t('component.deviceDataModel.title')" v-drag-modal="" @cancel="(cancelEvent) => { dataModelDialog=false; }">
     <div style="margin: 6px">
       <a-card size="small" :title="$t('component.deviceDataModel.DataFrom')">
         <a-form layout="inline" :label-col="{span:8}" :wrapper-col="{span:16}">
@@ -42,43 +42,43 @@
           </template>
           <a-layout-content :bodyStyle="{padding:'2px','min-height':'300px'}" :panelStyle="{width:1==fromType&&6!=DeviceType&&7!=DeviceType?'500px':'700px',height:'100%',minWidth:'100px'}" style="background: #fff">
             <a-table row-key="uuid" :customRow="rowClick" :columns="columns" size="small" :rowClassName="setRowClassName" :data-source="dataSource" :pagination="pagination" :scroll="{y:340,x:0}">
-              <template v-for="(event383, event384) in columns">
+              <template v-for="(vforEvent, vforEvent2) in columns">
                 <template>
-                  <span :key="event384">
-                    {{ $t(event383.slotName) }}</span>
+                  <span :key="vforEvent2">
+                    {{ $t(vforEvent.slotName) }}</span>
                   </template>
                 </template>
-                <template #name="slotProps">
-                  {{ " "+$t(slotProps)+" " }}</template>
-                  <template #filterDropdown="slotProps">
+                <template #name="slotScope">
+                  {{ " "+$t(slotScope)+" " }}</template>
+                  <template #filterDropdown="slotScope">
                     <div style="padding: 8px">
-                      <a-input :placeholder="'Search '.concat(slotProps.column.dataIndex)" :value="(slotProps.selectedKeys || [])[0]" v-ant-ref="function(event365){return searchInput=event365;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(event367) => (slotProps.setSelectedKeys([event367.target.value]))" @pressEnter="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
+                      <a-input :placeholder="'Search '.concat(slotScope.column.dataIndex)" :value="(slotScope.selectedKeys || [])[0]" v-ant-ref="function(vantrefEvent){return searchInput=vantrefEvent;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(changeEvent) => (slotScope.setSelectedKeys([changeEvent.target.value]))" @pressEnter="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
                       </a-input>
-                      <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
+                      <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
                         {{ " "+$t("readData.Search")+" " }}</a-button>
-                        <a-button size="small" style="width: 90px" @click="() => (handleReset(slotProps.clearFilters))">
+                        <a-button size="small" style="width: 90px" @click="() => (handleReset(slotScope.clearFilters))">
                           {{ " "+$t("readData.Reset")+" " }}</a-button>
                         </div>
                       </template>
-                      <template #filterIcon="slotProps">
-                        <a-icon :style="{color:slotProps?'#108ee9':void 0}" type="search">
+                      <template #filterIcon="slotScope">
+                        <a-icon :style="{color:slotScope?'#108ee9':void 0}" type="search">
                         </a-icon>
                       </template>
-                      <template #customRender="slotProps">
+                      <template #customRender="slotScope">
                         <template v-if="searchText&&searchedColumn==='name'">
                           <span>
-                            <template v-for="(event379, event380) in slotProps.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
-                              <template v-if="event379.toLowerCase()===searchText.toLowerCase()">
-                                <mark :key="event380" class="highlight">
-                                  {{ $t(event379) }}</mark>
+                            <template v-for="(vforEvent3, vforEvent4) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
+                              <template v-if="vforEvent3.toLowerCase()===searchText.toLowerCase()">
+                                <mark :key="vforEvent4" class="highlight">
+                                  {{ $t(vforEvent3) }}</mark>
                                 </template>
                                 <template v-else>
-                                  {{ $t(event379) }}</template>
+                                  {{ $t(vforEvent3) }}</template>
                                 </template>
                               </span>
                             </template>
                             <template v-else>
-                              {{ " "+$t(slotProps)+" " }}</template>
+                              {{ " "+$t(slotScope)+" " }}</template>
                             </template>
                           </a-table>
                         </a-layout-content>
@@ -97,14 +97,10 @@
                   </div>
 </template>
 
-<script>import * as module_192 from "@/constants/modules/600d.js";
-import * as module_193 from "@/api/services/52ae.js";
-import * as module_194 from "@/constants/modules/1d40.js";
-import * as module_196 from "@/utils/modules/2877.js";
-import * as __inline_41fe from "@/constants/modules/41fe.js";
-import * as __inline_52ae from "@/api/services/52ae.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_72cf from "@/constants/modules/72cf.js";
+<script>import * as monitorApi from "@/api/services/monitorApi.js";
+import * as snmpApi from "@/api/services/snmpApi.js";
+import * as systemApi from "@/api/services/systemApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "deviceDataModel",
   props: {
@@ -114,7 +110,7 @@ export default {
     }
   },
   data: function () {
-    var vm207 = this;
+    var componentInstance = this;
     return {
       dataModelDialog: false,
       visible: false,
@@ -154,12 +150,12 @@ export default {
           title: "readData.tableName"
         },
         dataIndex: "name",
-        onFilter: function (param209, param210) {
-          return param210.name.toString().toLowerCase().includes(param209.toLowerCase());
+        onFilter: function (toLowerCaseValue, record) {
+          return record.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
         },
-        onFilterDropdownVisibleChange: function (param213) {
-          param213 && setTimeout(function () {
-            vm207.searchInput.focus();
+        onFilterDropdownVisibleChange: function (itemValue) {
+          itemValue && setTimeout(function () {
+            componentInstance.searchInput.focus();
           }, 0);
         }
       }],
@@ -190,197 +186,197 @@ export default {
     this.getSupportDevice();
   },
   methods: {
-    setRowClassName: function (param215, param216) {
-      return this.selectedRowsIndex == param216 ? "clickRowStyle" : "";
+    setRowClassName: function (currentValue, fieldValue) {
+      return this.selectedRowsIndex == fieldValue ? "clickRowStyle" : "";
     },
-    rowClick: function (param219, param220) {
-      var vm221 = this;
+    rowClick: function (entryValue, dataValue) {
+      var componentInstance2 = this;
       return {
         on: {
           click: function () {
-            vm221.selectionDataInfo = param219;
-            vm221.selectedRowsIndex = param220;
+            componentInstance2.selectionDataInfo = entryValue;
+            componentInstance2.selectedRowsIndex = dataValue;
           },
           dblclick: function () {
-            vm221.selectionDataInfo = param219;
-            vm221.selectedRowsIndex = param220;
+            componentInstance2.selectionDataInfo = entryValue;
+            componentInstance2.selectedRowsIndex = dataValue;
           }
         }
       };
     },
-    handleSearch: function (param225, param226, param227) {
-      param226();
-      this.searchText = param225[0];
-      this.searchedColumn = param227;
+    handleSearch: function (optionValue, inputValue, resultValue) {
+      inputValue();
+      this.searchText = optionValue[0];
+      this.searchedColumn = resultValue;
     },
-    handleReset: function (param231) {
-      param231();
+    handleReset: function (selectedValue) {
+      selectedValue();
       this.searchText = "";
     },
-    onDataTableSelect: function (param233, param234, param235) {
-      if (param234) this.selectDataTableUuid.push(param233.uuid);else {
-        var local236 = this.findDataTableSelectIndex(param233.uuid);
-        -1 != local236 && this.selectDataTableUuid.splice(local236, 1);
+    onDataTableSelect: function (recordData, cellValue, rowValue) {
+      if (cellValue) this.selectDataTableUuid.push(recordData.uuid);else {
+        var findDataTableSelectIndexValue = this.findDataTableSelectIndex(recordData.uuid);
+        -1 != findDataTableSelectIndexValue && this.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
       }
     },
-    onDataTableSelectAll: function (param241, param242, param243) {
-      if (param241) for (var local244 = 0; local244 < param242.length; local244++) {
-        -1 == this.findDataTableSelectIndex(param242[local244].uuid) && this.selectDataTableUuid.push(param242[local244].uuid);
-      } else for (var local245 = 0; local245 < param243.length; local245++) {
-        var local246 = this.findDataTableSelectIndex(param243[local245].uuid);
-        -1 != local246 && this.selectDataTableUuid.splice(local246, 1);
+    onDataTableSelectAll: function (payloadValue, lengthValue, lengthValue2) {
+      if (payloadValue) for (var numericValue = 0; numericValue < lengthValue.length; numericValue++) {
+        -1 == this.findDataTableSelectIndex(lengthValue[numericValue].uuid) && this.selectDataTableUuid.push(lengthValue[numericValue].uuid);
+      } else for (var numericValue2 = 0; numericValue2 < lengthValue2.length; numericValue2++) {
+        var findDataTableSelectIndexValue2 = this.findDataTableSelectIndex(lengthValue2[numericValue2].uuid);
+        -1 != findDataTableSelectIndexValue2 && this.selectDataTableUuid.splice(findDataTableSelectIndexValue2, 1);
       }
     },
-    getRealData: function (param253) {
-      var vm254 = this,
-        record255 = {
-          uuid: param253,
+    getRealData: function (valueA) {
+      var componentInstance3 = this,
+        uuidRecord = {
+          uuid: valueA,
           IsRemoveGW: this.selectNodeInfo.IsRemoteGw,
           ProjectUuid: this.selectNodeInfo.ProjectUUID
         };
       this.dataSource = [];
       this.messageShowLoad = true;
       this.getReadDataResponse = false;
-      module_192.k(record255).then(function (param259) {
-        if (vm254.getReadDataResponse = true, vm254.messageShowLoad = false, param259.data.code == 0) for (var local260 = 0; local260 < param259.data.realData.length; local260++) {
-          var record261 = {};
-          record261.id = local260.toString();
-          record261.name = param259.data.realData[local260].name;
-          record261.uuid = param259.data.realData[local260].mduid;
-          record261.unit = param259.data.realData[local260].unit;
-          vm254.dataSource.push(record261);
-          record261 = {};
+      monitorApi.k(uuidRecord).then(function (response) {
+        if (componentInstance3.getReadDataResponse = true, componentInstance3.messageShowLoad = false, response.data.code == 0) for (var numericValue3 = 0; numericValue3 < response.data.realData.length; numericValue3++) {
+          var resultRecord = {};
+          resultRecord.id = numericValue3.toString();
+          resultRecord.name = response.data.realData[numericValue3].name;
+          resultRecord.uuid = response.data.realData[numericValue3].mduid;
+          resultRecord.unit = response.data.realData[numericValue3].unit;
+          componentInstance3.dataSource.push(resultRecord);
+          resultRecord = {};
         }
       });
     },
-    GetSystemData: function (param265) {
-      var vm266 = this,
-        record267 = {
-          uuid: param265
+    GetSystemData: function (valueB) {
+      var componentInstance4 = this,
+        uuidRecord2 = {
+          uuid: valueB
         };
       this.dataSource = [];
       this.messageShowLoad = true;
       this.getReadDataResponse = false;
-      module_194.x(record267).then(function (param271) {
-        if (vm266.getReadDataResponse = true, vm266.messageShowLoad = false, param271.data.code == 0) for (var local272 = 0; local272 < param271.data.list.length; local272++) {
-          var record273 = {};
-          record273.id = local272.toString();
-          record273.name = param271.data.list[local272].name;
-          record273.uuid = param271.data.list[local272].uuid;
-          record273.unit = param271.data.list[local272].unit;
-          vm266.dataSource.push(record273);
-          record273 = {};
+      systemApi.getSystemDataModel(uuidRecord2).then(function (response2) {
+        if (componentInstance4.getReadDataResponse = true, componentInstance4.messageShowLoad = false, response2.data.code == 0) for (var numericValue4 = 0; numericValue4 < response2.data.list.length; numericValue4++) {
+          var resultRecord2 = {};
+          resultRecord2.id = numericValue4.toString();
+          resultRecord2.name = response2.data.list[numericValue4].name;
+          resultRecord2.uuid = response2.data.list[numericValue4].uuid;
+          resultRecord2.unit = response2.data.list[numericValue4].unit;
+          componentInstance4.dataSource.push(resultRecord2);
+          resultRecord2 = {};
         }
       });
     },
-    GetDataModelData: function (param277) {
-      var vm278 = this,
-        record279 = {
-          type: param277
+    GetDataModelData: function (valueC) {
+      var componentInstance5 = this,
+        entityRecord = {
+          type: valueC
         };
       this.dataSource = [];
       this.messageShowLoad = true;
       this.getReadDataResponse = false;
-      module_194.k(record279).then(function (param283) {
-        if (vm278.getReadDataResponse = true, vm278.messageShowLoad = false, param283.data.code == 0) for (var local284 = 0; local284 < param283.data.list.length; local284++) {
-          var record285 = {};
-          record285.id = local284.toString();
-          record285.name = param283.data.list[local284].name;
-          record285.uuid = param283.data.list[local284].uuid;
-          record285.unit = param283.data.list[local284].unit;
-          vm278.dataSource.push(record285);
-          record285 = {};
+      systemApi.getDataModelData(entityRecord).then(function (response3) {
+        if (componentInstance5.getReadDataResponse = true, componentInstance5.messageShowLoad = false, response3.data.code == 0) for (var numericValue5 = 0; numericValue5 < response3.data.list.length; numericValue5++) {
+          var resultRecord3 = {};
+          resultRecord3.id = numericValue5.toString();
+          resultRecord3.name = response3.data.list[numericValue5].name;
+          resultRecord3.uuid = response3.data.list[numericValue5].uuid;
+          resultRecord3.unit = response3.data.list[numericValue5].unit;
+          componentInstance5.dataSource.push(resultRecord3);
+          resultRecord3 = {};
         }
       });
     },
     getMonitorTree: function () {
-      var vm289 = this;
+      var componentInstance6 = this;
       this.deviceTreeData = [];
-      module_192.j().then(function (param291) {
-        param291.data.code == 0 && (vm289.deviceTreeData = null == param291.data.list ? [] : param291.data.list);
+      monitorApi.monitorTree().then(function (response4) {
+        response4.data.code == 0 && (componentInstance6.deviceTreeData = null == response4.data.list ? [] : response4.data.list);
       });
     },
-    getDeviceDataModel: function (param293) {
-      var record294 = {
-        muid: void 0 === param293 ? "" : param293,
+    getDeviceDataModel: function (valueD) {
+      var muidRecord = {
+        muid: void 0 === valueD ? "" : valueD,
         type: this.DeviceType
       };
       this.dataSource = [];
-      var vm295 = this;
+      var componentInstance7 = this;
       this.messageShowLoad = true;
-      module_193.a(record294).then(function (param299) {
-        if (vm295.messageShowLoad = false, null != param299.data.mibs && param299.data.mibs.length > 0) {
-          for (var record300 = {}, local301 = 0; local301 < param299.data.mibs.length; local301++) {
-            record300.id = local301.toString();
-            record300.name = param299.data.mibs[local301].name;
-            record300.uuid = param299.data.mibs[local301].uuid;
-            record300.unit = param299.data.mibs[local301].unit;
-            vm295.dataSource.push(record300);
-            record300 = {};
+      snmpApi.snmpmodelgetmibs2(muidRecord).then(function (response5) {
+        if (componentInstance7.messageShowLoad = false, null != response5.data.mibs && response5.data.mibs.length > 0) {
+          for (var resultRecord4 = {}, numericValue6 = 0; numericValue6 < response5.data.mibs.length; numericValue6++) {
+            resultRecord4.id = numericValue6.toString();
+            resultRecord4.name = response5.data.mibs[numericValue6].name;
+            resultRecord4.uuid = response5.data.mibs[numericValue6].uuid;
+            resultRecord4.unit = response5.data.mibs[numericValue6].unit;
+            componentInstance7.dataSource.push(resultRecord4);
+            resultRecord4 = {};
           }
         }
       });
     },
-    changeDataFromType: function (param305) {
+    changeDataFromType: function (valueE) {
       this.dataSource = [];
-      this.fromType = param305;
-      param305 == 2 ? (this.IsDevice = true, this.getMonitorTree()) : param305 == 1 ? this.IsDevice = false : param305 == 3 && this.GetSystemData();
+      this.fromType = valueE;
+      valueE == 2 ? (this.IsDevice = true, this.getMonitorTree()) : valueE == 1 ? this.IsDevice = false : valueE == 3 && this.GetSystemData();
     },
-    changeDeviceType: function (param307) {
+    changeDeviceType: function (valueF) {
       this.dataSource = [];
       this.IsDevice = false;
       this.DeviceSN = "";
-      this.DeviceType = param307;
-      param307 != 6 && param307 != 7 ? this.getModelList() : this.GetDataModelData(param307);
+      this.DeviceType = valueF;
+      valueF != 6 && valueF != 7 ? this.getModelList() : this.GetDataModelData(valueF);
     },
     getModelList: function () {
-      var vm309 = this;
+      var componentInstance8 = this;
       this.modelList = [];
-      var record310 = {
+      var entityRecord2 = {
         type: this.DeviceType
       };
-      module_193.j(record310).then(function (param313) {
-        var record314 = {};
-        if (null != param313.data.list) {
-          for (var local315 = 0; local315 < param313.data.list.length; local315++) {
-            record314.id = local315;
-            record314.uuid = param313.data.list[local315].uuid;
-            record314.text = param313.data.list[local315].name;
-            vm309.modelList.push(record314);
-            record314 = {};
+      snmpApi.snmpmodellist(entityRecord2).then(function (response6) {
+        var resultRecord5 = {};
+        if (null != response6.data.list) {
+          for (var numericValue7 = 0; numericValue7 < response6.data.list.length; numericValue7++) {
+            resultRecord5.id = numericValue7;
+            resultRecord5.uuid = response6.data.list[numericValue7].uuid;
+            resultRecord5.text = response6.data.list[numericValue7].name;
+            componentInstance8.modelList.push(resultRecord5);
+            resultRecord5 = {};
           }
         }
       });
     },
     getSupportDevice: function () {
-      var vm319 = this;
-      module_192.m().then(function (param321) {
-        vm319.supportDeviceList = null == param321.data.list ? [] : param321.data.list;
-        var record322 = {
+      var componentInstance9 = this;
+      monitorApi.supportDevice().then(function (response7) {
+        componentInstance9.supportDeviceList = null == response7.data.list ? [] : response7.data.list;
+        var entityRecord3 = {
           type: 6,
-          name: vm319.$t("component.deviceDataModel.SystemVar")
+          name: componentInstance9.$t("component.deviceDataModel.SystemVar")
         };
-        vm319.supportDeviceList.push(record322);
-        var record323 = {
+        componentInstance9.supportDeviceList.push(entityRecord3);
+        var entityRecord4 = {
           type: 7,
-          name: vm319.$t("device.CustomDevice")
+          name: componentInstance9.$t("device.CustomDevice")
         };
-        vm319.supportDeviceList.push(record323);
+        componentInstance9.supportDeviceList.push(entityRecord4);
       });
     },
-    selectData: function (param327) {},
-    SelectDevice: function (param329, param330) {
-      this.deviceName = param330.$options.propsData.title;
+    selectData: function (valueG) {},
+    SelectDevice: function (valueH, $optionsValue) {
+      this.deviceName = $optionsValue.$options.propsData.title;
       this.IsDevice = true;
       this.dataSource = [];
-      this.DeviceSN = param329;
-      this.selectNodeInfo = param330.$options.propsData.dataRef.value;
-      this.getRealData(param329);
+      this.DeviceSN = valueH;
+      this.selectNodeInfo = $optionsValue.$options.propsData.dataRef.value;
+      this.getRealData(valueH);
     },
-    changeDeviceModel: function (param333, param334) {
+    changeDeviceModel: function (valueJ, valueK) {
       this.dataSource = [];
-      this.selectDataModelUUid = param333[0];
-      this.getDeviceDataModel(param333[0]);
+      this.selectDataModelUUid = valueJ[0];
+      this.getDeviceDataModel(valueJ[0]);
     },
     handleCancel: function () {
       this.dataModelDialog = false;

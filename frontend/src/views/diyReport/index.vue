@@ -1,27 +1,27 @@
 <template>
 <a-card>
-  <a-button type="primary" @click="(event95) => { addVisible=true,textAreValue='',SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
+  <a-button type="primary" @click="(clickEvent) => { addVisible=true,textAreValue='',SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
     {{ " "+$t("configComponent.video.AddVideo")+" " }}</a-button>
     <a-divider type="vertical">
     </a-divider>
-    <a-button :disabled="messageShowLoad" type="default" @click="(event97) => (GetReportTempletes())">
+    <a-button :disabled="messageShowLoad" type="default" @click="(clickEvent2) => (GetReportTempletes())">
       {{ " "+$t("configComponent.video.VideoRefresh")+" " }}</a-button>
       <div style="margin-top: 5px">
         <a-table rowKey="Name" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(event111, event112) in columns">
+          <template v-for="(vforEvent, vforEvent2) in columns">
             <template>
-              <span :key="event112">
-                {{ $t(event111.slotName) }}</span>
+              <span :key="vforEvent2">
+                {{ $t(vforEvent.slotName) }}</span>
               </template>
             </template>
-            <template #Status="slotProps">
+            <template #Status="slotScope">
               <span>
-                <template v-if="1==slotProps.text">
+                <template v-if="1==slotScope.text">
                   <div style="color: #74f808">
                     {{ " "+$t("configComponent.video.VideoOnline")+" " }}</div>
                   </template>
                   <template v-else>
-                    <template v-if="0==slotProps.text">
+                    <template v-if="0==slotScope.text">
                       <div style="color: #ea1111">
                         {{ " "+$t("configComponent.video.VideoOffline")+" " }}</div>
                       </template>
@@ -30,28 +30,28 @@
                     </template>
                   </span>
                 </template>
-                <template #Opt="slotProps">
+                <template #Opt="slotScope">
                   <div>
-                    <a-button type="link" :disabled="IsExport" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(event105) => (goToEdit(slotIndex))">
+                    <a-button type="link" :disabled="IsExport" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(clickEvent3) => (goToEdit(slotData))">
                       <a-icon type="edit">
                       </a-icon>
                       <span style="margin-left: 2px">
                         {{ $t("monitor.nodeEdit") }}</span>
                       </a-button>
                       |
-                      <a-button type="link" :disabled="IsExport" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(event107) => (HandExport(slotIndex))">
+                      <a-button type="link" :disabled="IsExport" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(clickEvent4) => (HandExport(slotData))">
                         <a-icon type="export">
                         </a-icon>
                         <span style="margin-left: 2px">
                           {{ $t("diyReportTemplete.HandExport") }}</span>
                         </a-button>
                         |
-                        <router-link :disabled="IsExport" :to="'/Reporting/ReportTempleteContent/'.concat(slotIndex.Uuid)" style="color: darkorange">
+                        <router-link :disabled="IsExport" :to="'/Reporting/ReportTempleteContent/'.concat(slotData.Uuid)" style="color: darkorange">
                           <a-icon type="file-excel">
                           </a-icon>
                           {{ $t("diyReportTemplete.TempleteContent") }}</router-link>
                           |
-                          <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(event109) => (DelTemplateAction(slotIndex.Uuid))">
+                          <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(confirmEvent) => (DelTemplateAction(slotData.Uuid))">
                             <a-icon slot="icon" type="question-circle-o" style="color: red">
                             </a-icon>
                             <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -114,19 +114,15 @@
                   </a-card>
 </template>
 
-<script>import * as module_16 from "@/utils/modules/cf45.js";
-import * as module_17 from "@/constants/modules/comp_daf8.js";
-import * as module_18 from "@/api/services/f64d.js";
-import * as module_19 from "@/constants/modules/600d.js";
-import * as module_21 from "@/utils/modules/2877.js";
-import * as __inline_daf8 from "@/constants/modules/daf8.js";
-import * as __inline_f64d from "@/api/services/f64d.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_e524 from "@/constants/modules/e524.js";
+<script>import * as dateFormat from "@/utils/modules/dateFormat.js";
+import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
+import * as reportTemplateApi from "@/api/services/reportTemplateApi.js";
+import * as monitorApi from "@/api/services/monitorApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "diyDataHistoryTemplete",
   components: {
-    Mtextarea: module_17.a
+    Mtextarea: TextareaWithCountComponent
   },
   data: function () {
     return {
@@ -219,128 +215,128 @@ export default {
   },
   activated: function () {},
   filters: {
-    formatDate: function (param33) {
-      return module_16.a(param33, "yyyy-MM-dd hh:mm:ss");
+    formatDate: function (itemValue) {
+      return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
     }
   },
   created: function () {},
   watch: {},
   methods: {
     getMonitorTree: function () {
-      var vm35 = this;
+      var componentInstance = this;
       this.deviceTreeData = [];
-      module_19.j().then(function (param37) {
-        param37.data.code == 0 && (vm35.deviceTreeData = param37.data.list);
+      monitorApi.monitorTree().then(function (response) {
+        response.data.code == 0 && (componentInstance.deviceTreeData = response.data.list);
       });
     },
-    HandExport: function (param39) {
-      var vm40 = this,
-        record41 = {
-          uuid: param39.Uuid
+    HandExport: function (uuidValue) {
+      var componentInstance2 = this,
+        uuidRecord = {
+          uuid: uuidValue.Uuid
         };
-      vm40.$message.loading({
-        content: vm40.$t("diyReportTemplete.ExportLoading"),
+      componentInstance2.$message.loading({
+        content: componentInstance2.$t("diyReportTemplete.ExportLoading"),
         duration: 0
       });
-      vm40.IsExport = true;
-      module_18.e(record41).then(function (param45) {
-        if (param45.data.code == 0) {
-          vm40.$message.destroy();
-          var local46 = document.createElement("a");
-          local46.href = param45.data.path;
-          local46.setAttribute("download", param39.Name + ".zip");
-          local46.style.display = "none";
-          document.body.appendChild(local46);
+      componentInstance2.IsExport = true;
+      reportTemplateApi.handExport(uuidRecord).then(function (response2) {
+        if (response2.data.code == 0) {
+          componentInstance2.$message.destroy();
+          var createElementValue = document.createElement("a");
+          createElementValue.href = response2.data.path;
+          createElementValue.setAttribute("download", uuidValue.Name + ".zip");
+          createElementValue.style.display = "none";
+          document.body.appendChild(createElementValue);
           setTimeout(function () {
-            local46.click();
-            document.body.removeChild(local46);
+            createElementValue.click();
+            document.body.removeChild(createElementValue);
           }, 66);
         } else {
-          vm40.IsExport = false;
-          vm40.$message.destroy();
-          vm40.$message.error(vm40.$t("diyReportTemplete.HandExportFailed"));
+          componentInstance2.IsExport = false;
+          componentInstance2.$message.destroy();
+          componentInstance2.$message.error(componentInstance2.$t("diyReportTemplete.HandExportFailed"));
         }
-      }).finally(function (param49) {
-        vm40.IsExport = false;
+      }).finally(function (currentValue) {
+        componentInstance2.IsExport = false;
       });
     },
     AddTemplateAction: function () {
-      var vm51 = this,
-        vm52 = this;
-      this.AddForm.validateFields(function (param55) {
-        if (!param55) {
-          var record56 = {
-            Name: vm51.AddForm.getFieldValue("Name"),
-            DeviceUuids: JSON.stringify(vm51.SelectDevice),
-            TimeGe: vm51.SelectAlarmData,
-            Period: vm51.SelectPeriod,
-            Describe: vm51.textAreValue
+      var componentInstance3 = this,
+        componentInstance4 = this;
+      this.AddForm.validateFields(function (fieldValue) {
+        if (!fieldValue) {
+          var nameRecord = {
+            Name: componentInstance3.AddForm.getFieldValue("Name"),
+            DeviceUuids: JSON.stringify(componentInstance3.SelectDevice),
+            TimeGe: componentInstance3.SelectAlarmData,
+            Period: componentInstance3.SelectPeriod,
+            Describe: componentInstance3.textAreValue
           };
-          module_18.a(record56).then(function (param59) {
-            param59.data.code == 0 ? (vm52.GetReportTempletes(), vm52.addVisible = false) : vm52.$message.success(vm52.$t("alarm.trigger.AddFailed"));
+          reportTemplateApi.addReportTemplete(nameRecord).then(function (response3) {
+            response3.data.code == 0 ? (componentInstance4.GetReportTempletes(), componentInstance4.addVisible = false) : componentInstance4.$message.success(componentInstance4.$t("alarm.trigger.AddFailed"));
           });
         }
       });
     },
     EditTempleteAction: function () {
-      var vm61 = this,
-        vm62 = this;
-      this.EditForm.validateFields(function (param65) {
-        if (!param65) {
-          var record66 = {
-            uuid: vm62.editUuid,
+      var componentInstance5 = this,
+        componentInstance6 = this;
+      this.EditForm.validateFields(function (entryValue) {
+        if (!entryValue) {
+          var uuidRecord2 = {
+            uuid: componentInstance6.editUuid,
             data: {
-              Name: vm61.EditForm.getFieldValue("Name"),
-              DeviceUuids: JSON.stringify(vm61.SelectDevice),
-              TimeGe: vm61.SelectAlarmData,
-              Period: vm61.SelectPeriod,
-              Describe: vm61.textAreValue
+              Name: componentInstance5.EditForm.getFieldValue("Name"),
+              DeviceUuids: JSON.stringify(componentInstance5.SelectDevice),
+              TimeGe: componentInstance5.SelectAlarmData,
+              Period: componentInstance5.SelectPeriod,
+              Describe: componentInstance5.textAreValue
             }
           };
-          module_18.c(record66).then(function (param69) {
-            param69.data.code == 0 ? (vm62.GetReportTempletes(), vm62.$message.success(vm62.$t("alarm.trigger.EditSuccess")), vm62.editVisible = false) : vm62.$message.success(vm62.$t("VideoManager.EditFailed"));
+          reportTemplateApi.editReportTemplete(uuidRecord2).then(function (response4) {
+            response4.data.code == 0 ? (componentInstance6.GetReportTempletes(), componentInstance6.$message.success(componentInstance6.$t("alarm.trigger.EditSuccess")), componentInstance6.editVisible = false) : componentInstance6.$message.success(componentInstance6.$t("VideoManager.EditFailed"));
           });
         }
       });
     },
-    goToEdit: function (param71) {
-      this.editUuid = param71.Uuid;
-      this.textAreValue = param71.Describe;
-      param71.TimeGe == 0 ? this.SelectAlarmData = 7 : this.SelectAlarmData = param71.TimeGe;
-      param71.Period == 0 ? this.SelectPeriod = 3 : this.SelectPeriod = param71.Period;
+    goToEdit: function (uuidValue2) {
+      this.editUuid = uuidValue2.Uuid;
+      this.textAreValue = uuidValue2.Describe;
+      uuidValue2.TimeGe == 0 ? this.SelectAlarmData = 7 : this.SelectAlarmData = uuidValue2.TimeGe;
+      uuidValue2.Period == 0 ? this.SelectPeriod = 3 : this.SelectPeriod = uuidValue2.Period;
       try {
-        this.SelectDevice = JSON.parse(param71.DeviceUuids);
-      } catch (local75) {
+        this.SelectDevice = JSON.parse(uuidValue2.DeviceUuids);
+      } catch (localValue) {
         this.SelectDevice = [];
       }
-      var vm72 = this;
+      var componentInstance7 = this;
       this.editVisible = true;
       this.$message.loading(this.$t("monitor.loading"), 0.5);
       setTimeout(function () {
-        vm72.EditForm.setFieldsValue({
-          Name: param71.Name,
-          Describe: param71.Describe
+        componentInstance7.EditForm.setFieldsValue({
+          Name: uuidValue2.Name,
+          Describe: uuidValue2.Describe
         });
       }, 200);
     },
-    DelTemplateAction: function (param77) {
-      var vm78 = this,
-        record79 = {
-          Uuid: param77
+    DelTemplateAction: function (dataValue) {
+      var componentInstance8 = this,
+        uuidRecord3 = {
+          Uuid: dataValue
         };
-      module_18.b(record79).then(function (param83) {
-        param83.data.code == 0 ? (vm78.GetReportTempletes(), vm78.$message.success(vm78.$t("component.systemImageModel.delImageSuccess")), vm78.addVisible = false) : vm78.$message.error(vm78.$t("component.systemImageModel.delImageFailed"));
+      reportTemplateApi.delReportTemplete(uuidRecord3).then(function (response5) {
+        response5.data.code == 0 ? (componentInstance8.GetReportTempletes(), componentInstance8.$message.success(componentInstance8.$t("component.systemImageModel.delImageSuccess")), componentInstance8.addVisible = false) : componentInstance8.$message.error(componentInstance8.$t("component.systemImageModel.delImageFailed"));
       });
     },
     GetReportTempletes: function () {
-      var vm85 = this;
-      vm85.loading = true;
+      var componentInstance9 = this;
+      componentInstance9.loading = true;
       this.dataSource = [];
-      module_18.d().then(function (param87) {
-        vm85.loading = false;
-        param87.data.code == 0 && (null == param87.data.list ? vm85.dataSource = [] : vm85.dataSource = param87.data.list);
-      }).finally(function (param89) {
-        vm85.loading = false;
+      reportTemplateApi.getReportTemplete().then(function (response6) {
+        componentInstance9.loading = false;
+        response6.data.code == 0 && (null == response6.data.list ? componentInstance9.dataSource = [] : componentInstance9.dataSource = response6.data.list);
+      }).finally(function (optionValue) {
+        componentInstance9.loading = false;
       });
     }
   }

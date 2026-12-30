@@ -37,24 +37,24 @@ type credentials struct {
 }
 
 // ha1 计算 HA1 = MD5(username:realm:password)。
-func (c *credentials) ha1(username, realm, password string) string {
+func (credentials2 *credentials) ha1(username, realm, password string) string {
 	return md5Hex(username + ":" + realm + ":" + password)
 }
 
 // ha2 计算 HA2 = MD5(method:uri)。
-func (c *credentials) ha2(method, uri string) string {
+func (credentials2 *credentials) ha2(method, uri string) string {
 	return md5Hex(method + ":" + uri)
 }
 
 // ensureCnonce 从 401 响应解析并缓存 challenge；已有未过期 nonce 时不覆盖。
-func (c *credentials) ensureCnonce(resp *sip.Message) {
+func (credentials2 *credentials) ensureCnonce(resp *sip.Message) {
 	if resp == nil {
 		return
 	}
 	hdr := ""
-	for _, h := range resp.Headers {
-		if strings.EqualFold(h[0], "WWW-Authenticate") || strings.EqualFold(h[0], "Proxy-Authenticate") {
-			hdr = h[1]
+	for _, value := range resp.Headers {
+		if strings.EqualFold(value[0], "WWW-Authenticate") || strings.EqualFold(value[0], "Proxy-Authenticate") {
+			hdr = value[1]
 			break
 		}
 	}
@@ -65,21 +65,21 @@ func (c *credentials) ensureCnonce(resp *sip.Message) {
 	if ch.Nonce == "" {
 		return
 	}
-	if c.hasCnonce && !ch.Stale && time.Since(c.challenge.At) < cnonceExpiry &&
-		c.challenge.Nonce == ch.Nonce {
+	if credentials2.hasCnonce && !ch.Stale && time.Since(credentials2.challenge.At) < cnonceExpiry &&
+		credentials2.challenge.Nonce == ch.Nonce {
 		return
 	}
 	ch.At = time.Now()
-	c.challenge = ch
-	c.hasCnonce = true
+	credentials2.challenge = ch
+	credentials2.hasCnonce = true
 }
 
 // isSession 判断当前缓存的 nonce 是否仍可用于本次鉴权（未过期且未标记 stale）。
-func (c *credentials) isSession(method, uri string) bool {
-	if !c.hasCnonce || c.challenge.Nonce == "" {
+func (credentials2 *credentials) isSession(method, uri string) bool {
+	if !credentials2.hasCnonce || credentials2.challenge.Nonce == "" {
 		return false
 	}
-	if c.challenge.Stale || time.Since(c.challenge.At) >= cnonceExpiry {
+	if credentials2.challenge.Stale || time.Since(credentials2.challenge.At) >= cnonceExpiry {
 		return false
 	}
 	// method/uri 不参与 nonce 有效性判定，但参与后续 response 计算。
@@ -89,39 +89,39 @@ func (c *credentials) isSession(method, uri string) bool {
 }
 
 // resp 计算本次请求的 digest response 值。
-func (c *credentials) resp(username, password, method, uri string) string {
-	realm := c.challenge.Realm
+func (credentials2 *credentials) resp(username, password, method, uri string) string {
+	realm := credentials2.challenge.Realm
 	if realm == "" {
 		realm = sip.SIPRealm()
 	}
-	nonce := c.challenge.Nonce
+	nonce := credentials2.challenge.Nonce
 	if nonce == "" {
 		return ""
 	}
-	return md5Hex(c.ha1(username, realm, password) + ":" + nonce + ":" + c.ha2(method, uri))
+	return md5Hex(credentials2.ha1(username, realm, password) + ":" + nonce + ":" + credentials2.ha2(method, uri))
 }
 
 // authorize 组装 Authorization 头值；无可用 challenge 时返回空串。
-func (c *credentials) authorize(method, uri, username, realm, password string) string {
-	if !c.isSession(method, uri) {
+func (credentials2 *credentials) authorize(method, uri, username, realm, password string) string {
+	if !credentials2.isSession(method, uri) {
 		return ""
 	}
-	r := c.resp(username, password, method, uri)
-	if r == "" {
+	value := credentials2.resp(username, password, method, uri)
+	if value == "" {
 		return ""
 	}
 	parts := []string{
 		`Digest username="` + username + `"`,
-		`realm="` + c.challenge.Realm + `"`,
-		`nonce="` + c.challenge.Nonce + `"`,
+		`realm="` + credentials2.challenge.Realm + `"`,
+		`nonce="` + credentials2.challenge.Nonce + `"`,
 		`uri="` + uri + `"`,
-		`response="` + r + `"`,
+		`response="` + value + `"`,
 	}
-	if c.challenge.Algorithm != "" {
-		parts = append(parts, "algorithm="+c.challenge.Algorithm)
+	if credentials2.challenge.Algorithm != "" {
+		parts = append(parts, "algorithm="+credentials2.challenge.Algorithm)
 	}
-	if c.challenge.Opaque != "" {
-		parts = append(parts, `opaque="`+c.challenge.Opaque+`"`)
+	if credentials2.challenge.Opaque != "" {
+		parts = append(parts, `opaque="`+credentials2.challenge.Opaque+`"`)
 	}
 	return strings.Join(parts, ", ")
 }
@@ -135,65 +135,65 @@ func parseChallenge(hdr string) challenge {
 		return ch
 	}
 	for _, part := range splitDigestParams(hdr) {
-		k, v, ok := strings.Cut(strings.TrimSpace(part), "=")
+		value, value2, ok := strings.Cut(strings.TrimSpace(part), "=")
 		if !ok {
 			continue
 		}
-		v = strings.Trim(strings.TrimSpace(v), `"`)
-		switch strings.ToLower(strings.TrimSpace(k)) {
+		value2 = strings.Trim(strings.TrimSpace(value2), `"`)
+		switch strings.ToLower(strings.TrimSpace(value)) {
 		case "realm":
-			ch.Realm = v
+			ch.Realm = value2
 		case "nonce":
-			ch.Nonce = v
+			ch.Nonce = value2
 		case "opaque":
-			ch.Opaque = v
+			ch.Opaque = value2
 		case "algorithm":
-			ch.Algorithm = v
+			ch.Algorithm = value2
 		case "domain":
-			ch.Domain = v
+			ch.Domain = value2
 		case "stale":
-			ch.Stale = strings.EqualFold(v, "true")
+			ch.Stale = strings.EqualFold(value2, "true")
 		}
 	}
 	return ch
 }
 
 // splitDigestParams 按逗号分割 challenge 参数（尊重引号内逗号）。
-func splitDigestParams(s string) []string {
+func splitDigestParams(text string) []string {
 	var out []string
 	inQuote := false
 	last := 0
-	for i := 0; i < len(s); i++ {
-		switch s[i] {
+	for i := 0; i < len(text); i++ {
+		switch text[i] {
 		case '"':
 			inQuote = !inQuote
 		case ',':
 			if !inQuote {
-				out = append(out, s[last:i])
+				out = append(out, text[last:i])
 				last = i + 1
 			}
 		}
 	}
-	return append(out, s[last:])
+	return append(out, text[last:])
 }
 
 // md5Hex 计算字符串 MD5 的 hex 表示。
-func md5Hex(s string) string {
-	sum := md5.Sum([]byte(s))
+func md5Hex(text string) string {
+	sum := md5.Sum([]byte(text))
 	return hex.EncodeToString(sum[:])
 }
 
 // parseExpiresSeconds 解析 Expires / Subscription-State 头中的秒数。
-func parseExpiresSeconds(s string) int {
-	s = strings.TrimSpace(s)
-	if i := strings.Index(s, "="); i >= 0 {
-		s = s[i+1:]
+func parseExpiresSeconds(text string) int {
+	text = strings.TrimSpace(text)
+	if i := strings.Index(text, "="); i >= 0 {
+		text = text[i+1:]
 	}
-	if i := strings.IndexAny(s, ";,"); i >= 0 {
-		s = s[:i]
+	if i := strings.IndexAny(text, ";,"); i >= 0 {
+		text = text[:i]
 	}
-	n, _ := strconv.Atoi(s)
-	return n
+	number, _ := strconv.Atoi(text)
+	return number
 }
 
 // kd 判断响应是否为标记 stale 的鉴权 challenge（nonce 已失效需重建凭据）。
@@ -201,11 +201,11 @@ func kd(resp *sip.Message) bool {
 	if resp == nil || (resp.StatusCode != 401 && resp.StatusCode != 407) {
 		return false
 	}
-	for _, h := range resp.Headers {
-		if !strings.EqualFold(h[0], "WWW-Authenticate") && !strings.EqualFold(h[0], "Proxy-Authenticate") {
+	for _, value := range resp.Headers {
+		if !strings.EqualFold(value[0], "WWW-Authenticate") && !strings.EqualFold(value[0], "Proxy-Authenticate") {
 			continue
 		}
-		return parseChallenge(h[1]).Stale
+		return parseChallenge(value[1]).Stale
 	}
 	return false
 }
@@ -229,10 +229,10 @@ type keepalive struct {
 }
 
 // ContentType 返回心跳 MESSAGE 的 Content-Type。
-func (k *keepalive) ContentType() string { return "Application/MANSCDP+xml" }
+func (keepalive2 *keepalive) ContentType() string { return "Application/MANSCDP+xml" }
 
 // Data 返回心跳 XML 正文。
-func (k *keepalive) Data() []byte {
-	return []byte("<Msg><CmdType>Keepalive</CmdType><SN>" + strconv.Itoa(k.SN) +
-		"</SN><DeviceID>" + k.DeviceID + "</DeviceID></Msg>")
+func (keepalive2 *keepalive) Data() []byte {
+	return []byte("<Msg><CmdType>Keepalive</CmdType><SN>" + strconv.Itoa(keepalive2.SN) +
+		"</SN><DeviceID>" + keepalive2.DeviceID + "</DeviceID></Msg>")
 }

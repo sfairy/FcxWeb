@@ -73,16 +73,16 @@ type SnmpCtl struct {
 
 // InitDeviceSnmpInfo 装载设备 SNMP 点表：读取 snmp_devices_data_model 全部点位，
 // 归一化 OID 并建立索引；高报警等级点位优先采集。
-func (c *SnmpCtl) InitDeviceSnmpInfo(deviceAddr string) error {
-	if c == nil {
+func (snmpCtl *SnmpCtl) InitDeviceSnmpInfo(deviceAddr string) error {
+	if snmpCtl == nil {
 		return ErrSnmpNotReady
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.DeviceAddress = deviceAddr
-	c.points = nil
-	c.byOID = map[string]int{}
-	c.history = map[string][]string{}
+	snmpCtl.mu.Lock()
+	defer snmpCtl.mu.Unlock()
+	snmpCtl.DeviceAddress = deviceAddr
+	snmpCtl.points = nil
+	snmpCtl.byOID = map[string]int{}
+	snmpCtl.history = map[string][]string{}
 
 	db := models.DB
 	if db == nil {
@@ -100,38 +100,38 @@ func (c *SnmpCtl) InitDeviceSnmpInfo(deviceAddr string) error {
 		if oid == "" {
 			continue
 		}
-		if _, dup := c.byOID[oid]; dup {
+		if _, dup := snmpCtl.byOID[oid]; dup {
 			continue
 		}
-		c.byOID[oid] = len(c.points)
-		c.points = append(c.points, &SnmpPoint{
+		snmpCtl.byOID[oid] = len(snmpCtl.points)
+		snmpCtl.points = append(snmpCtl.points, &SnmpPoint{
 			Point:    row,
 			OID:      oid,
 			AuthCode: snmpAuthCode(row.Auth),
 		})
 	}
-	prioritizeSNMPOIDs(c.points)
-	snmpRuntimeEvent("init", deviceAddr, len(c.points))
+	prioritizeSNMPOIDs(snmpCtl.points)
+	snmpRuntimeEvent("init", deviceAddr, len(snmpCtl.points))
 	return nil
 }
 
 // GatherSnmpOids 对点表全部 OID 执行批量 GET 采集，返回值写入点表 LastValue，
 // 需要历史记录（IsRecord=1）的点位追加进历史缓存；单个 OID 失败不中断整轮。
-func (c *SnmpCtl) GatherSnmpOids(ctx context.Context) error {
-	if c == nil {
+func (snmpCtl *SnmpCtl) GatherSnmpOids(ctx context.Context) error {
+	if snmpCtl == nil {
 		return ErrSnmpNotReady
 	}
-	c.mu.Lock()
-	addr := c.DeviceAddress
-	comm := c.ReadCommunity
+	snmpCtl.mu.Lock()
+	addr := snmpCtl.DeviceAddress
+	comm := snmpCtl.ReadCommunity
 	if comm == "" {
 		comm = snmpCommunity
 	}
-	oids := make([]string, 0, len(c.points))
-	for _, p := range c.points {
-		oids = append(oids, p.OID)
+	oids := make([]string, 0, len(snmpCtl.points))
+	for _, value := range snmpCtl.points {
+		oids = append(oids, value.OID)
 	}
-	c.mu.Unlock()
+	snmpCtl.mu.Unlock()
 	if addr == "" || len(oids) == 0 {
 		return ErrSnmpNotReady
 	}
@@ -144,19 +144,19 @@ func (c *SnmpCtl) GatherSnmpOids(ctx context.Context) error {
 		return err
 	}
 
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	for _, p := range c.points {
-		v, ok := values[p.OID]
-		if !ok || v == "" {
+	snmpCtl.mu.Lock()
+	defer snmpCtl.mu.Unlock()
+	for _, value2 := range snmpCtl.points {
+		item, ok := values[value2.OID]
+		if !ok || item == "" {
 			continue
 		}
-		p.LastValue = v
-		if p.Point != nil && p.Point.IsRecord == 1 {
-			if c.history == nil {
-				c.history = map[string][]string{}
+		value2.LastValue = item
+		if value2.Point != nil && value2.Point.IsRecord == 1 {
+			if snmpCtl.history == nil {
+				snmpCtl.history = map[string][]string{}
 			}
-			c.history[p.OID] = append(c.history[p.OID], v)
+			snmpCtl.history[value2.OID] = append(snmpCtl.history[value2.OID], item)
 		}
 	}
 	return nil
@@ -164,39 +164,39 @@ func (c *SnmpCtl) GatherSnmpOids(ctx context.Context) error {
 
 // DealWithSnmpCtlAlarmData 处理报警：对 IsAlarm=1 的点位按采集值沿触发落库
 // （触发写 AlarmMessage，恢复写 AlarmClearMessage 并记录 ClearTime）。
-func (c *SnmpCtl) DealWithSnmpCtlAlarmData() error {
-	if c == nil {
+func (snmpCtl *SnmpCtl) DealWithSnmpCtlAlarmData() error {
+	if snmpCtl == nil {
 		return ErrSnmpNotReady
 	}
 	db := models.DB
 	if db == nil {
 		return nil
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
+	snmpCtl.mu.Lock()
+	defer snmpCtl.mu.Unlock()
 	now := time.Now()
-	for _, p := range c.points {
-		if p.Point == nil || p.Point.IsAlarm != 1 {
+	for _, value := range snmpCtl.points {
+		if value.Point == nil || value.Point.IsAlarm != 1 {
 			continue
 		}
-		active := snmpValueActive(p.LastValue)
-		if p.AlarmActive == active {
+		active := snmpValueActive(value.LastValue)
+		if value.AlarmActive == active {
 			continue
 		}
-		p.AlarmActive = active
+		value.AlarmActive = active
 		record := models.DevicesAlarmList{
-			AlarmName:  p.Point.Name,
-			DeviceUuid: p.Point.Uuid,
-			DeviceName: p.Point.Name,
-			DataUuid:   p.Point.Uuid,
+			AlarmName:  value.Point.Name,
+			DeviceUuid: value.Point.Uuid,
+			DeviceName: value.Point.Name,
+			DataUuid:   value.Point.Uuid,
 			HappenTime: now,
-			AlarmLevel: p.Point.AlarmLevel,
+			AlarmLevel: value.Point.AlarmLevel,
 		}
 		if active {
-			record.AlarmMessage = snmpAlarmText(p.Point.AlarmMessage, p.Point.Name, p.LastValue)
+			record.AlarmMessage = snmpAlarmText(value.Point.AlarmMessage, value.Point.Name, value.LastValue)
 		} else {
 			record.ClearTime = now
-			record.AlarmClearMessage = snmpAlarmText(p.Point.AlarmClearMessage, p.Point.Name, p.LastValue)
+			record.AlarmClearMessage = snmpAlarmText(value.Point.AlarmClearMessage, value.Point.Name, value.LastValue)
 		}
 		_ = db.Create(&record).Error
 	}
@@ -204,42 +204,42 @@ func (c *SnmpCtl) DealWithSnmpCtlAlarmData() error {
 }
 
 // DealWithSnmpHistoryData 把历史缓存批量写入 device_real_data 后清空缓存。
-func (c *SnmpCtl) DealWithSnmpHistoryData() error {
-	if c == nil {
+func (snmpCtl *SnmpCtl) DealWithSnmpHistoryData() error {
+	if snmpCtl == nil {
 		return ErrSnmpNotReady
 	}
 	db := models.DB
 	if db == nil {
 		return nil
 	}
-	c.mu.Lock()
-	pending := c.history
-	c.history = map[string][]string{}
+	snmpCtl.mu.Lock()
+	pending := snmpCtl.history
+	snmpCtl.history = map[string][]string{}
 	points := make([]*SnmpPoint, 0, len(pending))
-	for _, p := range c.points {
-		if _, ok := pending[p.OID]; ok {
-			points = append(points, p)
+	for _, value := range snmpCtl.points {
+		if _, ok := pending[value.OID]; ok {
+			points = append(points, value)
 		}
 	}
-	c.mu.Unlock()
+	snmpCtl.mu.Unlock()
 	if len(pending) == 0 {
 		return nil
 	}
-	for _, p := range points {
-		values := pending[p.OID]
-		if p.Point == nil {
+	for _, value2 := range points {
+		values := pending[value2.OID]
+		if value2.Point == nil {
 			continue
 		}
-		for _, v := range values {
+		for _, value3 := range values {
 			record := models.DeviceRealData{
-				Name:          p.Point.Name,
-				DeviceName:    p.Point.Name,
-				OID:           p.OID,
-				Uuid:          p.Point.Uuid,
-				ModelDataUuid: p.Point.Uuid,
-				Value:         v,
-				DeviceUuid:    p.Point.Uuid,
-				DataUnit:      p.Point.DataUnit,
+				Name:          value2.Point.Name,
+				DeviceName:    value2.Point.Name,
+				OID:           value2.OID,
+				Uuid:          value2.Point.Uuid,
+				ModelDataUuid: value2.Point.Uuid,
+				Value:         value3,
+				DeviceUuid:    value2.Point.Uuid,
+				DataUnit:      value2.Point.DataUnit,
 				UpdatedAt:     time.Now(),
 			}
 			_ = db.Create(&record).Error
@@ -250,22 +250,22 @@ func (c *SnmpCtl) DealWithSnmpHistoryData() error {
 
 // SnmpSetWithFeedbackContext 带反馈的 SNMP SET：发送 SET-PDU 并等待响应确认，
 // 超时按重试次数重发；ctx 取消或全部尝试失败返回错误。
-func (c *SnmpCtl) SnmpSetWithFeedbackContext(ctx context.Context, oid, value string) error {
-	if c == nil {
+func (snmpCtl *SnmpCtl) SnmpSetWithFeedbackContext(ctx context.Context, oid, value string) error {
+	if snmpCtl == nil {
 		return ErrSnmpNotReady
 	}
 	if len(splitTrim(oid, ".")) < 2 {
 		return fmt.Errorf("snmp: 非法 OID %q", oid)
 	}
-	c.mu.Lock()
-	addr := c.DeviceAddress
-	comm := c.WriteCommunity
+	snmpCtl.mu.Lock()
+	addr := snmpCtl.DeviceAddress
+	comm := snmpCtl.WriteCommunity
 	if comm == "" {
 		comm = snmpCommunity
 	}
-	c.nextReq++
-	reqID := requestIDSet + c.nextReq
-	c.mu.Unlock()
+	snmpCtl.nextReq++
+	reqID := requestIDSet + snmpCtl.nextReq
+	snmpCtl.mu.Unlock()
 	if addr == "" {
 		return ErrSnmpNotReady
 	}
@@ -290,14 +290,14 @@ func (c *SnmpCtl) SnmpSetWithFeedbackContext(ctx context.Context, oid, value str
 		if _, err := conn.Write(setPDU); err != nil {
 			return err
 		}
-		n, err := conn.Read(buf)
+		value2, err := conn.Read(buf)
 		if err != nil {
 			if attempt < snmpRetries && ctx.Err() == nil {
 				continue
 			}
 			return err
 		}
-		gotID, err := snmpParseResponse(buf[:n], reqID)
+		gotID, err := snmpParseResponse(buf[:value2], reqID)
 		if err != nil {
 			return err
 		}
@@ -310,24 +310,24 @@ func (c *SnmpCtl) SnmpSetWithFeedbackContext(ctx context.Context, oid, value str
 }
 
 // pushStaticDeviceOffline 推送一次静态离线：把点位值清零并复位报警沿。
-func (c *SnmpCtl) pushStaticDeviceOffline(oid string) {
-	if c == nil {
+func (snmpCtl *SnmpCtl) pushStaticDeviceOffline(oid string) {
+	if snmpCtl == nil {
 		return
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	i, ok := c.byOID[normalizedSNMPOID(oid)]
+	snmpCtl.mu.Lock()
+	defer snmpCtl.mu.Unlock()
+	i, ok := snmpCtl.byOID[normalizedSNMPOID(oid)]
 	if !ok {
 		return
 	}
-	p := c.points[i]
-	p.LastValue = "0"
-	p.AlarmActive = false
+	item := snmpCtl.points[i]
+	item.LastValue = "0"
+	item.AlarmActive = false
 }
 
 // splitArray 按 sep 切分字符串并去除空白段（保留符号，语义同 splitTrim）。
-func (c *SnmpCtl) splitArray(s, sep string) []string {
-	return splitTrim(s, sep)
+func (snmpCtl *SnmpCtl) splitArray(text, sep string) []string {
+	return splitTrim(text, sep)
 }
 
 // community 团体名兜底。
@@ -350,20 +350,20 @@ func normalizedSNMPOID(oid string) string {
 // prioritizeSNMPOIDs 将报警点位按报警等级降序排在点表前部（稳定插入排序）。
 func prioritizeSNMPOIDs(points []*SnmpPoint) {
 	for i := 1; i < len(points); i++ {
-		for j := i; j > 0 && snmpPointLess(points[j], points[j-1]); j-- {
-			points[j], points[j-1] = points[j-1], points[j]
+		for value := i; value > 0 && snmpPointLess(points[value], points[value-1]); value-- {
+			points[value], points[value-1] = points[value-1], points[value]
 		}
 	}
 }
 
 // snmpPointLess a 的报警等级是否高于 b。
-func snmpPointLess(a, b *SnmpPoint) bool {
+func snmpPointLess(snmpPoint, snmpPoint2 *SnmpPoint) bool {
 	al, bl := 0, 0
-	if a.Point != nil {
-		al = a.Point.AlarmLevel
+	if snmpPoint.Point != nil {
+		al = snmpPoint.Point.AlarmLevel
 	}
-	if b.Point != nil {
-		bl = b.Point.AlarmLevel
+	if snmpPoint2.Point != nil {
+		bl = snmpPoint2.Point.AlarmLevel
 	}
 	return al > bl
 }
@@ -378,23 +378,23 @@ func snmpAuthCode(auth string) int {
 	case "rw", "readwrite":
 		return 3
 	default:
-		if n, err := strconv.Atoi(strings.TrimSpace(auth)); err == nil && n > 0 {
-			return n
+		if number, err := strconv.Atoi(strings.TrimSpace(auth)); err == nil && number > 0 {
+			return number
 		}
 		return 1
 	}
 }
 
 // snmpValueActive 判断采集值是否处于报警态：非零数值视为触发。
-func snmpValueActive(v string) bool {
-	v = strings.TrimSpace(v)
-	if v == "" {
+func snmpValueActive(text string) bool {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return false
 	}
-	if n, err := strconv.ParseFloat(v, 64); err == nil {
-		return n != 0
+	if number, err := strconv.ParseFloat(text, 64); err == nil {
+		return number != 0
 	}
-	return strings.EqualFold(v, "true") || v == "1"
+	return strings.EqualFold(text, "true") || text == "1"
 }
 
 // snmpAlarmText 报警文案：配置文案优先，占位符 %s 依次替换为点位名/当前值。
@@ -433,11 +433,11 @@ func snmpEndpoint(addr string) string {
 }
 
 // splitTrim 按分隔符切分并去除空段。
-func splitTrim(s, sep string) []string {
+func splitTrim(text, sep string) []string {
 	var out []string
-	for _, p := range strings.Split(s, sep) {
-		if t := strings.TrimSpace(p); t != "" {
-			out = append(out, t)
+	for _, value := range strings.Split(text, sep) {
+		if text2 := strings.TrimSpace(value); text2 != "" {
+			out = append(out, text2)
 		}
 	}
 	return out
@@ -448,13 +448,13 @@ func splitTrim(s, sep string) []string {
 // asn1TLV 编码 tag-length-value。
 func asn1TLV(tag byte, body []byte) []byte {
 	var head []byte
-	n := len(body)
-	if n < 0x80 {
-		head = []byte{byte(n)}
+	count := len(body)
+	if count < 0x80 {
+		head = []byte{byte(count)}
 	} else {
 		var tmp []byte
-		for v := n; v > 0; v >>= 8 {
-			tmp = append([]byte{byte(v)}, tmp...)
+		for value := count; value > 0; value >>= 8 {
+			tmp = append([]byte{byte(value)}, tmp...)
 		}
 		head = append([]byte{0x80 | byte(len(tmp))}, tmp...)
 	}
@@ -462,24 +462,24 @@ func asn1TLV(tag byte, body []byte) []byte {
 }
 
 // asn1Integer 编码 INTEGER。
-func asn1Integer(v int64) []byte {
-	var b []byte
+func asn1Integer(count int64) []byte {
+	var payload []byte
 	switch {
-	case v == 0:
-		b = []byte{0}
-	case v > 0:
-		for x := v; x > 0; x >>= 8 {
-			b = append([]byte{byte(x)}, b...)
+	case count == 0:
+		payload = []byte{0}
+	case count > 0:
+		for value := count; value > 0; value >>= 8 {
+			payload = append([]byte{byte(value)}, payload...)
 		}
-		if b[0]&0x80 != 0 {
-			b = append([]byte{0}, b...)
+		if payload[0]&0x80 != 0 {
+			payload = append([]byte{0}, payload...)
 		}
 	default:
-		for x := v; x < -1; x >>= 8 {
-			b = append([]byte{byte(x)}, b...)
+		for value2 := count; value2 < -1; value2 >>= 8 {
+			payload = append([]byte{byte(value2)}, payload...)
 		}
 	}
-	return asn1TLV(0x02, b)
+	return asn1TLV(0x02, payload)
 }
 
 // asn1OID 编码 OBJECT IDENTIFIER（点分十进制）。
@@ -489,12 +489,12 @@ func asn1OID(oid string) ([]byte, error) {
 		return nil, fmt.Errorf("snmp: 非法 OID %q", oid)
 	}
 	vals := make([]int64, 0, len(parts))
-	for _, p := range parts {
-		v, err := strconv.ParseInt(p, 10, 64)
-		if err != nil || v < 0 {
-			return nil, fmt.Errorf("snmp: OID 段非法 %q", p)
+	for _, value := range parts {
+		number, err := strconv.ParseInt(value, 10, 64)
+		if err != nil || number < 0 {
+			return nil, fmt.Errorf("snmp: OID 段非法 %q", value)
 		}
-		vals = append(vals, v)
+		vals = append(vals, number)
 	}
 	var body []byte
 	switch {
@@ -503,19 +503,19 @@ func asn1OID(oid string) ([]byte, error) {
 	default:
 		body = append(body, byte(40+vals[1]))
 	}
-	for _, v := range vals[2:] {
-		if v < 0x80 {
-			body = append(body, byte(v))
+	for _, value2 := range vals[2:] {
+		if value2 < 0x80 {
+			body = append(body, byte(value2))
 			continue
 		}
 		var tmp []byte
-		for x := v; ; x >>= 7 {
-			b := byte(x & 0x7F)
-			if x > 0x7F {
-				b |= 0x80
+		for value3 := value2; ; value3 >>= 7 {
+			value4 := byte(value3 & 0x7F)
+			if value3 > 0x7F {
+				value4 |= 0x80
 			}
-			tmp = append([]byte{b}, tmp...)
-			if x <= 0x7F {
+			tmp = append([]byte{value4}, tmp...)
+			if value3 <= 0x7F {
 				break
 			}
 		}
@@ -535,8 +535,8 @@ func asn1Varbind(oid, value string) ([]byte, error) {
 	case value == "":
 		val = asn1TLV(0x05, nil) // NULL
 	case isIntegerText(value):
-		n, _ := strconv.ParseInt(strings.TrimSpace(value), 10, 64)
-		val = asn1Integer(n)
+		number, _ := strconv.ParseInt(strings.TrimSpace(value), 10, 64)
+		val = asn1Integer(number)
 	default:
 		val = asn1TLV(0x04, []byte(value))
 	}
@@ -544,12 +544,12 @@ func asn1Varbind(oid, value string) ([]byte, error) {
 }
 
 // isIntegerText 判断文本为纯十进制整数。
-func isIntegerText(v string) bool {
-	v = strings.TrimSpace(v)
-	if v == "" {
+func isIntegerText(text string) bool {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return false
 	}
-	for i, ch := range v {
+	for i, ch := range text {
 		if ch == '-' && i == 0 {
 			continue
 		}
@@ -625,12 +625,12 @@ func snmpGetMany(ctx context.Context, addr, comm string, oids []string) (map[str
 			lastErr = err
 			continue
 		}
-		n, err := conn.Read(buf)
+		value, err := conn.Read(buf)
 		if err != nil {
 			lastErr = err
 			continue
 		}
-		return snmpParseGetResponse(buf[:n], reqID)
+		return snmpParseGetResponse(buf[:value], reqID)
 	}
 	return nil, lastErr
 }
@@ -661,11 +661,11 @@ func snmpParseGetResponse(data []byte, wantReqID uint32) (map[string]string, err
 		if len(pduRest) < 2 || pduRest[0] != 0x02 {
 			return nil, errors.New("snmp: PDU 错误域缺失")
 		}
-		l, rest, err := asn1Length(pduRest[1:])
-		if err != nil || uint64(len(rest)) < l {
+		value, rest, err := asn1Length(pduRest[1:])
+		if err != nil || uint64(len(rest)) < value {
 			return nil, errors.New("snmp: 错误域不完整")
 		}
-		pduRest = rest[l:]
+		pduRest = rest[value:]
 	}
 	return asn1ReadVarbinds(pduRest)
 }
@@ -673,22 +673,22 @@ func snmpParseGetResponse(data []byte, wantReqID uint32) (map[string]string, err
 // ---------------- BER 解码 ----------------
 
 // asn1Length 解析长度域，返回长度与剩余字节。
-func asn1Length(b []byte) (uint64, []byte, error) {
-	if len(b) == 0 {
+func asn1Length(payload []byte) (uint64, []byte, error) {
+	if len(payload) == 0 {
 		return 0, nil, errors.New("snmp: 缺少长度域")
 	}
-	if b[0] < 0x80 {
-		return uint64(b[0]), b[1:], nil
+	if payload[0] < 0x80 {
+		return uint64(payload[0]), payload[1:], nil
 	}
-	n := int(b[0] & 0x7F)
-	if n == 0 || n > 4 || len(b) < 1+n {
+	value := int(payload[0] & 0x7F)
+	if value == 0 || value > 4 || len(payload) < 1+value {
 		return 0, nil, errors.New("snmp: 长度域非法")
 	}
-	var v uint64
-	for _, ch := range b[1 : 1+n] {
-		v = v<<8 | uint64(ch)
+	var count uint64
+	for _, ch := range payload[1 : 1+value] {
+		count = count<<8 | uint64(ch)
 	}
-	return v, b[1+n:], nil
+	return count, payload[1+value:], nil
 }
 
 // asn1ReadRequestID 依次跳过 version/community，读取 PDU 内 request-id，
@@ -749,11 +749,11 @@ func asn1ReadRequestID(data []byte) (uint32, []byte, error) {
 }
 
 // asn1ReadVarbinds 解析 varbind 列表（PDU 体剩余部分），返回 OID→值文本。
-func asn1ReadVarbinds(b []byte) (map[string]string, error) {
-	if len(b) < 2 || b[0] != 0x30 {
+func asn1ReadVarbinds(payload []byte) (map[string]string, error) {
+	if len(payload) < 2 || payload[0] != 0x30 {
 		return nil, errors.New("snmp: 缺少 varbind 列表")
 	}
-	vl, vrest, err := asn1Length(b[1:])
+	vl, vrest, err := asn1Length(payload[1:])
 	if err != nil || uint64(len(vrest)) < vl {
 		return nil, errors.New("snmp: varbind 列表不完整")
 	}
@@ -763,12 +763,12 @@ func asn1ReadVarbinds(b []byte) (map[string]string, error) {
 		if list[0] != 0x30 {
 			return nil, errors.New("snmp: 非法 varbind")
 		}
-		l, rest, err := asn1Length(list[1:])
-		if err != nil || uint64(len(rest)) < l {
+		value, rest, err := asn1Length(list[1:])
+		if err != nil || uint64(len(rest)) < value {
 			return nil, errors.New("snmp: varbind 不完整")
 		}
-		vb := rest[:l]
-		list = rest[l:]
+		vb := rest[:value]
+		list = rest[value:]
 		if len(vb) < 4 || vb[0] != 0x06 {
 			continue
 		}
@@ -786,11 +786,11 @@ func asn1ReadVarbinds(b []byte) (map[string]string, error) {
 }
 
 // decodeOID 解码 BER OBJECT IDENTIFIER 为点分十进制。
-func decodeOID(b []byte) string {
-	if len(b) == 0 {
+func decodeOID(payload []byte) string {
+	if len(payload) == 0 {
 		return ""
 	}
-	first := b[0]
+	first := payload[0]
 	var parts []string
 	if first < 40 {
 		parts = append(parts, "0", strconv.Itoa(int(first)))
@@ -799,49 +799,49 @@ func decodeOID(b []byte) string {
 	} else {
 		parts = append(parts, "2", strconv.Itoa(int(first-40)))
 	}
-	var v int64
-	for _, ch := range b[1:] {
-		v = v<<7 | int64(ch&0x7F)
+	var count int64
+	for _, ch := range payload[1:] {
+		count = count<<7 | int64(ch&0x7F)
 		if ch&0x80 == 0 {
-			parts = append(parts, strconv.FormatInt(v, 10))
-			v = 0
+			parts = append(parts, strconv.FormatInt(count, 10))
+			count = 0
 		}
 	}
 	return strings.Join(parts, ".")
 }
 
 // decodeValueText 解码 varbind 值为文本（INTEGER 转十进制，字符串/计数按原文）。
-func decodeValueText(b []byte) string {
-	if len(b) < 2 {
+func decodeValueText(payload []byte) string {
+	if len(payload) < 2 {
 		return ""
 	}
-	switch b[0] {
+	switch payload[0] {
 	case 0x02: // INTEGER
-		l, rest, err := asn1Length(b[1:])
-		if err != nil || l == 0 || uint64(len(rest)) < l {
+		value, rest, err := asn1Length(payload[1:])
+		if err != nil || value == 0 || uint64(len(rest)) < value {
 			return ""
 		}
-		var v int64
-		raw := rest[:l]
+		var count int64
+		raw := rest[:value]
 		if raw[0]&0x80 != 0 { // 负数：符号扩展
-			v = -1
+			count = -1
 		}
 		for _, ch := range raw {
-			v = v<<8 | int64(ch)
+			count = count<<8 | int64(ch)
 		}
-		return strconv.FormatInt(v, 10)
+		return strconv.FormatInt(count, 10)
 	case 0x04, 0x40, 0x41, 0x42, 0x43: // OctetString / Counter / Gauge
-		l, rest, err := asn1Length(b[1:])
-		if err != nil || uint64(len(rest)) < l {
+		value2, rest, err := asn1Length(payload[1:])
+		if err != nil || uint64(len(rest)) < value2 {
 			return ""
 		}
-		raw := rest[:l]
-		if len(raw) == 8 && b[0] == 0x40 { // Counter32/64 直接转数值
-			var v uint64
+		raw := rest[:value2]
+		if len(raw) == 8 && payload[0] == 0x40 { // Counter32/64 直接转数值
+			var count2 uint64
 			for _, ch := range raw {
-				v = v<<8 | uint64(ch)
+				count2 = count2<<8 | uint64(ch)
 			}
-			return strconv.FormatUint(v, 10)
+			return strconv.FormatUint(count2, 10)
 		}
 		return strings.TrimRight(string(raw), "\x00")
 	default:

@@ -109,21 +109,21 @@ func realDataPointKey(deviceUUID, pointUUID string) string {
 func loadPointOrder() {
 	busMu.Lock()
 	defer busMu.Unlock()
-	for k := range busPoints {
-		if _, ok := busOrder[k]; !ok {
-			busOrder[k] = &pointOrder{}
+	for key := range busPoints {
+		if _, ok := busOrder[key]; !ok {
+			busOrder[key] = &pointOrder{}
 		}
 	}
 }
 
 // pointOrderOf 取点的排序器（调用方需持有写锁）
 func pointOrderOf(key string) *pointOrder {
-	p, ok := busOrder[key]
+	item, ok := busOrder[key]
 	if !ok {
-		p = &pointOrder{}
-		busOrder[key] = p
+		item = &pointOrder{}
+		busOrder[key] = item
 	}
-	return p
+	return item
 }
 
 // BeginRealDataEvent 开启一轮批量写入（获取写锁），返回结束时要调用的提交函数。
@@ -168,11 +168,11 @@ func BeginRealDataOffline(deviceUUIDs []string, ts time.Time) {
 
 // uuidSet 把 uuid 列表转成集合
 func uuidSet(list []string) map[string]bool {
-	s := make(map[string]bool, len(list))
-	for _, v := range list {
-		s[v] = true
+	mapping := make(map[string]bool, len(list))
+	for _, value := range list {
+		mapping[value] = true
 	}
-	return s
+	return mapping
 }
 
 // markDevicesOfflineLocked 把属于给定设备的点标记为离线质量
@@ -244,8 +244,8 @@ func SetRemoteRealPoint(deviceUUID, pointUUID, value string, numeric float64, qu
 	key := realDataPointKey(deviceUUID, pointUUID)
 	busMu.Lock()
 	defer busMu.Unlock()
-	p := pointOrderOf(key)
-	if !p.acceptRemoteEpoch(epoch, ts) {
+	value2 := pointOrderOf(key)
+	if !value2.acceptRemoteEpoch(epoch, ts) {
 		return false
 	}
 	busPoints[key] = &PointValue{
@@ -283,9 +283,9 @@ func GetRealPointsByDevice(deviceUUID string) map[string]PointValue {
 	busMu.RLock()
 	defer busMu.RUnlock()
 	out := make(map[string]PointValue)
-	for k, pv := range busPoints {
+	for key, pv := range busPoints {
 		if pv.Device == deviceUUID {
-			out[k] = *pv
+			out[key] = *pv
 		}
 	}
 	return out
@@ -296,8 +296,8 @@ func RealDataSnapshot() map[string]PointValue {
 	busMu.RLock()
 	defer busMu.RUnlock()
 	out := make(map[string]PointValue, len(busPoints))
-	for k, pv := range busPoints {
-		out[k] = *pv
+	for key, pv := range busPoints {
+		out[key] = *pv
 	}
 	return out
 }
@@ -307,9 +307,9 @@ func RealDataForDelivery(sinceVersion int64) map[string]PointValue {
 	busMu.RLock()
 	defer busMu.RUnlock()
 	out := make(map[string]PointValue)
-	for k, pv := range busPoints {
+	for key, pv := range busPoints {
 		if pv.Version > sinceVersion {
-			out[k] = *pv
+			out[key] = *pv
 		}
 	}
 	return out
@@ -356,8 +356,8 @@ func commitRealDataObservation(pointKey string, pv PointValue) bool {
 	busMu.Lock()
 	defer busMu.Unlock()
 	if pv.Remote {
-		p := pointOrderOf(pointKey)
-		if !p.acceptRemoteEpoch(pv.Epoch, pv.TS) {
+		value := pointOrderOf(pointKey)
+		if !value.acceptRemoteEpoch(pv.Epoch, pv.TS) {
 			return false
 		}
 	}
@@ -417,19 +417,19 @@ func MarkRemoteRealDataWrite(deviceUUID, pointUUID string, epoch, ts int64) bool
 // PublishRealData 把自 sinceVersion 以来的变更点交给订阅者（无订阅者时空转）
 func PublishRealData(sinceVersion int64) int {
 	changed := RealDataForDelivery(sinceVersion)
-	n := len(changed)
-	if n > 0 {
+	count := len(changed)
+	if count > 0 {
 		notifyRealDataSubscribers(changed)
 	}
-	return n
+	return count
 }
 
 // PublishVersionedRealData 以版本化方式提交并广播：先自增版本再通知，
 // 保证订阅端看到的数据与版本号一致。
 func PublishVersionedRealData() int64 {
-	v := nextRealDataVersion()
+	value := nextRealDataVersion()
 	notifyRealDataSubscribers(RealDataForDelivery(0))
-	return v
+	return value
 }
 
 // CommitVersionedRealData 提交一轮批量写：刷新版本并唤醒读取等待者
@@ -454,36 +454,36 @@ var (
 // SubscribeRealData 注册实时点订阅者，返回取消订阅函数。
 // filter 为空表示订阅全部点。
 func SubscribeRealData(name string, filter []string) (func(), <-chan map[string]PointValue) {
-	s := &realDataSubscriber{ch: make(chan map[string]PointValue, 8), name: name}
-	s.filter = make(map[string]bool, len(filter))
-	for _, f := range filter {
-		s.filter[f] = true
+	realDataSubscriber2 := &realDataSubscriber{ch: make(chan map[string]PointValue, 8), name: name}
+	realDataSubscriber2.filter = make(map[string]bool, len(filter))
+	for _, value := range filter {
+		realDataSubscriber2.filter[value] = true
 	}
 	subMu.Lock()
-	subscribers[s] = struct{}{}
+	subscribers[realDataSubscriber2] = struct{}{}
 	subMu.Unlock()
 	cancel := func() {
 		subMu.Lock()
-		if _, ok := subscribers[s]; ok {
-			delete(subscribers, s)
-			close(s.ch)
+		if _, ok := subscribers[realDataSubscriber2]; ok {
+			delete(subscribers, realDataSubscriber2)
+			close(realDataSubscriber2.ch)
 		}
 		subMu.Unlock()
 	}
-	return cancel, s.ch
+	return cancel, realDataSubscriber2.ch
 }
 
 // notifyRealDataSubscribers 向订阅者投递变更点（通道满时丢弃最旧，避免背压阻塞采集）
 func notifyRealDataSubscribers(changed map[string]PointValue) {
 	subMu.RLock()
 	defer subMu.RUnlock()
-	for s := range subscribers {
+	for key := range subscribers {
 		payload := changed
-		if len(s.filter) > 0 {
-			payload = make(map[string]PointValue, len(s.filter))
-			for k, v := range changed {
-				if s.filter[k] || s.filter[v.Device] {
-					payload[k] = v
+		if len(key.filter) > 0 {
+			payload = make(map[string]PointValue, len(key.filter))
+			for key2, value := range changed {
+				if key.filter[key2] || key.filter[value.Device] {
+					payload[key2] = value
 				}
 			}
 			if len(payload) == 0 {
@@ -491,11 +491,11 @@ func notifyRealDataSubscribers(changed map[string]PointValue) {
 			}
 		}
 		select {
-		case <-s.ch:
+		case <-key.ch:
 		default:
 		}
 		select {
-		case s.ch <- payload:
+		case key.ch <- payload:
 		default:
 		}
 	}
@@ -616,8 +616,8 @@ var (
 func PushRealDataReadPoint(pointKey string) {
 	readPointsMu.Lock()
 	defer readPointsMu.Unlock()
-	for _, p := range readPointsQueue {
-		if p == pointKey {
+	for _, value := range readPointsQueue {
+		if value == pointKey {
 			return
 		}
 	}
@@ -631,10 +631,10 @@ func takeRealDataReadPoint() (string, bool) {
 	if len(readPointsQueue) == 0 {
 		return "", false
 	}
-	p := readPointsQueue[0]
+	item := readPointsQueue[0]
 	readPointsQueue[0] = ""
 	readPointsQueue = readPointsQueue[1:]
-	return p, true
+	return item, true
 }
 
 // takeRealDataReadPoints 取出全部待读点并清空队列
@@ -659,16 +659,16 @@ func RequestRealDataPoint() string {
 
 // SeedRealDataIfUnobserved 的批量版本：按 (设备,点,值) 播种
 func SeedRealDataBatch(points map[string]PointValue) int {
-	n := 0
+	number := 0
 	for key, pv := range points {
 		busMu.Lock()
 		if _, ok := busPoints[key]; !ok {
 			busPoints[key] = &pv
-			n++
+			number++
 		}
 		busMu.Unlock()
 	}
-	return n
+	return number
 }
 
 // ReconnectBackoff 指数退避重连间隔：attempt 从 1 起，上限 maxDelay
@@ -676,14 +676,14 @@ func ReconnectBackoff(attempt int, base, maxDelay time.Duration) time.Duration {
 	if attempt < 1 {
 		attempt = 1
 	}
-	d := base
-	for i := 1; i < attempt && d < maxDelay; i++ {
-		d *= 2
+	value := base
+	for i := 1; i < attempt && value < maxDelay; i++ {
+		value *= 2
 	}
-	if d > maxDelay {
-		d = maxDelay
+	if value > maxDelay {
+		value = maxDelay
 	}
-	return d
+	return value
 }
 
 // ProjectDataCacheKey 组装项目级数据缓存键（项目 uuid + 点 uuid）
@@ -701,11 +701,11 @@ func PrioritizeRealDataReadPoints(points []string, priority map[string]bool) []s
 	}
 	out := make([]string, 0, len(points))
 	rest := make([]string, 0, len(points))
-	for _, p := range points {
-		if priority[p] {
-			out = append(out, p)
+	for _, value := range points {
+		if priority[value] {
+			out = append(out, value)
 		} else {
-			rest = append(rest, p)
+			rest = append(rest, value)
 		}
 	}
 	return append(out, rest...)

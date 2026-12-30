@@ -24,111 +24,111 @@ type ModbusTcpDataPushController struct {
 }
 
 // ModelDataAdd 新增 ModbusTcp 数据上送点位
-func (c *ModbusTcpDataPushController) ModelDataAdd() {
-	var m models.ModbusTcpDataPushModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataAdd() {
+	var modbusTcpDataPushModel models.ModbusTcpDataPushModel
+	if err := json.Unmarshal(modbusTcpDataPushController.Ctx.Input.RequestBody, &modbusTcpDataPushModel); err != nil {
+		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	m.ID = 0
-	if err := m.Create(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	modbusTcpDataPushModel.ID = 0
+	if err := modbusTcpDataPushModel.Create(); err != nil {
+		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": m}
-	c.ServeJSON()
+	modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": modbusTcpDataPushModel}
+	modbusTcpDataPushController.ServeJSON()
 }
 
 // ModelDataDel 删除 ModbusTcp 数据上送点位
-func (c *ModbusTcpDataPushController) ModelDataDel() {
-	id := c.GetString("id")
+func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataDel() {
+	id := modbusTcpDataPushController.GetString("id")
 	if id == "" {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
-		c.ServeJSON()
+		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
+		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	m, err := models.FindModbusTcpDataPushModelByID(id)
+	value, err := models.FindModbusTcpDataPushModelByID(id)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	if err := m.Delete(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := value.Delete(); err != nil {
+		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	modbusTcpDataPushController.ServeJSON()
 }
 
 // ModelDataEdit 编辑 ModbusTcp 数据上送点位
-func (c *ModbusTcpDataPushController) ModelDataEdit() {
-	var m models.ModbusTcpDataPushModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataEdit() {
+	var modbusTcpDataPushModel models.ModbusTcpDataPushModel
+	if err := json.Unmarshal(modbusTcpDataPushController.Ctx.Input.RequestBody, &modbusTcpDataPushModel); err != nil {
+		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	old, err := models.FindModbusTcpDataPushModelByID(c.GetString("id"))
+	old, err := models.FindModbusTcpDataPushModelByID(modbusTcpDataPushController.GetString("id"))
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	m.ID = old.ID
-	if err := m.Update(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	modbusTcpDataPushModel.ID = old.ID
+	if err := modbusTcpDataPushModel.Update(); err != nil {
+		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	modbusTcpDataPushController.ServeJSON()
 }
 
 // ModelDataList 分页查询 ModbusTcp 数据上送点位列表
-func (c *ModbusTcpDataPushController) ModelDataList() {
-	page, _ := c.GetInt("page", 1)
-	size, _ := c.GetInt("size", 20)
+func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataList() {
+	page, _ := modbusTcpDataPushController.GetInt("page", 1)
+	size, _ := modbusTcpDataPushController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if v := c.GetString("name"); v != "" {
-		filters["name"] = "~" + v
+	if value := modbusTcpDataPushController.GetString("name"); value != "" {
+		filters["name"] = "~" + value
 	}
-	if v := c.GetString("uuid"); v != "" {
-		filters["uuid"] = v
+	if value2 := modbusTcpDataPushController.GetString("uuid"); value2 != "" {
+		filters["uuid"] = value2
 	}
-	if v := c.GetString("muid"); v != "" {
-		filters["muid"] = v
+	if value3 := modbusTcpDataPushController.GetString("muid"); value3 != "" {
+		filters["muid"] = value3
 	}
 	list, total, err := models.ListModbusTcpDataPushModel(page, size, filters)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
-	c.ServeJSON()
+	modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	modbusTcpDataPushController.ServeJSON()
 }
 
 // UpdateModbusTcpDataModel 更新 ModbusTcp 数据上送模型（批量全量替换）
-func (c *ModbusTcpDataPushController) UpdateModbusTcpDataModel() {
+func (modbusTcpDataPushController *ModbusTcpDataPushController) UpdateModbusTcpDataModel() {
 	var list []*models.ModbusTcpDataPushModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &list); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := json.Unmarshal(modbusTcpDataPushController.Ctx.Input.RequestBody, &list); err != nil {
+		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusTcpDataPushController.ServeJSON()
 		return
 	}
 	for i := range list {
 		if err := list[i].Update(); err != nil {
-			c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-			c.ServeJSON()
+			modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+			modbusTcpDataPushController.ServeJSON()
 			return
 		}
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	modbusTcpDataPushController.ServeJSON()
 }
 
 type AlarmController struct {
@@ -951,14 +951,14 @@ func (UserController *UserController) Login() {
 			params.Password = lower.Password
 		}
 	}
-	u, err := models.CheckPassword(strings.TrimSpace(params.Username), params.Password)
+	value, err := models.CheckPassword(strings.TrimSpace(params.Username), params.Password)
 	if err != nil {
 		UserController.Data["json"] = map[string]interface{}{"code": -1, "msg": "用户名或密码错误"}
 		UserController.ServeJSON()
 		return
 	}
-	admin := strings.EqualFold(u.Role, "Admin") || strings.EqualFold(u.Role, "admin")
-	token, err := middleware.SetToken(u.Username, u.Uuid, u.Role, "", admin)
+	admin := strings.EqualFold(value.Role, "Admin") || strings.EqualFold(value.Role, "admin")
+	token, err := middleware.SetToken(value.Username, value.Uuid, value.Role, "", admin)
 	if err != nil {
 		UserController.Data["json"] = map[string]interface{}{"code": -1, "msg": "令牌签发失败"}
 		UserController.ServeJSON()
@@ -967,15 +967,15 @@ func (UserController *UserController) Login() {
 	menu := readMenuCatalog()
 	ops := []string{"add", "edit", "delete", "view"}
 	userObj := map[string]interface{}{
-		"Username":    u.Username,
-		"name":        u.Name,
-		"Job":         u.Job,
-		"avatar":      u.Avatar,
-		"Role":        u.Role,
+		"Username":    value.Username,
+		"name":        value.Name,
+		"Job":         value.Job,
+		"avatar":      value.Avatar,
+		"Role":        value.Role,
 		"admin":       admin,
-		"adminUuid":   u.Uuid,
-		"uuid":        u.Uuid,
-		"Uuid":        u.Uuid,
+		"adminUuid":   value.Uuid,
+		"uuid":        value.Uuid,
+		"Uuid":        value.Uuid,
 		"ProjectUUID": "",
 		"Menu":        menu,
 	}
@@ -987,7 +987,7 @@ func (UserController *UserController) Login() {
 			"user":              userObj,
 			"expireAt":          time.Now().Add(time.Duration(config.AppInt("tokenexpirestime", 720)) * time.Minute).Unix(),
 			"permissions":       []map[string]interface{}{{"id": "*", "operation": ops}},
-			"roles":             []map[string]interface{}{{"id": u.Role, "operation": ops}},
+			"roles":             []map[string]interface{}{{"id": value.Role, "operation": ops}},
 			"devicePermissions": nil,
 			"Menu":              menu,
 		},
@@ -1004,8 +1004,8 @@ func (UserController *UserController) Routes() {
 			var role models.RolesList
 			if err := models.EnsureDB().Where("role_name = ?", claims.Role).First(&role).Error; err == nil {
 				allowed := make(map[string]bool)
-				for _, k := range maintenanceJSONList(role.MenuPermission) {
-					allowed[k] = true
+				for _, value := range maintenanceJSONList(role.MenuPermission) {
+					allowed[value] = true
 				}
 				catalog = filterRoleMenu(catalog, allowed)
 			}

@@ -50,12 +50,12 @@ func Active() string {
 }
 
 // SetActive 直接设置状态（不触发等待语义变化以外的副作用）。
-func SetActive(s State) {
+func SetActive(state State) {
 	mu.Lock()
 	old := current
-	current = s
+	current = state
 	mu.Unlock()
-	if old != s {
+	if old != state {
 		changed.Broadcast()
 	}
 }
@@ -94,13 +94,13 @@ func WaitChange(old State, timeout time.Duration) State {
 }
 
 // waitCondTimeout 简化版条件等待：以轮询近似超时唤醒（避免依赖平台 API）。
-func waitCondTimeout(c *sync.Cond, d time.Duration) {
+func waitCondTimeout(cond *sync.Cond, duration time.Duration) {
 	done := make(chan struct{})
 	go func() {
-		time.Sleep(d)
-		c.Broadcast()
+		time.Sleep(duration)
+		cond.Broadcast()
 		close(done)
 	}()
-	c.Wait()
+	cond.Wait()
 	<-done
 }

@@ -18,15 +18,15 @@ type mfSource struct {
 // ReadI420 从采集源读取一帧 I420（YUV420P）数据：
 // Y 平面 Width*Height 字节，U/V 平面各 (Width/2)*(Height/2) 字节，
 // 无数据可读时返回 nil。
-func (s *mfSource) ReadI420() ([]byte, error) {
-	if s == nil || s.closed {
+func (mfSource2 *mfSource) ReadI420() ([]byte, error) {
+	if mfSource2 == nil || mfSource2.closed {
 		return nil, errSourceClosed
 	}
-	if s.Width <= 0 || s.Height <= 0 {
+	if mfSource2.Width <= 0 || mfSource2.Height <= 0 {
 		return nil, nil
 	}
-	yLen := s.Width * s.Height
-	cLen := (s.Width / 2) * (s.Height / 2)
+	yLen := mfSource2.Width * mfSource2.Height
+	cLen := (mfSource2.Width / 2) * (mfSource2.Height / 2)
 	frame := make([]byte, yLen+2*cLen)
 	// 灰度默认值：Y=16，U=V=128（I420 窄范围）
 	for i := 0; i < yLen; i++ {
@@ -40,10 +40,10 @@ func (s *mfSource) ReadI420() ([]byte, error) {
 }
 
 // Close 关闭采集源并释放底层句柄（幂等）。
-func (s *mfSource) Close() error {
-	if s == nil || s.closed {
+func (mfSource2 *mfSource) Close() error {
+	if mfSource2 == nil || mfSource2.closed {
 		return nil
 	}
-	s.closed = true
+	mfSource2.closed = true
 	return nil
 }

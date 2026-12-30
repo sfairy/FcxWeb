@@ -23,8 +23,8 @@ func CallAiReportGenerateAPI(prompt string, fields []map[string]interface{}) (ma
 	system := loadSkillPrompt("AiReportPrompt.md")
 	user := prompt
 	if len(fields) > 0 {
-		b, _ := json.Marshal(fields)
-		user += "\n\n可用字段清单:\n" + string(b)
+		payload, _ := json.Marshal(fields)
+		user += "\n\n可用字段清单:\n" + string(payload)
 	}
 	body, err := callAIJSONService(system, user)
 	if err != nil {
@@ -59,30 +59,30 @@ type customReportAuth struct {
 }
 
 // customReportDataSourceModel 数据源模型描述（表名/字段清单）。
-func customReportDataSourceModel(m map[string]interface{}) map[string]interface{} {
+func customReportDataSourceModel(mapping map[string]interface{}) map[string]interface{} {
 	out := map[string]interface{}{}
-	if t, ok := m["table"].(string); ok {
-		out["table"] = t
+	if text, ok := mapping["table"].(string); ok {
+		out["table"] = text
 	}
-	if f, ok := m["fields"]; ok {
-		out["fields"] = f
+	if item, ok := mapping["fields"]; ok {
+		out["fields"] = item
 	}
 	return out
 }
 
 // customReportDataSourceViewOf 取数据源视图定义（viewOf 字段）。
-func customReportDataSourceViewOf(m map[string]interface{}) string {
-	if v, ok := m["viewOf"].(string); ok {
-		return v
+func customReportDataSourceViewOf(mapping map[string]interface{}) string {
+	if text, ok := mapping["viewOf"].(string); ok {
+		return text
 	}
 	return ""
 }
 
 // customReportPublicationService 报表发布服务描述（名称/版本）。
-func customReportPublicationService(m map[string]interface{}) map[string]interface{} {
+func customReportPublicationService(mapping map[string]interface{}) map[string]interface{} {
 	return map[string]interface{}{
-		"name":    m["name"],
-		"version": m["version"],
+		"name":    mapping["name"],
+		"version": mapping["version"],
 	}
 }
 
@@ -92,18 +92,18 @@ func customReportResponse(code int, msg string, data interface{}) map[string]int
 }
 
 // customReportRunView 运行视图字段（runId/status/startedAt）。
-func customReportRunView(m map[string]interface{}) map[string]interface{} {
+func customReportRunView(mapping map[string]interface{}) map[string]interface{} {
 	return map[string]interface{}{
-		"runId":     m["runId"],
-		"status":    m["status"],
-		"startedAt": m["startedAt"],
+		"runId":     mapping["runId"],
+		"status":    mapping["status"],
+		"startedAt": mapping["startedAt"],
 	}
 }
 
 // customReportSchemeType 报表方案类型（rows/matrix/panel 默认 rows）。
-func customReportSchemeType(m map[string]interface{}) string {
-	if t, ok := m["layout"].(string); ok && t != "" {
-		return t
+func customReportSchemeType(mapping map[string]interface{}) string {
+	if text, ok := mapping["layout"].(string); ok && text != "" {
+		return text
 	}
 	return "rows"
 }
@@ -114,15 +114,15 @@ func newCustomReportRepository() map[string]interface{} {
 }
 
 // intersectCustomReportDevices 设备 ID 列表求交集（保持左表顺序）。
-func intersectCustomReportDevices(a, b []string) []string {
-	set := make(map[string]bool, len(b))
-	for _, v := range b {
-		set[v] = true
+func intersectCustomReportDevices(items, items2 []string) []string {
+	set := make(map[string]bool, len(items2))
+	for _, value := range items2 {
+		set[value] = true
 	}
-	out := make([]string, 0, len(a))
-	for _, v := range a {
-		if set[v] {
-			out = append(out, v)
+	out := make([]string, 0, len(items))
+	for _, value2 := range items {
+		if set[value2] {
+			out = append(out, value2)
 		}
 	}
 	return out
@@ -130,9 +130,9 @@ func intersectCustomReportDevices(a, b []string) []string {
 
 // stringifyReportQuerySchemeList 方案列表序列化为 JSON 字符串。
 func stringifyReportQuerySchemeList(list []map[string]interface{}) string {
-	b, err := json.Marshal(list)
+	payload, err := json.Marshal(list)
 	if err != nil {
 		return "[]"
 	}
-	return string(b)
+	return string(payload)
 }

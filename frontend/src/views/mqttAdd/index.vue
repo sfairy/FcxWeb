@@ -23,7 +23,7 @@
       <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
         <a-button type="primary" htmlType="submit">
           {{ $t("dataModel.add") }}</a-button>
-          <a-button style="margin-left: 8px" @click="(event185) => (onBlackCLK())">
+          <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
             {{ $t("dataModel.back") }}</a-button>
           </a-form-item>
         </a-form>
@@ -31,12 +31,9 @@
     </a-spin>
 </template>
 
-<script>import * as module_126 from "@/api/services/346a.js";
-import * as module_127 from "@/constants/modules/456a.js";
-import * as module_129 from "@/utils/modules/2877.js";
-import * as __inline_346a from "@/api/services/346a.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_42ff from "@/constants/modules/42ff.js";
+<script>import * as mqttApi from "@/api/services/mqttApi.js";
+import * as displayModelApi from "@/api/services/displayModelApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "MqttModelAdd",
   data: function () {
@@ -77,61 +74,61 @@ export default {
   methods: {
     getConfigurationModel: function () {
       this.configurationModel = [];
-      var vm139 = this;
-      module_127.p({
+      var componentInstance = this;
+      displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (param141) {
-        var record142 = {};
-        if (null != param141.data.list) {
-          for (var local143 = 0; local143 < param141.data.list.length; local143++) {
-            record142.name = param141.data.list[local143].name;
-            record142.description = param141.data.list[local143].description;
-            record142.uuid = param141.data.list[local143].displayUid;
-            vm139.configurationModel.push(record142);
-            record142 = {};
+      }).then(function (response) {
+        var resultRecord = {};
+        if (null != response.data.list) {
+          for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+            resultRecord.name = response.data.list[numericValue].name;
+            resultRecord.description = response.data.list[numericValue].description;
+            resultRecord.uuid = response.data.list[numericValue].displayUid;
+            componentInstance.configurationModel.push(resultRecord);
+            resultRecord = {};
           }
         }
       });
     },
-    GetDisplayPage: function (param147) {
-      var record148 = {
-          muid: param147
+    GetDisplayPage: function (itemValue) {
+      var muidRecord = {
+          muid: itemValue
         },
-        vm149 = this;
-      module_127.q(record148).then(function (param153) {
-        if (vm149.displayPageList = [], param153.data.code == 0) {
-          var local154 = param153.data.layer;
-          if (local154.length > 0) for (var local155 = 0; local155 < local154.length; local155++) {
-            var record156 = {};
-            record156.label = local154[local155].PageName;
-            record156.value = local154[local155].PageId;
-            record156.pageType = local154[local155].PageType;
-            record156.pageModelUuid = local154[local155].modelId;
-            vm149.displayPageList.push(record156);
+        componentInstance2 = this;
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response2) {
+        if (componentInstance2.displayPageList = [], response2.data.code == 0) {
+          var layerValue = response2.data.layer;
+          if (layerValue.length > 0) for (var numericValue2 = 0; numericValue2 < layerValue.length; numericValue2++) {
+            var resultRecord2 = {};
+            resultRecord2.label = layerValue[numericValue2].PageName;
+            resultRecord2.value = layerValue[numericValue2].PageId;
+            resultRecord2.pageType = layerValue[numericValue2].PageType;
+            resultRecord2.pageModelUuid = layerValue[numericValue2].modelId;
+            componentInstance2.displayPageList.push(resultRecord2);
           }
         }
       });
     },
-    onSubmit: function (param161) {
-      var vm162 = this;
-      param161.preventDefault();
-      var vm163 = this;
-      this.form.validateFields(function (param167) {
-        if (!param167) {
-          vm162.messageShowLoad = true;
-          var record168 = {
-            name: vm162.form.getFieldValue("name"),
-            dec: vm162.form.getFieldValue("dec"),
-            configUid: vm162.form.getFieldValue("configurationModel"),
-            PageUUID: vm162.form.getFieldValue("configurationPageUUID"),
+    onSubmit: function (event) {
+      var componentInstance3 = this;
+      event.preventDefault();
+      var componentInstance4 = this;
+      this.form.validateFields(function (currentValue) {
+        if (!currentValue) {
+          componentInstance3.messageShowLoad = true;
+          var entityRecord = {
+            name: componentInstance3.form.getFieldValue("name"),
+            dec: componentInstance3.form.getFieldValue("dec"),
+            configUid: componentInstance3.form.getFieldValue("configurationModel"),
+            PageUUID: componentInstance3.form.getFieldValue("configurationPageUUID"),
             type: 20
           };
-          module_126.a(record168).then(function (param171) {
-            vm163.messageShowLoad = false;
-            param171.data.code == 2002 && (vm163.$message.success(vm163.$t("dataModel.modelAddSuccess"), 3), vm163.$router.push("/DeviceModel/MqttModel"));
+          mqttApi.mqttModelAdd(entityRecord).then(function (response3) {
+            componentInstance4.messageShowLoad = false;
+            response3.data.code == 2002 && (componentInstance4.$message.success(componentInstance4.$t("dataModel.modelAddSuccess"), 3), componentInstance4.$router.push("/DeviceModel/MqttModel"));
           }).catch(function () {
-            vm163.messageShowLoad = false;
-            vm163.$message.error(vm163.$t("loginPage.serverError"), 3);
+            componentInstance4.messageShowLoad = false;
+            componentInstance4.$message.error(componentInstance4.$t("loginPage.serverError"), 3);
           });
         }
       });

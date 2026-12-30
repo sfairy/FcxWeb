@@ -18,18 +18,18 @@ type PluginHost struct {
 func PlugOpen(path, id, config string) (*PluginHost, error) {
 	return nil, ErrNotSupportedOnPlatform
 }
-func (p *PluginHost) ID() string                         { return "" }
-func (p *PluginHost) Describe() string                   { return "" }
-func (p *PluginHost) Init(config []byte) error           { return ErrNotSupportedOnPlatform }
-func (p *PluginHost) Step(in []byte) ([]byte, error)     { return nil, ErrNotSupportedOnPlatform }
-func (p *PluginHost) Notify(event, payload string) error { return ErrNotSupportedOnPlatform }
-func (p *PluginHost) Close() error {
-	if p == nil {
+func (pluginHost *PluginHost) ID() string                         { return "" }
+func (pluginHost *PluginHost) Describe() string                   { return "" }
+func (pluginHost *PluginHost) Init(config []byte) error           { return ErrNotSupportedOnPlatform }
+func (pluginHost *PluginHost) Step(in []byte) ([]byte, error)     { return nil, ErrNotSupportedOnPlatform }
+func (pluginHost *PluginHost) Notify(event, payload string) error { return ErrNotSupportedOnPlatform }
+func (pluginHost *PluginHost) Close() error {
+	if pluginHost == nil {
 		return nil
 	}
-	p.mu.Lock()
-	p.id = ""
-	p.mu.Unlock()
+	pluginHost.mu.Lock()
+	pluginHost.id = ""
+	pluginHost.mu.Unlock()
 	return nil
 }
 
@@ -38,13 +38,15 @@ type H264Transcoder struct{ mu sync.Mutex }
 func NewH264Transcoder(width, height, fps int) (*H264Transcoder, error) {
 	return nil, ErrNotSupportedOnPlatform
 }
-func (t *H264Transcoder) Transcode(in []byte) ([]byte, error) { return nil, ErrNotSupportedOnPlatform }
-func (t *H264Transcoder) Close() {
-	if t == nil {
+func (h264Transcoder *H264Transcoder) Transcode(in []byte) ([]byte, error) {
+	return nil, ErrNotSupportedOnPlatform
+}
+func (h264Transcoder *H264Transcoder) Close() {
+	if h264Transcoder == nil {
 		return
 	}
-	t.mu.Lock()
-	t.mu.Unlock()
+	h264Transcoder.mu.Lock()
+	h264Transcoder.mu.Unlock()
 }
 
 type VP8Encoder struct{ mu sync.Mutex }
@@ -52,11 +54,13 @@ type VP8Encoder struct{ mu sync.Mutex }
 func NewVP8Encoder(width, height, fps int) (*VP8Encoder, error) {
 	return nil, ErrNotSupportedOnPlatform
 }
-func (e *VP8Encoder) Encode(i420 []byte) ([]byte, error) { return nil, ErrNotSupportedOnPlatform }
-func (e *VP8Encoder) Close() {
-	if e == nil {
+func (vP8Encoder *VP8Encoder) Encode(i420 []byte) ([]byte, error) {
+	return nil, ErrNotSupportedOnPlatform
+}
+func (vP8Encoder *VP8Encoder) Close() {
+	if vP8Encoder == nil {
 		return
 	}
-	e.mu.Lock()
-	e.mu.Unlock()
+	vP8Encoder.mu.Lock()
+	vP8Encoder.mu.Unlock()
 }

@@ -80,12 +80,12 @@ type IEC1045Ctl struct {
 
 // NewIEC1045Ctl 新建控制器并装载缺省参数。
 func NewIEC1045Ctl(comAddress uint16) *IEC1045Ctl {
-	k, w, idle := upstreamWendy104Defaults()
-	if k == 0 {
-		k = defaultK
+	value, value2, idle := upstreamWendy104Defaults()
+	if value == 0 {
+		value = defaultK
 	}
-	if w == 0 {
-		w = defaultW
+	if value2 == 0 {
+		value2 = defaultW
 	}
 	if idle <= 0 {
 		idle = defaultTestInterval
@@ -93,8 +93,8 @@ func NewIEC1045Ctl(comAddress uint16) *IEC1045Ctl {
 	return &IEC1045Ctl{
 		COMAddress:   comAddress,
 		Originator:   0,
-		K:            k,
-		W:            w,
+		K:            value,
+		W:            value2,
 		TestInterval: idle,
 		Points:       map[uint32]*Point{},
 		RealData:     map[uint32]float64{},
@@ -105,16 +105,16 @@ func NewIEC1045Ctl(comAddress uint16) *IEC1045Ctl {
 
 // InitDeviceInfo 从点表（iec104_devices_data_model）装载设备信息：
 // 公共地址、信息体地址、类型标识、读写权限、遥控/遥调类型与归一化系数。
-func (c *IEC1045Ctl) InitDeviceInfo() error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) InitDeviceInfo() error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.Points = map[uint32]*Point{}
-	c.RealData = map[uint32]float64{}
-	c.AlarmState = map[uint32]bool{}
-	c.History = map[uint32][]float64{}
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	iEC1045Ctl.Points = map[uint32]*Point{}
+	iEC1045Ctl.RealData = map[uint32]float64{}
+	iEC1045Ctl.AlarmState = map[uint32]bool{}
+	iEC1045Ctl.History = map[uint32][]float64{}
 	db := models.DB
 	if db == nil {
 		return nil
@@ -128,7 +128,7 @@ func (c *IEC1045Ctl) InitDeviceInfo() error {
 		if err != nil {
 			continue
 		}
-		c.Points[ioa] = &Point{
+		iEC1045Ctl.Points[ioa] = &Point{
 			IOA:      ioa,
 			Key:      row.Uuid,
 			TypeID:   typeID,
@@ -143,57 +143,57 @@ func (c *IEC1045Ctl) InitDeviceInfo() error {
 }
 
 // ClearRealData 清空实时数据缓存（点表与链路状态保留）。
-func (c *IEC1045Ctl) ClearRealData() {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) ClearRealData() {
+	if iEC1045Ctl == nil {
 		return
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.RealData = map[uint32]float64{}
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	iEC1045Ctl.RealData = map[uint32]float64{}
 }
 
 // pushStaticDeviceOffline 推送一次静态设备离线：把该点实时值置为 0，
 // 并按沿触发写入报警/恢复记录。
-func (c *IEC1045Ctl) pushStaticDeviceOffline(ioa uint32) {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) pushStaticDeviceOffline(ioa uint32) {
+	if iEC1045Ctl == nil {
 		return
 	}
-	c.mu.Lock()
-	v, had := c.RealData[ioa]
-	c.RealData[ioa] = 0
-	c.AlarmState[ioa] = false
-	c.mu.Unlock()
-	if !had || v == 0 {
+	iEC1045Ctl.mu.Lock()
+	item, had := iEC1045Ctl.RealData[ioa]
+	iEC1045Ctl.RealData[ioa] = 0
+	iEC1045Ctl.AlarmState[ioa] = false
+	iEC1045Ctl.mu.Unlock()
+	if !had || item == 0 {
 		return
 	}
-	appendIEC104History(c, ioa, 0)
+	appendIEC104History(iEC1045Ctl, ioa, 0)
 }
 
 // DealWithDeviceOff 处理设备离线：清理该设备全部点位的实时值与报警沿，
 // 并回送一次总召用的零值信息体（COT=站点初始化）。
-func (c *IEC1045Ctl) DealWithDeviceOff(muid string) error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) DealWithDeviceOff(muid string) error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if len(c.Points) == 0 {
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	if len(iEC1045Ctl.Points) == 0 {
 		return nil
 	}
-	for ioa, p := range c.Points {
-		if p.Key == "" || muid == "" {
+	for ioa, value := range iEC1045Ctl.Points {
+		if value.Key == "" || muid == "" {
 			continue
 		}
-		c.RealData[ioa] = 0
-		c.AlarmState[ioa] = false
+		iEC1045Ctl.RealData[ioa] = 0
+		iEC1045Ctl.AlarmState[ioa] = false
 	}
 	return nil
 }
 
 // DealWithIEC104AlarmData 处理报警数据：按点位的报警标志与阈值沿触发落库，
 // 报警恢复写入 AlarmClearMessage。
-func (c *IEC1045Ctl) DealWithIEC104AlarmData(rows []*models.Iec104DevicesDataModel) error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) DealWithIEC104AlarmData(rows []*models.Iec104DevicesDataModel) error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
 	db := models.DB
@@ -208,12 +208,12 @@ func (c *IEC1045Ctl) DealWithIEC104AlarmData(rows []*models.Iec104DevicesDataMod
 		if err != nil {
 			continue
 		}
-		c.mu.Lock()
-		v := c.RealData[ioa]
-		prev, had := c.AlarmState[ioa]
-		active := v != 0
-		c.AlarmState[ioa] = active
-		c.mu.Unlock()
+		iEC1045Ctl.mu.Lock()
+		item := iEC1045Ctl.RealData[ioa]
+		prev, had := iEC1045Ctl.AlarmState[ioa]
+		active := item != 0
+		iEC1045Ctl.AlarmState[ioa] = active
+		iEC1045Ctl.mu.Unlock()
 		if had && prev == active {
 			continue
 		}
@@ -223,7 +223,7 @@ func (c *IEC1045Ctl) DealWithIEC104AlarmData(rows []*models.Iec104DevicesDataMod
 			ModelDataUuid: row.Uuid,
 			DataUuid:      row.Uuid,
 			HappenTime:    time.Now(),
-			AlarmMessage:  alarmMessage(row.AlarmMessage, row.Name, v),
+			AlarmMessage:  alarmMessage(row.AlarmMessage, row.Name, item),
 			AlarmLevel:    row.AlarmLevel,
 		}
 		_ = db.Create(&record).Error
@@ -232,29 +232,29 @@ func (c *IEC1045Ctl) DealWithIEC104AlarmData(rows []*models.Iec104DevicesDataMod
 }
 
 // DealWithIEC104HistoryData 把缓存的历史数据批量落库后清空缓存。
-func (c *IEC1045Ctl) DealWithIEC104HistoryData() error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) DealWithIEC104HistoryData() error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
 	db := models.DB
 	if db == nil {
 		return nil
 	}
-	c.mu.Lock()
-	pending := c.History
-	c.History = map[uint32][]float64{}
-	c.mu.Unlock()
+	iEC1045Ctl.mu.Lock()
+	pending := iEC1045Ctl.History
+	iEC1045Ctl.History = map[uint32][]float64{}
+	iEC1045Ctl.mu.Unlock()
 	if len(pending) == 0 {
 		return nil
 	}
 	for ioa, values := range pending {
-		p := c.pointByIOA(ioa)
-		for _, v := range values {
+		value := iEC1045Ctl.pointByIOA(ioa)
+		for _, value2 := range values {
 			record := models.DeviceRealData{
-				Name:          p.Key,
-				Uuid:          p.Key,
-				ModelDataUuid: p.Key,
-				Value:         formatIEC104Value(v),
+				Name:          value.Key,
+				Uuid:          value.Key,
+				ModelDataUuid: value.Key,
+				Value:         formatIEC104Value(value2),
 				UpdatedAt:     time.Now(),
 			}
 			_ = db.Create(&record).Error
@@ -264,19 +264,19 @@ func (c *IEC1045Ctl) DealWithIEC104HistoryData() error {
 }
 
 // pointByIOA 按信息体地址查点（调用方需持锁）。
-func (c *IEC1045Ctl) pointByIOA(ioa uint32) *Point {
-	if p, ok := c.Points[ioa]; ok {
-		return p
+func (iEC1045Ctl *IEC1045Ctl) pointByIOA(ioa uint32) *Point {
+	if item, ok := iEC1045Ctl.Points[ioa]; ok {
+		return item
 	}
 	return &Point{IOA: ioa, Key: formatIOA(ioa)}
 }
 
 // appendIEC104History 缓存一条历史值。
-func appendIEC104History(c *IEC1045Ctl, ioa uint32, v float64) {
-	c.mu.Lock()
-	if c.History == nil {
-		c.History = map[uint32][]float64{}
+func appendIEC104History(iEC1045Ctl *IEC1045Ctl, ioa uint32, count float64) {
+	iEC1045Ctl.mu.Lock()
+	if iEC1045Ctl.History == nil {
+		iEC1045Ctl.History = map[uint32][]float64{}
 	}
-	c.History[ioa] = append(c.History[ioa], v)
-	c.mu.Unlock()
+	iEC1045Ctl.History[ioa] = append(iEC1045Ctl.History[ioa], count)
+	iEC1045Ctl.mu.Unlock()
 }

@@ -21,8 +21,8 @@ func SendDingDingMessage(title string, params map[string]string, atMobiles []str
 	if strings.TrimSpace(title) == "" {
 		title = "ISMServer 报警通知"
 	}
-	var d DingTalk
-	ok, _ := d.SendMessage(title, content, atMobiles)
+	var dingTalk DingTalk
+	ok, _ := dingTalk.SendMessage(title, content, atMobiles)
 	if !ok {
 		return false, errDingTalkNotConfigured
 	}

@@ -19,12 +19,10 @@
     </a-card>
 </template>
 
-<script>import * as module_16 from "@/utils/runtime/c7eb.js";
-import * as module_17 from "@/utils/runtime/1da1.js";
-import * as module_18 from "@/api/services/ea78.js";
-import * as module_21 from "@/utils/modules/2877.js";
-import * as __inline_ea78 from "@/api/services/ea78.js";
-import * as __inline_221d from "@/constants/modules/221d.js";
+<script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as finsApi from "@/api/services/finsApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "FinsModelAdd",
   authorize: {
@@ -38,50 +36,50 @@ export default {
     };
   },
   methods: {
-    submit: function (param33) {
-      var vm34 = this;
-      param33.preventDefault();
+    submit: function (event) {
+      var componentInstance = this;
+      event.preventDefault();
       this.submitting || this.form.validateFields(function () {
-        var local37 = module_17.a(module_16.a().mark(function fn41(param39, param40) {
-          var local42;
-          return module_16.a().wrap(function (param47) {
-            for (;;) switch (param47.prev = param47.next) {
+        var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(value, record) {
+          var localValue;
+          return regeneratorRuntime.a().wrap(function (prevValue) {
+            for (;;) switch (prevValue.prev = prevValue.next) {
               case 0:
-                if (!param39) {
-                  param47.next = 2;
+                if (!value) {
+                  prevValue.next = 2;
                   break;
                 }
-                return param47.abrupt("return");
+                return prevValue.abrupt("return");
               case 2:
-                return vm34.submitting = true, param47.prev = 3, param47.next = 6, module_18.f({
-                  name: param40.name.trim(),
-                  dec: param40.dec.trim()
+                return componentInstance.submitting = true, prevValue.prev = 3, prevValue.next = 6, finsApi.addFinsModel({
+                  name: record.name.trim(),
+                  dec: record.dec.trim()
                 });
               case 6:
-                if ((local42 = param47.sent).data && local42.data.code === 2002) {
-                  param47.next = 10;
+                if ((localValue = prevValue.sent).data && localValue.data.code === 2002) {
+                  prevValue.next = 10;
                   break;
                 }
-                return vm34.$message.error(local42.data && local42.data.msg ? local42.data.msg : vm34.$t("fins.saveFailed")), param47.abrupt("return");
+                return componentInstance.$message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance.$t("fins.saveFailed")), prevValue.abrupt("return");
               case 10:
-                vm34.$message.success(vm34.$t("fins.saveSuccess"));
-                vm34.back();
-                param47.next = 17;
+                componentInstance.$message.success(componentInstance.$t("fins.saveSuccess"));
+                componentInstance.back();
+                prevValue.next = 17;
                 break;
               case 14:
-                param47.prev = 14;
-                param47.t0 = param47.catch(3);
-                vm34.$message.error(vm34.$t("fins.saveFailed"));
+                prevValue.prev = 14;
+                prevValue.t0 = prevValue.catch(3);
+                componentInstance.$message.error(componentInstance.$t("fins.saveFailed"));
               case 17:
-                return param47.prev = 17, vm34.submitting = false, param47.finish(17);
+                return prevValue.prev = 17, componentInstance.submitting = false, prevValue.finish(17);
               case 20:
               case "end":
-                return param47.stop();
+                return prevValue.stop();
             }
-          }, fn41, null, [[3, 14, 17, 20]]);
+          }, resolveValue, null, [[3, 14, 17, 20]]);
         }));
-        return function (param49, param50) {
-          return local37.apply(this, arguments);
+        return function (itemValue, currentValue) {
+          return resolvedValue.apply(this, arguments);
         };
       }());
     },

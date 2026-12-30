@@ -42,29 +42,29 @@ func newFinsUDPConnHost(addr string) (*finsUDPConnHost, error) {
 }
 
 // setDeadline 设置读写截止时间。
-func (h *finsUDPConnHost) setDeadline(t time.Time) error {
-	if h == nil || h.conn == nil {
+func (finsUDPConnHost2 *finsUDPConnHost) setDeadline(timestamp time.Time) error {
+	if finsUDPConnHost2 == nil || finsUDPConnHost2.conn == nil {
 		return errFinsUDPClosed
 	}
-	return h.conn.SetDeadline(t)
+	return finsUDPConnHost2.conn.SetDeadline(timestamp)
 }
 
 // exchange 收发一帧 FINS UDP 报文。
-func (h *finsUDPConnHost) exchange(payload []byte) ([]byte, error) {
-	if h == nil || h.conn == nil {
+func (finsUDPConnHost2 *finsUDPConnHost) exchange(payload []byte) ([]byte, error) {
+	if finsUDPConnHost2 == nil || finsUDPConnHost2.conn == nil {
 		return nil, errFinsUDPClosed
 	}
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	return udpExchange(h.conn, h.peer, payload, finsUDPDefaultTimeout)
+	finsUDPConnHost2.mu.Lock()
+	defer finsUDPConnHost2.mu.Unlock()
+	return udpExchange(finsUDPConnHost2.conn, finsUDPConnHost2.peer, payload, finsUDPDefaultTimeout)
 }
 
 // closeFrameConn 关闭底层连接。
-func (h *finsUDPConnHost) closeFrameConn() error {
-	if h == nil || h.conn == nil {
+func (finsUDPConnHost2 *finsUDPConnHost) closeFrameConn() error {
+	if finsUDPConnHost2 == nil || finsUDPConnHost2.conn == nil {
 		return nil
 	}
-	return h.conn.Close()
+	return finsUDPConnHost2.conn.Close()
 }
 
 // udpExchange 通过 UDP 发送一帧并等待应答。
@@ -87,12 +87,12 @@ func udpExchange(conn *net.UDPConn, peer *net.UDPAddr, payload []byte, timeout t
 	if err := conn.SetReadDeadline(time.Now().Add(timeout)); err != nil {
 		return nil, err
 	}
-	n, _, err := conn.ReadFromUDP(inbound)
+	value, _, err := conn.ReadFromUDP(inbound)
 	if err != nil {
 		return nil, err
 	}
-	if n <= finsUDPHeaderLen {
+	if value <= finsUDPHeaderLen {
 		return nil, errFinsShortRead
 	}
-	return inbound[finsUDPHeaderLen:n], nil
+	return inbound[finsUDPHeaderLen:value], nil
 }

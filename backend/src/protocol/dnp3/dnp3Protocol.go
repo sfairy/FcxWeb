@@ -18,8 +18,8 @@ func DNP3CloseChan() {
 		_ = dnp3RunGuard.ln.Close()
 		dnp3RunGuard.ln = nil
 	}
-	for c := range dnp3RunGuard.conns {
-		_ = c.Close()
+	for key := range dnp3RunGuard.conns {
+		_ = key.Close()
 	}
 	dnp3RunGuard.conns = map[net.Conn]struct{}{}
 	dnp3RunGuard.started = false

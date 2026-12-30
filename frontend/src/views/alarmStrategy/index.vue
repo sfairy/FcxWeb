@@ -30,46 +30,46 @@
     </div>
     <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
       <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="ID">
-        <template v-for="(event115, event116) in columns">
+        <template v-for="(vforEvent, vforEvent2) in columns">
           <template>
-            <span :key="event116">
-              {{ $t(event115.slotName) }}</span>
+            <span :key="vforEvent2">
+              {{ $t(vforEvent.slotName) }}</span>
             </template>
           </template>
-          <template #UpdatedAt="slotProps">
+          <template #UpdatedAt="slotScope">
             <span>
-              {{ " "+formatDate(slotProps)+" " }}</span>
+              {{ " "+formatDate(slotScope)+" " }}</span>
             </template>
-            <template #name="slotProps">
+            <template #name="slotScope">
               <span>
-                {{ " "+$t(slotProps)+" " }}</span>
+                {{ " "+$t(slotScope)+" " }}</span>
               </template>
-              <template #AlarmLevel="slotProps">
+              <template #AlarmLevel="slotScope">
                 <span>
-                  <template v-if="0==slotProps.text">
+                  <template v-if="0==slotScope.text">
                     <a-tag style="background-color: #0099FF">
                       {{ " "+$t("dataModel.alarm.Tips")+" " }}</a-tag>
                     </template>
                     <template v-else>
                     </template>
-                    <template v-if="1==slotProps.text">
+                    <template v-if="1==slotScope.text">
                       <a-tag style="background-color: #0099FF">
                         {{ " "+$t("dataModel.alarm.Minor")+" " }}</a-tag>
                       </template>
                       <template v-else>
                       </template>
-                      <template v-if="2==slotProps.text">
+                      <template v-if="2==slotScope.text">
                         <a-tag style="background-color: yellow">
                           {{ " "+$t("dataModel.alarm.Importance")+" " }}</a-tag>
                         </template>
                         <template v-else>
                         </template>
-                        <template v-if="3==slotProps.text">
+                        <template v-if="3==slotScope.text">
                           <a-tag style="background-color: orange">
                             {{ " "+$t("dataModel.alarm.Urgency")+" " }}</a-tag>
                           </template>
                           <template v-else>
-                            <template v-if="4==slotProps.text">
+                            <template v-if="4==slotScope.text">
                               <a-tag style="background-color: red">
                                 {{ " "+$t("dataModel.alarm.Deadly")+" " }}</a-tag>
                               </template>
@@ -78,9 +78,9 @@
                             </template>
                           </span>
                         </template>
-                        <template #action="slotProps">
+                        <template #action="slotScope">
                           <div>
-                            <a-popconfirm :title="$t('alarm.current.RestoreTips')" @confirm="(event113) => (ShieldAlarm(slotIndex,0))">
+                            <a-popconfirm :title="$t('alarm.current.RestoreTips')" @confirm="(confirmEvent) => (ShieldAlarm(slotData,0))">
                               <a-icon slot="icon" type="question-circle-o" style="color: red">
                               </a-icon>
                               <a>
@@ -95,12 +95,10 @@
                     </a-card>
 </template>
 
-<script>import * as module_4 from "@/constants/modules/600d.js";
-import * as module_5 from "@/constants/modules/3d15.js";
-import * as module_6 from "@/utils/modules/cf45.js";
-import * as module_8 from "@/utils/modules/2877.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_d589 from "@/constants/modules/d589.js";
+<script>import * as monitorApi from "@/api/services/monitorApi.js";
+import * as alarmApi from "@/api/services/alarmApi.js";
+import * as dateFormat from "@/utils/modules/dateFormat.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "CurrentAlarm",
   components: {},
@@ -180,8 +178,8 @@ export default {
     this._hasBeenActivated = true;
   },
   filters: {
-    formatDate: function (param19) {
-      return module_6.a(param19, "yyyy-MM-dd hh:mm:ss");
+    formatDate: function (value) {
+      return dateFormat.formatDateTimeValue(value, "yyyy-MM-dd hh:mm:ss");
     }
   },
   created: function () {
@@ -189,100 +187,100 @@ export default {
     this.QueryAlarmList();
   },
   methods: {
-    ShieldAlarm: function (param21, param22) {
-      var vm23 = this;
-      vm23.dataSource = [];
-      var record24 = {
+    ShieldAlarm: function (record, itemValue) {
+      var componentInstance = this;
+      componentInstance.dataSource = [];
+      var entityRecord = {
         type: 2,
         update: {
-          duid: param21.duid,
-          uuid: param21.uuid,
-          AlarmShield: param22
+          duid: record.duid,
+          uuid: record.uuid,
+          AlarmShield: itemValue
         }
       };
       this.messageShowLoad = true;
-      module_5.g(record24).then(function (param29) {
-        param29.data.code == 0 && vm23.QueryAlarmList();
-        vm23.messageShowLoad = false;
+      alarmApi.alarmOpt(entityRecord).then(function (response) {
+        response.data.code == 0 && componentInstance.QueryAlarmList();
+        componentInstance.messageShowLoad = false;
       }).catch(function () {
-        vm23.$message.error(vm23.$t("loginPage.serverError"), 3);
+        componentInstance.$message.error(componentInstance.$t("loginPage.serverError"), 3);
       });
     },
-    filterOption: function (param31, param32) {
-      return param32.componentOptions.children[0].text.toLowerCase().indexOf(param31.toLowerCase()) >= 0;
+    filterOption: function (toLowerCaseValue, componentOptionsValue) {
+      return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
     },
-    handleSearch: function (param35) {
-      var vm36 = this;
-      this.valueData = param35;
-      param35 ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function (param39) {
-        param39.name.indexOf(param35) >= 0 && vm36.frontDataZ.push(param39);
+    handleSearch: function (currentValue) {
+      var componentInstance2 = this;
+      this.valueData = currentValue;
+      currentValue ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function (item) {
+        item.name.indexOf(currentValue) >= 0 && componentInstance2.frontDataZ.push(item);
       }), this.allDataZ = this.frontDataZ, this.frontDataZ = this.frontDataZ.slice(0, 100)) : this.GetDeviceModelDataList();
     },
-    handlePopupScroll: function (param41) {
-      var local42 = param41.target,
-        local43 = local42.scrollHeight - local42.scrollTop,
-        local44 = local42.clientHeight;
-      if (local43 === 0 && local44 === 0) this.scrollPage = 1;else {
-        if (local43 < local44 + 5) {
+    handlePopupScroll: function (event) {
+      var targetValue = event.target,
+        computedValue = targetValue.scrollHeight - targetValue.scrollTop,
+        clientHeightValue = targetValue.clientHeight;
+      if (computedValue === 0 && clientHeightValue === 0) this.scrollPage = 1;else {
+        if (computedValue < clientHeightValue + 5) {
           this.scrollPage = this.scrollPage + 1;
-          var local45 = this.scrollPage,
-            local46 = this.treePageSize * (local45 || 1),
-            list47 = [],
-            local48 = "";
-          local48 = this.dataZ.length > local46 ? local46 : this.dataZ.length;
-          this.valueData ? this.allDataZ.forEach(function (param57, param58) {
-            param58 < local48 && list47.push(param57);
-          }) : this.dataZ.forEach(function (param61, param62) {
-            param62 < local48 && list47.push(param61);
+          var scrollPageValue = this.scrollPage,
+            computedValue2 = this.treePageSize * (scrollPageValue || 1),
+            itemList = [],
+            textValue = "";
+          textValue = this.dataZ.length > computedValue2 ? computedValue2 : this.dataZ.length;
+          this.valueData ? this.allDataZ.forEach(function (item2, itemIndex) {
+            itemIndex < textValue && itemList.push(item2);
+          }) : this.dataZ.forEach(function (item3, itemIndex2) {
+            itemIndex2 < textValue && itemList.push(item3);
           });
-          this.frontDataZ = list47;
+          this.frontDataZ = itemList;
         }
       }
     },
-    SelectTreeDevice: function (param65, param66, param67) {
+    SelectTreeDevice: function (fieldValue, entryValue, dataValue) {
       this.GetDeviceModelDataList();
     },
     GetDeviceModelDataList: function () {
-      var vm71 = this;
+      var componentInstance3 = this;
       this.AlarmDataTree = [];
-      vm71.dataZ = [];
-      vm71.frontDataZ = [];
-      var record72 = {
+      componentInstance3.dataZ = [];
+      componentInstance3.frontDataZ = [];
+      var selectDeviceRecord = {
         SelectDevice: this.SelectDevice,
         getType: 1
       };
-      module_4.b(record72).then(function (param75) {
-        if (param75.data.code == 0) {
-          for (var local76 = 0; local76 < param75.data.list.length; local76++) if (void 0 !== param75.data.list[local76].DataList && null != param75.data.list[local76].DataList) {
-            for (var local77 = 0; local77 < param75.data.list[local76].DataList.length; local77++) {
-              vm71.dataZ.push(param75.data.list[local76].DataList[local77]);
-              vm71.AlarmDataTree.push(param75.data.list[local76].DataList[local77]);
+      monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (response2) {
+        if (response2.data.code == 0) {
+          for (var numericValue = 0; numericValue < response2.data.list.length; numericValue++) if (void 0 !== response2.data.list[numericValue].DataList && null != response2.data.list[numericValue].DataList) {
+            for (var numericValue2 = 0; numericValue2 < response2.data.list[numericValue].DataList.length; numericValue2++) {
+              componentInstance3.dataZ.push(response2.data.list[numericValue].DataList[numericValue2]);
+              componentInstance3.AlarmDataTree.push(response2.data.list[numericValue].DataList[numericValue2]);
             }
           }
-          vm71.frontDataZ = vm71.dataZ.slice(0, 100);
+          componentInstance3.frontDataZ = componentInstance3.dataZ.slice(0, 100);
         }
       });
     },
     getMonitorTree: function () {
-      var vm81 = this;
+      var componentInstance4 = this;
       this.deviceTreeData = [];
-      module_4.j().then(function (param83) {
-        param83.data.code == 0 && (vm81.deviceTreeData = param83.data.list);
+      monitorApi.monitorTree().then(function (response3) {
+        response3.data.code == 0 && (componentInstance4.deviceTreeData = response3.data.list);
       });
     },
     QueryAlarmList: function () {
-      var vm85 = this;
-      vm85.dataSource = [];
-      var record86 = {
+      var componentInstance5 = this;
+      componentInstance5.dataSource = [];
+      var deviceListRecord = {
         deviceList: this.SelectDevice,
         dataList: this.SelectAlarmData
       };
       this.messageShowLoad = true;
-      module_5.f(record86).then(function (param89) {
-        param89.data.code == 0 && (vm85.dataSource = param89.data.list);
-        vm85.messageShowLoad = false;
+      alarmApi.alarmShieldList(deviceListRecord).then(function (response4) {
+        response4.data.code == 0 && (componentInstance5.dataSource = response4.data.list);
+        componentInstance5.messageShowLoad = false;
       }).catch(function () {
-        vm85.$message.error(vm85.$t("loginPage.serverError"), 3);
+        componentInstance5.$message.error(componentInstance5.$t("loginPage.serverError"), 3);
       });
     }
   }

@@ -22,23 +22,23 @@ type diagFileWriter struct {
 
 // Enabled 判断 SIP 诊断是否开启（环境变量 ISM_GB28181_DIAG=1/true）。
 func Enabled() bool {
-	v := strings.ToLower(strings.TrimSpace(os.Getenv("ISM_GB28181_DIAG")))
-	return v == "1" || v == "true" || v == "yes" || v == "on"
+	text := strings.ToLower(strings.TrimSpace(os.Getenv("ISM_GB28181_DIAG")))
+	return text == "1" || text == "true" || text == "yes" || text == "on"
 }
 
 // Hex 输出报文的十六进制摘要（最多 maxBytes 字节）。
-func Hex(p []byte, maxBytes int) string {
-	if maxBytes <= 0 || maxBytes > len(p) {
-		maxBytes = len(p)
+func Hex(payload []byte, maxBytes int) string {
+	if maxBytes <= 0 || maxBytes > len(payload) {
+		maxBytes = len(payload)
 	}
 	if maxBytes == 0 {
 		return ""
 	}
-	s := hex.EncodeToString(p[:maxBytes])
-	if maxBytes < len(p) {
-		s += fmt.Sprintf("...(+%d)", len(p)-maxBytes)
+	value := hex.EncodeToString(payload[:maxBytes])
+	if maxBytes < len(payload) {
+		value += fmt.Sprintf("...(+%d)", len(payload)-maxBytes)
 	}
-	return s
+	return value
 }
 
 // IsKeepalive 判断 SIP 报文是否为 GB28181 Keepalive 心跳。
@@ -54,10 +54,10 @@ func SIPBrief(msg string) string {
 	}
 	lines := strings.Split(msg, "\n")
 	first := strings.TrimSpace(lines[0])
-	for _, l := range lines[1:] {
-		lu := strings.ToLower(strings.TrimSpace(l))
+	for _, value := range lines[1:] {
+		lu := strings.ToLower(strings.TrimSpace(value))
 		if strings.HasPrefix(lu, "call-id:") || strings.HasPrefix(lu, "cseq:") {
-			first += " | " + strings.TrimSpace(l)
+			first += " | " + strings.TrimSpace(value)
 		}
 	}
 	if len(first) > 256 {
@@ -75,7 +75,7 @@ func addrBrief(addr net.Addr) string {
 }
 
 // itoa 整数转十进制字符串。
-func itoa(n int) string { return strconv.Itoa(n) }
+func itoa(count int) string { return strconv.Itoa(count) }
 
 // diagLogDir 诊断日志目录（相对运行目录）。
 const diagLogDir = "data/logs/gb28281"

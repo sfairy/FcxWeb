@@ -110,10 +110,10 @@ func newHub() *ServerHub {
 }
 
 // Publish 向 topic 的全部订阅者尽力投递。
-func (h *ServerHub) Publish(topic string, data []byte) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	for _, ch := range h.subs[topic] {
+func (serverHub *ServerHub) Publish(topic string, data []byte) {
+	serverHub.mu.Lock()
+	defer serverHub.mu.Unlock()
+	for _, ch := range serverHub.subs[topic] {
 		select {
 		case ch <- data:
 		default:
@@ -122,11 +122,11 @@ func (h *ServerHub) Publish(topic string, data []byte) {
 }
 
 // Subscribe 订阅事件主题。
-func (h *ServerHub) Subscribe(topic string) chan []byte {
+func (serverHub *ServerHub) Subscribe(topic string) chan []byte {
 	ch := make(chan []byte, 16)
-	h.mu.Lock()
-	h.subs[topic] = append(h.subs[topic], ch)
-	h.mu.Unlock()
+	serverHub.mu.Lock()
+	serverHub.subs[topic] = append(serverHub.subs[topic], ch)
+	serverHub.mu.Unlock()
 	return ch
 }
 
@@ -141,34 +141,34 @@ func newRegistry() *StreamRegistry {
 }
 
 // Put 登记会话。
-func (r *StreamRegistry) Put(ls *LiveSession) {
-	r.mu.Lock()
-	r.sessions[ls.Key] = ls
-	r.mu.Unlock()
+func (streamRegistry *StreamRegistry) Put(ls *LiveSession) {
+	streamRegistry.mu.Lock()
+	streamRegistry.sessions[ls.Key] = ls
+	streamRegistry.mu.Unlock()
 }
 
 // Get 查询会话。
-func (r *StreamRegistry) Get(key string) (*LiveSession, bool) {
-	r.mu.RLock()
-	ls, ok := r.sessions[key]
-	r.mu.RUnlock()
+func (streamRegistry *StreamRegistry) Get(key string) (*LiveSession, bool) {
+	streamRegistry.mu.RLock()
+	ls, ok := streamRegistry.sessions[key]
+	streamRegistry.mu.RUnlock()
 	return ls, ok
 }
 
 // Delete 移除会话。
-func (r *StreamRegistry) Delete(key string) {
-	r.mu.Lock()
-	delete(r.sessions, key)
-	r.mu.Unlock()
+func (streamRegistry *StreamRegistry) Delete(key string) {
+	streamRegistry.mu.Lock()
+	delete(streamRegistry.sessions, key)
+	streamRegistry.mu.Unlock()
 }
 
 // Keys 当前会话 key 快照。
-func (r *StreamRegistry) Keys() []string {
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-	keys := make([]string, 0, len(r.sessions))
-	for k := range r.sessions {
-		keys = append(keys, k)
+func (streamRegistry *StreamRegistry) Keys() []string {
+	streamRegistry.mu.RLock()
+	defer streamRegistry.mu.RUnlock()
+	keys := make([]string, 0, len(streamRegistry.sessions))
+	for key := range streamRegistry.sessions {
+		keys = append(keys, key)
 	}
 	return keys
 }

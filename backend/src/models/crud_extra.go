@@ -21,10 +21,10 @@ func StringJoin(sep string, parts []string) string {
 }
 
 // RandString 生成指定长度的随机小写字母数字串（用于生成 uuid 等）
-func RandString(n int) string {
+func RandString(count int) string {
 	const charset = "abcdefghijklmnopqrstuvwxyz0123456789"
 	var sb strings.Builder
-	for i := 0; i < n; i++ {
+	for i := 0; i < count; i++ {
 		idx, err := rand.Int(rand.Reader, big.NewInt(int64(len(charset))))
 		if err != nil {
 			sb.WriteByte(charset[i%len(charset)])
@@ -36,19 +36,19 @@ func RandString(n int) string {
 }
 
 // MaxNum 返回两个 int64 中较大的值
-func MaxNum(a, b int64) int64 {
-	if a > b {
-		return a
+func MaxNum(count, count2 int64) int64 {
+	if count > count2 {
+		return count
 	}
-	return b
+	return count2
 }
 
 // MinNum 返回两个 int64 中较小的值
-func MinNum(a, b int64) int64 {
-	if a < b {
-		return a
+func MinNum(count, count2 int64) int64 {
+	if count < count2 {
+		return count
 	}
-	return b
+	return count2
 }
 
 // ==================== 连接管理（out_connect_list / MonitorList） ====================
@@ -57,21 +57,21 @@ func MinNum(a, b int64) int64 {
 
 // CheckLogin 校验用户名密码，成功返回用户信息
 func CheckLogin(username, password string) (*User, error) {
-	var u User
-	err := ensureDB().Where("username = ? AND password = ?", username, password).First(&u).Error
-	return &u, err
+	var user User
+	err := ensureDB().Where("username = ? AND password = ?", username, password).First(&user).Error
+	return &user, err
 }
 
 // CheckLoginAdminUser 校验管理员账号密码（role 为 admin）
 func CheckLoginAdminUser(username, password string) (*User, error) {
-	var u User
-	err := ensureDB().Where("username = ? AND password = ? AND role = ?", username, password, "admin").First(&u).Error
-	return &u, err
+	var user User
+	err := ensureDB().Where("username = ? AND password = ? AND role = ?", username, password, "admin").First(&user).Error
+	return &user, err
 }
 
 // CreateUser 新增用户
-func CreateUser(u *User) error {
-	return ensureDB().Create(u).Error
+func CreateUser(user *User) error {
+	return ensureDB().Create(user).Error
 }
 
 // DeleteUser 按主键删除用户
@@ -93,14 +93,14 @@ func GetUserInfo(id uint) (*User, error) {
 
 // GetUserInfoByUuid 按 uuid 查询用户
 func GetUserInfoByUuid(uuid string) (*User, error) {
-	var u User
-	err := ensureDB().Where("uuid = ?", uuid).First(&u).Error
-	return &u, err
+	var user User
+	err := ensureDB().Where("uuid = ?", uuid).First(&user).Error
+	return &user, err
 }
 
 // SetUserInfo 更新用户基础信息（不含密码）
-func SetUserInfo(u *User) error {
-	return ensureDB().Model(u).Select("name", "phone", "email", "avatar", "job", "profile", "role").Updates(u).Error
+func SetUserInfo(user *User) error {
+	return ensureDB().Model(user).Select("name", "phone", "email", "avatar", "job", "profile", "role").Updates(user).Error
 }
 
 // SetUserPassword 更新用户密码
@@ -121,26 +121,26 @@ func GetSystemUserForDeviceBinding() ([]*User, error) {
 }
 
 // DeviceBindingAllowed 判断用户是否允许设备绑定
-func DeviceBindingAllowed(u *User) bool {
-	return u != nil && u.DeviceBindEnabled
+func DeviceBindingAllowed(user *User) bool {
+	return user != nil && user.DeviceBindEnabled
 }
 
 // FindUserDevicePermission 查询用户在设备维度的权限（基于 user.role 关联 roles_list.role_name）
 func FindUserDevicePermission(uuid string) (*RolesList, error) {
-	var u User
-	if err := ensureDB().Where("uuid = ?", uuid).First(&u).Error; err != nil {
+	var user User
+	if err := ensureDB().Where("uuid = ?", uuid).First(&user).Error; err != nil {
 		return nil, err
 	}
-	var r RolesList
-	err := ensureDB().Where("role_name = ?", u.Role).First(&r).Error
-	return &r, err
+	var rolesList RolesList
+	err := ensureDB().Where("role_name = ?", user.Role).First(&rolesList).Error
+	return &rolesList, err
 }
 
 // ==================== API Token（user_api_access_token） ====================
 
 // CreateAPIToken 创建 API 访问令牌
-func CreateAPIToken(t *UserApiAccessToken) error {
-	return ensureDB().Create(t).Error
+func CreateAPIToken(userApiAccessToken *UserApiAccessToken) error {
+	return ensureDB().Create(userApiAccessToken).Error
 }
 
 // DelAPIToken 按主键删除 API 访问令牌
@@ -161,16 +161,16 @@ func GetAPITokenList(page, size int, adminUuid string) ([]*UserApiAccessToken, i
 
 // CheckProjectLogin 校验项目用户登录
 func CheckProjectLogin(username, password string) (*ProjectUser, error) {
-	var u ProjectUser
-	err := ensureDB().Where("username = ? AND password = ?", username, password).First(&u).Error
-	return &u, err
+	var projectUser ProjectUser
+	err := ensureDB().Where("username = ? AND password = ?", username, password).First(&projectUser).Error
+	return &projectUser, err
 }
 
 // CheckProjectUserLogin 校验项目子用户登录
 func CheckProjectUserLogin(username, password, projectUuid string) (*ProjectUser, error) {
-	var u ProjectUser
-	err := ensureDB().Where("username = ? AND password = ? AND project_uuid = ?", username, password, projectUuid).First(&u).Error
-	return &u, err
+	var projectUser ProjectUser
+	err := ensureDB().Where("username = ? AND password = ? AND project_uuid = ?", username, password, projectUuid).First(&projectUser).Error
+	return &projectUser, err
 }
 
 // CheckProjectUsername 检查项目内用户名是否已存在
@@ -187,16 +187,16 @@ func GetProjectUserInfo(id uint) (*ProjectUser, error) {
 
 // GetProjectUserProjectUuid 查询项目用户所属项目 uuid
 func GetProjectUserProjectUuid(id uint) (string, error) {
-	u, err := FindProjectUserByID(id)
+	value, err := FindProjectUserByID(id)
 	if err != nil {
 		return "", err
 	}
-	return u.ProjectUuid, nil
+	return value.ProjectUuid, nil
 }
 
 // SetProjectUserInfo 更新项目用户基础信息（不含密码）
-func SetProjectUserInfo(u *ProjectUser) error {
-	return ensureDB().Model(u).Select("name", "phone", "email", "avatar", "job", "profile", "role").Updates(u).Error
+func SetProjectUserInfo(projectUser *ProjectUser) error {
+	return ensureDB().Model(projectUser).Select("name", "phone", "email", "avatar", "job", "profile", "role").Updates(projectUser).Error
 }
 
 // SetProjectUserPassword 更新项目用户密码
@@ -238,8 +238,8 @@ func BindSystemUserDeviceBinding(id uint, fingerprint, serial string, expiresAt 
 // ==================== 系统角色（roles_list） ====================
 
 // CreateSystemRole 新增系统角色
-func CreateSystemRole(r *RolesList) error {
-	return ensureDB().Create(r).Error
+func CreateSystemRole(rolesList *RolesList) error {
+	return ensureDB().Create(rolesList).Error
 }
 
 // DeleteSystemRole 按主键删除系统角色
@@ -248,8 +248,8 @@ func DeleteSystemRole(id uint) error {
 }
 
 // EditSystemRole 按主键更新系统角色
-func EditSystemRole(r *RolesList) error {
-	return ensureDB().Save(r).Error
+func EditSystemRole(rolesList *RolesList) error {
+	return ensureDB().Save(rolesList).Error
 }
 
 // SystemRoleList 查询全部系统角色列表（分页）
@@ -260,8 +260,8 @@ func SystemRoleList(page, size int) ([]*RolesList, int64, error) {
 // ==================== 系统日志（system_journal） ====================
 
 // WriteJournalModel 写入一条系统日志
-func WriteJournalModel(j *SystemJournal) error {
-	return ensureDB().Create(j).Error
+func WriteJournalModel(systemJournal *SystemJournal) error {
+	return ensureDB().Create(systemJournal).Error
 }
 
 // GetJournalList 分页查询系统日志列表
@@ -286,13 +286,13 @@ func ProjectSingleModel(id uint) (*ProjectLists, error) {
 // ==================== 报警（devices_alarm_list / alarm_trigger / alarm_notice） ====================
 
 // AlarmUpdate 更新报警记录（如确认、解除）
-func AlarmUpdate(a *DevicesAlarmList) error {
-	return ensureDB().Save(a).Error
+func AlarmUpdate(devicesAlarmList *DevicesAlarmList) error {
+	return ensureDB().Save(devicesAlarmList).Error
 }
 
 // AlarmShield 屏蔽报警（写入屏蔽时间等字段由调用方在对象上设置）
-func AlarmShield(a *DevicesAlarmList) error {
-	return ensureDB().Save(a).Error
+func AlarmShield(devicesAlarmList *DevicesAlarmList) error {
+	return ensureDB().Save(devicesAlarmList).Error
 }
 
 // GetCurrentAlarmList 查询当前未解除的报警列表
@@ -327,13 +327,13 @@ func GetAlarmHistoryList(page, size int, projectUuid string) ([]*DevicesAlarmLis
 }
 
 // AlarmTriggerAdd 新增报警触发器
-func AlarmTriggerAdd(t *AlarmTrigger) error {
-	return ensureDB().Create(t).Error
+func AlarmTriggerAdd(alarmTrigger *AlarmTrigger) error {
+	return ensureDB().Create(alarmTrigger).Error
 }
 
 // AlarmTriggerEdit 更新报警触发器
-func AlarmTriggerEdit(t *AlarmTrigger) error {
-	return ensureDB().Save(t).Error
+func AlarmTriggerEdit(alarmTrigger *AlarmTrigger) error {
+	return ensureDB().Save(alarmTrigger).Error
 }
 
 // AlarmTriggerDel 按主键删除报警触发器
@@ -356,8 +356,8 @@ func AlarmNoticeGetAll() ([]*AlarmNotice, error) {
 }
 
 // AlarmNoticeUpdate 更新报警通知配置
-func AlarmNoticeUpdate(n *AlarmNotice) error {
-	return ensureDB().Save(n).Error
+func AlarmNoticeUpdate(alarmNotice *AlarmNotice) error {
+	return ensureDB().Save(alarmNotice).Error
 }
 
 // ==================== 设备（devices_model） ====================
@@ -380,11 +380,11 @@ func GetAllDevicesByPermission(projectUuid string) ([]*DevicesModel, error) {
 
 // SetDeviceEnable 设置设备采集启用/禁用（更新 monitor_list 的 is_enable）
 func SetDeviceEnable(deviceUuid string, enabled bool) error {
-	v := 0
+	number := 0
 	if enabled {
-		v = 1
+		number = 1
 	}
-	return ensureDB().Model(&MonitorList{}).Where("uuid = ?", deviceUuid).Update("is_enable", v).Error
+	return ensureDB().Model(&MonitorList{}).Where("uuid = ?", deviceUuid).Update("is_enable", number).Error
 }
 
 // DelAllDevices 按项目删除全部设备
@@ -412,8 +412,8 @@ func GetDeviceData(id uint) (*DevicesModel, error) {
 }
 
 // AddDeviceOrZone 新增设备或分组
-func AddDeviceOrZone(d *DevicesModel) error {
-	return ensureDB().Create(d).Error
+func AddDeviceOrZone(devicesModel *DevicesModel) error {
+	return ensureDB().Create(devicesModel).Error
 }
 
 // DelDeviceOrZone 按主键删除设备或分组
@@ -422,8 +422,8 @@ func DelDeviceOrZone(id uint) error {
 }
 
 // UpdateDeviceOrZone 更新设备或分组
-func UpdateDeviceOrZone(d *DevicesModel) error {
-	return ensureDB().Save(d).Error
+func UpdateDeviceOrZone(devicesModel *DevicesModel) error {
+	return ensureDB().Save(devicesModel).Error
 }
 
 // GetSupportDeviceList 查询支持的设备类型列表
@@ -477,22 +477,22 @@ func GetRuntimeLogModules() ([]string, error) {
 }
 
 // DeleteRuntimeLogEventsBefore 删除指定时间之前最后出现时间的运行时日志
-func DeleteRuntimeLogEventsBefore(t time.Time) error {
-	return ensureDB().Where("last_seen_at < ?", t).Delete(&RuntimeLogEvent{}).Error
+func DeleteRuntimeLogEventsBefore(timestamp time.Time) error {
+	return ensureDB().Where("last_seen_at < ?", timestamp).Delete(&RuntimeLogEvent{}).Error
 }
 
 // ==================== 数据配方运行时（data_recipe_runtime） ====================
 
 // GetDataRecipeRuntime 查询数据配方运行时快照
 func GetDataRecipeRuntime() (*DataRecipeRuntime, error) {
-	var r DataRecipeRuntime
-	err := ensureDB().First(&r).Error
-	return &r, err
+	var dataRecipeRuntime DataRecipeRuntime
+	err := ensureDB().First(&dataRecipeRuntime).Error
+	return &dataRecipeRuntime, err
 }
 
 // SetDataRecipeRuntime 更新数据配方运行时快照
-func SetDataRecipeRuntime(r *DataRecipeRuntime) error {
-	return ensureDB().Save(r).Error
+func SetDataRecipeRuntime(dataRecipeRuntime *DataRecipeRuntime) error {
+	return ensureDB().Save(dataRecipeRuntime).Error
 }
 
 // ==================== GB28181 通道分析（gb28181_channel_analysis） ====================
@@ -519,8 +519,8 @@ func ListEnabledGB28181ChannelAnalyses() ([]*Gb28181ChannelAnalysis, error) {
 }
 
 // UpsertGB28181ChannelAnalysis 按通道编码写入或更新 GB28181 通道分析配置
-func UpsertGB28181ChannelAnalysis(a *Gb28181ChannelAnalysis) error {
-	return ensureDB().Save(a).Error
+func UpsertGB28181ChannelAnalysis(gb28181ChannelAnalysis *Gb28181ChannelAnalysis) error {
+	return ensureDB().Save(gb28181ChannelAnalysis).Error
 }
 
 // DeleteGB28181ChannelAnalysis 按主键删除 GB28181 通道分析配置
@@ -531,8 +531,8 @@ func DeleteGB28181ChannelAnalysis(id uint) error {
 // ==================== 报表查询方案（report_query_scheme） ====================
 
 // SaveReportQueryScheme 保存报表查询方案（存在则更新）
-func SaveReportQueryScheme(s *ReportQueryScheme) error {
-	return ensureDB().Save(s).Error
+func SaveReportQueryScheme(reportQueryScheme *ReportQueryScheme) error {
+	return ensureDB().Save(reportQueryScheme).Error
 }
 
 // DeleteReportQueryScheme 按主键删除报表查询方案
@@ -552,13 +552,13 @@ func GetReportQuerySchemeList(page, size int, projectUuid string) ([]*ReportQuer
 // ==================== 报表模板（report_templete / sql_report_templete） ====================
 
 // AddReportTemplete 新增报表模板
-func AddReportTemplete(t *ReportTemplete) error {
-	return ensureDB().Create(t).Error
+func AddReportTemplete(reportTemplete *ReportTemplete) error {
+	return ensureDB().Create(reportTemplete).Error
 }
 
 // EditReportTemplete 更新报表模板
-func EditReportTemplete(t *ReportTemplete) error {
-	return ensureDB().Save(t).Error
+func EditReportTemplete(reportTemplete *ReportTemplete) error {
+	return ensureDB().Save(reportTemplete).Error
 }
 
 // DelReportTemplete 按主键删除报表模板
@@ -572,13 +572,13 @@ func GetReportTemplete(id uint) (*ReportTemplete, error) {
 }
 
 // AddSQLReportTemplete 新增 SQL 报表模板
-func AddSQLReportTemplete(t *SqlReportTemplete) error {
-	return ensureDB().Create(t).Error
+func AddSQLReportTemplete(sqlReportTemplete *SqlReportTemplete) error {
+	return ensureDB().Create(sqlReportTemplete).Error
 }
 
 // EditSQLReportTemplete 更新 SQL 报表模板
-func EditSQLReportTemplete(t *SqlReportTemplete) error {
-	return ensureDB().Save(t).Error
+func EditSQLReportTemplete(sqlReportTemplete *SqlReportTemplete) error {
+	return ensureDB().Save(sqlReportTemplete).Error
 }
 
 // DelSQLReportTemplete 按主键删除 SQL 报表模板
@@ -594,13 +594,13 @@ func GetSQLReportTemplete(id uint) (*SqlReportTemplete, error) {
 // ==================== 脚本（ism_script） ====================
 
 // AddScript 新增脚本
-func AddScript(s *IsmScript) error {
-	return ensureDB().Create(s).Error
+func AddScript(ismScript *IsmScript) error {
+	return ensureDB().Create(ismScript).Error
 }
 
 // EditScript 更新脚本
-func EditScript(s *IsmScript) error {
-	return ensureDB().Save(s).Error
+func EditScript(ismScript *IsmScript) error {
+	return ensureDB().Save(ismScript).Error
 }
 
 // DelScript 按主键删除脚本
@@ -647,13 +647,13 @@ func GetSystemDataInterface(id uint) (*SystemDataInterface, error) {
 // ==================== 任务计划（task_plan_list） ====================
 
 // AddTaskPlan 新增任务计划
-func AddTaskPlan(t *TaskPlanList) error {
-	return ensureDB().Create(t).Error
+func AddTaskPlan(taskPlanList *TaskPlanList) error {
+	return ensureDB().Create(taskPlanList).Error
 }
 
 // EditTaskPlan 更新任务计划
-func EditTaskPlan(t *TaskPlanList) error {
-	return ensureDB().Save(t).Error
+func EditTaskPlan(taskPlanList *TaskPlanList) error {
+	return ensureDB().Save(taskPlanList).Error
 }
 
 // DelTaskPlan 按主键删除任务计划
@@ -690,13 +690,13 @@ func SystemImageDel(id uint) error {
 // ==================== 静态数据（static_data / custom_data） ====================
 
 // StaticDataAdd 新增静态数据
-func StaticDataAdd(d *StaticData) error {
-	return ensureDB().Create(d).Error
+func StaticDataAdd(staticData *StaticData) error {
+	return ensureDB().Create(staticData).Error
 }
 
 // StaticDataEdit 更新静态数据
-func StaticDataEdit(d *StaticData) error {
-	return ensureDB().Save(d).Error
+func StaticDataEdit(staticData *StaticData) error {
+	return ensureDB().Save(staticData).Error
 }
 
 // StaticDataDel 按主键删除静态数据
@@ -714,13 +714,13 @@ func StaticDataList(page, size int, projectUuid string) ([]*StaticData, int64, e
 }
 
 // CustomDataAdd 新增自定义数据
-func CustomDataAdd(d *CustomData) error {
-	return ensureDB().Create(d).Error
+func CustomDataAdd(customData *CustomData) error {
+	return ensureDB().Create(customData).Error
 }
 
 // CustomDataEdit 更新自定义数据
-func CustomDataEdit(d *CustomData) error {
-	return ensureDB().Save(d).Error
+func CustomDataEdit(customData *CustomData) error {
+	return ensureDB().Save(customData).Error
 }
 
 // CustomDataDel 按主键删除自定义数据
@@ -770,13 +770,13 @@ func GetProjectVideoList(id uint) (*ProjectVideoList, error) {
 }
 
 // VideoAdd 新增视频通道
-func VideoAdd(v *ProjectVideoList) error {
-	return ensureDB().Create(v).Error
+func VideoAdd(projectVideoList *ProjectVideoList) error {
+	return ensureDB().Create(projectVideoList).Error
 }
 
 // VideoUpdate 更新视频通道
-func VideoUpdate(v *ProjectVideoList) error {
-	return ensureDB().Save(v).Error
+func VideoUpdate(projectVideoList *ProjectVideoList) error {
+	return ensureDB().Save(projectVideoList).Error
 }
 
 // VideoDel 按主键删除视频通道
@@ -810,13 +810,13 @@ func GetSystemDataList(page, size int, projectUuid string) ([]*SystemDataModel, 
 }
 
 // AddTempleteData 新增系统数据模板
-func AddTempleteData(t *SystemDataTemplete) error {
-	return ensureDB().Create(t).Error
+func AddTempleteData(systemDataTemplete *SystemDataTemplete) error {
+	return ensureDB().Create(systemDataTemplete).Error
 }
 
 // EditTempleteData 更新系统数据模板
-func EditTempleteData(t *SystemDataTemplete) error {
-	return ensureDB().Save(t).Error
+func EditTempleteData(systemDataTemplete *SystemDataTemplete) error {
+	return ensureDB().Save(systemDataTemplete).Error
 }
 
 // DelTempleteData 按主键删除系统数据模板
@@ -846,13 +846,13 @@ func DisplayModelGet(id uint) (*DisplayModels, error) {
 }
 
 // DisplayModelAdd 新增组态模型
-func DisplayModelAdd(m *DisplayModels) error {
-	return ensureDB().Create(m).Error
+func DisplayModelAdd(displayModels *DisplayModels) error {
+	return ensureDB().Create(displayModels).Error
 }
 
 // DisplayModelUpdate 更新组态模型
-func DisplayModelUpdate(m *DisplayModels) error {
-	return ensureDB().Save(m).Error
+func DisplayModelUpdate(displayModels *DisplayModels) error {
+	return ensureDB().Save(displayModels).Error
 }
 
 // DisplayModelDel 按主键删除组态模型
@@ -861,8 +861,8 @@ func DisplayModelDel(id uint) error {
 }
 
 // DisplayModelAddUser 为组态模型添加关联用户
-func DisplayModelAddUser(u *DisplayModelsUserList) error {
-	return ensureDB().Create(u).Error
+func DisplayModelAddUser(displayModelsUserList *DisplayModelsUserList) error {
+	return ensureDB().Create(displayModelsUserList).Error
 }
 
 // DisplayModelDelUser 删除组态模型关联用户
@@ -898,9 +898,9 @@ func DisplayModelLayerGet(id uint) (*DisplayModelLayer, error) {
 
 // DisplayModelLayerGetLogin 按图层 uuid 查询组态图层（图层以 model_id + page_id 定位，此处按 model_id 查询）
 func DisplayModelLayerGetLogin(modelId string) (*DisplayModelLayer, error) {
-	var l DisplayModelLayer
-	err := ensureDB().Where("model_id = ?", modelId).First(&l).Error
-	return &l, err
+	var displayModelLayer DisplayModelLayer
+	err := ensureDB().Where("model_id = ?", modelId).First(&displayModelLayer).Error
+	return &displayModelLayer, err
 }
 
 // DisplayModelLayerGetLogin 的分页版本：按组态模型查询图层列表
@@ -911,35 +911,35 @@ func DisplayModelLayerPageGet(modelId string) ([]*DisplayModelLayer, error) {
 }
 
 // DisplayModelLayerUpdate 更新组态图层
-func DisplayModelLayerUpdate(l *DisplayModelLayer) error {
-	return ensureDB().Save(l).Error
+func DisplayModelLayerUpdate(displayModelLayer *DisplayModelLayer) error {
+	return ensureDB().Save(displayModelLayer).Error
 }
 
 // DisplayModelLayerCopy 复制组态图层（按主键读取后新建副本）
 func DisplayModelLayerCopy(id uint) (*DisplayModelLayer, error) {
-	l, err := FindDisplayModelLayerByID(id)
+	value, err := FindDisplayModelLayerByID(id)
 	if err != nil {
 		return nil, err
 	}
-	l.ID = 0
-	if err := ensureDB().Create(l).Error; err != nil {
+	value.ID = 0
+	if err := ensureDB().Create(value).Error; err != nil {
 		return nil, err
 	}
-	return l, nil
+	return value, nil
 }
 
 // ==================== 项目菜单（project_menu_config） ====================
 
 // GetProjectMenuConfig 查询项目菜单配置
 func GetProjectMenuConfig(projectUuid string) (*ProjectMenuConfig, error) {
-	var c ProjectMenuConfig
-	err := ensureDB().Where("project_uuid = ?", projectUuid).First(&c).Error
-	return &c, err
+	var projectMenuConfig ProjectMenuConfig
+	err := ensureDB().Where("project_uuid = ?", projectUuid).First(&projectMenuConfig).Error
+	return &projectMenuConfig, err
 }
 
 // SaveProjectMenuConfig 保存项目菜单配置（存在则更新）
-func SaveProjectMenuConfig(c *ProjectMenuConfig) error {
-	return ensureDB().Save(c).Error
+func SaveProjectMenuConfig(projectMenuConfig *ProjectMenuConfig) error {
+	return ensureDB().Save(projectMenuConfig).Error
 }
 
 // GetAllProjectMenus 查询全部项目菜单配置
@@ -957,16 +957,16 @@ func AttachAlarmWorkOrders(workOrderUuid string, alarms []*DevicesAlarmList) err
 		return nil
 	}
 	rows := make([]MaintenanceWorkOrderAlarm, 0, len(alarms))
-	for _, a := range alarms {
+	for _, value := range alarms {
 		rows = append(rows, MaintenanceWorkOrderAlarm{
 			Uuid:          RandString(16),
-			ProjectUuid:   a.ProjectUuid,
+			ProjectUuid:   value.ProjectUuid,
 			WorkOrderUuid: workOrderUuid,
-			AlarmId:       int(a.ID),
-			AlarmName:     a.AlarmName,
-			AlarmMessage:  a.AlarmMessage,
-			AlarmLevel:    a.AlarmLevel,
-			HappenTime:    a.HappenTime,
+			AlarmId:       int(value.ID),
+			AlarmName:     value.AlarmName,
+			AlarmMessage:  value.AlarmMessage,
+			AlarmLevel:    value.AlarmLevel,
+			HappenTime:    value.HappenTime,
 		})
 	}
 	return ensureDB().Create(&rows).Error
@@ -984,9 +984,9 @@ func AttachWorkOrderAlarms(workOrderUuid string) ([]*MaintenanceWorkOrderAlarm, 
 // CheckAllTables 检查核心表是否存在（按 schema.sql 中的表名逐一验证）
 func CheckAllTables(tables []string) (map[string]bool, error) {
 	result := make(map[string]bool, len(tables))
-	for _, t := range tables {
-		ok := ensureDB().Migrator().HasTable(t)
-		result[t] = ok
+	for _, value := range tables {
+		ok := ensureDB().Migrator().HasTable(value)
+		result[value] = ok
 	}
 	return result, nil
 }

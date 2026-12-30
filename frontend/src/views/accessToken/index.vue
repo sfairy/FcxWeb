@@ -3,24 +3,24 @@
   <a-space class="operator">
     <a-button type="primary" icon="safety" @click="TokenAdd">
       {{ $t("dataModel.newModel") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(event51) => (refresh())">
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent) => (refresh())">
         {{ $t("dataModel.refModel") }}</a-button>
       </a-space>
       <a-spin :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')" style="padding: 1px">
         <a-table rowKey="ID" :pagination="pagination" :columns="columns" :data-source="TokenList">
-          <template v-for="(event61, event62) in columns">
+          <template v-for="(vforEvent, vforEvent2) in columns">
             <template>
-              <span :key="event62">
-                {{ $t(event61.slotName) }}</span>
+              <span :key="vforEvent2">
+                {{ $t(vforEvent.slotName) }}</span>
               </template>
             </template>
-            <template #CreatedAt="slotProps">
+            <template #CreatedAt="slotScope">
               <div>
-                {{ " "+formatDate(slotProps)+" " }}</div>
+                {{ " "+formatDate(slotScope)+" " }}</div>
               </template>
-              <template #action="slotProps">
+              <template #action="slotScope">
                 <div>
-                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event59) => (TokenDel(slotIndex))">
+                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (TokenDel(slotData))">
                     <a-icon slot="icon" type="question-circle-o" style="color: red">
                     </a-icon>
                     <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -35,11 +35,9 @@
           </a-card>
 </template>
 
-<script>import * as module_10 from "@/constants/modules/93d6.js";
-import * as module_11 from "@/utils/modules/cf45.js";
-import * as module_13 from "@/utils/modules/2877.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_fa61 from "@/constants/modules/fa61.js";
+<script>import * as userAuthApi from "@/api/services/userAuthApi.js";
+import * as dateFormat from "@/utils/modules/dateFormat.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "ApiToken",
   data: function () {
@@ -92,8 +90,8 @@ export default {
     this._hasBeenActivated = true;
   },
   filters: {
-    formatDate: function (param23) {
-      return module_11.a(param23, "yyyy-MM-dd hh:mm:ss");
+    formatDate: function (value) {
+      return dateFormat.formatDateTimeValue(value, "yyyy-MM-dd hh:mm:ss");
     }
   },
   methods: {
@@ -102,37 +100,37 @@ export default {
       this.SystemTokenList();
     },
     SystemTokenList: function () {
-      var vm25 = this;
-      vm25.TokenList = [];
+      var componentInstance = this;
+      componentInstance.TokenList = [];
       this.messageShowLoad = true;
-      module_10.d().then(function (param27) {
-        param27.data.code == 0 && (vm25.TokenList = param27.data.list);
-      }).finally(function (param29) {
-        vm25.messageShowLoad = false;
-        vm25.refIconLoading = false;
+      userAuthApi.getAccessTokenList().then(function (response) {
+        response.data.code == 0 && (componentInstance.TokenList = response.data.list);
+      }).finally(function (itemValue) {
+        componentInstance.messageShowLoad = false;
+        componentInstance.refIconLoading = false;
       });
     },
     TokenAdd: function () {
-      var vm31 = this;
-      vm31.messageShowLoad = true;
-      module_10.b({}).then(function (param33) {
-        vm31.SystemTokenList();
-      }).finally(function (param35) {
-        vm31.messageShowLoad = false;
-        vm31.refIconLoading = false;
+      var componentInstance2 = this;
+      componentInstance2.messageShowLoad = true;
+      userAuthApi.createAccessToken({}).then(function (currentValue) {
+        componentInstance2.SystemTokenList();
+      }).finally(function (fieldValue) {
+        componentInstance2.messageShowLoad = false;
+        componentInstance2.refIconLoading = false;
       });
     },
-    TokenDel: function (param37) {
-      var vm38 = this,
-        record39 = {
-          accesstoken: param37.AccessToken
+    TokenDel: function (accessTokenValue) {
+      var componentInstance3 = this,
+        accesstokenRecord = {
+          accesstoken: accessTokenValue.AccessToken
         };
-      vm38.messageShowLoad = true;
-      module_10.c(record39).then(function (param43) {
-        vm38.SystemTokenList();
-      }).finally(function (param45) {
-        vm38.messageShowLoad = false;
-        vm38.refIconLoading = false;
+      componentInstance3.messageShowLoad = true;
+      userAuthApi.delAccessToken(accesstokenRecord).then(function (entryValue) {
+        componentInstance3.SystemTokenList();
+      }).finally(function (dataValue) {
+        componentInstance3.messageShowLoad = false;
+        componentInstance3.refIconLoading = false;
       });
     }
   }

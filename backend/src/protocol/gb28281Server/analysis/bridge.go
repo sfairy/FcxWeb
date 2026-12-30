@@ -34,15 +34,15 @@ func currentPacketSource() PacketSource {
 
 // AttachPublishSink 注入活跃通道发布回调（上层用于把分析活跃状态推给
 // 报警/联动模块）。
-func (m *Manager) AttachPublishSink(sink func(channelID, modelID string, active bool)) {
-	m.activeMu.Lock()
-	m.publishSink = sink
-	m.activeMu.Unlock()
+func (manager *Manager) AttachPublishSink(sink func(channelID, modelID string, active bool)) {
+	manager.activeMu.Lock()
+	manager.publishSink = sink
+	manager.activeMu.Unlock()
 }
 
 // SetModels 设置启用的分析模型清单（下次 reconcile 生效）。
-func (m *Manager) SetModels(models []ModelSpec) {
-	m.mu.Lock()
-	m.models = models
-	m.mu.Unlock()
+func (manager *Manager) SetModels(models []ModelSpec) {
+	manager.mu.Lock()
+	manager.models = models
+	manager.mu.Unlock()
 }

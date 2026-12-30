@@ -45,12 +45,12 @@ func Active() string {
 }
 
 // SetActive 设置状态并广播变化
-func SetActive(s State) {
+func SetActive(state State) {
 	mu.Lock()
 	old := current
-	current = s
+	current = state
 	mu.Unlock()
-	if old != s {
+	if old != state {
 		changed.Broadcast()
 	}
 }
@@ -92,13 +92,13 @@ func WaitChange(old State, timeout time.Duration) State {
 }
 
 // waitCondTimeout 以定时广播近似超时唤醒（避免依赖平台 API）
-func waitCondTimeout(c *sync.Cond, d time.Duration) {
+func waitCondTimeout(cond *sync.Cond, duration time.Duration) {
 	done := make(chan struct{})
 	go func() {
-		time.Sleep(d)
-		c.Broadcast()
+		time.Sleep(duration)
+		cond.Broadcast()
 		close(done)
 	}()
-	c.Wait()
+	cond.Wait()
 	<-done
 }

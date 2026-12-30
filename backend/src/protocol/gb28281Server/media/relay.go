@@ -39,8 +39,8 @@ func NewPSRelay() *PSRelay {
 
 // NewPSRelayTCPListen 创建 TCP 监听转发器，等待下游接入。
 func NewPSRelayTCPListen() (*PSRelay, error) {
-	r := &PSRelay{done: make(chan struct{}), stats: RelayStats{StartTime: time.Now()}}
-	return r, nil
+	pSRelay := &PSRelay{done: make(chan struct{}), stats: RelayStats{StartTime: time.Now()}}
+	return pSRelay, nil
 }
 
 // NewPSRelayTCP 创建连接指定地址的 TCP 转发器。
@@ -49,25 +49,25 @@ func NewPSRelayTCP(addr string) (*PSRelay, error) {
 }
 
 // AcceptTCP 接受一个 TCP 下游连接并加入转发列表。
-func (r *PSRelay) AcceptTCP(ln net.Listener) error {
-	c, err := ln.Accept()
+func (pSRelay *PSRelay) AcceptTCP(ln net.Listener) error {
+	value, err := ln.Accept()
 	if err != nil {
 		return err
 	}
-	r.mu.Lock()
-	r.conns = append(r.conns, c)
-	r.mu.Unlock()
-	r.wg.Add(1)
+	pSRelay.mu.Lock()
+	pSRelay.conns = append(pSRelay.conns, value)
+	pSRelay.mu.Unlock()
+	pSRelay.wg.Add(1)
 	go func() {
-		defer r.wg.Done()
+		defer pSRelay.wg.Done()
 		buf := make([]byte, 4096)
 		for {
 			select {
-			case <-r.done:
+			case <-pSRelay.done:
 				return
 			default:
 			}
-			if _, err := c.Read(buf); err != nil {
+			if _, err := value.Read(buf); err != nil {
 				return
 			}
 		}
@@ -76,16 +76,16 @@ func (r *PSRelay) AcceptTCP(ln net.Listener) error {
 }
 
 // LocalPort 返回监听端口（TCP）或 0（UDP）。
-func (r *PSRelay) LocalPort() int {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if r.tn != nil {
-		if ta, ok := r.tn.Addr().(*net.TCPAddr); ok {
+func (pSRelay *PSRelay) LocalPort() int {
+	pSRelay.mu.Lock()
+	defer pSRelay.mu.Unlock()
+	if pSRelay.tn != nil {
+		if ta, ok := pSRelay.tn.Addr().(*net.TCPAddr); ok {
 			return ta.Port
 		}
 	}
-	if r.laddr != nil {
-		if ua, ok := r.laddr.(*net.UDPAddr); ok {
+	if pSRelay.laddr != nil {
+		if ua, ok := pSRelay.laddr.(*net.UDPAddr); ok {
 			return ua.Port
 		}
 	}
@@ -93,71 +93,71 @@ func (r *PSRelay) LocalPort() int {
 }
 
 // AddPeer 添加 UDP 下游。
-func (r *PSRelay) AddPeer(addr string) error {
+func (pSRelay *PSRelay) AddPeer(addr string) error {
 	ua, err := net.ResolveUDPAddr("udp", addr)
 	if err != nil {
 		return err
 	}
-	r.mu.Lock()
-	r.peers = append(r.peers, ua)
-	r.mu.Unlock()
+	pSRelay.mu.Lock()
+	pSRelay.peers = append(pSRelay.peers, ua)
+	pSRelay.mu.Unlock()
 	return nil
 }
 
 // SendFrame 向全部下游转发一段 PS 数据（带 2 字节长度前缀用于 TCP）。
-func (r *PSRelay) SendFrame(data []byte) {
-	r.mu.Lock()
-	peers := make([]*net.UDPAddr, len(r.peers))
-	copy(peers, r.peers)
-	conns := make([]net.Conn, len(r.conns))
-	copy(conns, r.conns)
-	r.stats.Frames++
-	r.stats.Bytes += uint64(len(data))
-	r.mu.Unlock()
+func (pSRelay *PSRelay) SendFrame(data []byte) {
+	pSRelay.mu.Lock()
+	peers := make([]*net.UDPAddr, len(pSRelay.peers))
+	copy(peers, pSRelay.peers)
+	conns := make([]net.Conn, len(pSRelay.conns))
+	copy(conns, pSRelay.conns)
+	pSRelay.stats.Frames++
+	pSRelay.stats.Bytes += uint64(len(data))
+	pSRelay.mu.Unlock()
 	udpConn, _ := net.ListenPacket("udp", ":0")
-	for _, p := range peers {
+	for _, value := range peers {
 		if udpConn != nil {
-			_, _ = udpConn.WriteTo(data, p)
+			_, _ = udpConn.WriteTo(data, value)
 		}
 	}
 	if udpConn != nil {
 		udpConn.Close()
 	}
-	for _, c := range conns {
+	for _, value2 := range conns {
 		hdr := []byte{byte(len(data) >> 8), byte(len(data))}
 		_ = binary.BigEndian.Uint16(hdr)
-		_ = c.SetWriteDeadline(time.Now().Add(2 * time.Second))
-		if _, err := c.Write(hdr); err != nil {
+		_ = value2.SetWriteDeadline(time.Now().Add(2 * time.Second))
+		if _, err := value2.Write(hdr); err != nil {
 			continue
 		}
-		if _, err := c.Write(data); err != nil {
+		if _, err := value2.Write(data); err != nil {
 			continue
 		}
 	}
 }
 
 // Stats 返回转发统计。
-func (r *PSRelay) Stats() RelayStats {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	r.stats.Subs = len(r.peers) + len(r.conns)
-	return r.stats
+func (pSRelay *PSRelay) Stats() RelayStats {
+	pSRelay.mu.Lock()
+	defer pSRelay.mu.Unlock()
+	pSRelay.stats.Subs = len(pSRelay.peers) + len(pSRelay.conns)
+	return pSRelay.stats
 }
 
 // Close 停止转发并释放连接。
-func (r *PSRelay) Close() {
-	r.doneOnce.Do(func() { close(r.done) })
-	r.mu.Lock()
-	if r.tn != nil {
-		r.tn.Close()
+func (pSRelay *PSRelay) Close() {
+	pSRelay.doneOnce.Do(func() { close(pSRelay.done) })
+	pSRelay.mu.Lock()
+	if pSRelay.tn != nil {
+		pSRelay.tn.Close()
 	}
-	for _, c := range r.conns {
-		c.Close()
+	for _, value := range pSRelay.conns {
+		value.Close()
 	}
-	r.conns = nil
-	r.peers = nil
-	r.mu.Unlock()
-	r.wg.Wait()
+	pSRelay.conns = nil
+	pSRelay.peers = nil
+	pSRelay.mu.Unlock()
+	pSRelay.wg.Wait()
 }
 
 // StartRelayWith 以指定源回调启动转发：source 收到 PS 数据后交给 send 扇出。

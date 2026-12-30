@@ -109,8 +109,8 @@ func loadProjectPackageRows(table, projectUuid string) []map[string]interface{} 
 			continue
 		}
 		row := make(map[string]interface{}, len(cols))
-		for i, c := range cols {
-			row[c] = dbValueToString(vals[i])
+		for i, value := range cols {
+			row[value] = dbValueToString(vals[i])
 		}
 		out = append(out, row)
 	}
@@ -207,27 +207,27 @@ func importProjectPackage(doc *projectPackageDoc) (string, []string, error) {
 		return "", warnings, fmt.Errorf("创建项目失败: %w", err)
 	}
 	// 角色先行（业务行引用角色 id）
-	for _, t := range doc.Tables {
-		if t.Table == "roles_list" {
-			ensureProjectPackageRoles(t.Rows, &warnings)
+	for _, value := range doc.Tables {
+		if value.Table == "roles_list" {
+			ensureProjectPackageRoles(value.Rows, &warnings)
 		}
 	}
-	for _, t := range doc.Tables {
-		if t.Table == "roles_list" || t.Table == "project_lists" {
+	for _, value2 := range doc.Tables {
+		if value2.Table == "roles_list" || value2.Table == "project_lists" {
 			continue
 		}
 		imported := 0
-		for _, src := range t.Rows {
+		for _, src := range value2.Rows {
 			for _, row := range rewriteProjectPackageForImport(src, newUuid) {
-				if err := db.Table(t.Table).Create(&row).Error; err != nil {
-					addProjectPackageWarning(&warnings, "表 %s 行导入失败: %v", t.Table, err)
+				if err := db.Table(value2.Table).Create(&row).Error; err != nil {
+					addProjectPackageWarning(&warnings, "表 %s 行导入失败: %v", value2.Table, err)
 					continue
 				}
 				imported++
 			}
 		}
-		if imported == 0 && len(t.Rows) > 0 {
-			addProjectPackageWarning(&warnings, "表 %s 无成功导入行", t.Table)
+		if imported == 0 && len(value2.Rows) > 0 {
+			addProjectPackageWarning(&warnings, "表 %s 无成功导入行", value2.Table)
 		}
 	}
 	restoreProjectPackageAssets(doc)
@@ -236,7 +236,7 @@ func importProjectPackage(doc *projectPackageDoc) (string, []string, error) {
 
 // importProjectPackageGlobalUsers 导入全局用户：同名跳过，冲突时追加告警
 func importProjectPackageGlobalUsers(rows []map[string]interface{}, warnings *[]string) int {
-	n := 0
+	number := 0
 	for _, row := range rows {
 		username := fmt.Sprint(row["username"])
 		if username == "" || username == "<nil>" {
@@ -248,22 +248,22 @@ func importProjectPackageGlobalUsers(rows []map[string]interface{}, warnings *[]
 			addProjectPackageWarning(warnings, "全局用户 %s 已存在，跳过", username)
 			continue
 		}
-		u := models.User{
+		user := models.User{
 			Username: username, Password: fmt.Sprint(row["password"]),
 			Name: fmt.Sprint(row["name"]), Role: "user", Uuid: models.RandString(16),
 		}
-		if err := models.CreateUser(&u); err != nil {
+		if err := models.CreateUser(&user); err != nil {
 			addProjectPackageWarning(warnings, "用户 %s 导入失败: %v", username, err)
 			continue
 		}
-		n++
+		number++
 	}
-	return n
+	return number
 }
 
 // importProjectPackageProjectUsers 导入项目用户：同项目同用户名跳过
 func importProjectPackageProjectUsers(projectUuid string, rows []map[string]interface{}, warnings *[]string) int {
-	n := 0
+	number := 0
 	for _, row := range rows {
 		username := fmt.Sprint(row["username"])
 		if username == "" || username == "<nil>" {
@@ -274,18 +274,18 @@ func importProjectPackageProjectUsers(projectUuid string, rows []map[string]inte
 			addProjectPackageWarning(warnings, "项目用户 %s 已存在，跳过", username)
 			continue
 		}
-		u := models.ProjectUser{
+		projectUser := models.ProjectUser{
 			Username: username, Password: fmt.Sprint(row["password"]),
 			Name: fmt.Sprint(row["name"]), Role: "user", Uuid: models.RandString(16),
 			ProjectUuid: projectUuid,
 		}
-		if err := models.EnsureDB().Create(&u).Error; err != nil {
+		if err := models.EnsureDB().Create(&projectUser).Error; err != nil {
 			addProjectPackageWarning(warnings, "项目用户 %s 导入失败: %v", username, err)
 			continue
 		}
-		n++
+		number++
 	}
-	return n
+	return number
 }
 
 // replaceProjectPackageDisplayUserName 将显示模型 JSON 文本中的旧项目用户名替换为新用户名
@@ -304,9 +304,9 @@ func restoreProjectPackageAssets(doc *projectPackageDoc) {
 	for _, asset := range doc.Assets {
 		src := filepath.Join(projectPackageDir, "assets", filepath.Clean(asset))
 		dst := filepath.Clean(asset)
-		if b, err := os.ReadFile(src); err == nil {
+		if content, err := os.ReadFile(src); err == nil {
 			_ = os.MkdirAll(filepath.Dir(dst), 0o755)
-			_ = os.WriteFile(dst, b, 0o644)
+			_ = os.WriteFile(dst, content, 0o644)
 		}
 	}
 }
@@ -320,8 +320,8 @@ func rewriteProjectPackageDisplayUserName(rows []map[string]interface{}, mapping
 	for _, row := range rows {
 		row = copyPackageRow(row)
 		for _, key := range []string{"layer", "components"} {
-			if s, ok := row[key].(string); ok && s != "" {
-				row[key] = rewriteProjectPackageDisplayUserNameText(s, mapping)
+			if text, ok := row[key].(string); ok && text != "" {
+				row[key] = rewriteProjectPackageDisplayUserNameText(text, mapping)
 			}
 		}
 		out = append(out, row)
@@ -340,27 +340,27 @@ func rewriteProjectPackageDisplayUserNameText(text string, mapping map[string]st
 // copyPackageRow 浅拷贝行 map（避免改写时污染原文档）
 func copyPackageRow(row map[string]interface{}) map[string]interface{} {
 	out := make(map[string]interface{}, len(row))
-	for k, v := range row {
-		out[k] = v
+	for key, value := range row {
+		out[key] = value
 	}
 	return out
 }
 
 // rewriteProjectPackageForImport 导入前改写行：重挂 project_uuid、去除主键、映射角色 id
 func rewriteProjectPackageForImport(row map[string]interface{}, newProjectUuid string) []map[string]interface{} {
-	r := copyPackageRow(row)
-	r["project_uuid"] = newProjectUuid
-	delete(r, "id")
-	delete(r, "created_at")
-	delete(r, "updated_at")
-	delete(r, "deleted_at")
-	return []map[string]interface{}{r}
+	value := copyPackageRow(row)
+	value["project_uuid"] = newProjectUuid
+	delete(value, "id")
+	delete(value, "created_at")
+	delete(value, "updated_at")
+	delete(value, "deleted_at")
+	return []map[string]interface{}{value}
 }
 
 // sameProjectPackageRole 判断两个角色行是否指向同一角色（按 role_name）
-func sameProjectPackageRole(a, b map[string]interface{}) bool {
-	an := fmt.Sprint(a["role_name"])
-	bn := fmt.Sprint(b["role_name"])
+func sameProjectPackageRole(mapping, mapping2 map[string]interface{}) bool {
+	an := fmt.Sprint(mapping["role_name"])
+	bn := fmt.Sprint(mapping2["role_name"])
 	return an != "" && an == bn
 }
 

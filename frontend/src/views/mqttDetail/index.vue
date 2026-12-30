@@ -38,7 +38,7 @@
       <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
         <a-button type="primary" htmlType="submit">
           {{ $t("dataModel.add") }}</a-button>
-          <a-button style="margin-left: 8px" @click="(event185) => (onBlackCLK())">
+          <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
             {{ $t("dataModel.back") }}</a-button>
           </a-form-item>
         </a-form>
@@ -46,16 +46,11 @@
     </a-card>
 </template>
 
-<script>import * as module_114 from "@/api/services/52ae.js";
-import * as module_115 from "@/constants/modules/comp_6260.js";
-import * as module_116 from "@/api/services/346a.js";
-import * as module_117 from "@/constants/modules/456a.js";
-import * as module_119 from "@/utils/modules/2877.js";
-import * as __inline_52ae from "@/api/services/52ae.js";
-import * as __inline_6260 from "@/utils/modules/6260.js";
-import * as __inline_346a from "@/api/services/346a.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_c1c8 from "@/constants/modules/c1c8.js";
+<script>import * as snmpApi from "@/api/services/snmpApi.js";
+import CommonEditorComponent from "@/components/common/CommonEditor.vue";
+import * as mqttApi from "@/api/services/mqttApi.js";
+import * as displayModelApi from "@/api/services/displayModelApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "MqttModelDetail",
   data: function () {
@@ -77,7 +72,7 @@ export default {
     };
   },
   components: {
-    codeEditor: module_115.a
+    codeEditor: CommonEditorComponent
   },
   activated: function () {},
   mounted: function () {
@@ -90,94 +85,94 @@ export default {
     }
   },
   methods: {
-    changeTextarea: function (param131) {
-      this.CodeContent = param131;
+    changeTextarea: function (itemValue) {
+      this.CodeContent = itemValue;
     },
     getConfigurationModel: function () {
       this.configurationModel = [];
-      var vm133 = this;
-      module_117.p({
+      var componentInstance = this;
+      displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (param135) {
-        var record136 = {};
-        if (null != param135.data.list) {
-          for (var local137 = 0; local137 < param135.data.list.length; local137++) {
-            record136.name = param135.data.list[local137].name;
-            record136.description = param135.data.list[local137].description;
-            record136.uuid = param135.data.list[local137].displayUid;
-            vm133.configurationModel.push(record136);
-            record136 = {};
+      }).then(function (response) {
+        var resultRecord = {};
+        if (null != response.data.list) {
+          for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+            resultRecord.name = response.data.list[numericValue].name;
+            resultRecord.description = response.data.list[numericValue].description;
+            resultRecord.uuid = response.data.list[numericValue].displayUid;
+            componentInstance.configurationModel.push(resultRecord);
+            resultRecord = {};
           }
         }
       });
     },
-    GetDisplayPage: function (param141) {
-      var record142 = {
-          muid: param141
+    GetDisplayPage: function (currentValue) {
+      var muidRecord = {
+          muid: currentValue
         },
-        vm143 = this;
-      module_117.q(record142).then(function (param147) {
-        if (vm143.displayPageList = [], param147.data.code == 0) {
-          var local148 = param147.data.layer;
-          if (!Array.isArray(local148)) local148 = [];
-          if (local148.length > 0) for (var local149 = 0; local149 < local148.length; local149++) {
-            var record150 = {};
-            record150.label = local148[local149].PageName;
-            record150.value = local148[local149].PageId;
-            record150.pageType = local148[local149].PageType;
-            record150.pageModelUuid = local148[local149].modelId;
-            vm143.displayPageList.push(record150);
+        componentInstance2 = this;
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response2) {
+        if (componentInstance2.displayPageList = [], response2.data.code == 0) {
+          var layerValue = response2.data.layer;
+          if (!Array.isArray(layerValue)) layerValue = [];
+          if (layerValue.length > 0) for (var numericValue2 = 0; numericValue2 < layerValue.length; numericValue2++) {
+            var resultRecord2 = {};
+            resultRecord2.label = layerValue[numericValue2].PageName;
+            resultRecord2.value = layerValue[numericValue2].PageId;
+            resultRecord2.pageType = layerValue[numericValue2].PageType;
+            resultRecord2.pageModelUuid = layerValue[numericValue2].modelId;
+            componentInstance2.displayPageList.push(resultRecord2);
           }
         }
       });
     },
     getSingleModelDetail: function () {
-      var vm155 = this,
-        record156 = {
+      var componentInstance3 = this,
+        uuidRecord = {
           uuid: this.$route.params.uid
         };
       this.messageShowLoad = true;
-      module_114.c(record156).then(function (param159) {
-        vm155.GetDisplayPage(param159.data.data.configUid);
-        vm155.messageShowLoad = false;
-        vm155.isCharge = false;
-        vm155.CodeContent = param159.data.data.MqttSetDataFormat;
+      snmpApi.snmpmodelget(uuidRecord).then(function (response3) {
+        componentInstance3.GetDisplayPage(response3.data.data.configUid);
+        componentInstance3.messageShowLoad = false;
+        componentInstance3.isCharge = false;
+        componentInstance3.CodeContent = response3.data.data.MqttSetDataFormat;
         setTimeout(function () {
-          vm155.isCharge = true;
-          vm155.form.setFieldsValue({
-            name: param159.data.data.name,
-            dec: param159.data.data.dec,
-            configurationModel: param159.data.data.configUid,
-            configurationPageUUID: param159.data.data.PageUUID
+          componentInstance3.isCharge = true;
+          componentInstance3.form.setFieldsValue({
+            name: response3.data.data.name,
+            dec: response3.data.data.dec,
+            configurationModel: response3.data.data.configUid,
+            configurationPageUUID: response3.data.data.PageUUID
           });
         }, 200);
       });
     },
-    onSubmit: function (param161) {
-      var vm162 = this;
-      param161.preventDefault();
-      var vm163 = this;
-      this.form.validateFields(function (param167) {
-        if (!param167) {
-          if (vm162.CodeContent.length == 0) return void vm163.$message.error(vm163.$t("dataModel.Mqtt.setContentLength"), 3);
-          vm162.messageShowLoad = true;
-          var record168 = {
-            uuid: vm162.$route.params.uid,
+    onSubmit: function (event) {
+      var componentInstance4 = this;
+      event.preventDefault();
+      var componentInstance5 = this;
+      this.form.validateFields(function (fieldValue) {
+        if (!fieldValue) {
+          if (componentInstance4.CodeContent.length == 0) return void componentInstance5.$message.error(componentInstance5.$t("dataModel.Mqtt.setContentLength"), 3);
+          componentInstance4.messageShowLoad = true;
+          var uuidRecord2 = {
+            uuid: componentInstance4.$route.params.uid,
             data: {
-              name: vm162.form.getFieldValue("name"),
-              dec: vm162.form.getFieldValue("dec"),
-              configUid: vm162.form.getFieldValue("configurationModel"),
-              PageUUID: vm162.form.getFieldValue("configurationPageUUID"),
-              MqttSetDataFormat: vm162.CodeContent,
+              name: componentInstance4.form.getFieldValue("name"),
+              dec: componentInstance4.form.getFieldValue("dec"),
+              configUid: componentInstance4.form.getFieldValue("configurationModel"),
+              PageUUID: componentInstance4.form.getFieldValue("configurationPageUUID"),
+              MqttSetDataFormat: componentInstance4.CodeContent,
               type: 20
             }
           };
-          module_116.c(record168).then(function (param171) {
-            vm163.messageShowLoad = false;
-            param171.data.code == 200 ? vm163.$message.success(vm163.$t("dataModel.editSuccess"), 3) : vm163.$message.error(vm163.$t("dataModel.editFailed"), 3);
+          mqttApi.mqttModelEdit(uuidRecord2).then(function (response4) {
+            componentInstance5.messageShowLoad = false;
+            response4.data.code == 200 ? componentInstance5.$message.success(componentInstance5.$t("dataModel.editSuccess"), 3) : componentInstance5.$message.error(componentInstance5.$t("dataModel.editFailed"), 3);
           }).catch(function () {
-            vm163.messageShowLoad = false;
-            vm163.$message.error(vm163.$t("loginPage.serverError"), 3);
+            componentInstance5.messageShowLoad = false;
+            componentInstance5.$message.error(componentInstance5.$t("loginPage.serverError"), 3);
           });
         }
       });

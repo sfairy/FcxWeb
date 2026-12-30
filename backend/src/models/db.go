@@ -42,8 +42,8 @@ func InitDB(path string) (*gorm.DB, error) {
 			return
 		}
 		DB = db
-		if x, xerr := OpenXorm(path); xerr == nil {
-			XORM = x
+		if value, xerr := OpenXorm(path); xerr == nil {
+			XORM = value
 		}
 	})
 	return DB, initErr

@@ -21,8 +21,8 @@ func BridgeHealth() server.HealthStatus { return health() }
 func BridgeConfig() *config.Config { return loadConfig() }
 
 // BridgeSaveConfig 保存并热重载配置。
-func BridgeSaveConfig(c *config.Config) error {
-	if err := saveConfig(c); err != nil {
+func BridgeSaveConfig(config2 *config.Config) error {
+	if err := saveConfig(config2); err != nil {
 		return err
 	}
 	reload()
@@ -34,114 +34,114 @@ func BridgeReload() { reload() }
 
 // BridgeHasSession 判断流会话是否存在。
 func BridgeHasSession(key string) bool {
-	if s := instance(); s != nil {
-		return s.HasSession(key)
+	if value := instance(); value != nil {
+		return value.HasSession(key)
 	}
 	return false
 }
 
 // BridgeStopStream 停止指定流会话。
 func BridgeStopStream(key string) {
-	if s := instance(); s != nil {
-		s.StopStream(key)
+	if value := instance(); value != nil {
+		value.StopStream(key)
 	}
 }
 
 // BridgePullStream 按需拉取实时流。
 func BridgePullStream(deviceID, channelID string) (*server.LiveSession, error) {
-	if s := instance(); s != nil {
-		return s.PullStream(deviceID, channelID)
+	if value := instance(); value != nil {
+		return value.PullStream(deviceID, channelID)
 	}
 	return nil, errors.New("GB28181 服务端未启动")
 }
 
 // BridgePlayback 拉取录像回放流。
 func BridgePlayback(deviceID, channelID, start, end string) (*server.LiveSession, error) {
-	if s := instance(); s != nil {
-		return s.Playback(deviceID, channelID, start, end)
+	if value := instance(); value != nil {
+		return value.Playback(deviceID, channelID, start, end)
 	}
 	return nil, errors.New("GB28181 服务端未启动")
 }
 
 // BridgeControlPlayback 控制录像回放。
 func BridgeControlPlayback(key, cmd string) error {
-	if s := instance(); s != nil {
-		return s.ControlPlayback(key, cmd)
+	if value := instance(); value != nil {
+		return value.ControlPlayback(key, cmd)
 	}
 	return errors.New("GB28181 服务端未启动")
 }
 
 // BridgeHLS 返回 HLS 播放地址。
 func BridgeHLS(key string) (string, error) {
-	if s := instance(); s != nil {
-		return s.HLS(key)
+	if value := instance(); value != nil {
+		return value.HLS(key)
 	}
 	return "", errors.New("GB28181 服务端未启动")
 }
 
 // BridgeRTMP 返回 RTMP 播放地址。
 func BridgeRTMP(key string) (string, error) {
-	if s := instance(); s != nil {
-		return s.RTMP(key)
+	if value := instance(); value != nil {
+		return value.RTMP(key)
 	}
 	return "", errors.New("GB28181 服务端未启动")
 }
 
 // BridgeWebRTC 返回 WebRTC 播放地址。
 func BridgeWebRTC(key string) (string, error) {
-	if s := instance(); s != nil {
-		return s.WebRTC(key)
+	if value := instance(); value != nil {
+		return value.WebRTC(key)
 	}
 	return "", errors.New("GB28181 服务端未启动")
 }
 
 // BridgeRecordFLV 返回录像 FLV 流。
 func BridgeRecordFLV(key string) (string, error) {
-	if s := instance(); s != nil {
-		return s.ServeRecordFLV(key)
+	if value := instance(); value != nil {
+		return value.ServeRecordFLV(key)
 	}
 	return "", errors.New("GB28181 服务端未启动")
 }
 
 // BridgePTZControl 云台控制。
 func BridgePTZControl(deviceID, channelID, action string, speed uint8) error {
-	if s := instance(); s != nil {
-		return s.PTZControl(deviceID, channelID, action, speed)
+	if value := instance(); value != nil {
+		return value.PTZControl(deviceID, channelID, action, speed)
 	}
 	return errors.New("GB28181 服务端未启动")
 }
 
 // BridgePTZPreciseControl 云台精准控制。
-func BridgePTZPreciseControl(deviceID, channelID, action string, x, y int) error {
-	if s := instance(); s != nil {
-		return s.PTZPreciseControl(deviceID, channelID, action, x, y)
+func BridgePTZPreciseControl(deviceID, channelID, action string, count, count2 int) error {
+	if value := instance(); value != nil {
+		return value.PTZPreciseControl(deviceID, channelID, action, count, count2)
 	}
 	return errors.New("GB28181 服务端未启动")
 }
 
 // BridgeQueryPTZPosition 查询云台当前位置。
 func BridgeQueryPTZPosition(deviceID string) (string, error) {
-	if s := instance(); s != nil {
-		return s.QueryPTZPosition(deviceID)
+	if value := instance(); value != nil {
+		return value.QueryPTZPosition(deviceID)
 	}
 	return "", errors.New("GB28181 服务端未启动")
 }
 
 // BridgePushTalkAudio 下发语音对讲 PCM 数据。
 func BridgePushTalkAudio(deviceID string, pcm []byte) error {
-	if s := instance(); s != nil {
-		return s.PushTalkAudio(deviceID, pcm)
+	if value := instance(); value != nil {
+		return value.PushTalkAudio(deviceID, pcm)
 	}
 	return errors.New("GB28181 服务端未启动")
 }
 
 // BridgeSubscribeEvent 订阅设备事件（返回通道）。
 func BridgeSubscribeEvent(deviceID string, topics ...string) chan []byte {
-	if s := instance(); s != nil {
+	if value := instance(); value != nil {
 		if len(topics) > 0 {
-			return s.SubscribeDeviceEventEx(deviceID, topics)
+			return value.SubscribeDeviceEventEx(deviceID, topics)
 		}
-		return s.SubscribeDeviceEvent(deviceID)
+		return value.SubscribeDeviceEvent(deviceID)
 	}
 	ch := make(chan []byte)
 	close(ch)
@@ -150,8 +150,8 @@ func BridgeSubscribeEvent(deviceID string, topics ...string) chan []byte {
 
 // BridgeSubscribePTZ 订阅 PTZ 位置。
 func BridgeSubscribePTZ(deviceID string) chan []byte {
-	if s := instance(); s != nil {
-		return s.SubscribePTZPosition(deviceID)
+	if value := instance(); value != nil {
+		return value.SubscribePTZPosition(deviceID)
 	}
 	ch := make(chan []byte)
 	close(ch)
@@ -160,33 +160,33 @@ func BridgeSubscribePTZ(deviceID string) chan []byte {
 
 // BridgeSendAlarmNotify 主动推送告警通知。
 func BridgeSendAlarmNotify(deviceID, alarmType string) error {
-	if s := instance(); s != nil {
-		return s.SendAlarmNotify(deviceID, alarmType)
+	if value := instance(); value != nil {
+		return value.SendAlarmNotify(deviceID, alarmType)
 	}
 	return errors.New("GB28181 服务端未启动")
 }
 
 // BridgeUnregisterDevice 注销设备（查询注册表并删除）。
 func BridgeUnregisterDevice(deviceID string) bool {
-	s := instance()
-	if s == nil || strings.TrimSpace(deviceID) == "" {
+	value := instance()
+	if value == nil || strings.TrimSpace(deviceID) == "" {
 		return false
 	}
-	return s.UnregisterDevice(deviceID)
+	return value.UnregisterDevice(deviceID)
 }
 
 // BridgeDevices 返回已注册设备列表。
 func BridgeDevices() []server.DeviceInfo {
-	if s := instance(); s != nil {
-		return s.DevicesSnapshot()
+	if value := instance(); value != nil {
+		return value.DevicesSnapshot()
 	}
 	return nil
 }
 
 // BridgeSessions 返回当前媒体会话列表。
 func BridgeSessions() []server.LiveSession {
-	if s := instance(); s != nil {
-		return s.SessionsSnapshot()
+	if value := instance(); value != nil {
+		return value.SessionsSnapshot()
 	}
 	return nil
 }

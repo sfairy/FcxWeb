@@ -75,8 +75,8 @@ type DefineEntry struct {
 func CloseChanel() {
 	chanGuard.Lock()
 	defer chanGuard.Unlock()
-	for name, t := range chanGuard.timers {
-		t.Stop()
+	for name, value := range chanGuard.timers {
+		value.Stop()
 		delete(chanGuard.timers, name)
 	}
 	for name, ch := range chanGuard.chans {
@@ -158,11 +158,11 @@ func parseScript(fset *token.FileSet, path, name string) (ScriptInfo, error) {
 		return ScriptInfo{}, perr
 	}
 	info := ScriptInfo{Name: name, Path: path, Size: len(src)}
-	ast.Inspect(file, func(n ast.Node) bool {
-		switch decl := n.(type) {
+	ast.Inspect(file, func(node ast.Node) bool {
+		switch decl := node.(type) {
 		case *ast.ImportSpec:
-			if p, cerr := strconv.Unquote(decl.Path.Value); cerr == nil {
-				info.Imports = append(info.Imports, p)
+			if value, cerr := strconv.Unquote(decl.Path.Value); cerr == nil {
+				info.Imports = append(info.Imports, value)
 			}
 		case *ast.FuncDecl:
 			if decl.Recv == nil {
@@ -193,8 +193,8 @@ func parseScript(fset *token.FileSet, path, name string) (ScriptInfo, error) {
 
 // hasImportCall 判断初始化表达式中是否含 import("pkg") 形式的伪导入。
 func hasImportCall(values []ast.Expr) bool {
-	for _, v := range values {
-		call, ok := v.(*ast.CallExpr)
+	for _, value := range values {
+		call, ok := value.(*ast.CallExpr)
 		if !ok {
 			continue
 		}
@@ -208,8 +208,8 @@ func hasImportCall(values []ast.Expr) bool {
 // pseudoImports 提取 var x = import("pkg") 中的包名列表。
 func pseudoImports(values []ast.Expr) []string {
 	out := make([]string, 0, len(values))
-	for _, v := range values {
-		call, ok := v.(*ast.CallExpr)
+	for _, value := range values {
+		call, ok := value.(*ast.CallExpr)
 		if !ok {
 			continue
 		}
@@ -221,8 +221,8 @@ func pseudoImports(values []ast.Expr) []string {
 		if !ok || lit.Kind != token.STRING {
 			continue
 		}
-		if p, err := strconv.Unquote(lit.Value); err == nil {
-			out = append(out, p)
+		if value2, err := strconv.Unquote(lit.Value); err == nil {
+			out = append(out, value2)
 		}
 	}
 	return out
@@ -232,12 +232,12 @@ func pseudoImports(values []ast.Expr) []string {
 func dedupeStrings(in []string) []string {
 	seen := make(map[string]bool, len(in))
 	out := make([]string, 0, len(in))
-	for _, s := range in {
-		if seen[s] {
+	for _, value := range in {
+		if seen[value] {
 			continue
 		}
-		seen[s] = true
-		out = append(out, s)
+		seen[value] = true
+		out = append(out, value)
 	}
 	return out
 }
@@ -245,16 +245,16 @@ func dedupeStrings(in []string) []string {
 // PublicFuncNames 返回脚本可用的公共函数名（导出名与别名）。
 func PublicFuncNames() []string {
 	out := make([]string, 0, len(defineFuncs)*2)
-	for _, e := range defineFuncs {
-		out = append(out, e.Name, e.Alias)
+	for _, value := range defineFuncs {
+		out = append(out, value.Name, value.Alias)
 	}
 	return out
 }
 
 // SetScriptOutput 设置脚本运行期的标准输出目标。
-func SetScriptOutput(w io.Writer) {
+func SetScriptOutput(writer io.Writer) {
 	scriptOutMu.Lock()
-	scriptOut = w
+	scriptOut = writer
 	scriptOutMu.Unlock()
 }
 

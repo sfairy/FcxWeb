@@ -72,7 +72,7 @@ type Manager struct {
 type errNoEnabledModel struct{}
 
 // Error 返回错误描述。
-func (e *errNoEnabledModel) Error() string { return "analysis: no enabled model" }
+func (errNoEnabledModel2 *errNoEnabledModel) Error() string { return "analysis: no enabled model" }
 
 const (
 	// defaultWarnInterval 同类告警最小打印间隔。
@@ -95,28 +95,28 @@ func New() *Manager {
 }
 
 // Notify 发布一次分析结果（当前实现仅更新活跃统计并回调上层）。
-func (m *Manager) Notify(channelID, modelID string, active bool) {
-	m.activeMu.Lock()
+func (manager *Manager) Notify(channelID, modelID string, active bool) {
+	manager.activeMu.Lock()
 	if active {
-		m.active[channelID] = time.Now().Unix()
+		manager.active[channelID] = time.Now().Unix()
 	} else {
-		delete(m.active, channelID)
+		delete(manager.active, channelID)
 	}
-	m.activeMu.Unlock()
-	m.activeMu.RLock()
-	sink := m.publishSink
-	m.activeMu.RUnlock()
+	manager.activeMu.Unlock()
+	manager.activeMu.RLock()
+	sink := manager.publishSink
+	manager.activeMu.RUnlock()
 	if sink != nil {
 		sink(channelID, modelID, active)
 	}
 }
 
 // ActiveChannels 返回当前活跃通道编号（升序）。
-func (m *Manager) ActiveChannels() []string {
-	m.activeMu.RLock()
-	defer m.activeMu.RUnlock()
-	out := make([]string, 0, len(m.active))
-	for id := range m.active {
+func (manager *Manager) ActiveChannels() []string {
+	manager.activeMu.RLock()
+	defer manager.activeMu.RUnlock()
+	out := make([]string, 0, len(manager.active))
+	for id := range manager.active {
 		out = append(out, id)
 	}
 	sort.Strings(out)
@@ -124,56 +124,56 @@ func (m *Manager) ActiveChannels() []string {
 }
 
 // Start 启动分析管理器，为每个 (模型, 通道) 建立会话。
-func (m *Manager) Start() error {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	if m.started {
+func (manager *Manager) Start() error {
+	manager.mu.Lock()
+	defer manager.mu.Unlock()
+	if manager.started {
 		return nil
 	}
-	if len(m.models) == 0 {
+	if len(manager.models) == 0 {
 		return &errNoEnabledModel{}
 	}
-	m.started = true
-	m.reconcile()
-	m.publishActive()
-	go m.loop()
+	manager.started = true
+	manager.reconcile()
+	manager.publishActive()
+	go manager.loop()
 	return nil
 }
 
 // Stop 停止全部分析会话。
-func (m *Manager) Stop() {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	if !m.started {
+func (manager *Manager) Stop() {
+	manager.mu.Lock()
+	defer manager.mu.Unlock()
+	if !manager.started {
 		return
 	}
-	m.started = false
-	m.closeRunners()
+	manager.started = false
+	manager.closeRunners()
 }
 
-func (m *Manager) loop() {
+func (manager *Manager) loop() {
 	ticker := time.NewTicker(time.Second)
 	defer ticker.Stop()
-	defer m.shutdown()
+	defer manager.shutdown()
 	for range ticker.C {
-		m.mu.Lock()
-		if !m.started {
-			m.mu.Unlock()
+		manager.mu.Lock()
+		if !manager.started {
+			manager.mu.Unlock()
 			return
 		}
-		m.reconcile()
-		m.mu.Unlock()
+		manager.reconcile()
+		manager.mu.Unlock()
 	}
 }
 
-func (m *Manager) reconcile() {
+func (manager *Manager) reconcile() {
 	defer func() {
-		if r := recover(); r != nil {
-			m.warnRateLimited("reconcile", fmt.Sprintf("analysis reconcile panic: %v", r))
+		if value := recover(); value != nil {
+			manager.warnRateLimited("reconcile", fmt.Sprintf("analysis reconcile panic: %v", value))
 		}
 	}()
-	want := make(map[string]ModelSpec, len(m.models))
-	for _, model := range m.models {
+	want := make(map[string]ModelSpec, len(manager.models))
+	for _, model := range manager.models {
 		if strings.TrimSpace(model.ID) == "" {
 			continue
 		}
@@ -184,15 +184,15 @@ func (m *Manager) reconcile() {
 			want[sessionKey(model.ID, ch)] = model
 		}
 	}
-	for key := range m.sessions {
+	for key := range manager.sessions {
 		if _, ok := want[key]; !ok {
-			m.sessions[key].stop()
-			delete(m.sessions, key)
+			manager.sessions[key].stop()
+			delete(manager.sessions, key)
 		}
 	}
-	runners := m.runners()
+	runners := manager.runners()
 	for key, model := range want {
-		if _, ok := m.sessions[key]; ok {
+		if _, ok := manager.sessions[key]; ok {
 			continue
 		}
 		parts := strings.SplitN(key, "|", 2)
@@ -201,33 +201,33 @@ func (m *Manager) reconcile() {
 			channel = parts[1]
 		}
 		modelID := model.ID
-		s := newSession(key, model, channel, runners, func(active bool) {
-			m.Notify(channel, modelID, active)
+		value2 := newSession(key, model, channel, runners, func(active bool) {
+			manager.Notify(channel, modelID, active)
 		})
-		m.sessions[key] = s
-		s.start()
+		manager.sessions[key] = value2
+		value2.start()
 	}
 }
 
-func (m *Manager) closeRunners() {
-	for _, s := range m.sessions {
-		s.stop()
+func (manager *Manager) closeRunners() {
+	for _, value := range manager.sessions {
+		value.stop()
 	}
-	m.sessions = make(map[string]*session)
-	m.activeMu.Lock()
-	m.active = make(map[string]int64)
-	m.activeMu.Unlock()
+	manager.sessions = make(map[string]*session)
+	manager.activeMu.Lock()
+	manager.active = make(map[string]int64)
+	manager.activeMu.Unlock()
 }
 
 // publishActive 将当前活跃通道快照广播给上层回调。
-func (m *Manager) publishActive() {
-	m.activeMu.RLock()
-	sink := m.publishSink
-	ids := make([]string, 0, len(m.active))
-	for id := range m.active {
+func (manager *Manager) publishActive() {
+	manager.activeMu.RLock()
+	sink := manager.publishSink
+	ids := make([]string, 0, len(manager.active))
+	for id := range manager.active {
 		ids = append(ids, id)
 	}
-	m.activeMu.RUnlock()
+	manager.activeMu.RUnlock()
 	if sink == nil {
 		return
 	}
@@ -237,26 +237,26 @@ func (m *Manager) publishActive() {
 	}
 }
 
-func (m *Manager) shutdown() {
-	m.Stop()
+func (manager *Manager) shutdown() {
+	manager.Stop()
 }
 
-func (m *Manager) runners() []Runner {
+func (manager *Manager) runners() []Runner {
 	var out []Runner
-	for _, l := range m.loaders {
-		out = append(out, l()...)
+	for _, value := range manager.loaders {
+		out = append(out, value()...)
 	}
 	return out
 }
 
-func (m *Manager) warnRateLimited(key, msg string) {
+func (manager *Manager) warnRateLimited(key, msg string) {
 	now := time.Now()
-	m.warnMu.Lock()
-	defer m.warnMu.Unlock()
-	if last, ok := m.lastWarnAt[key]; ok && now.Sub(last) < m.warnEvery {
+	manager.warnMu.Lock()
+	defer manager.warnMu.Unlock()
+	if last, ok := manager.lastWarnAt[key]; ok && now.Sub(last) < manager.warnEvery {
 		return
 	}
-	m.lastWarnAt[key] = now
+	manager.lastWarnAt[key] = now
 	fmt.Fprintln(os.Stderr, msg)
 }
 
@@ -265,14 +265,14 @@ func sessionKey(modelID, channelID string) string { return modelID + "|" + chann
 
 // defaultFFmpegPath ffmpeg 可执行文件路径。
 func defaultFFmpegPath() string {
-	if p := strings.TrimSpace(os.Getenv(defaultFFmpegEnv)); p != "" {
-		if _, err := exec.LookPath(p); err == nil {
-			return p
+	if text := strings.TrimSpace(os.Getenv(defaultFFmpegEnv)); text != "" {
+		if _, err := exec.LookPath(text); err == nil {
+			return text
 		}
 	}
-	for _, p := range []string{"/usr/bin/ffmpeg", "/usr/local/bin/ffmpeg"} {
-		if _, err := os.Stat(p); err == nil {
-			return p
+	for _, value := range []string{"/usr/bin/ffmpeg", "/usr/local/bin/ffmpeg"} {
+		if _, err := os.Stat(value); err == nil {
+			return value
 		}
 	}
 	return "ffmpeg"

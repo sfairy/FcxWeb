@@ -1,81 +1,81 @@
 <template>
 <a-card>
   <a-space class="operator">
-    <a-button type="primary" icon="plus" @click="(event203) => { addVisible=true; }">
+    <a-button type="primary" icon="plus" @click="(clickEvent) => { addVisible=true; }">
       {{ $t("dataModel.newModel") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(event205) => (refresh())">
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent2) => (refresh())">
         {{ $t("dataModel.refModel") }}</a-button>
       </a-space>
       <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
         <a-table rowKey="no" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(event257, event258) in columns">
+          <template v-for="(vforEvent, vforEvent2) in columns">
             <template>
-              <span :key="event258">
-                {{ $t(event257.slotName) }}</span>
+              <span :key="vforEvent2">
+                {{ $t(vforEvent.slotName) }}</span>
               </template>
             </template>
-            <template #filterDropdown="slotProps">
+            <template #filterDropdown="slotScope">
               <div style="padding: 8px">
-                <a-input :placeholder="'Search '.concat(slotProps.column.dataIndex)" :value="(slotProps.selectedKeys || [])[0]" v-ant-ref="function(event219){return searchInput=event219;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(event221) => (slotProps.setSelectedKeys([event221.target.value]))" @pressEnter="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
+                <a-input :placeholder="'Search '.concat(slotScope.column.dataIndex)" :value="(slotScope.selectedKeys || [])[0]" v-ant-ref="function(vantrefEvent){return searchInput=vantrefEvent;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(changeEvent) => (slotScope.setSelectedKeys([changeEvent.target.value]))" @pressEnter="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
                 </a-input>
-                <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
+                <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
                   {{ " "+$t("readData.Search")+" " }}</a-button>
-                  <a-button size="small" style="width: 90px" @click="() => (handleReset(slotProps.clearFilters))">
+                  <a-button size="small" style="width: 90px" @click="() => (handleReset(slotScope.clearFilters))">
                     {{ " "+$t("readData.Reset")+" " }}</a-button>
                   </div>
                 </template>
-                <template #filterIcon="slotProps">
-                  <a-icon :style="{color:slotProps?'#108ee9':void 0}" type="search">
+                <template #filterIcon="slotScope">
+                  <a-icon :style="{color:slotScope?'#108ee9':void 0}" type="search">
                   </a-icon>
                 </template>
-                <template #Name="slotProps">
+                <template #Name="slotScope">
                   <template v-if="searchText&&searchedColumn==='Name'">
                     <span>
-                      <template v-for="(event233, event234) in slotProps.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
-                        <template v-if="event233.toLowerCase()===searchText.toLowerCase()">
-                          <mark :key="event234" class="highlight">
-                            {{ $t(event233) }}</mark>
+                      <template v-for="(vforEvent3, vforEvent4) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
+                        <template v-if="vforEvent3.toLowerCase()===searchText.toLowerCase()">
+                          <mark :key="vforEvent4" class="highlight">
+                            {{ $t(vforEvent3) }}</mark>
                           </template>
                           <template v-else>
-                            {{ $t(event233) }}</template>
+                            {{ $t(vforEvent3) }}</template>
                           </template>
                         </span>
                       </template>
                       <template v-else>
-                        {{ " "+$t(slotProps)+" " }}</template>
+                        {{ " "+$t(slotScope)+" " }}</template>
                       </template>
-                      <template #DataType="slotProps">
+                      <template #DataType="slotScope">
                         <div>
-                          <template v-for="(event239, event240) in DataTypeList">
-                            <template v-if="event239.value===slotProps">
-                              <span :key="event240" class="highlight">
-                                {{ " "+event239.name+" " }}</span>
+                          <template v-for="(vforEvent5, vforEvent6) in DataTypeList">
+                            <template v-if="vforEvent5.value===slotScope">
+                              <span :key="vforEvent6" class="highlight">
+                                {{ " "+vforEvent5.name+" " }}</span>
                               </template>
                               <template v-else>
                               </template>
                             </template>
                           </div>
                         </template>
-                        <template #DataDeviceType="slotProps">
+                        <template #DataDeviceType="slotScope">
                           <div>
-                            <template v-for="(event245, event246) in supportDeviceList">
-                              <template v-if="event245.type==slotProps">
-                                <span :key="event246" class="highlight">
-                                  {{ " "+$t(event245.name)+" " }}</span>
+                            <template v-for="(vforEvent7, vforEvent8) in supportDeviceList">
+                              <template v-if="vforEvent7.type==slotScope">
+                                <span :key="vforEvent8" class="highlight">
+                                  {{ " "+$t(vforEvent7.name)+" " }}</span>
                                 </template>
                                 <template v-else>
                                 </template>
                               </template>
                             </div>
                           </template>
-                          <template #action="slotProps">
+                          <template #action="slotScope">
                             <div>
-                              <a style="color: #13C2C2" @click="(event253) => (GoToEdit(slotIndex))">
+                              <a style="color: #13C2C2" @click="(clickEvent3) => (GoToEdit(slotData))">
                                 <a-icon type="edit">
                                 </a-icon>
                                 {{ $t("dataModel.modelDetail") }}</a>
                                 |
-                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event255) => (deleteRecord(slotIndex.key))">
+                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData.key))">
                                   <a-icon slot="icon" type="question-circle-o" style="color: red">
                                   </a-icon>
                                   <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -106,7 +106,7 @@
                                       <span>
                                         {{ $t("displayConfig.Properties.SelectValue") }}</span>
                                       </template>
-                                      <icon-font type="icon-xuanzeshuju" @click="(event265) => (ShowDeviceDataModel())">
+                                      <icon-font type="icon-xuanzeshuju" @click="(clickEvent4) => (ShowDeviceDataModel())">
                                       </icon-font>
                                     </a-tooltip>
                                   </a-input>
@@ -248,7 +248,7 @@
                                                                       <span>
                                                                         {{ $t("displayConfig.Properties.SelectValue") }}</span>
                                                                       </template>
-                                                                      <icon-font type="icon-xuanzeshuju" @click="(event273) => (ShowDeviceDataModel())">
+                                                                      <icon-font type="icon-xuanzeshuju" @click="(clickEvent5) => (ShowDeviceDataModel())">
                                                                       </icon-font>
                                                                     </a-tooltip>
                                                                   </a-input>
@@ -376,20 +376,15 @@
                                                                                         </a-card>
 </template>
 
-<script>import * as module_90 from "@/api/services/bb23.js";
-import * as module_91 from "@/constants/modules/600d.js";
-import * as module_92 from "@/constants/modules/comp_daf8.js";
-import * as module_93 from "@/constants/modules/comp_a2db0.js";
-import * as module_95 from "@/utils/modules/2877.js";
-import * as __inline_bb23 from "@/api/services/bb23.js";
-import * as __inline_daf8 from "@/constants/modules/daf8.js";
-import * as __inline_a2db0 from "@/utils/modules/a2db0.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_1607 from "@/constants/modules/1607.js";
+<script>import * as customDataApi from "@/api/services/customDataApi.js";
+import * as monitorApi from "@/api/services/monitorApi.js";
+import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
+import DeviceDataModelComponent from "@/components/device/deviceDataModel.vue";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "CustomDataModel",
   data: function () {
-    var vm107 = this;
+    var componentInstance = this;
     return {
       pagination: {
         pageSize: 15,
@@ -428,12 +423,12 @@ export default {
           title: "dataModel.static.DataName"
         },
         dataIndex: "Name",
-        onFilter: function (param109, param110) {
-          return param110.name.toString().toLowerCase().includes(param109.toLowerCase());
+        onFilter: function (toLowerCaseValue, record) {
+          return record.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
         },
-        onFilterDropdownVisibleChange: function (param113) {
-          param113 && setTimeout(function () {
-            vm107.searchInput.focus();
+        onFilterDropdownVisibleChange: function (itemValue) {
+          itemValue && setTimeout(function () {
+            componentInstance.searchInput.focus();
           }, 0);
         }
       }, {
@@ -503,8 +498,8 @@ export default {
     };
   },
   components: {
-    Mtextarea: module_92.a,
-    deviceDataModel: module_93.a
+    Mtextarea: TextareaWithCountComponent,
+    deviceDataModel: DeviceDataModelComponent
   },
   authorize: {
     deleteRecord: "delete"
@@ -520,38 +515,38 @@ export default {
     this.getModelList();
   },
   methods: {
-    isSpec: function (param115) {
-      return /[~!@#$%^&*<>|'-]/gi.test(param115);
+    isSpec: function (currentValue) {
+      return /[~!@#$%^&*<>|'-]/gi.test(currentValue);
     },
-    isValidateTxtNonSpec: function (param117, param118, param119) {
-      if (null != param118 && "" !== param118) {
-        var local120 = param118.charAt(0);
-        this.isSpec(param118) || -1 !== param118.indexOf(" ") || !isNaN(parseFloat(local120)) && isFinite(local120) ? param119(new Error(this.$t("status.noSpecialCharOrSpace"))) : param119();
-      } else param119();
+    isValidateTxtNonSpec: function (fieldValue, charAtValue, entryValue) {
+      if (null != charAtValue && "" !== charAtValue) {
+        var charAtValue2 = charAtValue.charAt(0);
+        this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? entryValue(new Error(this.$t("status.noSpecialCharOrSpace"))) : entryValue();
+      } else entryValue();
     },
-    handleSearch: function (param125, param126, param127) {
-      param126();
-      this.searchText = param125[0];
-      this.searchedColumn = param127;
+    handleSearch: function (dataValue, optionValue, inputValue) {
+      optionValue();
+      this.searchText = dataValue[0];
+      this.searchedColumn = inputValue;
     },
-    handleReset: function (param131) {
-      param131();
+    handleReset: function (resultValue) {
+      resultValue();
       this.searchText = "";
     },
-    chargeDataRecordType: function (param133) {
-      this.DataRecordType = parseInt(param133);
+    chargeDataRecordType: function (selectedValue) {
+      this.DataRecordType = parseInt(selectedValue);
     },
-    alarmCharge: function (param135) {
-      this.alarmStatus = parseInt(param135);
+    alarmCharge: function (cellValue) {
+      this.alarmStatus = parseInt(cellValue);
     },
-    recordCharge: function (param137) {
-      this.recordStatus = parseInt(param137);
+    recordCharge: function (rowValue) {
+      this.recordStatus = parseInt(rowValue);
     },
     getSupportDevice: function () {
-      var vm139 = this;
-      module_91.m().then(function (param141) {
-        vm139.supportDeviceList = param141.data.list;
-        vm139.supportDeviceList.push({
+      var componentInstance2 = this;
+      monitorApi.supportDevice().then(function (response) {
+        componentInstance2.supportDeviceList = response.data.list;
+        componentInstance2.supportDeviceList.push({
           name: "dataModel.static.DataDevicePublic",
           type: "158"
         });
@@ -563,156 +558,156 @@ export default {
     },
     getModelList: function () {
       this.dataSource = [];
-      var vm143 = this;
+      var componentInstance3 = this;
       this.messageShowLoad = true;
-      module_90.d({
+      customDataApi.getCustomDataList({
         DisplayType: 1
-      }).then(function (param145) {
-        var record146 = {};
-        if (vm143.refIconLoading = false, vm143.messageShowLoad = false, null != param145.data.list) {
-          for (var local147 = 0; local147 < param145.data.list.length; local147++) {
-            record146.key = param145.data.list[local147].uuid;
-            record146.no = param145.data.list[local147].ID;
-            record146.Name = param145.data.list[local147].name;
-            record146.DataType = param145.data.list[local147].DataType;
-            record146.DataDeviceType = param145.data.list[local147].DeviceType.toString();
-            record146.DataUnit = param145.data.list[local147].unit;
-            record146.DataDefaultValue = param145.data.list[local147].DataDefaultValue;
-            record146.DataDescription = param145.data.list[local147].DataDescription;
-            record146.tag = param145.data.list[local147];
-            vm143.dataSource.push(record146);
-            record146 = {};
+      }).then(function (response2) {
+        var resultRecord = {};
+        if (componentInstance3.refIconLoading = false, componentInstance3.messageShowLoad = false, null != response2.data.list) {
+          for (var numericValue = 0; numericValue < response2.data.list.length; numericValue++) {
+            resultRecord.key = response2.data.list[numericValue].uuid;
+            resultRecord.no = response2.data.list[numericValue].ID;
+            resultRecord.Name = response2.data.list[numericValue].name;
+            resultRecord.DataType = response2.data.list[numericValue].DataType;
+            resultRecord.DataDeviceType = response2.data.list[numericValue].DeviceType.toString();
+            resultRecord.DataUnit = response2.data.list[numericValue].unit;
+            resultRecord.DataDefaultValue = response2.data.list[numericValue].DataDefaultValue;
+            resultRecord.DataDescription = response2.data.list[numericValue].DataDescription;
+            resultRecord.tag = response2.data.list[numericValue];
+            componentInstance3.dataSource.push(resultRecord);
+            resultRecord = {};
           }
         }
       });
     },
-    deleteRecord: function (param151) {
-      var record152 = {
-          uuid: param151
+    deleteRecord: function (payloadValue) {
+      var uuidRecord = {
+          uuid: payloadValue
         },
-        vm153 = this;
-      module_90.b(record152).then(function (param157) {
-        param157.data.code == 0 ? (vm153.dataSource = vm153.dataSource.filter(function (param159) {
-          return param159.key !== param151;
-        }), vm153.selectedRows = vm153.selectedRows.filter(function (param161) {
-          return param161.key !== param151;
-        })) : vm153.$message.error(vm153.$t("dataModel.modelBand"));
+        componentInstance4 = this;
+      customDataApi.delCustomData(uuidRecord).then(function (response3) {
+        response3.data.code == 0 ? (componentInstance4.dataSource = componentInstance4.dataSource.filter(function (item) {
+          return item.key !== payloadValue;
+        }), componentInstance4.selectedRows = componentInstance4.selectedRows.filter(function (item2) {
+          return item2.key !== payloadValue;
+        })) : componentInstance4.$message.error(componentInstance4.$t("dataModel.modelBand"));
       });
     },
-    addCustomData: function (param163) {
-      var vm164 = this;
-      param163.preventDefault();
-      this.form.validateFields(function (param167) {
-        if (!param167) {
-          vm164.logging = true;
-          var record168 = {
-            Name: vm164.form.getFieldValue("name"),
-            DataType: parseInt(vm164.form.getFieldValue("DataType")),
-            DataDefaultValue: vm164.form.getFieldValue("DataDefaultValue"),
-            unit: vm164.form.getFieldValue("DataUnit"),
-            DataFromName: vm164.form.getFieldValue("DataFrom"),
-            conversionExpression: vm164.form.getFieldValue("ConversionExpression"),
-            DataDescription: vm164.form.getFieldValue("description"),
-            DeviceSN: vm164.DataFromInfo.DeviceSN,
-            IsDevice: vm164.DataFromInfo.IsDevice ? 1 : 0,
-            DataUuid: vm164.DataFromInfo.DataUuid,
-            DeviceType: vm164.DataFromInfo.DeviceType,
-            SelectDataModelUUid: vm164.DataFromInfo.selectDataModelUUid
+    addCustomData: function (event) {
+      var componentInstance5 = this;
+      event.preventDefault();
+      this.form.validateFields(function (valueA) {
+        if (!valueA) {
+          componentInstance5.logging = true;
+          var nameRecord = {
+            Name: componentInstance5.form.getFieldValue("name"),
+            DataType: parseInt(componentInstance5.form.getFieldValue("DataType")),
+            DataDefaultValue: componentInstance5.form.getFieldValue("DataDefaultValue"),
+            unit: componentInstance5.form.getFieldValue("DataUnit"),
+            DataFromName: componentInstance5.form.getFieldValue("DataFrom"),
+            conversionExpression: componentInstance5.form.getFieldValue("ConversionExpression"),
+            DataDescription: componentInstance5.form.getFieldValue("description"),
+            DeviceSN: componentInstance5.DataFromInfo.DeviceSN,
+            IsDevice: componentInstance5.DataFromInfo.IsDevice ? 1 : 0,
+            DataUuid: componentInstance5.DataFromInfo.DataUuid,
+            DeviceType: componentInstance5.DataFromInfo.DeviceType,
+            SelectDataModelUUid: componentInstance5.DataFromInfo.selectDataModelUUid
           };
-          vm164.alarmStatus == 1 ? (record168.dataAlarm = parseInt(vm164.form.getFieldValue("dataAlarm")), record168.AlarmLevel = parseInt(vm164.form.getFieldValue("AlarmLevel")), record168.dataRecord = 0, record168.AlarmMessage = vm164.form.getFieldValue("AlarmMessage"), record168.AlarmClearMessage = vm164.form.getFieldValue("AlarmClearMessage")) : vm164.recordStatus == 1 ? (record168.dataAlarm = 0, record168.DataRecord = parseInt(vm164.form.getFieldValue("dataRecord")), record168.recordInterval = vm164.form.getFieldValue("dataRecordTime") ? parseInt(vm164.form.getFieldValue("dataRecordTime")) : 0, record168.RecordType = vm164.form.getFieldValue("dataRecordType") ? parseInt(vm164.form.getFieldValue("dataRecordType")) : 0, record168.RecordDataCharge = vm164.form.getFieldValue("dataRecordChargeValue") ? vm164.form.getFieldValue("dataRecordChargeValue") : "0") : (record168.dataRecord = 0, record168.dataAlarm = 0);
-          module_90.a(record168).then(vm164.addResponse);
+          componentInstance5.alarmStatus == 1 ? (nameRecord.dataAlarm = parseInt(componentInstance5.form.getFieldValue("dataAlarm")), nameRecord.AlarmLevel = parseInt(componentInstance5.form.getFieldValue("AlarmLevel")), nameRecord.dataRecord = 0, nameRecord.AlarmMessage = componentInstance5.form.getFieldValue("AlarmMessage"), nameRecord.AlarmClearMessage = componentInstance5.form.getFieldValue("AlarmClearMessage")) : componentInstance5.recordStatus == 1 ? (nameRecord.dataAlarm = 0, nameRecord.DataRecord = parseInt(componentInstance5.form.getFieldValue("dataRecord")), nameRecord.recordInterval = componentInstance5.form.getFieldValue("dataRecordTime") ? parseInt(componentInstance5.form.getFieldValue("dataRecordTime")) : 0, nameRecord.RecordType = componentInstance5.form.getFieldValue("dataRecordType") ? parseInt(componentInstance5.form.getFieldValue("dataRecordType")) : 0, nameRecord.RecordDataCharge = componentInstance5.form.getFieldValue("dataRecordChargeValue") ? componentInstance5.form.getFieldValue("dataRecordChargeValue") : "0") : (nameRecord.dataRecord = 0, nameRecord.dataAlarm = 0);
+          customDataApi.addCustomData(nameRecord).then(componentInstance5.addResponse);
         }
       });
     },
-    onEditSubmit: function (param171) {
-      var vm172 = this;
-      param171.preventDefault();
-      var vm173 = this;
-      this.editForm.validateFields(function (param177) {
-        if (!param177) {
-          vm172.logging = true;
-          var record178 = {
-            Name: vm172.editForm.getFieldValue("name"),
-            DataType: parseInt(vm172.editForm.getFieldValue("DataType")),
-            DataDefaultValue: vm172.editForm.getFieldValue("DataDefaultValue"),
-            unit: vm172.editForm.getFieldValue("DataUnit"),
-            DataFromName: vm172.editForm.getFieldValue("DataFrom"),
-            conversionExpression: vm172.editForm.getFieldValue("ConversionExpression"),
-            DataDescription: vm172.editForm.getFieldValue("description")
+    onEditSubmit: function (eventInfo) {
+      var componentInstance6 = this;
+      eventInfo.preventDefault();
+      var componentInstance7 = this;
+      this.editForm.validateFields(function (valueB) {
+        if (!valueB) {
+          componentInstance6.logging = true;
+          var nameRecord2 = {
+            Name: componentInstance6.editForm.getFieldValue("name"),
+            DataType: parseInt(componentInstance6.editForm.getFieldValue("DataType")),
+            DataDefaultValue: componentInstance6.editForm.getFieldValue("DataDefaultValue"),
+            unit: componentInstance6.editForm.getFieldValue("DataUnit"),
+            DataFromName: componentInstance6.editForm.getFieldValue("DataFrom"),
+            conversionExpression: componentInstance6.editForm.getFieldValue("ConversionExpression"),
+            DataDescription: componentInstance6.editForm.getFieldValue("description")
           };
-          vm172.alarmStatus == 1 ? (record178.dataAlarm = parseInt(vm172.editForm.getFieldValue("dataAlarm")), record178.AlarmLevel = parseInt(vm172.editForm.getFieldValue("AlarmLevel")), record178.dataRecord = 0, record178.AlarmMessage = vm172.editForm.getFieldValue("AlarmMessage"), record178.AlarmClearMessage = vm172.editForm.getFieldValue("AlarmClearMessage")) : vm172.recordStatus == 1 ? (record178.dataAlarm = 0, record178.dataRecord = parseInt(vm172.editForm.getFieldValue("dataRecord")), record178.recordInterval = vm172.editForm.getFieldValue("dataRecordTime") ? parseInt(vm172.editForm.getFieldValue("dataRecordTime")) : 0, record178.RecordType = vm172.editForm.getFieldValue("dataRecordType") ? parseInt(vm172.editForm.getFieldValue("dataRecordType")) : 0, record178.RecordDataCharge = vm172.editForm.getFieldValue("dataRecordChargeValue") ? vm172.editForm.getFieldValue("dataRecordChargeValue").toString() : "") : (record178.dataRecord = 0, record178.dataAlarm = 0);
-          var record179 = {
-            uuid: vm173.editUuid,
-            Data: record178
+          componentInstance6.alarmStatus == 1 ? (nameRecord2.dataAlarm = parseInt(componentInstance6.editForm.getFieldValue("dataAlarm")), nameRecord2.AlarmLevel = parseInt(componentInstance6.editForm.getFieldValue("AlarmLevel")), nameRecord2.dataRecord = 0, nameRecord2.AlarmMessage = componentInstance6.editForm.getFieldValue("AlarmMessage"), nameRecord2.AlarmClearMessage = componentInstance6.editForm.getFieldValue("AlarmClearMessage")) : componentInstance6.recordStatus == 1 ? (nameRecord2.dataAlarm = 0, nameRecord2.dataRecord = parseInt(componentInstance6.editForm.getFieldValue("dataRecord")), nameRecord2.recordInterval = componentInstance6.editForm.getFieldValue("dataRecordTime") ? parseInt(componentInstance6.editForm.getFieldValue("dataRecordTime")) : 0, nameRecord2.RecordType = componentInstance6.editForm.getFieldValue("dataRecordType") ? parseInt(componentInstance6.editForm.getFieldValue("dataRecordType")) : 0, nameRecord2.RecordDataCharge = componentInstance6.editForm.getFieldValue("dataRecordChargeValue") ? componentInstance6.editForm.getFieldValue("dataRecordChargeValue").toString() : "") : (nameRecord2.dataRecord = 0, nameRecord2.dataAlarm = 0);
+          var uuidRecord2 = {
+            uuid: componentInstance7.editUuid,
+            Data: nameRecord2
           };
-          module_90.c(record179).then(function (param183) {
-            vm173.logging = false;
-            param183.data.code == 0 ? (vm173.$message.success(vm173.$t("dataModel.static.EditSuccess"), 2), vm173.getModelList(), vm173.editVisible = false) : param183.data.code == 3001 ? vm173.$message.error(vm173.$t("dataModel.modelNameRepeat"), 2) : vm173.$message.error(vm173.$t("dataModel.static.EditFailed"), 2);
+          customDataApi.editCustomData(uuidRecord2).then(function (response4) {
+            componentInstance7.logging = false;
+            response4.data.code == 0 ? (componentInstance7.$message.success(componentInstance7.$t("dataModel.static.EditSuccess"), 2), componentInstance7.getModelList(), componentInstance7.editVisible = false) : response4.data.code == 3001 ? componentInstance7.$message.error(componentInstance7.$t("dataModel.modelNameRepeat"), 2) : componentInstance7.$message.error(componentInstance7.$t("dataModel.static.EditFailed"), 2);
           });
         }
       });
     },
-    addResponse: function (param185) {
+    addResponse: function (response5) {
       this.logging = false;
-      param185.data.code == 0 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.getModelList(), this.addVisible = false) : param185.data.code == 3001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
+      response5.data.code == 0 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.getModelList(), this.addVisible = false) : response5.data.code == 3001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
     },
-    handleMenuClick: function (param187) {
-      "delete" === param187.key && this.remove();
+    handleMenuClick: function (recordData) {
+      "delete" === recordData.key && this.remove();
     },
-    GoToEdit: function (param189) {
+    GoToEdit: function (recordItem) {
       this.editVisible = true;
-      this.editUuid = param189.key;
-      var vm190 = this;
+      this.editUuid = recordItem.key;
+      var componentInstance8 = this;
       this.$message.loading(this.$t("monitor.loading"), 0.2);
-      this.alarmStatus = param189.tag.dataAlarm;
-      this.recordStatus = param189.tag.dataRecord;
-      this.DataRecordType = param189.tag.RecordType ? param189.tag.RecordType : 0;
+      this.alarmStatus = recordItem.tag.dataAlarm;
+      this.recordStatus = recordItem.tag.dataRecord;
+      this.DataRecordType = recordItem.tag.RecordType ? recordItem.tag.RecordType : 0;
       setTimeout(function () {
-        vm190.textAreValue = param189.DataDescription;
-        vm190.editForm.setFieldsValue({
-          name: param189.Name,
-          DataFrom: param189.tag.DataFromName,
-          DataType: param189.DataType.toString(),
-          DataDefaultValue: param189.DataDefaultValue,
-          DataUnit: param189.DataUnit,
-          ConversionExpression: param189.tag.conversionExpression,
-          dataAlarm: param189.tag.dataAlarm.toString(),
-          AlarmLevel: param189.tag.AlarmLevel.toString(),
-          AlarmMessage: param189.tag.AlarmMessage,
-          AlarmClearMessage: param189.tag.AlarmClearMessage,
-          dataRecord: param189.tag.dataRecord.toString(),
-          dataRecordTime: param189.tag.recordInterval,
-          description: param189.tag.DataDescription
+        componentInstance8.textAreValue = recordItem.DataDescription;
+        componentInstance8.editForm.setFieldsValue({
+          name: recordItem.Name,
+          DataFrom: recordItem.tag.DataFromName,
+          DataType: recordItem.DataType.toString(),
+          DataDefaultValue: recordItem.DataDefaultValue,
+          DataUnit: recordItem.DataUnit,
+          ConversionExpression: recordItem.tag.conversionExpression,
+          dataAlarm: recordItem.tag.dataAlarm.toString(),
+          AlarmLevel: recordItem.tag.AlarmLevel.toString(),
+          AlarmMessage: recordItem.tag.AlarmMessage,
+          AlarmClearMessage: recordItem.tag.AlarmClearMessage,
+          dataRecord: recordItem.tag.dataRecord.toString(),
+          dataRecordTime: recordItem.tag.recordInterval,
+          description: recordItem.tag.DataDescription
         });
-        param189.tag.dataAlarm == 1 ? vm190.editForm.setFieldsValue({
-          dataAlarm: param189.tag.dataAlarm.toString(),
-          AlarmLevel: param189.tag.AlarmLevel.toString(),
-          dataRecord: param189.tag.dataRecord.toString(),
-          AlarmMessage: param189.tag.AlarmMessage,
-          AlarmClearMessage: param189.tag.AlarmClearMessage
-        }) : param189.tag.dataRecord == 1 ? vm190.editForm.setFieldsValue({
-          dataAlarm: param189.tag.dataAlarm.toString(),
-          dataRecord: param189.tag.dataRecord.toString(),
-          dataRecordType: param189.tag.RecordType.toString(),
-          dataRecordChargeValue: param189.tag.RecordDataCharge.toString(),
-          dataRecordTime: param189.tag.recordInterval.toString()
-        }) : vm190.editForm.setFieldsValue({
-          dataRecord: param189.tag.dataRecord.toString(),
-          dataAlarm: param189.tag.dataAlarm.toString()
+        recordItem.tag.dataAlarm == 1 ? componentInstance8.editForm.setFieldsValue({
+          dataAlarm: recordItem.tag.dataAlarm.toString(),
+          AlarmLevel: recordItem.tag.AlarmLevel.toString(),
+          dataRecord: recordItem.tag.dataRecord.toString(),
+          AlarmMessage: recordItem.tag.AlarmMessage,
+          AlarmClearMessage: recordItem.tag.AlarmClearMessage
+        }) : recordItem.tag.dataRecord == 1 ? componentInstance8.editForm.setFieldsValue({
+          dataAlarm: recordItem.tag.dataAlarm.toString(),
+          dataRecord: recordItem.tag.dataRecord.toString(),
+          dataRecordType: recordItem.tag.RecordType.toString(),
+          dataRecordChargeValue: recordItem.tag.RecordDataCharge.toString(),
+          dataRecordTime: recordItem.tag.recordInterval.toString()
+        }) : componentInstance8.editForm.setFieldsValue({
+          dataRecord: recordItem.tag.dataRecord.toString(),
+          dataAlarm: recordItem.tag.dataAlarm.toString()
         });
       }, 500);
     },
-    onSelectData: function (param193) {
-      this.DataFromInfo.DeviceSN = param193.DeviceSN;
-      this.DataFromInfo.IsDevice = param193.IsDevice;
-      this.DataFromInfo.DataUuid = param193.uuid;
-      this.DataFromInfo.DeviceType = param193.DeviceType;
-      this.DataFromInfo.selectDataModelUUid = param193.selectDataModelUUid;
-      -1 != param193.DeviceType ? this.form.setFieldsValue({
-        DataFrom: param193.name
+    onSelectData: function (recordInfo) {
+      this.DataFromInfo.DeviceSN = recordInfo.DeviceSN;
+      this.DataFromInfo.IsDevice = recordInfo.IsDevice;
+      this.DataFromInfo.DataUuid = recordInfo.uuid;
+      this.DataFromInfo.DeviceType = recordInfo.DeviceType;
+      this.DataFromInfo.selectDataModelUUid = recordInfo.selectDataModelUUid;
+      -1 != recordInfo.DeviceType ? this.form.setFieldsValue({
+        DataFrom: recordInfo.name
       }) : this.$message.error(this.$t("dataModel.CustomData.DataErrorTips"), 3);
     },
-    ShowDeviceDataModel: function (param195, param196) {
+    ShowDeviceDataModel: function (valueC, valueD) {
       this.$refs.deviceDataModel.showDataModal();
     }
   }

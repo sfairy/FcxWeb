@@ -29,33 +29,33 @@ func NewAudioSenderWithTransport(conn net.PacketConn, peer net.Addr, ssrc uint32
 }
 
 // SendG711 将 PCM/G711 载荷以 RTP 封装发送至设备。
-func (a *AudioSender) SendG711(pcm []byte) {
-	if a == nil || a.conn == nil || a.peer == nil || a.closed {
+func (audioSender *AudioSender) SendG711(pcm []byte) {
+	if audioSender == nil || audioSender.conn == nil || audioSender.peer == nil || audioSender.closed {
 		return
 	}
 	pkt := make([]byte, 12+len(pcm))
 	pkt[0] = 0x80 // V=2 P=0
 	pkt[1] = 8    // PT=PCMA
-	pkt[2] = byte(a.timestamp >> 8)
-	pkt[3] = byte(a.timestamp >> 16)
-	pkt[4] = byte(a.timestamp >> 24)
-	pkt[6] = byte(a.ssrc >> 8)
-	pkt[7] = byte(a.ssrc >> 16)
-	pkt[8] = byte(a.ssrc >> 24)
+	pkt[2] = byte(audioSender.timestamp >> 8)
+	pkt[3] = byte(audioSender.timestamp >> 16)
+	pkt[4] = byte(audioSender.timestamp >> 24)
+	pkt[6] = byte(audioSender.ssrc >> 8)
+	pkt[7] = byte(audioSender.ssrc >> 16)
+	pkt[8] = byte(audioSender.ssrc >> 24)
 	copy(pkt[12:], pcm)
-	_, _ = a.conn.WriteTo(pkt, a.peer)
-	a.timestamp += uint32(len(pcm))
+	_, _ = audioSender.conn.WriteTo(pkt, audioSender.peer)
+	audioSender.timestamp += uint32(len(pcm))
 }
 
 // Stop 关闭发送器。
-func (a *AudioSender) Stop() {
-	if a == nil || a.closed {
+func (audioSender *AudioSender) Stop() {
+	if audioSender == nil || audioSender.closed {
 		return
 	}
-	a.closed = true
-	close(a.stopCh)
-	if a.conn != nil {
-		a.conn.Close()
+	audioSender.closed = true
+	close(audioSender.stopCh)
+	if audioSender.conn != nil {
+		audioSender.conn.Close()
 	}
 }
 

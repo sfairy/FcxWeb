@@ -28,14 +28,14 @@ func NewPublicationService(repo PublicationRepository) *PublicationService {
 }
 
 // normalizeName 归一化模板/发布名称（去首尾空白并压缩连续空白）。
-func normalizeName(s string) string {
-	return strings.Join(strings.Fields(strings.TrimSpace(s)), " ")
+func normalizeName(text string) string {
+	return strings.Join(strings.Fields(strings.TrimSpace(text)), " ")
 }
 
 // normalizeStatus 归一化发布状态为小写枚举值。
-func normalizeStatus(s string) string {
-	s = strings.ToLower(strings.TrimSpace(s))
-	switch s {
+func normalizeStatus(text string) string {
+	text = strings.ToLower(strings.TrimSpace(text))
+	switch text {
 	case "published", "publish", "released", "release":
 		return "published"
 	case "draft":
@@ -45,7 +45,7 @@ func normalizeStatus(s string) string {
 	case "":
 		return "draft"
 	default:
-		return s
+		return text
 	}
 }
 
@@ -54,35 +54,35 @@ var ErrNotPublished = errors.New("reporting: template not published")
 
 // GetPublishedVersion 按模板 uuid 取当前已发布版本：
 // 委托仓储读取模板的 published_version 对应版本记录；未发布返回 ErrNotPublished。
-func (s *PublicationService) GetPublishedVersion(templateUUID string) (*models.CustomReportTemplateVersion, error) {
+func (publicationService *PublicationService) GetPublishedVersion(templateUUID string) (*models.CustomReportTemplateVersion, error) {
 	if templateUUID == "" {
 		return nil, errors.New("reporting: template uuid required")
 	}
-	if s.repo == nil {
+	if publicationService.repo == nil {
 		return nil, errors.New("reporting: publication repository not configured")
 	}
-	v, err := s.repo.GetPublishedVersion(templateUUID)
+	value, err := publicationService.repo.GetPublishedVersion(templateUUID)
 	if err != nil {
 		return nil, err
 	}
-	if v == nil {
+	if value == nil {
 		return nil, ErrNotPublished
 	}
-	return v, nil
+	return value, nil
 }
 
 // ListVersions 列出模板的版本历史（按版本号升序）。
-func (s *PublicationService) ListVersions(templateUUID string) ([]models.CustomReportTemplateVersion, error) {
+func (publicationService *PublicationService) ListVersions(templateUUID string) ([]models.CustomReportTemplateVersion, error) {
 	if templateUUID == "" {
 		return nil, errors.New("reporting: template uuid required")
 	}
-	if s.repo == nil {
+	if publicationService.repo == nil {
 		return nil, errors.New("reporting: publication repository not configured")
 	}
-	versions, err := s.repo.ListVersions(templateUUID)
+	versions, err := publicationService.repo.ListVersions(templateUUID)
 	if err != nil {
 		return nil, err
 	}
-	sort.Slice(versions, func(i, j int) bool { return versions[i].Version < versions[j].Version })
+	sort.Slice(versions, func(i, count int) bool { return versions[i].Version < versions[count].Version })
 	return versions, nil
 }

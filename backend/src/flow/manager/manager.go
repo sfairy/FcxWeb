@@ -122,14 +122,14 @@ func NewManager(queueSize, monitorInterval time.Duration) *Manager {
 var monitorTickDefault = time.Second
 
 // SetDeviceWriter 注入设备写入通道。
-func (m *Manager) SetDeviceWriter(w DeviceWriter) {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	m.writer = w
+func (manager *Manager) SetDeviceWriter(deviceWriter DeviceWriter) {
+	manager.mu.Lock()
+	defer manager.mu.Unlock()
+	manager.writer = deviceWriter
 }
 
 // LoadPublished 加载项目下已发布的流程定义。
-func (m *Manager) LoadPublished(projectUUID string) ([]*models.FlowDefinition, error) {
+func (manager *Manager) LoadPublished(projectUUID string) ([]*models.FlowDefinition, error) {
 	db := models.DB
 	if db == nil {
 		return nil, nil
@@ -140,13 +140,13 @@ func (m *Manager) LoadPublished(projectUUID string) ([]*models.FlowDefinition, e
 	if err != nil {
 		return nil, err
 	}
-	m.mu.Lock()
-	for _, f := range list {
-		if _, ok := m.running[f.FlowUuid]; !ok {
-			m.running[f.FlowUuid] = f
+	manager.mu.Lock()
+	for _, value := range list {
+		if _, ok := manager.running[value.FlowUuid]; !ok {
+			manager.running[value.FlowUuid] = value
 		}
 	}
-	m.mu.Unlock()
+	manager.mu.Unlock()
 	return list, nil
 }
 
@@ -154,24 +154,24 @@ func (m *Manager) LoadPublished(projectUUID string) ([]*models.FlowDefinition, e
 const flowStatusPublished = 1
 
 // StartPublished 启动项目下全部已发布流程。
-func (m *Manager) StartPublished(projectUUID string, ctx context.Context) (int, error) {
-	defs, err := m.LoadPublished(projectUUID)
+func (manager *Manager) StartPublished(projectUUID string, ctx context.Context) (int, error) {
+	defs, err := manager.LoadPublished(projectUUID)
 	if err != nil {
 		return 0, err
 	}
 	started := 0
 	for _, def := range defs {
-		if err := m.StartFlow(ctx, def.FlowUuid, def.PublishedJson); err != nil {
+		if err := manager.StartFlow(ctx, def.FlowUuid, def.PublishedJson); err != nil {
 			continue
 		}
 		started++
 	}
-	m.startRuntimeMonitor(ctx)
+	manager.startRuntimeMonitor(ctx)
 	return started, nil
 }
 
 // Publish 发布流程定义：把草稿 JSON 固化到 published_json 并置为已发布。
-func (m *Manager) Publish(flowUUID string) error {
+func (manager *Manager) Publish(flowUUID string) error {
 	db := models.DB
 	if db == nil {
 		return gorm.ErrInvalidDB
@@ -199,8 +199,8 @@ func (m *Manager) Publish(flowUUID string) error {
 }
 
 // Disable 停用流程（停止运行并置为未发布）。
-func (m *Manager) Disable(flowUUID string) error {
-	m.Stop(flowUUID)
+func (manager *Manager) Disable(flowUUID string) error {
+	manager.Stop(flowUUID)
 	db := models.DB
 	if db == nil {
 		return gorm.ErrInvalidDB
@@ -210,33 +210,33 @@ func (m *Manager) Disable(flowUUID string) error {
 }
 
 // Stop 停止并移除单个流程引擎。
-func (m *Manager) Stop(flowUUID string) {
-	m.mu.Lock()
-	engine := m.engines[flowUUID]
-	delete(m.engines, flowUUID)
-	delete(m.running, flowUUID)
-	m.mu.Unlock()
+func (manager *Manager) Stop(flowUUID string) {
+	manager.mu.Lock()
+	engine := manager.engines[flowUUID]
+	delete(manager.engines, flowUUID)
+	delete(manager.running, flowUUID)
+	manager.mu.Unlock()
 	if engine != nil {
 		engine.Stop()
 	}
 	stopRulegoFlow(flowUUID)
-	m.stopMonitor(flowUUID)
+	manager.stopMonitor(flowUUID)
 }
 
 // StopAll 停止全部流程与分发协程。
-func (m *Manager) StopAll() {
-	m.mu.Lock()
-	engines := make([]*poc.Engine, 0, len(m.engines))
-	for _, e := range m.engines {
-		engines = append(engines, e)
+func (manager *Manager) StopAll() {
+	manager.mu.Lock()
+	engines := make([]*poc.Engine, 0, len(manager.engines))
+	for _, value := range manager.engines {
+		engines = append(engines, value)
 	}
-	m.engines = make(map[string]*poc.Engine)
-	m.running = make(map[string]*models.FlowDefinition)
-	m.stopped = true
-	m.mu.Unlock()
+	manager.engines = make(map[string]*poc.Engine)
+	manager.running = make(map[string]*models.FlowDefinition)
+	manager.stopped = true
+	manager.mu.Unlock()
 
-	for _, e := range engines {
-		e.Stop()
+	for _, value2 := range engines {
+		value2.Stop()
 	}
 	rulegoMu.Lock()
 	for id, eng := range rulegoEngines {
@@ -244,20 +244,20 @@ func (m *Manager) StopAll() {
 		delete(rulegoEngines, id)
 	}
 	rulegoMu.Unlock()
-	m.monitorMu.Lock()
-	for k, mon := range m.monitors {
+	manager.monitorMu.Lock()
+	for key, mon := range manager.monitors {
 		close(mon.stop)
-		delete(m.monitors, k)
+		delete(manager.monitors, key)
 	}
-	m.monitorMu.Unlock()
+	manager.monitorMu.Unlock()
 
-	close(m.dataQueue)
-	close(m.alarmQueue)
-	m.dispatchWG.Wait()
+	close(manager.dataQueue)
+	close(manager.alarmQueue)
+	manager.dispatchWG.Wait()
 }
 
 // StartFlow 以指定 JSON 启动一个流程。
-func (m *Manager) StartFlow(ctx context.Context, flowUUID, publishedJSON string) error {
+func (manager *Manager) StartFlow(ctx context.Context, flowUUID, publishedJSON string) error {
 	if strings.TrimSpace(publishedJSON) == "" {
 		return gorm.ErrRecordNotFound
 	}
@@ -270,9 +270,9 @@ func (m *Manager) StartFlow(ctx context.Context, flowUUID, publishedJSON string)
 	if len(startID) == 0 {
 		return gorm.ErrRecordNotFound
 	}
-	m.mu.Lock()
-	m.engines[flowUUID] = engine
-	m.mu.Unlock()
+	manager.mu.Lock()
+	manager.engines[flowUUID] = engine
+	manager.mu.Unlock()
 	initRulegoFlow(flowUUID)
 	return nil
 }
@@ -281,9 +281,9 @@ func (m *Manager) StartFlow(ctx context.Context, flowUUID, publishedJSON string)
 func nodeStartID(def map[string]interface{}) []string {
 	nodes, _ := def["nodes"].([]interface{})
 	out := make([]string, 0, len(nodes))
-	for _, n := range nodes {
-		if m, ok := n.(map[string]interface{}); ok {
-			if id, ok := m["id"].(string); ok && id != "" {
+	for _, value := range nodes {
+		if mapping, ok := value.(map[string]interface{}); ok {
+			if id, ok := mapping["id"].(string); ok && id != "" {
 				out = append(out, id)
 			}
 		}
@@ -292,35 +292,35 @@ func nodeStartID(def map[string]interface{}) []string {
 }
 
 // Trigger 触发流程执行（以设备数据消息作为输入）。
-func (m *Manager) Trigger(ctx context.Context, flowUUID string, d deviceData) ([]poc.Message, error) {
-	m.mu.RLock()
-	engine := m.engines[flowUUID]
-	m.mu.RUnlock()
+func (manager *Manager) Trigger(ctx context.Context, flowUUID string, deviceData2 deviceData) ([]poc.Message, error) {
+	manager.mu.RLock()
+	engine := manager.engines[flowUUID]
+	manager.mu.RUnlock()
 	if engine == nil {
 		return nil, gorm.ErrRecordNotFound
 	}
-	rulegoPreprocess(flowUUID, d)
+	rulegoPreprocess(flowUUID, deviceData2)
 	msg := poc.Message{
 		FlowUUID:  flowUUID,
 		NodeID:    "",
 		DataType:  "device_data",
-		Key:       d.DeviceKey + "::" + d.PointKey,
-		Value:     d.Value,
-		Timestamp: d.At,
+		Key:       deviceData2.DeviceKey + "::" + deviceData2.PointKey,
+		Value:     deviceData2.Value,
+		Timestamp: deviceData2.At,
 		Payload: map[string]interface{}{
-			"device_key": d.DeviceKey,
-			"point_key":  d.PointKey,
+			"device_key": deviceData2.DeviceKey,
+			"point_key":  deviceData2.PointKey,
 		},
 		TellNext: true,
 	}
-	return engine.Process(ctx, nodeStartIDFromEngine(flowUUID, m)[0], msg)
+	return engine.Process(ctx, nodeStartIDFromEngine(flowUUID, manager)[0], msg)
 }
 
 // nodeStartIDFromEngine 返回引擎起始节点（当前实现取 running 定义的首节点）。
-func nodeStartIDFromEngine(flowUUID string, m *Manager) []string {
-	m.mu.RLock()
-	def := m.running[flowUUID]
-	m.mu.RUnlock()
+func nodeStartIDFromEngine(flowUUID string, manager *Manager) []string {
+	manager.mu.RLock()
+	def := manager.running[flowUUID]
+	manager.mu.RUnlock()
 	if def == nil {
 		return []string{""}
 	}
@@ -337,36 +337,38 @@ func nodeStartIDFromEngine(flowUUID string, m *Manager) []string {
 
 // TriggerDefinitionDebug 以草稿 JSON 单次触发流程，返回节点执行事件序列。
 // 用于前端流程编排调试，不改变已发布流程的运行状态。
-func (m *Manager) TriggerDefinitionDebug(ctx context.Context, flowUUID, draftJSON string) ([]flowRuntimeEvent, error) {
-	return m.triggerDefinitionDebug(ctx, flowUUID, draftJSON, true)
+func (manager *Manager) TriggerDefinitionDebug(ctx context.Context, flowUUID, draftJSON string) ([]flowRuntimeEvent, error) {
+	return manager.triggerDefinitionDebug(ctx, flowUUID, draftJSON, true)
 }
 
 // TriggerDefinitionDebugBatch 批量调试触发：按设备数据集依次驱动草稿流程，
 // 汇总全部运行时事件。单个数据集失败不影响其余。
-func (m *Manager) TriggerDefinitionDebugBatch(ctx context.Context, flowUUID, draftJSON string, samples []deviceData) (map[string][]flowRuntimeEvent, error) {
+func (manager *Manager) TriggerDefinitionDebugBatch(ctx context.Context, flowUUID, draftJSON string, samples []deviceData) (map[string][]flowRuntimeEvent, error) {
 	out := make(map[string][]flowRuntimeEvent, len(samples))
-	for _, s := range samples {
+	for _, value := range samples {
 		if ctx.Err() != nil {
 			return out, ctx.Err()
 		}
-		events, err := m.triggerDefinitionDebug(ctx, flowUUID, draftJSON, true)
+		events, err := manager.triggerDefinitionDebug(ctx, flowUUID, draftJSON, true)
 		if err != nil {
-			out[sampleKey(s)] = []flowRuntimeEvent{{
-				FlowUUID: flowUUID, DataType: "error", Key: sampleKey(s), Value: err.Error(), At: time.Now(),
+			out[sampleKey(value)] = []flowRuntimeEvent{{
+				FlowUUID: flowUUID, DataType: "error", Key: sampleKey(value), Value: err.Error(), At: time.Now(),
 			}}
 			continue
 		}
-		out[sampleKey(s)] = events
+		out[sampleKey(value)] = events
 	}
 	return out, nil
 }
 
 // sampleKey 生成调试样本键。
-func sampleKey(d deviceData) string { return d.DeviceKey + "::" + d.PointKey }
+func sampleKey(deviceData2 deviceData) string {
+	return deviceData2.DeviceKey + "::" + deviceData2.PointKey
+}
 
 // triggerDefinitionDebug 以临时引擎执行一次草稿流程并采集运行时事件。
 // debug 为 true 时输出调试事件快照。
-func (m *Manager) triggerDefinitionDebug(ctx context.Context, flowUUID, draftJSON string, debug bool) ([]flowRuntimeEvent, error) {
+func (manager *Manager) triggerDefinitionDebug(ctx context.Context, flowUUID, draftJSON string, debug bool) ([]flowRuntimeEvent, error) {
 	if strings.TrimSpace(draftJSON) == "" {
 		return nil, gorm.ErrRecordNotFound
 	}
@@ -406,21 +408,21 @@ func (m *Manager) triggerDefinitionDebug(ctx context.Context, flowUUID, draftJSO
 
 // QueueDeviceData 将设备数据入队，由后台协程分发到匹配的流程。
 // 队列满时丢弃最旧一条，保证采集侧不被阻塞。
-func (m *Manager) QueueDeviceData(d deviceData) {
-	m.mu.RLock()
-	stopped := m.stopped
-	m.mu.RUnlock()
+func (manager *Manager) QueueDeviceData(deviceData2 deviceData) {
+	manager.mu.RLock()
+	stopped := manager.stopped
+	manager.mu.RUnlock()
 	if stopped {
 		return
 	}
 	for {
 		select {
-		case m.dataQueue <- d:
+		case manager.dataQueue <- deviceData2:
 			return
 		default:
 		}
 		select {
-		case <-m.dataQueue:
+		case <-manager.dataQueue:
 		default:
 			return
 		}
@@ -428,50 +430,50 @@ func (m *Manager) QueueDeviceData(d deviceData) {
 }
 
 // DispatchDeviceData 分发单条设备数据到流程与联动。
-func (m *Manager) DispatchDeviceData(ctx context.Context, d deviceData) {
-	key := d.DeviceKey + "::" + d.PointKey
-	m.mu.RLock()
-	engines := make([]*poc.Engine, 0, len(m.engines))
-	flows := make([]string, 0, len(m.engines))
-	for id, e := range m.engines {
-		engines = append(engines, e)
+func (manager *Manager) DispatchDeviceData(ctx context.Context, deviceData2 deviceData) {
+	key := deviceData2.DeviceKey + "::" + deviceData2.PointKey
+	manager.mu.RLock()
+	engines := make([]*poc.Engine, 0, len(manager.engines))
+	flows := make([]string, 0, len(manager.engines))
+	for id, value := range manager.engines {
+		engines = append(engines, value)
 		flows = append(flows, id)
 	}
-	m.mu.RUnlock()
+	manager.mu.RUnlock()
 
 	msg := poc.Message{
 		DataType:  "device_data",
 		Key:       key,
-		Value:     d.Value,
-		Timestamp: d.At,
-		Payload:   map[string]interface{}{"device_key": d.DeviceKey, "point_key": d.PointKey},
+		Value:     deviceData2.Value,
+		Timestamp: deviceData2.At,
+		Payload:   map[string]interface{}{"device_key": deviceData2.DeviceKey, "point_key": deviceData2.PointKey},
 		TellNext:  true,
 	}
-	for i, e := range engines {
+	for i, value2 := range engines {
 		if i >= len(flows) {
 			break
 		}
-		_, _ = e.Process(ctx, nodeStartIDFromEngine(flows[i], m)[0], msg)
+		_, _ = value2.Process(ctx, nodeStartIDFromEngine(flows[i], manager)[0], msg)
 	}
 }
 
 // DispatchAlarm 分发报警联动请求：按配置写入联动点位。
-func (m *Manager) DispatchAlarm(ctx context.Context, a alarmDispatch) error {
-	m.mu.RLock()
-	writer := m.writer
-	m.mu.RUnlock()
+func (manager *Manager) DispatchAlarm(ctx context.Context, alarmDispatch2 alarmDispatch) error {
+	manager.mu.RLock()
+	writer := manager.writer
+	manager.mu.RUnlock()
 	if writer == nil || ctx.Err() != nil {
 		return ctx.Err()
 	}
-	pointKey := alarmLinkPointKey(a.Level)
+	pointKey := alarmLinkPointKey(alarmDispatch2.Level)
 	if pointKey == "" {
 		return nil
 	}
-	value := a.Value
-	if a.Level > 0 {
-		value = alarmLevelValue(a.Level)
+	value := alarmDispatch2.Value
+	if alarmDispatch2.Level > 0 {
+		value = alarmLevelValue(alarmDispatch2.Level)
 	}
-	_, err := writer.Write(a.DeviceKey, pointKey, value)
+	_, err := writer.Write(alarmDispatch2.DeviceKey, pointKey, value)
 	return err
 }
 
@@ -495,27 +497,27 @@ func alarmLevelValue(level int) string {
 }
 
 // runDeviceDataDispatch 后台分发协程：消费数据队列并分发。
-func (m *Manager) runDeviceDataDispatch(ctx context.Context) {
-	m.dispatchWG.Add(1)
-	defer m.dispatchWG.Done()
-	for d := range m.dataQueue {
+func (manager *Manager) runDeviceDataDispatch(ctx context.Context) {
+	manager.dispatchWG.Add(1)
+	defer manager.dispatchWG.Done()
+	for key := range manager.dataQueue {
 		if ctx.Err() != nil {
 			return
 		}
-		m.DispatchDeviceData(ctx, d)
+		manager.DispatchDeviceData(ctx, key)
 	}
 }
 
 // startRuntimeMonitor 启动陈旧度监控循环。
-func (m *Manager) startRuntimeMonitor(ctx context.Context) {
-	m.monitorMu.Lock()
-	if _, ok := m.monitors["__global__"]; ok {
-		m.monitorMu.Unlock()
+func (manager *Manager) startRuntimeMonitor(ctx context.Context) {
+	manager.monitorMu.Lock()
+	if _, ok := manager.monitors["__global__"]; ok {
+		manager.monitorMu.Unlock()
 		return
 	}
 	mon := &runtimeMonitor{key: "__global__", staleAfter: 60 * time.Second, stop: make(chan struct{})}
-	m.monitors["__global__"] = mon
-	m.monitorMu.Unlock()
+	manager.monitors["__global__"] = mon
+	manager.monitorMu.Unlock()
 
 	go func() {
 		ticker := time.NewTicker(monitorInterval)
@@ -527,7 +529,7 @@ func (m *Manager) startRuntimeMonitor(ctx context.Context) {
 			case <-mon.stop:
 				return
 			case <-ticker.C:
-				m.checkRuntimeMonitors()
+				manager.checkRuntimeMonitors()
 			}
 		}
 	}()
@@ -537,13 +539,13 @@ func (m *Manager) startRuntimeMonitor(ctx context.Context) {
 var monitorInterval = time.Second
 
 // checkRuntimeMonitors 检查全部监控项的数据新鲜度。
-func (m *Manager) checkRuntimeMonitors() {
-	m.mu.RLock()
+func (manager *Manager) checkRuntimeMonitors() {
+	manager.mu.RLock()
 	now := time.Now()
-	m.mu.RUnlock()
-	m.monitorMu.Lock()
-	defer m.monitorMu.Unlock()
-	for _, mon := range m.monitors {
+	manager.mu.RUnlock()
+	manager.monitorMu.Lock()
+	defer manager.monitorMu.Unlock()
+	for _, mon := range manager.monitors {
 		if mon.lastSeen.IsZero() {
 			continue
 		}
@@ -555,20 +557,20 @@ func (m *Manager) checkRuntimeMonitors() {
 }
 
 // stopMonitor 停止指定监控项。
-func (m *Manager) stopMonitor(flowUUID string) {
-	m.monitorMu.Lock()
-	defer m.monitorMu.Unlock()
-	if mon, ok := m.monitors[flowUUID]; ok {
+func (manager *Manager) stopMonitor(flowUUID string) {
+	manager.monitorMu.Lock()
+	defer manager.monitorMu.Unlock()
+	if mon, ok := manager.monitors[flowUUID]; ok {
 		close(mon.stop)
-		delete(m.monitors, flowUUID)
+		delete(manager.monitors, flowUUID)
 	}
 }
 
 // triggerMonitorInput 触发一次监控输入（记录数据时间）。
-func (m *Manager) triggerMonitorInput(key string) {
-	m.monitorMu.Lock()
-	defer m.monitorMu.Unlock()
-	if mon, ok := m.monitors[key]; ok {
+func (manager *Manager) triggerMonitorInput(key string) {
+	manager.monitorMu.Lock()
+	defer manager.monitorMu.Unlock()
+	if mon, ok := manager.monitors[key]; ok {
 		mon.lastSeen = time.Now()
 	}
 }
@@ -609,41 +611,41 @@ func NewRecordingWriter(inner DeviceWriter, limit int) *RecordingWriter {
 }
 
 // record 记录一次写入。
-func (r *RecordingWriter) record(deviceKey, pointKey, value string) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	r.writes = append(r.writes, recordedWrite{
+func (recordingWriter *RecordingWriter) record(deviceKey, pointKey, value string) {
+	recordingWriter.mu.Lock()
+	defer recordingWriter.mu.Unlock()
+	recordingWriter.writes = append(recordingWriter.writes, recordedWrite{
 		DeviceKey: deviceKey, PointKey: pointKey, Value: value, At: time.Now(),
 	})
-	if len(r.writes) > r.limit {
-		r.writes = r.writes[len(r.writes)-r.limit:]
+	if len(recordingWriter.writes) > recordingWriter.limit {
+		recordingWriter.writes = recordingWriter.writes[len(recordingWriter.writes)-recordingWriter.limit:]
 	}
 }
 
 // Write 写入设备（代理 + 录制）。
-func (r *RecordingWriter) Write(deviceKey, pointKey, value string) (bool, error) {
-	r.record(deviceKey, pointKey, value)
-	if r.inner == nil {
+func (recordingWriter *RecordingWriter) Write(deviceKey, pointKey, value string) (bool, error) {
+	recordingWriter.record(deviceKey, pointKey, value)
+	if recordingWriter.inner == nil {
 		return true, nil
 	}
-	return r.inner.Write(deviceKey, pointKey, value)
+	return recordingWriter.inner.Write(deviceKey, pointKey, value)
 }
 
 // ReadCurrentValue 读取当前值（代理，无录制）。
-func (r *RecordingWriter) ReadCurrentValue(deviceKey, pointKey string) (string, bool, error) {
-	if r.inner == nil {
+func (recordingWriter *RecordingWriter) ReadCurrentValue(deviceKey, pointKey string) (string, bool, error) {
+	if recordingWriter.inner == nil {
 		return "", false, nil
 	}
-	return r.inner.ReadCurrentValue(deviceKey, pointKey)
+	return recordingWriter.inner.ReadCurrentValue(deviceKey, pointKey)
 }
 
 // Snapshot 返回录制快照副本（按时间排序）。
-func (r *RecordingWriter) Snapshot() []recordedWrite {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	out := make([]recordedWrite, len(r.writes))
-	copy(out, r.writes)
-	sort.SliceStable(out, func(i, j int) bool { return out[i].At.Before(out[j].At) })
+func (recordingWriter *RecordingWriter) Snapshot() []recordedWrite {
+	recordingWriter.mu.Lock()
+	defer recordingWriter.mu.Unlock()
+	out := make([]recordedWrite, len(recordingWriter.writes))
+	copy(out, recordingWriter.writes)
+	sort.SliceStable(out, func(i, count int) bool { return out[i].At.Before(out[count].At) })
 	return out
 }
 
@@ -674,23 +676,23 @@ func NewRuntime(staleAfter time.Duration) *Runtime {
 }
 
 // markDataSeen 标记数据键为已观测。
-func (r *Runtime) markDataSeen(key string, at time.Time) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
+func (runtime *Runtime) markDataSeen(key string, at time.Time) {
+	runtime.mu.Lock()
+	defer runtime.mu.Unlock()
 	if at.IsZero() {
 		at = time.Now()
 	}
-	r.lastSeen[key] = at
+	runtime.lastSeen[key] = at
 }
 
 // staleInputs 返回陈旧的输入键列表。
-func (r *Runtime) staleInputs(now time.Time) []string {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	out := make([]string, 0, len(r.lastSeen))
-	for k, t := range r.lastSeen {
-		if now.Sub(t) > r.staleAfter {
-			out = append(out, k)
+func (runtime *Runtime) staleInputs(now time.Time) []string {
+	runtime.mu.Lock()
+	defer runtime.mu.Unlock()
+	out := make([]string, 0, len(runtime.lastSeen))
+	for key, value := range runtime.lastSeen {
+		if now.Sub(value) > runtime.staleAfter {
+			out = append(out, key)
 		}
 	}
 	sort.Strings(out)
@@ -698,21 +700,21 @@ func (r *Runtime) staleInputs(now time.Time) []string {
 }
 
 // deviceStatusInputs 返回全部设备状态输入。
-func (r *Runtime) deviceStatusInputs() map[string]string {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	out := make(map[string]string, len(r.statusInputs))
-	for k, v := range r.statusInputs {
-		out[k] = v
+func (runtime *Runtime) deviceStatusInputs() map[string]string {
+	runtime.mu.Lock()
+	defer runtime.mu.Unlock()
+	out := make(map[string]string, len(runtime.statusInputs))
+	for key, value := range runtime.statusInputs {
+		out[key] = value
 	}
 	return out
 }
 
 // setDeviceStatus 设置设备状态输入。
-func (r *Runtime) setDeviceStatus(deviceKey, status string) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	r.statusInputs[deviceKey] = status
+func (runtime *Runtime) setDeviceStatus(deviceKey, status string) {
+	runtime.mu.Lock()
+	defer runtime.mu.Unlock()
+	runtime.statusInputs[deviceKey] = status
 }
 
 // ---------------- 包级辅助 ----------------
@@ -723,10 +725,10 @@ func configurationDataUUIDs(cfg map[string]interface{}) []string {
 	if cfg == nil {
 		return out
 	}
-	if v, ok := cfg["data_uuids"].([]interface{}); ok {
-		for _, item := range v {
-			if s, ok := item.(string); ok && s != "" {
-				out = append(out, s)
+	if items, ok := cfg["data_uuids"].([]interface{}); ok {
+		for _, item := range items {
+			if text, ok := item.(string); ok && text != "" {
+				out = append(out, text)
 			}
 		}
 	}
@@ -738,19 +740,19 @@ func configurationInt(cfg map[string]interface{}, key string, def int) int {
 	if cfg == nil {
 		return def
 	}
-	switch v := cfg[key].(type) {
+	switch value := cfg[key].(type) {
 	case int:
-		return v
+		return value
 	case float64:
-		return int(v)
+		return int(value)
 	}
 	return def
 }
 
 // containsFlow 判断流程列表中是否含指定 flow_uuid。
 func containsFlow(list []*models.FlowDefinition, flowUUID string) bool {
-	for _, f := range list {
-		if f != nil && f.FlowUuid == flowUUID {
+	for _, value := range list {
+		if value != nil && value.FlowUuid == flowUUID {
 			return true
 		}
 	}
@@ -765,18 +767,18 @@ func deviceInputBindings(cfg map[string]interface{}) map[string][]string {
 	}
 	items, _ := cfg["bindings"].([]interface{})
 	for _, item := range items {
-		m, ok := item.(map[string]interface{})
+		mapping, ok := item.(map[string]interface{})
 		if !ok {
 			continue
 		}
-		deviceKey, _ := m["device_key"].(string)
-		points, _ := m["points"].([]interface{})
+		deviceKey, _ := mapping["device_key"].(string)
+		points, _ := mapping["points"].([]interface{})
 		if deviceKey == "" {
 			continue
 		}
-		for _, p := range points {
-			if s, ok := p.(string); ok && s != "" {
-				out[deviceKey] = append(out[deviceKey], s)
+		for _, value := range points {
+			if text, ok := value.(string); ok && text != "" {
+				out[deviceKey] = append(out[deviceKey], text)
 			}
 		}
 	}
@@ -796,8 +798,8 @@ func inputValue(msg poc.Message) string {
 	if msg.Value != "" {
 		return msg.Value
 	}
-	if v, ok := msg.Payload["value"].(string); ok {
-		return v
+	if text, ok := msg.Payload["value"].(string); ok {
+		return text
 	}
 	return ""
 }
@@ -810,31 +812,31 @@ func monitorBindings(cfg map[string]interface{}) map[string]int {
 	}
 	items, _ := cfg["monitors"].([]interface{})
 	for _, item := range items {
-		m, ok := item.(map[string]interface{})
+		mapping, ok := item.(map[string]interface{})
 		if !ok {
 			continue
 		}
-		key, _ := m["key"].(string)
+		key, _ := mapping["key"].(string)
 		if key == "" {
 			continue
 		}
-		out[key] = configurationInt(m, "stale_ms", 60000)
+		out[key] = configurationInt(mapping, "stale_ms", 60000)
 	}
 	return out
 }
 
 // prepareRuntimeMonitor 依据配置准备监控项。
-func prepareRuntimeMonitor(cfg map[string]interface{}, m *Manager) {
+func prepareRuntimeMonitor(cfg map[string]interface{}, manager *Manager) {
 	for key, staleMs := range monitorBindings(cfg) {
-		m.monitorMu.Lock()
-		if _, ok := m.monitors[key]; !ok {
-			m.monitors[key] = &runtimeMonitor{
+		manager.monitorMu.Lock()
+		if _, ok := manager.monitors[key]; !ok {
+			manager.monitors[key] = &runtimeMonitor{
 				key:        key,
 				staleAfter: time.Duration(staleMs) * time.Millisecond,
 				stop:       make(chan struct{}),
 			}
 		}
-		m.monitorMu.Unlock()
+		manager.monitorMu.Unlock()
 	}
 }
 
@@ -845,7 +847,7 @@ func runtimeKey(flowUUID, dataKey string) string { return flowUUID + "::" + data
 func staleBindingKey(deviceKey, pointKey string) string { return deviceKey + "::" + pointKey }
 
 // staleMonitorInput 记录一次陈旧监控输入。
-func staleMonitorInput(m *Manager, key string) { m.triggerMonitorInput(key) }
+func staleMonitorInput(manager *Manager, key string) { manager.triggerMonitorInput(key) }
 
 // newDeviceWriter 创建对接 SQLite 默认写入通道的写入器。
 func newDeviceWriter() *devicewriter.Writer {

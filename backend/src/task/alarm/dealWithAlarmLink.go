@@ -84,8 +84,8 @@ func writeLinkValue(tr *models.AlarmTrigger, sourceDeviceUUID, value string) {
 	if err := ismfunc.SetDeviceData(point, value); err != nil {
 		log.Printf("[alarm] 联动写值失败 device=%s point=%s: %v", tr.TriggerDeviceUuid, point, err)
 	}
-	if f, err := strconv.ParseFloat(strings.TrimSpace(value), 64); err == nil {
-		common.SetRealPoint(target.DeviceUuid, point, value, f, common.QualityGood, time.Now(), true, time.Second)
+	if number, err := strconv.ParseFloat(strings.TrimSpace(value), 64); err == nil {
+		common.SetRealPoint(target.DeviceUuid, point, value, number, common.QualityGood, time.Now(), true, time.Second)
 	} else {
 		common.SetRealPoint(target.DeviceUuid, point, value, 0, common.QualityGood, time.Now(), true, time.Second)
 	}

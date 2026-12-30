@@ -34,9 +34,9 @@ type HJ212Field struct {
 }
 
 // Fields 将分号分隔的字段串解析为键值对。
-func Fields(s string) []HJ212Field {
+func Fields(text string) []HJ212Field {
 	out := make([]HJ212Field, 0, 8)
-	for _, seg := range strings.Split(s, hj212FieldSep) {
+	for _, seg := range strings.Split(text, hj212FieldSep) {
 		if seg == "" {
 			continue
 		}
@@ -49,16 +49,16 @@ func Fields(s string) []HJ212Field {
 
 // JoinFields 将键值对编码为分号分隔串（末尾不带分号）。
 func JoinFields(fs []HJ212Field) string {
-	var b bytes.Buffer
-	for i, f := range fs {
+	var buffer bytes.Buffer
+	for i, value := range fs {
 		if i > 0 {
-			b.WriteString(hj212FieldSep)
+			buffer.WriteString(hj212FieldSep)
 		}
-		b.WriteString(f.Key)
-		b.WriteByte('=')
-		b.WriteString(f.Value)
+		buffer.WriteString(value.Key)
+		buffer.WriteByte('=')
+		buffer.WriteString(value.Value)
 	}
-	return b.String()
+	return buffer.String()
 }
 
 // Header 为 HJ212 报文头（长度行 + 字段行）。
@@ -95,12 +95,12 @@ type Message struct {
 }
 
 // Decode 解析完整报文：头行 + 数据区 + [CRC] + \r\n。
-func (m *Message) Decode(buf []byte) (int, error) {
-	n, err := m.Header.Decode(buf)
+func (message *Message) Decode(buf []byte) (int, error) {
+	value, err := message.Header.Decode(buf)
 	if err != nil {
 		return 0, err
 	}
-	rest := buf[n:]
+	rest := buf[value:]
 	// 数据区以 [CRC]\r\n 结束
 	li := bytes.IndexByte(rest, hj212CRCEnd)
 	if li < 0 {
@@ -110,31 +110,31 @@ func (m *Message) Decode(buf []byte) (int, error) {
 	if ri < 0 {
 		return 0, ErrHJ212ShortFrame
 	}
-	m.Data = string(rest[:ri])
-	m.CRC = strings.TrimRight(string(rest[ri+1:li]), "\r\n")
+	message.Data = string(rest[:ri])
+	message.CRC = strings.TrimRight(string(rest[ri+1:li]), "\r\n")
 	return li + 1 + 2, nil
 }
 
 // decode 解析数据区为字段列表（供 Encode 复用）。
-func (m *Message) decode() {
-	m.Items = Fields(m.Data)
+func (message *Message) decode() {
+	message.Items = Fields(message.Data)
 }
 
 // Encode 编码完整报文，并自动补齐数据长度与 CRC。
-func (m *Message) Encode() []byte {
-	if len(m.Items) > 0 {
-		m.Data = JoinFields(m.Items)
+func (message *Message) Encode() []byte {
+	if len(message.Items) > 0 {
+		message.Data = JoinFields(message.Items)
 	}
-	m.Header.DataLen = len(m.Data)
-	crc := CRCCheckout([]byte(m.Header.Raw + hj212FieldSep + m.Data))
-	var b bytes.Buffer
-	b.Write(m.Header.Encode())
-	b.WriteString(m.Data)
-	b.WriteString(hj212FieldSep)
-	b.WriteString(strings.ToUpper(fmt.Sprintf("%04X", crc)))
-	b.WriteString(string(hj212CRCEnd))
-	b.WriteString("\r\n")
-	return b.Bytes()
+	message.Header.DataLen = len(message.Data)
+	crc := CRCCheckout([]byte(message.Header.Raw + hj212FieldSep + message.Data))
+	var buffer bytes.Buffer
+	buffer.Write(message.Header.Encode())
+	buffer.WriteString(message.Data)
+	buffer.WriteString(hj212FieldSep)
+	buffer.WriteString(strings.ToUpper(fmt.Sprintf("%04X", crc)))
+	buffer.WriteString(string(hj212CRCEnd))
+	buffer.WriteString("\r\n")
+	return buffer.Bytes()
 }
 
 // CPayload 为数据区通用负载（QN=2011/2041/2051/2061/9014 共用字段集）。
@@ -166,66 +166,66 @@ type Rtdatum struct {
 }
 
 // PayloadFields 将负载编码为数据区分号串。
-func (p *CPayload) PayloadFields() []HJ212Field {
+func (cPayload *CPayload) PayloadFields() []HJ212Field {
 	return []HJ212Field{
-		{Key: "CP", Value: p.CP},
-		{Key: "PW", Value: p.PW},
-		{Key: "MN", Value: p.MN},
-		{Key: "Flag", Value: p.Flag},
-		{Key: "Data", Value: strings.Join(p.Items, hj212FieldSep)},
+		{Key: "CP", Value: cPayload.CP},
+		{Key: "PW", Value: cPayload.PW},
+		{Key: "MN", Value: cPayload.MN},
+		{Key: "Flag", Value: cPayload.Flag},
+		{Key: "Data", Value: strings.Join(cPayload.Items, hj212FieldSep)},
 	}
 }
 
 // parseRtdatum 解析单条数据项。
-func parseRtdatum(s string) Rtdatum {
-	var d Rtdatum
-	parts := strings.Split(s, ",")
-	f := strings.Split(parts[0], "-")
-	if len(f) > 0 {
-		d.PolluteCode = f[0]
+func parseRtdatum(text string) Rtdatum {
+	var rtdatum Rtdatum
+	parts := strings.Split(text, ",")
+	parts2 := strings.Split(parts[0], "-")
+	if len(parts2) > 0 {
+		rtdatum.PolluteCode = parts2[0]
 	}
-	if len(f) > 1 {
-		d.Value = f[1]
+	if len(parts2) > 1 {
+		rtdatum.Value = parts2[1]
 	}
-	if len(f) > 2 {
-		d.DataFlag = f[2]
+	if len(parts2) > 2 {
+		rtdatum.DataFlag = parts2[2]
 	}
-	if len(f) > 3 {
-		d.RtdFlag = f[3]
+	if len(parts2) > 3 {
+		rtdatum.RtdFlag = parts2[3]
 	}
 	if len(parts) > 1 {
-		d.CP2Flag = parts[1]
+		rtdatum.CP2Flag = parts[1]
 	}
 	if len(parts) > 2 {
-		d.DataType = parts[2]
+		rtdatum.DataType = parts[2]
 	}
 	if len(parts) > 3 {
-		d.MinVal = parts[3]
+		rtdatum.MinVal = parts[3]
 	}
 	if len(parts) > 4 {
-		d.MaxVal = parts[4]
+		rtdatum.MaxVal = parts[4]
 	}
-	return d
+	return rtdatum
 }
 
 // parseCP 从数据区字符串解析负载。
 func parseCP(data string) *CPayload {
-	p := &CPayload{}
-	for _, f := range Fields(data) {
-		switch f.Key {
+	cPayload := &CPayload{}
+	for _, value := range Fields(data) {
+		switch value.Key {
 		case "CP":
-			p.CP = f.Value
+			cPayload.CP = value.Value
 		case "PW":
-			p.PW = f.Value
+			cPayload.PW = value.Value
 		case "MN":
-			p.MN = f.Value
+			cPayload.MN = value.Value
 		case "Flag":
-			p.Flag = f.Value
+			cPayload.Flag = value.Value
 		case "Data":
-			p.Items = strings.Split(f.Value, hj212FieldSep)
+			cPayload.Items = strings.Split(value.Value, hj212FieldSep)
 		}
 	}
-	return p
+	return cPayload
 }
 
 // HJ212_2011 为 QN=2011 通讯协议版本号报文。

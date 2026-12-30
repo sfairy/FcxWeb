@@ -42,11 +42,11 @@ func HJ212TcpServerStop() {
 		_ = tcpListener.Close()
 		tcpListener = nil
 	}
-	for k, c := range tcpConns {
-		if c != nil {
-			_ = c.Close()
+	for key, value := range tcpConns {
+		if value != nil {
+			_ = value.Close()
 		}
-		delete(tcpConns, k)
+		delete(tcpConns, key)
 	}
 	tcpMu.Unlock()
 }
@@ -71,7 +71,7 @@ func HJ212TcpServer(addr string) error {
 
 // HJ212TcpServerHandler 接受连接并逐条处理现场机上行报文：
 // 读满一帧 -> 解析分发 -> 回写应答；断开时清理链路。
-func HJ212TcpServerHandler(l net.Listener) {
+func HJ212TcpServerHandler(listener net.Listener) {
 	defer func() {
 		tcpMu.Lock()
 		if tcpListener != nil {
@@ -81,7 +81,7 @@ func HJ212TcpServerHandler(l net.Listener) {
 		tcpMu.Unlock()
 	}()
 	for {
-		nc, err := l.Accept()
+		nc, err := listener.Accept()
 		if err != nil {
 			return
 		}
@@ -99,23 +99,23 @@ func hj212ServeConn(nc net.Conn) {
 	tmp := make([]byte, 512)
 	for {
 		_ = nc.SetReadDeadline(time.Now().Add(120 * time.Second))
-		n, err := nc.Read(tmp)
-		if n > 0 {
-			buf = append(buf, tmp[:n]...)
+		value, err := nc.Read(tmp)
+		if value > 0 {
+			buf = append(buf, tmp[:value]...)
 			for {
-				m, rest, derr := tcpCtl.readFromBuff(buf)
-				if derr != nil || m == nil {
+				value2, rest, derr := tcpCtl.readFromBuff(buf)
+				if derr != nil || value2 == nil {
 					break
 				}
 				if len(rest) == len(buf) {
 					break
 				}
 				buf = rest
-				if perr := tcpCtl.ParseMessage(m); perr != nil {
+				if perr := tcpCtl.ParseMessage(value2); perr != nil {
 					continue
 				}
 				// 回写应答（数据请求/命令类报文需要应答，解析失败静默跳过）
-				_ = tcpCtl.DataReply(nc, m)
+				_ = tcpCtl.DataReply(nc, value2)
 			}
 		}
 		if err != nil {
@@ -138,8 +138,8 @@ func hj212DeleteConn(key string) {
 func hj212GetTcpServerConn(mn string) (net.Conn, bool) {
 	tcpMu.Lock()
 	defer tcpMu.Unlock()
-	if c, ok := tcpConns[hj212ConnKey(mn)]; ok {
-		return c, true
+	if item, ok := tcpConns[hj212ConnKey(mn)]; ok {
+		return item, true
 	}
 	return nil, false
 }

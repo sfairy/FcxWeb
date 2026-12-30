@@ -60,8 +60,8 @@ func UrlInterfaceStart() {
 
 		_, cancel := context.WithCancel(context.Background())
 		mux := http.NewServeMux()
-		mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-			handleURLIngest(w, r, rows)
+		mux.HandleFunc("/", func(writer http.ResponseWriter, request *http.Request) {
+			handleURLIngest(writer, request, rows)
 		})
 
 		port := os.Getenv("ISM_URL_INTERFACE_PORT")
@@ -91,17 +91,17 @@ func UrlInterfaceStart() {
 }
 
 // handleURLIngest 解析外部推送的 JSON/XML/Text 数据并写回实时总线。
-func handleURLIngest(w http.ResponseWriter, r *http.Request, rows []models.SystemDataInterface) {
-	if r.Method != http.MethodPost && r.Method != http.MethodPut {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+func handleURLIngest(writer http.ResponseWriter, request *http.Request, rows []models.SystemDataInterface) {
+	if request.Method != http.MethodPost && request.Method != http.MethodPut {
+		http.Error(writer, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	body, err := io.ReadAll(io.LimitReader(r.Body, 1<<20))
+	body, err := io.ReadAll(io.LimitReader(request.Body, 1<<20))
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		http.Error(writer, err.Error(), http.StatusBadRequest)
 		return
 	}
-	values := parseIngestPayload(body, r.Header.Get("Content-Type"))
+	values := parseIngestPayload(body, request.Header.Get("Content-Type"))
 	accepted := 0
 	for _, row := range rows {
 		var conf UrlData
@@ -121,8 +121,8 @@ func handleURLIngest(w http.ResponseWriter, r *http.Request, rows []models.Syste
 		}
 		accepted++
 	}
-	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(map[string]interface{}{
+	writer.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(writer).Encode(map[string]interface{}{
 		"code":     200,
 		"accepted": accepted,
 		"points":   len(values),
@@ -138,8 +138,8 @@ func parseIngestPayload(body []byte, contentType string) map[string]string {
 	if len(trimmed) > 0 && trimmed[0] == '{' {
 		var raw map[string]interface{}
 		if err := json.Unmarshal(body, &raw); err == nil {
-			for k, v := range raw {
-				out[k] = fmt.Sprintf("%v", v)
+			for key, value := range raw {
+				out[key] = fmt.Sprintf("%v", value)
 			}
 			return out
 		}
@@ -157,9 +157,9 @@ func parseIngestPayload(body []byte, contentType string) map[string]string {
 				break
 			}
 			if se, ok := tok.(xml.StartElement); ok {
-				var s string
-				if err := dec.DecodeElement(&s, &se); err == nil {
-					out[se.Name.Local] = s
+				var text string
+				if err := dec.DecodeElement(&text, &se); err == nil {
+					out[se.Name.Local] = text
 				}
 			}
 		}

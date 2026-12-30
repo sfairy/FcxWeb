@@ -14,7 +14,7 @@ type TemplateService struct{}
 func NewTemplateService() *TemplateService { return &TemplateService{} }
 
 // NormalizeTemplateName 归一化模板名称（去首尾空白并压缩空白）。
-func (s *TemplateService) NormalizeTemplateName(name string) string {
+func (templateService *TemplateService) NormalizeTemplateName(name string) string {
 	return strings.Join(strings.Fields(strings.TrimSpace(name)), " ")
 }
 
@@ -32,7 +32,7 @@ var templateSchemaFieldTypes = map[string]bool{
 // validateSchema 校验报表模板 schema：
 // 必须是 JSON 对象且含 fields 数组；每个字段须有非空 name 与合法 type，
 // name 不允许重复；非法时返回描述性错误。
-func (s *TemplateService) validateSchema(schema string) error {
+func (templateService *TemplateService) validateSchema(schema string) error {
 	if strings.TrimSpace(schema) == "" {
 		return errors.New("reporting: schema is empty")
 	}
@@ -51,8 +51,8 @@ func (s *TemplateService) validateSchema(schema string) error {
 		return errors.New("reporting: schema has no fields")
 	}
 	seen := make(map[string]bool, len(doc.Fields))
-	for i, f := range doc.Fields {
-		name := strings.TrimSpace(f.Name)
+	for i, value := range doc.Fields {
+		name := strings.TrimSpace(value.Name)
 		if name == "" {
 			return fmt.Errorf("reporting: field #%d name is empty", i)
 		}
@@ -60,8 +60,8 @@ func (s *TemplateService) validateSchema(schema string) error {
 			return fmt.Errorf("reporting: duplicate field name %q", name)
 		}
 		seen[name] = true
-		if f.Type != "" && !templateSchemaFieldTypes[strings.ToLower(f.Type)] {
-			return fmt.Errorf("reporting: field %q has unsupported type %q", name, f.Type)
+		if value.Type != "" && !templateSchemaFieldTypes[strings.ToLower(value.Type)] {
+			return fmt.Errorf("reporting: field %q has unsupported type %q", name, value.Type)
 		}
 	}
 	return nil

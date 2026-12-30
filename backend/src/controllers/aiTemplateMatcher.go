@@ -28,21 +28,21 @@ const ai2DTemplateMatchThreshold = 2.0
 // 关键词硬命中计 weight*2 分，description 词面命中计 1 分，
 // 取最高分且超过阈值者；全部未达阈值返回 nil。
 func matchAi2DTemplate(query string) *ai2DTemplateMatch {
-	q := strings.ToLower(strings.TrimSpace(query))
-	if q == "" {
+	text := strings.ToLower(strings.TrimSpace(query))
+	if text == "" {
 		return nil
 	}
 	var best *ai2DTemplateMatch
-	for _, t := range loadAi2DTemplates() {
+	for _, value := range loadAi2DTemplates() {
 		weight := 1.0
-		if w, ok := t["weight"].(float64); ok && w > 0 {
-			weight = w
+		if count, ok := value["weight"].(float64); ok && count > 0 {
+			weight = count
 		}
 		matched := false
 		var hits []string
-		for _, kw := range templateKeywordsOf(t) {
-			k := strings.ToLower(strings.TrimSpace(kw))
-			if k != "" && strings.Contains(q, k) {
+		for _, kw := range templateKeywordsOf(value) {
+			text2 := strings.ToLower(strings.TrimSpace(kw))
+			if text2 != "" && strings.Contains(text, text2) {
 				matched = true
 				hits = append(hits, kw)
 			}
@@ -51,12 +51,12 @@ func matchAi2DTemplate(query string) *ai2DTemplateMatch {
 		if matched {
 			score += weight * float64(len(hits)) * 2
 		}
-		desc, _ := t["description"].(string)
-		score += aiTextSimilarity(q, strings.ToLower(desc)) * weight
-		name, _ := t["templateName"].(string)
-		score += aiTextSimilarity(q, strings.ToLower(name)) * weight
+		desc, _ := value["description"].(string)
+		score += aiTextSimilarity(text, strings.ToLower(desc)) * weight
+		name, _ := value["templateName"].(string)
+		score += aiTextSimilarity(text, strings.ToLower(name)) * weight
 		if best == nil || score > best.score {
-			best = &ai2DTemplateMatch{template: t, score: score, keywords: hits}
+			best = &ai2DTemplateMatch{template: value, score: score, keywords: hits}
 		}
 	}
 	if best == nil || best.score < ai2DTemplateMatchThreshold {
@@ -66,12 +66,12 @@ func matchAi2DTemplate(query string) *ai2DTemplateMatch {
 }
 
 // templateKeywordsOf 安全提取模板 keywords。
-func templateKeywordsOf(t map[string]interface{}) []string {
-	if arr, ok := t["keywords"].([]interface{}); ok {
+func templateKeywordsOf(mapping map[string]interface{}) []string {
+	if arr, ok := mapping["keywords"].([]interface{}); ok {
 		out := make([]string, 0, len(arr))
-		for _, v := range arr {
-			if s, ok := v.(string); ok {
-				out = append(out, s)
+		for _, value := range arr {
+			if text, ok := value.(string); ok {
+				out = append(out, text)
 			}
 		}
 		return out
@@ -82,17 +82,17 @@ func templateKeywordsOf(t map[string]interface{}) []string {
 // deriveAi2DTemplateTitle 从用户需求派生页面标题：
 // 提取需求中的引号片段或前 12 个汉字，回退模板名。
 func deriveAi2DTemplateTitle(query string, fallback string) string {
-	q := strings.TrimSpace(query)
+	text := strings.TrimSpace(query)
 	for _, pair := range [][2]string{{"「", "」"}, {"“", "”"}, {"\"", "\""}, {"《", "》"}} {
-		if i := strings.Index(q, pair[0]); i >= 0 {
-			if j := strings.Index(q[i+len(pair[0]):], pair[1]); j >= 0 {
-				if title := strings.TrimSpace(q[i+len(pair[0]) : i+len(pair[0])+j]); title != "" {
+		if i := strings.Index(text, pair[0]); i >= 0 {
+			if value := strings.Index(text[i+len(pair[0]):], pair[1]); value >= 0 {
+				if title := strings.TrimSpace(text[i+len(pair[0]) : i+len(pair[0])+value]); title != "" {
 					return title
 				}
 			}
 		}
 	}
-	runes := []rune(q)
+	runes := []rune(text)
 	if len(runes) > 12 {
 		runes = runes[:12]
 	}
@@ -103,27 +103,27 @@ func deriveAi2DTemplateTitle(query string, fallback string) string {
 }
 
 // aiTextSimilarity 词面相似度（0~1）：按字符 bigram Jaccard。
-func aiTextSimilarity(a, b string) float64 {
-	a = normalizeSimilarityText(a)
-	b = normalizeSimilarityText(b)
-	if a == "" || b == "" {
+func aiTextSimilarity(text, text2 string) float64 {
+	text = normalizeSimilarityText(text)
+	text2 = normalizeSimilarityText(text2)
+	if text == "" || text2 == "" {
 		return 0
 	}
-	if a == b {
+	if text == text2 {
 		return 1
 	}
-	as := bigrams(a)
-	bs := bigrams(b)
+	as := bigrams(text)
+	bs := bigrams(text2)
 	if len(as) == 0 || len(bs) == 0 {
 		return 0
 	}
 	inter := 0
 	seen := map[string]bool{}
-	for k := range as {
-		seen[k] = true
+	for key := range as {
+		seen[key] = true
 	}
-	for k := range bs {
-		if seen[k] {
+	for key2 := range bs {
+		if seen[key2] {
 			inter++
 		}
 	}
@@ -135,22 +135,22 @@ func aiTextSimilarity(a, b string) float64 {
 }
 
 // normalizeSimilarityText 归一：仅保留汉字/字母/数字并小写。
-func normalizeSimilarityText(s string) string {
+func normalizeSimilarityText(text string) string {
 	var sb strings.Builder
-	for _, r := range strings.ToLower(s) {
-		if unicode.IsLetter(r) || unicode.IsDigit(r) {
-			sb.WriteRune(r)
+	for _, value := range strings.ToLower(text) {
+		if unicode.IsLetter(value) || unicode.IsDigit(value) {
+			sb.WriteRune(value)
 		}
 	}
 	return sb.String()
 }
 
 // bigrams 字符 bigram 集合。
-func bigrams(s string) map[string]bool {
+func bigrams(text string) map[string]bool {
 	out := map[string]bool{}
-	runes := []rune(s)
+	runes := []rune(text)
 	if len(runes) == 1 {
-		out[s] = true
+		out[text] = true
 		return out
 	}
 	for i := 0; i+1 < len(runes); i++ {
@@ -161,5 +161,5 @@ func bigrams(s string) map[string]bool {
 
 // sortAi2DTemplateMatches 按得分降序排序（内部辅助，保持输出稳定）。
 func sortAi2DTemplateMatches(matches []*ai2DTemplateMatch) {
-	sort.SliceStable(matches, func(i, j int) bool { return matches[i].score > matches[j].score })
+	sort.SliceStable(matches, func(i, count int) bool { return matches[i].score > matches[count].score })
 }

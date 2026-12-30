@@ -86,13 +86,13 @@ func StopLifecycle() {
 	closedOnce.Do(func() { close(closeChan) })
 	ctlMu.Lock()
 	list := make([]*VideoCtl, 0, len(ctlByUUID))
-	for _, c := range ctlByUUID {
-		list = append(list, c)
+	for _, value := range ctlByUUID {
+		list = append(list, value)
 	}
 	ctlMu.Unlock()
-	for _, c := range list {
-		c.EndRecord()
-		c.Close()
+	for _, value2 := range list {
+		value2.EndRecord()
+		value2.Close()
 	}
 }
 
@@ -100,8 +100,8 @@ func StopLifecycle() {
 func hasActiveVideoStreams() bool {
 	ctlMu.Lock()
 	defer ctlMu.Unlock()
-	for _, c := range ctlByUUID {
-		if !c.isClosed() {
+	for _, value := range ctlByUUID {
+		if !value.isClosed() {
 			return true
 		}
 	}
@@ -118,12 +118,12 @@ func resetVideoChan() {
 func waitVideoLifecycle() {
 	ctlMu.Lock()
 	list := make([]*VideoCtl, 0, len(ctlByUUID))
-	for _, c := range ctlByUUID {
-		list = append(list, c)
+	for _, value := range ctlByUUID {
+		list = append(list, value)
 	}
 	ctlMu.Unlock()
-	for _, c := range list {
-		c.lifecycle.Wait()
+	for _, value2 := range list {
+		value2.lifecycle.Wait()
 	}
 }
 
@@ -140,29 +140,29 @@ type Analyzer struct {
 }
 
 // isClosed 报告控制块是否已关闭
-func (v *VideoCtl) isClosed() bool {
-	v.mu.Lock()
-	defer v.mu.Unlock()
-	return v.closed
+func (videoCtl *VideoCtl) isClosed() bool {
+	videoCtl.mu.Lock()
+	defer videoCtl.mu.Unlock()
+	return videoCtl.closed
 }
 
 // Close 释放控制块持有的资源并从注册表移除。
-func (v *VideoCtl) Close() error {
-	v.mu.Lock()
-	if v.closed {
-		v.mu.Unlock()
+func (videoCtl *VideoCtl) Close() error {
+	videoCtl.mu.Lock()
+	if videoCtl.closed {
+		videoCtl.mu.Unlock()
 		return nil
 	}
-	v.closed = true
-	rec := v.recorder
-	idx := v.index
-	sink := v.analyzer
-	ch := v.eventCh
-	v.recorder = nil
-	v.index = nil
-	v.analyzer = nil
-	v.eventCh = nil
-	v.mu.Unlock()
+	videoCtl.closed = true
+	rec := videoCtl.recorder
+	idx := videoCtl.index
+	sink := videoCtl.analyzer
+	ch := videoCtl.eventCh
+	videoCtl.recorder = nil
+	videoCtl.index = nil
+	videoCtl.analyzer = nil
+	videoCtl.eventCh = nil
+	videoCtl.mu.Unlock()
 	if ch != nil {
 		close(ch)
 	}
@@ -178,50 +178,50 @@ func (v *VideoCtl) Close() error {
 	}
 
 	ctlMu.Lock()
-	delete(ctlByUUID, v.UUID)
-	delete(ctlByName, v.Name)
+	delete(ctlByUUID, videoCtl.UUID)
+	delete(ctlByName, videoCtl.Name)
 	ctlMu.Unlock()
 	return nil
 }
 
 // InitVideoDevice 初始化视频设备：解析流地址并注册控制块，随后启动采集线程。
-func (v *VideoCtl) InitVideoDevice(uuid, name, url string) error {
-	v.mu.Lock()
-	if v.closed {
-		v.mu.Unlock()
+func (videoCtl *VideoCtl) InitVideoDevice(uuid, name, url string) error {
+	videoCtl.mu.Lock()
+	if videoCtl.closed {
+		videoCtl.mu.Unlock()
 		return os.ErrClosed
 	}
-	v.UUID = uuid
-	v.Name = name
-	v.URL = url
-	if v.Codec == "" {
-		if c := codecFromURL(v.URL); c != "" {
-			v.Codec = c
+	videoCtl.UUID = uuid
+	videoCtl.Name = name
+	videoCtl.URL = url
+	if videoCtl.Codec == "" {
+		if value := codecFromURL(videoCtl.URL); value != "" {
+			videoCtl.Codec = value
 		} else {
-			v.Codec = "h264"
+			videoCtl.Codec = "h264"
 		}
 	}
-	if v.eventCh == nil {
-		v.eventCh = make(chan AlarmEvent, 16)
-		go v.drainEvents()
+	if videoCtl.eventCh == nil {
+		videoCtl.eventCh = make(chan AlarmEvent, 16)
+		go videoCtl.drainEvents()
 	}
-	if v.lifecycle == nil {
-		v.lifecycle = &sync.WaitGroup{}
+	if videoCtl.lifecycle == nil {
+		videoCtl.lifecycle = &sync.WaitGroup{}
 	}
-	v.mu.Unlock()
+	videoCtl.mu.Unlock()
 
 	ctlMu.Lock()
 	if existing, ok := ctlByUUID[uuid]; ok && existing != nil && !existing.isClosed() {
 		ctlMu.Unlock()
 		return nil
 	}
-	ctlByUUID[uuid] = v
-	ctlByName[name] = v
+	ctlByUUID[uuid] = videoCtl
+	ctlByName[name] = videoCtl
 	ctlMu.Unlock()
 
 	Config().UpdateState(uuid, VideoStateRunning)
-	v.lifecycle.Add(1)
-	go v.VideoGatherPthread()
+	videoCtl.lifecycle.Add(1)
+	go videoCtl.VideoGatherPthread()
 	return nil
 }
 
@@ -296,24 +296,24 @@ func ActiveVideoChannels() []string {
 }
 
 // codec 返回当前编码，未设置时按 URL 推断。
-func (v *VideoCtl) codec() string {
-	v.mu.Lock()
-	defer v.mu.Unlock()
-	if v.Codec != "" {
-		return v.Codec
+func (videoCtl *VideoCtl) codec() string {
+	videoCtl.mu.Lock()
+	defer videoCtl.mu.Unlock()
+	if videoCtl.Codec != "" {
+		return videoCtl.Codec
 	}
-	return codecFromURL(v.URL)
+	return codecFromURL(videoCtl.URL)
 }
 
 // codecFromURL 按流地址后缀推断编码格式
 func codecFromURL(url string) string {
-	l := strings.ToLower(url)
+	text := strings.ToLower(url)
 	switch {
-	case strings.Contains(l, ".265"), strings.Contains(l, "h265"), strings.Contains(l, "hevc"):
+	case strings.Contains(text, ".265"), strings.Contains(text, "h265"), strings.Contains(text, "hevc"):
 		return "h265"
-	case strings.Contains(l, ".264"), strings.Contains(l, "h264"), strings.Contains(l, "avc"):
+	case strings.Contains(text, ".264"), strings.Contains(text, "h264"), strings.Contains(text, "avc"):
 		return "h264"
-	case strings.Contains(l, "rtsp://"):
+	case strings.Contains(text, "rtsp://"):
 		return "h264"
 	default:
 		return "aac"
@@ -321,7 +321,7 @@ func codecFromURL(url string) string {
 }
 
 // getFileName 生成录像文件路径：<RecordRoot>/<format>/<uuid>/<时间戳>.<ext>
-func (v *VideoCtl) getFileName(format string, at time.Time) string {
+func (videoCtl *VideoCtl) getFileName(format string, at time.Time) string {
 	cfg := Config()
 	root := cfg.RecordRoot
 	if root == "" {
@@ -330,34 +330,34 @@ func (v *VideoCtl) getFileName(format string, at time.Time) string {
 	sub := cfg.CoGe(format)
 	stamp := at.Format("20060102-150405")
 	name := stamp + "." + cfg.Ext(format)
-	return filepath.Join(root, sub, v.UUID, name)
+	return filepath.Join(root, sub, videoCtl.UUID, name)
 }
 
 // CreateFileFn 为指定格式创建录像写入器与分片索引文件。
-func (v *VideoCtl) CreateFileFn(format string) (*FileWriter, error) {
-	path := v.getFileName(format, time.Now())
-	w, err := NewFileWriter(path, 0)
+func (videoCtl *VideoCtl) CreateFileFn(format string) (*FileWriter, error) {
+	path := videoCtl.getFileName(format, time.Now())
+	value, err := NewFileWriter(path, 0)
 	if err != nil {
 		return nil, err
 	}
-	if err = v.writeRecordIndexHeader(w); err != nil {
-		_ = w.Close()
+	if err = videoCtl.writeRecordIndexHeader(value); err != nil {
+		_ = value.Close()
 		return nil, err
 	}
-	v.mu.Lock()
-	v.recorder = w
-	v.idxCount = 0
-	v.lastPTS = 0
-	v.mu.Unlock()
-	Config().ClAd(v.UUID, format, path)
-	return w, nil
+	videoCtl.mu.Lock()
+	videoCtl.recorder = value
+	videoCtl.idxCount = 0
+	videoCtl.lastPTS = 0
+	videoCtl.mu.Unlock()
+	Config().ClAd(videoCtl.UUID, format, path)
+	return value, nil
 }
 
 // writeRecordIndexHeader 写入录像分片索引文件头
-func (v *VideoCtl) writeRecordIndexHeader(w *FileWriter) error {
-	v.mu.Lock()
-	path := v.path()
-	v.mu.Unlock()
+func (videoCtl *VideoCtl) writeRecordIndexHeader(fileWriter *FileWriter) error {
+	videoCtl.mu.Lock()
+	path := videoCtl.path()
+	videoCtl.mu.Unlock()
 	if path == "" {
 		return nil
 	}
@@ -365,28 +365,28 @@ func (v *VideoCtl) writeRecordIndexHeader(w *FileWriter) error {
 	if err != nil {
 		return err
 	}
-	v.mu.Lock()
-	v.index = idx
-	v.mu.Unlock()
+	videoCtl.mu.Lock()
+	videoCtl.index = idx
+	videoCtl.mu.Unlock()
 	_, err = idx.Write([]byte(recordIndexMagic))
 	return err
 }
 
 // path 返回当前录像文件路径
-func (v *VideoCtl) path() string {
-	if v.recorder == nil {
+func (videoCtl *VideoCtl) path() string {
+	if videoCtl.recorder == nil {
 		return ""
 	}
-	v.recorder.mu.Lock()
-	defer v.recorder.mu.Unlock()
-	return v.recorder.path
+	videoCtl.recorder.mu.Lock()
+	defer videoCtl.recorder.mu.Unlock()
+	return videoCtl.recorder.path
 }
 
 // writeRecordIndexSample 追加一条样本索引记录（pts/dts/flags/size）
-func (v *VideoCtl) writeRecordIndexSample(pts, dts int64, size int, keyFrame bool) error {
-	v.mu.Lock()
-	idx := v.index
-	v.mu.Unlock()
+func (videoCtl *VideoCtl) writeRecordIndexSample(pts, dts int64, size int, keyFrame bool) error {
+	videoCtl.mu.Lock()
+	idx := videoCtl.index
+	videoCtl.mu.Unlock()
 	if idx == nil {
 		return nil
 	}
@@ -400,19 +400,19 @@ func (v *VideoCtl) writeRecordIndexSample(pts, dts int64, size int, keyFrame boo
 	}
 	_, err := idx.Write(buf[:])
 	if err == nil {
-		v.mu.Lock()
-		v.idxCount++
-		v.mu.Unlock()
+		videoCtl.mu.Lock()
+		videoCtl.idxCount++
+		videoCtl.mu.Unlock()
 	}
 	return err
 }
 
 // closeRecordIndex 关闭分片索引文件
-func (v *VideoCtl) closeRecordIndex() error {
-	v.mu.Lock()
-	idx := v.index
-	v.index = nil
-	v.mu.Unlock()
+func (videoCtl *VideoCtl) closeRecordIndex() error {
+	videoCtl.mu.Lock()
+	idx := videoCtl.index
+	videoCtl.index = nil
+	videoCtl.mu.Unlock()
 	if idx == nil {
 		return nil
 	}
@@ -420,12 +420,12 @@ func (v *VideoCtl) closeRecordIndex() error {
 }
 
 // closeRecorder 关闭当前录像写入器与索引
-func (v *VideoCtl) closeRecorder() error {
-	v.mu.Lock()
-	rec := v.recorder
-	v.recorder = nil
-	v.mu.Unlock()
-	errA := v.closeRecordIndex()
+func (videoCtl *VideoCtl) closeRecorder() error {
+	videoCtl.mu.Lock()
+	rec := videoCtl.recorder
+	videoCtl.recorder = nil
+	videoCtl.mu.Unlock()
+	errA := videoCtl.closeRecordIndex()
 	if rec == nil {
 		return errA
 	}
@@ -437,74 +437,74 @@ func (v *VideoCtl) closeRecorder() error {
 }
 
 // BegenRecord 开始录像（原二进制拼写为 BegenRecord），format 支持 mp4/fmp4/flv/hls/raw。
-func (v *VideoCtl) BegenRecord(format string) error {
-	v.mu.Lock()
-	if v.closed {
-		v.mu.Unlock()
+func (videoCtl *VideoCtl) BegenRecord(format string) error {
+	videoCtl.mu.Lock()
+	if videoCtl.closed {
+		videoCtl.mu.Unlock()
 		return os.ErrClosed
 	}
-	if v.recorder != nil {
-		v.mu.Unlock()
+	if videoCtl.recorder != nil {
+		videoCtl.mu.Unlock()
 		return nil
 	}
-	v.mu.Unlock()
-	_, err := v.CreateFileFn(format)
+	videoCtl.mu.Unlock()
+	_, err := videoCtl.CreateFileFn(format)
 	return err
 }
 
 // EndRecord 结束当前录像并落盘索引
-func (v *VideoCtl) EndRecord() error {
-	err := v.closeRecorder()
-	Config().UpdateState(v.UUID, VideoStateIdle)
+func (videoCtl *VideoCtl) EndRecord() error {
+	err := videoCtl.closeRecorder()
+	Config().UpdateState(videoCtl.UUID, VideoStateIdle)
 	return err
 }
 
 // RecordCut 手动切分录像分片，返回新文件路径
-func (v *VideoCtl) RecordCut(format string) (string, error) {
-	v.mu.Lock()
-	if v.recorder == nil {
-		v.mu.Unlock()
+func (videoCtl *VideoCtl) RecordCut(format string) (string, error) {
+	videoCtl.mu.Lock()
+	if videoCtl.recorder == nil {
+		videoCtl.mu.Unlock()
 		return "", nil
 	}
-	v.mu.Unlock()
-	old := v.getFileName(format, time.Now())
-	if err := v.closeRecorder(); err != nil {
+	videoCtl.mu.Unlock()
+	old := videoCtl.getFileName(format, time.Now())
+	if err := videoCtl.closeRecorder(); err != nil {
 		return "", err
 	}
-	w, err := v.CreateFileFn(format)
+	value, err := videoCtl.CreateFileFn(format)
 	if err != nil {
 		return "", err
 	}
-	v.mu.Lock()
-	v.recorder = w
-	v.mu.Unlock()
+	videoCtl.mu.Lock()
+	videoCtl.recorder = value
+	videoCtl.mu.Unlock()
 	return old, nil
 }
 
 // RecordWrite 写入一条 ES 样本（含时间戳与帧类型），落盘并更新统计。
-func (v *VideoCtl) RecordWrite(payload []byte, pts, dts int64, keyFrame bool) (int, error) {
-	v.mu.Lock()
-	rec := v.recorder
-	v.mu.Unlock()
+func (videoCtl *VideoCtl) RecordWrite(payload []byte, pts, dts int64, keyFrame bool) (int, error) {
+	videoCtl.mu.Lock()
+	rec := videoCtl.recorder
+	videoCtl.mu.Unlock()
 	if rec == nil || len(payload) == 0 {
 		return 0, nil
 	}
 	frame := encodeFrame(payload, pts, dts, keyFrame)
-	n, _, err := rec.Write(frame)
+	value, _, err := rec.Write(frame)
 	if err != nil {
-		return n, err
+		return value, err
 	}
-	if err = v.writeRecordIndexSample(pts, dts, len(payload), keyFrame); err != nil {
-		return n, err
+	if err = videoCtl.writeRecordIndexSample(pts, dts, len(payload), keyFrame); err != nil {
+		return value, err
 	}
-	v.mu.Lock()
-	v.frames++
-	v.bytes += uint64(len(payload))
-	v.lastPTS = pts
-	frames, size := v.frames, v.bytes
-	v.mu.Unlock()
-	Config().UpdateVideoData(v.UUID, v.Codec, 0, 0, frames, size)
-	return n, nil
+	videoCtl.mu.Lock()
+	videoCtl.frames++
+	videoCtl.bytes += uint64(len(payload))
+	videoCtl.lastPTS = pts
+	frames, size := videoCtl.frames, videoCtl.bytes
+	videoCtl.mu.Unlock()
+	Config().UpdateVideoData(videoCtl.UUID, videoCtl.Codec, 0, 0, frames, size)
+	return value, nil
 }
 
 // encodeFrame 组装 [len 4B][pts 8B][dts 8B][flags 1B][payload] 帧结构
@@ -521,11 +521,11 @@ func encodeFrame(payload []byte, pts, dts int64, keyFrame bool) []byte {
 }
 
 // updateAnalysisCodec 按当前编码刷新分析器的解码配置
-func (v *VideoCtl) updateAnalysisCodec(codec string) {
-	v.mu.Lock()
-	v.Codec = codec
-	sink := v.analyzer
-	v.mu.Unlock()
+func (videoCtl *VideoCtl) updateAnalysisCodec(codec string) {
+	videoCtl.mu.Lock()
+	videoCtl.Codec = codec
+	sink := videoCtl.analyzer
+	videoCtl.mu.Unlock()
 	if sink == nil {
 		return
 	}
@@ -535,14 +535,14 @@ func (v *VideoCtl) updateAnalysisCodec(codec string) {
 }
 
 // runtimeEvent 上报一条分析告警事件（写入 models.VideoAlarmRecords）
-func (v *VideoCtl) runtimeEvent(level int, message, imagePath string) error {
+func (videoCtl *VideoCtl) runtimeEvent(level int, message, imagePath string) error {
 	rec := &models.VideoAlarmRecords{
-		AlarmName:     v.Name,
-		DeviceUuid:    v.UUID,
-		ProjectUuid:   v.Project,
-		DeviceName:    v.Name,
-		DataUuid:      v.UUID,
-		ModelDataUuid: v.Name,
+		AlarmName:     videoCtl.Name,
+		DeviceUuid:    videoCtl.UUID,
+		ProjectUuid:   videoCtl.Project,
+		DeviceName:    videoCtl.Name,
+		DataUuid:      videoCtl.UUID,
+		ModelDataUuid: videoCtl.Name,
 		HappenTime:    time.Now(),
 		AlarmLevel:    level,
 		AlarmMessage:  message,
@@ -552,18 +552,18 @@ func (v *VideoCtl) runtimeEvent(level int, message, imagePath string) error {
 }
 
 // drainEvents 消费事件通道，逐条写库
-func (v *VideoCtl) drainEvents() {
-	for ev := range v.eventCh {
-		_ = v.runtimeEvent(ev.Level, ev.Message, ev.ImagePath)
+func (videoCtl *VideoCtl) drainEvents() {
+	for ev := range videoCtl.eventCh {
+		_ = videoCtl.runtimeEvent(ev.Level, ev.Message, ev.ImagePath)
 	}
 }
 
 // EmitEvent 投递告警事件到异步写库队列
-func (v *VideoCtl) EmitEvent(ev AlarmEvent) {
-	v.mu.Lock()
-	ch := v.eventCh
-	closed := v.closed
-	v.mu.Unlock()
+func (videoCtl *VideoCtl) EmitEvent(ev AlarmEvent) {
+	videoCtl.mu.Lock()
+	ch := videoCtl.eventCh
+	closed := videoCtl.closed
+	videoCtl.mu.Unlock()
 	if closed || ch == nil {
 		return
 	}
@@ -574,10 +574,10 @@ func (v *VideoCtl) EmitEvent(ev AlarmEvent) {
 }
 
 // AttachAnalyzer 绑定分析器
-func (v *VideoCtl) AttachAnalyzer(sink AnalyzerSink) {
-	v.mu.Lock()
-	v.analyzer = sink
-	v.mu.Unlock()
+func (videoCtl *VideoCtl) AttachAnalyzer(sink AnalyzerSink) {
+	videoCtl.mu.Lock()
+	videoCtl.analyzer = sink
+	videoCtl.mu.Unlock()
 }
 
 // LocalCamera 本地摄像头描述
@@ -588,7 +588,7 @@ type LocalCamera struct {
 }
 
 // videoReconnect 断流重连循环：按 backoff 重试直到成功或服务关闭。
-func (v *VideoCtl) videoReconnect(maxRetry int) error {
+func (videoCtl *VideoCtl) videoReconnect(maxRetry int) error {
 	delay := time.Second
 	for i := 0; i < maxRetry; i++ {
 		select {
@@ -596,15 +596,15 @@ func (v *VideoCtl) videoReconnect(maxRetry int) error {
 			return ErrServerStopped
 		default:
 		}
-		v.mu.Lock()
-		url := v.URL
-		closed := v.closed
-		v.mu.Unlock()
+		videoCtl.mu.Lock()
+		url := videoCtl.URL
+		closed := videoCtl.closed
+		videoCtl.mu.Unlock()
 		if closed {
 			return os.ErrClosed
 		}
 		if url != "" {
-			Config().UpdatePthreadState(v.UUID, 1)
+			Config().UpdatePthreadState(videoCtl.UUID, 1)
 			return nil
 		}
 		select {
@@ -616,22 +616,22 @@ func (v *VideoCtl) videoReconnect(maxRetry int) error {
 			delay *= 2
 		}
 	}
-	Config().UpdatePthreadState(v.UUID, 2)
+	Config().UpdatePthreadState(videoCtl.UUID, 2)
 	return ErrNoStream
 }
 
 // localCameraGather 从本地摄像头采集帧并写入录像与分析链路
-func (v *VideoCtl) localCameraGather(cam LocalCamera, frames int) error {
-	v.mu.Lock()
-	if v.closed {
-		v.mu.Unlock()
+func (videoCtl *VideoCtl) localCameraGather(cam LocalCamera, frames int) error {
+	videoCtl.mu.Lock()
+	if videoCtl.closed {
+		videoCtl.mu.Unlock()
 		return os.ErrClosed
 	}
-	v.URL = cam.URL
-	if v.Name == "" {
-		v.Name = cam.Name
+	videoCtl.URL = cam.URL
+	if videoCtl.Name == "" {
+		videoCtl.Name = cam.Name
 	}
-	v.mu.Unlock()
+	videoCtl.mu.Unlock()
 	var lastErr error
 	for i := 0; i < frames; i++ {
 		select {
@@ -641,18 +641,18 @@ func (v *VideoCtl) localCameraGather(cam LocalCamera, frames int) error {
 		}
 		payload := localCameraFrame(cam, i)
 		if len(payload) > 0 {
-			v.mu.Lock()
-			v.lastFrame = append(v.lastFrame[:0], payload...)
-			v.mu.Unlock()
+			videoCtl.mu.Lock()
+			videoCtl.lastFrame = append(videoCtl.lastFrame[:0], payload...)
+			videoCtl.mu.Unlock()
 		}
 		pts := int64(i) * 40
-		if _, err := v.RecordWrite(payload, pts, pts, i%30 == 0); err != nil {
+		if _, err := videoCtl.RecordWrite(payload, pts, pts, i%30 == 0); err != nil {
 			lastErr = err
 			break
 		}
-		v.mu.Lock()
-		sink := v.analyzer
-		v.mu.Unlock()
+		videoCtl.mu.Lock()
+		sink := videoCtl.analyzer
+		videoCtl.mu.Unlock()
 		if sink != nil {
 			sink.Submit(payload, pts)
 		}
@@ -679,30 +679,30 @@ func localCameraFrame(cam LocalCamera, idx int) []byte {
 }
 
 // VideoGatherPthread 视频采集线程主循环：读流 -> 录制 -> 分析 -> 状态上报。
-func (v *VideoCtl) VideoGatherPthread() {
-	defer v.lifecycle.Done()
-	defer Config().UpdatePthreadState(v.UUID, VideoStateClosed)
-	v.mu.Lock()
-	rawURL := strings.TrimSpace(v.URL)
+func (videoCtl *VideoCtl) VideoGatherPthread() {
+	defer videoCtl.lifecycle.Done()
+	defer Config().UpdatePthreadState(videoCtl.UUID, VideoStateClosed)
+	videoCtl.mu.Lock()
+	rawURL := strings.TrimSpace(videoCtl.URL)
 	streamURL := strings.ToLower(rawURL)
-	v.mu.Unlock()
+	videoCtl.mu.Unlock()
 	if strings.HasPrefix(streamURL, "rtsp://") {
 		delay := time.Second
 		for {
-			v.mu.Lock()
-			closed := v.closed
-			v.mu.Unlock()
+			videoCtl.mu.Lock()
+			closed := videoCtl.closed
+			videoCtl.mu.Unlock()
 			if closed {
 				return
 			}
-			if err := v.rtspGather(); err == nil {
+			if err := videoCtl.rtspGather(); err == nil {
 				return
 			}
-			Config().UpdatePthreadState(v.UUID, VideoStateError)
+			Config().UpdatePthreadState(videoCtl.UUID, VideoStateError)
 			select {
 			case <-closeChan:
 				return
-			case <-v.done:
+			case <-videoCtl.done:
 				return
 			case <-time.After(delay):
 			}
@@ -719,7 +719,7 @@ func (v *VideoCtl) VideoGatherPthread() {
 			}
 		}
 		if !ok {
-			Config().UpdatePthreadState(v.UUID, VideoStateError)
+			Config().UpdatePthreadState(videoCtl.UUID, VideoStateError)
 			return
 		}
 		ticker := time.NewTicker(40 * time.Millisecond)
@@ -728,16 +728,16 @@ func (v *VideoCtl) VideoGatherPthread() {
 			select {
 			case <-closeChan:
 				return
-			case <-v.done:
+			case <-videoCtl.done:
 				return
 			case <-ticker.C:
-				v.mu.Lock()
-				closed := v.closed
-				v.mu.Unlock()
+				videoCtl.mu.Lock()
+				closed := videoCtl.closed
+				videoCtl.mu.Unlock()
 				if closed {
 					return
 				}
-				_ = v.localCameraGather(cam, 1)
+				_ = videoCtl.localCameraGather(cam, 1)
 			}
 		}
 	}
@@ -747,32 +747,32 @@ func (v *VideoCtl) VideoGatherPthread() {
 		select {
 		case <-closeChan:
 			return
-		case <-v.done:
+		case <-videoCtl.done:
 			return
 		case <-ticker.C:
-			v.mu.Lock()
-			closed := v.closed
-			rec := v.recorder
-			sink := v.analyzer
-			v.mu.Unlock()
+			videoCtl.mu.Lock()
+			closed := videoCtl.closed
+			rec := videoCtl.recorder
+			sink := videoCtl.analyzer
+			videoCtl.mu.Unlock()
 			if closed {
 				return
 			}
 			if rec != nil && sink != nil {
-				Config().UpdateVideoData(v.UUID, v.Codec, 0, 0, atomicLoad(&v.frames), atomicLoad(&v.bytes))
+				Config().UpdateVideoData(videoCtl.UUID, videoCtl.Codec, 0, 0, atomicLoad(&videoCtl.frames), atomicLoad(&videoCtl.bytes))
 			}
 		}
 	}
 }
 
 // WebRTCPthread WebRTC 转发线程：从端口池分配 UDP 端口并维持转发会话。
-func (v *VideoCtl) WebRTCPthread(portCh chan int) {
+func (videoCtl *VideoCtl) WebRTCPthread(portCh chan int) {
 	cfg := Config()
 	for {
 		select {
 		case <-closeChan:
 			return
-		case <-v.done:
+		case <-videoCtl.done:
 			return
 		case portCh <- nextWebRTCPort(cfg):
 		}
@@ -794,20 +794,20 @@ func nextWebRTCPort(cfg *ConfigST) int {
 }
 
 // newDoneChan 返回控制块的退出通道
-func (v *VideoCtl) newDoneChan() chan struct{} {
-	v.mu.Lock()
-	defer v.mu.Unlock()
-	if v.done == nil {
-		v.done = make(chan struct{})
+func (videoCtl *VideoCtl) newDoneChan() chan struct{} {
+	videoCtl.mu.Lock()
+	defer videoCtl.mu.Unlock()
+	if videoCtl.done == nil {
+		videoCtl.done = make(chan struct{})
 	}
-	return v.done
+	return videoCtl.done
 }
 
 // SetDoneChan 设置退出通道
-func (v *VideoCtl) SetDoneChan(ch chan struct{}) {
-	v.mu.Lock()
-	v.done = ch
-	v.mu.Unlock()
+func (videoCtl *VideoCtl) SetDoneChan(ch chan struct{}) {
+	videoCtl.mu.Lock()
+	videoCtl.done = ch
+	videoCtl.mu.Unlock()
 }
 
 var _ = os.Stat

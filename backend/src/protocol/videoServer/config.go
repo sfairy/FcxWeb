@@ -137,7 +137,7 @@ func LoadConfig() {
 
 // readConfigFile 读取并解析服务端配置文件
 func readConfigFile(path string) (*ConfigST, error) {
-	b, err := os.ReadFile(path)
+	content, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
@@ -155,7 +155,7 @@ func readConfigFile(path string) (*ConfigST, error) {
 			Analysis      []AnalysisModelItem `json:"analysis_models"`
 		} `json:"server"`
 	}
-	if err = json.Unmarshal(b, &raw); err != nil {
+	if err = json.Unmarshal(content, &raw); err != nil {
 		return nil, err
 	}
 	cfg := defaultConfig()
@@ -210,74 +210,74 @@ func Config() *ConfigST {
 }
 
 // GetICEServers 返回 ICE 服务器列表副本
-func (c *ConfigST) GetICEServers() []ICEServer {
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-	out := make([]ICEServer, len(c.ICEList))
-	copy(out, c.ICEList)
+func (configST *ConfigST) GetICEServers() []ICEServer {
+	configST.mu.RLock()
+	defer configST.mu.RUnlock()
+	out := make([]ICEServer, len(configST.ICEList))
+	copy(out, configST.ICEList)
 	return out
 }
 
 // GetICEUsername 返回 ICE 用户名
-func (c *ConfigST) GetICEUsername() string {
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-	return c.ICEUser
+func (configST *ConfigST) GetICEUsername() string {
+	configST.mu.RLock()
+	defer configST.mu.RUnlock()
+	return configST.ICEUser
 }
 
 // GetICECredential 返回 ICE 凭据
-func (c *ConfigST) GetICECredential() string {
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-	return c.ICECred
+func (configST *ConfigST) GetICECredential() string {
+	configST.mu.RLock()
+	defer configST.mu.RUnlock()
+	return configST.ICECred
 }
 
 // GetWebRTCPortMin 返回 WebRTC UDP 端口下界
-func (c *ConfigST) GetWebRTCPortMin() int {
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-	return c.PortMin
+func (configST *ConfigST) GetWebRTCPortMin() int {
+	configST.mu.RLock()
+	defer configST.mu.RUnlock()
+	return configST.PortMin
 }
 
 // GetWebRTCPortMax 返回 WebRTC UDP 端口上界
-func (c *ConfigST) GetWebRTCPortMax() int {
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-	return c.PortMax
+func (configST *ConfigST) GetWebRTCPortMax() int {
+	configST.mu.RLock()
+	defer configST.mu.RUnlock()
+	return configST.PortMax
 }
 
 // GetState 返回当前活跃流数量与调试开关
-func (c *ConfigST) GetState() (int, bool) {
-	c.streamsMu.Lock()
-	n := len(c.streams)
-	c.streamsMu.Unlock()
-	c.mu.RLock()
-	debug := c.Debug
-	c.mu.RUnlock()
-	return n, debug
+func (configST *ConfigST) GetState() (int, bool) {
+	configST.streamsMu.Lock()
+	count := len(configST.streams)
+	configST.streamsMu.Unlock()
+	configST.mu.RLock()
+	debug := configST.Debug
+	configST.mu.RUnlock()
+	return count, debug
 }
 
 // UpdateState 更新指定流的状态码
-func (c *ConfigST) UpdateState(uuid string, state int) {
-	c.streamsMu.Lock()
-	defer c.streamsMu.Unlock()
-	if c.streams == nil {
-		c.streams = map[string]*StreamST{}
+func (configST *ConfigST) UpdateState(uuid string, state int) {
+	configST.streamsMu.Lock()
+	defer configST.streamsMu.Unlock()
+	if configST.streams == nil {
+		configST.streams = map[string]*StreamST{}
 	}
-	st, ok := c.streams[uuid]
+	st, ok := configST.streams[uuid]
 	if !ok {
 		st = &StreamST{UUID: uuid}
-		c.streams[uuid] = st
+		configST.streams[uuid] = st
 	}
 	st.State = state
 	st.Updated = time.Now().Unix()
 }
 
 // GetVideoState 返回指定流的视频状态码
-func (c *ConfigST) GetVideoState(uuid string) int {
-	c.streamsMu.Lock()
-	st, ok := c.streams[uuid]
-	c.streamsMu.Unlock()
+func (configST *ConfigST) GetVideoState(uuid string) int {
+	configST.streamsMu.Lock()
+	st, ok := configST.streams[uuid]
+	configST.streamsMu.Unlock()
 	if !ok {
 		return VideoStateClosed
 	}
@@ -288,16 +288,16 @@ func (c *ConfigST) GetVideoState(uuid string) int {
 }
 
 // UpdateVideoData 更新指定流的码流参数（编码、分辨率、帧数、字节数）
-func (c *ConfigST) UpdateVideoData(uuid, codec string, width, height int, frames, size uint64) {
-	c.streamsMu.Lock()
-	defer c.streamsMu.Unlock()
-	if c.streams == nil {
-		c.streams = map[string]*StreamST{}
+func (configST *ConfigST) UpdateVideoData(uuid, codec string, width, height int, frames, size uint64) {
+	configST.streamsMu.Lock()
+	defer configST.streamsMu.Unlock()
+	if configST.streams == nil {
+		configST.streams = map[string]*StreamST{}
 	}
-	st, ok := c.streams[uuid]
+	st, ok := configST.streams[uuid]
 	if !ok {
 		st = &StreamST{UUID: uuid}
-		c.streams[uuid] = st
+		configST.streams[uuid] = st
 	}
 	if codec != "" {
 		st.Codec = codec
@@ -310,29 +310,29 @@ func (c *ConfigST) UpdateVideoData(uuid, codec string, width, height int, frames
 }
 
 // UpdatePthreadState 更新指定流采集线程的运行状态
-func (c *ConfigST) UpdatePthreadState(uuid string, state int) {
-	c.streamsMu.Lock()
-	defer c.streamsMu.Unlock()
-	if c.streams == nil {
-		c.streams = map[string]*StreamST{}
+func (configST *ConfigST) UpdatePthreadState(uuid string, state int) {
+	configST.streamsMu.Lock()
+	defer configST.streamsMu.Unlock()
+	if configST.streams == nil {
+		configST.streams = map[string]*StreamST{}
 	}
-	st, ok := c.streams[uuid]
+	st, ok := configST.streams[uuid]
 	if !ok {
 		st = &StreamST{UUID: uuid}
-		c.streams[uuid] = st
+		configST.streams[uuid] = st
 	}
 	st.PthreadSt = state
 	st.Updated = time.Now().Unix()
 }
 
 // AddLocalStream 注册一路本地流；重名时复用既有 UUID。
-func (c *ConfigST) AddLocalStream(name, url, codec string) *StreamST {
-	c.streamsMu.Lock()
-	defer c.streamsMu.Unlock()
-	if c.streams == nil {
-		c.streams = map[string]*StreamST{}
+func (configST *ConfigST) AddLocalStream(name, url, codec string) *StreamST {
+	configST.streamsMu.Lock()
+	defer configST.streamsMu.Unlock()
+	if configST.streams == nil {
+		configST.streams = map[string]*StreamST{}
 	}
-	for _, st := range c.streams {
+	for _, st := range configST.streams {
 		if st.Name == name {
 			st.URL = url
 			if codec != "" {
@@ -351,23 +351,23 @@ func (c *ConfigST) AddLocalStream(name, url, codec string) *StreamST {
 		State:   VideoStateIdle,
 		Updated: time.Now().Unix(),
 	}
-	c.streams[st.UUID] = st
+	configST.streams[st.UUID] = st
 	return st
 }
 
 // FindByUUID 按 UUID 查找流
-func (c *ConfigST) FindByUUID(uuid string) (*StreamST, bool) {
-	c.streamsMu.Lock()
-	st, ok := c.streams[uuid]
-	c.streamsMu.Unlock()
+func (configST *ConfigST) FindByUUID(uuid string) (*StreamST, bool) {
+	configST.streamsMu.Lock()
+	st, ok := configST.streams[uuid]
+	configST.streamsMu.Unlock()
 	return st, ok
 }
 
 // FindByName 按名称查找流
-func (c *ConfigST) FindByName(name string) (*StreamST, bool) {
-	c.streamsMu.Lock()
-	defer c.streamsMu.Unlock()
-	for _, st := range c.streams {
+func (configST *ConfigST) FindByName(name string) (*StreamST, bool) {
+	configST.streamsMu.Lock()
+	defer configST.streamsMu.Unlock()
+	for _, st := range configST.streams {
 		if st.Name == name {
 			return st, true
 		}
@@ -376,7 +376,7 @@ func (c *ConfigST) FindByName(name string) (*StreamST, bool) {
 }
 
 // Ext 返回文件扩展名（不含点号），路径为空时返回默认容器格式。
-func (c *ConfigST) Ext(format string) string {
+func (configST *ConfigST) Ext(format string) string {
 	switch normalizeFormat(format) {
 	case "flv":
 		return "flv"
@@ -392,70 +392,70 @@ func (c *ConfigST) Ext(format string) string {
 }
 
 // CoGe 返回指定格式的录像子目录名（convert/get）
-func (c *ConfigST) CoGe(format string) string {
+func (configST *ConfigST) CoGe(format string) string {
 	return normalizeFormat(format)
 }
 
 // ClAd 追加一条录像文件路径索引
-func (c *ConfigST) ClAd(uuid, format, path string) {
-	c.recordMu.Lock()
-	defer c.recordMu.Unlock()
-	if c.recordFiles == nil {
-		c.recordFiles = map[string][]string{}
+func (configST *ConfigST) ClAd(uuid, format, path string) {
+	configST.recordMu.Lock()
+	defer configST.recordMu.Unlock()
+	if configST.recordFiles == nil {
+		configST.recordFiles = map[string][]string{}
 	}
 	key := uuid + "|" + normalizeFormat(format)
-	c.recordFiles[key] = append(c.recordFiles[key], path)
+	configST.recordFiles[key] = append(configST.recordFiles[key], path)
 }
 
 // ClDe 从索引中删除指定录像文件路径
-func (c *ConfigST) ClDe(uuid, format, path string) {
-	c.recordMu.Lock()
-	defer c.recordMu.Unlock()
+func (configST *ConfigST) ClDe(uuid, format, path string) {
+	configST.recordMu.Lock()
+	defer configST.recordMu.Unlock()
 	key := uuid + "|" + normalizeFormat(format)
-	list := c.recordFiles[key]
+	list := configST.recordFiles[key]
 	out := list[:0:0]
-	for _, p := range list {
-		if p != path {
-			out = append(out, p)
+	for _, value := range list {
+		if value != path {
+			out = append(out, value)
 		}
 	}
 	if len(out) == 0 {
-		delete(c.recordFiles, key)
+		delete(configST.recordFiles, key)
 		return
 	}
-	c.recordFiles[key] = out
+	configST.recordFiles[key] = out
 }
 
 // cast 统一格式化录像格式字符串
-func (c *ConfigST) cast(format string) string {
+func (configST *ConfigST) cast(format string) string {
 	return normalizeFormat(format)
 }
 
 // coAd 将录像文件加入索引（内部别名）
-func (c *ConfigST) coAd(uuid, format, path string) {
-	c.ClAd(uuid, format, path)
+func (configST *ConfigST) coAd(uuid, format, path string) {
+	configST.ClAd(uuid, format, path)
 }
 
 // Read 读取最多 len(p) 字节到缓冲区，返回读取字节数。
-func (w *FileWriter) Read(p []byte) (int, error) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	if w.closed || w.f == nil {
+func (fileWriter *FileWriter) Read(payload []byte) (int, error) {
+	fileWriter.mu.Lock()
+	defer fileWriter.mu.Unlock()
+	if fileWriter.closed || fileWriter.f == nil {
 		return 0, os.ErrClosed
 	}
-	n, err := w.f.Read(p)
-	w.offset += int64(n)
-	return n, err
+	value, err := fileWriter.f.Read(payload)
+	fileWriter.offset += int64(value)
+	return value, err
 }
 
 // UpdateRecordData 更新指定流的录像统计（起始时间、字节数、分片数）
-func (c *ConfigST) UpdateRecordData(uuid string, bytes uint64, segments int, started int64) {
-	c.recordMu.Lock()
-	defer c.recordMu.Unlock()
-	if c.recordFiles == nil {
-		c.recordFiles = map[string][]string{}
+func (configST *ConfigST) UpdateRecordData(uuid string, bytes uint64, segments int, started int64) {
+	configST.recordMu.Lock()
+	defer configST.recordMu.Unlock()
+	if configST.recordFiles == nil {
+		configST.recordFiles = map[string][]string{}
 	}
-	c.recordFiles[uuid+"|meta"] = []string{
+	configST.recordFiles[uuid+"|meta"] = []string{
 		httpFormatInt(bytes),
 		httpFormatInt(uint64(segments)),
 		httpFormatInt(uint64(started)),
@@ -463,55 +463,55 @@ func (c *ConfigST) UpdateRecordData(uuid string, bytes uint64, segments int, sta
 }
 
 // UpdateAnalysisModelNames 覆盖指定流的分析模型名称集合
-func (c *ConfigST) UpdateAnalysisModelNames(uuid string, names []string) {
-	c.streamsMu.Lock()
-	if c.streams == nil {
-		c.streams = map[string]*StreamST{}
+func (configST *ConfigST) UpdateAnalysisModelNames(uuid string, names []string) {
+	configST.streamsMu.Lock()
+	if configST.streams == nil {
+		configST.streams = map[string]*StreamST{}
 	}
-	st, ok := c.streams[uuid]
+	st, ok := configST.streams[uuid]
 	if !ok {
 		st = &StreamST{UUID: uuid}
-		c.streams[uuid] = st
+		configST.streams[uuid] = st
 	}
 	st.Name = joinNames(names)
-	c.streamsMu.Unlock()
+	configST.streamsMu.Unlock()
 
-	c.mu.Lock()
+	configST.mu.Lock()
 	models := make([]AnalysisModelItem, 0, len(names))
-	for _, n := range names {
-		models = append(models, AnalysisModelItem{Name: n, Enabled: true})
+	for _, value := range names {
+		models = append(models, AnalysisModelItem{Name: value, Enabled: true})
 	}
-	c.Analysis = models
-	c.mu.Unlock()
+	configST.Analysis = models
+	configST.mu.Unlock()
 }
 
 // StreamHLSAdd 记录一个 HLS 分片
-func (c *ConfigST) StreamHLSAdd(uuid, segment string) {
-	c.hlsMu.Lock()
-	defer c.hlsMu.Unlock()
-	if c.hlsIndex == nil {
-		c.hlsIndex = map[string][]string{}
+func (configST *ConfigST) StreamHLSAdd(uuid, segment string) {
+	configST.hlsMu.Lock()
+	defer configST.hlsMu.Unlock()
+	if configST.hlsIndex == nil {
+		configST.hlsIndex = map[string][]string{}
 	}
-	c.hlsIndex[uuid] = append(c.hlsIndex[uuid], segment)
+	configST.hlsIndex[uuid] = append(configST.hlsIndex[uuid], segment)
 }
 
 // StreamHLSTS 返回 HLS 当前时间戳（毫秒）
-func (c *ConfigST) StreamHLSTS() int64 {
+func (configST *ConfigST) StreamHLSTS() int64 {
 	return time.Now().UnixMilli()
 }
 
 // StreamHLSFlush 清空并返回指定流的全部分片
-func (c *ConfigST) StreamHLSFlush(uuid string) []string {
-	c.hlsMu.Lock()
-	defer c.hlsMu.Unlock()
-	list := c.hlsIndex[uuid]
-	delete(c.hlsIndex, uuid)
+func (configST *ConfigST) StreamHLSFlush(uuid string) []string {
+	configST.hlsMu.Lock()
+	defer configST.hlsMu.Unlock()
+	list := configST.hlsIndex[uuid]
+	delete(configST.hlsIndex, uuid)
 	return list
 }
 
 // StreamHLSm3u8 依据分片列表生成 m3u8 播放列表内容
-func (c *ConfigST) StreamHLSm3u8(uuid string, segmentDur int) string {
-	segs := c.StreamHLSFlush(uuid)
+func (configST *ConfigST) StreamHLSm3u8(uuid string, segmentDur int) string {
+	segs := configST.StreamHLSFlush(uuid)
 	if segmentDur <= 0 {
 		segmentDur = 2
 	}
@@ -519,11 +519,11 @@ func (c *ConfigST) StreamHLSm3u8(uuid string, segmentDur int) string {
 	buf = append(buf, []byte("#EXT-X-TARGETDURATION:")...)
 	buf = append(buf, []byte(httpFormatInt(uint64(segmentDur)))...)
 	buf = append(buf, '\n')
-	for _, s := range segs {
+	for _, value := range segs {
 		buf = append(buf, []byte("#EXTINF:")...)
 		buf = append(buf, []byte(httpFormatFloat(segmentDur))...)
 		buf = append(buf, ',')
-		buf = append(buf, s...)
+		buf = append(buf, value...)
 		buf = append(buf, '\n')
 	}
 	buf = append(buf, "#EXT-X-ENDLIST\n"...)
@@ -537,86 +537,86 @@ func NewFileWriter(path string, maxSlice int64) (*FileWriter, error) {
 			return nil, err
 		}
 	}
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
 	if err != nil {
 		return nil, err
 	}
 	if maxSlice <= 0 {
 		maxSlice = defaultSliceSize
 	}
-	info, err := f.Stat()
+	info, err := file.Stat()
 	if err != nil {
-		_ = f.Close()
+		_ = file.Close()
 		return nil, err
 	}
-	return &FileWriter{path: path, f: f, size: info.Size(), maxSlice: maxSlice}, nil
+	return &FileWriter{path: path, f: file, size: info.Size(), maxSlice: maxSlice}, nil
 }
 
 // Write 写入数据；超过切片上限时自动滚动新文件并返回新路径（无滚动返回空串）
-func (w *FileWriter) Write(p []byte) (int, string, error) {
-	if w == nil {
+func (fileWriter *FileWriter) Write(payload []byte) (int, string, error) {
+	if fileWriter == nil {
 		return 0, "", os.ErrClosed
 	}
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	if w.closed || w.f == nil {
+	fileWriter.mu.Lock()
+	defer fileWriter.mu.Unlock()
+	if fileWriter.closed || fileWriter.f == nil {
 		return 0, "", os.ErrClosed
 	}
-	if w.maxSlice > 0 && w.size > 0 && w.size+int64(len(p)) > w.maxSlice {
-		if err := w.rotate(); err != nil {
+	if fileWriter.maxSlice > 0 && fileWriter.size > 0 && fileWriter.size+int64(len(payload)) > fileWriter.maxSlice {
+		if err := fileWriter.rotate(); err != nil {
 			return 0, "", err
 		}
 	}
-	n, err := w.f.Write(p)
-	w.size += int64(n)
-	w.offset += int64(n)
-	return n, "", err
+	value, err := fileWriter.f.Write(payload)
+	fileWriter.size += int64(value)
+	fileWriter.offset += int64(value)
+	return value, "", err
 }
 
 // rotate 关闭当前文件并打开带序号的新文件
-func (w *FileWriter) rotate() error {
-	_ = w.f.Close()
-	next := rollFileName(w.path)
-	f, err := os.OpenFile(next, os.O_CREATE|os.O_WRONLY, 0o644)
+func (fileWriter *FileWriter) rotate() error {
+	_ = fileWriter.f.Close()
+	next := rollFileName(fileWriter.path)
+	file, err := os.OpenFile(next, os.O_CREATE|os.O_WRONLY, 0o644)
 	if err != nil {
 		return err
 	}
-	w.f = f
-	w.path = next
-	w.size = 0
-	w.offset = 0
+	fileWriter.f = file
+	fileWriter.path = next
+	fileWriter.size = 0
+	fileWriter.offset = 0
 	return nil
 }
 
 // Seek 相对当前位置偏移，返回新的绝对偏移
-func (w *FileWriter) Seek(offset int64, whence int) (int64, error) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	if w.closed || w.f == nil {
+func (fileWriter *FileWriter) Seek(offset int64, whence int) (int64, error) {
+	fileWriter.mu.Lock()
+	defer fileWriter.mu.Unlock()
+	if fileWriter.closed || fileWriter.f == nil {
 		return 0, os.ErrClosed
 	}
-	pos, err := w.f.Seek(offset, whence)
+	pos, err := fileWriter.f.Seek(offset, whence)
 	if err != nil {
 		return 0, err
 	}
-	w.offset = pos
+	fileWriter.offset = pos
 	return pos, nil
 }
 
 // Close 关闭文件并落盘
-func (w *FileWriter) Close() error {
-	if w == nil {
+func (fileWriter *FileWriter) Close() error {
+	if fileWriter == nil {
 		return nil
 	}
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	if w.closed || w.f == nil {
-		w.closed = true
+	fileWriter.mu.Lock()
+	defer fileWriter.mu.Unlock()
+	if fileWriter.closed || fileWriter.f == nil {
+		fileWriter.closed = true
 		return nil
 	}
-	w.closed = true
-	err := w.f.Sync()
-	if cerr := w.f.Close(); err == nil {
+	fileWriter.closed = true
+	err := fileWriter.f.Sync()
+	if cerr := fileWriter.f.Close(); err == nil {
 		err = cerr
 	}
 	return err
@@ -655,50 +655,50 @@ func normalizeFormat(format string) string {
 
 // pseudoUUID 生成本地伪 UUID（4-2-2-6 形式，非标准 v4）
 func pseudoUUID() string {
-	var b [16]byte
-	if _, err := rand.Read(b[:]); err != nil {
+	var items [16]byte
+	if _, err := rand.Read(items[:]); err != nil {
 		return "00000000-0000-0000-0000-000000000000"
 	}
-	h := hex.EncodeToString(b[:])
-	return h[0:8] + "-" + h[8:12] + "-" + h[12:16] + "-" + h[16:20] + "-" + h[20:32]
+	value := hex.EncodeToString(items[:])
+	return value[0:8] + "-" + value[8:12] + "-" + value[12:16] + "-" + value[16:20] + "-" + value[20:32]
 }
 
 // joinNames 用逗号连接名称切片
 func joinNames(names []string) string {
 	out := ""
-	for i, n := range names {
+	for i, value := range names {
 		if i > 0 {
 			out += ","
 		}
-		out += n
+		out += value
 	}
 	return out
 }
 
 // httpFormatInt 十进制整数字符串
-func httpFormatInt(v uint64) string {
-	if v == 0 {
+func httpFormatInt(count uint64) string {
+	if count == 0 {
 		return "0"
 	}
 	var buf [20]byte
 	i := len(buf)
-	for v > 0 {
+	for count > 0 {
 		i--
-		buf[i] = byte('0' + v%10)
-		v /= 10
+		buf[i] = byte('0' + count%10)
+		count /= 10
 	}
 	return string(buf[i:])
 }
 
 // httpFormatFloat 一位小数的十进制字符串
-func httpFormatFloat(v int) string {
-	return httpFormatInt(uint64(v)) + ".0"
+func httpFormatFloat(count int) string {
+	return httpFormatInt(uint64(count)) + ".0"
 }
 
 // configPath 返回配置文件绝对路径
 func configPath() string {
-	if p := os.Getenv("ISM_VIDEO_CONFIG"); p != "" {
-		return p
+	if value := os.Getenv("ISM_VIDEO_CONFIG"); value != "" {
+		return value
 	}
 	return filepath.Join(".", defaultConfigPath)
 }
@@ -714,28 +714,28 @@ func LocalDeviceSelector() []string {
 	for _, cam := range ListLocalCameras() {
 		out = append(out, cam.URL)
 	}
-	if p := defaultFFmpegPath(); p != "" {
-		out = append(out, "ffmpeg://"+p)
+	if value := defaultFFmpegPath(); value != "" {
+		out = append(out, "ffmpeg://"+value)
 	}
 	return out
 }
 
 // ReadAnalysisConfig 读取持久化的分析模型配置列表。
 func ReadAnalysisConfig() []AnalysisModelItem {
-	c := Config()
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-	out := make([]AnalysisModelItem, len(c.Analysis))
-	copy(out, c.Analysis)
+	value := Config()
+	value.mu.RLock()
+	defer value.mu.RUnlock()
+	out := make([]AnalysisModelItem, len(value.Analysis))
+	copy(out, value.Analysis)
 	return out
 }
 
 // UpdateAnalysisConfig 覆盖分析模型配置并回写配置文件。
 func UpdateAnalysisConfig(items []AnalysisModelItem) error {
-	c := Config()
-	c.mu.Lock()
-	c.Analysis = items
-	c.mu.Unlock()
+	value := Config()
+	value.mu.Lock()
+	value.Analysis = items
+	value.mu.Unlock()
 	return writeAnalysisConfig(items)
 }
 
@@ -746,8 +746,8 @@ func writeAnalysisConfig(items []AnalysisModelItem) error {
 		return err
 	}
 	var root map[string]any
-	if b, err := os.ReadFile(path); err == nil {
-		if err = json.Unmarshal(b, &root); err != nil {
+	if content, err := os.ReadFile(path); err == nil {
+		if err = json.Unmarshal(content, &root); err != nil {
 			return err
 		}
 	}
@@ -760,11 +760,11 @@ func writeAnalysisConfig(items []AnalysisModelItem) error {
 	}
 	srv["analysis_models"] = items
 	root["server"] = srv
-	b, err := json.MarshalIndent(root, "", "    ")
+	payload, err := json.MarshalIndent(root, "", "    ")
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(path, b, 0o644)
+	return os.WriteFile(path, payload, 0o644)
 }
 
 // defaultAnalysisConfig 返回内置的默认分析模型配置
@@ -791,13 +791,13 @@ func uploadedAnalysisModels() []string {
 		return nil
 	}
 	out := make([]string, 0, len(entries))
-	for _, e := range entries {
-		if e.IsDir() {
+	for _, value := range entries {
+		if value.IsDir() {
 			continue
 		}
-		switch strings.ToLower(filepath.Ext(e.Name())) {
+		switch strings.ToLower(filepath.Ext(value.Name())) {
 		case ".onnx", ".rknn", ".tmfile", ".pt":
-			out = append(out, filepath.Join(dir, e.Name()))
+			out = append(out, filepath.Join(dir, value.Name()))
 		}
 	}
 	return out
@@ -805,8 +805,8 @@ func uploadedAnalysisModels() []string {
 
 // hasEnabledAnalysisModels 判断是否存在已启用的分析模型
 func hasEnabledAnalysisModels() bool {
-	for _, m := range ReadAnalysisConfig() {
-		if m.Enabled {
+	for _, value := range ReadAnalysisConfig() {
+		if value.Enabled {
 			return true
 		}
 	}
@@ -816,20 +816,20 @@ func hasEnabledAnalysisModels() bool {
 // analysisRunnersForStream 返回指定流应启动的分析运行器集合
 func analysisRunnersForStream(uuid string) []*Analyzer {
 	var out []*Analyzer
-	for _, m := range ReadAnalysisConfig() {
-		if !m.Enabled {
+	for _, value := range ReadAnalysisConfig() {
+		if !value.Enabled {
 			continue
 		}
-		out = append(out, newVideoAnalyzer(uuid, m))
+		out = append(out, newVideoAnalyzer(uuid, value))
 	}
 	return out
 }
 
 // closeAnalysisRunners 关闭指定流的全部分析运行器
 func closeAnalysisRunners(uuid string) {
-	for _, a := range analysisRunnersForStream(uuid) {
-		if a.sink != nil {
-			_ = a.sink.Close()
+	for _, value := range analysisRunnersForStream(uuid) {
+		if value.sink != nil {
+			_ = value.sink.Close()
 		}
 	}
 }
@@ -873,10 +873,10 @@ func isChanClose(ch chan struct{}) bool {
 }
 
 // commonPrefixLen 返回两个字节串的最长公共前缀长度
-func commonPrefixLen(a, b []byte) int {
-	n := min(len(a), len(b))
+func commonPrefixLen(payload, payload2 []byte) int {
+	value := min(len(payload), len(payload2))
 	i := 0
-	for i < n && a[i] == b[i] {
+	for i < value && payload[i] == payload2[i] {
 		i++
 	}
 	return i
@@ -890,8 +890,8 @@ func loadInitialConfig() {
 
 // RecoverTempRecords 扫描并恢复上次异常退出遗留的临时录像文件。
 func RecoverTempRecords() []string {
-	c := Config()
-	root := c.RecordRoot
+	value := Config()
+	root := value.RecordRoot
 	if root == "" {
 		root = defaultRecordRoot
 	}
@@ -901,14 +901,14 @@ func RecoverTempRecords() []string {
 		return nil
 	}
 	out := make([]string, 0, len(entries))
-	for _, e := range entries {
-		if e.IsDir() || filepath.Ext(e.Name()) != ".tmp" {
+	for _, value2 := range entries {
+		if value2.IsDir() || filepath.Ext(value2.Name()) != ".tmp" {
 			continue
 		}
-		full := filepath.Join(dir, e.Name())
+		full := filepath.Join(dir, value2.Name())
 		if final, err := recoverTempRecord(full); err == nil {
 			out = append(out, final)
-			c.ClAd(streamUUIDFromTempName(e.Name()), "mp4", final)
+			value.ClAd(streamUUIDFromTempName(value2.Name()), "mp4", final)
 		}
 	}
 	return out
@@ -916,12 +916,12 @@ func RecoverTempRecords() []string {
 
 // recoverTempRecord 将 .tmp 临时录像修复为可用的 mp4，返回最终路径。
 func recoverTempRecord(tmpPath string) (string, error) {
-	b, err := os.ReadFile(tmpPath)
+	content, err := os.ReadFile(tmpPath)
 	if err != nil {
 		return "", err
 	}
 	final := strings.TrimSuffix(tmpPath, ".tmp") + ".mp4"
-	if err = finalizeRecoveredMP4(tmpPath, final, b); err != nil {
+	if err = finalizeRecoveredMP4(tmpPath, final, content); err != nil {
 		return "", err
 	}
 	return final, os.Remove(tmpPath)
@@ -939,22 +939,22 @@ func streamUUIDFromTempName(name string) string {
 
 // loadRecordIndex 读取指定录像文件的分片索引表。
 func loadRecordIndex(path string) ([]RecordIndexEntry, error) {
-	b, err := os.ReadFile(path)
+	content, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	if len(b) < 4 || string(b[:4]) != recordIndexMagic {
+	if len(content) < 4 || string(content[:4]) != recordIndexMagic {
 		return nil, ErrBadRecordIndex
 	}
-	body := b[4:]
-	n := len(body) / recordIndexEntry
-	out := make([]RecordIndexEntry, 0, n)
-	for i := 0; i < n; i++ {
-		e := body[i*recordIndexEntry : (i+1)*recordIndexEntry]
+	body := content[4:]
+	value := len(body) / recordIndexEntry
+	out := make([]RecordIndexEntry, 0, value)
+	for i := 0; i < value; i++ {
+		items := body[i*recordIndexEntry : (i+1)*recordIndexEntry]
 		out = append(out, RecordIndexEntry{
-			PTS:  getInt64(e[4:12]),
-			DTS:  getInt64(e[12:20]),
-			Size: int(getInt32(e[20:24])),
+			PTS:  getInt64(items[4:12]),
+			DTS:  getInt64(items[12:20]),
+			Size: int(getInt32(items[20:24])),
 		})
 	}
 	return out, nil
@@ -971,39 +971,39 @@ type RecordIndexEntry struct {
 func parseRecordFileSpan(path string) (time.Time, time.Time, bool) {
 	name := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
 	const layout = "20060102-150405"
-	t, err := time.ParseInLocation(layout, name, time.Local)
+	timestamp, err := time.ParseInLocation(layout, name, time.Local)
 	if err != nil {
 		return time.Time{}, time.Time{}, false
 	}
-	return t, t.Add(time.Second), true
+	return timestamp, timestamp.Add(time.Second), true
 }
 
 // parseRecordCodecConf 从 mp4 avcC/hvcC box 中解析编解码参数
-func parseRecordCodecConf(b []byte) (codec string, conf []byte, ok bool) {
-	if len(b) < 8 {
+func parseRecordCodecConf(payload []byte) (codec string, conf []byte, ok bool) {
+	if len(payload) < 8 {
 		return "", nil, false
 	}
 	for _, fourcc := range []string{"avcC", "hvcC"} {
-		if i := indexOf(b, []byte(fourcc)); i > 0 {
+		if i := indexOf(payload, []byte(fourcc)); i > 0 {
 			start := i + 4
-			if start >= len(b) {
+			if start >= len(payload) {
 				return "", nil, false
 			}
-			c := "h264"
+			text := "h264"
 			if fourcc == "hvcC" {
-				c = "h265"
+				text = "h265"
 			}
-			return c, b[start:], true
+			return text, payload[start:], true
 		}
 	}
 	return "", nil, false
 }
 
 // findRecordCodecConf 在 mp4 数据中定位 moov/trak 的 codec config 起始偏移
-func findRecordCodecConf(b []byte) (int, error) {
-	i := indexOf(b, []byte("avcC"))
+func findRecordCodecConf(payload []byte) (int, error) {
+	i := indexOf(payload, []byte("avcC"))
 	if i < 0 {
-		i = indexOf(b, []byte("hvcC"))
+		i = indexOf(payload, []byte("hvcC"))
 	}
 	if i < 0 {
 		return 0, ErrNoCodecConf
@@ -1018,11 +1018,11 @@ func findRecordCodecConf(b []byte) (int, error) {
 
 // readMP4CodecConf 从 mp4 文件读取编解码配置
 func readMP4CodecConf(path string) (string, []byte, error) {
-	b, err := os.ReadFile(path)
+	content, err := os.ReadFile(path)
 	if err != nil {
 		return "", nil, err
 	}
-	codec, conf, ok := parseRecordCodecConf(b)
+	codec, conf, ok := parseRecordCodecConf(content)
 	if !ok {
 		return "", nil, ErrNoCodecConf
 	}
@@ -1034,20 +1034,20 @@ func extractSPSPPS(conf []byte) [][]byte {
 	if len(conf) < 7 {
 		return nil
 	}
-	n := int(conf[5] & 0x1f)
-	out := make([][]byte, 0, n*2)
+	value := int(conf[5] & 0x1f)
+	out := make([][]byte, 0, value*2)
 	i := 6
 	for i < len(conf) {
-		l := int(conf[i])<<8 | int(conf[i+1])
+		value2 := int(conf[i])<<8 | int(conf[i+1])
 		i += 2
-		if l <= 0 || i+l > len(conf) {
+		if value2 <= 0 || i+value2 > len(conf) {
 			break
 		}
-		nal := conf[i : i+l]
+		nal := conf[i : i+value2]
 		if len(nal) > 0 && (nal[0]&0x1f) == 7 || (len(nal) > 0 && (nal[0]&0x1f) == 8) {
 			out = append(out, nal)
 		}
-		i += l
+		i += value2
 	}
 	return out
 }
@@ -1076,40 +1076,40 @@ func h265ParameterSets(vps, sps, pps []byte) []byte {
 }
 
 // annexbNALs 将 Annex-B 流切分为 NAL 单元列表
-func annexbNALs(b []byte) [][]byte {
+func annexbNALs(payload []byte) [][]byte {
 	var out [][]byte
 	i := 0
-	for i < len(b) {
-		start, codeLen := annexbStartCode(b, i)
+	for i < len(payload) {
+		start, codeLen := annexbStartCode(payload, i)
 		if start < 0 {
 			break
 		}
 		i = start + codeLen
-		j := i
-		for j < len(b) {
-			if s, _ := annexbStartCode(b, j); s >= 0 {
+		value := i
+		for value < len(payload) {
+			if value2, _ := annexbStartCode(payload, value); value2 >= 0 {
 				break
 			}
-			j++
+			value++
 		}
-		if j > i {
-			out = append(out, b[i:j])
+		if value > i {
+			out = append(out, payload[i:value])
 		}
-		i = j
+		i = value
 	}
 	return out
 }
 
 // annexbStartCode 在 off 处尝试匹配 3/4 字节起始码，返回偏移与码长
-func annexbStartCode(b []byte, off int) (int, int) {
-	if off+3 > len(b) {
+func annexbStartCode(payload []byte, off int) (int, int) {
+	if off+3 > len(payload) {
 		return -1, 0
 	}
-	if b[off] == 0 && b[off+1] == 0 {
-		if b[off+2] == 1 {
+	if payload[off] == 0 && payload[off+1] == 0 {
+		if payload[off+2] == 1 {
 			return off, 3
 		}
-		if off+4 <= len(b) && b[off+2] == 0 && b[off+3] == 1 {
+		if off+4 <= len(payload) && payload[off+2] == 0 && payload[off+3] == 1 {
 			return off, 4
 		}
 	}
@@ -1117,12 +1117,12 @@ func annexbStartCode(b []byte, off int) (int, int) {
 }
 
 // annexbToAVCCForMP4 将 Annex-B 流转换为 MP4 长度前缀（AVCC）格式
-func annexbToAVCCForMP4(b []byte, lenSize int) []byte {
+func annexbToAVCCForMP4(payload []byte, lenSize int) []byte {
 	if lenSize <= 0 {
 		lenSize = 4
 	}
 	var out []byte
-	for _, nal := range annexbNALs(b) {
+	for _, nal := range annexbNALs(payload) {
 		var raw [4]byte
 		putInt32(raw[:], int32(len(nal)))
 		out = append(out, raw[4-lenSize:]...)
@@ -1187,32 +1187,32 @@ func finalizeRecoveredMP4(tmpPath, finalPath string, data []byte) error {
 
 // recoverTempRecordFromMDat 从 mdat box 中抽取裸流数据恢复录像
 func recoverTempRecordFromMDat(path string) ([]byte, error) {
-	b, err := os.ReadFile(path)
+	content, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	i := indexOf(b, []byte("mdat"))
+	i := indexOf(content, []byte("mdat"))
 	if i < 4 {
 		return nil, ErrNoMDat
 	}
-	size := int(getInt32(b[i-4 : i]))
+	size := int(getInt32(content[i-4 : i]))
 	start := i + 4
-	if size > 0 && start+size <= len(b) {
-		return b[start : start+size], nil
+	if size > 0 && start+size <= len(content) {
+		return content[start : start+size], nil
 	}
-	return b[start:], nil
+	return content[start:], nil
 }
 
 // indexOf 在 b 中查找子串首次出现的位置
-func indexOf(b, sub []byte) int {
-	n := len(sub)
-	if n == 0 || len(b) < n {
+func indexOf(payload, sub []byte) int {
+	count := len(sub)
+	if count == 0 || len(payload) < count {
 		return -1
 	}
-	for i := 0; i+n <= len(b); i++ {
+	for i := 0; i+count <= len(payload); i++ {
 		match := true
-		for j := 0; j < n; j++ {
-			if b[i+j] != sub[j] {
+		for number := 0; number < count; number++ {
+			if payload[i+number] != sub[number] {
 				match = false
 				break
 			}

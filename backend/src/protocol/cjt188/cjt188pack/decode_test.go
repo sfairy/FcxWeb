@@ -10,8 +10,8 @@ import (
 func TestProtocolRoundtrip(t *testing.T) {
 	var addr [cjt188AddrLen]byte
 	copy(addr[:], []byte{0x01, 0x23, 0x45, 0x67, 0x89, 0x00, 0x11})
-	p := NewProtocol(addr, cjt188CtrlRead|cjt188StartFlag, nil)
-	raw := p.Encode()
+	value := NewProtocol(addr, cjt188CtrlRead|cjt188StartFlag, nil)
+	raw := value.Encode()
 	if raw[0] != cjt188Start || raw[len(raw)-1] != cjt188End {
 		t.Fatalf("bad delimiters: % X", raw)
 	}
@@ -22,8 +22,8 @@ func TestProtocolRoundtrip(t *testing.T) {
 	if got.Addr != addr {
 		t.Fatalf("addr mismatch: % X vs % X", got.Addr, addr)
 	}
-	if got.Ctrl != p.Ctrl {
-		t.Fatalf("ctrl mismatch: % X vs % X", got.Ctrl, p.Ctrl)
+	if got.Ctrl != value.Ctrl {
+		t.Fatalf("ctrl mismatch: % X vs % X", got.Ctrl, value.Ctrl)
 	}
 	if len(got.Data) != 0 {
 		t.Fatalf("data mismatch: % X", got.Data)
@@ -38,8 +38,8 @@ func TestDecodeDataLength(t *testing.T) {
 	var addr [cjt188AddrLen]byte
 	copy(addr[:], []byte{0x01, 0x23, 0x45, 0x67, 0x89, 0x00, 0x11})
 	data := []byte{0xAA, 0xBB, 0x01}
-	p := NewProtocol(addr, cjt188CtrlRead, data)
-	raw := p.Encode()
+	value := NewProtocol(addr, cjt188CtrlRead, data)
+	raw := value.Encode()
 	if int(raw[2+cjt188AddrLen]) != len(data) {
 		t.Fatalf("length field mismatch")
 	}
@@ -56,8 +56,8 @@ func TestDecodeDataLength(t *testing.T) {
 func TestDecodeChecksumMismatch(t *testing.T) {
 	var addr [cjt188AddrLen]byte
 	copy(addr[:], []byte{0x01, 0x23, 0x45, 0x67, 0x89, 0x00, 0x11})
-	p := NewProtocol(addr, cjt188CtrlWrite, []byte{0x01, 0x02})
-	raw := p.Encode()
+	value := NewProtocol(addr, cjt188CtrlWrite, []byte{0x01, 0x02})
+	raw := value.Encode()
 	raw[len(raw)-2] ^= 0xFF
 	if _, err := Decode(raw); err == nil {
 		t.Fatal("expected checksum error")
@@ -71,19 +71,19 @@ func TestDecodeReadData(t *testing.T) {
 	if err != nil || len(items) != 1 {
 		t.Fatalf("decode: %v %d", err, len(items))
 	}
-	if v := items[0].GetFloat64ValueUnsigned(); v != 12345678 {
-		t.Fatalf("value mismatch: %v", v)
+	if value := items[0].GetFloat64ValueUnsigned(); value != 12345678 {
+		t.Fatalf("value mismatch: %v", value)
 	}
 }
 
 // TestDecodeException 异常控制码解析。
 func TestDecodeException(t *testing.T) {
-	if e := DecodeException(0x41); e != nil {
-		t.Fatalf("normal ctrl should not be exception: %v", e)
+	if value := DecodeException(0x41); value != nil {
+		t.Fatalf("normal ctrl should not be exception: %v", value)
 	}
 	// 异常应答：bit7=1 | 功能码 0x3F（0x7F 低 6 位）| 异常码 0x1F
-	e := DecodeException(0x80 | 0x3F | 0x1F)
-	if e == nil || e.Code != 0x1F {
-		t.Fatalf("exception mismatch: %v", e)
+	value2 := DecodeException(0x80 | 0x3F | 0x1F)
+	if value2 == nil || value2.Code != 0x1F {
+		t.Fatalf("exception mismatch: %v", value2)
 	}
 }

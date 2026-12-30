@@ -52,22 +52,22 @@ func DNP3GatherStart() {
 				dnp3RunGuard.Lock()
 				dnp3RunGuard.conns[conn] = struct{}{}
 				dnp3RunGuard.Unlock()
-				go func(c net.Conn) {
+				go func(conn2 net.Conn) {
 					defer func() {
 						dnp3RunGuard.Lock()
-						delete(dnp3RunGuard.conns, c)
+						delete(dnp3RunGuard.conns, conn2)
 						dnp3RunGuard.Unlock()
-						_ = c.Close()
+						_ = conn2.Close()
 					}()
 					buf := make([]byte, 512)
 					for {
-						_ = c.SetReadDeadline(time.Now().Add(30 * time.Second))
-						n, err := c.Read(buf)
-						if err != nil || n == 0 {
+						_ = conn2.SetReadDeadline(time.Now().Add(30 * time.Second))
+						value, err := conn2.Read(buf)
+						if err != nil || value == 0 {
 							return
 						}
 						// 回显/应答占位，保持链路有效性；真实点表由下方采集循环同步。
-						_, _ = c.Write(buf[:n])
+						_, _ = conn2.Write(buf[:value])
 					}
 				}(conn)
 			}

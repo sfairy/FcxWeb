@@ -30,8 +30,8 @@ func CallAi2DGenerateAPIWithMeta(prompt string, canvasW, canvasH int) (map[strin
 		return nil, nil, fmt.Errorf("需求描述为空")
 	}
 	// 模板命中：直接渲染，不调 LLM
-	if m := matchAi2DTemplate(prompt); m != nil && m.template != nil {
-		page := renderAi2DTemplate(m.template, prompt, canvasW, canvasH)
+	if value := matchAi2DTemplate(prompt); value != nil && value.template != nil {
+		page := renderAi2DTemplate(value.template, prompt, canvasW, canvasH)
 		return page, scoreAi2DPage(page), nil
 	}
 	if _, err := resolveAIEndpoint(); err != nil {
@@ -50,9 +50,9 @@ func CallAi2DGenerateAPIWithMeta(prompt string, canvasW, canvasH int) (map[strin
 	if page == nil {
 		page = body
 	}
-	q := scoreAi2DPage(page)
-	fillAi2DQualityMeta(page, q)
-	return page, q, nil
+	value2 := scoreAi2DPage(page)
+	fillAi2DQualityMeta(page, value2)
+	return page, value2, nil
 }
 
 // CallAi3DGenerateAPI 3D 孪生场景生成入口（调 LLM，返回场景 JSON）。
@@ -79,11 +79,11 @@ func CallAi3DGenerateAPI(prompt string) (map[string]interface{}, error) {
 
 // osReadSkill 读取技能提示词文件（缺失返回空串）。
 func osReadSkill(name string) (string, error) {
-	b, err := os.ReadFile(resolveSkillDir() + "/" + name)
+	content, err := os.ReadFile(resolveSkillDir() + "/" + name)
 	if err != nil {
 		return "", err
 	}
-	return string(b), nil
+	return string(content), nil
 }
 
 // resolveAIEndpoint 校验 AI 配置：启用 + 有 baseurl + 有 apikey。
@@ -116,13 +116,13 @@ func callAIModel(system, user string, images []string) (string, error) {
 
 // callAIModelWithMeta 调模型并返回响应元数据（finish_reason 等）。
 func callAIModelWithMeta(cfg config.AIConfig, req map[string]interface{}) (string, map[string]interface{}, error) {
-	b, _ := json.Marshal(req)
+	payload, _ := json.Marshal(req)
 	timeout := time.Duration(cfg.TimeoutSeconds) * time.Second
 	if timeout <= 0 {
 		timeout = 120 * time.Second
 	}
 	client := &http.Client{Timeout: timeout}
-	httpReq, err := http.NewRequest(http.MethodPost, cfg.BaseUrl, bytes.NewReader(b))
+	httpReq, err := http.NewRequest(http.MethodPost, cfg.BaseUrl, bytes.NewReader(payload))
 	if err != nil {
 		return "", nil, err
 	}
@@ -215,9 +215,9 @@ func buildAIHelpMessages(systemPrompt string, history []map[string]string, quest
 	if sys != "" {
 		messages = append(messages, buildAIHelpMessage("system", sys))
 	}
-	for _, h := range history {
-		if role := strings.TrimSpace(h["role"]); role == "user" || role == "assistant" {
-			messages = append(messages, buildAIHelpMessage(role, h["content"]))
+	for _, value := range history {
+		if role := strings.TrimSpace(value["role"]); role == "user" || role == "assistant" {
+			messages = append(messages, buildAIHelpMessage(role, value["content"]))
 		}
 	}
 	messages = append(messages, buildAIHelpMessage("user", question, normalizeAIHelpImages(images)...))
@@ -277,13 +277,13 @@ func extractAIText(body []byte) string {
 
 // extractAIContent 从消息体中抽取文本内容（兼容多模态数组 content）。
 func extractAIContent(msg map[string]interface{}) string {
-	switch c := msg["content"].(type) {
+	switch value := msg["content"].(type) {
 	case string:
-		return c
+		return value
 	case []interface{}:
 		var sb strings.Builder
-		for _, p := range c {
-			if pm, ok := p.(map[string]interface{}); ok && pm["type"] == "text" {
+		for _, value2 := range value {
+			if pm, ok := value2.(map[string]interface{}); ok && pm["type"] == "text" {
 				sb.WriteString(fmt.Sprint(pm["text"]))
 			}
 		}
@@ -334,10 +334,10 @@ func aiResponseTruncated(meta map[string]interface{}) bool {
 func aiModelCandidates(cfg config.AIConfig) []string {
 	seen := map[string]bool{}
 	out := make([]string, 0, 4)
-	for _, m := range parseAIModels(cfg.Models) {
-		if !seen[m] {
-			seen[m] = true
-			out = append(out, m)
+	for _, value := range parseAIModels(cfg.Models) {
+		if !seen[value] {
+			seen[value] = true
+			out = append(out, value)
 		}
 	}
 	if cfg.Model != "" && !seen[cfg.Model] {
@@ -354,7 +354,7 @@ func aiModelsURL(baseUrl string) string {
 }
 
 // parseAIModels 解析模型列表配置（逗号/换行分隔）。
-func parseAIModels(s string) []string { return stringValueList(s) }
+func parseAIModels(text string) []string { return stringValueList(text) }
 
 // parseAIModelList 解析 /models 接口响应体中的模型 id 列表。
 func parseAIModelList(body []byte) []string {
@@ -367,41 +367,41 @@ func parseAIModelList(body []byte) []string {
 		return nil
 	}
 	ids := make([]string, 0, len(out.Data))
-	for _, d := range out.Data {
-		ids = append(ids, d.ID)
+	for _, value := range out.Data {
+		ids = append(ids, value.ID)
 	}
 	return ids
 }
 
 // maskAISecret 脱敏密钥：仅保留前 4 后 4。
-func maskAISecret(s string) string {
-	s = strings.TrimSpace(s)
-	if len(s) <= 8 {
-		if s == "" {
+func maskAISecret(text string) string {
+	text = strings.TrimSpace(text)
+	if len(text) <= 8 {
+		if text == "" {
 			return ""
 		}
 		return "****"
 	}
-	return s[:4] + "****" + s[len(s)-4:]
+	return text[:4] + "****" + text[len(text)-4:]
 }
 
 // normalizeAIJSON 规范化 JSON 文本（去围栏 + 校验）。
 func normalizeAIJSON(text string) (string, error) {
-	t := aiHelpCleanFences(text)
-	var v interface{}
-	if err := json.Unmarshal([]byte(t), &v); err != nil {
+	value := aiHelpCleanFences(text)
+	var value2 interface{}
+	if err := json.Unmarshal([]byte(value), &value2); err != nil {
 		return "", err
 	}
-	return t, nil
+	return value, nil
 }
 
 // ---------- AI 帮助助手：数据查询与动作 ----------
 
 // aiHelpTruncateText 截断文本到 max 字符（保留省略号）。
-func aiHelpTruncateText(s string, max int) string {
-	runes := []rune(s)
+func aiHelpTruncateText(text string, max int) string {
+	runes := []rune(text)
 	if max <= 0 || len(runes) <= max {
-		return s
+		return text
 	}
 	return string(runes[:max]) + "…"
 }
@@ -429,10 +429,10 @@ func aiHelpLimitRowsForContext(rows []map[string]interface{}, lim aiHelpLimits) 
 	if lim.maxRows > 0 && len(rows) > lim.maxRows {
 		rows = rows[:lim.maxRows]
 	}
-	for _, r := range rows {
-		for k, v := range r {
-			if s, ok := v.(string); ok && lim.maxText > 0 {
-				r[k] = aiHelpTruncateText(s, lim.maxText)
+	for _, value := range rows {
+		for key, value2 := range value {
+			if text, ok := value2.(string); ok && lim.maxText > 0 {
+				value[key] = aiHelpTruncateText(text, lim.maxText)
 			}
 		}
 	}
@@ -444,8 +444,8 @@ func aiHelpLimitRowsForContext(rows []map[string]interface{}, lim aiHelpLimits) 
 func aiHelpExtractDataQueries(text string) []map[string]interface{} {
 	blocks := aiHelpFindMarkerBlocks(text, "```dataquery", "```")
 	var out []map[string]interface{}
-	for _, b := range blocks {
-		trimmed := strings.TrimSpace(b)
+	for _, value := range blocks {
+		trimmed := strings.TrimSpace(value)
 		var arr []map[string]interface{}
 		if json.Unmarshal([]byte(trimmed), &arr) == nil {
 			out = append(out, arr...)
@@ -468,29 +468,29 @@ func aiHelpFindMarkerBlocks(text, open, close string) []string {
 			break
 		}
 		rest := text[i+len(open):]
-		j := strings.Index(rest, close)
-		if j < 0 {
+		value := strings.Index(rest, close)
+		if value < 0 {
 			break
 		}
-		out = append(out, rest[:j])
-		text = rest[j+len(close):]
+		out = append(out, rest[:value])
+		text = rest[value+len(close):]
 	}
 	return out
 }
 
 // aiHelpExecuteDataQuery 执行单条数据查询指令
 // （kind=history|alarm|realtime，device/data 名称模糊匹配，hours 时间窗）。
-func aiHelpExecuteDataQuery(q map[string]interface{}, lim aiHelpLimits) ([]map[string]interface{}, error) {
+func aiHelpExecuteDataQuery(mapping map[string]interface{}, lim aiHelpLimits) ([]map[string]interface{}, error) {
 	db := models.EnsureDB()
 	if db == nil {
 		return nil, fmt.Errorf("数据库未初始化")
 	}
-	kind, _ := q["kind"].(string)
-	deviceName, _ := q["device"].(string)
-	dataName, _ := q["data"].(string)
+	kind, _ := mapping["kind"].(string)
+	deviceName, _ := mapping["device"].(string)
+	dataName, _ := mapping["data"].(string)
 	hours := 24
-	if h, ok := q["hours"].(float64); ok && h > 0 {
-		hours = int(h)
+	if count, ok := mapping["hours"].(float64); ok && count > 0 {
+		hours = int(count)
 	}
 	devices := aiHelpMatchedDevices(deviceName)
 	if len(devices) == 0 {
@@ -509,19 +509,19 @@ func aiHelpExecuteDataQuery(q map[string]interface{}, lim aiHelpLimits) ([]map[s
 		if err := tx.Order("happen_time DESC").Limit(lim.maxRows).Find(&list).Error; err != nil {
 			return nil, err
 		}
-		for _, a := range list {
+		for _, value := range list {
 			rows = append(rows, map[string]interface{}{
-				"time": a.HappenTime.Format("2006-01-02 15:04:05"), "device": a.DeviceName,
-				"alarm": a.AlarmMessage, "level": a.AlarmLevel,
+				"time": value.HappenTime.Format("2006-01-02 15:04:05"), "device": value.DeviceName,
+				"alarm": value.AlarmMessage, "level": value.AlarmLevel,
 			})
 		}
 	case "realtime":
 		snap := realtimeSnapshot()
-		for _, d := range devices {
+		for _, value2 := range devices {
 			for key, pv := range snap {
-				if pv.Device == d.Uuid {
+				if pv.Device == value2.Uuid {
 					rows = append(rows, map[string]interface{}{
-						"point": strings.TrimPrefix(key, d.Uuid+"."), "value": pv.Value, "device": d.Name,
+						"point": strings.TrimPrefix(key, value2.Uuid+"."), "value": pv.Value, "device": value2.Name,
 					})
 				}
 			}
@@ -535,10 +535,10 @@ func aiHelpExecuteDataQuery(q map[string]interface{}, lim aiHelpLimits) ([]map[s
 		if err := tx.Order("record_time DESC").Limit(lim.maxRows).Find(&list).Error; err != nil {
 			return nil, err
 		}
-		for _, h := range list {
+		for _, value3 := range list {
 			rows = append(rows, map[string]interface{}{
-				"time": h.RecordTime.Format("2006-01-02 15:04:05"), "device": h.DeviceName,
-				"data": h.DataName, "value": h.DataValue, "unit": h.DataUnit,
+				"time": value3.RecordTime.Format("2006-01-02 15:04:05"), "device": value3.DeviceName,
+				"data": value3.DataName, "value": value3.DataValue, "unit": value3.DataUnit,
 			})
 		}
 	}
@@ -548,8 +548,8 @@ func aiHelpExecuteDataQuery(q map[string]interface{}, lim aiHelpLimits) ([]map[s
 // uuidSetOf 提取设备 uuid 列表。
 func uuidSetOf(devices []models.DevicesModel) []string {
 	out := make([]string, 0, len(devices))
-	for _, d := range devices {
-		out = append(out, d.Uuid)
+	for _, value := range devices {
+		out = append(out, value.Uuid)
 	}
 	return out
 }
@@ -582,8 +582,8 @@ func aiHelpUuidsByNames(names []string) []string {
 		return nil
 	}
 	out := make([]string, 0, len(list))
-	for _, d := range list {
-		out = append(out, d.Uuid)
+	for _, value := range list {
+		out = append(out, value.Uuid)
 	}
 	return out
 }
@@ -615,11 +615,11 @@ func aiHelpModelNameByMuid(muid string) string {
 }
 
 // aiHelpNameListSample 名称列表采样（最多 n 项，超出加省略计数）。
-func aiHelpNameListSample(names []string, n int) []string {
-	if n <= 0 || len(names) <= n {
+func aiHelpNameListSample(names []string, count int) []string {
+	if count <= 0 || len(names) <= count {
 		return names
 	}
-	out := append([]string{}, names[:n]...)
+	out := append([]string{}, names[:count]...)
 	return append(out, fmt.Sprintf("…等共 %d 项", len(names)))
 }
 
@@ -643,54 +643,54 @@ func aiHelpNormalizeCron(cron string) string {
 		"每分钟": "* * * * *", "每小时": "0 * * * *", "每天": "0 0 * * *",
 		"每周": "0 0 * * 1", "每月": "0 0 1 * *",
 	}
-	for k, v := range repl {
-		if cron == k {
-			return v
+	for key, value := range repl {
+		if cron == key {
+			return value
 		}
 	}
 	return cron
 }
 
 // aiHelpNormalizeRows 归一化查询行为 map 切片（兼容结构体/接口切片）。
-func aiHelpNormalizeRows(v interface{}) []map[string]interface{} {
-	items := aiHelpToInterfaceSlice(v)
+func aiHelpNormalizeRows(value interface{}) []map[string]interface{} {
+	items := aiHelpToInterfaceSlice(value)
 	out := make([]map[string]interface{}, 0, len(items))
 	for _, it := range items {
-		b, err := json.Marshal(it)
+		payload, err := json.Marshal(it)
 		if err != nil {
 			continue
 		}
-		var m map[string]interface{}
-		if json.Unmarshal(b, &m) == nil {
-			out = append(out, m)
+		var mapping map[string]interface{}
+		if json.Unmarshal(payload, &mapping) == nil {
+			out = append(out, mapping)
 		}
 	}
 	return out
 }
 
 // aiHelpNormalizeTime 多格式时间归一化（解析失败返回零值时间）。
-func aiHelpNormalizeTime(s string) (time.Time, error) {
-	t := parseRuntimeLogTime(s)
-	if t.IsZero() {
-		return t, fmt.Errorf("无法解析时间: %s", s)
+func aiHelpNormalizeTime(text string) (time.Time, error) {
+	value := parseRuntimeLogTime(text)
+	if value.IsZero() {
+		return value, fmt.Errorf("无法解析时间: %s", text)
 	}
-	return t, nil
+	return value, nil
 }
 
 // aiHelpToInterfaceSlice 切片转 []interface{}（经 JSON 往返）。
-func aiHelpToInterfaceSlice(v interface{}) []interface{} {
-	if v == nil {
+func aiHelpToInterfaceSlice(value interface{}) []interface{} {
+	if value == nil {
 		return nil
 	}
-	if s, ok := v.([]interface{}); ok {
-		return s
+	if items, ok := value.([]interface{}); ok {
+		return items
 	}
-	b, err := json.Marshal(v)
+	payload, err := json.Marshal(value)
 	if err != nil {
 		return nil
 	}
 	var out []interface{}
-	if json.Unmarshal(b, &out) != nil {
+	if json.Unmarshal(payload, &out) != nil {
 		return nil
 	}
 	return out
@@ -709,8 +709,8 @@ func aiHelpExecuteAction(action map[string]interface{}) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		b, _ := json.Marshal(rows)
-		return string(b), nil
+		payload, _ := json.Marshal(rows)
+		return string(payload), nil
 	case "open_page":
 		page, _ := action["page"].(string)
 		return "已为您定位到页面：" + page, nil
@@ -737,8 +737,8 @@ func aiHelpActionPreview(action map[string]interface{}) string {
 
 // extractAIHelpAction 从助手响应提取 ```action 标记块中的动作 JSON。
 func extractAIHelpAction(text string) map[string]interface{} {
-	for _, b := range aiHelpFindMarkerBlocks(text, "```action", "```") {
-		if obj := extractAIJSONText(b); obj != nil {
+	for _, value := range aiHelpFindMarkerBlocks(text, "```action", "```") {
+		if obj := extractAIJSONText(value); obj != nil {
 			return obj
 		}
 	}
@@ -747,5 +747,5 @@ func extractAIHelpAction(text string) map[string]interface{} {
 
 // sortDeviceModelsByName 名称排序（内部稳定辅助）。
 func sortDeviceModelsByName(list []models.DevicesModel) {
-	sort.SliceStable(list, func(i, j int) bool { return list[i].Name < list[j].Name })
+	sort.SliceStable(list, func(i, count int) bool { return list[i].Name < list[count].Name })
 }

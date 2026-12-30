@@ -100,77 +100,77 @@ func NewRegistry() *Registry {
 }
 
 // SetOfflineRetain 设置离线保留时长，非正数按默认值处理。
-func (r *Registry) SetOfflineRetain(d time.Duration) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if d > 0 {
-		r.offlineRetain = d
+func (registry *Registry) SetOfflineRetain(duration time.Duration) {
+	registry.mu.Lock()
+	defer registry.mu.Unlock()
+	if duration > 0 {
+		registry.offlineRetain = duration
 	}
 }
 
 // SetHooks 注册设备上下线回调，多次调用累加。
-func (r *Registry) SetHooks(hooks ...Hook) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	for _, h := range hooks {
-		if h != nil {
-			r.hooks = append(r.hooks, h)
+func (registry *Registry) SetHooks(hooks ...Hook) {
+	registry.mu.Lock()
+	defer registry.mu.Unlock()
+	for _, value := range hooks {
+		if value != nil {
+			registry.hooks = append(registry.hooks, value)
 		}
 	}
 }
 
 // Upsert 注册或更新设备，返回是否首次注册。
-func (r *Registry) Upsert(d *Device) (bool, error) {
-	if d == nil || strings.TrimSpace(d.DeviceID) == "" {
+func (registry *Registry) Upsert(device *Device) (bool, error) {
+	if device == nil || strings.TrimSpace(device.DeviceID) == "" {
 		return false, errors.New("device id is empty")
 	}
-	id := strings.TrimSpace(d.DeviceID)
-	r.mu.Lock()
-	defer r.mu.Unlock()
+	id := strings.TrimSpace(device.DeviceID)
+	registry.mu.Lock()
+	defer registry.mu.Unlock()
 	now := time.Now()
-	if old, ok := r.devices[id]; ok {
-		old.Name = d.Name
-		old.Manufacturer = d.Manufacturer
-		old.Model = d.Model
-		if d.Firmware != "" {
-			old.Firmware = d.Firmware
+	if old, ok := registry.devices[id]; ok {
+		old.Name = device.Name
+		old.Manufacturer = device.Manufacturer
+		old.Model = device.Model
+		if device.Firmware != "" {
+			old.Firmware = device.Firmware
 		}
-		if d.Account != "" {
-			old.Account = d.Account
+		if device.Account != "" {
+			old.Account = device.Account
 		}
-		if d.Addr != "" {
-			old.Addr = d.Addr
+		if device.Addr != "" {
+			old.Addr = device.Addr
 		}
 		old.Online = true
 		old.Registered = true
-		old.ExpiresAt = now.Add(r.offlineRetain)
+		old.ExpiresAt = now.Add(registry.offlineRetain)
 		old.UpdatedAt = now
 		return false, nil
 	}
 	dev := &Device{
 		DeviceID:     id,
-		Name:         d.Name,
-		Manufacturer: d.Manufacturer,
-		Model:        d.Model,
-		Firmware:     d.Firmware,
-		Account:      d.Account,
-		Addr:         d.Addr,
+		Name:         device.Name,
+		Manufacturer: device.Manufacturer,
+		Model:        device.Model,
+		Firmware:     device.Firmware,
+		Account:      device.Account,
+		Addr:         device.Addr,
 		Online:       true,
 		Registered:   true,
-		ExpiresAt:    now.Add(r.offlineRetain),
+		ExpiresAt:    now.Add(registry.offlineRetain),
 		RegisteredAt: now,
 		UpdatedAt:    now,
 		channels:     make(map[string]*Channel),
 	}
-	r.devices[id] = dev
+	registry.devices[id] = dev
 	return true, nil
 }
 
 // Get 按国标编号取设备副本，不存在返回 ErrNotFound。
-func (r *Registry) Get(deviceID string) (*Device, error) {
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-	dev, ok := r.devices[strings.TrimSpace(deviceID)]
+func (registry *Registry) Get(deviceID string) (*Device, error) {
+	registry.mu.RLock()
+	defer registry.mu.RUnlock()
+	dev, ok := registry.devices[strings.TrimSpace(deviceID)]
 	if !ok {
 		return nil, ErrNotFound
 	}
@@ -178,10 +178,10 @@ func (r *Registry) Get(deviceID string) (*Device, error) {
 }
 
 // Counts 返回设备总数与在线设备数。
-func (r *Registry) Counts() (total int, online int) {
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-	for _, dev := range r.devices {
+func (registry *Registry) Counts() (total int, online int) {
+	registry.mu.RLock()
+	defer registry.mu.RUnlock()
+	for _, dev := range registry.devices {
 		total++
 		if dev.Online {
 			online++
@@ -191,31 +191,31 @@ func (r *Registry) Counts() (total int, online int) {
 }
 
 // TouchKeepalive 记录心跳，续期过期时间；已离线设备恢复在线。
-func (r *Registry) TouchKeepalive(deviceID string) (recovered bool) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	dev, ok := r.devices[strings.TrimSpace(deviceID)]
+func (registry *Registry) TouchKeepalive(deviceID string) (recovered bool) {
+	registry.mu.Lock()
+	defer registry.mu.Unlock()
+	dev, ok := registry.devices[strings.TrimSpace(deviceID)]
 	if !ok {
 		return false
 	}
 	now := time.Now()
-	dev.ExpiresAt = now.Add(r.offlineRetain)
+	dev.ExpiresAt = now.Add(registry.offlineRetain)
 	dev.UpdatedAt = now
 	recovered = !dev.Online
 	dev.Online = true
 	if recovered {
-		r.notifyLocked(dev.DeviceID, true)
+		registry.notifyLocked(dev.DeviceID, true)
 	}
 	return
 }
 
 // MarkOffline 标记设备离线，并在离线保留期后清理。
-func (r *Registry) MarkOffline(deviceID string) {
+func (registry *Registry) MarkOffline(deviceID string) {
 	id := strings.TrimSpace(deviceID)
-	r.mu.Lock()
-	dev, ok := r.devices[id]
+	registry.mu.Lock()
+	dev, ok := registry.devices[id]
 	if !ok {
-		r.mu.Unlock()
+		registry.mu.Unlock()
 		return
 	}
 	if dev.Online {
@@ -226,30 +226,30 @@ func (r *Registry) MarkOffline(deviceID string) {
 			ch.Status = "OFF"
 			ch.UpdatedAt = time.Now()
 		}
-		r.notifyLocked(dev.DeviceID, false)
+		registry.notifyLocked(dev.DeviceID, false)
 	}
 	deadline := dev.ExpiresAt
-	r.mu.Unlock()
+	registry.mu.Unlock()
 	if deadline.IsZero() {
 		deadline = time.Now()
 	}
 	go func() {
 		<-time.After(until(deadline))
-		r.removeIfStale(id, deadline)
+		registry.removeIfStale(id, deadline)
 	}()
 }
 
 // Restore 将设备恢复为在线（心跳重新到达时的显式恢复）。
-func (r *Registry) Restore(deviceID string) bool {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	dev, ok := r.devices[strings.TrimSpace(deviceID)]
+func (registry *Registry) Restore(deviceID string) bool {
+	registry.mu.Lock()
+	defer registry.mu.Unlock()
+	dev, ok := registry.devices[strings.TrimSpace(deviceID)]
 	if !ok {
 		return false
 	}
 	dev.Online = true
 	dev.Registered = true
-	dev.ExpiresAt = time.Now().Add(r.offlineRetain)
+	dev.ExpiresAt = time.Now().Add(registry.offlineRetain)
 	dev.UpdatedAt = time.Now()
 	for _, ch := range dev.channels {
 		if ch.Status == "" {
@@ -260,43 +260,43 @@ func (r *Registry) Restore(deviceID string) bool {
 }
 
 // Unregister 注销设备；last 为真表示末次注册（SIP Expires=0）。
-func (r *Registry) Unregister(deviceID string, last bool) {
+func (registry *Registry) Unregister(deviceID string, last bool) {
 	id := strings.TrimSpace(deviceID)
-	r.mu.Lock()
-	dev, ok := r.devices[id]
+	registry.mu.Lock()
+	dev, ok := registry.devices[id]
 	if !ok {
-		r.mu.Unlock()
+		registry.mu.Unlock()
 		return
 	}
 	if dev.Online {
 		dev.Online = false
-		r.notifyLocked(dev.DeviceID, false)
+		registry.notifyLocked(dev.DeviceID, false)
 	}
 	dev.Registered = false
 	dev.UpdatedAt = time.Now()
 	registeredAt := dev.RegisteredAt
 	if last {
-		delete(r.devices, id)
+		delete(registry.devices, id)
 	}
-	r.mu.Unlock()
+	registry.mu.Unlock()
 	_ = registeredAt
 }
 
 // removeIfStale 在设备超过给定时限未更新时移除。
-func (r *Registry) removeIfStale(id string, since time.Time) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if dev, ok := r.devices[id]; ok && !dev.UpdatedAt.After(since) {
-		delete(r.devices, id)
+func (registry *Registry) removeIfStale(id string, since time.Time) {
+	registry.mu.Lock()
+	defer registry.mu.Unlock()
+	if dev, ok := registry.devices[id]; ok && !dev.UpdatedAt.After(since) {
+		delete(registry.devices, id)
 	}
 }
 
 // UpdateCatalog 用目录条目替换设备的通道集合，返回通道数量。
-func (r *Registry) UpdateCatalog(deviceID string, items []*Channel) int {
+func (registry *Registry) UpdateCatalog(deviceID string, items []*Channel) int {
 	id := strings.TrimSpace(deviceID)
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	dev, ok := r.devices[id]
+	registry.mu.Lock()
+	defer registry.mu.Unlock()
+	dev, ok := registry.devices[id]
 	if !ok {
 		return 0
 	}
@@ -349,10 +349,10 @@ func (r *Registry) UpdateCatalog(deviceID string, items []*Channel) int {
 }
 
 // SetDeviceVersion 更新设备厂商/型号/固件版本。
-func (r *Registry) SetDeviceVersion(deviceID, manufacturer, model, firmware string) error {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	dev, ok := r.devices[strings.TrimSpace(deviceID)]
+func (registry *Registry) SetDeviceVersion(deviceID, manufacturer, model, firmware string) error {
+	registry.mu.Lock()
+	defer registry.mu.Unlock()
+	dev, ok := registry.devices[strings.TrimSpace(deviceID)]
 	if !ok {
 		return ErrNotFound
 	}
@@ -370,66 +370,66 @@ func (r *Registry) SetDeviceVersion(deviceID, manufacturer, model, firmware stri
 }
 
 // Expire 扫描并下线所有已过期设备，返回下线数量。
-func (r *Registry) Expire() int {
-	r.mu.Lock()
-	defer r.mu.Unlock()
+func (registry *Registry) Expire() int {
+	registry.mu.Lock()
+	defer registry.mu.Unlock()
 	now := time.Now()
 	var expired []string
-	for id, dev := range r.devices {
+	for id, dev := range registry.devices {
 		if dev.Online && !dev.ExpiresAt.IsZero() && now.After(dev.ExpiresAt) {
 			expired = append(expired, id)
 		}
 	}
 	sort.Strings(expired)
 	for _, id := range expired {
-		r.markOfflineLocked(id)
+		registry.markOfflineLocked(id)
 	}
 	return len(expired)
 }
 
 // ListDevices 按过滤条件列出设备概览。
-func (r *Registry) ListDevices(f DeviceFilter) []DeviceSummary {
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-	out := make([]DeviceSummary, 0, len(r.devices))
-	for _, dev := range r.devices {
-		if f.Keyword != "" && !strings.Contains(dev.DeviceID, f.Keyword) && !strings.Contains(dev.Name, f.Keyword) {
+func (registry *Registry) ListDevices(deviceFilter DeviceFilter) []DeviceSummary {
+	registry.mu.RLock()
+	defer registry.mu.RUnlock()
+	out := make([]DeviceSummary, 0, len(registry.devices))
+	for _, dev := range registry.devices {
+		if deviceFilter.Keyword != "" && !strings.Contains(dev.DeviceID, deviceFilter.Keyword) && !strings.Contains(dev.Name, deviceFilter.Keyword) {
 			continue
 		}
-		if f.Online != nil && dev.Online != *f.Online {
+		if deviceFilter.Online != nil && dev.Online != *deviceFilter.Online {
 			continue
 		}
 		out = append(out, dev.summary())
 	}
-	sort.Slice(out, func(i, j int) bool { return out[i].DeviceID < out[j].DeviceID })
+	sort.Slice(out, func(i, count int) bool { return out[i].DeviceID < out[count].DeviceID })
 	return out
 }
 
 // ListDeviceSummaries 列出全部设备概览（无过滤）。
-func (r *Registry) ListDeviceSummaries() []DeviceSummary {
-	return r.ListDevices(DeviceFilter{})
+func (registry *Registry) ListDeviceSummaries() []DeviceSummary {
+	return registry.ListDevices(DeviceFilter{})
 }
 
 // ListChannels 列出通道；deviceID 为空表示全部设备。
-func (r *Registry) ListChannels(deviceID string) []*Channel {
-	return r.ListChannelsQuery(ChannelFilter{DeviceID: deviceID})
+func (registry *Registry) ListChannels(deviceID string) []*Channel {
+	return registry.ListChannelsQuery(ChannelFilter{DeviceID: deviceID})
 }
 
 // ListChannelsQuery 按条件列出通道副本。
-func (r *Registry) ListChannelsQuery(f ChannelFilter) []*Channel {
-	r.mu.RLock()
-	defer r.mu.RUnlock()
+func (registry *Registry) ListChannelsQuery(channelFilter ChannelFilter) []*Channel {
+	registry.mu.RLock()
+	defer registry.mu.RUnlock()
 	out := make([]*Channel, 0)
-	ids := make([]string, 0, len(r.devices))
-	for id := range r.devices {
+	ids := make([]string, 0, len(registry.devices))
+	for id := range registry.devices {
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)
 	for _, id := range ids {
-		if f.DeviceID != "" && id != strings.TrimSpace(f.DeviceID) {
+		if channelFilter.DeviceID != "" && id != strings.TrimSpace(channelFilter.DeviceID) {
 			continue
 		}
-		dev := r.devices[id]
+		dev := registry.devices[id]
 		cids := make([]string, 0, len(dev.channels))
 		for cid := range dev.channels {
 			cids = append(cids, cid)
@@ -437,10 +437,10 @@ func (r *Registry) ListChannelsQuery(f ChannelFilter) []*Channel {
 		sort.Strings(cids)
 		for _, cid := range cids {
 			ch := dev.channels[cid]
-			if f.Status != "" && !strings.EqualFold(ch.Status, f.Status) {
+			if channelFilter.Status != "" && !strings.EqualFold(ch.Status, channelFilter.Status) {
 				continue
 			}
-			if f.Keyword != "" && !strings.Contains(ch.ChannelID, f.Keyword) && !strings.Contains(ch.Name, f.Keyword) {
+			if channelFilter.Keyword != "" && !strings.Contains(ch.ChannelID, channelFilter.Keyword) && !strings.Contains(ch.Name, channelFilter.Keyword) {
 				continue
 			}
 			cp := *ch
@@ -451,10 +451,10 @@ func (r *Registry) ListChannelsQuery(f ChannelFilter) []*Channel {
 }
 
 // Channel 取单个通道。
-func (r *Registry) Channel(deviceID, channelID string) (*Channel, error) {
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-	dev, ok := r.devices[strings.TrimSpace(deviceID)]
+func (registry *Registry) Channel(deviceID, channelID string) (*Channel, error) {
+	registry.mu.RLock()
+	defer registry.mu.RUnlock()
+	dev, ok := registry.devices[strings.TrimSpace(deviceID)]
 	if !ok {
 		return nil, ErrNotFound
 	}
@@ -467,7 +467,7 @@ func (r *Registry) Channel(deviceID, channelID string) (*Channel, error) {
 }
 
 // runWithContext 在上下文未取消时执行清理动作。
-func (r *Registry) runWithContext(ctx context.Context, fn func()) {
+func (registry *Registry) runWithContext(ctx context.Context, fn func()) {
 	if ctx == nil {
 		fn()
 		return
@@ -480,8 +480,8 @@ func (r *Registry) runWithContext(ctx context.Context, fn func()) {
 	}
 }
 
-func (r *Registry) markOfflineLocked(id string) {
-	dev, ok := r.devices[id]
+func (registry *Registry) markOfflineLocked(id string) {
+	dev, ok := registry.devices[id]
 	if !ok || !dev.Online {
 		return
 	}
@@ -492,17 +492,17 @@ func (r *Registry) markOfflineLocked(id string) {
 		ch.Status = "OFF"
 		ch.UpdatedAt = dev.UpdatedAt
 	}
-	r.notifyLocked(id, false)
+	registry.notifyLocked(id, false)
 }
 
-func (r *Registry) notifyLocked(deviceID string, online bool) {
-	if len(r.hooks) == 0 {
+func (registry *Registry) notifyLocked(deviceID string, online bool) {
+	if len(registry.hooks) == 0 {
 		return
 	}
-	hooks := make([]Hook, len(r.hooks))
-	copy(hooks, r.hooks)
-	for _, h := range hooks {
-		h(deviceID, online)
+	hooks := make([]Hook, len(registry.hooks))
+	copy(hooks, registry.hooks)
+	for _, value := range hooks {
+		value(deviceID, online)
 	}
 }
 
@@ -518,44 +518,44 @@ func IsVideoChannelID(id string) bool {
 	return false
 }
 
-func (d *Device) summary() DeviceSummary {
+func (device *Device) summary() DeviceSummary {
 	online := 0
-	for _, ch := range d.channels {
+	for _, ch := range device.channels {
 		if strings.EqualFold(ch.Status, "ON") || strings.EqualFold(ch.Status, "OK") {
 			online++
 		}
 	}
 	return DeviceSummary{
-		DeviceID:      d.DeviceID,
-		Name:          d.Name,
-		Manufacturer:  d.Manufacturer,
-		Model:         d.Model,
-		Firmware:      d.Firmware,
-		Account:       d.Account,
-		Addr:          d.Addr,
-		Online:        d.Online,
-		Registered:    d.Registered,
-		ChannelCount:  len(d.channels),
+		DeviceID:      device.DeviceID,
+		Name:          device.Name,
+		Manufacturer:  device.Manufacturer,
+		Model:         device.Model,
+		Firmware:      device.Firmware,
+		Account:       device.Account,
+		Addr:          device.Addr,
+		Online:        device.Online,
+		Registered:    device.Registered,
+		ChannelCount:  len(device.channels),
 		OnlineChannel: online,
-		LastKeepalive: d.UpdatedAt,
-		RegisteredAt:  d.RegisteredAt,
+		LastKeepalive: device.UpdatedAt,
+		RegisteredAt:  device.RegisteredAt,
 	}
 }
 
-func (d *Device) snapshot() *Device {
-	cp := *d
-	chs := make(map[string]*Channel, len(d.channels))
-	for k, v := range d.channels {
-		c := *v
-		chs[k] = &c
+func (device *Device) snapshot() *Device {
+	cp := *device
+	chs := make(map[string]*Channel, len(device.channels))
+	for key, value := range device.channels {
+		value2 := *value
+		chs[key] = &value2
 	}
 	cp.channels = chs
 	return &cp
 }
 
-func until(t time.Time) time.Duration {
-	if d := time.Until(t); d > 0 {
-		return d
+func until(timestamp time.Time) time.Duration {
+	if value := time.Until(timestamp); value > 0 {
+		return value
 	}
 	return 0
 }

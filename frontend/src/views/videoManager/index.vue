@@ -1,26 +1,26 @@
 <template>
 <a-card class="video-manager-card">
   <div class="video-toolbar">
-    <a-button type="primary" icon="plus" @click="(event537) => { addVisible=true; }">
+    <a-button type="primary" icon="plus" @click="(clickEvent) => { addVisible=true; }">
       {{ " "+$t("configComponent.video.AddVideo")+" " }}</a-button>
-      <a-button type="default" icon="video-camera" @click="(event539) => (openLocalCameraModal())">
+      <a-button type="default" icon="video-camera" @click="(clickEvent2) => (openLocalCameraModal())">
         {{ " "+$t("configComponent.video.AddLocalCamera")+" " }}</a-button>
-        <a-button :disabled="messageShowLoad" type="default" icon="reload" @click="(event541) => (getSystemVideoList())">
+        <a-button :disabled="messageShowLoad" type="default" icon="reload" @click="(clickEvent3) => (getSystemVideoList())">
           {{ " "+$t("configComponent.video.VideoRefresh")+" " }}</a-button>
         </div>
         <div class="video-table-wrap">
           <a-table rowKey="Name" :pagination="pagination" :columns="columns" :data-source="videoList" class="video-table">
-            <template v-for="(event575, event576) in columns">
+            <template v-for="(vforEvent, vforEvent2) in columns">
               <template>
-                <span :key="event576">
-                  {{ $t(event575.slotName) }}</span>
+                <span :key="vforEvent2">
+                  {{ $t(vforEvent.slotName) }}</span>
                 </template>
               </template>
-              <template #Name="slotProps">
+              <template #Name="slotScope">
                 <span>
                   <span>
-                    {{ slotIndex.Name }}</span>
-                    <template v-if="slotIndex.isLocalCamera">
+                    {{ slotData.Name }}</span>
+                    <template v-if="slotData.isLocalCamera">
                       <a-tag color="blue" style="margin-left: 4px">
                         {{ " "+$t("configComponent.video.LocalCameraTag")+" " }}</a-tag>
                       </template>
@@ -28,9 +28,9 @@
                       </template>
                     </span>
                   </template>
-                  <template #Status="slotProps">
+                  <template #Status="slotScope">
                     <span>
-                      <template v-if="1==slotProps.text">
+                      <template v-if="1==slotScope.text">
                         <a-tag color="green">
                           {{ $t("configComponent.video.VideoOnline") }}</a-tag>
                         </template>
@@ -40,14 +40,14 @@
                           </template>
                         </span>
                       </template>
-                      <template #GBCode="slotProps">
+                      <template #GBCode="slotScope">
                         <span>
-                          <template v-if="slotIndex.GBCode">
+                          <template v-if="slotData.GBCode">
                             <span>
-                              {{ slotIndex.GBCode }}</span>
-                              <template v-if="1===slotIndex.GBEnable">
+                              {{ slotData.GBCode }}</span>
+                              <template v-if="1===slotData.GBEnable">
                                 <a-tag color="blue" style="margin-left: 4px">
-                                  {{ slotIndex.GBCodec||"h264" }}</a-tag>
+                                  {{ slotData.GBCodec||"h264" }}</a-tag>
                                 </template>
                                 <template v-else>
                                 </template>
@@ -58,9 +58,9 @@
                                 </template>
                               </span>
                             </template>
-                            <template #Models="slotProps">
+                            <template #Models="slotScope">
                               <div class="channel-model-cell">
-                                <template v-if="slotIndex.AnalysisModels&&slotIndex.AnalysisModels.length">
+                                <template v-if="slotData.AnalysisModels&&slotData.AnalysisModels.length">
                                   <div class="model-display">
                                     <div class="model-display-list">
                                     </div>
@@ -72,12 +72,12 @@
                                   </template>
                                 </div>
                               </template>
-                              <template #Opt="slotProps">
+                              <template #Opt="slotScope">
                                 <div class="video-actions">
-                                  <a-button type="link" size="small" icon="edit" @click="(event563) => (goToEdit(slotIndex))">
+                                  <a-button type="link" size="small" icon="edit" @click="(clickEvent4) => (goToEdit(slotData))">
                                     {{ " "+$t("monitor.nodeEdit")+" " }}</a-button>
-                                    <template v-if="slotIndex.IsRecord">
-                                      <a-popconfirm :title="$t('configComponent.video.StopRecordConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(event565) => (setVideoRecord(slotIndex,2))">
+                                    <template v-if="slotData.IsRecord">
+                                      <a-popconfirm :title="$t('configComponent.video.StopRecordConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(confirmEvent) => (setVideoRecord(slotData,2))">
                                         <a-icon slot="icon" type="question-circle-o" style="color: red">
                                         </a-icon>
                                         <a-button type="link" size="small" icon="pause" class="warning-action">
@@ -85,25 +85,25 @@
                                         </a-popconfirm>
                                       </template>
                                       <template v-else>
-                                        <a-button type="link" size="small" icon="video-camera" class="success-action" @click="(event567) => (setVideoRecord(slotIndex,1))">
+                                        <a-button type="link" size="small" icon="video-camera" class="success-action" @click="(clickEvent5) => (setVideoRecord(slotData,1))">
                                           {{ " "+$t("configComponent.video.StartRecord")+" " }}</a-button>
                                         </template>
-                                        <a-popconfirm :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(event569) => (delVideo(slotIndex.uuid))">
+                                        <a-popconfirm :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(confirmEvent2) => (delVideo(slotData.uuid))">
                                           <a-icon slot="icon" type="question-circle-o" style="color: red">
                                           </a-icon>
                                           <a-button type="link" size="small" icon="delete" class="danger-action">
                                             {{ " "+$t("configComponent.video.DelVideo")+" " }}</a-button>
                                           </a-popconfirm>
-                                          <template v-if="slotIndex.isUsed">
+                                          <template v-if="slotData.isUsed">
                                           </template>
                                           <template v-else>
-                                            <a-popconfirm :title="$t('monitor.NotUseTips')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(event571) => (StopOrStartVideo(1,slotIndex.uuid))">
+                                            <a-popconfirm :title="$t('monitor.NotUseTips')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(confirmEvent3) => (StopOrStartVideo(1,slotData.uuid))">
                                               <a-button type="link" size="small" icon="stop" class="warning-action">
                                                 {{ " "+$t("monitor.NotUse")+" " }}</a-button>
                                               </a-popconfirm>
                                             </template>
-                                            <template v-if="slotIndex.isUsed">
-                                              <a-button type="link" size="small" icon="play-circle" class="success-action" @click="(event573) => (StopOrStartVideo(0,slotIndex.uuid))">
+                                            <template v-if="slotData.isUsed">
+                                              <a-button type="link" size="small" icon="play-circle" class="success-action" @click="(clickEvent6) => (StopOrStartVideo(0,slotData.uuid))">
                                                 {{ " "+$t("monitor.HadUse")+" " }}</a-button>
                                               </template>
                                               <template v-else>
@@ -147,12 +147,12 @@
                                             </a-input>
                                           </a-form-item>
                                           <a-form-item :label="$t('configComponent.video.GBEnable')">
-                                            <a-checkbox v-decorator="['GBEnable',{valuePropName:'checked',rules:[{required:false}]}]" @change="(event581) => (onGBEnableChange(event581,'add'))">
+                                            <a-checkbox v-decorator="['GBEnable',{valuePropName:'checked',rules:[{required:false}]}]" @change="(changeEvent) => (onGBEnableChange(changeEvent,'add'))">
                                             </a-checkbox>
                                           </a-form-item>
                                           <a-form-item :label="$t('configComponent.video.GBCode')">
                                             <a-input placeholder="20位国标通道编码" v-decorator="['GBCode',{rules:[{required:false,max:20,message:'国标编码最多20位'}]}]">
-                                              <a-button slot="addonAfter" type="link" icon="reload" @click="(event583) => (genGBCode('add'))">
+                                              <a-button slot="addonAfter" type="link" icon="reload" @click="(clickEvent7) => (genGBCode('add'))">
                                                 {{ $t("configComponent.video.GBGen") }}</a-button>
                                               </a-input>
                                             </a-form-item>
@@ -201,12 +201,12 @@
                                                   </a-input>
                                                 </a-form-item>
                                                 <a-form-item :label="$t('configComponent.video.GBEnable')">
-                                                  <a-checkbox v-decorator="['GBEnable',{valuePropName:'checked',rules:[{required:false}]}]" @change="(event589) => (onGBEnableChange(event589,'edit'))">
+                                                  <a-checkbox v-decorator="['GBEnable',{valuePropName:'checked',rules:[{required:false}]}]" @change="(changeEvent2) => (onGBEnableChange(changeEvent2,'edit'))">
                                                   </a-checkbox>
                                                 </a-form-item>
                                                 <a-form-item :label="$t('configComponent.video.GBCode')">
                                                   <a-input placeholder="20位国标通道编码" v-decorator="['GBCode',{rules:[{required:false,max:20,message:'国标编码最多20位'}]}]">
-                                                    <a-button slot="addonAfter" type="link" icon="reload" @click="(event591) => (genGBCode('edit'))">
+                                                    <a-button slot="addonAfter" type="link" icon="reload" @click="(clickEvent8) => (genGBCode('edit'))">
                                                       {{ $t("configComponent.video.GBGen") }}</a-button>
                                                     </a-input>
                                                   </a-form-item>
@@ -243,25 +243,25 @@
                                                               {{ " "+$t("configComponent.video.LocalCameraRefresh")+" " }}</a-button>
                                                             </div>
                                                             <a-table rowKey="id" size="small" :pagination="false" :columns="localCameraColumns" :data-source="localCameraList" :loading="loadingLocalCameras" :customRow="selectLocalCameraRow" :rowClassName="localCameraRowClassName" class="local-camera-table">
-                                                              <template v-for="(event607, event608) in localCameraColumns">
+                                                              <template v-for="(vforEvent3, vforEvent4) in localCameraColumns">
                                                                 <template>
-                                                                  <span :key="event608">
-                                                                    {{ $t(event607.scopedSlots.title) }}</span>
+                                                                  <span :key="vforEvent4">
+                                                                    {{ $t(vforEvent3.scopedSlots.title) }}</span>
                                                                   </template>
                                                                 </template>
-                                                                <template #deviceName="slotProps">
-                                                                  <span :title="slotIndex.name||slotIndex.id" class="local-camera-path">
-                                                                    <template v-if="selectedLocalDevice&&selectedLocalDevice.id===slotIndex.id">
+                                                                <template #deviceName="slotScope">
+                                                                  <span :title="slotData.name||slotData.id" class="local-camera-path">
+                                                                    <template v-if="selectedLocalDevice&&selectedLocalDevice.id===slotData.id">
                                                                       <a-icon type="check-circle" theme="filled" class="local-camera-check">
                                                                       </a-icon>
                                                                     </template>
                                                                     <template v-else>
                                                                     </template>
-                                                                    {{ (slotIndex.name||slotIndex.id)+" " }}</span>
+                                                                    {{ (slotData.name||slotData.id)+" " }}</span>
                                                                   </template>
-                                                                  <template #devicePath="slotProps">
-                                                                    <span :title="slotIndex.path||slotIndex.id" class="local-camera-path">
-                                                                      {{ slotIndex.label||slotIndex.path||slotIndex.id }}</span>
+                                                                  <template #devicePath="slotScope">
+                                                                    <span :title="slotData.path||slotData.id" class="local-camera-path">
+                                                                      {{ slotData.label||slotData.path||slotData.id }}</span>
                                                                     </template>
                                                                   </a-table>
                                                                   <template v-if="loadingLocalCameras||0!==localCameraList.length">
@@ -298,7 +298,7 @@
                                                                                 </a-input-number>
                                                                               </a-form-item>
                                                                               <a-form-item :label="$t('configComponent.video.IsRecord')">
-                                                                                <a-checkbox v-decorator="['IsRecord',{valuePropName:'checked',initialValue:false}]" @change="(event613) => (localRecordEnabled=event613.target.checked)">
+                                                                                <a-checkbox v-decorator="['IsRecord',{valuePropName:'checked',initialValue:false}]" @change="(changeEvent3) => (localRecordEnabled=changeEvent3.target.checked)">
                                                                                 </a-checkbox>
                                                                               </a-form-item>
                                                                               <template v-if="localRecordEnabled">
@@ -317,18 +317,14 @@
                                                                         </a-card>
 </template>
 
-<script>import * as module_312 from "@/utils/runtime/c7eb.js";
-import * as module_313 from "@/utils/runtime/1da1.js";
-import * as module_314 from "@/constants/modules/5530.js";
-import * as module_315 from "@/api/services/2a48.js";
-import * as module_316 from "@/constants/modules/2f62.js";
-import * as module_317 from "@/utils/modules/3354.js";
-import * as module_318 from "@/constants/modules/1d40.js";
-import * as module_321 from "@/utils/modules/2877.js";
-import * as __inline_2a48 from "@/api/services/2a48.js";
-import * as __inline_3354 from "@/utils/modules/3354.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_9085 from "@/constants/modules/9085.js";
+<script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as videoApi from "@/api/services/videoApi.js";
+import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as webrtcStreamUtils from "@/utils/modules/webrtcStreamUtils.js";
+import * as systemApi from "@/api/services/systemApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "VideoManager",
   components: {},
@@ -449,10 +445,10 @@ export default {
       }
     };
   },
-  computed: module_314.a(module_314.a({}, module_316.e("setting", ["videoServer"])), {}, {
+  computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["videoServer"])), {}, {
     enabledAnalysisModels: function () {
-      return this.analysisModelList.filter(function (param337) {
-        return param337.enabled;
+      return this.analysisModelList.filter(function (item) {
+        return item.enabled;
       });
     }
   }),
@@ -465,319 +461,319 @@ export default {
     this._justMounted = true;
   },
   activated: function () {
-    var vm339 = this;
+    var componentInstance = this;
     this._justMounted ? this._justMounted = false : this.loadAnalysisModels().then(function () {
-      return vm339.getSystemVideoList();
+      return componentInstance.getSystemVideoList();
     });
   },
   created: function () {},
   watch: {},
   methods: {
-    validateEditIp: function (param341, param342, param343) {
-      (this.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") !== 0 ? null != param342 && "" !== String(param342).trim() ? param343() : param343(new Error(this.$t("configComponent.video.TableVideoIP") + " is required")) : param343();
+    validateEditIp: function (value, itemValue, currentValue) {
+      (this.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") !== 0 ? null != itemValue && "" !== String(itemValue).trim() ? currentValue() : currentValue(new Error(this.$t("configComponent.video.TableVideoIP") + " is required")) : currentValue();
     },
-    validateEditPort: function (param347, param348, param349) {
-      (this.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") !== 0 ? null != param348 && "" !== String(param348).trim() ? param349() : param349(new Error(this.$t("configComponent.video.TableVideoPort") + " is required")) : param349();
+    validateEditPort: function (fieldValue, entryValue, dataValue) {
+      (this.EditForm.getFieldValue("RtspUrl") || "").indexOf("localcam://") !== 0 ? null != entryValue && "" !== String(entryValue).trim() ? dataValue() : dataValue(new Error(this.$t("configComponent.video.TableVideoPort") + " is required")) : dataValue();
     },
-    onGBEnableChange: function (param353, param354) {
-      if (param353) {
-        var local355 = "edit" === param354 ? this.EditForm : this.AddForm;
-        local355 && local355.getFieldValue && local355.getFieldValue("GBCode") || this.genGBCode(param354);
+    onGBEnableChange: function (optionValue, inputValue) {
+      if (optionValue) {
+        var selectedValue = "edit" === inputValue ? this.EditForm : this.AddForm;
+        selectedValue && selectedValue.getFieldValue && selectedValue.getFieldValue("GBCode") || this.genGBCode(inputValue);
       }
     },
-    genGBCode: function (param359) {
-      var vm360 = this;
-      module_318.o().then(function (param363) {
-        if (param363.data.code == 0 && param363.data.result) {
-          var local364 = param363.data.result.codePrefix || "";
-          if (local364.length == 13) {
-            var record365 = {};
-            vm360.videoList.forEach(function (param375) {
-              param375.GBCode && (record365[param375.GBCode] = true);
+    genGBCode: function (resultValue) {
+      var componentInstance2 = this;
+      systemApi.getGb28181Data().then(function (response) {
+        if (response.data.code == 0 && response.data.result) {
+          var selectedValue2 = response.data.result.codePrefix || "";
+          if (selectedValue2.length == 13) {
+            var resultRecord = {};
+            componentInstance2.videoList.forEach(function (item2) {
+              item2.GBCode && (resultRecord[item2.GBCode] = true);
             });
-            for (var local366 = "", local367 = 0; local367 < 50; local367++) {
-              var local368 = String(Math.floor(10000000 * Math.random())).padStart(7, "0");
-              if (!record365[local366 = local364 + local368]) break;
+            for (var textValue = "", numericValue = 0; numericValue < 50; numericValue++) {
+              var padStartValue = String(Math.floor(10000000 * Math.random())).padStart(7, "0");
+              if (!resultRecord[textValue = selectedValue2 + padStartValue]) break;
             }
-            ("edit" === param359 ? vm360.EditForm : vm360.AddForm).setFieldsValue({
-              GBCode: local366
+            ("edit" === resultValue ? componentInstance2.EditForm : componentInstance2.AddForm).setFieldsValue({
+              GBCode: textValue
             });
-          } else vm360.$message.error(vm360.$t("configComponent.video.GBPrefixInvalid"), 3);
-        } else vm360.$message.error(vm360.$t("configComponent.video.GBGenFail"), 3);
-      }).catch(function (param377) {
-        vm360.$message.error(vm360.$t("loginPage.serverError"), 3);
+          } else componentInstance2.$message.error(componentInstance2.$t("configComponent.video.GBPrefixInvalid"), 3);
+        } else componentInstance2.$message.error(componentInstance2.$t("configComponent.video.GBGenFail"), 3);
+      }).catch(function (cellValue) {
+        componentInstance2.$message.error(componentInstance2.$t("loginPage.serverError"), 3);
       });
     },
     loadAnalysisModels: function () {
-      var vm379 = this;
-      return module_313.a(module_312.a().mark(function fn381() {
-        var local382;
-        return module_312.a().wrap(function (param385) {
-          for (;;) switch (param385.prev = param385.next) {
+      var componentInstance3 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        var localValue;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return vm379.loadingAnalysisModels = true, param385.prev = 1, param385.next = 4, module_315.p();
+              return componentInstance3.loadingAnalysisModels = true, prevValue.prev = 1, prevValue.next = 4, videoApi.videoAnalysisModelList();
             case 4:
-              if ((local382 = param385.sent).data && local382.data.code === 0) {
-                param385.next = 8;
+              if ((localValue = prevValue.sent).data && localValue.data.code === 0) {
+                prevValue.next = 8;
                 break;
               }
-              return vm379.$message.error(local382.data && local382.data.msg ? local382.data.msg : vm379.$t("VideoAI.operationFailed")), param385.abrupt("return");
+              return componentInstance3.$message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance3.$t("VideoAI.operationFailed")), prevValue.abrupt("return");
             case 8:
-              vm379.analysisModelList = local382.data.list || [];
-              vm379.applyDefaultChannelModels();
-              param385.next = 15;
+              componentInstance3.analysisModelList = localValue.data.list || [];
+              componentInstance3.applyDefaultChannelModels();
+              prevValue.next = 15;
               break;
             case 12:
-              param385.prev = 12;
-              param385.t0 = param385.catch(1);
-              vm379.$message.error(vm379.$t("VideoAI.operationFailed"));
+              prevValue.prev = 12;
+              prevValue.t0 = prevValue.catch(1);
+              componentInstance3.$message.error(componentInstance3.$t("VideoAI.operationFailed"));
             case 15:
-              return param385.prev = 15, vm379.loadingAnalysisModels = false, param385.finish(15);
+              return prevValue.prev = 15, componentInstance3.loadingAnalysisModels = false, prevValue.finish(15);
             case 18:
             case "end":
-              return param385.stop();
+              return prevValue.stop();
           }
-        }, fn381, null, [[1, 12, 15, 18]]);
+        }, resolveValue, null, [[1, 12, 15, 18]]);
       }))();
     },
     applyDefaultChannelModels: function () {
-      var vm387 = this,
-        local388 = this.enabledAnalysisModels.map(function (param391) {
-          return param391.name;
+      var componentInstance4 = this,
+        derivedList = this.enabledAnalysisModels.map(function (item3) {
+          return item3.name;
         });
-      this.videoList.forEach(function (param393) {
-        param393.AnalysisModelsConfigured || vm387.$set(param393, "AnalysisModels", local388.slice());
+      this.videoList.forEach(function (item4) {
+        item4.AnalysisModelsConfigured || componentInstance4.$set(item4, "AnalysisModels", derivedList.slice());
       });
     },
-    updateChannelModelSelection: function (param395, param396) {
-      this.$set(param395, "AnalysisModels", param396.slice());
+    updateChannelModelSelection: function (rowValue, sliceValue) {
+      this.$set(rowValue, "AnalysisModels", sliceValue.slice());
     },
-    saveChannelModels: function (param399, param400) {
-      var local401 = arguments,
-        vm402 = this;
-      return module_313.a(module_312.a().mark(function fn407() {
-        var local408, local409, local410, local411, local412;
-        return module_312.a().wrap(function (param419) {
-          for (;;) switch (param419.prev = param419.next) {
+    saveChannelModels: function (payloadValue, valueA) {
+      var localValue2 = arguments,
+        componentInstance5 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
+        var localValue3, localValue4, localValue5, localValue6, localValue7;
+        return regeneratorRuntime.a().wrap(function (prevValue2) {
+          for (;;) switch (prevValue2.prev = prevValue2.next) {
             case 0:
-              return local408 = !(local401.length > 2 && void 0 !== local401[2]) || local401[2], local409 = new Set(vm402.enabledAnalysisModels.map(function (param421) {
-                return param421.name;
-              })), local410 = (param400 || []).filter(function (param423) {
-                return local409.has(param423);
-              }), param419.prev = 3, param419.next = 6, module_315.l({
-                uuid: param399,
-                models: local410
+              return localValue3 = !(localValue2.length > 2 && void 0 !== localValue2[2]) || localValue2[2], localValue4 = new Set(componentInstance5.enabledAnalysisModels.map(function (item5) {
+                return item5.name;
+              })), localValue5 = (valueA || []).filter(function (item6) {
+                return localValue4.has(item6);
+              }), prevValue2.prev = 3, prevValue2.next = 6, videoApi.videoAnalysisChannelModels({
+                uuid: payloadValue,
+                models: localValue5
               });
             case 6:
-              if (!(local411 = param419.sent).data || local411.data.code !== 0) {
-                param419.next = 14;
+              if (!(localValue6 = prevValue2.sent).data || localValue6.data.code !== 0) {
+                prevValue2.next = 14;
                 break;
               }
-              return (local412 = vm402.videoList.find(function (param425) {
-                return param425.uuid === param399;
-              })) && (vm402.$set(local412, "AnalysisModels", local410.slice()), vm402.$set(local412, "SavedAnalysisModels", local410.slice()), vm402.$set(local412, "AnalysisModelsConfigured", true)), local408 && vm402.$message.success(vm402.$t("VideoAI.saveSuccess")), param419.abrupt("return", true);
+              return (localValue7 = componentInstance5.videoList.find(function (item7) {
+                return item7.uuid === payloadValue;
+              })) && (componentInstance5.$set(localValue7, "AnalysisModels", localValue5.slice()), componentInstance5.$set(localValue7, "SavedAnalysisModels", localValue5.slice()), componentInstance5.$set(localValue7, "AnalysisModelsConfigured", true)), localValue3 && componentInstance5.$message.success(componentInstance5.$t("VideoAI.saveSuccess")), prevValue2.abrupt("return", true);
             case 14:
-              vm402.$message.error(local411.data && local411.data.msg ? local411.data.msg : vm402.$t("VideoAI.operationFailed"));
+              componentInstance5.$message.error(localValue6.data && localValue6.data.msg ? localValue6.data.msg : componentInstance5.$t("VideoAI.operationFailed"));
             case 15:
-              param419.next = 20;
+              prevValue2.next = 20;
               break;
             case 17:
-              param419.prev = 17;
-              param419.t0 = param419.catch(3);
-              vm402.$message.error(vm402.$t("VideoAI.operationFailed"));
+              prevValue2.prev = 17;
+              prevValue2.t0 = prevValue2.catch(3);
+              componentInstance5.$message.error(componentInstance5.$t("VideoAI.operationFailed"));
             case 20:
-              return param419.abrupt("return", false);
+              return prevValue2.abrupt("return", false);
             case 21:
             case "end":
-              return param419.stop();
+              return prevValue2.stop();
           }
-        }, fn407, null, [[3, 17]]);
+        }, resolveValue2, null, [[3, 17]]);
       }))();
     },
-    goToEdit: function (param427) {
-      this.editUuid = param427.uuid;
-      var vm428 = this;
+    goToEdit: function (requestConfig) {
+      this.editUuid = requestConfig.uuid;
+      var componentInstance6 = this;
       this.editVisible = true;
       this.loadAnalysisModels();
-      this.IsRecord = param427.IsRecord;
-      this.editAnalysisModels = (param427.AnalysisModels || []).slice();
+      this.IsRecord = requestConfig.IsRecord;
+      this.editAnalysisModels = (requestConfig.AnalysisModels || []).slice();
       this.$message.loading(this.$t("monitor.loading"), 0.5);
       setTimeout(function () {
-        vm428.EditForm.setFieldsValue({
-          name: param427.Name,
-          ip: param427.ip,
-          port: param427.port.toString(),
-          user: param427.user,
-          password: param427.password,
-          RtspUrl: param427.url,
-          RecordInter: param427.RecordInter.toString(),
-          GBCode: param427.GBCode,
-          GBEnable: param427.GBEnable === 1,
-          GBCodec: param427.GBCodec || "h264"
+        componentInstance6.EditForm.setFieldsValue({
+          name: requestConfig.Name,
+          ip: requestConfig.ip,
+          port: requestConfig.port.toString(),
+          user: requestConfig.user,
+          password: requestConfig.password,
+          RtspUrl: requestConfig.url,
+          RecordInter: requestConfig.RecordInter.toString(),
+          GBCode: requestConfig.GBCode,
+          GBEnable: requestConfig.GBEnable === 1,
+          GBCodec: requestConfig.GBCodec || "h264"
         });
       }, 500);
     },
     editVideoAction: function () {
-      var vm431 = this,
-        vm432 = this;
-      this.EditForm.validateFields(function (param435) {
-        if (!param435) {
-          if (vm431.EditForm.getFieldValue("GBEnable") && !vm431.EditForm.getFieldValue("GBCode")) return void vm432.$message.warning(vm432.$t("configComponent.video.GBCodeRequired"), 3);
-          vm432.savingEditVideo = true;
-          var record436 = {
-            uuid: vm432.editUuid,
+      var componentInstance7 = this,
+        componentInstance8 = this;
+      this.EditForm.validateFields(function (valueB) {
+        if (!valueB) {
+          if (componentInstance7.EditForm.getFieldValue("GBEnable") && !componentInstance7.EditForm.getFieldValue("GBCode")) return void componentInstance8.$message.warning(componentInstance8.$t("configComponent.video.GBCodeRequired"), 3);
+          componentInstance8.savingEditVideo = true;
+          var uuidRecord = {
+            uuid: componentInstance8.editUuid,
             data: {
-              name: vm431.EditForm.getFieldValue("name"),
-              ip: vm431.EditForm.getFieldValue("ip") || "",
-              port: parseInt(vm431.EditForm.getFieldValue("port")) || 0,
-              user: vm431.EditForm.getFieldValue("user"),
-              password: vm431.EditForm.getFieldValue("password"),
-              StreamURL: vm431.EditForm.getFieldValue("RtspUrl"),
-              IsRecord: vm431.EditForm.getFieldValue("IsRecord") ? 1 : 2,
-              RecordInter: parseInt(vm431.EditForm.getFieldValue("RecordInter")),
-              GBCode: vm431.EditForm.getFieldValue("GBCode") || "",
-              GBEnable: vm431.EditForm.getFieldValue("GBEnable") ? 1 : 0,
-              GBCodec: vm431.EditForm.getFieldValue("GBCodec") || "h264"
+              name: componentInstance7.EditForm.getFieldValue("name"),
+              ip: componentInstance7.EditForm.getFieldValue("ip") || "",
+              port: parseInt(componentInstance7.EditForm.getFieldValue("port")) || 0,
+              user: componentInstance7.EditForm.getFieldValue("user"),
+              password: componentInstance7.EditForm.getFieldValue("password"),
+              StreamURL: componentInstance7.EditForm.getFieldValue("RtspUrl"),
+              IsRecord: componentInstance7.EditForm.getFieldValue("IsRecord") ? 1 : 2,
+              RecordInter: parseInt(componentInstance7.EditForm.getFieldValue("RecordInter")),
+              GBCode: componentInstance7.EditForm.getFieldValue("GBCode") || "",
+              GBEnable: componentInstance7.EditForm.getFieldValue("GBEnable") ? 1 : 0,
+              GBCodec: componentInstance7.EditForm.getFieldValue("GBCodec") || "h264"
             }
           };
-          module_315.r(record436).then(function () {
-            var local439 = module_313.a(module_312.a().mark(function fn442(param441) {
-              return module_312.a().wrap(function (param445) {
-                for (;;) switch (param445.prev = param445.next) {
+          videoApi.editVideo(uuidRecord).then(function () {
+            var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue3(response2) {
+              return regeneratorRuntime.a().wrap(function (prevValue3) {
+                for (;;) switch (prevValue3.prev = prevValue3.next) {
                   case 0:
-                    if (param441.data.code != 0) {
-                      param445.next = 12;
+                    if (response2.data.code != 0) {
+                      prevValue3.next = 12;
                       break;
                     }
-                    return param445.next = 3, vm432.saveChannelModels(vm432.editUuid, vm432.editAnalysisModels, false);
+                    return prevValue3.next = 3, componentInstance8.saveChannelModels(componentInstance8.editUuid, componentInstance8.editAnalysisModels, false);
                   case 3:
-                    if (param445.sent) {
-                      param445.next = 7;
+                    if (prevValue3.sent) {
+                      prevValue3.next = 7;
                       break;
                     }
-                    return vm432.getSystemVideoList(), param445.abrupt("return");
+                    return componentInstance8.getSystemVideoList(), prevValue3.abrupt("return");
                   case 7:
-                    vm432.getSystemVideoList();
-                    vm432.$message.success(vm432.$t("alarm.trigger.EditSuccess"));
-                    vm432.editVisible = false;
-                    param445.next = 13;
+                    componentInstance8.getSystemVideoList();
+                    componentInstance8.$message.success(componentInstance8.$t("alarm.trigger.EditSuccess"));
+                    componentInstance8.editVisible = false;
+                    prevValue3.next = 13;
                     break;
                   case 12:
-                    vm432.$message.error(vm432.$t("VideoManager.EditFailed"));
+                    componentInstance8.$message.error(componentInstance8.$t("VideoManager.EditFailed"));
                   case 13:
                   case "end":
-                    return param445.stop();
+                    return prevValue3.stop();
                 }
-              }, fn442);
+              }, resolveValue3);
             }));
-            return function (param447) {
-              return local439.apply(this, arguments);
+            return function (valueC) {
+              return resolvedValue.apply(this, arguments);
             };
           }()).catch(function () {
-            vm432.$message.error(vm432.$t("VideoManager.EditFailed"));
+            componentInstance8.$message.error(componentInstance8.$t("VideoManager.EditFailed"));
           }).finally(function () {
-            vm432.savingEditVideo = false;
+            componentInstance8.savingEditVideo = false;
           });
         }
       });
     },
     AddVideoAction: function () {
-      var vm449 = this,
-        vm450 = this;
-      this.AddForm.validateFields(function (param453) {
-        if (!param453) {
-          if (vm449.AddForm.getFieldValue("GBEnable") && !vm449.AddForm.getFieldValue("GBCode")) return void vm449.$message.warning(vm449.$t("configComponent.video.GBCodeRequired"), 3);
-          var record454 = {
-            name: vm449.AddForm.getFieldValue("name"),
-            ip: vm449.AddForm.getFieldValue("ip"),
-            port: parseInt(vm449.AddForm.getFieldValue("port")),
-            user: vm449.AddForm.getFieldValue("user"),
-            password: vm449.AddForm.getFieldValue("password"),
-            url: vm449.AddForm.getFieldValue("RtspUrl"),
-            IsRecord: vm449.AddForm.getFieldValue("IsRecord") ? 1 : 2,
-            RecordInter: parseInt(vm449.AddForm.getFieldValue("RecordInter")),
-            GBCode: vm449.AddForm.getFieldValue("GBCode") || "",
-            GBEnable: vm449.AddForm.getFieldValue("GBEnable") ? 1 : 0,
-            GBCodec: vm449.AddForm.getFieldValue("GBCodec") || "h264"
+      var componentInstance9 = this,
+        componentInstance10 = this;
+      this.AddForm.validateFields(function (valueD) {
+        if (!valueD) {
+          if (componentInstance9.AddForm.getFieldValue("GBEnable") && !componentInstance9.AddForm.getFieldValue("GBCode")) return void componentInstance9.$message.warning(componentInstance9.$t("configComponent.video.GBCodeRequired"), 3);
+          var entityRecord = {
+            name: componentInstance9.AddForm.getFieldValue("name"),
+            ip: componentInstance9.AddForm.getFieldValue("ip"),
+            port: parseInt(componentInstance9.AddForm.getFieldValue("port")),
+            user: componentInstance9.AddForm.getFieldValue("user"),
+            password: componentInstance9.AddForm.getFieldValue("password"),
+            url: componentInstance9.AddForm.getFieldValue("RtspUrl"),
+            IsRecord: componentInstance9.AddForm.getFieldValue("IsRecord") ? 1 : 2,
+            RecordInter: parseInt(componentInstance9.AddForm.getFieldValue("RecordInter")),
+            GBCode: componentInstance9.AddForm.getFieldValue("GBCode") || "",
+            GBEnable: componentInstance9.AddForm.getFieldValue("GBEnable") ? 1 : 0,
+            GBCodec: componentInstance9.AddForm.getFieldValue("GBCodec") || "h264"
           };
-          module_315.o(record454).then(function (param457) {
-            param457.data.code == 0 ? (vm450.getSystemVideoList(), vm450.addVisible = false) : vm450.$message.success(vm450.$t("alarm.trigger.AddFailed"));
+          videoApi.addVideo(entityRecord).then(function (response3) {
+            response3.data.code == 0 ? (componentInstance10.getSystemVideoList(), componentInstance10.addVisible = false) : componentInstance10.$message.success(componentInstance10.$t("alarm.trigger.AddFailed"));
           });
         }
       });
     },
     getSystemVideoList: function () {
-      var vm459 = this;
-      vm459.messageShowLoad = true;
-      vm459.videoList = [];
-      module_315.s().then(function (param461) {
-        if (null != param461.data.list) {
-          for (var record462 = {}, local463 = 0; local463 < param461.data.list.length; local463++) {
-            record462.key = param461.data.list[local463].Uuid;
-            record462.ip = param461.data.list[local463].Ip;
-            record462.Name = param461.data.list[local463].Name;
-            record462.port = param461.data.list[local463].Port;
-            record462.password = param461.data.list[local463].Password;
-            record462.user = param461.data.list[local463].User;
-            record462.status = param461.data.list[local463].Status;
-            record462.uuid = param461.data.list[local463].Uuid;
-            record462.url = param461.data.list[local463].StreamURL;
-            record462.isUsed = param461.data.list[local463].IsUsed;
-            record462.uuid = param461.data.list[local463].Uuid;
-            record462.IsRecord = param461.data.list[local463].IsRecord == 1;
-            record462.RecordInter = param461.data.list[local463].RecordInter;
-            record462.GBCode = param461.data.list[local463].GBCode || "";
-            record462.GBEnable = param461.data.list[local463].GBEnable || 0;
-            record462.GBCodec = param461.data.list[local463].GBCodec || "h264";
-            record462.isLocalCamera = (param461.data.list[local463].StreamURL || "").indexOf("localcam://") === 0;
-            record462.AnalysisModelsConfigured = !!param461.data.list[local463].AnalysisModelsConfigured;
-            record462.SavedAnalysisModels = (param461.data.list[local463].AnalysisModels || []).slice();
-            record462.AnalysisModels = record462.AnalysisModelsConfigured ? record462.SavedAnalysisModels.slice() : vm459.enabledAnalysisModels.map(function (param467) {
-              return param467.name;
+      var componentInstance11 = this;
+      componentInstance11.messageShowLoad = true;
+      componentInstance11.videoList = [];
+      videoApi.getVideoList().then(function (response4) {
+        if (null != response4.data.list) {
+          for (var resultRecord2 = {}, numericValue2 = 0; numericValue2 < response4.data.list.length; numericValue2++) {
+            resultRecord2.key = response4.data.list[numericValue2].Uuid;
+            resultRecord2.ip = response4.data.list[numericValue2].Ip;
+            resultRecord2.Name = response4.data.list[numericValue2].Name;
+            resultRecord2.port = response4.data.list[numericValue2].Port;
+            resultRecord2.password = response4.data.list[numericValue2].Password;
+            resultRecord2.user = response4.data.list[numericValue2].User;
+            resultRecord2.status = response4.data.list[numericValue2].Status;
+            resultRecord2.uuid = response4.data.list[numericValue2].Uuid;
+            resultRecord2.url = response4.data.list[numericValue2].StreamURL;
+            resultRecord2.isUsed = response4.data.list[numericValue2].IsUsed;
+            resultRecord2.uuid = response4.data.list[numericValue2].Uuid;
+            resultRecord2.IsRecord = response4.data.list[numericValue2].IsRecord == 1;
+            resultRecord2.RecordInter = response4.data.list[numericValue2].RecordInter;
+            resultRecord2.GBCode = response4.data.list[numericValue2].GBCode || "";
+            resultRecord2.GBEnable = response4.data.list[numericValue2].GBEnable || 0;
+            resultRecord2.GBCodec = response4.data.list[numericValue2].GBCodec || "h264";
+            resultRecord2.isLocalCamera = (response4.data.list[numericValue2].StreamURL || "").indexOf("localcam://") === 0;
+            resultRecord2.AnalysisModelsConfigured = !!response4.data.list[numericValue2].AnalysisModelsConfigured;
+            resultRecord2.SavedAnalysisModels = (response4.data.list[numericValue2].AnalysisModels || []).slice();
+            resultRecord2.AnalysisModels = resultRecord2.AnalysisModelsConfigured ? resultRecord2.SavedAnalysisModels.slice() : componentInstance11.enabledAnalysisModels.map(function (item8) {
+              return item8.name;
             });
-            vm459.videoList.push(record462);
-            record462 = {};
+            componentInstance11.videoList.push(resultRecord2);
+            resultRecord2 = {};
           }
-          vm459.applyDefaultChannelModels();
+          componentInstance11.applyDefaultChannelModels();
         }
-        vm459.messageShowLoad = false;
-      }).catch(function (param469) {
-        vm459.messageShowLoad = false;
+        componentInstance11.messageShowLoad = false;
+      }).catch(function (valueE) {
+        componentInstance11.messageShowLoad = false;
       });
     },
     showModal: function () {
       this.visible = true;
     },
-    selectVideo: function (param471, param472, param473) {
-      var local474 = "";
-      local474 = param471 == 1 ? module_317.c(this.videoServer, param472) : param472;
+    selectVideo: function (valueF, valueG, valueH) {
+      var textValue2 = "";
+      textValue2 = valueF == 1 ? webrtcStreamUtils.buildWebrtcStreamUrl(this.videoServer, valueG) : valueG;
       this.$emit("onSelectVideo", {
-        type: param471,
-        key: param472,
-        url: local474,
-        name: param473
+        type: valueF,
+        key: valueG,
+        url: textValue2,
+        name: valueH
       });
       this.visible = false;
     },
-    delVideo: function (param479) {
-      var vm480 = this,
-        record481 = {
-          uuid: param479
+    delVideo: function (valueJ) {
+      var componentInstance12 = this,
+        uuidRecord2 = {
+          uuid: valueJ
         };
-      module_315.q(record481).then(function (param485) {
-        param485.data.code == 0 ? (vm480.getSystemVideoList(), vm480.$message.success(vm480.$t("component.systemImageModel.delImageSuccess"))) : vm480.$message.error(vm480.$t("component.systemImageModel.delImageFailed"));
+      videoApi.delVideo(uuidRecord2).then(function (response5) {
+        response5.data.code == 0 ? (componentInstance12.getSystemVideoList(), componentInstance12.$message.success(componentInstance12.$t("component.systemImageModel.delImageSuccess"))) : componentInstance12.$message.error(componentInstance12.$t("component.systemImageModel.delImageFailed"));
       });
     },
-    StopOrStartVideo: function (param487, param488) {
-      var vm489 = this,
-        record490 = {
-          uuid: param488,
+    StopOrStartVideo: function (valueK, valueL) {
+      var componentInstance13 = this,
+        uuidRecord3 = {
+          uuid: valueL,
           data: {
-            IsUsed: param487
+            IsUsed: valueK
           }
         };
-      module_315.c(record490).then(function (param495) {
-        param495.data.code == 0 ? (vm489.getSystemVideoList(), vm489.$message.success(vm489.$t("monitor.OptResultSuccess"))) : vm489.$message.success(vm489.$t("monitor.OptResultFailed"));
+      videoApi.setVideoStopOrStart(uuidRecord3).then(function (response6) {
+        response6.data.code == 0 ? (componentInstance13.getSystemVideoList(), componentInstance13.$message.success(componentInstance13.$t("monitor.OptResultSuccess"))) : componentInstance13.$message.success(componentInstance13.$t("monitor.OptResultFailed"));
       });
     },
     handleCancel: function () {
@@ -792,88 +788,88 @@ export default {
       this.loadLocalCameras();
     },
     loadLocalCameras: function () {
-      var vm497 = this;
-      return module_313.a(module_312.a().mark(function fn499() {
-        var local500;
-        return module_312.a().wrap(function (param503) {
-          for (;;) switch (param503.prev = param503.next) {
+      var componentInstance14 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue4() {
+        var localValue8;
+        return regeneratorRuntime.a().wrap(function (prevValue4) {
+          for (;;) switch (prevValue4.prev = prevValue4.next) {
             case 0:
-              return vm497.loadingLocalCameras = true, param503.prev = 1, param503.next = 4, module_315.i();
+              return componentInstance14.loadingLocalCameras = true, prevValue4.prev = 1, prevValue4.next = 4, videoApi.getLocalCameras();
             case 4:
-              (local500 = param503.sent).data && local500.data.code === 0 ? (vm497.localCameraList = local500.data.list || [], !vm497.selectedLocalDevice && vm497.localCameraList.length && vm497.selectLocalDevice(vm497.localCameraList[0])) : vm497.$message.error(local500.data && local500.data.msg ? local500.data.msg : vm497.$t("VideoAI.operationFailed"));
-              param503.next = 11;
+              (localValue8 = prevValue4.sent).data && localValue8.data.code === 0 ? (componentInstance14.localCameraList = localValue8.data.list || [], !componentInstance14.selectedLocalDevice && componentInstance14.localCameraList.length && componentInstance14.selectLocalDevice(componentInstance14.localCameraList[0])) : componentInstance14.$message.error(localValue8.data && localValue8.data.msg ? localValue8.data.msg : componentInstance14.$t("VideoAI.operationFailed"));
+              prevValue4.next = 11;
               break;
             case 8:
-              param503.prev = 8;
-              param503.t0 = param503.catch(1);
-              vm497.$message.error(vm497.$t("VideoAI.operationFailed"));
+              prevValue4.prev = 8;
+              prevValue4.t0 = prevValue4.catch(1);
+              componentInstance14.$message.error(componentInstance14.$t("VideoAI.operationFailed"));
             case 11:
-              return param503.prev = 11, vm497.loadingLocalCameras = false, param503.finish(11);
+              return prevValue4.prev = 11, componentInstance14.loadingLocalCameras = false, prevValue4.finish(11);
             case 14:
             case "end":
-              return param503.stop();
+              return prevValue4.stop();
           }
-        }, fn499, null, [[1, 8, 11, 14]]);
+        }, resolveValue4, null, [[1, 8, 11, 14]]);
       }))();
     },
-    selectLocalDevice: function (param505) {
-      this.selectedLocalDevice = param505;
-      param505 && !this.localCameraNameEdited && this.localCameraForm.setFieldsValue({
-        name: param505.name || param505.id
+    selectLocalDevice: function (record) {
+      this.selectedLocalDevice = record;
+      record && !this.localCameraNameEdited && this.localCameraForm.setFieldsValue({
+        name: record.name || record.id
       });
     },
     onLocalCameraNameChange: function () {
       this.localCameraNameEdited = true;
     },
-    selectLocalCameraRow: function (param507) {
-      var vm508 = this;
+    selectLocalCameraRow: function (valueM) {
+      var componentInstance15 = this;
       return {
         on: {
           click: function () {
-            return vm508.selectLocalDevice(param507);
+            return componentInstance15.selectLocalDevice(valueM);
           }
         }
       };
     },
-    localCameraRowClassName: function (param511) {
-      return this.selectedLocalDevice && this.selectedLocalDevice.id === param511.id ? "local-camera-row-selected" : "";
+    localCameraRowClassName: function (recordData) {
+      return this.selectedLocalDevice && this.selectedLocalDevice.id === recordData.id ? "local-camera-row-selected" : "";
     },
     addLocalCameraAction: function () {
-      var vm513 = this;
-      this.selectedLocalDevice ? this.localCameraForm.validateFields(function (param515, param516) {
-        if (!param515) {
-          var local517 = (param516.resolution || "640x480").split("x"),
-            record518 = {
-              Name: param516.name,
-              DeviceID: vm513.selectedLocalDevice.id,
-              Width: parseInt(local517[0], 10) || 640,
-              Height: parseInt(local517[1], 10) || 480,
-              FPS: Number(param516.fps) || 25,
-              Kbps: Number(param516.kbps) || 0,
-              IsRecord: param516.IsRecord ? 1 : 2,
-              RecordInter: param516.IsRecord && Number(param516.RecordInter) || 60
+      var componentInstance16 = this;
+      this.selectedLocalDevice ? this.localCameraForm.validateFields(function (valueN, recordItem) {
+        if (!valueN) {
+          var derivedList2 = (recordItem.resolution || "640x480").split("x"),
+            nameRecord = {
+              Name: recordItem.name,
+              DeviceID: componentInstance16.selectedLocalDevice.id,
+              Width: parseInt(derivedList2[0], 10) || 640,
+              Height: parseInt(derivedList2[1], 10) || 480,
+              FPS: Number(recordItem.fps) || 25,
+              Kbps: Number(recordItem.kbps) || 0,
+              IsRecord: recordItem.IsRecord ? 1 : 2,
+              RecordInter: recordItem.IsRecord && Number(recordItem.RecordInter) || 60
             };
-          vm513.addingLocalCamera = true;
-          module_315.h(record518).then(function (param523) {
-            param523.data && param523.data.code === 0 ? (vm513.localCameraVisible = false, vm513.getSystemVideoList(), vm513.$message.success(vm513.$t("configComponent.video.LocalCameraAddSuccess"))) : vm513.$message.error(param523.data && param523.data.msg ? param523.data.msg : vm513.$t("alarm.trigger.AddFailed"));
+          componentInstance16.addingLocalCamera = true;
+          videoApi.addLocalCamera(nameRecord).then(function (response7) {
+            response7.data && response7.data.code === 0 ? (componentInstance16.localCameraVisible = false, componentInstance16.getSystemVideoList(), componentInstance16.$message.success(componentInstance16.$t("configComponent.video.LocalCameraAddSuccess"))) : componentInstance16.$message.error(response7.data && response7.data.msg ? response7.data.msg : componentInstance16.$t("alarm.trigger.AddFailed"));
           }).catch(function () {
-            vm513.$message.error(vm513.$t("alarm.trigger.AddFailed"));
+            componentInstance16.$message.error(componentInstance16.$t("alarm.trigger.AddFailed"));
           }).finally(function () {
-            vm513.addingLocalCamera = false;
+            componentInstance16.addingLocalCamera = false;
           });
         }
       }) : this.$message.warning(this.$t("configComponent.video.LocalCameraSelectDevice"));
     },
-    setVideoRecord: function (param525, param526) {
-      var vm527 = this;
-      module_315.t({
-        uuid: param525.uuid,
-        IsRecord: param526,
-        RecordInter: Number(param525.RecordInter) || 60
-      }).then(function (param531) {
-        param531.data && param531.data.code === 0 ? (vm527.getSystemVideoList(), vm527.$message.success(vm527.$t("monitor.OptResultSuccess"))) : vm527.$message.error(vm527.$t("monitor.OptResultFailed"));
+    setVideoRecord: function (recordInfo, valueP) {
+      var componentInstance17 = this;
+      videoApi.setVideoRecord({
+        uuid: recordInfo.uuid,
+        IsRecord: valueP,
+        RecordInter: Number(recordInfo.RecordInter) || 60
+      }).then(function (response8) {
+        response8.data && response8.data.code === 0 ? (componentInstance17.getSystemVideoList(), componentInstance17.$message.success(componentInstance17.$t("monitor.OptResultSuccess"))) : componentInstance17.$message.error(componentInstance17.$t("monitor.OptResultFailed"));
       }).catch(function () {
-        vm527.$message.error(vm527.$t("monitor.OptResultFailed"));
+        componentInstance17.$message.error(componentInstance17.$t("monitor.OptResultFailed"));
       });
     }
   }

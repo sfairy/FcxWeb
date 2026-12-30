@@ -45,14 +45,14 @@ type EndCodeError struct {
 }
 
 // Error 实现 error 接口。
-func (e *EndCodeError) Error() string {
-	if e == nil {
+func (endCodeError *EndCodeError) Error() string {
+	if endCodeError == nil {
 		return "fins: end code error"
 	}
-	if e.Message == "" {
-		return "fins: end code 0x" + hexByte(e.EndCode)
+	if endCodeError.Message == "" {
+		return "fins: end code 0x" + hexByte(endCodeError.EndCode)
 	}
-	return e.Message
+	return endCodeError.Message
 }
 
 type tcpTransport struct {
@@ -108,26 +108,26 @@ func isFinsChanClosed() bool {
 func closeFinsChan() {
 	finsClientMu.Lock()
 	clients := make([]*Client, 0, len(finsClients))
-	for _, c := range finsClients {
-		clients = append(clients, c)
+	for _, value := range finsClients {
+		clients = append(clients, value)
 	}
 	finsClients = map[string]*Client{}
 	finsClientMu.Unlock()
-	for _, c := range clients {
-		_ = c.Close()
+	for _, value2 := range clients {
+		_ = value2.Close()
 	}
 }
 
 // closeFinsClientSession 关闭客户端并从进程表移除。
 func closeFinsClientSession(deviceKey string) {
 	finsClientMu.Lock()
-	c, ok := finsClients[deviceKey]
+	item, ok := finsClients[deviceKey]
 	if ok {
 		delete(finsClients, deviceKey)
 	}
 	finsClientMu.Unlock()
 	if ok {
-		_ = c.Close()
+		_ = item.Close()
 	}
 }
 
@@ -141,25 +141,25 @@ func newClientTransport(addr string, transport string) *Client {
 	if strings.TrimSpace(addr) == "" {
 		addr = finsDefaultPLCAddr
 	}
-	c := &Client{addr: addr, transport: strings.ToLower(strings.TrimSpace(transport))}
-	switch c.transport {
+	client := &Client{addr: addr, transport: strings.ToLower(strings.TrimSpace(transport))}
+	switch client.transport {
 	case "udp":
-		c.udp = newUDPTransport()
+		client.udp = newUDPTransport()
 	default:
-		c.transport = "tcp"
-		c.tcp = newTCPTransport()
+		client.transport = "tcp"
+		client.tcp = newTCPTransport()
 	}
-	return c
+	return client
 }
 
 // TestDeviceConnection 探测设备连接可达性（连一次并读一个字后关闭）。
 func TestDeviceConnection(addr string) error {
-	c := newClientTransport(addr, "tcp")
-	if err := c.connect(); err != nil {
+	value := newClientTransport(addr, "tcp")
+	if err := value.connect(); err != nil {
 		return err
 	}
-	defer func() { _ = c.Close() }()
-	_, err := c.ReadWords(finsAreaDM, 0, 1)
+	defer func() { _ = value.Close() }()
+	_, err := value.ReadWords(finsAreaDM, 0, 1)
 	return err
 }
 
@@ -230,8 +230,8 @@ func combineWords64(words []uint16, wordOrder string) int64 {
 	}
 	var out uint64
 	if normalizeWordOrder(wordOrder) == "high" {
-		for _, w := range words[:4] {
-			out = out<<16 | uint64(w)
+		for _, value := range words[:4] {
+			out = out<<16 | uint64(value)
 		}
 	} else {
 		// 小端字序：字本身逆序，字内大端
@@ -254,13 +254,13 @@ func decodeHeader(frame []byte) (endCode, cmd byte, err error) {
 func decodeWordsWithOptions(raw []byte, wordOrder string) []uint16 {
 	words := make([]uint16, 0, len(raw)/2)
 	for i := 0; i+1 < len(raw); i += 2 {
-		w := binary.BigEndian.Uint16(raw[i : i+2])
-		words = append(words, w)
+		value := binary.BigEndian.Uint16(raw[i : i+2])
+		words = append(words, value)
 	}
 	if normalizeWordOrder(wordOrder) == "low" && len(words) > 1 {
 		// 低字在前：整体反转字序
-		for i, j := 0, len(words)-1; i < j; i, j = i+1, j-1 {
-			words[i], words[j] = words[j], words[i]
+		for i, value2 := 0, len(words)-1; i < value2; i, value2 = i+1, value2-1 {
+			words[i], words[value2] = words[value2], words[i]
 		}
 	}
 	return words
@@ -290,8 +290,8 @@ func encodeHeader(sid, cmd byte) []byte {
 // finsByteWriteBits 按字节位置序把位序列打包成字节。
 func finsByteWriteBits(bits []bool, bytePosition string) []byte {
 	out := make([]byte, (len(bits)+7)/8)
-	for i, b := range bits {
-		if !b {
+	for i, value := range bits {
+		if !value {
 			continue
 		}
 		idx := i
@@ -338,11 +338,11 @@ func finsEngineeringDataType(dataType string) string {
 
 // finsPointTriggerDataType 点触发读取的数据类型（缺省按字处理）。
 func finsPointTriggerDataType(dataType string) string {
-	t := finsEngineeringDataType(dataType)
-	if t == "" {
+	value := finsEngineeringDataType(dataType)
+	if value == "" {
 		return "int16"
 	}
-	return t
+	return value
 }
 
 // finsErrorProvesConnectivity 判定某错误是否证明链路可达（终码错误说明 PLC 已应答）。
@@ -473,10 +473,10 @@ func normalizeBytePosition(pos string) string {
 
 // normalizeFinsPLCSeries 归一化 PLC 系列（CP/CJ/CS/NJ/NX 等，缺省 CP）。
 func normalizeFinsPLCSeries(series string) string {
-	s := strings.ToUpper(strings.TrimSpace(series))
-	switch s {
+	text := strings.ToUpper(strings.TrimSpace(series))
+	switch text {
 	case "CP", "CJ", "CS", "NJ", "NX", "CP1", "CP2", "CJ2":
-		return s
+		return text
 	}
 	return "CP"
 }
@@ -501,23 +501,23 @@ func parseResponse(frame []byte) ([]byte, error) {
 }
 
 // prepareFinsBitWrite 准备位写：把目标字读回并置/清指定位，返回待写字节。
-func prepareFinsBitWrite(t *tcpTransport, area byte, offset, bit int, value bool) ([]byte, error) {
+func prepareFinsBitWrite(tcpTransport2 *tcpTransport, area byte, offset, bit int, value bool) ([]byte, error) {
 	word := bit / 16
-	raw, err := readFinsWords(t, area, offset+word*2, 1)
+	raw, err := readFinsWords(tcpTransport2, area, offset+word*2, 1)
 	if err != nil {
 		return nil, err
 	}
 	for len(raw) < 2 {
 		raw = append(raw, 0)
 	}
-	w := binary.BigEndian.Uint16(raw)
+	value2 := binary.BigEndian.Uint16(raw)
 	mask := uint16(1) << (uint(bit) % 16)
 	if value {
-		w |= mask
+		value2 |= mask
 	} else {
-		w &^= mask
+		value2 &^= mask
 	}
-	binary.BigEndian.PutUint16(raw, w)
+	binary.BigEndian.PutUint16(raw, value2)
 	return raw, nil
 }
 
@@ -539,22 +539,22 @@ func publishFinsWrite(deviceUUID string, ok bool) {
 }
 
 // putByte 按字节位置序把字节放入缓冲区。
-func putByte(buf []byte, pos int, v byte) []byte {
+func putByte(buf []byte, pos int, data byte) []byte {
 	if pos < 0 || pos >= len(buf) {
 		return buf
 	}
-	buf[pos] = v
+	buf[pos] = data
 	return buf
 }
 
 // putWords32 把 32 位值按字序写入两个字节位。
-func putWords32(buf []byte, v int32, wordOrder string) {
+func putWords32(buf []byte, count int32, wordOrder string) {
 	if len(buf) < 4 {
 		return
 	}
-	u := uint32(v)
-	hi := uint16(u >> 16)
-	lo := uint16(u)
+	value := uint32(count)
+	hi := uint16(value >> 16)
+	lo := uint16(value)
 	if normalizeWordOrder(wordOrder) == "high" {
 		binary.BigEndian.PutUint16(buf, hi)
 		binary.BigEndian.PutUint16(buf[2:], lo)
@@ -565,18 +565,18 @@ func putWords32(buf []byte, v int32, wordOrder string) {
 }
 
 // putWords64 把 64 位值按字序写入四个字节字。
-func putWords64(buf []byte, v int64, wordOrder string) {
+func putWords64(buf []byte, count int64, wordOrder string) {
 	if len(buf) < 8 {
 		return
 	}
-	u := uint64(v)
-	w := [4]uint16{uint16(u >> 48), uint16(u >> 32), uint16(u >> 16), uint16(u)}
+	value := uint64(count)
+	items := [4]uint16{uint16(value >> 48), uint16(value >> 32), uint16(value >> 16), uint16(value)}
 	if normalizeWordOrder(wordOrder) != "high" {
-		w[0], w[3] = w[3], w[0]
-		w[1], w[2] = w[2], w[1]
+		items[0], items[3] = items[3], items[0]
+		items[1], items[2] = items[2], items[1]
 	}
-	for i, x := range w {
-		binary.BigEndian.PutUint16(buf[i*2:], x)
+	for i, value2 := range items {
+		binary.BigEndian.PutUint16(buf[i*2:], value2)
 	}
 }
 
@@ -586,13 +586,13 @@ func queueFinsDerivedData(deviceUUID, pointUUID, value string, numeric float64) 
 }
 
 // readFINSTCPFrame 从 TCP 连接读取一帧 FINS（经 Host Node 头拆帧）。
-func readFINSTCPFrame(t *tcpTransport) ([]byte, error) {
-	if t == nil {
+func readFINSTCPFrame(tcpTransport2 *tcpTransport) ([]byte, error) {
+	if tcpTransport2 == nil {
 		return nil, errFinsTransportClosed
 	}
-	t.mu.Lock()
-	conn := t.conn
-	t.mu.Unlock()
+	tcpTransport2.mu.Lock()
+	conn := tcpTransport2.conn
+	tcpTransport2.mu.Unlock()
 	if conn == nil {
 		return nil, errFinsTransportClosed
 	}
@@ -629,13 +629,13 @@ func runFinsDevice(deviceKey, addr string, points []finsPoint, done <-chan struc
 		}
 		attempt = 0
 		ok := true
-		for _, p := range points {
-			value, err := readPointValue(client, p)
+		for _, value2 := range points {
+			value, err := readPointValue(client, value2)
 			if err != nil {
 				ok = false
 				break
 			}
-			queueFinsDerivedData(p.DeviceUUID, p.PointUUID, value, parseFloatOrZero(value))
+			queueFinsDerivedData(value2.DeviceUUID, value2.PointUUID, value, parseFloatOrZero(value))
 		}
 		if ok {
 			markFinsOnline(deviceKey)
@@ -658,8 +658,8 @@ type finsPoint struct {
 }
 
 // readPointValue 读取采集点值（按字数解析为首字十进制）。
-func readPointValue(c *Client, p finsPoint) (string, error) {
-	raw, err := c.ReadWords(p.Area, p.Offset, p.Words)
+func readPointValue(client *Client, finsPoint2 finsPoint) (string, error) {
+	raw, err := client.ReadWords(finsPoint2.Area, finsPoint2.Offset, finsPoint2.Words)
 	if err != nil {
 		return "", err
 	}
@@ -670,12 +670,12 @@ func readPointValue(c *Client, p finsPoint) (string, error) {
 }
 
 // parseFloatOrZero 解析浮点，失败返回 0。
-func parseFloatOrZero(s string) float64 {
-	v, err := strconv.ParseFloat(strings.TrimSpace(s), 64)
+func parseFloatOrZero(text string) float64 {
+	number, err := strconv.ParseFloat(strings.TrimSpace(text), 64)
 	if err != nil {
 		return 0
 	}
-	return v
+	return number
 }
 
 // setFinsOffline 标记设备离线。
@@ -721,8 +721,8 @@ func validateResponseRoute(req, resp []byte) bool {
 }
 
 // waitFinsInterval 按间隔等待或提前退出，返回是否等待完成。
-func waitFinsInterval(d time.Duration, done <-chan struct{}) bool {
-	return waitFinsTransportInterval(d, done)
+func waitFinsInterval(duration time.Duration, done <-chan struct{}) bool {
+	return waitFinsTransportInterval(duration, done)
 }
 
 // wordsForTypeWithLength 数据类型加字符串长度对应的字数。
@@ -734,12 +734,12 @@ func wordsForTypeWithLength(dataType string, strLen int) int {
 func writeFull(conn net.Conn, buf []byte) error {
 	written := 0
 	for written < len(buf) {
-		n, err := conn.Write(buf[written:])
-		written += n
+		value, err := conn.Write(buf[written:])
+		written += value
 		if err != nil {
 			return err
 		}
-		if n == 0 {
+		if value == 0 {
 			return errors.New("fins: short write")
 		}
 	}
@@ -747,46 +747,46 @@ func writeFull(conn net.Conn, buf []byte) error {
 }
 
 // connect 建立底层 TCP 连接。
-func (c *Client) connect() error {
-	if c == nil {
+func (client *Client) connect() error {
+	if client == nil {
 		return errFinsClientClosed
 	}
-	c.mu.Lock()
-	if c.closed {
-		c.mu.Unlock()
+	client.mu.Lock()
+	if client.closed {
+		client.mu.Unlock()
 		return errFinsClientClosed
 	}
-	addr := c.addr
-	c.mu.Unlock()
-	if c.tcp != nil {
-		return c.tcp.connect(addr)
+	addr := client.addr
+	client.mu.Unlock()
+	if client.tcp != nil {
+		return client.tcp.connect(addr)
 	}
-	if c.udp != nil {
-		return c.udp.connect(addr)
+	if client.udp != nil {
+		return client.udp.connect(addr)
 	}
 	return errFinsTransportClosed
 }
 
 // Close 关闭客户端并释放底层传输连接。
-func (c *Client) Close() error {
-	if c == nil {
+func (client *Client) Close() error {
+	if client == nil {
 		return nil
 	}
-	c.mu.Lock()
-	c.closed = true
-	c.mu.Unlock()
+	client.mu.Lock()
+	client.closed = true
+	client.mu.Unlock()
 	var err error
-	if c.tcp != nil {
-		c.tcp.mu.Lock()
-		c.tcp.closed = true
-		if c.tcp.conn != nil {
-			err = c.tcp.conn.closeFrameConn()
-			c.tcp.conn = nil
+	if client.tcp != nil {
+		client.tcp.mu.Lock()
+		client.tcp.closed = true
+		if client.tcp.conn != nil {
+			err = client.tcp.conn.closeFrameConn()
+			client.tcp.conn = nil
 		}
-		c.tcp.mu.Unlock()
+		client.tcp.mu.Unlock()
 	}
-	if c.udp != nil {
-		if uerr := c.udp.Close(); uerr != nil {
+	if client.udp != nil {
+		if uerr := client.udp.Close(); uerr != nil {
 			err = uerr
 		}
 	}
@@ -794,15 +794,15 @@ func (c *Client) Close() error {
 }
 
 // ReadTag 按标签读取一个值（标签格式 AREA:offset，如 DM:100）。
-func (c *Client) ReadTag(tag string) (string, error) {
-	if c == nil {
+func (client *Client) ReadTag(tag string) (string, error) {
+	if client == nil {
 		return "", errFinsClientClosed
 	}
 	area, offset, ok := parseFinsTag(tag)
 	if !ok {
 		return "", errFinsArgs
 	}
-	raw, err := readFinsWords(c.tcp, area, offset, 1)
+	raw, err := readFinsWords(client.tcp, area, offset, 1)
 	if err != nil {
 		return "", err
 	}
@@ -813,171 +813,171 @@ func (c *Client) ReadTag(tag string) (string, error) {
 }
 
 // ReadWords 从指定内存区读取若干字。
-func (c *Client) ReadWords(area byte, offset, words int) ([]byte, error) {
-	if c == nil {
+func (client *Client) ReadWords(area byte, offset, words int) ([]byte, error) {
+	if client == nil {
 		return nil, errFinsClientClosed
 	}
-	return readFinsWords(c.tcp, area, offset, words)
+	return readFinsWords(client.tcp, area, offset, words)
 }
 
 // ReadBits 从指定内存区位读取若干位。
-func (c *Client) ReadBits(area byte, offset, bits int) ([]bool, error) {
-	if c == nil {
+func (client *Client) ReadBits(area byte, offset, bits int) ([]bool, error) {
+	if client == nil {
 		return nil, errFinsClientClosed
 	}
-	return readFinsBits(c.tcp, area, offset, bits)
+	return readFinsBits(client.tcp, area, offset, bits)
 }
 
 // WriteTag 按标签写入一个值（标签格式 AREA:offset）。
-func (c *Client) WriteTag(tag string, value string) error {
-	if c == nil {
+func (client *Client) WriteTag(tag string, value string) error {
+	if client == nil {
 		return errFinsClientClosed
 	}
 	area, offset, ok := parseFinsTag(tag)
 	if !ok {
 		return errFinsArgs
 	}
-	v, err := strconv.ParseInt(strings.TrimSpace(value), 10, 64)
+	number, err := strconv.ParseInt(strings.TrimSpace(value), 10, 64)
 	if err != nil {
 		return err
 	}
 	buf := make([]byte, 2)
-	binary.BigEndian.PutUint16(buf, uint16(v))
-	return writeFinsWords(c.tcp, area, offset, buf)
+	binary.BigEndian.PutUint16(buf, uint16(number))
+	return writeFinsWords(client.tcp, area, offset, buf)
 }
 
 // WriteWords 向指定内存区写入若干字。
-func (c *Client) WriteWords(area byte, offset int, data []byte) error {
-	if c == nil {
+func (client *Client) WriteWords(area byte, offset int, data []byte) error {
+	if client == nil {
 		return errFinsClientClosed
 	}
-	return writeFinsWords(c.tcp, area, offset, data)
+	return writeFinsWords(client.tcp, area, offset, data)
 }
 
 // WriteBits 向指定内存区位写入若干位。
-func (c *Client) WriteBits(area byte, offset int, bits []bool) error {
-	if c == nil {
+func (client *Client) WriteBits(area byte, offset int, bits []bool) error {
+	if client == nil {
 		return errFinsClientClosed
 	}
-	return writeFinsBits(c.tcp, area, offset, bits)
+	return writeFinsBits(client.tcp, area, offset, bits)
 }
 
 // exchange 通过 TCP 传输交换一帧 FINS 命令并读回应答。
-func (t *tcpTransport) exchange(payload []byte) ([]byte, error) {
-	if t == nil || t.closed || t.conn == nil {
+func (tcpTransport2 *tcpTransport) exchange(payload []byte) ([]byte, error) {
+	if tcpTransport2 == nil || tcpTransport2.closed || tcpTransport2.conn == nil {
 		return nil, errFinsTransportClosed
 	}
 	if len(payload) == 0 {
 		return nil, errors.New("fins: empty payload")
 	}
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	t.sid = nextFinsSID(t.sid)
+	tcpTransport2.mu.Lock()
+	defer tcpTransport2.mu.Unlock()
+	tcpTransport2.sid = nextFinsSID(tcpTransport2.sid)
 	frame := applyDirectTCPUnit(payload, finsUnitDefault)
-	if err := t.conn.setDeadline(time.Now().Add(finsTimeoutDefault)); err != nil {
+	if err := tcpTransport2.conn.setDeadline(time.Now().Add(finsTimeoutDefault)); err != nil {
 		return nil, err
 	}
-	if err := t.conn.writeFrame(frame); err != nil {
-		t.dropConnection()
+	if err := tcpTransport2.conn.writeFrame(frame); err != nil {
+		tcpTransport2.dropConnection()
 		return nil, err
 	}
-	return t.conn.readFrame()
+	return tcpTransport2.conn.readFrame()
 }
 
 // connect 建立 FINS TCP 连接。
-func (t *tcpTransport) connect(addr string) error {
-	if t == nil {
+func (tcpTransport2 *tcpTransport) connect(addr string) error {
+	if tcpTransport2 == nil {
 		return errFinsTransportClosed
 	}
 	host, err := connectFinsTCP(addr, finsTimeoutDefault)
 	if err != nil {
 		return err
 	}
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	if t.conn != nil {
-		_ = t.conn.closeFrameConn()
+	tcpTransport2.mu.Lock()
+	defer tcpTransport2.mu.Unlock()
+	if tcpTransport2.conn != nil {
+		_ = tcpTransport2.conn.closeFrameConn()
 	}
-	t.conn = host
-	t.addr = addr
-	t.closed = false
+	tcpTransport2.conn = host
+	tcpTransport2.addr = addr
+	tcpTransport2.closed = false
 	return nil
 }
 
 // dropConnection 丢弃当前 TCP 连接（下次访问重连）。
-func (t *tcpTransport) dropConnection() {
-	if t == nil {
+func (tcpTransport2 *tcpTransport) dropConnection() {
+	if tcpTransport2 == nil {
 		return
 	}
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	if t.conn != nil {
-		_ = t.conn.closeFrameConn()
-		t.conn = nil
+	tcpTransport2.mu.Lock()
+	defer tcpTransport2.mu.Unlock()
+	if tcpTransport2.conn != nil {
+		_ = tcpTransport2.conn.closeFrameConn()
+		tcpTransport2.conn = nil
 	}
-	t.closed = true
+	tcpTransport2.closed = true
 }
 
 // ConnectUDP 建立 FINS UDP 连接。
-func (t *udpTransport) ConnectUDP(addr string) error {
-	if t == nil {
+func (udpTransport2 *udpTransport) ConnectUDP(addr string) error {
+	if udpTransport2 == nil {
 		return errFinsTransportClosed
 	}
 	host, err := newFinsUDPConnHost(addr)
 	if err != nil {
 		return err
 	}
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	if t.conn != nil {
-		_ = t.conn.closeFrameConn()
+	udpTransport2.mu.Lock()
+	defer udpTransport2.mu.Unlock()
+	if udpTransport2.conn != nil {
+		_ = udpTransport2.conn.closeFrameConn()
 	}
-	t.conn = host
-	t.addr = addr
-	t.closed = false
+	udpTransport2.conn = host
+	udpTransport2.addr = addr
+	udpTransport2.closed = false
 	return nil
 }
 
 // Exchange 通过 UDP 传输交换一帧 FINS 命令。
-func (t *udpTransport) Exchange(payload []byte) ([]byte, error) {
-	if t == nil || t.closed || t.conn == nil {
+func (udpTransport2 *udpTransport) Exchange(payload []byte) ([]byte, error) {
+	if udpTransport2 == nil || udpTransport2.closed || udpTransport2.conn == nil {
 		return nil, errFinsTransportClosed
 	}
 	if len(payload) == 0 {
 		return nil, errors.New("fins: empty payload")
 	}
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	t.sid = nextFinsSID(t.sid)
-	frame := applyDirectUDPRoute(payload, t.directNodes())
-	return t.conn.exchange(frame)
+	udpTransport2.mu.Lock()
+	defer udpTransport2.mu.Unlock()
+	udpTransport2.sid = nextFinsSID(udpTransport2.sid)
+	frame := applyDirectUDPRoute(payload, udpTransport2.directNodes())
+	return udpTransport2.conn.exchange(frame)
 }
 
 // Close 关闭 UDP 传输并释放连接。
-func (t *udpTransport) Close() error {
-	if t == nil {
+func (udpTransport2 *udpTransport) Close() error {
+	if udpTransport2 == nil {
 		return nil
 	}
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	t.closed = true
-	if t.conn == nil {
+	udpTransport2.mu.Lock()
+	defer udpTransport2.mu.Unlock()
+	udpTransport2.closed = true
+	if udpTransport2.conn == nil {
 		return nil
 	}
-	return t.conn.closeFrameConn()
+	return udpTransport2.conn.closeFrameConn()
 }
 
 // directNodes 返回 UDP 直连节点（本机节点，非路由转发）。
-func (t *udpTransport) directNodes() finsAddr {
+func (udpTransport2 *udpTransport) directNodes() finsAddr {
 	return finsAddr{DA: 0, GA: 0, SA: 0, DA1: finsUnitDefault, SA1: finsUnitDefault}
 }
 
 // connect 建立 UDP 连接。
-func (t *udpTransport) connect(addr string) error {
-	return t.ConnectUDP(addr)
+func (udpTransport2 *udpTransport) connect(addr string) error {
+	return udpTransport2.ConnectUDP(addr)
 }
 
-func hexByte(v byte) string {
+func hexByte(data byte) string {
 	const digits = "0123456789abcdef"
-	return string([]byte{digits[v>>4], digits[v&0x0F]})
+	return string([]byte{digits[data>>4], digits[data&0x0F]})
 }

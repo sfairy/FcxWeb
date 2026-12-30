@@ -99,10 +99,10 @@ func (i Item) ItemKey() string { return i.DeviceKey + "::" + i.PointKey }
 
 // Item 列表排序：按设备键、点位键，保证哈希与导出稳定。
 func sortItems(items []Item) {
-	sort.SliceStable(items, func(a, b int) bool {
-		ka, kb := items[a].ItemKey(), items[b].ItemKey()
+	sort.SliceStable(items, func(count, count2 int) bool {
+		ka, kb := items[count].ItemKey(), items[count2].ItemKey()
 		if ka == kb {
-			return items[a].Value < items[b].Value
+			return items[count].Value < items[count2].Value
 		}
 		return ka < kb
 	})
@@ -130,16 +130,16 @@ type Definition struct {
 
 // UnmarshalJSON 反序列化配方定义，容忍 items 为 null / 缺失，
 // 并对 items 做去空与稳定排序，保证后续内容哈希可复现。
-func (d *Definition) UnmarshalJSON(data []byte) error {
+func (definition *Definition) UnmarshalJSON(data []byte) error {
 	type rawDefinition Definition
 	aux := &struct {
 		Items []Item `json:"items"`
 		*rawDefinition
-	}{rawDefinition: (*rawDefinition)(d)}
+	}{rawDefinition: (*rawDefinition)(definition)}
 	if err := json.Unmarshal(data, aux); err != nil {
 		return err
 	}
-	*d = Definition(*aux.rawDefinition)
+	*definition = Definition(*aux.rawDefinition)
 	kept := make([]Item, 0, len(aux.Items))
 	for _, it := range aux.Items {
 		if strings.TrimSpace(it.DeviceKey) == "" || strings.TrimSpace(it.PointKey) == "" {
@@ -149,24 +149,24 @@ func (d *Definition) UnmarshalJSON(data []byte) error {
 		it.PointKey = strings.TrimSpace(it.PointKey)
 		kept = append(kept, it)
 	}
-	d.Items = kept
-	sortItems(d.Items)
+	definition.Items = kept
+	sortItems(definition.Items)
 	return nil
 }
 
 // Normalize 归一化定义：裁剪空白、排序明细。
-func (d *Definition) Normalize() {
-	d.Name = strings.TrimSpace(d.Name)
-	d.RecipeNo = strings.TrimSpace(d.RecipeNo)
-	kept := make([]Item, 0, len(d.Items))
-	for _, it := range d.Items {
+func (definition *Definition) Normalize() {
+	definition.Name = strings.TrimSpace(definition.Name)
+	definition.RecipeNo = strings.TrimSpace(definition.RecipeNo)
+	kept := make([]Item, 0, len(definition.Items))
+	for _, it := range definition.Items {
 		if strings.TrimSpace(it.DeviceKey) == "" || strings.TrimSpace(it.PointKey) == "" {
 			continue
 		}
 		kept = append(kept, it)
 	}
 	sortItems(kept)
-	d.Items = kept
+	definition.Items = kept
 }
 
 // ---------------- 版本 ----------------
@@ -214,7 +214,7 @@ type Approval struct {
 }
 
 // DecisionName 返回决策可读名。
-func (a Approval) DecisionName() string { return ApprovalDecisionState(a.Decision) }
+func (approval Approval) DecisionName() string { return ApprovalDecisionState(approval.Decision) }
 
 // ---------------- 调度 ----------------
 
@@ -301,34 +301,34 @@ type Execution struct {
 }
 
 // StatusName 返回执行状态可读名。
-func (e Execution) StatusName() string { return ExecutionStatusName(e.Status) }
+func (execution Execution) StatusName() string { return ExecutionStatusName(execution.Status) }
 
 // ---------------- 校验 ----------------
 
 // ValidateDefinition 校验配方定义合法性。
-func ValidateDefinition(d *Definition) error {
-	if d == nil {
+func ValidateDefinition(definition *Definition) error {
+	if definition == nil {
 		return fmt.Errorf("recipe: 定义为空")
 	}
-	if strings.TrimSpace(d.ProjectUUID) == "" {
+	if strings.TrimSpace(definition.ProjectUUID) == "" {
 		return fmt.Errorf("recipe: project_uuid 不能为空")
 	}
-	if strings.TrimSpace(d.Name) == "" {
+	if strings.TrimSpace(definition.Name) == "" {
 		return fmt.Errorf("recipe: name 不能为空")
 	}
-	if len(d.Items) == 0 {
+	if len(definition.Items) == 0 {
 		return fmt.Errorf("recipe: 明细项不能为空")
 	}
-	seen := make(map[string]bool, len(d.Items))
-	for i, it := range d.Items {
+	seen := make(map[string]bool, len(definition.Items))
+	for i, it := range definition.Items {
 		if strings.TrimSpace(it.DeviceKey) == "" || strings.TrimSpace(it.PointKey) == "" {
 			return fmt.Errorf("recipe: 第 %d 项 device_key/point_key 不完整", i+1)
 		}
-		k := it.ItemKey()
-		if seen[k] {
-			return fmt.Errorf("recipe: 明细项重复: %s", k)
+		value := it.ItemKey()
+		if seen[value] {
+			return fmt.Errorf("recipe: 明细项重复: %s", value)
 		}
-		seen[k] = true
+		seen[value] = true
 		if it.Tolerance != "" {
 			if _, err := strconv.ParseFloat(strings.TrimSpace(it.Tolerance), 64); err != nil {
 				return fmt.Errorf("recipe: 第 %d 项 tolerance 非法: %s", i+1, it.Tolerance)
@@ -339,11 +339,11 @@ func ValidateDefinition(d *Definition) error {
 }
 
 // ValidateDraft 校验草稿（在定义校验基础上补充编号规则）。
-func ValidateDraft(d *Definition) error {
-	if err := ValidateDefinition(d); err != nil {
+func ValidateDraft(definition *Definition) error {
+	if err := ValidateDefinition(definition); err != nil {
 		return err
 	}
-	no := strings.TrimSpace(d.RecipeNo)
+	no := strings.TrimSpace(definition.RecipeNo)
 	if no == "" {
 		return fmt.Errorf("recipe: recipe_no 不能为空")
 	}
@@ -354,17 +354,17 @@ func ValidateDraft(d *Definition) error {
 }
 
 // ValidateSchedule 校验调度计划。
-func ValidateSchedule(s *Schedule) error {
-	if s == nil {
+func ValidateSchedule(schedule *Schedule) error {
+	if schedule == nil {
 		return fmt.Errorf("recipe: 调度计划为空")
 	}
-	if strings.TrimSpace(s.RecipeUUID) == "" {
+	if strings.TrimSpace(schedule.RecipeUUID) == "" {
 		return fmt.Errorf("recipe: recipe_uuid 不能为空")
 	}
-	if strings.TrimSpace(s.ProjectUUID) == "" {
+	if strings.TrimSpace(schedule.ProjectUUID) == "" {
 		return fmt.Errorf("recipe: project_uuid 不能为空")
 	}
-	if _, err := ParseCron(s.CronExpression); err != nil {
+	if _, err := ParseCron(schedule.CronExpression); err != nil {
 		return err
 	}
 	return nil

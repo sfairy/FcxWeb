@@ -22,9 +22,9 @@ func filterMenuByGlobalPool(menusText string) string {
 	allowed := make(map[string]bool)
 	var collect func(ns []roleMenuNode)
 	collect = func(ns []roleMenuNode) {
-		for _, n := range ns {
-			allowed[n.Key] = true
-			collect(n.Children)
+		for _, value := range ns {
+			allowed[value.Key] = true
+			collect(value.Children)
 		}
 	}
 	collect(catalog)
@@ -33,29 +33,29 @@ func filterMenuByGlobalPool(menusText string) string {
 		return menusText
 	}
 	filtered := filterMenuNodesByWhitelist(menus, allowed)
-	b, err := json.Marshal(filtered)
+	payload, err := json.Marshal(filtered)
 	if err != nil {
 		return menusText
 	}
-	return string(b)
+	return string(payload)
 }
 
 // filterMenuNodesByWhitelist 按 key 白名单递归过滤菜单节点数组
 func filterMenuNodesByWhitelist(nodes []interface{}, allowed map[string]bool) []interface{} {
 	out := make([]interface{}, 0, len(nodes))
-	for _, n := range nodes {
-		m, ok := n.(map[string]interface{})
+	for _, value := range nodes {
+		mapping, ok := value.(map[string]interface{})
 		if !ok {
 			continue
 		}
-		key, _ := m["key"].(string)
-		children, _ := m["children"].([]interface{})
+		key, _ := mapping["key"].(string)
+		children, _ := mapping["children"].([]interface{})
 		filteredChildren := filterMenuNodesByWhitelist(children, allowed)
 		if allowed[key] || len(filteredChildren) > 0 {
 			if len(filteredChildren) > 0 {
-				m["children"] = filteredChildren
+				mapping["children"] = filteredChildren
 			}
-			out = append(out, m)
+			out = append(out, mapping)
 		}
 	}
 	return out

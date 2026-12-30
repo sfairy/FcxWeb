@@ -21,55 +21,55 @@ type AuthLicenseController struct {
 const licenseFile = "conf/ism.lic"
 
 // GetLicense 校验授权文件：原 /checkLicense 契约返回 {"islicense":bool}。
-func (c *AuthLicenseController) GetLicense() {
-	b, err := os.ReadFile(licenseFile)
+func (authLicenseController *AuthLicenseController) GetLicense() {
+	content, err := os.ReadFile(licenseFile)
 	if err != nil {
 		if os.IsNotExist(err) {
-			c.Data["json"] = map[string]interface{}{"islicense": false}
-			c.ServeJSON()
+			authLicenseController.Data["json"] = map[string]interface{}{"islicense": false}
+			authLicenseController.ServeJSON()
 			return
 		}
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		authLicenseController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		authLicenseController.ServeJSON()
 		return
 	}
-	info := license.CheckLicense(strings.TrimSpace(string(b)))
-	c.Data["json"] = map[string]interface{}{"islicense": info.Valid}
-	c.ServeJSON()
+	info := license.CheckLicense(strings.TrimSpace(string(content)))
+	authLicenseController.Data["json"] = map[string]interface{}{"islicense": info.Valid}
+	authLicenseController.ServeJSON()
 }
 
 // SaveLicense 保存授权文件并回显校验结果
-func (c *AuthLicenseController) SaveLicense() {
+func (authLicenseController *AuthLicenseController) SaveLicense() {
 	var params struct {
 		License string `json:"license"`
 	}
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &params); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := json.Unmarshal(authLicenseController.Ctx.Input.RequestBody, &params); err != nil {
+		authLicenseController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		authLicenseController.ServeJSON()
 		return
 	}
 	lic := strings.TrimSpace(params.License)
 	if lic == "" {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "授权串不能为空"}
-		c.ServeJSON()
+		authLicenseController.Data["json"] = map[string]interface{}{"code": 1, "msg": "授权串不能为空"}
+		authLicenseController.ServeJSON()
 		return
 	}
 	info := license.CheckLicense(lic)
 	if !info.Valid {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": info.Message}
-		c.ServeJSON()
+		authLicenseController.Data["json"] = map[string]interface{}{"code": 1, "msg": info.Message}
+		authLicenseController.ServeJSON()
 		return
 	}
 	if err := os.MkdirAll(filepath.Dir(licenseFile), 0o755); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		authLicenseController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		authLicenseController.ServeJSON()
 		return
 	}
 	if err := os.WriteFile(licenseFile, []byte(lic), 0o644); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		authLicenseController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		authLicenseController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": info}
-	c.ServeJSON()
+	authLicenseController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": info}
+	authLicenseController.ServeJSON()
 }

@@ -45,9 +45,9 @@ func RegisterTaskPlans() {
 		return
 	}
 	ctx, cancel := context.WithCancel(context.Background())
-	c := &taskPlanCtl{cancel: cancel, done: make(chan struct{})}
-	ctl = c
-	go c.loop(ctx)
+	taskPlanCtl2 := &taskPlanCtl{cancel: cancel, done: make(chan struct{})}
+	ctl = taskPlanCtl2
+	go taskPlanCtl2.loop(ctx)
 }
 
 // StopTaskPlans 停止任务计划调度（幂等）。
@@ -66,19 +66,19 @@ func StopTaskPlans() {
 // TaskPlanPthread 调度主循环（阻塞，每 15 秒扫描一次到点计划，ctx 由 StopTaskPlans 取消）。
 func TaskPlanPthread() {
 	ctlMu.Lock()
-	c := ctl
+	value := ctl
 	ctlMu.Unlock()
-	if c == nil {
+	if value == nil {
 		return
 	}
 	ticker := time.NewTicker(15 * time.Second)
 	defer ticker.Stop()
 	for {
 		select {
-		case <-c.done:
+		case <-value.done:
 			return
 		case now := <-ticker.C:
-			c.runDue(now)
+			value.runDue(now)
 		}
 	}
 }
@@ -86,10 +86,10 @@ func TaskPlanPthread() {
 // WaitTaskPlans 等待调度协程退出（未启动时立即返回）。
 func WaitTaskPlans() {
 	ctlMu.Lock()
-	c := ctl
+	value := ctl
 	ctlMu.Unlock()
-	if c != nil {
-		<-c.done
+	if value != nil {
+		<-value.done
 	}
 }
 
@@ -108,8 +108,8 @@ func getAllTaskPlan() []*models.TaskPlanList {
 }
 
 // loop 调度循环：每 tick 执行到点计划，ctx 取消后退出。
-func (c *taskPlanCtl) loop(ctx context.Context) {
-	defer close(c.done)
+func (taskPlanCtl2 *taskPlanCtl) loop(ctx context.Context) {
+	defer close(taskPlanCtl2.done)
 	ticker := time.NewTicker(15 * time.Second)
 	defer ticker.Stop()
 	for {
@@ -117,13 +117,13 @@ func (c *taskPlanCtl) loop(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case now := <-ticker.C:
-			c.runDue(now)
+			taskPlanCtl2.runDue(now)
 		}
 	}
 }
 
 // runDue 执行所有到点计划。
-func (c *taskPlanCtl) runDue(now time.Time) {
+func (taskPlanCtl2 *taskPlanCtl) runDue(now time.Time) {
 	for _, plan := range getAllTaskPlan() {
 		if plan == nil || plan.Status != 1 {
 			continue
@@ -213,11 +213,11 @@ func parseCronField(field string, min, max int) (map[int]bool, bool) {
 	for _, part := range strings.Split(field, ",") {
 		step := 1
 		if i := strings.IndexByte(part, '/'); i >= 0 {
-			v, err := strconv.Atoi(part[i+1:])
-			if err != nil || v <= 0 {
+			number, err := strconv.Atoi(part[i+1:])
+			if err != nil || number <= 0 {
 				return nil, false
 			}
-			step = v
+			step = number
 			part = part[:i]
 		}
 		lo, hi := min, max
@@ -225,24 +225,24 @@ func parseCronField(field string, min, max int) (map[int]bool, bool) {
 		case part == "*" || part == "":
 		case strings.Contains(part, "-"):
 			bounds := strings.SplitN(part, "-", 2)
-			l, err1 := strconv.Atoi(bounds[0])
-			h, err2 := strconv.Atoi(bounds[1])
-			if err1 != nil || err2 != nil || l > h {
+			number2, err1 := strconv.Atoi(bounds[0])
+			number3, err2 := strconv.Atoi(bounds[1])
+			if err1 != nil || err2 != nil || number2 > number3 {
 				return nil, false
 			}
-			lo, hi = l, h
+			lo, hi = number2, number3
 		default:
-			v, err := strconv.Atoi(part)
+			number4, err := strconv.Atoi(part)
 			if err != nil {
 				return nil, false
 			}
-			lo, hi = v, v
+			lo, hi = number4, number4
 		}
 		if lo < min || hi > max {
 			return nil, false
 		}
-		for v := lo; v <= hi; v += step {
-			set[v] = true
+		for value := lo; value <= hi; value += step {
+			set[value] = true
 		}
 	}
 	return set, len(set) > 0
@@ -256,11 +256,11 @@ func parseCron(expr string) (map[int]bool, time.Duration, bool) {
 	case expr == "":
 		return nil, 0, false
 	case strings.HasPrefix(expr, "@every"):
-		d, err := time.ParseDuration(strings.TrimSpace(strings.TrimPrefix(expr, "@every")))
-		if err != nil || d <= 0 {
+		value, err := time.ParseDuration(strings.TrimSpace(strings.TrimPrefix(expr, "@every")))
+		if err != nil || value <= 0 {
 			return nil, 0, false
 		}
-		return nil, d, true
+		return nil, value, true
 	}
 	fields := strings.Fields(expr)
 	if len(fields) != 5 {
@@ -279,15 +279,15 @@ func cronInterval(expr string) (time.Duration, bool) {
 	if !strings.HasPrefix(expr, "@every") {
 		return 0, true
 	}
-	d, err := time.ParseDuration(strings.TrimSpace(strings.TrimPrefix(expr, "@every")))
-	if err != nil || d <= 0 {
+	value, err := time.ParseDuration(strings.TrimSpace(strings.TrimPrefix(expr, "@every")))
+	if err != nil || value <= 0 {
 		return 0, false
 	}
-	return d, true
+	return value, true
 }
 
 // cronMinuteMatch 判断时间是否命中 cron 的分钟字段（解析失败返回 false 并记日志）。
-func cronMinuteMatch(expr string, t time.Time) bool {
+func cronMinuteMatch(expr string, timestamp time.Time) bool {
 	if strings.HasPrefix(strings.TrimSpace(expr), "@every") {
 		return true
 	}
@@ -296,5 +296,5 @@ func cronMinuteMatch(expr string, t time.Time) bool {
 		log.Printf("[TaskPlan] cron 表达式解析失败，跳过: %q", expr)
 		return false
 	}
-	return minute[t.Minute()]
+	return minute[timestamp.Minute()]
 }

@@ -17,39 +17,39 @@ var cseqCounter uint32
 var snCounter uint32
 
 // itoa 将 0-9999 的整数格式化为定长四位编号字段（GB28181 编号段内数值）。
-func itoa(n int) string {
-	return fmt.Sprintf("%04d", n)
+func itoa(count int) string {
+	return fmt.Sprintf("%04d", count)
 }
 
 // md5HexStr 计算 GB28181 鉴权摘要 md5(...)。
-func md5HexStr(s string) string {
-	sum := md5.Sum([]byte(s))
+func md5HexStr(text string) string {
+	sum := md5.Sum([]byte(text))
 	return hex.EncodeToString(sum[:])
 }
 
 // newCallID 生成 SIP Call-ID（32 位 hex）。
 func newCallID() string {
-	b := make([]byte, 16)
-	if _, err := io.ReadFull(rand.Reader, b); err != nil {
-		return fmt.Sprintf("%x%08x", time.Now().UnixNano(), b[0])
+	items := make([]byte, 16)
+	if _, err := io.ReadFull(rand.Reader, items); err != nil {
+		return fmt.Sprintf("%x%08x", time.Now().UnixNano(), items[0])
 	}
-	return hex.EncodeToString(b)
+	return hex.EncodeToString(items)
 }
 
 // newTag 生成 SIP From/To tag（16 位 hex）。
 func newTag() string {
-	b := make([]byte, 8)
-	if _, err := io.ReadFull(rand.Reader, b); err != nil {
-		n := uint32(time.Now().Unix())
-		return fmt.Sprintf("%08x%08x", n, uint32(b[0]))
+	items := make([]byte, 8)
+	if _, err := io.ReadFull(rand.Reader, items); err != nil {
+		value := uint32(time.Now().Unix())
+		return fmt.Sprintf("%08x%08x", value, uint32(items[0]))
 	}
-	return hex.EncodeToString(b)
+	return hex.EncodeToString(items)
 }
 
 // newCatalogSN 生成目录响应序号 SN。
 func newCatalogSN() string {
-	n := atomic.AddUint32(&snCounter, 1)
-	return fmt.Sprintf("%d", n)
+	value := atomic.AddUint32(&snCounter, 1)
+	return fmt.Sprintf("%d", value)
 }
 
 // nextCSeq 生成递增 CSeq。
@@ -60,11 +60,11 @@ func nextCSeq() uint32 {
 // genSSRC 生成 RTP SSRC（非 0）。
 func genSSRC() uint32 {
 	for {
-		var b [4]byte
-		if _, err := io.ReadFull(rand.Reader, b[:]); err != nil {
+		var items [4]byte
+		if _, err := io.ReadFull(rand.Reader, items[:]); err != nil {
 			continue
 		}
-		ssrc := binary.BigEndian.Uint32(b[:])
+		ssrc := binary.BigEndian.Uint32(items[:])
 		if ssrc != 0 {
 			return ssrc
 		}
@@ -85,12 +85,12 @@ func localUDPAddr() (*net.UDPConn, *net.UDPAddr, error) {
 }
 
 // escapeXML 转义 XML 文本节点中的特殊字符。
-func escapeXML(s string) string {
-	s = strings.ReplaceAll(s, "&", "&amp;")
-	s = strings.ReplaceAll(s, "<", "&lt;")
-	s = strings.ReplaceAll(s, ">", "&gt;")
-	s = strings.ReplaceAll(s, "\"", "&quot;")
-	return s
+func escapeXML(text string) string {
+	text = strings.ReplaceAll(text, "&", "&amp;")
+	text = strings.ReplaceAll(text, "<", "&lt;")
+	text = strings.ReplaceAll(text, ">", "&gt;")
+	text = strings.ReplaceAll(text, "\"", "&quot;")
+	return text
 }
 
 // txKey 生成会话/信令事务唯一键：设备ID-通道ID-CSeq。

@@ -139,8 +139,8 @@ func alarmDealIntervalSec() int {
 func safeGo(name string, fn func()) {
 	go func() {
 		defer func() {
-			if r := recover(); r != nil {
-				log.Printf("[task] 任务 %s 启动失败: %v", name, r)
+			if value := recover(); value != nil {
+				log.Printf("[task] 任务 %s 启动失败: %v", name, value)
 			}
 		}()
 		fn()

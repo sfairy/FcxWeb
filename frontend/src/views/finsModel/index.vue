@@ -7,16 +7,16 @@
         {{ $t("fins.refresh") }}</a-button>
       </a-space>
       <a-table rowKey="uuid" :loading="loading" :data-source="rows" :columns="columns" :pagination="pagination">
-        <template #action="slotProps">
-          <router-link :to="'/DeviceModel/FinsModelDetail/'.concat(slotIndex.uuid)" v-auth="`edit`">
+        <template #action="slotScope">
+          <router-link :to="'/DeviceModel/FinsModelDetail/'.concat(slotData.uuid)" v-auth="`edit`">
             {{ $t("fins.edit") }}</router-link>
             <a-divider type="vertical">
             </a-divider>
-            <router-link :to="'/DeviceModel/FinsModelData/'.concat(slotIndex.uuid)">
+            <router-link :to="'/DeviceModel/FinsModelData/'.concat(slotData.uuid)">
               {{ $t("fins.points") }}</router-link>
               <a-divider type="vertical">
               </a-divider>
-              <a-popconfirm :title="$t('fins.confirmModelDelete')" v-auth="`delete`" @confirm="(event113) => (remove(slotIndex.uuid))">
+              <a-popconfirm :title="$t('fins.confirmModelDelete')" v-auth="`delete`" @confirm="(confirmEvent) => (remove(slotData.uuid))">
                 <a>
                   {{ $t("fins.delete") }}</a>
                 </a-popconfirm>
@@ -25,12 +25,10 @@
           </a-card>
 </template>
 
-<script>import * as module_68 from "@/utils/runtime/c7eb.js";
-import * as module_69 from "@/utils/runtime/1da1.js";
-import * as module_70 from "@/api/services/ea78.js";
-import * as module_72 from "@/utils/modules/2877.js";
-import * as __inline_ea78 from "@/api/services/ea78.js";
-import * as __inline_2d02 from "@/constants/modules/2d02.js";
+<script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as finsApi from "@/api/services/finsApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "FinsModel",
   authorize: {
@@ -77,75 +75,75 @@ export default {
     addModel: function () {
       this.$router.push("/DeviceModel/FinsModelAdd");
     },
-    errorMessage: function (param83, param84) {
-      return param83 && param83.data && param83.data.msg ? param83.data.msg : this.$t(param84);
+    errorMessage: function (response, itemValue) {
+      return response && response.data && response.data.msg ? response.data.msg : this.$t(itemValue);
     },
     load: function () {
-      var vm87 = this;
-      return module_69.a(module_68.a().mark(function fn89() {
-        var local90;
-        return module_68.a().wrap(function (param93) {
-          for (;;) switch (param93.prev = param93.next) {
+      var componentInstance = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        var localValue;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return vm87.loading = true, param93.prev = 1, param93.next = 4, module_70.i({
+              return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, finsApi.getFinsModelList({
                 type: 25
               });
             case 4:
-              if ((local90 = param93.sent).data && local90.data.code === 0 && Array.isArray(local90.data.list)) {
-                param93.next = 10;
+              if ((localValue = prevValue.sent).data && localValue.data.code === 0 && Array.isArray(localValue.data.list)) {
+                prevValue.next = 10;
                 break;
               }
-              return vm87.rows = [], vm87.pagination.total = 0, vm87.$message.error(vm87.errorMessage(local90, "fins.loadFailed")), param93.abrupt("return");
+              return componentInstance.rows = [], componentInstance.pagination.total = 0, componentInstance.$message.error(componentInstance.errorMessage(localValue, "fins.loadFailed")), prevValue.abrupt("return");
             case 10:
-              vm87.rows = local90.data.list;
-              vm87.pagination.total = Number.isInteger(local90.data.total) ? local90.data.total : vm87.rows.length;
-              param93.next = 19;
+              componentInstance.rows = localValue.data.list;
+              componentInstance.pagination.total = Number.isInteger(localValue.data.total) ? localValue.data.total : componentInstance.rows.length;
+              prevValue.next = 19;
               break;
             case 14:
-              param93.prev = 14;
-              param93.t0 = param93.catch(1);
-              vm87.rows = [];
-              vm87.pagination.total = 0;
-              vm87.$message.error(vm87.$t("fins.loadFailed"));
+              prevValue.prev = 14;
+              prevValue.t0 = prevValue.catch(1);
+              componentInstance.rows = [];
+              componentInstance.pagination.total = 0;
+              componentInstance.$message.error(componentInstance.$t("fins.loadFailed"));
             case 19:
-              return param93.prev = 19, vm87.loading = false, param93.finish(19);
+              return prevValue.prev = 19, componentInstance.loading = false, prevValue.finish(19);
             case 22:
             case "end":
-              return param93.stop();
+              return prevValue.stop();
           }
-        }, fn89, null, [[1, 14, 19, 22]]);
+        }, resolveValue, null, [[1, 14, 19, 22]]);
       }))();
     },
-    remove: function (param95) {
-      var vm96 = this;
-      return module_69.a(module_68.a().mark(function fn99() {
-        var local100;
-        return module_68.a().wrap(function (param103) {
-          for (;;) switch (param103.prev = param103.next) {
+    remove: function (value) {
+      var componentInstance2 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
+        var localValue2;
+        return regeneratorRuntime.a().wrap(function (prevValue2) {
+          for (;;) switch (prevValue2.prev = prevValue2.next) {
             case 0:
-              return param103.prev = 0, param103.next = 3, module_70.g({
-                uuid: param95
+              return prevValue2.prev = 0, prevValue2.next = 3, finsApi.delFinsModel({
+                uuid: value
               });
             case 3:
-              if ((local100 = param103.sent).data && local100.data.code === 200) {
-                param103.next = 7;
+              if ((localValue2 = prevValue2.sent).data && localValue2.data.code === 200) {
+                prevValue2.next = 7;
                 break;
               }
-              return vm96.$message.error(vm96.errorMessage(local100, "fins.deleteFailed")), param103.abrupt("return");
+              return componentInstance2.$message.error(componentInstance2.errorMessage(localValue2, "fins.deleteFailed")), prevValue2.abrupt("return");
             case 7:
-              return vm96.$message.success(vm96.$t("fins.deleteSuccess")), param103.next = 10, vm96.load();
+              return componentInstance2.$message.success(componentInstance2.$t("fins.deleteSuccess")), prevValue2.next = 10, componentInstance2.load();
             case 10:
-              param103.next = 15;
+              prevValue2.next = 15;
               break;
             case 12:
-              param103.prev = 12;
-              param103.t0 = param103.catch(0);
-              vm96.$message.error(vm96.$t("fins.deleteFailed"));
+              prevValue2.prev = 12;
+              prevValue2.t0 = prevValue2.catch(0);
+              componentInstance2.$message.error(componentInstance2.$t("fins.deleteFailed"));
             case 15:
             case "end":
-              return param103.stop();
+              return prevValue2.stop();
           }
-        }, fn99, null, [[0, 12]]);
+        }, resolveValue2, null, [[0, 12]]);
       }))();
     }
   }

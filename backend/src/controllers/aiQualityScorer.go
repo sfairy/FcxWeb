@@ -56,9 +56,9 @@ var ai2DALevelShapes = []string{
 
 // isAi2DStructuralShape 判断形状是否结构性组件（容器/装饰/标题栏）。
 func isAi2DStructuralShape(shape string) bool {
-	s := strings.ToLower(shape)
-	for _, p := range ai2DStructuralShapes {
-		if strings.Contains(s, p) {
+	text := strings.ToLower(shape)
+	for _, value := range ai2DStructuralShapes {
+		if strings.Contains(text, value) {
 			return true
 		}
 	}
@@ -67,12 +67,12 @@ func isAi2DStructuralShape(shape string) bool {
 
 // isAi2DSLevelShape 判断形状是否 S 级重点组件。
 func isAi2DSLevelShape(shape string) bool {
-	s := strings.ToLower(shape)
-	if isAi2DStructuralShape(s) {
+	text := strings.ToLower(shape)
+	if isAi2DStructuralShape(text) {
 		return false
 	}
-	for _, p := range ai2DSLevelShapes {
-		if strings.Contains(s, p) {
+	for _, value := range ai2DSLevelShapes {
+		if strings.Contains(text, value) {
 			return true
 		}
 	}
@@ -81,12 +81,12 @@ func isAi2DSLevelShape(shape string) bool {
 
 // isAi2DALevelShape 判断形状是否 A 级一般组件。
 func isAi2DALevelShape(shape string) bool {
-	s := strings.ToLower(shape)
-	if isAi2DStructuralShape(s) {
+	text := strings.ToLower(shape)
+	if isAi2DStructuralShape(text) {
 		return false
 	}
-	for _, p := range ai2DALevelShapes {
-		if strings.Contains(s, p) {
+	for _, value := range ai2DALevelShapes {
+		if strings.Contains(text, value) {
 			return true
 		}
 	}
@@ -106,32 +106,32 @@ func isAi2DTemplateStructuralShape(cell map[string]interface{}) bool {
 
 // ai2DCellStyle 提取 cell 的 style 映射。
 func ai2DCellStyle(cell map[string]interface{}) map[string]interface{} {
-	if s, ok := cell["style"].(map[string]interface{}); ok {
-		return s
+	if mapping, ok := cell["style"].(map[string]interface{}); ok {
+		return mapping
 	}
 	return map[string]interface{}{}
 }
 
 // ai2DFloat 宽松取浮点。
-func ai2DFloat(v interface{}) float64 {
-	switch t := v.(type) {
+func ai2DFloat(value interface{}) float64 {
+	switch value2 := value.(type) {
 	case float64:
-		return t
+		return value2
 	case int:
-		return float64(t)
+		return float64(value2)
 	case string:
-		var f float64
-		_, _ = fmt.Sscanf(t, "%g", &f)
-		return f
+		var count float64
+		_, _ = fmt.Sscanf(value2, "%g", &count)
+		return count
 	default:
 		return 0
 	}
 }
 
 // ai2DString 宽松取字符串。
-func ai2DString(v interface{}) string {
-	if s, ok := v.(string); ok {
-		return s
+func ai2DString(value interface{}) string {
+	if text, ok := value.(string); ok {
+		return text
 	}
 	return ""
 }
@@ -142,15 +142,15 @@ func ai2DCanvasSize(page map[string]interface{}) (int, int) {
 	if layer == nil {
 		return 1920, 1080
 	}
-	w := int(ai2DFloat(layer["width"]))
-	h := int(ai2DFloat(layer["height"]))
-	if w <= 0 {
-		w = 1920
+	value := int(ai2DFloat(layer["width"]))
+	value2 := int(ai2DFloat(layer["height"]))
+	if value <= 0 {
+		value = 1920
 	}
-	if h <= 0 {
-		h = 1080
+	if value2 <= 0 {
+		value2 = 1080
 	}
-	return w, h
+	return value, value2
 }
 
 // ai2DContentCells 返回参与内容统计的 cells（剔除结构性组件）。
@@ -181,8 +181,8 @@ func ai2DContentCells(page map[string]interface{}) []map[string]interface{} {
 
 // ai2DCoverageRatio 内容覆盖率：内容组件包围盒并集面积 / 画布面积。
 func ai2DCoverageRatio(page map[string]interface{}) float64 {
-	w, h := ai2DCanvasSize(page)
-	if w <= 0 || h <= 0 {
+	value, value2 := ai2DCanvasSize(page)
+	if value <= 0 || value2 <= 0 {
 		return 0
 	}
 	cells := ai2DContentCells(page)
@@ -191,14 +191,14 @@ func ai2DCoverageRatio(page map[string]interface{}) float64 {
 	}
 	// 简化：累加各 cell 面积并做 1.3 倍重叠惩罚封顶
 	area := 0.0
-	for _, c := range cells {
-		r, ok := cellRectOf(c)
+	for _, value3 := range cells {
+		value4, ok := cellRectOf(value3)
 		if !ok {
 			continue
 		}
-		area += r.w * r.h
+		area += value4.w * value4.h
 	}
-	return math.Min(area/(float64(w)*float64(h)), 1)
+	return math.Min(area/(float64(value)*float64(value2)), 1)
 }
 
 // ai2DOverlapCount 统计内容组件两两重叠对数（面积交 > 25% 记一对）。
@@ -210,8 +210,8 @@ func ai2DOverlapCount(page map[string]interface{}) int {
 		if !oki {
 			continue
 		}
-		for j := i + 1; j < len(cells); j++ {
-			rj, okj := cellRectOf(cells[j])
+		for value := i + 1; value < len(cells); value++ {
+			rj, okj := cellRectOf(cells[value])
 			if !okj {
 				continue
 			}
@@ -232,44 +232,44 @@ func ai2DOverlapCount(page map[string]interface{}) int {
 
 // ai2DColorLuminance 计算颜色相对亮度（0~1；解析失败返回 -1）。
 func ai2DColorLuminance(color string) float64 {
-	c := strings.TrimSpace(strings.ToLower(color))
-	if c == "" || c == "transparent" {
+	text := strings.TrimSpace(strings.ToLower(color))
+	if text == "" || text == "transparent" {
 		return -1
 	}
-	var r, g, b float64
+	var count, count2, count3 float64
 	switch {
-	case strings.HasPrefix(c, "#") && len(c) == 7:
-		v, _ := parseHexByte(c[1:3])
-		r = float64(v)
-		v2, _ := parseHexByte(c[3:5])
-		g = float64(v2)
-		v3, _ := parseHexByte(c[5:7])
-		b = float64(v3)
-	case strings.HasPrefix(c, "rgba("), strings.HasPrefix(c, "rgb("):
-		body := c[strings.Index(c, "(")+1 : strings.LastIndex(c, ")")]
+	case strings.HasPrefix(text, "#") && len(text) == 7:
+		value, _ := parseHexByte(text[1:3])
+		count = float64(value)
+		v2, _ := parseHexByte(text[3:5])
+		count2 = float64(v2)
+		v3, _ := parseHexByte(text[5:7])
+		count3 = float64(v3)
+	case strings.HasPrefix(text, "rgba("), strings.HasPrefix(text, "rgb("):
+		body := text[strings.Index(text, "(")+1 : strings.LastIndex(text, ")")]
 		parts := strings.Split(body, ",")
 		if len(parts) >= 3 {
-			fmt.Sscanf(strings.TrimSpace(parts[0]), "%g", &r)
-			fmt.Sscanf(strings.TrimSpace(parts[1]), "%g", &g)
-			fmt.Sscanf(strings.TrimSpace(parts[2]), "%g", &b)
+			fmt.Sscanf(strings.TrimSpace(parts[0]), "%g", &count)
+			fmt.Sscanf(strings.TrimSpace(parts[1]), "%g", &count2)
+			fmt.Sscanf(strings.TrimSpace(parts[2]), "%g", &count3)
 		}
 	default:
 		return -1
 	}
-	return (0.299*r + 0.587*g + 0.114*b) / 255
+	return (0.299*count + 0.587*count2 + 0.114*count3) / 255
 }
 
 // parseHexByte 解析两位十六进制。
-func parseHexByte(s string) (int, error) {
-	var v int
-	_, err := fmt.Sscanf(s, "%02x", &v)
-	return v, err
+func parseHexByte(text string) (int, error) {
+	var count int
+	_, err := fmt.Sscanf(text, "%02x", &count)
+	return count, err
 }
 
 // scoreAi2DLayout 布局维度：覆盖率、越界、重叠、标题栏。
 func scoreAi2DLayout(page map[string]interface{}) ai2DQualityResult {
 	res := ai2DQualityResult{score: 100}
-	w, h := ai2DCanvasSize(page)
+	value, value2 := ai2DCanvasSize(page)
 	cov := ai2DCoverageRatio(page)
 	res.score -= math.Max(0, (0.45-cov)) * 120
 	if cov < 0.2 {
@@ -280,14 +280,14 @@ func scoreAi2DLayout(page map[string]interface{}) ai2DQualityResult {
 	if overlaps > 0 {
 		res.issues = append(res.issues, fmt.Sprintf("存在 %d 处组件重叠", overlaps))
 	}
-	for _, c := range ai2DContentCells(page) {
-		r, ok := cellRectOf(c)
+	for _, value3 := range ai2DContentCells(page) {
+		value4, ok := cellRectOf(value3)
 		if !ok {
 			res.score -= 5
 			res.issues = append(res.issues, "存在缺失坐标的组件")
 			break
 		}
-		if r.x < 0 || r.y < 0 || r.x+r.w > float64(w)+2 || r.y+r.h > float64(h)+2 {
+		if value4.x < 0 || value4.y < 0 || value4.x+value4.w > float64(value)+2 || value4.y+value4.h > float64(value2)+2 {
 			res.score -= 6
 			res.issues = append(res.issues, "组件越出画布边界")
 			break
@@ -312,8 +312,8 @@ func scoreAi2DColorAndFont(page map[string]interface{}) ai2DQualityResult {
 		res.issues = append(res.issues, "背景应为深色科技蓝")
 	}
 	sLevel, aLevel := 0, 0
-	for _, c := range ai2DContentCells(page) {
-		style := ai2DCellStyle(c)
+	for _, value := range ai2DContentCells(page) {
+		style := ai2DCellStyle(value)
 		fore := ai2DColorLuminance(ai2DString(style["foreColor"]))
 		if fore >= 0 && bgLum >= 0 && math.Abs(fore-bgLum) < 0.25 {
 			res.score -= 4
@@ -323,7 +323,7 @@ func scoreAi2DColorAndFont(page map[string]interface{}) ai2DQualityResult {
 			res.score -= 3
 			res.issues = append(res.issues, "字号小于 12px")
 		}
-		shape := ai2DString(c["shape"])
+		shape := ai2DString(value["shape"])
 		if isAi2DSLevelShape(shape) {
 			sLevel++
 		} else if isAi2DALevelShape(shape) {
@@ -356,8 +356,8 @@ func scoreAi2DVisualRichness(page map[string]interface{}) ai2DQualityResult {
 		}
 	}
 	decos, contents := 0, 0
-	for _, c := range all {
-		if isAi2DStructuralShape(ai2DString(c["shape"])) {
+	for _, value := range all {
+		if isAi2DStructuralShape(ai2DString(value["shape"])) {
 			decos++
 		} else {
 			contents++
@@ -427,17 +427,17 @@ func ai2DCellComplete(cell map[string]interface{}) bool {
 
 // scoreAi2DPage 综合打分（加权平均 + 等级 + 建议）。
 func scoreAi2DPage(page map[string]interface{}) *ai2DPageQuality {
-	q := &ai2DPageQuality{}
-	q.layout = scoreAi2DLayout(page)
-	q.color = scoreAi2DColorAndFont(page)
-	q.richness = scoreAi2DVisualRichness(page)
-	q.technical = scoreAi2DTechnical(page)
-	q.coverageRatio = ai2DCoverageRatio(page)
-	q.overlapCount = ai2DOverlapCount(page)
-	q.total = q.layout.score*0.3 + q.color.score*0.3 + q.richness.score*0.2 + q.technical.score*0.2
-	q.level = ai2DQualityLevel(q.total)
-	q.feedback = ai2DQualityFeedback(q)
-	return q
+	ai2DPageQuality2 := &ai2DPageQuality{}
+	ai2DPageQuality2.layout = scoreAi2DLayout(page)
+	ai2DPageQuality2.color = scoreAi2DColorAndFont(page)
+	ai2DPageQuality2.richness = scoreAi2DVisualRichness(page)
+	ai2DPageQuality2.technical = scoreAi2DTechnical(page)
+	ai2DPageQuality2.coverageRatio = ai2DCoverageRatio(page)
+	ai2DPageQuality2.overlapCount = ai2DOverlapCount(page)
+	ai2DPageQuality2.total = ai2DPageQuality2.layout.score*0.3 + ai2DPageQuality2.color.score*0.3 + ai2DPageQuality2.richness.score*0.2 + ai2DPageQuality2.technical.score*0.2
+	ai2DPageQuality2.level = ai2DQualityLevel(ai2DPageQuality2.total)
+	ai2DPageQuality2.feedback = ai2DQualityFeedback(ai2DPageQuality2)
+	return ai2DPageQuality2
 }
 
 // ai2DQualityLevel 总分转等级。
@@ -455,11 +455,11 @@ func ai2DQualityLevel(total float64) string {
 }
 
 // ai2DQualityFeedback 汇总各维度扣分项为改进建议（去重，最多 8 条）。
-func ai2DQualityFeedback(q *ai2DPageQuality) []string {
+func ai2DQualityFeedback(ai2DPageQuality2 *ai2DPageQuality) []string {
 	seen := map[string]bool{}
 	var out []string
-	for _, r := range []ai2DQualityResult{q.layout, q.color, q.richness, q.technical} {
-		for _, issue := range r.issues {
+	for _, value := range []ai2DQualityResult{ai2DPageQuality2.layout, ai2DPageQuality2.color, ai2DPageQuality2.richness, ai2DPageQuality2.technical} {
+		for _, issue := range value.issues {
 			if !seen[issue] {
 				seen[issue] = true
 				out = append(out, issue)
@@ -473,15 +473,15 @@ func ai2DQualityFeedback(q *ai2DPageQuality) []string {
 }
 
 // fillAi2DQualityMeta 把质量元数据写入页面 JSON 的顶层 _quality 字段。
-func fillAi2DQualityMeta(page map[string]interface{}, q *ai2DPageQuality) {
-	if page == nil || q == nil {
+func fillAi2DQualityMeta(page map[string]interface{}, ai2DPageQuality2 *ai2DPageQuality) {
+	if page == nil || ai2DPageQuality2 == nil {
 		return
 	}
 	page["_quality"] = map[string]interface{}{
-		"total":         math.Round(q.total*10) / 10,
-		"level":         q.level,
-		"coverageRatio": math.Round(q.coverageRatio*1000) / 1000,
-		"overlapCount":  q.overlapCount,
-		"feedback":      q.feedback,
+		"total":         math.Round(ai2DPageQuality2.total*10) / 10,
+		"level":         ai2DPageQuality2.level,
+		"coverageRatio": math.Round(ai2DPageQuality2.coverageRatio*1000) / 1000,
+		"overlapCount":  ai2DPageQuality2.overlapCount,
+		"feedback":      ai2DPageQuality2.feedback,
 	}
 }

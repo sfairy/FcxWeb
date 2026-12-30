@@ -56,15 +56,15 @@ func parseMqttPayload(payload []byte) map[string]string {
 	}
 	var obj map[string]any
 	if err := json.Unmarshal(payload, &obj); err == nil {
-		for k, v := range obj {
-			b, err := json.Marshal(v)
+		for key, value := range obj {
+			payload2, err := json.Marshal(value)
 			if err != nil {
 				continue
 			}
 			// 去掉 JSON 字符串包裹的引号
-			out[k] = string(b)
-			if len(out[k]) >= 2 && out[k][0] == '"' && out[k][len(out[k])-1] == '"' {
-				out[k] = out[k][1 : len(out[k])-1]
+			out[key] = string(payload2)
+			if len(out[key]) >= 2 && out[key][0] == '"' && out[key][len(out[key])-1] == '"' {
+				out[key] = out[key][1 : len(out[key])-1]
 			}
 		}
 		return out

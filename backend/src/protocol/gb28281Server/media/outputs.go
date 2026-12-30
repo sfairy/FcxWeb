@@ -37,47 +37,47 @@ func NewTSMuxer(videoPID, audioPID uint16) *TSMuxer {
 }
 
 // HasData 返回是否有未 flush 的数据。
-func (m *TSMuxer) HasData() bool {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	return len(m.buf) > 0
+func (tSMuxer *TSMuxer) HasData() bool {
+	tSMuxer.mu.Lock()
+	defer tSMuxer.mu.Unlock()
+	return len(tSMuxer.buf) > 0
 }
 
 // Bytes 返回已复用字节数。
-func (m *TSMuxer) Bytes() uint64 {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	return m.bytes
+func (tSMuxer *TSMuxer) Bytes() uint64 {
+	tSMuxer.mu.Lock()
+	defer tSMuxer.mu.Unlock()
+	return tSMuxer.bytes
 }
 
 // Reset 重置复用器（新分片）。
-func (m *TSMuxer) Reset() {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	m.cc = 0
-	m.buf = m.buf[:0]
-	m.segStart = true
+func (tSMuxer *TSMuxer) Reset() {
+	tSMuxer.mu.Lock()
+	defer tSMuxer.mu.Unlock()
+	tSMuxer.cc = 0
+	tSMuxer.buf = tSMuxer.buf[:0]
+	tSMuxer.segStart = true
 }
 
 // WriteFrame 将一个 ES 帧写入 TS 缓冲（含 PAT/PMT/PES/TS 头与连续计数）。
-func (m *TSMuxer) WriteFrame(f PSFrame, pts90 uint64) error {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	if m.segStart {
-		m.writePAT()
-		m.writePMT()
-		m.segStart = false
+func (tSMuxer *TSMuxer) WriteFrame(pSFrame PSFrame, pts90 uint64) error {
+	tSMuxer.mu.Lock()
+	defer tSMuxer.mu.Unlock()
+	if tSMuxer.segStart {
+		tSMuxer.writePAT()
+		tSMuxer.writePMT()
+		tSMuxer.segStart = false
 	}
-	pid := m.pid
-	if !f.IsVideo && m.audPID != 0 {
-		pid = m.audPID
+	pid := tSMuxer.pid
+	if !pSFrame.IsVideo && tSMuxer.audPID != 0 {
+		pid = tSMuxer.audPID
 	}
-	pes := encPSPESPacket(0xE0, uint32(pts90), true, f.Data)
+	pes := encPSPESPacket(0xE0, uint32(pts90), true, pSFrame.Data)
 	first := true
 	for len(pes) > 0 {
-		n := tsPayloadSize
-		if n > len(pes) {
-			n = len(pes)
+		value := tsPayloadSize
+		if value > len(pes) {
+			value = len(pes)
 		}
 		pkt := make([]byte, tsPacketSize)
 		pkt[0] = 0x47
@@ -86,27 +86,27 @@ func (m *TSMuxer) WriteFrame(f PSFrame, pts90 uint64) error {
 			hdr |= 0x20 // payload unit start
 		}
 		binary.BigEndian.PutUint16(pkt[1:3], hdr)
-		pkt[3] = 0x10 | (m.cc & 0x0F) // adaptation control=payload only
-		m.cc = (m.cc + 1) & 0x0F
-		copy(pkt[4:], pes[:n])
-		if n < tsPayloadSize {
-			pkt[4+n] = 0xFF
-			for i := 5 + n; i < tsPacketSize; i++ {
+		pkt[3] = 0x10 | (tSMuxer.cc & 0x0F) // adaptation control=payload only
+		tSMuxer.cc = (tSMuxer.cc + 1) & 0x0F
+		copy(pkt[4:], pes[:value])
+		if value < tsPayloadSize {
+			pkt[4+value] = 0xFF
+			for i := 5 + value; i < tsPacketSize; i++ {
 				pkt[i] = 0xFF
 			}
 			// 简单 adaptation field 前导
 			pkt[4] = 0x00
 		}
-		m.buf = append(m.buf, pkt...)
-		pes = pes[n:]
+		tSMuxer.buf = append(tSMuxer.buf, pkt...)
+		pes = pes[value:]
 		first = false
 	}
-	m.bytes += uint64(tsPacketSize) * uint64((len(f.Data)+tsPayloadSize-1)/tsPayloadSize)
+	tSMuxer.bytes += uint64(tsPacketSize) * uint64((len(pSFrame.Data)+tsPayloadSize-1)/tsPayloadSize)
 	return nil
 }
 
 // writePAT 写入 Program Association Table（PID 0）。
-func (m *TSMuxer) writePAT() {
+func (tSMuxer *TSMuxer) writePAT() {
 	sec := make([]byte, 13)
 	sec[0] = 0x00
 	binary.BigEndian.PutUint16(sec[1:3], 0x0001) // table id
@@ -120,61 +120,61 @@ func (m *TSMuxer) writePAT() {
 	sec[11] = 0x00
 	sec[12] = 0x00
 	sec[1] = byte(7 + 4) // pointer + section bytes after
-	m.emitTS(0x0000, sec[:13])
+	tSMuxer.emitTS(0x0000, sec[:13])
 }
 
 // writePMT 写入 Program Map Table（PID 0x1000）。
-func (m *TSMuxer) writePMT() {
+func (tSMuxer *TSMuxer) writePMT() {
 	body := make([]byte, 0, 24)
-	body = append(body, 0xE1, 0xF0, 0x00)                                   // program_info_length=0
-	body = append(body, 0x1B|byte(m.pid>>8), byte(m.pid), 0xF0, 0x00)       // PCR PID + H264 stream
-	body = append(body, 0x03|byte(m.audPID>>8), byte(m.audPID), 0xF0, 0x00) // audio stream
-	m.emitTS(0x1000, body)
+	body = append(body, 0xE1, 0xF0, 0x00)                                               // program_info_length=0
+	body = append(body, 0x1B|byte(tSMuxer.pid>>8), byte(tSMuxer.pid), 0xF0, 0x00)       // PCR PID + H264 stream
+	body = append(body, 0x03|byte(tSMuxer.audPID>>8), byte(tSMuxer.audPID), 0xF0, 0x00) // audio stream
+	tSMuxer.emitTS(0x1000, body)
 }
 
 // emitTS 将 PSI section 打成单个 TS 包。
-func (m *TSMuxer) emitTS(pid uint16, payload []byte) {
+func (tSMuxer *TSMuxer) emitTS(pid uint16, payload []byte) {
 	pkt := make([]byte, tsPacketSize)
 	pkt[0] = 0x47
 	binary.BigEndian.PutUint16(pkt[1:3], pid|0x4000)
-	pkt[3] = 0x10 | (m.cc & 0x0F)
-	m.cc = (m.cc + 1) & 0x0F
+	pkt[3] = 0x10 | (tSMuxer.cc & 0x0F)
+	tSMuxer.cc = (tSMuxer.cc + 1) & 0x0F
 	copy(pkt[4:], payload)
-	m.buf = append(m.buf, pkt...)
-	m.bytes += tsPacketSize
+	tSMuxer.buf = append(tSMuxer.buf, pkt...)
+	tSMuxer.bytes += tsPacketSize
 }
 
 // writePES 将 PES 数据以单 TS 包写出（PS 到 TS 桥接入口）。
-func (m *TSMuxer) writePES(pid uint16, payload []byte) error {
-	m.mu.Lock()
-	defer m.mu.Unlock()
+func (tSMuxer *TSMuxer) writePES(pid uint16, payload []byte) error {
+	tSMuxer.mu.Lock()
+	defer tSMuxer.mu.Unlock()
 	for len(payload) > 0 {
-		n := tsPayloadSize
-		if n > len(payload) {
-			n = len(payload)
+		value := tsPayloadSize
+		if value > len(payload) {
+			value = len(payload)
 		}
 		pkt := make([]byte, tsPacketSize)
 		pkt[0] = 0x47
 		binary.BigEndian.PutUint16(pkt[1:3], pid|0x4000)
-		pkt[3] = 0x10 | (m.cc & 0x0F)
-		m.cc = (m.cc + 1) & 0x0F
-		copy(pkt[4:], payload[:n])
-		m.buf = append(m.buf, pkt...)
-		m.bytes += tsPacketSize
-		payload = payload[n:]
+		pkt[3] = 0x10 | (tSMuxer.cc & 0x0F)
+		tSMuxer.cc = (tSMuxer.cc + 1) & 0x0F
+		copy(pkt[4:], payload[:value])
+		tSMuxer.buf = append(tSMuxer.buf, pkt...)
+		tSMuxer.bytes += tsPacketSize
+		payload = payload[value:]
 	}
 	return nil
 }
 
 // writeTSPacket 写入一个原始 TS 包（校验 0x47 同步）。
-func (m *TSMuxer) writeTSPacket(pkt []byte) error {
+func (tSMuxer *TSMuxer) writeTSPacket(pkt []byte) error {
 	if len(pkt) != tsPacketSize || pkt[0] != 0x47 {
 		return errBadTSPacket
 	}
-	m.mu.Lock()
-	m.buf = append(m.buf, pkt...)
-	m.bytes += tsPacketSize
-	m.mu.Unlock()
+	tSMuxer.mu.Lock()
+	tSMuxer.buf = append(tSMuxer.buf, pkt...)
+	tSMuxer.bytes += tsPacketSize
+	tSMuxer.mu.Unlock()
 	return nil
 }
 
@@ -183,7 +183,7 @@ var errBadTSPacket = &tsErr{"invalid TS packet"}
 
 type tsErr struct{ msg string }
 
-func (e *tsErr) Error() string { return e.msg }
+func (tsErr2 *tsErr) Error() string { return tsErr2.msg }
 
 // hlsWriter 写 HLS 分片。
 type hlsWriter struct {
@@ -203,35 +203,35 @@ func newHLSWriter(dir string, segDur time.Duration) *hlsWriter {
 }
 
 // flush 导出并清空当前分片缓冲。
-func (h *hlsWriter) flush() ([]byte, error) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	out := make([]byte, len(h.curTS))
-	copy(out, h.curTS)
-	h.curTS = h.curTS[:0]
+func (hlsWriter2 *hlsWriter) flush() ([]byte, error) {
+	hlsWriter2.mu.Lock()
+	defer hlsWriter2.mu.Unlock()
+	out := make([]byte, len(hlsWriter2.curTS))
+	copy(out, hlsWriter2.curTS)
+	hlsWriter2.curTS = hlsWriter2.curTS[:0]
 	return out, nil
 }
 
 // flushLocked 将当前分片写盘并更新 m3u8（调用方持锁）。
-func (h *hlsWriter) flushLocked() error {
-	if len(h.curTS) == 0 {
+func (hlsWriter2 *hlsWriter) flushLocked() error {
+	if len(hlsWriter2.curTS) == 0 {
 		return nil
 	}
-	name := "seg-" + itoa(h.seq) + ".ts"
-	if err := h.writeLocked(name, h.curTS); err != nil {
+	name := "seg-" + itoa(hlsWriter2.seq) + ".ts"
+	if err := hlsWriter2.writeLocked(name, hlsWriter2.curTS); err != nil {
 		return err
 	}
-	h.m3u8 = append(h.m3u8, []byte(name)...)
-	h.m3u8 = append(h.m3u8, '\n')
-	h.curTS = h.curTS[:0]
-	h.seq++
-	return os.WriteFile(h.m3u8Path, h.m3u8, 0o644)
+	hlsWriter2.m3u8 = append(hlsWriter2.m3u8, []byte(name)...)
+	hlsWriter2.m3u8 = append(hlsWriter2.m3u8, '\n')
+	hlsWriter2.curTS = hlsWriter2.curTS[:0]
+	hlsWriter2.seq++
+	return os.WriteFile(hlsWriter2.m3u8Path, hlsWriter2.m3u8, 0o644)
 }
 
-func (h *hlsWriter) writeLocked(name string, data []byte) error {
+func (hlsWriter2 *hlsWriter) writeLocked(name string, data []byte) error {
 	name = filepath.Base(name)
-	if err := os.MkdirAll(h.dir, 0o755); err != nil {
+	if err := os.MkdirAll(hlsWriter2.dir, 0o755); err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(h.dir, name), data, 0o644)
+	return os.WriteFile(filepath.Join(hlsWriter2.dir, name), data, 0o644)
 }

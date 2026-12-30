@@ -15,90 +15,90 @@ type MqttController struct {
 }
 
 // ModelDataAdd 新增 Mqtt 点位数据
-func (c *MqttController) ModelDataAdd() {
-	var m models.MqttDevicesDataModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (mqttController *MqttController) ModelDataAdd() {
+	var mqttDevicesDataModel models.MqttDevicesDataModel
+	if err := json.Unmarshal(mqttController.Ctx.Input.RequestBody, &mqttDevicesDataModel); err != nil {
+		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		mqttController.ServeJSON()
 		return
 	}
-	m.ID = 0
-	if err := m.Create(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	mqttDevicesDataModel.ID = 0
+	if err := mqttDevicesDataModel.Create(); err != nil {
+		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		mqttController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": m}
-	c.ServeJSON()
+	mqttController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": mqttDevicesDataModel}
+	mqttController.ServeJSON()
 }
 
 // ModelDataDel 删除 Mqtt 点位数据
-func (c *MqttController) ModelDataDel() {
-	id := c.GetString("id")
+func (mqttController *MqttController) ModelDataDel() {
+	id := mqttController.GetString("id")
 	if id == "" {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
-		c.ServeJSON()
+		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
+		mqttController.ServeJSON()
 		return
 	}
-	m, err := models.FindMqttDevicesDataModelByID(id)
+	value, err := models.FindMqttDevicesDataModelByID(id)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		mqttController.ServeJSON()
 		return
 	}
-	if err := m.Delete(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := value.Delete(); err != nil {
+		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		mqttController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	mqttController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	mqttController.ServeJSON()
 }
 
 // ModelDataEdit 编辑 Mqtt 点位数据
-func (c *MqttController) ModelDataEdit() {
-	var m models.MqttDevicesDataModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (mqttController *MqttController) ModelDataEdit() {
+	var mqttDevicesDataModel models.MqttDevicesDataModel
+	if err := json.Unmarshal(mqttController.Ctx.Input.RequestBody, &mqttDevicesDataModel); err != nil {
+		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		mqttController.ServeJSON()
 		return
 	}
-	old, err := models.FindMqttDevicesDataModelByID(c.GetString("id"))
+	old, err := models.FindMqttDevicesDataModelByID(mqttController.GetString("id"))
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		mqttController.ServeJSON()
 		return
 	}
-	m.ID = old.ID
-	if err := m.Update(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	mqttDevicesDataModel.ID = old.ID
+	if err := mqttDevicesDataModel.Update(); err != nil {
+		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		mqttController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	mqttController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	mqttController.ServeJSON()
 }
 
 // ModelDataList 分页查询 Mqtt 点位数据列表
-func (c *MqttController) ModelDataList() {
-	page, _ := c.GetInt("page", 1)
-	size, _ := c.GetInt("size", 20)
+func (mqttController *MqttController) ModelDataList() {
+	page, _ := mqttController.GetInt("page", 1)
+	size, _ := mqttController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if v := c.GetString("name"); v != "" {
-		filters["name"] = "~" + v
+	if value := mqttController.GetString("name"); value != "" {
+		filters["name"] = "~" + value
 	}
-	if v := c.GetString("uuid"); v != "" {
-		filters["uuid"] = v
+	if value2 := mqttController.GetString("uuid"); value2 != "" {
+		filters["uuid"] = value2
 	}
-	if v := c.GetString("muid"); v != "" {
-		filters["muid"] = v
+	if value3 := mqttController.GetString("muid"); value3 != "" {
+		filters["muid"] = value3
 	}
 	list, total, err := models.ListMqttDevicesDataModel(page, size, filters)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		mqttController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
-	c.ServeJSON()
+	mqttController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	mqttController.ServeJSON()
 }

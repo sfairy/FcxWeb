@@ -39,12 +39,12 @@ func newFinsTCPConnHost(conn net.Conn) *finsTCPConnHost {
 }
 
 // readFrame 读取一帧带 Host Node 头的 FINS 数据。
-func (h *finsTCPConnHost) readFrame() ([]byte, error) {
-	if h == nil || h.conn == nil {
+func (finsTCPConnHost2 *finsTCPConnHost) readFrame() ([]byte, error) {
+	if finsTCPConnHost2 == nil || finsTCPConnHost2.conn == nil {
 		return nil, errFinsShortRead
 	}
 	head := make([]byte, finsTCPHeaderLen)
-	if _, err := io.ReadFull(h.conn, head); err != nil {
+	if _, err := io.ReadFull(finsTCPConnHost2.conn, head); err != nil {
 		return nil, err
 	}
 	length := int(binary.BigEndian.Uint32(head[0:4]))
@@ -52,15 +52,15 @@ func (h *finsTCPConnHost) readFrame() ([]byte, error) {
 		return nil, errors.New("fins: invalid frame length")
 	}
 	payload := make([]byte, length)
-	if _, err := io.ReadFull(h.conn, payload); err != nil {
+	if _, err := io.ReadFull(finsTCPConnHost2.conn, payload); err != nil {
 		return nil, err
 	}
 	return payload, nil
 }
 
 // writeFrame 追加 Host Node 头后写出。
-func (h *finsTCPConnHost) writeFrame(payload []byte) error {
-	if h == nil || h.conn == nil {
+func (finsTCPConnHost2 *finsTCPConnHost) writeFrame(payload []byte) error {
+	if finsTCPConnHost2 == nil || finsTCPConnHost2.conn == nil {
 		return errFinsShortRead
 	}
 	if len(payload) > finsTCPMaxFrame-finsTCPHeaderLen {
@@ -73,12 +73,12 @@ func (h *finsTCPConnHost) writeFrame(payload []byte) error {
 	buf = append(buf, payload...)
 	written := 0
 	for written < len(buf) {
-		n, err := h.conn.Write(buf[written:])
-		written += n
+		value, err := finsTCPConnHost2.conn.Write(buf[written:])
+		written += value
 		if err != nil {
 			return err
 		}
-		if n == 0 {
+		if value == 0 {
 			return io.ErrShortWrite
 		}
 	}
@@ -86,20 +86,20 @@ func (h *finsTCPConnHost) writeFrame(payload []byte) error {
 }
 
 // setDeadline 设置读写截止时间。
-func (h *finsTCPConnHost) setDeadline(t time.Time) error {
-	if h == nil || h.conn == nil {
+func (finsTCPConnHost2 *finsTCPConnHost) setDeadline(timestamp time.Time) error {
+	if finsTCPConnHost2 == nil || finsTCPConnHost2.conn == nil {
 		return errFinsShortRead
 	}
-	_ = h.conn.SetDeadline(t)
+	_ = finsTCPConnHost2.conn.SetDeadline(timestamp)
 	return nil
 }
 
 // closeFrameConn 关闭底层连接。
-func (h *finsTCPConnHost) closeFrameConn() error {
-	if h == nil || h.conn == nil {
+func (finsTCPConnHost2 *finsTCPConnHost) closeFrameConn() error {
+	if finsTCPConnHost2 == nil || finsTCPConnHost2.conn == nil {
 		return nil
 	}
-	return h.conn.Close()
+	return finsTCPConnHost2.conn.Close()
 }
 
 // connectFinsTCP 建立 FINS TCP 连接。

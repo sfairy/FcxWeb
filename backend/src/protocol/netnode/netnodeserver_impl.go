@@ -74,11 +74,11 @@ func dialNodeServer(addr string, timeout time.Duration) (*nodeConnection, error)
 }
 
 // newConnConnection 包装 net.Conn 为节点连接。
-func newConnConnection(c net.Conn) *nodeConnection {
+func newConnConnection(conn net.Conn) *nodeConnection {
 	return &nodeConnection{
-		ID:       c.RemoteAddr().String(),
-		Addr:     c.LocalAddr().String(),
-		Remote:   c.RemoteAddr().String(),
+		ID:       conn.RemoteAddr().String(),
+		Addr:     conn.LocalAddr().String(),
+		Remote:   conn.RemoteAddr().String(),
 		Online:   true,
 		LastSeen: time.Now(),
 		outbox:   make(chan []byte, netNodeOutboxDepth),
@@ -108,17 +108,17 @@ type nodeConnection struct {
 }
 
 // Close 关闭节点连接并停止收发。
-func (c *nodeConnection) Close() error {
-	if c == nil {
+func (nodeConnection2 *nodeConnection) Close() error {
+	if nodeConnection2 == nil {
 		return errNodeClosed
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.closed {
+	nodeConnection2.mu.Lock()
+	defer nodeConnection2.mu.Unlock()
+	if nodeConnection2.closed {
 		return nil
 	}
-	c.closed = true
-	close(c.outbox)
+	nodeConnection2.closed = true
+	close(nodeConnection2.outbox)
 	return nil
 }
 
@@ -160,7 +160,7 @@ func NewWsServer(addr string) *wsServer {
 }
 
 // writeAPIResponse 写出 JSON 形式 API 应答。
-func (s *ISMNetNodeClientCtl) writeAPIResponse(code int, message string) []byte {
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) writeAPIResponse(code int, message string) []byte {
 	if message == "" {
 		message = "ok"
 	}
@@ -168,29 +168,29 @@ func (s *ISMNetNodeClientCtl) writeAPIResponse(code int, message string) []byte 
 }
 
 // Close 关闭 WebSocket 服务端。
-func (s *wsServer) Close() error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.closed {
+func (wsServer2 *wsServer) Close() error {
+	wsServer2.mu.Lock()
+	defer wsServer2.mu.Unlock()
+	if wsServer2.closed {
 		return nil
 	}
-	s.closed = true
-	close(s.closeChan)
-	if s.listener != nil {
-		return s.listener.Close()
+	wsServer2.closed = true
+	close(wsServer2.closeChan)
+	if wsServer2.listener != nil {
+		return wsServer2.listener.Close()
 	}
 	return nil
 }
 
 // Addr 返回监听地址。
-func (s *wsServer) Addr() string { return s.addr }
+func (wsServer2 *wsServer) Addr() string { return wsServer2.addr }
 
 // OnlineNodes 返回当前在线节点 ID（升序）。
-func (s *wsServer) OnlineNodes() []string {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	out := make([]string, 0, len(s.clients))
-	for id, conn := range s.clients {
+func (wsServer2 *wsServer) OnlineNodes() []string {
+	wsServer2.mu.Lock()
+	defer wsServer2.mu.Unlock()
+	out := make([]string, 0, len(wsServer2.clients))
+	for id, conn := range wsServer2.clients {
 		if conn.Online {
 			out = append(out, id)
 		}
@@ -199,20 +199,20 @@ func (s *wsServer) OnlineNodes() []string {
 	return out
 }
 
-func (s *ISMNetNodeServerCtl) handlerCtl() *ISMNetNodeServerHandlerCtl {
-	if s.handler == nil {
-		s.handler = &ISMNetNodeServerHandlerCtl{}
+func (iSMNetNodeServerCtl *ISMNetNodeServerCtl) handlerCtl() *ISMNetNodeServerHandlerCtl {
+	if iSMNetNodeServerCtl.handler == nil {
+		iSMNetNodeServerCtl.handler = &ISMNetNodeServerHandlerCtl{}
 	}
-	return s.handler
+	return iSMNetNodeServerCtl.handler
 }
 
-func (s *ISMNetNodeServerHandlerCtl) touch(id string, obs []nodeObservation) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	rec, ok := s.records[id]
+func (iSMNetNodeServerHandlerCtl *ISMNetNodeServerHandlerCtl) touch(id string, obs []nodeObservation) {
+	iSMNetNodeServerHandlerCtl.mu.Lock()
+	defer iSMNetNodeServerHandlerCtl.mu.Unlock()
+	rec, ok := iSMNetNodeServerHandlerCtl.records[id]
 	if !ok {
 		rec = &nodeRecord{ID: id, Registered: time.Now()}
-		s.records[id] = rec
+		iSMNetNodeServerHandlerCtl.records[id] = rec
 	}
 	rec.Online = true
 	rec.LastSeen = time.Now()
@@ -226,36 +226,36 @@ func normalizeNodeObservations(payload string) []nodeObservation {
 	}
 	fields := strings.Split(payload, ",")
 	out := make([]nodeObservation, 0, len(fields))
-	for _, f := range fields {
-		f = strings.TrimSpace(f)
-		if f == "" {
+	for _, value2 := range fields {
+		value2 = strings.TrimSpace(value2)
+		if value2 == "" {
 			continue
 		}
-		key, value, found := strings.Cut(f, "=")
+		key, value, found := strings.Cut(value2, "=")
 		key = strings.TrimSpace(key)
 		if !found || key == "" {
 			continue
 		}
 		out = append(out, nodeObservation{Key: key, Value: strings.TrimSpace(value), Timestamp: time.Now().Unix()})
 	}
-	sort.Slice(out, func(i, j int) bool { return out[i].Timestamp < out[j].Timestamp })
+	sort.Slice(out, func(i, count int) bool { return out[i].Timestamp < out[count].Timestamp })
 	return out
 }
 
-func itoaLen(v int) string {
-	if v == 0 {
+func itoaLen(count int) string {
+	if count == 0 {
 		return "0"
 	}
-	neg := v < 0
+	neg := count < 0
 	if neg {
-		v = -v
+		count = -count
 	}
 	var buf [20]byte
 	i := len(buf)
-	for v > 0 {
+	for count > 0 {
 		i--
-		buf[i] = byte('0' + v%10)
-		v /= 10
+		buf[i] = byte('0' + count%10)
+		count /= 10
 	}
 	if neg {
 		i--

@@ -40,11 +40,11 @@ type reportTimezoneSchedule struct {
 }
 
 // Next 返回 t 之后的下一次整点/周期触发时间（用于按事件时区计算 N 秒后的校验点）。
-func (s *reportTimezoneSchedule) Next(t time.Time) time.Time {
-	if s.location != nil {
-		t = t.In(s.location)
+func (reportTimezoneSchedule2 *reportTimezoneSchedule) Next(timestamp time.Time) time.Time {
+	if reportTimezoneSchedule2.location != nil {
+		timestamp = timestamp.In(reportTimezoneSchedule2.location)
 	}
-	return t.Add(time.Second)
+	return timestamp.Add(time.Second)
 }
 
 var (
@@ -199,19 +199,19 @@ func runEvent(eventUuid, projectUuid string) {
 }
 
 // Run 执行一次报表事件：创建运行记录 → 生成输出 → 落填充记录 → 邮件通知。
-func (j *reportJob) Run() error {
-	if j == nil || j.EventUUID == "" {
+func (reportJob2 *reportJob) Run() error {
+	if reportJob2 == nil || reportJob2.EventUUID == "" {
 		return fmt.Errorf("报表任务无效")
 	}
 	start := time.Now()
-	run, err := createRun(j.ProjectUUID, j.EventUUID, j.TemplateID, "pending")
+	run, err := createRun(reportJob2.ProjectUUID, reportJob2.EventUUID, reportJob2.TemplateID, "pending")
 	if err != nil {
 		return err
 	}
 	run.StartedAt = start
 	_ = models.EnsureDB().Save(run).Error
 
-	rows, schemaErr := j.collectRows()
+	rows, schemaErr := reportJob2.collectRows()
 	schemaErrIgnored := false
 	if schemaErr != nil {
 		run.Status = "failed"
@@ -223,9 +223,9 @@ func (j *reportJob) Run() error {
 	}
 	_ = schemaErrIgnored
 
-	format := eventFormats(j)
+	format := eventFormats(reportJob2)
 	run.OutputFormat = format
-	outputPath, written, err := fillReportOutput(j, run, rows, format)
+	outputPath, written, err := fillReportOutput(reportJob2, run, rows, format)
 	if err != nil {
 		run.Status = "failed"
 		run.Error = err.Error()
@@ -241,25 +241,25 @@ func (j *reportJob) Run() error {
 	run.DurationMs = int(time.Since(start).Milliseconds())
 	_ = models.EnsureDB().Save(run).Error
 
-	if err := persistFillRows(j, run, rows); err != nil {
+	if err := persistFillRows(reportJob2, run, rows); err != nil {
 		log.Printf("[CustomReport] 写入填充记录失败: %v", err)
 	}
-	if _, err := archiveOutput(j, run, outputPath); err != nil {
+	if _, err := archiveOutput(reportJob2, run, outputPath); err != nil {
 		log.Printf("[CustomReport] 归档输出失败: %v", err)
 	}
-	sendEventMail(j, run, outputPath)
+	sendEventMail(reportJob2, run, outputPath)
 	return nil
 }
 
 // collectRows 按模板 schema 配置的数据源/表查询真实数据行。
-func (j *reportJob) collectRows() ([]map[string]interface{}, error) {
+func (reportJob2 *reportJob) collectRows() ([]map[string]interface{}, error) {
 	db := models.EnsureDB()
 	if db == nil {
 		return nil, fmt.Errorf("数据库未初始化")
 	}
 	var tpl models.CustomReportTemplate
-	if err := db.Where("uuid = ?", j.TemplateID).First(&tpl).Error; err != nil {
-		return nil, fmt.Errorf("模板不存在: %s", j.TemplateID)
+	if err := db.Where("uuid = ?", reportJob2.TemplateID).First(&tpl).Error; err != nil {
+		return nil, fmt.Errorf("模板不存在: %s", reportJob2.TemplateID)
 	}
 	schema := tpl.Schema
 	if tpl.PublishedVersion > 0 {
@@ -291,20 +291,20 @@ func (j *reportJob) collectRows() ([]map[string]interface{}, error) {
 		return nil, fmt.Errorf("模板数据源表名非法: %s", table)
 	}
 	limit := 1000
-	if v, ok := schemaNumber(doc, "limit", "page_size", "top"); ok && v > 0 {
-		limit = int(v)
+	if value, ok := schemaNumber(doc, "limit", "page_size", "top"); ok && value > 0 {
+		limit = int(value)
 		if limit > 5000 {
 			limit = 5000
 		}
 	}
-	q := db.Table(table).Limit(limit)
-	if j.ProjectUUID != "" && db.Migrator().HasTable(table) {
+	value2 := db.Table(table).Limit(limit)
+	if reportJob2.ProjectUUID != "" && db.Migrator().HasTable(table) {
 		if db.Migrator().HasColumn(table, "project_uuid") {
-			q = q.Where("project_uuid = ?", j.ProjectUUID)
+			value2 = value2.Where("project_uuid = ?", reportJob2.ProjectUUID)
 		}
 	}
 	var rows []map[string]interface{}
-	if err := q.Find(&rows).Error; err != nil {
+	if err := value2.Find(&rows).Error; err != nil {
 		return nil, err
 	}
 	if rows == nil {
@@ -317,23 +317,23 @@ func (j *reportJob) collectRows() ([]map[string]interface{}, error) {
 func schemaTableName(doc map[string]interface{}) string {
 	keys := []string{"table", "dataset", "source", "data_source", "datasetName", "dataSource"}
 	var walk func(any) string
-	walk = func(v any) string {
-		switch t := v.(type) {
+	walk = func(value any) string {
+		switch value2 := value.(type) {
 		case map[string]interface{}:
-			for _, k := range keys {
-				if s, ok := t[k].(string); ok && strings.TrimSpace(s) != "" {
-					return strings.TrimSpace(s)
+			for _, value3 := range keys {
+				if text, ok := value2[value3].(string); ok && strings.TrimSpace(text) != "" {
+					return strings.TrimSpace(text)
 				}
 			}
-			for _, child := range t {
-				if s := walk(child); s != "" {
-					return s
+			for _, child := range value2 {
+				if value4 := walk(child); value4 != "" {
+					return value4
 				}
 			}
 		case []interface{}:
-			for _, child := range t {
-				if s := walk(child); s != "" {
-					return s
+			for _, child := range value2 {
+				if value5 := walk(child); value5 != "" {
+					return value5
 				}
 			}
 		}
@@ -344,9 +344,9 @@ func schemaTableName(doc map[string]interface{}) string {
 
 // schemaNumber 从 schema 中查找数值配置。
 func schemaNumber(doc map[string]interface{}, keys ...string) (float64, bool) {
-	for _, k := range keys {
-		if v, ok := doc[k].(float64); ok {
-			return v, true
+	for _, value := range keys {
+		if count, ok := doc[value].(float64); ok {
+			return count, true
 		}
 	}
 	return 0, false
@@ -357,8 +357,8 @@ func validTableName(name string) bool {
 	if name == "" {
 		return false
 	}
-	for i, r := range name {
-		if !(r == '_' || (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (i > 0 && r >= '0' && r <= '9')) {
+	for i, value := range name {
+		if !(value == '_' || (value >= 'a' && value <= 'z') || (value >= 'A' && value <= 'Z') || (i > 0 && value >= '0' && value <= '9')) {
 			return false
 		}
 	}
@@ -366,14 +366,14 @@ func validTableName(name string) bool {
 }
 
 // eventFormats 解析事件输出格式（默认 csv）。
-func eventFormats(j *reportJob) string {
+func eventFormats(reportJob2 *reportJob) string {
 	db := models.EnsureDB()
 	if db != nil {
 		var ev models.CustomReportEvent
-		if err := db.Where("uuid = ?", j.EventUUID).First(&ev).Error; err == nil {
-			for _, f := range strings.Split(ev.OutputFormats, ",") {
-				if s := strings.TrimSpace(f); s != "" {
-					return s
+		if err := db.Where("uuid = ?", reportJob2.EventUUID).First(&ev).Error; err == nil {
+			for _, value := range strings.Split(ev.OutputFormats, ",") {
+				if text := strings.TrimSpace(value); text != "" {
+					return text
 				}
 			}
 		}
@@ -382,12 +382,12 @@ func eventFormats(j *reportJob) string {
 }
 
 // eventParameters 解析事件运行参数 JSON。
-func eventParameters(j *reportJob) map[string]interface{} {
+func eventParameters(reportJob2 *reportJob) map[string]interface{} {
 	out := map[string]interface{}{}
-	if j == nil || strings.TrimSpace(j.Parameters) == "" {
+	if reportJob2 == nil || strings.TrimSpace(reportJob2.Parameters) == "" {
 		return out
 	}
-	_ = json.Unmarshal([]byte(j.Parameters), &out)
+	_ = json.Unmarshal([]byte(reportJob2.Parameters), &out)
 	return out
 }
 
@@ -426,12 +426,12 @@ func createRunWithID(uuid, projectUuid, eventUuid, templateUuid, status string) 
 // safeProjectPath 构造项目下安全输出路径，阻止路径穿越。
 func safeProjectPath(projectUuid string, elem ...string) (string, error) {
 	base := filepath.Join("reportTemplete", "projects", filepath.Base(strings.TrimSpace(projectUuid)))
-	for _, e := range elem {
-		e = strings.TrimSpace(e)
-		if e == "" || strings.Contains(e, "..") || filepath.IsAbs(e) {
-			return "", fmt.Errorf("非法路径片段: %q", e)
+	for _, value := range elem {
+		value = strings.TrimSpace(value)
+		if value == "" || strings.Contains(value, "..") || filepath.IsAbs(value) {
+			return "", fmt.Errorf("非法路径片段: %q", value)
 		}
-		base = filepath.Join(base, e)
+		base = filepath.Join(base, value)
 	}
 	return base, nil
 }
@@ -461,33 +461,33 @@ func managedArchivePath(projectUuid, runUuid, format string) (string, error) {
 }
 
 // fillReportOutput 将行集写出为 CSV，返回输出路径与行数。
-func fillReportOutput(j *reportJob, run *models.CustomReportRun, rows []map[string]interface{}, format string) (string, int, error) {
-	outPath, err := managedOutputPath(j.ProjectUUID, run.Uuid, format)
+func fillReportOutput(reportJob2 *reportJob, run *models.CustomReportRun, rows []map[string]interface{}, format string) (string, int, error) {
+	outPath, err := managedOutputPath(reportJob2.ProjectUUID, run.Uuid, format)
 	if err != nil {
 		return "", 0, err
 	}
 	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
 		return "", 0, err
 	}
-	f, err := os.Create(outPath)
+	file, err := os.Create(outPath)
 	if err != nil {
 		return "", 0, err
 	}
-	defer f.Close()
-	w := csv.NewWriter(f)
+	defer file.Close()
+	value := csv.NewWriter(file)
 	headers := orderedHeaders(rows)
 	if len(headers) > 0 {
-		_ = w.Write(headers)
+		_ = value.Write(headers)
 	}
 	for _, row := range rows {
 		rec := make([]string, 0, len(headers))
-		for _, h := range headers {
-			rec = append(rec, fmt.Sprint(row[h]))
+		for _, value2 := range headers {
+			rec = append(rec, fmt.Sprint(row[value2]))
 		}
-		_ = w.Write(rec)
+		_ = value.Write(rec)
 	}
-	w.Flush()
-	if err := w.Error(); err != nil {
+	value.Flush()
+	if err := value.Error(); err != nil {
 		return "", 0, err
 	}
 	return outPath, len(rows), nil
@@ -498,19 +498,19 @@ func orderedHeaders(rows []map[string]interface{}) []string {
 		return nil
 	}
 	keys := make([]string, 0, len(rows[0]))
-	for k := range rows[0] {
-		keys = append(keys, k)
+	for key := range rows[0] {
+		keys = append(keys, key)
 	}
 	for i := 1; i < len(keys); i++ {
-		for j := i; j > 0 && keys[j] < keys[j-1]; j-- {
-			keys[j], keys[j-1] = keys[j-1], keys[j]
+		for value := i; value > 0 && keys[value] < keys[value-1]; value-- {
+			keys[value], keys[value-1] = keys[value-1], keys[value]
 		}
 	}
 	return keys
 }
 
 // persistFillRows 将输出行写入 custom_report_fill_record。
-func persistFillRows(j *reportJob, run *models.CustomReportRun, rows []map[string]interface{}) error {
+func persistFillRows(reportJob2 *reportJob, run *models.CustomReportRun, rows []map[string]interface{}) error {
 	db := models.EnsureDB()
 	if db == nil {
 		return fmt.Errorf("数据库未初始化")
@@ -520,10 +520,10 @@ func persistFillRows(j *reportJob, run *models.CustomReportRun, rows []map[strin
 		payload, _ := json.Marshal(row)
 		rec := &models.CustomReportFillRecord{
 			Uuid:         models.RandString(16),
-			ProjectUuid:  j.ProjectUUID,
-			EventUuid:    j.EventUUID,
-			RecordKey:    fillRecordKeyValue(j.EventUUID, run.Uuid, i),
-			TemplateUuid: j.TemplateID,
+			ProjectUuid:  reportJob2.ProjectUUID,
+			EventUuid:    reportJob2.EventUUID,
+			RecordKey:    fillRecordKeyValue(reportJob2.EventUUID, run.Uuid, i),
+			TemplateUuid: reportJob2.TemplateID,
 			RunUuid:      run.Uuid,
 			FilledAt:     now,
 			RecordTime:   now,
@@ -545,8 +545,8 @@ func fillRecordKeyValue(eventUuid, runUuid string, rowIndex int) string {
 // cloneFillRow 复制一行测试/展示数据。
 func cloneFillRow(row map[string]interface{}) map[string]interface{} {
 	out := make(map[string]interface{}, len(row))
-	for k, v := range row {
-		out[k] = v
+	for key, value := range row {
+		out[key] = value
 	}
 	return out
 }
@@ -557,20 +557,20 @@ func eventFillTarget(eventUuid, runUuid string) string {
 }
 
 // parseFillRecordTime 解析填充记录时间（多种常见格式）。
-func parseFillRecordTime(s string) time.Time {
-	s = strings.TrimSpace(s)
+func parseFillRecordTime(text string) time.Time {
+	text = strings.TrimSpace(text)
 	layouts := []string{time.RFC3339, "2006-01-02 15:04:05", "2006-01-02"}
-	for _, l := range layouts {
-		if t, err := time.ParseInLocation(l, s, time.Local); err == nil {
-			return t
+	for _, value := range layouts {
+		if timestamp, err := time.ParseInLocation(value, text, time.Local); err == nil {
+			return timestamp
 		}
 	}
 	return time.Time{}
 }
 
 // archiveOutput 将输出文件复制到归档目录并更新运行记录。
-func archiveOutput(j *reportJob, run *models.CustomReportRun, outputPath string) (string, error) {
-	archPath, err := managedArchivePath(j.ProjectUUID, run.Uuid, run.OutputFormat)
+func archiveOutput(reportJob2 *reportJob, run *models.CustomReportRun, outputPath string) (string, error) {
+	archPath, err := managedArchivePath(reportJob2.ProjectUUID, run.Uuid, run.OutputFormat)
 	if err != nil {
 		return "", err
 	}
@@ -590,13 +590,13 @@ func archiveOutput(j *reportJob, run *models.CustomReportRun, outputPath string)
 }
 
 // sendEventMail 按事件收件人发送结果邮件（SMTP 未配置时仅记录）。
-func sendEventMail(j *reportJob, run *models.CustomReportRun, outputPath string) {
+func sendEventMail(reportJob2 *reportJob, run *models.CustomReportRun, outputPath string) {
 	db := models.EnsureDB()
 	if db == nil {
 		return
 	}
 	var ev models.CustomReportEvent
-	if err := db.Where("uuid = ?", j.EventUUID).First(&ev).Error; err != nil {
+	if err := db.Where("uuid = ?", reportJob2.EventUUID).First(&ev).Error; err != nil {
 		return
 	}
 	recipients := strings.TrimSpace(ev.Recipients)
@@ -605,7 +605,7 @@ func sendEventMail(j *reportJob, run *models.CustomReportRun, outputPath string)
 	}
 	subject := "自定义报表生成通知：" + ev.Name
 	body := fmt.Sprintf("报表 %s 已生成，运行 %s，状态 %s，输出文件 %s。", ev.Name, run.Uuid, run.Status, outputPath)
-	for _, to := range strings.FieldsFunc(recipients, func(r rune) bool { return r == ',' || r == ';' || r == ' ' }) {
+	for _, to := range strings.FieldsFunc(recipients, func(data rune) bool { return data == ',' || data == ';' || data == ' ' }) {
 		if to == "" {
 			continue
 		}
@@ -619,8 +619,8 @@ func sendEventMail(j *reportJob, run *models.CustomReportRun, outputPath string)
 func retentionLoop() {
 	go func() {
 		defer func() {
-			if r := recover(); r != nil {
-				log.Printf("[CustomReport] retentionLoop panic: %v", r)
+			if value := recover(); value != nil {
+				log.Printf("[CustomReport] retentionLoop panic: %v", value)
 			}
 		}()
 		ticker := time.NewTicker(time.Hour)
@@ -648,10 +648,10 @@ func cleanupExpired() {
 		return
 	}
 	for i := range policies {
-		p := &policies[i]
-		cleanupProjectFillRecords(p.ProjectUuid, p.FillDays)
-		cleanupProjectArchives(p.ProjectUuid, p.OutputDays, p.RunDays, p.ArchiveEnabled)
-		cleanupProjectOutputs(p.ProjectUuid, p.OutputDays)
+		item := &policies[i]
+		cleanupProjectFillRecords(item.ProjectUuid, item.FillDays)
+		cleanupProjectArchives(item.ProjectUuid, item.OutputDays, item.RunDays, item.ArchiveEnabled)
+		cleanupProjectOutputs(item.ProjectUuid, item.OutputDays)
 	}
 }
 
@@ -687,8 +687,8 @@ func cleanupProjectOutputs(projectUuid string, days int) {
 		return
 	}
 	for i := range runs {
-		p := filepath.Join(dir, runs[i].Uuid+"."+strings.ToLower(runs[i].OutputFormat))
-		_ = os.Remove(p)
+		path := filepath.Join(dir, runs[i].Uuid+"."+strings.ToLower(runs[i].OutputFormat))
+		_ = os.Remove(path)
 	}
 	db.Unscoped().Where("project_uuid = ? AND finished_at < ?", projectUuid, cutoff).Delete(&models.CustomReportRun{})
 }
@@ -707,9 +707,9 @@ func cleanupProjectArchives(projectUuid string, outputDays, runDays int, archive
 		return
 	}
 	cutoff := time.Now().AddDate(0, 0, -outputDays)
-	for _, e := range entries {
-		if info, err := e.Info(); err == nil && info.ModTime().Before(cutoff) {
-			_ = os.RemoveAll(filepath.Join(dir, e.Name()))
+	for _, value := range entries {
+		if info, err := value.Info(); err == nil && info.ModTime().Before(cutoff) {
+			_ = os.RemoveAll(filepath.Join(dir, value.Name()))
 		}
 	}
 }

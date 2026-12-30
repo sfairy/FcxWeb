@@ -20,13 +20,13 @@ var errFillTime = errors.New("data: 无法解析的填充时间")
 // FillFields 按字段名列表从行数据里取值，组装模板字段映射
 func FillFields(fields []string, row dataRow) map[string]interface{} {
 	out := make(map[string]interface{}, len(fields))
-	for _, f := range fields {
-		key := strings.TrimSpace(f)
+	for _, value := range fields {
+		key := strings.TrimSpace(value)
 		if key == "" {
 			continue
 		}
-		if v, ok := row[key]; ok {
-			out[key] = v
+		if item, ok := row[key]; ok {
+			out[key] = item
 			continue
 		}
 		out[key] = ""
@@ -45,48 +45,48 @@ func FillRows(fields []string, rows []dataRow) []map[string]interface{} {
 
 // parseFillTimeAt 解析填充时间：支持 RFC3339 / "2006-01-02 15:04:05" / 秒级时间戳；
 // 解析失败时返回零值时间
-func parseFillTimeAt(s string) time.Time {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func parseFillTimeAt(text string) time.Time {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return time.Time{}
 	}
-	if t, err := time.Parse(time.RFC3339, s); err == nil {
-		return t
+	if timestamp, err := time.Parse(time.RFC3339, text); err == nil {
+		return timestamp
 	}
-	if t, err := time.ParseInLocation("2006-01-02 15:04:05", s, time.Local); err == nil {
-		return t
+	if timestamp2, err := time.ParseInLocation("2006-01-02 15:04:05", text, time.Local); err == nil {
+		return timestamp2
 	}
-	if t, err := time.Parse("2006-01-02", s); err == nil {
-		return t
+	if timestamp3, err := time.Parse("2006-01-02", text); err == nil {
+		return timestamp3
 	}
-	if n, err := parseInt64(s); err == nil && n > 0 {
-		return time.Unix(n, 0)
+	if value, err := parseInt64(text); err == nil && value > 0 {
+		return time.Unix(value, 0)
 	}
 	return time.Time{}
 }
 
 // parseInt64 十进制解析（避免额外引入格式化路径）
-func parseInt64(s string) (int64, error) {
-	var n int64
+func parseInt64(text string) (int64, error) {
+	var count int64
 	var neg bool
 	i := 0
-	if len(s) > 0 && (s[0] == '-' || s[0] == '+') {
-		neg = s[0] == '-'
+	if len(text) > 0 && (text[0] == '-' || text[0] == '+') {
+		neg = text[0] == '-'
 		i++
 	}
-	if i >= len(s) {
+	if i >= len(text) {
 		return 0, errFillTime
 	}
-	for ; i < len(s); i++ {
-		if s[i] < '0' || s[i] > '9' {
+	for ; i < len(text); i++ {
+		if text[i] < '0' || text[i] > '9' {
 			return 0, errFillTime
 		}
-		n = n*10 + int64(s[i]-'0')
+		count = count*10 + int64(text[i]-'0')
 	}
 	if neg {
-		n = -n
+		count = -count
 	}
-	return n, nil
+	return count, nil
 }
 
 // fillRecordsOf 取某事件下的填充记录（按 record_time 升序）

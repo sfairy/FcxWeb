@@ -14,19 +14,19 @@ import (
 )
 
 // LatestFrame 返回最近一次采集到的视频帧副本（无帧时返回 nil）。
-func (v *VideoCtl) LatestFrame() []byte {
-	v.mu.Lock()
-	defer v.mu.Unlock()
-	if len(v.lastFrame) == 0 {
+func (videoCtl *VideoCtl) LatestFrame() []byte {
+	videoCtl.mu.Lock()
+	defer videoCtl.mu.Unlock()
+	if len(videoCtl.lastFrame) == 0 {
 		return nil
 	}
-	out := make([]byte, len(v.lastFrame))
-	copy(out, v.lastFrame)
+	out := make([]byte, len(videoCtl.lastFrame))
+	copy(out, videoCtl.lastFrame)
 	return out
 }
 
 // CurrentRecordPath 返回当前录像文件路径（未录像返回空串）。
-func (v *VideoCtl) CurrentRecordPath() string { return v.path() }
+func (videoCtl *VideoCtl) CurrentRecordPath() string { return videoCtl.path() }
 
 // sanitizeSnapshotName 清理文件名，避免通道名/设备 ID 携带路径分隔符。
 func sanitizeSnapshotName(name string) string {
@@ -107,18 +107,18 @@ func SnapStreamToImage(streamURL, outPath, name string) (string, error) {
 
 // CaptureSnapshot 抓取当前通道画面为 JPEG：优先调用 FFmpeg 直接抓流，
 // 不可用或失败时回退到最近一次采集帧；outPath 为目录或 .jpg/.jpeg 文件路径。
-func (v *VideoCtl) CaptureSnapshot(outPath string) (string, error) {
-	if strings.TrimSpace(v.URL) != "" {
-		if saved, err := captureStreamSnapshot(".", v.URL, outPath, v.UUID); err == nil {
+func (videoCtl *VideoCtl) CaptureSnapshot(outPath string) (string, error) {
+	if strings.TrimSpace(videoCtl.URL) != "" {
+		if saved, err := captureStreamSnapshot(".", videoCtl.URL, outPath, videoCtl.UUID); err == nil {
 			return saved, nil
 		}
 	}
-	frame := v.LatestFrame()
+	frame := videoCtl.LatestFrame()
 	if len(frame) == 0 {
 		return "", videoanalysis.ErrNoFrame
 	}
 	dir := outPath
-	name := v.UUID
+	name := videoCtl.UUID
 	exact := false
 	if strings.TrimSpace(outPath) != "" {
 		lower := strings.ToLower(outPath)
@@ -157,16 +157,16 @@ func findChannelForScript(deviceID string) (*models.ProjectVideoList, error) {
 	if db == nil {
 		return nil, errors.New("video: database not initialized")
 	}
-	var v models.ProjectVideoList
-	if err := db.Where("uuid = ? OR name = ? OR `key` = ? OR gb_code = ?", deviceID, deviceID, deviceID, deviceID).First(&v).Error; err != nil {
+	var projectVideoList models.ProjectVideoList
+	if err := db.Where("uuid = ? OR name = ? OR `key` = ? OR gb_code = ?", deviceID, deviceID, deviceID, deviceID).First(&projectVideoList).Error; err != nil {
 		return nil, err
 	}
-	return &v, nil
+	return &projectVideoList, nil
 }
 
 // RecordChannelVideo 按脚本请求录制指定通道 seconds 秒；outPath 非空时落盘到指定文件。
 func RecordChannelVideo(deviceID, outPath string, seconds int) (string, error) {
-	v, err := findChannelForScript(deviceID)
+	value, err := findChannelForScript(deviceID)
 	if err != nil {
 		return "", err
 	}
@@ -176,17 +176,17 @@ func RecordChannelVideo(deviceID, outPath string, seconds int) (string, error) {
 	if seconds > 3600 {
 		seconds = 3600
 	}
-	wasActive := ActiveVideoChannel(v.Uuid) != nil
-	if err := StartVideoChannel(v.Uuid, v.Name, v.StreamUrl, v.GbCodec, v.ProjectUuid); err != nil {
+	wasActive := ActiveVideoChannel(value.Uuid) != nil
+	if err := StartVideoChannel(value.Uuid, value.Name, value.StreamUrl, value.GbCodec, value.ProjectUuid); err != nil {
 		return "", err
 	}
-	ctl := ActiveVideoChannel(v.Uuid)
+	ctl := ActiveVideoChannel(value.Uuid)
 	if ctl == nil {
 		return "", errors.New("video: channel not active")
 	}
 	if err := ctl.BegenRecord("mp4"); err != nil {
 		if !wasActive {
-			_ = StopVideoChannel(v.Uuid)
+			_ = StopVideoChannel(value.Uuid)
 		}
 		return "", err
 	}
@@ -201,7 +201,7 @@ func RecordChannelVideo(deviceID, outPath string, seconds int) (string, error) {
 	path := ctl.CurrentRecordPath()
 	_ = ctl.EndRecord()
 	if !wasActive {
-		_ = StopVideoChannel(v.Uuid)
+		_ = StopVideoChannel(value.Uuid)
 	}
 	if strings.TrimSpace(outPath) != "" && path != "" && path != outPath {
 		if dir := filepath.Dir(outPath); dir != "" && dir != "." {
@@ -219,21 +219,21 @@ func RecordChannelVideo(deviceID, outPath string, seconds int) (string, error) {
 
 // SnapChannelImage 抓取指定通道当前画面为 JPEG 图片；outPath 为目录或图片文件路径。
 func SnapChannelImage(deviceID, outPath string) (string, error) {
-	v, err := findChannelForScript(deviceID)
+	value, err := findChannelForScript(deviceID)
 	if err != nil {
 		return "", err
 	}
-	wasActive := ActiveVideoChannel(v.Uuid) != nil
-	if err := StartVideoChannel(v.Uuid, v.Name, v.StreamUrl, v.GbCodec, v.ProjectUuid); err != nil {
+	wasActive := ActiveVideoChannel(value.Uuid) != nil
+	if err := StartVideoChannel(value.Uuid, value.Name, value.StreamUrl, value.GbCodec, value.ProjectUuid); err != nil {
 		return "", err
 	}
-	ctl := ActiveVideoChannel(v.Uuid)
+	ctl := ActiveVideoChannel(value.Uuid)
 	if ctl == nil {
 		return "", errors.New("video: channel not active")
 	}
-	if saved, err := captureStreamSnapshot(".", v.StreamUrl, outPath, v.Uuid); err == nil {
+	if saved, err := captureStreamSnapshot(".", value.StreamUrl, outPath, value.Uuid); err == nil {
 		if !wasActive {
-			_ = StopVideoChannel(v.Uuid)
+			_ = StopVideoChannel(value.Uuid)
 		}
 		return saved, nil
 	}
@@ -252,7 +252,7 @@ func SnapChannelImage(deviceID, outPath string) (string, error) {
 	}
 	saved, err := ctl.CaptureSnapshot(outPath)
 	if !wasActive {
-		_ = StopVideoChannel(v.Uuid)
+		_ = StopVideoChannel(value.Uuid)
 	}
 	return saved, err
 }

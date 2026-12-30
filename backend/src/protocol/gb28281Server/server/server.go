@@ -55,7 +55,7 @@ func New(cfg ServerConfig) *Server {
 	if cfg.KeepaliveGap == 0 {
 		cfg.KeepaliveGap = 3
 	}
-	s := &Server{
+	server := &Server{
 		cfg:         cfg,
 		hub:         newHub(),
 		registry:    newRegistry(),
@@ -68,83 +68,83 @@ func New(cfg ServerConfig) *Server {
 		outbox:      map[string]net.Addr{},
 		cascade:     []*CascadeClient{},
 	}
-	s.loadPersist()
-	return s
+	server.loadPersist()
+	return server
 }
 
 // Config 返回当前配置副本。
-func (s *Server) Config() ServerConfig {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	return s.cfg
+func (server *Server) Config() ServerConfig {
+	server.mu.RLock()
+	defer server.mu.RUnlock()
+	return server.cfg
 }
 
 // SetHooks 挂载设备事件钩子。
-func (s *Server) SetHooks(h *ServerHooks) {
-	s.mu.Lock()
-	s.hooks = h
-	s.mu.Unlock()
+func (server *Server) SetHooks(serverHooks *ServerHooks) {
+	server.mu.Lock()
+	server.hooks = serverHooks
+	server.mu.Unlock()
 }
 
 // Hub 返回事件总线。
-func (s *Server) Hub() *ServerHub { return s.hub }
+func (server *Server) Hub() *ServerHub { return server.hub }
 
 // Registry 返回会话注册表。
-func (s *Server) Registry() *StreamRegistry { return s.registry }
+func (server *Server) Registry() *StreamRegistry { return server.registry }
 
 // Start 启动 SIP 监听与保活维护循环。
-func (s *Server) Start() error {
-	s.mu.Lock()
-	if s.running {
-		s.mu.Unlock()
+func (server *Server) Start() error {
+	server.mu.Lock()
+	if server.running {
+		server.mu.Unlock()
 		return fmt.Errorf("gb28181 server already running")
 	}
-	conn, err := net.ListenPacket("udp", ":"+strconv.Itoa(s.cfg.SIPPort))
+	conn, err := net.ListenPacket("udp", ":"+strconv.Itoa(server.cfg.SIPPort))
 	if err != nil {
-		s.mu.Unlock()
+		server.mu.Unlock()
 		return fmt.Errorf("gb28181 listen: %w", err)
 	}
 	ctx, cancel := context.WithCancel(context.Background())
-	s.conn = conn
-	s.cancel = cancel
-	s.running = true
-	s.startAt = time.Now()
-	s.mu.Unlock()
+	server.conn = conn
+	server.cancel = cancel
+	server.running = true
+	server.startAt = time.Now()
+	server.mu.Unlock()
 
-	go s.run(ctx)
-	go s.maintainLoop(ctx)
+	go server.run(ctx)
+	go server.maintainLoop(ctx)
 	return nil
 }
 
 // Stop 停止服务并释放全部会话。
-func (s *Server) Stop() {
-	s.mu.Lock()
-	if !s.running {
-		s.mu.Unlock()
+func (server *Server) Stop() {
+	server.mu.Lock()
+	if !server.running {
+		server.mu.Unlock()
 		return
 	}
-	s.running = false
-	cancel, conn := s.cancel, s.conn
-	s.cancel, s.conn = nil, nil
-	s.stopAllLocked()
-	s.mu.Unlock()
+	server.running = false
+	cancel, conn := server.cancel, server.conn
+	server.cancel, server.conn = nil, nil
+	server.stopAllLocked()
+	server.mu.Unlock()
 	if cancel != nil {
 		cancel()
 	}
 	if conn != nil {
 		conn.Close()
 	}
-	s.stopCascadeRelay()
+	server.stopCascadeRelay()
 }
 
-func (s *Server) stopAllLocked() {
-	s.cancelAllStreamStops()
-	for _, ls := range s.registry.sessions {
-		s.cancelCtx(ls)
+func (server *Server) stopAllLocked() {
+	server.cancelAllStreamStops()
+	for _, ls := range server.registry.sessions {
+		server.cancelCtx(ls)
 	}
 }
 
-func (s *Server) cancelCtx(ls *LiveSession) {
+func (server *Server) cancelCtx(ls *LiveSession) {
 	if ls.cancel != nil {
 		ls.cancel()
 	}
@@ -152,7 +152,7 @@ func (s *Server) cancelCtx(ls *LiveSession) {
 
 // ---------- SIP 主循环 ----------
 
-func (s *Server) run(ctx context.Context) {
+func (server *Server) run(ctx context.Context) {
 	buf := make([]byte, 64*1024)
 	for {
 		select {
@@ -160,64 +160,64 @@ func (s *Server) run(ctx context.Context) {
 			return
 		default:
 		}
-		if s.conn == nil {
+		if server.conn == nil {
 			return
 		}
-		_ = s.conn.SetReadDeadline(time.Now().Add(time.Second))
-		n, peer, err := s.conn.ReadFrom(buf)
+		_ = server.conn.SetReadDeadline(time.Now().Add(time.Second))
+		value, peer, err := server.conn.ReadFrom(buf)
 		if err != nil {
 			if ne, ok := err.(net.Error); ok && ne.Timeout() {
 				continue
 			}
 			return
 		}
-		msg, err := parseSIPMessage(buf[:n])
+		msg, err := parseSIPMessage(buf[:value])
 		if err != nil {
 			continue
 		}
-		s.mu.Lock()
-		s.outbox[msg.get("From")] = peer
-		s.mu.Unlock()
-		go s.handleMsg(msg, peer)
+		server.mu.Lock()
+		server.outbox[msg.get("From")] = peer
+		server.mu.Unlock()
+		go server.handleMsg(msg, peer)
 	}
 }
 
-func (s *Server) handleMsg(msg *sipMessage, peer net.Addr) {
+func (server *Server) handleMsg(msg *sipMessage, peer net.Addr) {
 	switch msg.Method {
 	case "REGISTER":
-		s.handleRegister(msg, peer)
+		server.handleRegister(msg, peer)
 	case "MESSAGE":
-		s.handleMessage(msg, peer)
+		server.handleMessage(msg, peer)
 	case "INVITE":
-		s.handleRemoteInvite(msg, peer)
+		server.handleRemoteInvite(msg, peer)
 	case "BYE":
-		s.handleCancel(msg, peer)
+		server.handleCancel(msg, peer)
 	case "SUBSCRIBE":
-		s.handleSubscribe(msg, peer)
+		server.handleSubscribe(msg, peer)
 	case "NOTIFY":
-		s.handleNotify(msg, peer)
+		server.handleNotify(msg, peer)
 	case "INFO":
-		s.handleDeviceControl(msg, peer)
+		server.handleDeviceControl(msg, peer)
 	default:
-		s.sendGenericResponse(msg, peer, 501, "Not Implemented")
+		server.sendGenericResponse(msg, peer, 501, "Not Implemented")
 	}
 }
 
-func (s *Server) reply(msg *sipMessage, peer net.Addr, code int, reason string) {
-	s.replyWith(msg, peer, code, reason, "", nil)
+func (server *Server) reply(msg *sipMessage, peer net.Addr, code int, reason string) {
+	server.replyWith(msg, peer, code, reason, "", nil)
 }
 
 // replyEx 发送携带自定义头的 SIP 响应。
-func (s *Server) replyEx(msg *sipMessage, peer net.Addr, code int, reason string, extra map[string]string) {
-	s.replyWith(msg, peer, code, reason, "", extra)
+func (server *Server) replyEx(msg *sipMessage, peer net.Addr, code int, reason string, extra map[string]string) {
+	server.replyWith(msg, peer, code, reason, "", extra)
 }
 
 // replyWithBody 发送携带 XML 主体的 SIP 响应。
-func (s *Server) replyWithBody(msg *sipMessage, peer net.Addr, code int, reason, body string) {
-	s.replyWith(msg, peer, code, reason, body, nil)
+func (server *Server) replyWithBody(msg *sipMessage, peer net.Addr, code int, reason, body string) {
+	server.replyWith(msg, peer, code, reason, body, nil)
 }
 
-func (s *Server) replyWith(msg *sipMessage, peer net.Addr, code int, reason, body string, extra map[string]string) {
+func (server *Server) replyWith(msg *sipMessage, peer net.Addr, code int, reason, body string, extra map[string]string) {
 	resp := newSIPMessage()
 	resp.Code = code
 	resp.Headers["Via"] = msg.get("Via")
@@ -230,11 +230,11 @@ func (s *Server) replyWith(msg *sipMessage, peer net.Addr, code int, reason, bod
 	resp.Headers["Call-ID"] = msg.get("Call-ID")
 	resp.Headers["CSeq"] = msg.get("CSeq")
 	resp.Headers["Server"] = "ISMServer GB28181"
-	for k, v := range extra {
-		resp.Headers[k] = v
+	for key, value := range extra {
+		resp.Headers[key] = value
 	}
 	resp.Body = body
-	if s.conn != nil && peer != nil {
-		_, _ = s.conn.WriteTo([]byte(resp.String()), peer)
+	if server.conn != nil && peer != nil {
+		_, _ = server.conn.WriteTo([]byte(resp.String()), peer)
 	}
 }

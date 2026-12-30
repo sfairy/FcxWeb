@@ -113,12 +113,12 @@ func TestSeedRealDataIfUnobserved(t *testing.T) {
 }
 
 func TestEngineeringScale(t *testing.T) {
-	if v := ScaleEngineeringValue(100, 0.1, 0); v != 10 {
-		t.Fatalf("scale: %v", v)
+	if value := ScaleEngineeringValue(100, 0.1, 0); value != 10 {
+		t.Fatalf("scale: %v", value)
 	}
-	v, ok := EvalConversionExpression("x*0.1+5", 100)
-	if !ok || v != 15 {
-		t.Fatalf("expr: %v %v", v, ok)
+	value2, ok := EvalConversionExpression("x*0.1+5", 100)
+	if !ok || value2 != 15 {
+		t.Fatalf("expr: %v %v", value2, ok)
 	}
 	if _, ok := EvalConversionExpression("x/", 1); ok {
 		t.Fatal("invalid expr should fail")
@@ -127,11 +127,11 @@ func TestEngineeringScale(t *testing.T) {
 
 func TestReconnectBackoff(t *testing.T) {
 	base, max := time.Second, 10*time.Second
-	if d := ReconnectBackoff(1, base, max); d != base {
-		t.Fatalf("attempt1: %v", d)
+	if value := ReconnectBackoff(1, base, max); value != base {
+		t.Fatalf("attempt1: %v", value)
 	}
-	if d := ReconnectBackoff(5, base, max); d != max {
-		t.Fatalf("attempt5: %v", d)
+	if value2 := ReconnectBackoff(5, base, max); value2 != max {
+		t.Fatalf("attempt5: %v", value2)
 	}
 }
 
@@ -186,8 +186,8 @@ func TestConcurrentWriteRead(t *testing.T) {
 		wg.Add(1)
 		go func(i int) {
 			defer wg.Done()
-			for j := 0; j < 100; j++ {
-				SetRealPoint("d", itoa(int64(i)), itoa(int64(j)), float64(j), QualityGood, time.Now(), false, 0)
+			for number := 0; number < 100; number++ {
+				SetRealPoint("d", itoa(int64(i)), itoa(int64(number)), float64(number), QualityGood, time.Now(), false, 0)
 				GetRealPoint("d", itoa(int64(i)))
 				RealDataSnapshot()
 			}

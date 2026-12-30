@@ -39,21 +39,21 @@ func maintenanceDeviceTree(projectUuid string) []map[string]interface{} {
 	var archives []*models.MaintenanceDeviceArchive
 	models.EnsureDB().Where("project_uuid = ?", projectUuid).Find(&archives)
 	nodes := make([]map[string]interface{}, 0, len(archives)+1)
-	for _, a := range archives {
+	for _, value := range archives {
 		children := make([]map[string]interface{}, 0, 1)
-		if a.DeviceUuid != "" {
+		if value.DeviceUuid != "" {
 			children = append(children, map[string]interface{}{
-				"uuid": a.DeviceUuid, "name": a.DeviceName, "kind": "device",
+				"uuid": value.DeviceUuid, "name": value.DeviceName, "kind": "device",
 			})
 		}
 		nodes = append(nodes, map[string]interface{}{
-			"uuid": a.Uuid, "name": a.DeviceName, "kind": "archive", "children": children,
+			"uuid": value.Uuid, "name": value.DeviceName, "kind": "archive", "children": children,
 		})
 	}
 	devices, _ := models.GetAllDevices(projectUuid)
-	for _, d := range devices {
+	for _, value2 := range devices {
 		nodes = append(nodes, map[string]interface{}{
-			"uuid": d.Uuid, "name": d.Name, "kind": "device",
+			"uuid": value2.Uuid, "name": value2.Name, "kind": "device",
 		})
 	}
 	return nodes
@@ -83,13 +83,13 @@ func maintenanceFlattenDevices(deviceUuids, deviceNames string) ([]string, []str
 }
 
 // maintenanceJSONList 尝试把字符串按 JSON 数组解析为 []string（失败返回 nil）
-func maintenanceJSONList(s string) []string {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func maintenanceJSONList(text string) []string {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return nil
 	}
 	var list []string
-	if err := json.Unmarshal([]byte(s), &list); err != nil {
+	if err := json.Unmarshal([]byte(text), &list); err != nil {
 		return nil
 	}
 	return list
@@ -126,8 +126,8 @@ func maintenancePersistImages(images []string) string {
 		} else {
 			abs, err := filepath.Abs(img)
 			if err == nil {
-				if b, err2 := os.ReadFile(abs); err2 == nil {
-					_ = os.WriteFile(path, b, 0o644)
+				if content, err2 := os.ReadFile(abs); err2 == nil {
+					_ = os.WriteFile(path, content, 0o644)
 				}
 			}
 		}
@@ -135,8 +135,8 @@ func maintenancePersistImages(images []string) string {
 			saved = append(saved, filepath.ToSlash(path))
 		}
 	}
-	b, _ := json.Marshal(saved)
-	return string(b)
+	payload, _ := json.Marshal(saved)
+	return string(payload)
 }
 
 // maintenanceImageExt 从 dataURL 头或文件名推断图片扩展名
@@ -254,16 +254,16 @@ func maintenanceReconcileRepairStatuses(projectUuid string) int {
 	var orders []*models.MaintenanceWorkOrder
 	models.EnsureDB().Where("project_uuid = ? AND status = ? AND repair_uuid != ''",
 		projectUuid, "completed").Find(&orders)
-	n := 0
-	for _, o := range orders {
+	number := 0
+	for _, value := range orders {
 		res := models.EnsureDB().Model(&models.MaintenanceRepairRequest{}).
-			Where("uuid = ? AND status != ?", o.RepairUuid, "resolved").
+			Where("uuid = ? AND status != ?", value.RepairUuid, "resolved").
 			Update("status", "resolved")
 		if res.Error == nil && res.RowsAffected > 0 {
-			n++
+			number++
 		}
 	}
-	return n
+	return number
 }
 
 // maintenanceRepairNormalize 规范化维修单：补齐 uuid/状态/优先级，图片持久化
@@ -304,15 +304,15 @@ func maintenanceRepairStatusForWorkOrder(status string) string {
 }
 
 // maintenanceSafePath 校验路径安全：拒绝绝对路径与 .. 逃逸，返回工作目录内相对路径
-func maintenanceSafePath(base, p string) (string, error) {
-	p = strings.TrimSpace(p)
-	if p == "" {
+func maintenanceSafePath(base, text string) (string, error) {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return "", errors.New("路径为空")
 	}
-	if filepath.IsAbs(p) || strings.Contains(p, "..") {
+	if filepath.IsAbs(text) || strings.Contains(text, "..") {
 		return "", errors.New("非法路径")
 	}
-	full := filepath.Join(base, filepath.Clean(p))
+	full := filepath.Join(base, filepath.Clean(text))
 	if !strings.HasPrefix(full, filepath.Clean(base)+string(os.PathSeparator)) {
 		return "", errors.New("路径越界")
 	}
@@ -325,8 +325,8 @@ func maintenanceStatusAllowed(from, to string) bool {
 	if !ok {
 		return false
 	}
-	for _, s := range allowed {
-		if s == to {
+	for _, value := range allowed {
+		if value == to {
 			return true
 		}
 	}
@@ -345,13 +345,13 @@ func maintenanceStatusTransition(from, to string) (string, error) {
 }
 
 // maintenanceStringList 按逗号（含中文逗号）拆分字符串为去空切片
-func maintenanceStringList(s string) []string {
-	s = strings.ReplaceAll(s, "，", ",")
-	parts := strings.Split(s, ",")
+func maintenanceStringList(text string) []string {
+	text = strings.ReplaceAll(text, "，", ",")
+	parts := strings.Split(text, ",")
 	out := make([]string, 0, len(parts))
-	for _, p := range parts {
-		if p = strings.TrimSpace(p); p != "" {
-			out = append(out, p)
+	for _, value := range parts {
+		if value = strings.TrimSpace(value); value != "" {
+			out = append(out, value)
 		}
 	}
 	return out
@@ -371,10 +371,10 @@ func maintenanceSyncRepairStatus(order *models.MaintenanceWorkOrder) {
 func maintenanceUniqueStrings(list []string) []string {
 	seen := make(map[string]bool, len(list))
 	out := make([]string, 0, len(list))
-	for _, s := range list {
-		if !seen[s] {
-			seen[s] = true
-			out = append(out, s)
+	for _, value := range list {
+		if !seen[value] {
+			seen[value] = true
+			out = append(out, value)
 		}
 	}
 	return out
@@ -382,12 +382,12 @@ func maintenanceUniqueStrings(list []string) []string {
 
 // writeMaintenanceJournal 写运维操作日志（system_journal，journal_type=2 运维）
 func writeMaintenanceJournal(operator, content string) {
-	j := &models.SystemJournal{
+	systemJournal := &models.SystemJournal{
 		Content:     content,
 		Time:        time.Now(),
 		JournalType: 2,
 		Operator:    operator,
 		UserName:    operator,
 	}
-	_ = models.WriteJournalModel(j)
+	_ = models.WriteJournalModel(systemJournal)
 }

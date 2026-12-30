@@ -47,11 +47,11 @@ func modbusPushReply(unit, fc byte, data []byte) []byte {
 
 // modbusReplyRegisters 将寄存器切片编码为大端字节流。
 func modbusReplyRegisters(vals []uint16) []byte {
-	b := make([]byte, 0, len(vals)*2)
-	for _, v := range vals {
-		b = binary.BigEndian.AppendUint16(b, v)
+	items := make([]byte, 0, len(vals)*2)
+	for _, value := range vals {
+		items = binary.BigEndian.AppendUint16(items, value)
 	}
-	return b
+	return items
 }
 
 // modbusPointsFor 返回设备的点表；缺失时按 1 个寄存器兜底。
@@ -70,16 +70,16 @@ func modbusRegisterSnapshotKey(device string, fc byte, addr uint16) string {
 }
 
 // itoa16 十进制编码。
-func itoa16(v uint16) string {
-	if v == 0 {
+func itoa16(count uint16) string {
+	if count == 0 {
 		return "0"
 	}
 	var buf [5]byte
 	i := len(buf)
-	for v > 0 {
+	for count > 0 {
 		i--
-		buf[i] = byte('0' + v%10)
-		v /= 10
+		buf[i] = byte('0' + count%10)
+		count /= 10
 	}
 	return string(buf[i:])
 }
@@ -92,28 +92,28 @@ func modbusReadCoils(points []models.ModbusTcpDataPushModel, fc byte, addr, qty 
 	}
 	out := make([]byte, (int(qty)+7)/8)
 	for i := 0; i < int(qty); i++ {
-		a := addr + uint16(i)
-		m, off, ok := modbusFindModel(points, fc, a)
+		value := addr + uint16(i)
+		value2, off, ok := modbusFindModel(points, fc, value)
 		if !ok {
 			continue
 		}
-		val := modbusModelPointValue(m)
+		val := modbusModelPointValue(value2)
 		// 字内位索引：每个模型按其位宽偏移；通常为 1 位/点
-		if modbusModelByteSize(m) <= 1 {
+		if modbusModelByteSize(value2) <= 1 {
 			if off == 0 && val != 0 {
 				out[i/8] |= 1 << uint(i%8)
 			}
 			continue
 		}
-		words := encodeModbusWords(m, val)
+		words := encodeModbusWords(value2, val)
 		bit := off * 16
 		wi := bit / 16
 		_ = wi
 		// 位在此模型剩余位中：简化按 off 个位偏移处理
 		bitPos := off
 		if len(words) > 0 {
-			w := words[bitPos/16]
-			if w&(1<<uint(bitPos%16)) != 0 {
+			item := words[bitPos/16]
+			if item&(1<<uint(bitPos%16)) != 0 {
 				out[i/8] |= 1 << uint(i%8)
 			}
 		}
@@ -127,12 +127,12 @@ func modbusReadRegisters(points []models.ModbusTcpDataPushModel, fc byte, addr, 
 	}
 	regs := make([]uint16, qty)
 	for i := uint16(0); i < qty; i++ {
-		a := addr + i
-		m, off, ok := modbusFindModel(points, fc, a)
+		value := addr + i
+		value2, off, ok := modbusFindModel(points, fc, value)
 		if !ok {
 			continue
 		}
-		words := encodeModbusWords(m, modbusModelPointValue(m))
+		words := encodeModbusWords(value2, modbusModelPointValue(value2))
 		if int(off) < len(words) {
 			regs[i] = words[off]
 		}
@@ -143,17 +143,17 @@ func modbusReadRegisters(points []models.ModbusTcpDataPushModel, fc byte, addr, 
 func modbusWriteCoils(points []models.ModbusTcpDataPushModel, addr uint16, qty uint16, values []bool) bool {
 	applied := false
 	for i := uint16(0); i < qty; i++ {
-		a := addr + i
-		m, _, ok := modbusFindModel(points, modbusFCReadCoils, a)
+		value := addr + i
+		value2, _, ok := modbusFindModel(points, modbusFCReadCoils, value)
 		if !ok {
 			continue
 		}
-		v := false
+		value3 := false
 		if int(i) < len(values) {
-			v = values[i]
+			value3 = values[i]
 		}
-		modbusSetBoolPoint(m.BandData, v)
-		_ = m
+		modbusSetBoolPoint(value2.BandData, value3)
+		_ = value2
 		applied = true
 	}
 	return applied || qty == 0
@@ -162,17 +162,17 @@ func modbusWriteCoils(points []models.ModbusTcpDataPushModel, addr uint16, qty u
 func modbusWriteRegisters(points []models.ModbusTcpDataPushModel, addr uint16, values []uint16) bool {
 	known := false
 	for i := 0; i < len(values); i++ {
-		a := addr + uint16(i)
-		m, off, ok := modbusFindModel(points, modbusFCReadHoldingRegisters, a)
+		value := addr + uint16(i)
+		value2, off, ok := modbusFindModel(points, modbusFCReadHoldingRegisters, value)
 		if !ok {
 			continue
 		}
 		known = true
-		wc := int(modbusModelWordCount(m))
+		wc := int(modbusModelWordCount(value2))
 		if wc <= 0 {
 			wc = 1
 		}
-		base := uint16(m.RegisterAddress)
+		base := uint16(value2.RegisterAddress)
 		if off == 0 {
 			end := int(base) + wc
 			if end > int(addr)+len(values) {
@@ -180,9 +180,9 @@ func modbusWriteRegisters(points []models.ModbusTcpDataPushModel, addr uint16, v
 			}
 			seg := make([]uint16, wc)
 			copy(seg, values[int(base-addr):int(base-addr)+wc])
-			v := decodeModbusWords(m, seg)
-			isBool := byte(m.FunctionCode) == modbusFCWriteSingleCoil
-			modbusSetNumericPoint(m.BandData, v, isBool)
+			value3 := decodeModbusWords(value2, seg)
+			isBool := byte(value2.FunctionCode) == modbusFCWriteSingleCoil
+			modbusSetNumericPoint(value2.BandData, value3, isBool)
 		}
 	}
 	return known || len(values) == 0
@@ -190,48 +190,48 @@ func modbusWriteRegisters(points []models.ModbusTcpDataPushModel, addr uint16, v
 
 // ---- TCP 侧 ----
 
-func (c *ModbusTcpPushDataCtl) HandleRequest(req modbusPushRequest) ([]byte, byte) {
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) HandleRequest(req modbusPushRequest) ([]byte, byte) {
 	switch req.Fc {
 	case modbusFCReadCoils:
-		return c.ReadCoilsHander(req)
+		return modbusTcpPushDataCtl.ReadCoilsHander(req)
 	case modbusFCReadDiscreteInputs:
-		return c.ReadDiscreteInputsHander(req)
+		return modbusTcpPushDataCtl.ReadDiscreteInputsHander(req)
 	case modbusFCReadInputRegisters:
-		return c.ReadInputRegistersHander(req)
+		return modbusTcpPushDataCtl.ReadInputRegistersHander(req)
 	case modbusFCReadHoldingRegisters:
-		return c.ReadReadHoldingRegistersHander(req)
+		return modbusTcpPushDataCtl.ReadReadHoldingRegistersHander(req)
 	case modbusFCWriteSingleCoil:
-		return c.WriteSingleCoilHander(req, req.Values[0])
+		return modbusTcpPushDataCtl.WriteSingleCoilHander(req, req.Values[0])
 	case modbusFCWriteSingleRegister:
-		return c.WriteSingleRegisterHander(req, req.Values[0])
+		return modbusTcpPushDataCtl.WriteSingleRegisterHander(req, req.Values[0])
 	case modbusFCWriteMultipleRegisters:
-		return c.WriteMupRegisterHander(req, req.Values)
+		return modbusTcpPushDataCtl.WriteMupRegisterHander(req, req.Values)
 	}
 	return nil, modbusExcIllegalFunction
 }
 
 // StartModbusTcpServer 启动 Modbus TCP 从站监听。
-func (c *ModbusTcpPushDataCtl) StartModbusTcpServer(ctx context.Context) error {
-	if c.Conn != nil {
-		return c.serveTCPConn(ctx, c.Conn)
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) StartModbusTcpServer(ctx context.Context) error {
+	if modbusTcpPushDataCtl.Conn != nil {
+		return modbusTcpPushDataCtl.serveTCPConn(ctx, modbusTcpPushDataCtl.Conn)
 	}
-	if c.Port <= 0 {
-		if c.Addr == "" {
+	if modbusTcpPushDataCtl.Port <= 0 {
+		if modbusTcpPushDataCtl.Addr == "" {
 			return errors.New("modbus tcp: listen address is empty")
 		}
-		ln, err := net.Listen("tcp", c.Addr)
+		ln, err := net.Listen("tcp", modbusTcpPushDataCtl.Addr)
 		if err != nil {
 			return err
 		}
-		c.Listener = ln
+		modbusTcpPushDataCtl.Listener = ln
 	} else {
-		ln, err := net.Listen("tcp", ":"+itoaPort(c.Port))
+		ln, err := net.Listen("tcp", ":"+itoaPort(modbusTcpPushDataCtl.Port))
 		if err != nil {
 			return err
 		}
-		c.Listener = ln
+		modbusTcpPushDataCtl.Listener = ln
 	}
-	ln := c.Listener
+	ln := modbusTcpPushDataCtl.Listener
 	go func() {
 		<-ctx.Done()
 		_ = ln.Close()
@@ -245,26 +245,26 @@ func (c *ModbusTcpPushDataCtl) StartModbusTcpServer(ctx context.Context) error {
 			return err
 		}
 		go func(conn net.Conn) {
-			_ = c.serveTCPConn(ctx, conn)
+			_ = modbusTcpPushDataCtl.serveTCPConn(ctx, conn)
 		}(conn)
 	}
 }
 
-func itoaPort(p int) string {
-	if p == 0 {
+func itoaPort(count int) string {
+	if count == 0 {
 		return "0"
 	}
 	var buf [6]byte
 	i := len(buf)
-	for p > 0 {
+	for count > 0 {
 		i--
-		buf[i] = byte('0' + p%10)
-		p /= 10
+		buf[i] = byte('0' + count%10)
+		count /= 10
 	}
 	return string(buf[i:])
 }
 
-func (c *ModbusTcpPushDataCtl) serveTCPConn(ctx context.Context, conn net.Conn) error {
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) serveTCPConn(ctx context.Context, conn net.Conn) error {
 	defer conn.Close()
 	done := make(chan struct{})
 	go func() {
@@ -309,7 +309,7 @@ func (c *ModbusTcpPushDataCtl) serveTCPConn(ctx context.Context, conn net.Conn) 
 			val := binary.BigEndian.Uint16(body[2:4])
 			req.Quantity = 1
 			req.Values = []uint16{val}
-			resp, exc = c.HandleRequest(req)
+			resp, exc = modbusTcpPushDataCtl.HandleRequest(req)
 		} else if fc == modbusFCWriteMultipleRegisters {
 			if len(body) < 5 {
 				return errors.New("modbus tcp: short write multiple pdu")
@@ -325,7 +325,7 @@ func (c *ModbusTcpPushDataCtl) serveTCPConn(ctx context.Context, conn net.Conn) 
 					vals[i] = binary.BigEndian.Uint16(body[5+i*2 : 7+i*2])
 				}
 				req.Values = vals
-				resp, exc = c.HandleRequest(req)
+				resp, exc = modbusTcpPushDataCtl.HandleRequest(req)
 			}
 		} else {
 			if len(body) < 4 && fc >= 1 && fc <= 4 {
@@ -335,7 +335,7 @@ func (c *ModbusTcpPushDataCtl) serveTCPConn(ctx context.Context, conn net.Conn) 
 				req.Address = binary.BigEndian.Uint16(body[0:2])
 				req.Quantity = binary.BigEndian.Uint16(body[2:4])
 			}
-			resp, exc = c.HandleRequest(req)
+			resp, exc = modbusTcpPushDataCtl.HandleRequest(req)
 		}
 		var out []byte
 		if resp == nil {
@@ -368,92 +368,92 @@ func (c *ModbusTcpPushDataCtl) serveTCPConn(ctx context.Context, conn net.Conn) 
 }
 
 // SyncDeviceData 将本端点表变更同步到已连接的推送对端。
-func (c *ModbusTcpPushDataCtl) SyncDeviceData(device string) error {
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) SyncDeviceData(device string) error {
 	if device == "" {
 		return errors.New("modbus: empty device")
 	}
-	if len(c.Points) == 0 {
+	if len(modbusTcpPushDataCtl.Points) == 0 {
 		return ErrModbusNotConnected
 	}
 	return nil
 }
 
 // SyncDeviceData 为 RTU 推送侧同步点表。
-func (c *ModbusRTUPushDataCtl) SyncDeviceData(device string) error {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) SyncDeviceData(device string) error {
 	if device == "" {
 		return errors.New("modbus: empty device")
 	}
-	if len(c.Points) == 0 {
+	if len(modbusRTUPushDataCtl.Points) == 0 {
 		return ErrModbusNotConnected
 	}
 	return nil
 }
 
-func (c *ModbusTcpPushDataCtl) ReadCoilsHander(req modbusPushRequest) ([]byte, byte) {
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) ReadCoilsHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadCoils, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	data, ok := modbusReadCoils(c.Points, modbusFCReadCoils, req.Address, req.Quantity)
+	data, ok := modbusReadCoils(modbusTcpPushDataCtl.Points, modbusFCReadCoils, req.Address, req.Quantity)
 	if !ok {
 		return nil, modbusExcIllegalData
 	}
 	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-func (c *ModbusTcpPushDataCtl) ReadDiscreteInputsHander(req modbusPushRequest) ([]byte, byte) {
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) ReadDiscreteInputsHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadDiscreteInputs, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	data, ok := modbusReadCoils(c.Points, modbusFCReadDiscreteInputs, req.Address, req.Quantity)
+	data, ok := modbusReadCoils(modbusTcpPushDataCtl.Points, modbusFCReadDiscreteInputs, req.Address, req.Quantity)
 	if !ok {
 		return nil, modbusExcIllegalData
 	}
 	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-func (c *ModbusTcpPushDataCtl) ReadInputRegistersHander(req modbusPushRequest) ([]byte, byte) {
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) ReadInputRegistersHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadInputRegisters, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	data, ok := modbusReadRegisters(c.Points, modbusFCReadInputRegisters, req.Address, req.Quantity)
+	data, ok := modbusReadRegisters(modbusTcpPushDataCtl.Points, modbusFCReadInputRegisters, req.Address, req.Quantity)
 	if !ok {
 		return nil, modbusExcIllegalData
 	}
 	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-func (c *ModbusTcpPushDataCtl) ReadReadHoldingRegistersHander(req modbusPushRequest) ([]byte, byte) {
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) ReadReadHoldingRegistersHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadHoldingRegisters, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	data, ok := modbusReadRegisters(c.Points, modbusFCReadHoldingRegisters, req.Address, req.Quantity)
+	data, ok := modbusReadRegisters(modbusTcpPushDataCtl.Points, modbusFCReadHoldingRegisters, req.Address, req.Quantity)
 	if !ok {
 		return nil, modbusExcIllegalData
 	}
 	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-func (c *ModbusTcpPushDataCtl) WriteSingleCoilHander(req modbusPushRequest, value uint16) ([]byte, byte) {
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) WriteSingleCoilHander(req modbusPushRequest, value uint16) ([]byte, byte) {
 	if value != 0x0000 && value != 0xFF00 {
 		return nil, modbusExcIllegalData
 	}
-	modbusWriteCoils(c.Points, req.Address, 1, []bool{value == 0xFF00})
+	modbusWriteCoils(modbusTcpPushDataCtl.Points, req.Address, 1, []bool{value == 0xFF00})
 	return modbusPushReply(req.Unit, req.Fc, modbusReplyRegisters([]uint16{req.Address, value})), 0
 }
 
-func (c *ModbusTcpPushDataCtl) WriteSingleRegisterHander(req modbusPushRequest, value uint16) ([]byte, byte) {
-	modbusWriteRegisters(c.Points, req.Address, []uint16{value})
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) WriteSingleRegisterHander(req modbusPushRequest, value uint16) ([]byte, byte) {
+	modbusWriteRegisters(modbusTcpPushDataCtl.Points, req.Address, []uint16{value})
 	return modbusPushReply(req.Unit, req.Fc, modbusReplyRegisters([]uint16{req.Address, value})), 0
 }
 
-func (c *ModbusTcpPushDataCtl) WriteMupRegisterHander(req modbusPushRequest, values []uint16) ([]byte, byte) {
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) WriteMupRegisterHander(req modbusPushRequest, values []uint16) ([]byte, byte) {
 	if len(values) != int(req.Quantity) {
 		return nil, modbusExcIllegalData
 	}
 	if err := modbusCheckQuantity(modbusFCWriteMultipleRegisters, len(values)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	modbusWriteRegisters(c.Points, req.Address, values)
+	modbusWriteRegisters(modbusTcpPushDataCtl.Points, req.Address, values)
 	body := make([]byte, 0, 4)
 	body = binary.BigEndian.AppendUint16(body, req.Address)
 	body = binary.BigEndian.AppendUint16(body, req.Quantity)
@@ -462,7 +462,7 @@ func (c *ModbusTcpPushDataCtl) WriteMupRegisterHander(req modbusPushRequest, val
 	return append(resp, body...), 0
 }
 
-func (c *ModbusTcpPushDataCtl) OnErrorImp(err error, frame []byte) {
+func (modbusTcpPushDataCtl *ModbusTcpPushDataCtl) OnErrorImp(err error, frame []byte) {
 	if err != nil {
 		log.Printf("[ModbusTCP] error: %v frame=%x", err, frame)
 	}
@@ -470,125 +470,125 @@ func (c *ModbusTcpPushDataCtl) OnErrorImp(err error, frame []byte) {
 
 // ---- RTU 侧 ----
 
-func (c *ModbusRTUPushDataCtl) HandleRequest(req modbusPushRequest) ([]byte, byte) {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) HandleRequest(req modbusPushRequest) ([]byte, byte) {
 	switch req.Fc {
 	case modbusFCReadCoils:
-		return c.ReadCoilsHander(req)
+		return modbusRTUPushDataCtl.ReadCoilsHander(req)
 	case modbusFCReadDiscreteInputs:
-		return c.ReadDiscreteInputsHander(req)
+		return modbusRTUPushDataCtl.ReadDiscreteInputsHander(req)
 	case modbusFCReadInputRegisters:
-		return c.ReadInputRegistersHander(req)
+		return modbusRTUPushDataCtl.ReadInputRegistersHander(req)
 	case modbusFCReadHoldingRegisters:
-		return c.ReadReadHoldingRegistersHander(req)
+		return modbusRTUPushDataCtl.ReadReadHoldingRegistersHander(req)
 	case modbusFCWriteSingleCoil:
 		if len(req.Values) > 0 {
-			return c.WriteSingleCoilHander(req, req.Values[0])
+			return modbusRTUPushDataCtl.WriteSingleCoilHander(req, req.Values[0])
 		}
 	case modbusFCWriteSingleRegister:
 		if len(req.Values) > 0 {
-			return c.WriteSingleHoldingRegisterHander(req, req.Values[0])
+			return modbusRTUPushDataCtl.WriteSingleHoldingRegisterHander(req, req.Values[0])
 		}
 	case modbusFCWriteMultipleRegisters:
-		return c.WriteMupRegisterHander(req, req.Values)
+		return modbusRTUPushDataCtl.WriteMupRegisterHander(req, req.Values)
 	}
 	return nil, modbusExcIllegalFunction
 }
 
-func (c *ModbusRTUPushDataCtl) ReadCoilsHander(req modbusPushRequest) ([]byte, byte) {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) ReadCoilsHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadCoils, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	data, ok := modbusReadCoils(c.Points, modbusFCReadCoils, req.Address, req.Quantity)
+	data, ok := modbusReadCoils(modbusRTUPushDataCtl.Points, modbusFCReadCoils, req.Address, req.Quantity)
 	if !ok {
 		return nil, modbusExcIllegalData
 	}
 	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-func (c *ModbusRTUPushDataCtl) ReadDiscreteInputsHander(req modbusPushRequest) ([]byte, byte) {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) ReadDiscreteInputsHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadDiscreteInputs, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	data, ok := modbusReadCoils(c.Points, modbusFCReadDiscreteInputs, req.Address, req.Quantity)
+	data, ok := modbusReadCoils(modbusRTUPushDataCtl.Points, modbusFCReadDiscreteInputs, req.Address, req.Quantity)
 	if !ok {
 		return nil, modbusExcIllegalData
 	}
 	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-func (c *ModbusRTUPushDataCtl) ReadInputRegistersHander(req modbusPushRequest) ([]byte, byte) {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) ReadInputRegistersHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadInputRegisters, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	data, ok := modbusReadRegisters(c.Points, modbusFCReadInputRegisters, req.Address, req.Quantity)
+	data, ok := modbusReadRegisters(modbusRTUPushDataCtl.Points, modbusFCReadInputRegisters, req.Address, req.Quantity)
 	if !ok {
 		return nil, modbusExcIllegalData
 	}
 	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-func (c *ModbusRTUPushDataCtl) ReadReadHoldingRegistersHander(req modbusPushRequest) ([]byte, byte) {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) ReadReadHoldingRegistersHander(req modbusPushRequest) ([]byte, byte) {
 	if err := modbusCheckQuantity(modbusFCReadHoldingRegisters, int(req.Quantity)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	data, ok := modbusReadRegisters(c.Points, modbusFCReadHoldingRegisters, req.Address, req.Quantity)
+	data, ok := modbusReadRegisters(modbusRTUPushDataCtl.Points, modbusFCReadHoldingRegisters, req.Address, req.Quantity)
 	if !ok {
 		return nil, modbusExcIllegalData
 	}
 	return modbusPushReply(req.Unit, req.Fc, data), 0
 }
 
-func (c *ModbusRTUPushDataCtl) WriteSingleCoilHander(req modbusPushRequest, value uint16) ([]byte, byte) {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) WriteSingleCoilHander(req modbusPushRequest, value uint16) ([]byte, byte) {
 	if value != 0x0000 && value != 0xFF00 {
 		return nil, modbusExcIllegalData
 	}
-	modbusWriteCoils(c.Points, req.Address, 1, []bool{value == 0xFF00})
+	modbusWriteCoils(modbusRTUPushDataCtl.Points, req.Address, 1, []bool{value == 0xFF00})
 	return modbusPushReply(req.Unit, req.Fc, modbusReplyRegisters([]uint16{req.Address, value})), 0
 }
 
-func (c *ModbusRTUPushDataCtl) WriteSingleHoldingRegisterHander(req modbusPushRequest, value uint16) ([]byte, byte) {
-	modbusWriteRegisters(c.Points, req.Address, []uint16{value})
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) WriteSingleHoldingRegisterHander(req modbusPushRequest, value uint16) ([]byte, byte) {
+	modbusWriteRegisters(modbusRTUPushDataCtl.Points, req.Address, []uint16{value})
 	return modbusPushReply(req.Unit, req.Fc, modbusReplyRegisters([]uint16{req.Address, value})), 0
 }
 
-func (c *ModbusRTUPushDataCtl) WriteMupRegisterHander(req modbusPushRequest, values []uint16) ([]byte, byte) {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) WriteMupRegisterHander(req modbusPushRequest, values []uint16) ([]byte, byte) {
 	if len(values) != int(req.Quantity) {
 		return nil, modbusExcIllegalData
 	}
 	if err := modbusCheckQuantity(modbusFCWriteMultipleRegisters, len(values)); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	modbusWriteRegisters(c.Points, req.Address, values)
+	modbusWriteRegisters(modbusRTUPushDataCtl.Points, req.Address, values)
 	return modbusPushReply(req.Unit, req.Fc, modbusReplyRegisters([]uint16{req.Address, req.Quantity})), 0
 }
 
-func (c *ModbusRTUPushDataCtl) WriteHoldingsBytes(addr, values []byte) ([]byte, byte) {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) WriteHoldingsBytes(addr, values []byte) ([]byte, byte) {
 	if len(values)%2 != 0 || len(values) == 0 {
 		return nil, modbusExcIllegalData
 	}
-	n := len(values) / 2
-	if err := modbusCheckQuantity(modbusFCWriteMultipleRegisters, n); err != nil {
+	value := len(values) / 2
+	if err := modbusCheckQuantity(modbusFCWriteMultipleRegisters, value); err != nil {
 		return nil, modbusExcIllegalData
 	}
-	regs := make([]uint16, n)
+	regs := make([]uint16, value)
 	for i := range regs {
 		regs[i] = binary.BigEndian.Uint16(values[i*2:])
 	}
 	if len(addr) >= 2 {
-		a := binary.BigEndian.Uint16(addr)
-		modbusWriteRegisters(c.Points, a, regs)
+		value2 := binary.BigEndian.Uint16(addr)
+		modbusWriteRegisters(modbusRTUPushDataCtl.Points, value2, regs)
 	}
 	return modbusPushReply(0, modbusFCWriteMultipleRegisters, values), 0
 }
 
-func (c *ModbusRTUPushDataCtl) WriteInputsBytes(addr, values []byte) ([]byte, byte) {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) WriteInputsBytes(addr, values []byte) ([]byte, byte) {
 	if len(values)%2 != 0 {
 		return nil, modbusExcIllegalData
 	}
 	return modbusPushReply(0, modbusFCWriteMultipleRegisters, values), 0
 }
 
-func (c *ModbusRTUPushDataCtl) OnErrorImp(err error, frame []byte) {
+func (modbusRTUPushDataCtl *ModbusRTUPushDataCtl) OnErrorImp(err error, frame []byte) {
 	if err != nil {
 		log.Printf("[ModbusRTU] error: %v frame=%x", err, frame)
 	}

@@ -41,29 +41,29 @@ func VerifyPlayToken(streamID, token string, key string) bool {
 
 // SignPlayURL 在 URL query 上追加 token 与过期时间。
 func SignPlayURL(rawURL string, ttl time.Duration, key string) string {
-	u, err := url.Parse(rawURL)
+	value, err := url.Parse(rawURL)
 	if err != nil {
 		return rawURL
 	}
-	id := strings.Trim(u.Path, "/")
+	id := strings.Trim(value.Path, "/")
 	if i := strings.LastIndex(id, "/"); i >= 0 {
 		id = id[i+1:]
 	}
-	q := u.Query()
-	q.Set("token", SignPlayToken(id, ttl, key))
-	u.RawQuery = q.Encode()
-	return u.String()
+	value2 := value.Query()
+	value2.Set("token", SignPlayToken(id, ttl, key))
+	value.RawQuery = value2.Encode()
+	return value.String()
 }
 
 // VerifyRequestToken 校验 HTTP 请求 URL 中的 token。
 func VerifyRequestToken(rawURL, key string) bool {
-	u, err := url.Parse(rawURL)
+	value, err := url.Parse(rawURL)
 	if err != nil {
 		return false
 	}
-	id := strings.Trim(u.Path, "/")
+	id := strings.Trim(value.Path, "/")
 	if i := strings.LastIndex(id, "/"); i >= 0 {
 		id = id[i+1:]
 	}
-	return VerifyPlayToken(id, u.Query().Get("token"), key)
+	return VerifyPlayToken(id, value.Query().Get("token"), key)
 }

@@ -22,18 +22,18 @@ func VerifyAuditChain(recipeUUID string) (string, error) {
 		return "", err
 	}
 	prevHash := ""
-	for _, m := range list {
-		e := executionFromModel(m)
-		if e == nil {
+	for _, value := range list {
+		value2 := executionFromModel(value)
+		if value2 == nil {
 			continue
 		}
-		if e.PrevHash != prevHash {
-			return e.ExecutionUUID, errors.New("recipe: 审计链前驱哈希不匹配")
+		if value2.PrevHash != prevHash {
+			return value2.ExecutionUUID, errors.New("recipe: 审计链前驱哈希不匹配")
 		}
-		if e.Hash != ComputeHash(ExecutionHashInput(*e)) {
-			return e.ExecutionUUID, errors.New("recipe: 审计链自身哈希校验失败")
+		if value2.Hash != ComputeHash(ExecutionHashInput(*value2)) {
+			return value2.ExecutionUUID, errors.New("recipe: 审计链自身哈希校验失败")
 		}
-		prevHash = e.Hash
+		prevHash = value2.Hash
 	}
 	return "", nil
 }

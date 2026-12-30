@@ -19,14 +19,14 @@ type FFmpeg struct {
 // binaryCompatibleWithHost 拒绝明显属于其他平台的二进制（ELF 只在 Linux 运行，
 // PE 只在 Windows 运行，Mach-O 只在 macOS 运行）；未知/脚本格式放行便于测试与自定义封装。
 func binaryCompatibleWithHost(path string) bool {
-	f, err := os.Open(path)
+	file, err := os.Open(path)
 	if err != nil {
 		return false
 	}
-	defer f.Close()
+	defer file.Close()
 	var head [4]byte
-	n, _ := f.Read(head[:])
-	if n < 4 {
+	value, _ := file.Read(head[:])
+	if value < 4 {
 		return false
 	}
 	isELF := head[0] == 0x7f && head[1] == 'E' && head[2] == 'L' && head[3] == 'F'
@@ -58,30 +58,30 @@ func NewFFmpeg(baseDir string) *FFmpeg {
 			return &FFmpeg{BinPath: bundled, Timeout: 60 * time.Second}
 		}
 	}
-	if p, err := exec.LookPath("ffmpeg"); err == nil && binaryCompatibleWithHost(p) {
-		return &FFmpeg{BinPath: p, Timeout: 60 * time.Second}
+	if value, err := exec.LookPath("ffmpeg"); err == nil && binaryCompatibleWithHost(value) {
+		return &FFmpeg{BinPath: value, Timeout: 60 * time.Second}
 	}
 	return &FFmpeg{BinPath: "", Timeout: 60 * time.Second}
 }
 
-func (f *FFmpeg) run(ctx context.Context, args ...string) ([]byte, error) {
-	if f == nil || f.BinPath == "" {
+func (fFmpeg *FFmpeg) run(ctx context.Context, args ...string) ([]byte, error) {
+	if fFmpeg == nil || fFmpeg.BinPath == "" {
 		return nil, errors.New("native: ffmpeg binary not configured")
 	}
-	if _, err := os.Stat(f.BinPath); err != nil {
-		if _, lerr := exec.LookPath(f.BinPath); lerr != nil {
-			return nil, errors.New("native: ffmpeg binary not found: " + f.BinPath)
+	if _, err := os.Stat(fFmpeg.BinPath); err != nil {
+		if _, lerr := exec.LookPath(fFmpeg.BinPath); lerr != nil {
+			return nil, errors.New("native: ffmpeg binary not found: " + fFmpeg.BinPath)
 		}
 	}
-	if !binaryCompatibleWithHost(f.BinPath) {
-		return nil, errors.New("native: ffmpeg binary incompatible with host platform: " + f.BinPath)
+	if !binaryCompatibleWithHost(fFmpeg.BinPath) {
+		return nil, errors.New("native: ffmpeg binary incompatible with host platform: " + fFmpeg.BinPath)
 	}
-	if f.Timeout > 0 {
+	if fFmpeg.Timeout > 0 {
 		var cancel context.CancelFunc
-		ctx, cancel = context.WithTimeout(ctx, f.Timeout)
+		ctx, cancel = context.WithTimeout(ctx, fFmpeg.Timeout)
 		defer cancel()
 	}
-	cmd := exec.CommandContext(ctx, f.BinPath, args...)
+	cmd := exec.CommandContext(ctx, fFmpeg.BinPath, args...)
 	var out, stderr bytes.Buffer
 	cmd.Stdout = &out
 	cmd.Stderr = &stderr
@@ -92,44 +92,44 @@ func (f *FFmpeg) run(ctx context.Context, args ...string) ([]byte, error) {
 }
 
 // Probe runs ffprobe-style metadata extraction via `ffmpeg -i`.
-func (f *FFmpeg) Probe(ctx context.Context, input string) ([]byte, error) {
-	return f.run(ctx, "-hide_banner", "-i", input, "-f", "null", "-")
+func (fFmpeg *FFmpeg) Probe(ctx context.Context, input string) ([]byte, error) {
+	return fFmpeg.run(ctx, "-hide_banner", "-i", input, "-f", "null", "-")
 }
 
 // TranscodeH264 transcodes input to raw H.264 Annex-B.
-func (f *FFmpeg) TranscodeH264(ctx context.Context, input, output string, fps int) error {
+func (fFmpeg *FFmpeg) TranscodeH264(ctx context.Context, input, output string, fps int) error {
 	if fps <= 0 {
 		fps = 25
 	}
-	_, err := f.run(ctx, "-hide_banner", "-y", "-i", input, "-an", "-c:v", "libx264",
+	_, err := fFmpeg.run(ctx, "-hide_banner", "-y", "-i", input, "-an", "-c:v", "libx264",
 		"-preset", "veryfast", "-tune", "zerolatency", "-r", itoa(fps), "-f", "h264", output)
 	return err
 }
 
 // Snapshot extracts one JPEG frame at the given offset.
-func (f *FFmpeg) Snapshot(ctx context.Context, input string, offset time.Duration) ([]byte, error) {
-	return f.run(ctx, "-hide_banner", "-y", "-ss", offset.String(), "-i", input,
+func (fFmpeg *FFmpeg) Snapshot(ctx context.Context, input string, offset time.Duration) ([]byte, error) {
+	return fFmpeg.run(ctx, "-hide_banner", "-y", "-ss", offset.String(), "-i", input,
 		"-frames:v", "1", "-f", "image2pipe", "-vcodec", "mjpeg", "-")
 }
 
-func itoa(v int) string {
-	if v == 0 {
+func itoa(count int) string {
+	if count == 0 {
 		return "0"
 	}
-	neg := v < 0
+	neg := count < 0
 	if neg {
-		v = -v
+		count = -count
 	}
-	var b [20]byte
-	i := len(b)
-	for v > 0 {
+	var items [20]byte
+	i := len(items)
+	for count > 0 {
 		i--
-		b[i] = byte('0' + v%10)
-		v /= 10
+		items[i] = byte('0' + count%10)
+		count /= 10
 	}
 	if neg {
 		i--
-		b[i] = '-'
+		items[i] = '-'
 	}
-	return string(b[i:])
+	return string(items[i:])
 }

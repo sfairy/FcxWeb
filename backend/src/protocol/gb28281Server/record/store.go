@@ -62,21 +62,21 @@ func NewStore(dir string, retainDays int) (*Store, error) {
 	if strings.TrimSpace(dir) == "" {
 		return nil, errors.New("record: 录像目录为空")
 	}
-	s := &Store{
+	store := &Store{
 		root:    filepath.Clean(dir),
 		retain:  retainDays,
 		writers: map[string]*writerState{},
 	}
-	if err := os.MkdirAll(s.root, 0o755); err != nil {
+	if err := os.MkdirAll(store.root, 0o755); err != nil {
 		return nil, err
 	}
-	return s, nil
+	return store, nil
 }
 
 // ParseTime 解析 GB28181 时间字符串（YYYY-MM-DDTHH:MM:SS，兼容空格分隔与带时区）。
-func ParseTime(v string) (time.Time, error) {
-	v = strings.TrimSpace(v)
-	if v == "" {
+func ParseTime(text string) (time.Time, error) {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return time.Time{}, errors.New("record: 时间为空")
 	}
 	for _, layout := range []string{
@@ -85,11 +85,11 @@ func ParseTime(v string) (time.Time, error) {
 		"2006-01-02 15:04:05",
 		"2006-01-02T15:04:05Z",
 	} {
-		if t, err := time.Parse(layout, v); err == nil {
-			return t, nil
+		if timestamp, err := time.Parse(layout, text); err == nil {
+			return timestamp, nil
 		}
 	}
-	return time.Time{}, fmt.Errorf("record: 无法解析时间 %q", v)
+	return time.Time{}, fmt.Errorf("record: 无法解析时间 %q", text)
 }
 
 // sanitize 清洗分片文件名，防止路径穿越。
@@ -103,126 +103,126 @@ func sanitize(name string) string {
 }
 
 // indexPath 返回分片索引文件路径。
-func (s *Store) indexPath(file string) string { return file + ".idx" }
+func (store *Store) indexPath(file string) string { return file + ".idx" }
 
 // loadIndex 扫描录像根目录，加载全部分片索引（幂等，仅首次实际扫描）。
-func (s *Store) loadIndex() error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.loaded {
+func (store *Store) loadIndex() error {
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	if store.loaded {
 		return nil
 	}
-	s.loaded = true
-	s.chunks = nil
-	entries, err := os.ReadDir(s.root)
+	store.loaded = true
+	store.chunks = nil
+	entries, err := os.ReadDir(store.root)
 	if err != nil {
 		if os.IsNotExist(err) {
 			return nil
 		}
 		return err
 	}
-	for _, e := range entries {
-		if e.IsDir() || !strings.HasSuffix(e.Name(), ".idx") {
+	for _, value := range entries {
+		if value.IsDir() || !strings.HasSuffix(value.Name(), ".idx") {
 			continue
 		}
-		b, err := os.ReadFile(filepath.Join(s.root, e.Name()))
+		content, err := os.ReadFile(filepath.Join(store.root, value.Name()))
 		if err != nil {
 			continue
 		}
-		var c Chunk
-		if err := json.Unmarshal(b, &c); err != nil {
+		var chunk Chunk
+		if err := json.Unmarshal(content, &chunk); err != nil {
 			continue
 		}
-		if c.File == "" {
+		if chunk.File == "" {
 			continue
 		}
-		c.File = sanitize(c.File)
-		if c.File == "" {
+		chunk.File = sanitize(chunk.File)
+		if chunk.File == "" {
 			continue
 		}
-		s.chunks = append(s.chunks, &c)
+		store.chunks = append(store.chunks, &chunk)
 	}
-	sort.Slice(s.chunks, func(i, j int) bool { return s.chunks[i].Start.Before(s.chunks[j].Start) })
+	sort.Slice(store.chunks, func(i, count int) bool { return store.chunks[i].Start.Before(store.chunks[count].Start) })
 	return nil
 }
 
 // OpenFile 打开（追加）一个录像分片；file 为相对录像目录的文件名。
-func (s *Store) OpenFile(file, deviceID string) (*Chunk, error) {
+func (store *Store) OpenFile(file, deviceID string) (*Chunk, error) {
 	file = sanitize(file)
 	if file == "" {
 		return nil, errors.New("record: 非法分片文件名")
 	}
-	if err := s.loadIndex(); err != nil {
+	if err := store.loadIndex(); err != nil {
 		return nil, err
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if st, ok := s.writers[file]; ok {
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	if st, ok := store.writers[file]; ok {
 		return st.idx, nil
 	}
-	path := filepath.Join(s.root, file)
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	path := filepath.Join(store.root, file)
+	file2, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
 	if err != nil {
 		return nil, err
 	}
 	now := time.Now()
 	idx := &Chunk{File: file, DeviceID: deviceID, Start: now, Bytes: fileSize(path)}
-	st := &writerState{f: f, w: bufio.NewWriterSize(f, 64*1024), idx: idx, path: path}
-	s.writers[file] = st
+	st := &writerState{f: file2, w: bufio.NewWriterSize(file2, 64*1024), idx: idx, path: path}
+	store.writers[file] = st
 	return idx, nil
 }
 
 // WriteFrame 向已打开的分片追加一帧数据。
-func (s *Store) WriteFrame(file string, frame []byte) (int, error) {
+func (store *Store) WriteFrame(file string, frame []byte) (int, error) {
 	file = sanitize(file)
-	s.mu.Lock()
-	st, ok := s.writers[file]
-	s.mu.Unlock()
+	store.mu.Lock()
+	st, ok := store.writers[file]
+	store.mu.Unlock()
 	if !ok {
 		return 0, fmt.Errorf("record: 分片 %s 未打开", file)
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	st = s.writers[file]
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	st = store.writers[file]
 	if st == nil {
 		return 0, fmt.Errorf("record: 分片 %s 未打开", file)
 	}
-	n, err := st.w.Write(frame)
+	value, err := st.w.Write(frame)
 	if err != nil {
-		return n, err
+		return value, err
 	}
-	st.idx.Bytes += int64(n)
+	st.idx.Bytes += int64(value)
 	if st.idx.End.IsZero() || time.Now().After(st.idx.End) {
 		st.idx.End = time.Now()
 	}
-	return n, nil
+	return value, nil
 }
 
 // Flush 将缓冲的分片数据落盘并持久化索引。
-func (s *Store) Flush(file string) error {
+func (store *Store) Flush(file string) error {
 	file = sanitize(file)
-	s.mu.Lock()
-	st, ok := s.writers[file]
+	store.mu.Lock()
+	st, ok := store.writers[file]
 	var dirty []*writerState
 	if ok && st != nil {
 		dirty = append(dirty, st)
 	}
-	s.mu.Unlock()
+	store.mu.Unlock()
 	for _, st := range dirty {
 		if err := st.w.Flush(); err != nil {
 			return err
 		}
 	}
-	return s.writeIndex(file)
+	return store.writeIndex(file)
 }
 
 // finishLocked 结束一个分片：落盘缓冲、写索引并关闭句柄（调用方需持 s.mu）。
-func (s *Store) finishLocked(file string) error {
-	st, ok := s.writers[file]
+func (store *Store) finishLocked(file string) error {
+	st, ok := store.writers[file]
 	if !ok || st == nil {
 		return nil
 	}
-	delete(s.writers, file)
+	delete(store.writers, file)
 	if st.idx.End.IsZero() {
 		st.idx.End = time.Now()
 	}
@@ -230,7 +230,7 @@ func (s *Store) finishLocked(file string) error {
 		_ = st.f.Close()
 		return err
 	}
-	if err := s.writeIndexLocked(file); err != nil {
+	if err := store.writeIndexLocked(file); err != nil {
 		_ = st.f.Close()
 		return err
 	}
@@ -238,77 +238,77 @@ func (s *Store) finishLocked(file string) error {
 }
 
 // writeIndex 持久化单个分片索引（外部持锁版本，供 Flush 调用）。
-func (s *Store) writeIndex(file string) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.writeIndexLocked(file)
+func (store *Store) writeIndex(file string) error {
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	return store.writeIndexLocked(file)
 }
 
 // writeIndexLocked 写索引文件（调用方需持 s.mu）。
-func (s *Store) writeIndexLocked(file string) error {
-	st, ok := s.writers[file]
+func (store *Store) writeIndexLocked(file string) error {
+	st, ok := store.writers[file]
 	if !ok || st == nil {
 		return nil
 	}
 	st.idx.End = time.Now()
-	b, err := json.MarshalIndent(st.idx, "", "  ")
+	payload, err := json.MarshalIndent(st.idx, "", "  ")
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(s.indexPath(filepath.Join(s.root, file)), b, 0o644)
+	return os.WriteFile(store.indexPath(filepath.Join(store.root, file)), payload, 0o644)
 }
 
 // Close 关闭全部分片并落盘索引。
-func (s *Store) Close() error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
+func (store *Store) Close() error {
+	store.mu.Lock()
+	defer store.mu.Unlock()
 	var firstErr error
-	for file := range s.writers {
-		if err := s.finishLocked(file); err != nil && firstErr == nil {
+	for file := range store.writers {
+		if err := store.finishLocked(file); err != nil && firstErr == nil {
 			firstErr = err
 		}
 	}
-	s.writers = map[string]*writerState{}
+	store.writers = map[string]*writerState{}
 	return firstErr
 }
 
 // Query 按条件检索录像分片（含设备与时间范围过滤）。
-func (s *Store) Query(q RecordQuery) ([]*Chunk, error) {
-	if err := s.loadIndex(); err != nil {
+func (store *Store) Query(recordQuery RecordQuery) ([]*Chunk, error) {
+	if err := store.loadIndex(); err != nil {
 		return nil, err
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	out := make([]*Chunk, 0, len(s.chunks))
-	for _, c := range s.chunks {
-		if q.DeviceID != "" && c.DeviceID != q.DeviceID {
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	out := make([]*Chunk, 0, len(store.chunks))
+	for _, value := range store.chunks {
+		if recordQuery.DeviceID != "" && value.DeviceID != recordQuery.DeviceID {
 			continue
 		}
-		end := c.End
+		end := value.End
 		if end.IsZero() {
-			end = c.Start
+			end = value.Start
 		}
-		if !q.Start.IsZero() && end.Before(q.Start) {
+		if !recordQuery.Start.IsZero() && end.Before(recordQuery.Start) {
 			continue
 		}
-		if !q.End.IsZero() && c.Start.After(q.End) {
+		if !recordQuery.End.IsZero() && value.Start.After(recordQuery.End) {
 			continue
 		}
-		cp := *c
+		cp := *value
 		out = append(out, &cp)
 	}
 	return out, nil
 }
 
 // QueryPage 分页检索录像分片；page 从 1 开始，size 为每页条数。
-func (s *Store) QueryPage(q RecordQuery, page, size int) ([]*Chunk, int, error) {
+func (store *Store) QueryPage(recordQuery RecordQuery, page, size int) ([]*Chunk, int, error) {
 	if page < 1 {
 		page = 1
 	}
 	if size < 1 {
 		size = 20
 	}
-	all, err := s.Query(q)
+	all, err := store.Query(recordQuery)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -325,41 +325,41 @@ func (s *Store) QueryPage(q RecordQuery, page, size int) ([]*Chunk, int, error) 
 }
 
 // Cleanup 清理过期录像：删除超过保留期的分片文件、索引与实时记录。
-func (s *Store) Cleanup() (int, error) {
-	if s.retain <= 0 {
+func (store *Store) Cleanup() (int, error) {
+	if store.retain <= 0 {
 		return 0, nil
 	}
-	if err := s.loadIndex(); err != nil {
+	if err := store.loadIndex(); err != nil {
 		return 0, err
 	}
-	cutoff := time.Now().Add(-time.Duration(s.retain) * 24 * time.Hour)
-	s.mu.Lock()
-	keep := s.chunks[:0]
+	cutoff := time.Now().Add(-time.Duration(store.retain) * 24 * time.Hour)
+	store.mu.Lock()
+	keep := store.chunks[:0]
 	var removed int
 	var firstErr error
-	for _, c := range s.chunks {
-		ref := c.End
+	for _, value := range store.chunks {
+		ref := value.End
 		if ref.IsZero() {
-			ref = c.Start
+			ref = value.Start
 		}
 		if ref.Before(cutoff) {
-			if err := s.finishLocked(c.File); err != nil && firstErr == nil {
+			if err := store.finishLocked(value.File); err != nil && firstErr == nil {
 				firstErr = err
 			}
-			path := filepath.Join(s.root, c.File)
+			path := filepath.Join(store.root, value.File)
 			if err := os.Remove(path); err != nil && !os.IsNotExist(err) && firstErr == nil {
 				firstErr = err
 			}
-			if err := os.Remove(s.indexPath(path)); err != nil && !os.IsNotExist(err) && firstErr == nil {
+			if err := os.Remove(store.indexPath(path)); err != nil && !os.IsNotExist(err) && firstErr == nil {
 				firstErr = err
 			}
 			removed++
 			continue
 		}
-		keep = append(keep, c)
+		keep = append(keep, value)
 	}
-	s.chunks = keep
-	s.mu.Unlock()
+	store.chunks = keep
+	store.mu.Unlock()
 	return removed, firstErr
 }
 

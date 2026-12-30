@@ -74,16 +74,15 @@
                       </a-card>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_4 from "@/constants/modules/1d40.js";
-import * as module_5 from "@/utils/modules/a06e.js";
-import * as module_6 from "@/api/services/b775.js";
-import * as module_7 from "@/constants/modules/a78e.js";
-import * as module_9 from "@/utils/modules/89a5.js";
-import * as module_12 from "@/utils/modules/2877.js";
-import * as __inline_ba7c from "@/constants/modules/ba7c.js";
-const local8 = __interopDefault(module_7);
-var record10 = {
+<script>import { interopDefault } from "@/utils/runtime.js";
+import * as systemApi from "@/api/services/systemApi.js";
+import * as projectApi from "@/api/services/projectApi.js";
+import * as request from "@/api/services/request.js";
+import * as cookie from "@/constants/modules/cookie.js";
+import * as menuStorage from "@/utils/modules/menuStorage.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(cookie);
+var cNRecord = {
   CN: {
     title: "项目菜单配置",
     desc: "列表为系统全量菜单，默认全部勾选。取消勾选要排除的菜单并保存后，勾选项立即纳入全局菜单池；普通角色授权时只能从全局菜单池中选择，管理员不受此限制。所有项目保存的配置合并构成全局菜单池。仅超级管理员可配置。",
@@ -135,7 +134,7 @@ export default {
   name: "MenuManager",
   data: function () {
     return {
-      ui: record10.CN,
+      ui: cNRecord.CN,
       projectUuid: "",
       projectName: "",
       loading: false,
@@ -154,109 +153,109 @@ export default {
     }
   },
   created: function () {
-    var local27 = (this.$store.state.setting.lang || "CN").toUpperCase();
-    this.ui = local27.indexOf("US") === 0 || local27.indexOf("EN") === 0 ? record10.US : record10.CN;
+    var normalizedText = (this.$store.state.setting.lang || "CN").toUpperCase();
+    this.ui = normalizedText.indexOf("US") === 0 || normalizedText.indexOf("EN") === 0 ? cNRecord.US : cNRecord.CN;
     this.initCurrentProject();
   },
   methods: {
     initCurrentProject: function () {
-      var vm29 = this,
-        local30 = module_6.d(module_6.a.AUTH1) || "",
-        local31 = local8.a.get("ProjectName") || "";
-      vm29.projectUuid = local30;
-      vm29.projectName = local31;
-      module_5.f().then(function (param35) {
-        var local36 = (param35.data && param35.data.list ? param35.data.list : []).map(function (param41) {
-          var local42 = param41.ProjectInfo || {};
+      var componentInstance = this,
+        selectedValue = request.getAuthToken(request.authModes.AUTH1) || "",
+        selectedValue2 = computedValue.a.get("ProjectName") || "";
+      componentInstance.projectUuid = selectedValue;
+      componentInstance.projectName = selectedValue2;
+      projectApi.getProjectList().then(function (response) {
+        var derivedList = (response.data && response.data.list ? response.data.list : []).map(function (item) {
+          var selectedValue3 = item.ProjectInfo || {};
           return {
-            uuid: local42.uuid || param41.uuid || "",
-            name: local42.name || param41.name || ""
+            uuid: selectedValue3.uuid || item.uuid || "",
+            name: selectedValue3.name || item.name || ""
           };
-        }).filter(function (param45) {
-          return !!param45.uuid;
+        }).filter(function (item2) {
+          return !!item2.uuid;
         });
-        vm29.projectUuid || local36.length !== 1 || (vm29.projectUuid = local36[0].uuid, vm29.projectName = local36[0].name);
-        var local37 = local36.find(function (param47) {
-          return param47.uuid === vm29.projectUuid;
+        componentInstance.projectUuid || derivedList.length !== 1 || (componentInstance.projectUuid = derivedList[0].uuid, componentInstance.projectName = derivedList[0].name);
+        var findValue = derivedList.find(function (item3) {
+          return item3.uuid === componentInstance.projectUuid;
         });
-        local37 && local37.name && (vm29.projectName = local37.name);
-        vm29.projectUuid && vm29.loadConfig(vm29.projectUuid);
+        findValue && findValue.name && (componentInstance.projectName = findValue.name);
+        componentInstance.projectUuid && componentInstance.loadConfig(componentInstance.projectUuid);
       }).catch(function () {
-        vm29.projectUuid && vm29.loadConfig(vm29.projectUuid);
+        componentInstance.projectUuid && componentInstance.loadConfig(componentInstance.projectUuid);
       }).finally(function () {
-        local30 && module_6.h({
-          token: local30
-        }, module_6.a.AUTH1);
+        selectedValue && request.setAuthToken({
+          token: selectedValue
+        }, request.authModes.AUTH1);
       });
     },
     reload: function () {
       this.initCurrentProject();
     },
-    loadConfig: function (param49) {
-      var vm50 = this;
-      vm50.loading = true;
-      module_4.bb({
-        ProjectUuid: param49
-      }).then(function (param53) {
-        var local54 = param53.data || {};
-        if (local54.code == 0 || local54.code == 200) {
-          vm50.configured = !!local54.configured;
-          var local55 = Array.isArray(local54.catalog) ? local54.catalog : [],
-            local56 = vm50.buildTree(local55, "");
-          vm50.treeData = local56.nodes;
-          vm50.catalogNodes = local56.count;
-          vm50.configured && Array.isArray(local54.menus) ? vm50.checkedKeys = local54.menus.slice() : vm50.checkedKeys = vm50.collectLeaves(local56.nodes, []);
-          vm50.halfKeys = [];
-          vm50.dirty = false;
-        } else vm50.$message.error(vm50.ui.loadFail);
+    loadConfig: function (value) {
+      var componentInstance2 = this;
+      componentInstance2.loading = true;
+      systemApi.projectMenuGet({
+        ProjectUuid: value
+      }).then(function (response2) {
+        var selectedValue4 = response2.data || {};
+        if (selectedValue4.code == 0 || selectedValue4.code == 200) {
+          componentInstance2.configured = !!selectedValue4.configured;
+          var selectedValue5 = Array.isArray(selectedValue4.catalog) ? selectedValue4.catalog : [],
+            buildTreeValue = componentInstance2.buildTree(selectedValue5, "");
+          componentInstance2.treeData = buildTreeValue.nodes;
+          componentInstance2.catalogNodes = buildTreeValue.count;
+          componentInstance2.configured && Array.isArray(selectedValue4.menus) ? componentInstance2.checkedKeys = selectedValue4.menus.slice() : componentInstance2.checkedKeys = componentInstance2.collectLeaves(buildTreeValue.nodes, []);
+          componentInstance2.halfKeys = [];
+          componentInstance2.dirty = false;
+        } else componentInstance2.$message.error(componentInstance2.ui.loadFail);
       }).catch(function () {
-        vm50.$message.error(vm50.ui.loadFail);
+        componentInstance2.$message.error(componentInstance2.ui.loadFail);
       }).finally(function () {
-        vm50.loading = false;
+        componentInstance2.loading = false;
       });
     },
-    buildTree: function (param61, param62) {
-      var vm63 = this,
-        local64 = 0,
-        handler65 = function (param75, param76) {
-          return (param75 || []).map(function (param79) {
-            var local80 = param79.router || "",
-              local81 = "root" === local80 ? "" : param76 ? param76 + "/" + local80 : "/" + local80,
-              local82 = handler65(param79.children, local81);
-            return local64 += local81 ? 1 : 0, {
-              key: local81,
-              title: local81 ? vm63.menuLabel(local81, local80) : local80,
-              children: local82.length ? local82 : void 0
+    buildTree: function (itemValue, currentValue) {
+      var componentInstance3 = this,
+        numericValue = 0,
+        handleAction = function (fieldValue, entryValue) {
+          return (fieldValue || []).map(function (item4) {
+            var selectedValue6 = item4.router || "",
+              selectedValue7 = "root" === selectedValue6 ? "" : entryValue ? entryValue + "/" + selectedValue6 : "/" + selectedValue6,
+              computedValue3 = handleAction(item4.children, selectedValue7);
+            return numericValue += selectedValue7 ? 1 : 0, {
+              key: selectedValue7,
+              title: selectedValue7 ? componentInstance3.menuLabel(selectedValue7, selectedValue6) : selectedValue6,
+              children: computedValue3.length ? computedValue3 : void 0
             };
           });
         },
-        local66 = handler65(param61, param62),
-        local67 = local66;
-      return local66.length === 1 && "" === local66[0].key && (local67 = local66[0].children || []), {
-        nodes: local67,
-        count: local64
+        computedValue2 = handleAction(itemValue, currentValue),
+        localValue = computedValue2;
+      return computedValue2.length === 1 && "" === computedValue2[0].key && (localValue = computedValue2[0].children || []), {
+        nodes: localValue,
+        count: numericValue
       };
     },
-    menuLabel: function (param87, param88) {
-      var local89 = module_9.b(param87),
-        local90 = "";
+    menuLabel: function (dataValue, optionValue) {
+      var loadMenuStorageValue = menuStorage.loadMenuStorage(dataValue),
+        textValue = "";
       try {
-        local90 = this.$t(local89);
-      } catch (local95) {
-        local90 = "";
+        textValue = this.$t(loadMenuStorageValue);
+      } catch (localValue2) {
+        textValue = "";
       }
-      return local90 && local90 !== local89 ? local90 : param88;
+      return textValue && textValue !== loadMenuStorageValue ? textValue : optionValue;
     },
-    onCheck: function (param97, param98) {
-      this.checkedKeys = param97 || [];
-      this.halfKeys = param98 && param98.halfCheckedKeys ? param98.halfCheckedKeys : [];
+    onCheck: function (inputValue, halfCheckedKeysValue) {
+      this.checkedKeys = inputValue || [];
+      this.halfKeys = halfCheckedKeysValue && halfCheckedKeysValue.halfCheckedKeys ? halfCheckedKeysValue.halfCheckedKeys : [];
       this.dirty = true;
     },
-    collectLeaves: function (param101, param102) {
-      var vm103 = this;
-      return (param101 || []).forEach(function (param107) {
-        param107.children && param107.children.length ? vm103.collectLeaves(param107.children, param102) : param107.key && param102.push(param107.key);
-      }), param102;
+    collectLeaves: function (resultValue, pushValue) {
+      var componentInstance4 = this;
+      return (resultValue || []).forEach(function (item5) {
+        item5.children && item5.children.length ? componentInstance4.collectLeaves(item5.children, pushValue) : item5.key && pushValue.push(item5.key);
+      }), pushValue;
     },
     selectAll: function () {
       this.checkedKeys = this.collectLeaves(this.treeData, []);
@@ -269,34 +268,34 @@ export default {
       this.dirty = true;
     },
     clearAll: function () {
-      var vm109 = this;
-      vm109.projectUuid && (vm109.saving = true, module_4.db({
-        ProjectUuid: vm109.projectUuid,
+      var componentInstance5 = this;
+      componentInstance5.projectUuid && (componentInstance5.saving = true, systemApi.projectMenuSave({
+        ProjectUuid: componentInstance5.projectUuid,
         Menus: []
-      }).then(function (param111) {
-        !param111.data || param111.data.code != 0 && param111.data.code != 200 ? vm109.$message.error(vm109.ui.saveFail) : (vm109.$message.success(vm109.ui.clearOk), vm109.loadConfig(vm109.projectUuid));
+      }).then(function (response3) {
+        !response3.data || response3.data.code != 0 && response3.data.code != 200 ? componentInstance5.$message.error(componentInstance5.ui.saveFail) : (componentInstance5.$message.success(componentInstance5.ui.clearOk), componentInstance5.loadConfig(componentInstance5.projectUuid));
       }).catch(function () {
-        vm109.$message.error(vm109.ui.saveFail);
+        componentInstance5.$message.error(componentInstance5.ui.saveFail);
       }).finally(function () {
-        vm109.saving = false;
+        componentInstance5.saving = false;
       }));
     },
     save: function () {
-      var vm113 = this;
-      if (vm113.projectUuid) {
-        vm113.saving = true;
-        var local114 = vm113.checkedKeys.concat(vm113.halfKeys).filter(function (param117, param118, param119) {
-          return !!param117 && param119.indexOf(param117) === param118;
+      var componentInstance6 = this;
+      if (componentInstance6.projectUuid) {
+        componentInstance6.saving = true;
+        var derivedList2 = componentInstance6.checkedKeys.concat(componentInstance6.halfKeys).filter(function (item6, itemIndex, itemIndex2) {
+          return !!item6 && itemIndex2.indexOf(item6) === itemIndex;
         });
-        module_4.db({
-          ProjectUuid: vm113.projectUuid,
-          Menus: local114
-        }).then(function (param123) {
-          !param123.data || param123.data.code != 0 && param123.data.code != 200 ? vm113.$message.error(vm113.ui.saveFail) : (vm113.$message.success(vm113.ui.saveOk), vm113.dirty = false, vm113.configured = true);
+        systemApi.projectMenuSave({
+          ProjectUuid: componentInstance6.projectUuid,
+          Menus: derivedList2
+        }).then(function (response4) {
+          !response4.data || response4.data.code != 0 && response4.data.code != 200 ? componentInstance6.$message.error(componentInstance6.ui.saveFail) : (componentInstance6.$message.success(componentInstance6.ui.saveOk), componentInstance6.dirty = false, componentInstance6.configured = true);
         }).catch(function () {
-          vm113.$message.error(vm113.ui.saveFail);
+          componentInstance6.$message.error(componentInstance6.ui.saveFail);
         }).finally(function () {
-          vm113.saving = false;
+          componentInstance6.saving = false;
         });
       }
     }

@@ -25,57 +25,57 @@ var (
 
 // APDUHandler 处理一条 APDU：校验序号、维护链路状态、分发到对应处理器。
 // 读循环与探活循环均经由本方法，故内部不再阻塞。
-func (c *IEC1045Ctl) APDUHandler(a *APDU) error {
-	if c == nil || a == nil {
+func (iEC1045Ctl *IEC1045Ctl) APDUHandler(aPDU *APDU) error {
+	if iEC1045Ctl == nil || aPDU == nil {
 		return ErrCtlReleased
 	}
-	c.mu.Lock()
-	if c.released {
-		c.mu.Unlock()
+	iEC1045Ctl.mu.Lock()
+	if iEC1045Ctl.released {
+		iEC1045Ctl.mu.Unlock()
 		return ErrCtlReleased
 	}
-	if c.conn == nil {
-		c.mu.Unlock()
+	if iEC1045Ctl.conn == nil {
+		iEC1045Ctl.mu.Unlock()
 		return ErrNotConnected
 	}
-	c.mu.Unlock()
+	iEC1045Ctl.mu.Unlock()
 
-	switch a.Kind {
+	switch aPDU.Kind {
 	case 'U':
-		return c.handleUFrame(a.UFunc)
+		return iEC1045Ctl.handleUFrame(aPDU.UFunc)
 	case 'S':
-		return c.handleSFrame(a.Rcv)
+		return iEC1045Ctl.handleSFrame(aPDU.Rcv)
 	case 'I':
-		if err := c.checkSequence(a); err != nil {
+		if err := iEC1045Ctl.checkSequence(aPDU); err != nil {
 			return err
 		}
-		if a.ASDU == nil {
+		if aPDU.ASDU == nil {
 			return ErrASDUShort
 		}
-		return c.dispatchASDU(a.ASDU)
+		return iEC1045Ctl.dispatchASDU(aPDU.ASDU)
 	}
 	return ErrLenRange
 }
 
 // handleUFrame 处理 U 格式：STARTDT/STOPDT 切换数据传输状态，TESTFR 回应测试帧。
-func (c *IEC1045Ctl) handleUFrame(ufunc byte) error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
+func (iEC1045Ctl *IEC1045Ctl) handleUFrame(ufunc byte) error {
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
 	switch ufunc {
 	case uStartDtAct:
-		c.state = linkStarted
-		c.sndSeq, c.rcvSeq, c.unacked = 0, 0, 0
-		return c.writeLocked(EncodeUFrame(uStartDtCon))
+		iEC1045Ctl.state = linkStarted
+		iEC1045Ctl.sndSeq, iEC1045Ctl.rcvSeq, iEC1045Ctl.unacked = 0, 0, 0
+		return iEC1045Ctl.writeLocked(EncodeUFrame(uStartDtCon))
 	case uStopDtAct:
-		c.state = linkStopped
-		c.unacked = 0
-		return c.writeLocked(EncodeUFrame(uStopDtCon))
+		iEC1045Ctl.state = linkStopped
+		iEC1045Ctl.unacked = 0
+		return iEC1045Ctl.writeLocked(EncodeUFrame(uStopDtCon))
 	case uTestFrAct:
-		return c.writeLocked(EncodeUFrame(uTestFrCon))
+		return iEC1045Ctl.writeLocked(EncodeUFrame(uTestFrCon))
 	case uStopDtCon, uTestFrCon, uStartDtCon:
-		if ufunc == uTestFrCon && c.state == linkTestPending {
-			c.state = linkStarted
-			c.testAt = time.Time{}
+		if ufunc == uTestFrCon && iEC1045Ctl.state == linkTestPending {
+			iEC1045Ctl.state = linkStarted
+			iEC1045Ctl.testAt = time.Time{}
 		}
 		return nil
 	}
@@ -83,113 +83,113 @@ func (c *IEC1045Ctl) handleUFrame(ufunc byte) error {
 }
 
 // handleSFrame 处理 S 格式：确认对端已收到的 I 帧，释放未确认计数。
-func (c *IEC1045Ctl) handleSFrame(rcv uint16) error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if !SeqAcked(c.sndSeq, rcv) && c.unacked > 0 {
-		c.unacked = 0
+func (iEC1045Ctl *IEC1045Ctl) handleSFrame(rcv uint16) error {
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	if !SeqAcked(iEC1045Ctl.sndSeq, rcv) && iEC1045Ctl.unacked > 0 {
+		iEC1045Ctl.unacked = 0
 	}
 	return nil
 }
 
 // checkSequence 序号校验：接收序号必须等于期望值（模 32768），
 // 未确认 I 帧数不得超过窗口 k。
-func (c *IEC1045Ctl) checkSequence(a *APDU) error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if a.Rcv != c.rcvSeq {
+func (iEC1045Ctl *IEC1045Ctl) checkSequence(aPDU *APDU) error {
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	if aPDU.Rcv != iEC1045Ctl.rcvSeq {
 		return ErrSeqMismatch
 	}
-	if c.K > 0 && c.unacked >= c.K {
+	if iEC1045Ctl.K > 0 && iEC1045Ctl.unacked >= iEC1045Ctl.K {
 		return ErrSeqMismatch
 	}
 	return nil
 }
 
 // dispatchASDU 按类型标识分发 ASDU。
-func (c *IEC1045Ctl) dispatchASDU(a *ASDU) error {
-	switch a.TypeID {
+func (iEC1045Ctl *IEC1045Ctl) dispatchASDU(aSDU *ASDU) error {
+	switch aSDU.TypeID {
 	case tiCICNA1:
-		return c.CounterInterrogationHandler(a)
+		return iEC1045Ctl.CounterInterrogationHandler(aSDU)
 	case tiCISNB1:
-		return c.CounterInterrogationHandler(a)
+		return iEC1045Ctl.CounterInterrogationHandler(aSDU)
 	case tiClockSyn:
-		return c.ClockSynchronizationHandler(a)
+		return iEC1045Ctl.ClockSynchronizationHandler(aSDU)
 	case tiCRNA1:
-		return c.ReadCommandHandler(a)
+		return iEC1045Ctl.ReadCommandHandler(aSDU)
 	case tiCSNDA1, tiCDCNA1, tiRCMNA1, tiCSCNA1, tiCDSCNA1:
-		return c.DelayAcquisitionCommandHandler(a)
+		return iEC1045Ctl.DelayAcquisitionCommandHandler(aSDU)
 	case tiMSPNA1, tiMDPNA1, tiMMDNA1, tiMMEUNA1, tiMMEXNA1:
-		return c.ReadCommandHandler(a)
+		return iEC1045Ctl.ReadCommandHandler(aSDU)
 	}
-	return c.GeneralInterrogationHandler(a)
+	return iEC1045Ctl.GeneralInterrogationHandler(aSDU)
 }
 
 // TestCommandHandler 主动发出 TESTFR act 探活，并进入等待 TESTFR con 状态。
-func (c *IEC1045Ctl) TestCommandHandler() error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) TestCommandHandler() error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.conn == nil {
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	if iEC1045Ctl.conn == nil {
 		return ErrNotConnected
 	}
-	if c.state != linkStarted {
+	if iEC1045Ctl.state != linkStarted {
 		return ErrDataNotStarted
 	}
-	c.state = linkTestPending
-	c.testAt = time.Now()
-	return c.writeLocked(EncodeUFrame(uTestFrAct))
+	iEC1045Ctl.state = linkTestPending
+	iEC1045Ctl.testAt = time.Now()
+	return iEC1045Ctl.writeLocked(EncodeUFrame(uTestFrAct))
 }
 
 // ClockSynchronization 向对端发出时钟同步命令（C_CS_NA_1，IOA=0，CP56Time2a）。
-func (c *IEC1045Ctl) ClockSynchronization(t time.Time) error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) ClockSynchronization(timestamp time.Time) error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.conn == nil {
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	if iEC1045Ctl.conn == nil {
 		return ErrNotConnected
 	}
-	return c.sendASDULocked(tiClockSyn, 1, cotActivation, 0, EncodeClockSync(t))
+	return iEC1045Ctl.sendASDULocked(tiClockSyn, 1, cotActivation, 0, EncodeClockSync(timestamp))
 }
 
 // ClockSynchronizationHandler 处理主站下发的时钟同步：校验信息体长度后确认
 // （COT=激活终止），不回写系统时钟。
-func (c *IEC1045Ctl) ClockSynchronizationHandler(a *ASDU) error {
-	if a == nil || len(a.Body) < 7 {
+func (iEC1045Ctl *IEC1045Ctl) ClockSynchronizationHandler(aSDU *ASDU) error {
+	if aSDU == nil || len(aSDU.Body) < 7 {
 		return ErrASDUShort
 	}
-	if !QualityValid(a.Body[len(a.Body)-1]) {
+	if !QualityValid(aSDU.Body[len(aSDU.Body)-1]) {
 		return nil
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	return c.sendASDULocked(tiClockSyn, 1, cotActivationTerm, 0, nil)
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	return iEC1045Ctl.sendASDULocked(tiClockSyn, 1, cotActivationTerm, 0, nil)
 }
 
 // CounterInterrogationHandler 处理计数器请求（C_IC_NA_1 / C_CI_NB_1）：
 // 以 COT=响应站请求 回送当前实时值。
-func (c *IEC1045Ctl) CounterInterrogationHandler(a *ASDU) error {
-	if a == nil {
+func (iEC1045Ctl *IEC1045Ctl) CounterInterrogationHandler(aSDU *ASDU) error {
+	if aSDU == nil {
 		return ErrASDUShort
 	}
-	ioas, err := BuildSequence(a)
+	ioas, err := BuildSequence(aSDU)
 	if err != nil {
 		return err
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
 	for _, ioa := range ioas {
-		v := c.RealData[ioa]
-		p := c.pointByIOA(ioa)
-		body, berr := EncodeMeasured(p.TypeID, v, time.Now(), 0)
+		item := iEC1045Ctl.RealData[ioa]
+		value := iEC1045Ctl.pointByIOA(ioa)
+		body, berr := EncodeMeasured(value.TypeID, item, time.Now(), 0)
 		if berr != nil {
 			continue
 		}
-		if err := c.sendASDULocked(p.TypeID, 1, cotResponse, p.IOA, body); err != nil {
+		if err := iEC1045Ctl.sendASDULocked(value.TypeID, 1, cotResponse, value.IOA, body); err != nil {
 			return err
 		}
 	}
@@ -197,19 +197,19 @@ func (c *IEC1045Ctl) CounterInterrogationHandler(a *ASDU) error {
 }
 
 // GeneralInterrogationHandler 处理总召：遍历点表，按 COT=请求标志 逐点回送。
-func (c *IEC1045Ctl) GeneralInterrogationHandler(a *ASDU) error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if len(c.Points) == 0 {
+func (iEC1045Ctl *IEC1045Ctl) GeneralInterrogationHandler(aSDU *ASDU) error {
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	if len(iEC1045Ctl.Points) == 0 {
 		return ErrPointNotFound
 	}
-	for _, p := range c.Points {
-		v := c.RealData[p.IOA]
-		body, err := EncodeMeasured(p.TypeID, v, time.Now(), 0)
+	for _, value := range iEC1045Ctl.Points {
+		item := iEC1045Ctl.RealData[value.IOA]
+		body, err := EncodeMeasured(value.TypeID, item, time.Now(), 0)
 		if err != nil {
 			continue
 		}
-		if err := c.sendASDULocked(p.TypeID, 1, cotRequest, p.IOA, body); err != nil {
+		if err := iEC1045Ctl.sendASDULocked(value.TypeID, 1, cotRequest, value.IOA, body); err != nil {
 			return err
 		}
 	}
@@ -217,130 +217,130 @@ func (c *IEC1045Ctl) GeneralInterrogationHandler(a *ASDU) error {
 }
 
 // ReadCommandHandler 处理读命令（C_RD_NA_1 或状态量读取）：回索定位点的当前值。
-func (c *IEC1045Ctl) ReadCommandHandler(a *ASDU) error {
-	if a == nil {
+func (iEC1045Ctl *IEC1045Ctl) ReadCommandHandler(aSDU *ASDU) error {
+	if aSDU == nil {
 		return ErrASDUShort
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	p := c.pointByIOA(a.IOA)
-	v := c.RealData[a.IOA]
-	switch p.TypeID {
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	value := iEC1045Ctl.pointByIOA(aSDU.IOA)
+	item := iEC1045Ctl.RealData[aSDU.IOA]
+	switch value.TypeID {
 	case tiMSPNA1:
-		return c.sendASDULocked(p.TypeID, 1, cotResponse, p.IOA, EncodeSinglePoint(v != 0))
+		return iEC1045Ctl.sendASDULocked(value.TypeID, 1, cotResponse, value.IOA, EncodeSinglePoint(item != 0))
 	case tiMDPNA1:
 		dpi := byte(0)
-		if v != 0 {
+		if item != 0 {
 			dpi = 1
 		}
-		return c.sendASDULocked(p.TypeID, 1, cotResponse, p.IOA, EncodeDoublePoint(dpi))
+		return iEC1045Ctl.sendASDULocked(value.TypeID, 1, cotResponse, value.IOA, EncodeDoublePoint(dpi))
 	}
-	body, err := EncodeMeasured(p.TypeID, v, time.Now(), 0)
+	body, err := EncodeMeasured(value.TypeID, item, time.Now(), 0)
 	if err != nil {
 		return err
 	}
-	return c.sendASDULocked(p.TypeID, 1, cotResponse, p.IOA, body)
+	return iEC1045Ctl.sendASDULocked(value.TypeID, 1, cotResponse, value.IOA, body)
 }
 
 // ResetProcessCommandHandler 处理进程复位：清零序号与未确认计数，
 // 并以 COT=站点初始化 回送一帧表示被控站已重新初始化。
-func (c *IEC1045Ctl) ResetProcessCommandHandler() error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.sndSeq, c.rcvSeq, c.unacked = 0, 0, 0
-	c.History = map[uint32][]float64{}
-	for ioa := range c.AlarmState {
-		c.AlarmState[ioa] = false
+func (iEC1045Ctl *IEC1045Ctl) ResetProcessCommandHandler() error {
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	iEC1045Ctl.sndSeq, iEC1045Ctl.rcvSeq, iEC1045Ctl.unacked = 0, 0, 0
+	iEC1045Ctl.History = map[uint32][]float64{}
+	for ioa := range iEC1045Ctl.AlarmState {
+		iEC1045Ctl.AlarmState[ioa] = false
 	}
-	return c.sendASDULocked(tiMSPNA1, 0, cotStationInit, 0, nil)
+	return iEC1045Ctl.sendASDULocked(tiMSPNA1, 0, cotStationInit, 0, nil)
 }
 
 // DelayAcquisitionCommandHandler 处理遥控/遥调/设点命令（延时采集类）：
 // 校验点位可写后写入实时数据缓存，并以 COT=激活终止 回确认。
-func (c *IEC1045Ctl) DelayAcquisitionCommandHandler(a *ASDU) error {
-	if a == nil {
+func (iEC1045Ctl *IEC1045Ctl) DelayAcquisitionCommandHandler(aSDU *ASDU) error {
+	if aSDU == nil {
 		return ErrASDUShort
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	p := c.pointByIOA(a.IOA)
-	if !pointWritable(p.Auth) {
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	value2 := iEC1045Ctl.pointByIOA(aSDU.IOA)
+	if !pointWritable(value2.Auth) {
 		return ErrPointReadOnly
 	}
 	value := 0.0
-	if len(a.Body) >= 3 {
-		v, _, _, err := DecodeCommand(a.Body)
+	if len(aSDU.Body) >= 3 {
+		value3, _, _, err := DecodeCommand(aSDU.Body)
 		if err != nil {
 			return err
 		}
-		value = v
+		value = value3
 	}
-	c.RealData[a.IOA] = value
-	appendIEC104History(c, a.IOA, value)
-	return c.sendASDULocked(p.TypeID, 1, cotActivationTerm, p.IOA, a.Body)
+	iEC1045Ctl.RealData[aSDU.IOA] = value
+	appendIEC104History(iEC1045Ctl, aSDU.IOA, value)
+	return iEC1045Ctl.sendASDULocked(value2.TypeID, 1, cotActivationTerm, value2.IOA, aSDU.Body)
 }
 
 // OnConnectHandler 处理一次连接建立：登记连接、复位序号，
 // 并启动读循环、探活循环与确认循环三条协程。
-func (c *IEC1045Ctl) OnConnectHandler(conn net.Conn) error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) OnConnectHandler(conn net.Conn) error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
 	if conn == nil {
 		return ErrNotConnected
 	}
-	c.mu.Lock()
-	if c.released {
-		c.mu.Unlock()
+	iEC1045Ctl.mu.Lock()
+	if iEC1045Ctl.released {
+		iEC1045Ctl.mu.Unlock()
 		return ErrCtlReleased
 	}
-	c.conn = conn
-	c.state = linkStopped
-	c.sndSeq, c.rcvSeq, c.unacked = 0, 0, 0
-	c.testAt = time.Now()
+	iEC1045Ctl.conn = conn
+	iEC1045Ctl.state = linkStopped
+	iEC1045Ctl.sndSeq, iEC1045Ctl.rcvSeq, iEC1045Ctl.unacked = 0, 0, 0
+	iEC1045Ctl.testAt = time.Now()
 	ctx, cancel := context.WithCancel(context.Background())
-	c.mu.Unlock()
+	iEC1045Ctl.mu.Unlock()
 
 	// 读循环：解析 APDU 并分发。
 	go func() {
 		defer cancel()
-		c.readLoop(ctx, conn)
+		iEC1045Ctl.readLoop(ctx, conn)
 	}()
 	// 探活循环：按 TestInterval 发 TESTFR。
 	go func() {
-		c.testLoop(ctx)
+		iEC1045Ctl.testLoop(ctx)
 	}()
 	// 确认循环：按窗口 w 回送 S 帧。
 	go func() {
-		c.ackLoop(ctx)
+		iEC1045Ctl.ackLoop(ctx)
 	}()
 	iec104RuntimeEvent("connect", conn.RemoteAddr().String(), nil)
 	return nil
 }
 
 // OnDisConnectHandler 处理连接断开：关闭连接、复位链路状态并推送设备离线。
-func (c *IEC1045Ctl) OnDisConnectHandler() error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) OnDisConnectHandler() error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
-	c.mu.Lock()
-	conn := c.conn
-	c.conn = nil
-	c.state = linkStopped
-	c.sndSeq, c.rcvSeq, c.unacked = 0, 0, 0
-	c.mu.Unlock()
+	iEC1045Ctl.mu.Lock()
+	conn := iEC1045Ctl.conn
+	iEC1045Ctl.conn = nil
+	iEC1045Ctl.state = linkStopped
+	iEC1045Ctl.sndSeq, iEC1045Ctl.rcvSeq, iEC1045Ctl.unacked = 0, 0, 0
+	iEC1045Ctl.mu.Unlock()
 	if conn != nil {
 		_ = conn.Close()
 		iec104RuntimeEvent("disconnect", conn.RemoteAddr().String(), nil)
 	}
-	for ioa := range c.Points {
-		c.pushStaticDeviceOffline(ioa)
+	for ioa := range iEC1045Ctl.Points {
+		iEC1045Ctl.pushStaticDeviceOffline(ioa)
 	}
 	return nil
 }
 
 // readLoop 读循环：按 0x68 起始字节切分 APDU 并交由 APDUHandler 处理。
-func (c *IEC1045Ctl) readLoop(ctx context.Context, conn net.Conn) {
+func (iEC1045Ctl *IEC1045Ctl) readLoop(ctx context.Context, conn net.Conn) {
 	buf := make([]byte, 0, readBufSize)
 	tmp := make([]byte, 1024)
 	for {
@@ -350,11 +350,11 @@ func (c *IEC1045Ctl) readLoop(ctx context.Context, conn net.Conn) {
 		default:
 		}
 		_ = conn.SetReadDeadline(time.Now().Add(ioReadTimeout))
-		n, err := conn.Read(tmp)
-		if n > 0 {
-			buf = append(buf, tmp[:n]...)
+		value, err := conn.Read(tmp)
+		if value > 0 {
+			buf = append(buf, tmp[:value]...)
 			for {
-				a, used, derr := DecodeAPDU(buf)
+				value2, used, derr := DecodeAPDU(buf)
 				if derr != nil {
 					if errors.Is(derr, ErrShortAPDU) {
 						break
@@ -363,29 +363,29 @@ func (c *IEC1045Ctl) readLoop(ctx context.Context, conn net.Conn) {
 					break
 				}
 				buf = buf[used:]
-				if herr := c.APDUHandler(&a); herr != nil {
+				if herr := iEC1045Ctl.APDUHandler(&value2); herr != nil {
 					iec104RuntimeEvent("apdu", conn.RemoteAddr().String(), herr)
 					return
 				}
 			}
 		}
 		if err != nil {
-			_ = c.OnDisConnectHandler()
+			_ = iEC1045Ctl.OnDisConnectHandler()
 			return
 		}
 	}
 }
 
 // testLoop 探活循环：超过 TestInterval 未收到帧则发 TESTFR act。
-func (c *IEC1045Ctl) testLoop(ctx context.Context) {
-	ticker := time.NewTicker(c.testIntervalOr(c.TestInterval))
+func (iEC1045Ctl *IEC1045Ctl) testLoop(ctx context.Context) {
+	ticker := time.NewTicker(iEC1045Ctl.testIntervalOr(iEC1045Ctl.TestInterval))
 	defer ticker.Stop()
 	for {
 		select {
 		case <-ctx.Done():
 			return
 		case <-ticker.C:
-			if err := c.TestCommandHandler(); err != nil {
+			if err := iEC1045Ctl.TestCommandHandler(); err != nil {
 				iec104RuntimeEvent("testfr", "self", err)
 				return
 			}
@@ -394,7 +394,7 @@ func (c *IEC1045Ctl) testLoop(ctx context.Context) {
 }
 
 // ackLoop 确认循环：未确认 I 帧达到窗口 w 时回送 S 帧。
-func (c *IEC1045Ctl) ackLoop(ctx context.Context) {
+func (iEC1045Ctl *IEC1045Ctl) ackLoop(ctx context.Context) {
 	ticker := time.NewTicker(defaultAckTimeout)
 	defer ticker.Stop()
 	for {
@@ -402,16 +402,16 @@ func (c *IEC1045Ctl) ackLoop(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case <-ticker.C:
-			c.mu.Lock()
-			need := c.unacked > 0 && (c.W == 0 || c.unacked >= c.W)
+			iEC1045Ctl.mu.Lock()
+			need := iEC1045Ctl.unacked > 0 && (iEC1045Ctl.W == 0 || iEC1045Ctl.unacked >= iEC1045Ctl.W)
 			var frame []byte
 			if need {
-				frame = EncodeSFrame(c.rcvSeq)
-				c.unacked = 0
+				frame = EncodeSFrame(iEC1045Ctl.rcvSeq)
+				iEC1045Ctl.unacked = 0
 			}
-			c.mu.Unlock()
+			iEC1045Ctl.mu.Unlock()
 			if need {
-				if err := c.writeFrame(frame); err != nil {
+				if err := iEC1045Ctl.writeFrame(frame); err != nil {
 					return
 				}
 			}
@@ -420,44 +420,44 @@ func (c *IEC1045Ctl) ackLoop(ctx context.Context) {
 }
 
 // testIntervalOr 返回有效的探活间隔。
-func (c *IEC1045Ctl) testIntervalOr(d time.Duration) time.Duration {
-	if d <= 0 {
+func (iEC1045Ctl *IEC1045Ctl) testIntervalOr(duration time.Duration) time.Duration {
+	if duration <= 0 {
 		return defaultTestInterval
 	}
-	return d
+	return duration
 }
 
 // sendASDULocked 组装并发送一条 I 帧（调用方需持锁）。
-func (c *IEC1045Ctl) sendASDULocked(typeID, vs, cause uint8, ioa uint32, body []byte) error {
-	if c.conn == nil {
+func (iEC1045Ctl *IEC1045Ctl) sendASDULocked(typeID, vs, cause uint8, ioa uint32, body []byte) error {
+	if iEC1045Ctl.conn == nil {
 		return ErrNotConnected
 	}
-	if c.state != linkStarted {
+	if iEC1045Ctl.state != linkStarted {
 		return ErrDataNotStarted
 	}
-	seq := c.sndSeq
-	c.sndSeq = SeqNext(c.sndSeq)
-	c.unacked++
-	asdu := EncodeASDU(typeID, vs, cause, c.Originator, c.COMAddress, ioa, body)
-	return c.writeLocked(EncodeAPDU('I', seq, c.rcvSeq, 0, asdu))
+	seq := iEC1045Ctl.sndSeq
+	iEC1045Ctl.sndSeq = SeqNext(iEC1045Ctl.sndSeq)
+	iEC1045Ctl.unacked++
+	asdu := EncodeASDU(typeID, vs, cause, iEC1045Ctl.Originator, iEC1045Ctl.COMAddress, ioa, body)
+	return iEC1045Ctl.writeLocked(EncodeAPDU('I', seq, iEC1045Ctl.rcvSeq, 0, asdu))
 }
 
 // writeLocked 在持锁状态下写出一条报文。
-func (c *IEC1045Ctl) writeLocked(b []byte) error {
-	if c.conn == nil {
+func (iEC1045Ctl *IEC1045Ctl) writeLocked(payload []byte) error {
+	if iEC1045Ctl.conn == nil {
 		return ErrNotConnected
 	}
-	_ = c.conn.SetWriteDeadline(time.Now().Add(ioWriteTimeout))
-	_, err := c.conn.Write(b)
+	_ = iEC1045Ctl.conn.SetWriteDeadline(time.Now().Add(ioWriteTimeout))
+	_, err := iEC1045Ctl.conn.Write(payload)
 	return err
 }
 
 // writeFrame 写出一条已编码报文（不持锁路径）。
-func (c *IEC1045Ctl) writeFrame(b []byte) error {
-	if c == nil {
+func (iEC1045Ctl *IEC1045Ctl) writeFrame(payload []byte) error {
+	if iEC1045Ctl == nil {
 		return ErrCtlReleased
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	return c.writeLocked(b)
+	iEC1045Ctl.mu.Lock()
+	defer iEC1045Ctl.mu.Unlock()
+	return iEC1045Ctl.writeLocked(payload)
 }

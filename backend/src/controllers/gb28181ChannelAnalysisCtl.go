@@ -7,12 +7,12 @@ import (
 )
 
 // gb28181Digits 校验字符串是否为指定位数的数字编号（国标编号 20 位）
-func gb28181Digits(s string, digits int) bool {
-	if len(s) != digits {
+func gb28181Digits(text string, digits int) bool {
+	if len(text) != digits {
 		return false
 	}
-	for _, r := range s {
-		if r < '0' || r > '9' {
+	for _, value := range text {
+		if value < '0' || value > '9' {
 			return false
 		}
 	}

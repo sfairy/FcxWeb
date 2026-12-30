@@ -119,25 +119,25 @@ func mergeGB28181JSON(dstText, srcText string) string {
 	if err := json.Unmarshal([]byte(srcText), &src); err != nil {
 		return dstText
 	}
-	for k, v := range src {
-		dst[k] = v
+	for key, value := range src {
+		dst[key] = value
 	}
-	b, err := json.MarshalIndent(dst, "", "  ")
+	payload, err := json.MarshalIndent(dst, "", "  ")
 	if err != nil {
 		return dstText
 	}
-	return string(b)
+	return string(payload)
 }
 
 // gb28181StreamParam 解析 GB28181 播放/对讲请求中的设备、通道、流 key 与签名 token。
-func (c *SystemParamsController) gb28181StreamParam() (deviceID, channelID, key, token string) {
-	if c == nil {
+func (systemParamsController *SystemParamsController) gb28181StreamParam() (deviceID, channelID, key, token string) {
+	if systemParamsController == nil {
 		return "", "", "", ""
 	}
-	deviceID = strings.TrimSpace(c.GetString("device_id", "deviceId", "deviceID"))
-	channelID = strings.TrimSpace(c.GetString("channel_id", "channelId", "channelID"))
-	key = strings.TrimSpace(c.GetString("key", "stream_key", "streamKey"))
-	token = strings.TrimSpace(c.GetString("token", "play_token"))
+	deviceID = strings.TrimSpace(systemParamsController.GetString("device_id", "deviceId", "deviceID"))
+	channelID = strings.TrimSpace(systemParamsController.GetString("channel_id", "channelId", "channelID"))
+	key = strings.TrimSpace(systemParamsController.GetString("key", "stream_key", "streamKey"))
+	token = strings.TrimSpace(systemParamsController.GetString("token", "play_token"))
 	if key == "" && deviceID != "" {
 		key = deviceID
 		if channelID != "" {

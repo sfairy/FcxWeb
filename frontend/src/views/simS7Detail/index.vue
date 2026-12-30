@@ -38,7 +38,7 @@
           <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
             <a-button type="primary" htmlType="submit">
               {{ $t("dataModel.add") }}</a-button>
-              <a-button style="margin-left: 8px" @click="(event397) => (onBlackCLK())">
+              <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
                 {{ $t("dataModel.back") }}</a-button>
               </a-form-item>
             </a-form>
@@ -46,15 +46,10 @@
         </a-card>
 </template>
 
-<script>import * as module_328 from "@/api/services/52ae.js";
-import * as module_329 from "@/constants/modules/456a.js";
-import * as module_330 from "@/api/services/ff68.js";
-import * as module_332 from "@/utils/modules/2877.js";
-import * as __inline_52ae from "@/api/services/52ae.js";
-import * as __inline_63c5 from "@/api/services/63c5.js";
-import * as __inline_ff68 from "@/api/services/ff68.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_872c from "@/constants/modules/872c.js";
+<script>import * as snmpApi from "@/api/services/snmpApi.js";
+import * as displayModelApi from "@/api/services/displayModelApi.js";
+import * as s7Api from "@/api/services/s7Api.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "ModbusModelImport",
   data: function () {
@@ -79,102 +74,102 @@ export default {
   methods: {
     getConfigurationModel: function () {
       this.configurationModel = [];
-      var vm343 = this;
-      module_329.p({
+      var componentInstance = this;
+      displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (param345) {
-        var record346 = {};
-        if (null != param345.data.list) {
-          for (var local347 = 0; local347 < param345.data.list.length; local347++) {
-            record346.name = param345.data.list[local347].name;
-            record346.description = param345.data.list[local347].description;
-            record346.uuid = param345.data.list[local347].displayUid;
-            vm343.configurationModel.push(record346);
-            record346 = {};
+      }).then(function (response) {
+        var resultRecord = {};
+        if (null != response.data.list) {
+          for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+            resultRecord.name = response.data.list[numericValue].name;
+            resultRecord.description = response.data.list[numericValue].description;
+            resultRecord.uuid = response.data.list[numericValue].displayUid;
+            componentInstance.configurationModel.push(resultRecord);
+            resultRecord = {};
           }
         }
       });
     },
-    GetDisplayPage: function (param351) {
-      var record352 = {
-          muid: param351
+    GetDisplayPage: function (itemValue) {
+      var muidRecord = {
+          muid: itemValue
         },
-        vm353 = this;
-      module_329.q(record352).then(function (param357) {
-        if (vm353.displayPageList = [], param357.data.code == 0) {
-          var local358 = param357.data.layer;
-          if (!Array.isArray(local358)) local358 = [];
-          if (local358.length > 0) for (var local359 = 0; local359 < local358.length; local359++) {
-            var record360 = {};
-            record360.label = local358[local359].PageName;
-            record360.value = local358[local359].PageId;
-            record360.pageType = local358[local359].PageType;
-            record360.pageModelUuid = local358[local359].modelId;
-            vm353.displayPageList.push(record360);
+        componentInstance2 = this;
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response2) {
+        if (componentInstance2.displayPageList = [], response2.data.code == 0) {
+          var layerValue = response2.data.layer;
+          if (!Array.isArray(layerValue)) layerValue = [];
+          if (layerValue.length > 0) for (var numericValue2 = 0; numericValue2 < layerValue.length; numericValue2++) {
+            var resultRecord2 = {};
+            resultRecord2.label = layerValue[numericValue2].PageName;
+            resultRecord2.value = layerValue[numericValue2].PageId;
+            resultRecord2.pageType = layerValue[numericValue2].PageType;
+            resultRecord2.pageModelUuid = layerValue[numericValue2].modelId;
+            componentInstance2.displayPageList.push(resultRecord2);
           }
         }
       });
     },
     getSingleModelDetail: function () {
-      var vm365 = this,
-        record366 = {
+      var componentInstance3 = this,
+        uuidRecord = {
           uuid: this.$route.params.uid
         };
       this.messageShowLoad = true;
-      module_328.c(record366).then(function (param369) {
-        vm365.GetDisplayPage(param369.data.data.configUid);
-        vm365.messageShowLoad = false;
-        vm365.modbusConnectType = param369.data.data.modbusConnectType;
+      snmpApi.snmpmodelget(uuidRecord).then(function (response3) {
+        componentInstance3.GetDisplayPage(response3.data.data.configUid);
+        componentInstance3.messageShowLoad = false;
+        componentInstance3.modbusConnectType = response3.data.data.modbusConnectType;
         setTimeout(function () {
-          vm365.form.setFieldsValue({
-            name: param369.data.data.name,
-            dec: param369.data.data.dec,
-            timeout: String(param369.data.data.timeout == null ? "" : param369.data.data.timeout),
-            DataFormat: param369.data.data.DataFormat,
-            configurationModel: param369.data.data.configUid,
-            configurationPageUUID: param369.data.data.PageUUID,
-            modbusConnectType: param369.data.data.modbusConnectType
+          componentInstance3.form.setFieldsValue({
+            name: response3.data.data.name,
+            dec: response3.data.data.dec,
+            timeout: String(response3.data.data.timeout == null ? "" : response3.data.data.timeout),
+            DataFormat: response3.data.data.DataFormat,
+            configurationModel: response3.data.data.configUid,
+            configurationPageUUID: response3.data.data.PageUUID,
+            modbusConnectType: response3.data.data.modbusConnectType
           });
-          "Serial" == vm365.modbusConnectType ? vm365.form.setFieldsValue({
-            ModbusType: param369.data.data.modbusConnectMode,
-            SerialPort: param369.data.data.modbusCom,
-            SerialPortBaud: String(param369.data.data.serialBaud == null ? "" : param369.data.data.serialBaud),
-            SerialPortDataBit: String(param369.data.data.serialBits == null ? "" : param369.data.data.serialBits),
-            SerialPortVerifyBit: param369.data.data.serialParity,
-            SerialPortStopBit: param369.data.data.serialStopBits,
-            SerialPortFlow: param369.data.data.serialFlow
-          }) : vm365.form.setFieldsValue({
-            IpAddress: param369.data.data.modbusClientIpaddress,
-            Port: String(param369.data.data.port == null ? "" : param369.data.data.port),
-            ModbusType: param369.data.data.modbusConnectMode
+          "Serial" == componentInstance3.modbusConnectType ? componentInstance3.form.setFieldsValue({
+            ModbusType: response3.data.data.modbusConnectMode,
+            SerialPort: response3.data.data.modbusCom,
+            SerialPortBaud: String(response3.data.data.serialBaud == null ? "" : response3.data.data.serialBaud),
+            SerialPortDataBit: String(response3.data.data.serialBits == null ? "" : response3.data.data.serialBits),
+            SerialPortVerifyBit: response3.data.data.serialParity,
+            SerialPortStopBit: response3.data.data.serialStopBits,
+            SerialPortFlow: response3.data.data.serialFlow
+          }) : componentInstance3.form.setFieldsValue({
+            IpAddress: response3.data.data.modbusClientIpaddress,
+            Port: String(response3.data.data.port == null ? "" : response3.data.data.port),
+            ModbusType: response3.data.data.modbusConnectMode
           });
         }, 300);
       });
     },
-    onSubmit: function (param371) {
-      var vm372 = this;
-      param371.preventDefault();
-      var vm373 = this;
-      this.form.validateFields(function (param377) {
-        if (!param377) {
-          vm372.messageShowLoad = true;
-          var record378 = {
-            uuid: vm372.$route.params.uid,
+    onSubmit: function (event) {
+      var componentInstance4 = this;
+      event.preventDefault();
+      var componentInstance5 = this;
+      this.form.validateFields(function (currentValue) {
+        if (!currentValue) {
+          componentInstance4.messageShowLoad = true;
+          var uuidRecord2 = {
+            uuid: componentInstance4.$route.params.uid,
             data: {
-              name: vm372.form.getFieldValue("name"),
-              dec: vm372.form.getFieldValue("dec"),
+              name: componentInstance4.form.getFieldValue("name"),
+              dec: componentInstance4.form.getFieldValue("dec"),
               type: 15,
-              DataFormat: vm372.form.getFieldValue("DataFormat"),
-              configUid: vm372.form.getFieldValue("configurationModel"),
-              PageUUID: vm372.form.getFieldValue("configurationPageUUID")
+              DataFormat: componentInstance4.form.getFieldValue("DataFormat"),
+              configUid: componentInstance4.form.getFieldValue("configurationModel"),
+              PageUUID: componentInstance4.form.getFieldValue("configurationPageUUID")
             }
           };
-          module_330.g(record378).then(function (param381) {
-            vm373.messageShowLoad = false;
-            param381.data.code == 200 ? vm373.$message.success(vm373.$t("dataModel.editSuccess"), 3) : vm373.$message.error(vm373.$t("dataModel.editFailed"), 3);
+          s7Api.editS7Model(uuidRecord2).then(function (response4) {
+            componentInstance5.messageShowLoad = false;
+            response4.data.code == 200 ? componentInstance5.$message.success(componentInstance5.$t("dataModel.editSuccess"), 3) : componentInstance5.$message.error(componentInstance5.$t("dataModel.editFailed"), 3);
           }).catch(function () {
-            vm373.messageShowLoad = false;
-            vm373.$message.error(vm373.$t("loginPage.serverError"), 3);
+            componentInstance5.messageShowLoad = false;
+            componentInstance5.$message.error(componentInstance5.$t("loginPage.serverError"), 3);
           });
         }
       });
@@ -182,8 +177,8 @@ export default {
     onBlackCLK: function () {
       this.$router.push("/DeviceModel/SiemensS7Model");
     },
-    handleSelectChange: function (param383) {
-      this.modbusConnectType = param383;
+    handleSelectChange: function (fieldValue) {
+      this.modbusConnectType = fieldValue;
     }
   }
 };</script>

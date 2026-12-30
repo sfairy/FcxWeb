@@ -25,60 +25,60 @@ type digestParams struct {
 
 // ParseDigestParams 解析 Authorization/Proxy-Authorization 头中的 digest 参数。
 func ParseDigestParams(header string) digestParams {
-	var p digestParams
+	var digestParams2 digestParams
 	for _, part := range splitDigest(header) {
-		k, v, ok := strings.Cut(strings.TrimSpace(part), "=")
+		value, value2, ok := strings.Cut(strings.TrimSpace(part), "=")
 		if !ok {
 			continue
 		}
-		v = strings.Trim(strings.TrimSpace(v), `"`)
-		switch strings.ToLower(strings.TrimSpace(k)) {
+		value2 = strings.Trim(strings.TrimSpace(value2), `"`)
+		switch strings.ToLower(strings.TrimSpace(value)) {
 		case "username":
-			p.Username = v
+			digestParams2.Username = value2
 		case "realm":
-			p.Realm = v
+			digestParams2.Realm = value2
 		case "nonce":
-			p.Nonce = v
+			digestParams2.Nonce = value2
 		case "opaque":
-			p.Opaque = v
+			digestParams2.Opaque = value2
 		case "algorithm":
-			p.Algorithm = v
+			digestParams2.Algorithm = value2
 		case "uri":
-			p.URI = v
+			digestParams2.URI = value2
 		case "response":
-			p.Response = v
+			digestParams2.Response = value2
 		}
 	}
-	return p
+	return digestParams2
 }
 
 // splitDigest 按逗号分割但尊重引号内的逗号。
-func splitDigest(s string) []string {
+func splitDigest(text string) []string {
 	var out []string
 	depth := 0
 	last := 0
-	for i := 0; i < len(s); i++ {
-		switch s[i] {
+	for i := 0; i < len(text); i++ {
+		switch text[i] {
 		case '"':
 			depth ^= 1
 		case ',':
 			if depth == 0 {
-				out = append(out, s[last:i])
+				out = append(out, text[last:i])
 				last = i + 1
 			}
 		}
 	}
-	return append(out, s[last:])
+	return append(out, text[last:])
 }
 
 // md5Hex 计算 MD5 hex。
-func md5Hex(s string) string {
-	sum := md5.Sum([]byte(s))
+func md5Hex(text string) string {
+	sum := md5.Sum([]byte(text))
 	return hex.EncodeToString(sum[:])
 }
 
 // SetSIPRealm 设置本域 realm（供服务端签发 challenge）。
-func SetSIPRealm(r string) { sipRealm = r }
+func SetSIPRealm(text string) { sipRealm = text }
 
 var (
 	realmMu  sync.RWMutex
@@ -101,22 +101,22 @@ func digestResponse(username, realm, password, nonce, uri, method string) string
 
 // ApplyReceived 应用 RFC3581 rport/received：将请求的发送目标修正为实际源地址。
 // 若 Via 无 received 且 via host 与 remote 不同，则补 received 参数并返回 true。
-func ApplyReceived(m *Message, remote string) bool {
-	if m == nil || remote == "" {
+func ApplyReceived(message *Message, remote string) bool {
+	if message == nil || remote == "" {
 		return false
 	}
-	if GetViaParam(m.header("Via"), "received") != "" {
+	if GetViaParam(message.header("Via"), "received") != "" {
 		return false
 	}
-	host := m.ViaHost()
+	host := message.ViaHost()
 	if host == "" || sameHost(host, remote) {
 		return false
 	}
-	via := m.header("Via")
+	via := message.header("Via")
 	newVia := SetViaParam(via, "received", hostOf(remote))
-	for i := range m.Headers {
-		if strings.EqualFold(m.Headers[i][0], "Via") {
-			m.Headers[i][1] = newVia
+	for i := range message.Headers {
+		if strings.EqualFold(message.Headers[i][0], "Via") {
+			message.Headers[i][1] = newVia
 			break
 		}
 	}
@@ -129,18 +129,18 @@ func CacheKey(branch string, cseq int) string {
 }
 
 // SetAddrTag 设置地址关联标签（事务与 NAT 映射绑定的外部索引）。
-func SetAddrTag(m *Message, tag string) {
-	SetXHeader(m, "X-Addr-Tag", tag)
+func SetAddrTag(message *Message, tag string) {
+	SetXHeader(message, "X-Addr-Tag", tag)
 }
 
 // VerifyDigestEx 扩展 digest 校验：附带期望密码表与允许的 method/uri 覆盖。
 func VerifyDigestEx(header, method, uri, password string) bool {
-	p := ParseDigestParams(header)
-	if p.Username == "" || p.Nonce == "" || p.Response == "" {
+	value := ParseDigestParams(header)
+	if value.Username == "" || value.Nonce == "" || value.Response == "" {
 		return false
 	}
-	expect := digestResponse(p.Username, p.Realm, password, p.Nonce, uri, method)
-	return strings.EqualFold(expect, p.Response)
+	expect := digestResponse(value.Username, value.Realm, password, value.Nonce, uri, method)
+	return strings.EqualFold(expect, value.Response)
 }
 
 // CheckIPAllow 校验来源 IP 是否在允许列表（空列表表示全部允许）。
@@ -148,8 +148,8 @@ func CheckIPAllow(ip string, allow []string) bool {
 	if len(allow) == 0 {
 		return true
 	}
-	for _, a := range allow {
-		if a == ip || a == "*" {
+	for _, value := range allow {
+		if value == ip || value == "*" {
 			return true
 		}
 	}
@@ -172,62 +172,62 @@ type ReplayGuard struct {
 
 // NewReplayGuard 创建防护器，window 为 token 保留窗口。
 func NewReplayGuard(window time.Duration) *ReplayGuard {
-	g := &ReplayGuard{
+	replayGuard := &ReplayGuard{
 		nonces:    map[string]time.Time{},
 		tokens:    map[string]time.Time{},
 		window:    window,
 		lastPrune: time.Now(),
 	}
-	return g
+	return replayGuard
 }
 
 // Accept 校验请求：nonce 未过期且 token 未见过则接受并登记。
-func (g *ReplayGuard) Accept(nonce, token string) bool {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	g.pruneLocked()
+func (replayGuard *ReplayGuard) Accept(nonce, token string) bool {
+	replayGuard.mu.Lock()
+	defer replayGuard.mu.Unlock()
+	replayGuard.pruneLocked()
 	now := time.Now()
-	if exp, ok := g.nonces[nonce]; ok && now.After(exp) {
+	if exp, ok := replayGuard.nonces[nonce]; ok && now.After(exp) {
 		return false
 	}
-	g.nonces[nonce] = now.Add(g.window)
-	if _, dup := g.tokens[token]; dup {
+	replayGuard.nonces[nonce] = now.Add(replayGuard.window)
+	if _, dup := replayGuard.tokens[token]; dup {
 		return false
 	}
-	g.tokens[token] = now.Add(g.window)
+	replayGuard.tokens[token] = now.Add(replayGuard.window)
 	return true
 }
 
 // ResetNonce 清除指定 nonce 记录。
-func (g *ReplayGuard) ResetNonce(nonce string) {
-	g.mu.Lock()
-	delete(g.nonces, nonce)
-	g.mu.Unlock()
+func (replayGuard *ReplayGuard) ResetNonce(nonce string) {
+	replayGuard.mu.Lock()
+	delete(replayGuard.nonces, nonce)
+	replayGuard.mu.Unlock()
 }
 
 // ContainsToken 检查 token 是否已登记。
-func (g *ReplayGuard) ContainsToken(token string) bool {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	_, ok := g.tokens[token]
+func (replayGuard *ReplayGuard) ContainsToken(token string) bool {
+	replayGuard.mu.Lock()
+	defer replayGuard.mu.Unlock()
+	_, ok := replayGuard.tokens[token]
 	return ok
 }
 
 // pruneLocked 清理过期记录（调用方持锁）。
-func (g *ReplayGuard) pruneLocked() {
+func (replayGuard *ReplayGuard) pruneLocked() {
 	now := time.Now()
-	if now.Sub(g.lastPrune) < g.window {
+	if now.Sub(replayGuard.lastPrune) < replayGuard.window {
 		return
 	}
-	g.lastPrune = now
-	for k, exp := range g.nonces {
+	replayGuard.lastPrune = now
+	for key, exp := range replayGuard.nonces {
 		if now.After(exp) {
-			delete(g.nonces, k)
+			delete(replayGuard.nonces, key)
 		}
 	}
-	for k, exp := range g.tokens {
+	for key2, exp := range replayGuard.tokens {
 		if now.After(exp) {
-			delete(g.tokens, k)
+			delete(replayGuard.tokens, key2)
 		}
 	}
 }

@@ -80,12 +80,12 @@ func SendToISMNode(addr string, payload []byte) error {
 }
 
 // pushSSEMessage 以 Server-Sent Events 形式推送一条消息。
-func pushSSEMessage(w http.ResponseWriter, event string, data string) {
-	header := w.Header()
+func pushSSEMessage(writer2 http.ResponseWriter, event string, data string) {
+	header := writer2.Header()
 	header.Set("Content-Type", "text/event-stream")
 	header.Set("Cache-Control", "no-cache")
 	header.Set("Connection", "keep-alive")
-	writer := bufio.NewWriter(w)
+	writer := bufio.NewWriter(writer2)
 	if event != "" {
 		_, _ = writer.WriteString("event: " + event + "\n")
 	}
@@ -94,7 +94,7 @@ func pushSSEMessage(w http.ResponseWriter, event string, data string) {
 	}
 	_, _ = writer.WriteString("\n")
 	_ = writer.Flush()
-	if flusher, ok := w.(http.Flusher); ok {
+	if flusher, ok := writer2.(http.Flusher); ok {
 		flusher.Flush()
 	}
 }

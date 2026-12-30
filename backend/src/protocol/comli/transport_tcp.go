@@ -37,12 +37,12 @@ func newCOMLITCPConnHost(conn net.Conn) *comliTCPConnHost {
 }
 
 // readFrame 读取一帧 COMLI 数据（4 字节大端长度前缀）。
-func (h *comliTCPConnHost) readFrame() ([]byte, error) {
-	if h == nil || h.conn == nil {
+func (comliTCPConnHost2 *comliTCPConnHost) readFrame() ([]byte, error) {
+	if comliTCPConnHost2 == nil || comliTCPConnHost2.conn == nil {
 		return nil, errCOMLIShortRead
 	}
 	head := make([]byte, 4)
-	if _, err := io.ReadFull(h.conn, head); err != nil {
+	if _, err := io.ReadFull(comliTCPConnHost2.conn, head); err != nil {
 		return nil, err
 	}
 	length := int(binary.BigEndian.Uint32(head))
@@ -50,15 +50,15 @@ func (h *comliTCPConnHost) readFrame() ([]byte, error) {
 		return nil, errors.New("comli: invalid frame length")
 	}
 	payload := make([]byte, length)
-	if _, err := io.ReadFull(h.conn, payload); err != nil {
+	if _, err := io.ReadFull(comliTCPConnHost2.conn, payload); err != nil {
 		return nil, err
 	}
 	return payload, nil
 }
 
 // writeFrame 写出 COMLI 帧。
-func (h *comliTCPConnHost) writeFrame(payload []byte) error {
-	if h == nil || h.conn == nil {
+func (comliTCPConnHost2 *comliTCPConnHost) writeFrame(payload []byte) error {
+	if comliTCPConnHost2 == nil || comliTCPConnHost2.conn == nil {
 		return errCOMLIShortRead
 	}
 	if len(payload) > comliTCPMaxFrame {
@@ -69,12 +69,12 @@ func (h *comliTCPConnHost) writeFrame(payload []byte) error {
 	copy(buf[4:], payload)
 	written := 0
 	for written < len(buf) {
-		n, err := h.conn.Write(buf[written:])
-		written += n
+		value, err := comliTCPConnHost2.conn.Write(buf[written:])
+		written += value
 		if err != nil {
 			return err
 		}
-		if n == 0 {
+		if value == 0 {
 			return io.ErrShortWrite
 		}
 	}
@@ -82,20 +82,20 @@ func (h *comliTCPConnHost) writeFrame(payload []byte) error {
 }
 
 // setDeadline 设置读写截止时间。
-func (h *comliTCPConnHost) setDeadline(t time.Time) error {
-	if h == nil || h.conn == nil {
+func (comliTCPConnHost2 *comliTCPConnHost) setDeadline(timestamp time.Time) error {
+	if comliTCPConnHost2 == nil || comliTCPConnHost2.conn == nil {
 		return errCOMLIShortRead
 	}
-	_ = h.conn.SetDeadline(t)
+	_ = comliTCPConnHost2.conn.SetDeadline(timestamp)
 	return nil
 }
 
 // closeFrameConn 关闭底层连接。
-func (h *comliTCPConnHost) closeFrameConn() error {
-	if h == nil || h.conn == nil {
+func (comliTCPConnHost2 *comliTCPConnHost) closeFrameConn() error {
+	if comliTCPConnHost2 == nil || comliTCPConnHost2.conn == nil {
 		return nil
 	}
-	return h.conn.Close()
+	return comliTCPConnHost2.conn.Close()
 }
 
 // connectCOMLITCP 建立 COMLI TCP 连接。

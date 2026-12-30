@@ -10,11 +10,11 @@ import (
 
 // rtspGather 使用 deepch/vdk RTSP 客户端拉取远端摄像头码流，
 // 按帧写入录像器并投递给视频分析器，直到服务关闭或连接断开。
-func (v *VideoCtl) rtspGather() error {
-	v.mu.Lock()
-	url := strings.TrimSpace(v.URL)
-	closed := v.closed
-	v.mu.Unlock()
+func (videoCtl *VideoCtl) rtspGather() error {
+	videoCtl.mu.Lock()
+	url := strings.TrimSpace(videoCtl.URL)
+	closed := videoCtl.closed
+	videoCtl.mu.Unlock()
 	if closed {
 		return nil
 	}
@@ -35,7 +35,7 @@ func (v *VideoCtl) rtspGather() error {
 	// 读取 SDP 编解码参数并同步到控制块。
 	if codecs, cerr := cli.Streams(); cerr == nil && len(codecs) > 0 {
 		if name := codecName(codecs); name != "" {
-			v.updateAnalysisCodec(name)
+			videoCtl.updateAnalysisCodec(name)
 		}
 	}
 	var idx int64
@@ -43,7 +43,7 @@ func (v *VideoCtl) rtspGather() error {
 		select {
 		case <-closeChan:
 			return nil
-		case <-v.done:
+		case <-videoCtl.done:
 			return nil
 		default:
 		}
@@ -59,15 +59,15 @@ func (v *VideoCtl) rtspGather() error {
 			idx++
 			pts = idx * 40
 		}
-		v.mu.Lock()
-		v.lastFrame = append(v.lastFrame[:0], pkt.Data...)
-		v.mu.Unlock()
-		if _, err := v.RecordWrite(pkt.Data, pts, pts, pkt.IsKeyFrame); err != nil {
+		videoCtl.mu.Lock()
+		videoCtl.lastFrame = append(videoCtl.lastFrame[:0], pkt.Data...)
+		videoCtl.mu.Unlock()
+		if _, err := videoCtl.RecordWrite(pkt.Data, pts, pts, pkt.IsKeyFrame); err != nil {
 			return err
 		}
-		v.mu.Lock()
-		sink := v.analyzer
-		v.mu.Unlock()
+		videoCtl.mu.Lock()
+		sink := videoCtl.analyzer
+		videoCtl.mu.Unlock()
 		if sink != nil {
 			sink.Submit(pkt.Data, pts)
 		}
@@ -76,12 +76,12 @@ func (v *VideoCtl) rtspGather() error {
 
 // codecName 从 vdk 解码参数提取标准编码名（h264/h265/aac）。
 func codecName(codecs []av.CodecData) string {
-	for _, c := range codecs {
-		if c == nil {
+	for _, value := range codecs {
+		if value == nil {
 			continue
 		}
-		if c.Type().IsVideo() {
-			return strings.ToLower(c.Type().String())
+		if value.Type().IsVideo() {
+			return strings.ToLower(value.Type().String())
 		}
 	}
 	if len(codecs) > 0 && codecs[0] != nil {

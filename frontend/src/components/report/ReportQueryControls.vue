@@ -65,7 +65,7 @@
                                       </template>
                                       <template v-else>
                                         <template v-if="'year'===value.periodType">
-                                          <a-date-picker :value="periodDateValue" :open="yearPickerOpen" mode="year" format="YYYY" @openChange="(event2309) => { yearPickerOpen=event2309; }" @panelChange="changeYear">
+                                          <a-date-picker :value="periodDateValue" :open="yearPickerOpen" mode="year" format="YYYY" @openChange="(openChangeEvent) => { yearPickerOpen=openChangeEvent; }" @panelChange="changeYear">
                                           </a-date-picker>
                                         </template>
                                         <template v-else>
@@ -84,15 +84,15 @@
                                     </a-date-picker>
                                   </template>
                                   <template v-if="'shift'===value.periodType&&'custom'===value.shiftName">
-                                    <a-time-picker :value="shiftStartValue" format="HH:mm" @change="(event2311) => (changeShiftTime('start',event2311))">
+                                    <a-time-picker :value="shiftStartValue" format="HH:mm" @change="(changeEvent) => (changeShiftTime('start',changeEvent))">
                                     </a-time-picker>
-                                    <a-time-picker :value="shiftEndValue" format="HH:mm" @change="(event2313) => (changeShiftTime('end',event2313))">
+                                    <a-time-picker :value="shiftEndValue" format="HH:mm" @change="(changeEvent2) => (changeShiftTime('end',changeEvent2))">
                                     </a-time-picker>
                                   </template>
                                   <template v-else>
                                   </template>
                                   <template v-if="'custom'!==value.periodType">
-                                    <a-select :value="Number(value.periodOffset)||0" :aria-label="$t('customReport.periodOffset')" @change="(event2315) => (emitValue({periodOffset:event2315}))">
+                                    <a-select :value="Number(value.periodOffset)||0" :aria-label="$t('customReport.periodOffset')" @change="(changeEvent3) => (emitValue({periodOffset:changeEvent3}))">
                                       <a-select-option value="0">
                                         {{ $t("customReport.periodCurrentPeriod") }}</a-select-option>
                                         <a-select-option :value="-1">
@@ -132,29 +132,28 @@
                                   </div>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_2164 from "@/utils/modules/ade3.js";
-import * as module_2165 from "@/utils/modules/3835.js";
-import * as module_2166 from "@/utils/runtime/c7eb.js";
-import * as module_2167 from "@/utils/runtime/1da1.js";
-import * as module_2168 from "@/constants/modules/5530.js";
-import * as module_2169 from "@/constants/modules/c1df.js";
-import * as module_2171 from "@/constants/modules/600d.js";
-import * as module_2176 from "@/utils/modules/2877.js";
-import * as __inline_1b6d from "@/constants/modules/1b6d.js";
-const local2170 = __interopDefault(module_2169);
-function fn2172(param2195) {
-  return Array.isArray(param2195) ? param2195.filter(Boolean) : String(param2195 || "").split(/[,\n]/).map(function (param2197) {
-    return param2197.trim();
+<script>import { interopDefault } from "@/utils/runtime.js";
+import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
+import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as moment from "@/constants/modules/moment.js";
+import * as monitorApi from "@/api/services/monitorApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(moment);
+function isArrayResult(filterValue) {
+  return Array.isArray(filterValue) ? filterValue.filter(Boolean) : String(filterValue || "").split(/[,\n]/).map(function (item) {
+    return item.trim();
   }).filter(Boolean);
 }
-function fn2173(param2199) {
-  return (Array.isArray(param2199) ? param2199 : []).map(function (param2201) {
-    var local2202 = fn2173(param2201.children),
-      local2203 = Number(param2201.value && param2201.value.type) === 1;
-    return module_2168.a(module_2168.a({}, param2201), {}, {
-      disabled: !local2203,
-      children: local2202
+function extendsHelperResult(itemValue) {
+  return (Array.isArray(itemValue) ? itemValue : []).map(function (item2) {
+    var computedValue2 = extendsHelperResult(item2.children),
+      computedValue3 = Number(item2.value && item2.value.type) === 1;
+    return extendsHelper(extendsHelper({}, item2), {}, {
+      disabled: !computedValue3,
+      children: computedValue2
     });
   });
 }
@@ -197,25 +196,25 @@ export default {
       return String(this.dataset || "").startsWith("external:");
     },
     deviceUuids: function () {
-      return fn2172(this.value.deviceUuids || this.value.deviceUuidsText);
+      return isArrayResult(this.value.deviceUuids || this.value.deviceUuidsText);
     },
     dataUuids: function () {
-      return fn2172(this.value.dataUuids || this.value.dataUuidsText);
+      return isArrayResult(this.value.dataUuids || this.value.dataUuidsText);
     },
     rangePickerValue: function () {
-      var local2207 = this.value.startTime ? local2170.a(this.value.startTime) : null,
-        local2208 = this.value.endTime ? local2170.a(this.value.endTime) : null;
-      return local2207 && local2208 && local2207.isValid() && local2208.isValid() ? [local2207, local2208] : [];
+      var selectedValue = this.value.startTime ? computedValue.a(this.value.startTime) : null,
+        selectedValue2 = this.value.endTime ? computedValue.a(this.value.endTime) : null;
+      return selectedValue && selectedValue2 && selectedValue.isValid() && selectedValue2.isValid() ? [selectedValue, selectedValue2] : [];
     },
     periodDateValue: function () {
-      var local2211 = this.value.periodDate ? local2170.a(this.value.periodDate) : local2170.a();
-      return local2211.isValid() ? local2211 : null;
+      var selectedValue3 = this.value.periodDate ? computedValue.a(this.value.periodDate) : computedValue.a();
+      return selectedValue3.isValid() ? selectedValue3 : null;
     },
     shiftStartValue: function () {
-      return this.value.shift && this.value.shift.start ? local2170.a(this.value.shift.start, "HH:mm") : null;
+      return this.value.shift && this.value.shift.start ? computedValue.a(this.value.shift.start, "HH:mm") : null;
     },
     shiftEndValue: function () {
-      return this.value.shift && this.value.shift.end ? local2170.a(this.value.shift.end, "HH:mm") : null;
+      return this.value.shift && this.value.shift.end ? computedValue.a(this.value.shift.end, "HH:mm") : null;
     }
   },
   watch: {
@@ -224,8 +223,8 @@ export default {
     },
     "value.deviceUuids": {
       deep: true,
-      handler: function (param2213, param2214) {
-        JSON.stringify(param2213 || []) !== JSON.stringify(param2214 || []) && this.loadDataPoints(fn2172(param2213), this.dataUuids);
+      handler: function (currentValue, fieldValue) {
+        JSON.stringify(currentValue || []) !== JSON.stringify(fieldValue || []) && this.loadDataPoints(isArrayResult(currentValue), this.dataUuids);
       }
     }
   },
@@ -236,175 +235,175 @@ export default {
     this.requestGeneration += 1;
   },
   methods: {
-    emitValue: function (param2217) {
-      this.$emit("input", module_2168.a(module_2168.a({}, this.value), param2217));
+    emitValue: function (entryValue) {
+      this.$emit("input", extendsHelper(extendsHelper({}, this.value), entryValue));
     },
     loadDevices: function () {
-      var vm2219 = this;
-      return module_2167.a(module_2166.a().mark(function fn2221() {
-        var local2222, local2223;
-        return module_2166.a().wrap(function (param2227) {
-          for (;;) switch (param2227.prev = param2227.next) {
+      var componentInstance = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        var localValue, localValue2;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return vm2219.devicesLoading = true, param2227.prev = 1, param2227.next = 4, module_2171.j();
+              return componentInstance.devicesLoading = true, prevValue.prev = 1, prevValue.next = 4, monitorApi.monitorTree();
             case 4:
-              if (local2222 = param2227.sent, (local2223 = local2222 && local2222.data) && Number(local2223.code) === 0) {
-                param2227.next = 8;
+              if (localValue = prevValue.sent, (localValue2 = localValue && localValue.data) && Number(localValue2.code) === 0) {
+                prevValue.next = 8;
                 break;
               }
-              throw new Error(vm2219.$t("customReport.operationFailed"));
+              throw new Error(componentInstance.$t("customReport.operationFailed"));
             case 8:
-              return vm2219.deviceTree = fn2173(local2223.list), param2227.next = 11, vm2219.loadDataPoints(vm2219.deviceUuids, vm2219.dataUuids);
+              return componentInstance.deviceTree = extendsHelperResult(localValue2.list), prevValue.next = 11, componentInstance.loadDataPoints(componentInstance.deviceUuids, componentInstance.dataUuids);
             case 11:
-              param2227.next = 16;
+              prevValue.next = 16;
               break;
             case 13:
-              param2227.prev = 13;
-              param2227.t0 = param2227.catch(1);
-              vm2219.$message.error(param2227.t0.message || vm2219.$t("customReport.operationFailed"));
+              prevValue.prev = 13;
+              prevValue.t0 = prevValue.catch(1);
+              componentInstance.$message.error(prevValue.t0.message || componentInstance.$t("customReport.operationFailed"));
             case 16:
-              return param2227.prev = 16, vm2219.devicesLoading = false, param2227.finish(16);
+              return prevValue.prev = 16, componentInstance.devicesLoading = false, prevValue.finish(16);
             case 19:
             case "end":
-              return param2227.stop();
+              return prevValue.stop();
           }
-        }, fn2221, null, [[1, 13, 16, 19]]);
+        }, resolveValue, null, [[1, 13, 16, 19]]);
       }))();
     },
-    loadDataPoints: function (param2229) {
-      var local2230 = arguments,
-        vm2231 = this;
-      return module_2167.a(module_2166.a().mark(function fn2235() {
-        var local2236, local2237, local2238, local2239, local2240, local2241, local2242;
-        return module_2166.a().wrap(function (param2251) {
-          for (;;) switch (param2251.prev = param2251.next) {
+    loadDataPoints: function (lengthValue) {
+      var localValue3 = arguments,
+        componentInstance2 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
+        var localValue4, localValue5, localValue6, localValue7, localValue8, localValue9, localValue10;
+        return regeneratorRuntime.a().wrap(function (prevValue2) {
+          for (;;) switch (prevValue2.prev = prevValue2.next) {
             case 0:
-              if (local2236 = local2230.length > 1 && void 0 !== local2230[1] ? local2230[1] : [], (["history", "realtime"].includes(vm2231.dataset) || String(vm2231.dataset || "").startsWith("fill:")) && param2229.length) {
-                param2251.next = 6;
+              if (localValue4 = localValue3.length > 1 && void 0 !== localValue3[1] ? localValue3[1] : [], (["history", "realtime"].includes(componentInstance2.dataset) || String(componentInstance2.dataset || "").startsWith("fill:")) && lengthValue.length) {
+                prevValue2.next = 6;
                 break;
               }
-              return vm2231.requestGeneration += 1, vm2231.dataPoints = [], vm2231.pointsLoading = false, param2251.abrupt("return");
+              return componentInstance2.requestGeneration += 1, componentInstance2.dataPoints = [], componentInstance2.pointsLoading = false, prevValue2.abrupt("return");
             case 6:
-              return local2237 = ++vm2231.requestGeneration, vm2231.dataPoints = [], vm2231.pointsLoading = true, param2251.prev = 9, param2251.next = 12, module_2171.b({
-                SelectDevice: param2229,
+              return localValue5 = ++componentInstance2.requestGeneration, componentInstance2.dataPoints = [], componentInstance2.pointsLoading = true, prevValue2.prev = 9, prevValue2.next = 12, monitorApi.getDeviceModelDataList({
+                SelectDevice: lengthValue,
                 getType: 2
               });
             case 12:
-              if (local2238 = param2251.sent, (local2239 = local2238 && local2238.data) && Number(local2239.code) === 0) {
-                param2251.next = 16;
+              if (localValue6 = prevValue2.sent, (localValue7 = localValue6 && localValue6.data) && Number(localValue7.code) === 0) {
+                prevValue2.next = 16;
                 break;
               }
-              throw new Error(vm2231.$t("customReport.operationFailed"));
+              throw new Error(componentInstance2.$t("customReport.operationFailed"));
             case 16:
-              if (local2240 = [], (local2239.list || []).forEach(function (param2253) {
-                (param2253.DataList || []).forEach(function (param2255) {
-                  var local2256 = param2255.uuid || param2255.Uuid;
-                  local2256 && local2240.push({
-                    uuid: local2256,
-                    label: "".concat(param2253.lable || param2253.label || vm2231.$t("customReport.queryDevice"), " / ").concat(param2255.name || param2255.Name || vm2231.$t("customReport.unnamedDataPoint"))
+              if (localValue8 = [], (localValue7.list || []).forEach(function (item3) {
+                (item3.DataList || []).forEach(function (item4) {
+                  var selectedValue4 = item4.uuid || item4.Uuid;
+                  selectedValue4 && localValue8.push({
+                    uuid: selectedValue4,
+                    label: "".concat(item3.lable || item3.label || componentInstance2.$t("customReport.queryDevice"), " / ").concat(item4.name || item4.Name || componentInstance2.$t("customReport.unnamedDataPoint"))
                   });
                 });
-              }), local2237 === vm2231.requestGeneration) {
-                param2251.next = 21;
+              }), localValue5 === componentInstance2.requestGeneration) {
+                prevValue2.next = 21;
                 break;
               }
-              return param2251.abrupt("return");
+              return prevValue2.abrupt("return");
             case 21:
-              local2241 = new Set();
-              vm2231.dataPoints = local2240.filter(function (param2259) {
-                return !local2241.has(param2259.uuid) && (local2241.add(param2259.uuid), true);
+              localValue9 = new Set();
+              componentInstance2.dataPoints = localValue8.filter(function (item5) {
+                return !localValue9.has(item5.uuid) && (localValue9.add(item5.uuid), true);
               });
-              local2242 = new Set(vm2231.dataPoints.map(function (param2261) {
-                return param2261.uuid;
+              localValue10 = new Set(componentInstance2.dataPoints.map(function (item6) {
+                return item6.uuid;
               }));
-              vm2231.emitValue({
-                dataUuids: local2236.filter(function (param2263) {
-                  return local2242.has(param2263);
+              componentInstance2.emitValue({
+                dataUuids: localValue4.filter(function (item7) {
+                  return localValue10.has(item7);
                 })
               });
-              param2251.next = 30;
+              prevValue2.next = 30;
               break;
             case 27:
-              param2251.prev = 27;
-              param2251.t0 = param2251.catch(9);
-              local2237 === vm2231.requestGeneration && (vm2231.dataPoints = [], vm2231.$message.error(param2251.t0.message || vm2231.$t("customReport.operationFailed")));
+              prevValue2.prev = 27;
+              prevValue2.t0 = prevValue2.catch(9);
+              localValue5 === componentInstance2.requestGeneration && (componentInstance2.dataPoints = [], componentInstance2.$message.error(prevValue2.t0.message || componentInstance2.$t("customReport.operationFailed")));
             case 30:
-              return param2251.prev = 30, local2237 === vm2231.requestGeneration && (vm2231.pointsLoading = false), param2251.finish(30);
+              return prevValue2.prev = 30, localValue5 === componentInstance2.requestGeneration && (componentInstance2.pointsLoading = false), prevValue2.finish(30);
             case 33:
             case "end":
-              return param2251.stop();
+              return prevValue2.stop();
           }
-        }, fn2235, null, [[9, 27, 30, 33]]);
+        }, resolveValue2, null, [[9, 27, 30, 33]]);
       }))();
     },
-    changeDevices: function (param2265) {
-      var local2266 = fn2172(param2265);
+    changeDevices: function (dataValue) {
+      var computedValue4 = isArrayResult(dataValue);
       this.emitValue({
-        deviceUuids: local2266,
+        deviceUuids: computedValue4,
         dataUuids: []
       });
-      this.loadDataPoints(local2266, []);
+      this.loadDataPoints(computedValue4, []);
     },
-    changeDataPoints: function (param2269) {
+    changeDataPoints: function (optionValue) {
       this.emitValue({
-        dataUuids: fn2172(param2269)
+        dataUuids: isArrayResult(optionValue)
       });
     },
-    changeRange: function (param2271) {
-      if ("custom" !== param2271 || this.value.startTime) this.emitValue({
-        range: param2271,
-        startTime: "custom" === param2271 ? this.value.startTime : "",
-        endTime: "custom" === param2271 ? this.value.endTime : ""
+    changeRange: function (inputValue) {
+      if ("custom" !== inputValue || this.value.startTime) this.emitValue({
+        range: inputValue,
+        startTime: "custom" === inputValue ? this.value.startTime : "",
+        endTime: "custom" === inputValue ? this.value.endTime : ""
       });else {
-        var local2272 = local2170.a();
+        var resolvedValue = computedValue.a();
         this.emitValue({
-          range: param2271,
-          startTime: local2272.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
-          endTime: local2272.format("YYYY-MM-DD HH:mm:ss")
+          range: inputValue,
+          startTime: resolvedValue.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
+          endTime: resolvedValue.format("YYYY-MM-DD HH:mm:ss")
         });
       }
     },
-    changeCustomRange: function (param2275) {
-      var local2276 = param2275 || [],
-        local2277 = module_2165.a(local2276, 2),
-        local2278 = local2277[0],
-        local2279 = local2277[1];
+    changeCustomRange: function (resultValue) {
+      var selectedValue5 = resultValue || [],
+        computedValue5 = slicedToArray(selectedValue5, 2),
+        memberValue = computedValue5[0],
+        memberValue2 = computedValue5[1];
       this.emitValue({
         periodType: "custom",
         range: "custom",
-        startTime: local2278 ? local2278.format("YYYY-MM-DD HH:mm:ss") : "",
-        endTime: local2279 ? local2279.format("YYYY-MM-DD HH:mm:ss") : ""
+        startTime: memberValue ? memberValue.format("YYYY-MM-DD HH:mm:ss") : "",
+        endTime: memberValue2 ? memberValue2.format("YYYY-MM-DD HH:mm:ss") : ""
       });
     },
-    changePeriodType: function (param2285) {
-      var local2286 = local2170.a();
-      "custom" !== param2285 || this.value.startTime ? this.emitValue({
-        periodType: param2285,
-        periodDate: this.value.periodDate || local2286.format("YYYY-MM-DD"),
+    changePeriodType: function (cellValue) {
+      var resolvedValue2 = computedValue.a();
+      "custom" !== cellValue || this.value.startTime ? this.emitValue({
+        periodType: cellValue,
+        periodDate: this.value.periodDate || resolvedValue2.format("YYYY-MM-DD"),
         shiftName: this.value.shiftName || "day",
         shift: this.value.shift || {
           start: "08:00",
           end: "20:00"
         }
       }) : this.emitValue({
-        periodType: param2285,
-        startTime: local2286.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
-        endTime: local2286.format("YYYY-MM-DD HH:mm:ss")
+        periodType: cellValue,
+        startTime: resolvedValue2.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
+        endTime: resolvedValue2.format("YYYY-MM-DD HH:mm:ss")
       });
     },
-    changePeriodDate: function (param2289) {
-      param2289 && this.emitValue({
-        periodDate: param2289.format("YYYY-MM-DD")
+    changePeriodDate: function (formatValue) {
+      formatValue && this.emitValue({
+        periodDate: formatValue.format("YYYY-MM-DD")
       });
     },
-    changeYear: function (param2291) {
+    changeYear: function (rowValue) {
       this.yearPickerOpen = false;
-      this.changePeriodDate(param2291);
+      this.changePeriodDate(rowValue);
     },
-    changeShift: function (param2293) {
+    changeShift: function (payloadValue) {
       this.emitValue({
-        shiftName: param2293,
-        shift: "custom" === param2293 ? this.value.shift || {
+        shiftName: payloadValue,
+        shift: "custom" === payloadValue ? this.value.shift || {
           start: "08:00",
           end: "20:00"
         } : {
@@ -416,22 +415,22 @@ export default {
             start: "20:00",
             end: "08:00"
           }
-        }[param2293]
+        }[payloadValue]
       });
     },
-    changeShiftTime: function (param2295, param2296) {
-      param2296 && this.emitValue({
-        shift: module_2168.a(module_2168.a({}, this.value.shift || {}), {}, module_2164.a({}, param2295, param2296.format("HH:mm")))
+    changeShiftTime: function (valueA, formatValue2) {
+      formatValue2 && this.emitValue({
+        shift: extendsHelper(extendsHelper({}, this.value.shift || {}), {}, objectSpread({}, valueA, formatValue2.format("HH:mm")))
       });
     },
-    changeLimit: function (param2299) {
+    changeLimit: function (valueB) {
       this.emitValue({
-        limit: Number(param2299) || 200
+        limit: Number(valueB) || 200
       });
     },
-    changeSampleInterval: function (param2301) {
+    changeSampleInterval: function (valueC) {
       this.emitValue({
-        sampleIntervalSeconds: Number(param2301) || 0
+        sampleIntervalSeconds: Number(valueC) || 0
       });
     }
   }

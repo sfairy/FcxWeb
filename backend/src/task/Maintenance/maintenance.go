@@ -29,8 +29,8 @@ func MaintenancePthread() {
 	maintenanceOnce.Do(func() {
 		go func() {
 			defer func() {
-				if r := recover(); r != nil {
-					log.Printf("[Maintenance] 调度线程异常退出: %v", r)
+				if value := recover(); value != nil {
+					log.Printf("[Maintenance] 调度线程异常退出: %v", value)
 				}
 			}()
 			ticker := time.NewTicker(time.Hour)
@@ -213,36 +213,36 @@ func maintenanceAddDate(base time.Time, value int, unit string) time.Time {
 }
 
 // parsePlanDate 解析计划日期（yyyy-MM-dd 或完整 RFC3339）。
-func parsePlanDate(s string) (time.Time, bool) {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func parsePlanDate(text string) (time.Time, bool) {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return time.Time{}, false
 	}
 	layouts := []string{"2006-01-02", time.RFC3339, "2006-01-02 15:04:05"}
-	for _, l := range layouts {
-		if t, err := time.ParseInLocation(l, s, time.Local); err == nil {
-			return t, true
+	for _, value := range layouts {
+		if timestamp, err := time.ParseInLocation(value, text, time.Local); err == nil {
+			return timestamp, true
 		}
 	}
 	return time.Time{}, false
 }
 
 // parseStringList 解析 JSON 数组或逗号分隔字符串为切片。
-func parseStringList(s string) []string {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func parseStringList(text string) []string {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return nil
 	}
 	var arr []string
-	if strings.HasPrefix(s, "[") {
-		if err := json.Unmarshal([]byte(s), &arr); err == nil {
+	if strings.HasPrefix(text, "[") {
+		if err := json.Unmarshal([]byte(text), &arr); err == nil {
 			return uniqueStrings(arr)
 		}
 	}
-	s = strings.ReplaceAll(s, "，", ",")
-	for _, p := range strings.Split(s, ",") {
-		if p = strings.TrimSpace(p); p != "" {
-			arr = append(arr, p)
+	text = strings.ReplaceAll(text, "，", ",")
+	for _, value := range strings.Split(text, ",") {
+		if value = strings.TrimSpace(value); value != "" {
+			arr = append(arr, value)
 		}
 	}
 	return uniqueStrings(arr)
@@ -266,13 +266,13 @@ func planDevices(plan *models.MaintenancePlan) ([]string, []string) {
 func uniqueStrings(list []string) []string {
 	seen := make(map[string]bool, len(list))
 	out := make([]string, 0, len(list))
-	for _, s := range list {
-		s = strings.TrimSpace(s)
-		if s == "" || seen[s] {
+	for _, value := range list {
+		value = strings.TrimSpace(value)
+		if value == "" || seen[value] {
 			continue
 		}
-		seen[s] = true
-		out = append(out, s)
+		seen[value] = true
+		out = append(out, value)
 	}
 	return out
 }

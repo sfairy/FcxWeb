@@ -66,8 +66,8 @@ func runCustomDataDeal() {
 	}
 	cancel, ch := common.SubscribeRealData("DealWithCustomData", nil)
 	defer cancel()
-	c := &CustomDataCtl{}
-	if err := c.Initctl(); err != nil {
+	customDataCtl := &CustomDataCtl{}
+	if err := customDataCtl.Initctl(); err != nil {
 		log.Printf("[DealWithCustomData] 初始化失败: %v", err)
 	}
 	ticker := time.NewTicker(delay)
@@ -84,12 +84,12 @@ func runCustomDataDeal() {
 			if len(changed) == 0 {
 				continue
 			}
-			if err := c.runOnce(context.Background()); err != nil {
+			if err := customDataCtl.runOnce(context.Background()); err != nil {
 				log.Printf("[DealWithCustomData] 计算失败: %v", err)
 				continue
 			}
 			persistCustomDataPoints(changed)
-			if err := c.DealWithCustomAlarmData(context.Background()); err != nil {
+			if err := customDataCtl.DealWithCustomAlarmData(context.Background()); err != nil {
 				log.Printf("[DealWithCustomData] 报警处理失败: %v", err)
 			}
 		}
@@ -105,8 +105,8 @@ func drainCustomDataChanges(ch <-chan map[string]common.PointValue) map[string]c
 			if !ok {
 				return changed
 			}
-			for k, v := range batch {
-				changed[k] = v
+			for key, value := range batch {
+				changed[key] = value
 			}
 		default:
 			return changed
@@ -149,6 +149,6 @@ func customDataPointKey(deviceUUID, dataUUID string) string {
 
 // customDataNumeric 宽松解析自定义数据当前值。
 func customDataNumeric(value string) float64 {
-	v, _ := strconv.ParseFloat(value, 64)
-	return v
+	number, _ := strconv.ParseFloat(value, 64)
+	return number
 }

@@ -43,92 +43,92 @@ func NewStateTracker() *StateTracker {
 const maxObservationsPerTrack = 64
 
 // ObserveConfiguredFrame 依据规则配置观测一帧检测结果，返回本次触发的规则名。
-func (t *StateTracker) ObserveConfiguredFrame(dets []Detection, rules []AnalysisRule, pts int64) []string {
-	t.mu.Lock()
-	defer t.mu.Unlock()
+func (stateTracker *StateTracker) ObserveConfiguredFrame(dets []Detection, rules []AnalysisRule, pts int64) []string {
+	stateTracker.mu.Lock()
+	defer stateTracker.mu.Unlock()
 	now := time.Now()
-	t.last = now
-	for _, d := range dets {
-		id := d.TrackID
+	stateTracker.last = now
+	for _, value := range dets {
+		id := value.TrackID
 		if id == 0 {
-			id = d.Class + 1
+			id = value.Class + 1
 		}
-		list := append(t.obs[id], Observation{
+		list := append(stateTracker.obs[id], Observation{
 			TrackID: id,
-			Class:   d.Class,
-			X:       d.X,
-			Y:       d.Y,
-			W:       d.W,
-			H:       d.H,
-			Score:   d.Score,
+			Class:   value.Class,
+			X:       value.X,
+			Y:       value.Y,
+			W:       value.W,
+			H:       value.H,
+			Score:   value.Score,
 			At:      now,
 		})
 		if len(list) > maxObservationsPerTrack {
 			list = list[len(list)-maxObservationsPerTrack:]
 		}
-		t.obs[id] = list
+		stateTracker.obs[id] = list
 	}
 	var fired []string
-	for _, r := range rules {
-		if !r.Enabled {
+	for _, value2 := range rules {
+		if !value2.Enabled {
 			continue
 		}
-		if hits := matchRule(dets, r); len(hits) > 0 {
-			t.counts[r.Name] += len(hits)
-			if r.Duration <= 0 || t.counts[r.Name] >= r.Duration {
-				fired = append(fired, r.Name)
-				t.counts[r.Name] = 0
+		if hits := matchRule(dets, value2); len(hits) > 0 {
+			stateTracker.counts[value2.Name] += len(hits)
+			if value2.Duration <= 0 || stateTracker.counts[value2.Name] >= value2.Duration {
+				fired = append(fired, value2.Name)
+				stateTracker.counts[value2.Name] = 0
 			}
 		} else {
-			t.counts[r.Name] = 0
+			stateTracker.counts[value2.Name] = 0
 		}
 	}
 	return fired
 }
 
 // ObserveConfigured 批量观测目标轨迹，返回各规则当前累计命中数。
-func (t *StateTracker) ObserveConfigured(observations []Observation) map[string]int {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	for _, o := range observations {
-		list := append(t.obs[o.TrackID], o)
+func (stateTracker *StateTracker) ObserveConfigured(observations []Observation) map[string]int {
+	stateTracker.mu.Lock()
+	defer stateTracker.mu.Unlock()
+	for _, value := range observations {
+		list := append(stateTracker.obs[value.TrackID], value)
 		if len(list) > maxObservationsPerTrack {
 			list = list[len(list)-maxObservationsPerTrack:]
 		}
-		t.obs[o.TrackID] = list
+		stateTracker.obs[value.TrackID] = list
 	}
-	out := make(map[string]int, len(t.counts))
-	for k, v := range t.counts {
-		out[k] = v
+	out := make(map[string]int, len(stateTracker.counts))
+	for key, value2 := range stateTracker.counts {
+		out[key] = value2
 	}
 	return out
 }
 
 // ResetObservations 重置全部观测记录与规则计数。
-func (t *StateTracker) ResetObservations() {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	t.obs = map[int][]Observation{}
-	t.counts = map[string]int{}
-	t.last = time.Now()
+func (stateTracker *StateTracker) ResetObservations() {
+	stateTracker.mu.Lock()
+	defer stateTracker.mu.Unlock()
+	stateTracker.obs = map[int][]Observation{}
+	stateTracker.counts = map[string]int{}
+	stateTracker.last = time.Now()
 }
 
 // Clear 清理存活时长超过 olderThan 的目标观测记录。
-func (t *StateTracker) Clear(olderThan time.Duration) {
-	t.mu.Lock()
-	defer t.mu.Unlock()
+func (stateTracker *StateTracker) Clear(olderThan time.Duration) {
+	stateTracker.mu.Lock()
+	defer stateTracker.mu.Unlock()
 	cutoff := time.Now().Add(-olderThan)
-	for id, list := range t.obs {
+	for id, list := range stateTracker.obs {
 		keep := list[:0]
-		for _, o := range list {
-			if o.At.After(cutoff) {
-				keep = append(keep, o)
+		for _, value := range list {
+			if value.At.After(cutoff) {
+				keep = append(keep, value)
 			}
 		}
 		if len(keep) == 0 {
-			delete(t.obs, id)
+			delete(stateTracker.obs, id)
 			continue
 		}
-		t.obs[id] = keep
+		stateTracker.obs[id] = keep
 	}
 }

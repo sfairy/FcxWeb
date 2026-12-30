@@ -15,75 +15,75 @@ type StaticDataController struct {
 }
 
 // AddStaticData 新增静态数据
-func (c *StaticDataController) AddStaticData() {
-	var d models.StaticData
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (staticDataController *StaticDataController) AddStaticData() {
+	var staticData models.StaticData
+	if err := json.Unmarshal(staticDataController.Ctx.Input.RequestBody, &staticData); err != nil {
+		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		staticDataController.ServeJSON()
 		return
 	}
-	d.ID = 0
-	if d.Uuid == "" {
-		d.Uuid = models.RandString(16)
+	staticData.ID = 0
+	if staticData.Uuid == "" {
+		staticData.Uuid = models.RandString(16)
 	}
-	if err := models.StaticDataAdd(&d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := models.StaticDataAdd(&staticData); err != nil {
+		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		staticDataController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": d}
-	c.ServeJSON()
+	staticDataController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": staticData}
+	staticDataController.ServeJSON()
 }
 
 // DelStaticData 删除静态数据
-func (c *StaticDataController) DelStaticData() {
-	id, _ := c.GetInt("id")
+func (staticDataController *StaticDataController) DelStaticData() {
+	id, _ := staticDataController.GetInt("id")
 	if id <= 0 {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
-		c.ServeJSON()
+		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
+		staticDataController.ServeJSON()
 		return
 	}
 	if err := models.StaticDataDel(uint(id)); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		staticDataController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	staticDataController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	staticDataController.ServeJSON()
 }
 
 // EditStaticData 编辑静态数据
-func (c *StaticDataController) EditStaticData() {
-	var d models.StaticData
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (staticDataController *StaticDataController) EditStaticData() {
+	var staticData models.StaticData
+	if err := json.Unmarshal(staticDataController.Ctx.Input.RequestBody, &staticData); err != nil {
+		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		staticDataController.ServeJSON()
 		return
 	}
-	if d.ID == 0 {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
-		c.ServeJSON()
+	if staticData.ID == 0 {
+		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
+		staticDataController.ServeJSON()
 		return
 	}
-	if err := models.StaticDataEdit(&d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := models.StaticDataEdit(&staticData); err != nil {
+		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		staticDataController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": d}
-	c.ServeJSON()
+	staticDataController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": staticData}
+	staticDataController.ServeJSON()
 }
 
 // StaticDataList 分页查询静态数据列表
-func (c *StaticDataController) StaticDataList() {
-	page, _ := c.GetInt("page", 1)
-	size, _ := c.GetInt("size", 20)
-	list, total, err := models.StaticDataList(page, size, c.GetString("project_uuid"))
+func (staticDataController *StaticDataController) StaticDataList() {
+	page, _ := staticDataController.GetInt("page", 1)
+	size, _ := staticDataController.GetInt("size", 20)
+	list, total, err := models.StaticDataList(page, size, staticDataController.GetString("project_uuid"))
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		staticDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		staticDataController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
-	c.ServeJSON()
+	staticDataController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	staticDataController.ServeJSON()
 }

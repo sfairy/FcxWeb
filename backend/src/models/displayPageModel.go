@@ -23,11 +23,11 @@ const (
 // 早期库无该列（页签顺序仅靠 created_at 推断），此处用 ALTER TABLE 补默认 0。
 func ensureDisplayModelLayerSortOrder() error {
 	db := ensureDB()
-	var n int64
-	if err := db.Raw("SELECT COUNT(*) FROM pragma_table_info('display_model_layer') WHERE name = 'sort_order'").Scan(&n).Error; err != nil {
+	var count int64
+	if err := db.Raw("SELECT COUNT(*) FROM pragma_table_info('display_model_layer') WHERE name = 'sort_order'").Scan(&count).Error; err != nil {
 		return err
 	}
-	if n > 0 {
+	if count > 0 {
 		return nil
 	}
 	if err := db.Exec("ALTER TABLE display_model_layer ADD COLUMN sort_order INTEGER NOT NULL DEFAULT 0").Error; err != nil {
@@ -58,81 +58,81 @@ func nextDisplayModelPageSortOrder(modelId string) (int, error) {
 
 // DisplayModelPageAdd 在指定组态模型下新增页签（图层）：
 // 补齐 page_id / sort_order，未指定 page_id 时用随机串；首页标志置 0。
-func DisplayModelPageAdd(l *DisplayModelLayer) error {
-	if l == nil {
+func DisplayModelPageAdd(displayModelLayer *DisplayModelLayer) error {
+	if displayModelLayer == nil {
 		return errors.New("组态页签为空")
 	}
 	if err := ensureDisplayModelLayerSortOrder(); err != nil {
 		return err
 	}
-	l.PageName = strings.Join(strings.Fields(l.PageName), " ")
-	if strings.TrimSpace(l.PageName) == "" {
+	displayModelLayer.PageName = strings.Join(strings.Fields(displayModelLayer.PageName), " ")
+	if strings.TrimSpace(displayModelLayer.PageName) == "" {
 		return errors.New("组态页签名称不能为空")
 	}
-	if strings.TrimSpace(l.ModelId) == "" {
+	if strings.TrimSpace(displayModelLayer.ModelId) == "" {
 		return errors.New("组态页签缺少 model_id")
 	}
-	if strings.TrimSpace(l.PageId) == "" {
-		l.PageId = RandString(16)
+	if strings.TrimSpace(displayModelLayer.PageId) == "" {
+		displayModelLayer.PageId = RandString(16)
 	}
-	l.IsHome = displayModelPageHomeNo
-	if l.SortOrder == 0 {
-		order, err := nextDisplayModelPageSortOrder(l.ModelId)
+	displayModelLayer.IsHome = displayModelPageHomeNo
+	if displayModelLayer.SortOrder == 0 {
+		order, err := nextDisplayModelPageSortOrder(displayModelLayer.ModelId)
 		if err != nil {
 			return err
 		}
-		l.SortOrder = order
+		displayModelLayer.SortOrder = order
 	}
-	if l.Layer == "" {
-		l.Layer = "{}"
+	if displayModelLayer.Layer == "" {
+		displayModelLayer.Layer = "{}"
 	}
-	if l.Components == "" {
-		l.Components = "[]"
+	if displayModelLayer.Components == "" {
+		displayModelLayer.Components = "[]"
 	}
-	return ensureDB().Create(l).Error
+	return ensureDB().Create(displayModelLayer).Error
 }
 
 // DisplayModelPageEdit 更新组态页签：按主键定位，仅允许改名称/图层/组件/登录可见位，
 // 页签归属（model_id）与首页标志不在此改动（首页走 DisplayModelPageSetHome）。
-func DisplayModelPageEdit(l *DisplayModelLayer) error {
-	if l == nil {
+func DisplayModelPageEdit(displayModelLayer *DisplayModelLayer) error {
+	if displayModelLayer == nil {
 		return errors.New("组态页签为空")
 	}
 	var exist DisplayModelLayer
-	if err := ensureDB().First(&exist, l.ID).Error; err != nil {
+	if err := ensureDB().First(&exist, displayModelLayer.ID).Error; err != nil {
 		return err
 	}
-	return ensureDB().Model(&DisplayModelLayer{}).Where("id = ?", l.ID).
+	return ensureDB().Model(&DisplayModelLayer{}).Where("id = ?", displayModelLayer.ID).
 		Updates(map[string]interface{}{
-			"page_name":  strings.Join(strings.Fields(l.PageName), " "),
-			"layer":      l.Layer,
-			"components": l.Components,
-			"page_type":  l.PageType,
-			"is_login":   l.IsLogin,
-			"sort_order": l.SortOrder,
+			"page_name":  strings.Join(strings.Fields(displayModelLayer.PageName), " "),
+			"layer":      displayModelLayer.Layer,
+			"components": displayModelLayer.Components,
+			"page_type":  displayModelLayer.PageType,
+			"is_login":   displayModelLayer.IsLogin,
+			"sort_order": displayModelLayer.SortOrder,
 		}).Error
 }
 
 // DisplayModelPageDel 删除组态页签（事务）：删除自身；若删的是首页页签，
 // 则把剩余页签中的第一个顺延为首页，避免出现无首页的组态。
 func DisplayModelPageDel(id uint) error {
-	var l DisplayModelLayer
+	var displayModelLayer DisplayModelLayer
 	db := ensureDB()
-	if err := db.First(&l, id).Error; err != nil {
+	if err := db.First(&displayModelLayer, id).Error; err != nil {
 		return err
 	}
 	if err := ensureDisplayModelLayerSortOrder(); err != nil {
 		return err
 	}
 	return db.Transaction(func(tx *gorm.DB) error {
-		if err := tx.Delete(&l).Error; err != nil {
+		if err := tx.Delete(&displayModelLayer).Error; err != nil {
 			return err
 		}
-		if l.IsHome != displayModelPageHomeYes {
+		if displayModelLayer.IsHome != displayModelPageHomeYes {
 			return nil
 		}
 		var next DisplayModelLayer
-		err := tx.Where("model_id = ?", l.ModelId).Order("sort_order ASC").First(&next).Error
+		err := tx.Where("model_id = ?", displayModelLayer.ModelId).Order("sort_order ASC").First(&next).Error
 		if err != nil {
 			// 组态已无页签：无需指定首页
 			return nil
@@ -180,13 +180,13 @@ func DisplayModelPageSort(modelId string, pages []DisplayModelPageSortPage) erro
 	}
 	db := ensureDB()
 	return db.Transaction(func(tx *gorm.DB) error {
-		for i, p := range pages {
-			order := p.SortOrder
+		for i, value := range pages {
+			order := value.SortOrder
 			if order == 0 {
 				order = i
 			}
 			if err := tx.Model(&DisplayModelLayer{}).
-				Where("model_id = ? AND page_id = ?", modelId, p.PageId).
+				Where("model_id = ? AND page_id = ?", modelId, value.PageId).
 				Update("sort_order", order).Error; err != nil {
 				return err
 			}

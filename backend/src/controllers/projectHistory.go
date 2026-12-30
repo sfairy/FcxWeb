@@ -57,10 +57,10 @@ func collectRelationalProjectHistory(projectUuid string) map[string]int {
 	stats := make(map[string]int)
 	db := models.EnsureDB()
 	for _, table := range projectHistoryTables {
-		var n int64
-		db.Table(table).Where("project_uuid = ? AND deleted_at IS NULL", projectUuid).Count(&n)
-		if n > 0 {
-			stats[table] = int(n)
+		var count int64
+		db.Table(table).Where("project_uuid = ? AND deleted_at IS NULL", projectUuid).Count(&count)
+		if count > 0 {
+			stats[table] = int(count)
 		}
 	}
 	return stats
@@ -69,14 +69,14 @@ func collectRelationalProjectHistory(projectUuid string) map[string]int {
 // insertMainProjectHistory 写入项目历史主记录（system_journal，journal_type=3 历史归档）
 func insertMainProjectHistory(projectUuid, operator string, tables int, rows int) {
 	content := fmt.Sprintf("项目历史归档完成：项目 %s，%d 张表 %d 行", projectUuid, tables, rows)
-	j := &models.SystemJournal{
+	systemJournal := &models.SystemJournal{
 		Content:     content,
 		JournalType: 3,
 		Operator:    operator,
 		UserName:    operator,
 		ProjectUuid: projectUuid,
 	}
-	_ = models.WriteJournalModel(j)
+	_ = models.WriteJournalModel(systemJournal)
 }
 
 // restoreExternalProjectHistory 从外部快照表还原项目历史数据到业务表

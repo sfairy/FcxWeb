@@ -179,10 +179,8 @@
                             </div>
 </template>
 
-<script>import * as module_10 from "@/constants/modules/1d40.js";
-import * as module_12 from "@/utils/modules/2877.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_d458 from "@/constants/modules/d458.js";
+<script>import * as systemApi from "@/api/services/systemApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   data: function () {
     return {
@@ -226,75 +224,75 @@ export default {
     this.GetDbConfig();
   },
   methods: {
-    chargeDb: function (param21) {
-      this.DbType = param21;
+    chargeDb: function (value) {
+      this.DbType = value;
     },
     GetDbConfig: function () {
-      var vm23 = this;
+      var componentInstance = this;
       this.messageShowLoad = true;
-      module_10.y({}).then(function (param25) {
-        vm23.messageShowLoad = false;
-        vm23.OnceWriteHistoryCounts = param25.data.result.OnceWriteHistoryCounts;
-        vm23.DbType = param25.data.result.HistoryRecordDbType;
-        vm23.PartitionType = param25.data.result.PartitionType;
-        vm23.td.TDengineHost = param25.data.result.TDengineHost;
-        vm23.td.TDenginePassWord = param25.data.result.TDenginePassWord;
-        vm23.td.TDengineUserName = param25.data.result.TDengineUserName;
-        vm23.td.TDenginePort = param25.data.result.TDenginePort;
-        vm23.ChickHouse.ChickHousePort = param25.data.result.ChickHousePort;
-        vm23.ChickHouse.ChickHouseHost = param25.data.result.ChickHouseHost;
-        vm23.ChickHouse.ChickHouseUserName = param25.data.result.ChickHouseUserName;
-        vm23.ChickHouse.ChickHousePassWord = param25.data.result.ChickHousePassWord;
-        vm23.ChickHouse.ChickHouseDataBase = param25.data.result.ChickHouseDataBase;
-        vm23.ChickHouse.ChickHouseConnectTimeout = param25.data.result.ChickHouseConnectTimeout;
-        vm23.ChickHouse.ChickHouseReadTimeout = param25.data.result.ChickHouseReadTimeout;
-        vm23.Influxdb.InfluxdbUrl = param25.data.result.InfluxdbUrl;
-        vm23.Influxdb.InfluxdbVersion = param25.data.result.InfluxdbVersion || "2";
-        vm23.Influxdb.InfluxdbToken = param25.data.result.InfluxdbToken;
-        vm23.Influxdb.InfluxdbOrg = param25.data.result.InfluxdbOrg;
-        vm23.Influxdb.InfluxdbBucket = param25.data.result.InfluxdbBucket;
-        vm23.pg.PGHost = param25.data.result.PGHost;
-        vm23.pg.PGPort = param25.data.result.PGPort;
-        vm23.pg.PGDbName = param25.data.result.PGDbName;
-        vm23.pg.PGUser = param25.data.result.PGUser;
-        vm23.pg.PGPassWord = param25.data.result.PGPassWord;
-      }).catch(function (param27) {
-        vm23.messageShowLoad = false;
+      systemApi.getSystemHistoryConfig({}).then(function (response) {
+        componentInstance.messageShowLoad = false;
+        componentInstance.OnceWriteHistoryCounts = response.data.result.OnceWriteHistoryCounts;
+        componentInstance.DbType = response.data.result.HistoryRecordDbType;
+        componentInstance.PartitionType = response.data.result.PartitionType;
+        componentInstance.td.TDengineHost = response.data.result.TDengineHost;
+        componentInstance.td.TDenginePassWord = response.data.result.TDenginePassWord;
+        componentInstance.td.TDengineUserName = response.data.result.TDengineUserName;
+        componentInstance.td.TDenginePort = response.data.result.TDenginePort;
+        componentInstance.ChickHouse.ChickHousePort = response.data.result.ChickHousePort;
+        componentInstance.ChickHouse.ChickHouseHost = response.data.result.ChickHouseHost;
+        componentInstance.ChickHouse.ChickHouseUserName = response.data.result.ChickHouseUserName;
+        componentInstance.ChickHouse.ChickHousePassWord = response.data.result.ChickHousePassWord;
+        componentInstance.ChickHouse.ChickHouseDataBase = response.data.result.ChickHouseDataBase;
+        componentInstance.ChickHouse.ChickHouseConnectTimeout = response.data.result.ChickHouseConnectTimeout;
+        componentInstance.ChickHouse.ChickHouseReadTimeout = response.data.result.ChickHouseReadTimeout;
+        componentInstance.Influxdb.InfluxdbUrl = response.data.result.InfluxdbUrl;
+        componentInstance.Influxdb.InfluxdbVersion = response.data.result.InfluxdbVersion || "2";
+        componentInstance.Influxdb.InfluxdbToken = response.data.result.InfluxdbToken;
+        componentInstance.Influxdb.InfluxdbOrg = response.data.result.InfluxdbOrg;
+        componentInstance.Influxdb.InfluxdbBucket = response.data.result.InfluxdbBucket;
+        componentInstance.pg.PGHost = response.data.result.PGHost;
+        componentInstance.pg.PGPort = response.data.result.PGPort;
+        componentInstance.pg.PGDbName = response.data.result.PGDbName;
+        componentInstance.pg.PGUser = response.data.result.PGUser;
+        componentInstance.pg.PGPassWord = response.data.result.PGPassWord;
+      }).catch(function (itemValue) {
+        componentInstance.messageShowLoad = false;
       });
     },
     SetDbConfig: function () {
-      var vm29 = this,
-        record30 = {
-          HistoryRecordDbType: vm29.DbType,
-          PartitionType: vm29.PartitionType,
-          OnceWriteHistoryCounts: vm29.OnceWriteHistoryCounts,
-          TDengineHost: vm29.td.TDengineHost,
-          TDenginePassWord: vm29.td.TDenginePassWord,
-          TDenginePort: vm29.td.TDenginePort,
-          TDengineUserName: vm29.td.TDengineUserName,
-          ChickHousePort: vm29.ChickHouse.ChickHousePort,
-          ChickHouseHost: vm29.ChickHouse.ChickHouseHost,
-          ChickHouseUserName: vm29.ChickHouse.ChickHouseUserName,
-          ChickHousePassWord: vm29.ChickHouse.ChickHousePassWord,
-          ChickHouseDataBase: vm29.ChickHouse.ChickHouseDataBase,
-          ChickHouseConnectTimeout: vm29.ChickHouse.ChickHouseConnectTimeout,
-          ChickHouseReadTimeout: vm29.ChickHouse.ChickHouseReadTimeout,
-          InfluxdbUrl: vm29.Influxdb.InfluxdbUrl,
-          InfluxdbVersion: vm29.Influxdb.InfluxdbVersion,
-          InfluxdbToken: vm29.Influxdb.InfluxdbToken,
-          InfluxdbOrg: vm29.Influxdb.InfluxdbOrg,
-          InfluxdbBucket: vm29.Influxdb.InfluxdbBucket,
-          PGHost: vm29.pg.PGHost,
-          PGPort: vm29.pg.PGPort,
-          PGDbName: vm29.pg.PGDbName,
-          PGUser: vm29.pg.PGUser,
-          PGPassWord: vm29.pg.PGPassWord
+      var componentInstance2 = this,
+        historyRecordDbTypeRecord = {
+          HistoryRecordDbType: componentInstance2.DbType,
+          PartitionType: componentInstance2.PartitionType,
+          OnceWriteHistoryCounts: componentInstance2.OnceWriteHistoryCounts,
+          TDengineHost: componentInstance2.td.TDengineHost,
+          TDenginePassWord: componentInstance2.td.TDenginePassWord,
+          TDenginePort: componentInstance2.td.TDenginePort,
+          TDengineUserName: componentInstance2.td.TDengineUserName,
+          ChickHousePort: componentInstance2.ChickHouse.ChickHousePort,
+          ChickHouseHost: componentInstance2.ChickHouse.ChickHouseHost,
+          ChickHouseUserName: componentInstance2.ChickHouse.ChickHouseUserName,
+          ChickHousePassWord: componentInstance2.ChickHouse.ChickHousePassWord,
+          ChickHouseDataBase: componentInstance2.ChickHouse.ChickHouseDataBase,
+          ChickHouseConnectTimeout: componentInstance2.ChickHouse.ChickHouseConnectTimeout,
+          ChickHouseReadTimeout: componentInstance2.ChickHouse.ChickHouseReadTimeout,
+          InfluxdbUrl: componentInstance2.Influxdb.InfluxdbUrl,
+          InfluxdbVersion: componentInstance2.Influxdb.InfluxdbVersion,
+          InfluxdbToken: componentInstance2.Influxdb.InfluxdbToken,
+          InfluxdbOrg: componentInstance2.Influxdb.InfluxdbOrg,
+          InfluxdbBucket: componentInstance2.Influxdb.InfluxdbBucket,
+          PGHost: componentInstance2.pg.PGHost,
+          PGPort: componentInstance2.pg.PGPort,
+          PGDbName: componentInstance2.pg.PGDbName,
+          PGUser: componentInstance2.pg.PGUser,
+          PGPassWord: componentInstance2.pg.PGPassWord
         };
       this.Configuring = true;
-      module_10.O(record30).then(function (param33) {
-        param33.data.code == 0 ? vm29.$message.success(vm29.$t("DbBack.ConfigureSuccess")) : -3 == param33.data.code ? vm29.$message.error(vm29.$t("DbBack.DbConnectError")) : vm29.$message.error(vm29.$t("DbBack.ConfigureFailed"));
-      }).finally(function (param35) {
-        vm29.Configuring = false;
+      systemApi.saveSystemHistoryConfig(historyRecordDbTypeRecord).then(function (response2) {
+        response2.data.code == 0 ? componentInstance2.$message.success(componentInstance2.$t("DbBack.ConfigureSuccess")) : -3 == response2.data.code ? componentInstance2.$message.error(componentInstance2.$t("DbBack.DbConnectError")) : componentInstance2.$message.error(componentInstance2.$t("DbBack.ConfigureFailed"));
+      }).finally(function (currentValue) {
+        componentInstance2.Configuring = false;
       });
     }
   },

@@ -34,9 +34,9 @@ func ExecuteScript(projectUUID, script string, extra map[string]interface{}) (re
 		mu.Unlock()
 	}
 	defer func() {
-		if r := recover(); r != nil {
+		if value := recover(); value != nil {
 			res.Success = false
-			res.Error = fmt.Sprintf("脚本执行异常: %v", r)
+			res.Error = fmt.Sprintf("脚本执行异常: %v", value)
 			res.Logs = logs
 			res.DurationMs = time.Since(start).Milliseconds()
 		}
@@ -47,8 +47,8 @@ func ExecuteScript(projectUUID, script string, extra map[string]interface{}) (re
 		return
 	}
 	env := ankoenv.NewEnv()
-	bind := func(name string, v interface{}) {
-		if err := env.Define(name, v); err != nil {
+	bind := func(name string, value2 interface{}) {
+		if err := env.Define(name, value2); err != nil {
 			appendLog("绑定符号 %s 失败: %v", name, err)
 		}
 	}
@@ -73,8 +73,8 @@ func ExecuteScript(projectUUID, script string, extra map[string]interface{}) (re
 	bind("ISMSpeeker", ismfunc.ISMSpeeker)
 	bind("RecordVideo", ismfunc.RecordVideo)
 	bind("SnapImage", ismfunc.SnapImage)
-	for k, v := range extra {
-		bind(k, v)
+	for key, value3 := range extra {
+		bind(key, value3)
 	}
 	val, err := runWithTimeout(env, script, 30*time.Second)
 	res.Logs = logs
@@ -90,8 +90,8 @@ func ExecuteScript(projectUUID, script string, extra map[string]interface{}) (re
 
 func joinArgs(args []interface{}) string {
 	parts := make([]string, 0, len(args))
-	for _, a := range args {
-		parts = append(parts, fmt.Sprint(a))
+	for _, value := range args {
+		parts = append(parts, fmt.Sprint(value))
 	}
 	return strings.Join(parts, " ")
 }
@@ -106,19 +106,19 @@ func runWithTimeout(env *ankoenv.Env, script string, timeout time.Duration) (int
 	ch := make(chan result, 1)
 	go func() {
 		defer func() {
-			if r := recover(); r != nil {
-				ch <- result{nil, fmt.Errorf("脚本 panic: %v", r)}
+			if value := recover(); value != nil {
+				ch <- result{nil, fmt.Errorf("脚本 panic: %v", value)}
 			}
 		}()
 		for _, mod := range []string{"os", "fmt", "strings", "math", "time", "json", "regexp"} {
 			_, _ = env.NewModule(mod)
 		}
-		v, e := ankovm.ExecuteContext(ctx, env, nil, script)
-		ch <- result{v, e}
+		value2, value3 := ankovm.ExecuteContext(ctx, env, nil, script)
+		ch <- result{value2, value3}
 	}()
 	select {
-	case r := <-ch:
-		return r.v, r.e
+	case value4 := <-ch:
+		return value4.v, value4.e
 	case <-ctx.Done():
 		if errors.Is(ctx.Err(), context.DeadlineExceeded) {
 			return nil, fmt.Errorf("脚本执行超时（%s）", timeout)

@@ -35,18 +35,18 @@ func PlugsCloseChan() {
 }
 
 // _Cfunc_CString cgo 边界：Go 字符串按 C 字符串语义透传（保留符号名）。
-func _Cfunc_CString(s string) string {
-	return s
+func _Cfunc_CString(text string) string {
+	return text
 }
 
 // _Cfunc_GoString cgo 边界：C 字符串按 Go 字符串语义透传（保留符号名）。
-func _Cfunc_GoString(s string) string {
-	return s
+func _Cfunc_GoString(text string) string {
+	return text
 }
 
 // _Cfunc_free cgo 边界：释放 C 内存（Go 侧无操作，保留符号名）。
-func _Cfunc_free(p uintptr) {
-	_ = p
+func _Cfunc_free(count uintptr) {
+	_ = count
 }
 
 // _Cfunc_plug_close 关闭插件宿主（cgo 边界入口）。
@@ -109,8 +109,8 @@ func bridgeSetValue(key string, value float64) bool {
 // bridgeSetValueStr 插件写实时值（字符串）。
 func bridgeSetValueStr(key, value string) bool {
 	device, point := splitPlugKey(key)
-	f, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
-	common.SetRealPoint(device, point, value, f, common.QualityGood, time.Now(), true, time.Second)
+	number, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	common.SetRealPoint(device, point, value, number, common.QualityGood, time.Now(), true, time.Second)
 	return true
 }
 
@@ -203,11 +203,11 @@ func readZipEntry(archive, entry string) ([]byte, error) {
 		return nil, err
 	}
 	defer func() { _ = zr.Close() }()
-	for _, f := range zr.File {
-		if f.Name != entry {
+	for _, value := range zr.File {
+		if value.Name != entry {
 			continue
 		}
-		rc, err := f.Open()
+		rc, err := value.Open()
 		if err != nil {
 			return nil, err
 		}
@@ -219,8 +219,8 @@ func readZipEntry(archive, entry string) ([]byte, error) {
 
 // realDataToFloat 实时值字符串转浮点。
 func realDataToFloat(value string) float64 {
-	f, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
-	return f
+	number, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	return number
 }
 
 // resolvePath 解析相对路径为绝对路径。

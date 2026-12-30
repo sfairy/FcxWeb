@@ -63,46 +63,46 @@
                                       <template v-else>
                                       </template>
                                       <a-table row-key="name" :columns="modelColumns" :data-source="uploadedModels" :loading="loadingModels" :pagination="{pageSize:10,showSizeChanger:true}" :locale="{emptyText:$t('VideoAI.noUploadedModels')}" class="model-table">
-                                        <template v-for="(event411, event412) in modelColumns">
+                                        <template v-for="(vforEvent, vforEvent2) in modelColumns">
                                           <template>
-                                            <span :key="event412">
-                                              {{ $t(event411.slotName) }}</span>
+                                            <span :key="vforEvent2">
+                                              {{ $t(vforEvent.slotName) }}</span>
                                             </template>
                                           </template>
-                                          <template #inputShape="slotProps">
-                                            {{ formatShape(slotProps) }}</template>
-                                            <template #engine="slotProps">
-                                              {{ formatEngine(slotIndex) }}</template>
-                                              <template #outputShape="slotProps">
-                                                {{ formatShape(slotProps) }}</template>
-                                                <template #classNames="slotProps">
-                                                  <a-tooltip :title="(slotProps||[]).join(', ')||'-'">
+                                          <template #inputShape="slotScope">
+                                            {{ formatShape(slotScope) }}</template>
+                                            <template #engine="slotScope">
+                                              {{ formatEngine(slotData) }}</template>
+                                              <template #outputShape="slotScope">
+                                                {{ formatShape(slotScope) }}</template>
+                                                <template #classNames="slotScope">
+                                                  <a-tooltip :title="(slotScope||[]).join(', ')||'-'">
                                                     <span class="model-class-names">
-                                                      {{ (slotProps||[]).join(", ")||"-" }}</span>
+                                                      {{ (slotScope||[]).join(", ")||"-" }}</span>
                                                     </a-tooltip>
                                                   </template>
-                                                  <template #confidence="slotProps">
-                                                    <a-input-number :value="slotProps" min="0.01" max="0.99" step="0.05" precision="2" :disabled="slotIndex.savingSettings" class="confidence-input" @change="(event389) => (setModelConfidence(slotIndex,event389))">
+                                                  <template #confidence="slotScope">
+                                                    <a-input-number :value="slotScope" min="0.01" max="0.99" step="0.05" precision="2" :disabled="slotData.savingSettings" class="confidence-input" @change="(changeEvent) => (setModelConfidence(slotData,changeEvent))">
                                                     </a-input-number>
                                                   </template>
-                                                  <template #allowAlerts="slotProps">
-                                                    <a-switch :checked="slotProps" :disabled="slotIndex.savingSettings" @change="(event395) => (setModelAllowAlerts(slotIndex,event395))">
+                                                  <template #allowAlerts="slotScope">
+                                                    <a-switch :checked="slotScope" :disabled="slotData.savingSettings" @change="(changeEvent2) => (setModelAllowAlerts(slotData,changeEvent2))">
                                                     </a-switch>
                                                     <span class="model-status">
-                                                      {{ $t(slotProps?"VideoAI.pushAlarm":"VideoAI.noPushAlarm") }}</span>
+                                                      {{ $t(slotScope?"VideoAI.pushAlarm":"VideoAI.noPushAlarm") }}</span>
                                                     </template>
-                                                    <template #enabled="slotProps">
-                                                      <a-switch :checked="slotProps" :loading="slotIndex.toggling" @change="(event401) => (toggleAIModel(slotIndex,event401))">
+                                                    <template #enabled="slotScope">
+                                                      <a-switch :checked="slotScope" :loading="slotData.toggling" @change="(changeEvent3) => (toggleAIModel(slotData,changeEvent3))">
                                                       </a-switch>
                                                       <span class="model-status">
-                                                        {{ $t(slotProps?"VideoAI.enabled":"VideoAI.disabled") }}</span>
+                                                        {{ $t(slotScope?"VideoAI.enabled":"VideoAI.disabled") }}</span>
                                                       </template>
-                                                      <template #settings="slotProps">
+                                                      <template #settings="slotScope">
                                                         <div class="model-actions">
-                                                          <a-button type="primary" size="small" icon="save" :loading="slotIndex.savingSettings" @click="(event407) => (saveAIModelSettings(slotIndex))">
+                                                          <a-button type="primary" size="small" icon="save" :loading="slotData.savingSettings" @click="(clickEvent) => (saveAIModelSettings(slotData))">
                                                             {{ $t("VideoAI.saveSettings") }}</a-button>
-                                                            <a-popconfirm :title="$t('VideoAI.deleteConfirm')" @confirm="(event409) => (deleteAIModel(slotIndex))">
-                                                              <a-button type="danger" size="small" icon="delete" :loading="slotIndex.deleting" :disabled="slotIndex.deleting||slotIndex.savingSettings" v-auth="`delete`">
+                                                            <a-popconfirm :title="$t('VideoAI.deleteConfirm')" @confirm="(confirmEvent) => (deleteAIModel(slotData))">
+                                                              <a-button type="danger" size="small" icon="delete" :loading="slotData.deleting" :disabled="slotData.deleting||slotData.savingSettings" v-auth="`delete`">
                                                                 {{ $t("VideoAI.delete") }}</a-button>
                                                               </a-popconfirm>
                                                             </div>
@@ -129,13 +129,10 @@
                                                         </a-card>
 </template>
 
-<script>import * as module_256 from "@/utils/runtime/c7eb.js";
-import * as module_257 from "@/utils/runtime/1da1.js";
-import * as module_258 from "@/api/services/2a48.js";
-import * as module_260 from "@/utils/modules/2877.js";
-import * as __inline_2a48 from "@/api/services/2a48.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_7429 from "@/constants/modules/7429.js";
+<script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as videoApi from "@/api/services/videoApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "VideoAnalysis",
   data: function () {
@@ -217,8 +214,8 @@ export default {
   },
   computed: {
     uploadedModels: function () {
-      return this.aiModelList.filter(function (param271) {
-        return param271.uploaded;
+      return this.aiModelList.filter(function (item) {
+        return item.uploaded;
       });
     }
   },
@@ -231,57 +228,57 @@ export default {
   },
   methods: {
     loadAIModels: function () {
-      var vm273 = this;
-      return module_257.a(module_256.a().mark(function fn275() {
-        var local276;
-        return module_256.a().wrap(function (param279) {
-          for (;;) switch (param279.prev = param279.next) {
+      var componentInstance = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        var localValue;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return vm273.loadingModels = true, param279.prev = 1, param279.next = 4, module_258.p();
+              return componentInstance.loadingModels = true, prevValue.prev = 1, prevValue.next = 4, videoApi.videoAnalysisModelList();
             case 4:
-              (local276 = param279.sent).data && local276.data.code === 0 ? vm273.aiModelList = (local276.data.list || []).map(function (param281) {
-                return vm273.prepareModel(param281);
-              }) : vm273.$message.error(local276.data && local276.data.msg ? local276.data.msg : vm273.$t("VideoAI.operationFailed"));
-              param279.next = 11;
+              (localValue = prevValue.sent).data && localValue.data.code === 0 ? componentInstance.aiModelList = (localValue.data.list || []).map(function (item2) {
+                return componentInstance.prepareModel(item2);
+              }) : componentInstance.$message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance.$t("VideoAI.operationFailed"));
+              prevValue.next = 11;
               break;
             case 8:
-              param279.prev = 8;
-              param279.t0 = param279.catch(1);
-              vm273.$message.error(vm273.$t("VideoAI.operationFailed"));
+              prevValue.prev = 8;
+              prevValue.t0 = prevValue.catch(1);
+              componentInstance.$message.error(componentInstance.$t("VideoAI.operationFailed"));
             case 11:
-              return param279.prev = 11, vm273.loadingModels = false, param279.finish(11);
+              return prevValue.prev = 11, componentInstance.loadingModels = false, prevValue.finish(11);
             case 14:
             case "end":
-              return param279.stop();
+              return prevValue.stop();
           }
-        }, fn275, null, [[1, 8, 11, 14]]);
+        }, resolveValue, null, [[1, 8, 11, 14]]);
       }))();
     },
-    selectModelFile: function (param283) {
-      return param283 && /\.(onnx|zip|rknn)$/i.test(param283.name) ? /\.rknn$/i.test(param283.name) ? (this.rknnPendingFile = param283, this.rknnForm = {
-        name: param283.name.replace(/\.rknn$/i, ""),
+    selectModelFile: function (record) {
+      return record && /\.(onnx|zip|rknn)$/i.test(record.name) ? /\.rknn$/i.test(record.name) ? (this.rknnPendingFile = record, this.rknnForm = {
+        name: record.name.replace(/\.rknn$/i, ""),
         classNames: "",
         chip: ""
-      }, this.rknnModalVisible = true, false) : (this.uploadAIModel(param283), false) : (this.$message.error(this.$t("VideoAI.unsupportedFormat")), false);
+      }, this.rknnModalVisible = true, false) : (this.uploadAIModel(record), false) : (this.$message.error(this.$t("VideoAI.unsupportedFormat")), false);
     },
-    splitClassNames: function (param285) {
-      return String(param285 || "").split(/[\n,，、;；]+/).map(function (param287) {
-        return param287.trim();
-      }).filter(function (param289) {
-        return param289;
+    splitClassNames: function (value) {
+      return String(value || "").split(/[\n,，、;；]+/).map(function (item3) {
+        return item3.trim();
+      }).filter(function (item4) {
+        return item4;
       });
     },
     confirmRKNNUpload: function () {
       if (this.rknnPendingFile && !this.uploadingModel) {
-        var local291 = this.splitClassNames(this.rknnForm.classNames);
-        if (local291.length) {
-          var record292 = {
+        var splitClassNamesValue = this.splitClassNames(this.rknnForm.classNames);
+        if (splitClassNamesValue.length) {
+          var output_formatRecord = {
             output_format: "yolov8",
-            class_names: JSON.stringify(local291),
+            class_names: JSON.stringify(splitClassNamesValue),
             chip: String(this.rknnForm.chip || "").trim(),
             name: String(this.rknnForm.name || "").trim()
           };
-          this.uploadAIModel(this.rknnPendingFile, record292);
+          this.uploadAIModel(this.rknnPendingFile, output_formatRecord);
         } else this.$message.error(this.$t("VideoAI.rknnClassNamesRequired"));
       }
     },
@@ -289,178 +286,178 @@ export default {
       this.rknnModalVisible = false;
       this.rknnPendingFile = null;
     },
-    uploadAIModel: function (param295, param296) {
-      var vm297 = this;
-      return module_257.a(module_256.a().mark(function fn301() {
-        var local302, local303;
-        return module_256.a().wrap(function (param307) {
-          for (;;) switch (param307.prev = param307.next) {
+    uploadAIModel: function (itemValue, recordData) {
+      var componentInstance2 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
+        var localValue2, localValue3;
+        return regeneratorRuntime.a().wrap(function (prevValue2) {
+          for (;;) switch (prevValue2.prev = prevValue2.next) {
             case 0:
-              if (param295 && !vm297.uploadingModel) {
-                param307.next = 2;
+              if (itemValue && !componentInstance2.uploadingModel) {
+                prevValue2.next = 2;
                 break;
               }
-              return param307.abrupt("return");
+              return prevValue2.abrupt("return");
             case 2:
-              return (local302 = new FormData()).append("file", param295), local302.append("output_format", param296 ? param296.output_format : vm297.uploadOutputFormat), param296 && (param296.class_names && local302.append("class_names", param296.class_names), param296.chip && local302.append("chip", param296.chip), param296.name && local302.append("name", param296.name)), vm297.uploadingModel = true, param307.prev = 7, param307.next = 10, module_258.n(local302);
+              return (localValue2 = new FormData()).append("file", itemValue), localValue2.append("output_format", recordData ? recordData.output_format : componentInstance2.uploadOutputFormat), recordData && (recordData.class_names && localValue2.append("class_names", recordData.class_names), recordData.chip && localValue2.append("chip", recordData.chip), recordData.name && localValue2.append("name", recordData.name)), componentInstance2.uploadingModel = true, prevValue2.prev = 7, prevValue2.next = 10, videoApi.videoAnalysisModelUpload(localValue2);
             case 10:
-              if (!(local303 = param307.sent).data || local303.data.code !== 0) {
-                param307.next = 20;
+              if (!(localValue3 = prevValue2.sent).data || localValue3.data.code !== 0) {
+                prevValue2.next = 20;
                 break;
               }
-              return vm297.lastAnalyzedModel = local303.data.model || null, vm297.rknnModalVisible = false, vm297.rknnPendingFile = null, vm297.$message.success(vm297.$t("VideoAI.uploadSuccess")), param307.next = 18, vm297.loadAIModels();
+              return componentInstance2.lastAnalyzedModel = localValue3.data.model || null, componentInstance2.rknnModalVisible = false, componentInstance2.rknnPendingFile = null, componentInstance2.$message.success(componentInstance2.$t("VideoAI.uploadSuccess")), prevValue2.next = 18, componentInstance2.loadAIModels();
             case 18:
-              param307.next = 21;
+              prevValue2.next = 21;
               break;
             case 20:
-              vm297.$message.error(local303.data && local303.data.msg ? local303.data.msg : vm297.$t("VideoAI.uploadFailed"));
+              componentInstance2.$message.error(localValue3.data && localValue3.data.msg ? localValue3.data.msg : componentInstance2.$t("VideoAI.uploadFailed"));
             case 21:
-              param307.next = 26;
+              prevValue2.next = 26;
               break;
             case 23:
-              param307.prev = 23;
-              param307.t0 = param307.catch(7);
-              vm297.$message.error(vm297.$t("VideoAI.uploadFailed"));
+              prevValue2.prev = 23;
+              prevValue2.t0 = prevValue2.catch(7);
+              componentInstance2.$message.error(componentInstance2.$t("VideoAI.uploadFailed"));
             case 26:
-              return param307.prev = 26, vm297.uploadingModel = false, param307.finish(26);
+              return prevValue2.prev = 26, componentInstance2.uploadingModel = false, prevValue2.finish(26);
             case 29:
             case "end":
-              return param307.stop();
+              return prevValue2.stop();
           }
-        }, fn301, null, [[7, 23, 26, 29]]);
+        }, resolveValue2, null, [[7, 23, 26, 29]]);
       }))();
     },
-    formatEngine: function (param309) {
-      if (!param309) return "-";
-      var local310 = String(param309.engine || "onnx").toLowerCase();
-      return "rknn" === local310 ? param309.chip ? "rknn · " + param309.chip : "rknn" : local310;
+    formatEngine: function (engineValue) {
+      if (!engineValue) return "-";
+      var normalizedText = String(engineValue.engine || "onnx").toLowerCase();
+      return "rknn" === normalizedText ? engineValue.chip ? "rknn · " + engineValue.chip : "rknn" : normalizedText;
     },
-    toggleAIModel: function (param313, param314) {
-      var vm315 = this;
-      return module_257.a(module_256.a().mark(function fn319() {
-        var local320;
-        return module_256.a().wrap(function (param323) {
-          for (;;) switch (param323.prev = param323.next) {
+    toggleAIModel: function (recordItem, currentValue) {
+      var componentInstance3 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue3() {
+        var localValue4;
+        return regeneratorRuntime.a().wrap(function (prevValue3) {
+          for (;;) switch (prevValue3.prev = prevValue3.next) {
             case 0:
-              return vm315.$set(param313, "toggling", true), param323.prev = 1, param323.next = 4, module_258.j({
-                name: param313.name,
-                enabled: param314
+              return componentInstance3.$set(recordItem, "toggling", true), prevValue3.prev = 1, prevValue3.next = 4, videoApi.videoAnalysisModelEnable({
+                name: recordItem.name,
+                enabled: currentValue
               });
             case 4:
-              (local320 = param323.sent).data && local320.data.code === 0 ? (param313.enabled = param314, vm315.$message.success(vm315.$t(param314 ? "VideoAI.modelEnabled" : "VideoAI.modelDisabled"))) : vm315.$message.error(local320.data && local320.data.msg ? local320.data.msg : vm315.$t("VideoAI.operationFailed"));
-              param323.next = 11;
+              (localValue4 = prevValue3.sent).data && localValue4.data.code === 0 ? (recordItem.enabled = currentValue, componentInstance3.$message.success(componentInstance3.$t(currentValue ? "VideoAI.modelEnabled" : "VideoAI.modelDisabled"))) : componentInstance3.$message.error(localValue4.data && localValue4.data.msg ? localValue4.data.msg : componentInstance3.$t("VideoAI.operationFailed"));
+              prevValue3.next = 11;
               break;
             case 8:
-              param323.prev = 8;
-              param323.t0 = param323.catch(1);
-              vm315.$message.error(vm315.$t("VideoAI.operationFailed"));
+              prevValue3.prev = 8;
+              prevValue3.t0 = prevValue3.catch(1);
+              componentInstance3.$message.error(componentInstance3.$t("VideoAI.operationFailed"));
             case 11:
-              return param323.prev = 11, vm315.$set(param313, "toggling", false), param323.finish(11);
+              return prevValue3.prev = 11, componentInstance3.$set(recordItem, "toggling", false), prevValue3.finish(11);
             case 14:
             case "end":
-              return param323.stop();
+              return prevValue3.stop();
           }
-        }, fn319, null, [[1, 8, 11, 14]]);
+        }, resolveValue3, null, [[1, 8, 11, 14]]);
       }))();
     },
-    prepareModel: function (param325) {
-      var local326 = Number(param325.confidence) || 0.45,
-        local327 = Boolean(param325.allowAlerts);
-      return Object.assign({}, param325, {
-        engine: String(param325.engine || "onnx").toLowerCase(),
-        confidence: local326,
-        allowAlerts: local327,
-        savedConfidence: local326,
-        savedAllowAlerts: local327
+    prepareModel: function (confidenceValue) {
+      var selectedValue = Number(confidenceValue.confidence) || 0.45,
+        booleanValue = Boolean(confidenceValue.allowAlerts);
+      return Object.assign({}, confidenceValue, {
+        engine: String(confidenceValue.engine || "onnx").toLowerCase(),
+        confidence: selectedValue,
+        allowAlerts: booleanValue,
+        savedConfidence: selectedValue,
+        savedAllowAlerts: booleanValue
       });
     },
-    setModelConfidence: function (param331, param332) {
-      null != param332 && this.$set(param331, "confidence", param332);
+    setModelConfidence: function (fieldValue, entryValue) {
+      null != entryValue && this.$set(fieldValue, "confidence", entryValue);
     },
-    setModelAllowAlerts: function (param335, param336) {
-      this.$set(param335, "allowAlerts", param336);
+    setModelAllowAlerts: function (dataValue, optionValue) {
+      this.$set(dataValue, "allowAlerts", optionValue);
     },
-    modelSettingsChanged: function (param339) {
-      return Number(param339.confidence) !== Number(param339.savedConfidence) || param339.allowAlerts !== param339.savedAllowAlerts;
+    modelSettingsChanged: function (confidenceValue2) {
+      return Number(confidenceValue2.confidence) !== Number(confidenceValue2.savedConfidence) || confidenceValue2.allowAlerts !== confidenceValue2.savedAllowAlerts;
     },
-    saveAIModelSettings: function (param341) {
-      var vm342 = this;
-      return module_257.a(module_256.a().mark(function fn345() {
-        var local346, local347;
-        return module_256.a().wrap(function (param351) {
-          for (;;) switch (param351.prev = param351.next) {
+    saveAIModelSettings: function (recordInfo) {
+      var componentInstance4 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue4() {
+        var localValue5, localValue6;
+        return regeneratorRuntime.a().wrap(function (prevValue4) {
+          for (;;) switch (prevValue4.prev = prevValue4.next) {
             case 0:
-              if (vm342.modelSettingsChanged(param341) && !param341.savingSettings) {
-                param351.next = 2;
+              if (componentInstance4.modelSettingsChanged(recordInfo) && !recordInfo.savingSettings) {
+                prevValue4.next = 2;
                 break;
               }
-              return param351.abrupt("return");
+              return prevValue4.abrupt("return");
             case 2:
-              return vm342.$set(param341, "savingSettings", true), param351.prev = 3, param351.next = 6, module_258.k({
-                name: param341.name,
-                confidence: Number(param341.confidence),
-                allowAlerts: param341.allowAlerts
+              return componentInstance4.$set(recordInfo, "savingSettings", true), prevValue4.prev = 3, prevValue4.next = 6, videoApi.videoAnalysisModelSettings({
+                name: recordInfo.name,
+                confidence: Number(recordInfo.confidence),
+                allowAlerts: recordInfo.allowAlerts
               });
             case 6:
-              (local346 = param351.sent).data && local346.data.code === 0 ? (local347 = local346.data.model || param341, vm342.$set(param341, "confidence", Number(local347.confidence)), vm342.$set(param341, "allowAlerts", Boolean(local347.allowAlerts)), vm342.$set(param341, "savedConfidence", Number(local347.confidence)), vm342.$set(param341, "savedAllowAlerts", Boolean(local347.allowAlerts)), vm342.$message.success(vm342.$t("VideoAI.settingsSaved"))) : vm342.$message.error(local346.data && local346.data.msg ? local346.data.msg : vm342.$t("VideoAI.operationFailed"));
-              param351.next = 13;
+              (localValue5 = prevValue4.sent).data && localValue5.data.code === 0 ? (localValue6 = localValue5.data.model || recordInfo, componentInstance4.$set(recordInfo, "confidence", Number(localValue6.confidence)), componentInstance4.$set(recordInfo, "allowAlerts", Boolean(localValue6.allowAlerts)), componentInstance4.$set(recordInfo, "savedConfidence", Number(localValue6.confidence)), componentInstance4.$set(recordInfo, "savedAllowAlerts", Boolean(localValue6.allowAlerts)), componentInstance4.$message.success(componentInstance4.$t("VideoAI.settingsSaved"))) : componentInstance4.$message.error(localValue5.data && localValue5.data.msg ? localValue5.data.msg : componentInstance4.$t("VideoAI.operationFailed"));
+              prevValue4.next = 13;
               break;
             case 10:
-              param351.prev = 10;
-              param351.t0 = param351.catch(3);
-              vm342.$message.error(vm342.$t("VideoAI.operationFailed"));
+              prevValue4.prev = 10;
+              prevValue4.t0 = prevValue4.catch(3);
+              componentInstance4.$message.error(componentInstance4.$t("VideoAI.operationFailed"));
             case 13:
-              return param351.prev = 13, vm342.$set(param341, "savingSettings", false), param351.finish(13);
+              return prevValue4.prev = 13, componentInstance4.$set(recordInfo, "savingSettings", false), prevValue4.finish(13);
             case 16:
             case "end":
-              return param351.stop();
+              return prevValue4.stop();
           }
-        }, fn345, null, [[3, 10, 13, 16]]);
+        }, resolveValue4, null, [[3, 10, 13, 16]]);
       }))();
     },
-    deleteAIModel: function (param353) {
-      var vm354 = this;
-      return module_257.a(module_256.a().mark(function fn357() {
-        var local358;
-        return module_256.a().wrap(function (param361) {
-          for (;;) switch (param361.prev = param361.next) {
+    deleteAIModel: function (recordEntry) {
+      var componentInstance5 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue5() {
+        var localValue7;
+        return regeneratorRuntime.a().wrap(function (prevValue5) {
+          for (;;) switch (prevValue5.prev = prevValue5.next) {
             case 0:
-              if (param353 && !param353.deleting) {
-                param361.next = 2;
+              if (recordEntry && !recordEntry.deleting) {
+                prevValue5.next = 2;
                 break;
               }
-              return param361.abrupt("return");
+              return prevValue5.abrupt("return");
             case 2:
-              return vm354.$set(param353, "deleting", true), param361.prev = 3, param361.next = 6, module_258.d({
-                name: param353.name
+              return componentInstance5.$set(recordEntry, "deleting", true), prevValue5.prev = 3, prevValue5.next = 6, videoApi.videoAnalysisModelDelete({
+                name: recordEntry.name
               });
             case 6:
-              (local358 = param361.sent).data && local358.data.code === 0 ? (vm354.aiModelList = vm354.aiModelList.filter(function (param363) {
-                return param363.name !== param353.name;
-              }), vm354.lastAnalyzedModel && vm354.lastAnalyzedModel.name === param353.name && (vm354.lastAnalyzedModel = null), vm354.$message.success(vm354.$t("VideoAI.deleteSuccess"))) : local358.data && "model_in_use" === local358.data.msg ? vm354.$message.warning(vm354.$t("VideoAI.modelInUse")) : vm354.$message.error(local358.data && local358.data.msg ? local358.data.msg : vm354.$t("VideoAI.deleteFailed"));
-              param361.next = 13;
+              (localValue7 = prevValue5.sent).data && localValue7.data.code === 0 ? (componentInstance5.aiModelList = componentInstance5.aiModelList.filter(function (item5) {
+                return item5.name !== recordEntry.name;
+              }), componentInstance5.lastAnalyzedModel && componentInstance5.lastAnalyzedModel.name === recordEntry.name && (componentInstance5.lastAnalyzedModel = null), componentInstance5.$message.success(componentInstance5.$t("VideoAI.deleteSuccess"))) : localValue7.data && "model_in_use" === localValue7.data.msg ? componentInstance5.$message.warning(componentInstance5.$t("VideoAI.modelInUse")) : componentInstance5.$message.error(localValue7.data && localValue7.data.msg ? localValue7.data.msg : componentInstance5.$t("VideoAI.deleteFailed"));
+              prevValue5.next = 13;
               break;
             case 10:
-              param361.prev = 10;
-              param361.t0 = param361.catch(3);
-              vm354.$message.error(vm354.$t("VideoAI.deleteFailed"));
+              prevValue5.prev = 10;
+              prevValue5.t0 = prevValue5.catch(3);
+              componentInstance5.$message.error(componentInstance5.$t("VideoAI.deleteFailed"));
             case 13:
-              return param361.prev = 13, vm354.$set(param353, "deleting", false), param361.finish(13);
+              return prevValue5.prev = 13, componentInstance5.$set(recordEntry, "deleting", false), prevValue5.finish(13);
             case 16:
             case "end":
-              return param361.stop();
+              return prevValue5.stop();
           }
-        }, fn357, null, [[3, 10, 13, 16]]);
+        }, resolveValue5, null, [[3, 10, 13, 16]]);
       }))();
     },
-    formatShape: function (param365) {
-      return Array.isArray(param365) ? "[" + param365.join(", ") + "]" : "-";
+    formatShape: function (joinValue) {
+      return Array.isArray(joinValue) ? "[" + joinValue.join(", ") + "]" : "-";
     },
-    hasMetadata: function (param367) {
-      return param367 && Object.keys(param367).length > 0;
+    hasMetadata: function (inputValue) {
+      return inputValue && Object.keys(inputValue).length > 0;
     },
-    formatMetadata: function (param369) {
-      return JSON.stringify(param369, null, 2);
+    formatMetadata: function (resultValue) {
+      return JSON.stringify(resultValue, null, 2);
     }
   }
 };</script>

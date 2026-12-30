@@ -51,9 +51,9 @@ type FinsCtl struct {
 }
 
 // NewFinsCtl 创建 FINS 写值控制器。
-func NewFinsCtl(c *Client) *FinsCtl {
+func NewFinsCtl(client *Client) *FinsCtl {
 	return &FinsCtl{
-		client:   c,
+		client:   client,
 		points:   map[string]finsWriteContext{},
 		realData: map[string]string{},
 	}

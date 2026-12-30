@@ -29,12 +29,12 @@ func aiCronFieldsValid(cron string) bool {
 	if len(fields) != 5 {
 		return false
 	}
-	for _, f := range fields {
-		if f == "" {
+	for _, value := range fields {
+		if value == "" {
 			return false
 		}
-		for _, r := range f {
-			if !(r >= '0' && r <= '9' || r == '*' || r == '/' || r == '-' || r == ',' || r == '?') {
+		for _, value2 := range value {
+			if !(value2 >= '0' && value2 <= '9' || value2 == '*' || value2 == '/' || value2 == '-' || value2 == ',' || value2 == '?') {
 				return false
 			}
 		}

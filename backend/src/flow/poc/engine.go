@@ -62,42 +62,42 @@ func NewEngine(debugBuffer int, opts ...EngineOption) *Engine {
 	if debugBuffer <= 0 {
 		debugBuffer = 256
 	}
-	e := &Engine{
+	engine := &Engine{
 		nodes:       make(map[string]Node),
 		debugEvents: make(chan DebugEvent, debugBuffer),
 		factories:   make(map[string]NodeFactory),
 	}
-	for _, o := range opts {
-		o(e)
+	for _, value := range opts {
+		value(engine)
 	}
-	return e
+	return engine
 }
 
 // WithStartNode 设置起始节点（选项）。
 func WithStartNode(id string) EngineOption {
-	return func(e *Engine) { e.startNode = id }
+	return func(engine *Engine) { engine.startNode = id }
 }
 
 // WithOnEnd 设置流程结束回调（选项）。
 func WithOnEnd(fn func(Message)) EngineOption {
-	return func(e *Engine) { e.onEnd = fn }
+	return func(engine *Engine) { engine.onEnd = fn }
 }
 
 // WithSkipTellNext 设置跳过 TellNext 检查（选项）。
-func WithSkipTellNext(v bool) EngineOption {
-	return func(e *Engine) { e.skipTellNext = v }
+func WithSkipTellNext(ok bool) EngineOption {
+	return func(engine *Engine) { engine.skipTellNext = ok }
 }
 
 // WithOnAllNodeCompleted 设置全部节点完成回调（选项）。
 func WithOnAllNodeCompleted(fn func()) EngineOption {
-	return func(e *Engine) { e.onAllNodeCompleted = fn }
+	return func(engine *Engine) { engine.onAllNodeCompleted = fn }
 }
 
 // WithContext 绑定引擎上下文（选项）。
 func WithContext(ctx context.Context) EngineOption {
-	return func(e *Engine) {
+	return func(engine *Engine) {
 		if ctx != nil {
-			e.ctx = ctx
+			engine.ctx = ctx
 		}
 	}
 }
@@ -106,51 +106,51 @@ func WithContext(ctx context.Context) EngineOption {
 type NodeFactory func() Node
 
 // RegisterNode 注册节点类型工厂。
-func (e *Engine) RegisterNode(nodeType string, f NodeFactory) {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	e.factories[nodeType] = f
+func (engine *Engine) RegisterNode(nodeType string, nodeFactory NodeFactory) {
+	engine.mu.Lock()
+	defer engine.mu.Unlock()
+	engine.factories[nodeType] = nodeFactory
 }
 
 // AddNode 添加节点实例。
-func (e *Engine) AddNode(id string, n Node) {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	e.nodes[id] = n
+func (engine *Engine) AddNode(id string, node Node) {
+	engine.mu.Lock()
+	defer engine.mu.Unlock()
+	engine.nodes[id] = node
 }
 
 // onDebug 向调试通道投递事件（非阻塞，队列满时丢弃最旧）。
-func (e *Engine) onDebug(ev DebugEvent) {
-	if e.debugEvents == nil {
+func (engine *Engine) onDebug(ev DebugEvent) {
+	if engine.debugEvents == nil {
 		return
 	}
 	if ev.At.IsZero() {
 		ev.At = time.Now()
 	}
 	select {
-	case e.debugEvents <- ev:
+	case engine.debugEvents <- ev:
 	default:
 		// 队列满：丢弃最旧一条后重试
 		select {
-		case <-e.debugEvents:
+		case <-engine.debugEvents:
 		default:
 		}
 		select {
-		case e.debugEvents <- ev:
+		case engine.debugEvents <- ev:
 		default:
 		}
 	}
 }
 
 // drainDebugEventsOnce 非阻塞抽取一批调试事件。
-func (e *Engine) drainDebugEventsOnce(limit int) []DebugEvent {
+func (engine *Engine) drainDebugEventsOnce(limit int) []DebugEvent {
 	out := make([]DebugEvent, 0, 8)
-	if e.debugEvents == nil {
+	if engine.debugEvents == nil {
 		return out
 	}
 	for i := 0; i < limit; i++ {
 		select {
-		case ev := <-e.debugEvents:
+		case ev := <-engine.debugEvents:
 			out = append(out, ev)
 		default:
 			return out
@@ -160,44 +160,44 @@ func (e *Engine) drainDebugEventsOnce(limit int) []DebugEvent {
 }
 
 // DrainDebugEventsWithGrace 排空调试事件，最多等待 grace 收敛。
-func (e *Engine) DrainDebugEventsWithGrace(grace time.Duration) []DebugEvent {
-	if e.debugEvents == nil {
+func (engine *Engine) DrainDebugEventsWithGrace(grace time.Duration) []DebugEvent {
+	if engine.debugEvents == nil {
 		return nil
 	}
 	deadline := time.Now().Add(grace)
 	for time.Now().Before(deadline) {
-		batch := e.drainDebugEventsOnce(64)
+		batch := engine.drainDebugEventsOnce(64)
 		if len(batch) == 0 {
 			return nil
 		}
 		// 继续排空直到通道暂时为空
 	}
-	return e.drainDebugEventsOnce(1024)
+	return engine.drainDebugEventsOnce(1024)
 }
 
 // Process 执行流程：从起始节点开始按拓扑推进，逐节点处理消息。
 // ctx 取消时立即中止；返回本次执行产生的终止消息。
-func (e *Engine) Process(ctx context.Context, startID string, in Message) ([]Message, error) {
+func (engine *Engine) Process(ctx context.Context, startID string, in Message) ([]Message, error) {
 	if ctx == nil {
 		ctx = context.Background()
 	}
 	if startID == "" {
-		startID = e.startNode
+		startID = engine.startNode
 	}
-	e.mu.RLock()
-	node := e.nodes[startID]
-	e.mu.RUnlock()
+	engine.mu.RLock()
+	node := engine.nodes[startID]
+	engine.mu.RUnlock()
 	if node == nil {
 		return nil, ErrNodeNotFound(startID)
 	}
-	e.onDebug(DebugEvent{FlowUUID: in.FlowUUID, NodeID: startID, Phase: "run", Message: "start"})
+	engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, NodeID: startID, Phase: "run", Message: "start"})
 
 	msgs := []Message{in}
 	processed := 0
 	const maxHops = 1024
 	for i := 0; i < maxHops && len(msgs) > 0; i++ {
 		if err := ctx.Err(); err != nil {
-			e.onDebug(DebugEvent{FlowUUID: in.FlowUUID, Phase: "error", Message: err.Error()})
+			engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, Phase: "error", Message: err.Error()})
 			return msgs, err
 		}
 		current := msgs[0]
@@ -206,50 +206,50 @@ func (e *Engine) Process(ctx context.Context, startID string, in Message) ([]Mes
 
 		out, err := node.OnMsg(ctx, current)
 		if err != nil {
-			e.onDebug(DebugEvent{FlowUUID: current.FlowUUID, NodeID: node.Type(), Phase: "error", Message: err.Error()})
+			engine.onDebug(DebugEvent{FlowUUID: current.FlowUUID, NodeID: node.Type(), Phase: "error", Message: err.Error()})
 			return msgs, err
 		}
-		for _, o := range out {
-			if o.Timestamp.IsZero() {
-				o.Timestamp = time.Now()
+		for _, value := range out {
+			if value.Timestamp.IsZero() {
+				value.Timestamp = time.Now()
 			}
-			if o.FlowUUID == "" {
-				o.FlowUUID = current.FlowUUID
+			if value.FlowUUID == "" {
+				value.FlowUUID = current.FlowUUID
 			}
-			if o.NodeID == "" {
-				o.NodeID = node.Type()
+			if value.NodeID == "" {
+				value.NodeID = node.Type()
 			}
-			if !e.skipTellNext && !o.TellNext {
+			if !engine.skipTellNext && !value.TellNext {
 				continue
 			}
-			msgs = append(msgs, o)
+			msgs = append(msgs, value)
 		}
 	}
 
-	if e.onEnd != nil && len(msgs) > 0 {
-		e.onEnd(msgs[len(msgs)-1])
+	if engine.onEnd != nil && len(msgs) > 0 {
+		engine.onEnd(msgs[len(msgs)-1])
 	}
-	e.onDebug(DebugEvent{FlowUUID: in.FlowUUID, Phase: "end", Message: "processed"})
-	if e.onAllNodeCompleted != nil && processed > 0 {
-		e.onAllNodeCompleted()
+	engine.onDebug(DebugEvent{FlowUUID: in.FlowUUID, Phase: "end", Message: "processed"})
+	if engine.onAllNodeCompleted != nil && processed > 0 {
+		engine.onAllNodeCompleted()
 	}
 	return msgs, nil
 }
 
 // Stop 停止引擎：销毁全部节点并关闭调试通道。
-func (e *Engine) Stop() {
-	e.mu.Lock()
-	nodes := make([]Node, 0, len(e.nodes))
-	for _, n := range e.nodes {
-		nodes = append(nodes, n)
+func (engine *Engine) Stop() {
+	engine.mu.Lock()
+	nodes := make([]Node, 0, len(engine.nodes))
+	for _, value := range engine.nodes {
+		nodes = append(nodes, value)
 	}
-	e.nodes = make(map[string]Node)
-	e.mu.Unlock()
-	for _, n := range nodes {
-		n.Destroy()
+	engine.nodes = make(map[string]Node)
+	engine.mu.Unlock()
+	for _, value2 := range nodes {
+		value2.Destroy()
 	}
-	close(e.debugEvents)
-	e.debugEvents = nil
+	close(engine.debugEvents)
+	engine.debugEvents = nil
 }
 
 // Engine 流程引擎。
@@ -274,16 +274,16 @@ type Engine struct {
 }
 
 // waitWithContext 可取消等待。
-func waitWithContext(ctx context.Context, d time.Duration) bool {
-	if d <= 0 {
+func waitWithContext(ctx context.Context, duration time.Duration) bool {
+	if duration <= 0 {
 		return ctx.Err() == nil
 	}
-	t := time.NewTimer(d)
-	defer t.Stop()
+	value := time.NewTimer(duration)
+	defer value.Stop()
 	select {
 	case <-ctx.Done():
 		return false
-	case <-t.C:
+	case <-value.C:
 		return true
 	}
 }

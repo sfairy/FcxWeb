@@ -32,8 +32,8 @@ func CheckConfig(baseDir string) ConfigCheckResult {
 		"conf/MonibucaServer.yaml",
 	}
 	for _, rel := range requiredFiles {
-		p := filepath.Join(baseDir, rel)
-		if st, err := os.Stat(p); err != nil || st.IsDir() {
+		path := filepath.Join(baseDir, rel)
+		if st, err := os.Stat(path); err != nil || st.IsDir() {
 			res.Errors = append(res.Errors, "missing "+rel)
 		} else {
 			res.Checked[rel] = fmt.Sprintf("%d bytes", st.Size())
@@ -55,32 +55,32 @@ func CheckConfig(baseDir string) ConfigCheckResult {
 	return res
 }
 
-func maskSecret(s string) string {
-	if len(s) <= 4 {
+func maskSecret(text string) string {
+	if len(text) <= 4 {
 		return "****"
 	}
-	return s[:2] + "****" + s[len(s)-2:]
+	return text[:2] + "****" + text[len(text)-2:]
 }
 
 // WatchConfig 使用 fsnotify 监听 conf 目录，变更时热加载 app.conf 并回调。
 func WatchConfig(ctx context.Context, confPath string, onChange func(err error)) error {
 	dir := filepath.Dir(confPath)
-	w, err := fsnotify.NewWatcher()
+	value, err := fsnotify.NewWatcher()
 	if err != nil {
 		return err
 	}
-	if err := w.Add(dir); err != nil {
-		_ = w.Close()
+	if err := value.Add(dir); err != nil {
+		_ = value.Close()
 		return err
 	}
 	go func() {
-		defer w.Close()
+		defer value.Close()
 		var timer *time.Timer
 		for {
 			select {
 			case <-ctx.Done():
 				return
-			case ev, ok := <-w.Events:
+			case ev, ok := <-value.Events:
 				if !ok {
 					return
 				}
@@ -100,7 +100,7 @@ func WatchConfig(ctx context.Context, confPath string, onChange func(err error))
 						onChange(err)
 					}
 				})
-			case err, ok := <-w.Errors:
+			case err, ok := <-value.Errors:
 				if !ok {
 					return
 				}

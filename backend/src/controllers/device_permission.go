@@ -10,8 +10,8 @@ import (
 )
 
 // getRequestDevicePermission 从请求 JWT 声明解析设备权限白名单（管理员返回空表=全部允许）
-func getRequestDevicePermission(r *http.Request) string {
-	claims := middleware.GetClaims(r)
+func getRequestDevicePermission(request *http.Request) string {
+	claims := middleware.GetClaims(request)
 	if claims == nil || claims.Admin {
 		return ""
 	}

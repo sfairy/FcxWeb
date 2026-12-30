@@ -70,8 +70,8 @@ func SupportedLevels() []string {
 	return []string{LevelDebug, LevelInfo, LevelWarning, LevelError}
 }
 
-func isSupportedLevel(l string) bool {
-	switch l {
+func isSupportedLevel(text string) bool {
+	switch text {
 	case LevelDebug, LevelInfo, LevelWarning, LevelError:
 		return true
 	}
@@ -79,12 +79,12 @@ func isSupportedLevel(l string) bool {
 }
 
 // ParseLevels 解析逗号分隔的级别串（如 "info,warning,error"）。
-func ParseLevels(s string) []string {
+func ParseLevels(text string) []string {
 	var out []string
-	for _, p := range strings.Split(s, ",") {
-		p = strings.ToLower(strings.TrimSpace(p))
-		if isSupportedLevel(p) {
-			out = append(out, p)
+	for _, value := range strings.Split(text, ",") {
+		value = strings.ToLower(strings.TrimSpace(value))
+		if isSupportedLevel(value) {
+			out = append(out, value)
 		}
 	}
 	return out
@@ -92,9 +92,9 @@ func ParseLevels(s string) []string {
 
 func normalizeLevels(levels []string) []string {
 	out := make([]string, 0, len(levels))
-	for _, l := range levels {
-		if v := strings.ToLower(strings.TrimSpace(l)); isSupportedLevel(v) {
-			out = append(out, v)
+	for _, value := range levels {
+		if text := strings.ToLower(strings.TrimSpace(value)); isSupportedLevel(text) {
+			out = append(out, text)
 		}
 	}
 	return out
@@ -105,8 +105,8 @@ func SetEnabledLevels(levels []string) {
 	mu.Lock()
 	defer mu.Unlock()
 	next := map[string]bool{}
-	for _, l := range normalizeLevels(levels) {
-		next[l] = true
+	for _, value := range normalizeLevels(levels) {
+		next[value] = true
 	}
 	enabled = next
 }
@@ -116,9 +116,9 @@ func EnabledLevels() []string {
 	mu.Lock()
 	defer mu.Unlock()
 	var out []string
-	for _, l := range SupportedLevels() {
-		if enabled[l] {
-			out = append(out, l)
+	for _, value := range SupportedLevels() {
+		if enabled[value] {
+			out = append(out, value)
 		}
 	}
 	return out
@@ -151,23 +151,23 @@ func RegisterCallbacks(cb func(*Event)) {
 
 // Fingerprint 计算事件指纹（module|event_code|level|归一化消息）。
 func Fingerprint(ev *Event) string {
-	h := sha256.New()
-	h.Write([]byte(strings.Join([]string{ev.Module, ev.EventCode, ev.Level, normalize(ev.Message)}, "|")))
-	return hex.EncodeToString(h.Sum(nil))[:32]
+	value := sha256.New()
+	value.Write([]byte(strings.Join([]string{ev.Module, ev.EventCode, ev.Level, normalize(ev.Message)}, "|")))
+	return hex.EncodeToString(value.Sum(nil))[:32]
 }
 
-func normalize(s string) string {
+func normalize(text string) string {
 	// 去除数字/UUID 等易变部分，保证同因事件指纹一致
-	var b strings.Builder
-	for _, r := range s {
+	var builder strings.Builder
+	for _, value := range text {
 		switch {
-		case r >= '0' && r <= '9':
-			b.WriteByte('0')
+		case value >= '0' && value <= '9':
+			builder.WriteByte('0')
 		default:
-			b.WriteRune(r)
+			builder.WriteRune(value)
 		}
 	}
-	return b.String()
+	return builder.String()
 }
 
 // Sanitize 清理事件内容：截断超长消息、过滤敏感字段。
@@ -182,10 +182,10 @@ func Sanitize(ev *Event) *Event {
 		ev.ErrorDetail = ev.ErrorDetail[:4000]
 	}
 	if ev.Context != nil {
-		for k := range ev.Context {
-			lk := strings.ToLower(k)
+		for key := range ev.Context {
+			lk := strings.ToLower(key)
 			if strings.Contains(lk, "password") || strings.Contains(lk, "token") || strings.Contains(lk, "secret") {
-				ev.Context[k] = "***"
+				ev.Context[key] = "***"
 			}
 		}
 	}
@@ -196,18 +196,18 @@ func contextJSON(ctx map[string]interface{}) string {
 	if ctx == nil {
 		return "{}"
 	}
-	b, err := json.Marshal(ctx)
+	payload, err := json.Marshal(ctx)
 	if err != nil {
 		return "{}"
 	}
-	return string(b)
+	return string(payload)
 }
 
-func plainValue(v interface{}) string {
-	if v == nil {
+func plainValue(value interface{}) string {
+	if value == nil {
 		return ""
 	}
-	return fmt.Sprintf("%v", v)
+	return fmt.Sprintf("%v", value)
 }
 
 // LogDebug 记录 debug 事件。
@@ -356,11 +356,11 @@ func logInternalError(err error) {
 
 func prepareEvent(ev *Event) *Event { return Sanitize(ev) }
 
-func limit(n int) int {
-	if n > maxQueue {
+func limit(count int) int {
+	if count > maxQueue {
 		return maxQueue
 	}
-	return n
+	return count
 }
 
 // Shutdown 停止后台协程并刷盘。

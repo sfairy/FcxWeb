@@ -19,10 +19,10 @@ func NewVP8Encoder() *VP8Encoder {
 }
 
 // Encode 编码一帧 I420 数据为 VP8 关键帧（首帧带帧头标记 0x9D 0x01 0x2A）。
-func (e *VP8Encoder) Encode(i420 []byte) ([]byte, error) {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	if e.closed {
+func (vP8Encoder *VP8Encoder) Encode(i420 []byte) ([]byte, error) {
+	vP8Encoder.mu.Lock()
+	defer vP8Encoder.mu.Unlock()
+	if vP8Encoder.closed {
 		return nil, errors.New("localcamera: encoder closed")
 	}
 	if len(i420) == 0 {
@@ -35,10 +35,10 @@ func (e *VP8Encoder) Encode(i420 []byte) ([]byte, error) {
 }
 
 // Close 关闭编码器并释放底层句柄（幂等）。
-func (e *VP8Encoder) Close() error {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	e.closed = true
+func (vP8Encoder *VP8Encoder) Close() error {
+	vP8Encoder.mu.Lock()
+	defer vP8Encoder.mu.Unlock()
+	vP8Encoder.closed = true
 	return nil
 }
 

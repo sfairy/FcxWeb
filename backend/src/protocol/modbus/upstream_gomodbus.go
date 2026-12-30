@@ -23,8 +23,8 @@ func upstreamModbusClient(info *modbusDeviceInfo) (mb.Client, error) {
 	key := fmt.Sprintf("%d|%s|%d|%d|%d|%d", info.Mode, info.Address, info.UnitID, info.BaudRate, info.DataBits, info.Parity)
 	upstreamModbusSessions.mu.Lock()
 	defer upstreamModbusSessions.mu.Unlock()
-	if c := upstreamModbusSessions.sessions[key]; c != nil && c.IsConnected() {
-		return c, nil
+	if item := upstreamModbusSessions.sessions[key]; item != nil && item.IsConnected() {
+		return item, nil
 	}
 	var provider mb.ClientProvider
 	if info.Mode == 1 {
@@ -61,14 +61,14 @@ func upstreamModbusClient(info *modbusDeviceInfo) (mb.Client, error) {
 	if err := provider.Connect(); err != nil {
 		return nil, err
 	}
-	c := mb.NewClient(provider)
-	upstreamModbusSessions.sessions[key] = c
-	return c, nil
+	value := mb.NewClient(provider)
+	upstreamModbusSessions.sessions[key] = value
+	return value, nil
 }
 
 // upstreamReadRegisters 使用 gomodbus 读取寄存器/线圈（按功能码分派）。
 func upstreamReadRegisters(info *modbusDeviceInfo, functionCode, address, quantity int) ([]uint16, error) {
-	c, err := upstreamModbusClient(info)
+	value, err := upstreamModbusClient(info)
 	if err != nil {
 		return nil, err
 	}
@@ -77,17 +77,17 @@ func upstreamReadRegisters(info *modbusDeviceInfo, functionCode, address, quanti
 	qty := uint16(quantity)
 	switch functionCode {
 	case 1, 2:
-		bits, err := c.ReadCoils(slave, addr, qty)
+		bits, err := value.ReadCoils(slave, addr, qty)
 		if functionCode == 2 {
-			bits, err = c.ReadDiscreteInputs(slave, addr, qty)
+			bits, err = value.ReadDiscreteInputs(slave, addr, qty)
 		}
 		if err != nil {
 			return nil, err
 		}
 		out := make([]uint16, 0, len(bits)*8)
-		for _, b := range bits {
+		for _, value2 := range bits {
 			for bit := 0; bit < 8; bit++ {
-				if int(b)>>bit&1 != 0 {
+				if int(value2)>>bit&1 != 0 {
 					out = append(out, 1)
 				} else {
 					out = append(out, 0)
@@ -99,23 +99,23 @@ func upstreamReadRegisters(info *modbusDeviceInfo, functionCode, address, quanti
 		}
 		return out, nil
 	case 4:
-		return c.ReadInputRegisters(slave, addr, qty)
+		return value.ReadInputRegisters(slave, addr, qty)
 	default:
-		return c.ReadHoldingRegisters(slave, addr, qty)
+		return value.ReadHoldingRegisters(slave, addr, qty)
 	}
 }
 
 // upstreamWriteValue 使用 gomodbus 写入单寄存器/单线圈。
 func upstreamWriteValue(info *modbusDeviceInfo, functionCode, address, value int) error {
-	c, err := upstreamModbusClient(info)
+	value2, err := upstreamModbusClient(info)
 	if err != nil {
 		return err
 	}
 	slave := byte(info.UnitID)
 	switch functionCode {
 	case modbusFuncWriteSingleCoil:
-		return c.WriteSingleCoil(slave, uint16(address), value != 0)
+		return value2.WriteSingleCoil(slave, uint16(address), value != 0)
 	default:
-		return c.WriteSingleRegister(slave, uint16(address), uint16(value))
+		return value2.WriteSingleRegister(slave, uint16(address), uint16(value))
 	}
 }

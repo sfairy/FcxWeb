@@ -30,18 +30,18 @@ func collectProjectAssetPaths(projectUuid string) []string {
 }
 
 // normalizeProjectAssetPath 归一化资产路径：统一斜杠、去前缀 ./ 与 ../ 逃逸
-func normalizeProjectAssetPath(p string) string {
-	p = strings.ReplaceAll(strings.TrimSpace(p), "\\", "/")
-	p = strings.TrimPrefix(p, "./")
-	for strings.HasPrefix(p, "../") {
-		p = strings.TrimPrefix(p, "../")
+func normalizeProjectAssetPath(text string) string {
+	text = strings.ReplaceAll(strings.TrimSpace(text), "\\", "/")
+	text = strings.TrimPrefix(text, "./")
+	for strings.HasPrefix(text, "../") {
+		text = strings.TrimPrefix(text, "../")
 	}
-	return strings.TrimPrefix(p, "/")
+	return strings.TrimPrefix(text, "/")
 }
 
 // projectCanReadData 判断请求者是否可读取指定项目的数据（管理员或项目成员）
-func projectCanReadData(r *http.Request, projectUuid string) bool {
-	return requestProjectAllowed(middleware.GetClaims(r), projectUuid)
+func projectCanReadData(request *http.Request, projectUuid string) bool {
+	return requestProjectAllowed(middleware.GetClaims(request), projectUuid)
 }
 
 // readProjectZipPackage 读取 zip 项目包：返回包内全部文件（路径 -> 内容）
@@ -51,21 +51,21 @@ func readProjectZipPackage(data []byte) (map[string][]byte, error) {
 		return nil, err
 	}
 	files := make(map[string][]byte, len(zr.File))
-	for _, f := range zr.File {
-		name, err := safeZipName(f.Name)
+	for _, value := range zr.File {
+		name, err := safeZipName(value.Name)
 		if err != nil {
 			return nil, err
 		}
-		rc, err := f.Open()
+		rc, err := value.Open()
 		if err != nil {
 			return nil, err
 		}
-		b, err := io.ReadAll(rc)
+		value2, err := io.ReadAll(rc)
 		rc.Close()
 		if err != nil {
 			return nil, err
 		}
-		files[name] = b
+		files[name] = value2
 	}
 	return files, nil
 }
@@ -75,11 +75,11 @@ func writeProjectZipPackage(files map[string][]byte) ([]byte, error) {
 	buf := new(bytes.Buffer)
 	zw := zip.NewWriter(buf)
 	for name, content := range files {
-		w, err := zw.Create(name)
+		value, err := zw.Create(name)
 		if err != nil {
 			return nil, err
 		}
-		if _, err := w.Write(content); err != nil {
+		if _, err := value.Write(content); err != nil {
 			return nil, err
 		}
 	}

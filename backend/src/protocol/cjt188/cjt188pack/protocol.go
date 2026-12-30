@@ -53,21 +53,21 @@ type Protocol struct {
 }
 
 // GetLen 返回整帧长度：1 + 地址 + 控制 + 长度 + 数据 + 校验 + 1。
-func (p *Protocol) GetLen() int {
-	return 1 + cjt188AddrLen + 1 + 1 + len(p.Data) + 1 + 1
+func (protocol *Protocol) GetLen() int {
+	return 1 + cjt188AddrLen + 1 + 1 + len(protocol.Data) + 1 + 1
 }
 
 // Encode 编码整帧（含起始符、结束符与校验和）。
-func (p *Protocol) Encode() []byte {
-	out := make([]byte, 0, p.GetLen())
+func (protocol *Protocol) Encode() []byte {
+	out := make([]byte, 0, protocol.GetLen())
 	out = append(out, cjt188Start)
-	out = append(out, p.Addr[:]...)
-	out = append(out, p.Ctrl)
-	out = append(out, byte(len(p.Data)))
-	out = append(out, p.Data...)
+	out = append(out, protocol.Addr[:]...)
+	out = append(out, protocol.Ctrl)
+	out = append(out, byte(len(protocol.Data)))
+	out = append(out, protocol.Data...)
 	sum := byte(0)
-	for _, b := range out {
-		sum += b
+	for _, value := range out {
+		sum += value
 	}
 	out = append(out, sum)
 	out = append(out, cjt188End)
@@ -78,7 +78,7 @@ func (p *Protocol) Encode() []byte {
 type NullData struct{}
 
 // GetLen 无数据域长度为 0。
-func (n *NullData) GetLen() int { return 0 }
+func (nullData *NullData) GetLen() int { return 0 }
 
 // Encode 编码空数据域。
-func (n *NullData) Encode() []byte { return nil }
+func (nullData *NullData) Encode() []byte { return nil }

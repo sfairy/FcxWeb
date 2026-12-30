@@ -9,11 +9,11 @@ import (
 // nodeID 支持 "dataUuid"、"deviceUuid" 或 "projectUuid/dataUuid" 形式。
 func QueryScriptHistory(nodeID string, from, to time.Time) ([]HistoryRow, error) {
 	project, key := splitScriptNodeID(nodeID)
-	q := &historyQuery{ProjectUuid: project, Start: from, End: to}
+	historyQuery2 := &historyQuery{ProjectUuid: project, Start: from, End: to}
 	if key != "" {
-		q.DataUuid = key
+		historyQuery2.DataUuid = key
 	}
-	rows, err := GetDataHistoryList(q)
+	rows, err := GetDataHistoryList(historyQuery2)
 	if err != nil {
 		return nil, err
 	}
@@ -29,11 +29,11 @@ func QueryScriptHistory(nodeID string, from, to time.Time) ([]HistoryRow, error)
 // QueryScriptRemoteHistory 供脚本引擎查询远端历史库（influx/clickhouse/mysql/ts）。
 func QueryScriptRemoteHistory(dataSource, nodeID string, from, to time.Time) ([]HistoryRow, error) {
 	project, key := splitScriptNodeID(nodeID)
-	q := &historyQuery{DataSource: strings.TrimSpace(dataSource), ProjectUuid: project, Start: from, End: to}
+	historyQuery2 := &historyQuery{DataSource: strings.TrimSpace(dataSource), ProjectUuid: project, Start: from, End: to}
 	if key != "" {
-		q.DataUuid = key
+		historyQuery2.DataUuid = key
 	}
-	rows, err := GetDataHistoryList(q)
+	rows, err := GetDataHistoryList(historyQuery2)
 	if err != nil {
 		return nil, err
 	}

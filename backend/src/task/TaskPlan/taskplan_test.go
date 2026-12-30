@@ -15,11 +15,11 @@ func planStub(cron string, prev time.Time) *models.TaskPlanList {
 
 // allMinutes 返回 0-59 全部分钟集合。
 func allMinutes() map[int]bool {
-	m := make(map[int]bool, 60)
+	mapping := make(map[int]bool, 60)
 	for i := 0; i < 60; i++ {
-		m[i] = true
+		mapping[i] = true
 	}
-	return m
+	return mapping
 }
 
 func TestParseCronField(t *testing.T) {
@@ -37,21 +37,21 @@ func TestParseCronField(t *testing.T) {
 		{"*/0", nil, false},
 		{"abc", nil, false},
 	}
-	for _, c := range cases {
-		got, ok := parseCronField(c.field, 0, 59)
-		if ok != c.ok {
-			t.Fatalf("field %q ok = %v, want %v", c.field, ok, c.ok)
+	for _, value := range cases {
+		got, ok := parseCronField(value.field, 0, 59)
+		if ok != value.ok {
+			t.Fatalf("field %q ok = %v, want %v", value.field, ok, value.ok)
 		}
-		if !c.ok {
+		if !value.ok {
 			continue
 		}
-		for k := range c.want {
-			if !got[k] {
-				t.Fatalf("field %q missing %d", c.field, k)
+		for key := range value.want {
+			if !got[key] {
+				t.Fatalf("field %q missing %d", value.field, key)
 			}
 		}
-		if len(got) != len(c.want) {
-			t.Fatalf("field %q got %v, want %v", c.field, got, c.want)
+		if len(got) != len(value.want) {
+			t.Fatalf("field %q got %v, want %v", value.field, got, value.want)
 		}
 	}
 }

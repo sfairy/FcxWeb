@@ -49,23 +49,23 @@ func dataTypeSize(dt byte) int {
 }
 
 // decodeBCD 将 BCD 字节串转为无符号整数。
-func decodeBCD(b []byte) uint64 {
-	var v uint64
-	for _, c := range b {
-		v = v*10 + uint64(c>>4)
-		v = v*10 + uint64(c&0x0F)
+func decodeBCD(payload []byte) uint64 {
+	var count uint64
+	for _, value := range payload {
+		count = count*10 + uint64(value>>4)
+		count = count*10 + uint64(value&0x0F)
 	}
-	return v
+	return count
 }
 
 // encodeBCD 将无符号整数编码为定长 BCD（宽度 width 字节）。
-func encodeBCD(v uint64, width int) []byte {
+func encodeBCD(count uint64, width int) []byte {
 	out := make([]byte, width)
 	for i := width - 1; i >= 0; i-- {
-		out[i] = byte(v % 10)
-		v /= 10
-		out[i] |= byte(v%10) << 4
-		v /= 10
+		out[i] = byte(count % 10)
+		count /= 10
+		out[i] |= byte(count%10) << 4
+		count /= 10
 	}
 	return out
 }
@@ -99,10 +99,10 @@ type ReadData struct {
 }
 
 // GetDataType 返回数据类型字节。
-func (r *ReadData) GetDataType() byte { return r.DI.DataType() }
+func (readData *ReadData) GetDataType() byte { return readData.DI.DataType() }
 
 // GetDataTypeStr 返回数据类型的可读描述。
-func (r *ReadData) GetDataTypeStr() string { return dataTypeStr(r.GetDataType()) }
+func (readData *ReadData) GetDataTypeStr() string { return dataTypeStr(readData.GetDataType()) }
 
 // dataTypeStr 类型描述。
 func dataTypeStr(dt byte) string {
@@ -124,51 +124,51 @@ func dataTypeStr(dt byte) string {
 }
 
 // GetLen 返回本条数据的总长度（DI 4 字节 + 值宽）。
-func (r *ReadData) GetLen() int { return 4 + len(r.Value) }
+func (readData *ReadData) GetLen() int { return 4 + len(readData.Value) }
 
 // Encode 编码 DI + 数据。
-func (r *ReadData) Encode() []byte {
-	out := make([]byte, 0, r.GetLen())
-	out = append(out, r.DI.DI[:]...)
-	out = append(out, r.Value...)
+func (readData *ReadData) Encode() []byte {
+	out := make([]byte, 0, readData.GetLen())
+	out = append(out, readData.DI.DI[:]...)
+	out = append(out, readData.Value...)
 	return out
 }
 
 // GetValue 返回原始值字节。
-func (r *ReadData) GetValue() []byte { return r.Value }
+func (readData *ReadData) GetValue() []byte { return readData.Value }
 
 // GetFloat64Value 按类型解码为有符号 float64。
-func (r *ReadData) GetFloat64Value() float64 {
-	return decodeValueToFloat64(r.Value, r.GetDataType(), false)
+func (readData *ReadData) GetFloat64Value() float64 {
+	return decodeValueToFloat64(readData.Value, readData.GetDataType(), false)
 }
 
 // GetFloat64ValueUnsigned 按类型解码为无符号 float64。
-func (r *ReadData) GetFloat64ValueUnsigned() float64 {
-	return decodeValueToFloat64(r.Value, r.GetDataType(), true)
+func (readData *ReadData) GetFloat64ValueUnsigned() float64 {
+	return decodeValueToFloat64(readData.Value, readData.GetDataType(), true)
 }
 
 // GetFloat64ValueWithTime 带时间戳的读法对无时间数据类型等价于 GetFloat64Value。
-func (r *ReadData) GetFloat64ValueWithTime() float64 { return r.GetFloat64Value() }
+func (readData *ReadData) GetFloat64ValueWithTime() float64 { return readData.GetFloat64Value() }
 
 // decodeValueToFloat64 按类型解码，unsigned 控制符号解释。
-func decodeValueToFloat64(b []byte, dt byte, unsigned bool) float64 {
+func decodeValueToFloat64(payload []byte, dt byte, unsigned bool) float64 {
 	switch dt {
 	case cjt188DTBCD1, cjt188DTBCD2, cjt188DTBCD3, cjt188DTBCD4:
-		return float64(decodeBCD(b))
+		return float64(decodeBCD(payload))
 	case cjt188DTFloat:
-		if len(b) >= 4 {
-			return float64(math.Float32frombits(binary.LittleEndian.Uint32(b)))
+		if len(payload) >= 4 {
+			return float64(math.Float32frombits(binary.LittleEndian.Uint32(payload)))
 		}
 		return 0
 	default:
-		if len(b) < 4 {
-			return float64(decodeBCD(b))
+		if len(payload) < 4 {
+			return float64(decodeBCD(payload))
 		}
-		v := binary.LittleEndian.Uint32(b)
+		value := binary.LittleEndian.Uint32(payload)
 		if unsigned {
-			return float64(v)
+			return float64(value)
 		}
-		return float64(int32(v))
+		return float64(int32(value))
 	}
 }
 
@@ -180,38 +180,42 @@ type ReadDataWithTime struct {
 }
 
 // GetDataType 返回数据类型字节。
-func (r *ReadDataWithTime) GetDataType() byte { return r.DI.DataType() }
+func (readDataWithTime *ReadDataWithTime) GetDataType() byte { return readDataWithTime.DI.DataType() }
 
 // GetDataTypeStr 返回数据类型描述。
-func (r *ReadDataWithTime) GetDataTypeStr() string { return dataTypeStr(r.GetDataType()) }
+func (readDataWithTime *ReadDataWithTime) GetDataTypeStr() string {
+	return dataTypeStr(readDataWithTime.GetDataType())
+}
 
 // GetLen 返回本条数据总长度（时间 4 + DI 4 + 值宽）。
-func (r *ReadDataWithTime) GetLen() int { return 4 + 4 + len(r.Value) }
+func (readDataWithTime *ReadDataWithTime) GetLen() int { return 4 + 4 + len(readDataWithTime.Value) }
 
 // Encode 编码 时间 + DI + 值。
-func (r *ReadDataWithTime) Encode() []byte {
-	out := make([]byte, 0, r.GetLen())
-	out = append(out, r.Time[:]...)
-	out = append(out, r.DI.DI[:]...)
-	out = append(out, r.Value...)
+func (readDataWithTime *ReadDataWithTime) Encode() []byte {
+	out := make([]byte, 0, readDataWithTime.GetLen())
+	out = append(out, readDataWithTime.Time[:]...)
+	out = append(out, readDataWithTime.DI.DI[:]...)
+	out = append(out, readDataWithTime.Value...)
 	return out
 }
 
 // GetValue 返回原始值字节。
-func (r *ReadDataWithTime) GetValue() []byte { return r.Value }
+func (readDataWithTime *ReadDataWithTime) GetValue() []byte { return readDataWithTime.Value }
 
 // GetFloat64Value 解码为有符号 float64。
-func (r *ReadDataWithTime) GetFloat64Value() float64 {
-	return decodeValueToFloat64(r.Value, r.GetDataType(), false)
+func (readDataWithTime *ReadDataWithTime) GetFloat64Value() float64 {
+	return decodeValueToFloat64(readDataWithTime.Value, readDataWithTime.GetDataType(), false)
 }
 
 // GetFloat64ValueUnsigned 解码为无符号 float64。
-func (r *ReadDataWithTime) GetFloat64ValueUnsigned() float64 {
-	return decodeValueToFloat64(r.Value, r.GetDataType(), true)
+func (readDataWithTime *ReadDataWithTime) GetFloat64ValueUnsigned() float64 {
+	return decodeValueToFloat64(readDataWithTime.Value, readDataWithTime.GetDataType(), true)
 }
 
 // GetFloat64ValueWithTime 解码值，并保留时间戳信息（值语义相同）。
-func (r *ReadDataWithTime) GetFloat64ValueWithTime() float64 { return r.GetFloat64Value() }
+func (readDataWithTime *ReadDataWithTime) GetFloat64ValueWithTime() float64 {
+	return readDataWithTime.GetFloat64Value()
+}
 
 // ReadRequestData 为读请求的数据标识列表。
 type ReadRequestData struct {
@@ -220,12 +224,12 @@ type ReadRequestData struct {
 }
 
 // GetLen 返回数据域长度（每个 DI 4 字节）。
-func (r *ReadRequestData) GetLen() int { return len(r.IDs) * 4 }
+func (readRequestData *ReadRequestData) GetLen() int { return len(readRequestData.IDs) * 4 }
 
 // Encode 编码为数据域。
-func (r *ReadRequestData) Encode() []byte {
-	out := make([]byte, 0, r.GetLen())
-	for _, id := range r.IDs {
+func (readRequestData *ReadRequestData) Encode() []byte {
+	out := make([]byte, 0, readRequestData.GetLen())
+	for _, id := range readRequestData.IDs {
 		out = append(out, id.DI[:]...)
 	}
 	return out

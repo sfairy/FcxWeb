@@ -40,57 +40,57 @@ type TensorSpec struct {
 }
 
 // Predict 对帧执行 ONNX 推理（通过 onnxruntime 动态库；未启用时返回明确错误）。
-func (p *OnnxPredictor) Predict(input *FrameInput) (*Prediction, error) {
+func (onnxPredictor *OnnxPredictor) Predict(input *FrameInput) (*Prediction, error) {
 	if input == nil {
 		return nil, ErrNoFrame
 	}
-	p.mu.Lock()
-	if p.closed {
-		p.mu.Unlock()
+	onnxPredictor.mu.Lock()
+	if onnxPredictor.closed {
+		onnxPredictor.mu.Unlock()
 		return nil, ErrClosed
 	}
-	p.mu.Unlock()
-	return p.predictPrepared(input)
+	onnxPredictor.mu.Unlock()
+	return onnxPredictor.predictPrepared(input)
 }
 
-func (p *OnnxPredictor) ensureDetector() (*native.OnnxDetector, error) {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	if p.closed {
+func (onnxPredictor *OnnxPredictor) ensureDetector() (*native.OnnxDetector, error) {
+	onnxPredictor.mu.Lock()
+	defer onnxPredictor.mu.Unlock()
+	if onnxPredictor.closed {
 		return nil, ErrClosed
 	}
-	if p.detector != nil {
-		return p.detector, nil
+	if onnxPredictor.detector != nil {
+		return onnxPredictor.detector, nil
 	}
-	if p.ModelPath == "" || !fileExists(p.ModelPath) {
+	if onnxPredictor.ModelPath == "" || !fileExists(onnxPredictor.ModelPath) {
 		return nil, ErrModelMissing
 	}
-	if p.RuntimeLib == "" {
-		p.RuntimeLib = resolveRuntimeLibraryPath()
+	if onnxPredictor.RuntimeLib == "" {
+		onnxPredictor.RuntimeLib = resolveRuntimeLibraryPath()
 	}
-	if p.RuntimeLib == "" {
+	if onnxPredictor.RuntimeLib == "" {
 		return nil, native.ErrOnnxRuntimeUnavailable
 	}
-	native.SetOnnxRuntimeLibrary(p.RuntimeLib)
-	det, err := native.NewOnnxDetector(p.ModelPath, nil, nil, nil, nil)
+	native.SetOnnxRuntimeLibrary(onnxPredictor.RuntimeLib)
+	det, err := native.NewOnnxDetector(onnxPredictor.ModelPath, nil, nil, nil, nil)
 	if err != nil {
 		return nil, err
 	}
-	p.detector = det
+	onnxPredictor.detector = det
 	if shape := det.InputShape(); len(shape) >= 4 && shape[2] > 0 {
-		p.InputSize = int(shape[2])
+		onnxPredictor.InputSize = int(shape[2])
 	}
 	return det, nil
 }
 
 // predictPrepared 执行已预处理的张量推理并解码 YOLO 输出
-func (p *OnnxPredictor) predictPrepared(input *FrameInput) (*Prediction, error) {
+func (onnxPredictor *OnnxPredictor) predictPrepared(input *FrameInput) (*Prediction, error) {
 	start := time.Now()
-	det, err := p.ensureDetector()
+	det, err := onnxPredictor.ensureDetector()
 	if err != nil {
 		return nil, err
 	}
-	spec := p.inputSpec()
+	spec := onnxPredictor.inputSpec()
 	tensor := prepareInputNCHW(input, spec)
 	if tensor == nil {
 		return nil, ErrNoFrame
@@ -99,21 +99,21 @@ func (p *OnnxPredictor) predictPrepared(input *FrameInput) (*Prediction, error) 
 	if err != nil {
 		return nil, err
 	}
-	out := decodeYOLOOutput(outTensor, spec, p.ClassCount)
+	out := decodeYOLOOutput(outTensor, spec, onnxPredictor.ClassCount)
 	return &Prediction{
 		Detections: out,
 		Elapsed:    time.Since(start),
-		ModelPath:  p.ModelPath,
+		ModelPath:  onnxPredictor.ModelPath,
 		FrameW:     input.Width,
 		FrameH:     input.Height,
 	}, nil
 }
 
 // inputSpec 返回模型输入张量规格
-func (p *OnnxPredictor) inputSpec() TensorSpec {
-	p.mu.Lock()
-	size := p.InputSize
-	p.mu.Unlock()
+func (onnxPredictor *OnnxPredictor) inputSpec() TensorSpec {
+	onnxPredictor.mu.Lock()
+	size := onnxPredictor.InputSize
+	onnxPredictor.mu.Unlock()
 	if size <= 0 {
 		size = DefaultInputSize
 	}
@@ -121,35 +121,35 @@ func (p *OnnxPredictor) inputSpec() TensorSpec {
 }
 
 // Close 释放 ONNX 会话。
-func (p *OnnxPredictor) Close() error {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	if p.closed {
+func (onnxPredictor *OnnxPredictor) Close() error {
+	onnxPredictor.mu.Lock()
+	defer onnxPredictor.mu.Unlock()
+	if onnxPredictor.closed {
 		return nil
 	}
-	p.closed = true
-	if p.detector != nil {
-		p.detector.Destroy()
-		p.detector = nil
+	onnxPredictor.closed = true
+	if onnxPredictor.detector != nil {
+		onnxPredictor.detector.Destroy()
+		onnxPredictor.detector = nil
 	}
 	return nil
 }
 
 // Names 返回模型类别名列表。
-func (p *OnnxPredictor) Names() []string { return classNamesOf(p.ClassNames) }
+func (onnxPredictor *OnnxPredictor) Names() []string { return classNamesOf(onnxPredictor.ClassNames) }
 
 // Predict 对帧执行 RKNN NPU 推理。离线环境未加载 RKNN 运行时库时返回
 // ErrInferenceUnavailable，避免输出合成检测结果。
-func (p *RknnPredictor) Predict(input *FrameInput) (*Prediction, error) {
+func (rknnPredictor *RknnPredictor) Predict(input *FrameInput) (*Prediction, error) {
 	if input == nil {
 		return nil, ErrNoFrame
 	}
-	p.mu.Lock()
-	if p.closed {
-		p.mu.Unlock()
+	rknnPredictor.mu.Lock()
+	if rknnPredictor.closed {
+		rknnPredictor.mu.Unlock()
 		return nil, ErrClosed
 	}
-	p.mu.Unlock()
+	rknnPredictor.mu.Unlock()
 	if err := initializeRuntime(); err != nil {
 		return nil, ErrInferenceUnavailable
 	}
@@ -157,18 +157,18 @@ func (p *RknnPredictor) Predict(input *FrameInput) (*Prediction, error) {
 }
 
 // Close 释放 RKNN 上下文。
-func (p *RknnPredictor) Close() error {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	if p.closed {
+func (rknnPredictor *RknnPredictor) Close() error {
+	rknnPredictor.mu.Lock()
+	defer rknnPredictor.mu.Unlock()
+	if rknnPredictor.closed {
 		return nil
 	}
-	p.closed = true
+	rknnPredictor.closed = true
 	return nil
 }
 
 // Names 返回模型类别名列表。
-func (p *RknnPredictor) Names() []string { return classNamesOf(p.ClassNames) }
+func (rknnPredictor *RknnPredictor) Names() []string { return classNamesOf(rknnPredictor.ClassNames) }
 
 // classNamesOf 返回类别名副本，空时回退默认列表。
 func classNamesOf(names []string) []string {

@@ -56,14 +56,14 @@ func TransformDatasetRows(rows []Row, fields []string, filter map[string]string,
 }
 
 // clampLimit 查询上限收敛（负数 → 0 表示不限制；上限 100000）。
-func clampLimit(n int) int {
-	if n < 0 {
+func clampLimit(count int) int {
+	if count < 0 {
 		return 0
 	}
-	if n > 100000 {
+	if count > 100000 {
 		return 100000
 	}
-	return n
+	return count
 }
 
 // finishResult 行集 → 统一结果（columns 取首行键升序，total 为行数）。
@@ -77,10 +77,10 @@ func finishResult(rows []Row) map[string]Value {
 	seen := map[string]bool{}
 	cols := make([]string, 0, len(rows[0]))
 	for _, row := range rows {
-		for _, k := range sortedKeys(row) {
-			if !seen[k] {
-				seen[k] = true
-				cols = append(cols, k)
+		for _, value := range sortedKeys(row) {
+			if !seen[value] {
+				seen[value] = true
+				cols = append(cols, value)
 			}
 		}
 	}
@@ -91,21 +91,21 @@ func finishResult(rows []Row) map[string]Value {
 
 // intersectDeviceScope 设备范围求交：两侧均非空时取交集（字符串精确匹配），
 // 一侧为空表示不限制（返回另一侧）。
-func intersectDeviceScope(a, b []string) []string {
-	if len(a) == 0 {
-		return b
+func intersectDeviceScope(items, items2 []string) []string {
+	if len(items) == 0 {
+		return items2
 	}
-	if len(b) == 0 {
-		return a
+	if len(items2) == 0 {
+		return items
 	}
-	set := make(map[string]bool, len(b))
-	for _, s := range b {
-		set[strings.TrimSpace(s)] = true
+	set := make(map[string]bool, len(items2))
+	for _, value := range items2 {
+		set[strings.TrimSpace(value)] = true
 	}
-	out := make([]string, 0, len(a))
-	for _, s := range a {
-		if set[strings.TrimSpace(s)] {
-			out = append(out, s)
+	out := make([]string, 0, len(items))
+	for _, value2 := range items {
+		if set[strings.TrimSpace(value2)] {
+			out = append(out, value2)
 		}
 	}
 	return out
@@ -113,8 +113,8 @@ func intersectDeviceScope(a, b []string) []string {
 
 // isEmptyParameterList 参数列表是否为空（空 map / 全空值）。
 func isEmptyParameterList(params map[string]Value) bool {
-	for _, v := range params {
-		if !emptyValue(v) {
+	for _, value := range params {
+		if !emptyValue(value) {
 			return false
 		}
 	}
@@ -123,20 +123,20 @@ func isEmptyParameterList(params map[string]Value) bool {
 
 // buildQueryAtLocation 组装带时间窗的查询 map：start/end 解析失败时忽略该侧。
 func buildQueryAtLocation(dataset, projectUUID, deviceUUID, startStr, endStr string) map[string]Value {
-	q := map[string]Value{"dataset": strings.TrimSpace(dataset)}
-	if s := strings.TrimSpace(projectUUID); s != "" {
-		q["project_uuid"] = s
+	mapping := map[string]Value{"dataset": strings.TrimSpace(dataset)}
+	if text := strings.TrimSpace(projectUUID); text != "" {
+		mapping["project_uuid"] = text
 	}
-	if s := strings.TrimSpace(deviceUUID); s != "" {
-		q["device_uuid"] = s
+	if text2 := strings.TrimSpace(deviceUUID); text2 != "" {
+		mapping["device_uuid"] = text2
 	}
-	if t := parseTimeAt(startStr); !t.IsZero() {
-		q["start"] = formatQueryTime(t)
+	if value := parseTimeAt(startStr); !value.IsZero() {
+		mapping["start"] = formatQueryTime(value)
 	}
-	if t := parseTimeAt(endStr); !t.IsZero() {
-		q["end"] = formatQueryTime(t)
+	if value2 := parseTimeAt(endStr); !value2.IsZero() {
+		mapping["end"] = formatQueryTime(value2)
 	}
-	return q
+	return mapping
 }
 
 // ---------------------------------------------------------------------------
@@ -169,8 +169,8 @@ func findTagRecord(rows []Row, deviceUUID, dataUUID string) (Value, bool) {
 			continue
 		}
 		for _, key := range []string{"value", "data_value", "real_value", "Value"} {
-			if v := row[key]; !emptyValue(v) {
-				return v, true
+			if item := row[key]; !emptyValue(item) {
+				return item, true
 			}
 		}
 	}
@@ -189,8 +189,8 @@ var scadaCallNames = []string{
 
 // containsSCADAFunctionCall 检测文本中是否含 SCADA 函数调用（大写归一后
 // 匹配已知函数名 + 左括号）。
-func containsSCADAFunctionCall(s string) bool {
-	up := strings.ToUpper(s)
+func containsSCADAFunctionCall(text string) bool {
+	up := strings.ToUpper(text)
 	for _, name := range scadaCallNames {
 		idx := strings.Index(up, name)
 		if idx < 0 {
@@ -206,68 +206,68 @@ func containsSCADAFunctionCall(s string) bool {
 
 // replaceSCADAFunctionCalls 把 SCADA 函数调用替换为绑定求值结果：
 // 形如 FUNC("tag", "field") → tags[tag].field；失败保留原文。
-func replaceSCADAFunctionCalls(s string, tags map[string]map[string]Value) string {
-	if !containsSCADAFunctionCall(s) {
-		return s
+func replaceSCADAFunctionCalls(text string, tags map[string]map[string]Value) string {
+	if !containsSCADAFunctionCall(text) {
+		return text
 	}
-	up := strings.ToUpper(s)
-	var b strings.Builder
+	up := strings.ToUpper(text)
+	var builder strings.Builder
 	i := 0
-	for i < len(s) {
+	for i < len(text) {
 		matched := false
 		for _, name := range scadaCallNames {
 			if !strings.HasPrefix(up[i:], name) {
 				continue
 			}
-			j := i + len(name)
-			for j < len(s) && (s[j] == ' ' || s[j] == '\t') {
-				j++
+			value := i + len(name)
+			for value < len(text) && (text[value] == ' ' || text[value] == '\t') {
+				value++
 			}
-			if j >= len(s) || s[j] != '(' {
+			if value >= len(text) || text[value] != '(' {
 				continue
 			}
 			// 找配对右括号
 			depth := 0
-			k := j
-			for ; k < len(s); k++ {
-				switch s[k] {
+			value2 := value
+			for ; value2 < len(text); value2++ {
+				switch text[value2] {
 				case '(':
 					depth++
 				case ')':
 					depth--
 				}
 				if depth == 0 {
-					k++
+					value2++
 					break
 				}
 			}
 			if depth != 0 {
 				continue
 			}
-			args := splitFormulaArgs(s[j+1 : k-1])
+			args := splitFormulaArgs(text[value+1 : value2-1])
 			if len(args) >= 1 {
 				tag := strings.Trim(strings.TrimSpace(args[0]), "'\"")
 				field := "value"
 				if len(args) >= 2 {
 					field = strings.Trim(strings.TrimSpace(args[1]), "'\"")
 				}
-				if m, ok := tags[tag]; ok {
-					b.WriteString(valueToString(m[field]))
+				if item, ok := tags[tag]; ok {
+					builder.WriteString(valueToString(item[field]))
 					matched = true
 				}
 			}
 			if !matched {
-				b.WriteString(s[i:k])
+				builder.WriteString(text[i:value2])
 			}
-			i = k
+			i = value2
 			break
 		}
 		if !matched {
-			b.WriteByte(s[i])
+			builder.WriteByte(text[i])
 			i++
 		}
 	}
-	return b.String()
+	return builder.String()
 }
 
 // ---------------------------------------------------------------------------
@@ -285,37 +285,37 @@ func excelSheetRef(ref string) bool {
 }
 
 // exactCellBinding 绑定串若为精确单元格引用则返回 "列名行号"，否则空。
-func exactCellBinding(s string) string {
-	s = strings.TrimSpace(s)
-	if !isCellReference(s) {
+func exactCellBinding(text string) string {
+	text = strings.TrimSpace(text)
+	if !isCellReference(text) {
 		return ""
 	}
-	return strings.ToUpper(strings.TrimSpace(s))
+	return strings.ToUpper(strings.TrimSpace(text))
 }
 
 // excelValue 从行/单元格映射取 Excel 单元格值：先按单元格地址（A1），
 // 再按字段名兜底。
 func excelValue(cells map[string]Value, field string) Value {
-	if v, ok := cells[strings.ToUpper(strings.TrimSpace(field))]; ok {
-		return v
+	if item, ok := cells[strings.ToUpper(strings.TrimSpace(field))]; ok {
+		return item
 	}
-	if v, ok := cells[field]; ok {
-		return v
+	if item2, ok := cells[field]; ok {
+		return item2
 	}
 	return nil
 }
 
 // excelFormulaLiteral 生成 Excel 字面量：数字直出，其余加引号并转义内嵌引号。
-func excelFormulaLiteral(v Value) string {
-	if f, ok := numericValue(v); ok {
-		return strconv.FormatFloat(f, 'f', -1, 64)
+func excelFormulaLiteral(value Value) string {
+	if value2, ok := numericValue(value); ok {
+		return strconv.FormatFloat(value2, 'f', -1, 64)
 	}
-	s := strings.ReplaceAll(valueToString(v), `"`, `""`)
-	return `"` + s + `"`
+	text := strings.ReplaceAll(valueToString(value), `"`, `""`)
+	return `"` + text + `"`
 }
 
 // isFormulaIdentifier 公式标识符判断：允许字母/下划线开头、点号路径与数字。
-func isFormulaIdentifier(s string) bool { return isIdentifier(s) }
+func isFormulaIdentifier(text string) bool { return isIdentifier(text) }
 
 // excelColumnNameOfCell "A1" → "A"（提取列名前缀，非法返回空）。
 func excelColumnNameOfCell(ref string) string {
@@ -356,73 +356,73 @@ type formulaToken struct {
 }
 
 // tokenizeFormula 词法分析：数字/字符串/标识符/运算符/括号/逗号。
-func tokenizeFormula(s string) ([]formulaToken, error) {
+func tokenizeFormula(text2 string) ([]formulaToken, error) {
 	var out []formulaToken
 	i := 0
-	for i < len(s) {
-		c := s[i]
+	for i < len(text2) {
+		item := text2[i]
 		switch {
-		case c == ' ' || c == '\t' || c == '\n' || c == '\r':
+		case item == ' ' || item == '\t' || item == '\n' || item == '\r':
 			i++
-		case c == '(':
+		case item == '(':
 			out = append(out, formulaToken{kind: tokenLParen, text: "("})
 			i++
-		case c == ')':
+		case item == ')':
 			out = append(out, formulaToken{kind: tokenRParen, text: ")"})
 			i++
-		case c == ',':
+		case item == ',':
 			out = append(out, formulaToken{kind: tokenComma, text: ","})
 			i++
-		case c == '"' || c == '\'':
-			quote := c
-			j := i + 1
-			var b strings.Builder
-			for j < len(s) && s[j] != quote {
-				b.WriteByte(s[j])
-				j++
+		case item == '"' || item == '\'':
+			quote := item
+			value := i + 1
+			var builder strings.Builder
+			for value < len(text2) && text2[value] != quote {
+				builder.WriteByte(text2[value])
+				value++
 			}
-			if j >= len(s) {
+			if value >= len(text2) {
 				return nil, fmt.Errorf("runtime: 公式字符串未闭合")
 			}
-			out = append(out, formulaToken{kind: tokenString, text: b.String()})
-			i = j + 1
-		case (c >= '0' && c <= '9') || c == '.' || c == '-' && i+1 < len(s) && (s[i+1] == '.' || s[i+1] >= '0' && s[i+1] <= '9'):
-			j := i
-			if s[j] == '-' {
-				j++
+			out = append(out, formulaToken{kind: tokenString, text: builder.String()})
+			i = value + 1
+		case (item >= '0' && item <= '9') || item == '.' || item == '-' && i+1 < len(text2) && (text2[i+1] == '.' || text2[i+1] >= '0' && text2[i+1] <= '9'):
+			value2 := i
+			if text2[value2] == '-' {
+				value2++
 			}
 			dot := false
-			for j < len(s) && ((s[j] >= '0' && s[j] <= '9') || (s[j] == '.' && !dot)) {
-				if s[j] == '.' {
+			for value2 < len(text2) && ((text2[value2] >= '0' && text2[value2] <= '9') || (text2[value2] == '.' && !dot)) {
+				if text2[value2] == '.' {
 					dot = true
 				}
-				j++
+				value2++
 			}
-			text := s[i:j]
-			f, err := strconv.ParseFloat(text, 64)
+			text := text2[i:value2]
+			number, err := strconv.ParseFloat(text, 64)
 			if err != nil {
 				return nil, fmt.Errorf("runtime: 公式数字非法 %q", text)
 			}
-			out = append(out, formulaToken{kind: tokenNumber, text: text, num: f})
-			i = j
-		case (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_':
-			j := i
-			for j < len(s) && ((s[j] >= 'a' && s[j] <= 'z') || (s[j] >= 'A' && s[j] <= 'Z') || (s[j] >= '0' && s[j] <= '9') || s[j] == '_' || s[j] == '.') {
-				j++
+			out = append(out, formulaToken{kind: tokenNumber, text: text, num: number})
+			i = value2
+		case (item >= 'a' && item <= 'z') || (item >= 'A' && item <= 'Z') || item == '_':
+			value3 := i
+			for value3 < len(text2) && ((text2[value3] >= 'a' && text2[value3] <= 'z') || (text2[value3] >= 'A' && text2[value3] <= 'Z') || (text2[value3] >= '0' && text2[value3] <= '9') || text2[value3] == '_' || text2[value3] == '.') {
+				value3++
 			}
-			out = append(out, formulaToken{kind: tokenIdent, text: strings.ToUpper(s[i:j])})
-			i = j
-		case strings.IndexByte("+-*/%^=<>!&", c) >= 0:
+			out = append(out, formulaToken{kind: tokenIdent, text: strings.ToUpper(text2[i:value3])})
+			i = value3
+		case strings.IndexByte("+-*/%^=<>!&", item) >= 0:
 			// 双字符比较运算符
-			if i+1 < len(s) {
-				two := s[i : i+2]
+			if i+1 < len(text2) {
+				two := text2[i : i+2]
 				if two == "<=" || two == ">=" || two == "<>" || two == "==" {
 					out = append(out, formulaToken{kind: tokenOp, text: two})
 					i += 2
 					continue
 				}
 			}
-			text := string(c)
+			text := string(item)
 			if text == "=" {
 				text = "=="
 			}
@@ -432,7 +432,7 @@ func tokenizeFormula(s string) ([]formulaToken, error) {
 			out = append(out, formulaToken{kind: tokenOp, text: text})
 			i++
 		default:
-			return nil, fmt.Errorf("runtime: 公式含非法字符 %q", string(c))
+			return nil, fmt.Errorf("runtime: 公式含非法字符 %q", string(item))
 		}
 	}
 	out = append(out, formulaToken{kind: tokenEOF})
@@ -452,47 +452,49 @@ type formulaEvalContext struct {
 }
 
 // peek 当前词素。
-func (p *formulaParser) peek() formulaToken { return p.tokens[p.pos] }
+func (formulaParser2 *formulaParser) peek() formulaToken {
+	return formulaParser2.tokens[formulaParser2.pos]
+}
 
 // next 前进一个词素。
-func (p *formulaParser) next() formulaToken {
-	t := p.tokens[p.pos]
-	if p.pos < len(p.tokens)-1 {
-		p.pos++
+func (formulaParser2 *formulaParser) next() formulaToken {
+	item := formulaParser2.tokens[formulaParser2.pos]
+	if formulaParser2.pos < len(formulaParser2.tokens)-1 {
+		formulaParser2.pos++
 	}
-	return t
+	return item
 }
 
 // parseFormula 求值公式：语法错误返回 error。
-func parseFormula(s string, ctx *formulaEvalContext) (Value, error) {
-	tokens, err := tokenizeFormula(s)
+func parseFormula(text2 string, ctx *formulaEvalContext) (Value, error) {
+	tokens, err := tokenizeFormula(text2)
 	if err != nil {
 		return nil, err
 	}
-	p := &formulaParser{tokens: tokens}
-	v, err := p.parseExpression(ctx)
+	formulaParser2 := &formulaParser{tokens: tokens}
+	value, err := formulaParser2.parseExpression(ctx)
 	if err != nil {
 		return nil, err
 	}
-	if p.peek().kind != tokenEOF {
-		return nil, fmt.Errorf("runtime: 公式尾部有多余内容 %q", p.peek().text)
+	if formulaParser2.peek().kind != tokenEOF {
+		return nil, fmt.Errorf("runtime: 公式尾部有多余内容 %q", formulaParser2.peek().text)
 	}
-	return v, nil
+	return value, nil
 }
 
 // parseExpression 比较/等式级。
-func (p *formulaParser) parseExpression(ctx *formulaEvalContext) (Value, error) {
-	left, err := p.parseAdditive(ctx)
+func (formulaParser2 *formulaParser) parseExpression(ctx *formulaEvalContext) (Value, error) {
+	left, err := formulaParser2.parseAdditive(ctx)
 	if err != nil {
 		return nil, err
 	}
-	for t := p.peek(); t.kind == tokenOp && (t.text == "==" || t.text == "<>" || t.text == "<" || t.text == ">" || t.text == "<=" || t.text == ">="); t = p.peek() {
-		p.next()
-		right, err := p.parseAdditive(ctx)
+	for value := formulaParser2.peek(); value.kind == tokenOp && (value.text == "==" || value.text == "<>" || value.text == "<" || value.text == ">" || value.text == "<=" || value.text == ">="); value = formulaParser2.peek() {
+		formulaParser2.next()
+		right, err := formulaParser2.parseAdditive(ctx)
 		if err != nil {
 			return nil, err
 		}
-		left, err = compareFormula(left, right, t.text)
+		left, err = compareFormula(left, right, value.text)
 		if err != nil {
 			return nil, err
 		}
@@ -501,14 +503,14 @@ func (p *formulaParser) parseExpression(ctx *formulaEvalContext) (Value, error) 
 }
 
 // parseAdditive 加减级。
-func (p *formulaParser) parseAdditive(ctx *formulaEvalContext) (Value, error) {
-	left, err := p.parseMultiplicative(ctx)
+func (formulaParser2 *formulaParser) parseAdditive(ctx *formulaEvalContext) (Value, error) {
+	left, err := formulaParser2.parseMultiplicative(ctx)
 	if err != nil {
 		return nil, err
 	}
-	for t := p.peek(); t.kind == tokenOp && (t.text == "+" || t.text == "-"); t = p.peek() {
-		p.next()
-		right, err := p.parseMultiplicative(ctx)
+	for value := formulaParser2.peek(); value.kind == tokenOp && (value.text == "+" || value.text == "-"); value = formulaParser2.peek() {
+		formulaParser2.next()
+		right, err := formulaParser2.parseMultiplicative(ctx)
 		if err != nil {
 			return nil, err
 		}
@@ -516,14 +518,14 @@ func (p *formulaParser) parseAdditive(ctx *formulaEvalContext) (Value, error) {
 		rf, rok := numericValue(right)
 		if !lok || !rok {
 			ls, rs := valueToString(left), valueToString(right)
-			if t.text == "+" {
+			if value.text == "+" {
 				left = ls + rs
 			} else {
 				return nil, fmt.Errorf("runtime: 字符串不支持减法")
 			}
 			continue
 		}
-		if t.text == "+" {
+		if value.text == "+" {
 			left = lf + rf
 		} else {
 			left = lf - rf
@@ -533,20 +535,20 @@ func (p *formulaParser) parseAdditive(ctx *formulaEvalContext) (Value, error) {
 }
 
 // parseMultiplicative 乘除/乘幂级。
-func (p *formulaParser) parseMultiplicative(ctx *formulaEvalContext) (Value, error) {
-	left, err := p.parseUnary(ctx)
+func (formulaParser2 *formulaParser) parseMultiplicative(ctx *formulaEvalContext) (Value, error) {
+	left, err := formulaParser2.parseUnary(ctx)
 	if err != nil {
 		return nil, err
 	}
-	for t := p.peek(); t.kind == tokenOp && (t.text == "*" || t.text == "/" || t.text == "%" || t.text == "^"); t = p.peek() {
-		p.next()
-		right, err := p.parseUnary(ctx)
+	for value := formulaParser2.peek(); value.kind == tokenOp && (value.text == "*" || value.text == "/" || value.text == "%" || value.text == "^"); value = formulaParser2.peek() {
+		formulaParser2.next()
+		right, err := formulaParser2.parseUnary(ctx)
 		if err != nil {
 			return nil, err
 		}
 		lf, _ := numericValue(left)
 		rf, _ := numericValue(right)
-		switch t.text {
+		switch value.text {
 		case "*":
 			left = lf * rf
 		case "/":
@@ -564,65 +566,65 @@ func (p *formulaParser) parseMultiplicative(ctx *formulaEvalContext) (Value, err
 }
 
 // parseUnary 一元正负。
-func (p *formulaParser) parseUnary(ctx *formulaEvalContext) (Value, error) {
-	if t := p.peek(); t.kind == tokenOp && (t.text == "-" || t.text == "+") {
-		p.next()
-		v, err := p.parseUnary(ctx)
+func (formulaParser2 *formulaParser) parseUnary(ctx *formulaEvalContext) (Value, error) {
+	if value := formulaParser2.peek(); value.kind == tokenOp && (value.text == "-" || value.text == "+") {
+		formulaParser2.next()
+		value2, err := formulaParser2.parseUnary(ctx)
 		if err != nil {
 			return nil, err
 		}
-		f, _ := numericValue(v)
-		if t.text == "-" {
-			return -f, nil
+		value3, _ := numericValue(value2)
+		if value.text == "-" {
+			return -value3, nil
 		}
-		return f, nil
+		return value3, nil
 	}
-	return p.parsePrimary(ctx)
+	return formulaParser2.parsePrimary(ctx)
 }
 
 // parsePrimary 字面量/变量/函数调用/括号。
-func (p *formulaParser) parsePrimary(ctx *formulaEvalContext) (Value, error) {
-	t := p.next()
-	switch t.kind {
+func (formulaParser2 *formulaParser) parsePrimary(ctx *formulaEvalContext) (Value, error) {
+	value := formulaParser2.next()
+	switch value.kind {
 	case tokenNumber:
-		return t.num, nil
+		return value.num, nil
 	case tokenString:
-		return t.text, nil
+		return value.text, nil
 	case tokenLParen:
-		v, err := p.parseExpression(ctx)
+		value2, err := formulaParser2.parseExpression(ctx)
 		if err != nil {
 			return nil, err
 		}
-		if p.next().kind != tokenRParen {
+		if formulaParser2.next().kind != tokenRParen {
 			return nil, fmt.Errorf("runtime: 公式括号不匹配")
 		}
-		return v, nil
+		return value2, nil
 	case tokenIdent:
-		if p.peek().kind == tokenLParen {
-			return p.parseCall(ctx, t.text)
+		if formulaParser2.peek().kind == tokenLParen {
+			return formulaParser2.parseCall(ctx, value.text)
 		}
-		return lookupFormulaVar(ctx, t.text), nil
+		return lookupFormulaVar(ctx, value.text), nil
 	}
-	return nil, fmt.Errorf("runtime: 公式期望操作数，得到 %q", t.text)
+	return nil, fmt.Errorf("runtime: 公式期望操作数，得到 %q", value.text)
 }
 
 // parseCall 函数调用：SUM/AVG/COUNT/MAX/MIN/IF/ROUND。
-func (p *formulaParser) parseCall(ctx *formulaEvalContext, name string) (Value, error) {
-	p.next() // consume '('
+func (formulaParser2 *formulaParser) parseCall(ctx *formulaEvalContext, name string) (Value, error) {
+	formulaParser2.next() // consume '('
 	var args []Value
-	for p.peek().kind != tokenRParen {
-		v, err := p.parseExpression(ctx)
+	for formulaParser2.peek().kind != tokenRParen {
+		value, err := formulaParser2.parseExpression(ctx)
 		if err != nil {
 			return nil, err
 		}
-		args = append(args, v)
-		if p.peek().kind == tokenComma {
-			p.next()
+		args = append(args, value)
+		if formulaParser2.peek().kind == tokenComma {
+			formulaParser2.next()
 			continue
 		}
 		break
 	}
-	if p.next().kind != tokenRParen {
+	if formulaParser2.next().kind != tokenRParen {
 		return nil, fmt.Errorf("runtime: 函数 %s 括号不匹配", name)
 	}
 	return callFormulaFunction(name, args, ctx)
@@ -634,15 +636,15 @@ func lookupFormulaVar(ctx *formulaEvalContext, name string) Value {
 		return nil
 	}
 	parts := strings.Split(name, ".")
-	v := ctx.vars[parts[0]]
-	for _, p := range parts[1:] {
-		m, ok := v.(map[string]Value)
+	item := ctx.vars[parts[0]]
+	for _, value := range parts[1:] {
+		mapping, ok := item.(map[string]Value)
 		if !ok {
 			return nil
 		}
-		v = m[p]
+		item = mapping[value]
 	}
-	return v
+	return item
 }
 
 // callFormulaFunction 内置函数求值。
@@ -650,50 +652,50 @@ func callFormulaFunction(name string, args []Value, ctx *formulaEvalContext) (Va
 	switch name {
 	case "SUM":
 		var sum float64
-		for _, a := range flattenFormulaArgs(args) {
-			if f, ok := numericValue(a); ok {
-				sum += f
+		for _, value := range flattenFormulaArgs(args) {
+			if value2, ok := numericValue(value); ok {
+				sum += value2
 			}
 		}
 		return sum, nil
 	case "AVG":
 		var sum float64
-		n := 0
-		for _, a := range flattenFormulaArgs(args) {
-			if f, ok := numericValue(a); ok {
-				sum += f
-				n++
+		number := 0
+		for _, value3 := range flattenFormulaArgs(args) {
+			if value4, ok := numericValue(value3); ok {
+				sum += value4
+				number++
 			}
 		}
-		if n == 0 {
+		if number == 0 {
 			return 0, nil
 		}
-		return sum / float64(n), nil
+		return sum / float64(number), nil
 	case "COUNT":
-		n := 0
-		for _, a := range flattenFormulaArgs(args) {
-			if !emptyValue(a) {
-				n++
+		number2 := 0
+		for _, value5 := range flattenFormulaArgs(args) {
+			if !emptyValue(value5) {
+				number2++
 			}
 		}
-		return float64(n), nil
+		return float64(number2), nil
 	case "MAX", "MIN":
 		best := math.NaN()
 		found := false
-		for _, a := range flattenFormulaArgs(args) {
-			f, ok := numericValue(a)
+		for _, value6 := range flattenFormulaArgs(args) {
+			value7, ok := numericValue(value6)
 			if !ok {
 				continue
 			}
 			if !found {
-				best, found = f, true
+				best, found = value7, true
 				continue
 			}
-			if name == "MAX" && f > best {
-				best = f
+			if name == "MAX" && value7 > best {
+				best = value7
 			}
-			if name == "MIN" && f < best {
-				best = f
+			if name == "MIN" && value7 < best {
+				best = value7
 			}
 		}
 		if !found {
@@ -712,17 +714,17 @@ func callFormulaFunction(name string, args []Value, ctx *formulaEvalContext) (Va
 		if len(args) < 1 {
 			return nil, fmt.Errorf("runtime: ROUND 需要至少 1 个参数")
 		}
-		f, ok := numericValue(args[0])
+		value8, ok := numericValue(args[0])
 		if !ok {
 			return nil, fmt.Errorf("runtime: ROUND 参数非数值")
 		}
 		digits := 0
 		if len(args) >= 2 {
-			d, _ := numericValue(args[1])
-			digits = int(d)
+			value9, _ := numericValue(args[1])
+			digits = int(value9)
 		}
 		pow := math.Pow10(digits)
-		return math.Round(f*pow) / pow, nil
+		return math.Round(value8*pow) / pow, nil
 	}
 	return nil, fmt.Errorf("runtime: 不支持的公式函数 %s", name)
 }
@@ -730,12 +732,12 @@ func callFormulaFunction(name string, args []Value, ctx *formulaEvalContext) (Va
 // flattenFormulaArgs 展平嵌套参数（数组参数逐项展开）。
 func flattenFormulaArgs(args []Value) []Value {
 	out := make([]Value, 0, len(args))
-	for _, a := range args {
-		if list, ok := a.([]Value); ok {
+	for _, value := range args {
+		if list, ok := value.([]Value); ok {
 			out = append(out, flattenFormulaArgs(list)...)
 			continue
 		}
-		if list, ok := a.([]any); ok {
+		if list, ok := value.([]any); ok {
 			conv := make([]Value, len(list))
 			for i, item := range list {
 				conv[i] = item
@@ -743,7 +745,7 @@ func flattenFormulaArgs(args []Value) []Value {
 			out = append(out, flattenFormulaArgs(conv)...)
 			continue
 		}
-		out = append(out, a)
+		out = append(out, value)
 	}
 	return out
 }
@@ -793,30 +795,30 @@ func compareFormula(left, right Value, op string) (Value, error) {
 }
 
 // splitFormulaArgs 按顶层逗号拆分实参串（忽略括号与引号内逗号）。
-func splitFormulaArgs(s string) []string {
+func splitFormulaArgs(text string) []string {
 	var out []string
 	depth := 0
 	var quote byte
 	start := 0
-	for i := 0; i < len(s); i++ {
-		c := s[i]
+	for i := 0; i < len(text); i++ {
+		item := text[i]
 		switch {
 		case quote != 0:
-			if c == quote {
+			if item == quote {
 				quote = 0
 			}
-		case c == '"' || c == '\'':
-			quote = c
-		case c == '(':
+		case item == '"' || item == '\'':
+			quote = item
+		case item == '(':
 			depth++
-		case c == ')':
+		case item == ')':
 			depth--
-		case c == ',' && depth == 0:
-			out = append(out, s[start:i])
+		case item == ',' && depth == 0:
+			out = append(out, text[start:i])
 			start = i + 1
 		}
 	}
-	out = append(out, s[start:])
+	out = append(out, text[start:])
 	return out
 }
 
@@ -827,81 +829,81 @@ func splitFormulaArgs(s string) []string {
 // evaluateTagFormula 求值标签公式：公式含 SCADA 函数调用则先按 tags 替换
 // 再走通用求值；否则直接求值。变量表 vars 提供 {name} 替换。
 func evaluateTagFormula(formula string, tags map[string]map[string]Value, vars map[string]Value) (Value, error) {
-	s := strings.TrimSpace(formula)
-	if s == "" {
+	text := strings.TrimSpace(formula)
+	if text == "" {
 		return nil, nil
 	}
-	s = replaceSCADAFunctionCalls(s, tags)
-	for name, v := range vars {
-		s = strings.ReplaceAll(s, "{"+name+"}", excelFormulaLiteral(v))
-		s = strings.ReplaceAll(s, "$"+name, valueToString(v))
+	text = replaceSCADAFunctionCalls(text, tags)
+	for name, value := range vars {
+		text = strings.ReplaceAll(text, "{"+name+"}", excelFormulaLiteral(value))
+		text = strings.ReplaceAll(text, "$"+name, valueToString(value))
 	}
-	if !isFormulaIdentifier(strings.TrimLeft(s, "-+")) && !strings.HasPrefix(s, "(") && !numericStart(s) && !strings.HasPrefix(s, `"`) {
-		return reportFormulaError(s)
+	if !isFormulaIdentifier(strings.TrimLeft(text, "-+")) && !strings.HasPrefix(text, "(") && !numericStart(text) && !strings.HasPrefix(text, `"`) {
+		return reportFormulaError(text)
 	}
-	return parseFormula(s, &formulaEvalContext{vars: vars})
+	return parseFormula(text, &formulaEvalContext{vars: vars})
 }
 
 // numericStart 判断串是否以数字开头（公式字面量快捷路径）。
-func numericStart(s string) bool {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func numericStart(text string) bool {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return false
 	}
-	return (s[0] >= '0' && s[0] <= '9') || s[0] == '.' || s[0] == '-'
+	return (text[0] >= '0' && text[0] <= '9') || text[0] == '.' || text[0] == '-'
 }
 
 // evaluateTagTimeFormula 求值标签时间公式：结果收敛为时间值
 // （time.Time / 时间戳数字 / 可解析时间字符串）。
 func evaluateTagTimeFormula(formula string, tags map[string]map[string]Value, vars map[string]Value) (Value, error) {
-	v, err := evaluateTagFormula(formula, tags, vars)
+	value, err := evaluateTagFormula(formula, tags, vars)
 	if err != nil {
 		return nil, err
 	}
-	if v == nil {
+	if value == nil {
 		return nil, nil
 	}
-	if t := reportDateValue(v); !t.IsZero() {
-		return formatQueryTime(t), nil
+	if value2 := reportDateValue(value); !value2.IsZero() {
+		return formatQueryTime(value2), nil
 	}
-	return v, nil
+	return value, nil
 }
 
 // evaluateDeltaFormula 求值差分公式：delta(field) / rate(field) /
 // delta(field, window) —— 从 rows 取时间序列做末-首差分；
 // rate 额外除以时间窗秒数。
 func evaluateDeltaFormula(formula string, rows []Row, field string) (Value, error) {
-	s := strings.ToLower(strings.TrimSpace(formula))
+	text := strings.ToLower(strings.TrimSpace(formula))
 	fn := "delta"
 	arg := field
-	if strings.HasPrefix(s, "delta(") || strings.HasPrefix(s, "rate(") {
-		if strings.HasPrefix(s, "rate(") {
+	if strings.HasPrefix(text, "delta(") || strings.HasPrefix(text, "rate(") {
+		if strings.HasPrefix(text, "rate(") {
 			fn = "rate"
 		}
-		inner := strings.TrimSuffix(strings.TrimPrefix(s, fn+"("), ")")
+		inner := strings.TrimSuffix(strings.TrimPrefix(text, fn+"("), ")")
 		parts := splitFormulaArgs(inner)
 		if len(parts) >= 1 {
 			arg = strings.Trim(strings.TrimSpace(parts[0]), "'\"")
 		}
 		if len(parts) >= 2 {
-			if d, ok := parseClock(strings.TrimSpace(parts[1])); ok && d > 0 {
-				_ = d // window 仅接受校验，差分仍按序列首末时间
+			if value, ok := parseClock(strings.TrimSpace(parts[1])); ok && value > 0 {
+				_ = value // window 仅接受校验，差分仍按序列首末时间
 			}
 		}
 	}
 	vals := make([]float64, 0, len(rows))
 	stamps := make([]float64, 0, len(rows))
 	for _, row := range rows {
-		f, ok := numericValue(row[arg])
+		value2, ok := numericValue(row[arg])
 		if !ok {
 			continue
 		}
-		t := dateFieldValue(row, "record_time", "time")
+		value3 := dateFieldValue(row, "record_time", "time")
 		stamp := float64(0)
-		if !t.IsZero() {
-			stamp = float64(t.UnixNano())
+		if !value3.IsZero() {
+			stamp = float64(value3.UnixNano())
 		}
-		vals = append(vals, f)
+		vals = append(vals, value2)
 		stamps = append(stamps, stamp)
 	}
 	if len(vals) == 0 {
@@ -931,14 +933,14 @@ func reportFormulaError(formula string) (Value, error) {
 // htmlCellStyle 生成单元格 style 属性（对齐/颜色/边框拼装）。
 func htmlCellStyle(alignment, color, border string) string {
 	var parts []string
-	if a := strings.TrimSpace(alignment); a != "" {
-		parts = append(parts, "text-align:"+htmlEscapeAttr(a))
+	if text := strings.TrimSpace(alignment); text != "" {
+		parts = append(parts, "text-align:"+htmlEscapeAttr(text))
 	}
-	if c := strings.TrimSpace(color); c != "" {
-		parts = append(parts, "color:#"+strings.TrimPrefix(c, "#"))
+	if text2 := strings.TrimSpace(color); text2 != "" {
+		parts = append(parts, "color:#"+strings.TrimPrefix(text2, "#"))
 	}
-	if b := strings.TrimSpace(border); b != "" {
-		parts = append(parts, htmlCellBorder(b))
+	if text3 := strings.TrimSpace(border); text3 != "" {
+		parts = append(parts, htmlCellBorder(text3))
 	}
 	if len(parts) == 0 {
 		return ""
@@ -950,50 +952,50 @@ func htmlCellStyle(alignment, color, border string) string {
 func htmlCellBorder(spec string) string {
 	fields := strings.Fields(spec)
 	width, style, color := "1px", "solid", "#999"
-	for _, f := range fields {
+	for _, value := range fields {
 		switch {
-		case strings.HasSuffix(f, "px"), f == "0":
-			width = f
-			if f == "0" {
+		case strings.HasSuffix(value, "px"), value == "0":
+			width = value
+			if value == "0" {
 				width = "0"
 			}
-		case f == "solid" || f == "dashed" || f == "dotted":
-			style = f
+		case value == "solid" || value == "dashed" || value == "dotted":
+			style = value
 		default:
-			color = "#" + strings.TrimPrefix(f, "#")
+			color = "#" + strings.TrimPrefix(value, "#")
 		}
 	}
 	return fmt.Sprintf("border:%s %s %s", width, style, color)
 }
 
 // htmlCellValue 单元格值 → HTML 安全文本。
-func htmlCellValue(v Value) string { return htmlEscapeText(valueToString(v)) }
+func htmlCellValue(value Value) string { return htmlEscapeText(valueToString(value)) }
 
 // htmlEscapeText HTML 文本转义。
-func htmlEscapeText(s string) string {
-	s = strings.ReplaceAll(s, "&", "&amp;")
-	s = strings.ReplaceAll(s, "<", "&lt;")
-	s = strings.ReplaceAll(s, ">", "&gt;")
-	return s
+func htmlEscapeText(text string) string {
+	text = strings.ReplaceAll(text, "&", "&amp;")
+	text = strings.ReplaceAll(text, "<", "&lt;")
+	text = strings.ReplaceAll(text, ">", "&gt;")
+	return text
 }
 
 // htmlEscapeAttr HTML 属性转义。
-func htmlEscapeAttr(s string) string {
-	s = strings.ReplaceAll(s, "&", "&amp;")
-	s = strings.ReplaceAll(s, `"`, "&quot;")
-	s = strings.ReplaceAll(s, "<", "&lt;")
-	return s
+func htmlEscapeAttr(text string) string {
+	text = strings.ReplaceAll(text, "&", "&amp;")
+	text = strings.ReplaceAll(text, `"`, "&quot;")
+	text = strings.ReplaceAll(text, "<", "&lt;")
+	return text
 }
 
 // htmlImageIndexes 从图片对象数组提取 (row, col, index) 顺序的占位索引串列表。
 func htmlImageIndexes(items []Value) []string {
 	out := make([]string, 0, len(items))
 	for i, item := range items {
-		m, ok := item.(map[string]Value)
+		mapping, ok := item.(map[string]Value)
 		if !ok {
 			continue
 		}
-		row, col := intOption(m, "row"), intOption(m, "col")
+		row, col := intOption(mapping, "row"), intOption(mapping, "col")
 		out = append(out, fmt.Sprintf("%d:%d:%d", row, col, i))
 	}
 	return out
@@ -1003,17 +1005,17 @@ func htmlImageIndexes(items []Value) []string {
 func htmlMergeIndexes(items []Value) []string {
 	out := make([]string, 0, len(items))
 	for _, item := range items {
-		m, ok := item.(map[string]Value)
+		mapping, ok := item.(map[string]Value)
 		if !ok {
 			continue
 		}
-		row := intOption(m, "row")
-		col := intOption(m, "col")
-		rowSpan := intOption(m, "rowspan")
+		row := intOption(mapping, "row")
+		col := intOption(mapping, "col")
+		rowSpan := intOption(mapping, "rowspan")
 		if rowSpan < 1 {
 			rowSpan = 1
 		}
-		colSpan := intOption(m, "colspan")
+		colSpan := intOption(mapping, "colspan")
 		if colSpan < 1 {
 			colSpan = 1
 		}
@@ -1025,12 +1027,12 @@ func htmlMergeIndexes(items []Value) []string {
 // maxMergeEnd 合并区结束行列（起始 + span - 1 的最大值）。
 func maxMergeEnd(items []Value) (maxRow, maxCol int) {
 	for _, item := range items {
-		m, ok := item.(map[string]Value)
+		mapping, ok := item.(map[string]Value)
 		if !ok {
 			continue
 		}
-		row := intOption(m, "row") + intOption(m, "rowspan") - 1
-		col := intOption(m, "col") + intOption(m, "colspan") - 1
+		row := intOption(mapping, "row") + intOption(mapping, "rowspan") - 1
+		col := intOption(mapping, "col") + intOption(mapping, "colspan") - 1
 		if row > maxRow {
 			maxRow = row
 		}

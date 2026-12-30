@@ -30,11 +30,11 @@ var (
 )
 
 func loadAppConf() (*ini.Section, error) {
-	f, err := ini.Load(filepath.Join(confDir, "app.conf"))
+	value, err := ini.Load(filepath.Join(confDir, "app.conf"))
 	if err != nil {
 		return nil, err
 	}
-	return f.Section(""), nil
+	return value.Section(""), nil
 }
 
 // AppConf 返回 app.conf 的 ini 节（默认节）；首次调用加载，ReloadAppConf 可热更新。
@@ -92,41 +92,41 @@ func AppString(key, def string) string {
 
 // AppInt 读取 app.conf 整型键。
 func AppInt(key string, def int) int {
-	v := strings.TrimSpace(AppString(key, ""))
-	if v == "" {
+	text := strings.TrimSpace(AppString(key, ""))
+	if text == "" {
 		return def
 	}
-	n, err := strconv.Atoi(v)
+	number, err := strconv.Atoi(text)
 	if err != nil {
 		return def
 	}
-	return n
+	return number
 }
 
 // AppBool 读取 app.conf 布尔键。
 func AppBool(key string, def bool) bool {
-	v := strings.TrimSpace(AppString(key, ""))
-	if v == "" {
+	text := strings.TrimSpace(AppString(key, ""))
+	if text == "" {
 		return def
 	}
-	b, err := strconv.ParseBool(v)
+	value, err := strconv.ParseBool(text)
 	if err != nil {
 		return def
 	}
-	return b
+	return value
 }
 
 // AppFloat 读取 app.conf 浮点键。
 func AppFloat(key string, def float64) float64 {
-	v := strings.TrimSpace(AppString(key, ""))
-	if v == "" {
+	text := strings.TrimSpace(AppString(key, ""))
+	if text == "" {
 		return def
 	}
-	f, err := strconv.ParseFloat(v, 64)
+	number, err := strconv.ParseFloat(text, 64)
 	if err != nil {
 		return def
 	}
-	return f
+	return number
 }
 
 // AppConfData 是 app.conf 全部键的结构化视图。
@@ -254,22 +254,22 @@ var (
 // HistoryData 加载并缓存 historyData.conf。
 func HistoryData() (HistoryDataConfig, error) {
 	historyOnce.Do(func() {
-		f, err := ini.Load(filepath.Join(confDir, "historyData.conf"))
+		value, err := ini.Load(filepath.Join(confDir, "historyData.conf"))
 		if err != nil {
 			historyLoadEr = err
 			return
 		}
 		historyCfg = HistoryDataConfig{
-			HistoryRecordDbType: parseIntDefault(f.Section("").Key("HistoryRecordDbType").String(), 1),
+			HistoryRecordDbType: parseIntDefault(value.Section("").Key("HistoryRecordDbType").String(), 1),
 		}
-		td := f.Section("TDengine")
+		td := value.Section("TDengine")
 		historyCfg.TDengine = TDengineConfig{
 			TDenginePort: parseIntDefault(strings.Trim(td.Key("TDenginePort").String(), `"`), 6030),
 			TDengineHost: strings.Trim(td.Key("TDengineHost").String(), `"`),
 			UserName:     strings.Trim(td.Key("UserName").String(), `"`),
 			PassWord:     strings.Trim(td.Key("PassWord").String(), `"`),
 		}
-		ifd := f.Section("Influxdb")
+		ifd := value.Section("Influxdb")
 		historyCfg.Influxdb = InfluxdbConfig{
 			Url:    ifd.Key("Url").String(),
 			Token:  ifd.Key("Token").String(),
@@ -316,26 +316,26 @@ var (
 // Mqtt 加载并缓存 mqtt.conf。
 func Mqtt() (MqttConfig, error) {
 	mqttOnce.Do(func() {
-		f, err := ini.Load(filepath.Join(confDir, "mqtt.conf"))
+		value, err := ini.Load(filepath.Join(confDir, "mqtt.conf"))
 		if err != nil {
 			mqttLoadEr = err
 			return
 		}
-		root := f.Section("")
+		root := value.Section("")
 		mqttCfg = MqttConfig{
 			MqttCloudPlat:  parseIntDefault(root.Key("mqttCloudPlat").String(), 1),
 			IsEnable:       parseBoolDefault(root.Key("isEnable").String(), false),
-			BrokerHost:     strings.Trim(f.Section("MQTT").Key("BrokerHost").String(), `"`),
-			BrokerPort:     parseIntDefault(f.Section("MQTT").Key("BrokerPort").String(), 1883),
-			UserName:       strings.Trim(f.Section("MQTT").Key("UserName").String(), `"`),
-			PassWord:       strings.Trim(f.Section("MQTT").Key("PassWord").String(), `"`),
-			ClientID:       strings.Trim(f.Section("MQTT").Key("ClientID").String(), `"`),
-			TLS:            parseBoolDefault(f.Section("MQTT").Key("TLS").String(), false),
-			CertPath:       f.Section("MQTT").Key("certPath").String(),
-			SubscribeTopic: f.Section("MQTT").Key("SubscribeTopic").String(),
-			PublishTopic:   f.Section("MQTT").Key("PublishTopic").String(),
+			BrokerHost:     strings.Trim(value.Section("MQTT").Key("BrokerHost").String(), `"`),
+			BrokerPort:     parseIntDefault(value.Section("MQTT").Key("BrokerPort").String(), 1883),
+			UserName:       strings.Trim(value.Section("MQTT").Key("UserName").String(), `"`),
+			PassWord:       strings.Trim(value.Section("MQTT").Key("PassWord").String(), `"`),
+			ClientID:       strings.Trim(value.Section("MQTT").Key("ClientID").String(), `"`),
+			TLS:            parseBoolDefault(value.Section("MQTT").Key("TLS").String(), false),
+			CertPath:       value.Section("MQTT").Key("certPath").String(),
+			SubscribeTopic: value.Section("MQTT").Key("SubscribeTopic").String(),
+			PublishTopic:   value.Section("MQTT").Key("PublishTopic").String(),
 		}
-		emqx := f.Section("EmqxWeb")
+		emqx := value.Section("EmqxWeb")
 		mqttCfg.EmqxWeb = EmqxWebConfig{
 			Host:      emqx.Key("Host").String(),
 			Port:      parseIntDefault(emqx.Key("Port").String(), 18083),
@@ -380,13 +380,13 @@ var (
 // OpcuaServer 加载并缓存 opcuaserver.conf。
 func OpcuaServer() (OpcuaServerConfig, error) {
 	opcuaOnce.Do(func() {
-		f, err := ini.Load(filepath.Join(confDir, "opcuaserver.conf"))
+		value, err := ini.Load(filepath.Join(confDir, "opcuaserver.conf"))
 		if err != nil {
 			opcuaLoadEr = err
 			return
 		}
-		s := f.Section("")
-		get := func(k string) string { return strings.TrimSpace(s.Key(k).String()) }
+		value2 := value.Section("")
+		get := func(text string) string { return strings.TrimSpace(value2.Key(text).String()) }
 		opcuaCfg = OpcuaServerConfig{
 			ProductName:          get("opcua_publish_product_name"),
 			ManufacturerName:     get("opcua_publish_manufacturer_name"),
@@ -439,13 +439,13 @@ var (
 // AI 加载并缓存 ai.conf。
 func AI() (AIConfig, error) {
 	aiOnce.Do(func() {
-		f, err := ini.Load(filepath.Join(confDir, "ai.conf"))
+		value, err := ini.Load(filepath.Join(confDir, "ai.conf"))
 		if err != nil {
 			aiLoadEr = err
 			return
 		}
-		s := f.Section("")
-		get := func(k string) string { return strings.TrimSpace(s.Key(k).String()) }
+		value2 := value.Section("")
+		get := func(text string) string { return strings.TrimSpace(value2.Key(text).String()) }
 		aiCfg = AIConfig{
 			McpEnabled:      parseBoolDefault(get("mcpenabled"), false),
 			Enabled:         parseBoolDefault(get("enabled"), false),
@@ -531,25 +531,25 @@ var (
 // GB28181Server 加载并缓存 conf/gb28181Server.json。
 func GB28181Server() (GB28181ServerConfig, error) {
 	gbOnce.Do(func() {
-		b, err := os.ReadFile(filepath.Join(confDir, "gb28181Server.json"))
+		content, err := os.ReadFile(filepath.Join(confDir, "gb28181Server.json"))
 		if err != nil {
 			gbLoadEr = err
 			return
 		}
-		gbLoadEr = json.Unmarshal(b, &gbCfg)
+		gbLoadEr = json.Unmarshal(content, &gbCfg)
 	})
 	return gbCfg, gbLoadEr
 }
 
 // SaveGB28181Server 原子写回 gb28181Server.json（控制器保存配置用）。
 func SaveGB28181Server(cfg GB28181ServerConfig) error {
-	b, err := json.MarshalIndent(cfg, "", "  ")
+	payload, err := json.MarshalIndent(cfg, "", "  ")
 	if err != nil {
 		return err
 	}
 	path := filepath.Join(confDir, "gb28181Server.json")
 	tmp := path + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o644); err != nil {
+	if err := os.WriteFile(tmp, payload, 0o644); err != nil {
 		return err
 	}
 	return os.Rename(tmp, path)
@@ -582,12 +582,12 @@ var (
 // Video 加载并缓存 conf/videoConfig.json。
 func Video() (VideoConfig, error) {
 	videoOnce.Do(func() {
-		b, err := os.ReadFile(filepath.Join(confDir, "videoConfig.json"))
+		content, err := os.ReadFile(filepath.Join(confDir, "videoConfig.json"))
 		if err != nil {
 			videoLoadEr = err
 			return
 		}
-		videoLoadEr = json.Unmarshal(b, &videoCfg)
+		videoLoadEr = json.Unmarshal(content, &videoCfg)
 	})
 	return videoCfg, videoLoadEr
 }
@@ -612,13 +612,13 @@ var (
 // SysTime 加载并缓存 systimeconfig.conf。
 func SysTime() (SysTimeConfig, error) {
 	timeOnce.Do(func() {
-		f, err := ini.Load(filepath.Join(confDir, "systimeconfig.conf"))
+		value, err := ini.Load(filepath.Join(confDir, "systimeconfig.conf"))
 		if err != nil {
 			timeLoadEr = err
 			return
 		}
-		s := f.Section("")
-		get := func(k string) string { return strings.TrimSpace(s.Key(k).String()) }
+		value2 := value.Section("")
+		get := func(text string) string { return strings.TrimSpace(value2.Key(text).String()) }
 		timeCfg = SysTimeConfig{
 			NtpPort:      parseIntDefault(get("ntpport"), 123),
 			NtpCheckTime: parseIntDefault(get("ntpchecktime"), 1440),
@@ -632,26 +632,26 @@ func SysTime() (SysTimeConfig, error) {
 
 // ---------------- 工具函数 ----------------
 
-func parseIntDefault(s string, def int) int {
-	s = strings.TrimSpace(strings.Trim(s, `"`))
-	if s == "" {
+func parseIntDefault(text string, def int) int {
+	text = strings.TrimSpace(strings.Trim(text, `"`))
+	if text == "" {
 		return def
 	}
-	n, err := strconv.Atoi(s)
+	number, err := strconv.Atoi(text)
 	if err != nil {
 		return def
 	}
-	return n
+	return number
 }
 
-func parseBoolDefault(s string, def bool) bool {
-	s = strings.TrimSpace(strings.Trim(s, `"`))
-	if s == "" {
+func parseBoolDefault(text string, def bool) bool {
+	text = strings.TrimSpace(strings.Trim(text, `"`))
+	if text == "" {
 		return def
 	}
-	b, err := strconv.ParseBool(s)
+	value, err := strconv.ParseBool(text)
 	if err != nil {
 		return def
 	}
-	return b
+	return value
 }

@@ -16,16 +16,16 @@ import (
 
 // uploadRKNNModel 上传 RKNN 模型包（单文件或 zip/tar.gz 压缩包），
 // 解包后解析芯片型号、输入尺寸与类别元信息。
-func (c *VideoController) uploadRKNNModel() {
-	file, header, err := c.GetFile("file")
+func (videoController *VideoController) uploadRKNNModel() {
+	file, header, err := videoController.GetFile("file")
 	if err != nil {
-		c.videoFail(err)
+		videoController.videoFail(err)
 		return
 	}
 	defer file.Close()
 	dir := filepath.Join("data", "tpl", "analysis")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
-		c.videoFail(err)
+		videoController.videoFail(err)
 		return
 	}
 	name := filepath.Base(header.Filename)
@@ -33,15 +33,15 @@ func (c *VideoController) uploadRKNNModel() {
 		name = models.RandString(8) + ".rknn"
 	}
 	path := filepath.Join(dir, name)
-	if err := c.SaveToFile(header.Filename, path); err != nil {
-		c.videoFail(err)
+	if err := videoController.SaveToFile(header.Filename, path); err != nil {
+		videoController.videoFail(err)
 		return
 	}
 	// 上传压缩包时提取其中的 .rknn 模型文件。
 	if isRKNNArchive(name) {
 		extracted, err := extractRKNNPackage(path, dir)
 		if err != nil {
-			c.videoFail(err)
+			videoController.videoFail(err)
 			return
 		}
 		if len(extracted) > 0 {
@@ -53,7 +53,7 @@ func (c *VideoController) uploadRKNNModel() {
 	if chip := inferRKNNChipFromName(name); chip != "" {
 		info.Chip = chip
 	}
-	c.videoOK(info)
+	videoController.videoOK(info)
 }
 
 // inferRKNNChipFromName 从上传文件名推断 Rockchip 芯片型号，无法识别返回空串。
@@ -69,8 +69,8 @@ func inferRKNNChipFromName(name string) string {
 
 // isRKNNArchive 判断上传文件名是否为模型压缩包。
 func isRKNNArchive(name string) bool {
-	n := strings.ToLower(name)
-	return strings.HasSuffix(n, ".zip") || strings.HasSuffix(n, ".tar.gz") || strings.HasSuffix(n, ".tgz")
+	text := strings.ToLower(name)
+	return strings.HasSuffix(text, ".zip") || strings.HasSuffix(text, ".tar.gz") || strings.HasSuffix(text, ".tgz")
 }
 
 // extractRKNNPackage 从上传压缩包中提取全部 .rknn 模型文件到 dir，返回落盘路径列表。
@@ -85,24 +85,24 @@ func extractRKNNPackage(archivePath, dir string) ([]string, error) {
 	}
 	defer zr.Close()
 	var out []string
-	for _, f := range zr.File {
-		if f.FileInfo().IsDir() || !strings.HasSuffix(strings.ToLower(f.Name), ".rknn") {
+	for _, value := range zr.File {
+		if value.FileInfo().IsDir() || !strings.HasSuffix(strings.ToLower(value.Name), ".rknn") {
 			continue
 		}
-		dst := filepath.Join(dir, sanitizePackageFileName(filepath.Base(f.Name)))
+		dst := filepath.Join(dir, sanitizePackageFileName(filepath.Base(value.Name)))
 		if err = os.MkdirAll(dir, 0o755); err != nil {
 			return out, err
 		}
-		rc, err := f.Open()
+		rc, err := value.Open()
 		if err != nil {
 			return out, err
 		}
-		n, werr := copyReaderToFile(rc, dst)
+		value2, werr := copyReaderToFile(rc, dst)
 		_ = rc.Close()
 		if werr != nil {
 			return out, werr
 		}
-		if n == 0 {
+		if value2 == 0 {
 			return out, errors.New("empty rknn model in archive")
 		}
 		out = append(out, dst)
@@ -115,12 +115,12 @@ func extractRKNNPackage(archivePath, dir string) ([]string, error) {
 
 // extractRKNNTarGz 从 tar.gz 压缩包中提取 .rknn 模型文件到 dir。
 func extractRKNNTarGz(archivePath, dir string) ([]string, error) {
-	f, err := os.Open(archivePath)
+	file, err := os.Open(archivePath)
 	if err != nil {
 		return nil, err
 	}
-	defer f.Close()
-	gz, err := gzip.NewReader(f)
+	defer file.Close()
+	gz, err := gzip.NewReader(file)
 	if err != nil {
 		return nil, err
 	}
@@ -139,11 +139,11 @@ func extractRKNNTarGz(archivePath, dir string) ([]string, error) {
 			continue
 		}
 		dst := filepath.Join(dir, sanitizePackageFileName(filepath.Base(hdr.Name)))
-		n, werr := copyReaderToFile(tr, dst)
+		value, werr := copyReaderToFile(tr, dst)
 		if werr != nil {
 			return out, werr
 		}
-		if n == 0 {
+		if value == 0 {
 			return out, errors.New("empty rknn model in archive")
 		}
 		out = append(out, dst)
@@ -155,7 +155,7 @@ func extractRKNNTarGz(archivePath, dir string) ([]string, error) {
 }
 
 // copyReaderToFile 将流写入目标文件并返回写入字节数。
-func copyReaderToFile(r io.Reader, dst string) (int64, error) {
+func copyReaderToFile(reader io.Reader, dst string) (int64, error) {
 	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
 		return 0, err
 	}
@@ -163,10 +163,10 @@ func copyReaderToFile(r io.Reader, dst string) (int64, error) {
 	if err != nil {
 		return 0, err
 	}
-	n, cpErr := io.Copy(out, r)
+	value, cpErr := io.Copy(out, reader)
 	closeErr := out.Close()
 	if cpErr != nil {
-		return n, cpErr
+		return value, cpErr
 	}
-	return n, closeErr
+	return value, closeErr
 }

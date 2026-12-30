@@ -10,62 +10,62 @@ import (
 )
 
 // NetNodeServerInit 初始化节点服务端运行时。
-func (s *ISMNetNodeServerCtl) NetNodeServerInit() error {
-	if s == nil {
+func (iSMNetNodeServerCtl *ISMNetNodeServerCtl) NetNodeServerInit() error {
+	if iSMNetNodeServerCtl == nil {
 		return errNodeClosed
 	}
-	if s.handler == nil {
-		s.handler = &ISMNetNodeServerHandlerCtl{}
+	if iSMNetNodeServerCtl.handler == nil {
+		iSMNetNodeServerCtl.handler = &ISMNetNodeServerHandlerCtl{}
 	}
 	netnodeServerRuntimeEvent()
 	return nil
 }
 
 // ServeHTTP 处理节点 HTTP 接入（注册/心跳/数据上报）。
-func (s *ISMNetNodeServerCtl) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	if w == nil || r == nil {
+func (iSMNetNodeServerCtl *ISMNetNodeServerCtl) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
+	if writer == nil || request == nil {
 		return
 	}
-	path := strings.TrimSpace(r.URL.Path)
+	path := strings.TrimSpace(request.URL.Path)
 	switch {
-	case path == netNodeAPIDefaultPath && r.Method == http.MethodPost:
-		s.handlerCtl().NetNodeSendApiContext(r.Context(), w, r)
+	case path == netNodeAPIDefaultPath && request.Method == http.MethodPost:
+		iSMNetNodeServerCtl.handlerCtl().NetNodeSendApiContext(request.Context(), writer, request)
 	default:
-		http.NotFound(w, r)
+		http.NotFound(writer, request)
 	}
 }
 
 // Start 启动节点服务端并接受连接。
-func (s *ISMNetNodeServerCtl) Start(ctx context.Context) error {
-	if s == nil {
+func (iSMNetNodeServerCtl *ISMNetNodeServerCtl) Start(ctx context.Context) error {
+	if iSMNetNodeServerCtl == nil {
 		return errNodeClosed
 	}
 	if ctx == nil {
 		ctx = context.Background()
 	}
-	srv := s.NewWsServer("")
+	srv := iSMNetNodeServerCtl.NewWsServer("")
 	if srv == nil {
 		return errNodeClosed
 	}
-	srv.handler = s.handlerCtl()
+	srv.handler = iSMNetNodeServerCtl.handlerCtl()
 	<-ctx.Done()
 	return srv.Close()
 }
 
 // DealWithOffLine 处理节点离线：清理连接、刷新注册表并回调下线。
-func (s *ISMNetNodeServerHandlerCtl) DealWithOffLine(id string) error {
-	if s == nil || strings.TrimSpace(id) == "" {
+func (iSMNetNodeServerHandlerCtl *ISMNetNodeServerHandlerCtl) DealWithOffLine(id string) error {
+	if iSMNetNodeServerHandlerCtl == nil || strings.TrimSpace(id) == "" {
 		return errNodeArgs
 	}
-	s.mu.Lock()
-	rec, ok := s.records[id]
-	conn, hasConn := s.conns[id]
+	iSMNetNodeServerHandlerCtl.mu.Lock()
+	rec, ok := iSMNetNodeServerHandlerCtl.records[id]
+	conn, hasConn := iSMNetNodeServerHandlerCtl.conns[id]
 	if ok {
 		rec.Online = false
 		rec.LastSeen = time.Now()
 	}
-	delete(s.conns, id)
-	s.mu.Unlock()
+	delete(iSMNetNodeServerHandlerCtl.conns, id)
+	iSMNetNodeServerHandlerCtl.mu.Unlock()
 	if hasConn && conn != nil {
 		_ = conn.Close()
 	}
@@ -77,8 +77,8 @@ func (s *ISMNetNodeServerHandlerCtl) DealWithOffLine(id string) error {
 }
 
 // NetNodeSendApiContext 通过上下文发送节点 API 应答。
-func (s *ISMNetNodeServerHandlerCtl) NetNodeSendApiContext(ctx context.Context, w http.ResponseWriter, r *http.Request) {
-	if w == nil || r == nil {
+func (iSMNetNodeServerHandlerCtl *ISMNetNodeServerHandlerCtl) NetNodeSendApiContext(ctx context.Context, writer http.ResponseWriter, request *http.Request) {
+	if writer == nil || request == nil {
 		return
 	}
 	defer func() {
@@ -86,53 +86,53 @@ func (s *ISMNetNodeServerHandlerCtl) NetNodeSendApiContext(ctx context.Context, 
 			<-ctx.Done()
 		}
 	}()
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusOK)
-	_, _ = w.Write([]byte(`{"code":0}`))
+	writer.Header().Set("Content-Type", "application/json")
+	writer.WriteHeader(http.StatusOK)
+	_, _ = writer.Write([]byte(`{"code":0}`))
 }
 
 // NetNodeServerHandlerInit 初始化节点处理器（挂接回调）。
-func (s *ISMNetNodeServerHandlerCtl) NetNodeServerHandlerInit() {
-	if s == nil {
+func (iSMNetNodeServerHandlerCtl *ISMNetNodeServerHandlerCtl) NetNodeServerHandlerInit() {
+	if iSMNetNodeServerHandlerCtl == nil {
 		return
 	}
-	s.once.Do(func() {
-		close(s.ready)
+	iSMNetNodeServerHandlerCtl.once.Do(func() {
+		close(iSMNetNodeServerHandlerCtl.ready)
 	})
 }
 
 // NetNodeTcpServerRecvHandler 处理节点 TCP 上报数据。
-func (s *ISMNetNodeServerHandlerCtl) NetNodeTcpServerRecvHandler(id string, payload []byte) error {
-	if s == nil || s.isServerChanClose() {
+func (iSMNetNodeServerHandlerCtl *ISMNetNodeServerHandlerCtl) NetNodeTcpServerRecvHandler(id string, payload []byte) error {
+	if iSMNetNodeServerHandlerCtl == nil || iSMNetNodeServerHandlerCtl.isServerChanClose() {
 		return errNodeClosed
 	}
 	if len(payload) == 0 || len(payload) > netNodeMaxPayload {
 		return errors.New("netnode: invalid payload size")
 	}
-	return s.dealWithNodedata(id, payload)
+	return iSMNetNodeServerHandlerCtl.dealWithNodedata(id, payload)
 }
 
 // NodeServerCloseChan 关闭节点服务端通道并释放连接。
-func (s *ISMNetNodeServerHandlerCtl) NodeServerCloseChan() error {
-	if s == nil {
+func (iSMNetNodeServerHandlerCtl *ISMNetNodeServerHandlerCtl) NodeServerCloseChan() error {
+	if iSMNetNodeServerHandlerCtl == nil {
 		return errNodeClosed
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.closed {
+	iSMNetNodeServerHandlerCtl.mu.Lock()
+	defer iSMNetNodeServerHandlerCtl.mu.Unlock()
+	if iSMNetNodeServerHandlerCtl.closed {
 		return nil
 	}
-	s.closed = true
-	close(s.closeSignal)
-	for id, conn := range s.conns {
+	iSMNetNodeServerHandlerCtl.closed = true
+	close(iSMNetNodeServerHandlerCtl.closeSignal)
+	for id, conn := range iSMNetNodeServerHandlerCtl.conns {
 		_ = conn.Close()
-		delete(s.conns, id)
+		delete(iSMNetNodeServerHandlerCtl.conns, id)
 	}
 	return nil
 }
 
 // dealWithNodedata 解析并落库节点上报数据。
-func (s *ISMNetNodeServerHandlerCtl) dealWithNodedata(id string, payload []byte) error {
+func (iSMNetNodeServerHandlerCtl *ISMNetNodeServerHandlerCtl) dealWithNodedata(id string, payload []byte) error {
 	if strings.TrimSpace(id) == "" {
 		return errors.New("netnode: empty node id")
 	}
@@ -140,17 +140,17 @@ func (s *ISMNetNodeServerHandlerCtl) dealWithNodedata(id string, payload []byte)
 	if len(obs) == 0 {
 		return nil
 	}
-	s.touch(id, obs)
+	iSMNetNodeServerHandlerCtl.touch(id, obs)
 	return nil
 }
 
 // isServerChanClose 判断服务端通道是否已关闭。
-func (s *ISMNetNodeServerHandlerCtl) isServerChanClose() bool {
-	if s == nil {
+func (iSMNetNodeServerHandlerCtl *ISMNetNodeServerHandlerCtl) isServerChanClose() bool {
+	if iSMNetNodeServerHandlerCtl == nil {
 		return true
 	}
 	select {
-	case <-s.closeSignal:
+	case <-iSMNetNodeServerHandlerCtl.closeSignal:
 		return true
 	default:
 		return false
@@ -158,7 +158,7 @@ func (s *ISMNetNodeServerHandlerCtl) isServerChanClose() bool {
 }
 
 // normalizeNodeObservations 规整节点观测数据：按时间升序、剔除空键。
-func (s *ISMNetNodeServerHandlerCtl) normalizeNodeObservations(payload string) []nodeObservation {
+func (iSMNetNodeServerHandlerCtl *ISMNetNodeServerHandlerCtl) normalizeNodeObservations(payload string) []nodeObservation {
 	return normalizeNodeObservations(payload)
 }
 
@@ -210,25 +210,25 @@ func writeNodeSocketContext(ctx context.Context, conn *nodeConnection, payload [
 }
 
 // NewWsServer 创建绑定当前服务端处理器的 WebSocket 服务。
-func (s *ISMNetNodeServerCtl) NewWsServer(addr string) *wsServer {
+func (iSMNetNodeServerCtl *ISMNetNodeServerCtl) NewWsServer(addr string) *wsServer {
 	srv := NewWsServer(addr)
 	if srv != nil {
-		srv.handler = s.handlerCtl()
+		srv.handler = iSMNetNodeServerCtl.handlerCtl()
 	}
 	return srv
 }
 
 // NetNodeSendApi 向指定节点下发 API 应答数据（优先写连接发送队列，离线时缓冲投递）。
-func (s *ISMNetNodeServerHandlerCtl) NetNodeSendApi(ctx context.Context, id string, payload []byte) error {
-	if s == nil || s.isServerChanClose() {
+func (iSMNetNodeServerHandlerCtl *ISMNetNodeServerHandlerCtl) NetNodeSendApi(ctx context.Context, id string, payload []byte) error {
+	if iSMNetNodeServerHandlerCtl == nil || iSMNetNodeServerHandlerCtl.isServerChanClose() {
 		return errNodeClosed
 	}
 	if strings.TrimSpace(id) == "" {
 		return errNodeArgs
 	}
-	s.mu.Lock()
-	conn := s.conns[id]
-	s.mu.Unlock()
+	iSMNetNodeServerHandlerCtl.mu.Lock()
+	conn := iSMNetNodeServerHandlerCtl.conns[id]
+	iSMNetNodeServerHandlerCtl.mu.Unlock()
 	if conn == nil {
 		nodeServerMu.RLock()
 		conn = nodeServerConns[id]

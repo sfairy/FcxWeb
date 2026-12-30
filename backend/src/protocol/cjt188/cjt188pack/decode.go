@@ -54,16 +54,16 @@ func DecodeException(ctrl byte) *Exception {
 
 // DecodeRead 解析读数据应答帧：校验控制码为读应答后解出数据项列表。
 func DecodeRead(frame []byte) ([]*ReadData, error) {
-	p, err := Decode(frame)
+	value, err := Decode(frame)
 	if err != nil {
 		return nil, err
 	}
-	c, err := DecodeControl(p.Ctrl)
+	value2, err := DecodeControl(value.Ctrl)
 	if err != nil {
 		return nil, err
 	}
-	if (c.Code & 0x3F) != cjt188CtrlRead {
+	if (value2.Code & 0x3F) != cjt188CtrlRead {
 		return nil, errors.New("cjt188: not a read response")
 	}
-	return DecodeData(p.Data)
+	return DecodeData(value.Data)
 }

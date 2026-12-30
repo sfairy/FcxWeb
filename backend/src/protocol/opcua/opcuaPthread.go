@@ -87,23 +87,23 @@ const (
 var ErrOpcuaNoDevice = errors.New("opcua: device not found")
 
 // InitDeviceInfo 装载 OPC UA 设备与点表。
-func (c *OpcuaCtl) InitDeviceInfo() error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.Devices == nil {
-		c.Devices = map[string]*OPCUADeviceInfo{}
+func (opcuaCtl *OpcuaCtl) InitDeviceInfo() error {
+	opcuaCtl.mu.Lock()
+	defer opcuaCtl.mu.Unlock()
+	if opcuaCtl.Devices == nil {
+		opcuaCtl.Devices = map[string]*OPCUADeviceInfo{}
 	}
-	if c.Endpoints == nil {
-		c.Endpoints = map[string]*opcuaEndpoint{}
+	if opcuaCtl.Endpoints == nil {
+		opcuaCtl.Endpoints = map[string]*opcuaEndpoint{}
 	}
-	if c.Sessions == nil {
-		c.Sessions = map[string]*opcuaSession{}
+	if opcuaCtl.Sessions == nil {
+		opcuaCtl.Sessions = map[string]*opcuaSession{}
 	}
 	return nil
 }
 
 // InitOPCUACert 生成客户端证书与私钥（RSA 2048，有效期 10 年）。
-func (c *OpcuaCtl) InitOPCUACert(dir, appName string) (string, string, error) {
+func (opcuaCtl *OpcuaCtl) InitOPCUACert(dir, appName string) (string, string, error) {
 	if dir == "" {
 		dir = filepath.Join("cert", "client")
 	}
@@ -147,19 +147,19 @@ func (c *OpcuaCtl) InitOPCUACert(dir, appName string) (string, string, error) {
 	}), 0o600); err != nil {
 		return "", "", err
 	}
-	c.mu.Lock()
-	if c.Endpoints == nil {
-		c.Endpoints = map[string]*opcuaEndpoint{}
+	opcuaCtl.mu.Lock()
+	if opcuaCtl.Endpoints == nil {
+		opcuaCtl.Endpoints = map[string]*opcuaEndpoint{}
 	}
-	c.mu.Unlock()
+	opcuaCtl.mu.Unlock()
 	return certPath, keyPath, nil
 }
 
 // OPcuaDeviceConnect 连接一台 OPC UA 设备。
-func (c *OpcuaCtl) OPcuaDeviceConnect(name string) error {
-	c.mu.Lock()
-	dev, ok := c.Devices[name]
-	c.mu.Unlock()
+func (opcuaCtl *OpcuaCtl) OPcuaDeviceConnect(name string) error {
+	opcuaCtl.mu.Lock()
+	dev, ok := opcuaCtl.Devices[name]
+	opcuaCtl.mu.Unlock()
 	if !ok {
 		return ErrOpcuaNoDevice
 	}
@@ -179,14 +179,14 @@ func (c *OpcuaCtl) OPcuaDeviceConnect(name string) error {
 		return err
 	}
 	sess := &opcuaSession{Client: client, Endpoint: ep.URL, Name: name, Publish: 0, LastAt: time.Now(), OK: true}
-	c.mu.Lock()
-	if c.Sessions == nil {
-		c.Sessions = map[string]*opcuaSession{}
+	opcuaCtl.mu.Lock()
+	if opcuaCtl.Sessions == nil {
+		opcuaCtl.Sessions = map[string]*opcuaSession{}
 	}
-	c.Sessions[name] = sess
+	opcuaCtl.Sessions[name] = sess
 	dev.Online = true
 	dev.LastAt = time.Now()
-	c.mu.Unlock()
+	opcuaCtl.mu.Unlock()
 	opcuaRuntimeEvent(name, "connect", nil)
 	return nil
 }
@@ -195,11 +195,11 @@ func (c *OpcuaCtl) OPcuaDeviceConnect(name string) error {
 const defaultTimeout = 10 * time.Second
 
 // GatherOPcuaDeviceData 采集一台设备的全部节点并刷新实时缓存。
-func (c *OpcuaCtl) GatherOPcuaDeviceData(name string) error {
-	c.mu.Lock()
-	dev, ok := c.Devices[name]
-	sess := c.Sessions[name]
-	c.mu.Unlock()
+func (opcuaCtl *OpcuaCtl) GatherOPcuaDeviceData(name string) error {
+	opcuaCtl.mu.Lock()
+	dev, ok := opcuaCtl.Devices[name]
+	sess := opcuaCtl.Sessions[name]
+	opcuaCtl.mu.Unlock()
 	if !ok {
 		return ErrOpcuaNoDevice
 	}
@@ -210,17 +210,17 @@ func (c *OpcuaCtl) GatherOPcuaDeviceData(name string) error {
 	for _, batch := range splitArray(dev.Points, opcuaBatchSize) {
 		vals, err := upstreamReadNodes(name, batch)
 		if err != nil {
-			c.DealWithDeviceOff(name)
+			opcuaCtl.DealWithDeviceOff(name)
 			return err
 		}
-		for i, p := range batch {
+		for i, value := range batch {
 			if i >= len(vals) {
 				break
 			}
-			opcuaStoreReal(name+"|"+p.Key, vals[i]*p.Scale)
+			opcuaStoreReal(name+"|"+value.Key, vals[i]*value.Scale)
 		}
 	}
-	c.mu.Lock()
+	opcuaCtl.mu.Lock()
 	dev.Online = true
 	dev.LastAt = time.Now()
 	if sess != nil {
@@ -228,7 +228,7 @@ func (c *OpcuaCtl) GatherOPcuaDeviceData(name string) error {
 		sess.LastAt = time.Now()
 		sess.mu.Unlock()
 	}
-	c.mu.Unlock()
+	opcuaCtl.mu.Unlock()
 	return nil
 }
 
@@ -236,17 +236,17 @@ func (c *OpcuaCtl) GatherOPcuaDeviceData(name string) error {
 const opcuaBatchSize = 64
 
 // splitArray 将切片按 size 切分为若干批。
-func (c *OpcuaCtl) splitArray(pts []opcuaPoint, size int) [][]opcuaPoint {
+func (opcuaCtl *OpcuaCtl) splitArray(pts []opcuaPoint, size int) [][]opcuaPoint {
 	if size <= 0 || len(pts) == 0 {
 		return nil
 	}
 	out := make([][]opcuaPoint, 0, len(pts)/size+1)
 	for i := 0; i < len(pts); i += size {
-		j := i + size
-		if j > len(pts) {
-			j = len(pts)
+		value := i + size
+		if value > len(pts) {
+			value = len(pts)
 		}
-		out = append(out, pts[i:j])
+		out = append(out, pts[i:value])
 	}
 	return out
 }
@@ -258,47 +258,47 @@ func splitArray(pts []opcuaPoint, size int) [][]opcuaPoint {
 	}
 	out := make([][]opcuaPoint, 0, len(pts)/size+1)
 	for i := 0; i < len(pts); i += size {
-		j := i + size
-		if j > len(pts) {
-			j = len(pts)
+		value := i + size
+		if value > len(pts) {
+			value = len(pts)
 		}
-		out = append(out, pts[i:j])
+		out = append(out, pts[i:value])
 	}
 	return out
 }
 
 // DealWithDeviceOff 处理设备离线。
-func (c *OpcuaCtl) DealWithDeviceOff(name string) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if dev, ok := c.Devices[name]; ok {
+func (opcuaCtl *OpcuaCtl) DealWithDeviceOff(name string) {
+	opcuaCtl.mu.Lock()
+	defer opcuaCtl.mu.Unlock()
+	if dev, ok := opcuaCtl.Devices[name]; ok {
 		dev.Online = false
 	}
-	if s, ok := c.Sessions[name]; ok {
-		s.mu.Lock()
-		s.OK = false
-		s.mu.Unlock()
+	if item, ok := opcuaCtl.Sessions[name]; ok {
+		item.mu.Lock()
+		item.OK = false
+		item.mu.Unlock()
 	}
 	prefix := name + "|"
-	for k := range c.RealData {
-		if len(k) >= len(prefix) && k[:len(prefix)] == prefix {
-			delete(c.RealData, k)
+	for key := range opcuaCtl.RealData {
+		if len(key) >= len(prefix) && key[:len(prefix)] == prefix {
+			delete(opcuaCtl.RealData, key)
 		}
 	}
 	opcuaRuntimeEvent(name, "offline", nil)
 }
 
 // DealWithOPcuaHistoryData 处理一条历史数据。
-func (c *OpcuaCtl) DealWithOPcuaHistoryData(name, key string, t time.Time, v float64) error {
+func (opcuaCtl *OpcuaCtl) DealWithOPcuaHistoryData(name, key string, timestamp time.Time, count float64) error {
 	if name == "" {
 		return ErrOpcuaNoDevice
 	}
-	appendOpcuaHistory(name, key, v)
+	appendOpcuaHistory(name, key, count)
 	return nil
 }
 
 // DealWithOpcuaCtlAlarmData 处理报警数据，并按沿触发投递事件。
-func (c *OpcuaCtl) DealWithOpcuaCtlAlarmData(name, key string, active bool, value float64) error {
+func (opcuaCtl *OpcuaCtl) DealWithOpcuaCtlAlarmData(name, key string, active bool, value float64) error {
 	if name == "" || key == "" {
 		return ErrOpcuaNoDevice
 	}
@@ -310,10 +310,10 @@ func (c *OpcuaCtl) DealWithOpcuaCtlAlarmData(name, key string, active bool, valu
 }
 
 // OPcuaDeviceSetDataWithFeedback 写入一个节点并回读校验。
-func (c *OpcuaCtl) OPcuaDeviceSetDataWithFeedback(name, key string, v float64) error {
-	c.mu.Lock()
-	dev, ok := c.Devices[name]
-	c.mu.Unlock()
+func (opcuaCtl *OpcuaCtl) OPcuaDeviceSetDataWithFeedback(name, key string, count float64) error {
+	opcuaCtl.mu.Lock()
+	dev, ok := opcuaCtl.Devices[name]
+	opcuaCtl.mu.Unlock()
 	if !ok {
 		return ErrOpcuaNoDevice
 	}
@@ -329,7 +329,7 @@ func (c *OpcuaCtl) OPcuaDeviceSetDataWithFeedback(name, key string, v float64) e
 	}
 	opcuaWriteLock()
 	defer opcuaWriteUnlock()
-	if err := upstreamWriteNode(name, target.NodeID, v); err != nil {
+	if err := upstreamWriteNode(name, target.NodeID, count); err != nil {
 		return err
 	}
 	back, err := upstreamReadNodes(name, []opcuaPoint{*target})
@@ -339,18 +339,18 @@ func (c *OpcuaCtl) OPcuaDeviceSetDataWithFeedback(name, key string, v float64) e
 	if len(back) == 0 {
 		return errors.New("opcua: empty readback")
 	}
-	if target.Scale != 0 && back[0]*target.Scale-v > 1e-6 {
+	if target.Scale != 0 && back[0]*target.Scale-count > 1e-6 {
 		return errors.New("opcua: write feedback mismatch")
 	}
-	opcuaWriteAcknowledged(name, key, v)
-	opcuaStoreReal(name+"|"+key, v)
+	opcuaWriteAcknowledged(name, key, count)
+	opcuaStoreReal(name+"|"+key, count)
 	return nil
 }
 
 // ClearRealData 清空实时缓存。
-func (c *OpcuaCtl) ClearRealData() {
-	c.mu.Lock()
-	c.RealData = map[string]float64{}
-	c.mu.Unlock()
+func (opcuaCtl *OpcuaCtl) ClearRealData() {
+	opcuaCtl.mu.Lock()
+	opcuaCtl.RealData = map[string]float64{}
+	opcuaCtl.mu.Unlock()
 	clearOpcuaReal()
 }

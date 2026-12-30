@@ -42,7 +42,7 @@ type InfluxHistoryResult struct {
 
 // NewInfluxHistoryClient 按配置构造 InfluxDB v2 客户端（配置为空时用零值客户端）
 func NewInfluxHistoryClient(cfg config.InfluxdbConfig) *InfluxHistoryClient {
-	c := &InfluxHistoryClient{
+	influxHistoryClient := &InfluxHistoryClient{
 		Endpoint:  cfg.Url,
 		Org:       cfg.Org,
 		Token:     cfg.Token,
@@ -52,41 +52,41 @@ func NewInfluxHistoryClient(cfg config.InfluxdbConfig) *InfluxHistoryClient {
 	}
 	if strings.TrimSpace(cfg.Url) != "" {
 		cli := influxdb2.NewClient(cfg.Url, cfg.Token)
-		c.api = cli.WriteAPIBlocking(cfg.Org, cfg.Bucket)
+		influxHistoryClient.api = cli.WriteAPIBlocking(cfg.Org, cfg.Bucket)
 	}
-	return c
+	return influxHistoryClient
 }
 
 // mapToAny 将字符串字段转为 Influx 点字段值（数值优先解析）。
 func mapToAny(in map[string]string) map[string]interface{} {
 	out := make(map[string]interface{}, len(in))
-	for k, v := range in {
-		if f, err := strconv.ParseFloat(strings.TrimSpace(v), 64); err == nil {
-			out[k] = f
-		} else if b, err := strconv.ParseBool(strings.TrimSpace(v)); err == nil {
-			out[k] = b
+	for key, value := range in {
+		if number, err := strconv.ParseFloat(strings.TrimSpace(value), 64); err == nil {
+			out[key] = number
+		} else if value2, err := strconv.ParseBool(strings.TrimSpace(value)); err == nil {
+			out[key] = value2
 		} else {
-			out[k] = v
+			out[key] = value
 		}
 	}
 	return out
 }
 
 // Close 释放客户端资源（当前无长连接池，空实现）
-func (c *InfluxHistoryClient) Close() error { return nil }
+func (influxHistoryClient *InfluxHistoryClient) Close() error { return nil }
 
 // Close 释放结果集资源（当前无底层流，空实现）
-func (r *InfluxHistoryResult) Close() error { return nil }
+func (influxHistoryResult *InfluxHistoryResult) Close() error { return nil }
 
 // Query 在默认数据库上执行 InfluxQL/Flux 查询，返回可逐行迭代的结果集
-func (c *InfluxHistoryClient) Query(statement string) (*InfluxHistoryResult, error) {
-	return c.QueryVersioned(statement, c.Database, "")
+func (influxHistoryClient *InfluxHistoryClient) Query(statement string) (*InfluxHistoryResult, error) {
+	return influxHistoryClient.QueryVersioned(statement, influxHistoryClient.Database, "")
 }
 
 // QueryVersioned 以版本覆盖执行查询；database/queryType 为空时回退到客户端默认值
-func (c *InfluxHistoryClient) QueryVersioned(statement string, database, queryType string) (*InfluxHistoryResult, error) {
+func (influxHistoryClient *InfluxHistoryClient) QueryVersioned(statement string, database, queryType string) (*InfluxHistoryResult, error) {
 	if database == "" {
-		database = c.Database
+		database = influxHistoryClient.Database
 	}
 	if queryType == "" {
 		queryType = "flux"
@@ -94,7 +94,7 @@ func (c *InfluxHistoryClient) QueryVersioned(statement string, database, queryTy
 	if strings.TrimSpace(statement) == "" {
 		return nil, errors.New("common: empty influx query statement")
 	}
-	endpoint := strings.TrimSuffix(strings.TrimSpace(c.Endpoint), "/")
+	endpoint := strings.TrimSuffix(strings.TrimSpace(influxHistoryClient.Endpoint), "/")
 	if endpoint == "" {
 		return nil, errors.New("common: influx endpoint not configured")
 	}
@@ -103,7 +103,7 @@ func (c *InfluxHistoryClient) QueryVersioned(statement string, database, queryTy
 		return nil, err
 	}
 	params := target.Query()
-	params.Set("org", c.Org)
+	params.Set("org", influxHistoryClient.Org)
 	params.Set("db", database)
 	params.Set("epoch", "ns")
 	target.RawQuery = params.Encode()
@@ -113,11 +113,11 @@ func (c *InfluxHistoryClient) QueryVersioned(statement string, database, queryTy
 		return nil, err
 	}
 	req.Header.Set("Content-Type", "text/csv")
-	if c.Token != "" {
-		req.Header.Set("Authorization", "Token "+c.Token)
+	if influxHistoryClient.Token != "" {
+		req.Header.Set("Authorization", "Token "+influxHistoryClient.Token)
 	}
 
-	client := c.Client
+	client := influxHistoryClient.Client
 	if client == nil {
 		client = http.DefaultClient
 	}
@@ -146,30 +146,30 @@ func (c *InfluxHistoryClient) QueryVersioned(statement string, database, queryTy
 }
 
 // Err 返回查询终态错误（无错误时为 nil）
-func (r *InfluxHistoryResult) Err() error {
-	if r == nil {
+func (influxHistoryResult *InfluxHistoryResult) Err() error {
+	if influxHistoryResult == nil {
 		return nil
 	}
-	return r.err
+	return influxHistoryResult.err
 }
 
 // Next 推进游标到下一行，结果耗尽时返回 false
-func (r *InfluxHistoryResult) Next() bool {
-	if r == nil {
+func (influxHistoryResult *InfluxHistoryResult) Next() bool {
+	if influxHistoryResult == nil {
 		return false
 	}
-	r.pos++
-	return r.pos < len(r.rows)
+	influxHistoryResult.pos++
+	return influxHistoryResult.pos < len(influxHistoryResult.rows)
 }
 
 // Record 返回当前游标行的列名到值的映射
-func (r *InfluxHistoryResult) Record() map[string]string {
-	if r == nil || r.pos < 0 || r.pos >= len(r.rows) {
+func (influxHistoryResult *InfluxHistoryResult) Record() map[string]string {
+	if influxHistoryResult == nil || influxHistoryResult.pos < 0 || influxHistoryResult.pos >= len(influxHistoryResult.rows) {
 		return nil
 	}
-	row := r.rows[r.pos]
-	record := make(map[string]string, len(r.columns))
-	for i, column := range r.columns {
+	row := influxHistoryResult.rows[influxHistoryResult.pos]
+	record := make(map[string]string, len(influxHistoryResult.columns))
+	for i, column := range influxHistoryResult.columns {
 		if i < len(row) {
 			record[column] = row[i]
 		}
@@ -178,58 +178,58 @@ func (r *InfluxHistoryResult) Record() map[string]string {
 }
 
 // WritePoint 以 line protocol 形式向配置的数据库写入单个数据点
-func (c *InfluxHistoryClient) WritePoint(measurement string, tags, fields map[string]string, ts time.Time) error {
+func (influxHistoryClient *InfluxHistoryClient) WritePoint(measurement string, tags, fields map[string]string, ts time.Time) error {
 	if strings.TrimSpace(measurement) == "" {
 		return errors.New("common: influx write requires measurement")
 	}
 	if len(fields) == 0 {
 		return errors.New("common: influx write requires at least one field")
 	}
-	endpoint := strings.TrimSuffix(strings.TrimSpace(c.Endpoint), "/")
+	endpoint := strings.TrimSuffix(strings.TrimSpace(influxHistoryClient.Endpoint), "/")
 	if endpoint == "" {
 		return errors.New("common: influx endpoint not configured")
 	}
-	if c.api != nil {
+	if influxHistoryClient.api != nil {
 		pt := influxdb2.NewPoint(measurement, tags, mapToAny(fields), ts)
-		if err := c.api.WritePoint(context.Background(), pt); err == nil {
+		if err := influxHistoryClient.api.WritePoint(context.Background(), pt); err == nil {
 			return nil
 		}
 	}
 
 	escape := strings.NewReplacer(`\`, `\\`, ",", `\,`, " ", `\ `, "=", `\=`)
-	var b strings.Builder
-	b.WriteString(escape.Replace(measurement))
+	var builder strings.Builder
+	builder.WriteString(escape.Replace(measurement))
 
 	tagKeys := make([]string, 0, len(tags))
-	for k := range tags {
-		if strings.TrimSpace(k) != "" {
-			tagKeys = append(tagKeys, k)
+	for key := range tags {
+		if strings.TrimSpace(key) != "" {
+			tagKeys = append(tagKeys, key)
 		}
 	}
 	sort.Strings(tagKeys)
-	for _, k := range tagKeys {
-		b.WriteByte(',')
-		b.WriteString(escape.Replace(k))
-		b.WriteByte('=')
-		b.WriteString(escape.Replace(tags[k]))
+	for _, value := range tagKeys {
+		builder.WriteByte(',')
+		builder.WriteString(escape.Replace(value))
+		builder.WriteByte('=')
+		builder.WriteString(escape.Replace(tags[value]))
 	}
 
 	fieldKeys := make([]string, 0, len(fields))
-	for k := range fields {
-		fieldKeys = append(fieldKeys, k)
+	for key2 := range fields {
+		fieldKeys = append(fieldKeys, key2)
 	}
 	sort.Strings(fieldKeys)
-	for i, k := range fieldKeys {
+	for i, value2 := range fieldKeys {
 		if i > 0 {
-			b.WriteByte(',')
+			builder.WriteByte(',')
 		}
-		b.WriteString(escape.Replace(k))
-		b.WriteByte('=')
-		b.WriteString(fields[k])
+		builder.WriteString(escape.Replace(value2))
+		builder.WriteByte('=')
+		builder.WriteString(fields[value2])
 	}
 	if !ts.IsZero() {
-		b.WriteByte(' ')
-		b.WriteString(fmt.Sprintf("%d", ts.UnixNano()))
+		builder.WriteByte(' ')
+		builder.WriteString(fmt.Sprintf("%d", ts.UnixNano()))
 	}
 
 	target, err := url.Parse(endpoint + "/api/v2/write")
@@ -237,24 +237,24 @@ func (c *InfluxHistoryClient) WritePoint(measurement string, tags, fields map[st
 		return err
 	}
 	params := target.Query()
-	params.Set("org", c.Org)
-	params.Set("db", c.Database)
-	precision := strings.TrimSpace(c.Precision)
+	params.Set("org", influxHistoryClient.Org)
+	params.Set("db", influxHistoryClient.Database)
+	precision := strings.TrimSpace(influxHistoryClient.Precision)
 	if precision == "" {
 		precision = "ns"
 	}
 	params.Set("precision", precision)
 	target.RawQuery = params.Encode()
 
-	req, err := http.NewRequest(http.MethodPost, target.String(), strings.NewReader(b.String()))
+	req, err := http.NewRequest(http.MethodPost, target.String(), strings.NewReader(builder.String()))
 	if err != nil {
 		return err
 	}
-	if c.Token != "" {
-		req.Header.Set("Authorization", "Token "+c.Token)
+	if influxHistoryClient.Token != "" {
+		req.Header.Set("Authorization", "Token "+influxHistoryClient.Token)
 	}
 
-	client := c.Client
+	client := influxHistoryClient.Client
 	if client == nil {
 		client = http.DefaultClient
 	}

@@ -154,8 +154,8 @@ func buildCRC16Table() [256]uint16 {
 // CheckCRCSum 计算 Modbus CRC16（初值 0xFFFF），返回低字节在前的 2 字节。
 func CheckCRCSum(data []byte) []byte {
 	crc := uint16(0xFFFF)
-	for _, b := range data {
-		crc = (crc >> 8) ^ crc16Table[byte(crc)^b]
+	for _, value := range data {
+		crc = (crc >> 8) ^ crc16Table[byte(crc)^value]
 	}
 	return []byte{byte(crc), byte(crc >> 8)}
 }
@@ -168,8 +168,8 @@ func checkCRCSum(frame []byte) bool {
 	want := binary.LittleEndian.Uint16(frame[len(frame)-2:])
 	body := frame[:len(frame)-2]
 	crc := uint16(0xFFFF)
-	for _, b := range body {
-		crc = (crc >> 8) ^ crc16Table[byte(crc)^b]
+	for _, value := range body {
+		crc = (crc >> 8) ^ crc16Table[byte(crc)^value]
 	}
 	return want == crc
 }
@@ -246,20 +246,20 @@ func modbusTCPClientKey(address string, unitID int) string {
 }
 
 // itoaSafe 十进制整数字符串。
-func itoaSafe(v int) string {
-	if v == 0 {
+func itoaSafe(count int) string {
+	if count == 0 {
 		return "0"
 	}
-	negative := v < 0
+	negative := count < 0
 	if negative {
-		v = -v
+		count = -count
 	}
 	var buf [20]byte
 	i := len(buf)
-	for v > 0 {
+	for count > 0 {
 		i--
-		buf[i] = byte('0' + v%10)
-		v /= 10
+		buf[i] = byte('0' + count%10)
+		count /= 10
 	}
 	if negative {
 		i--
@@ -346,13 +346,13 @@ func float2Bytes(value float32) []byte {
 }
 
 // str2bytes 字符串转字节（遇 0 截断，用于寄存器字符串域）。
-func str2bytes(s string) []byte {
-	out := make([]byte, 0, len(s))
-	for i := 0; i < len(s); i++ {
-		if s[i] == 0 {
+func str2bytes(text string) []byte {
+	out := make([]byte, 0, len(text))
+	for i := 0; i < len(text); i++ {
+		if text[i] == 0 {
 			break
 		}
-		out = append(out, s[i])
+		out = append(out, text[i])
 	}
 	return out
 }

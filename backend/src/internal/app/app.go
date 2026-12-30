@@ -52,8 +52,8 @@ var compileDateTime = "unknown"
 // 校验（解密→机器码→有效期）；② 文件轨：conf/license.json 的 expire 字段。
 // 任一轨有效即未过期；双轨皆无效视为过期（仅允许授权管理接口）。
 func SoftAuthIsExpired() bool {
-	if b, err := os.ReadFile("data/auth/active.dat"); err == nil {
-		info := license.CheckLicense(strings.TrimSpace(string(b)))
+	if content, err := os.ReadFile("data/auth/active.dat"); err == nil {
+		info := license.CheckLicense(strings.TrimSpace(string(content)))
 		if info.Valid {
 			return false
 		}
@@ -70,14 +70,14 @@ func readLicenseFile() license.LicenseInfo {
 	if err != nil {
 		return license.LicenseInfo{Message: "授权文件缺失"}
 	}
-	s := string(data)
+	text := string(data)
 	var expire time.Time
 	for _, key := range []string{`"expire"`, `"expire_at"`, `"expires"`, `"deadline"`} {
-		i := strings.Index(s, key)
+		i := strings.Index(text, key)
 		if i < 0 {
 			continue
 		}
-		rest := s[i+len(key):]
+		rest := text[i+len(key):]
 		q1 := strings.Index(rest, `"`)
 		if q1 < 0 {
 			continue
@@ -88,12 +88,12 @@ func readLicenseFile() license.LicenseInfo {
 			continue
 		}
 		val := rest[:q2]
-		if t, err := time.Parse(time.RFC3339, val); err == nil {
-			expire = t
+		if timestamp, err := time.Parse(time.RFC3339, val); err == nil {
+			expire = timestamp
 			break
 		}
-		if t, err := time.Parse("2006-01-02", val); err == nil {
-			expire = t
+		if timestamp2, err := time.Parse("2006-01-02", val); err == nil {
+			expire = timestamp2
 			break
 		}
 	}
@@ -135,8 +135,8 @@ func debugServer() {
 		port = "6060"
 	}
 	mux := http.NewServeMux()
-	mux.HandleFunc("/debug/healthz", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintf(w, `{"status":"ok","runstate":%q,"compile":%q}`, runstate.Active(), compileDateTime)
+	mux.HandleFunc("/debug/healthz", func(writer http.ResponseWriter, request *http.Request) {
+		fmt.Fprintf(writer, `{"status":"ok","runstate":%q,"compile":%q}`, runstate.Active(), compileDateTime)
 	})
 	srv := &http.Server{Addr: ":" + port, Handler: mux, ReadHeaderTimeout: 5 * time.Second}
 	go func() {
@@ -180,11 +180,11 @@ func setupBeego() {
 		sessName = "ism_session"
 	}
 	newSess := func(prov string) bool {
-		p, err := session.GetProvider(prov)
+		value, err := session.GetProvider(prov)
 		if err != nil {
 			return false
 		}
-		session.Register("portal", p)
+		session.Register("portal", value)
 		mc := session.NewManagerConfig(
 			session.CfgCookieName(sessName),
 			session.CfgCookieLifeTime(app.SessionSookieLifeTime),
@@ -218,8 +218,8 @@ func setupBeego() {
 		}
 		// 完整性清单以最终部署根（包含 static/ 与 assets/）生成，/static 与 /assets 均校验。
 		frontendintegrity.InitGlobal("conf/integrity.json", filepath.Dir(filepath.Clean(staticDir)))
-		if c := frontendintegrity.GetGlobal(); c != nil {
-			if bad := c.VerifyAll(); len(bad) > 0 {
+		if value2 := frontendintegrity.GetGlobal(); value2 != nil {
+			if bad := value2.VerifyAll(); len(bad) > 0 {
 				log.Printf("[static] 完整性清单存在 %d 项差异，示例: %v", len(bad), bad[:min(len(bad), 5)])
 			}
 		}
@@ -301,9 +301,9 @@ func spaFallback(ctx *bctx.Context, index string) {
 	if ctx.Input.Method() != http.MethodGet {
 		return
 	}
-	p := ctx.Input.URI()
+	value := ctx.Input.URI()
 	for _, prefix := range []string{"/v1/", "/static/", "/assets/", "/health", "/metrics", "/debug/"} {
-		if strings.HasPrefix(p, prefix) {
+		if strings.HasPrefix(value, prefix) {
 			return
 		}
 	}
@@ -327,9 +327,9 @@ func setupMetrics() {
 		collectors.NewGoCollector(),
 		collectors.NewProcessCollector(collectors.ProcessCollectorOpts{}),
 	)
-	h := promhttp.HandlerFor(reg, promhttp.HandlerOpts{ErrorLog: log.New(os.Stderr, "[metrics] ", log.LstdFlags)})
+	value := promhttp.HandlerFor(reg, promhttp.HandlerOpts{ErrorLog: log.New(os.Stderr, "[metrics] ", log.LstdFlags)})
 	web.Get("/metrics", func(ctx *bctx.Context) {
-		h.ServeHTTP(ctx.ResponseWriter, ctx.Request)
+		value.ServeHTTP(ctx.ResponseWriter, ctx.Request)
 	})
 }
 
@@ -348,8 +348,8 @@ func initORM() {
 }
 
 func ormDatabasePath() string {
-	if p := os.Getenv("ISM_DB_PATH"); p != "" {
-		return p
+	if value := os.Getenv("ISM_DB_PATH"); value != "" {
+		return value
 	}
 	return "data/db/ism.db"
 }
@@ -370,8 +370,8 @@ func Main() {
 	log.Printf("启动中…… compile=%s", compileDateTime)
 
 	// 配置目录可由环境变量覆盖（部署时也可直接使用 ./conf）
-	if d := os.Getenv("ISM_CONF_DIR"); d != "" {
-		config.SetConfDir(d)
+	if value := os.Getenv("ISM_CONF_DIR"); value != "" {
+		config.SetConfDir(value)
 	}
 	// 配置健康检查与 fsnotify 热加载
 	if res := config.CheckConfig("."); !res.OK {

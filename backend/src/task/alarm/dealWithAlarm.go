@@ -39,8 +39,8 @@ func AlarmNoticeScriptDefine() {
 		alarmNoticeCache = make(map[string]*models.AlarmNotice)
 	}
 	for i := range list {
-		n := list[i]
-		alarmNoticeCache[n.ProjectUuid+"::"+n.AlarmNoticeType] = &n
+		item := list[i]
+		alarmNoticeCache[item.ProjectUuid+"::"+item.AlarmNoticeType] = &item
 	}
 }
 
@@ -73,13 +73,13 @@ func GetAlarmNoticeConfig(projectUUID, noticeType string) map[string]interface{}
 }
 
 // noticeParamsMap 解析通知记录的参数 JSON。
-func noticeParamsMap(n *models.AlarmNotice) map[string]interface{} {
-	if n == nil {
+func noticeParamsMap(alarmNotice *models.AlarmNotice) map[string]interface{} {
+	if alarmNotice == nil {
 		return nil
 	}
 	params := map[string]interface{}{}
-	if strings.TrimSpace(n.AlarmNoticeParams) != "" {
-		if err := json.Unmarshal([]byte(n.AlarmNoticeParams), &params); err != nil {
+	if strings.TrimSpace(alarmNotice.AlarmNoticeParams) != "" {
+		if err := json.Unmarshal([]byte(alarmNotice.AlarmNoticeParams), &params); err != nil {
 			params = map[string]interface{}{}
 		}
 	}
@@ -142,24 +142,24 @@ type alarmNoticeParams struct {
 }
 
 // toTemplateParams 转为模板占位符 map。
-func (p alarmNoticeParams) toTemplateParams() map[string]string {
+func (alarmNoticeParams2 alarmNoticeParams) toTemplateParams() map[string]string {
 	return map[string]string{
-		"device_name": p.DeviceName,
-		"alarm_name":  p.AlarmName,
-		"value":       p.Value,
-		"data_unit":   p.DataUnit,
-		"alarm_level": fmt.Sprintf("%d", p.AlarmLevel),
-		"happen_time": p.HappenTime,
-		"phones":      p.Phones,
+		"device_name": alarmNoticeParams2.DeviceName,
+		"alarm_name":  alarmNoticeParams2.AlarmName,
+		"value":       alarmNoticeParams2.Value,
+		"data_unit":   alarmNoticeParams2.DataUnit,
+		"alarm_level": fmt.Sprintf("%d", alarmNoticeParams2.AlarmLevel),
+		"happen_time": alarmNoticeParams2.HappenTime,
+		"phones":      alarmNoticeParams2.Phones,
 	}
 }
 
 // noticeEnabled 判定通知参数中的 enabled 开关。
 func noticeEnabled(params map[string]interface{}) bool {
-	for _, k := range []string{"enabled", "enable", "is_enable"} {
-		if v, ok := params[k]; ok {
-			if b, ok := v.(bool); ok {
-				return b
+	for _, value := range []string{"enabled", "enable", "is_enable"} {
+		if item, ok := params[value]; ok {
+			if ok2, ok := item.(bool); ok {
+				return ok2
 			}
 		}
 	}
@@ -242,9 +242,9 @@ func notifyLog(err error) {
 
 // configValueString 从通知参数 map 取字符串值。
 func configValueString(params map[string]interface{}, key string) string {
-	if v, ok := params[key]; ok {
-		if s, ok := v.(string); ok {
-			return strings.TrimSpace(s)
+	if item, ok := params[key]; ok {
+		if text, ok := item.(string); ok {
+			return strings.TrimSpace(text)
 		}
 	}
 	return ""
@@ -252,9 +252,9 @@ func configValueString(params map[string]interface{}, key string) string {
 
 // firstNonEmptyStr 返回首个非空字符串。
 func firstNonEmptyStr(values ...string) string {
-	for _, v := range values {
-		if strings.TrimSpace(v) != "" {
-			return v
+	for _, value := range values {
+		if strings.TrimSpace(value) != "" {
+			return value
 		}
 	}
 	return ""
@@ -262,9 +262,9 @@ func firstNonEmptyStr(values ...string) string {
 
 // firstNonZeroInt 返回首个非零整数，全零返回 def。
 func firstNonZeroInt(values ...int) int {
-	for _, v := range values {
-		if v != 0 {
-			return v
+	for _, value := range values {
+		if value != 0 {
+			return value
 		}
 	}
 	return 0
@@ -296,12 +296,12 @@ func nowTime() time.Time { return time.Now() }
 // 无有效区间描述时按“值偏离默认值”保守处理为不报警（交由触发器层判定）。
 func alarmPointTriggered(rd *models.DeviceRealData) bool {
 	rangeRe := regexp.MustCompile(`\[(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\]`)
-	m := rangeRe.FindStringSubmatch(rd.AlarmMessage)
-	if m == nil {
+	value2 := rangeRe.FindStringSubmatch(rd.AlarmMessage)
+	if value2 == nil {
 		return false
 	}
-	low, err1 := strconv.ParseFloat(m[1], 64)
-	high, err2 := strconv.ParseFloat(m[2], 64)
+	low, err1 := strconv.ParseFloat(value2[1], 64)
+	high, err2 := strconv.ParseFloat(value2[2], 64)
 	value, err3 := strconv.ParseFloat(strings.TrimSpace(rd.Value), 64)
 	if err1 != nil || err2 != nil || err3 != nil {
 		return false
@@ -316,12 +316,12 @@ func dealWithAlarmOnce(projectUUID string) error {
 	if db == nil {
 		return nil
 	}
-	q := db.Model(&models.DeviceRealData{}).Where("is_alarm = ? AND alarm_shield != ?", 1, 1)
+	value := db.Model(&models.DeviceRealData{}).Where("is_alarm = ? AND alarm_shield != ?", 1, 1)
 	if strings.TrimSpace(projectUUID) != "" {
-		q = q.Where("project_uuid = ?", projectUUID)
+		value = value.Where("project_uuid = ?", projectUUID)
 	}
 	var list []*models.DeviceRealData
-	if err := q.Find(&list).Error; err != nil {
+	if err := value.Find(&list).Error; err != nil {
 		return err
 	}
 	now := nowString()

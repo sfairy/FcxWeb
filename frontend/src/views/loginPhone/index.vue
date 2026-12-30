@@ -38,24 +38,21 @@
   </common-layout>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_28 from "@/utils/modules/b85c.js";
-import * as module_29 from "@/constants/modules/5530.js";
-import * as module_30 from "@/constants/modules/comp_d808.js";
-import * as module_31 from "@/constants/modules/93d6.js";
-import * as module_32 from "@/api/services/b775.js";
-import * as module_33 from "@/constants/modules/2f62.js";
-import * as module_34 from "@/constants/modules/8237.js";
-import * as module_36 from "@/utils/modules/89a5.js";
-import * as module_38 from "@/utils/modules/2877.js";
-import * as __inline_d808 from "@/constants/modules/d808.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_7ffe from "@/constants/modules/7ffe.js";
-const local35 = __interopDefault(module_34);
+<script>import { interopDefault } from "@/utils/runtime.js";
+import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import CommonLayoutComponent from "@/components/common/CommonLayout.vue";
+import * as userAuthApi from "@/api/services/userAuthApi.js";
+import * as request from "@/api/services/request.js";
+import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as md5 from "@/constants/modules/md5.js";
+import * as menuStorage from "@/utils/modules/menuStorage.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(md5);
 export default {
   name: "Login",
   components: {
-    CommonLayout: module_30.a
+    CommonLayout: CommonLayoutComponent
   },
   data: function () {
     return {
@@ -66,12 +63,12 @@ export default {
   },
   created: function () {
     if (this.isMobile) {
-      var local55 = localStorage.getItem("phoneUser"),
-        local56 = localStorage.getItem("phonePassword");
-      local55 && local56 && this.autoLogin(local55, local56);
+      var cachedValue = localStorage.getItem("phoneUser"),
+        cachedValue2 = localStorage.getItem("phonePassword");
+      cachedValue && cachedValue2 && this.autoLogin(cachedValue, cachedValue2);
     } else this.$router.push("/login");
   },
-  computed: module_29.a(module_29.a({}, module_33.e("setting", ["langList", "isMobile", "lang"])), {}, {
+  computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["langList", "isMobile", "lang"])), {}, {
     systemName: function () {
       return this.$store.state.setting.systemName;
     },
@@ -79,90 +76,90 @@ export default {
       return this.$store.state.setting.SystemLogo;
     }
   }),
-  methods: module_29.a(module_29.a(module_29.a({}, module_33.d("setting", ["setLang"])), module_33.d("account", ["setUser", "setPermissions", "setRoles", "setRoutesConfig"])), {}, {
-    autoLogin: function (param59, param60) {
-      var vm61 = this,
-        local62 = param59,
-        local63 = param60;
-      module_31.m(local62, local63).then(this.afterLogin).catch(function () {
-        vm61.logging = false;
-        vm61.$message.error(vm61.$t("loginPage.serverError"), 3);
+  methods: extendsHelper(extendsHelper(extendsHelper({}, vuexHelpers.mapActions("setting", ["setLang"])), vuexHelpers.mapActions("account", ["setUser", "setPermissions", "setRoles", "setRoutesConfig"])), {}, {
+    autoLogin: function (itemValue, currentValue) {
+      var componentInstance = this,
+        localValue = itemValue,
+        localValue2 = currentValue;
+      userAuthApi.login(localValue, localValue2).then(this.afterLogin).catch(function () {
+        componentInstance.logging = false;
+        componentInstance.$message.error(componentInstance.$t("loginPage.serverError"), 3);
       });
     },
-    onSubmit: function (param69) {
-      var vm70 = this;
-      param69.preventDefault();
-      this.form.validateFields(function (param73) {
-        if (!param73) {
-          vm70.logging = true;
-          var local74 = vm70,
-            local75 = vm70.form.getFieldValue("name"),
-            local76 = local35.a(vm70.form.getFieldValue("password"));
-          localStorage.setItem("phoneUser", local75);
-          localStorage.setItem("phonePassword", local76);
-          module_31.m(local75, local76).then(vm70.afterLogin).catch(function () {
-            local74.logging = false;
+    onSubmit: function (event) {
+      var componentInstance2 = this;
+      event.preventDefault();
+      this.form.validateFields(function (entryValue) {
+        if (!entryValue) {
+          componentInstance2.logging = true;
+          var localValue3 = componentInstance2,
+            getFieldValueValue = componentInstance2.form.getFieldValue("name"),
+            resolvedValue = computedValue.a(componentInstance2.form.getFieldValue("password"));
+          localStorage.setItem("phoneUser", getFieldValueValue);
+          localStorage.setItem("phonePassword", resolvedValue);
+          userAuthApi.login(getFieldValueValue, resolvedValue).then(componentInstance2.afterLogin).catch(function () {
+            localValue3.logging = false;
             localStorage.removeItem("phoneUser");
             localStorage.removeItem("phonePassword");
-            local74.$message.error(local74.$t("loginPage.serverError"), 3);
+            localValue3.$message.error(localValue3.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    hasBackendMenu: function (param81) {
-      if (!Array.isArray(param81)) return false;
-      var handler82 = function (param85) {
-        return !!Array.isArray(param85) && param85.some(function (param87) {
-          return !(!param87 || !param87.router) && ("root" !== param87.router && "Application" !== param87.router || handler82(param87.children));
+    hasBackendMenu: function (optionValue) {
+      if (!Array.isArray(optionValue)) return false;
+      var handleAction = function (someValue) {
+        return !!Array.isArray(someValue) && someValue.some(function (item) {
+          return !(!item || !item.router) && ("root" !== item.router && "Application" !== item.router || handleAction(item.children));
         });
       };
-      return handler82(param81);
+      return handleAction(optionValue);
     },
-    getFirstMenuPath: function (param89) {
-      var handler90 = function (param93, param94) {
-        if (!Array.isArray(param93)) return "";
-        var local95,
-          local96 = module_28.a(param93);
+    getFirstMenuPath: function (inputValue) {
+      var handleAction2 = function (resultValue, cellValue) {
+        if (!Array.isArray(resultValue)) return "";
+        var localValue4,
+          computedValue2 = createForOfIteratorHelper(resultValue);
         try {
-          for (local96.s(); !(local95 = local96.n()).done;) {
-            var local97 = local95.value;
-            if (local97 && local97.router) {
-              var local98 = "root" === local97.router ? "" : "".concat(param94, "/").concat(local97.router);
-              if ("root" !== local97.router) return local98;
-              var local99 = handler90(local97.children, local98);
-              if (local99) return local99;
+          for (computedValue2.s(); !(localValue4 = computedValue2.n()).done;) {
+            var fieldValue = localValue4.value;
+            if (fieldValue && fieldValue.router) {
+              var selectedValue = "root" === fieldValue.router ? "" : "".concat(cellValue, "/").concat(fieldValue.router);
+              if ("root" !== fieldValue.router) return selectedValue;
+              var computedValue3 = handleAction2(fieldValue.children, selectedValue);
+              if (computedValue3) return computedValue3;
             }
           }
-        } catch (local107) {
-          local96.e(local107);
+        } catch (localValue5) {
+          computedValue2.e(localValue5);
         } finally {
-          local96.f();
+          computedValue2.f();
         }
         return "";
       };
-      return handler90(param89, "") || "/dashboard";
+      return handleAction2(inputValue, "") || "/dashboard";
     },
-    afterLogin: function (param109) {
+    afterLogin: function (response) {
       this.logging = false;
-      var local110 = param109.data;
-      if (local110.code == 1000) {
-        var local111 = local110.data,
-          local112 = local111.user,
-          local113 = local111.roles,
-          local114 = local111.permissions,
-          local115 = this.hasBackendMenu(local112.Menu);
-        this.setUser(local112);
-        this.setRoles(local113);
-        this.setPermissions(local114 || []);
-        this.setRoutesConfig(local112.Menu);
-        module_36.d(local112.Menu);
-        module_32.h({
-          token: local110.data.token,
-          expireAt: local110.data.expireAt
+      var dataValue = response.data;
+      if (dataValue.code == 1000) {
+        var dataValue2 = dataValue.data,
+          userValue = dataValue2.user,
+          rolesValue = dataValue2.roles,
+          permissionsValue = dataValue2.permissions,
+          hasBackendMenuValue = this.hasBackendMenu(userValue.Menu);
+        this.setUser(userValue);
+        this.setRoles(rolesValue);
+        this.setPermissions(permissionsValue || []);
+        this.setRoutesConfig(userValue.Menu);
+        menuStorage.saveMenuStorage(userValue.Menu);
+        request.setAuthToken({
+          token: dataValue.data.token,
+          expireAt: dataValue.data.expireAt
         });
-        local112.ProjectUUID ? (module_32.h({
-          token: local112.ProjectUUID
-        }, module_32.a.AUTH1), local115 ? this.$router.push(this.getFirstMenuPath(local112.Menu)) : this.$router.push("/UserDisplayList/" + local112.Uuid), this.$message.success(this.$t("loginPage.logonSuccess"), 3)) : (localStorage.removeItem("phoneUser"), localStorage.removeItem("phonePassword"), this.$message.error(this.$t("loginPage.userLoginTips"), 3));
+        userValue.ProjectUUID ? (request.setAuthToken({
+          token: userValue.ProjectUUID
+        }, request.authModes.AUTH1), hasBackendMenuValue ? this.$router.push(this.getFirstMenuPath(userValue.Menu)) : this.$router.push("/UserDisplayList/" + userValue.Uuid), this.$message.success(this.$t("loginPage.logonSuccess"), 3)) : (localStorage.removeItem("phoneUser"), localStorage.removeItem("phonePassword"), this.$message.error(this.$t("loginPage.userLoginTips"), 3));
       } else {
         localStorage.removeItem("phoneUser");
         localStorage.removeItem("phonePassword");

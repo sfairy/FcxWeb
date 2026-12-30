@@ -55,18 +55,15 @@
     </a-spin>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_10 from "@/constants/modules/5530.js";
-import * as module_11 from "@/constants/modules/93d6.js";
-import * as module_12 from "@/constants/modules/1d40.js";
-import * as module_13 from "@/constants/modules/8237.js";
-import * as module_15 from "@/constants/modules/2f62.js";
-import * as module_16 from "@/utils/modules/df9b.js";
-import * as module_18 from "@/utils/modules/2877.js";
-import * as __inline_df9b from "@/utils/modules/df9b.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_a394 from "@/constants/modules/a394.js";
-const local14 = __interopDefault(module_13);
+<script>import { interopDefault } from "@/utils/runtime.js";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as userAuthApi from "@/api/services/userAuthApi.js";
+import * as systemApi from "@/api/services/systemApi.js";
+import * as md5 from "@/constants/modules/md5.js";
+import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as passwordPolicy from "@/utils/modules/passwordPolicy.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(md5);
 export default {
   name: "UserAdd",
   data: function () {
@@ -96,62 +93,62 @@ export default {
   activated: function () {
     this.SystemRolesList();
   },
-  computed: module_10.a({}, module_15.e("setting", ["isMobile", "systemName"])),
+  computed: extendsHelper({}, vuexHelpers.mapState("setting", ["isMobile", "systemName"])),
   methods: {
     SystemRolesList: function () {
-      var vm33 = this;
-      vm33.RoleList = [];
+      var componentInstance = this;
+      componentInstance.RoleList = [];
       this.messageShowLoad = true;
-      module_12.lb().then(function (param35) {
-        param35.data.code == 0 && (vm33.RoleList = param35.data.list);
-      }).finally(function (param37) {
-        vm33.messageShowLoad = false;
+      systemApi.systemRolesList().then(function (response) {
+        response.data.code == 0 && (componentInstance.RoleList = response.data.list);
+      }).finally(function (itemValue) {
+        componentInstance.messageShowLoad = false;
       });
     },
     AddUser: function () {
-      var vm39 = this,
-        vm40 = this;
-      this.EditForm.validateFields(function (param43) {
-        if (!param43) {
-          var record44 = {
-            Username: vm39.EditForm.getFieldValue("UserName"),
-            password: local14.a(vm39.EditForm.getFieldValue("NewPassword")),
-            name: vm39.EditForm.getFieldValue("name"),
-            phone: vm39.EditForm.getFieldValue("phone"),
-            email: vm39.EditForm.getFieldValue("email"),
-            job: vm39.EditForm.getFieldValue("job"),
-            profile: vm39.EditForm.getFieldValue("profile"),
-            role: vm39.EditForm.getFieldValue("Role")
+      var componentInstance2 = this,
+        componentInstance3 = this;
+      this.EditForm.validateFields(function (currentValue) {
+        if (!currentValue) {
+          var usernameRecord = {
+            Username: componentInstance2.EditForm.getFieldValue("UserName"),
+            password: computedValue.a(componentInstance2.EditForm.getFieldValue("NewPassword")),
+            name: componentInstance2.EditForm.getFieldValue("name"),
+            phone: componentInstance2.EditForm.getFieldValue("phone"),
+            email: componentInstance2.EditForm.getFieldValue("email"),
+            job: componentInstance2.EditForm.getFieldValue("job"),
+            profile: componentInstance2.EditForm.getFieldValue("profile"),
+            role: componentInstance2.EditForm.getFieldValue("Role")
           };
-          vm40.messageShowLoad = true;
-          module_11.a(record44).then(function (param47) {
-            param47.data.code == 200 ? (vm40.$message.success(vm40.$t("account.settings.UserAdd.AddSuccess")), vm40.$router.push("/Setting/UserManager")) : param47.data.code == 1009 ? vm40.$message.error(vm40.$t("account.settings.UserAdd.AddUserExist")) : vm40.$message.error(vm40.$t("account.settings.UserAdd.AddFailed"));
-          }).catch(function (param49) {
-            vm40.messageShowLoad = false;
-            vm40.$message.error(vm40.$t("account.settings.UserAdd.AddFailed"));
-          }).finally(function (param51) {
-            vm40.messageShowLoad = false;
+          componentInstance3.messageShowLoad = true;
+          userAuthApi.systemUserAdd(usernameRecord).then(function (response2) {
+            response2.data.code == 200 ? (componentInstance3.$message.success(componentInstance3.$t("account.settings.UserAdd.AddSuccess")), componentInstance3.$router.push("/Setting/UserManager")) : response2.data.code == 1009 ? componentInstance3.$message.error(componentInstance3.$t("account.settings.UserAdd.AddUserExist")) : componentInstance3.$message.error(componentInstance3.$t("account.settings.UserAdd.AddFailed"));
+          }).catch(function (entryValue) {
+            componentInstance3.messageShowLoad = false;
+            componentInstance3.$message.error(componentInstance3.$t("account.settings.UserAdd.AddFailed"));
+          }).finally(function (dataValue) {
+            componentInstance3.messageShowLoad = false;
           });
         }
       });
     },
-    handleConfirmBlur: function (param53) {
-      var local54 = param53.target.value;
-      this.confirmDirty = this.confirmDirty || !!local54;
+    handleConfirmBlur: function (event) {
+      var fieldValue = event.target.value;
+      this.confirmDirty = this.confirmDirty || !!fieldValue;
     },
-    compareToFirstPassword: function (param57, param58, param59) {
-      var local60 = this.EditForm;
-      param58 && param58 !== local60.getFieldValue("NewPassword") ? param59(this.$t("account.settings.security.PasswordNotSame")) : param59();
+    compareToFirstPassword: function (optionValue, inputValue, resultValue) {
+      var editFormValue = this.EditForm;
+      inputValue && inputValue !== editFormValue.getFieldValue("NewPassword") ? resultValue(this.$t("account.settings.security.PasswordNotSame")) : resultValue();
     },
-    validateToNextPassword: function (param65, param66, param67) {
-      var local68 = this.EditForm;
-      param66 && this.confirmDirty && local68.validateFields(["ConfirmPassword"], {
+    validateToNextPassword: function (selectedValue, cellValue, rowValue) {
+      var editFormValue2 = this.EditForm;
+      cellValue && this.confirmDirty && editFormValue2.validateFields(["ConfirmPassword"], {
         force: true
       });
-      param67();
+      rowValue();
     },
-    validatePasswordComplexityRule: function (param73, param74, param75) {
-      param74 && !module_16.a(param74) ? param75(this.$t("account.settings.security.password-complexity")) : param75();
+    validatePasswordComplexityRule: function (payloadValue, valueA, valueB) {
+      valueA && !passwordPolicy.isValidStrongPassword(valueA) ? valueB(this.$t("account.settings.security.password-complexity")) : valueB();
     },
     Back: function () {
       this.$router.push("/Setting/UserManager");

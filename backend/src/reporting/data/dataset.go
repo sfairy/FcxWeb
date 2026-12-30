@@ -56,35 +56,35 @@ func dataDB() (*gorm.DB, error) {
 }
 
 // applyDataScope 把查询条件拼到 gorm 语句上（时间/设备/点）
-func applyDataScope(tx *gorm.DB, q dataQuery) *gorm.DB {
-	if q.DeviceUUID != "" {
-		tx = tx.Where("device_uuid = ?", q.DeviceUUID)
+func applyDataScope(tx *gorm.DB, dataQuery2 dataQuery) *gorm.DB {
+	if dataQuery2.DeviceUUID != "" {
+		tx = tx.Where("device_uuid = ?", dataQuery2.DeviceUUID)
 	}
-	if q.DataUUID != "" {
-		tx = tx.Where("data_uuid = ?", q.DataUUID)
+	if dataQuery2.DataUUID != "" {
+		tx = tx.Where("data_uuid = ?", dataQuery2.DataUUID)
 	}
-	if q.ProjectUUID != "" {
-		tx = tx.Where("project_uuid = ?", q.ProjectUUID)
+	if dataQuery2.ProjectUUID != "" {
+		tx = tx.Where("project_uuid = ?", dataQuery2.ProjectUUID)
 	}
-	if !q.Start.IsZero() {
-		tx = tx.Where("record_time >= ?", q.Start)
+	if !dataQuery2.Start.IsZero() {
+		tx = tx.Where("record_time >= ?", dataQuery2.Start)
 	}
-	if !q.End.IsZero() {
-		tx = tx.Where("record_time <= ?", q.End)
+	if !dataQuery2.End.IsZero() {
+		tx = tx.Where("record_time <= ?", dataQuery2.End)
 	}
 	return tx
 }
 
 // applyPaging 应用分页（PageSize 缺省 200，上限 5000）
-func applyPaging(tx *gorm.DB, q dataQuery) *gorm.DB {
-	size := q.PageSize
+func applyPaging(tx *gorm.DB, dataQuery2 dataQuery) *gorm.DB {
+	size := dataQuery2.PageSize
 	if size <= 0 {
 		size = 200
 	}
 	if size > 5000 {
 		size = 5000
 	}
-	page := q.Page
+	page := dataQuery2.Page
 	if page <= 0 {
 		page = 1
 	}
@@ -92,109 +92,109 @@ func applyPaging(tx *gorm.DB, q dataQuery) *gorm.DB {
 }
 
 // historyRows 历史明细行（devices_history_data_list）
-func historyRows(q dataQuery) ([]dataRow, error) {
+func historyRows(dataQuery2 dataQuery) ([]dataRow, error) {
 	db, err := dataDB()
 	if err != nil {
 		return nil, err
 	}
 	var list []*models.DevicesHistoryDataList
-	tx := applyPaging(applyDataScope(db.Model(&models.DevicesHistoryDataList{}), q), q)
+	tx := applyPaging(applyDataScope(db.Model(&models.DevicesHistoryDataList{}), dataQuery2), dataQuery2)
 	if err := tx.Find(&list).Error; err != nil {
 		return nil, err
 	}
 	rows := make([]dataRow, 0, len(list))
-	for _, r := range list {
+	for _, value := range list {
 		rows = append(rows, dataRow{
-			"device_name":  r.DeviceName,
-			"data_name":    r.DataName,
-			"data_unit":    r.DataUnit,
-			"record_time":  r.RecordTime,
-			"data_value":   r.DataValue,
-			"device_uuid":  r.DeviceUuid,
-			"data_uuid":    r.DataUuid,
-			"project_uuid": r.ProjectUuid,
+			"device_name":  value.DeviceName,
+			"data_name":    value.DataName,
+			"data_unit":    value.DataUnit,
+			"record_time":  value.RecordTime,
+			"data_value":   value.DataValue,
+			"device_uuid":  value.DeviceUuid,
+			"data_uuid":    value.DataUuid,
+			"project_uuid": value.ProjectUuid,
 		})
 	}
 	return normalizeRows(rows), nil
 }
 
 // alarmRows 告警明细行（devices_alarm_list）
-func alarmRows(q dataQuery) ([]dataRow, error) {
+func alarmRows(dataQuery2 dataQuery) ([]dataRow, error) {
 	db, err := dataDB()
 	if err != nil {
 		return nil, err
 	}
 	var list []*models.DevicesAlarmList
 	tx := db.Model(&models.DevicesAlarmList{})
-	if q.DeviceUUID != "" {
-		tx = tx.Where("device_uuid = ?", q.DeviceUUID)
+	if dataQuery2.DeviceUUID != "" {
+		tx = tx.Where("device_uuid = ?", dataQuery2.DeviceUUID)
 	}
-	if q.ProjectUUID != "" {
-		tx = tx.Where("project_uuid = ?", q.ProjectUUID)
+	if dataQuery2.ProjectUUID != "" {
+		tx = tx.Where("project_uuid = ?", dataQuery2.ProjectUUID)
 	}
-	if !q.Start.IsZero() {
-		tx = tx.Where("happen_time >= ?", q.Start)
+	if !dataQuery2.Start.IsZero() {
+		tx = tx.Where("happen_time >= ?", dataQuery2.Start)
 	}
-	if !q.End.IsZero() {
-		tx = tx.Where("happen_time <= ?", q.End)
+	if !dataQuery2.End.IsZero() {
+		tx = tx.Where("happen_time <= ?", dataQuery2.End)
 	}
-	if err := applyPaging(tx, q).Find(&list).Error; err != nil {
+	if err := applyPaging(tx, dataQuery2).Find(&list).Error; err != nil {
 		return nil, err
 	}
 	rows := make([]dataRow, 0, len(list))
-	for _, r := range list {
+	for _, value := range list {
 		rows = append(rows, dataRow{
-			"alarm_name":    r.AlarmName,
-			"device_name":   r.DeviceName,
-			"device_uuid":   r.DeviceUuid,
-			"data_uuid":     r.DataUuid,
-			"happen_time":   r.HappenTime,
-			"clear_time":    r.ClearTime,
-			"keep_time":     r.KeepTime,
-			"alarm_level":   r.AlarmLevel,
-			"alarm_message": r.AlarmMessage,
+			"alarm_name":    value.AlarmName,
+			"device_name":   value.DeviceName,
+			"device_uuid":   value.DeviceUuid,
+			"data_uuid":     value.DataUuid,
+			"happen_time":   value.HappenTime,
+			"clear_time":    value.ClearTime,
+			"keep_time":     value.KeepTime,
+			"alarm_level":   value.AlarmLevel,
+			"alarm_message": value.AlarmMessage,
 		})
 	}
 	return normalizeRows(rows), nil
 }
 
 // realtimeRows 实时点行（device_real_data 当前值快照）
-func realtimeRows(q dataQuery) ([]dataRow, error) {
+func realtimeRows(dataQuery2 dataQuery) ([]dataRow, error) {
 	db, err := dataDB()
 	if err != nil {
 		return nil, err
 	}
 	var list []*models.DeviceRealData
 	tx := db.Model(&models.DeviceRealData{})
-	if q.DeviceUUID != "" {
-		tx = tx.Where("device_uuid = ?", q.DeviceUUID)
+	if dataQuery2.DeviceUUID != "" {
+		tx = tx.Where("device_uuid = ?", dataQuery2.DeviceUUID)
 	}
-	if q.ProjectUUID != "" {
-		tx = tx.Where("project_uuid = ?", q.ProjectUUID)
+	if dataQuery2.ProjectUUID != "" {
+		tx = tx.Where("project_uuid = ?", dataQuery2.ProjectUUID)
 	}
-	if q.DataUUID != "" {
-		tx = tx.Where("uuid = ?", q.DataUUID)
+	if dataQuery2.DataUUID != "" {
+		tx = tx.Where("uuid = ?", dataQuery2.DataUUID)
 	}
-	if err := applyPaging(tx, q).Find(&list).Error; err != nil {
+	if err := applyPaging(tx, dataQuery2).Find(&list).Error; err != nil {
 		return nil, err
 	}
 	rows := make([]dataRow, 0, len(list))
-	for _, r := range list {
+	for _, value := range list {
 		rows = append(rows, dataRow{
-			"name":         r.Name,
-			"device_name":  r.DeviceName,
-			"device_uuid":  r.DeviceUuid,
-			"data_uuid":    r.Uuid,
-			"data_unit":    r.DataUnit,
-			"data_value":   r.Value,
-			"project_uuid": r.ProjectUuid,
+			"name":         value.Name,
+			"device_name":  value.DeviceName,
+			"device_uuid":  value.DeviceUuid,
+			"data_uuid":    value.Uuid,
+			"data_unit":    value.DataUnit,
+			"data_value":   value.Value,
+			"project_uuid": value.ProjectUuid,
 		})
 	}
 	return normalizeRows(rows), nil
 }
 
 // sqlRows 执行只读 SQL 取行（拒绝写语句；参数按 ? 顺序绑定）
-func sqlRows(statement string, args []interface{}, q dataQuery) ([]dataRow, error) {
+func sqlRows(statement string, args []interface{}, dataQuery2 dataQuery) ([]dataRow, error) {
 	db, err := dataDB()
 	if err != nil {
 		return nil, err
@@ -223,8 +223,8 @@ func sqlRows(statement string, args []interface{}, q dataQuery) ([]dataRow, erro
 			return nil, err
 		}
 		row := make(dataRow, len(cols))
-		for i, c := range cols {
-			row[c] = vals[i]
+		for i, value := range cols {
+			row[value] = vals[i]
 		}
 		out = append(out, row)
 	}
@@ -232,8 +232,8 @@ func sqlRows(statement string, args []interface{}, q dataQuery) ([]dataRow, erro
 }
 
 // influxRows InfluxDB 行：按 historyData.conf 路由，无客户端/查询失败时降级本地历史表
-func influxRows(q dataQuery) ([]dataRow, error) {
-	rows, err := historyRows(q)
+func influxRows(dataQuery2 dataQuery) ([]dataRow, error) {
+	rows, err := historyRows(dataQuery2)
 	if err == nil {
 		return rows, nil
 	}
@@ -241,35 +241,35 @@ func influxRows(q dataQuery) ([]dataRow, error) {
 }
 
 // buildTDengineQuery 组装 TDengine 查询语句；驱动未引入时返回空串（调用方降级本地表）
-func buildTDengineQuery(q dataQuery) string {
-	var b strings.Builder
-	b.WriteString("SELECT record_time, data_value FROM ism.history")
+func buildTDengineQuery(dataQuery2 dataQuery) string {
+	var builder strings.Builder
+	builder.WriteString("SELECT record_time, data_value FROM ism.history")
 	conds := make([]string, 0, 2)
-	if q.DeviceUUID != "" {
-		conds = append(conds, "device_uuid = '"+strings.ReplaceAll(q.DeviceUUID, "'", "''")+"'")
+	if dataQuery2.DeviceUUID != "" {
+		conds = append(conds, "device_uuid = '"+strings.ReplaceAll(dataQuery2.DeviceUUID, "'", "''")+"'")
 	}
-	if !q.Start.IsZero() {
-		conds = append(conds, "record_time >= "+fmt.Sprintf("%d", q.Start.UnixMilli()))
+	if !dataQuery2.Start.IsZero() {
+		conds = append(conds, "record_time >= "+fmt.Sprintf("%d", dataQuery2.Start.UnixMilli()))
 	}
-	if !q.End.IsZero() {
-		conds = append(conds, "record_time <= "+fmt.Sprintf("%d", q.End.UnixMilli()))
+	if !dataQuery2.End.IsZero() {
+		conds = append(conds, "record_time <= "+fmt.Sprintf("%d", dataQuery2.End.UnixMilli()))
 	}
 	if len(conds) > 0 {
-		b.WriteString(" WHERE " + strings.Join(conds, " AND "))
+		builder.WriteString(" WHERE " + strings.Join(conds, " AND "))
 	}
-	return b.String()
+	return builder.String()
 }
 
 // normalizeRows 归一化行集：nil 值统一为空串，时间统一为 time.Time
 func normalizeRows(rows []dataRow) []dataRow {
 	for _, row := range rows {
-		for k, v := range row {
-			if v == nil {
-				row[k] = ""
+		for key, value := range row {
+			if value == nil {
+				row[key] = ""
 				continue
 			}
-			if s, ok := v.(*string); ok && s != nil {
-				row[k] = *s
+			if text, ok := value.(*string); ok && text != nil {
+				row[key] = *text
 			}
 		}
 	}
@@ -297,11 +297,11 @@ func partitionRows(rows []dataRow, size int) [][]dataRow {
 }
 
 // placeholders 生成 n 个 ? 占位符（逗号分隔）
-func placeholders(n int) string {
-	if n <= 0 {
+func placeholders(count int) string {
+	if count <= 0 {
 		return ""
 	}
-	return strings.TrimSuffix(strings.Repeat("?,", n), ",")
+	return strings.TrimSuffix(strings.Repeat("?,", count), ",")
 }
 
 // HistoryDataReady 历史缓冲是否有待落库记录（报表新鲜度提示）

@@ -3,6 +3,19 @@ const fs = require("fs")
 const path = require("path")
 const routes = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/config/ui-routes.json"), "utf8"))
 const FORBIDDEN = [/<recovered-page/i, /recovered-page-placeholder/i, /\bfield_\d+\b/, /反混淆元数据重建/]
+// 路由名到语义化视图目录的解析：路由名保持不变，视图目录统一为 lowerCamelCase（去缩写大写/修正拼写）。
+const VIEW_ROOT = path.join(__dirname, "../src/views")
+const canonicalViewKey = (value) => String(value || "").replace(/Templete/g, "Template").toLowerCase()
+const viewFolderByKey = new Map(
+  fs.readdirSync(VIEW_ROOT, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => [canonicalViewKey(entry.name), entry.name])
+)
+function resolveViewDir(router) {
+  const dir = viewFolderByKey.get(canonicalViewKey(router))
+  if (!dir) throw new Error(`No semantic view directory for route: ${router}`)
+  return dir
+}
 let missing = 0
 let placeholders = 0
 let checked = 0
@@ -10,15 +23,16 @@ routes.forEach((r) => {
   // root 是布局壳路由（BasicLayout），不是独立页面组件。
   if (r.router === "root" && !r.chunk) return
   checked++
-  const folder = r.router.charAt(0).toLowerCase() + r.router.slice(1)
-  const p = path.join(__dirname, "../src/views", folder, "index.vue")
+  const folder = resolveViewDir(r.router)
+  const p = path.join(VIEW_ROOT, folder, "index.vue")
   if (!fs.existsSync(p)) {
     console.warn("missing view:", r.router, p)
     missing++
     return
   }
   const text = fs.readFileSync(p, "utf8")
-  if (!/<template>[\s\S]*\S[\s\S]*<\/template>/.test(text)) {
+  const templateMatch = text.match(/<template>([\s\S]*?)<\/template>/)
+  if (!templateMatch || !templateMatch[1].trim()) {
     console.warn("empty template:", r.router, p)
     placeholders++
   }

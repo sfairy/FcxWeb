@@ -14,75 +14,75 @@ type CustomDataController struct {
 }
 
 // AddCustomData 新增自定义数据
-func (c *CustomDataController) AddCustomData() {
-	var d models.CustomData
-	if err := native.SonicUnmarshal(c.Ctx.Input.RequestBody, &d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (customDataController *CustomDataController) AddCustomData() {
+	var customData models.CustomData
+	if err := native.SonicUnmarshal(customDataController.Ctx.Input.RequestBody, &customData); err != nil {
+		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		customDataController.ServeJSON()
 		return
 	}
-	d.ID = 0
-	if d.Uuid == "" {
-		d.Uuid = models.RandString(16)
+	customData.ID = 0
+	if customData.Uuid == "" {
+		customData.Uuid = models.RandString(16)
 	}
-	if err := models.CustomDataAdd(&d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := models.CustomDataAdd(&customData); err != nil {
+		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		customDataController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": d}
-	c.ServeJSON()
+	customDataController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": customData}
+	customDataController.ServeJSON()
 }
 
 // DelCustomData 删除自定义数据
-func (c *CustomDataController) DelCustomData() {
-	id, _ := c.GetInt("id")
+func (customDataController *CustomDataController) DelCustomData() {
+	id, _ := customDataController.GetInt("id")
 	if id <= 0 {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
-		c.ServeJSON()
+		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
+		customDataController.ServeJSON()
 		return
 	}
 	if err := models.CustomDataDel(uint(id)); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		customDataController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	customDataController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	customDataController.ServeJSON()
 }
 
 // EditCustomData 编辑自定义数据
-func (c *CustomDataController) EditCustomData() {
-	var d models.CustomData
-	if err := native.SonicUnmarshal(c.Ctx.Input.RequestBody, &d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (customDataController *CustomDataController) EditCustomData() {
+	var customData models.CustomData
+	if err := native.SonicUnmarshal(customDataController.Ctx.Input.RequestBody, &customData); err != nil {
+		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		customDataController.ServeJSON()
 		return
 	}
-	if d.ID == 0 {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
-		c.ServeJSON()
+	if customData.ID == 0 {
+		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
+		customDataController.ServeJSON()
 		return
 	}
-	if err := models.CustomDataEdit(&d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := models.CustomDataEdit(&customData); err != nil {
+		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		customDataController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": d}
-	c.ServeJSON()
+	customDataController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": customData}
+	customDataController.ServeJSON()
 }
 
 // GetCustomDataList 分页查询自定义数据列表
-func (c *CustomDataController) GetCustomDataList() {
-	page, _ := c.GetInt("page", 1)
-	size, _ := c.GetInt("size", 20)
-	list, total, err := models.CustomDataList(page, size, c.GetString("project_uuid"))
+func (customDataController *CustomDataController) GetCustomDataList() {
+	page, _ := customDataController.GetInt("page", 1)
+	size, _ := customDataController.GetInt("size", 20)
+	list, total, err := models.CustomDataList(page, size, customDataController.GetString("project_uuid"))
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		customDataController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
-	c.ServeJSON()
+	customDataController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	customDataController.ServeJSON()
 }

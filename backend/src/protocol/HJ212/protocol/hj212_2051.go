@@ -1,27 +1,27 @@
 package protocol
 
 // Decode 解析 QN=2051 报文。
-func (m *HJ212_2051) Decode(buf []byte) (int, error) {
+func (hJ212_2051 *HJ212_2051) Decode(buf []byte) (int, error) {
 	var msg Message
-	n, err := msg.Decode(buf)
+	value, err := msg.Decode(buf)
 	if err != nil {
 		return 0, err
 	}
-	*m = HJ212_2051{CPayload: *parseCP(msg.Data)}
-	for _, it := range m.Items {
-		m.Rtdata = append(m.Rtdata, parseRtdatum(it))
+	*hJ212_2051 = HJ212_2051{CPayload: *parseCP(msg.Data)}
+	for _, it := range hJ212_2051.Items {
+		hJ212_2051.Rtdata = append(hJ212_2051.Rtdata, parseRtdatum(it))
 	}
-	return n, nil
+	return value, nil
 }
 
 // Encode 编码 QN=2051 报文。
-func (m *HJ212_2051) Encode() []byte {
-	msg := &Message{Data: JoinFields(m.PayloadFields())}
+func (hJ212_2051 *HJ212_2051) Encode() []byte {
+	msg := &Message{Data: JoinFields(hJ212_2051.PayloadFields())}
 	msg.Header = Header{QN: "2051", Raw: JoinFields([]HJ212Field{
 		{Key: "QN", Value: "2051"},
-		{Key: "PW", Value: m.PW},
-		{Key: "MN", Value: m.MN},
-		{Key: "Flag", Value: m.Flag},
+		{Key: "PW", Value: hJ212_2051.PW},
+		{Key: "MN", Value: hJ212_2051.MN},
+		{Key: "Flag", Value: hJ212_2051.Flag},
 	})}
 	return msg.Encode()
 }

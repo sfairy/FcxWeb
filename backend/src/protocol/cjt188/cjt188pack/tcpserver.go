@@ -27,70 +27,74 @@ func NewDlt645TCPServerProvider() *Dlt645TCPServerProvider {
 }
 
 // SetConnect 设置自定义连接建立函数。
-func (p *Dlt645TCPServerProvider) SetConnect(fn func() (net.Conn, error)) {
-	p.mu.Lock()
-	p.setConn = fn != nil
-	p.mu.Unlock()
-	p.inner.SetConnect(fn)
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) SetConnect(fn func() (net.Conn, error)) {
+	dlt645TCPServerProvider.mu.Lock()
+	dlt645TCPServerProvider.setConn = fn != nil
+	dlt645TCPServerProvider.mu.Unlock()
+	dlt645TCPServerProvider.inner.SetConnect(fn)
 }
 
 // SetAutoReconnect 开启/关闭自动重连。
-func (p *Dlt645TCPServerProvider) SetAutoReconnect(on bool) {
-	p.mu.Lock()
-	p.auto = on
-	p.mu.Unlock()
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) SetAutoReconnect(on bool) {
+	dlt645TCPServerProvider.mu.Lock()
+	dlt645TCPServerProvider.auto = on
+	dlt645TCPServerProvider.mu.Unlock()
 }
 
 // SetBeforeCode 设置发送前导码。
-func (p *Dlt645TCPServerProvider) SetBeforeCode(b byte) { p.inner.SetBeforeCode(b) }
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) SetBeforeCode(data byte) {
+	dlt645TCPServerProvider.inner.SetBeforeCode(data)
+}
 
 // SetTCPTimeout 设置读写超时。
-func (p *Dlt645TCPServerProvider) SetTCPTimeout(d time.Duration) {
-	p.mu.Lock()
-	p.tcpTO = d
-	p.mu.Unlock()
-	p.inner.SetTCPTimeout(d, d)
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) SetTCPTimeout(duration time.Duration) {
+	dlt645TCPServerProvider.mu.Lock()
+	dlt645TCPServerProvider.tcpTO = duration
+	dlt645TCPServerProvider.mu.Unlock()
+	dlt645TCPServerProvider.inner.SetTCPTimeout(duration, duration)
 }
 
 // SetSerialConfig 设置串口配置。
-func (p *Dlt645TCPServerProvider) SetSerialConfig(cfg *serialConfig) {
-	p.inner.setSerialConfig(cfg)
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) SetSerialConfig(cfg *serialConfig) {
+	dlt645TCPServerProvider.inner.setSerialConfig(cfg)
 }
 
 // setSerialConfig 内部入口。
-func (p *Dlt645TCPServerProvider) setSerialConfig(cfg *serialConfig) {
-	p.mu.Lock()
-	p.serial = newSerialPort(cfg)
-	p.mu.Unlock()
-	p.inner.setSerialConfig(cfg)
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) setSerialConfig(cfg *serialConfig) {
+	dlt645TCPServerProvider.mu.Lock()
+	dlt645TCPServerProvider.serial = newSerialPort(cfg)
+	dlt645TCPServerProvider.mu.Unlock()
+	dlt645TCPServerProvider.inner.setSerialConfig(cfg)
 }
 
 // SetLogProvider 设置日志后端。
-func (p *Dlt645TCPServerProvider) SetLogProvider(lp LogProvider, mode byte) {
-	p.inner.SetLogProvider(lp, mode)
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) SetLogProvider(lp LogProvider, mode byte) {
+	dlt645TCPServerProvider.inner.SetLogProvider(lp, mode)
 }
 
 // LogMode 返回日志级别。
-func (p *Dlt645TCPServerProvider) LogMode() byte { return p.inner.LogMode() }
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) LogMode() byte {
+	return dlt645TCPServerProvider.inner.LogMode()
+}
 
 // Debug 输出调试日志。
-func (p *Dlt645TCPServerProvider) Debug(format string, args ...interface{}) {
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) Debug(format string, args ...interface{}) {
 	globalLogger.Debug(format, args...)
 }
 
 // Error 输出错误日志。
-func (p *Dlt645TCPServerProvider) Error(format string, args ...interface{}) {
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) Error(format string, args ...interface{}) {
 	globalLogger.Error(format, args...)
 }
 
 // connect 建立连接。
-func (p *Dlt645TCPServerProvider) connect() error {
-	p.mu.Lock()
-	custom := p.setConn
-	addr := p.addr
-	p.mu.Unlock()
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) connect() error {
+	dlt645TCPServerProvider.mu.Lock()
+	custom := dlt645TCPServerProvider.setConn
+	addr := dlt645TCPServerProvider.addr
+	dlt645TCPServerProvider.mu.Unlock()
 	if custom {
-		return p.inner.Connect()
+		return dlt645TCPServerProvider.inner.Connect()
 	}
 	if addr == "" {
 		return errNotConnected
@@ -99,52 +103,68 @@ func (p *Dlt645TCPServerProvider) connect() error {
 	if err != nil {
 		return err
 	}
-	p.mu.Lock()
-	p.inner.conn = conn
-	p.mu.Unlock()
+	dlt645TCPServerProvider.mu.Lock()
+	dlt645TCPServerProvider.inner.conn = conn
+	dlt645TCPServerProvider.mu.Unlock()
 	return nil
 }
 
 // Connect 建立连接。
-func (p *Dlt645TCPServerProvider) Connect() error { return p.connect() }
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) Connect() error {
+	return dlt645TCPServerProvider.connect()
+}
 
 // close 关闭连接。
-func (p *Dlt645TCPServerProvider) close() error { return p.inner.close() }
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) close() error {
+	return dlt645TCPServerProvider.inner.close()
+}
 
 // Close 关闭连接。
-func (p *Dlt645TCPServerProvider) Close() error { return p.inner.Close() }
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) Close() error {
+	return dlt645TCPServerProvider.inner.Close()
+}
 
 // isConnected 内部连接状态。
-func (p *Dlt645TCPServerProvider) isConnected() bool { return p.inner.isConnected() }
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) isConnected() bool {
+	return dlt645TCPServerProvider.inner.isConnected()
+}
 
 // IsConnected 返回连接状态。
-func (p *Dlt645TCPServerProvider) IsConnected() bool { return p.isConnected() }
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) IsConnected() bool {
+	return dlt645TCPServerProvider.isConnected()
+}
 
 // EncodePrefix 封装前缀。
-func (p *Dlt645TCPServerProvider) EncodePrefix(b []byte) []byte {
-	return DefaultPrefix{}.EncodePrefix(b)
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) EncodePrefix(payload []byte) []byte {
+	return DefaultPrefix{}.EncodePrefix(payload)
 }
 
 // DecodePrefix 解出前缀内内容。
-func (p *Dlt645TCPServerProvider) DecodePrefix(b []byte) ([]byte, error) {
-	return DefaultPrefix{}.DecodePrefix(b)
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) DecodePrefix(payload []byte) ([]byte, error) {
+	return DefaultPrefix{}.DecodePrefix(payload)
 }
 
 // Send 发送协议帧。
-func (p *Dlt645TCPServerProvider) Send(pr *Protocol) (int, error) { return p.inner.Send(pr) }
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) Send(pr *Protocol) (int, error) {
+	return dlt645TCPServerProvider.inner.Send(pr)
+}
 
 // SendRawFrame 发送原始帧。
-func (p *Dlt645TCPServerProvider) SendRawFrame(b []byte) (int, error) { return p.inner.SendRawFrame(b) }
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) SendRawFrame(payload []byte) (int, error) {
+	return dlt645TCPServerProvider.inner.SendRawFrame(payload)
+}
 
 // SendAndRead 发送并等待响应。
-func (p *Dlt645TCPServerProvider) SendAndRead(pr *Protocol) ([]byte, error) {
-	return p.inner.SendAndRead(pr)
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) SendAndRead(pr *Protocol) ([]byte, error) {
+	return dlt645TCPServerProvider.inner.SendAndRead(pr)
 }
 
 // SendRawFrameAndRead 发送原始帧并等待响应。
-func (p *Dlt645TCPServerProvider) SendRawFrameAndRead(b []byte) ([]byte, error) {
-	return p.inner.SendRawFrameAndRead(b)
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) SendRawFrameAndRead(payload []byte) ([]byte, error) {
+	return dlt645TCPServerProvider.inner.SendRawFrameAndRead(payload)
 }
 
 // ReadRawFrame 读取原始帧。
-func (p *Dlt645TCPServerProvider) ReadRawFrame() ([]byte, error) { return p.inner.ReadRawFrame() }
+func (dlt645TCPServerProvider *Dlt645TCPServerProvider) ReadRawFrame() ([]byte, error) {
+	return dlt645TCPServerProvider.inner.ReadRawFrame()
+}

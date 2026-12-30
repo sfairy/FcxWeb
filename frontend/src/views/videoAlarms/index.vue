@@ -11,20 +11,20 @@
         {{ " "+$t("VideoAlarm.reset")+" " }}</a-button>
       </div>
       <a-table row-key="ID" :columns="columns" :data-source="dataSource" :loading="loading" :pagination="pagination" :scroll="{x:980}">
-        <template #AlarmName="slotProps">
-          {{ " "+translateClass(slotProps)+" " }}</template>
-          <template #AlarmMessage="slotProps">
-            {{ " "+translateMessage(slotProps)+" " }}</template>
-            <template #AlarmLevel="slotProps">
-              <a-tag :color="alarmLevelColor(slotProps)">
-                {{ " "+alarmLevelText(slotProps)+" " }}</a-tag>
+        <template #AlarmName="slotScope">
+          {{ " "+translateClass(slotScope)+" " }}</template>
+          <template #AlarmMessage="slotScope">
+            {{ " "+translateMessage(slotScope)+" " }}</template>
+            <template #AlarmLevel="slotScope">
+              <a-tag :color="alarmLevelColor(slotScope)">
+                {{ " "+alarmLevelText(slotScope)+" " }}</a-tag>
               </template>
-              <template #HappenTime="slotProps">
-                {{ " "+formatTime(slotProps)+" " }}</template>
-                <template #ImagePath="slotProps">
-                  <template v-if="slotProps">
-                    <button type="button" :title="$t('VideoAlarm.preview')" class="video-alarm-thumbnail-button" @click="(event339) => (openPreview(slotProps,slotIndex))">
-                      <img :src="resolveImageUrl(slotProps)" :alt="slotIndex.DeviceName||''" class="video-alarm-thumbnail"/>
+              <template #HappenTime="slotScope">
+                {{ " "+formatTime(slotScope)+" " }}</template>
+                <template #ImagePath="slotScope">
+                  <template v-if="slotScope">
+                    <button type="button" :title="$t('VideoAlarm.preview')" class="video-alarm-thumbnail-button" @click="(clickEvent) => (openPreview(slotScope,slotData))">
+                      <img :src="resolveImageUrl(slotScope)" :alt="slotData.DeviceName||''" class="video-alarm-thumbnail"/>
                       <a-icon type="zoom-in" class="video-alarm-thumbnail-icon">
                       </a-icon>
                     </button>
@@ -45,38 +45,34 @@
               </a-card>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_256 from "@/constants/modules/5530.js";
-import * as module_257 from "@/constants/modules/c1df.js";
-import * as module_259 from "@/api/services/2a48.js";
-import * as module_260 from "@/api/services/c2ec.js";
-import * as module_261 from "@/utils/modules/d4d9.js";
-import * as module_262 from "@/utils/modules/3266.js";
-import * as module_264 from "@/utils/modules/2877.js";
-import * as __inline_2a48 from "@/api/services/2a48.js";
-import * as __inline_c2ec from "@/api/services/c2ec.js";
-import * as __inline_d4d9 from "@/utils/modules/d4d9.js";
-import * as __inline_c032 from "@/constants/modules/c032.js";
-const local258 = __interopDefault(module_257);
+<script>import { interopDefault } from "@/utils/runtime.js";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as moment2 from "@/constants/modules/moment.js";
+import * as videoApi from "@/api/services/videoApi.js";
+import * as dataHistoryApi from "@/api/services/dataHistoryApi.js";
+import * as filePathUtils from "@/utils/modules/filePathUtils.js";
+import * as i18nMessageUtils from "@/utils/modules/i18nMessageUtils.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(moment2);
 export default {
   name: "VideoAlarms",
   data: function () {
-    var vm279 = this;
+    var componentInstance = this;
     return {
-      moment: local258.a,
+      moment: computedValue.a,
       loading: false,
       dataSource: [],
       deviceList: [],
       videoDevices: [],
-      dateRange: [local258.a().startOf("day"), local258.a().endOf("day")],
+      dateRange: [computedValue.a().startOf("day"), computedValue.a().endOf("day")],
       previewVisible: false,
       previewUrl: "",
       previewTitle: "",
       pagination: {
         pageSize: 15,
         showSizeChanger: true,
-        showTotal: function (param281) {
-          return "".concat(param281, " ").concat(vm279.$t("VideoAlarm.records"));
+        showTotal: function (value) {
+          return "".concat(value, " ").concat(componentInstance.$t("VideoAlarm.records"));
         }
       },
       columnDefinitions: [{
@@ -123,10 +119,10 @@ export default {
   },
   computed: {
     columns: function () {
-      var vm283 = this;
-      return this.columnDefinitions.map(function (param285) {
-        return module_256.a(module_256.a({}, param285), {}, {
-          title: vm283.$t(param285.titleKey)
+      var componentInstance2 = this;
+      return this.columnDefinitions.map(function (item) {
+        return extendsHelper(extendsHelper({}, item), {}, {
+          title: componentInstance2.$t(item.titleKey)
         });
       });
     }
@@ -137,62 +133,62 @@ export default {
   },
   methods: {
     loadVideoDevices: function () {
-      var vm287 = this;
-      module_259.s().then(function (param289) {
-        param289.data && param289.data.code === 0 && (vm287.videoDevices = param289.data.list || []);
+      var componentInstance3 = this;
+      videoApi.getVideoList().then(function (response) {
+        response.data && response.data.code === 0 && (componentInstance3.videoDevices = response.data.list || []);
       });
     },
-    getVideoUuid: function (param291) {
-      return param291.Uuid || param291.uuid;
+    getVideoUuid: function (record) {
+      return record.Uuid || record.uuid;
     },
-    getVideoName: function (param293) {
-      return param293.Name || param293.name || this.getVideoUuid(param293);
+    getVideoName: function (recordData) {
+      return recordData.Name || recordData.name || this.getVideoUuid(recordData);
     },
     queryAlarms: function () {
-      var vm295 = this;
+      var componentInstance4 = this;
       if (this.dateRange && this.dateRange.length === 2) {
         this.loading = true;
-        var record296 = {
+        var startTimeRecord = {
           startTime: this.dateRange[0].format("YYYY-MM-DD HH:mm:ss"),
           endTime: this.dateRange[1].format("YYYY-MM-DD HH:mm:ss"),
           deviceList: this.deviceList
         };
-        module_260.p(record296).then(function (param299) {
-          param299.data && param299.data.code === 0 ? vm295.dataSource = param299.data.list || [] : (vm295.dataSource = [], vm295.$message.error(vm295.$t("VideoAlarm.queryFailed")));
+        dataHistoryApi.getVideoAlarmHistoryList(startTimeRecord).then(function (response2) {
+          response2.data && response2.data.code === 0 ? componentInstance4.dataSource = response2.data.list || [] : (componentInstance4.dataSource = [], componentInstance4.$message.error(componentInstance4.$t("VideoAlarm.queryFailed")));
         }).catch(function () {
-          vm295.dataSource = [];
-          vm295.$message.error(vm295.$t("VideoAlarm.queryFailed"));
+          componentInstance4.dataSource = [];
+          componentInstance4.$message.error(componentInstance4.$t("VideoAlarm.queryFailed"));
         }).finally(function () {
-          vm295.loading = false;
+          componentInstance4.loading = false;
         });
       } else this.$message.warning(this.$t("VideoAlarm.selectDate"));
     },
     resetQuery: function () {
       this.deviceList = [];
-      this.dateRange = [local258.a().startOf("day"), local258.a().endOf("day")];
+      this.dateRange = [computedValue.a().startOf("day"), computedValue.a().endOf("day")];
       this.queryAlarms();
     },
-    formatTime: function (param301) {
-      return param301 ? local258.a(param301).format("YYYY-MM-DD HH:mm:ss") : "-";
+    formatTime: function (itemValue) {
+      return itemValue ? computedValue.a(itemValue).format("YYYY-MM-DD HH:mm:ss") : "-";
     },
-    translateClass: function (param303) {
-      return module_262.b(param303, this.$i18n.locale);
+    translateClass: function (currentValue) {
+      return i18nMessageUtils.translateLocalizedMessage(currentValue, this.$i18n.locale);
     },
-    translateMessage: function (param305) {
-      return module_262.a(param305, this.$i18n.locale);
+    translateMessage: function (fieldValue) {
+      return i18nMessageUtils.formatLocalizedMessage(fieldValue, this.$i18n.locale);
     },
-    alarmLevelText: function (param307) {
-      return this.$t(["dataModel.alarm.Tips", "dataModel.alarm.Minor", "dataModel.alarm.Importance", "dataModel.alarm.Urgency", "dataModel.alarm.Deadly"][Number(param307)] || "dataModel.alarm.Importance");
+    alarmLevelText: function (entryValue) {
+      return this.$t(["dataModel.alarm.Tips", "dataModel.alarm.Minor", "dataModel.alarm.Importance", "dataModel.alarm.Urgency", "dataModel.alarm.Deadly"][Number(entryValue)] || "dataModel.alarm.Importance");
     },
-    alarmLevelColor: function (param309) {
-      return ["blue", "blue", "gold", "orange", "red"][Number(param309)] || "gold";
+    alarmLevelColor: function (dataValue) {
+      return ["blue", "blue", "gold", "orange", "red"][Number(dataValue)] || "gold";
     },
-    resolveImageUrl: function (param311) {
-      return module_261.a(param311);
+    resolveImageUrl: function (optionValue) {
+      return filePathUtils.normalizeFilePath(optionValue);
     },
-    openPreview: function (param313, param314) {
-      this.previewUrl = this.resolveImageUrl(param313);
-      this.previewTitle = "".concat(param314.DeviceName || "", " ").concat(this.formatTime(param314.HappenTime)).trim();
+    openPreview: function (inputValue, deviceNameValue) {
+      this.previewUrl = this.resolveImageUrl(inputValue);
+      this.previewTitle = "".concat(deviceNameValue.DeviceName || "", " ").concat(this.formatTime(deviceNameValue.HappenTime)).trim();
       this.previewVisible = true;
     },
     closePreview: function () {

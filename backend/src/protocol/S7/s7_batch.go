@@ -91,9 +91,9 @@ func s7CommandKind(typ byte) s7CmdKind {
 }
 
 // s7ClientFromValue 从接口值解析出 S7 写客户端。
-func s7ClientFromValue(v interface{}) (*s7WriteClient, bool) {
-	if c, ok := v.(*s7WriteClient); ok {
-		return c, c != nil
+func s7ClientFromValue(value interface{}) (*s7WriteClient, bool) {
+	if s7WriteClient2, ok := value.(*s7WriteClient); ok {
+		return s7WriteClient2, s7WriteClient2 != nil
 	}
 	return nil, false
 }
@@ -102,17 +102,17 @@ func s7ClientFromValue(v interface{}) (*s7WriteClient, bool) {
 func loadS7ReadCache(key string) (cacheEntry, bool) {
 	realCacheMu.RLock()
 	defer realCacheMu.RUnlock()
-	e, ok := realCache[key]
-	return e, ok
+	item, ok := realCache[key]
+	return item, ok
 }
 
 // storeS7ReadCache 写入一条实时缓存。
-func storeS7ReadCache(key string, v float64, ok bool) {
+func storeS7ReadCache(key string, count float64, ok bool) {
 	realCacheMu.Lock()
 	if realCache == nil {
 		realCache = map[string]cacheEntry{}
 	}
-	realCache[key] = cacheEntry{Value: v, At: time.Now(), OK: ok}
+	realCache[key] = cacheEntry{Value: count, At: time.Now(), OK: ok}
 	realCacheMu.Unlock()
 }
 
@@ -124,22 +124,22 @@ func clearS7ReadCache() {
 }
 
 // str2bytes 将字符串按字节展开，不足位补 0（用于写入非 ASCII 长度对齐）。
-func str2bytes(s string) []byte {
-	return []byte(s)
+func str2bytes(text string) []byte {
+	return []byte(text)
 }
 
 // encodeS7Text 按 S7 字符集把字符串编码为字节串（GB2312/ASCII 场景直接取 UTF-8 字节）。
-func encodeS7Text(s string) []byte {
-	return []byte(s)
+func encodeS7Text(text string) []byte {
+	return []byte(text)
 }
 
 // decodeS7Text 解码 S7 字符串，剔除尾部补白。
-func decodeS7Text(b []byte) string {
-	n := len(b)
-	for n > 0 && (b[n-1] == 0x00 || b[n-1] == ' ') {
-		n--
+func decodeS7Text(payload []byte) string {
+	count := len(payload)
+	for count > 0 && (payload[count-1] == 0x00 || payload[count-1] == ' ') {
+		count--
 	}
-	return string(b[:n])
+	return string(payload[:count])
 }
 
 // isS7TransportErr 判断错误是否为传输层错误（需要重连）。
@@ -147,12 +147,12 @@ func isS7TransportErr(err error) bool {
 	if err == nil {
 		return false
 	}
-	s := err.Error()
-	return strings.Contains(s, "connection refused") ||
-		strings.Contains(s, "broken pipe") ||
-		strings.Contains(s, "use of closed") ||
-		strings.Contains(s, "EOF") ||
-		strings.Contains(s, "i/o timeout")
+	value := err.Error()
+	return strings.Contains(value, "connection refused") ||
+		strings.Contains(value, "broken pipe") ||
+		strings.Contains(value, "use of closed") ||
+		strings.Contains(value, "EOF") ||
+		strings.Contains(value, "i/o timeout")
 }
 
 // s7HasStreamCorruption 判断响应流是否错位（TPKT 长度异常等）。
@@ -160,8 +160,8 @@ func s7HasStreamCorruption(err error) bool {
 	if err == nil {
 		return false
 	}
-	s := err.Error()
-	return strings.Contains(s, "tpkt") || strings.Contains(s, "handshake")
+	value := err.Error()
+	return strings.Contains(value, "tpkt") || strings.Contains(value, "handshake")
 }
 
 // s7ReadArea 按名称解析存储区编号，缺省为 M 区。
@@ -200,147 +200,147 @@ func s7ReadSize(typ byte) byte {
 
 // s7ResponseItemSize 返回解码响应数据项所需的元素字节数。
 func s7ResponseItemSize(typ byte) int {
-	n := int(s7ReadSize(typ))
-	if n == 0 {
+	value := int(s7ReadSize(typ))
+	if value == 0 {
 		return 1
 	}
-	return n
+	return value
 }
 
 // s7ReadAddress 解析形如 "M10.3"、"DB1.DBD20"、"E2.0" 的 S7 地址。
 func s7ReadAddress(addr string) (s7Point, error) {
-	var p s7Point
-	p.Type = s7TypeByte
-	p.Area = s7AreaM
-	s := strings.ToUpper(strings.TrimSpace(addr))
+	var s7Point2 s7Point
+	s7Point2.Type = s7TypeByte
+	s7Point2.Area = s7AreaM
+	text := strings.ToUpper(strings.TrimSpace(addr))
 	i := 0
-	for i < len(s) && s[i] >= 'A' && s[i] <= 'Z' {
+	for i < len(text) && text[i] >= 'A' && text[i] <= 'Z' {
 		i++
 	}
-	area := s[:i]
-	rest := s[i:]
+	area := text[:i]
+	rest := text[i:]
 	switch area {
 	case "E", "I", "EB", "IB", "INPUT":
-		p.Area = s7AreaEB
+		s7Point2.Area = s7AreaEB
 	case "A", "Q", "AB", "QB", "OUTPUT":
-		p.Area = s7AreaAB
+		s7Point2.Area = s7AreaAB
 	case "M", "MK", "MERKER":
-		p.Area = s7AreaM
+		s7Point2.Area = s7AreaM
 	case "DB":
-		p.Area = s7AreaDB
+		s7Point2.Area = s7AreaDB
 	default:
-		p.Area = s7AreaM
+		s7Point2.Area = s7AreaM
 	}
 	// 类型宽度后缀
 	typ := byte(0)
-	for _, t := range []struct {
+	for _, value := range []struct {
 		sfx string
 		typ byte
 	}{
 		{"DBB", s7TypeByte}, {"DBW", s7TypeWord}, {"DBD", s7TypeInt}, {"DBX", s7TypeBit},
 		{"MB", s7TypeByte}, {"MW", s7TypeWord}, {"MD", s7TypeInt}, {"MX", s7TypeBit},
 	} {
-		if strings.HasSuffix(strings.ToUpper(addr), t.sfx) {
-			typ = t.typ
+		if strings.HasSuffix(strings.ToUpper(addr), value.sfx) {
+			typ = value.typ
 			break
 		}
 	}
 	digits := make([]rune, 0, 16)
-	for _, r := range rest {
-		if r >= '0' && r <= '9' {
-			digits = append(digits, r)
+	for _, value2 := range rest {
+		if value2 >= '0' && value2 <= '9' {
+			digits = append(digits, value2)
 			continue
 		}
-		if r == '.' && area == "DB" {
+		if value2 == '.' && area == "DB" {
 			continue
 		}
 		break
 	}
 	num := 0
-	for _, r := range digits {
-		num = num*10 + int(r-'0')
+	for _, value3 := range digits {
+		num = num*10 + int(value3-'0')
 	}
-	p.Start = num
+	s7Point2.Start = num
 	if typ != 0 {
-		p.Type = typ
+		s7Point2.Type = typ
 	}
-	if p.Type == s7TypeBit {
+	if s7Point2.Type == s7TypeBit {
 		// 取小数位作为位号
 		if dot := strings.LastIndex(addr, "."); dot >= 0 {
-			n, err := strconv.Atoi(strings.TrimSpace(addr[dot+1:]))
-			if err == nil && n >= 0 && n <= 7 {
-				p.BitNo = n
+			number, err := strconv.Atoi(strings.TrimSpace(addr[dot+1:]))
+			if err == nil && number >= 0 && number <= 7 {
+				s7Point2.BitNo = number
 			}
 		}
 	}
-	p.Key = strings.TrimSpace(addr)
-	if p.Key == "" {
-		return p, errS7BadAddress
+	s7Point2.Key = strings.TrimSpace(addr)
+	if s7Point2.Key == "" {
+		return s7Point2, errS7BadAddress
 	}
-	return p, nil
+	return s7Point2, nil
 }
 
 // errS7BadAddress 表示地址非法。
 var errS7BadAddress = newErr("s7: bad address")
 
 // newErr 构造简单错误。
-func newErr(s string) error { return &simpleErr{msg: s} }
+func newErr(text string) error { return &simpleErr{msg: text} }
 
 type simpleErr struct{ msg string }
 
-func (e *simpleErr) Error() string { return e.msg }
+func (simpleErr2 *simpleErr) Error() string { return simpleErr2.msg }
 
 // s7FormatReadbackFloat 按类型把回读字节格式化为浮点值。
-func s7FormatReadbackFloat(typ byte, b []byte) (float64, bool) {
+func s7FormatReadbackFloat(typ byte, payload []byte) (float64, bool) {
 	switch typ {
 	case s7TypeBit:
-		if len(b) == 0 {
+		if len(payload) == 0 {
 			return 0, false
 		}
-		if b[0]&0x02 != 0 {
+		if payload[0]&0x02 != 0 {
 			return 1, true
 		}
 		return 0, true
 	case s7TypeByte:
-		if len(b) == 0 {
+		if len(payload) == 0 {
 			return 0, false
 		}
-		return float64(int8(b[0])), true
+		return float64(int8(payload[0])), true
 	case s7TypeWord:
-		if len(b) < 2 {
+		if len(payload) < 2 {
 			return 0, false
 		}
-		return float64(int16(binary.BigEndian.Uint16(b))), true
+		return float64(int16(binary.BigEndian.Uint16(payload))), true
 	case s7TypeInt:
-		if len(b) < 4 {
+		if len(payload) < 4 {
 			return 0, false
 		}
-		return float64(int32(binary.BigEndian.Uint32(b))), true
+		return float64(int32(binary.BigEndian.Uint32(payload))), true
 	case s7TypeReal:
-		if len(b) < 4 {
+		if len(payload) < 4 {
 			return 0, false
 		}
-		return float64(math.Float32frombits(binary.BigEndian.Uint32(b))), true
+		return float64(math.Float32frombits(binary.BigEndian.Uint32(payload))), true
 	case s7TypeDT:
-		if len(b) < 8 {
+		if len(payload) < 8 {
 			return 0, false
 		}
-		n := 0
-		for _, x := range b[:4] {
-			n = n*100 + bcdByteToByte(x)
+		number := 0
+		for _, value := range payload[:4] {
+			number = number*100 + bcdByteToByte(value)
 		}
-		return float64(n), true
+		return float64(number), true
 	default:
-		if len(b) == 0 {
+		if len(payload) == 0 {
 			return 0, false
 		}
-		return float64(b[0]), true
+		return float64(payload[0]), true
 	}
 }
 
 // bcdByteToByte 将单个 BCD 字节转为整数。
-func bcdByteToByte(b byte) int {
-	return int(b>>4)*10 + int(b&0x0F)
+func bcdByteToByte(data byte) int {
+	return int(data>>4)*10 + int(data&0x0F)
 }
 
 // s7BatchReadResult 为一次批量读事件的汇总。
@@ -353,22 +353,22 @@ type s7BatchReadResult struct {
 }
 
 // s7BatchReadEvent 执行一次批量读并汇总结果。
-func s7BatchReadEvent(c *s7Conn, device string, pts []s7Point) s7BatchReadResult {
+func s7BatchReadEvent(s7Conn2 *s7Conn, device string, pts []s7Point) s7BatchReadResult {
 	res := s7BatchReadResult{Device: device, At: time.Now(), Total: len(pts)}
 	if len(pts) == 0 {
 		return res
 	}
-	vals, err := readS7Data(c, pts)
+	vals, err := readS7Data(s7Conn2, pts)
 	if err != nil {
 		res.Err = err
 		s7RuntimeEvent(device, "read", err)
 		return res
 	}
-	for i, p := range pts {
+	for i, value := range pts {
 		if i >= len(vals) {
 			break
 		}
-		storeS7ReadCache(p.Key, vals[i], true)
+		storeS7ReadCache(value.Key, vals[i], true)
 		res.OK++
 	}
 	return res
@@ -385,58 +385,58 @@ func s7WriteOnly(typ byte) bool {
 }
 
 // normalizeS7BoolWrite 将任意数值归一化为 S7 布尔写入字节。
-func normalizeS7BoolWrite(v float64) []byte {
-	if v != 0 {
+func normalizeS7BoolWrite(count float64) []byte {
+	if count != 0 {
 		return []byte{1}
 	}
 	return []byte{0}
 }
 
 // readS7Data 通过已握手连接批量读取点位。
-func readS7Data(c *s7Conn, pts []s7Point) ([]float64, error) {
-	if c == nil {
+func readS7Data(s7Conn2 *s7Conn, pts []s7Point) ([]float64, error) {
+	if s7Conn2 == nil {
 		return nil, errS7NoConn
 	}
 	items := make([]s7ItemReq, 0, len(pts))
-	for _, p := range pts {
+	for _, value := range pts {
 		items = append(items, s7ItemReq{
-			Area: p.Area, DBNo: p.DB, Start: p.Start,
-			Count: 1, BitNo: p.BitNo & 0x07, IsBit: p.Type == s7TypeBit,
-			Size: s7ReadSize(p.Type),
+			Area: value.Area, DBNo: value.DB, Start: value.Start,
+			Count: 1, BitNo: value.BitNo & 0x07, IsBit: value.Type == s7TypeBit,
+			Size: s7ReadSize(value.Type),
 		})
 	}
 	_ = items
-	if c.up == nil {
+	if s7Conn2.up == nil {
 		return nil, errS7NoConn
 	}
 	out := make([]float64, 0, len(pts))
-	for _, p := range pts {
-		size := int(s7ReadSize(p.Type))
+	for _, value2 := range pts {
+		size := int(s7ReadSize(value2.Type))
 		if size <= 0 {
 			size = 1
 		}
 		buf := make([]byte, size)
 		var err error
-		switch p.Area {
+		switch value2.Area {
 		case s7AreaDB:
-			err = c.up.AGReadMB(p.Start, size, buf)
+			err = s7Conn2.up.AGReadMB(value2.Start, size, buf)
 		case s7AreaM:
-			err = c.up.AGReadDB(p.DB, p.Start, size, buf)
+			err = s7Conn2.up.AGReadDB(value2.DB, value2.Start, size, buf)
 		case s7AreaEB:
-			err = c.up.AGReadEB(p.Start, size, buf)
+			err = s7Conn2.up.AGReadEB(value2.Start, size, buf)
 		case s7AreaAB:
-			err = c.up.AGReadAB(p.Start, size, buf)
+			err = s7Conn2.up.AGReadAB(value2.Start, size, buf)
 		default:
-			err = c.up.AGReadMB(p.Start, size, buf)
+			err = s7Conn2.up.AGReadMB(value2.Start, size, buf)
 		}
 		if err != nil {
 			return nil, err
 		}
-		v, ok := s7FormatReadbackFloat(p.Type, buf)
+		value3, ok := s7FormatReadbackFloat(value2.Type, buf)
 		if !ok {
-			v = 0
+			value3 = 0
 		}
-		out = append(out, v)
+		out = append(out, value3)
 	}
 	return out, nil
 }

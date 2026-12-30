@@ -2,11 +2,11 @@
 <div>
   <a-card style="min-height: 400px">
     <a-space class="operator">
-      <a-button type="primary" @click="(event153) => { RegisterVisible=true,isEdit=false; }">
+      <a-button type="primary" @click="(clickEvent) => { RegisterVisible=true,isEdit=false; }">
         <a-icon type="plus">
         </a-icon>
         {{ " "+$t("dataModel.SimS7Model.AddData") }}</a-button>
-        <a-button type="default" @click="(event155) => (onBlackCLK())">
+        <a-button type="default" @click="(clickEvent2) => (onBlackCLK())">
           <a-icon type="backward">
           </a-icon>
           {{ " "+$t("dataModel.opcuaModel.Back") }}</a-button>
@@ -23,185 +23,185 @@
             </a-space>
             <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
               <a-table :pagination="pagination" rowKey="name" :columns="registerGroupColumns" :data-source="registerGroupDataSource" class="ant-table-tbody">
-                <template v-for="(event199, event200) in registerGroupColumns">
+                <template v-for="(vforEvent, vforEvent2) in registerGroupColumns">
                   <template>
-                    <span :key="event200">
-                      {{ $t(event199.slotName) }}</span>
+                    <span :key="vforEvent2">
+                      {{ $t(vforEvent.slotName) }}</span>
                     </template>
                   </template>
-                  <template #filterDropdown="slotProps">
+                  <template #filterDropdown="slotScope">
                     <div style="padding: 8px">
-                      <a-input :placeholder="'Search '.concat(slotProps.column.dataIndex)" :value="(slotProps.selectedKeys || [])[0]" v-ant-ref="function(event169){return searchInput=event169;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(event171) => (slotProps.setSelectedKeys([event171.target.value]))" @pressEnter="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
+                      <a-input :placeholder="'Search '.concat(slotScope.column.dataIndex)" :value="(slotScope.selectedKeys || [])[0]" v-ant-ref="function(vantrefEvent){return searchInput=vantrefEvent;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(changeEvent) => (slotScope.setSelectedKeys([changeEvent.target.value]))" @pressEnter="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
                       </a-input>
-                      <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
+                      <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
                         {{ " "+$t("readData.Search")+" " }}</a-button>
-                        <a-button size="small" style="width: 90px" @click="() => (handleReset(slotProps.clearFilters))">
+                        <a-button size="small" style="width: 90px" @click="() => (handleReset(slotScope.clearFilters))">
                           {{ " "+$t("readData.Reset")+" " }}</a-button>
                         </div>
                       </template>
-                      <template #filterIcon="slotProps">
-                        <a-icon :style="{color:slotProps?'#108ee9':void 0}" type="search">
+                      <template #filterIcon="slotScope">
+                        <a-icon :style="{color:slotScope?'#108ee9':void 0}" type="search">
                         </a-icon>
                       </template>
-                      <template #name="slotProps">
+                      <template #name="slotScope">
                         <template v-if="searchText&&searchedColumn==='name'">
                           <span>
-                            <template v-for="(event183, event184) in slotProps.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
-                              <template v-if="event183.toLowerCase()===searchText.toLowerCase()">
-                                <mark :key="event184" class="highlight">
-                                  {{ $t(event183) }}</mark>
+                            <template v-for="(vforEvent3, vforEvent4) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
+                              <template v-if="vforEvent3.toLowerCase()===searchText.toLowerCase()">
+                                <mark :key="vforEvent4" class="highlight">
+                                  {{ $t(vforEvent3) }}</mark>
                                 </template>
                                 <template v-else>
-                                  {{ $t(event183) }}</template>
+                                  {{ $t(vforEvent3) }}</template>
                                 </template>
                               </span>
                             </template>
                             <template v-else>
-                              {{ " "+$t(slotProps)+" " }}</template>
+                              {{ " "+$t(slotScope)+" " }}</template>
                             </template>
-                            <template #DataFrom="slotProps">
-                              <template v-if="0==slotProps.text">
+                            <template #DataFrom="slotScope">
+                              <template v-if="0==slotScope.text">
                                 <span>
                                   {{ " "+$t("dataModel.SimS7Model.DB") }}</span>
                                 </template>
                                 <template v-else>
                                 </template>
-                                <template v-if="1==slotProps.text">
+                                <template v-if="1==slotScope.text">
                                   <span>
                                     {{ " "+$t("dataModel.SimS7Model.InputArea") }}</span>
                                   </template>
                                   <template v-else>
                                   </template>
-                                  <template v-if="2==slotProps.text">
+                                  <template v-if="2==slotScope.text">
                                     <span>
                                       {{ " "+$t("dataModel.SimS7Model.OutputArea") }}</span>
                                     </template>
                                     <template v-else>
                                     </template>
-                                    <template v-if="3==slotProps.text">
+                                    <template v-if="3==slotScope.text">
                                       <span>
                                         {{ " "+$t("dataModel.SimS7Model.MemoryArea") }}</span>
                                       </template>
                                       <template v-else>
                                       </template>
                                     </template>
-                                    <template #NodeIDDataType="slotProps">
-                                      <template v-if="0==slotProps.text">
+                                    <template #NodeIDDataType="slotScope">
+                                      <template v-if="0==slotScope.text">
                                         <span>
                                           Bool</span>
                                         </template>
                                         <template v-else>
-                                          <template v-if="1==slotProps.text">
+                                          <template v-if="1==slotScope.text">
                                             <span>
                                               Byte</span>
                                             </template>
                                             <template v-else>
-                                              <template v-if="2==slotProps.text">
+                                              <template v-if="2==slotScope.text">
                                                 <span>
                                                   SINT</span>
                                                 </template>
                                                 <template v-else>
-                                                  <template v-if="3==slotProps.text">
+                                                  <template v-if="3==slotScope.text">
                                                     <span>
                                                       INT</span>
                                                     </template>
                                                     <template v-else>
-                                                      <template v-if="4==slotProps.text">
+                                                      <template v-if="4==slotScope.text">
                                                         <span>
                                                           DINT</span>
                                                         </template>
                                                         <template v-else>
-                                                          <template v-if="5==slotProps.text">
+                                                          <template v-if="5==slotScope.text">
                                                             <span>
                                                               USINT</span>
                                                             </template>
                                                             <template v-else>
-                                                              <template v-if="6==slotProps.text">
+                                                              <template v-if="6==slotScope.text">
                                                                 <span>
                                                                   UINT</span>
                                                                 </template>
                                                                 <template v-else>
-                                                                  <template v-if="7==slotProps.text">
+                                                                  <template v-if="7==slotScope.text">
                                                                     <span>
                                                                       UDINT</span>
                                                                     </template>
                                                                     <template v-else>
-                                                                      <template v-if="8==slotProps.text">
+                                                                      <template v-if="8==slotScope.text">
                                                                         <span>
                                                                           LINT</span>
                                                                         </template>
                                                                         <template v-else>
-                                                                          <template v-if="9==slotProps.text">
+                                                                          <template v-if="9==slotScope.text">
                                                                             <span>
                                                                               REAL</span>
                                                                             </template>
                                                                             <template v-else>
-                                                                              <template v-if="10==slotProps.text">
+                                                                              <template v-if="10==slotScope.text">
                                                                                 <span>
                                                                                   LREAL</span>
                                                                                 </template>
                                                                                 <template v-else>
-                                                                                  <template v-if="11==slotProps.text">
+                                                                                  <template v-if="11==slotScope.text">
                                                                                     <span>
                                                                                       TIME</span>
                                                                                     </template>
                                                                                     <template v-else>
-                                                                                      <template v-if="12==slotProps.text">
+                                                                                      <template v-if="12==slotScope.text">
                                                                                         <span>
                                                                                           LTIME</span>
                                                                                         </template>
                                                                                         <template v-else>
-                                                                                          <template v-if="13==slotProps.text">
+                                                                                          <template v-if="13==slotScope.text">
                                                                                             <span>
                                                                                               S5TIME</span>
                                                                                             </template>
                                                                                             <template v-else>
-                                                                                              <template v-if="14==slotProps.text">
+                                                                                              <template v-if="14==slotScope.text">
                                                                                                 <span>
                                                                                                   DATE</span>
                                                                                                 </template>
                                                                                                 <template v-else>
-                                                                                                  <template v-if="15==slotProps.text">
+                                                                                                  <template v-if="15==slotScope.text">
                                                                                                     <span>
                                                                                                       DATE_AND_TIME</span>
                                                                                                     </template>
                                                                                                     <template v-else>
-                                                                                                      <template v-if="16==slotProps.text">
+                                                                                                      <template v-if="16==slotScope.text">
                                                                                                         <span>
                                                                                                           WSTRING</span>
                                                                                                         </template>
                                                                                                         <template v-else>
-                                                                                                          <template v-if="17==slotProps.text">
+                                                                                                          <template v-if="17==slotScope.text">
                                                                                                             <span>
                                                                                                               String</span>
                                                                                                             </template>
                                                                                                             <template v-else>
-                                                                                                              <template v-if="18==slotProps.text">
+                                                                                                              <template v-if="18==slotScope.text">
                                                                                                                 <span>
                                                                                                                   ULINT</span>
                                                                                                                 </template>
                                                                                                                 <template v-else>
-                                                                                                                  <template v-if="19==slotProps.text">
+                                                                                                                  <template v-if="19==slotScope.text">
                                                                                                                     <span>
                                                                                                                       WORD</span>
                                                                                                                     </template>
                                                                                                                     <template v-else>
-                                                                                                                      <template v-if="20==slotProps.text">
+                                                                                                                      <template v-if="20==slotScope.text">
                                                                                                                         <span>
                                                                                                                           DWORD</span>
                                                                                                                         </template>
                                                                                                                         <template v-else>
-                                                                                                                          <template v-if="21==slotProps.text">
+                                                                                                                          <template v-if="21==slotScope.text">
                                                                                                                             <span>
                                                                                                                               LWORD</span>
                                                                                                                             </template>
                                                                                                                             <template v-else>
-                                                                                                                              <template v-if="22==slotProps.text">
+                                                                                                                              <template v-if="22==slotScope.text">
                                                                                                                                 <span>
                                                                                                                                   CHAR</span>
                                                                                                                                 </template>
                                                                                                                                 <template v-else>
-                                                                                                                                  <template v-if="23==slotProps.text">
+                                                                                                                                  <template v-if="23==slotScope.text">
                                                                                                                                     <span>
                                                                                                                                       WCHAR</span>
                                                                                                                                     </template>
@@ -231,18 +231,18 @@
                                                                                         </template>
                                                                                       </template>
                                                                                     </template>
-                                                                                    <template #auth="slotProps">
-                                                                                      <template v-if="'ReadOnly'==slotProps">
+                                                                                    <template #auth="slotScope">
+                                                                                      <template v-if="'ReadOnly'==slotScope">
                                                                                         <span>
                                                                                           ReadOnly</span>
                                                                                         </template>
                                                                                         <template v-else>
-                                                                                          <template v-if="'ReadWrite'==slotProps">
+                                                                                          <template v-if="'ReadWrite'==slotScope">
                                                                                             <span>
                                                                                               ReadWrite</span>
                                                                                             </template>
                                                                                             <template v-else>
-                                                                                              <template v-if="'WriteOnly'==slotProps">
+                                                                                              <template v-if="'WriteOnly'==slotScope">
                                                                                                 <span>
                                                                                                   WriteOnly</span>
                                                                                                 </template>
@@ -251,15 +251,15 @@
                                                                                               </template>
                                                                                             </template>
                                                                                           </template>
-                                                                                          <template #action="slotProps">
+                                                                                          <template #action="slotScope">
                                                                                             <div class="editable-row-operations">
                                                                                               <span>
-                                                                                                <a @click="() => (edit(slotIndex))">
+                                                                                                <a @click="() => (edit(slotData))">
                                                                                                   <a-icon type="edit">
                                                                                                   </a-icon>
                                                                                                   {{ " "+$t("dataModel.opcuaModel.NodeIDEdit") }}</a>
                                                                                                 </span>
-                                                                                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event197) => (deleteRecord(slotIndex.uuid,slotIndex.muid))">
+                                                                                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData.uuid,slotData.muid))">
                                                                                                   <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                                                                   </a-icon>
                                                                                                   <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -546,42 +546,39 @@
                                                                                                                                                                                             <a-button key="submit" :style="{marginRight:'8px'}" type="primary" @click="AddNodeId">
                                                                                                                                                                                               {{ " "+$t("component.deviceDataModel.submit")+" " }}</a-button>
                                                                                                                                                                                             </template>
-                                                                                                                                                                                            <a-button key="back" @click="(event205) => { RegisterVisible=false; }">
+                                                                                                                                                                                            <a-button key="back" @click="(clickEvent3) => { RegisterVisible=false; }">
                                                                                                                                                                                               {{ " "+$t("component.deviceDataModel.cancel")+" " }}</a-button>
                                                                                                                                                                                             </div>
                                                                                                                                                                                           </a-drawer>
                                                                                                                                                                                         </div>
 </template>
 
-<script>import * as module_4 from "@/utils/modules/2909.js";
-import * as module_5 from "@/utils/runtime/c7eb.js";
-import * as module_6 from "@/utils/modules/53ca.js";
-import * as module_7 from "@/utils/runtime/1da1.js";
-import * as module_8 from "@/api/services/ff68.js";
-import * as module_9 from "@/constants/routes.js";
-import * as module_10 from "@/utils/modules/e39e.js";
-import * as module_13 from "@/utils/modules/2877.js";
-import * as __inline_ff68 from "@/api/services/ff68.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_da02 from "@/constants/modules/da02.js";
-var list11 = [];
+<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import typeofValue from "@babel/runtime/helpers/esm/typeof";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as s7Api from "@/api/services/s7Api.js";
+import * as routes from "@/constants/routes.js";
+import * as excelExportUtils from "@/utils/modules/excelExportUtils.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+var itemList = [];
 export default {
   name: "SimS7DataList",
   data: function () {
-    var vm29 = this;
+    var componentInstance = this;
     return {
       isEdit: false,
       pagination: {
         pageSize: 15,
         showSizeChanger: true
       },
-      localUpgradeUrl: module_9.LOCALUPGATEDATAMODEL + "/" + this.$route.params.uid,
+      localUpgradeUrl: routes.LOCALUPGATEDATAMODEL + "/" + this.$route.params.uid,
       json_fields_cn: {
         "数据名称": "name",
         "数据来源": {
           field: "DataFromType",
-          callback: function (param31) {
-            switch (param31) {
+          callback: function (value) {
+            switch (value) {
               case 0:
                 return "DB";
               case 1:
@@ -598,8 +595,8 @@ export default {
         "字符串长度": "StringMaxLength",
         "是否有符号": {
           field: "IsHaveUnsigned",
-          callback: function (param33) {
-            switch (param33) {
+          callback: function (itemValue) {
+            switch (itemValue) {
               case 0:
                 return "有符号";
               case 1:
@@ -610,8 +607,8 @@ export default {
         "权限(ReadOnly,ReadWrite)": "auth",
         "类型": {
           field: "type",
-          callback: function (param35) {
-            switch (param35) {
+          callback: function (currentValue) {
+            switch (currentValue) {
               case "0":
                 return "Bool";
               case "1":
@@ -667,8 +664,8 @@ export default {
         "转换关系": "conversionExpression",
         "是否告警(是,否)": {
           field: "alarm",
-          callback: function (param37) {
-            switch (param37) {
+          callback: function (fieldValue) {
+            switch (fieldValue) {
               case 0:
                 return "否";
               case 1:
@@ -678,8 +675,8 @@ export default {
         },
         "告警等级(提示、次要、重要、紧急、致命)": {
           field: "alarmLevel",
-          callback: function (param39) {
-            switch (param39) {
+          callback: function (entryValue) {
+            switch (entryValue) {
               case 0:
                 return "提示";
               case 1:
@@ -697,8 +694,8 @@ export default {
         "告警消除消息": "AlarmClearMessage",
         "是否存储(是,否)": {
           field: "record",
-          callback: function (param41) {
-            switch (param41) {
+          callback: function (dataValue) {
+            switch (dataValue) {
               case 0:
                 return "否";
               case 1:
@@ -708,8 +705,8 @@ export default {
         },
         "存储类型(变化存储、定时存储、即时存储)": {
           field: "RecordType",
-          callback: function (param43) {
-            switch (param43) {
+          callback: function (optionValue) {
+            switch (optionValue) {
               case 0:
                 return "变化存储";
               case 1:
@@ -763,12 +760,12 @@ export default {
         },
         width: "15%",
         dataIndex: "name",
-        onFilter: function (param45, param46) {
-          return param46.name.toString().toLowerCase().includes(param45.toLowerCase());
+        onFilter: function (toLowerCaseValue, recordData) {
+          return recordData.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
         },
-        onFilterDropdownVisibleChange: function (param49) {
-          param49 && setTimeout(function () {
-            vm29.searchInput.focus();
+        onFilterDropdownVisibleChange: function (inputValue) {
+          inputValue && setTimeout(function () {
+            componentInstance.searchInput.focus();
           }, 0);
         }
       }, {
@@ -805,7 +802,7 @@ export default {
           customRender: "action"
         }
       }],
-      dataSource: list11,
+      dataSource: itemList,
       registerGroupDataSource: [],
       selectedRows: []
     };
@@ -822,30 +819,30 @@ export default {
   },
   methods: {
     handleExport: function () {
-      var vm51 = this;
-      return module_7.a(module_5.a().mark(function fn53() {
-        var local54;
-        return module_5.a().wrap(function (param57) {
-          for (;;) switch (param57.prev = param57.next) {
+      var componentInstance2 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        var localValue;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return local54 = vm51.registerGroupDataSource.map(function (param59) {
-                var record60 = {};
-                for (var local61 in vm51.json_fields_cn) {
-                  var local62 = vm51.json_fields_cn[local61];
-                  if ("string" == typeof local62) record60[local61] = param59[local62];else {
-                    if ("object" === module_6.a(local62) && local62.field) {
-                      var local63 = param59[local62.field];
-                      local62.callback ? record60[local61] = local62.callback(local63) : record60[local61] = local63;
+              return localValue = componentInstance2.registerGroupDataSource.map(function (item) {
+                var resultRecord = {};
+                for (var localValue2 in componentInstance2.json_fields_cn) {
+                  var localValue2Value = componentInstance2.json_fields_cn[localValue2];
+                  if ("string" == typeof localValue2Value) resultRecord[localValue2] = item[localValue2Value];else {
+                    if ("object" === typeofValue(localValue2Value) && localValue2Value.field) {
+                      var memberValue = item[localValue2Value.field];
+                      localValue2Value.callback ? resultRecord[localValue2] = localValue2Value.callback(memberValue) : resultRecord[localValue2] = memberValue;
                     }
                   }
                 }
-                return record60;
-              }), param57.next = 3, module_10.b(local54, vm51.json_fields_cn, vm51.exportName, "", false);
+                return resultRecord;
+              }), prevValue.next = 3, excelExportUtils.cloneExportDescriptor(localValue, componentInstance2.json_fields_cn, componentInstance2.exportName, "", false);
             case 3:
             case "end":
-              return param57.stop();
+              return prevValue.stop();
           }
-        }, fn53);
+        }, resolveValue);
       }))();
     },
     beforeUpload: function () {
@@ -855,212 +852,212 @@ export default {
         duration: 0
       });
     },
-    isSpec: function (param69) {
-      return /[~!@#$%^&*<>|'-]/gi.test(param69);
+    isSpec: function (resultValue) {
+      return /[~!@#$%^&*<>|'-]/gi.test(resultValue);
     },
-    isValidateTxtNonSpec: function (param71, param72, param73) {
-      if (null != param72 && "" !== param72) {
-        var local74 = param72.charAt(0);
-        this.isSpec(param72) || -1 !== param72.indexOf(" ") || !isNaN(parseFloat(local74)) && isFinite(local74) ? param73(new Error(this.$t("status.noSpecialCharOrSpace"))) : param73();
-      } else param73();
+    isValidateTxtNonSpec: function (selectedValue, charAtValue, cellValue) {
+      if (null != charAtValue && "" !== charAtValue) {
+        var charAtValue2 = charAtValue.charAt(0);
+        this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? cellValue(new Error(this.$t("status.noSpecialCharOrSpace"))) : cellValue();
+      } else cellValue();
     },
-    localUpgradeCharge: function (param79) {
-      if (this.dataSource = [], this.messageShowLoad = true, "done" === param79.file.status) {
-        var local80 = param79.file.response;
+    localUpgradeCharge: function (fileValue) {
+      if (this.dataSource = [], this.messageShowLoad = true, "done" === fileValue.file.status) {
+        var responseValue = fileValue.file.response;
         this.$message.destroy();
-        local80.Code == 0 ? (this.$message.success("".concat(param79.file.name, " ") + this.$t("dataModel.importSuccess")), this.NodeIdList(this.registerUUID)) : -2 == local80.Code ? this.$message.error("".concat(param79.file.name, " ") + this.$t("dataModel.FormatError")) : this.$message.error("".concat(param79.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
-      } else param79.file.status;
+        responseValue.Code == 0 ? (this.$message.success("".concat(fileValue.file.name, " ") + this.$t("dataModel.importSuccess")), this.NodeIdList(this.registerUUID)) : -2 == responseValue.Code ? this.$message.error("".concat(fileValue.file.name, " ") + this.$t("dataModel.FormatError")) : this.$message.error("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
+      } else fileValue.file.status;
       this.messageShowLoad = false;
     },
-    handleSearch: function (param83, param84, param85) {
-      param84();
-      this.searchText = param83[0];
-      this.searchedColumn = param85;
+    handleSearch: function (rowValue, payloadValue, valueA) {
+      payloadValue();
+      this.searchText = rowValue[0];
+      this.searchedColumn = valueA;
     },
-    handleReset: function (param89) {
-      param89();
+    handleReset: function (valueB) {
+      valueB();
       this.searchText = "";
     },
-    DataFromCharge: function (param91) {
-      this.DataFrom = param91;
+    DataFromCharge: function (valueC) {
+      this.DataFrom = valueC;
     },
-    DataTypeCharge: function (param93) {
-      this.S7DataType = param93;
+    DataTypeCharge: function (valueD) {
+      this.S7DataType = valueD;
     },
-    chargeDataRecordType: function (param95) {
-      this.DataRecordType = parseInt(param95);
+    chargeDataRecordType: function (valueE) {
+      this.DataRecordType = parseInt(valueE);
     },
     onClose: function () {
       this.RegisterVisible = false;
     },
-    edit: function (param97) {
-      var vm98 = this;
+    edit: function (recordItem) {
+      var componentInstance3 = this;
       this.isEdit = true;
       this.RegisterVisible = true;
-      this.editingKey = param97.uuid;
-      this.alarmStatus = param97.alarm;
-      this.recordStatus = param97.record;
+      this.editingKey = recordItem.uuid;
+      this.alarmStatus = recordItem.alarm;
+      this.recordStatus = recordItem.record;
       this.ShowRegisterLoading = true;
-      this.DataRecordType = param97.RecordType;
-      this.DataFrom = param97.DataFromType;
-      param97.recordInterval == 0 && (param97.recordInterval = 1);
-      this.S7DataType = param97.type;
+      this.DataRecordType = recordItem.RecordType;
+      this.DataFrom = recordItem.DataFromType;
+      recordItem.recordInterval == 0 && (recordItem.recordInterval = 1);
+      this.S7DataType = recordItem.type;
       setTimeout(function () {
-        vm98.RegisterForm.setFieldsValue({
-          NodeIDName: param97.name,
-          DataFromType: param97.DataFromType,
-          NodeIDDataType: param97.type,
-          NodeIDAccessLevel: param97.auth,
-          dataUnit: param97.unit,
-          DBOffset: param97.DBOffset,
-          StringLength: param97.StringMaxLength,
-          IsHaveUnsigned: param97.IsHaveUnsigned ? param97.IsHaveUnsigned.toString() : "0",
-          ConversionExpression: param97.conversionExpression,
-          NodeIDDec: param97.Description
+        componentInstance3.RegisterForm.setFieldsValue({
+          NodeIDName: recordItem.name,
+          DataFromType: recordItem.DataFromType,
+          NodeIDDataType: recordItem.type,
+          NodeIDAccessLevel: recordItem.auth,
+          dataUnit: recordItem.unit,
+          DBOffset: recordItem.DBOffset,
+          StringLength: recordItem.StringMaxLength,
+          IsHaveUnsigned: recordItem.IsHaveUnsigned ? recordItem.IsHaveUnsigned.toString() : "0",
+          ConversionExpression: recordItem.conversionExpression,
+          NodeIDDec: recordItem.Description
         });
-        param97.alarm == 1 ? vm98.RegisterForm.setFieldsValue({
-          dataAlarm: param97.alarm.toString(),
-          AlarmLevel: param97.alarmLevel.toString(),
-          dataRecord: param97.record.toString(),
-          AlarmMessage: param97.AlarmMessage,
-          AlarmClearMessage: param97.AlarmClearMessage
-        }) : param97.record == 1 ? vm98.RegisterForm.setFieldsValue({
-          dataAlarm: param97.alarm.toString(),
-          dataRecord: param97.record.toString(),
-          dataRecordType: param97.RecordType.toString(),
-          dataRecordChargeValue: param97.RecordDataCharge.toString(),
-          dataRecordTime: param97.recordInterval.toString()
-        }) : vm98.RegisterForm.setFieldsValue({
-          dataRecord: param97.record.toString(),
-          dataAlarm: param97.alarm.toString()
+        recordItem.alarm == 1 ? componentInstance3.RegisterForm.setFieldsValue({
+          dataAlarm: recordItem.alarm.toString(),
+          AlarmLevel: recordItem.alarmLevel.toString(),
+          dataRecord: recordItem.record.toString(),
+          AlarmMessage: recordItem.AlarmMessage,
+          AlarmClearMessage: recordItem.AlarmClearMessage
+        }) : recordItem.record == 1 ? componentInstance3.RegisterForm.setFieldsValue({
+          dataAlarm: recordItem.alarm.toString(),
+          dataRecord: recordItem.record.toString(),
+          dataRecordType: recordItem.RecordType.toString(),
+          dataRecordChargeValue: recordItem.RecordDataCharge.toString(),
+          dataRecordTime: recordItem.recordInterval.toString()
+        }) : componentInstance3.RegisterForm.setFieldsValue({
+          dataRecord: recordItem.record.toString(),
+          dataAlarm: recordItem.alarm.toString()
         });
-        vm98.DataFrom == 0 && vm98.RegisterForm.setFieldsValue({
-          DBIndex: param97.DBIndex.toString()
+        componentInstance3.DataFrom == 0 && componentInstance3.RegisterForm.setFieldsValue({
+          DBIndex: recordItem.DBIndex.toString()
         });
-        vm98.ShowRegisterLoading = false;
+        componentInstance3.ShowRegisterLoading = false;
       }, 500);
       this.editVisible = true;
     },
     save: function () {
-      var vm101 = this;
-      this.RegisterForm.validateFields(function (param103) {
-        if (!param103) {
-          var record104 = {
-            uuid: vm101.editingKey,
-            muid: vm101.$route.params.uid,
+      var componentInstance4 = this;
+      this.RegisterForm.validateFields(function (valueF) {
+        if (!valueF) {
+          var uuidRecord = {
+            uuid: componentInstance4.editingKey,
+            muid: componentInstance4.$route.params.uid,
             data: {
-              name: vm101.RegisterForm.getFieldValue("NodeIDName"),
-              DataFromType: vm101.RegisterForm.getFieldValue("DataFromType"),
-              auth: vm101.RegisterForm.getFieldValue("NodeIDAccessLevel"),
-              type: vm101.RegisterForm.getFieldValue("NodeIDDataType"),
-              unit: vm101.RegisterForm.getFieldValue("dataUnit"),
-              DBOffset: vm101.RegisterForm.getFieldValue("DBOffset"),
-              StringMaxLength: parseInt(vm101.RegisterForm.getFieldValue("StringLength")),
-              IsHaveUnsigned: parseInt(vm101.RegisterForm.getFieldValue("IsHaveUnsigned")),
-              conversionExpression: vm101.RegisterForm.getFieldValue("ConversionExpression"),
-              alarm: parseInt(vm101.RegisterForm.getFieldValue("dataAlarm")),
-              record: parseInt(vm101.RegisterForm.getFieldValue("dataRecord")),
-              Description: vm101.RegisterForm.getFieldValue("NodeIDDec")
+              name: componentInstance4.RegisterForm.getFieldValue("NodeIDName"),
+              DataFromType: componentInstance4.RegisterForm.getFieldValue("DataFromType"),
+              auth: componentInstance4.RegisterForm.getFieldValue("NodeIDAccessLevel"),
+              type: componentInstance4.RegisterForm.getFieldValue("NodeIDDataType"),
+              unit: componentInstance4.RegisterForm.getFieldValue("dataUnit"),
+              DBOffset: componentInstance4.RegisterForm.getFieldValue("DBOffset"),
+              StringMaxLength: parseInt(componentInstance4.RegisterForm.getFieldValue("StringLength")),
+              IsHaveUnsigned: parseInt(componentInstance4.RegisterForm.getFieldValue("IsHaveUnsigned")),
+              conversionExpression: componentInstance4.RegisterForm.getFieldValue("ConversionExpression"),
+              alarm: parseInt(componentInstance4.RegisterForm.getFieldValue("dataAlarm")),
+              record: parseInt(componentInstance4.RegisterForm.getFieldValue("dataRecord")),
+              Description: componentInstance4.RegisterForm.getFieldValue("NodeIDDec")
             }
           };
-          record104.data.alarm == 1 && (record104.data.alarmLevel = parseInt(vm101.RegisterForm.getFieldValue("AlarmLevel")), record104.data.AlarmMessage = vm101.RegisterForm.getFieldValue("AlarmMessage"), record104.data.AlarmClearMessage = vm101.RegisterForm.getFieldValue("AlarmClearMessage"));
-          record104.data.record == 1 && (record104.data.recordInterval = parseInt(vm101.RegisterForm.getFieldValue("dataRecordTime")), record104.data.RecordType = parseInt(vm101.RegisterForm.getFieldValue("dataRecordType")), record104.data.recordInterval = parseInt(vm101.RegisterForm.getFieldValue("dataRecordTime")), record104.data.RecordDataCharge = vm101.RegisterForm.getFieldValue("dataRecordChargeValue") ? vm101.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
-          vm101.DataFrom == 0 && (record104.data.DBIndex = parseInt(vm101.RegisterForm.getFieldValue("DBIndex")));
-          var local105 = vm101;
-          module_8.d(record104).then(function (param109) {
-            if (param109.data.code == 2002) {
-              var local110 = module_4.a(local105.registerGroupDataSource),
-                local111 = local110.filter(function (param115) {
-                  return local105.editingKey === param115.uuid;
+          uuidRecord.data.alarm == 1 && (uuidRecord.data.alarmLevel = parseInt(componentInstance4.RegisterForm.getFieldValue("AlarmLevel")), uuidRecord.data.AlarmMessage = componentInstance4.RegisterForm.getFieldValue("AlarmMessage"), uuidRecord.data.AlarmClearMessage = componentInstance4.RegisterForm.getFieldValue("AlarmClearMessage"));
+          uuidRecord.data.record == 1 && (uuidRecord.data.recordInterval = parseInt(componentInstance4.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordType = parseInt(componentInstance4.RegisterForm.getFieldValue("dataRecordType")), uuidRecord.data.recordInterval = parseInt(componentInstance4.RegisterForm.getFieldValue("dataRecordTime")), uuidRecord.data.RecordDataCharge = componentInstance4.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstance4.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "");
+          componentInstance4.DataFrom == 0 && (uuidRecord.data.DBIndex = parseInt(componentInstance4.RegisterForm.getFieldValue("DBIndex")));
+          var localValue3 = componentInstance4;
+          s7Api.editS7Data(uuidRecord).then(function (response2) {
+            if (response2.data.code == 2002) {
+              var computedValue = toConsumableArray(localValue3.registerGroupDataSource),
+                memberValue2 = computedValue.filter(function (item2) {
+                  return localValue3.editingKey === item2.uuid;
                 })[0];
-              local111 && (local105.DataFrom = parseInt(local105.RegisterForm.getFieldValue("DataFromType")), local111.name = local105.RegisterForm.getFieldValue("NodeIDName"), local111.NodeIDPath = local105.RegisterForm.getFieldValue("NodeIDPath"), local111.DataFromType = parseInt(local105.RegisterForm.getFieldValue("DataFromType")), local111.DBIndex = parseInt(local105.RegisterForm.getFieldValue("DBIndex")), local111.DBOffset = local105.RegisterForm.getFieldValue("DBOffset"), local111.StringMaxLength = parseInt(local105.RegisterForm.getFieldValue("StringLength")), local111.IsHaveUnsigned = parseInt(local105.RegisterForm.getFieldValue("IsHaveUnsigned")), local111.auth = local105.RegisterForm.getFieldValue("NodeIDAccessLevel"), local111.type = local105.RegisterForm.getFieldValue("NodeIDDataType"), local111.unit = local105.RegisterForm.getFieldValue("dataUnit"), local111.conversionExpression = local105.RegisterForm.getFieldValue("ConversionExpression"), local111.alarm = parseInt(local105.RegisterForm.getFieldValue("dataAlarm")), local111.alarmLevel = parseInt(local105.RegisterForm.getFieldValue("AlarmLevel")), local111.AlarmMessage = local105.RegisterForm.getFieldValue("AlarmMessage"), local111.AlarmClearMessage = local105.RegisterForm.getFieldValue("AlarmClearMessage"), local111.record = parseInt(local105.RegisterForm.getFieldValue("dataRecord")), local111.RecordType = parseInt(local105.RegisterForm.getFieldValue("dataRecordType")), local111.recordInterval = parseInt(local105.RegisterForm.getFieldValue("dataRecordTime")), local111.RecordDataCharge = local105.RegisterForm.getFieldValue("dataRecordChargeValue") ? local105.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", local105.registerGroupDataSource = local110);
-              local105.$message.success(local105.$t("dataModel.saveSuccess"));
-              local105.RegisterVisible = false;
-            } else local105.$message.error(local105.$t("dataModel.saveFailed"));
+              memberValue2 && (localValue3.DataFrom = parseInt(localValue3.RegisterForm.getFieldValue("DataFromType")), memberValue2.name = localValue3.RegisterForm.getFieldValue("NodeIDName"), memberValue2.NodeIDPath = localValue3.RegisterForm.getFieldValue("NodeIDPath"), memberValue2.DataFromType = parseInt(localValue3.RegisterForm.getFieldValue("DataFromType")), memberValue2.DBIndex = parseInt(localValue3.RegisterForm.getFieldValue("DBIndex")), memberValue2.DBOffset = localValue3.RegisterForm.getFieldValue("DBOffset"), memberValue2.StringMaxLength = parseInt(localValue3.RegisterForm.getFieldValue("StringLength")), memberValue2.IsHaveUnsigned = parseInt(localValue3.RegisterForm.getFieldValue("IsHaveUnsigned")), memberValue2.auth = localValue3.RegisterForm.getFieldValue("NodeIDAccessLevel"), memberValue2.type = localValue3.RegisterForm.getFieldValue("NodeIDDataType"), memberValue2.unit = localValue3.RegisterForm.getFieldValue("dataUnit"), memberValue2.conversionExpression = localValue3.RegisterForm.getFieldValue("ConversionExpression"), memberValue2.alarm = parseInt(localValue3.RegisterForm.getFieldValue("dataAlarm")), memberValue2.alarmLevel = parseInt(localValue3.RegisterForm.getFieldValue("AlarmLevel")), memberValue2.AlarmMessage = localValue3.RegisterForm.getFieldValue("AlarmMessage"), memberValue2.AlarmClearMessage = localValue3.RegisterForm.getFieldValue("AlarmClearMessage"), memberValue2.record = parseInt(localValue3.RegisterForm.getFieldValue("dataRecord")), memberValue2.RecordType = parseInt(localValue3.RegisterForm.getFieldValue("dataRecordType")), memberValue2.recordInterval = parseInt(localValue3.RegisterForm.getFieldValue("dataRecordTime")), memberValue2.RecordDataCharge = localValue3.RegisterForm.getFieldValue("dataRecordChargeValue") ? localValue3.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "", localValue3.registerGroupDataSource = computedValue);
+              localValue3.$message.success(localValue3.$t("dataModel.saveSuccess"));
+              localValue3.RegisterVisible = false;
+            } else localValue3.$message.error(localValue3.$t("dataModel.saveFailed"));
           });
         }
       });
     },
     NodeIdList: function () {
       this.messageShowLoad = true;
-      var record117 = {
+      var muidRecord = {
         muid: this.$route.params.uid
       };
       this.RegisterVisible = false;
-      var vm118 = this;
-      vm118.registerGroupDataSource = [];
-      module_8.e(record117).then(function (param121) {
-        vm118.messageShowLoad = false;
-        param121.data.code == 0 && (vm118.registerGroupDataSource = param121.data.list);
+      var componentInstance5 = this;
+      componentInstance5.registerGroupDataSource = [];
+      s7Api.getS7DataList(muidRecord).then(function (response3) {
+        componentInstance5.messageShowLoad = false;
+        response3.data.code == 0 && (componentInstance5.registerGroupDataSource = response3.data.list);
       }).catch(function () {
-        vm118.messageShowLoad = false;
-        vm118.$message.error(vm118.$t("loginPage.serverError"), 3);
+        componentInstance5.messageShowLoad = false;
+        componentInstance5.$message.error(componentInstance5.$t("loginPage.serverError"), 3);
       });
     },
     AddNodeId: function () {
-      var vm123 = this;
-      this.RegisterForm.validateFields(function (param125) {
-        if (!param125) {
-          vm123.messageShowLoad = true;
-          var record126 = {
-            muid: vm123.$route.params.uid,
+      var componentInstance6 = this;
+      this.RegisterForm.validateFields(function (valueG) {
+        if (!valueG) {
+          componentInstance6.messageShowLoad = true;
+          var muidRecord2 = {
+            muid: componentInstance6.$route.params.uid,
             modeltype: 15,
-            name: vm123.RegisterForm.getFieldValue("NodeIDName"),
-            DataFromType: vm123.RegisterForm.getFieldValue("DataFromType"),
-            DBIndex: parseInt(vm123.RegisterForm.getFieldValue("DBIndex")),
-            DBOffset: vm123.RegisterForm.getFieldValue("DBOffset"),
-            StringMaxLength: parseInt(vm123.RegisterForm.getFieldValue("StringLength")),
-            IsHaveUnsigned: parseInt(vm123.RegisterForm.getFieldValue("IsHaveUnsigned")),
-            auth: vm123.RegisterForm.getFieldValue("NodeIDAccessLevel"),
-            type: vm123.RegisterForm.getFieldValue("NodeIDDataType"),
-            unit: vm123.RegisterForm.getFieldValue("dataUnit"),
-            conversionExpression: vm123.RegisterForm.getFieldValue("ConversionExpression"),
-            alarm: parseInt(vm123.RegisterForm.getFieldValue("dataAlarm")),
-            alarmLevel: parseInt(vm123.RegisterForm.getFieldValue("AlarmLevel")),
-            AlarmMessage: vm123.RegisterForm.getFieldValue("AlarmMessage"),
-            AlarmClearMessage: vm123.RegisterForm.getFieldValue("AlarmClearMessage"),
-            record: parseInt(vm123.RegisterForm.getFieldValue("dataRecord")),
-            RecordType: vm123.RegisterForm.getFieldValue("dataRecordType") ? parseInt(vm123.RegisterForm.getFieldValue("dataRecordType")) : 0,
-            recordInterval: vm123.RegisterForm.getFieldValue("dataRecordTime") ? parseInt(vm123.RegisterForm.getFieldValue("dataRecordTime")) : 0,
-            RecordDataCharge: vm123.RegisterForm.getFieldValue("dataRecordChargeValue") ? vm123.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "",
-            Description: vm123.RegisterForm.getFieldValue("NodeIDDec")
+            name: componentInstance6.RegisterForm.getFieldValue("NodeIDName"),
+            DataFromType: componentInstance6.RegisterForm.getFieldValue("DataFromType"),
+            DBIndex: parseInt(componentInstance6.RegisterForm.getFieldValue("DBIndex")),
+            DBOffset: componentInstance6.RegisterForm.getFieldValue("DBOffset"),
+            StringMaxLength: parseInt(componentInstance6.RegisterForm.getFieldValue("StringLength")),
+            IsHaveUnsigned: parseInt(componentInstance6.RegisterForm.getFieldValue("IsHaveUnsigned")),
+            auth: componentInstance6.RegisterForm.getFieldValue("NodeIDAccessLevel"),
+            type: componentInstance6.RegisterForm.getFieldValue("NodeIDDataType"),
+            unit: componentInstance6.RegisterForm.getFieldValue("dataUnit"),
+            conversionExpression: componentInstance6.RegisterForm.getFieldValue("ConversionExpression"),
+            alarm: parseInt(componentInstance6.RegisterForm.getFieldValue("dataAlarm")),
+            alarmLevel: parseInt(componentInstance6.RegisterForm.getFieldValue("AlarmLevel")),
+            AlarmMessage: componentInstance6.RegisterForm.getFieldValue("AlarmMessage"),
+            AlarmClearMessage: componentInstance6.RegisterForm.getFieldValue("AlarmClearMessage"),
+            record: parseInt(componentInstance6.RegisterForm.getFieldValue("dataRecord")),
+            RecordType: componentInstance6.RegisterForm.getFieldValue("dataRecordType") ? parseInt(componentInstance6.RegisterForm.getFieldValue("dataRecordType")) : 0,
+            recordInterval: componentInstance6.RegisterForm.getFieldValue("dataRecordTime") ? parseInt(componentInstance6.RegisterForm.getFieldValue("dataRecordTime")) : 0,
+            RecordDataCharge: componentInstance6.RegisterForm.getFieldValue("dataRecordChargeValue") ? componentInstance6.RegisterForm.getFieldValue("dataRecordChargeValue").toString() : "",
+            Description: componentInstance6.RegisterForm.getFieldValue("NodeIDDec")
           };
-          vm123.RegisterVisible = false;
-          var local127 = vm123;
-          module_8.b(record126).then(function (param131) {
-            local127.messageShowLoad = false;
-            param131.data.code == 2002 ? (local127.NodeIdList(), local127.$message.success(local127.$t("dataModel.saveSuccess"))) : param131.data.code == 2001 ? local127.$message.error(local127.$t("dataModel.modbusModel.RegisterExist")) : local127.$message.error(local127.$t("dataModel.saveFailed"));
+          componentInstance6.RegisterVisible = false;
+          var localValue4 = componentInstance6;
+          s7Api.addS7Data(muidRecord2).then(function (response4) {
+            localValue4.messageShowLoad = false;
+            response4.data.code == 2002 ? (localValue4.NodeIdList(), localValue4.$message.success(localValue4.$t("dataModel.saveSuccess"))) : response4.data.code == 2001 ? localValue4.$message.error(localValue4.$t("dataModel.modbusModel.RegisterExist")) : localValue4.$message.error(localValue4.$t("dataModel.saveFailed"));
           }).catch(function () {
-            local127.messageShowLoad = false;
-            local127.$message.error(local127.$t("loginPage.serverError"), 3);
+            localValue4.messageShowLoad = false;
+            localValue4.$message.error(localValue4.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    deleteRecord: function (param133, param134) {
-      var vm135 = this,
-        record136 = {
-          uuid: param133,
-          muid: param134
+    deleteRecord: function (valueH, valueJ) {
+      var componentInstance7 = this,
+        uuidRecord2 = {
+          uuid: valueH,
+          muid: valueJ
         };
-      module_8.c(record136).then(function (param141) {
-        param141.data.code == 200 ? (vm135.$message.success(vm135.$t("dataModel.deleteSuccess")), vm135.NodeIdList()) : vm135.$message.error(vm135.$t("dataModel.deleteFailed"));
+      s7Api.delS7Data(uuidRecord2).then(function (response5) {
+        response5.data.code == 200 ? (componentInstance7.$message.success(componentInstance7.$t("dataModel.deleteSuccess")), componentInstance7.NodeIdList()) : componentInstance7.$message.error(componentInstance7.$t("dataModel.deleteFailed"));
       });
     },
     onBlackCLK: function () {
       this.$router.push("/DeviceModel/SiemensS7Model");
     },
-    alarmCharge: function (param143) {
-      this.alarmStatus = parseInt(param143);
-      var vm144 = this;
+    alarmCharge: function (valueK) {
+      this.alarmStatus = parseInt(valueK);
+      var componentInstance8 = this;
       this.$nextTick(function () {
-        vm144.RegisterForm.setFieldsValue({
+        componentInstance8.RegisterForm.setFieldsValue({
           AlarmLevel: "0"
         });
       });
     },
-    recordCharge: function (param147) {
-      this.recordStatus = parseInt(param147);
+    recordCharge: function (valueL) {
+      this.recordStatus = parseInt(valueL);
     }
   }
 };</script>

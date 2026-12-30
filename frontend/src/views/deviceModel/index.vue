@@ -1,32 +1,32 @@
 <template>
 <a-card>
   <a-space class="operator">
-    <a-button type="primary" icon="plus" @click="(event217) => (modbusAdd())">
+    <a-button type="primary" icon="plus" @click="(clickEvent) => (modbusAdd())">
       {{ $t("dataModel.newModel") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(event219) => (refresh())">
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent2) => (refresh())">
         {{ $t("dataModel.refModel") }}</a-button>
       </a-space>
       <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
         <a-table rowKey="modelName" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(event227, event228) in columns">
+          <template v-for="(vforEvent, vforEvent2) in columns">
             <template>
-              <span :key="event228">
-                {{ $t(event227.slotName) }}</span>
+              <span :key="vforEvent2">
+                {{ $t(vforEvent.slotName) }}</span>
               </template>
             </template>
-            <template #action="slotProps">
+            <template #action="slotScope">
               <div>
-                <router-link :to="'/DeviceModel/ModbusDetail/'.concat(slotIndex.key)" style="color: #13C2C2">
+                <router-link :to="'/DeviceModel/ModbusDetail/'.concat(slotData.key)" style="color: #13C2C2">
                   <a-icon type="edit">
                   </a-icon>
                   {{ $t("dataModel.modelDetail") }}</router-link>
                   |
-                  <router-link :to="'/DeviceModel/ModbusRegister/'.concat(slotIndex.key)" style="color: darkorange">
+                  <router-link :to="'/DeviceModel/ModbusRegister/'.concat(slotData.key)" style="color: darkorange">
                     <a-icon type="import">
                     </a-icon>
                     {{ $t("dataModel.modbusModel.ModbusRegister") }}</router-link>
                     |
-                    <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event225) => (deleteRecord(slotIndex.key))">
+                    <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData.key))">
                       <a-icon slot="icon" type="question-circle-o" style="color: red">
                       </a-icon>
                       <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -41,11 +41,8 @@
             </a-card>
 </template>
 
-<script>import * as module_182 from "@/api/services/63c5.js";
-import * as module_184 from "@/utils/modules/2877.js";
-import * as __inline_63c5 from "@/api/services/63c5.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_7bf7 from "@/constants/modules/7bf7.js";
+<script>import * as modbusApi from "@/api/services/modbusApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "ModbusModelList",
   data: function () {
@@ -127,40 +124,40 @@ export default {
     },
     getModelList: function () {
       this.dataSource = [];
-      var vm193 = this;
+      var componentInstance = this;
       this.messageShowLoad = true;
-      module_182.b({
+      modbusApi.modbusModelList({
         type: 2
-      }).then(function (param195) {
-        var record196 = {};
-        if (vm193.refIconLoading = false, vm193.messageShowLoad = false, null != param195.data.list) {
-          for (var local197 = 0; local197 < param195.data.list.length; local197++) {
-            record196.key = param195.data.list[local197].uuid;
-            record196.no = param195.data.list[local197].ID;
-            record196.modelName = param195.data.list[local197].name;
-            record196.modelDec = param195.data.list[local197].dec;
-            record196.modbusConnectType = param195.data.list[local197].modbusConnectType;
-            record196.modbusConnectMode = param195.data.list[local197].modbusConnectMode;
-            vm193.dataSource.push(record196);
-            record196 = {};
+      }).then(function (response) {
+        var resultRecord = {};
+        if (componentInstance.refIconLoading = false, componentInstance.messageShowLoad = false, null != response.data.list) {
+          for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+            resultRecord.key = response.data.list[numericValue].uuid;
+            resultRecord.no = response.data.list[numericValue].ID;
+            resultRecord.modelName = response.data.list[numericValue].name;
+            resultRecord.modelDec = response.data.list[numericValue].dec;
+            resultRecord.modbusConnectType = response.data.list[numericValue].modbusConnectType;
+            resultRecord.modbusConnectMode = response.data.list[numericValue].modbusConnectMode;
+            componentInstance.dataSource.push(resultRecord);
+            resultRecord = {};
           }
         }
       }).catch(function () {
-        vm193.messageShowLoad = false;
-        vm193.$message.error(vm193.$t("loginPage.serverError"), 3);
+        componentInstance.messageShowLoad = false;
+        componentInstance.$message.error(componentInstance.$t("loginPage.serverError"), 3);
       });
     },
-    deleteRecord: function (param201) {
-      var record202 = {
-          uuid: param201
+    deleteRecord: function (value) {
+      var uuidRecord = {
+          uuid: value
         },
-        vm203 = this;
-      module_182.d(record202).then(function (param207) {
-        param207.data.code == 200 ? (vm203.dataSource = vm203.dataSource.filter(function (param209) {
-          return param209.key !== param201;
-        }), vm203.selectedRows = vm203.selectedRows.filter(function (param211) {
-          return param211.key !== param201;
-        })) : param207.data.code == 2004 && vm203.$message.error(vm203.$t("dataModel.modelBand"));
+        componentInstance2 = this;
+      modbusApi.modbusModelDel(uuidRecord).then(function (response2) {
+        response2.data.code == 200 ? (componentInstance2.dataSource = componentInstance2.dataSource.filter(function (item) {
+          return item.key !== value;
+        }), componentInstance2.selectedRows = componentInstance2.selectedRows.filter(function (item2) {
+          return item2.key !== value;
+        })) : response2.data.code == 2004 && componentInstance2.$message.error(componentInstance2.$t("dataModel.modelBand"));
       });
     },
     modbusAdd: function () {

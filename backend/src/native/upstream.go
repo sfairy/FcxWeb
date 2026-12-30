@@ -19,36 +19,36 @@ import (
 
 // EvalExpression 使用 govaluate 计算表达式（如 "a > 10 && b < 3"）。
 func EvalExpression(expr string, params map[string]interface{}) (interface{}, error) {
-	e, err := govaluate.NewEvaluableExpression(expr)
+	value, err := govaluate.NewEvaluableExpression(expr)
 	if err != nil {
 		return nil, err
 	}
 	if params == nil {
 		params = map[string]interface{}{}
 	}
-	return e.Evaluate(params)
+	return value.Evaluate(params)
 }
 
 // ---- sonic: JSON 编解码（与原 ELF 引入的 sonic 一致） ----
 
-func SonicMarshal(v interface{}) ([]byte, error) { return sonic.Marshal(v) }
-func SonicUnmarshal(b []byte, v interface{}) error {
-	return sonic.Unmarshal(b, v)
+func SonicMarshal(value interface{}) ([]byte, error) { return sonic.Marshal(value) }
+func SonicUnmarshal(payload []byte, value interface{}) error {
+	return sonic.Unmarshal(payload, value)
 }
 
 // ---- fsnotify: 配置热加载/录像目录监视 ----
 
 // WatchDir 创建 fsnotify watcher 并监听目录，事件通过 channel 返回。
 func WatchDir(dir string) (*fsnotify.Watcher, <-chan fsnotify.Event, <-chan error, error) {
-	w, err := fsnotify.NewWatcher()
+	value, err := fsnotify.NewWatcher()
 	if err != nil {
 		return nil, nil, nil, err
 	}
-	if err := w.Add(dir); err != nil {
-		_ = w.Close()
+	if err := value.Add(dir); err != nil {
+		_ = value.Close()
 		return nil, nil, nil, err
 	}
-	return w, w.Events, w.Errors, nil
+	return value, value.Events, value.Errors, nil
 }
 
 // ---- jakecoffman/cron: task.TaskPlan 调度 ----
@@ -59,23 +59,23 @@ type CronScheduler struct {
 
 func NewCronScheduler() *CronScheduler { return &CronScheduler{c: cron.New()} }
 
-func (s *CronScheduler) AddFunc(spec, name string, fn func()) error {
-	if s == nil || s.c == nil || fn == nil {
+func (cronScheduler *CronScheduler) AddFunc(spec, name string, fn func()) error {
+	if cronScheduler == nil || cronScheduler.c == nil || fn == nil {
 		return errors.New("native: invalid cron scheduler")
 	}
-	s.c.AddFunc(spec, fn, name)
+	cronScheduler.c.AddFunc(spec, fn, name)
 	return nil
 }
 
-func (s *CronScheduler) Start() {
-	if s != nil && s.c != nil {
-		s.c.Start()
+func (cronScheduler *CronScheduler) Start() {
+	if cronScheduler != nil && cronScheduler.c != nil {
+		cronScheduler.c.Start()
 	}
 }
 
-func (s *CronScheduler) Stop() {
-	if s != nil && s.c != nil {
-		s.c.Stop()
+func (cronScheduler *CronScheduler) Stop() {
+	if cronScheduler != nil && cronScheduler.c != nil {
+		cronScheduler.c.Stop()
 	}
 }
 
@@ -128,33 +128,33 @@ func OpenSerial(portName string, baud int) (*SerialPort, error) {
 	if baud <= 0 {
 		baud = 9600
 	}
-	p, err := serial.Open(portName, &serial.Mode{BaudRate: baud, DataBits: 8, Parity: serial.NoParity, StopBits: serial.OneStopBit})
+	value, err := serial.Open(portName, &serial.Mode{BaudRate: baud, DataBits: 8, Parity: serial.NoParity, StopBits: serial.OneStopBit})
 	if err != nil {
 		return nil, fmt.Errorf("native: open serial %s: %w", portName, err)
 	}
-	_ = p.SetReadTimeout(500 * time.Millisecond)
-	return &SerialPort{p: p}, nil
+	_ = value.SetReadTimeout(500 * time.Millisecond)
+	return &SerialPort{p: value}, nil
 }
 
-func (s *SerialPort) Read(buf []byte) (int, error) {
-	if s == nil || s.p == nil {
+func (serialPort *SerialPort) Read(buf []byte) (int, error) {
+	if serialPort == nil || serialPort.p == nil {
 		return 0, errors.New("native: serial closed")
 	}
-	return s.p.Read(buf)
+	return serialPort.p.Read(buf)
 }
 
-func (s *SerialPort) Write(b []byte) (int, error) {
-	if s == nil || s.p == nil {
+func (serialPort *SerialPort) Write(payload []byte) (int, error) {
+	if serialPort == nil || serialPort.p == nil {
 		return 0, errors.New("native: serial closed")
 	}
-	return s.p.Write(b)
+	return serialPort.p.Write(payload)
 }
 
-func (s *SerialPort) Close() error {
-	if s == nil || s.p == nil {
+func (serialPort *SerialPort) Close() error {
+	if serialPort == nil || serialPort.p == nil {
 		return nil
 	}
-	err := s.p.Close()
-	s.p = nil
+	err := serialPort.p.Close()
+	serialPort.p = nil
 	return err
 }

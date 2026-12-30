@@ -44,8 +44,8 @@ func NewSSEClient(id, group, userID string) *SSEClient {
 }
 
 // SetPermission 设置事件级权限：仅允许集合内事件推送到该连接。
-func (c *SSEClient) SetPermission(events map[string]bool) {
-	c.Perm = events
+func (sSEClient *SSEClient) SetPermission(events map[string]bool) {
+	sSEClient.Perm = events
 }
 
 // ConnManager SSE 连接管理器。
@@ -62,53 +62,53 @@ func GetManager() *ConnManager { return manager }
 // init.0 启动后台过期清理协程（对应符号 SSE.init.0.gowrap1）。
 func init() {
 	go func() {
-		t := time.NewTicker(cleanInterval)
-		defer t.Stop()
-		for range t.C {
+		value := time.NewTicker(cleanInterval)
+		defer value.Stop()
+		for range value.C {
 			manager.cleanExpiredClients()
 		}
 	}()
 }
 
 // Add 注册客户端并写入 ResponseWriter（阻塞直至连接关闭）。
-func (m *ConnManager) Add(w http.ResponseWriter, r *http.Request, id, group, userID string) {
-	flusher, ok := w.(http.Flusher)
+func (connManager *ConnManager) Add(writer http.ResponseWriter, request *http.Request, id, group, userID string) {
+	flusher, ok := writer.(http.Flusher)
 	if !ok {
-		http.Error(w, "streaming unsupported", http.StatusInternalServerError)
+		http.Error(writer, "streaming unsupported", http.StatusInternalServerError)
 		return
 	}
 	client := NewSSEClient(id, group, userID)
-	m.mu.Lock()
-	m.clients[id] = client
-	m.mu.Unlock()
+	connManager.mu.Lock()
+	connManager.clients[id] = client
+	connManager.mu.Unlock()
 
 	defer func() {
-		m.Remove(id)
+		connManager.Remove(id)
 	}()
 
-	w.Header().Set("Content-Type", "text/event-stream")
-	w.Header().Set("Cache-Control", "no-cache")
-	w.Header().Set("Connection", "keep-alive")
-	w.Header().Set("X-Accel-Buffering", "no")
-	w.WriteHeader(http.StatusOK)
+	writer.Header().Set("Content-Type", "text/event-stream")
+	writer.Header().Set("Cache-Control", "no-cache")
+	writer.Header().Set("Connection", "keep-alive")
+	writer.Header().Set("X-Accel-Buffering", "no")
+	writer.WriteHeader(http.StatusOK)
 	flusher.Flush()
 
 	// 心跳协程
 	stopPing := make(chan struct{})
 	defer close(stopPing)
 	go func() {
-		t := time.NewTicker(25 * time.Second)
-		defer t.Stop()
+		value := time.NewTicker(25 * time.Second)
+		defer value.Stop()
 		for {
 			select {
-			case <-t.C:
-				m.mu.Lock()
-				c := m.clients[id]
-				if c != nil {
-					c.LastPing = time.Now()
+			case <-value.C:
+				connManager.mu.Lock()
+				item := connManager.clients[id]
+				if item != nil {
+					item.LastPing = time.Now()
 				}
-				m.mu.Unlock()
-				fmt.Fprint(w, ": ping\n\n")
+				connManager.mu.Unlock()
+				fmt.Fprint(writer, ": ping\n\n")
 				flusher.Flush()
 			case <-stopPing:
 				return
@@ -116,11 +116,11 @@ func (m *ConnManager) Add(w http.ResponseWriter, r *http.Request, id, group, use
 		}
 	}()
 
-	ctx := r.Context().Done()
+	ctx := request.Context().Done()
 	for {
 		select {
 		case data := <-client.Channel:
-			if _, err := fmt.Fprintf(w, "data: %s\n\n", data); err != nil {
+			if _, err := fmt.Fprintf(writer, "data: %s\n\n", data); err != nil {
 				return
 			}
 			flusher.Flush()
@@ -131,79 +131,79 @@ func (m *ConnManager) Add(w http.ResponseWriter, r *http.Request, id, group, use
 }
 
 // Remove 移除客户端并关闭其通道。
-func (m *ConnManager) Remove(id string) {
-	m.mu.Lock()
-	c, ok := m.clients[id]
+func (connManager *ConnManager) Remove(id string) {
+	connManager.mu.Lock()
+	item, ok := connManager.clients[id]
 	if ok {
-		delete(m.clients, id)
+		delete(connManager.clients, id)
 	}
-	m.mu.Unlock()
+	connManager.mu.Unlock()
 	if ok {
 		defer func() {
-			if r := recover(); r != nil {
+			if value := recover(); value != nil {
 				// 通道已关闭时忽略
 			}
 		}()
-		close(c.Channel)
+		close(item.Channel)
 	}
 }
 
 // PushToGroup 向分组内全部连接推送事件（无权限过滤）。
-func (m *ConnManager) PushToGroup(group, event string, data []byte) {
-	m.PushToGroupWithFilter(group, event, data, nil)
+func (connManager *ConnManager) PushToGroup(group, event string, data []byte) {
+	connManager.PushToGroupWithFilter(group, event, data, nil)
 }
 
 // PushToGroupWithFilter 向分组推送并按事件权限过滤；allowed 为 nil 表示不过滤。
-func (m *ConnManager) PushToGroupWithFilter(group, event string, data []byte, allowed map[string]bool) {
-	m.mu.RLock()
+func (connManager *ConnManager) PushToGroupWithFilter(group, event string, data []byte, allowed map[string]bool) {
+	connManager.mu.RLock()
 	targets := make([]*SSEClient, 0, 8)
-	for _, c := range m.clients {
-		if c.Group != group {
+	for _, value := range connManager.clients {
+		if value.Group != group {
 			continue
 		}
 		if allowed != nil && !allowed[event] {
 			continue
 		}
-		targets = append(targets, c)
+		targets = append(targets, value)
 	}
-	m.mu.RUnlock()
+	connManager.mu.RUnlock()
 
 	payload := append([]byte("event: "+event+"\n"), data...)
-	for _, c := range targets {
-		go func(c *SSEClient) {
+	for _, value2 := range targets {
+		go func(sSEClient *SSEClient) {
 			defer func() {
-				if r := recover(); r != nil {
+				if value3 := recover(); value3 != nil {
 					// 客户端已断开，忽略
 				}
 			}()
-			m.pushToClient(c, payload)
-		}(c)
+			connManager.pushToClient(sSEClient, payload)
+		}(value2)
 	}
 }
 
 // pushToClient 非阻塞写入客户端通道，满则丢弃防止背压。
-func (m *ConnManager) pushToClient(c *SSEClient, data []byte) {
+func (connManager *ConnManager) pushToClient(sSEClient *SSEClient, data []byte) {
 	select {
-	case c.Channel <- data:
+	case sSEClient.Channel <- data:
 	default:
 	}
 }
 
 // cleanExpiredClients 清理超时未心跳的连接。
-func (m *ConnManager) cleanExpiredClients() {
+func (connManager *ConnManager) cleanExpiredClients() {
 	now := time.Now()
-	m.mu.Lock()
+	connManager.mu.Lock()
 	var expired []string
-	for id, c := range m.clients {
-		if now.Sub(c.LastPing) > clientTimeout {
+	for id, value := range connManager.clients {
+		if now.Sub(value.LastPing) > clientTimeout {
 			expired = append(expired, id)
 		}
 	}
 	for _, id := range expired {
-		delete(m.clients, id)
+		delete(connManager.clients, id)
 	}
-	m.mu.Unlock()
+	connManager.mu.Unlock()
 	for _, id := range expired {
-		m.Remove(id)
+		connManager.Remove(id)
 	}
 }

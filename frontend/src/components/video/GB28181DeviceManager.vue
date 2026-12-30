@@ -15,7 +15,7 @@
               <a-switch :checked="autoRefresh" size="small" @change="onAutoRefreshChange">
               </a-switch>
               {{ " "+$t("SystemParams.GB28181Server.AutoRefresh")+" " }}</span>
-              <a-button size="small" icon="reload" @click="(event435) => (loadStatus(true))">
+              <a-button size="small" icon="reload" @click="(clickEvent) => (loadStatus(true))">
                 {{ $t("SystemParams.GB28181Server.Refresh") }}</a-button>
                 <a-button size="small" icon="alert" @click="openEventCenter">
                   {{ $t("SystemParams.GB28181Server.EventCenter") }}</a-button>
@@ -91,40 +91,40 @@
                                   </a-radio-group>
                                 </div>
                                 <div class="gb-device-list">
-                                  <div :class="{'gb-device-item-active':!selectedDeviceId}" class="gb-device-item gb-device-item-all" @click="(event441) => (selectDevice(''))">
+                                  <div :class="{'gb-device-item-active':!selectedDeviceId}" class="gb-device-item gb-device-item-all" @click="(clickEvent2) => (selectDevice(''))">
                                     <span class="gb-device-item-title">
                                       {{ $t("SystemParams.GB28181Server.AllDevices") }}</span>
                                       <span class="gb-device-item-count">
                                         {{ $t("SystemParams.GB28181Server.TotalDevices")+": "+filteredDevices.length }}
                                       </span>
                                     </div>
-                                    <template v-for="event443 in pagedDevices">
-                                      <div :key="event443.deviceId" :class="{'gb-device-item-active':selectedDeviceId===event443.deviceId}" class="gb-device-item" @click="(event445) => (selectDevice(event443.deviceId))">
+                                    <template v-for="pagedDevice in pagedDevices">
+                                      <div :key="pagedDevice.deviceId" :class="{'gb-device-item-active':selectedDeviceId===pagedDevice.deviceId}" class="gb-device-item" @click="(clickEvent3) => (selectDevice(pagedDevice.deviceId))">
                                         <div class="gb-device-item-head">
-                                          <span :class="event443.online?'gb-status-dot-online':'gb-status-dot-offline'" class="gb-status-dot">
+                                          <span :class="pagedDevice.online?'gb-status-dot-online':'gb-status-dot-offline'" class="gb-status-dot">
                                           </span>
-                                          <span :title="event443.deviceId" class="gb-device-item-code">
-                                            {{ event443.deviceId }}</span>
+                                          <span :title="pagedDevice.deviceId" class="gb-device-item-code">
+                                            {{ pagedDevice.deviceId }}</span>
                                             <span class="gb-device-item-channels">
-                                              {{ (event443.channels||0)+" "+$t("SystemParams.GB28181Server.DeviceChannels") }}
+                                              {{ (pagedDevice.channels||0)+" "+$t("SystemParams.GB28181Server.DeviceChannels") }}
                                             </span>
                                           </div>
                                           <div class="gb-device-item-meta">
                                             <span>
-                                              {{ (event443.ip||"-")+":"+(event443.port||"-") }}</span>
+                                              {{ (pagedDevice.ip||"-")+":"+(pagedDevice.port||"-") }}</span>
                                               <span>
-                                                {{ (event443.transport||"-")+" · SIP "+(event443.sipVersion||"-") }}
+                                                {{ (pagedDevice.transport||"-")+" · SIP "+(pagedDevice.sipVersion||"-") }}
                                               </span>
                                             </div>
                                             <div class="gb-device-item-foot">
-                                              <span :title="formatTime(event443.registeredAt)">
-                                                {{ formatTime(event443.registeredAt) }}</span>
-                                                <span class="gb-action-links" @click="(event447) => { event447.stopPropagation(); }">
-                                                  <a @click="(event449) => (editInDeviceLibrary(event443,false))">
+                                              <span :title="formatTime(pagedDevice.registeredAt)">
+                                                {{ formatTime(pagedDevice.registeredAt) }}</span>
+                                                <span class="gb-action-links" @click="(clickEvent4) => { clickEvent4.stopPropagation(); }">
+                                                  <a @click="(clickEvent5) => (editInDeviceLibrary(pagedDevice,false))">
                                                     {{ $t("SystemParams.GB28181Server.EditToDeviceLibrary") }}</a>
                                                     <a-divider type="vertical">
                                                     </a-divider>
-                                                    <a-popconfirm :title="$t('SystemParams.GB28181Server.UnregisterConfirm')" @confirm="(event451) => (unregister(event443))">
+                                                    <a-popconfirm :title="$t('SystemParams.GB28181Server.UnregisterConfirm')" @confirm="(confirmEvent) => (unregister(pagedDevice))">
                                                       <a style="color: #f5222d">
                                                         {{ $t("SystemParams.GB28181Server.Unregister") }}</a>
                                                       </a-popconfirm>
@@ -158,7 +158,7 @@
                                                     {{ $t("SystemParams.GB28181Server.TotalChannels")+": "+channelTotal }}
                                                   </span>
                                                   <template v-if="selectedDeviceId">
-                                                    <a @click="(event453) => (selectDevice(''))">
+                                                    <a @click="(clickEvent6) => (selectDevice(''))">
                                                       {{ $t("SystemParams.GB28181Server.AllDevices") }}</a>
                                                     </template>
                                                     <template v-else>
@@ -168,34 +168,34 @@
                                                   </a-input>
                                                 </div>
                                                 <a-table :columns="channelColumns" :data-source="pagedChannels" row-key="stream" size="small" :pagination="false" :scroll="{y:360}" :customRow="channelRowProps" :rowClassName="channelRowClass" class="gb-table gb-channel-table">
-                                                  <template #channelName="slotProps">
+                                                  <template #channelName="slotScope">
                                                     <div class="gb-channel-name-cell">
-                                                      <span :title="slotProps" class="gb-channel-name-text">
-                                                        {{ slotProps }}</span>
-                                                        <template v-if="analysisOf(slotIndex)">
-                                                          <a-tag :color="analysisTagColor(analysisOf(slotIndex))" :title="analysisTooltip(analysisOf(slotIndex))" class="gb-channel-analysis-tag">
-                                                            {{ analysisTagLabel(analysisOf(slotIndex)) }}</a-tag>
+                                                      <span :title="slotScope" class="gb-channel-name-text">
+                                                        {{ slotScope }}</span>
+                                                        <template v-if="analysisOf(slotData)">
+                                                          <a-tag :color="analysisTagColor(analysisOf(slotData))" :title="analysisTooltip(analysisOf(slotData))" class="gb-channel-analysis-tag">
+                                                            {{ analysisTagLabel(analysisOf(slotData)) }}</a-tag>
                                                           </template>
                                                           <template v-else>
                                                           </template>
                                                         </div>
                                                       </template>
-                                                      <template #action="slotProps">
+                                                      <template #action="slotScope">
                                                         <span class="gb-action-links">
-                                                          <template v-if="isVideoChannel(slotIndex)">
-                                                            <a @click="(event465) => (event465.stopPropagation(),playChannel(slotIndex))">
+                                                          <template v-if="isVideoChannel(slotData)">
+                                                            <a @click="(clickEvent7) => (clickEvent7.stopPropagation(),playChannel(slotData))">
                                                               {{ $t("SystemParams.GB28181Server.Play") }}</a>
                                                               <a-divider type="vertical">
                                                               </a-divider>
-                                                              <a @click="(event467) => (event467.stopPropagation(),copyStreamURL(slotIndex))">
+                                                              <a @click="(clickEvent8) => (clickEvent8.stopPropagation(),copyStreamURL(slotData))">
                                                                 {{ $t("SystemParams.GB28181Server.CopyStreamURL") }}</a>
                                                                 <a-divider type="vertical">
                                                                 </a-divider>
-                                                                <a @click="(event469) => (event469.stopPropagation(),editInDeviceLibrary(slotIndex,true))">
+                                                                <a @click="(clickEvent9) => (clickEvent9.stopPropagation(),editInDeviceLibrary(slotData,true))">
                                                                   {{ $t("SystemParams.GB28181Server.EditToDeviceLibrary") }}</a>
                                                                   <a-divider type="vertical">
                                                                   </a-divider>
-                                                                  <a @click="(event471) => (event471.stopPropagation(),openChannelAnalysis(slotIndex))">
+                                                                  <a @click="(clickEvent10) => (clickEvent10.stopPropagation(),openChannelAnalysis(slotData))">
                                                                     {{ $t("SystemParams.GB28181Server.ChannelAnalysis") }}</a>
                                                                   </template>
                                                                   <template v-else>
@@ -289,38 +289,38 @@
                                                                                       <div class="gb-ptz-body">
                                                                                         <div class="gb-ptz-pad">
                                                                                           <div class="gb-ptz-row">
-                                                                                            <a-button size="small" @mousedown.native="(event479) => (ptzMove(5))" @mouseup.native="(event481) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event483) => (ptzStop.apply(null,arguments))" @touchstart.native="(event485) => (event485.preventDefault(),ptzMove(5))" @touchend.native="(event487) => (ptzStop.apply(null,arguments))">
+                                                                                            <a-button size="small" @mousedown.native="(mousedownEvent) => (ptzMove(5))" @mouseup.native="(mouseupEvent) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent) => (touchstartEvent.preventDefault(),ptzMove(5))" @touchend.native="(touchendEvent) => (ptzStop.apply(null,arguments))">
                                                                                               {{ $t("SystemParams.GB28181Server.PTZLeftUp") }}</a-button>
-                                                                                              <a-button size="small" @mousedown.native="(event489) => (ptzMove(3))" @mouseup.native="(event491) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event493) => (ptzStop.apply(null,arguments))" @touchstart.native="(event495) => (event495.preventDefault(),ptzMove(3))" @touchend.native="(event497) => (ptzStop.apply(null,arguments))">
+                                                                                              <a-button size="small" @mousedown.native="(mousedownEvent2) => (ptzMove(3))" @mouseup.native="(mouseupEvent2) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent2) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent2) => (touchstartEvent2.preventDefault(),ptzMove(3))" @touchend.native="(touchendEvent2) => (ptzStop.apply(null,arguments))">
                                                                                                 {{ $t("SystemParams.GB28181Server.PTZUp") }}</a-button>
-                                                                                                <a-button size="small" @mousedown.native="(event499) => (ptzMove(6))" @mouseup.native="(event501) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event503) => (ptzStop.apply(null,arguments))" @touchstart.native="(event505) => (event505.preventDefault(),ptzMove(6))" @touchend.native="(event507) => (ptzStop.apply(null,arguments))">
+                                                                                                <a-button size="small" @mousedown.native="(mousedownEvent3) => (ptzMove(6))" @mouseup.native="(mouseupEvent3) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent3) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent3) => (touchstartEvent3.preventDefault(),ptzMove(6))" @touchend.native="(touchendEvent3) => (ptzStop.apply(null,arguments))">
                                                                                                   {{ $t("SystemParams.GB28181Server.PTZRightUp") }}</a-button>
                                                                                                 </div>
                                                                                                 <div class="gb-ptz-row">
-                                                                                                  <a-button size="small" @mousedown.native="(event509) => (ptzMove(1))" @mouseup.native="(event511) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event513) => (ptzStop.apply(null,arguments))" @touchstart.native="(event515) => (event515.preventDefault(),ptzMove(1))" @touchend.native="(event517) => (ptzStop.apply(null,arguments))">
+                                                                                                  <a-button size="small" @mousedown.native="(mousedownEvent4) => (ptzMove(1))" @mouseup.native="(mouseupEvent4) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent4) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent4) => (touchstartEvent4.preventDefault(),ptzMove(1))" @touchend.native="(touchendEvent4) => (ptzStop.apply(null,arguments))">
                                                                                                     {{ $t("SystemParams.GB28181Server.PTZLeft") }}</a-button>
                                                                                                     <a-button size="small" type="primary" @click="ptzStop">
                                                                                                       {{ $t("SystemParams.GB28181Server.PTZStop") }}</a-button>
-                                                                                                      <a-button size="small" @mousedown.native="(event519) => (ptzMove(2))" @mouseup.native="(event521) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event523) => (ptzStop.apply(null,arguments))" @touchstart.native="(event525) => (event525.preventDefault(),ptzMove(2))" @touchend.native="(event527) => (ptzStop.apply(null,arguments))">
+                                                                                                      <a-button size="small" @mousedown.native="(mousedownEvent5) => (ptzMove(2))" @mouseup.native="(mouseupEvent5) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent5) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent5) => (touchstartEvent5.preventDefault(),ptzMove(2))" @touchend.native="(touchendEvent5) => (ptzStop.apply(null,arguments))">
                                                                                                         {{ $t("SystemParams.GB28181Server.PTZRight") }}</a-button>
                                                                                                       </div>
                                                                                                       <div class="gb-ptz-row">
-                                                                                                        <a-button size="small" @mousedown.native="(event529) => (ptzMove(7))" @mouseup.native="(event531) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event533) => (ptzStop.apply(null,arguments))" @touchstart.native="(event535) => (event535.preventDefault(),ptzMove(7))" @touchend.native="(event537) => (ptzStop.apply(null,arguments))">
+                                                                                                        <a-button size="small" @mousedown.native="(mousedownEvent6) => (ptzMove(7))" @mouseup.native="(mouseupEvent6) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent6) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent6) => (touchstartEvent6.preventDefault(),ptzMove(7))" @touchend.native="(touchendEvent6) => (ptzStop.apply(null,arguments))">
                                                                                                           {{ $t("SystemParams.GB28181Server.PTZLeftDown") }}</a-button>
-                                                                                                          <a-button size="small" @mousedown.native="(event539) => (ptzMove(4))" @mouseup.native="(event541) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event543) => (ptzStop.apply(null,arguments))" @touchstart.native="(event545) => (event545.preventDefault(),ptzMove(4))" @touchend.native="(event547) => (ptzStop.apply(null,arguments))">
+                                                                                                          <a-button size="small" @mousedown.native="(mousedownEvent7) => (ptzMove(4))" @mouseup.native="(mouseupEvent7) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent7) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent7) => (touchstartEvent7.preventDefault(),ptzMove(4))" @touchend.native="(touchendEvent7) => (ptzStop.apply(null,arguments))">
                                                                                                             {{ $t("SystemParams.GB28181Server.PTZDown") }}</a-button>
-                                                                                                            <a-button size="small" @mousedown.native="(event549) => (ptzMove(8))" @mouseup.native="(event551) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event553) => (ptzStop.apply(null,arguments))" @touchstart.native="(event555) => (event555.preventDefault(),ptzMove(8))" @touchend.native="(event557) => (ptzStop.apply(null,arguments))">
+                                                                                                            <a-button size="small" @mousedown.native="(mousedownEvent8) => (ptzMove(8))" @mouseup.native="(mouseupEvent8) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent8) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent8) => (touchstartEvent8.preventDefault(),ptzMove(8))" @touchend.native="(touchendEvent8) => (ptzStop.apply(null,arguments))">
                                                                                                               {{ $t("SystemParams.GB28181Server.PTZRightDown") }}</a-button>
                                                                                                             </div>
                                                                                                           </div>
                                                                                                           <div class="gb-ptz-zoom">
-                                                                                                            <a-button size="small" @mousedown.native="(event559) => (ptzMove(9))" @mouseup.native="(event561) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event563) => (ptzStop.apply(null,arguments))" @touchstart.native="(event565) => (event565.preventDefault(),ptzMove(9))" @touchend.native="(event567) => (ptzStop.apply(null,arguments))">
+                                                                                                            <a-button size="small" @mousedown.native="(mousedownEvent9) => (ptzMove(9))" @mouseup.native="(mouseupEvent9) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent9) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent9) => (touchstartEvent9.preventDefault(),ptzMove(9))" @touchend.native="(touchendEvent9) => (ptzStop.apply(null,arguments))">
                                                                                                               {{ $t("SystemParams.GB28181Server.PTZZoomIn") }}</a-button>
-                                                                                                              <a-button size="small" @mousedown.native="(event569) => (ptzMove(10))" @mouseup.native="(event571) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event573) => (ptzStop.apply(null,arguments))" @touchstart.native="(event575) => (event575.preventDefault(),ptzMove(10))" @touchend.native="(event577) => (ptzStop.apply(null,arguments))">
+                                                                                                              <a-button size="small" @mousedown.native="(mousedownEvent10) => (ptzMove(10))" @mouseup.native="(mouseupEvent10) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent10) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent10) => (touchstartEvent10.preventDefault(),ptzMove(10))" @touchend.native="(touchendEvent10) => (ptzStop.apply(null,arguments))">
                                                                                                                 {{ $t("SystemParams.GB28181Server.PTZZoomOut") }}</a-button>
-                                                                                                                <a-button size="small" @mousedown.native="(event579) => (ptzMove(11))" @mouseup.native="(event581) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event583) => (ptzStop.apply(null,arguments))" @touchstart.native="(event585) => (event585.preventDefault(),ptzMove(11))" @touchend.native="(event587) => (ptzStop.apply(null,arguments))">
+                                                                                                                <a-button size="small" @mousedown.native="(mousedownEvent11) => (ptzMove(11))" @mouseup.native="(mouseupEvent11) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent11) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent11) => (touchstartEvent11.preventDefault(),ptzMove(11))" @touchend.native="(touchendEvent11) => (ptzStop.apply(null,arguments))">
                                                                                                                   {{ $t("SystemParams.GB28181Server.PTZFocusNear") }}</a-button>
-                                                                                                                  <a-button size="small" @mousedown.native="(event589) => (ptzMove(12))" @mouseup.native="(event591) => (ptzStop.apply(null,arguments))" @mouseleave.native="(event593) => (ptzStop.apply(null,arguments))" @touchstart.native="(event595) => (event595.preventDefault(),ptzMove(12))" @touchend.native="(event597) => (ptzStop.apply(null,arguments))">
+                                                                                                                  <a-button size="small" @mousedown.native="(mousedownEvent12) => (ptzMove(12))" @mouseup.native="(mouseupEvent12) => (ptzStop.apply(null,arguments))" @mouseleave.native="(mouseleaveEvent12) => (ptzStop.apply(null,arguments))" @touchstart.native="(touchstartEvent12) => (touchstartEvent12.preventDefault(),ptzMove(12))" @touchend.native="(touchendEvent12) => (ptzStop.apply(null,arguments))">
                                                                                                                     {{ $t("SystemParams.GB28181Server.PTZFocusFar") }}</a-button>
                                                                                                                   </div>
                                                                                                                   <div class="gb-ptz-precise">
@@ -384,14 +384,14 @@
                                                                                                                           <a-tabs size="small" v-model="eventTab">
                                                                                                                             <a-tab-pane key="alarm" :tab="$t('SystemParams.GB28181Server.AlarmChannel')">
                                                                                                                               <a-table row-key="ID" size="small" :columns="alarmEventColumns" :data-source="alarmEvents" :pagination="{pageSize:10}" :loading="eventLoading">
-                                                                                                                                <template #happenTime="slotProps">
-                                                                                                                                  {{ formatTime(slotProps) }}</template>
+                                                                                                                                <template #happenTime="slotScope">
+                                                                                                                                  {{ formatTime(slotScope) }}</template>
                                                                                                                                 </a-table>
                                                                                                                               </a-tab-pane>
                                                                                                                               <a-tab-pane key="position" :tab="$t('SystemParams.GB28181Server.PositionReport')">
                                                                                                                                 <a-table row-key="ID" size="small" :columns="positionColumns" :data-source="positionEvents" :pagination="{pageSize:10}" :loading="eventLoading">
-                                                                                                                                  <template #happenTime="slotProps">
-                                                                                                                                    {{ formatTime(slotProps) }}</template>
+                                                                                                                                  <template #happenTime="slotScope">
+                                                                                                                                    {{ formatTime(slotScope) }}</template>
                                                                                                                                   </a-table>
                                                                                                                                 </a-tab-pane>
                                                                                                                               </a-tabs>
@@ -454,28 +454,21 @@
                                                                                                                                   </a-card>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_4 from "@/utils/modules/ade3.js";
-import * as module_5 from "@/constants/modules/1d40.js";
-import * as module_6 from "@/constants/modules/3f2c.js";
-import * as module_8 from "@/constants/modules/e9c4.js";
-import * as module_9 from "@/utils/modules/2877.js";
-import * as module_11 from "@/constants/modules/ba56.js";
-import * as module_14 from "@/constants/modules/b384.js";
-import * as module_15 from "@/constants/modules/comp_e86c.js";
-import * as module_17 from "@/constants/modules/cb29c.js";
-import * as __inline_fe87 from "@/constants/modules/fe87.js";
-import * as __inline_b384 from "@/constants/modules/b384.js";
-import * as __inline_e86c from "@/utils/modules/e86c.js";
-import * as __inline_cb29c from "@/constants/modules/cb29c.js";
-const local7 = __interopDefault(module_6);
-const local12 = __interopDefault(module_11);
-var local10 = module_9.a(module_8, function () {
-    var vm61 = this,
-      local62 = vm61._self._c;
-    return local62("div", {
+<script>import { interopDefault } from "@/utils/runtime.js";
+import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
+import * as systemApi from "@/api/services/systemApi.js";
+import * as easyPlayer from "@/constants/modules/easyPlayer.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+import * as hls2 from "@/constants/modules/hls.js";
+import IndexComponent from "@/views/deviceLibraryConfig/index.vue";
+const computedValue = interopDefault(easyPlayer);
+const computedValue2 = interopDefault(hls2);
+var componentOptions = componentNormalizer.normalizeComponent({}, function () {
+    var componentInstance = this,
+      cValue = componentInstance._self._c;
+    return cValue("div", {
       staticClass: "gb-webrtc-player"
-    }, [local62("video", {
+    }, [cValue("video", {
       ref: "video",
       staticClass: "gb-webrtc-video",
       attrs: {
@@ -487,11 +480,11 @@ var local10 = module_9.a(module_8, function () {
       domProps: {
         muted: true
       }
-    }), vm61.message ? local62("div", {
+    }), componentInstance.message ? cValue("div", {
       staticClass: "gb-webrtc-msg"
-    }, [vm61._v(vm61._s(vm61.message))]) : vm61._e()]);
+    }, [componentInstance._v(componentInstance._s(componentInstance.message))]) : componentInstance._e()]);
   }, [], false, null, "164ba378", null).exports,
-  record13 = {
+  componentOptions2 = {
     name: "GB28181HLSPlayer",
     props: {
       playUrl: {
@@ -522,34 +515,34 @@ var local10 = module_9.a(module_8, function () {
     },
     methods: {
       start: function () {
-        var vm65 = this;
+        var componentInstance2 = this;
         if (this.stop(), this.playUrl) {
-          var local66 = this.$refs.video;
-          if (local66) {
-            if (this.message = "", local12.a.isSupported()) {
-              var instance67 = new local12.a({
+          var videoValue = this.$refs.video;
+          if (videoValue) {
+            if (this.message = "", computedValue2.a.isSupported()) {
+              var aInstance = new computedValue2.a({
                 enableWorker: false,
                 lowLatencyMode: false,
                 maxBufferLength: 10,
                 liveSyncDurationCount: 3
               });
-              this.hls = instance67;
-              var local68 = false;
-              instance67.on(local12.a.Events.ERROR, function (param73, param74) {
-                if (param74 && param74.fatal) {
-                  if (param74.type === local12.a.ErrorTypes.NETWORK_ERROR && !local68) return local68 = true, void instance67.startLoad();
-                  if (param74.type === local12.a.ErrorTypes.MEDIA_ERROR && !local68) return local68 = true, void instance67.recoverMediaError();
-                  vm65.message = param74.details || "HLS error";
-                  vm65.$emit("error", param74);
+              this.hls = aInstance;
+              var flagValue = false;
+              aInstance.on(computedValue2.a.Events.ERROR, function (itemValue, record) {
+                if (record && record.fatal) {
+                  if (record.type === computedValue2.a.ErrorTypes.NETWORK_ERROR && !flagValue) return flagValue = true, void aInstance.startLoad();
+                  if (record.type === computedValue2.a.ErrorTypes.MEDIA_ERROR && !flagValue) return flagValue = true, void aInstance.recoverMediaError();
+                  componentInstance2.message = record.details || "HLS error";
+                  componentInstance2.$emit("error", record);
                 }
               });
-              instance67.on(local12.a.Events.MANIFEST_PARSED, function () {
-                local66.play().catch(function () {});
+              aInstance.on(computedValue2.a.Events.MANIFEST_PARSED, function () {
+                videoValue.play().catch(function () {});
               });
-              instance67.loadSource(this.playUrl);
-              instance67.attachMedia(local66);
-              local66.play().catch(function () {});
-            } else local66.canPlayType("application/vnd.apple.mpegurl") ? (local66.src = this.playUrl, local66.play().catch(function () {})) : (this.message = "HLS not supported", this.$emit("error", new Error(this.message)));
+              aInstance.loadSource(this.playUrl);
+              aInstance.attachMedia(videoValue);
+              videoValue.play().catch(function () {});
+            } else videoValue.canPlayType("application/vnd.apple.mpegurl") ? (videoValue.src = this.playUrl, videoValue.play().catch(function () {})) : (this.message = "HLS not supported", this.$emit("error", new Error(this.message)));
           }
         }
       },
@@ -561,21 +554,21 @@ var local10 = module_9.a(module_8, function () {
         if (this.hls) {
           try {
             this.hls.destroy();
-          } catch (local79) {}
+          } catch (localValue) {}
           this.hls = null;
         }
-        var local77 = this.$refs.video;
-        local77 && (local77.removeAttribute("src"), local77.load());
+        var videoValue2 = this.$refs.video;
+        videoValue2 && (videoValue2.removeAttribute("src"), videoValue2.load());
       }
     }
   };
 export default {
   name: "GB28181DeviceManager",
   components: {
-    LivePlayer: local7.a,
-    GB28181WebRTCPlayer: local10,
-    GB28181HLSPlayer: module_14,
-    GB28181TalkPanel: module_15.a
+    LivePlayer: computedValue.a,
+    GB28181WebRTCPlayer: componentOptions,
+    GB28181HLSPlayer: componentOptions2,
+    GB28181TalkPanel: IndexComponent
   },
   data: function () {
     return {
@@ -671,8 +664,8 @@ export default {
         title: this.$t("SystemParams.GB28181Server.PositionLongLat"),
         dataIndex: "longitude",
         width: 170,
-        customRender: function (param85, param86) {
-          return param86.longitude && param86.latitude ? "".concat(param86.longitude, ", ").concat(param86.latitude) : "";
+        customRender: function (currentValue, longitudeValue) {
+          return longitudeValue.longitude && longitudeValue.latitude ? "".concat(longitudeValue.longitude, ", ").concat(longitudeValue.latitude) : "";
         }
       }, {
         title: this.$t("SystemParams.GB28181Server.HappenTime"),
@@ -694,8 +687,8 @@ export default {
         title: this.$t("SystemParams.GB28181Server.PositionLongLat"),
         dataIndex: "longitude",
         width: 170,
-        customRender: function (param89, param90) {
-          return param90.longitude && param90.latitude ? "".concat(param90.longitude, ", ").concat(param90.latitude) : "";
+        customRender: function (fieldValue, longitudeValue2) {
+          return longitudeValue2.longitude && longitudeValue2.latitude ? "".concat(longitudeValue2.longitude, ", ").concat(longitudeValue2.latitude) : "";
         }
       }, {
         title: this.$t("SystemParams.GB28181Server.PositionSpeed"),
@@ -716,8 +709,8 @@ export default {
     };
   },
   watch: {
-    playerVisible: function (param93) {
-      param93 || (this.playerUrl = "", this.playerTitle = "", this.playerError = "");
+    playerVisible: function (entryValue) {
+      entryValue || (this.playerUrl = "", this.playerTitle = "", this.playerError = "");
     }
   },
   computed: {
@@ -734,18 +727,18 @@ export default {
       return this.$t("SystemParams.GB28181Server.ChannelName") + " / " + this.$t("SystemParams.GB28181Server.DeviceID");
     },
     onlineDeviceCount: function () {
-      return this.devices.filter(function (param95) {
-        return !!param95.online;
+      return this.devices.filter(function (item) {
+        return !!item.online;
       }).length;
     },
     offlineDeviceCount: function () {
       return this.devices.length - this.onlineDeviceCount;
     },
     filteredDevices: function () {
-      var local97 = this.deviceKeyword.trim().toLowerCase(),
-        local98 = this.deviceStatusFilter;
-      return this.devices.filter(function (param101) {
-        return !("online" === local98 && !param101.online) && ("offline" !== local98 || !param101.online) && (!local97 || String(param101.deviceId || "").toLowerCase().indexOf(local97) >= 0 || String(param101.ip || "").toLowerCase().indexOf(local97) >= 0 || String(param101.contactIp || "").toLowerCase().indexOf(local97) >= 0);
+      var normalizedText = this.deviceKeyword.trim().toLowerCase(),
+        deviceStatusFilterValue = this.deviceStatusFilter;
+      return this.devices.filter(function (item2) {
+        return !("online" === deviceStatusFilterValue && !item2.online) && ("offline" !== deviceStatusFilterValue || !item2.online) && (!normalizedText || String(item2.deviceId || "").toLowerCase().indexOf(normalizedText) >= 0 || String(item2.ip || "").toLowerCase().indexOf(normalizedText) >= 0 || String(item2.contactIp || "").toLowerCase().indexOf(normalizedText) >= 0);
       });
     },
     pagedDevices: function () {
@@ -753,10 +746,10 @@ export default {
     },
     filteredChannels: function () {
       if (this.status.channelPaged) return this.channels;
-      var local103 = this.selectedDeviceId,
-        local104 = this.channelKeyword.trim().toLowerCase();
-      return this.channels.filter(function (param107) {
-        return (!local103 || param107.deviceId === local103 || param107.parentId === local103) && (!local104 || String(param107.deviceId || "").toLowerCase().indexOf(local104) >= 0 || String(param107.name || "").toLowerCase().indexOf(local104) >= 0 || String(param107.stream || "").toLowerCase().indexOf(local104) >= 0);
+      var selectedDeviceIdValue = this.selectedDeviceId,
+        normalizedText2 = this.channelKeyword.trim().toLowerCase();
+      return this.channels.filter(function (item3) {
+        return (!selectedDeviceIdValue || item3.deviceId === selectedDeviceIdValue || item3.parentId === selectedDeviceIdValue) && (!normalizedText2 || String(item3.deviceId || "").toLowerCase().indexOf(normalizedText2) >= 0 || String(item3.name || "").toLowerCase().indexOf(normalizedText2) >= 0 || String(item3.stream || "").toLowerCase().indexOf(normalizedText2) >= 0);
       });
     },
     pagedChannels: function () {
@@ -769,9 +762,9 @@ export default {
       return this.status.health || {};
     },
     protocolOptions: function () {
-      var local109 = this.status.outputs || {},
-        handler110 = function (param113) {
-          return void 0 !== local109[param113] ? !!local109[param113] : "httpFlv" === param113;
+      var selectedValue = this.status.outputs || {},
+        handleAction = function (dataValue) {
+          return void 0 !== selectedValue[dataValue] ? !!selectedValue[dataValue] : "httpFlv" === dataValue;
         };
       return [{
         value: "httpFlv",
@@ -780,30 +773,30 @@ export default {
       }, {
         value: "wsFlv",
         label: "WebSocket-FLV",
-        disabled: !handler110("wsFlv")
+        disabled: !handleAction("wsFlv")
       }, {
         value: "hls",
         label: "HLS",
-        disabled: !handler110("hls")
+        disabled: !handleAction("hls")
       }, {
         value: "webrtc",
         label: "WebRTC",
-        disabled: !handler110("webrtc")
+        disabled: !handleAction("webrtc")
       }, {
         value: "rtmp",
         label: "RTMP",
-        disabled: !handler110("rtmp")
+        disabled: !handleAction("rtmp")
       }];
     },
     isLivePlayerProtocol: function () {
       return ["httpFlv", "wsFlv"].indexOf(this.playerProtocol) >= 0;
     },
     cascadeState: function () {
-      var local115 = this.health.cascade;
-      if (!local115) return "-";
-      var local116 = void 0 !== local115.enabled ? local115.enabled : local115.Enabled,
-        local117 = void 0 !== local115.registered ? local115.registered : local115.Registered;
-      return local116 ? local117 ? "OK" : "Registering" : "Disabled";
+      var cascadeValue = this.health.cascade;
+      if (!cascadeValue) return "-";
+      var selectedValue2 = void 0 !== cascadeValue.enabled ? cascadeValue.enabled : cascadeValue.Enabled,
+        selectedValue3 = void 0 !== cascadeValue.registered ? cascadeValue.registered : cascadeValue.Registered;
+      return selectedValue2 ? selectedValue3 ? "OK" : "Registering" : "Disabled";
     },
     channelColumns: function () {
       return [{
@@ -841,26 +834,26 @@ export default {
       }];
     },
     channelAnalysisTitle: function () {
-      var local121 = this.$t("SystemParams.GB28181Server.ChannelAnalysisTitle"),
-        local122 = this.channelAnalysisRecord;
-      if (!local122) return local121;
-      var local123 = local122.name || local122.deviceId || local122.stream || "";
-      return local123 ? local121 + " - " + local123 : local121;
+      var $tValue = this.$t("SystemParams.GB28181Server.ChannelAnalysisTitle"),
+        channelAnalysisRecordValue = this.channelAnalysisRecord;
+      if (!channelAnalysisRecordValue) return $tValue;
+      var selectedValue4 = channelAnalysisRecordValue.name || channelAnalysisRecordValue.deviceId || channelAnalysisRecordValue.stream || "";
+      return selectedValue4 ? $tValue + " - " + selectedValue4 : $tValue;
     },
     channelAnalysisState: function () {
-      var local127 = this.channelAnalysisRecord;
-      return local127 ? this.analysisOf(local127) : null;
+      var channelAnalysisRecordValue2 = this.channelAnalysisRecord;
+      return channelAnalysisRecordValue2 ? this.analysisOf(channelAnalysisRecordValue2) : null;
     }
   },
   created: function () {
-    var vm129 = this;
+    var componentInstance3 = this;
     this.loadStatus(true);
     this.refreshChannelAnalysisList();
     this.timer = setInterval(function () {
-      vm129.autoRefresh && vm129.loadStatus();
+      componentInstance3.autoRefresh && componentInstance3.loadStatus();
     }, 10000);
     this.visibilityHandler = function () {
-      "undefined" == typeof document || document.hidden || vm129.loadStatus(true);
+      "undefined" == typeof document || document.hidden || componentInstance3.loadStatus(true);
     };
     "undefined" != typeof document && document.addEventListener("visibilitychange", this.visibilityHandler);
     this.$EventBus && (this.$EventBus.$on("GB28181Position", this.onPositionEvent), this.$EventBus.$on("GB28181PTZPosition", this.onPTZPositionEvent));
@@ -872,233 +865,233 @@ export default {
     this.visibilityHandler && "undefined" != typeof document && (document.removeEventListener("visibilitychange", this.visibilityHandler), this.visibilityHandler = null);
     this.$EventBus && (this.$EventBus.$off("GB28181Position", this.onPositionEvent), this.$EventBus.$off("GB28181PTZPosition", this.onPTZPositionEvent));
   },
-  methods: module_4.a({
-    payloadOf: function (param131) {
-      return param131 && void 0 !== param131.data ? param131.data : param131;
+  methods: objectSpread({
+    payloadOf: function (response) {
+      return response && void 0 !== response.data ? response.data : response;
     },
-    loadStatus: function (param133) {
-      var vm134 = this;
-      this.loadingRequest ? this.pendingRefresh = true : !param133 && "undefined" != typeof document && document.hidden || (this.loadingRequest = true, module_5.s(this.statusQuery()).then(function (param137) {
-        var local138 = vm134.payloadOf(param137);
-        local138 && local138.code === 0 && local138.result && (vm134.applyStatus(local138.result), vm134.refreshChannelAnalysisList());
+    loadStatus: function (optionValue) {
+      var componentInstance4 = this;
+      this.loadingRequest ? this.pendingRefresh = true : !optionValue && "undefined" != typeof document && document.hidden || (this.loadingRequest = true, systemApi.getGb28181ServerStatus(this.statusQuery()).then(function (inputValue) {
+        var payloadOfValue = componentInstance4.payloadOf(inputValue);
+        payloadOfValue && payloadOfValue.code === 0 && payloadOfValue.result && (componentInstance4.applyStatus(payloadOfValue.result), componentInstance4.refreshChannelAnalysisList());
       }).catch(function () {}).then(function () {
-        vm134.loadingRequest = false;
-        vm134.pendingRefresh && (vm134.pendingRefresh = false, vm134.loadStatus(true));
+        componentInstance4.loadingRequest = false;
+        componentInstance4.pendingRefresh && (componentInstance4.pendingRefresh = false, componentInstance4.loadStatus(true));
       }));
     },
     statusQuery: function () {
-      var record141 = {
+      var channelOffsetRecord = {
         channelOffset: (this.channelPage - 1) * this.channelPageSize,
         channelLimit: this.channelPageSize
       };
-      return this.selectedDeviceId && (record141.deviceId = this.selectedDeviceId), this.channelKeyword.trim() && (record141.channelKeyword = this.channelKeyword.trim()), record141;
+      return this.selectedDeviceId && (channelOffsetRecord.deviceId = this.selectedDeviceId), this.channelKeyword.trim() && (channelOffsetRecord.channelKeyword = this.channelKeyword.trim()), channelOffsetRecord;
     },
-    hashList: function (param143, param144) {
-      var local145 = 2166136261,
-        handler146 = function (param159) {
-          for (var local160 = String(null == param159 ? "" : param159), local161 = 0; local161 < local160.length; local161++) {
-            local145 ^= local160.charCodeAt(local161);
-            local145 = Math.imul(local145, 16777619);
+    hashList: function (cellValue, lengthValue) {
+      var numericValue = 2166136261,
+        handleAction2 = function (rowValue) {
+          for (var stringValue = String(null == rowValue ? "" : rowValue), numericValue4 = 0; numericValue4 < stringValue.length; numericValue4++) {
+            numericValue ^= stringValue.charCodeAt(numericValue4);
+            numericValue = Math.imul(numericValue, 16777619);
           }
         },
-        local147 = param143 || [];
-      handler146(local147.length);
-      for (var local148 = 0; local148 < local147.length; local148++) for (var local149 = local147[local148], local150 = 0; local150 < param144.length; local150++) handler146(local149[param144[local150]]);
-      return local145 >>> 0;
+        selectedValue5 = cellValue || [];
+      handleAction2(selectedValue5.length);
+      for (var numericValue2 = 0; numericValue2 < selectedValue5.length; numericValue2++) for (var numericValue2Value = selectedValue5[numericValue2], numericValue3 = 0; numericValue3 < lengthValue.length; numericValue3++) handleAction2(numericValue2Value[lengthValue[numericValue3]]);
+      return numericValue >>> 0;
     },
-    applyStatus: function (param165) {
-      var local166 = this.hashList(param165.devices, ["deviceId", "online", "channels", "ip"]),
-        local167 = this.hashList(param165.channels, ["deviceId", "status", "name"]),
-        local168 = local166 !== this.deviceSignature || !this.statusInitialized,
-        local169 = local167 !== this.channelSignature || !this.statusInitialized,
-        local170 = !!param165.channelPaged;
+    applyStatus: function (devicesValue) {
+      var hashListValue = this.hashList(devicesValue.devices, ["deviceId", "online", "channels", "ip"]),
+        hashListValue2 = this.hashList(devicesValue.channels, ["deviceId", "status", "name"]),
+        selectedValue6 = hashListValue !== this.deviceSignature || !this.statusInitialized,
+        selectedValue7 = hashListValue2 !== this.channelSignature || !this.statusInitialized,
+        localValue2 = !!devicesValue.channelPaged;
       this.statusInitialized = true;
-      this.deviceSignature = local166;
-      this.channelSignature = local167;
-      this.status.running = param165.running;
-      this.status.lastError = param165.lastError;
-      this.status.onlineDevices = param165.onlineDevices;
-      this.status.totalDevices = param165.totalDevices;
-      this.status.totalChannels = param165.totalChannels;
-      this.status.allChannels = param165.allChannels;
-      this.status.channelPaged = local170;
-      this.status.health = param165.health || {};
-      this.status.outputs = param165.outputs || {};
-      local168 && (this.status.devices = param165.devices || [], this.rebuildDeviceIndex());
-      (local170 || local169) && (this.status.channels = param165.channels || [], this.channelRowCache = {});
+      this.deviceSignature = hashListValue;
+      this.channelSignature = hashListValue2;
+      this.status.running = devicesValue.running;
+      this.status.lastError = devicesValue.lastError;
+      this.status.onlineDevices = devicesValue.onlineDevices;
+      this.status.totalDevices = devicesValue.totalDevices;
+      this.status.totalChannels = devicesValue.totalChannels;
+      this.status.allChannels = devicesValue.allChannels;
+      this.status.channelPaged = localValue2;
+      this.status.health = devicesValue.health || {};
+      this.status.outputs = devicesValue.outputs || {};
+      selectedValue6 && (this.status.devices = devicesValue.devices || [], this.rebuildDeviceIndex());
+      (localValue2 || selectedValue7) && (this.status.channels = devicesValue.channels || [], this.channelRowCache = {});
     },
     rebuildDeviceIndex: function () {
-      for (var record177 = {}, local178 = this.status.devices || [], local179 = 0; local179 < local178.length; local179++) record177[local178[local179].deviceId] = !!local178[local179].online;
-      this.deviceOnlineMap = record177;
+      for (var resultRecord = {}, selectedValue8 = this.status.devices || [], numericValue5 = 0; numericValue5 < selectedValue8.length; numericValue5++) resultRecord[selectedValue8[numericValue5].deviceId] = !!selectedValue8[numericValue5].online;
+      this.deviceOnlineMap = resultRecord;
     },
-    showTotal: function (param183) {
-      return function (param185) {
-        return param183 + ": " + param185;
+    showTotal: function (payloadValue) {
+      return function (valueA) {
+        return payloadValue + ": " + valueA;
       };
     },
     onDeviceKeywordChange: function () {
       this.devicePage = 1;
     },
     onDeviceStatusFilterChange: function () {
-      var vm187 = this;
+      var componentInstance5 = this;
       this.devicePage = 1;
-      this.selectedDeviceId && !this.filteredDevices.some(function (param189) {
-        return param189.deviceId === vm187.selectedDeviceId;
+      this.selectedDeviceId && !this.filteredDevices.some(function (item4) {
+        return item4.deviceId === componentInstance5.selectedDeviceId;
       }) && this.selectDevice("");
     },
     onChannelKeywordChange: function () {
-      var vm191 = this;
+      var componentInstance6 = this;
       this.channelPage = 1;
       this.status.channelPaged && (this.channelSearchTimer && clearTimeout(this.channelSearchTimer), this.channelSearchTimer = setTimeout(function () {
-        vm191.channelSearchTimer = null;
-        vm191.loadStatus(true);
+        componentInstance6.channelSearchTimer = null;
+        componentInstance6.loadStatus(true);
       }, 300));
     },
-    onDevicePageChange: function (param193, param194) {
-      this.devicePage = param193;
-      this.devicePageSize = param194;
+    onDevicePageChange: function (valueB, valueC) {
+      this.devicePage = valueB;
+      this.devicePageSize = valueC;
     },
-    onChannelPageChange: function (param197, param198) {
-      this.channelPage = param197;
-      this.channelPageSize = param198;
+    onChannelPageChange: function (valueD, valueE) {
+      this.channelPage = valueD;
+      this.channelPageSize = valueE;
       this.status.channelPaged && this.loadStatus(true);
     },
-    onAutoRefreshChange: function (param201) {
-      this.autoRefresh = param201;
+    onAutoRefreshChange: function (valueF) {
+      this.autoRefresh = valueF;
     },
-    selectDevice: function (param203) {
-      this.selectedDeviceId = this.selectedDeviceId === param203 ? "" : param203;
+    selectDevice: function (valueG) {
+      this.selectedDeviceId = this.selectedDeviceId === valueG ? "" : valueG;
       this.channelPage = 1;
       this.status.channelPaged && this.loadStatus(true);
     },
-    channelRowProps: function (param205) {
-      var vm206 = this,
-        local207 = param205.stream || param205.deviceId,
-        local208 = this.channelRowCache[local207];
-      if (!local208) {
-        var local209 = param205;
-        local208 = {
+    channelRowProps: function (streamValue) {
+      var componentInstance7 = this,
+        selectedValue9 = streamValue.stream || streamValue.deviceId,
+        selectedValue9Value = this.channelRowCache[selectedValue9];
+      if (!selectedValue9Value) {
+        var localValue3 = streamValue;
+        selectedValue9Value = {
           on: {
             click: function () {
-              return vm206.playChannel(local209);
+              return componentInstance7.playChannel(localValue3);
             }
           }
         };
-        this.channelRowCache[local207] = local208;
+        this.channelRowCache[selectedValue9] = selectedValue9Value;
       }
-      return local208;
+      return selectedValue9Value;
     },
-    channelRowClass: function (param215) {
-      return this.playerVisible && this.playerRecord && this.playerRecord.deviceId === param215.deviceId ? "gb-device-row-selected" : "";
+    channelRowClass: function (deviceIdValue) {
+      return this.playerVisible && this.playerRecord && this.playerRecord.deviceId === deviceIdValue.deviceId ? "gb-device-row-selected" : "";
     },
-    formatTime: function (param217) {
-      return param217 ? String(param217).replace("T", " ").slice(0, 19) : "-";
+    formatTime: function (valueH) {
+      return valueH ? String(valueH).replace("T", " ").slice(0, 19) : "-";
     },
-    unregister: function (param219) {
-      var vm220 = this;
-      module_5.Z({
-        deviceId: param219.deviceId
-      }).then(function (param223) {
-        var local224 = vm220.payloadOf(param223);
-        local224 && local224.code === 0 ? (vm220.$message.success(vm220.$t("SystemParams.GB28181Server.Unregister") + " OK"), vm220.selectedDeviceId === param219.deviceId && (vm220.selectedDeviceId = "", vm220.channelPage = 1), vm220.loadStatus(true)) : vm220.$message.error(local224 && local224.result || "error");
+    unregister: function (deviceIdValue2) {
+      var componentInstance8 = this;
+      systemApi.gb28181ServerUnregisterDevice({
+        deviceId: deviceIdValue2.deviceId
+      }).then(function (valueJ) {
+        var payloadOfValue2 = componentInstance8.payloadOf(valueJ);
+        payloadOfValue2 && payloadOfValue2.code === 0 ? (componentInstance8.$message.success(componentInstance8.$t("SystemParams.GB28181Server.Unregister") + " OK"), componentInstance8.selectedDeviceId === deviceIdValue2.deviceId && (componentInstance8.selectedDeviceId = "", componentInstance8.channelPage = 1), componentInstance8.loadStatus(true)) : componentInstance8.$message.error(payloadOfValue2 && payloadOfValue2.result || "error");
       }).catch(function () {
-        vm220.$message.error("error");
+        componentInstance8.$message.error("error");
       });
     },
-    buildStreamUrl: function (param227, param228) {
-      var list229 = [];
-      param227.parentId && param227.parentId !== param227.deviceId && list229.push(param227.parentId);
-      list229.push(param227.deviceId || param227.stream);
-      var local230 = list229.map(function (param237) {
-          return encodeURIComponent(param237);
+    buildStreamUrl: function (parentIdValue, valueK) {
+      var itemList = [];
+      parentIdValue.parentId && parentIdValue.parentId !== parentIdValue.deviceId && itemList.push(parentIdValue.parentId);
+      itemList.push(parentIdValue.deviceId || parentIdValue.stream);
+      var joinedText = itemList.map(function (item5) {
+          return encodeURIComponent(item5);
         }).join("/"),
-        local231 = window.location.origin;
-      switch (param228 || this.playerProtocol) {
+        originValue = window.location.origin;
+      switch (valueK || this.playerProtocol) {
         case "wsFlv":
-          return local231.replace(/^http/i, "ws") + "/gb28181/ws/" + local230 + ".flv";
+          return originValue.replace(/^http/i, "ws") + "/gb28181/ws/" + joinedText + ".flv";
         case "hls":
-          return local231 + "/gb28181/hls/" + local230 + "/index.m3u8";
+          return originValue + "/gb28181/hls/" + joinedText + "/index.m3u8";
         case "webrtc":
-          return local231 + "/gb28181/webrtc/" + local230;
+          return originValue + "/gb28181/webrtc/" + joinedText;
         case "rtmp":
-          return "rtmp://" + window.location.hostname + ":1935/live/" + local230;
+          return "rtmp://" + window.location.hostname + ":1935/live/" + joinedText;
         default:
-          return local231 + "/gb28181/hdl/" + local230 + ".flv";
+          return originValue + "/gb28181/hdl/" + joinedText + ".flv";
       }
     },
-    isVideoChannel: function (param239) {
-      if (!param239) return false;
-      if (Object.prototype.hasOwnProperty.call(param239, "video")) return !!param239.video;
-      var local240 = String(param239.deviceId || "");
-      if (!/^\d{20}$/.test(local240)) return true;
-      var local241 = local240.slice(10, 13);
-      return "131" === local241 || "132" === local241;
+    isVideoChannel: function (videoValue3) {
+      if (!videoValue3) return false;
+      if (Object.prototype.hasOwnProperty.call(videoValue3, "video")) return !!videoValue3.video;
+      var stringValue2 = String(videoValue3.deviceId || "");
+      if (!/^\d{20}$/.test(stringValue2)) return true;
+      var derivedList = stringValue2.slice(10, 13);
+      return "131" === derivedList || "132" === derivedList;
     },
-    channelAnalysisKey: function (param245) {
-      return param245 ? String(param245.deviceId || param245.stream || "") : "";
+    channelAnalysisKey: function (deviceIdValue3) {
+      return deviceIdValue3 ? String(deviceIdValue3.deviceId || deviceIdValue3.stream || "") : "";
     },
-    errorTextOf: function (param247) {
-      return param247 ? "string" == typeof param247.result && param247.result ? param247.result : "string" == typeof param247.msg && param247.msg ? param247.msg : "" : "";
+    errorTextOf: function (resultValue) {
+      return resultValue ? "string" == typeof resultValue.result && resultValue.result ? resultValue.result : "string" == typeof resultValue.msg && resultValue.msg ? resultValue.msg : "" : "";
     },
-    applyChannelAnalysisList: function (param249) {
-      var record250 = {};
-      (param249 && Array.isArray(param249.list) ? param249.list : []).forEach(function (param253) {
-        param253 && param253.channelId && (record250[String(param253.channelId)] = param253);
+    applyChannelAnalysisList: function (listValue) {
+      var resultRecord2 = {};
+      (listValue && Array.isArray(listValue.list) ? listValue.list : []).forEach(function (item6) {
+        item6 && item6.channelId && (resultRecord2[String(item6.channelId)] = item6);
       });
-      this.channelAnalysisMap = record250;
-      this.channelAnalysisModels = param249 && Array.isArray(param249.models) ? param249.models : [];
+      this.channelAnalysisMap = resultRecord2;
+      this.channelAnalysisModels = listValue && Array.isArray(listValue.models) ? listValue.models : [];
     },
     refreshChannelAnalysisList: function () {
-      var vm255 = this;
-      this.channelAnalysisRequesting || (this.channelAnalysisRequesting = true, module_5.e({}).then(function (param257) {
-        var local258 = vm255.payloadOf(param257);
-        local258 && local258.code === 0 && local258.result && (vm255.applyChannelAnalysisList(local258.result), vm255.channelAnalysisRecord && (vm255.channelAnalysisConfigured = !!vm255.analysisOf(vm255.channelAnalysisRecord)));
+      var componentInstance9 = this;
+      this.channelAnalysisRequesting || (this.channelAnalysisRequesting = true, systemApi.gb28181ChannelAnalysisList({}).then(function (valueL) {
+        var payloadOfValue3 = componentInstance9.payloadOf(valueL);
+        payloadOfValue3 && payloadOfValue3.code === 0 && payloadOfValue3.result && (componentInstance9.applyChannelAnalysisList(payloadOfValue3.result), componentInstance9.channelAnalysisRecord && (componentInstance9.channelAnalysisConfigured = !!componentInstance9.analysisOf(componentInstance9.channelAnalysisRecord)));
       }).catch(function () {}).then(function () {
-        vm255.channelAnalysisRequesting = false;
+        componentInstance9.channelAnalysisRequesting = false;
       }));
     },
-    analysisOf: function (param261) {
-      var local262 = this.channelAnalysisKey(param261);
-      return local262 && this.channelAnalysisMap[local262] || null;
+    analysisOf: function (valueM) {
+      var channelAnalysisKeyValue = this.channelAnalysisKey(valueM);
+      return channelAnalysisKeyValue && this.channelAnalysisMap[channelAnalysisKeyValue] || null;
     },
-    analysisTagLabel: function (param265) {
-      return param265 ? param265.enabled ? param265.active ? this.$t("SystemParams.GB28181Server.ChannelAnalysisActive") : this.$t("SystemParams.GB28181Server.ChannelAnalysisConfigured") : this.$t("SystemParams.GB28181Server.ChannelAnalysisInactive") : "";
+    analysisTagLabel: function (enabledValue) {
+      return enabledValue ? enabledValue.enabled ? enabledValue.active ? this.$t("SystemParams.GB28181Server.ChannelAnalysisActive") : this.$t("SystemParams.GB28181Server.ChannelAnalysisConfigured") : this.$t("SystemParams.GB28181Server.ChannelAnalysisInactive") : "";
     },
-    analysisTagColor: function (param267) {
-      return param267 && param267.enabled ? param267.active ? "green" : "blue" : "";
+    analysisTagColor: function (enabledValue2) {
+      return enabledValue2 && enabledValue2.enabled ? enabledValue2.active ? "green" : "blue" : "";
     },
-    analysisModelsText: function (param269) {
-      var local270 = param269 && Array.isArray(param269.models) ? param269.models : [];
-      return local270.length ? local270.join(", ") : "-";
+    analysisModelsText: function (modelsValue) {
+      var selectedValue10 = modelsValue && Array.isArray(modelsValue.models) ? modelsValue.models : [];
+      return selectedValue10.length ? selectedValue10.join(", ") : "-";
     },
-    analysisTooltip: function (param273) {
-      return param273 ? this.analysisTagLabel(param273) + ": " + this.analysisModelsText(param273) : "";
+    analysisTooltip: function (valueN) {
+      return valueN ? this.analysisTagLabel(valueN) + ": " + this.analysisModelsText(valueN) : "";
     },
-    openChannelAnalysis: function (param275) {
-      var vm276 = this;
-      if (this.isVideoChannel(param275)) {
-        this.channelAnalysisRecord = param275;
+    openChannelAnalysis: function (valueP) {
+      var componentInstance10 = this;
+      if (this.isVideoChannel(valueP)) {
+        this.channelAnalysisRecord = valueP;
         this.channelAnalysisVisible = true;
         this.channelAnalysisSaving = false;
         this.channelAnalysisLoading = true;
-        var local277 = this.channelAnalysisKey(param275),
-          local278 = this.channelAnalysisMap[local277];
-        this.channelAnalysisSelected = local278 && Array.isArray(local278.models) ? local278.models.slice() : [];
-        this.channelAnalysisEnabled = !local278 || !!local278.enabled;
-        this.channelAnalysisConfigured = !!local278;
-        module_5.e({}).then(function (param283) {
-          var local284 = vm276.payloadOf(param283);
-          if (local284 && local284.code === 0 && local284.result) {
-            vm276.applyChannelAnalysisList(local284.result);
-            var local285 = vm276.channelAnalysisMap[local277];
-            vm276.channelAnalysisSelected = local285 && Array.isArray(local285.models) ? local285.models.slice() : [];
-            vm276.channelAnalysisEnabled = !local285 || !!local285.enabled;
-            vm276.channelAnalysisConfigured = !!local285;
-          } else vm276.$message && vm276.$message.error(vm276.errorTextOf(local284) || vm276.$t("SystemParams.GB28181Server.ChannelAnalysisLoadFailed"));
+        var channelAnalysisKeyValue2 = this.channelAnalysisKey(valueP),
+          channelAnalysisKeyValue2Value = this.channelAnalysisMap[channelAnalysisKeyValue2];
+        this.channelAnalysisSelected = channelAnalysisKeyValue2Value && Array.isArray(channelAnalysisKeyValue2Value.models) ? channelAnalysisKeyValue2Value.models.slice() : [];
+        this.channelAnalysisEnabled = !channelAnalysisKeyValue2Value || !!channelAnalysisKeyValue2Value.enabled;
+        this.channelAnalysisConfigured = !!channelAnalysisKeyValue2Value;
+        systemApi.gb28181ChannelAnalysisList({}).then(function (valueQ) {
+          var payloadOfValue4 = componentInstance10.payloadOf(valueQ);
+          if (payloadOfValue4 && payloadOfValue4.code === 0 && payloadOfValue4.result) {
+            componentInstance10.applyChannelAnalysisList(payloadOfValue4.result);
+            var channelAnalysisKeyValue2Value2 = componentInstance10.channelAnalysisMap[channelAnalysisKeyValue2];
+            componentInstance10.channelAnalysisSelected = channelAnalysisKeyValue2Value2 && Array.isArray(channelAnalysisKeyValue2Value2.models) ? channelAnalysisKeyValue2Value2.models.slice() : [];
+            componentInstance10.channelAnalysisEnabled = !channelAnalysisKeyValue2Value2 || !!channelAnalysisKeyValue2Value2.enabled;
+            componentInstance10.channelAnalysisConfigured = !!channelAnalysisKeyValue2Value2;
+          } else componentInstance10.$message && componentInstance10.$message.error(componentInstance10.errorTextOf(payloadOfValue4) || componentInstance10.$t("SystemParams.GB28181Server.ChannelAnalysisLoadFailed"));
         }).catch(function () {
-          vm276.$message && vm276.$message.error(vm276.$t("SystemParams.GB28181Server.ChannelAnalysisLoadFailed"));
+          componentInstance10.$message && componentInstance10.$message.error(componentInstance10.$t("SystemParams.GB28181Server.ChannelAnalysisLoadFailed"));
         }).then(function () {
-          vm276.channelAnalysisLoading = false;
+          componentInstance10.channelAnalysisLoading = false;
         });
       }
     },
@@ -1106,88 +1099,88 @@ export default {
       this.channelAnalysisVisible = false;
     },
     saveChannelAnalysis: function () {
-      var vm289 = this,
-        local290 = this.channelAnalysisRecord;
-      if (local290 && !this.channelAnalysisSaving) {
-        var record291 = {};
-        this.channelAnalysisModels.forEach(function (param301) {
-          param301 && param301.enabled && (record291[param301.name] = true);
+      var componentInstance11 = this,
+        channelAnalysisRecordValue3 = this.channelAnalysisRecord;
+      if (channelAnalysisRecordValue3 && !this.channelAnalysisSaving) {
+        var resultRecord3 = {};
+        this.channelAnalysisModels.forEach(function (item7) {
+          item7 && item7.enabled && (resultRecord3[item7.name] = true);
         });
-        var local292 = (this.channelAnalysisSelected || []).filter(function (param303) {
-            return record291[param303];
+        var derivedList2 = (this.channelAnalysisSelected || []).filter(function (item8) {
+            return resultRecord3[item8];
           }),
-          local293 = !!this.channelAnalysisEnabled;
-        if (!local293 || local292.length) {
+          localValue4 = !!this.channelAnalysisEnabled;
+        if (!localValue4 || derivedList2.length) {
           this.channelAnalysisSaving = true;
-          var record294 = {
-            channelId: local290.deviceId || local290.stream || "",
-            deviceId: local290.parentId || local290.deviceId || "",
-            channelName: local290.name || "",
-            models: local292,
-            enabled: local293
+          var channelIdRecord = {
+            channelId: channelAnalysisRecordValue3.deviceId || channelAnalysisRecordValue3.stream || "",
+            deviceId: channelAnalysisRecordValue3.parentId || channelAnalysisRecordValue3.deviceId || "",
+            channelName: channelAnalysisRecordValue3.name || "",
+            models: derivedList2,
+            enabled: localValue4
           };
-          module_5.f(record294).then(function (param305) {
-            var local306 = vm289.payloadOf(param305);
-            local306 && local306.code === 0 ? (vm289.$message && vm289.$message.success(vm289.$t("SystemParams.GB28181Server.ChannelAnalysisSaveSuccess")), vm289.channelAnalysisVisible = false, vm289.refreshChannelAnalysisList()) : vm289.$message && vm289.$message.error(vm289.errorTextOf(local306) || vm289.$t("SystemParams.GB28181Server.ChannelAnalysisSaveFailed"));
+          systemApi.gb28181ChannelAnalysisSet(channelIdRecord).then(function (valueR) {
+            var payloadOfValue5 = componentInstance11.payloadOf(valueR);
+            payloadOfValue5 && payloadOfValue5.code === 0 ? (componentInstance11.$message && componentInstance11.$message.success(componentInstance11.$t("SystemParams.GB28181Server.ChannelAnalysisSaveSuccess")), componentInstance11.channelAnalysisVisible = false, componentInstance11.refreshChannelAnalysisList()) : componentInstance11.$message && componentInstance11.$message.error(componentInstance11.errorTextOf(payloadOfValue5) || componentInstance11.$t("SystemParams.GB28181Server.ChannelAnalysisSaveFailed"));
           }).catch(function () {
-            vm289.$message && vm289.$message.error(vm289.$t("SystemParams.GB28181Server.ChannelAnalysisSaveFailed"));
+            componentInstance11.$message && componentInstance11.$message.error(componentInstance11.$t("SystemParams.GB28181Server.ChannelAnalysisSaveFailed"));
           }).then(function () {
-            vm289.channelAnalysisSaving = false;
+            componentInstance11.channelAnalysisSaving = false;
           });
         } else this.$message && this.$message.warning(this.$t("SystemParams.GB28181Server.ChannelAnalysisModelRequired"));
       }
     },
     deleteChannelAnalysis: function () {
-      var vm309 = this,
-        local310 = this.channelAnalysisRecord;
-      local310 && !this.channelAnalysisSaving && (this.channelAnalysisSaving = true, module_5.d({
-        channelId: local310.deviceId || local310.stream || ""
-      }).then(function (param313) {
-        var local314 = vm309.payloadOf(param313);
-        local314 && local314.code === 0 ? (vm309.$message && vm309.$message.success(vm309.$t("SystemParams.GB28181Server.ChannelAnalysisDeleteSuccess")), vm309.channelAnalysisSelected = [], vm309.channelAnalysisEnabled = false, vm309.channelAnalysisConfigured = false, vm309.channelAnalysisVisible = false, vm309.refreshChannelAnalysisList()) : vm309.$message && vm309.$message.error(vm309.errorTextOf(local314) || vm309.$t("SystemParams.GB28181Server.ChannelAnalysisDeleteFailed"));
+      var componentInstance12 = this,
+        channelAnalysisRecordValue4 = this.channelAnalysisRecord;
+      channelAnalysisRecordValue4 && !this.channelAnalysisSaving && (this.channelAnalysisSaving = true, systemApi.gb28181ChannelAnalysisDelete({
+        channelId: channelAnalysisRecordValue4.deviceId || channelAnalysisRecordValue4.stream || ""
+      }).then(function (valueS) {
+        var payloadOfValue6 = componentInstance12.payloadOf(valueS);
+        payloadOfValue6 && payloadOfValue6.code === 0 ? (componentInstance12.$message && componentInstance12.$message.success(componentInstance12.$t("SystemParams.GB28181Server.ChannelAnalysisDeleteSuccess")), componentInstance12.channelAnalysisSelected = [], componentInstance12.channelAnalysisEnabled = false, componentInstance12.channelAnalysisConfigured = false, componentInstance12.channelAnalysisVisible = false, componentInstance12.refreshChannelAnalysisList()) : componentInstance12.$message && componentInstance12.$message.error(componentInstance12.errorTextOf(payloadOfValue6) || componentInstance12.$t("SystemParams.GB28181Server.ChannelAnalysisDeleteFailed"));
       }).catch(function () {
-        vm309.$message && vm309.$message.error(vm309.$t("SystemParams.GB28181Server.ChannelAnalysisDeleteFailed"));
+        componentInstance12.$message && componentInstance12.$message.error(componentInstance12.$t("SystemParams.GB28181Server.ChannelAnalysisDeleteFailed"));
       }).then(function () {
-        vm309.channelAnalysisSaving = false;
+        componentInstance12.channelAnalysisSaving = false;
       }));
     },
-    isChannelOnline: function (param317) {
-      if (!param317) return false;
-      if (param317.status && "OFF" === String(param317.status).toUpperCase()) return false;
-      var local318 = param317.parentId || param317.deviceId;
-      return !Object.prototype.hasOwnProperty.call(this.deviceOnlineMap, local318) || !!this.deviceOnlineMap[local318];
+    isChannelOnline: function (recordData) {
+      if (!recordData) return false;
+      if (recordData.status && "OFF" === String(recordData.status).toUpperCase()) return false;
+      var selectedValue11 = recordData.parentId || recordData.deviceId;
+      return !Object.prototype.hasOwnProperty.call(this.deviceOnlineMap, selectedValue11) || !!this.deviceOnlineMap[selectedValue11];
     },
-    playChannel: function (param321) {
-      var vm322 = this;
-      if (this.isVideoChannel(param321)) {
-        if (this.isChannelOnline(param321)) {
-          var local323 = this.protocolOptions.find(function (param327) {
-            return param327.value === vm322.playerProtocol;
+    playChannel: function (recordItem) {
+      var componentInstance13 = this;
+      if (this.isVideoChannel(recordItem)) {
+        if (this.isChannelOnline(recordItem)) {
+          var findValue = this.protocolOptions.find(function (item9) {
+            return item9.value === componentInstance13.playerProtocol;
           });
-          local323 && !local323.disabled || (this.playerProtocol = "httpFlv");
-          this.playerRecord = param321;
-          this.ptzDeviceId = param321.stream || param321.deviceId || "";
+          findValue && !findValue.disabled || (this.playerProtocol = "httpFlv");
+          this.playerRecord = recordItem;
+          this.ptzDeviceId = recordItem.stream || recordItem.deviceId || "";
           this.ptzCurrent = {
             panAngle: "",
             tiltAngle: "",
             zoomMultiple: ""
           };
-          this.playerTitle = (param321.name || param321.deviceId || param321.stream) + " - " + this.$t("SystemParams.GB28181Server.PlayerTitle");
+          this.playerTitle = (recordItem.name || recordItem.deviceId || recordItem.stream) + " - " + this.$t("SystemParams.GB28181Server.PlayerTitle");
           this.playerError = "";
           this.playerUrl = "";
           this.$nextTick(function () {
-            vm322.playerUrl = vm322.buildStreamUrl(param321, vm322.playerProtocol);
-            vm322.playerVisible = true;
+            componentInstance13.playerUrl = componentInstance13.buildStreamUrl(recordItem, componentInstance13.playerProtocol);
+            componentInstance13.playerVisible = true;
           });
         } else this.$message.warning(this.$t("SystemParams.GB28181Server.DeviceOfflineTip"));
       }
     },
-    onProtocolChange: function (param329) {
-      var vm330 = this;
-      this.playerProtocol = param329;
+    onProtocolChange: function (valueT) {
+      var componentInstance14 = this;
+      this.playerProtocol = valueT;
       this.playerError = "";
       this.playerVisible && this.playerRecord && (this.playerUrl = "", this.$nextTick(function () {
-        vm330.playerUrl = vm330.buildStreamUrl(vm330.playerRecord, param329);
+        componentInstance14.playerUrl = componentInstance14.buildStreamUrl(componentInstance14.playerRecord, valueT);
       }));
     },
     onPlayerError: function () {
@@ -1197,59 +1190,59 @@ export default {
       this.playerError = "";
     },
     retryPlay: function () {
-      var vm333 = this;
+      var componentInstance15 = this;
       if (this.loadStatus(true), this.playerRecord) this.playChannel(this.playerRecord);else {
         this.playerError = "";
-        var local334 = this.playerUrl;
+        var playerUrlValue = this.playerUrl;
         this.playerUrl = "";
         this.$nextTick(function () {
-          vm333.playerUrl = local334;
+          componentInstance15.playerUrl = playerUrlValue;
         });
       }
     },
-    copyText: function (param337) {
-      var vm338 = this;
-      param337 && navigator.clipboard && navigator.clipboard.writeText && navigator.clipboard.writeText(param337).then(function () {
-        vm338.$message.success(vm338.$t("SystemParams.GB28181Server.CopyPlayUrl"));
+    copyText: function (valueU) {
+      var componentInstance16 = this;
+      valueU && navigator.clipboard && navigator.clipboard.writeText && navigator.clipboard.writeText(valueU).then(function () {
+        componentInstance16.$message.success(componentInstance16.$t("SystemParams.GB28181Server.CopyPlayUrl"));
       }).catch(function () {});
     },
     copyCurrentUrl: function () {
       this.copyText(this.playerUrl);
     },
-    copyStreamURL: function (param341) {
-      this.copyText(this.buildStreamUrl(param341));
+    copyStreamURL: function (valueV) {
+      this.copyText(this.buildStreamUrl(valueV));
     },
-    editInDeviceLibrary: function (param343, param344) {
-      var vm345 = this;
+    editInDeviceLibrary: function (recordInfo, valueW) {
+      var componentInstance17 = this;
       if (!this.editingInLibrary) {
-        var local346 = param344 && param343.parentId || param343.deviceId,
-          local347 = param344 ? param343.deviceId : "",
-          local348 = param344 ? param343.name || param343.deviceId : param343.deviceId || "";
+        var selectedValue12 = valueW && recordInfo.parentId || recordInfo.deviceId,
+          selectedValue13 = valueW ? recordInfo.deviceId : "",
+          selectedValue14 = valueW ? recordInfo.name || recordInfo.deviceId : recordInfo.deviceId || "";
         this.editingInLibrary = true;
-        module_5.H({
-          deviceId: local346,
-          channelId: local347,
-          name: local348
-        }).then(function (param355) {
-          var local356 = vm345.payloadOf(param355);
-          if (local356 && local356.code === 0) {
-            var local357 = local356.result && local356.result.uuid;
-            local357 ? vm345.$router.push({
+        systemApi.gb28181ServerImportDevice({
+          deviceId: selectedValue12,
+          channelId: selectedValue13,
+          name: selectedValue14
+        }).then(function (valueX) {
+          var payloadOfValue7 = componentInstance17.payloadOf(valueX);
+          if (payloadOfValue7 && payloadOfValue7.code === 0) {
+            var selectedValue15 = payloadOfValue7.result && payloadOfValue7.result.uuid;
+            selectedValue15 ? componentInstance17.$router.push({
               path: "/DeviceLibraryConfig",
               query: {
-                gbEditUuid: local357
+                gbEditUuid: selectedValue15
               }
-            }).catch(function () {}) : vm345.$message && vm345.$message.warning("设备已导入，但未返回设备UUID，请在设备管理中手动选择编辑");
-          } else vm345.$message && vm345.$message.error(local356 && local356.result || "error");
+            }).catch(function () {}) : componentInstance17.$message && componentInstance17.$message.warning("设备已导入，但未返回设备UUID，请在设备管理中手动选择编辑");
+          } else componentInstance17.$message && componentInstance17.$message.error(payloadOfValue7 && payloadOfValue7.result || "error");
         }).catch(function () {
-          vm345.$message && vm345.$message.error("error");
+          componentInstance17.$message && componentInstance17.$message.error("error");
         }).finally(function () {
-          vm345.editingInLibrary = false;
+          componentInstance17.editingInLibrary = false;
         });
       }
     },
-    onPositionEvent: function (param361) {
-      param361 && param361.DeviceID && (this.latestPosition = param361, this.eventVisible && "position" === this.eventTab && this.loadPositionEvents());
+    onPositionEvent: function (deviceIDValue) {
+      deviceIDValue && deviceIDValue.DeviceID && (this.latestPosition = deviceIDValue, this.eventVisible && "position" === this.eventTab && this.loadPositionEvents());
     },
     openEventCenter: function () {
       this.eventVisible = true;
@@ -1260,76 +1253,76 @@ export default {
       this.loadPositionEvents();
     },
     loadAlarmEvents: function () {
-      var vm363 = this;
+      var componentInstance18 = this;
       this.eventLoading = true;
-      module_5.n({
+      systemApi.gb28181ServerAlarmEvents({
         deviceId: this.eventDeviceId || "",
         limit: 100
-      }).then(function (param365) {
-        var local366 = vm363.payloadOf(param365);
-        local366 && local366.code === 0 && Array.isArray(local366.result) && (vm363.alarmEvents = local366.result);
+      }).then(function (valueY) {
+        var payloadOfValue8 = componentInstance18.payloadOf(valueY);
+        payloadOfValue8 && payloadOfValue8.code === 0 && Array.isArray(payloadOfValue8.result) && (componentInstance18.alarmEvents = payloadOfValue8.result);
       }).catch(function () {}).finally(function () {
-        vm363.eventLoading = false;
+        componentInstance18.eventLoading = false;
       });
     },
     loadPositionEvents: function () {
-      var vm369 = this;
-      module_5.p({
+      var componentInstance19 = this;
+      systemApi.gb28181ServerPositions({
         deviceId: this.eventDeviceId || "",
         limit: 100
-      }).then(function (param371) {
-        var local372 = vm369.payloadOf(param371);
-        local372 && local372.code === 0 && Array.isArray(local372.result) && (vm369.positionEvents = local372.result);
+      }).then(function (valueZ) {
+        var payloadOfValue9 = componentInstance19.payloadOf(valueZ);
+        payloadOfValue9 && payloadOfValue9.code === 0 && Array.isArray(payloadOfValue9.result) && (componentInstance19.positionEvents = payloadOfValue9.result);
       }).catch(function () {});
     },
     subscribeEvent: function () {
-      var vm375 = this;
-      this.eventDeviceId && (this.subscribeLoading = true, module_5.X({
+      var componentInstance20 = this;
+      this.eventDeviceId && (this.subscribeLoading = true, systemApi.gb28181ServerSubscribeEvent({
         deviceId: this.eventDeviceId,
         event: this.eventType,
         duration: 3600
-      }).then(function (param377) {
-        var local378 = vm375.payloadOf(param377);
-        local378 && local378.code === 0 ? vm375.$message && vm375.$message.success(vm375.$t("SystemParams.GB28181Server.SubscribeSuccess")) : vm375.$message && vm375.$message.error(local378 && local378.msg || vm375.$t("SystemParams.GB28181Server.SubscribeFailed"));
+      }).then(function (valueAA) {
+        var payloadOfValue10 = componentInstance20.payloadOf(valueAA);
+        payloadOfValue10 && payloadOfValue10.code === 0 ? componentInstance20.$message && componentInstance20.$message.success(componentInstance20.$t("SystemParams.GB28181Server.SubscribeSuccess")) : componentInstance20.$message && componentInstance20.$message.error(payloadOfValue10 && payloadOfValue10.msg || componentInstance20.$t("SystemParams.GB28181Server.SubscribeFailed"));
       }).catch(function () {
-        vm375.$message && vm375.$message.error(vm375.$t("SystemParams.GB28181Server.SubscribeFailed"));
+        componentInstance20.$message && componentInstance20.$message.error(componentInstance20.$t("SystemParams.GB28181Server.SubscribeFailed"));
       }).finally(function () {
-        vm375.subscribeLoading = false;
+        componentInstance20.subscribeLoading = false;
       }));
     },
-    onTalkChange: function (param381) {
-      !param381 && this.playerVisible && this.retryPlay();
+    onTalkChange: function (valueAB) {
+      !valueAB && this.playerVisible && this.retryPlay();
     },
-    onPTZPositionEvent: function (param383) {
-      if (param383 && this.playerVisible) {
-        var local384 = this.playerRecord && this.playerRecord.deviceId,
-          local385 = this.ptzDeviceId;
-        local385 && param383.DeviceID !== local385 && param383.ChannelID !== local385 && (!local384 || param383.DeviceID !== local384 && param383.ChannelID !== local384) || (this.ptzCurrent = {
-          panAngle: param383.PanAngle || "",
-          tiltAngle: param383.TiltAngle || "",
-          zoomMultiple: param383.ZoomMultiple || ""
+    onPTZPositionEvent: function (deviceIDValue2) {
+      if (deviceIDValue2 && this.playerVisible) {
+        var selectedValue16 = this.playerRecord && this.playerRecord.deviceId,
+          ptzDeviceIdValue = this.ptzDeviceId;
+        ptzDeviceIdValue && deviceIDValue2.DeviceID !== ptzDeviceIdValue && deviceIDValue2.ChannelID !== ptzDeviceIdValue && (!selectedValue16 || deviceIDValue2.DeviceID !== selectedValue16 && deviceIDValue2.ChannelID !== selectedValue16) || (this.ptzCurrent = {
+          panAngle: deviceIDValue2.PanAngle || "",
+          tiltAngle: deviceIDValue2.TiltAngle || "",
+          zoomMultiple: deviceIDValue2.ZoomMultiple || ""
         });
       }
     },
-    ptzSend: function (param389) {
+    ptzSend: function (valueAC) {
       if (this.ptzDeviceId) {
-        var local390 = Number(this.ptzSpeed) || 128,
-          local391 = param389 === 9 || param389 === 10 ? Math.max(1, Math.min(15, Math.round(local390 / 17))) : 0;
-        module_5.g({
+        var selectedValue17 = Number(this.ptzSpeed) || 128,
+          selectedValue18 = valueAC === 9 || valueAC === 10 ? Math.max(1, Math.min(15, Math.round(selectedValue17 / 17))) : 0;
+        systemApi.gb28181ServerPtzControl({
           deviceId: this.ptzDeviceId,
-          action: param389,
-          pan: local390,
-          tilt: local390,
-          zoom: local391
+          action: valueAC,
+          pan: selectedValue17,
+          tilt: selectedValue17,
+          zoom: selectedValue18
         }).catch(function () {});
       }
     },
-    ptzMove: function (param395) {
-      var vm396 = this;
+    ptzMove: function (valueAD) {
+      var componentInstance21 = this;
       this.ptzRepeatTimer && (clearInterval(this.ptzRepeatTimer), this.ptzRepeatTimer = null);
-      this.ptzSend(param395);
+      this.ptzSend(valueAD);
       this.ptzRepeatTimer = setInterval(function () {
-        return vm396.ptzSend(param395);
+        return componentInstance21.ptzSend(valueAD);
       }, 180);
     },
     ptzStop: function () {
@@ -1337,54 +1330,54 @@ export default {
       this.ptzSend(0);
     },
     submitPTZPrecise: function () {
-      var vm399 = this;
+      var componentInstance22 = this;
       if (this.ptzDeviceId) {
-        var local400 = this.ptzPrecise || {};
-        void 0 !== local400.pan || void 0 !== local400.tilt || void 0 !== local400.zoom ? (this.ptzSubmitting = true, module_5.j({
+        var selectedValue19 = this.ptzPrecise || {};
+        void 0 !== selectedValue19.pan || void 0 !== selectedValue19.tilt || void 0 !== selectedValue19.zoom ? (this.ptzSubmitting = true, systemApi.gb28181ServerPtzPreciseControl({
           deviceId: this.ptzDeviceId,
-          panAngle: void 0 === local400.pan || null === local400.pan ? void 0 : String(local400.pan),
-          tiltAngle: void 0 === local400.tilt || null === local400.tilt ? void 0 : String(local400.tilt),
-          zoomMultiple: void 0 === local400.zoom || null === local400.zoom ? void 0 : String(local400.zoom)
-        }).then(function (param403) {
-          vm399.ptzSubmitting = false;
-          var local404 = vm399.payloadOf(param403);
-          local404 && local404.code === 0 ? vm399.$message && vm399.$message.success(vm399.$t("SystemParams.GB28181Server.PTZSendSuccess")) : vm399.$message && vm399.$message.error(local404 && (local404.msg || local404.result) || "error");
+          panAngle: void 0 === selectedValue19.pan || null === selectedValue19.pan ? void 0 : String(selectedValue19.pan),
+          tiltAngle: void 0 === selectedValue19.tilt || null === selectedValue19.tilt ? void 0 : String(selectedValue19.tilt),
+          zoomMultiple: void 0 === selectedValue19.zoom || null === selectedValue19.zoom ? void 0 : String(selectedValue19.zoom)
+        }).then(function (valueAE) {
+          componentInstance22.ptzSubmitting = false;
+          var payloadOfValue11 = componentInstance22.payloadOf(valueAE);
+          payloadOfValue11 && payloadOfValue11.code === 0 ? componentInstance22.$message && componentInstance22.$message.success(componentInstance22.$t("SystemParams.GB28181Server.PTZSendSuccess")) : componentInstance22.$message && componentInstance22.$message.error(payloadOfValue11 && (payloadOfValue11.msg || payloadOfValue11.result) || "error");
         }).catch(function () {
-          vm399.ptzSubmitting = false;
-          vm399.$message && vm399.$message.error("error");
+          componentInstance22.ptzSubmitting = false;
+          componentInstance22.$message && componentInstance22.$message.error("error");
         })) : this.$message && this.$message.warning(this.$t("SystemParams.GB28181Server.PTZPreciseTip"));
       }
     },
     queryPTZPosition: function () {
-      var vm407 = this;
-      this.ptzDeviceId && module_5.h({
+      var componentInstance23 = this;
+      this.ptzDeviceId && systemApi.gb28181ServerPtzPositionQuery({
         deviceId: this.ptzDeviceId
-      }).then(function (param409) {
-        var local410 = vm407.payloadOf(param409);
-        local410 && local410.code === 0 ? vm407.$message && vm407.$message.success(vm407.$t("SystemParams.GB28181Server.PTZQuerySent")) : vm407.$message && vm407.$message.error(local410 && (local410.msg || local410.result) || "error");
+      }).then(function (valueAF) {
+        var payloadOfValue12 = componentInstance23.payloadOf(valueAF);
+        payloadOfValue12 && payloadOfValue12.code === 0 ? componentInstance23.$message && componentInstance23.$message.success(componentInstance23.$t("SystemParams.GB28181Server.PTZQuerySent")) : componentInstance23.$message && componentInstance23.$message.error(payloadOfValue12 && (payloadOfValue12.msg || payloadOfValue12.result) || "error");
       }).catch(function () {});
     },
-    onPTZSubscribeChange: function (param413) {
-      var vm414 = this;
-      this.ptzDeviceId && module_5.i({
+    onPTZSubscribeChange: function (valueAG) {
+      var componentInstance24 = this;
+      this.ptzDeviceId && systemApi.gb28181ServerPtzPositionSubscribe({
         deviceId: this.ptzDeviceId,
         interval: 0,
-        duration: param413 ? 3600 : 0
-      }).then(function (param417) {
-        var local418 = vm414.payloadOf(param417);
-        local418 && local418.code === 0 ? (vm414.ptzPositionSubscribed = param413, vm414.$message && vm414.$message.success(vm414.$t("SystemParams.GB28181Server.SubscribeSuccess"))) : vm414.$message && vm414.$message.error(local418 && (local418.msg || local418.result) || "error");
+        duration: valueAG ? 3600 : 0
+      }).then(function (valueAH) {
+        var payloadOfValue13 = componentInstance24.payloadOf(valueAH);
+        payloadOfValue13 && payloadOfValue13.code === 0 ? (componentInstance24.ptzPositionSubscribed = valueAG, componentInstance24.$message && componentInstance24.$message.success(componentInstance24.$t("SystemParams.GB28181Server.SubscribeSuccess"))) : componentInstance24.$message && componentInstance24.$message.error(payloadOfValue13 && (payloadOfValue13.msg || payloadOfValue13.result) || "error");
       }).catch(function () {
-        vm414.$message && vm414.$message.error(vm414.$t("SystemParams.GB28181Server.SubscribeFailed"));
+        componentInstance24.$message && componentInstance24.$message.error(componentInstance24.$t("SystemParams.GB28181Server.SubscribeFailed"));
       });
     }
-  }, "formatTime", function (param421) {
-    if (!param421) return "";
-    var instance422 = new Date(param421);
-    if (isNaN(instance422.getTime())) return String(param421);
-    var handler423 = function (param427) {
-      return param427 < 10 ? "0" + param427 : "" + param427;
+  }, "formatTime", function (valueAJ) {
+    if (!valueAJ) return "";
+    var dateValue = new Date(valueAJ);
+    if (isNaN(dateValue.getTime())) return String(valueAJ);
+    var handleAction3 = function (valueAK) {
+      return valueAK < 10 ? "0" + valueAK : "" + valueAK;
     };
-    return "".concat(instance422.getFullYear(), "-").concat(handler423(instance422.getMonth() + 1), "-").concat(handler423(instance422.getDate()), " ").concat(handler423(instance422.getHours()), ":").concat(handler423(instance422.getMinutes()), ":").concat(handler423(instance422.getSeconds()));
+    return "".concat(dateValue.getFullYear(), "-").concat(handleAction3(dateValue.getMonth() + 1), "-").concat(handleAction3(dateValue.getDate()), " ").concat(handleAction3(dateValue.getHours()), ":").concat(handleAction3(dateValue.getMinutes()), ":").concat(handleAction3(dateValue.getSeconds()));
   })
 };</script>
 <style src="@/styles/chunks/chunk-4b1a4b2e.css"></style>

@@ -24,48 +24,48 @@ import (
 // flexInt 兼容 JSON 中数字或数字字符串（前端配置常见两种写法）。
 type flexInt int
 
-func (f *flexInt) UnmarshalJSON(b []byte) error {
-	s := strings.TrimSpace(string(b))
-	if s == "" || s == "null" || s == `""` {
-		*f = 0
+func (flexInt2 *flexInt) UnmarshalJSON(payload []byte) error {
+	text := strings.TrimSpace(string(payload))
+	if text == "" || text == "null" || text == `""` {
+		*flexInt2 = 0
 		return nil
 	}
-	s = strings.Trim(s, `"`)
-	if s == "" {
-		*f = 0
+	text = strings.Trim(text, `"`)
+	if text == "" {
+		*flexInt2 = 0
 		return nil
 	}
-	if v, err := strconv.ParseFloat(s, 64); err == nil {
-		*f = flexInt(int64(v))
+	if number, err := strconv.ParseFloat(text, 64); err == nil {
+		*flexInt2 = flexInt(int64(number))
 		return nil
 	}
-	return fmt.Errorf("invalid integer value %q", s)
+	return fmt.Errorf("invalid integer value %q", text)
 }
 
 // flexString 兼容 JSON 中字符串或数字。
 type flexString string
 
-func (f *flexString) UnmarshalJSON(b []byte) error {
-	s := strings.TrimSpace(string(b))
-	if s == "" || s == "null" {
-		*f = ""
+func (flexString2 *flexString) UnmarshalJSON(payload []byte) error {
+	text := strings.TrimSpace(string(payload))
+	if text == "" || text == "null" {
+		*flexString2 = ""
 		return nil
 	}
-	if len(s) >= 2 && s[0] == '"' && s[len(s)-1] == '"' {
+	if len(text) >= 2 && text[0] == '"' && text[len(text)-1] == '"' {
 		var out string
-		if err := json.Unmarshal(b, &out); err != nil {
+		if err := json.Unmarshal(payload, &out); err != nil {
 			return err
 		}
-		*f = flexString(out)
+		*flexString2 = flexString(out)
 		return nil
 	}
-	*f = flexString(s)
+	*flexString2 = flexString(text)
 	return nil
 }
 
-func (f flexString) String() string { return string(f) }
+func (flexString2 flexString) String() string { return string(flexString2) }
 
-func (f flexInt) String() string { return strconv.Itoa(int(f)) }
+func (flexInt2 flexInt) String() string { return strconv.Itoa(int(flexInt2)) }
 
 // ---- 六类接口配置 ----
 
@@ -87,19 +87,19 @@ type urlPushDataHeader struct {
 	Value       string `json:"value"`
 }
 
-func (h *urlPushDataHeader) UnmarshalJSON(b []byte) error {
+func (urlPushDataHeader2 *urlPushDataHeader) UnmarshalJSON(payload []byte) error {
 	var raw map[string]json.RawMessage
-	if err := json.Unmarshal(b, &raw); err != nil {
+	if err := json.Unmarshal(payload, &raw); err != nil {
 		return err
 	}
 	pick := func(keys ...string) string {
-		for _, k := range keys {
+		for _, value := range keys {
 			for rk, rv := range raw {
-				if strings.EqualFold(rk, k) {
-					var s string
-					if err := json.Unmarshal(rv, &s); err == nil {
-						if s != "" {
-							return s
+				if strings.EqualFold(rk, value) {
+					var text string
+					if err := json.Unmarshal(rv, &text); err == nil {
+						if text != "" {
+							return text
 						}
 					} else {
 						return strings.Trim(string(rv), `"`)
@@ -109,10 +109,10 @@ func (h *urlPushDataHeader) UnmarshalJSON(b []byte) error {
 		}
 		return ""
 	}
-	h.HeaderName = pick("HeaderName", "name", "key")
-	h.HeaderValue = pick("HeaderValue", "value", "val")
-	h.Name = h.HeaderName
-	h.Value = h.HeaderValue
+	urlPushDataHeader2.HeaderName = pick("HeaderName", "name", "key")
+	urlPushDataHeader2.HeaderValue = pick("HeaderValue", "value", "val")
+	urlPushDataHeader2.Name = urlPushDataHeader2.HeaderName
+	urlPushDataHeader2.Value = urlPushDataHeader2.HeaderValue
 	return nil
 }
 
@@ -123,19 +123,19 @@ type urlPushDataCookie struct {
 	Value       string `json:"value"`
 }
 
-func (c *urlPushDataCookie) UnmarshalJSON(b []byte) error {
+func (urlPushDataCookie2 *urlPushDataCookie) UnmarshalJSON(payload []byte) error {
 	var raw map[string]json.RawMessage
-	if err := json.Unmarshal(b, &raw); err != nil {
+	if err := json.Unmarshal(payload, &raw); err != nil {
 		return err
 	}
 	pick := func(keys ...string) string {
-		for _, k := range keys {
+		for _, value := range keys {
 			for rk, rv := range raw {
-				if strings.EqualFold(rk, k) {
-					var s string
-					if err := json.Unmarshal(rv, &s); err == nil {
-						if s != "" {
-							return s
+				if strings.EqualFold(rk, value) {
+					var text string
+					if err := json.Unmarshal(rv, &text); err == nil {
+						if text != "" {
+							return text
 						}
 					} else {
 						return strings.Trim(string(rv), `"`)
@@ -145,10 +145,10 @@ func (c *urlPushDataCookie) UnmarshalJSON(b []byte) error {
 		}
 		return ""
 	}
-	c.CookieName = pick("CookieName", "name", "key")
-	c.CookieValue = pick("CookieValue", "value", "val")
-	c.Name = c.CookieName
-	c.Value = c.CookieValue
+	urlPushDataCookie2.CookieName = pick("CookieName", "name", "key")
+	urlPushDataCookie2.CookieValue = pick("CookieValue", "value", "val")
+	urlPushDataCookie2.Name = urlPushDataCookie2.CookieName
+	urlPushDataCookie2.Value = urlPushDataCookie2.CookieValue
 	return nil
 }
 
@@ -227,16 +227,16 @@ func loadInterfaceRows(ifaceType int) []models.SystemDataInterface {
 	return rows
 }
 
-func splitCSV(s string) []string {
-	if strings.TrimSpace(s) == "" {
+func splitCSV(text string) []string {
+	if strings.TrimSpace(text) == "" {
 		return nil
 	}
-	parts := strings.Split(s, ",")
+	parts := strings.Split(text, ",")
 	out := make([]string, 0, len(parts))
-	for _, p := range parts {
-		p = strings.TrimSpace(p)
-		if p != "" {
-			out = append(out, p)
+	for _, value := range parts {
+		value = strings.TrimSpace(value)
+		if value != "" {
+			out = append(out, value)
 		}
 	}
 	return out
@@ -320,15 +320,15 @@ func resolvePointRaw(key string) (string, bool) {
 	if key == "" {
 		return "", false
 	}
-	if v, err := ismfunc.GetDeviceData(key); err == nil {
-		return v, true
+	if value, err := ismfunc.GetDeviceData(key); err == nil {
+		return value, true
 	}
-	if p, ok := common.GetRealPoint("", key); ok {
-		return p.Value, true
+	if value2, ok := common.GetRealPoint("", key); ok {
+		return value2.Value, true
 	}
 	// 兼容 key 形如 "device/point" 的实时总线键
-	if p, ok := common.GetRealPoint("", strings.Trim(key, "/")); ok {
-		return p.Value, true
+	if value3, ok := common.GetRealPoint("", strings.Trim(key, "/")); ok {
+		return value3.Value, true
 	}
 	// 兼容脚本变量/全局变量占位
 	return "", false
@@ -340,26 +340,26 @@ func resolvePointNumeric(key string) (float64, string, bool) {
 	if !ok {
 		return 0, "", false
 	}
-	s := strings.TrimSpace(raw)
-	if s == "" {
+	text := strings.TrimSpace(raw)
+	if text == "" {
 		return 0, raw, true
 	}
-	if strings.EqualFold(s, "true") {
-		return 1, s, true
+	if strings.EqualFold(text, "true") {
+		return 1, text, true
 	}
-	if strings.EqualFold(s, "false") {
-		return 0, s, true
+	if strings.EqualFold(text, "false") {
+		return 0, text, true
 	}
-	f, err := strconv.ParseFloat(s, 64)
+	number, err := strconv.ParseFloat(text, 64)
 	if err != nil {
 		return 0, raw, true
 	}
-	return f, raw, true
+	return number, raw, true
 }
 
 // formatTemplateValue 对齐原二进制脚本 getDeviceData：整数用 %d，小数用 %.5f。
 func formatTemplateValue(key string) string {
-	f, raw, ok := resolvePointNumeric(key)
+	value, raw, ok := resolvePointNumeric(key)
 	if !ok {
 		return ""
 	}
@@ -375,26 +375,26 @@ func formatTemplateValue(key string) string {
 		}
 		return raw
 	}
-	if math.Abs(f-math.Trunc(f)) <= 1e-9 {
-		return fmt.Sprintf("%d", int64(f))
+	if math.Abs(value-math.Trunc(value)) <= 1e-9 {
+		return fmt.Sprintf("%d", int64(value))
 	}
-	return fmt.Sprintf("%.5f", f)
+	return fmt.Sprintf("%.5f", value)
 }
 
 // renderTemplate 将 {{key}} 宏替换为点位实时值。
 func renderTemplate(tpl string) string {
-	return templateMacroRE.ReplaceAllStringFunc(tpl, func(m string) string {
-		key := strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(m, "{{"), "}}"))
+	return templateMacroRE.ReplaceAllStringFunc(tpl, func(text string) string {
+		key := strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(text, "{{"), "}}"))
 		return formatTemplateValue(key)
 	})
 }
 
 // renderTemplateWithValues 先用请求参数覆盖宏值，再回退到实时点位。
 func renderTemplateWithValues(tpl string, values map[string]string) string {
-	return templateMacroRE.ReplaceAllStringFunc(tpl, func(m string) string {
-		key := strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(m, "{{"), "}}"))
-		if v, ok := values[key]; ok {
-			return v
+	return templateMacroRE.ReplaceAllStringFunc(tpl, func(text string) string {
+		key := strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(text, "{{"), "}}"))
+		if item, ok := values[key]; ok {
+			return item
 		}
 		return formatTemplateValue(key)
 	})

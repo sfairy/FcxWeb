@@ -29,8 +29,8 @@ const (
 )
 
 // String 返回状态名。
-func (s TxState) String() string {
-	switch s {
+func (txState TxState) String() string {
+	switch txState {
 	case TxCalled:
 		return "Calling"
 	case TxTrying:
@@ -74,13 +74,13 @@ type ClientTransaction struct {
 }
 
 // NewClientTransaction 创建并启动客户端事务（req 需已带 branch/CSeq/Call-ID）。
-func NewClientTransaction(t *Transport, req *Message) *ClientTransaction {
+func NewClientTransaction(transport *Transport, req *Message) *ClientTransaction {
 	ctx, cancel := context.WithCancel(context.Background())
 	ct := &ClientTransaction{
 		req:        req,
 		branch:     ViaBranch(req.header("Via")),
 		state:      TxCalled,
-		transports: t,
+		transports: transport,
 		events:     make(chan TxEvent, 16),
 		done:       make(chan struct{}),
 		cseq:       req.CSeq(),
@@ -138,9 +138,9 @@ func (ct *ClientTransaction) run() {
 	}
 }
 
-func (ct *ClientTransaction) emit(e TxEvent) {
+func (ct *ClientTransaction) emit(txEvent TxEvent) {
 	select {
-	case ct.events <- e:
+	case ct.events <- txEvent:
 	default:
 	}
 }

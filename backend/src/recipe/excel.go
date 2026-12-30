@@ -18,11 +18,11 @@ var recipeImportColumns = []string{"device_key", "point_key", "device_name", "da
 
 // recipeImportColumnIndexes 返回列名 → 列下标的映射。
 func recipeImportColumnIndexes() map[string]int {
-	m := make(map[string]int, len(recipeImportColumns))
-	for i, c := range recipeImportColumns {
-		m[c] = i
+	mapping := make(map[string]int, len(recipeImportColumns))
+	for i, value := range recipeImportColumns {
+		mapping[value] = i
 	}
-	return m
+	return mapping
 }
 
 // splitCSVLine 按逗号切分并去除空白（不处理引号内的逗号，配方导入模板不含逗号值）。
@@ -49,33 +49,33 @@ func recipeRowHasData(cols []string) bool {
 }
 
 // parseIntCell 解析整型单元格。
-func parseIntCell(s string) (int, error) {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func parseIntCell(text string) (int, error) {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return 0, nil
 	}
-	return strconv.Atoi(s)
+	return strconv.Atoi(text)
 }
 
 // parseFloatCell 解析浮点单元格。
-func parseFloatCell(s string) (float64, error) {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func parseFloatCell(text string) (float64, error) {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return 0, nil
 	}
-	return strconv.ParseFloat(s, 64)
+	return strconv.ParseFloat(text, 64)
 }
 
 // parseBoolCell 解析布尔单元格（1/true/yes/y/是 视为真）。
-func parseBoolCell(s string) (bool, error) {
-	s = strings.TrimSpace(strings.ToLower(s))
-	switch s {
+func parseBoolCell(text string) (bool, error) {
+	text = strings.TrimSpace(strings.ToLower(text))
+	switch text {
 	case "", "0", "false", "no", "n", "否":
 		return false, nil
 	case "1", "true", "yes", "y", "是":
 		return true, nil
 	default:
-		return false, fmt.Errorf("recipe: 布尔单元格取值非法: %q", s)
+		return false, fmt.Errorf("recipe: 布尔单元格取值非法: %q", text)
 	}
 }
 
@@ -93,8 +93,8 @@ func ParseImport(content string) ([]Item, error) {
 		if i == 0 {
 			// 表头：若首列名命中已知列则重建下标映射
 			if _, ok := idx[strings.ToLower(cols[0])]; ok {
-				for pos, c := range cols {
-					key := strings.ToLower(strings.TrimSpace(c))
+				for pos, value := range cols {
+					key := strings.ToLower(strings.TrimSpace(value))
 					if _, known := idx[key]; known {
 						idx[key] = pos
 					}
@@ -128,22 +128,22 @@ func ParseImport(content string) ([]Item, error) {
 
 // BuildExport 将明细导出为 CSV 兼容文本（含表头）。
 func BuildExport(items []Item) string {
-	var b strings.Builder
-	b.WriteString(strings.Join(recipeImportColumns, ",") + "\n")
+	var builder strings.Builder
+	builder.WriteString(strings.Join(recipeImportColumns, ",") + "\n")
 	for _, it := range items {
 		cells := []string{
 			it.DeviceKey, it.PointKey, it.DeviceName, it.DataName, it.Value,
 			strconv.FormatBool(it.Verify), it.Tolerance,
 		}
-		for i, c := range cells {
+		for i, value := range cells {
 			if i > 0 {
-				b.WriteByte(',')
+				builder.WriteByte(',')
 			}
-			b.WriteString(strings.ReplaceAll(strings.TrimSpace(c), "\n", " "))
+			builder.WriteString(strings.ReplaceAll(strings.TrimSpace(value), "\n", " "))
 		}
-		b.WriteByte('\n')
+		builder.WriteByte('\n')
 	}
-	return b.String()
+	return builder.String()
 }
 
 // BuildTemplate 构建导入模板文本（表头 + 示例行）。
@@ -159,43 +159,43 @@ func BuildTemplate() string {
 }
 
 // recipeCell 组装明细项的单元格值（用于导出/展示统一编码）。
-func recipeCell(v interface{}) string {
-	switch t := v.(type) {
+func recipeCell(value interface{}) string {
+	switch value2 := value.(type) {
 	case string:
-		return strings.TrimSpace(t)
+		return strings.TrimSpace(value2)
 	case bool:
-		return strconv.FormatBool(t)
+		return strconv.FormatBool(value2)
 	case int:
-		return strconv.Itoa(t)
+		return strconv.Itoa(value2)
 	case float64:
-		return strconv.FormatFloat(t, 'f', -1, 64)
+		return strconv.FormatFloat(value2, 'f', -1, 64)
 	case nil:
 		return ""
 	default:
-		return fmt.Sprintf("%v", t)
+		return fmt.Sprintf("%v", value2)
 	}
 }
 
 // writeFieldCell 将写入结果字段渲染为单元格文本。
-func writeFieldCell(f, v string) string { return f + "=" + strings.TrimSpace(v) }
+func writeFieldCell(text, text2 string) string { return text + "=" + strings.TrimSpace(text2) }
 
 // xlsxTemplate 生成 recipe 导入模板的 xlsx 字节（表头 + 示例行占位）。
 func xlsxTemplate() ([]byte, error) {
-	f := xlsx.NewFile()
-	sh, err := f.AddSheet("recipe")
+	value := xlsx.NewFile()
+	sh, err := value.AddSheet("recipe")
 	if err != nil {
 		return nil, err
 	}
 	row := sh.AddRow()
-	for _, c := range recipeImportColumns {
-		row.AddCell().SetString(c)
+	for _, value2 := range recipeImportColumns {
+		row.AddCell().SetString(value2)
 	}
 	r2 := sh.AddRow()
-	for _, c := range []string{"{{.DeviceKey}}", "{{.PointKey}}", "{{.DeviceName}}", "{{.DataName}}", "{{.Value}}", "{{.Verify}}", "{{.Tolerance}}"} {
-		r2.AddCell().SetString(c)
+	for _, value3 := range []string{"{{.DeviceKey}}", "{{.PointKey}}", "{{.DeviceName}}", "{{.DataName}}", "{{.Value}}", "{{.Verify}}", "{{.Tolerance}}"} {
+		r2.AddCell().SetString(value3)
 	}
 	buf := new(bytes.Buffer)
-	if err := f.Write(buf); err != nil {
+	if err := value.Write(buf); err != nil {
 		return nil, err
 	}
 	return buf.Bytes(), nil

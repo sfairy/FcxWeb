@@ -36,11 +36,11 @@ func dbBackupFile() string {
 
 // appFile 重新加载 app.conf（SetDbConfig 写回用）
 var appFile = func() *ini.File {
-	f, err := ini.Load(filepath.Join("conf", "app.conf"))
+	value, err := ini.Load(filepath.Join("conf", "app.conf"))
 	if err != nil {
 		return nil
 	}
-	return f
+	return value
 }()
 
 // getDbPath 返回当前 SQLite 数据库文件路径（未初始化时回退默认路径）
@@ -57,127 +57,127 @@ func getDbPath() string {
 }
 
 // DbBackUp 备份当前数据库到 data/db/backup
-func (c *DbOptController) DbBackUp() {
+func (dbOptController *DbOptController) DbBackUp() {
 	src := getDbPath()
 	if _, err := os.Stat(src); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	if err := os.MkdirAll(dbBackUpDir, 0o755); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	dst := dbBackupFile()
 	in, err := os.Open(src)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	defer in.Close()
 	out, err := os.Create(dst)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	defer out.Close()
 	if _, err = out.ReadFrom(in); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	if err = out.Sync(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": filepath.Base(dst)}
-	c.ServeJSON()
+	dbOptController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": filepath.Base(dst)}
+	dbOptController.ServeJSON()
 }
 
 // DbDown 下载指定备份文件（name 为空时下载最新备份）
-func (c *DbOptController) DbDown() {
-	name := c.GetString("name")
+func (dbOptController *DbOptController) DbDown() {
+	name := dbOptController.GetString("name")
 	entries, err := os.ReadDir(dbBackUpDir)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	var files []string
-	for _, e := range entries {
-		if !e.IsDir() && strings.HasSuffix(e.Name(), ".db") {
-			files = append(files, e.Name())
+	for _, value := range entries {
+		if !value.IsDir() && strings.HasSuffix(value.Name(), ".db") {
+			files = append(files, value.Name())
 		}
 	}
 	sort.Sort(sort.Reverse(sort.StringSlice(files)))
 	if name == "" {
 		if len(files) == 0 {
-			c.Data["json"] = map[string]interface{}{"code": 1, "msg": "无可用备份文件"}
-			c.ServeJSON()
+			dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": "无可用备份文件"}
+			dbOptController.ServeJSON()
 			return
 		}
 		name = files[0]
 	}
 	if strings.Contains(name, "/") || strings.Contains(name, "\\") || name != filepath.Base(name) {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "非法备份文件名"}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": "非法备份文件名"}
+		dbOptController.ServeJSON()
 		return
 	}
 	path := filepath.Join(dbBackUpDir, name)
 	if _, err := os.Stat(path); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
-	c.Ctx.Output.Header("Content-Disposition", "attachment; filename="+name)
-	c.Ctx.Output.Header("Content-Type", "application/octet-stream")
-	c.Ctx.Output.Download(name, path)
+	dbOptController.Ctx.Output.Header("Content-Disposition", "attachment; filename="+name)
+	dbOptController.Ctx.Output.Header("Content-Type", "application/octet-stream")
+	dbOptController.Ctx.Output.Download(name, path)
 }
 
 // DbRestore 用指定备份文件覆盖当前数据库（name 为空时还原最新备份）
-func (c *DbOptController) DbRestore() {
-	name := c.GetString("name")
+func (dbOptController *DbOptController) DbRestore() {
+	name := dbOptController.GetString("name")
 	if name == "" {
 		entries, err := os.ReadDir(dbBackUpDir)
 		if err != nil || len(entries) == 0 {
-			c.Data["json"] = map[string]interface{}{"code": 1, "msg": "无可用备份文件"}
-			c.ServeJSON()
+			dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": "无可用备份文件"}
+			dbOptController.ServeJSON()
 			return
 		}
 		var files []string
-		for _, e := range entries {
-			if !e.IsDir() && strings.HasSuffix(e.Name(), ".db") {
-				files = append(files, e.Name())
+		for _, value := range entries {
+			if !value.IsDir() && strings.HasSuffix(value.Name(), ".db") {
+				files = append(files, value.Name())
 			}
 		}
 		sort.Sort(sort.Reverse(sort.StringSlice(files)))
 		name = files[0]
 	}
 	if strings.Contains(name, "/") || strings.Contains(name, "\\") || name != filepath.Base(name) {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "非法备份文件名"}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": "非法备份文件名"}
+		dbOptController.ServeJSON()
 		return
 	}
 	src := filepath.Join(dbBackUpDir, name)
 	if _, err := os.Stat(src); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	// 覆盖前先把当前库另存为还原前备份，避免误操作不可恢复
 	dst := getDbPath()
 	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	if err := os.MkdirAll(dbBackUpDir, 0o755); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	snapshot := filepath.Join(dbBackUpDir,
@@ -191,34 +191,34 @@ func (c *DbOptController) DbRestore() {
 	}
 	in, err := os.Open(src)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	defer in.Close()
 	out, err := os.Create(dst)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	defer out.Close()
 	if _, err = out.ReadFrom(in); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	if err = out.Sync(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": name}
-	c.ServeJSON()
+	dbOptController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": name}
+	dbOptController.ServeJSON()
 }
 
 // GetBackUpList 列出全部备份文件（按时间倒序）
-func (c *DbOptController) GetBackUpList() {
+func (dbOptController *DbOptController) GetBackUpList() {
 	type backupItem struct {
 		Name    string    `json:"name"`
 		Size    int64     `json:"size"`
@@ -226,35 +226,35 @@ func (c *DbOptController) GetBackUpList() {
 	}
 	list := make([]backupItem, 0)
 	if entries, err := os.ReadDir(dbBackUpDir); err == nil {
-		for _, e := range entries {
-			if e.IsDir() || !strings.HasSuffix(e.Name(), ".db") {
+		for _, value := range entries {
+			if value.IsDir() || !strings.HasSuffix(value.Name(), ".db") {
 				continue
 			}
-			if info, err := e.Info(); err == nil {
-				list = append(list, backupItem{Name: e.Name(), Size: info.Size(), ModTime: info.ModTime()})
+			if info, err := value.Info(); err == nil {
+				list = append(list, backupItem{Name: value.Name(), Size: info.Size(), ModTime: info.ModTime()})
 			}
 		}
 	}
-	sort.Slice(list, func(i, j int) bool { return list[i].ModTime.After(list[j].ModTime) })
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list}
-	c.ServeJSON()
+	sort.Slice(list, func(i, count int) bool { return list[i].ModTime.After(list[count].ModTime) })
+	dbOptController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list}
+	dbOptController.ServeJSON()
 }
 
 // GetDbConfig 返回当前数据库配置（app.conf dbtype 及 mysql 参数）
-func (c *DbOptController) GetDbConfig() {
-	d := config.AppData()
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": map[string]interface{}{
-		"dbtype":      d.Dbtype,
-		"mysqlhost":   d.MysqlHost,
-		"mysqlport":   d.MysqlPort,
-		"mysqluser":   d.MysqlUser,
-		"mysqldbname": d.MysqlDbName,
+func (dbOptController *DbOptController) GetDbConfig() {
+	value := config.AppData()
+	dbOptController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": map[string]interface{}{
+		"dbtype":      value.Dbtype,
+		"mysqlhost":   value.MysqlHost,
+		"mysqlport":   value.MysqlPort,
+		"mysqluser":   value.MysqlUser,
+		"mysqldbname": value.MysqlDbName,
 	}}
-	c.ServeJSON()
+	dbOptController.ServeJSON()
 }
 
 // SetDbConfig 保存数据库配置到 app.conf
-func (c *DbOptController) SetDbConfig() {
+func (dbOptController *DbOptController) SetDbConfig() {
 	var params struct {
 		Dbtype      int    `json:"dbtype"`
 		MysqlHost   string `json:"mysqlhost"`
@@ -263,14 +263,14 @@ func (c *DbOptController) SetDbConfig() {
 		MysqlPwd    string `json:"mysqlpwd"`
 		MysqlDbName string `json:"mysqldbname"`
 	}
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &params); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := json.Unmarshal(dbOptController.Ctx.Input.RequestBody, &params); err != nil {
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	if params.Dbtype != 1 && params.Dbtype != 2 {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "dbtype 非法（1=sqlite 2=mysql）"}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": "dbtype 非法（1=sqlite 2=mysql）"}
+		dbOptController.ServeJSON()
 		return
 	}
 	setKey := func(key, val string) {
@@ -289,26 +289,26 @@ func (c *DbOptController) SetDbConfig() {
 	}
 	if appFile != nil {
 		if err := appFile.SaveTo(filepath.Join("conf", "app.conf")); err != nil {
-			c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-			c.ServeJSON()
+			dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+			dbOptController.ServeJSON()
 			return
 		}
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	dbOptController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	dbOptController.ServeJSON()
 }
 
 // GetTablesList 返回当前数据库全部表名
-func (c *DbOptController) GetTablesList() {
+func (dbOptController *DbOptController) GetTablesList() {
 	names, err := dbTableNames()
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dbOptController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dbOptController.ServeJSON()
 		return
 	}
 	// 原程序返回 {"code":null,"list":[...]}（历史契约 code 字段为空）
-	c.Data["json"] = map[string]interface{}{"code": nil, "list": names}
-	c.ServeJSON()
+	dbOptController.Data["json"] = map[string]interface{}{"code": nil, "list": names}
+	dbOptController.ServeJSON()
 }
 
 // dbTableNames 读取全部表名（导出 SQL 用）
@@ -327,7 +327,7 @@ func dbTableNames() ([]string, error) {
 
 // DbExport 将全部表数据按 SQLite CSV 转储格式导出到 writer。
 // 表名行形如 `.db,"table_name","col1","col2",...`，其后每行为一条记录（列序与表名行一致）。
-func DbExport(w *csv.Writer) error {
+func DbExport(writer *csv.Writer) error {
 	names, err := dbTableNames()
 	if err != nil {
 		return err
@@ -344,7 +344,7 @@ func DbExport(w *csv.Writer) error {
 		if len(cols) == 0 {
 			continue
 		}
-		if err := w.Write(append([]string{".db", name}, cols...)); err != nil {
+		if err := writer.Write(append([]string{".db", name}, cols...)); err != nil {
 			return err
 		}
 		rows, err := models.DB.Raw("SELECT * FROM " + strconv.Quote(name)).Rows()
@@ -362,10 +362,10 @@ func DbExport(w *csv.Writer) error {
 				return err
 			}
 			rec := make([]string, len(cols))
-			for i, v := range vals {
-				rec[i] = dbValueToString(v)
+			for i, value := range vals {
+				rec[i] = dbValueToString(value)
 			}
-			if err := w.Write(rec); err != nil {
+			if err := writer.Write(rec); err != nil {
 				rows.Close()
 				return err
 			}
@@ -405,24 +405,24 @@ func sqliteColumnNames(createSQL string) []string {
 }
 
 // dbValueToString 将查询结果值转为字符串
-func dbValueToString(v interface{}) string {
-	switch t := v.(type) {
+func dbValueToString(value interface{}) string {
+	switch value2 := value.(type) {
 	case nil:
 		return ""
 	case []byte:
-		return string(t)
+		return string(value2)
 	case string:
-		return t
+		return value2
 	case int64:
-		return strconv.FormatInt(t, 10)
+		return strconv.FormatInt(value2, 10)
 	case float64:
-		return strconv.FormatFloat(t, 'f', -1, 64)
+		return strconv.FormatFloat(value2, 'f', -1, 64)
 	case bool:
-		return strconv.FormatBool(t)
+		return strconv.FormatBool(value2)
 	case time.Time:
-		return t.Format("2006-01-02 15:04:05")
+		return value2.Format("2006-01-02 15:04:05")
 	default:
-		b, _ := json.Marshal(t)
-		return string(b)
+		payload, _ := json.Marshal(value2)
+		return string(payload)
 	}
 }

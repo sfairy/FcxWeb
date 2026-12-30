@@ -21,9 +21,9 @@ func ResolveVendorBin(baseDir, name string) string {
 		filepath.Join(baseDir, "..", "原项目", "vendorBin", name),
 		filepath.Join(baseDir, "..", "..", "原项目", "vendorBin", name),
 	)
-	for _, c := range candidates {
-		if st, err := os.Stat(c); err == nil && !st.IsDir() {
-			return c
+	for _, value := range candidates {
+		if st, err := os.Stat(value); err == nil && !st.IsDir() {
+			return value
 		}
 	}
 	return candidates[len(candidates)-1]
@@ -44,9 +44,9 @@ func ResolveYoloModelPath(baseDir, name string) string {
 		filepath.Join(baseDir, "..", "原项目", "yolomodels", name),
 		filepath.Join(baseDir, "..", "..", "原项目", "yolomodels", name),
 	)
-	for _, c := range candidates {
-		if st, err := os.Stat(c); err == nil && !st.IsDir() {
-			return c
+	for _, value := range candidates {
+		if st, err := os.Stat(value); err == nil && !st.IsDir() {
+			return value
 		}
 	}
 	return candidates[len(candidates)-1]

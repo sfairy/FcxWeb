@@ -35,28 +35,28 @@ func ResolveYoloModel(baseDir string) string {
 }
 
 // LetterboxI420 converts an I420 frame into a normalized NCHW float tensor.
-func LetterboxI420(i420 []byte, w, h, dstW, dstH int) []float32 {
-	if len(i420) < w*h || w <= 0 || h <= 0 || dstW <= 0 || dstH <= 0 {
+func LetterboxI420(i420 []byte, count, count2, dstW, dstH int) []float32 {
+	if len(i420) < count*count2 || count <= 0 || count2 <= 0 || dstW <= 0 || dstH <= 0 {
 		return nil
 	}
 	out := make([]float32, 3*dstW*dstH)
-	for y := 0; y < dstH; y++ {
-		sy := y * h / dstH
-		for x := 0; x < dstW; x++ {
-			sx := x * w / dstW
-			luma := i420[sy*w+sx]
-			uvIdx := w*h + (sy/2)*(w/2) + sx/2
-			u, v := byte(128), byte(128)
+	for number := 0; number < dstH; number++ {
+		sy := number * count2 / dstH
+		for number2 := 0; number2 < dstW; number2++ {
+			sx := number2 * count / dstW
+			luma := i420[sy*count+sx]
+			uvIdx := count*count2 + (sy/2)*(count/2) + sx/2
+			value, value2 := byte(128), byte(128)
 			if uvIdx < len(i420) {
-				u = i420[uvIdx]
+				value = i420[uvIdx]
 			}
-			if uvIdx+(w/2)*(h/2) < len(i420) {
-				v = i420[uvIdx+(w/2)*(h/2)]
+			if uvIdx+(count/2)*(count2/2) < len(i420) {
+				value2 = i420[uvIdx+(count/2)*(count2/2)]
 			}
-			rf := clamp01((float32(luma) + 1.402*(float32(v)-128)) / 255.0)
-			gf := clamp01((float32(luma) - 0.344136*(float32(u)-128) - 0.714136*(float32(v)-128)) / 255.0)
-			bf := clamp01((float32(luma) + 1.772*(float32(u)-128)) / 255.0)
-			idx := y*dstW + x
+			rf := clamp01((float32(luma) + 1.402*(float32(value2)-128)) / 255.0)
+			gf := clamp01((float32(luma) - 0.344136*(float32(value)-128) - 0.714136*(float32(value2)-128)) / 255.0)
+			bf := clamp01((float32(luma) + 1.772*(float32(value)-128)) / 255.0)
+			idx := number*dstW + number2
 			out[idx] = rf
 			out[dstW*dstH+idx] = gf
 			out[2*dstW*dstH+idx] = bf
@@ -65,25 +65,25 @@ func LetterboxI420(i420 []byte, w, h, dstW, dstH int) []float32 {
 	return out
 }
 
-func clamp01(v float32) float32 {
-	return float32(math.Max(0, math.Min(1, float64(v))))
+func clamp01(count float32) float32 {
+	return float32(math.Max(0, math.Min(1, float64(count))))
 }
 
 // QuantizeInt8Tensor is a helper used when exporting normalized tensors.
-func QuantizeInt8Tensor(t []float32) []byte {
-	b := make([]byte, len(t))
-	for i, v := range t {
-		b[i] = byte(int8(math.Round(float64(v * 127))))
+func QuantizeInt8Tensor(items []float32) []byte {
+	items2 := make([]byte, len(items))
+	for i, value := range items {
+		items2[i] = byte(int8(math.Round(float64(value * 127))))
 	}
-	return b
+	return items2
 }
 
 // DecodeFloat32Tensor reads little-endian float32 values from ORT output bytes.
-func DecodeFloat32Tensor(b []byte) []float32 {
-	n := len(b) / 4
-	out := make([]float32, n)
-	for i := 0; i < n; i++ {
-		out[i] = math.Float32frombits(binary.LittleEndian.Uint32(b[i*4:]))
+func DecodeFloat32Tensor(payload []byte) []float32 {
+	value := len(payload) / 4
+	out := make([]float32, value)
+	for i := 0; i < value; i++ {
+		out[i] = math.Float32frombits(binary.LittleEndian.Uint32(payload[i*4:]))
 	}
 	return out
 }

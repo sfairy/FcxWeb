@@ -21,7 +21,7 @@ import (
 	"ISMServer/middleware"
 )
 
-func getEnv(k string) string { return os.Getenv(k) }
+func getEnv(text string) string { return os.Getenv(text) }
 
 // db 懒加载的只读连接（ism.db）。
 var (
@@ -121,8 +121,8 @@ func apiPermission(ctx *bctx.Context) {
 // claimsOf 从请求解析 JWT 声明：优先 beego 上下文挂载，其次 authorization/token 头，
 // 最后 access_token 查询参数。解析失败或无令牌返回 nil。
 func claimsOf(ctx *bctx.Context) *middleware.MyClaims {
-	if c := middleware.GetClaims(ctx.Request); c != nil {
-		return c
+	if value := middleware.GetClaims(ctx.Request); value != nil {
+		return value
 	}
 	if tok := middleware.JwtToken(ctx); tok != "" {
 		if parsed, err := middleware.ParseToken(tok); err == nil {
@@ -161,11 +161,11 @@ func checkUserProjectAccess(ctx *bctx.Context, claims *middleware.MyClaims) bool
 
 // configBoolSafe 读取布尔配置（环境变量覆盖优先），解析失败返回默认值。
 func configBoolSafe(key string, def bool) bool {
-	v := strings.TrimSpace(getEnv(key))
-	if v == "" {
+	text := strings.TrimSpace(getEnv(key))
+	if text == "" {
 		return def
 	}
-	switch strings.ToLower(v) {
+	switch strings.ToLower(text) {
 	case "1", "true", "yes", "on":
 		return true
 	case "0", "false", "no", "off":
@@ -180,8 +180,8 @@ func configBoolSafe(key string, def bool) bool {
 func findCustomAPI(path string) (controller, action string) {
 	segs := strings.Split(strings.Trim(path, "/"), "/")
 	for i := len(segs) - 1; i >= 0; i-- {
-		if c, ok := customAPIs[segs[i]]; ok {
-			return c, actionFromSegments(segs, i+1)
+		if item, ok := customAPIs[segs[i]]; ok {
+			return item, actionFromSegments(segs, i+1)
 		}
 	}
 	return "", ""
@@ -203,10 +203,10 @@ func getAPIPermission(role string) rolePermission {
 	}
 	cacheKey := strings.ToLower(role)
 	roleMu.RLock()
-	e, ok := roleCache[cacheKey]
+	item, ok := roleCache[cacheKey]
 	roleMu.RUnlock()
-	if ok && time.Since(e.storedAt) < roleTTL {
-		return e.perm
+	if ok && time.Since(item.storedAt) < roleTTL {
+		return item.perm
 	}
 	perm := loadRolePermission(role)
 	roleMu.Lock()
@@ -240,9 +240,9 @@ func parseRolePermission(raw string) rolePermission {
 		return out
 	}
 	if strings.HasPrefix(raw, "{") {
-		var m map[string][]string
-		if json.Unmarshal([]byte(raw), &m) == nil {
-			for ctrl, ops := range m {
+		var mapping map[string][]string
+		if json.Unmarshal([]byte(raw), &mapping) == nil {
+			for ctrl, ops := range mapping {
 				out[ctrl] = normalizeOperations(ops)
 			}
 			return out
@@ -288,10 +288,10 @@ func hasAPIOperationPermission(perm rolePermission, controller, action, path str
 	ops, ok := perm[controller]
 	if !ok {
 		// 权限表未覆盖的控制器：尝试自定义 API 表
-		if c, a := findCustomAPI(path); c != "" {
-			if cops, found := perm[strings.ToLower(c)]; found {
+		if value, value2 := findCustomAPI(path); value != "" {
+			if cops, found := perm[strings.ToLower(value)]; found {
 				ops, ok = cops, true
-				controller, action = c, a
+				controller, action = value, value2
 			}
 		}
 	}
@@ -338,25 +338,25 @@ func hasOperation(ops []string, action string) bool { return hasAnyOperation(ops
 
 // inferOperationFromAction 从 PascalCase action 名推断 CRUD 操作类别。
 func inferOperationFromAction(action string) string {
-	a := strings.ToLower(strings.TrimSpace(action))
-	if a == "" {
+	text := strings.ToLower(strings.TrimSpace(action))
+	if text == "" {
 		return ""
 	}
 	switch {
-	case strings.Contains(a, "del") || strings.Contains(a, "remove") || strings.Contains(a, "clear"):
+	case strings.Contains(text, "del") || strings.Contains(text, "remove") || strings.Contains(text, "clear"):
 		return "delete"
-	case strings.Contains(a, "add") || strings.Contains(a, "create") || strings.Contains(a, "insert") ||
-		strings.Contains(a, "copy") || strings.Contains(a, "import") || strings.Contains(a, "upload"):
+	case strings.Contains(text, "add") || strings.Contains(text, "create") || strings.Contains(text, "insert") ||
+		strings.Contains(text, "copy") || strings.Contains(text, "import") || strings.Contains(text, "upload"):
 		return "add"
-	case strings.Contains(a, "edit") || strings.Contains(a, "update") || strings.Contains(a, "modify") ||
-		strings.Contains(a, "save") || strings.Contains(a, "set") || strings.Contains(a, "enable") ||
-		strings.Contains(a, "disable") || strings.Contains(a, "start") || strings.Contains(a, "stop") ||
-		strings.Contains(a, "switch") || strings.Contains(a, "restore") || strings.Contains(a, "reset"):
+	case strings.Contains(text, "edit") || strings.Contains(text, "update") || strings.Contains(text, "modify") ||
+		strings.Contains(text, "save") || strings.Contains(text, "set") || strings.Contains(text, "enable") ||
+		strings.Contains(text, "disable") || strings.Contains(text, "start") || strings.Contains(text, "stop") ||
+		strings.Contains(text, "switch") || strings.Contains(text, "restore") || strings.Contains(text, "reset"):
 		return "edit"
-	case strings.Contains(a, "list") || strings.Contains(a, "get") || strings.Contains(a, "query") ||
-		strings.Contains(a, "view") || strings.Contains(a, "read") || strings.Contains(a, "status") ||
-		strings.Contains(a, "info") || strings.Contains(a, "count") || strings.Contains(a, "export") ||
-		strings.Contains(a, "download"):
+	case strings.Contains(text, "list") || strings.Contains(text, "get") || strings.Contains(text, "query") ||
+		strings.Contains(text, "view") || strings.Contains(text, "read") || strings.Contains(text, "status") ||
+		strings.Contains(text, "info") || strings.Contains(text, "count") || strings.Contains(text, "export") ||
+		strings.Contains(text, "download"):
 		return "view"
 	}
 	return ""
@@ -366,21 +366,21 @@ func inferOperationFromAction(action string) string {
 // 规则：路径含 add/create/import → add；del/delete/remove → delete；edit/update/modify/save → edit；
 // list/get/query/status → view；其余返回空。
 func inferOperationFromPath(path string) string {
-	p := strings.ToLower(path)
+	text := strings.ToLower(path)
 	switch {
-	case strings.Contains(p, "del") || strings.Contains(p, "delete") || strings.Contains(p, "remove") || strings.Contains(p, "clear"):
+	case strings.Contains(text, "del") || strings.Contains(text, "delete") || strings.Contains(text, "remove") || strings.Contains(text, "clear"):
 		return "delete"
-	case strings.Contains(p, "add") || strings.Contains(p, "create") || strings.Contains(p, "insert") ||
-		strings.Contains(p, "import") || strings.Contains(p, "copy") || strings.Contains(p, "upload"):
+	case strings.Contains(text, "add") || strings.Contains(text, "create") || strings.Contains(text, "insert") ||
+		strings.Contains(text, "import") || strings.Contains(text, "copy") || strings.Contains(text, "upload"):
 		return "add"
-	case strings.Contains(p, "edit") || strings.Contains(p, "update") || strings.Contains(p, "modify") ||
-		strings.Contains(p, "save") || strings.Contains(p, "set") || strings.Contains(p, "enable") ||
-		strings.Contains(p, "disable") || strings.Contains(p, "start") || strings.Contains(p, "stop") ||
-		strings.Contains(p, "switch") || strings.Contains(p, "restore") || strings.Contains(p, "reset"):
+	case strings.Contains(text, "edit") || strings.Contains(text, "update") || strings.Contains(text, "modify") ||
+		strings.Contains(text, "save") || strings.Contains(text, "set") || strings.Contains(text, "enable") ||
+		strings.Contains(text, "disable") || strings.Contains(text, "start") || strings.Contains(text, "stop") ||
+		strings.Contains(text, "switch") || strings.Contains(text, "restore") || strings.Contains(text, "reset"):
 		return "edit"
-	case strings.Contains(p, "list") || strings.Contains(p, "get") || strings.Contains(p, "query") ||
-		strings.Contains(p, "view") || strings.Contains(p, "read") || strings.Contains(p, "status") ||
-		strings.Contains(p, "info") || strings.Contains(p, "count"):
+	case strings.Contains(text, "list") || strings.Contains(text, "get") || strings.Contains(text, "query") ||
+		strings.Contains(text, "view") || strings.Contains(text, "read") || strings.Contains(text, "status") ||
+		strings.Contains(text, "info") || strings.Contains(text, "count"):
 		return "view"
 	}
 	return ""
@@ -408,8 +408,8 @@ func isWebSocketUpgradeRoute(uri string) bool {
 	if i := strings.IndexByte(path, '?'); i >= 0 {
 		path = path[:i]
 	}
-	for _, p := range wsUpgradeRoutes {
-		if strings.HasPrefix(path, p) {
+	for _, value := range wsUpgradeRoutes {
+		if strings.HasPrefix(path, value) {
 			return true
 		}
 	}
@@ -441,15 +441,15 @@ func writeNotWebSocketProtocol(ctx *bctx.Context) {
 }
 
 // isWebSocketUpgrade 判定请求是否为合法的 WebSocket 握手请求。
-func isWebSocketUpgrade(r *http.Request) bool {
-	if r == nil {
+func isWebSocketUpgrade(request *http.Request) bool {
+	if request == nil {
 		return false
 	}
-	if !strings.EqualFold(strings.TrimSpace(r.Header.Get("Upgrade")), "websocket") {
+	if !strings.EqualFold(strings.TrimSpace(request.Header.Get("Upgrade")), "websocket") {
 		return false
 	}
-	for _, v := range strings.Split(r.Header.Get("Connection"), ",") {
-		if strings.EqualFold(strings.TrimSpace(v), "upgrade") {
+	for _, value := range strings.Split(request.Header.Get("Connection"), ",") {
+		if strings.EqualFold(strings.TrimSpace(value), "upgrade") {
 			return true
 		}
 	}
@@ -467,8 +467,8 @@ func rejectNoRight(ctx *bctx.Context, msg string) {
 
 // isPublicAPI 白名单路径。
 func isPublicAPI(path string) bool {
-	for _, p := range publicAPIs {
-		if strings.HasPrefix(path, p) {
+	for _, value := range publicAPIs {
+		if strings.HasPrefix(path, value) {
 			return true
 		}
 	}
@@ -542,13 +542,13 @@ var anonAPIsAnyMethod = []string{
 
 // isAnonymousAPI 判定路径在当前方法下是否属于免会话白名单。
 func isAnonymousAPI(path string) bool {
-	for _, p := range anonAPIs {
-		if strings.HasPrefix(path, p) {
+	for _, value := range anonAPIs {
+		if strings.HasPrefix(path, value) {
 			return true
 		}
 	}
-	for _, p := range anonAPIsAnyMethod {
-		if strings.HasPrefix(path, p) {
+	for _, value2 := range anonAPIsAnyMethod {
+		if strings.HasPrefix(path, value2) {
 			return true
 		}
 	}

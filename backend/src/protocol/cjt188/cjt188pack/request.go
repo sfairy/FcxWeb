@@ -25,19 +25,19 @@ const (
 // WithSerialConfig 为 RTU/TCP 客户端提供者的串口配置选项函数：
 // 以串口参数配置一个提供 SetSerialConfig 的客户端。
 func WithSerialConfig(cfg *serialConfig) func(interface{}) error {
-	return func(p interface{}) error {
+	return func(value interface{}) error {
 		if cfg == nil {
 			return errors.New("cjt188: nil serial config")
 		}
-		switch v := p.(type) {
+		switch value2 := value.(type) {
 		case *RTUClientProvider:
-			v.SetSerialConfig(cfg)
+			value2.SetSerialConfig(cfg)
 			return nil
 		case *CJT188TCPClientProvider:
-			v.SetSerialConfig(cfg)
+			value2.SetSerialConfig(cfg)
 			return nil
 		case *Dlt645TCPServerProvider:
-			v.SetSerialConfig(cfg)
+			value2.SetSerialConfig(cfg)
 			return nil
 		}
 		return errors.New("cjt188: provider does not support serial config")
@@ -63,14 +63,14 @@ func ReadRequest(addr [cjt188AddrLen]byte, ids []DataIdentifier) (*Protocol, err
 		return nil, errors.New("cjt188: empty data identifier list")
 	}
 	req := &ReadRequestData{IDs: ids}
-	p := NewProtocol(addr, cjt188CtrlRead, req.Encode())
-	return p, nil
+	value := NewProtocol(addr, cjt188CtrlRead, req.Encode())
+	return value, nil
 }
 
 // ReadRequestWithBlock 组装读请求并阻塞等待应答，直到 deadline 到期：
 // 在 RTU 客户端上发送请求帧并读取响应帧；连接不可用或超时可恢复时持续重试。
-func ReadRequestWithBlock(p *RTUClientProvider, addr [cjt188AddrLen]byte, ids []DataIdentifier, deadline time.Time) (*Protocol, error) {
-	if p == nil {
+func ReadRequestWithBlock(rTUClientProvider *RTUClientProvider, addr [cjt188AddrLen]byte, ids []DataIdentifier, deadline time.Time) (*Protocol, error) {
+	if rTUClientProvider == nil {
 		return nil, errNotConnected
 	}
 	req, err := ReadRequest(addr, ids)
@@ -78,13 +78,13 @@ func ReadRequestWithBlock(p *RTUClientProvider, addr [cjt188AddrLen]byte, ids []
 		return nil, err
 	}
 	for time.Now().Before(deadline) {
-		if !p.IsConnected() {
-			if err := p.Connect(); err != nil {
+		if !rTUClientProvider.IsConnected() {
+			if err := rTUClientProvider.Connect(); err != nil {
 				time.Sleep(50 * time.Millisecond)
 				continue
 			}
 		}
-		raw, err := p.SendAndRead(req)
+		raw, err := rTUClientProvider.SendAndRead(req)
 		if err != nil {
 			time.Sleep(50 * time.Millisecond)
 			continue
@@ -118,16 +118,16 @@ func WriteWithOffSet(addr [cjt188AddrLen]byte, di DataIdentifier, off byte, valu
 // DecodeControl 解码 1 字节控制码：
 // bit7 方向（1=中心->表），bit6 启动标志，低 6 位功能码。
 func DecodeControl(ctrl byte) (*Control, error) {
-	c := &Control{
+	control := &Control{
 		Code:    ctrl & 0x3F,
 		Started: ctrl&cjt188StartFlag != 0,
 	}
 	if ctrl&0x80 != 0 {
-		c.Dir = cjt188DirToCenter
-		return c, nil
+		control.Dir = cjt188DirToCenter
+		return control, nil
 	}
-	c.Dir = cjt188DirToMeter
-	return c, nil
+	control.Dir = cjt188DirToMeter
+	return control, nil
 }
 
 // Handler 为 CJT188 请求分发处理函数：
@@ -137,26 +137,26 @@ func Handler(frame []byte, respond func([]byte) error) error {
 	if err := validateCjt188Request(frame); err != nil {
 		return err
 	}
-	p, err := decodeProtocolFrame(frame)
+	value, err := decodeProtocolFrame(frame)
 	if err != nil {
 		return err
 	}
-	c, err := DecodeControl(p.Ctrl)
+	value2, err := DecodeControl(value.Ctrl)
 	if err != nil {
 		return err
 	}
-	switch c.Code {
+	switch value2.Code {
 	case cjt188CtrlRead:
 		// 读数据：回读数据应答（控制码 0x81，空数据域）
-		resp := NewProtocol(p.Addr, cjt188DirToCenter|cjt188CtrlRead, nil)
+		resp := NewProtocol(value.Addr, cjt188DirToCenter|cjt188CtrlRead, nil)
 		return respond(resp.Encode())
 	case cjt188CtrlWrite:
 		// 写数据：回写应答（控制码 0x02）
-		resp := NewProtocol(p.Addr, cjt188DirToCenter|cjt188CtrlWriteAck, nil)
+		resp := NewProtocol(value.Addr, cjt188DirToCenter|cjt188CtrlWriteAck, nil)
 		return respond(resp.Encode())
 	default:
 		// 其余控制码：异常应答
-		resp := NewProtocol(p.Addr, cjt188DirToCenter|cjt188CtrlException, nil)
+		resp := NewProtocol(value.Addr, cjt188DirToCenter|cjt188CtrlException, nil)
 		return respond(resp.Encode())
 	}
 }

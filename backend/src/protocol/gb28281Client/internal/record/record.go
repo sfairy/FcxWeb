@@ -54,17 +54,17 @@ func (ix *Index) reload() {
 	ix.mu.Lock()
 	defer ix.mu.Unlock()
 	ix.files = map[string]recordQuery{}
-	for _, e := range entries {
-		if e.IsDir() || !strings.HasSuffix(strings.ToLower(e.Name()), ".mp4") {
+	for _, value := range entries {
+		if value.IsDir() || !strings.HasSuffix(strings.ToLower(value.Name()), ".mp4") {
 			continue
 		}
-		name := ix.nameToGB(e.Name())
-		info, err := e.Info()
+		name := ix.nameToGB(value.Name())
+		info, err := value.Info()
 		if err != nil {
 			continue
 		}
 		start := info.ModTime().Add(-time.Minute)
-		ix.files[name] = recordQuery{Name: name, Path: filepath.Join(ix.root, e.Name()), Start: start, Stop: info.ModTime()}
+		ix.files[name] = recordQuery{Name: name, Path: filepath.Join(ix.root, value.Name()), Start: start, Stop: info.ModTime()}
 	}
 }
 
@@ -72,9 +72,9 @@ func (ix *Index) reload() {
 func (ix *Index) nameToGB(name string) string {
 	base := strings.TrimSuffix(name, filepath.Ext(name))
 	var digits strings.Builder
-	for _, r := range base {
-		if r >= '0' && r <= '9' {
-			digits.WriteRune(r)
+	for _, value := range base {
+		if value >= '0' && value <= '9' {
+			digits.WriteRune(value)
 		}
 		if digits.Len() >= 14 {
 			break
@@ -104,45 +104,45 @@ func (ix *Index) Query(start, stop time.Time) []string {
 }
 
 // ContentType 返回该录像记录的 MIME 内容类型。
-func (q *recordQuery) ContentType() string {
-	if q == nil {
+func (recordQuery2 *recordQuery) ContentType() string {
+	if recordQuery2 == nil {
 		return ""
 	}
 	return "video/mp4"
 }
 
 // Data 读取录像文件的原始字节内容。
-func (q *recordQuery) Data() ([]byte, error) {
-	if q == nil || q.Path == "" {
+func (recordQuery2 *recordQuery) Data() ([]byte, error) {
+	if recordQuery2 == nil || recordQuery2.Path == "" {
 		return nil, os.ErrInvalid
 	}
-	return os.ReadFile(q.Path)
+	return os.ReadFile(recordQuery2.Path)
 }
 
 // ContentType 返回该查询响应的 MIME 内容类型。
-func (r *recordResponse) ContentType() string {
-	if r == nil {
+func (recordResponse2 *recordResponse) ContentType() string {
+	if recordResponse2 == nil {
 		return ""
 	}
 	return "application/xml"
 }
 
 // Data 返回该查询响应的原始字节（序列化后的 XML 描述）。
-func (r *recordResponse) Data() ([]byte, error) {
-	if r == nil {
+func (recordResponse2 *recordResponse) Data() ([]byte, error) {
+	if recordResponse2 == nil {
 		return nil, os.ErrInvalid
 	}
-	var b strings.Builder
-	b.WriteString("<Response><Item_Num>")
-	b.WriteString(strconv.Itoa(r.Count))
-	b.WriteString("</Item_Num>")
-	for _, name := range r.Records {
-		b.WriteString("<Item>")
-		b.WriteString(name)
-		b.WriteString("</Item>")
+	var builder strings.Builder
+	builder.WriteString("<Response><Item_Num>")
+	builder.WriteString(strconv.Itoa(recordResponse2.Count))
+	builder.WriteString("</Item_Num>")
+	for _, name := range recordResponse2.Records {
+		builder.WriteString("<Item>")
+		builder.WriteString(name)
+		builder.WriteString("</Item>")
 	}
-	b.WriteString("</Response>")
-	return []byte(b.String()), nil
+	builder.WriteString("</Response>")
+	return []byte(builder.String()), nil
 }
 
 // MakeRecordInfoResponse 按时间范围构造 GB28181 RecordInfo 查询响应。
@@ -176,17 +176,17 @@ func ParsePlaybackControl(body string) (action string, scale float64, offsetSeco
 	scale = 1.0
 	if i := strings.Index(lower, "scale>"); i >= 0 {
 		rest := body[i+len("scale>"):]
-		if j := strings.Index(rest, "<"); j >= 0 {
-			if v, e := strconv.ParseFloat(strings.TrimSpace(rest[:j]), 64); e == nil && v > 0 {
-				scale = v
+		if value := strings.Index(rest, "<"); value >= 0 {
+			if number, number2 := strconv.ParseFloat(strings.TrimSpace(rest[:value]), 64); number2 == nil && number > 0 {
+				scale = number
 			}
 		}
 	}
 	if i := strings.Index(lower, "seek>"); i >= 0 {
 		rest := body[i+len("seek>"):]
-		if j := strings.Index(rest, "<"); j >= 0 {
-			if v, e := strconv.Atoi(strings.TrimSpace(rest[:j])); e == nil {
-				offsetSeconds = v
+		if value2 := strings.Index(rest, "<"); value2 >= 0 {
+			if number3, number4 := strconv.Atoi(strings.TrimSpace(rest[:value2])); number4 == nil {
+				offsetSeconds = number3
 			}
 		}
 	}
@@ -223,11 +223,11 @@ func extractTag(body, tag string) string {
 		return ""
 	}
 	rest := body[i+len(open):]
-	j := strings.Index(rest, "</"+tag+">")
-	if j < 0 {
+	value := strings.Index(rest, "</"+tag+">")
+	if value < 0 {
 		return ""
 	}
-	return strings.TrimSpace(rest[:j])
+	return strings.TrimSpace(rest[:value])
 }
 
 // isCompleteMP4 检查 MP4 文件头（ftyp）与文件尾（mvex/mdat 等）是否完整。
@@ -240,8 +240,8 @@ func isCompleteMP4(data []byte) bool {
 	}
 	// 末尾 8 字节内应能匹配一个 box 类型或非全零数据
 	tail := data[len(data)-min(len(data), 32):]
-	for _, b := range tail {
-		if b != 0 {
+	for _, value := range tail {
+		if value != 0 {
 			return true
 		}
 	}
@@ -249,23 +249,23 @@ func isCompleteMP4(data []byte) bool {
 }
 
 // isoTime 将时间格式化为 GB28181 ISO8601 时间串。
-func isoTime(t time.Time) string {
-	if t.IsZero() {
+func isoTime(timestamp time.Time) string {
+	if timestamp.IsZero() {
 		return ""
 	}
-	return t.Format("2006-01-02T15:04:05")
+	return timestamp.Format("2006-01-02T15:04:05")
 }
 
 // normalize 归一化 GB28181 时间文本（去空白、横杠/斜杠替换为 T）。
-func normalize(s string) string {
-	s = strings.TrimSpace(s)
-	s = strings.ReplaceAll(s, "/", "-")
-	if strings.Contains(s, " ") && !strings.Contains(s, "T") {
-		s = strings.Replace(s, " ", "T", 1)
+func normalize(text string) string {
+	text = strings.TrimSpace(text)
+	text = strings.ReplaceAll(text, "/", "-")
+	if strings.Contains(text, " ") && !strings.Contains(text, "T") {
+		text = strings.Replace(text, " ", "T", 1)
 	}
-	s = strings.TrimSuffix(s, "Z")
-	if len(s) > 19 {
-		s = s[:19]
+	text = strings.TrimSuffix(text, "Z")
+	if len(text) > 19 {
+		text = text[:19]
 	}
-	return s
+	return text
 }

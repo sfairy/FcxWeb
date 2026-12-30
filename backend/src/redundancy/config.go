@@ -50,64 +50,64 @@ func init() {
 }
 
 // defaultInt 取整型缺省值（v<=0 时返回 def）
-func defaultInt(v, def int) int {
-	if v <= 0 {
+func defaultInt(count, def int) int {
+	if count <= 0 {
 		return def
 	}
-	return v
+	return count
 }
 
 // defaultString 取字符串缺省值（v 为空时返回 def）
-func defaultString(v, def string) string {
-	if strings.TrimSpace(v) == "" {
+func defaultString(text, def string) string {
+	if strings.TrimSpace(text) == "" {
 		return def
 	}
-	return strings.TrimSpace(v)
+	return strings.TrimSpace(text)
 }
 
 // normalizeConfig 归一化配置：填充缺省值、规范角色、剔除非法值。
-func normalizeConfig(c *Config) {
-	if c == nil {
+func normalizeConfig(config *Config) {
+	if config == nil {
 		return
 	}
-	c.NodeID = defaultString(c.NodeID, "ism-node-1")
-	c.PeerNodeID = defaultString(c.PeerNodeID, "ism-node-2")
-	c.PeerAddr = strings.TrimSpace(c.PeerAddr)
-	c.PreferredRole = strings.ToLower(strings.TrimSpace(c.PreferredRole))
-	if c.PreferredRole != RolePrimary && c.PreferredRole != RoleSecondary {
-		c.PreferredRole = RolePrimary
+	config.NodeID = defaultString(config.NodeID, "ism-node-1")
+	config.PeerNodeID = defaultString(config.PeerNodeID, "ism-node-2")
+	config.PeerAddr = strings.TrimSpace(config.PeerAddr)
+	config.PreferredRole = strings.ToLower(strings.TrimSpace(config.PreferredRole))
+	if config.PreferredRole != RolePrimary && config.PreferredRole != RoleSecondary {
+		config.PreferredRole = RolePrimary
 	}
-	c.HeartbeatIntervalMs = defaultInt(c.HeartbeatIntervalMs, 3000)
-	c.HeartbeatTimeoutMs = defaultInt(c.HeartbeatTimeoutMs, 10000)
-	c.TakeoverDelayMs = defaultInt(c.TakeoverDelayMs, 5000)
+	config.HeartbeatIntervalMs = defaultInt(config.HeartbeatIntervalMs, 3000)
+	config.HeartbeatTimeoutMs = defaultInt(config.HeartbeatTimeoutMs, 10000)
+	config.TakeoverDelayMs = defaultInt(config.TakeoverDelayMs, 5000)
 	// 超时阈值必须大于心跳间隔，否则永远判定失联
-	if c.HeartbeatTimeoutMs <= c.HeartbeatIntervalMs {
-		c.HeartbeatTimeoutMs = c.HeartbeatIntervalMs * 3
+	if config.HeartbeatTimeoutMs <= config.HeartbeatIntervalMs {
+		config.HeartbeatTimeoutMs = config.HeartbeatIntervalMs * 3
 	}
 }
 
 // Validate 校验配置合法性。
-func (c *Config) Validate() error {
-	if c == nil {
+func (config *Config) Validate() error {
+	if config == nil {
 		return fmt.Errorf("redundancy: 配置为空")
 	}
-	if strings.TrimSpace(c.NodeID) == "" {
+	if strings.TrimSpace(config.NodeID) == "" {
 		return fmt.Errorf("redundancy: node_id 不能为空")
 	}
-	if c.Enabled && strings.TrimSpace(c.PeerAddr) == "" {
+	if config.Enabled && strings.TrimSpace(config.PeerAddr) == "" {
 		return fmt.Errorf("redundancy: 启用冗余时 peer_addr 不能为空")
 	}
-	if strings.EqualFold(c.NodeID, c.PeerNodeID) && c.Enabled {
+	if strings.EqualFold(config.NodeID, config.PeerNodeID) && config.Enabled {
 		return fmt.Errorf("redundancy: node_id 与 peer_node_id 不能相同")
 	}
-	role := strings.ToLower(strings.TrimSpace(c.PreferredRole))
+	role := strings.ToLower(strings.TrimSpace(config.PreferredRole))
 	if role != RolePrimary && role != RoleSecondary {
-		return fmt.Errorf("redundancy: preferred_role 非法: %q", c.PreferredRole)
+		return fmt.Errorf("redundancy: preferred_role 非法: %q", config.PreferredRole)
 	}
-	if c.HeartbeatIntervalMs <= 0 {
+	if config.HeartbeatIntervalMs <= 0 {
 		return fmt.Errorf("redundancy: heartbeat_interval_ms 必须为正数")
 	}
-	if c.HeartbeatTimeoutMs < c.HeartbeatIntervalMs {
+	if config.HeartbeatTimeoutMs < config.HeartbeatIntervalMs {
 		return fmt.Errorf("redundancy: heartbeat_timeout_ms 不能小于 heartbeat_interval_ms")
 	}
 	return nil
@@ -115,19 +115,19 @@ func (c *Config) Validate() error {
 
 // LoadConfig 从 conf/app.conf 的 [redundancy] 段读取冗余配置，缺省段不存在时返回默认配置。
 func LoadConfig() Config {
-	var c Config
+	var config Config
 	cfg, err := ini.Load(configPath())
 	if err == nil {
 		sec := cfg.Section(redundancyConfSection)
-		_ = sec.MapTo(&c)
+		_ = sec.MapTo(&config)
 	}
-	normalizeConfig(&c)
-	return c
+	normalizeConfig(&config)
+	return config
 }
 
 // SaveConfig 将冗余配置持久化到 conf/app.conf 的 [redundancy] 段。
-func SaveConfig(c Config) error {
-	normalizeConfig(&c)
+func SaveConfig(config Config) error {
+	normalizeConfig(&config)
 	path := configPath()
 	cfg, err := ini.Load(path)
 	if err != nil {
@@ -138,15 +138,15 @@ func SaveConfig(c Config) error {
 		// 段已存在时 ini 会返回错误，取既有段即可
 		sec = cfg.Section(redundancyConfSection)
 	}
-	sec.Key("enabled").MustBool(c.Enabled)
-	sec.Key("node_id").SetValue(c.NodeID)
-	sec.Key("peer_node_id").SetValue(c.PeerNodeID)
-	sec.Key("peer_addr").SetValue(c.PeerAddr)
-	sec.Key("preferred_role").SetValue(c.PreferredRole)
-	sec.Key("heartbeat_interval_ms").SetValue(fmt.Sprintf("%d", c.HeartbeatIntervalMs))
-	sec.Key("heartbeat_timeout_ms").SetValue(fmt.Sprintf("%d", c.HeartbeatTimeoutMs))
-	sec.Key("takeover_delay_ms").SetValue(fmt.Sprintf("%d", c.TakeoverDelayMs))
-	sec.Key("allow_takeover").MustBool(c.AllowTakeover)
+	sec.Key("enabled").MustBool(config.Enabled)
+	sec.Key("node_id").SetValue(config.NodeID)
+	sec.Key("peer_node_id").SetValue(config.PeerNodeID)
+	sec.Key("peer_addr").SetValue(config.PeerAddr)
+	sec.Key("preferred_role").SetValue(config.PreferredRole)
+	sec.Key("heartbeat_interval_ms").SetValue(fmt.Sprintf("%d", config.HeartbeatIntervalMs))
+	sec.Key("heartbeat_timeout_ms").SetValue(fmt.Sprintf("%d", config.HeartbeatTimeoutMs))
+	sec.Key("takeover_delay_ms").SetValue(fmt.Sprintf("%d", config.TakeoverDelayMs))
+	sec.Key("allow_takeover").MustBool(config.AllowTakeover)
 	return cfg.SaveTo(path)
 }
 
@@ -154,28 +154,28 @@ func SaveConfig(c Config) error {
 func configPath() string { return "conf/app.conf" }
 
 // heartbeatTimeout 返回心跳超时时长
-func (c Config) heartbeatTimeout() time.Duration {
-	return time.Duration(c.HeartbeatTimeoutMs) * time.Millisecond
+func (config Config) heartbeatTimeout() time.Duration {
+	return time.Duration(config.HeartbeatTimeoutMs) * time.Millisecond
 }
 
 // takeoverBlocked 判断是否因“未确认/不支持”导致不允许抢占。
-func (c Config) takeoverBlocked() bool {
+func (config Config) takeoverBlocked() bool {
 	// 未开启冗余、未显式允许抢占、或配置非法时不允许抢占
-	if !c.Enabled || !c.AllowTakeover {
+	if !config.Enabled || !config.AllowTakeover {
 		return true
 	}
-	return c.Validate() != nil
+	return config.Validate() != nil
 }
 
 // takeoverBlockedUnsupported 兼容二进制中 takeover_blocked_unconfirmedunsupported 语义：
 // 配置未确认（校验失败）或不支持抢占（未开启冗余/未授权）时返回 true。
-func takeoverBlockedUnconfirmedUnsupported(c *Config) bool {
-	if c == nil {
+func takeoverBlockedUnconfirmedUnsupported(config *Config) bool {
+	if config == nil {
 		return true
 	}
-	if c.takeoverBlocked() {
+	if config.takeoverBlocked() {
 		return true
 	}
 	// 未配置对端时无法确认对端状态，同样阻止抢占
-	return strings.TrimSpace(c.PeerAddr) == ""
+	return strings.TrimSpace(config.PeerAddr) == ""
 }

@@ -28,8 +28,8 @@ type stdLogProvider struct {
 }
 
 // Log 输出一行日志。
-func (p *stdLogProvider) Log(level byte, format string, args ...interface{}) {
-	_, _ = io.WriteString(p.w, prefixFor(level)+fmt.Sprintf(format, args...)+"\n")
+func (stdLogProvider2 *stdLogProvider) Log(level byte, format string, args ...interface{}) {
+	_, _ = io.WriteString(stdLogProvider2.w, prefixFor(level)+fmt.Sprintf(format, args...)+"\n")
 }
 
 // prefixFor 返回级别前缀。
@@ -52,40 +52,40 @@ type logger struct {
 }
 
 // LogMode 返回当前日志级别。
-func (l *logger) LogMode() byte {
-	l.mu.Lock()
-	defer l.mu.Unlock()
-	return l.mode
+func (logger2 *logger) LogMode() byte {
+	logger2.mu.Lock()
+	defer logger2.mu.Unlock()
+	return logger2.mode
 }
 
 // SetLogProvider 更换日志后端并生效级别。
-func (l *logger) SetLogProvider(p LogProvider, mode byte) {
-	l.mu.Lock()
-	defer l.mu.Unlock()
-	l.provider = p
-	l.mode = mode
+func (logger2 *logger) SetLogProvider(logProvider LogProvider, mode byte) {
+	logger2.mu.Lock()
+	defer logger2.mu.Unlock()
+	logger2.provider = logProvider
+	logger2.mode = mode
 }
 
 // Debug 输出调试日志（级别 full 时生效）。
-func (l *logger) Debug(format string, args ...interface{}) {
-	l.mu.Lock()
-	p, mode := l.provider, l.mode
-	l.mu.Unlock()
-	if p == nil || mode < logModeFull {
+func (logger2 *logger) Debug(format string, args ...interface{}) {
+	logger2.mu.Lock()
+	provider2, mode := logger2.provider, logger2.mode
+	logger2.mu.Unlock()
+	if provider2 == nil || mode < logModeFull {
 		return
 	}
-	p.Log(logModeOff, format, args...)
+	provider2.Log(logModeOff, format, args...)
 }
 
 // Error 输出错误日志（级别 info 及以上生效）。
-func (l *logger) Error(format string, args ...interface{}) {
-	l.mu.Lock()
-	p, mode := l.provider, l.mode
-	l.mu.Unlock()
-	if p == nil || mode < logModeInfo {
+func (logger2 *logger) Error(format string, args ...interface{}) {
+	logger2.mu.Lock()
+	provider2, mode := logger2.provider, logger2.mode
+	logger2.mu.Unlock()
+	if provider2 == nil || mode < logModeInfo {
 		return
 	}
-	p.Log(logModeInfo, format, args...)
+	provider2.Log(logModeInfo, format, args...)
 }
 
 // globalLogger 为包默认日志器。

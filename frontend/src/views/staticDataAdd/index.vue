@@ -37,23 +37,17 @@
     <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
       <a-button type="primary" htmlType="submit">
         {{ $t("dataModel.add") }}</a-button>
-        <a-button style="margin-left: 8px" @click="(event299) => (onBlackCLK())">
+        <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
           {{ $t("dataModel.back") }}</a-button>
         </a-form-item>
       </a-form>
     </a-card>
 </template>
 
-<script>import * as module_256 from "@/constants/modules/600d.js";
-import * as module_257 from "@/constants/modules/comp_daf8.js";
-import * as module_258 from "@/api/services/abcc.js";
-import * as module_260 from "@/utils/modules/2877.js";
-import * as __inline_52ae from "@/api/services/52ae.js";
-import * as __inline_028b from "@/constants/modules/028b.js";
-import * as __inline_daf8 from "@/constants/modules/daf8.js";
-import * as __inline_abcc from "@/api/services/abcc.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_78f1 from "@/constants/modules/78f1.js";
+<script>import * as monitorApi from "@/api/services/monitorApi.js";
+import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
+import * as staticDataApi from "@/api/services/staticDataApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "StaticModelAdd",
   data: function () {
@@ -68,7 +62,7 @@ export default {
     };
   },
   components: {
-    Mtextarea: module_257.a
+    Mtextarea: TextareaWithCountComponent
   },
   computed: {
     desc: function () {
@@ -93,39 +87,39 @@ export default {
   },
   methods: {
     getSupportDevice: function () {
-      var vm271 = this;
-      module_256.m().then(function (param273) {
-        for (var local274 = 0; local274 < param273.data.list.length; local274++) param273.data.list[local274].type != 7 && param273.data.list[local274].type != 6 && vm271.supportDeviceList.push(param273.data.list[local274]);
-        vm271.supportDeviceList.push({
+      var componentInstance = this;
+      monitorApi.supportDevice().then(function (response) {
+        for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) response.data.list[numericValue].type != 7 && response.data.list[numericValue].type != 6 && componentInstance.supportDeviceList.push(response.data.list[numericValue]);
+        componentInstance.supportDeviceList.push({
           name: "dataModel.static.DataDevicePublic",
           type: "158"
         });
       });
     },
-    onSubmit: function (param277) {
-      var vm278 = this;
-      param277.preventDefault();
-      this.form.validateFields(function (param281) {
-        if (!param281) {
-          vm278.logging = true;
-          var record282 = {
-            Name: vm278.form.getFieldValue("name"),
-            DataDeviceType: parseInt(vm278.form.getFieldValue("DataDeviceType")),
-            DataType: parseInt(vm278.form.getFieldValue("DataType")),
-            DataDefaultValue: vm278.form.getFieldValue("DataDefaultValue"),
-            DataUnit: vm278.form.getFieldValue("DataUnit"),
-            DataDescription: vm278.form.getFieldValue("description")
+    onSubmit: function (event) {
+      var componentInstance2 = this;
+      event.preventDefault();
+      this.form.validateFields(function (itemValue) {
+        if (!itemValue) {
+          componentInstance2.logging = true;
+          var nameRecord = {
+            Name: componentInstance2.form.getFieldValue("name"),
+            DataDeviceType: parseInt(componentInstance2.form.getFieldValue("DataDeviceType")),
+            DataType: parseInt(componentInstance2.form.getFieldValue("DataType")),
+            DataDefaultValue: componentInstance2.form.getFieldValue("DataDefaultValue"),
+            DataUnit: componentInstance2.form.getFieldValue("DataUnit"),
+            DataDescription: componentInstance2.form.getFieldValue("description")
           };
-          module_258.b(record282).then(vm278.addResponse);
+          staticDataApi.addStaticData(nameRecord).then(componentInstance2.addResponse);
         }
       });
     },
     onBlackCLK: function () {
       this.$router.push("/DeviceModel/SystemData");
     },
-    addResponse: function (param285) {
+    addResponse: function (response2) {
       this.logging = false;
-      param285.data.code == 0 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.$router.push("/DeviceModel/SystemData")) : param285.data.code == 3001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
+      response2.data.code == 0 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.$router.push("/DeviceModel/SystemData")) : response2.data.code == 3001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
     }
   }
 };</script>

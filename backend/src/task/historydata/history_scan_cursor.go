@@ -19,7 +19,7 @@ type historyScanCursor struct {
 }
 
 // Printf 输出扫描游标日志。
-func (c *historyScanCursor) Printf(format string, args ...interface{}) {
+func (historyScanCursor2 *historyScanCursor) Printf(format string, args ...interface{}) {
 	if format == "" {
 		return
 	}
@@ -28,7 +28,7 @@ func (c *historyScanCursor) Printf(format string, args ...interface{}) {
 
 // scanRange 扫描 [from, to] 区间内的历史数据，按 batchSize 分片返回。
 // 返回每片的起止时间；区间非法或无数据时返回空切片。
-func (c *historyScanCursor) scanRange(from, to time.Time, batchSize int) [][2]time.Time {
+func (historyScanCursor2 *historyScanCursor) scanRange(from, to time.Time, batchSize int) [][2]time.Time {
 	if batchSize <= 0 {
 		batchSize = 1000
 	}
@@ -63,13 +63,13 @@ func (c *historyScanCursor) scanRange(from, to time.Time, batchSize int) [][2]ti
 
 // confirm 确认 [from, to] 分片已落库：更新游标位置并返回是否推进成功。
 // 落库失败时游标不前移，下次扫描会重扫同一区间（幂等写入由 delivery_id 保证）。
-func (c *historyScanCursor) confirm(from, to time.Time, written int) bool {
+func (historyScanCursor2 *historyScanCursor) confirm(from, to time.Time, written int) bool {
 	if !from.Before(to) {
 		return false
 	}
 	if written <= 0 {
 		// 无数据写入也视为该区间已扫描完成，推进游标避免死循环
-		c.Printf("history scan cursor: empty range %s ~ %s", from.Format(time.RFC3339), to.Format(time.RFC3339))
+		historyScanCursor2.Printf("history scan cursor: empty range %s ~ %s", from.Format(time.RFC3339), to.Format(time.RFC3339))
 		return true
 	}
 	db := models.EnsureDB()
@@ -82,16 +82,16 @@ func (c *historyScanCursor) confirm(from, to time.Time, written int) bool {
 		Count(&count).Error
 	if err != nil {
 		if err != gorm.ErrRecordNotFound {
-			c.Printf("history scan cursor: confirm failed %s ~ %s: %v",
+			historyScanCursor2.Printf("history scan cursor: confirm failed %s ~ %s: %v",
 				from.Format(time.RFC3339), to.Format(time.RFC3339), err)
 			return false
 		}
 	}
 	if count == 0 {
-		c.Printf("history scan cursor: range %s ~ %s reported %d written but no rows found",
+		historyScanCursor2.Printf("history scan cursor: range %s ~ %s reported %d written but no rows found",
 			from.Format(time.RFC3339), to.Format(time.RFC3339), written)
 	}
-	c.last = to
+	historyScanCursor2.last = to
 	return true
 }
 

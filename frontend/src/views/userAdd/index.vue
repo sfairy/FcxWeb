@@ -23,42 +23,42 @@
               <a-space class="operator">
                 <a-button type="primary" icon="user-add" @click="UserAdd">
                   {{ $t("dataModel.newModel") }}</a-button>
-                  <a-button type="default" icon="sync" :loading="refIconLoading" @click="(event75) => (refresh())">
+                  <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent) => (refresh())">
                     {{ $t("dataModel.refModel") }}</a-button>
                   </a-space>
                   <a-spin :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')" style="padding: 1px">
                     <a-table rowKey="ID" :pagination="pagination" :columns="columns" :data-source="UserList">
-                      <template v-for="(event95, event96) in columns">
+                      <template v-for="(vforEvent, vforEvent2) in columns">
                         <template>
-                          <span :key="event96">
-                            {{ $t(event95.slotName) }}</span>
+                          <span :key="vforEvent2">
+                            {{ $t(vforEvent.slotName) }}</span>
                           </template>
                         </template>
-                        <template #role="slotProps">
+                        <template #role="slotScope">
                           <div>
-                            <template v-if="'Operator'==slotProps">
+                            <template v-if="'Operator'==slotScope">
                               <span>
                                 {{ $t("account.settings.UserList.RoleOperator") }}</span>
                               </template>
                               <template v-else>
                               </template>
-                              <template v-if="'User'==slotProps">
+                              <template v-if="'User'==slotScope">
                                 <span>
                                   {{ $t("account.settings.UserList.RoleUser") }}</span>
                                 </template>
                                 <template v-else>
                                 </template>
-                                <template v-if="'Operator'!=slotProps&&'User'!=slotProps">
+                                <template v-if="'Operator'!=slotScope&&'User'!=slotScope">
                                   <span>
-                                    {{ slotProps }}</span>
+                                    {{ slotScope }}</span>
                                   </template>
                                   <template v-else>
                                   </template>
                                 </div>
                               </template>
-                              <template #deviceBinding="slotProps">
+                              <template #deviceBinding="slotScope">
                                 <div>
-                                  <template v-if="slotIndex.device_bind_enabled">
+                                  <template v-if="slotData.device_bind_enabled">
                                     <a-tag color="green">
                                       已绑定</a-tag>
                                     </template>
@@ -68,28 +68,28 @@
                                       </template>
                                     </div>
                                   </template>
-                                  <template #action="slotProps">
+                                  <template #action="slotScope">
                                     <div>
                                       <div class="user-actions">
-                                        <template v-if="slotIndex.device_bind_enabled">
-                                          <a-button type="link" size="small" icon="download" @click="(event87) => (bindDevice(slotIndex))">
+                                        <template v-if="slotData.device_bind_enabled">
+                                          <a-button type="link" size="small" icon="download" @click="(clickEvent2) => (bindDevice(slotData))">
                                             重生成</a-button>
                                           </template>
                                           <template v-else>
-                                            <a-popconfirm title="绑定后该账号只能在导入证书的电脑登录，确定继续吗？" @confirm="(event89) => (bindDevice(slotIndex))">
+                                            <a-popconfirm title="绑定后该账号只能在导入证书的电脑登录，确定继续吗？" @confirm="(confirmEvent) => (bindDevice(slotData))">
                                               <a-button type="link" size="small" icon="lock">
                                                 绑定</a-button>
                                               </a-popconfirm>
                                             </template>
-                                            <template v-if="slotIndex.device_bind_enabled">
-                                              <a-popconfirm title="解绑后该账号可以在任意电脑登录，确定继续吗？" @confirm="(event91) => (unbindDevice(slotIndex))">
+                                            <template v-if="slotData.device_bind_enabled">
+                                              <a-popconfirm title="解绑后该账号可以在任意电脑登录，确定继续吗？" @confirm="(confirmEvent2) => (unbindDevice(slotData))">
                                                 <a-button type="link" size="small" icon="unlock">
                                                   解绑</a-button>
                                                 </a-popconfirm>
                                               </template>
                                               <template v-else>
                                               </template>
-                                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event93) => (UserDel(slotIndex))">
+                                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent3) => (UserDel(slotData))">
                                                 <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                 </a-icon>
                                                 <a-button type="link" size="small" icon="delete" class="danger-action">
@@ -103,10 +103,8 @@
                                     </a-card>
 </template>
 
-<script>import * as module_10 from "@/constants/modules/93d6.js";
-import * as module_12 from "@/utils/modules/2877.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_c01a from "@/constants/modules/c01a.js";
+<script>import * as userAuthApi from "@/api/services/userAuthApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "UserAdd",
   data: function () {
@@ -211,78 +209,78 @@ export default {
       this.SystemUserList();
     },
     SystemUserList: function () {
-      var vm21 = this;
-      vm21.UserList = [];
+      var componentInstance = this;
+      componentInstance.UserList = [];
       this.messageShowLoad = true;
-      module_10.k().then(function (param23) {
-        param23.data.code == 0 && (vm21.UserList = param23.data.List);
-      }).finally(function (param25) {
-        vm21.resetLoading();
+      userAuthApi.systemUserList().then(function (response) {
+        response.data.code == 0 && (componentInstance.UserList = response.data.List);
+      }).finally(function (value) {
+        componentInstance.resetLoading();
       });
     },
     UserAdd: function () {
       this.$router.push("/Setting/UserAdd");
     },
-    UserDel: function (param27) {
-      var vm28 = this,
-        record29 = {
-          id: param27.ID,
-          Name: param27.name
+    UserDel: function (record) {
+      var componentInstance2 = this,
+        entityRecord = {
+          id: record.ID,
+          Name: record.name
         };
-      vm28.messageShowLoad = true;
-      module_10.i(record29).then(function (param33) {
-        param33.data.code == 200 && vm28.SystemUserList();
-      }).finally(function (param35) {
-        vm28.resetLoading();
+      componentInstance2.messageShowLoad = true;
+      userAuthApi.systemUserDel(entityRecord).then(function (response2) {
+        response2.data.code == 200 && componentInstance2.SystemUserList();
+      }).finally(function (itemValue) {
+        componentInstance2.resetLoading();
       });
     },
-    bindDevice: function (param37) {
-      this.bindingUser = param37;
+    bindDevice: function (currentValue) {
+      this.bindingUser = currentValue;
       this.bindingPlatform = "windows";
       this.platformVisible = true;
     },
     confirmBindDevice: function () {
-      var vm39 = this;
-      vm39.bindingUser && (vm39.platformVisible = false, vm39.messageShowLoad = true, module_10.j({
-        Uuid: vm39.bindingUser.uuid,
+      var componentInstance3 = this;
+      componentInstance3.bindingUser && (componentInstance3.platformVisible = false, componentInstance3.messageShowLoad = true, userAuthApi.systemUserDeviceBinding({
+        Uuid: componentInstance3.bindingUser.uuid,
         Enabled: true,
-        Platform: vm39.bindingPlatform
-      }).then(function (param41) {
-        if (param41.data.code == 200) {
-          vm39.downloadInstaller(param41.data.installer, param41.data.filename);
-          var local42 = "android" === vm39.bindingPlatform || "ios" === vm39.bindingPlatform;
-          vm39.$message.success(local42 ? "移动证书包已下载，请在 App 登录页导入" : "安装包已下载，请在目标电脑运行");
-          vm39.SystemUserList();
-        } else vm39.$message.error(param41.data.msg || "证书生成失败");
+        Platform: componentInstance3.bindingPlatform
+      }).then(function (response3) {
+        if (response3.data.code == 200) {
+          componentInstance3.downloadInstaller(response3.data.installer, response3.data.filename);
+          var selectedValue = "android" === componentInstance3.bindingPlatform || "ios" === componentInstance3.bindingPlatform;
+          componentInstance3.$message.success(selectedValue ? "移动证书包已下载，请在 App 登录页导入" : "安装包已下载，请在目标电脑运行");
+          componentInstance3.SystemUserList();
+        } else componentInstance3.$message.error(response3.data.msg || "证书生成失败");
       }).finally(function () {
-        vm39.resetLoading();
+        componentInstance3.resetLoading();
       }));
     },
-    unbindDevice: function (param45) {
-      var vm46 = this;
-      vm46.messageShowLoad = true;
-      module_10.j({
-        Uuid: param45.uuid,
+    unbindDevice: function (recordData) {
+      var componentInstance4 = this;
+      componentInstance4.messageShowLoad = true;
+      userAuthApi.systemUserDeviceBinding({
+        Uuid: recordData.uuid,
         Enabled: false
-      }).then(function (param49) {
-        param49.data.code == 200 ? (vm46.$message.success("设备绑定已解除"), vm46.SystemUserList()) : vm46.$message.error(param49.data.msg || "解绑失败");
+      }).then(function (response4) {
+        response4.data.code == 200 ? (componentInstance4.$message.success("设备绑定已解除"), componentInstance4.SystemUserList()) : componentInstance4.$message.error(response4.data.msg || "解绑失败");
       }).finally(function () {
-        vm46.resetLoading();
+        componentInstance4.resetLoading();
       });
     },
-    downloadInstaller: function (param51, param52) {
-      for (var local53 = window.atob(param51), instance54 = new Uint8Array(local53.length), local55 = 0; local55 < local53.length; local55++) instance54[local55] = local53.charCodeAt(local55);
-      var instance56 = new Blob([instance54], {
+    downloadInstaller: function (fieldValue, entryValue) {
+      for (var atobValue = window.atob(fieldValue), uint8ArrayInstance = new Uint8Array(atobValue.length), numericValue = 0; numericValue < atobValue.length; numericValue++) uint8ArrayInstance[numericValue] = atobValue.charCodeAt(numericValue);
+      var blobInstance = new Blob([uint8ArrayInstance], {
           type: "application/octet-stream"
         }),
-        local57 = window.URL.createObjectURL(instance56),
-        local58 = document.createElement("a");
-      local58.href = local57;
-      local58.download = param52 || "device_installer.cmd";
-      document.body.appendChild(local58);
-      local58.click();
-      document.body.removeChild(local58);
-      window.URL.revokeObjectURL(local57);
+        createObjectURLValue = window.URL.createObjectURL(blobInstance),
+        createElementValue = document.createElement("a");
+      createElementValue.href = createObjectURLValue;
+      createElementValue.download = entryValue || "device_installer.cmd";
+      document.body.appendChild(createElementValue);
+      createElementValue.click();
+      document.body.removeChild(createElementValue);
+      window.URL.revokeObjectURL(createObjectURLValue);
     }
   }
 };</script>

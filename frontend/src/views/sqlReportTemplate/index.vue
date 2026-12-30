@@ -1,27 +1,27 @@
 <template>
 <a-card>
-  <a-button type="primary" @click="(event263) => { addVisible=true,textAreValue='',SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
+  <a-button type="primary" @click="(clickEvent) => { addVisible=true,textAreValue='',SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
     {{ " "+$t("configComponent.video.AddVideo")+" " }}</a-button>
     <a-divider type="vertical">
     </a-divider>
-    <a-button :disabled="messageShowLoad" type="default" @click="(event265) => (GetSQLReportTemplates())">
+    <a-button :disabled="messageShowLoad" type="default" @click="(clickEvent2) => (GetSQLReportTemplates())">
       {{ " "+$t("configComponent.video.VideoRefresh")+" " }}</a-button>
       <div style="margin-top: 5px">
         <a-table rowKey="Name" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(event281, event282) in columns">
+          <template v-for="(vforEvent, vforEvent2) in columns">
             <template>
-              <span :key="event282">
-                {{ $t(event281.slotName) }}</span>
+              <span :key="vforEvent2">
+                {{ $t(vforEvent.slotName) }}</span>
               </template>
             </template>
-            <template #Status="slotProps">
+            <template #Status="slotScope">
               <span>
-                <template v-if="1==slotProps.text">
+                <template v-if="1==slotScope.text">
                   <div style="color: #74f808">
                     {{ " "+$t("configComponent.video.VideoOnline")+" " }}</div>
                   </template>
                   <template v-else>
-                    <template v-if="0==slotProps.text">
+                    <template v-if="0==slotScope.text">
                       <div style="color: #ea1111">
                         {{ " "+$t("configComponent.video.VideoOffline")+" " }}</div>
                       </template>
@@ -30,9 +30,9 @@
                     </template>
                   </span>
                 </template>
-                <template #Opt="slotProps">
+                <template #Opt="slotScope">
                   <div>
-                    <a-button type="link" :disabled="IsExport" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(event273) => (goToEdit(slotIndex))">
+                    <a-button type="link" :disabled="IsExport" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(clickEvent3) => (goToEdit(slotData))">
                       <a-icon type="edit">
                       </a-icon>
                       <span style="margin-left: 2px">
@@ -40,7 +40,7 @@
                       </a-button>
                       <a-divider type="vertical">
                       </a-divider>
-                      <a-upload name="file" :multiple="false" :action="upFileUrl+'/'+slotIndex.Uuid" :showUploadList="false" @change="localUpgradeCharge">
+                      <a-upload name="file" :multiple="false" :action="upFileUrl+'/'+slotData.Uuid" :showUploadList="false" @change="localUpgradeCharge">
                         <a-button type="link">
                           <icon-font type="icon-SQLjiaoben">
                           </icon-font>
@@ -48,7 +48,7 @@
                         </a-upload>
                         <a-divider type="vertical">
                         </a-divider>
-                        <a-button type="link" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(event275) => (goToEditSql(slotIndex))">
+                        <a-button type="link" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(clickEvent4) => (goToEditSql(slotData))">
                           <a-icon type="export">
                           </a-icon>
                           <span style="margin-left: 2px">
@@ -56,7 +56,7 @@
                           </a-button>
                           <a-divider type="vertical">
                           </a-divider>
-                          <a-button type="link" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(event277) => (ExportReport(slotIndex))">
+                          <a-button type="link" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(clickEvent5) => (ExportReport(slotData))">
                             <a-icon type="export">
                             </a-icon>
                             <span style="margin-left: 2px">
@@ -64,7 +64,7 @@
                             </a-button>
                             <a-divider type="vertical">
                             </a-divider>
-                            <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(event279) => (DelSQLTemplateAction(slotIndex.Uuid))">
+                            <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(confirmEvent) => (DelSQLTemplateAction(slotData.Uuid))">
                               <a-icon slot="icon" type="question-circle-o" style="color: red">
                               </a-icon>
                               <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -100,7 +100,7 @@
                           </a-form-item>
                         </a-form>
                       </a-modal>
-                      <a-modal :visible="sqlVisible" :title="$t('displayConfig.Properties.CodeEditDig')" width="600" height="800" :destroyOnClose="true" :maskClosable="false" :maskStyle="{}" :mask="false" @cancel="(event293) => { sqlVisible=false; }" @ok="EditSQLTemplateQuery">
+                      <a-modal :visible="sqlVisible" :title="$t('displayConfig.Properties.CodeEditDig')" width="600" height="800" :destroyOnClose="true" :maskClosable="false" :maskStyle="{}" :mask="false" @cancel="(cancelEvent) => { sqlVisible=false; }" @ok="EditSQLTemplateQuery">
                         <div>
                           <template v-if="sqlVisible">
                             <code-editor :value="codePopUpValue" language="javascript" @input="changeCodeTextarea">
@@ -113,22 +113,17 @@
                     </a-card>
 </template>
 
-<script>import * as module_174 from "@/utils/modules/cf45.js";
-import * as module_175 from "@/constants/modules/comp_daf8.js";
-import * as module_176 from "@/api/services/6878.js";
-import * as module_177 from "@/constants/routes.js";
-import * as module_178 from "@/constants/modules/comp_6260.js";
-import * as module_180 from "@/utils/modules/2877.js";
-import * as __inline_daf8 from "@/constants/modules/daf8.js";
-import * as __inline_6878 from "@/api/services/6878.js";
-import * as __inline_6260 from "@/utils/modules/6260.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_dbb3 from "@/constants/modules/dbb3.js";
+<script>import * as dateFormat from "@/utils/modules/dateFormat.js";
+import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
+import * as sqlReportApi from "@/api/services/sqlReportApi.js";
+import * as routes from "@/constants/routes.js";
+import CommonEditorComponent from "@/components/common/CommonEditor.vue";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "SQLDataHistoryTemplete",
   components: {
-    Mtextarea: module_175.a,
-    codeEditor: module_178.a
+    Mtextarea: TextareaWithCountComponent,
+    codeEditor: CommonEditorComponent
   },
   data: function () {
     return {
@@ -146,7 +141,7 @@ export default {
       SelectAlarmData: 7,
       SelectPeriod: 3,
       IsExport: false,
-      upFileUrl: module_177.UPDATESQLREPORTTEMPLETE,
+      upFileUrl: routes.UPDATESQLREPORTTEMPLETE,
       AddForm: this.$form.createForm(this),
       EditForm: this.$form.createForm(this),
       columns: [{
@@ -186,135 +181,135 @@ export default {
   },
   activated: function () {},
   filters: {
-    formatDate: function (param193) {
-      return module_174.a(param193, "yyyy-MM-dd hh:mm:ss");
+    formatDate: function (value) {
+      return dateFormat.formatDateTimeValue(value, "yyyy-MM-dd hh:mm:ss");
     }
   },
   created: function () {},
   watch: {},
   methods: {
-    changeCodeTextarea: function (param195) {
-      this.codePopUpValue = param195;
+    changeCodeTextarea: function (itemValue) {
+      this.codePopUpValue = itemValue;
     },
-    localUpgradeCharge: function (param197) {
-      if (this.messageShowLoad = true, "done" === param197.file.status) {
-        var local198 = param197.file.response;
-        local198.Code == 0 ? this.$message.success("".concat(param197.file.name, " ") + this.$t("dataModel.importSuccess")) : -2 == local198.Code ? this.$message.error("".concat(param197.file.name, " ") + this.$t("dataModel.FormatError")) : this.$message.error("".concat(param197.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
-      } else param197.file.status;
+    localUpgradeCharge: function (fileValue) {
+      if (this.messageShowLoad = true, "done" === fileValue.file.status) {
+        var responseValue = fileValue.file.response;
+        responseValue.Code == 0 ? this.$message.success("".concat(fileValue.file.name, " ") + this.$t("dataModel.importSuccess")) : -2 == responseValue.Code ? this.$message.error("".concat(fileValue.file.name, " ") + this.$t("dataModel.FormatError")) : this.$message.error("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
+      } else fileValue.file.status;
       this.messageShowLoad = false;
     },
-    ExportReport: function (param201) {
-      var vm202 = this,
-        record203 = {
-          uuid: param201.Uuid
+    ExportReport: function (uuidValue) {
+      var componentInstance = this,
+        uuidRecord = {
+          uuid: uuidValue.Uuid
         };
-      vm202.$message.loading({
-        content: vm202.$t("diyReportTemplete.ExportLoading"),
+      componentInstance.$message.loading({
+        content: componentInstance.$t("diyReportTemplete.ExportLoading"),
         duration: 0
       });
-      vm202.IsExport = true;
-      module_176.d(record203).then(function (param207) {
-        if (param207.data.code == 0) {
-          vm202.$message.destroy();
-          var local208 = document.createElement("a");
-          local208.href = param207.data.path;
-          local208.setAttribute("download", param201.Name + ".zip");
-          local208.style.display = "none";
-          document.body.appendChild(local208);
+      componentInstance.IsExport = true;
+      sqlReportApi.exportSQLTemplate(uuidRecord).then(function (response2) {
+        if (response2.data.code == 0) {
+          componentInstance.$message.destroy();
+          var createElementValue = document.createElement("a");
+          createElementValue.href = response2.data.path;
+          createElementValue.setAttribute("download", uuidValue.Name + ".zip");
+          createElementValue.style.display = "none";
+          document.body.appendChild(createElementValue);
           setTimeout(function () {
-            local208.click();
-            document.body.removeChild(local208);
+            createElementValue.click();
+            document.body.removeChild(createElementValue);
           }, 66);
         } else {
-          vm202.IsExport = false;
-          vm202.$message.destroy();
-          vm202.$message.error(vm202.$t("diyReportTemplete.HandExportFailed"));
+          componentInstance.IsExport = false;
+          componentInstance.$message.destroy();
+          componentInstance.$message.error(componentInstance.$t("diyReportTemplete.HandExportFailed"));
         }
-      }).finally(function (param211) {
-        vm202.IsExport = false;
+      }).finally(function (currentValue) {
+        componentInstance.IsExport = false;
       });
     },
     SQLAddTemplateAction: function () {
-      var vm213 = this,
-        vm214 = this;
-      this.AddForm.validateFields(function (param217) {
-        if (!param217) {
-          var record218 = {
-            Name: vm213.AddForm.getFieldValue("Name"),
-            Describe: vm213.textAreValue
+      var componentInstance2 = this,
+        componentInstance3 = this;
+      this.AddForm.validateFields(function (fieldValue) {
+        if (!fieldValue) {
+          var nameRecord = {
+            Name: componentInstance2.AddForm.getFieldValue("Name"),
+            Describe: componentInstance2.textAreValue
           };
-          module_176.a(record218).then(function (param221) {
-            param221.data.code == 0 ? (vm214.GetSQLReportTemplates(), vm214.addVisible = false) : vm214.$message.success(vm214.$t("alarm.trigger.AddFailed"));
+          sqlReportApi.addSQLReportTemplete(nameRecord).then(function (response3) {
+            response3.data.code == 0 ? (componentInstance3.GetSQLReportTemplates(), componentInstance3.addVisible = false) : componentInstance3.$message.success(componentInstance3.$t("alarm.trigger.AddFailed"));
           });
         }
       });
     },
     EditSQLTemplateAction: function () {
-      var vm223 = this,
-        vm224 = this;
-      this.EditForm.validateFields(function (param227) {
-        if (!param227) {
-          var record228 = {
-            uuid: vm224.editUuid,
+      var componentInstance4 = this,
+        componentInstance5 = this;
+      this.EditForm.validateFields(function (entryValue) {
+        if (!entryValue) {
+          var uuidRecord2 = {
+            uuid: componentInstance5.editUuid,
             data: {
-              Name: vm223.EditForm.getFieldValue("Name"),
-              Describe: vm223.textAreValue
+              Name: componentInstance4.EditForm.getFieldValue("Name"),
+              Describe: componentInstance4.textAreValue
             }
           };
-          module_176.c(record228).then(function (param231) {
-            param231.data.code == 0 ? (vm224.GetSQLReportTemplates(), vm224.$message.success(vm224.$t("alarm.trigger.EditSuccess")), vm224.editVisible = false) : vm224.$message.success(vm224.$t("VideoManager.EditFailed"));
+          sqlReportApi.editSQLReportTemplete(uuidRecord2).then(function (response4) {
+            response4.data.code == 0 ? (componentInstance5.GetSQLReportTemplates(), componentInstance5.$message.success(componentInstance5.$t("alarm.trigger.EditSuccess")), componentInstance5.editVisible = false) : componentInstance5.$message.success(componentInstance5.$t("VideoManager.EditFailed"));
           });
         }
       });
     },
-    goToEdit: function (param233) {
-      this.editUuid = param233.Uuid;
-      this.textAreValue = param233.Describe;
-      var vm234 = this;
+    goToEdit: function (uuidValue2) {
+      this.editUuid = uuidValue2.Uuid;
+      this.textAreValue = uuidValue2.Describe;
+      var componentInstance6 = this;
       this.editVisible = true;
       this.$message.loading(this.$t("monitor.loading"), 0.5);
       setTimeout(function () {
-        vm234.EditForm.setFieldsValue({
-          Name: param233.Name,
-          Describe: param233.Describe
+        componentInstance6.EditForm.setFieldsValue({
+          Name: uuidValue2.Name,
+          Describe: uuidValue2.Describe
         });
       }, 200);
     },
-    goToEditSql: function (param237) {
-      this.editUuid = param237.Uuid;
-      this.codePopUpValue = param237.SqlScript;
+    goToEditSql: function (uuidValue3) {
+      this.editUuid = uuidValue3.Uuid;
+      this.codePopUpValue = uuidValue3.SqlScript;
       this.sqlVisible = true;
     },
-    DelSQLTemplateAction: function (param239) {
-      var vm240 = this,
-        record241 = {
-          Uuid: param239
+    DelSQLTemplateAction: function (dataValue) {
+      var componentInstance7 = this,
+        uuidRecord3 = {
+          Uuid: dataValue
         };
-      module_176.b(record241).then(function (param245) {
-        param245.data.code == 0 ? (vm240.GetSQLReportTemplates(), vm240.$message.success(vm240.$t("component.systemImageModel.delImageSuccess")), vm240.addVisible = false) : vm240.$message.error(vm240.$t("component.systemImageModel.delImageFailed"));
+      sqlReportApi.delSQLReportTemplete(uuidRecord3).then(function (response5) {
+        response5.data.code == 0 ? (componentInstance7.GetSQLReportTemplates(), componentInstance7.$message.success(componentInstance7.$t("component.systemImageModel.delImageSuccess")), componentInstance7.addVisible = false) : componentInstance7.$message.error(componentInstance7.$t("component.systemImageModel.delImageFailed"));
       });
     },
     GetSQLReportTemplates: function () {
-      var vm247 = this;
-      vm247.loading = true;
+      var componentInstance8 = this;
+      componentInstance8.loading = true;
       this.dataSource = [];
-      module_176.e().then(function (param249) {
-        vm247.loading = false;
-        param249.data.code == 0 && (null == param249.data.list ? vm247.dataSource = [] : vm247.dataSource = param249.data.list);
-      }).finally(function (param251) {
-        vm247.loading = false;
+      sqlReportApi.getSQLReportTemplete().then(function (response6) {
+        componentInstance8.loading = false;
+        response6.data.code == 0 && (null == response6.data.list ? componentInstance8.dataSource = [] : componentInstance8.dataSource = response6.data.list);
+      }).finally(function (optionValue) {
+        componentInstance8.loading = false;
       });
     },
     EditSQLTemplateQuery: function () {
-      var vm253 = this,
-        record254 = {
-          uuid: vm253.editUuid,
+      var componentInstance9 = this,
+        uuidRecord4 = {
+          uuid: componentInstance9.editUuid,
           data: {
             SqlScript: this.codePopUpValue
           }
         };
-      module_176.c(record254).then(function (param257) {
-        param257.data.code == 0 ? (vm253.GetSQLReportTemplates(), vm253.$message.success(vm253.$t("alarm.trigger.EditSuccess")), vm253.sqlVisible = false) : vm253.$message.success(vm253.$t("VideoManager.EditFailed"));
+      sqlReportApi.editSQLReportTemplete(uuidRecord4).then(function (response7) {
+        response7.data.code == 0 ? (componentInstance9.GetSQLReportTemplates(), componentInstance9.$message.success(componentInstance9.$t("alarm.trigger.EditSuccess")), componentInstance9.sqlVisible = false) : componentInstance9.$message.success(componentInstance9.$t("VideoManager.EditFailed"));
       });
     }
   }

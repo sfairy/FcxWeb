@@ -20,12 +20,12 @@ const (
 )
 
 // sendSR 构造并返回一个 RTP Sender Report 报文。
-func (r *RtpTransfer) sendSR(now time.Time) []byte {
-	r.mu.Lock()
-	ssrc := r.SSRC
-	packets := r.sentPackets
-	bytesSent := r.sentBytes
-	r.mu.Unlock()
+func (rtpTransfer *RtpTransfer) sendSR(now time.Time) []byte {
+	rtpTransfer.mu.Lock()
+	ssrc := rtpTransfer.SSRC
+	packets := rtpTransfer.sentPackets
+	bytesSent := rtpTransfer.sentBytes
+	rtpTransfer.mu.Unlock()
 
 	secs := uint32(now.Unix() + rtcpNTPEpoch)
 	frac := uint32(float64(now.Nanosecond()) / 4294967.296)
@@ -38,7 +38,7 @@ func (r *RtpTransfer) sendSR(now time.Time) []byte {
 	binary.BigEndian.PutUint32(out[len(out):], ssrc)
 	out = binary.BigEndian.AppendUint32(out, secs)
 	out = binary.BigEndian.AppendUint32(out, frac)
-	out = binary.BigEndian.AppendUint32(out, r.TS)
+	out = binary.BigEndian.AppendUint32(out, rtpTransfer.TS)
 	out = binary.BigEndian.AppendUint32(out, uint32(packets))
 	out = binary.BigEndian.AppendUint32(out, uint32(bytesSent))
 	_ = rtcpMinLen
@@ -46,13 +46,13 @@ func (r *RtpTransfer) sendSR(now time.Time) []byte {
 }
 
 // startRTCP 启动 SR 周期发送协程。
-func (r *RtpTransfer) startRTCP() {
-	r.mu.Lock()
-	interval := r.srInterval
+func (rtpTransfer *RtpTransfer) startRTCP() {
+	rtpTransfer.mu.Lock()
+	interval := rtpTransfer.srInterval
 	if interval <= 0 {
 		interval = 5 * time.Second
 	}
-	r.mu.Unlock()
+	rtpTransfer.mu.Unlock()
 	go func() {
 		ticker := time.NewTicker(interval)
 		defer func() {
@@ -63,8 +63,8 @@ func (r *RtpTransfer) startRTCP() {
 		for {
 			select {
 			case <-ticker.C:
-				_ = r.sendSR(time.Now())
-			case <-r.stopCh:
+				_ = rtpTransfer.sendSR(time.Now())
+			case <-rtpTransfer.stopCh:
 				return
 			}
 		}

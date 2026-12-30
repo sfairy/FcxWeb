@@ -112,9 +112,9 @@ func configSig() string {
 // initLogger 初始化包级日志输出（遵循 ISM_LOG_FILE）。
 func initLogger() *log.Logger {
 	out := os.Stderr
-	if p := os.Getenv("ISM_LOG_FILE"); p != "" {
-		if f, err := os.OpenFile(p, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644); err == nil {
-			out = f
+	if value := os.Getenv("ISM_LOG_FILE"); value != "" {
+		if file, err := os.OpenFile(value, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644); err == nil {
+			out = file
 		}
 	}
 	clientLogger = log.New(out, "[gb28281Client] ", log.LstdFlags)
@@ -128,7 +128,7 @@ func injectProvider() error {
 }
 
 // itoa 整数转十进制字符串。
-func itoa(n int) string { return strconv.Itoa(n) }
+func itoa(count int) string { return strconv.Itoa(count) }
 
 // signalWake 非阻塞唤醒等待中的发送协程。
 func signalWake() {

@@ -36,12 +36,12 @@
                 <a-layout-content style="margin: 0 0px">
                   <a-card id="viewCard" style="padding: 0px">
                     <a-list :grid="gridShow" :data-source="videoPlayerList">
-                      <template #renderItem="slotProps">
+                      <template #renderItem="slotScope">
                         <a-list-item>
                           <a-card :style="videoStyle" class="video-cell-card">
-                            <LivePlayer :key="slotIndex+'-'+(slotProps.url||'empty')" :custom-buttons="$t('VideoManager.Intercom')" :video-url="slotProps.url" :video-title="slotProps.Name" :alt="VideoTitle+$t('configComponent.video.VideoOfflineTips')" aspect="fullscreen" fluent="" autoplay="" live="" stretch="">
-                              <template v-if="slotProps.uuid&&slotProps.analysisWidth&&slotProps.analysisHeight">
-                                <svg :viewBox="'0 0 '+slotProps.analysisWidth+' '+slotProps.analysisHeight" preserveAspectRatio="none" aria-hidden="true" class="detection-overlay">
+                            <LivePlayer :key="slotData+'-'+(slotScope.url||'empty')" :custom-buttons="$t('VideoManager.Intercom')" :video-url="slotScope.url" :video-title="slotScope.Name" :alt="VideoTitle+$t('configComponent.video.VideoOfflineTips')" aspect="fullscreen" fluent="" autoplay="" live="" stretch="">
+                              <template v-if="slotScope.uuid&&slotScope.analysisWidth&&slotScope.analysisHeight">
+                                <svg :viewBox="'0 0 '+slotScope.analysisWidth+' '+slotScope.analysisHeight" preserveAspectRatio="none" aria-hidden="true" class="detection-overlay">
                                 </svg>
                               </template>
                               <template v-else>
@@ -49,7 +49,7 @@
                             </LivePlayer>
                             <div class="video-close" style="display: none">
                               {{ $t("VideoManager.Close") }}</div>
-                              <div class="video-close channel-selector" @click="(event95) => (showSystemVideoModel(slotIndex))">
+                              <div class="video-close channel-selector" @click="(clickEvent) => (showSystemVideoModel(slotData))">
                                 {{ $t("VideoManager.SelectChannel") }}</div>
                               </a-card>
                             </a-list-item>
@@ -63,23 +63,19 @@
                 </div>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_16 from "@/constants/modules/5530.js";
-import * as module_17 from "@/constants/modules/3f2c.js";
-import * as module_19 from "@/constants/modules/comp_dc3d.js";
-import * as module_20 from "@/constants/modules/2f62.js";
-import * as module_21 from "@/utils/modules/3354.js";
-import * as module_23 from "@/utils/modules/2877.js";
-import * as __inline_dc3d from "@/api/services/dc3d.js";
-import * as __inline_3354 from "@/utils/modules/3354.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_4bc7 from "@/constants/modules/4bc7.js";
-const local18 = __interopDefault(module_17);
+<script>import { interopDefault } from "@/utils/runtime.js";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as easyPlayer from "@/constants/modules/easyPlayer.js";
+import IndexComponent from "@/views/gb28181Device/index.vue";
+import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as webrtcStreamUtils from "@/utils/modules/webrtcStreamUtils.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(easyPlayer);
 export default {
   name: "VideoManager",
   components: {
-    LivePlayer: local18.a,
-    systemVideoModel: module_19.a
+    LivePlayer: computedValue.a,
+    systemVideoModel: IndexComponent
   },
   provide: function () {
     return {
@@ -145,13 +141,13 @@ export default {
     };
   },
   authorize: {},
-  computed: module_16.a({}, module_20.e("setting", ["videoServer"])),
+  computed: extendsHelper({}, vuexHelpers.mapState("setting", ["videoServer"])),
   mounted: function () {
     this.getSystemVideoList(1);
     this.$EventBus.$on("VideoDetections", this.onVideoDetections);
-    var vm37 = this;
+    var componentInstance = this;
     window.onresize = function () {
-      return window.fullHeight = document.documentElement.clientHeight, window.fullWidth = document.documentElement.clientWidth, vm37.windowHeight = window.fullHeight, vm37.windowWidth = window.fullWidth, void (vm37.videoStyle.height = vm37.windowHeight + "px");
+      return window.fullHeight = document.documentElement.clientHeight, window.fullWidth = document.documentElement.clientWidth, componentInstance.windowHeight = window.fullHeight, componentInstance.windowWidth = window.fullWidth, void (componentInstance.videoStyle.height = componentInstance.windowHeight + "px");
     };
   },
   activated: function () {},
@@ -160,26 +156,26 @@ export default {
     this.videoStyle.height = document.documentElement.clientHeight + "px";
   },
   beforeDestroy: function () {
-    var vm39 = this;
+    var componentInstance2 = this;
     this.removeListener();
     this.$EventBus.$off("VideoDetections", this.onVideoDetections);
-    Object.keys(this.detectionTimers).forEach(function (param41) {
-      return clearTimeout(vm39.detectionTimers[param41]);
+    Object.keys(this.detectionTimers).forEach(function (item) {
+      return clearTimeout(componentInstance2.detectionTimers[item]);
     });
   },
   watch: {
-    windowHeight: function (param43) {
+    windowHeight: function (itemValue) {
       this.videoStyle.height = this.windowHeight / this.gridShow.column + "px";
     },
-    windowWidth: function (param45) {}
+    windowWidth: function (currentValue) {}
   },
   methods: {
     toggleScreen: function () {
       this.fullScreen ? this.outFullScreen() : this.inFullScreen();
     },
     inFullScreen: function () {
-      var local47 = this.$refs.videoDiv;
-      return local47.classList.add("beauty-scroll"), local47.requestFullscreen ? (local47.requestFullscreen(), true) : local47.webkitRequestFullScreen ? (local47.webkitRequestFullScreen(), true) : local47.mozRequestFullScreen ? (local47.mozRequestFullScreen(), true) : local47.msRequestFullscreen ? (local47.msRequestFullscreen(), true) : (this.$message.warn(this.$t("VideoManager.BrowserFullScreenUnsupported")), false);
+      var videoDivValue = this.$refs.videoDiv;
+      return videoDivValue.classList.add("beauty-scroll"), videoDivValue.requestFullscreen ? (videoDivValue.requestFullscreen(), true) : videoDivValue.webkitRequestFullScreen ? (videoDivValue.webkitRequestFullScreen(), true) : videoDivValue.mozRequestFullScreen ? (videoDivValue.mozRequestFullScreen(), true) : videoDivValue.msRequestFullscreen ? (videoDivValue.msRequestFullscreen(), true) : (this.$message.warn(this.$t("VideoManager.BrowserFullScreenUnsupported")), false);
     },
     outFullScreen: function () {
       document.exitFullscreen ? document.exitFullscreen() : document.webkitCancelFullScreen ? document.webkitCancelFullScreen() : document.mozCancelFullScreen ? document.mozCancelFullScreen() : document.msExitFullscreen && document.msExitFullscreen();
@@ -197,53 +193,53 @@ export default {
       document.removeEventListener("mozfullscreenchange", this.fullScreenListener);
       document.removeEventListener("msfullscreenchange", this.fullScreenListener);
     },
-    fullScreenListener: function (param49) {
-      param49.target.id === this.id && (this.fullScreen = !this.fullScreen);
+    fullScreenListener: function (event) {
+      event.target.id === this.id && (this.fullScreen = !this.fullScreen);
     },
-    showSystemVideoModel: function (param51) {
+    showSystemVideoModel: function (fieldValue) {
       this.$refs.systemVideoModel.showModal();
-      this.selectIndex = param51;
+      this.selectIndex = fieldValue;
     },
-    chargeVideoShow: function (param53) {
-      "single" == param53.target.value ? (this.gridShow.column = 1, this.videoStyle.height = this.windowHeight / 1 + "px", this.getSystemVideoList(1)) : "four" == param53.target.value ? (this.gridShow.column = 2, this.videoStyle.height = this.windowHeight / 2 + "px", this.getSystemVideoList(4)) : "nine" == param53.target.value ? (this.gridShow.column = 3, this.getSystemVideoList(9), this.videoStyle.height = this.windowHeight / 3 + "px") : "sixth" == param53.target.value && (this.gridShow.column = 4, this.videoStyle.height = this.windowHeight / 4 + "px", this.getSystemVideoList(16));
+    chargeVideoShow: function (eventInfo) {
+      "single" == eventInfo.target.value ? (this.gridShow.column = 1, this.videoStyle.height = this.windowHeight / 1 + "px", this.getSystemVideoList(1)) : "four" == eventInfo.target.value ? (this.gridShow.column = 2, this.videoStyle.height = this.windowHeight / 2 + "px", this.getSystemVideoList(4)) : "nine" == eventInfo.target.value ? (this.gridShow.column = 3, this.getSystemVideoList(9), this.videoStyle.height = this.windowHeight / 3 + "px") : "sixth" == eventInfo.target.value && (this.gridShow.column = 4, this.videoStyle.height = this.windowHeight / 4 + "px", this.getSystemVideoList(16));
     },
-    getSystemVideoList: function (param55) {
-      var vm56 = this;
-      Object.keys(vm56.detectionTimers).forEach(function (param63) {
-        return clearTimeout(vm56.detectionTimers[param63]);
+    getSystemVideoList: function (entryValue) {
+      var componentInstance3 = this;
+      Object.keys(componentInstance3.detectionTimers).forEach(function (item2) {
+        return clearTimeout(componentInstance3.detectionTimers[item2]);
       });
-      vm56.detectionTimers = {};
-      vm56.videoPlayerList = [];
-      for (var record57 = {}, local58 = 0; local58 < param55; local58++) {
-        record57.url = "";
-        record57.Name = "";
-        record57.status = 0;
-        record57.uuid = "";
-        record57.detections = [];
-        record57.analysisWidth = 0;
-        record57.analysisHeight = 0;
-        vm56.videoPlayerList.push(record57);
-        record57 = {};
+      componentInstance3.detectionTimers = {};
+      componentInstance3.videoPlayerList = [];
+      for (var resultRecord = {}, numericValue = 0; numericValue < entryValue; numericValue++) {
+        resultRecord.url = "";
+        resultRecord.Name = "";
+        resultRecord.status = 0;
+        resultRecord.uuid = "";
+        resultRecord.detections = [];
+        resultRecord.analysisWidth = 0;
+        resultRecord.analysisHeight = 0;
+        componentInstance3.videoPlayerList.push(resultRecord);
+        resultRecord = {};
       }
     },
-    onSelectVideo: function (param65) {
-      var local66 = this.videoPlayerList[this.selectIndex];
-      local66 && (param65.type == 1 ? (this.$set(local66, "url", module_21.c(this.videoServer, param65.key)), this.$set(local66, "uuid", param65.uuid || param65.key)) : param65.type == 3 ? (this.$set(local66, "url", param65.url), this.$set(local66, "uuid", "")) : param65.type == 4 ? (this.$set(local66, "url", module_21.b(param65.url)), this.$set(local66, "uuid", "")) : (this.$set(local66, "url", param65.key), this.$set(local66, "uuid", "")), this.$set(local66, "Name", param65.name), this.$set(local66, "detections", []), this.$set(local66, "analysisWidth", 0), this.$set(local66, "analysisHeight", 0), this.visible = false);
+    onSelectVideo: function (requestConfig) {
+      var memberValue = this.videoPlayerList[this.selectIndex];
+      memberValue && (requestConfig.type == 1 ? (this.$set(memberValue, "url", webrtcStreamUtils.buildWebrtcStreamUrl(this.videoServer, requestConfig.key)), this.$set(memberValue, "uuid", requestConfig.uuid || requestConfig.key)) : requestConfig.type == 3 ? (this.$set(memberValue, "url", requestConfig.url), this.$set(memberValue, "uuid", "")) : requestConfig.type == 4 ? (this.$set(memberValue, "url", webrtcStreamUtils.normalizeStreamHttpUrl(requestConfig.url)), this.$set(memberValue, "uuid", "")) : (this.$set(memberValue, "url", requestConfig.key), this.$set(memberValue, "uuid", "")), this.$set(memberValue, "Name", requestConfig.name), this.$set(memberValue, "detections", []), this.$set(memberValue, "analysisWidth", 0), this.$set(memberValue, "analysisHeight", 0), this.visible = false);
     },
-    detectionLabel: function (param69) {
-      return (param69.className || param69.modelName || "object") + " " + Math.round(100 * (param69.confidence || 0)) + "%";
+    detectionLabel: function (classNameValue) {
+      return (classNameValue.className || classNameValue.modelName || "object") + " " + Math.round(100 * (classNameValue.confidence || 0)) + "%";
     },
-    onVideoDetections: function (param71) {
-      var vm72 = this,
-        local73 = this.videoPlayerList.find(function (param77) {
-          return param77.uuid && param77.uuid === param71.DeviceUuid;
+    onVideoDetections: function (deviceUuidValue) {
+      var componentInstance4 = this,
+        findValue = this.videoPlayerList.find(function (item3) {
+          return item3.uuid && item3.uuid === deviceUuidValue.DeviceUuid;
         });
-      local73 && (this.detectionTimers[param71.DeviceUuid] && clearTimeout(this.detectionTimers[param71.DeviceUuid]), this.$set(local73, "analysisWidth", param71.width || 0), this.$set(local73, "analysisHeight", param71.height || 0), this.$set(local73, "detections", Array.isArray(param71.detections) ? param71.detections : []), this.$set(this.detectionTimers, param71.DeviceUuid, setTimeout(function () {
-        var local79 = vm72.videoPlayerList.find(function (param81) {
-          return param81.uuid === param71.DeviceUuid;
+      findValue && (this.detectionTimers[deviceUuidValue.DeviceUuid] && clearTimeout(this.detectionTimers[deviceUuidValue.DeviceUuid]), this.$set(findValue, "analysisWidth", deviceUuidValue.width || 0), this.$set(findValue, "analysisHeight", deviceUuidValue.height || 0), this.$set(findValue, "detections", Array.isArray(deviceUuidValue.detections) ? deviceUuidValue.detections : []), this.$set(this.detectionTimers, deviceUuidValue.DeviceUuid, setTimeout(function () {
+        var findValue2 = componentInstance4.videoPlayerList.find(function (item4) {
+          return item4.uuid === deviceUuidValue.DeviceUuid;
         });
-        local79 && vm72.$set(local79, "detections", []);
-        vm72.$delete(vm72.detectionTimers, param71.DeviceUuid);
+        findValue2 && componentInstance4.$set(findValue2, "detections", []);
+        componentInstance4.$delete(componentInstance4.detectionTimers, deviceUuidValue.DeviceUuid);
       }, 5000)));
     }
   }

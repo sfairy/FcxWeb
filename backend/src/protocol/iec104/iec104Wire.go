@@ -163,19 +163,19 @@ var (
 
 // EncodeControl 按 I/S/U 格式编码 4 字节控制域。
 func EncodeControl(kind byte, snd, rcv uint16, ufunc byte) []byte {
-	b := make([]byte, apcuLen)
+	items := make([]byte, apcuLen)
 	switch kind {
 	case 'I':
-		v := uint32(snd&maxSeq)<<17 | uint32(rcv&maxSeq)<<1
-		b[0], b[1], b[2] = byte(v), byte(v>>8), byte(v>>16)
+		value := uint32(snd&maxSeq)<<17 | uint32(rcv&maxSeq)<<1
+		items[0], items[1], items[2] = byte(value), byte(value>>8), byte(value>>16)
 	case 'S':
-		v := uint32(rcv&maxSeq) << 1
-		b[0], b[1], b[2] = byte(v), byte(v>>8), byte(v>>16)
-		b[3] = 0x01
+		value2 := uint32(rcv&maxSeq) << 1
+		items[0], items[1], items[2] = byte(value2), byte(value2>>8), byte(value2>>16)
+		items[3] = 0x01
 	default:
-		b[0] = ufunc | uFormatMask
+		items[0] = ufunc | uFormatMask
 	}
-	return b
+	return items
 }
 
 // EncodeASDU 编码 ASDU（6 字节头 + 信息体）。
@@ -209,73 +209,73 @@ func EncodeSFrame(rcv uint16) []byte {
 
 // DecodeAPDU 从缓冲区解析一条 APDU，返回消耗字节数。
 func DecodeAPDU(buf []byte) (APDU, int, error) {
-	var a APDU
+	var aPDU APDU
 	if len(buf) < 2 {
-		return a, 0, ErrShortAPDU
+		return aPDU, 0, ErrShortAPDU
 	}
 	if buf[0] != startByte {
-		return a, 0, ErrStartByte
+		return aPDU, 0, ErrStartByte
 	}
-	l := uint16(buf[1])
-	if l < apcuLen || l > maxAPDULen {
-		return a, 0, ErrLenRange
+	value := uint16(buf[1])
+	if value < apcuLen || value > maxAPDULen {
+		return aPDU, 0, ErrLenRange
 	}
-	if int(apduLenField+l) > len(buf) {
-		return a, 0, ErrShortAPDU
+	if int(apduLenField+value) > len(buf) {
+		return aPDU, 0, ErrShortAPDU
 	}
-	a.Len = l
-	if err := validateUpstreamIEC104Frame(buf[apduLenField : apduLenField+int(l)]); err != nil {
-		return a, 0, err
+	aPDU.Len = value
+	if err := validateUpstreamIEC104Frame(buf[apduLenField : apduLenField+int(value)]); err != nil {
+		return aPDU, 0, err
 	}
 	ctrl := buf[apduLenField : apduLenField+apcuLen]
 	c0 := binary.LittleEndian.Uint32(ctrl)
 	switch {
 	case ctrl[0]&0x01 == 0:
-		a.Kind = 'I'
-		a.Snd = uint16((c0 >> 17) & maxSeq)
-		a.Rcv = uint16((c0 >> 1) & maxSeq)
-		rest := buf[apduLenField+apcuLen : apduLenField+int(l)]
+		aPDU.Kind = 'I'
+		aPDU.Snd = uint16((c0 >> 17) & maxSeq)
+		aPDU.Rcv = uint16((c0 >> 1) & maxSeq)
+		rest := buf[apduLenField+apcuLen : apduLenField+int(value)]
 		if len(rest) < 6 {
-			return a, 0, ErrASDUShort
+			return aPDU, 0, ErrASDUShort
 		}
 		asdu, err := DecodeASDU(rest)
 		if err != nil {
-			return a, 0, err
+			return aPDU, 0, err
 		}
-		a.ASDU = asdu
+		aPDU.ASDU = asdu
 	case ctrl[0]&0x03 == 0x01:
-		a.Kind = 'S'
-		a.Rcv = uint16((c0 >> 1) & maxSeq)
+		aPDU.Kind = 'S'
+		aPDU.Rcv = uint16((c0 >> 1) & maxSeq)
 	default:
-		a.Kind = 'U'
-		a.UFunc = ctrl[0]
+		aPDU.Kind = 'U'
+		aPDU.UFunc = ctrl[0]
 	}
-	return a, apduLenField + int(l), nil
+	return aPDU, apduLenField + int(value), nil
 }
 
 // DecodeASDU 解析 ASDU 头部与信息体。
-func DecodeASDU(b []byte) (*ASDU, error) {
-	if len(b) < 6 {
+func DecodeASDU(payload []byte) (*ASDU, error) {
+	if len(payload) < 6 {
 		return nil, ErrASDUShort
 	}
-	a := &ASDU{
-		TypeID:     b[0],
-		VS:         b[1],
-		COT:        binary.LittleEndian.Uint16(b[2:4]),
-		COMAddress: binary.LittleEndian.Uint16(b[4:6]),
+	aSDU := &ASDU{
+		TypeID:     payload[0],
+		VS:         payload[1],
+		COT:        binary.LittleEndian.Uint16(payload[2:4]),
+		COMAddress: binary.LittleEndian.Uint16(payload[4:6]),
 	}
-	a.Cause = b[2] & 0x3F
-	a.Originator = b[3] & 0xC0
-	a.Positive = b[3]&0x40 != 0
-	if len(b) >= 9 {
-		a.IOA = uint32(b[6]) | uint32(b[7])<<8 | uint32(b[8])<<16
+	aSDU.Cause = payload[2] & 0x3F
+	aSDU.Originator = payload[3] & 0xC0
+	aSDU.Positive = payload[3]&0x40 != 0
+	if len(payload) >= 9 {
+		aSDU.IOA = uint32(payload[6]) | uint32(payload[7])<<8 | uint32(payload[8])<<16
 	} else {
 		return nil, ErrASDUShort
 	}
-	if len(b) > 9 {
-		a.Body = b[9:]
+	if len(payload) > 9 {
+		aSDU.Body = payload[9:]
 	}
-	return a, nil
+	return aSDU, nil
 }
 
 // SequenceCount 返回可变结构限定词中的信息体数目。
@@ -313,32 +313,32 @@ func InfoSize(typeID uint8) int {
 // InfoStride 返回一个信息体在信息体域中的步进（IOA 3 字节 + 信息体）。
 // SQ=1 时连续地址，步进仍按 3+size 计算；未知类型按 IOA 自身步进（3 字节）。
 func InfoStride(typeID uint8, sq bool) int {
-	n := InfoSize(typeID)
-	if sq && n > 0 {
-		return n
+	value := InfoSize(typeID)
+	if sq && value > 0 {
+		return value
 	}
-	if n > 0 {
-		return 3 + n
+	if value > 0 {
+		return 3 + value
 	}
 	return 3
 }
 
 // EncodeQuality 组装品质描述词：有效测点为 0，按 IV/NT/SB/BL 置位。
 func EncodeQuality(valid, invalid, notTopical, overflow, blocked bool) byte {
-	var q byte
+	var data byte
 	if invalid {
-		q |= qdsIV
+		data |= qdsIV
 	}
 	if notTopical {
-		q |= qdsNT
+		data |= qdsNT
 	}
 	if overflow {
-		q |= qdsSB
+		data |= qdsSB
 	}
 	if blocked {
-		q |= qdsBL
+		data |= qdsBL
 	}
-	return q
+	return data
 }
 
 // QualityValid 判断品质是否可信：IV 与 NT 均为 0 时有效。
@@ -348,11 +348,11 @@ func QualityValid(qds byte) bool {
 
 // DecodeSinglePoint 解析 M_SP_NA_1 / M_DP_NA_1 的 SIQ/DIQ。
 // SIQ: bit0 SPI 开关量，bit4..7 ST 过渡/溢出等状态位。
-func DecodeSinglePoint(b []byte) (on bool, st byte, err error) {
-	if len(b) < 1 {
+func DecodeSinglePoint(payload []byte) (on bool, st byte, err error) {
+	if len(payload) < 1 {
 		return false, 0, ErrASDUShort
 	}
-	return b[0]&0x01 != 0, b[0] & 0xF0, nil
+	return payload[0]&0x01 != 0, payload[0] & 0xF0, nil
 }
 
 // EncodeSinglePoint 编码 SIQ。
@@ -364,11 +364,11 @@ func EncodeSinglePoint(on bool) []byte {
 }
 
 // DecodeDoublePoint 解析 M_DP_NA_1 的 DIQ：bit0..1 DPI，bit2..3 SBA。
-func DecodeDoublePoint(b []byte) (dpi byte, err error) {
-	if len(b) < 1 {
+func DecodeDoublePoint(payload []byte) (dpi byte, err error) {
+	if len(payload) < 1 {
 		return 0, ErrASDUShort
 	}
-	return b[0] & 0x03, nil
+	return payload[0] & 0x03, nil
 }
 
 // EncodeDoublePoint 编码 DIQ（dpi 0..3）。
@@ -377,32 +377,32 @@ func EncodeDoublePoint(dpi byte) []byte {
 }
 
 // DecodeMeasured 解析测量值信息体（归一化/标度化 4 字节整型 + QDS，或带时标短浮点）。
-func DecodeMeasured(typeID uint8, b []byte) (Value, error) {
-	var v Value
+func DecodeMeasured(typeID uint8, payload []byte) (Value, error) {
+	var value Value
 	switch typeID {
 	case tiMMDNA1:
-		if len(b) < 5 {
-			return v, ErrASDUShort
+		if len(payload) < 5 {
+			return value, ErrASDUShort
 		}
-		v.Value = float64(int32(binary.LittleEndian.Uint32(b[:4])))
-		v.QDS = b[4]
+		value.Value = float64(int32(binary.LittleEndian.Uint32(payload[:4])))
+		value.QDS = payload[4]
 	case tiMMEUNA1:
-		if len(b) < 5 {
-			return v, ErrASDUShort
+		if len(payload) < 5 {
+			return value, ErrASDUShort
 		}
-		v.Value = float64(int16(binary.LittleEndian.Uint16(b[:2])))
-		v.QDS = b[2]
+		value.Value = float64(int16(binary.LittleEndian.Uint16(payload[:2])))
+		value.QDS = payload[2]
 	case tiMMEXNA1:
-		if len(b) < 13 {
-			return v, ErrASDUShort
+		if len(payload) < 13 {
+			return value, ErrASDUShort
 		}
-		v.Value = float64(math.Float32frombits(binary.LittleEndian.Uint32(b[:4])))
-		v.At = decodeCP56Time(b[4:11])
-		v.QDS = b[11]
+		value.Value = float64(math.Float32frombits(binary.LittleEndian.Uint32(payload[:4])))
+		value.At = decodeCP56Time(payload[4:11])
+		value.QDS = payload[11]
 	default:
-		return v, fmt.Errorf("iec104: 类型标识 %d 不含测量值信息体", typeID)
+		return value, fmt.Errorf("iec104: 类型标识 %d 不含测量值信息体", typeID)
 	}
-	return v, nil
+	return value, nil
 }
 
 // EncodeMeasured 编码测量值信息体：默认按 M_ME_TB_1 短浮点 + 7 字节三维时标 + QDS。
@@ -410,32 +410,32 @@ func EncodeMeasured(typeID uint8, value float64, at time.Time, qds byte) ([]byte
 	switch typeID {
 	case tiMMDNA1, tiMMEUNA1:
 		raw := int32(math.Round(value))
-		b := make([]byte, 5)
-		binary.LittleEndian.PutUint32(b[:4], uint32(raw))
-		b[4] = qds
-		return b, nil
+		items := make([]byte, 5)
+		binary.LittleEndian.PutUint32(items[:4], uint32(raw))
+		items[4] = qds
+		return items, nil
 	case tiMMEXNA1:
-		b := make([]byte, 12)
-		binary.LittleEndian.PutUint32(b[:4], math.Float32bits(float32(value)))
-		copy(b[4:11], encodeCP56Time(at))
-		b[11] = qds
-		return b, nil
+		items2 := make([]byte, 12)
+		binary.LittleEndian.PutUint32(items2[:4], math.Float32bits(float32(value)))
+		copy(items2[4:11], encodeCP56Time(at))
+		items2[11] = qds
+		return items2, nil
 	default:
 		return nil, fmt.Errorf("iec104: 类型标识 %d 不含测量值信息体", typeID)
 	}
 }
 
 // decodeCP56Time 解析 7 字节三维时标（CP56Time2a，省略秒的小数与时区）。
-func decodeCP56Time(b []byte) time.Time {
-	if len(b) < 7 {
+func decodeCP56Time(payload []byte) time.Time {
+	if len(payload) < 7 {
 		return time.Time{}
 	}
-	ms := int(b[0]) | int(b[1])<<8
-	minute := int(b[2]) & 0x3F
-	hour := int(b[3]) & 0x1F
-	day := int(b[4]) & 0x1F
-	mon := int(b[5]) & 0x0F
-	year := int(b[6])&0x7F + 2000
+	ms := int(payload[0]) | int(payload[1])<<8
+	minute := int(payload[2]) & 0x3F
+	hour := int(payload[3]) & 0x1F
+	day := int(payload[4]) & 0x1F
+	mon := int(payload[5]) & 0x0F
+	year := int(payload[6])&0x7F + 2000
 	if mon < 1 || mon > 12 {
 		mon = 1
 	}
@@ -446,26 +446,26 @@ func decodeCP56Time(b []byte) time.Time {
 }
 
 // encodeCP56Time 编码 7 字节三维时标。
-func encodeCP56Time(t time.Time) []byte {
-	if t.IsZero() {
-		t = time.Now()
+func encodeCP56Time(timestamp time.Time) []byte {
+	if timestamp.IsZero() {
+		timestamp = time.Now()
 	}
-	t = t.In(time.Local)
-	b := make([]byte, 7)
-	binary.LittleEndian.PutUint16(b, uint16(t.Nanosecond()/int(time.Millisecond)))
-	b[2] = byte(t.Minute())
-	b[3] = byte(t.Hour())
-	b[4] = byte(t.Day())
-	b[5] = byte(int(t.Month()))
-	b[6] = byte(t.Year() - 2000)
-	return b
+	timestamp = timestamp.In(time.Local)
+	items := make([]byte, 7)
+	binary.LittleEndian.PutUint16(items, uint16(timestamp.Nanosecond()/int(time.Millisecond)))
+	items[2] = byte(timestamp.Minute())
+	items[3] = byte(timestamp.Hour())
+	items[4] = byte(timestamp.Day())
+	items[5] = byte(int(timestamp.Month()))
+	items[6] = byte(timestamp.Year() - 2000)
+	return items
 }
 
 // EncodeClockSync 编码 C_CS_NA_1 时钟同步信息体（7 字节 CP56Time2a，IOA=0）。
-func EncodeClockSync(t time.Time) []byte { return encodeCP56Time(t) }
+func EncodeClockSync(timestamp time.Time) []byte { return encodeCP56Time(timestamp) }
 
 // DecodeClockSync 解析时钟同步信息体为时间。
-func DecodeClockSync(b []byte) time.Time { return decodeCP56Time(b) }
+func DecodeClockSync(payload []byte) time.Time { return decodeCP56Time(payload) }
 
 // EncodeCommand 编码遥控/遥调命令信息体（SEC 2 字节 + QOS 1 字节）。
 // SCS: bit0 SCS 命令值、bit1..2 SQB 选择、bit3 QU Qualifier（脉冲/电平）。
@@ -481,24 +481,24 @@ func EncodeCommand(digital bool, selectBeforeOperate, pulse bool, value float64)
 		if pulse {
 			sec |= 0x08
 		}
-		b := make([]byte, 3)
-		binary.LittleEndian.PutUint16(b, sec)
-		return b
+		items := make([]byte, 3)
+		binary.LittleEndian.PutUint16(items, sec)
+		return items
 	}
-	b := make([]byte, 3)
-	binary.LittleEndian.PutUint16(b, uint16(math.Round(value)))
+	items2 := make([]byte, 3)
+	binary.LittleEndian.PutUint16(items2, uint16(math.Round(value)))
 	if selectBeforeOperate {
-		b[0] |= 0x02
+		items2[0] |= 0x02
 	}
-	return b
+	return items2
 }
 
 // DecodeCommand 解析命令信息体，返回状态值与选择/脉冲标志。
-func DecodeCommand(b []byte) (value float64, selectBeforeOperate, pulse bool, err error) {
-	if len(b) < 3 {
+func DecodeCommand(payload []byte) (value float64, selectBeforeOperate, pulse bool, err error) {
+	if len(payload) < 3 {
 		return 0, false, false, ErrASDUShort
 	}
-	sec := binary.LittleEndian.Uint16(b)
+	sec := binary.LittleEndian.Uint16(payload)
 	selectBeforeOperate = sec&0x02 != 0
 	pulse = sec&0x08 != 0
 	value = float64(int16(sec))
@@ -511,34 +511,34 @@ func BuildSequence(asdu *ASDU) ([]uint32, error) {
 		return nil, ErrASDUShort
 	}
 	if IsSequenceSet(asdu.VS) {
-		n := SequenceCount(asdu.VS)
+		value := SequenceCount(asdu.VS)
 		stride := InfoStride(asdu.TypeID, true)
 		if stride <= 0 {
 			stride = 1
 		}
-		if len(asdu.Body) < stride*n {
+		if len(asdu.Body) < stride*value {
 			return nil, ErrASDUShort
 		}
-		out := make([]uint32, n)
-		for i := 0; i < n; i++ {
+		out := make([]uint32, value)
+		for i := 0; i < value; i++ {
 			out[i] = asdu.IOA + uint32(i*stride)
 		}
 		return out, nil
 	}
-	n := SequenceCount(asdu.VS)
+	value2 := SequenceCount(asdu.VS)
 	stride := InfoStride(asdu.TypeID, false)
 	if stride <= 0 {
 		stride = 3
 	}
-	need := stride * n
+	need := stride * value2
 	if need <= 0 {
 		need = len(asdu.Body)
 	}
 	if len(asdu.Body) < need {
 		return nil, ErrASDUShort
 	}
-	out := make([]uint32, 0, n)
-	for i := 0; i < n && (i+1)*stride <= len(asdu.Body); i++ {
+	out := make([]uint32, 0, value2)
+	for i := 0; i < value2 && (i+1)*stride <= len(asdu.Body); i++ {
 		base := i * stride
 		ioa := uint32(asdu.Body[base]) | uint32(asdu.Body[base+1])<<8 | uint32(asdu.Body[base+2])<<16
 		out = append(out, ioa)

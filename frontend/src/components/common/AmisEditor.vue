@@ -3,7 +3,7 @@
 </div>
 </template>
 
-<script>import * as module_5 from "@/utils/modules/2877.js";
+<script>import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "AmisEditor",
   components: {},

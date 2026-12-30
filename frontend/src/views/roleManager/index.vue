@@ -3,44 +3,44 @@
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="showAddModal">
       {{ $t("account.settings.roleManager.addRole") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(event225) => (refresh())">
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent) => (refresh())">
         {{ $t("dataModel.refModel") }}</a-button>
       </a-space>
       <a-spin :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')" style="padding: 1px">
         <a-table rowKey="RoleId" :pagination="pagination" :columns="columns" :data-source="roleList">
-          <template v-for="(event241, event242) in columns">
+          <template v-for="(vforEvent, vforEvent2) in columns">
             <template>
-              <span :key="event242">
-                {{ $t(event241.slotName) }}</span>
+              <span :key="vforEvent2">
+                {{ $t(vforEvent.slotName) }}</span>
               </template>
             </template>
-            <template #RoleId="slotProps">
+            <template #RoleId="slotScope">
               <div>
-                <a-tag :color="getRoleColor(slotProps)">
-                  {{ slotProps }}</a-tag>
+                <a-tag :color="getRoleColor(slotScope)">
+                  {{ slotScope }}</a-tag>
                 </div>
               </template>
-              <template #action="slotProps">
+              <template #action="slotScope">
                 <div>
-                  <a @click="(event233) => (showPermissionModal(slotIndex))">
+                  <a @click="(clickEvent2) => (showPermissionModal(slotData))">
                     <a-icon type="safety">
                     </a-icon>
                     {{ $t("account.settings.roleManager.permission") }}</a>
                     <a-divider type="vertical">
                     </a-divider>
-                    <a @click="(event235) => (showDevicePermissionModal(slotIndex))">
+                    <a @click="(clickEvent3) => (showDevicePermissionModal(slotData))">
                       <a-icon type="cluster">
                       </a-icon>
                       {{ $t("account.settings.roleManager.devicePermission") }}</a>
                       <a-divider type="vertical">
                       </a-divider>
-                      <a @click="(event237) => (showEditModal(slotIndex))">
+                      <a @click="(clickEvent4) => (showEditModal(slotData))">
                         <a-icon type="edit">
                         </a-icon>
                         {{ $t("account.settings.roleManager.edit") }}</a>
                         <a-divider type="vertical">
                         </a-divider>
-                        <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event239) => (RoleDel(slotIndex))">
+                        <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (RoleDel(slotData))">
                           <a-icon slot="icon" type="question-circle-o" style="color: red">
                           </a-icon>
                           <a style="color: #eb2f96">
@@ -52,7 +52,7 @@
                       </template>
                     </a-table>
                   </a-spin>
-                  <a-modal :title="isEdit?$t('account.settings.roleManager.editRole'):$t('account.settings.roleManager.addRole')" :visible="roleModalVisible" :confirm-loading="submitLoading" @ok="handleRoleSubmit" @cancel="(event245) => { roleModalVisible=false; }">
+                  <a-modal :title="isEdit?$t('account.settings.roleManager.editRole'):$t('account.settings.roleManager.addRole')" :visible="roleModalVisible" :confirm-loading="submitLoading" @ok="handleRoleSubmit" @cancel="(cancelEvent) => { roleModalVisible=false; }">
                     <a-form :form="roleForm" layout="vertical">
                       <a-form-item :label="$t('account.settings.roleManager.roleId')">
                         <a-input :disabled="isEdit" :placeholder="$t('account.settings.roleManager.roleIdPlaceholder')" v-decorator="['RoleId',{rules:[{required:true,message:$t('account.settings.roleManager.roleIdRequired')}]}]">
@@ -68,7 +68,7 @@
                       </a-form-item>
                     </a-form>
                   </a-modal>
-                  <a-modal :title="$t('account.settings.roleManager.permissionConfig')+' - '+currentRole.RoleName" :visible="permissionModalVisible" width="760px" :bodyStyle="{height:'620px',overflow:'hidden'}" :confirm-loading="submitLoading" @ok="handlePermissionSubmit" @cancel="(event247) => { permissionModalVisible=false; }">
+                  <a-modal :title="$t('account.settings.roleManager.permissionConfig')+' - '+currentRole.RoleName" :visible="permissionModalVisible" width="760px" :bodyStyle="{height:'620px',overflow:'hidden'}" :confirm-loading="submitLoading" @ok="handlePermissionSubmit" @cancel="(cancelEvent2) => { permissionModalVisible=false; }">
                     <a-spin :spinning="permissionLoading">
                       <div class="permission-block">
                         <div class="permission-title">
@@ -86,7 +86,7 @@
                                     <div class="menu-operation-row">
                                       <div :title="getMenuLabel(selectedMenuKey)" class="menu-operation-name">
                                         {{ getMenuLabel(selectedMenuKey) }}</div>
-                                        <a-checkbox-group :value="getMenuOperations(selectedMenuKey)" :options="getOperationOptions(selectedMenuKey)" class="menu-operation-group" @change="(event251) => (updateMenuOperations(selectedMenuKey,event251))">
+                                        <a-checkbox-group :value="getMenuOperations(selectedMenuKey)" :options="getOperationOptions(selectedMenuKey)" class="menu-operation-group" @change="(changeEvent) => (updateMenuOperations(selectedMenuKey,changeEvent))">
                                         </a-checkbox-group>
                                       </div>
                                     </div>
@@ -100,7 +100,7 @@
                             </div>
                           </a-spin>
                         </a-modal>
-                        <a-modal :title="$t('account.settings.roleManager.devicePermissionConfig')+' - '+currentRole.RoleName" :visible="devicePermissionModalVisible" width="680px" :bodyStyle="{height:'520px',overflow:'hidden'}" :confirm-loading="devicePermissionSubmitLoading" @ok="handleDevicePermissionSubmit" @cancel="(event253) => { devicePermissionModalVisible=false; }">
+                        <a-modal :title="$t('account.settings.roleManager.devicePermissionConfig')+' - '+currentRole.RoleName" :visible="devicePermissionModalVisible" width="680px" :bodyStyle="{height:'520px',overflow:'hidden'}" :confirm-loading="devicePermissionSubmitLoading" @ok="handleDevicePermissionSubmit" @cancel="(cancelEvent3) => { devicePermissionModalVisible=false; }">
                           <a-spin :spinning="devicePermissionLoading">
                             <div class="permission-block device-permission-block">
                               <div class="permission-title">
@@ -117,16 +117,15 @@
                           </a-card>
 </template>
 
-<script>import * as module_10 from "@/utils/modules/2909.js";
-import * as module_11 from "@/utils/modules/ade3.js";
-import * as module_12 from "@/utils/modules/b85c.js";
-import * as module_13 from "@/utils/modules/3835.js";
-import * as module_14 from "@/constants/modules/5530.js";
-import * as module_15 from "@/constants/modules/1d40.js";
-import * as module_16 from "@/constants/modules/600d.js";
-import * as module_22 from "@/utils/modules/2877.js";
-import * as __inline_c004 from "@/constants/modules/c004.js";
-var list17 = [{
+<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
+import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper";
+import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as systemApi from "@/api/services/systemApi.js";
+import * as monitorApi from "@/api/services/monitorApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+var itemList = [{
     label: "account.settings.roleManager.menuLabels.dashboard",
     value: "/dashboard"
   }, {
@@ -356,7 +355,7 @@ var list17 = [{
       value: "/Journal/OperationJournal"
     }]
   }],
-  record18 = {
+  settingUserManagerRecord = {
     "/Setting/UserManager": ["/Setting/UserAdd"],
     "/Reporting": ["/CustomReport", "/CustomReportDesigner", "/CustomReportPreview"],
     "/Reporting/DiyReportTemplete": ["/Reporting/ReportTempleteContent"],
@@ -380,16 +379,16 @@ var list17 = [{
     "/DeviceModel/VirtualDevice": ["/DeviceModel/VirtualDeviceData"],
     "/DeviceModel/SystemData": ["/DeviceModel/StaticDataAdd", "/DeviceModel/StaticDataDetail"]
   };
-function fn19(param41) {
-  for (var instance42 = new Set(param41), local43 = true; local43;) {
-    local43 = false;
-    Array.from(instance42).forEach(function (param47) {
-      (record18[param47] || []).forEach(function (param49) {
-        instance42.has(param49) || (instance42.add(param49), local43 = true);
+function fromResult(itemValue) {
+  for (var valueSet = new Set(itemValue), flagValue = true; flagValue;) {
+    flagValue = false;
+    Array.from(valueSet).forEach(function (item) {
+      (settingUserManagerRecord[item] || []).forEach(function (item2) {
+        valueSet.has(item2) || (valueSet.add(item2), flagValue = true);
       });
     });
   }
-  return Array.from(instance42);
+  return Array.from(valueSet);
 }
 export default {
   name: "RoleManager",
@@ -416,12 +415,12 @@ export default {
       devicePermissionLoading: false,
       devicePermissionSubmitLoading: false,
       permissionTree: [],
-      allMenuPermissions: list17,
-      fullMenuPermissions: list17,
-      scopedMenuPermissions: list17,
+      allMenuPermissions: itemList,
+      fullMenuPermissions: itemList,
+      scopedMenuPermissions: itemList,
       menuScopeReady: false,
       devicePermissionTree: [],
-      permissionLabelMap: this.buildPermissionLabelMap(list17),
+      permissionLabelMap: this.buildPermissionLabelMap(itemList),
       roleForm: this.$form.createForm(this),
       columns: [{
         width: "15%",
@@ -466,260 +465,260 @@ export default {
       this.GetRoleList();
     },
     loadMenuScope: function () {
-      var vm51 = this;
-      vm51.menuScopeReady = false;
-      vm51.fullMenuPermissions = list17;
-      module_15.cb().then(function (param53) {
-        var local54 = param53.data || {},
-          local55 = list17;
-        if ((local54.code == 0 || local54.code == 200) && local54.configured && Array.isArray(local54.menus) && local54.menus.length > 0) {
-          var record56 = {};
-          local54.menus.forEach(function (param61) {
-            record56[param61] = true;
+      var componentInstance = this;
+      componentInstance.menuScopeReady = false;
+      componentInstance.fullMenuPermissions = itemList;
+      systemApi.projectMenuGetPool().then(function (response) {
+        var selectedValue = response.data || {},
+          localValue = itemList;
+        if ((selectedValue.code == 0 || selectedValue.code == 200) && selectedValue.configured && Array.isArray(selectedValue.menus) && selectedValue.menus.length > 0) {
+          var resultRecord = {};
+          selectedValue.menus.forEach(function (item3) {
+            resultRecord[item3] = true;
           });
-          local55 = vm51.filterPermissionsByWhitelist(list17, record56);
+          localValue = componentInstance.filterPermissionsByWhitelist(itemList, resultRecord);
         }
-        vm51.scopedMenuPermissions = local55;
-        vm51.allMenuPermissions = local55;
-        vm51.permissionLabelMap = vm51.buildPermissionLabelMap(local55);
-        vm51.permissionTree = vm51.buildPermissionTree(local55);
+        componentInstance.scopedMenuPermissions = localValue;
+        componentInstance.allMenuPermissions = localValue;
+        componentInstance.permissionLabelMap = componentInstance.buildPermissionLabelMap(localValue);
+        componentInstance.permissionTree = componentInstance.buildPermissionTree(localValue);
       }).catch(function () {
-        vm51.scopedMenuPermissions = list17;
-        vm51.allMenuPermissions = list17;
-        vm51.permissionTree = vm51.buildPermissionTree(list17);
+        componentInstance.scopedMenuPermissions = itemList;
+        componentInstance.allMenuPermissions = itemList;
+        componentInstance.permissionTree = componentInstance.buildPermissionTree(itemList);
       }).finally(function () {
-        vm51.menuScopeReady = true;
+        componentInstance.menuScopeReady = true;
       });
     },
-    filterPermissionsByWhitelist: function (param63, param64) {
-      var vm65 = this,
-        list66 = [];
-      return (param63 || []).forEach(function (param71) {
-        var local72 = param71.children && param71.children.length ? vm65.filterPermissionsByWhitelist(param71.children, param64) : [];
-        if (param64[param71.value] || local72.length > 0) {
-          var local73 = module_14.a({}, param71);
-          param71.children && param71.children.length ? local73.children = local72 : delete local73.children;
-          list66.push(local73);
+    filterPermissionsByWhitelist: function (currentValue, entryValue) {
+      var componentInstance2 = this,
+        itemList2 = [];
+      return (currentValue || []).forEach(function (item4) {
+        var selectedValue2 = item4.children && item4.children.length ? componentInstance2.filterPermissionsByWhitelist(item4.children, entryValue) : [];
+        if (entryValue[item4.value] || selectedValue2.length > 0) {
+          var computedValue = extendsHelper({}, item4);
+          item4.children && item4.children.length ? computedValue.children = selectedValue2 : delete computedValue.children;
+          itemList2.push(computedValue);
         }
-      }), list66;
+      }), itemList2;
     },
-    buildPermissionTree: function (param77) {
-      var vm78 = this;
-      return param77.map(function (param81) {
-        return module_14.a(module_14.a({}, param81), {}, {
-          displayLabel: vm78.$t(param81.label),
-          children: param81.children ? vm78.buildPermissionTree(param81.children) : void 0
+    buildPermissionTree: function (mapValue) {
+      var componentInstance3 = this;
+      return mapValue.map(function (item5) {
+        return extendsHelper(extendsHelper({}, item5), {}, {
+          displayLabel: componentInstance3.$t(item5.label),
+          children: item5.children ? componentInstance3.buildPermissionTree(item5.children) : void 0
         });
       });
     },
-    buildPermissionLabelMap: function (param83) {
-      var vm84 = this,
-        local85 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-      return param83.forEach(function (param89) {
-        local85[param89.value] = param89.label;
-        param89.children && param89.children.length > 0 && vm84.buildPermissionLabelMap(param89.children, local85);
-      }), local85;
+    buildPermissionLabelMap: function (forEachValue) {
+      var componentInstance4 = this,
+        selectedValue3 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+      return forEachValue.forEach(function (item6) {
+        selectedValue3[item6.value] = item6.label;
+        item6.children && item6.children.length > 0 && componentInstance4.buildPermissionLabelMap(item6.children, selectedValue3);
+      }), selectedValue3;
     },
     GetRoleList: function () {
-      var vm91 = this;
-      vm91.roleList = [];
-      vm91.messageShowLoad = true;
-      module_15.lb().then(function (param93) {
-        param93.data.code == 0 && (vm91.roleList = param93.data.list);
+      var componentInstance5 = this;
+      componentInstance5.roleList = [];
+      componentInstance5.messageShowLoad = true;
+      systemApi.systemRolesList().then(function (response2) {
+        response2.data.code == 0 && (componentInstance5.roleList = response2.data.list);
       }).finally(function () {
-        vm91.messageShowLoad = false;
-        vm91.refIconLoading = false;
+        componentInstance5.messageShowLoad = false;
+        componentInstance5.refIconLoading = false;
       });
     },
-    getRoleColor: function (param95) {
+    getRoleColor: function (dataValue) {
       return {
         Admin: "red",
         Operator: "blue",
         User: "green"
-      }[param95] || "orange";
+      }[dataValue] || "orange";
     },
     showAddModal: function () {
-      var vm97 = this;
+      var componentInstance6 = this;
       this.isEdit = false;
       this.currentRole = {};
       this.roleModalVisible = true;
       this.$nextTick(function () {
-        vm97.roleForm.resetFields();
+        componentInstance6.roleForm.resetFields();
       });
     },
-    showEditModal: function (param99) {
-      var vm100 = this;
+    showEditModal: function (roleIdValue) {
+      var componentInstance7 = this;
       this.isEdit = true;
-      this.currentRole = module_14.a({}, param99);
+      this.currentRole = extendsHelper({}, roleIdValue);
       this.roleModalVisible = true;
       this.$nextTick(function () {
-        vm100.roleForm.setFieldsValue({
-          RoleId: param99.RoleId,
-          RoleName: param99.RoleName,
-          Description: param99.Description
+        componentInstance7.roleForm.setFieldsValue({
+          RoleId: roleIdValue.RoleId,
+          RoleName: roleIdValue.RoleName,
+          Description: roleIdValue.Description
         });
       });
     },
     handleRoleSubmit: function () {
-      var vm103 = this;
-      this.roleForm.validateFields(function (param105, param106) {
-        if (!param105) {
-          vm103.submitLoading = true;
-          var record107 = {
-            RoleId: param106.RoleId,
-            RoleName: param106.RoleName,
-            Description: param106.Description || ""
+      var componentInstance8 = this;
+      this.roleForm.validateFields(function (optionValue, itemIndex) {
+        if (!optionValue) {
+          componentInstance8.submitLoading = true;
+          var roleIdRecord = {
+            RoleId: itemIndex.RoleId,
+            RoleName: itemIndex.RoleName,
+            Description: itemIndex.Description || ""
           };
-          (vm103.isEdit ? module_15.hb : module_15.fb)(record107).then(function (param111) {
-            param111.data.code == 200 || param111.data.code == 0 ? (vm103.$message.success(vm103.isEdit ? vm103.$t("account.settings.roleManager.editSuccess") : vm103.$t("account.settings.roleManager.addSuccess")), vm103.roleModalVisible = false, vm103.GetRoleList()) : param111.data.code == 1009 ? vm103.$message.error(vm103.$t("account.settings.roleManager.roleExist")) : vm103.$message.error(vm103.isEdit ? vm103.$t("account.settings.roleManager.editFailed") : vm103.$t("account.settings.roleManager.addFailed"));
+          (componentInstance8.isEdit ? systemApi.systemRoleEdit : systemApi.systemRoleAdd)(roleIdRecord).then(function (response3) {
+            response3.data.code == 200 || response3.data.code == 0 ? (componentInstance8.$message.success(componentInstance8.isEdit ? componentInstance8.$t("account.settings.roleManager.editSuccess") : componentInstance8.$t("account.settings.roleManager.addSuccess")), componentInstance8.roleModalVisible = false, componentInstance8.GetRoleList()) : response3.data.code == 1009 ? componentInstance8.$message.error(componentInstance8.$t("account.settings.roleManager.roleExist")) : componentInstance8.$message.error(componentInstance8.isEdit ? componentInstance8.$t("account.settings.roleManager.editFailed") : componentInstance8.$t("account.settings.roleManager.addFailed"));
           }).catch(function () {
-            vm103.$message.error(vm103.isEdit ? vm103.$t("account.settings.roleManager.editFailed") : vm103.$t("account.settings.roleManager.addFailed"));
+            componentInstance8.$message.error(componentInstance8.isEdit ? componentInstance8.$t("account.settings.roleManager.editFailed") : componentInstance8.$t("account.settings.roleManager.addFailed"));
           }).finally(function () {
-            vm103.submitLoading = false;
+            componentInstance8.submitLoading = false;
           });
         }
       });
     },
-    RoleDel: function (param113) {
-      var vm114 = this,
-        record115 = {
-          RoleId: param113.RoleId
+    RoleDel: function (roleIdValue2) {
+      var componentInstance9 = this,
+        roleIdRecord2 = {
+          RoleId: roleIdValue2.RoleId
         };
-      vm114.messageShowLoad = true;
-      module_15.gb(record115).then(function (param119) {
-        param119.data.code == 200 || param119.data.code == 0 ? vm114.GetRoleList() : param119.data.code == 1011 ? vm114.$message.error(vm114.$t("account.settings.roleManager.roleUserBound")) : vm114.$message.error(vm114.$t("account.settings.roleManager.delFailed"));
+      componentInstance9.messageShowLoad = true;
+      systemApi.systemRoleDel(roleIdRecord2).then(function (response4) {
+        response4.data.code == 200 || response4.data.code == 0 ? componentInstance9.GetRoleList() : response4.data.code == 1011 ? componentInstance9.$message.error(componentInstance9.$t("account.settings.roleManager.roleUserBound")) : componentInstance9.$message.error(componentInstance9.$t("account.settings.roleManager.delFailed"));
       }).finally(function () {
-        vm114.messageShowLoad = false;
+        componentInstance9.messageShowLoad = false;
       });
     },
-    showPermissionModal: function (param121) {
-      var vm122 = this;
-      vm122.currentRole = module_14.a({}, param121);
-      vm122.checkedKeys = [];
-      vm122.selectedMenuKey = "";
-      vm122.operationPermissions = {};
-      vm122.permissionModalVisible = true;
-      vm122.permissionLoading = true;
-      var local123 = "Admin" === param121.RoleId ? vm122.fullMenuPermissions : vm122.scopedMenuPermissions;
-      vm122.allMenuPermissions = local123;
-      vm122.permissionLabelMap = vm122.buildPermissionLabelMap(local123);
-      vm122.permissionTree = vm122.buildPermissionTree(local123);
-      module_15.ib({
-        RoleId: param121.RoleId
-      }).then(function (param127) {
-        param127.data.code == 0 && (vm122.checkedKeys = (param127.data.permissions || []).filter(function (param129) {
-          return Object.prototype.hasOwnProperty.call(vm122.permissionLabelMap, param129);
-        }), vm122.operationPermissions = param127.data.operationPermissions || {}, vm122.ensureCheckedOperationPermissions(), vm122.selectedMenuKey = vm122.checkedKeys.length > 0 ? vm122.checkedKeys[0] : "");
+    showPermissionModal: function (roleIdValue3) {
+      var componentInstance10 = this;
+      componentInstance10.currentRole = extendsHelper({}, roleIdValue3);
+      componentInstance10.checkedKeys = [];
+      componentInstance10.selectedMenuKey = "";
+      componentInstance10.operationPermissions = {};
+      componentInstance10.permissionModalVisible = true;
+      componentInstance10.permissionLoading = true;
+      var selectedValue4 = "Admin" === roleIdValue3.RoleId ? componentInstance10.fullMenuPermissions : componentInstance10.scopedMenuPermissions;
+      componentInstance10.allMenuPermissions = selectedValue4;
+      componentInstance10.permissionLabelMap = componentInstance10.buildPermissionLabelMap(selectedValue4);
+      componentInstance10.permissionTree = componentInstance10.buildPermissionTree(selectedValue4);
+      systemApi.systemRolePermissions({
+        RoleId: roleIdValue3.RoleId
+      }).then(function (response5) {
+        response5.data.code == 0 && (componentInstance10.checkedKeys = (response5.data.permissions || []).filter(function (item7) {
+          return Object.prototype.hasOwnProperty.call(componentInstance10.permissionLabelMap, item7);
+        }), componentInstance10.operationPermissions = response5.data.operationPermissions || {}, componentInstance10.ensureCheckedOperationPermissions(), componentInstance10.selectedMenuKey = componentInstance10.checkedKeys.length > 0 ? componentInstance10.checkedKeys[0] : "");
       }).catch(function () {
-        vm122.$message.error(vm122.$t("account.settings.roleManager.loadPermissionFailed"));
+        componentInstance10.$message.error(componentInstance10.$t("account.settings.roleManager.loadPermissionFailed"));
       }).finally(function () {
-        vm122.permissionLoading = false;
+        componentInstance10.permissionLoading = false;
       });
     },
     handlePermissionSubmit: function () {
-      var vm131 = this;
-      vm131.submitLoading = true;
-      vm131.ensureCheckedOperationPermissions();
-      var record132 = {
-        RoleId: vm131.currentRole.RoleId,
-        Permissions: vm131.getCheckedMenuRoutes(),
-        OperationPermissions: vm131.getCheckedOperationPermissions()
+      var componentInstance11 = this;
+      componentInstance11.submitLoading = true;
+      componentInstance11.ensureCheckedOperationPermissions();
+      var roleIdRecord3 = {
+        RoleId: componentInstance11.currentRole.RoleId,
+        Permissions: componentInstance11.getCheckedMenuRoutes(),
+        OperationPermissions: componentInstance11.getCheckedOperationPermissions()
       };
-      module_15.kb(record132).then(function (param135) {
-        param135.data.code == 200 || param135.data.code == 0 ? (vm131.$message.success(vm131.$t("account.settings.roleManager.updatePermissionSuccess")), vm131.permissionModalVisible = false) : vm131.$message.error(vm131.$t("account.settings.roleManager.updatePermissionFailed"));
+      systemApi.systemRoleUpdatePermissions(roleIdRecord3).then(function (response6) {
+        response6.data.code == 200 || response6.data.code == 0 ? (componentInstance11.$message.success(componentInstance11.$t("account.settings.roleManager.updatePermissionSuccess")), componentInstance11.permissionModalVisible = false) : componentInstance11.$message.error(componentInstance11.$t("account.settings.roleManager.updatePermissionFailed"));
       }).catch(function () {
-        vm131.$message.error(vm131.$t("account.settings.roleManager.updatePermissionFailed"));
+        componentInstance11.$message.error(componentInstance11.$t("account.settings.roleManager.updatePermissionFailed"));
       }).finally(function () {
-        vm131.submitLoading = false;
+        componentInstance11.submitLoading = false;
       });
     },
-    showDevicePermissionModal: function (param137) {
-      this.currentRole = module_14.a({}, param137);
+    showDevicePermissionModal: function (roleIdValue4) {
+      this.currentRole = extendsHelper({}, roleIdValue4);
       this.checkedDeviceKeys = [];
       this.devicePermissionTree = [];
       this.devicePermissionModalVisible = true;
       this.devicePermissionLoading = true;
-      var vm138 = this;
-      Promise.all([module_15.ib({
-        RoleId: param137.RoleId
-      }), module_16.j()]).then(function (param141) {
-        var local142 = module_13.a(param141, 2),
-          local143 = local142[0],
-          local144 = local142[1];
-        local143.data.code == 0 && (vm138.checkedDeviceKeys = local143.data.devicePermissions || []);
-        vm138.devicePermissionTree = vm138.normalizeDeviceTree(local144.data.list || []);
+      var componentInstance12 = this;
+      Promise.all([systemApi.systemRolePermissions({
+        RoleId: roleIdValue4.RoleId
+      }), monitorApi.monitorTree()]).then(function (inputValue) {
+        var computedValue2 = slicedToArray(inputValue, 2),
+          memberValue = computedValue2[0],
+          memberValue2 = computedValue2[1];
+        memberValue.data.code == 0 && (componentInstance12.checkedDeviceKeys = memberValue.data.devicePermissions || []);
+        componentInstance12.devicePermissionTree = componentInstance12.normalizeDeviceTree(memberValue2.data.list || []);
       }).catch(function () {
-        vm138.$message.error(vm138.$t("account.settings.roleManager.loadPermissionFailed"));
+        componentInstance12.$message.error(componentInstance12.$t("account.settings.roleManager.loadPermissionFailed"));
       }).finally(function () {
-        vm138.devicePermissionLoading = false;
+        componentInstance12.devicePermissionLoading = false;
       });
     },
     handleDevicePermissionSubmit: function () {
-      var vm149 = this;
-      vm149.devicePermissionSubmitLoading = true;
-      var record150 = {
-        RoleId: vm149.currentRole.RoleId,
-        DevicePermissions: vm149.getCheckedDevicePermissions()
+      var componentInstance13 = this;
+      componentInstance13.devicePermissionSubmitLoading = true;
+      var roleIdRecord4 = {
+        RoleId: componentInstance13.currentRole.RoleId,
+        DevicePermissions: componentInstance13.getCheckedDevicePermissions()
       };
-      module_15.jb(record150).then(function (param153) {
-        param153.data.code == 200 || param153.data.code == 0 ? (vm149.$message.success(vm149.$t("account.settings.roleManager.updatePermissionSuccess")), vm149.devicePermissionModalVisible = false) : vm149.$message.error(vm149.$t("account.settings.roleManager.updatePermissionFailed"));
+      systemApi.systemRoleUpdateDevicePermissions(roleIdRecord4).then(function (response7) {
+        response7.data.code == 200 || response7.data.code == 0 ? (componentInstance13.$message.success(componentInstance13.$t("account.settings.roleManager.updatePermissionSuccess")), componentInstance13.devicePermissionModalVisible = false) : componentInstance13.$message.error(componentInstance13.$t("account.settings.roleManager.updatePermissionFailed"));
       }).catch(function () {
-        vm149.$message.error(vm149.$t("account.settings.roleManager.updatePermissionFailed"));
+        componentInstance13.$message.error(componentInstance13.$t("account.settings.roleManager.updatePermissionFailed"));
       }).finally(function () {
-        vm149.devicePermissionSubmitLoading = false;
+        componentInstance13.devicePermissionSubmitLoading = false;
       });
     },
-    handleDeviceCheck: function (param155) {
-      this.checkedDeviceKeys = param155;
+    handleDeviceCheck: function (resultValue) {
+      this.checkedDeviceKeys = resultValue;
     },
-    normalizeDeviceTree: function (param157) {
-      var vm158 = this;
-      return Array.isArray(param157) ? param157.map(function (param161) {
-        var local162 = vm158.normalizeDeviceTree(param161.children || []),
-          local163 = param161.value && param161.value.type === 1;
-        return module_14.a(module_14.a({}, param161), {}, {
-          disabled: !local163,
-          disableCheckbox: !local163,
-          children: local162
+    normalizeDeviceTree: function (mapValue2) {
+      var componentInstance14 = this;
+      return Array.isArray(mapValue2) ? mapValue2.map(function (item8) {
+        var normalizeDeviceTreeValue = componentInstance14.normalizeDeviceTree(item8.children || []),
+          selectedValue5 = item8.value && item8.value.type === 1;
+        return extendsHelper(extendsHelper({}, item8), {}, {
+          disabled: !selectedValue5,
+          disableCheckbox: !selectedValue5,
+          children: normalizeDeviceTreeValue
         });
       }) : [];
     },
     getCheckedDevicePermissions: function () {
-      var vm167 = this;
-      return this.checkedDeviceKeys.filter(function (param169) {
-        return vm167.findDeviceNode(vm167.devicePermissionTree, param169);
+      var componentInstance15 = this;
+      return this.checkedDeviceKeys.filter(function (item9) {
+        return componentInstance15.findDeviceNode(componentInstance15.devicePermissionTree, item9);
       });
     },
-    findDeviceNode: function (param171, param172) {
-      var local173,
-        local174 = module_12.a(param171);
+    findDeviceNode: function (cellValue, rowValue) {
+      var localValue2,
+        computedValue3 = createForOfIteratorHelper(cellValue);
       try {
-        for (local174.s(); !(local173 = local174.n()).done;) {
-          var local175 = local173.value;
-          if (local175.key === param172 && local175.value && local175.value.type === 1) return true;
-          if (local175.children && this.findDeviceNode(local175.children, param172)) return true;
+        for (computedValue3.s(); !(localValue2 = computedValue3.n()).done;) {
+          var fieldValue = localValue2.value;
+          if (fieldValue.key === rowValue && fieldValue.value && fieldValue.value.type === 1) return true;
+          if (fieldValue.children && this.findDeviceNode(fieldValue.children, rowValue)) return true;
         }
-      } catch (local181) {
-        local174.e(local181);
+      } catch (localValue3) {
+        computedValue3.e(localValue3);
       } finally {
-        local174.f();
+        computedValue3.f();
       }
       return false;
     },
-    handleMenuSelect: function (param183) {
-      param183 && param183.length > 0 && (this.selectedMenuKey = param183[0]);
+    handleMenuSelect: function (lengthValue) {
+      lengthValue && lengthValue.length > 0 && (this.selectedMenuKey = lengthValue[0]);
     },
-    handleMenuCheck: function (param185, param186) {
-      this.checkedKeys = param185;
-      param186 && param186.node && param186.node.eventKey ? this.selectedMenuKey = param186.node.eventKey : !this.selectedMenuKey && param185.length > 0 && (this.selectedMenuKey = param185[0]);
-      this.selectedMenuKey && -1 === param185.indexOf(this.selectedMenuKey) && (this.selectedMenuKey = param185.length > 0 ? param185[0] : "");
+    handleMenuCheck: function (lengthValue2, nodeValue) {
+      this.checkedKeys = lengthValue2;
+      nodeValue && nodeValue.node && nodeValue.node.eventKey ? this.selectedMenuKey = nodeValue.node.eventKey : !this.selectedMenuKey && lengthValue2.length > 0 && (this.selectedMenuKey = lengthValue2[0]);
+      this.selectedMenuKey && -1 === lengthValue2.indexOf(this.selectedMenuKey) && (this.selectedMenuKey = lengthValue2.length > 0 ? lengthValue2[0] : "");
       this.ensureCheckedOperationPermissions();
     },
-    getMenuOperations: function (param189) {
-      return this.operationPermissions[param189] || ["view"];
+    getMenuOperations: function (payloadValue) {
+      return this.operationPermissions[payloadValue] || ["view"];
     },
-    getOperationOptions: function (param191) {
-      var list192 = [{
+    getOperationOptions: function (valueA) {
+      var itemList3 = [{
         label: this.$t("account.settings.roleManager.operationView"),
         value: "view"
       }, {
@@ -732,45 +731,45 @@ export default {
         label: this.$t("account.settings.roleManager.operationDelete"),
         value: "delete"
       }];
-      return "/DataRecipe" === param191 && (list192.push({
+      return "/DataRecipe" === valueA && (itemList3.push({
         label: this.$t("account.settings.roleManager.operationExecute"),
         value: "execute"
-      }), list192.push({
+      }), itemList3.push({
         label: this.$t("account.settings.roleManager.operationApprove"),
         value: "approve"
-      })), list192;
+      })), itemList3;
     },
-    getMenuLabel: function (param195) {
-      var local196 = this.permissionLabelMap[param195];
-      return local196 ? this.$t(local196) : param195;
+    getMenuLabel: function (valueB) {
+      var value11Value = this.permissionLabelMap[valueB];
+      return value11Value ? this.$t(value11Value) : valueB;
     },
-    updateMenuOperations: function (param199, param200) {
-      var local201 = param200.length > 0 ? param200 : ["view"];
-      this.operationPermissions = module_14.a(module_14.a({}, this.operationPermissions), {}, module_11.a({}, param199, local201));
+    updateMenuOperations: function (valueC, lengthValue3) {
+      var selectedValue6 = lengthValue3.length > 0 ? lengthValue3 : ["view"];
+      this.operationPermissions = extendsHelper(extendsHelper({}, this.operationPermissions), {}, objectSpread({}, valueC, selectedValue6));
     },
     ensureCheckedOperationPermissions: function () {
-      var local205 = module_14.a({}, this.operationPermissions);
-      this.checkedKeys.forEach(function (param207) {
-        local205[param207] && local205[param207].length !== 0 || (local205[param207] = ["view"]);
+      var computedValue4 = extendsHelper({}, this.operationPermissions);
+      this.checkedKeys.forEach(function (item10) {
+        computedValue4[item10] && computedValue4[item10].length !== 0 || (computedValue4[item10] = ["view"]);
       });
-      this.operationPermissions = local205;
+      this.operationPermissions = computedValue4;
     },
     getCheckedOperationPermissions: function () {
-      var vm209 = this,
-        record210 = {};
-      return this.checkedKeys.forEach(function (param213) {
-        record210[param213] = vm209.operationPermissions[param213] && vm209.operationPermissions[param213].length > 0 ? vm209.operationPermissions[param213] : ["view"];
-      }), fn19(this.checkedKeys).forEach(function (param215) {
-        if (!record210[param215]) {
-          var local216 = Object.keys(record18).find(function (param219) {
-            return -1 !== (record18[param219] || []).indexOf(param215) && record210[param219];
+      var componentInstance16 = this,
+        resultRecord2 = {};
+      return this.checkedKeys.forEach(function (item11) {
+        resultRecord2[item11] = componentInstance16.operationPermissions[item11] && componentInstance16.operationPermissions[item11].length > 0 ? componentInstance16.operationPermissions[item11] : ["view"];
+      }), fromResult(this.checkedKeys).forEach(function (item12) {
+        if (!resultRecord2[item12]) {
+          var findValue = Object.keys(settingUserManagerRecord).find(function (item13) {
+            return -1 !== (settingUserManagerRecord[item13] || []).indexOf(item12) && resultRecord2[item13];
           });
-          record210[param215] = local216 ? module_10.a(record210[local216]) : ["view"];
+          resultRecord2[item12] = findValue ? toConsumableArray(resultRecord2[findValue]) : ["view"];
         }
-      }), record210;
+      }), resultRecord2;
     },
     getCheckedMenuRoutes: function () {
-      return fn19(this.checkedKeys);
+      return fromResult(this.checkedKeys);
     }
   },
   watch: {

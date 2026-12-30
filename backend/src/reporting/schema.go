@@ -26,14 +26,14 @@ func ValidateSchema(raw []byte) error {
 	if doc == nil {
 		return errInvalidSchema
 	}
-	if v, ok := doc[schemaVersionKey]; ok {
-		n, ok := numericInt(v)
-		if !ok || n < 1 {
+	if item, ok := doc[schemaVersionKey]; ok {
+		value, ok := numericInt(item)
+		if !ok || value < 1 {
 			return errSchemaUnsupported
 		}
 	}
-	if d, ok := doc["dataset"]; ok {
-		switch d.(type) {
+	if item2, ok := doc["dataset"]; ok {
+		switch item2.(type) {
 		case string, map[string]any:
 		default:
 			return errInvalidSchema
@@ -43,14 +43,14 @@ func ValidateSchema(raw []byte) error {
 }
 
 // numericInt 把 JSON 数值收敛为 int（兼容 float64/json.Number）。
-func numericInt(v any) (int, bool) {
-	switch n := v.(type) {
+func numericInt(value any) (int, bool) {
+	switch value2 := value.(type) {
 	case float64:
-		return int(n), n == float64(int(n))
+		return int(value2), value2 == float64(int(value2))
 	case int:
-		return n, true
+		return value2, true
 	case int64:
-		return int(n), true
+		return int(value2), true
 	}
 	return 0, false
 }

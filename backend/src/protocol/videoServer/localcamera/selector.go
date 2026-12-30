@@ -15,35 +15,35 @@ type VP8CodecData struct {
 }
 
 // Width 返回帧宽度（像素）。
-func (c *VP8CodecData) Width() int {
-	if c == nil {
+func (vP8CodecData *VP8CodecData) Width() int {
+	if vP8CodecData == nil {
 		return 0
 	}
-	return c.w
+	return vP8CodecData.w
 }
 
 // Height 返回帧高度（像素）。
-func (c *VP8CodecData) Height() int {
-	if c == nil {
+func (vP8CodecData *VP8CodecData) Height() int {
+	if vP8CodecData == nil {
 		return 0
 	}
-	return c.h
+	return vP8CodecData.h
 }
 
 // Type 返回该编码数据对应的编码类型标识。
-func (c *VP8CodecData) Type() string {
-	if c == nil {
+func (vP8CodecData *VP8CodecData) Type() string {
+	if vP8CodecData == nil {
 		return ""
 	}
-	if c.typ == "" {
+	if vP8CodecData.typ == "" {
 		return "vp8"
 	}
-	return c.typ
+	return vP8CodecData.typ
 }
 
 // setDims 设置编码数据的分辨率与类型。
-func (c *VP8CodecData) setDims(w, h int, typ string) {
-	c.w, c.h, c.typ = w, h, typ
+func (vP8CodecData *VP8CodecData) setDims(count, count2 int, typ string) {
+	vP8CodecData.w, vP8CodecData.h, vP8CodecData.typ = count, count2, typ
 }
 
 // DeviceInfo 描述一个本地摄像头设备。
@@ -56,23 +56,23 @@ type DeviceInfo struct {
 func ListDevices() []DeviceInfo {
 	paths := platformListDevicesImpl()
 	out := make([]DeviceInfo, 0, len(paths))
-	for _, p := range paths {
-		name := p
-		if b, err := os.ReadFile(filepath.Join("/sys/class/video4linux", filepath.Base(p), "name")); err == nil {
-			if n := strings.TrimSpace(string(b)); n != "" {
-				name = n
+	for _, value := range paths {
+		name := value
+		if content, err := os.ReadFile(filepath.Join("/sys/class/video4linux", filepath.Base(value), "name")); err == nil {
+			if text := strings.TrimSpace(string(content)); text != "" {
+				name = text
 			}
 		}
-		out = append(out, DeviceInfo{Path: p, Name: name})
+		out = append(out, DeviceInfo{Path: value, Name: name})
 	}
 	return out
 }
 
 // LookupDevice 按设备路径或名称查找设备。
 func LookupDevice(selector string) (DeviceInfo, bool) {
-	for _, d := range ListDevices() {
-		if d.Path == selector || d.Name == selector || filepath.Base(d.Path) == selector {
-			return d, true
+	for _, value := range ListDevices() {
+		if value.Path == selector || value.Name == selector || filepath.Base(value.Path) == selector {
+			return value, true
 		}
 	}
 	return DeviceInfo{}, false
@@ -82,8 +82,8 @@ func LookupDevice(selector string) (DeviceInfo, bool) {
 func OpenDevice(selector string, width, height, fps int) (*v4l2Source, error) {
 	path := selector
 	if !strings.HasPrefix(path, "/dev/") {
-		if d, ok := LookupDevice(selector); ok {
-			path = d.Path
+		if value, ok := LookupDevice(selector); ok {
+			path = value.Path
 		}
 	}
 	return platformOpenDevice(path, width, height, fps)
@@ -91,17 +91,17 @@ func OpenDevice(selector string, width, height, fps int) (*v4l2Source, error) {
 
 // ResolveSelector 将 selector 归一化为设备节点路径（找不到时原样返回）。
 func ResolveSelector(selector string) string {
-	if d, ok := LookupDevice(selector); ok {
-		return d.Path
+	if value, ok := LookupDevice(selector); ok {
+		return value.Path
 	}
 	return selector
 }
 
 // SelectorFor 按稳定设备标识挑选设备节点。
 func SelectorFor(id string) string {
-	for _, d := range ListDevices() {
-		if stableID(d.Path) == id || filepath.Base(d.Path) == id {
-			return d.Path
+	for _, value := range ListDevices() {
+		if stableID(value.Path) == id || filepath.Base(value.Path) == id {
+			return value.Path
 		}
 	}
 	return ""
@@ -111,14 +111,14 @@ func SelectorFor(id string) string {
 func stableID(path string) string {
 	out := make([]byte, 0, len(path))
 	for i := 0; i < len(path); i++ {
-		c := path[i]
-		if c == '/' {
+		item := path[i]
+		if item == '/' {
 			if len(out) > 0 && out[len(out)-1] != '_' {
 				out = append(out, '_')
 			}
 			continue
 		}
-		out = append(out, c)
+		out = append(out, item)
 	}
 	return string(out)
 }

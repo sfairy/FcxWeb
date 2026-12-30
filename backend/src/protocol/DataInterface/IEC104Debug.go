@@ -33,23 +33,23 @@ func AllDataInterfaceServer() {
 }
 
 // PutUint16 大端写入 16 位无符号到缓冲区并返回。
-func PutUint16(buf []byte, v uint16) []byte {
+func PutUint16(buf []byte, count uint16) []byte {
 	if len(buf) < 2 {
 		return buf
 	}
-	binary.BigEndian.PutUint16(buf, v)
+	binary.BigEndian.PutUint16(buf, count)
 	return buf
 }
 
 // Putint16 大端写入 16 位有符号到缓冲区并返回。
-func Putint16(buf []byte, v int16) []byte {
-	return PutUint16(buf, uint16(v))
+func Putint16(buf []byte, count int16) []byte {
+	return PutUint16(buf, uint16(count))
 }
 
 // findData 在实时数据映射中按键查找数值。
 func findData(pointMap map[string]iec104Point, key string) (iec104Point, bool) {
-	p, ok := pointMap[key]
-	return p, ok
+	item, ok := pointMap[key]
+	return item, ok
 }
 
 // findMinMax 在数值切片中找最小/最大值。
@@ -58,29 +58,29 @@ func findMinMax(vals []float64) (min, max float64) {
 		return 0, 0
 	}
 	min, max = vals[0], vals[0]
-	for _, v := range vals[1:] {
-		if v < min {
-			min = v
+	for _, value := range vals[1:] {
+		if value < min {
+			min = value
 		}
-		if v > max {
-			max = v
+		if value > max {
+			max = value
 		}
 	}
 	return min, max
 }
 
 // float2Bytes 32 位浮点转 4 字节小端。
-func float2Bytes(v float32) []byte {
-	b := make([]byte, 4)
-	binary.LittleEndian.PutUint32(b, math.Float32bits(v))
-	return b
+func float2Bytes(count float32) []byte {
+	items := make([]byte, 4)
+	binary.LittleEndian.PutUint32(items, math.Float32bits(count))
+	return items
 }
 
 // int162Bytes 16 位有符号转 2 字节小端。
-func int162Bytes(v int16) []byte {
-	b := make([]byte, 2)
-	binary.LittleEndian.PutUint16(b, uint16(v))
-	return b
+func int162Bytes(count int16) []byte {
+	items := make([]byte, 2)
+	binary.LittleEndian.PutUint16(items, uint16(count))
+	return items
 }
 
 // isChanClose 判断通用接口关闭通道是否已有信号（无通道视为未关闭）。
@@ -117,8 +117,8 @@ var (
 )
 
 // readIEC104Number 从 ASDU 值段按类型信息读取数值。
-func readIEC104Number(b []byte, ti iec104TypeInfo) float64 {
-	return iec104DecodeValue(b, ti)
+func readIEC104Number(payload []byte, ti iec104TypeInfo) float64 {
+	return iec104DecodeValue(payload, ti)
 }
 
 // sendIEC104CommandReply 经调试连接回一帧命令应答（U/S 格式）。
@@ -152,18 +152,18 @@ func startUrlServer(ctx context.Context, addr string) error {
 		if err != nil {
 			return err
 		}
-		go func(c net.Conn) {
-			defer func() { _ = c.Close() }()
-			_ = c.SetReadDeadline(time.Now().Add(5 * time.Second))
+		go func(conn2 net.Conn) {
+			defer func() { _ = conn2.Close() }()
+			_ = conn2.SetReadDeadline(time.Now().Add(5 * time.Second))
 			buf := make([]byte, 4096)
-			_, _ = c.Read(buf)
+			_, _ = conn2.Read(buf)
 		}(conn)
 	}
 }
 
 // uint162Bytes 16 位无符号转 2 字节大端。
-func uint162Bytes(v uint16) []byte {
-	b := make([]byte, 2)
-	binary.BigEndian.PutUint16(b, v)
-	return b
+func uint162Bytes(count uint16) []byte {
+	items := make([]byte, 2)
+	binary.BigEndian.PutUint16(items, count)
+	return items
 }

@@ -15,38 +15,38 @@ const defaultMailNoticeType = "email"
 // disableDefaultMailNoticeParams 生成「邮件通知已禁用」的参数 JSON：
 // 保留 enabled/enable 开关字段为 false，其余用户配置原样保留（若有）。
 func disableDefaultMailNoticeParams(params string) string {
-	m := map[string]interface{}{}
+	mapping := map[string]interface{}{}
 	if strings.TrimSpace(params) != "" {
-		if err := json.Unmarshal([]byte(params), &m); err != nil {
-			m = map[string]interface{}{}
+		if err := json.Unmarshal([]byte(params), &mapping); err != nil {
+			mapping = map[string]interface{}{}
 		}
 	}
-	m["enabled"] = false
-	m["enable"] = false
-	b, err := json.Marshal(m)
+	mapping["enabled"] = false
+	mapping["enable"] = false
+	payload, err := json.Marshal(mapping)
 	if err != nil {
 		return `{"enabled":false,"enable":false}`
 	}
-	return string(b)
+	return string(payload)
 }
 
 // isEmptyDefaultMailNotice 判断通知参数是否为「空/禁用」：
 // 空串、空对象、或显式 enabled=false 都视为未启用邮件通知。
 func isEmptyDefaultMailNotice(params string) bool {
-	p := strings.TrimSpace(params)
-	if p == "" || p == "{}" || p == "[]" || p == "null" {
+	text := strings.TrimSpace(params)
+	if text == "" || text == "{}" || text == "[]" || text == "null" {
 		return true
 	}
-	m := map[string]interface{}{}
-	if err := json.Unmarshal([]byte(p), &m); err != nil {
+	mapping := map[string]interface{}{}
+	if err := json.Unmarshal([]byte(text), &mapping); err != nil {
 		return true
 	}
-	if len(m) == 0 {
+	if len(mapping) == 0 {
 		return true
 	}
-	for _, k := range []string{"enabled", "enable", "is_enable"} {
-		if v, ok := m[k]; ok {
-			if b, ok := v.(bool); ok && !b {
+	for _, value := range []string{"enabled", "enable", "is_enable"} {
+		if item, ok := mapping[value]; ok {
+			if ok2, ok := item.(bool); ok && !ok2 {
 				return true
 			}
 		}
@@ -63,16 +63,16 @@ func EnsureDefaultMailNoticeDisabled() error {
 	if err := db.Where("alarm_notice_type = ?", defaultMailNoticeType).Find(&list).Error; err != nil {
 		return err
 	}
-	for _, n := range list {
-		if n == nil {
+	for _, value := range list {
+		if value == nil {
 			continue
 		}
-		if isEmptyDefaultMailNotice(n.AlarmNoticeParams) {
-			params := disableDefaultMailNoticeParams(n.AlarmNoticeParams)
-			if params == n.AlarmNoticeParams {
+		if isEmptyDefaultMailNotice(value.AlarmNoticeParams) {
+			params := disableDefaultMailNoticeParams(value.AlarmNoticeParams)
+			if params == value.AlarmNoticeParams {
 				continue
 			}
-			if err := db.Model(&AlarmNotice{}).Where("id = ?", n.ID).
+			if err := db.Model(&AlarmNotice{}).Where("id = ?", value.ID).
 				Update("alarm_notice_params", params).Error; err != nil {
 				return err
 			}

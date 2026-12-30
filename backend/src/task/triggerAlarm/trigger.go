@@ -38,8 +38,8 @@ func AlarmTriggerTask(ctx context.Context, projectUUID string, intervalSec int) 
 	if intervalSec <= 0 {
 		intervalSec = 5
 	}
-	t := &TriggerClass{}
-	if err := t.InitTriggerAlarmInfo(); err != nil {
+	triggerClass := &TriggerClass{}
+	if err := triggerClass.InitTriggerAlarmInfo(); err != nil {
 		return
 	}
 	ticker := time.NewTicker(time.Duration(intervalSec) * time.Second)
@@ -49,19 +49,19 @@ func AlarmTriggerTask(ctx context.Context, projectUUID string, intervalSec int) 
 		case <-ctx.Done():
 			return
 		case <-ticker.C:
-			dealWithTriggerAlarm(t)
+			dealWithTriggerAlarm(triggerClass)
 		}
 	}
 }
 
 // dealWithTriggerAlarm 执行一轮触发判定并处理异常（后台任务模式）。
-func dealWithTriggerAlarm(t *TriggerClass) {
-	if t == nil {
+func dealWithTriggerAlarm(triggerClass *TriggerClass) {
+	if triggerClass == nil {
 		return
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), closeTimeout)
 	defer cancel()
-	_ = t.evaluateOnce(ctx)
+	_ = triggerClass.evaluateOnce(ctx)
 }
 
 // groupTriggersByModelData 将触发器列表按 项目::模型数据UUID 分组。
@@ -78,11 +78,11 @@ func groupTriggersByModelData(list []*models.AlarmTrigger) map[string][]*models.
 }
 
 // triggersFromMapValue 从分组 map 值安全提取触发器切片。
-func triggersFromMapValue(m map[string][]*models.AlarmTrigger, key string) []*models.AlarmTrigger {
-	if m == nil {
+func triggersFromMapValue(mapping map[string][]*models.AlarmTrigger, key string) []*models.AlarmTrigger {
+	if mapping == nil {
 		return nil
 	}
-	return m[key]
+	return mapping[key]
 }
 
 // writeTriggerLinkage 触发器联动写值：越限触发时写入联动报警值，

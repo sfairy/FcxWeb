@@ -15,90 +15,90 @@ type CJT188DeviceModelController struct {
 }
 
 // ModelDataAdd 新增 CJT188 点位数据
-func (c *CJT188DeviceModelController) ModelDataAdd() {
-	var m models.Cjt188DevicesDataModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (cJT188DeviceModelController *CJT188DeviceModelController) ModelDataAdd() {
+	var cjt188DevicesDataModel models.Cjt188DevicesDataModel
+	if err := json.Unmarshal(cJT188DeviceModelController.Ctx.Input.RequestBody, &cjt188DevicesDataModel); err != nil {
+		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	m.ID = 0
-	if err := m.Create(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	cjt188DevicesDataModel.ID = 0
+	if err := cjt188DevicesDataModel.Create(); err != nil {
+		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": m}
-	c.ServeJSON()
+	cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": cjt188DevicesDataModel}
+	cJT188DeviceModelController.ServeJSON()
 }
 
 // ModelDataDel 删除 CJT188 点位数据
-func (c *CJT188DeviceModelController) ModelDataDel() {
-	id := c.GetString("id")
+func (cJT188DeviceModelController *CJT188DeviceModelController) ModelDataDel() {
+	id := cJT188DeviceModelController.GetString("id")
 	if id == "" {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
-		c.ServeJSON()
+		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
+		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	m, err := models.FindCjt188DevicesDataModelByID(id)
+	value, err := models.FindCjt188DevicesDataModelByID(id)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	if err := m.Delete(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := value.Delete(); err != nil {
+		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	cJT188DeviceModelController.ServeJSON()
 }
 
 // ModelDataEdit 编辑 CJT188 点位数据
-func (c *CJT188DeviceModelController) ModelDataEdit() {
-	var m models.Cjt188DevicesDataModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (cJT188DeviceModelController *CJT188DeviceModelController) ModelDataEdit() {
+	var cjt188DevicesDataModel models.Cjt188DevicesDataModel
+	if err := json.Unmarshal(cJT188DeviceModelController.Ctx.Input.RequestBody, &cjt188DevicesDataModel); err != nil {
+		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	old, err := models.FindCjt188DevicesDataModelByID(c.GetString("id"))
+	old, err := models.FindCjt188DevicesDataModelByID(cJT188DeviceModelController.GetString("id"))
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	m.ID = old.ID
-	if err := m.Update(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	cjt188DevicesDataModel.ID = old.ID
+	if err := cjt188DevicesDataModel.Update(); err != nil {
+		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	cJT188DeviceModelController.ServeJSON()
 }
 
 // ModelDataList 分页查询 CJT188 点位数据列表
-func (c *CJT188DeviceModelController) ModelDataList() {
-	page, _ := c.GetInt("page", 1)
-	size, _ := c.GetInt("size", 20)
+func (cJT188DeviceModelController *CJT188DeviceModelController) ModelDataList() {
+	page, _ := cJT188DeviceModelController.GetInt("page", 1)
+	size, _ := cJT188DeviceModelController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if v := c.GetString("name"); v != "" {
-		filters["name"] = "~" + v
+	if value := cJT188DeviceModelController.GetString("name"); value != "" {
+		filters["name"] = "~" + value
 	}
-	if v := c.GetString("uuid"); v != "" {
-		filters["uuid"] = v
+	if value2 := cJT188DeviceModelController.GetString("uuid"); value2 != "" {
+		filters["uuid"] = value2
 	}
-	if v := c.GetString("muid"); v != "" {
-		filters["muid"] = v
+	if value3 := cJT188DeviceModelController.GetString("muid"); value3 != "" {
+		filters["muid"] = value3
 	}
 	list, total, err := models.ListCjt188DevicesDataModel(page, size, filters)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		cJT188DeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
-	c.ServeJSON()
+	cJT188DeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	cJT188DeviceModelController.ServeJSON()
 }

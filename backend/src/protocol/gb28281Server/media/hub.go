@@ -22,13 +22,13 @@ type Subscriber struct {
 	once   sync.Once
 }
 
-func (s *Subscriber) close() { s.once.Do(func() { close(s.closed) }) }
+func (subscriber *Subscriber) close() { subscriber.once.Do(func() { close(subscriber.closed) }) }
 
 // Done 订阅关闭信号。
-func (s *Subscriber) Done() <-chan struct{} { return s.closed }
+func (subscriber *Subscriber) Done() <-chan struct{} { return subscriber.closed }
 
 // Frames 帧输出通道。
-func (s *Subscriber) Frames() <-chan PSFrame { return s.ch }
+func (subscriber *Subscriber) Frames() <-chan PSFrame { return subscriber.ch }
 
 // Stream 一路媒体流：维护关键帧 GOP、订阅者列表与统计。
 type Stream struct {
@@ -60,47 +60,47 @@ func NewStream(id string) *Stream {
 }
 
 // Publish 推送一帧到流：缓存 GOP 并广播给全部订阅者。
-func (s *Stream) Publish(f PSFrame) {
-	s.mu.Lock()
-	s.lastAct = time.Now()
-	s.bytesIn += uint64(len(f.Data))
-	s.framesIn++
-	if f.IsVideo {
-		if isKeyFrame(f.Data) {
-			s.keyframes++
-			s.gop = s.gop[:0]
-			s.gop = append(s.gop, f)
-		} else if len(s.gop) > 0 && len(s.gop) < gopMaxFrames {
-			s.gop = append(s.gop, f)
+func (stream *Stream) Publish(pSFrame PSFrame) {
+	stream.mu.Lock()
+	stream.lastAct = time.Now()
+	stream.bytesIn += uint64(len(pSFrame.Data))
+	stream.framesIn++
+	if pSFrame.IsVideo {
+		if isKeyFrame(pSFrame.Data) {
+			stream.keyframes++
+			stream.gop = stream.gop[:0]
+			stream.gop = append(stream.gop, pSFrame)
+		} else if len(stream.gop) > 0 && len(stream.gop) < gopMaxFrames {
+			stream.gop = append(stream.gop, pSFrame)
 		}
-	} else if len(s.gop) > 0 && len(s.gop) < gopMaxFrames {
-		s.gop = append(s.gop, f)
+	} else if len(stream.gop) > 0 && len(stream.gop) < gopMaxFrames {
+		stream.gop = append(stream.gop, pSFrame)
 	}
-	subs := make([]*Subscriber, 0, len(s.subs))
-	for _, sub := range s.subs {
+	subs := make([]*Subscriber, 0, len(stream.subs))
+	for _, sub := range stream.subs {
 		subs = append(subs, sub)
 	}
-	s.mu.Unlock()
+	stream.mu.Unlock()
 	for _, sub := range subs {
 		select {
-		case sub.ch <- f:
+		case sub.ch <- pSFrame:
 		default: // 慢订阅者丢帧
 		}
 	}
 }
 
 // Subscribe 注册订阅者；若已有 GOP 缓存则先发缓存帧实现快速起播。
-func (s *Stream) Subscribe() *Subscriber {
-	s.mu.Lock()
-	s.subSeq++
-	sub := &Subscriber{ID: s.subSeq, ch: make(chan PSFrame, 256), closed: make(chan struct{})}
-	gop := make([]PSFrame, len(s.gop))
-	copy(gop, s.gop)
-	s.subs[sub.ID] = sub
-	s.mu.Unlock()
-	for _, f := range gop {
+func (stream *Stream) Subscribe() *Subscriber {
+	stream.mu.Lock()
+	stream.subSeq++
+	sub := &Subscriber{ID: stream.subSeq, ch: make(chan PSFrame, 256), closed: make(chan struct{})}
+	gop := make([]PSFrame, len(stream.gop))
+	copy(gop, stream.gop)
+	stream.subs[sub.ID] = sub
+	stream.mu.Unlock()
+	for _, value := range gop {
 		select {
-		case sub.ch <- f:
+		case sub.ch <- value:
 		default:
 		}
 	}
@@ -108,48 +108,48 @@ func (s *Stream) Subscribe() *Subscriber {
 }
 
 // Unsubscribe 注销订阅者。
-func (s *Stream) Unsubscribe(sub *Subscriber) {
+func (stream *Stream) Unsubscribe(sub *Subscriber) {
 	if sub == nil {
 		return
 	}
-	s.mu.Lock()
-	delete(s.subs, sub.ID)
-	s.mu.Unlock()
+	stream.mu.Lock()
+	delete(stream.subs, sub.ID)
+	stream.mu.Unlock()
 	sub.close()
 }
 
 // SubscriberCount 当前订阅者数。
-func (s *Stream) SubscriberCount() int {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	return len(s.subs)
+func (stream *Stream) SubscriberCount() int {
+	stream.mu.RLock()
+	defer stream.mu.RUnlock()
+	return len(stream.subs)
 }
 
 // GOP 返回当前关键帧组副本。
-func (s *Stream) GOP() []PSFrame {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	out := make([]PSFrame, len(s.gop))
-	copy(out, s.gop)
+func (stream *Stream) GOP() []PSFrame {
+	stream.mu.RLock()
+	defer stream.mu.RUnlock()
+	out := make([]PSFrame, len(stream.gop))
+	copy(out, stream.gop)
 	return out
 }
 
 // Info 返回流元信息（分辨率、编码等）。
-func (s *Stream) Info() map[string]string {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	out := make(map[string]string, len(s.info))
-	for k, v := range s.info {
-		out[k] = v
+func (stream *Stream) Info() map[string]string {
+	stream.mu.RLock()
+	defer stream.mu.RUnlock()
+	out := make(map[string]string, len(stream.info))
+	for key, value := range stream.info {
+		out[key] = value
 	}
 	return out
 }
 
 // SetInfo 更新流元信息。
-func (s *Stream) SetInfo(k, v string) {
-	s.mu.Lock()
-	s.info[k] = v
-	s.mu.Unlock()
+func (stream *Stream) SetInfo(text, text2 string) {
+	stream.mu.Lock()
+	stream.info[text] = text2
+	stream.mu.Unlock()
 }
 
 // Hub 流中心。
@@ -164,37 +164,37 @@ func NewHub() *Hub {
 }
 
 // Get 按 ID 取流，不存在返回 nil。
-func (h *Hub) Get(id string) *Stream {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	return h.streams[id]
+func (hub *Hub) Get(id string) *Stream {
+	hub.mu.RLock()
+	defer hub.mu.RUnlock()
+	return hub.streams[id]
 }
 
 // GetOrCreate 按 ID 取流或创建。
-func (h *Hub) GetOrCreate(id string) *Stream {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	if s, ok := h.streams[id]; ok {
-		return s
+func (hub *Hub) GetOrCreate(id string) *Stream {
+	hub.mu.Lock()
+	defer hub.mu.Unlock()
+	if item, ok := hub.streams[id]; ok {
+		return item
 	}
-	s := NewStream(id)
-	h.streams[id] = s
-	return s
+	value := NewStream(id)
+	hub.streams[id] = value
+	return value
 }
 
 // Remove 移除流。
-func (h *Hub) Remove(id string) {
-	h.mu.Lock()
-	delete(h.streams, id)
-	h.mu.Unlock()
+func (hub *Hub) Remove(id string) {
+	hub.mu.Lock()
+	delete(hub.streams, id)
+	hub.mu.Unlock()
 }
 
 // List 返回全部流 ID（排序）。
-func (h *Hub) List() []string {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	ids := make([]string, 0, len(h.streams))
-	for id := range h.streams {
+func (hub *Hub) List() []string {
+	hub.mu.RLock()
+	defer hub.mu.RUnlock()
+	ids := make([]string, 0, len(hub.streams))
+	for id := range hub.streams {
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)
@@ -202,38 +202,38 @@ func (h *Hub) List() []string {
 }
 
 // ServeFLV HTTP-FLV 分发：GET /flv/{id}，从关键帧开始持续输出。
-func (h *Hub) ServeFLV(w http.ResponseWriter, r *http.Request) {
-	id := strings.TrimPrefix(r.URL.Path, "/flv/")
+func (hub *Hub) ServeFLV(writer http.ResponseWriter, request *http.Request) {
+	id := strings.TrimPrefix(request.URL.Path, "/flv/")
 	if id == "" {
-		http.Error(w, "stream id required", http.StatusBadRequest)
+		http.Error(writer, "stream id required", http.StatusBadRequest)
 		return
 	}
-	s := h.Get(id)
-	if s == nil {
-		http.Error(w, "no such stream", http.StatusNotFound)
+	value := hub.Get(id)
+	if value == nil {
+		http.Error(writer, "no such stream", http.StatusNotFound)
 		return
 	}
-	fl, ok := w.(http.Flusher)
+	fl, ok := writer.(http.Flusher)
 	if !ok {
-		http.Error(w, "streaming unsupported", http.StatusInternalServerError)
+		http.Error(writer, "streaming unsupported", http.StatusInternalServerError)
 		return
 	}
-	w.Header().Set("Content-Type", "video/x-flv")
-	w.Header().Set("Cache-Control", "no-cache")
-	w.WriteHeader(http.StatusOK)
-	sub := s.Subscribe()
-	defer s.Unsubscribe(sub)
-	fw := NewFLVWriter(w)
+	writer.Header().Set("Content-Type", "video/x-flv")
+	writer.Header().Set("Cache-Control", "no-cache")
+	writer.WriteHeader(http.StatusOK)
+	sub := value.Subscribe()
+	defer value.Unsubscribe(sub)
+	fw := NewFLVWriter(writer)
 	_ = fw.WriteHeader()
 	for {
 		select {
-		case <-r.Context().Done():
+		case <-request.Context().Done():
 			return
-		case f, ok := <-sub.ch:
+		case ch2, ok := <-sub.ch:
 			if !ok {
 				return
 			}
-			if err := fw.WriteFrame(f.IsVideo, f.Codec, f.Data, f.PTS); err != nil {
+			if err := fw.WriteFrame(ch2.IsVideo, ch2.Codec, ch2.Data, ch2.PTS); err != nil {
 				return
 			}
 			fl.Flush()
@@ -242,34 +242,34 @@ func (h *Hub) ServeFLV(w http.ResponseWriter, r *http.Request) {
 }
 
 // ServeWSFLV WebSocket-FLV 分发：GET /wsflv/{id}，升级为 WebSocket 后写二进制帧。
-func (h *Hub) ServeWSFLV(w http.ResponseWriter, r *http.Request) {
-	id := strings.TrimPrefix(r.URL.Path, "/wsflv/")
+func (hub *Hub) ServeWSFLV(writer http.ResponseWriter, request *http.Request) {
+	id := strings.TrimPrefix(request.URL.Path, "/wsflv/")
 	if id == "" {
-		http.Error(w, "stream id required", http.StatusBadRequest)
+		http.Error(writer, "stream id required", http.StatusBadRequest)
 		return
 	}
-	s := h.Get(id)
-	if s == nil {
-		http.Error(w, "no such stream", http.StatusNotFound)
+	value := hub.Get(id)
+	if value == nil {
+		http.Error(writer, "no such stream", http.StatusNotFound)
 		return
 	}
-	conn, err := wsUpgrade(w, r)
+	conn, err := wsUpgrade(writer, request)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		http.Error(writer, err.Error(), http.StatusBadRequest)
 		return
 	}
 	defer conn.Close()
-	sub := s.Subscribe()
-	defer s.Unsubscribe(sub)
+	sub := value.Subscribe()
+	defer value.Unsubscribe(sub)
 	for {
 		select {
-		case <-r.Context().Done():
+		case <-request.Context().Done():
 			return
-		case f, ok := <-sub.ch:
+		case ch2, ok := <-sub.ch:
 			if !ok {
 				return
 			}
-			if err := wsWriteFrame(conn, f.Data); err != nil {
+			if err := wsWriteFrame(conn, ch2.Data); err != nil {
 				return
 			}
 		}

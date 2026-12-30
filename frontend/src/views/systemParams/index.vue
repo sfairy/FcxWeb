@@ -484,9 +484,9 @@
                                                                                                                                                                                   </a-form-item>
                                                                                                                                                                                   <a-form-item :label-col="{span:3}" :wrapper-col="{span:20}" :label="$t('SystemParams.GB28181.Status')">
                                                                                                                                                                                     <a-table :columns="gbStatusColumns" :data-source="gbStatusList" row-key="projectUuid" size="small" :pagination="false" style="margin-top: 8px">
-                                                                                                                                                                                      <template #registered="slotProps">
-                                                                                                                                                                                        <a-tag :color="slotProps?'green':'red'">
-                                                                                                                                                                                          {{ slotProps?$t("SystemParams.GB28181.Online"):$t("SystemParams.GB28181.Offline") }}
+                                                                                                                                                                                      <template #registered="slotScope">
+                                                                                                                                                                                        <a-tag :color="slotScope?'green':'red'">
+                                                                                                                                                                                          {{ slotScope?$t("SystemParams.GB28181.Online"):$t("SystemParams.GB28181.Offline") }}
                                                                                                                                                                                         </a-tag>
                                                                                                                                                                                       </template>
                                                                                                                                                                                     </a-table>
@@ -504,20 +504,18 @@
                                                                                                                                                                             </a-card>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_4 from "@/constants/modules/1d40.js";
-import * as module_5 from "@/utils/modules/cadb.js";
-import * as module_6 from "@/constants/modules/c1df.js";
-import * as module_8 from "@/constants/modules/89fe.js";
-import * as module_9 from "@/utils/modules/2877.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_ccf9 from "@/constants/modules/ccf9.js";
-const local7 = __interopDefault(module_6);
+<script>import { interopDefault } from "@/utils/runtime.js";
+import * as systemApi from "@/api/services/systemApi.js";
+import * as dateTime from "@/utils/modules/dateTime.js";
+import * as moment2 from "@/constants/modules/moment.js";
+import * as i18n from "@/constants/modules/i18n.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(moment2);
 export default {
   name: "SystemParams",
   data: function () {
     return {
-      moment: local7.a,
+      moment: computedValue.a,
       jump: {
         enable: true
       },
@@ -633,11 +631,11 @@ export default {
   },
   components: {},
   created: function () {
-    var vm21 = this;
+    var componentInstance = this;
     this.GetSystemWeb();
     this.loadGB28181Status();
     this.gbStatusTimer = setInterval(function () {
-      return vm21.loadGB28181Status();
+      return componentInstance.loadGB28181Status();
     }, 5000);
   },
   beforeDestroy: function () {
@@ -645,344 +643,344 @@ export default {
   },
   methods: {
     loadGB28181Status: function () {
-      var vm23 = this;
-      module_4.t().then(function (param25) {
-        param25 && param25.code === 0 && Array.isArray(param25.result) && (vm23.gbStatusList = param25.result);
+      var componentInstance2 = this;
+      systemApi.getGb28181Status().then(function (codeValue) {
+        codeValue && codeValue.code === 0 && Array.isArray(codeValue.result) && (componentInstance2.gbStatusList = codeValue.result);
       }).catch(function () {});
     },
     SyncLocal: function () {
-      this.time.setDeviceTime = module_5.a(Date.now(), "YYYY-MM-DD HH:mm:ss");
+      this.time.setDeviceTime = dateTime.formatDateTime(Date.now(), "YYYY-MM-DD HH:mm:ss");
     },
-    callback: function (param27) {
-      param27 == 1 || param27 == 0 ? this.GetSystemWeb() : param27 == 2 ? this.GetSystemMqtt() : param27 == 3 ? this.GetSystemModbus() : param27 == 4 ? this.GetSystemIec104() : param27 == 6 ? this.GetSystemOpcua() : param27 == 7 && this.GetSystemGB28181();
+    callback: function (value) {
+      value == 1 || value == 0 ? this.GetSystemWeb() : value == 2 ? this.GetSystemMqtt() : value == 3 ? this.GetSystemModbus() : value == 4 ? this.GetSystemIec104() : value == 6 ? this.GetSystemOpcua() : value == 7 && this.GetSystemGB28181();
     },
     GetSystemWeb: function () {
-      var vm29 = this,
-        record30 = {
+      var componentInstance3 = this,
+        debugEnableRecord = {
           DebugEnable: this.DebugEnable
         };
       this.messageShowLoad = true;
-      module_4.E(record30).then(function (param33) {
-        vm29.messageShowLoad = false;
-        vm29.WSPort = param33.data.result.wsport;
-        vm29.HTTPPort = param33.data.result.httpport;
-        vm29.HTTPS_Port = param33.data.result.httpsport;
-        vm29.HTTPSEnable = param33.data.result.enablehttps;
-        vm29.HttpsKey = param33.data.result.httpskeyfile;
-        vm29.HttpsCert = param33.data.result.httpscertfile;
-        vm29.time.deviceTime = param33.data.result.systemtime;
-        vm29.time.setDeviceTime = param33.data.result.systemtime;
-        vm29.time.timeCheckType = param33.data.result.CheckType == 1;
-        vm29.time.timeNTPServer = param33.data.result.NTPServer;
-        vm29.time.timeNTPPort = param33.data.result.NTPPort;
-        vm29.time.timeZone = param33.data.result.TimeZone;
-      }).catch(function (param35) {
-        vm29.messageShowLoad = false;
-        vm29.$message.error(vm29.$t("loginPage.serverError"), 3);
+      systemApi.getSystemWebData(debugEnableRecord).then(function (response) {
+        componentInstance3.messageShowLoad = false;
+        componentInstance3.WSPort = response.data.result.wsport;
+        componentInstance3.HTTPPort = response.data.result.httpport;
+        componentInstance3.HTTPS_Port = response.data.result.httpsport;
+        componentInstance3.HTTPSEnable = response.data.result.enablehttps;
+        componentInstance3.HttpsKey = response.data.result.httpskeyfile;
+        componentInstance3.HttpsCert = response.data.result.httpscertfile;
+        componentInstance3.time.deviceTime = response.data.result.systemtime;
+        componentInstance3.time.setDeviceTime = response.data.result.systemtime;
+        componentInstance3.time.timeCheckType = response.data.result.CheckType == 1;
+        componentInstance3.time.timeNTPServer = response.data.result.NTPServer;
+        componentInstance3.time.timeNTPPort = response.data.result.NTPPort;
+        componentInstance3.time.timeZone = response.data.result.TimeZone;
+      }).catch(function (itemValue) {
+        componentInstance3.messageShowLoad = false;
+        componentInstance3.$message.error(componentInstance3.$t("loginPage.serverError"), 3);
       });
     },
     GetSystemMqtt: function () {
-      var vm37 = this;
+      var componentInstance4 = this;
       this.messageShowLoad = true;
-      module_4.A().then(function (param39) {
-        vm37.messageShowLoad = false;
-        vm37.mqtt.isEnable = param39.data.result.isEnable;
-        vm37.mqtt.BrokerHost = param39.data.result.BrokerHost;
-        vm37.mqtt.BrokerPort = param39.data.result.BrokerPort;
-        vm37.mqtt.UserName = param39.data.result.UserName;
-        vm37.mqtt.PassWord = param39.data.result.PassWord;
-        vm37.mqtt.ClientID = param39.data.result.ClientID;
-        vm37.mqtt.TLS = param39.data.result.TLS;
-        vm37.mqtt.certPath = param39.data.result.certPath;
-        vm37.mqtt.SubscribeTopic = param39.data.result.SubscribeTopic;
-        vm37.mqtt.PublishTopic = param39.data.result.PublishTopic;
-      }).catch(function (param41) {
-        vm37.messageShowLoad = false;
-        vm37.$message.error(vm37.$t("loginPage.serverError"), 3);
+      systemApi.getSystemMqttData().then(function (response2) {
+        componentInstance4.messageShowLoad = false;
+        componentInstance4.mqtt.isEnable = response2.data.result.isEnable;
+        componentInstance4.mqtt.BrokerHost = response2.data.result.BrokerHost;
+        componentInstance4.mqtt.BrokerPort = response2.data.result.BrokerPort;
+        componentInstance4.mqtt.UserName = response2.data.result.UserName;
+        componentInstance4.mqtt.PassWord = response2.data.result.PassWord;
+        componentInstance4.mqtt.ClientID = response2.data.result.ClientID;
+        componentInstance4.mqtt.TLS = response2.data.result.TLS;
+        componentInstance4.mqtt.certPath = response2.data.result.certPath;
+        componentInstance4.mqtt.SubscribeTopic = response2.data.result.SubscribeTopic;
+        componentInstance4.mqtt.PublishTopic = response2.data.result.PublishTopic;
+      }).catch(function (currentValue) {
+        componentInstance4.messageShowLoad = false;
+        componentInstance4.$message.error(componentInstance4.$t("loginPage.serverError"), 3);
       });
     },
     SaveSystemWeb: function () {
-      var vm43 = this,
-        record44 = {
-          HTTPPort: parseInt(vm43.HTTPPort),
-          WSPort: parseInt(vm43.WSPort),
-          HTTPsPort: parseInt(vm43.HTTPS_Port),
-          HTTPSEnable: vm43.HTTPSEnable,
-          HttpsKey: vm43.HttpsKey,
-          HttpsCert: vm43.HttpsCert
+      var componentInstance5 = this,
+        hTTPPortRecord = {
+          HTTPPort: parseInt(componentInstance5.HTTPPort),
+          WSPort: parseInt(componentInstance5.WSPort),
+          HTTPsPort: parseInt(componentInstance5.HTTPS_Port),
+          HTTPSEnable: componentInstance5.HTTPSEnable,
+          HttpsKey: componentInstance5.HttpsKey,
+          HttpsCert: componentInstance5.HttpsCert
         };
       this.messageShowLoad = true;
-      module_4.U(record44).then(function (param47) {
-        vm43.messageShowLoad = false;
-        param47.data.code == 0 ? vm43.$message.success(vm43.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : vm43.$message.error(vm43.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-      }).catch(function (param49) {
-        vm43.messageShowLoad = false;
-        vm43.$message.error(vm43.$t("loginPage.serverError"), 3);
+      systemApi.saveSystemWebData(hTTPPortRecord).then(function (response3) {
+        componentInstance5.messageShowLoad = false;
+        response3.data.code == 0 ? componentInstance5.$message.success(componentInstance5.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : componentInstance5.$message.error(componentInstance5.$t("NetWork.SystemNetwork.SaveFailed"), 3);
+      }).catch(function (fieldValue) {
+        componentInstance5.messageShowLoad = false;
+        componentInstance5.$message.error(componentInstance5.$t("loginPage.serverError"), 3);
       });
     },
     SaveSystemMqtt: function () {
-      var vm51 = this;
-      if (-1 != vm51.mqtt.SubscribeTopic.indexOf("${ClientID}") && -1 != vm51.mqtt.PublishTopic.indexOf("${ClientID}")) {
-        var record52 = {
-          isEnable: vm51.mqtt.isEnable,
-          BrokerHost: vm51.mqtt.BrokerHost,
-          BrokerPort: parseInt(vm51.mqtt.BrokerPort),
-          UserName: vm51.mqtt.UserName,
-          PassWord: vm51.mqtt.PassWord,
-          ClientID: vm51.mqtt.ClientID,
-          TLS: vm51.mqtt.TLS,
-          certPath: vm51.mqtt.certPath,
-          SubscribeTopic: vm51.mqtt.SubscribeTopic,
-          PublishTopic: vm51.mqtt.PublishTopic
+      var componentInstance6 = this;
+      if (-1 != componentInstance6.mqtt.SubscribeTopic.indexOf("${ClientID}") && -1 != componentInstance6.mqtt.PublishTopic.indexOf("${ClientID}")) {
+        var isEnableRecord = {
+          isEnable: componentInstance6.mqtt.isEnable,
+          BrokerHost: componentInstance6.mqtt.BrokerHost,
+          BrokerPort: parseInt(componentInstance6.mqtt.BrokerPort),
+          UserName: componentInstance6.mqtt.UserName,
+          PassWord: componentInstance6.mqtt.PassWord,
+          ClientID: componentInstance6.mqtt.ClientID,
+          TLS: componentInstance6.mqtt.TLS,
+          certPath: componentInstance6.mqtt.certPath,
+          SubscribeTopic: componentInstance6.mqtt.SubscribeTopic,
+          PublishTopic: componentInstance6.mqtt.PublishTopic
         };
         this.messageShowLoad = true;
-        module_4.Q(record52).then(function (param55) {
-          vm51.messageShowLoad = false;
-          param55.data.code == 0 ? vm51.$message.success(vm51.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : vm51.$message.error(vm51.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-        }).catch(function (param57) {
-          vm51.messageShowLoad = false;
-          vm51.$message.error(vm51.$t("loginPage.serverError"), 3);
+        systemApi.saveSystemMqttData(isEnableRecord).then(function (response4) {
+          componentInstance6.messageShowLoad = false;
+          response4.data.code == 0 ? componentInstance6.$message.success(componentInstance6.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : componentInstance6.$message.error(componentInstance6.$t("NetWork.SystemNetwork.SaveFailed"), 3);
+        }).catch(function (entryValue) {
+          componentInstance6.messageShowLoad = false;
+          componentInstance6.$message.error(componentInstance6.$t("loginPage.serverError"), 3);
         });
-      } else vm51.$message.error(vm51.$t("SystemParams.Mqtt.TopicError"), 3);
+      } else componentInstance6.$message.error(componentInstance6.$t("SystemParams.Mqtt.TopicError"), 3);
     },
     GetSystemModbus: function () {
-      var vm59 = this,
-        record60 = {
+      var componentInstance7 = this,
+        debugEnableRecord2 = {
           DebugEnable: this.DebugEnable
         };
       this.messageShowLoad = true;
-      module_4.z(record60).then(function (param63) {
-        vm59.messageShowLoad = false;
-        vm59.modbus.port = param63.data.result.modbusServerPort;
-      }).catch(function (param65) {
-        vm59.messageShowLoad = false;
-        vm59.$message.error(vm59.$t("loginPage.serverError"), 3);
+      systemApi.getSystemModbusData(debugEnableRecord2).then(function (response5) {
+        componentInstance7.messageShowLoad = false;
+        componentInstance7.modbus.port = response5.data.result.modbusServerPort;
+      }).catch(function (dataValue) {
+        componentInstance7.messageShowLoad = false;
+        componentInstance7.$message.error(componentInstance7.$t("loginPage.serverError"), 3);
       });
     },
     SaveSystemModbus: function () {
-      var vm67 = this,
-        record68 = {
-          ModbusServerPort: parseInt(vm67.modbus.port)
+      var componentInstance8 = this,
+        modbusServerPortRecord = {
+          ModbusServerPort: parseInt(componentInstance8.modbus.port)
         };
       this.messageShowLoad = true;
-      module_4.P(record68).then(function (param71) {
-        vm67.messageShowLoad = false;
-        param71.data.code == 0 ? vm67.$message.success(vm67.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : vm67.$message.error(vm67.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-      }).catch(function (param73) {
-        vm67.messageShowLoad = false;
-        vm67.$message.error(vm67.$t("loginPage.serverError"), 3);
+      systemApi.saveSystemModbusData(modbusServerPortRecord).then(function (response6) {
+        componentInstance8.messageShowLoad = false;
+        response6.data.code == 0 ? componentInstance8.$message.success(componentInstance8.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : componentInstance8.$message.error(componentInstance8.$t("NetWork.SystemNetwork.SaveFailed"), 3);
+      }).catch(function (optionValue) {
+        componentInstance8.messageShowLoad = false;
+        componentInstance8.$message.error(componentInstance8.$t("loginPage.serverError"), 3);
       });
     },
     GetSystemIec104: function () {
-      var vm75 = this,
-        record76 = {
+      var componentInstance9 = this,
+        debugEnableRecord3 = {
           DebugEnable: this.DebugEnable
         };
       this.messageShowLoad = true;
-      module_4.z(record76).then(function (param79) {
-        vm75.messageShowLoad = false;
-        vm75.IECCallTime = param79.data.result.iec104calldelaytime;
-      }).catch(function (param81) {
-        vm75.messageShowLoad = false;
-        vm75.$message.error(vm75.$t("loginPage.serverError"), 3);
+      systemApi.getSystemModbusData(debugEnableRecord3).then(function (response7) {
+        componentInstance9.messageShowLoad = false;
+        componentInstance9.IECCallTime = response7.data.result.iec104calldelaytime;
+      }).catch(function (inputValue) {
+        componentInstance9.messageShowLoad = false;
+        componentInstance9.$message.error(componentInstance9.$t("loginPage.serverError"), 3);
       });
     },
     saveJumpWindows: function () {
-      var record83 = {
+      var enableRecord = {
         enable: this.jump.enable
       };
-      localStorage.setItem("JumpWindow", JSON.stringify(record83));
+      localStorage.setItem("JumpWindow", JSON.stringify(enableRecord));
       this.$message.success(this.$t("AlarmTips.SaveSuccess"));
     },
     SaveSystemIec104: function () {
-      var vm85 = this,
-        record86 = {
-          ModbusServerPort: parseInt(vm85.modbus.port),
-          iec104calldelaytime: parseInt(vm85.IECCallTime)
+      var componentInstance10 = this,
+        modbusServerPortRecord2 = {
+          ModbusServerPort: parseInt(componentInstance10.modbus.port),
+          iec104calldelaytime: parseInt(componentInstance10.IECCallTime)
         };
       this.messageShowLoad = true;
-      module_4.P(record86).then(function (param89) {
-        vm85.messageShowLoad = false;
-        param89.data.code == 0 ? vm85.$message.success(vm85.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : vm85.$message.error(vm85.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-      }).catch(function (param91) {
-        vm85.messageShowLoad = false;
-        vm85.$message.error(vm85.$t("loginPage.serverError"), 3);
+      systemApi.saveSystemModbusData(modbusServerPortRecord2).then(function (response8) {
+        componentInstance10.messageShowLoad = false;
+        response8.data.code == 0 ? componentInstance10.$message.success(componentInstance10.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : componentInstance10.$message.error(componentInstance10.$t("NetWork.SystemNetwork.SaveFailed"), 3);
+      }).catch(function (cellValue) {
+        componentInstance10.messageShowLoad = false;
+        componentInstance10.$message.error(componentInstance10.$t("loginPage.serverError"), 3);
       });
     },
     GetSystemOpcua: function () {
-      var vm93 = this;
+      var componentInstance11 = this;
       this.messageShowLoad = true;
-      module_4.C().then(function (param95) {
-        vm93.messageShowLoad = false;
-        vm93.opcua.publish_enable = param95.data.result.opcua_publish_enable;
-        vm93.opcua.require_external_cert = param95.data.result.opcua_publish_require_external_cert;
-        vm93.opcua.allow_anonymous = param95.data.result.opcua_publish_allow_anonymous;
-        vm93.opcua.allow_username = param95.data.result.opcua_publish_allow_username;
-        vm93.opcua.security_policy_none = param95.data.result.opcua_publish_security_policy_none;
-        vm93.opcua.security_policies = param95.data.result.opcua_publish_security_policies ? param95.data.result.opcua_publish_security_policies.split(",") : [];
-        vm93.opcua.message_security_modes = param95.data.result.opcua_publish_message_security_modes ? param95.data.result.opcua_publish_message_security_modes.split(",") : [];
-        vm93.opcua.insecure_skip_verify = param95.data.result.opcua_publish_insecure_skip_verify;
-        vm93.opcua.server_diagnostics = param95.data.result.opcua_publish_server_diagnostics;
-        vm93.opcua.server_name = param95.data.result.opcua_publish_server_name;
-        vm93.opcua.product_URI = param95.data.result.opcua_publish_product_URI;
-        vm93.opcua.product_name = param95.data.result.opcua_publish_product_name;
-        vm93.opcua.manufacturer_name = param95.data.result.opcua_publish_manufacturer_name;
-        vm93.opcua.host = param95.data.result.opcua_publish_host;
-        vm93.opcua.port = param95.data.result.opcua_publish_port;
-        vm93.opcua.cert = param95.data.result.opcua_publish_cert;
-        vm93.opcua.key = param95.data.result.opcua_publish_key;
-        vm93.opcua.username = param95.data.result.opcua_publish_username;
-        vm93.opcua.password = param95.data.result.opcua_publish_password;
-      }).catch(function (param97) {
-        vm93.messageShowLoad = false;
-        vm93.$message.error(vm93.$t("loginPage.serverError"), 3);
+      systemApi.opcuaServerConfig().then(function (response9) {
+        componentInstance11.messageShowLoad = false;
+        componentInstance11.opcua.publish_enable = response9.data.result.opcua_publish_enable;
+        componentInstance11.opcua.require_external_cert = response9.data.result.opcua_publish_require_external_cert;
+        componentInstance11.opcua.allow_anonymous = response9.data.result.opcua_publish_allow_anonymous;
+        componentInstance11.opcua.allow_username = response9.data.result.opcua_publish_allow_username;
+        componentInstance11.opcua.security_policy_none = response9.data.result.opcua_publish_security_policy_none;
+        componentInstance11.opcua.security_policies = response9.data.result.opcua_publish_security_policies ? response9.data.result.opcua_publish_security_policies.split(",") : [];
+        componentInstance11.opcua.message_security_modes = response9.data.result.opcua_publish_message_security_modes ? response9.data.result.opcua_publish_message_security_modes.split(",") : [];
+        componentInstance11.opcua.insecure_skip_verify = response9.data.result.opcua_publish_insecure_skip_verify;
+        componentInstance11.opcua.server_diagnostics = response9.data.result.opcua_publish_server_diagnostics;
+        componentInstance11.opcua.server_name = response9.data.result.opcua_publish_server_name;
+        componentInstance11.opcua.product_URI = response9.data.result.opcua_publish_product_URI;
+        componentInstance11.opcua.product_name = response9.data.result.opcua_publish_product_name;
+        componentInstance11.opcua.manufacturer_name = response9.data.result.opcua_publish_manufacturer_name;
+        componentInstance11.opcua.host = response9.data.result.opcua_publish_host;
+        componentInstance11.opcua.port = response9.data.result.opcua_publish_port;
+        componentInstance11.opcua.cert = response9.data.result.opcua_publish_cert;
+        componentInstance11.opcua.key = response9.data.result.opcua_publish_key;
+        componentInstance11.opcua.username = response9.data.result.opcua_publish_username;
+        componentInstance11.opcua.password = response9.data.result.opcua_publish_password;
+      }).catch(function (rowValue) {
+        componentInstance11.messageShowLoad = false;
+        componentInstance11.$message.error(componentInstance11.$t("loginPage.serverError"), 3);
       });
     },
     SaveSystemOpcua: function () {
-      var vm99 = this,
-        record100 = {
-          opcua_publish_enable: vm99.opcua.publish_enable,
-          opcua_publish_require_external_cert: vm99.opcua.require_external_cert,
-          opcua_publish_allow_anonymous: vm99.opcua.allow_anonymous,
-          opcua_publish_allow_username: vm99.opcua.allow_username,
-          opcua_publish_security_policy_none: vm99.opcua.security_policy_none,
-          opcua_publish_security_policies: Array.isArray(vm99.opcua.security_policies) ? vm99.opcua.security_policies.join(",") : vm99.opcua.security_policies,
-          opcua_publish_message_security_modes: Array.isArray(vm99.opcua.message_security_modes) ? vm99.opcua.message_security_modes.join(",") : vm99.opcua.message_security_modes,
-          opcua_publish_insecure_skip_verify: vm99.opcua.insecure_skip_verify,
-          opcua_publish_server_diagnostics: vm99.opcua.server_diagnostics,
-          opcua_publish_server_name: vm99.opcua.server_name,
-          opcua_publish_product_URI: vm99.opcua.product_URI,
-          opcua_publish_product_name: vm99.opcua.product_name,
-          opcua_publish_manufacturer_name: vm99.opcua.manufacturer_name,
-          opcua_publish_host: vm99.opcua.host,
-          opcua_publish_port: vm99.opcua.port,
-          opcua_publish_cert: vm99.opcua.cert,
-          opcua_publish_key: vm99.opcua.key,
-          opcua_publish_username: vm99.opcua.username,
-          opcua_publish_password: vm99.opcua.password
+      var componentInstance12 = this,
+        opcua_publish_enableRecord = {
+          opcua_publish_enable: componentInstance12.opcua.publish_enable,
+          opcua_publish_require_external_cert: componentInstance12.opcua.require_external_cert,
+          opcua_publish_allow_anonymous: componentInstance12.opcua.allow_anonymous,
+          opcua_publish_allow_username: componentInstance12.opcua.allow_username,
+          opcua_publish_security_policy_none: componentInstance12.opcua.security_policy_none,
+          opcua_publish_security_policies: Array.isArray(componentInstance12.opcua.security_policies) ? componentInstance12.opcua.security_policies.join(",") : componentInstance12.opcua.security_policies,
+          opcua_publish_message_security_modes: Array.isArray(componentInstance12.opcua.message_security_modes) ? componentInstance12.opcua.message_security_modes.join(",") : componentInstance12.opcua.message_security_modes,
+          opcua_publish_insecure_skip_verify: componentInstance12.opcua.insecure_skip_verify,
+          opcua_publish_server_diagnostics: componentInstance12.opcua.server_diagnostics,
+          opcua_publish_server_name: componentInstance12.opcua.server_name,
+          opcua_publish_product_URI: componentInstance12.opcua.product_URI,
+          opcua_publish_product_name: componentInstance12.opcua.product_name,
+          opcua_publish_manufacturer_name: componentInstance12.opcua.manufacturer_name,
+          opcua_publish_host: componentInstance12.opcua.host,
+          opcua_publish_port: componentInstance12.opcua.port,
+          opcua_publish_cert: componentInstance12.opcua.cert,
+          opcua_publish_key: componentInstance12.opcua.key,
+          opcua_publish_username: componentInstance12.opcua.username,
+          opcua_publish_password: componentInstance12.opcua.password
         };
       this.messageShowLoad = true;
-      module_4.S(record100).then(function (param103) {
-        vm99.messageShowLoad = false;
-        param103.data.code == 0 ? vm99.$message.success(vm99.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : vm99.$message.error(vm99.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-      }).catch(function (param105) {
-        vm99.messageShowLoad = false;
-        vm99.$message.error(vm99.$t("loginPage.serverError"), 3);
+      systemApi.opcuaServerConfigSet(opcua_publish_enableRecord).then(function (response10) {
+        componentInstance12.messageShowLoad = false;
+        response10.data.code == 0 ? componentInstance12.$message.success(componentInstance12.$t("NetWork.SystemNetwork.SaveSuccess"), 3) : componentInstance12.$message.error(componentInstance12.$t("NetWork.SystemNetwork.SaveFailed"), 3);
+      }).catch(function (payloadValue) {
+        componentInstance12.messageShowLoad = false;
+        componentInstance12.$message.error(componentInstance12.$t("loginPage.serverError"), 3);
       });
     },
     GetSystemGB28181: function () {
-      var vm107 = this;
+      var componentInstance13 = this;
       this.messageShowLoad = true;
-      module_4.o().then(function (param109) {
-        if (vm107.messageShowLoad = false, param109.data.code == 0 && param109.data.result) {
-          var local110 = param109.data.result;
-          vm107.gb28181.enable = true === local110.enable;
-          vm107.gb28181.localSipPort = local110.localSipPort;
-          vm107.gb28181.serverID = local110.serverID;
-          vm107.gb28181.realm = local110.realm;
-          vm107.gb28181.serverAddr = local110.serverAddr;
-          vm107.gb28181.userName = local110.userName;
-          vm107.gb28181.password = local110.password;
-          vm107.gb28181.regExpire = local110.regExpire;
-          vm107.gb28181.keepaliveInterval = local110.keepaliveInterval;
-          vm107.gb28181.maxKeepaliveRetry = local110.maxKeepaliveRetry;
-          vm107.gb28181.transport = local110.transport;
-          vm107.gb28181.name = local110.name;
-          vm107.gb28181.manufacturer = local110.manufacturer;
-          vm107.gb28181.model = local110.model;
-          vm107.gb28181.gbId = local110.gbId;
-          vm107.gb28181.codePrefix = local110.codePrefix;
-          vm107.gb28181.publicIp = local110.publicIp || "";
-          vm107.gb28181.rtpPayloadType = local110.rtpPayloadType || 96;
-          vm107.gb28181.owner = local110.owner || "";
-          vm107.gb28181.civilCode = local110.civilCode || "";
-          vm107.gb28181.address = local110.address || "";
+      systemApi.getGb28181Data().then(function (response11) {
+        if (componentInstance13.messageShowLoad = false, response11.data.code == 0 && response11.data.result) {
+          var resultValue = response11.data.result;
+          componentInstance13.gb28181.enable = true === resultValue.enable;
+          componentInstance13.gb28181.localSipPort = resultValue.localSipPort;
+          componentInstance13.gb28181.serverID = resultValue.serverID;
+          componentInstance13.gb28181.realm = resultValue.realm;
+          componentInstance13.gb28181.serverAddr = resultValue.serverAddr;
+          componentInstance13.gb28181.userName = resultValue.userName;
+          componentInstance13.gb28181.password = resultValue.password;
+          componentInstance13.gb28181.regExpire = resultValue.regExpire;
+          componentInstance13.gb28181.keepaliveInterval = resultValue.keepaliveInterval;
+          componentInstance13.gb28181.maxKeepaliveRetry = resultValue.maxKeepaliveRetry;
+          componentInstance13.gb28181.transport = resultValue.transport;
+          componentInstance13.gb28181.name = resultValue.name;
+          componentInstance13.gb28181.manufacturer = resultValue.manufacturer;
+          componentInstance13.gb28181.model = resultValue.model;
+          componentInstance13.gb28181.gbId = resultValue.gbId;
+          componentInstance13.gb28181.codePrefix = resultValue.codePrefix;
+          componentInstance13.gb28181.publicIp = resultValue.publicIp || "";
+          componentInstance13.gb28181.rtpPayloadType = resultValue.rtpPayloadType || 96;
+          componentInstance13.gb28181.owner = resultValue.owner || "";
+          componentInstance13.gb28181.civilCode = resultValue.civilCode || "";
+          componentInstance13.gb28181.address = resultValue.address || "";
         }
-      }).catch(function (param113) {
-        vm107.messageShowLoad = false;
-        vm107.$message.error(vm107.$t("loginPage.serverError"), 3);
+      }).catch(function (valueA) {
+        componentInstance13.messageShowLoad = false;
+        componentInstance13.$message.error(componentInstance13.$t("loginPage.serverError"), 3);
       });
     },
     SaveSystemGB28181: function () {
-      var vm115 = this,
-        record116 = {
-          enable: vm115.gb28181.enable,
-          localSipPort: parseInt(vm115.gb28181.localSipPort),
-          serverID: vm115.gb28181.serverID,
-          realm: vm115.gb28181.realm,
-          serverAddr: vm115.gb28181.serverAddr,
-          userName: vm115.gb28181.userName,
-          password: vm115.gb28181.password,
-          regExpire: parseInt(vm115.gb28181.regExpire),
-          keepaliveInterval: parseInt(vm115.gb28181.keepaliveInterval),
-          maxKeepaliveRetry: parseInt(vm115.gb28181.maxKeepaliveRetry),
-          transport: vm115.gb28181.transport,
-          name: vm115.gb28181.name,
-          manufacturer: vm115.gb28181.manufacturer,
-          model: vm115.gb28181.model,
-          gbId: vm115.gb28181.gbId,
-          codePrefix: vm115.gb28181.codePrefix,
-          publicIp: vm115.gb28181.publicIp,
-          rtpPayloadType: parseInt(vm115.gb28181.rtpPayloadType),
-          owner: vm115.gb28181.owner,
-          civilCode: vm115.gb28181.civilCode,
-          address: vm115.gb28181.address
+      var componentInstance14 = this,
+        enableRecord2 = {
+          enable: componentInstance14.gb28181.enable,
+          localSipPort: parseInt(componentInstance14.gb28181.localSipPort),
+          serverID: componentInstance14.gb28181.serverID,
+          realm: componentInstance14.gb28181.realm,
+          serverAddr: componentInstance14.gb28181.serverAddr,
+          userName: componentInstance14.gb28181.userName,
+          password: componentInstance14.gb28181.password,
+          regExpire: parseInt(componentInstance14.gb28181.regExpire),
+          keepaliveInterval: parseInt(componentInstance14.gb28181.keepaliveInterval),
+          maxKeepaliveRetry: parseInt(componentInstance14.gb28181.maxKeepaliveRetry),
+          transport: componentInstance14.gb28181.transport,
+          name: componentInstance14.gb28181.name,
+          manufacturer: componentInstance14.gb28181.manufacturer,
+          model: componentInstance14.gb28181.model,
+          gbId: componentInstance14.gb28181.gbId,
+          codePrefix: componentInstance14.gb28181.codePrefix,
+          publicIp: componentInstance14.gb28181.publicIp,
+          rtpPayloadType: parseInt(componentInstance14.gb28181.rtpPayloadType),
+          owner: componentInstance14.gb28181.owner,
+          civilCode: componentInstance14.gb28181.civilCode,
+          address: componentInstance14.gb28181.address
         };
       this.messageShowLoad = true;
-      module_4.M(record116).then(function (param119) {
-        if (vm115.messageShowLoad = false, param119.data.code == 0) vm115.$message.success(vm115.$t("NetWork.SystemNetwork.SaveSuccess"), 3);else {
-          var local120 = param119.data && param119.data.result ? param119.data.result : "";
-          vm115.$message.error(local120 || vm115.$t("NetWork.SystemNetwork.SaveFailed"), 5);
+      systemApi.saveGb28181Data(enableRecord2).then(function (response12) {
+        if (componentInstance14.messageShowLoad = false, response12.data.code == 0) componentInstance14.$message.success(componentInstance14.$t("NetWork.SystemNetwork.SaveSuccess"), 3);else {
+          var selectedValue = response12.data && response12.data.result ? response12.data.result : "";
+          componentInstance14.$message.error(selectedValue || componentInstance14.$t("NetWork.SystemNetwork.SaveFailed"), 5);
         }
-      }).catch(function (param123) {
-        vm115.messageShowLoad = false;
-        vm115.$message.error(vm115.$t("loginPage.serverError"), 3);
+      }).catch(function (valueB) {
+        componentInstance14.messageShowLoad = false;
+        componentInstance14.$message.error(componentInstance14.$t("loginPage.serverError"), 3);
       });
     },
     SaveSysTime: function () {
-      var vm125 = this,
-        record126 = {
-          TimeZone: vm125.time.timeZone,
-          CheckType: vm125.time.timeCheckType ? 1 : 0,
-          NTPServer: vm125.time.timeNTPServer,
-          NTPPort: parseInt(vm125.time.timeNTPPort),
-          NTPCheckTime: parseInt(vm125.time.timeNTPCheckTime),
-          SetTime: vm125.time.setDeviceTime
+      var componentInstance15 = this,
+        timeZoneRecord = {
+          TimeZone: componentInstance15.time.timeZone,
+          CheckType: componentInstance15.time.timeCheckType ? 1 : 0,
+          NTPServer: componentInstance15.time.timeNTPServer,
+          NTPPort: parseInt(componentInstance15.time.timeNTPPort),
+          NTPCheckTime: parseInt(componentInstance15.time.timeNTPCheckTime),
+          SetTime: componentInstance15.time.setDeviceTime
         };
       this.messageShowLoad = true;
-      module_4.T(record126).then(function (param129) {
-        vm125.messageShowLoad = false;
-        param129.data.code == 0 ? (vm125.$store.state.setting.siteTimeZone = vm125.time.timeZone, module_5.f(vm125.time.timeZone), vm125.$message.success(vm125.$t("NetWork.SystemNetwork.SaveSuccess"), 3)) : vm125.$message.error(vm125.$t("NetWork.SystemNetwork.SaveFailed"), 3);
-      }).catch(function (param131) {
-        vm125.messageShowLoad = false;
-        vm125.$message.error(vm125.$t("loginPage.serverError"), 3);
+      systemApi.saveSystemTimeConfig(timeZoneRecord).then(function (response13) {
+        componentInstance15.messageShowLoad = false;
+        response13.data.code == 0 ? (componentInstance15.$store.state.setting.siteTimeZone = componentInstance15.time.timeZone, dateTime.formatDateTimeLocalized(componentInstance15.time.timeZone), componentInstance15.$message.success(componentInstance15.$t("NetWork.SystemNetwork.SaveSuccess"), 3)) : componentInstance15.$message.error(componentInstance15.$t("NetWork.SystemNetwork.SaveFailed"), 3);
+      }).catch(function (valueC) {
+        componentInstance15.messageShowLoad = false;
+        componentInstance15.$message.error(componentInstance15.$t("loginPage.serverError"), 3);
       });
     },
     TestNtpServer: function () {
-      var vm133 = this,
-        record134 = {
-          NTPServer: vm133.time.timeNTPServer,
-          NTPPort: parseInt(vm133.time.timeNTPPort)
+      var componentInstance16 = this,
+        nTPServerRecord = {
+          NTPServer: componentInstance16.time.timeNTPServer,
+          NTPPort: parseInt(componentInstance16.time.timeNTPPort)
         };
       this.messageShowLoad = true;
-      module_4.Y(record134).then(function (param137) {
-        vm133.messageShowLoad = false;
-        param137.data.code == 0 ? vm133.$message.success(vm133.$t("SystemParams.SystemTime.TestNtpSuccess"), 3) : vm133.$message.error(vm133.$t("SystemParams.SystemTime.TestNtpError"), 3);
-      }).catch(function (param139) {
-        vm133.messageShowLoad = false;
-        vm133.$message.error(vm133.$t("SystemParams.SystemTime.TestNtpError"), 3);
+      systemApi.testNtpServer(nTPServerRecord).then(function (response14) {
+        componentInstance16.messageShowLoad = false;
+        response14.data.code == 0 ? componentInstance16.$message.success(componentInstance16.$t("SystemParams.SystemTime.TestNtpSuccess"), 3) : componentInstance16.$message.error(componentInstance16.$t("SystemParams.SystemTime.TestNtpError"), 3);
+      }).catch(function (valueD) {
+        componentInstance16.messageShowLoad = false;
+        componentInstance16.$message.error(componentInstance16.$t("SystemParams.SystemTime.TestNtpError"), 3);
       });
     },
     RebootSystemFunc: function () {
-      var vm141 = this;
-      vm141.messageShowLoad = true;
-      module_4.K().then(function (param143) {
-        param143.data.code == 0 || -5 == param143.data.code ? vm141.$message.success(vm141.$t("NetWork.SystemNetwork.RebootSuccess")) : vm141.$message.error(vm141.$t("NetWork.SystemNetwork.RebootFailed"));
-      }).catch(function (param145) {
-        vm141.messageShowLoad = false;
-        vm141.$message.success(vm141.$t("NetWork.SystemNetwork.RebootSuccess"));
-      }).finally(function (param147) {
-        vm141.messageShowLoad = false;
+      var componentInstance17 = this;
+      componentInstance17.messageShowLoad = true;
+      systemApi.rebootIsmSystem().then(function (response15) {
+        response15.data.code == 0 || -5 == response15.data.code ? componentInstance17.$message.success(componentInstance17.$t("NetWork.SystemNetwork.RebootSuccess")) : componentInstance17.$message.error(componentInstance17.$t("NetWork.SystemNetwork.RebootFailed"));
+      }).catch(function (valueE) {
+        componentInstance17.messageShowLoad = false;
+        componentInstance17.$message.success(componentInstance17.$t("NetWork.SystemNetwork.RebootSuccess"));
+      }).finally(function (valueF) {
+        componentInstance17.messageShowLoad = false;
       });
     }
   }

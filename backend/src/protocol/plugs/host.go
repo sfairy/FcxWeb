@@ -88,9 +88,9 @@ func (host *PluginHost) idOf() string {
 	}
 	base := strings.TrimSuffix(filepath.Base(file), filepath.Ext(filepath.Base(file)))
 	if base == "" {
-		h := fnv.New32a()
-		_, _ = h.Write([]byte(file))
-		base = fmt.Sprintf("plugin-%08x", h.Sum32())
+		value := fnv.New32a()
+		_, _ = value.Write([]byte(file))
+		base = fmt.Sprintf("plugin-%08x", value.Sum32())
 	}
 	return base
 }

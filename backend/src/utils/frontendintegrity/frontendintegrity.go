@@ -50,48 +50,48 @@ func New(root string) *Checker {
 
 // NewFromFile 从 integrity.json 加载清单并创建校验器。
 func NewFromFile(file, root string) (*Checker, error) {
-	c := New(root)
-	if err := c.load(file); err != nil {
+	value := New(root)
+	if err := value.load(file); err != nil {
 		return nil, err
 	}
-	return c, nil
+	return value, nil
 }
 
-func (c *Checker) load(file string) error {
-	b, err := os.ReadFile(file)
+func (checker *Checker) load(file string) error {
+	content, err := os.ReadFile(file)
 	if err != nil {
 		return err
 	}
-	var m Manifest
-	if err := json.Unmarshal(b, &m); err != nil {
+	var manifest2 Manifest
+	if err := json.Unmarshal(content, &manifest2); err != nil {
 		return err
 	}
-	c.mu.Lock()
-	c.manifest = m
-	c.loaded = true
-	c.mu.Unlock()
+	checker.mu.Lock()
+	checker.manifest = manifest2
+	checker.loaded = true
+	checker.mu.Unlock()
 	return nil
 }
 
 // Chain 返回 beego InsertFilter 兼容的中间件：对 /static/ 请求做完整性校验。
-func (c *Checker) Chain(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if !c.VerifyRequest(r) {
-			http.Error(w, "file integrity check failed", http.StatusForbidden)
+func (checker *Checker) Chain(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		if !checker.VerifyRequest(request) {
+			http.Error(writer, "file integrity check failed", http.StatusForbidden)
 			return
 		}
-		next.ServeHTTP(w, r)
+		next.ServeHTTP(writer, request)
 	})
 }
 
 // InitGlobal 初始化全局校验器（main 启动时调用；文件缺失则跳过校验）。
 func InitGlobal(file, root string) {
-	c, err := NewFromFile(file, root)
+	value, err := NewFromFile(file, root)
 	if err != nil {
 		return
 	}
 	globalMu.Lock()
-	global = c
+	global = value
 	globalMu.Unlock()
 }
 
@@ -103,24 +103,24 @@ func GetGlobal() *Checker {
 }
 
 // VerifyRequest 校验请求路径对应文件是否与清单一致；清单未覆盖的路径放行。
-func (c *Checker) VerifyRequest(r *http.Request) bool {
-	c.mu.RLock()
-	if !c.loaded {
-		c.mu.RUnlock()
+func (checker *Checker) VerifyRequest(request *http.Request) bool {
+	checker.mu.RLock()
+	if !checker.loaded {
+		checker.mu.RUnlock()
 		return true
 	}
-	files := c.manifest.Files
-	c.mu.RUnlock()
+	files := checker.manifest.Files
+	checker.mu.RUnlock()
 
-	p := strings.TrimPrefix(r.URL.Path, "/")
+	value := strings.TrimPrefix(request.URL.Path, "/")
 	// 归一化：/static/xxx → xxx；index.html 等直接匹配
-	candidates := []string{p}
-	if strings.HasPrefix(p, "static/") {
-		candidates = append(candidates, strings.TrimPrefix(p, "static/"))
+	candidates := []string{value}
+	if strings.HasPrefix(value, "static/") {
+		candidates = append(candidates, strings.TrimPrefix(value, "static/"))
 	}
 	for _, cand := range candidates {
 		if want, ok := files[cand]; ok {
-			got := c.checkKey(cand, want)
+			got := checker.checkKey(cand, want)
 			return got
 		}
 	}
@@ -128,13 +128,13 @@ func (c *Checker) VerifyRequest(r *http.Request) bool {
 }
 
 // VerifyAll 全量校验清单内所有文件，返回不一致项列表。
-func (c *Checker) VerifyAll() []string {
-	c.mu.RLock()
-	files := c.manifest.Files
-	c.mu.RUnlock()
+func (checker *Checker) VerifyAll() []string {
+	checker.mu.RLock()
+	files := checker.manifest.Files
+	checker.mu.RUnlock()
 	var bad []string
 	for name, want := range files {
-		if !c.checkKey(name, want) {
+		if !checker.checkKey(name, want) {
 			bad = append(bad, name)
 		}
 	}
@@ -142,8 +142,8 @@ func (c *Checker) VerifyAll() []string {
 }
 
 // checkKey 校验单个清单项：文件存在时计算 md5 与清单比对，不存在视为缺失放行主流程。
-func (c *Checker) checkKey(name, want string) bool {
-	got := c.sumFile(name)
+func (checker *Checker) checkKey(name, want string) bool {
+	got := checker.sumFile(name)
 	if got == "" {
 		return true
 	}
@@ -151,49 +151,49 @@ func (c *Checker) checkKey(name, want string) bool {
 }
 
 // sumFile 计算文件 md5；文件不存在返回空串。
-func (c *Checker) sumFile(name string) string {
-	p := c.diskPath(name)
-	f, err := os.Open(p)
+func (checker *Checker) sumFile(name string) string {
+	value := checker.diskPath(name)
+	file, err := os.Open(value)
 	if err != nil {
 		return ""
 	}
-	defer f.Close()
-	h := c.newHash()
-	if _, err := io.Copy(h, f); err != nil {
+	defer file.Close()
+	value2 := checker.newHash()
+	if _, err := io.Copy(value2, file); err != nil {
 		return ""
 	}
-	return hex.EncodeToString(h.Sum(nil))
+	return hex.EncodeToString(value2.Sum(nil))
 }
 
 // newHash 新建哈希器（当前清单算法为 md5，SHA-256 为预留升级位）：
 // 集中哈希创建点，升级算法时只需改这一处。
-func (c *Checker) newHash() hash.Hash {
+func (checker *Checker) newHash() hash.Hash {
 	return md5.New()
 }
 
-func (c *Checker) diskPath(name string) string {
+func (checker *Checker) diskPath(name string) string {
 	// 防目录穿越：清洗后拼接静态根目录
 	clean := path.Clean("/" + name)
-	return filepath.Join(c.root, strings.TrimPrefix(clean, "/"))
+	return filepath.Join(checker.root, strings.TrimPrefix(clean, "/"))
 }
 
 // serveCompressedJS 返回带完整性校验的压缩 JS 服务函数（beego SetStaticPath 替换用）。
-func (c *Checker) serveCompressedJS() http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		if !c.VerifyRequest(r) {
-			http.Error(w, "forbidden", http.StatusForbidden)
+func (checker *Checker) serveCompressedJS() http.HandlerFunc {
+	return func(writer http.ResponseWriter, request *http.Request) {
+		if !checker.VerifyRequest(request) {
+			http.Error(writer, "forbidden", http.StatusForbidden)
 			return
 		}
-		name := strings.TrimPrefix(r.URL.Path, "/")
-		p := c.diskPath(name)
+		name := strings.TrimPrefix(request.URL.Path, "/")
+		value := checker.diskPath(name)
 		// 优先 .gz
-		if strings.Contains(r.Header.Get("Accept-Encoding"), "gz") {
-			if _, err := os.Stat(p + ".gz"); err == nil {
-				w.Header().Set("Content-Encoding", "gzip")
-				http.ServeFile(w, r, p+".gz")
+		if strings.Contains(request.Header.Get("Accept-Encoding"), "gz") {
+			if _, err := os.Stat(value + ".gz"); err == nil {
+				writer.Header().Set("Content-Encoding", "gzip")
+				http.ServeFile(writer, request, value+".gz")
 				return
 			}
 		}
-		http.ServeFile(w, r, p)
+		http.ServeFile(writer, request, value)
 	}
 }

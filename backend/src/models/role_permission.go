@@ -41,15 +41,15 @@ var rolePermissionColumnSizes = []struct {
 // 重复调用不报错（列已存在时忽略 duplicate column）。
 func ensureRolePermissionColumnSize() error {
 	db := ensureDB()
-	for _, c := range rolePermissionColumnSizes {
-		var n int64
-		if err := db.Raw("SELECT COUNT(*) FROM pragma_table_info('roles_list') WHERE name = ?", c.name).Scan(&n).Error; err != nil {
+	for _, value := range rolePermissionColumnSizes {
+		var count int64
+		if err := db.Raw("SELECT COUNT(*) FROM pragma_table_info('roles_list') WHERE name = ?", value.name).Scan(&count).Error; err != nil {
 			return err
 		}
-		if n > 0 {
+		if count > 0 {
 			continue
 		}
-		if err := db.Exec("ALTER TABLE roles_list ADD COLUMN " + c.name + " " + c.ddl).Error; err != nil {
+		if err := db.Exec("ALTER TABLE roles_list ADD COLUMN " + value.name + " " + value.ddl).Error; err != nil {
 			if isDuplicateColumnError(err) {
 				continue
 			}
@@ -81,8 +81,8 @@ func splitOperationPermission(raw string) []string {
 		}
 	}
 	if list == nil {
-		list = strings.FieldsFunc(raw, func(r rune) bool {
-			return r == ',' || r == ';' || r == '|' || r == '\n' || r == '\t'
+		list = strings.FieldsFunc(raw, func(data rune) bool {
+			return data == ',' || data == ';' || data == '|' || data == '\n' || data == '\t'
 		})
 	}
 	out := make([]string, 0, len(list))
@@ -127,12 +127,12 @@ func FlattenOperationPermission(perm map[string][]string) []string {
 // 用于权限标识（菜单 uuid / 设备 uuid）的比对，屏蔽大小写与分隔符差异。
 func normalizedIdentifierSet(list []string) map[string]bool {
 	set := make(map[string]bool, len(list))
-	for _, s := range list {
-		s = protoAliasToken(s)
-		if s == "" {
+	for _, value := range list {
+		value = protoAliasToken(value)
+		if value == "" {
 			continue
 		}
-		set[s] = true
+		set[value] = true
 	}
 	return set
 }
@@ -149,14 +149,14 @@ func ParseRoleOperationPermission(permission string) (map[string][]string, error
 		return nil, fmt.Errorf("角色操作权限超长：%d 字节", len(permission))
 	}
 	if strings.HasPrefix(permission, "{") {
-		var m map[string][]string
-		if err := json.Unmarshal([]byte(permission), &m); err != nil {
+		var mapping map[string][]string
+		if err := json.Unmarshal([]byte(permission), &mapping); err != nil {
 			return nil, err
 		}
-		if m == nil {
-			m = map[string][]string{}
+		if mapping == nil {
+			mapping = map[string][]string{}
 		}
-		return m, nil
+		return mapping, nil
 	}
 	// 旧格式：整串视为操作列表，挂在 "*" 控制器下（由 hasAPIOperationPermission 兜底）
 	ops := splitOperationPermission(permission)
@@ -177,20 +177,20 @@ type roleDevicePermission struct {
 // parseRoleDevicePermissionJSON 解析 device_permission / menu_permission 的 JSON 对象形态。
 // 写法：{"device_ids":[...],"device_types":[...],"all":true}。
 func parseRoleDevicePermissionJSON(raw string) (roleDevicePermission, error) {
-	var p roleDevicePermission
-	if err := json.Unmarshal([]byte(raw), &p); err != nil {
+	var roleDevicePermission2 roleDevicePermission
+	if err := json.Unmarshal([]byte(raw), &roleDevicePermission2); err != nil {
 		return roleDevicePermission{}, err
 	}
-	p.DeviceIds = normalizedIdentifierSet(stringSliceOfMap(p.DeviceIds))
-	p.DeviceType = normalizedIdentifierSet(stringSliceOfMap(p.DeviceType))
-	return p, nil
+	roleDevicePermission2.DeviceIds = normalizedIdentifierSet(stringSliceOfMap(roleDevicePermission2.DeviceIds))
+	roleDevicePermission2.DeviceType = normalizedIdentifierSet(stringSliceOfMap(roleDevicePermission2.DeviceType))
+	return roleDevicePermission2, nil
 }
 
 // stringSliceOfMap 由归一化集合还原切片（仅为复用 normalizedIdentifierSet 的输入形态）
 func stringSliceOfMap(set map[string]bool) []string {
 	out := make([]string, 0, len(set))
-	for k := range set {
-		out = append(out, k)
+	for key := range set {
+		out = append(out, key)
 	}
 	return out
 }
@@ -198,10 +198,10 @@ func stringSliceOfMap(set map[string]bool) []string {
 // ParseRoleDevicePermission 解析 roles_list.device_permission，返回设备维度权限集合。
 // 兼容三种存储：JSON 对象、逗号/竖线分隔的 uuid 串、单个 "*"（放行全部设备）。
 func ParseRoleDevicePermission(raw string) (roleDevicePermission, error) {
-	var p roleDevicePermission
+	var roleDevicePermission2 roleDevicePermission
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
-		return p, nil
+		return roleDevicePermission2, nil
 	}
 	if strings.HasPrefix(raw, "{") || strings.HasPrefix(raw, "[") {
 		if strings.HasPrefix(raw, "{") {
@@ -209,54 +209,54 @@ func ParseRoleDevicePermission(raw string) (roleDevicePermission, error) {
 		}
 		var list []string
 		if err := json.Unmarshal([]byte(raw), &list); err != nil {
-			return p, err
+			return roleDevicePermission2, err
 		}
-		p.DeviceIds = normalizedIdentifierSet(list)
-		return p, nil
+		roleDevicePermission2.DeviceIds = normalizedIdentifierSet(list)
+		return roleDevicePermission2, nil
 	}
 	if raw == rolePermissionWildcard {
-		p.All = true
-		return p, nil
+		roleDevicePermission2.All = true
+		return roleDevicePermission2, nil
 	}
-	p.DeviceIds = normalizedIdentifierSet(splitOperationPermission(raw))
-	return p, nil
+	roleDevicePermission2.DeviceIds = normalizedIdentifierSet(splitOperationPermission(raw))
+	return roleDevicePermission2, nil
 }
 
 // ParseRoleMenuPermission 解析 roles_list.menu_permission（菜单维度权限），
 // 复用设备维度解析逻辑（菜单以 uuid 或路径为标识，语义一致）。
 func ParseRoleMenuPermission(raw string) (roleDevicePermission, error) {
-	p, err := ParseRoleDevicePermission(raw)
+	value, err := ParseRoleDevicePermission(raw)
 	if err != nil {
-		return p, err
+		return value, err
 	}
-	p.MenuIds = p.DeviceIds
-	p.DeviceIds = nil
-	return p, nil
+	value.MenuIds = value.DeviceIds
+	value.DeviceIds = nil
+	return value, nil
 }
 
 // FindUserPermission 查询用户所属角色的全部权限：
 // user.role → roles_list.role_name，返回操作权限 map、设备权限与菜单权限。
 func FindUserPermission(uuid string) (map[string][]string, roleDevicePermission, roleDevicePermission, error) {
-	u, err := FindUserByUuid(uuid)
+	value, err := FindUserByUuid(uuid)
 	if err != nil {
 		return nil, roleDevicePermission{}, roleDevicePermission{}, err
 	}
-	r, err := FindRoleByRoleName(u.Role)
+	value2, err := FindRoleByRoleName(value.Role)
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return map[string][]string{}, roleDevicePermission{}, roleDevicePermission{}, nil
 		}
 		return nil, roleDevicePermission{}, roleDevicePermission{}, err
 	}
-	perm, err := ParseRoleOperationPermission(r.Permission)
+	perm, err := ParseRoleOperationPermission(value2.Permission)
 	if err != nil {
 		return nil, roleDevicePermission{}, roleDevicePermission{}, err
 	}
-	dev, err := ParseRoleDevicePermission(r.DevicePermission)
+	dev, err := ParseRoleDevicePermission(value2.DevicePermission)
 	if err != nil {
 		return nil, roleDevicePermission{}, roleDevicePermission{}, err
 	}
-	menu, err := ParseRoleMenuPermission(r.MenuPermission)
+	menu, err := ParseRoleMenuPermission(value2.MenuPermission)
 	if err != nil {
 		return nil, roleDevicePermission{}, roleDevicePermission{}, err
 	}
@@ -265,16 +265,16 @@ func FindUserPermission(uuid string) (map[string][]string, roleDevicePermission,
 
 // FindUserByUuid 按 uuid 查询用户（user 表）
 func FindUserByUuid(uuid string) (*User, error) {
-	var u User
-	err := ensureDB().Where("uuid = ?", uuid).First(&u).Error
-	return &u, err
+	var user User
+	err := ensureDB().Where("uuid = ?", uuid).First(&user).Error
+	return &user, err
 }
 
 // FindRoleByRoleName 按角色名查询角色（roles_list.role_name = user.role）
 func FindRoleByRoleName(roleName string) (*RolesList, error) {
-	var r RolesList
-	err := ensureDB().Where("role_name = ?", roleName).First(&r).Error
-	return &r, err
+	var rolesList RolesList
+	err := ensureDB().Where("role_name = ?", roleName).First(&rolesList).Error
+	return &rolesList, err
 }
 
 // FindUserMenuPermission 查询用户的菜单权限（roles_list.menu_permission 解析结果）
@@ -286,18 +286,18 @@ func FindUserMenuPermission(uuid string) (roleDevicePermission, error) {
 // FindUserDevicePermissionList 查询用户可见的设备 uuid 列表。
 // 角色放行全部设备时返回项目内全部设备；否则返回设备白名单与白名单内属于本项目的设备。
 func FindUserDevicePermissionList(uuid, projectUuid string) ([]string, error) {
-	u, err := FindUserByUuid(uuid)
+	value, err := FindUserByUuid(uuid)
 	if err != nil {
 		return nil, err
 	}
-	r, err := FindRoleByRoleName(u.Role)
+	value2, err := FindRoleByRoleName(value.Role)
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, nil
 		}
 		return nil, err
 	}
-	perm, err := ParseRoleDevicePermission(r.DevicePermission)
+	perm, err := ParseRoleDevicePermission(value2.DevicePermission)
 	if err != nil {
 		return nil, err
 	}
@@ -323,17 +323,17 @@ func FindUserDevicePermissionList(uuid, projectUuid string) ([]string, error) {
 // 入参可为 map 或已序列化的 JSON 字符串；写入前先做列宽保护。
 func UpdateSystemRoleAllPermission(roleId string, permission interface{}) error {
 	var raw string
-	switch v := permission.(type) {
+	switch value := permission.(type) {
 	case nil:
 		raw = "{}"
 	case string:
-		raw = v
+		raw = value
 	default:
-		b, err := json.Marshal(v)
+		payload, err := json.Marshal(value)
 		if err != nil {
 			return err
 		}
-		raw = string(b)
+		raw = string(payload)
 	}
 	// 归一化：能解析则重新序列化，保证格式统一为 {controller:[操作...]}
 	if _, err := ParseRoleOperationPermission(raw); err != nil {
@@ -376,13 +376,13 @@ func UpdateSystemRoleDevicePermission(roleId string, devicePermission, menuPermi
 }
 
 // marshalPermissionField 将权限入参（字符串或结构体/切片）序列化为落库文本
-func marshalPermissionField(v interface{}) (string, error) {
-	if s, ok := v.(string); ok {
-		return s, nil
+func marshalPermissionField(value interface{}) (string, error) {
+	if text, ok := value.(string); ok {
+		return text, nil
 	}
-	b, err := json.Marshal(v)
+	payload, err := json.Marshal(value)
 	if err != nil {
 		return "", err
 	}
-	return string(b), nil
+	return string(payload), nil
 }

@@ -27,27 +27,27 @@
                   <a-form-item :label="$t('NetWork.SystemNetwork.IP')">
                     <a-button v-auth="`add`" class="editable-add-btn" @click="handleAdd">
                       {{ " "+$t("NetWork.SystemNetwork.Add")+" " }}</a-button>
-                      <a-table :columns="columns" :data-source="IPList" :pagination="false" :rowKey="function(event75,event76){return event76;}" bordered="">
-                        <template v-for="(event97, event98) in columns">
+                      <a-table :columns="columns" :data-source="IPList" :pagination="false" :rowKey="function(rowKeyEvent,rowKeyEvent2){return rowKeyEvent2;}" bordered="">
+                        <template v-for="(vforEvent, vforEvent2) in columns">
                           <template>
-                            <span :key="event98">
-                              {{ $t(event97.slotName) }}</span>
+                            <span :key="vforEvent2">
+                              {{ $t(vforEvent.slotName) }}</span>
                             </template>
                           </template>
-                          <template #IP="slotProps">
+                          <template #IP="slotScope">
                             <a-input v-model="record.IP" style="margin: -5px 0">
                             </a-input>
                           </template>
-                          <template #Mask="slotProps">
+                          <template #Mask="slotScope">
                             <div>
                               <a-input v-model="record.Mask" style="margin: -5px 0">
                               </a-input>
                             </div>
                           </template>
-                          <template #operation="slotProps">
+                          <template #operation="slotScope">
                             <div class="editable-row-operations">
                               <span>
-                                <a-popconfirm :title="$t('NetWork.SystemNetwork.SureDel')" v-auth="`delete`" @confirm="() => (DelList(slotProps.index))">
+                                <a-popconfirm :title="$t('NetWork.SystemNetwork.SureDel')" v-auth="`delete`" @confirm="() => (DelList(slotScope.index))">
                                   <a>
                                     {{ $t("NetWork.SystemNetwork.Del") }}</a>
                                   </a-popconfirm>
@@ -71,10 +71,8 @@
         </a-spin>
 </template>
 
-<script>import * as module_10 from "@/constants/modules/1d40.js";
-import * as module_12 from "@/utils/modules/2877.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_a91b from "@/constants/modules/a91b.js";
+<script>import * as systemApi from "@/api/services/systemApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   data: function () {
     return {
@@ -127,41 +125,41 @@ export default {
     this.GetSystemNetwork();
   },
   methods: {
-    validateIP: function (param21) {
-      return /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(param21);
+    validateIP: function (value) {
+      return /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(value);
     },
     SaveNetwork: function () {
-      var vm23 = this;
-      vm23.messageShowLoad = true;
-      var local24 = true;
+      var componentInstance = this;
+      componentInstance.messageShowLoad = true;
+      var flagValue = true;
       this.NetList[this.selectIndex].MacAddress = this.NetForm.getFieldValue("NetMAC");
       this.NetList[this.selectIndex].GateWay = this.NetForm.getFieldValue("GateWay");
-      for (var local25 = 0; local25 < vm23.NetList.length; local25++) for (var local26 = 0; local26 < vm23.NetList[local25].IPv4.length; local26++) vm23.validateIP(vm23.NetList[local25].IPv4[local26].IP) && vm23.validateIP(vm23.NetList[local25].IPv4[local26].Mask) || (local24 = false);
-      if (!local24) return this.$error({
-        title: vm23.$t("NetWork.SystemNetwork.IPError"),
-        content: vm23.$t("NetWork.SystemNetwork.IPErrorContent")
-      }), void (vm23.messageShowLoad = false);
-      module_10.R(vm23.NetList).then(function (param31) {
-        param31.data.code == 0 ? (vm23.$message.success(vm23.$t("NetWork.SystemNetwork.SaveSuccess")), vm23.$confirm({
-          title: vm23.$t("NetWork.SystemNetwork.RebootTips"),
-          content: vm23.$t("NetWork.SystemNetwork.RebootContent"),
-          okText: vm23.$t("NetWork.SystemNetwork.Reboot"),
-          cancelText: vm23.$t("NetWork.SystemNetwork.RebootCancel"),
+      for (var numericValue = 0; numericValue < componentInstance.NetList.length; numericValue++) for (var numericValue2 = 0; numericValue2 < componentInstance.NetList[numericValue].IPv4.length; numericValue2++) componentInstance.validateIP(componentInstance.NetList[numericValue].IPv4[numericValue2].IP) && componentInstance.validateIP(componentInstance.NetList[numericValue].IPv4[numericValue2].Mask) || (flagValue = false);
+      if (!flagValue) return this.$error({
+        title: componentInstance.$t("NetWork.SystemNetwork.IPError"),
+        content: componentInstance.$t("NetWork.SystemNetwork.IPErrorContent")
+      }), void (componentInstance.messageShowLoad = false);
+      systemApi.saveSystemNetworkInfo(componentInstance.NetList).then(function (response) {
+        response.data.code == 0 ? (componentInstance.$message.success(componentInstance.$t("NetWork.SystemNetwork.SaveSuccess")), componentInstance.$confirm({
+          title: componentInstance.$t("NetWork.SystemNetwork.RebootTips"),
+          content: componentInstance.$t("NetWork.SystemNetwork.RebootContent"),
+          okText: componentInstance.$t("NetWork.SystemNetwork.Reboot"),
+          cancelText: componentInstance.$t("NetWork.SystemNetwork.RebootCancel"),
           onOk: function () {
-            vm23.RebootSystemFunc();
+            componentInstance.RebootSystemFunc();
           },
           onCancel: function () {},
           class: "test"
-        })) : -4 == param31.data.code ? vm23.$message.error(vm23.$t("NetWork.SystemNetwork.SaveARMFailed")) : vm23.$message.error(vm23.$t("NetWork.SystemNetwork.SaveFailed"));
-      }).catch(function (param33) {
-        vm23.messageShowLoad = false;
-        vm23.$message.error(vm23.$t("NetWork.SystemNetwork.SaveFailed"));
-      }).finally(function (param35) {
-        vm23.messageShowLoad = false;
+        })) : -4 == response.data.code ? componentInstance.$message.error(componentInstance.$t("NetWork.SystemNetwork.SaveARMFailed")) : componentInstance.$message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"));
+      }).catch(function (itemValue) {
+        componentInstance.messageShowLoad = false;
+        componentInstance.$message.error(componentInstance.$t("NetWork.SystemNetwork.SaveFailed"));
+      }).finally(function (currentValue) {
+        componentInstance.messageShowLoad = false;
       });
     },
-    DelList: function (param37) {
-      this.IPList.splice(param37, 1);
+    DelList: function (fieldValue) {
+      this.IPList.splice(fieldValue, 1);
     },
     handleAdd: function () {
       this.IPList.push({
@@ -169,50 +167,50 @@ export default {
         Mask: "255.255.255.0"
       });
     },
-    onOpenChange: function (param39, param40) {
-      this.openKeys = param39;
-      var local41 = this.NetList[param40];
-      this.selectIndex != param40 && (this.NetList[this.selectIndex].MacAddress = this.NetForm.getFieldValue("NetMAC"), this.NetList[this.selectIndex].GateWay = this.NetForm.getFieldValue("GateWay"), this.NetList[this.selectIndex].IPv4 = this.IPList);
-      this.IPList = this.NetList[param40].IPv4;
+    onOpenChange: function (entryValue, dataValue) {
+      this.openKeys = entryValue;
+      var value22Value = this.NetList[dataValue];
+      this.selectIndex != dataValue && (this.NetList[this.selectIndex].MacAddress = this.NetForm.getFieldValue("NetMAC"), this.NetList[this.selectIndex].GateWay = this.NetForm.getFieldValue("GateWay"), this.NetList[this.selectIndex].IPv4 = this.IPList);
+      this.IPList = this.NetList[dataValue].IPv4;
       this.NetForm.setFieldsValue({
-        NetName: local41.Name,
-        NetMAC: local41.MacAddress,
-        GateWay: local41.GateWay
+        NetName: value22Value.Name,
+        NetMAC: value22Value.MacAddress,
+        GateWay: value22Value.GateWay
       });
-      this.selectIndex = param40;
+      this.selectIndex = dataValue;
     },
     GetSystemNetwork: function () {
-      var vm45 = this;
-      vm45.messageShowLoad = true;
-      vm45.NetList = [];
-      module_10.B().then(function (param47) {
-        if (param47.data.code == 0) {
-          for (var local48 = 0; local48 < param47.data.list.length; local48++) {
-            var local49 = param47.data.list[local48];
-            null == local49.IPv4 && (local49.IPv4 = []);
-            null == local49.IPv6 && (local49.IPv6 = []);
-            vm45.NetList.push(local49);
+      var componentInstance2 = this;
+      componentInstance2.messageShowLoad = true;
+      componentInstance2.NetList = [];
+      systemApi.getSystemNetworkInfo().then(function (response2) {
+        if (response2.data.code == 0) {
+          for (var numericValue3 = 0; numericValue3 < response2.data.list.length; numericValue3++) {
+            var numericValue3Value = response2.data.list[numericValue3];
+            null == numericValue3Value.IPv4 && (numericValue3Value.IPv4 = []);
+            null == numericValue3Value.IPv6 && (numericValue3Value.IPv6 = []);
+            componentInstance2.NetList.push(numericValue3Value);
           }
-          vm45.onOpenChange(vm45.NetList[0].Name, 0);
-          vm45.$message.success(vm45.$t("NetWork.SystemNetwork.GetSuccess"));
-        } else vm45.$message.error(vm45.$t("NetWork.SystemNetwork.GetFailed"));
-      }).catch(function (param53) {
-        vm45.messageShowLoad = false;
-        vm45.$message.error(vm45.$t("NetWork.SystemNetwork.GetFailed"));
-      }).finally(function (param55) {
-        vm45.messageShowLoad = false;
+          componentInstance2.onOpenChange(componentInstance2.NetList[0].Name, 0);
+          componentInstance2.$message.success(componentInstance2.$t("NetWork.SystemNetwork.GetSuccess"));
+        } else componentInstance2.$message.error(componentInstance2.$t("NetWork.SystemNetwork.GetFailed"));
+      }).catch(function (optionValue) {
+        componentInstance2.messageShowLoad = false;
+        componentInstance2.$message.error(componentInstance2.$t("NetWork.SystemNetwork.GetFailed"));
+      }).finally(function (inputValue) {
+        componentInstance2.messageShowLoad = false;
       });
     },
     RebootSystemFunc: function () {
-      var vm57 = this;
-      vm57.messageShowLoad = true;
-      module_10.L().then(function (param59) {
-        param59.data.code == 0 || -5 == param59.data.code ? vm57.$message.success(vm57.$t("NetWork.SystemNetwork.RebootSuccess")) : vm57.$message.error(vm57.$t("NetWork.SystemNetwork.RebootFailed"));
-      }).catch(function (param61) {
-        vm57.messageShowLoad = false;
-        vm57.$message.error(vm57.$t("NetWork.SystemNetwork.GetFailed"));
-      }).finally(function (param63) {
-        vm57.messageShowLoad = false;
+      var componentInstance3 = this;
+      componentInstance3.messageShowLoad = true;
+      systemApi.rebootSystem().then(function (response3) {
+        response3.data.code == 0 || -5 == response3.data.code ? componentInstance3.$message.success(componentInstance3.$t("NetWork.SystemNetwork.RebootSuccess")) : componentInstance3.$message.error(componentInstance3.$t("NetWork.SystemNetwork.RebootFailed"));
+      }).catch(function (resultValue) {
+        componentInstance3.messageShowLoad = false;
+        componentInstance3.$message.error(componentInstance3.$t("NetWork.SystemNetwork.GetFailed"));
+      }).finally(function (selectedValue) {
+        componentInstance3.messageShowLoad = false;
       });
     }
   },

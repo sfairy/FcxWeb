@@ -45,7 +45,7 @@ func loadAliyunSmsConfig() aliyunSmsConfig {
 }
 
 // createClient 构造 HTTP 客户端（带超时）。
-func (s *AliyunSms) createClient(timeout time.Duration) *http.Client {
+func (aliyunSms *AliyunSms) createClient(timeout time.Duration) *http.Client {
 	if timeout <= 0 {
 		timeout = 10 * time.Second
 	}
@@ -54,7 +54,7 @@ func (s *AliyunSms) createClient(timeout time.Duration) *http.Client {
 
 // SendAliyunSms 发送阿里云短信。phones 为逗号分隔号码，params 为模板变量。
 // 返回是否成功与错误信息。
-func (s *AliyunSms) SendAliyunSms(phones string, content string, params map[string]string) (bool, string) {
+func (aliyunSms *AliyunSms) SendAliyunSms(phones string, content string, params map[string]string) (bool, string) {
 	cfg := loadAliyunSmsConfig()
 	if cfg.AccessKeyID == "" || cfg.AccessKeySecret == "" {
 		return false, "阿里云短信未配置访问凭据"
@@ -79,7 +79,7 @@ func (s *AliyunSms) SendAliyunSms(phones string, content string, params map[stri
 	values.Set("Version", "2017-05-25")
 	values.Set("Signature", aliyunSignature("POST", values, cfg.AccessKeySecret))
 
-	resp, err := s.createClient(0).PostForm(aliyunSmsEndpoint, values)
+	resp, err := aliyunSms.createClient(0).PostForm(aliyunSmsEndpoint, values)
 	if err != nil {
 		return false, err.Error()
 	}
@@ -99,18 +99,18 @@ func (s *AliyunSms) SendAliyunSms(phones string, content string, params map[stri
 }
 
 // SendAliyunSmsTest 发送测试短信（使用固定测试模板变量）。
-func (s *AliyunSms) SendAliyunSmsTest(phone string) (bool, string) {
+func (aliyunSms *AliyunSms) SendAliyunSmsTest(phone string) (bool, string) {
 	if strings.TrimSpace(phone) == "" {
 		return false, "测试号码为空"
 	}
-	return s.SendAliyunSms(phone, "测试短信", map[string]string{"content": "ISMServer 短信通道连通性测试"})
+	return aliyunSms.SendAliyunSms(phone, "测试短信", map[string]string{"content": "ISMServer 短信通道连通性测试"})
 }
 
 // mergeTemplateParams 合并模板变量与正文，保证 JSON 可序列化。
 func mergeTemplateParams(params map[string]string, content string) map[string]string {
 	out := make(map[string]string, len(params)+1)
-	for k, v := range params {
-		out[k] = v
+	for key, value := range params {
+		out[key] = value
 	}
 	if _, ok := out["content"]; !ok && content != "" {
 		out["content"] = content
@@ -121,19 +121,19 @@ func mergeTemplateParams(params map[string]string, content string) map[string]st
 // aliyunSignature 计算阿里云 API 签名（HMAC-SHA1 + Base64）。
 func aliyunSignature(method string, values url.Values, secret string) string {
 	keys := make([]string, 0, len(values))
-	for k := range values {
-		keys = append(keys, k)
+	for key := range values {
+		keys = append(keys, key)
 	}
 	sort.Strings(keys)
 
 	var canon strings.Builder
-	for i, k := range keys {
+	for i, value := range keys {
 		if i > 0 {
 			canon.WriteByte('&')
 		}
-		canon.WriteString(aliyunPercentEncode(k))
+		canon.WriteString(aliyunPercentEncode(value))
 		canon.WriteByte('=')
-		canon.WriteString(aliyunPercentEncode(values.Get(k)))
+		canon.WriteString(aliyunPercentEncode(values.Get(value)))
 	}
 	stringToSign := strings.ToUpper(method) + "&" + aliyunPercentEncode("/") + "&" + aliyunPercentEncode(canon.String())
 
@@ -143,10 +143,10 @@ func aliyunSignature(method string, values url.Values, secret string) string {
 }
 
 // aliyunPercentEncode 阿里云规范化的百分号编码（RFC3986）。
-func aliyunPercentEncode(s string) string {
-	e := url.QueryEscape(s)
-	e = strings.ReplaceAll(e, "+", "%20")
-	e = strings.ReplaceAll(e, "*", "%2A")
-	e = strings.ReplaceAll(e, "%7E", "~")
-	return e
+func aliyunPercentEncode(text string) string {
+	value := url.QueryEscape(text)
+	value = strings.ReplaceAll(value, "+", "%20")
+	value = strings.ReplaceAll(value, "*", "%2A")
+	value = strings.ReplaceAll(value, "%7E", "~")
+	return value
 }

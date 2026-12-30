@@ -24,28 +24,28 @@ type ISMNetNodeClientCtl struct {
 // NetNodeTcpClient 启动网络节点 TCP 客户端：建立默认控制器并连接本地节点服务端。
 
 // NetNodeConnect 连接节点服务端（重试直至成功或上下文取消）。
-func (c *ISMNetNodeClientCtl) NetNodeConnect(ctx context.Context, addr, nodeID string) error {
-	if c == nil {
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeConnect(ctx context.Context, addr, nodeID string) error {
+	if iSMNetNodeClientCtl == nil {
 		return errNodeClosed
 	}
 	if addr == "" || nodeID == "" {
 		return errNodeArgs
 	}
-	c.mu.Lock()
-	c.serverURL = addr
-	c.nodeID = nodeID
-	c.mu.Unlock()
-	return c.NetNodeConnectServer(ctx)
+	iSMNetNodeClientCtl.mu.Lock()
+	iSMNetNodeClientCtl.serverURL = addr
+	iSMNetNodeClientCtl.nodeID = nodeID
+	iSMNetNodeClientCtl.mu.Unlock()
+	return iSMNetNodeClientCtl.NetNodeConnectServer(ctx)
 }
 
 // NetNodeConnectServer 建立到服务端的一次连接并注册节点。
-func (c *ISMNetNodeClientCtl) NetNodeConnectServer(ctx context.Context) error {
-	if c == nil || c.isClosed() {
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeConnectServer(ctx context.Context) error {
+	if iSMNetNodeClientCtl == nil || iSMNetNodeClientCtl.isClosed() {
 		return errNodeClosed
 	}
-	c.mu.Lock()
-	url, id := c.serverURL, c.nodeID
-	c.mu.Unlock()
+	iSMNetNodeClientCtl.mu.Lock()
+	url, id := iSMNetNodeClientCtl.serverURL, iSMNetNodeClientCtl.nodeID
+	iSMNetNodeClientCtl.mu.Unlock()
 	if url == "" || id == "" {
 		return errNodeArgs
 	}
@@ -53,57 +53,57 @@ func (c *ISMNetNodeClientCtl) NetNodeConnectServer(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	c.setConn(conn)
-	if err := c.NetNodeRegister(ctx); err != nil {
-		c.closeConn()
+	iSMNetNodeClientCtl.setConn(conn)
+	if err := iSMNetNodeClientCtl.NetNodeRegister(ctx); err != nil {
+		iSMNetNodeClientCtl.closeConn()
 		return err
 	}
-	go c.NetNodeReadLoop(ctx)
+	go iSMNetNodeClientCtl.NetNodeReadLoop(ctx)
 	return nil
 }
 
 // NetNodeReConnectServer 断线重连服务端。
-func (c *ISMNetNodeClientCtl) NetNodeReConnectServer(ctx context.Context) error {
-	if c == nil || c.isClosed() {
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeReConnectServer(ctx context.Context) error {
+	if iSMNetNodeClientCtl == nil || iSMNetNodeClientCtl.isClosed() {
 		return errNodeClosed
 	}
 	resetNodeClientChan()
-	return c.NetNodeConnectServer(ctx)
+	return iSMNetNodeClientCtl.NetNodeConnectServer(ctx)
 }
 
 // NetNodeRegister 向服务端注册本节点。
-func (c *ISMNetNodeClientCtl) NetNodeRegister(ctx context.Context) error {
-	if c == nil || c.conn == nil {
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeRegister(ctx context.Context) error {
+	if iSMNetNodeClientCtl == nil || iSMNetNodeClientCtl.conn == nil {
 		return errNodeClosed
 	}
-	c.mu.Lock()
-	id := c.nodeID
-	c.mu.Unlock()
-	c.mu.Lock()
-	if c.register == nil || c.register.ID != id {
-		c.register = &nodeRecord{ID: id, Registered: time.Now(), LastSeen: time.Now()}
+	iSMNetNodeClientCtl.mu.Lock()
+	id := iSMNetNodeClientCtl.nodeID
+	iSMNetNodeClientCtl.mu.Unlock()
+	iSMNetNodeClientCtl.mu.Lock()
+	if iSMNetNodeClientCtl.register == nil || iSMNetNodeClientCtl.register.ID != id {
+		iSMNetNodeClientCtl.register = &nodeRecord{ID: id, Registered: time.Now(), LastSeen: time.Now()}
 	}
-	c.register.Online = true
-	c.register.LastSeen = time.Now()
-	c.mu.Unlock()
+	iSMNetNodeClientCtl.register.Online = true
+	iSMNetNodeClientCtl.register.LastSeen = time.Now()
+	iSMNetNodeClientCtl.mu.Unlock()
 	return nil
 }
 
 // NetNodeSendHeart 发送一次心跳并刷新最后心跳时间。
-func (c *ISMNetNodeClientCtl) NetNodeSendHeart(ctx context.Context) error {
-	if c == nil || c.isClosed() {
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeSendHeart(ctx context.Context) error {
+	if iSMNetNodeClientCtl == nil || iSMNetNodeClientCtl.isClosed() {
 		return errNodeClosed
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.lastBeat = time.Now()
-	c.epoch++
+	iSMNetNodeClientCtl.mu.Lock()
+	defer iSMNetNodeClientCtl.mu.Unlock()
+	iSMNetNodeClientCtl.lastBeat = time.Now()
+	iSMNetNodeClientCtl.epoch++
 	return nil
 }
 
 // NetNodeReadLoop 循环读取服务端下行数据。
-func (c *ISMNetNodeClientCtl) NetNodeReadLoop(ctx context.Context) {
-	if c == nil || c.conn == nil {
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeReadLoop(ctx context.Context) {
+	if iSMNetNodeClientCtl == nil || iSMNetNodeClientCtl.conn == nil {
 		return
 	}
 	buf := make([]byte, netNodeReadBufferSize)
@@ -111,20 +111,20 @@ func (c *ISMNetNodeClientCtl) NetNodeReadLoop(ctx context.Context) {
 		if ctx != nil && ctx.Err() != nil {
 			return
 		}
-		if c.isClosed() {
+		if iSMNetNodeClientCtl.isClosed() {
 			return
 		}
 		select {
 		case <-ctx.Done():
 			return
-		case <-c.closeChan:
+		case <-iSMNetNodeClientCtl.closeChan:
 			return
-		case obs, ok := <-c.conn.inbox:
+		case obs, ok := <-iSMNetNodeClientCtl.conn.inbox:
 			if !ok {
 				return
 			}
 			if obs.Key != "" {
-				c.applyObservation(obs)
+				iSMNetNodeClientCtl.applyObservation(obs)
 			}
 		case <-time.After(netNodeReadPoll):
 			_ = buf
@@ -133,34 +133,34 @@ func (c *ISMNetNodeClientCtl) NetNodeReadLoop(ctx context.Context) {
 }
 
 // NetNodeUpdateDataCollect 采集并批量上报节点数据。
-func (c *ISMNetNodeClientCtl) NetNodeUpdateDataCollect(ctx context.Context) error {
-	if c == nil || c.isClosed() {
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeUpdateDataCollect(ctx context.Context) error {
+	if iSMNetNodeClientCtl == nil || iSMNetNodeClientCtl.isClosed() {
 		return errNodeClosed
 	}
-	return c.NetNodeUpdateDataCollectSingle(ctx, nodeObservation{})
+	return iSMNetNodeClientCtl.NetNodeUpdateDataCollectSingle(ctx, nodeObservation{})
 }
 
 // NetNodeUpdateDataCollectSingle 采集单点数据并上报。
-func (c *ISMNetNodeClientCtl) NetNodeUpdateDataCollectSingle(ctx context.Context, obs nodeObservation) error {
-	if c == nil || c.isClosed() {
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeUpdateDataCollectSingle(ctx context.Context, obs nodeObservation) error {
+	if iSMNetNodeClientCtl == nil || iSMNetNodeClientCtl.isClosed() {
 		return errNodeClosed
 	}
 	if obs.Key == "" {
 		return nil
 	}
-	c.applyObservation(obs)
+	iSMNetNodeClientCtl.applyObservation(obs)
 	return nil
 }
 
 // NetNodeSyncDevicesDatasSingle 同步单个设备的数据到节点。
-func (c *ISMNetNodeClientCtl) NetNodeSyncDevicesDatasSingle(ctx context.Context, key, value string) error {
-	if c == nil || c.isClosed() {
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) NetNodeSyncDevicesDatasSingle(ctx context.Context, key, value string) error {
+	if iSMNetNodeClientCtl == nil || iSMNetNodeClientCtl.isClosed() {
 		return errNodeClosed
 	}
 	if key == "" {
 		return nil
 	}
-	c.applyObservation(nodeObservation{Key: key, Value: value, Timestamp: time.Now().Unix()})
+	iSMNetNodeClientCtl.applyObservation(nodeObservation{Key: key, Value: value, Timestamp: time.Now().Unix()})
 	return nil
 }
 
@@ -218,37 +218,37 @@ func writeNodeSocket(conn *nodeConnection, payload []byte) error {
 }
 
 // applyObservation 应用一条观测数据。
-func (c *ISMNetNodeClientCtl) applyObservation(obs nodeObservation) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.epoch++
-	if c.register != nil {
-		c.register.LastSeen = time.Now()
-		c.register.Online = true
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) applyObservation(obs nodeObservation) {
+	iSMNetNodeClientCtl.mu.Lock()
+	defer iSMNetNodeClientCtl.mu.Unlock()
+	iSMNetNodeClientCtl.epoch++
+	if iSMNetNodeClientCtl.register != nil {
+		iSMNetNodeClientCtl.register.LastSeen = time.Now()
+		iSMNetNodeClientCtl.register.Online = true
 	}
 }
 
 // isClosed 判断客户端是否已关闭。
-func (c *ISMNetNodeClientCtl) isClosed() bool {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	return c.closed
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) isClosed() bool {
+	iSMNetNodeClientCtl.mu.Lock()
+	defer iSMNetNodeClientCtl.mu.Unlock()
+	return iSMNetNodeClientCtl.closed
 }
 
 // setConn 记录当前连接。
-func (c *ISMNetNodeClientCtl) setConn(conn *nodeConnection) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.conn = conn
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) setConn(conn *nodeConnection) {
+	iSMNetNodeClientCtl.mu.Lock()
+	defer iSMNetNodeClientCtl.mu.Unlock()
+	iSMNetNodeClientCtl.conn = conn
 }
 
 // closeConn 关闭当前连接。
-func (c *ISMNetNodeClientCtl) closeConn() {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.conn != nil {
-		_ = c.conn.Close()
-		c.conn = nil
+func (iSMNetNodeClientCtl *ISMNetNodeClientCtl) closeConn() {
+	iSMNetNodeClientCtl.mu.Lock()
+	defer iSMNetNodeClientCtl.mu.Unlock()
+	if iSMNetNodeClientCtl.conn != nil {
+		_ = iSMNetNodeClientCtl.conn.Close()
+		iSMNetNodeClientCtl.conn = nil
 	}
 }
 
@@ -263,8 +263,8 @@ func NetNodeTcpClient() {
 	initNodeClientChan()
 	ctx, cancel := context.WithTimeout(context.Background(), netNodeDialTimeout)
 	defer cancel()
-	c := getNodeClientCtl()
-	_ = c.NetNodeConnect(ctx, netNodeClientDefaultAddr, c.nodeID)
+	value := getNodeClientCtl()
+	_ = value.NetNodeConnect(ctx, netNodeClientDefaultAddr, value.nodeID)
 }
 
 // NetNodeTcpServer 启动网络节点 TCP 服务端监听。

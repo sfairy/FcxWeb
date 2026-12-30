@@ -29,20 +29,20 @@ func renderTemplate(name, fallback string, params map[string]string) string {
 	if data, err := os.ReadFile(filepath.Join(tplDir, name+".tpl")); err == nil && len(data) > 0 {
 		tpl = string(data)
 	}
-	return tplPlaceholder.ReplaceAllStringFunc(tpl, func(m string) string {
-		key := strings.TrimSpace(strings.Trim(strings.TrimSpace(m), "{}"))
-		if v, ok := params[key]; ok {
-			return v
+	return tplPlaceholder.ReplaceAllStringFunc(tpl, func(text string) string {
+		key := strings.TrimSpace(strings.Trim(strings.TrimSpace(text), "{}"))
+		if item, ok := params[key]; ok {
+			return item
 		}
-		return m
+		return text
 	})
 }
 
 // convertToGBK 将字符串转换为 GBK 编码字节流（用于 Speeker 等 GBK 协议设备）。
-func convertToGBK(s string) []byte {
-	gbk := transformGBK(s)
+func convertToGBK(text string) []byte {
+	gbk := transformGBK(text)
 	if gbk == nil {
-		return []byte(s)
+		return []byte(text)
 	}
 	return gbk
 }
@@ -90,11 +90,11 @@ func SendScriptNotice(script string, params map[string]string) error {
 // shouldSendScriptNotice 判断脚本通知是否允许发送：
 // 配置 script_notice_enabled 缺省为 true，显式配置为 false 时不发送。
 func shouldSendScriptNotice(params map[string]string) bool {
-	if v := strings.TrimSpace(configString("script_notice_enabled", "true")); v == "false" {
+	if text := strings.TrimSpace(configString("script_notice_enabled", "true")); text == "false" {
 		return false
 	}
 	if params != nil {
-		if v, ok := params["enabled"]; ok && v == "false" {
+		if item, ok := params["enabled"]; ok && item == "false" {
 			return false
 		}
 	}
@@ -104,8 +104,8 @@ func shouldSendScriptNotice(params map[string]string) bool {
 // SendSms 发送短信：阿里云短信，凭据缺失时降级并返回错误信息。
 // phones 为逗号分隔号码，content 为正文，params 为模板变量。
 func SendSms(phones, content string, params map[string]string) (bool, error) {
-	var s AliyunSms
-	ok, msg := s.SendAliyunSms(phones, content, params)
+	var aliyunSms AliyunSms
+	ok, msg := aliyunSms.SendAliyunSms(phones, content, params)
 	if !ok {
 		return false, fmt.Errorf("alarm: 短信发送失败: %s", msg)
 	}
@@ -114,8 +114,8 @@ func SendSms(phones, content string, params map[string]string) (bool, error) {
 
 // SendVoice 发送语音通知：亿口邑语音，凭据缺失时降级并返回错误信息。
 func SendVoice(phone, content string) (bool, error) {
-	var v IhuyiVoice
-	ok, msg := v.SendIhuyiVoice(phone, content)
+	var ihuyiVoice IhuyiVoice
+	ok, msg := ihuyiVoice.SendIhuyiVoice(phone, content)
 	if !ok {
 		return false, fmt.Errorf("alarm: 语音发送失败: %s", msg)
 	}

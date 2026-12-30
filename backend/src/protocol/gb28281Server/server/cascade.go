@@ -23,9 +23,9 @@ type CascadeClient struct {
 }
 
 // NewCascadeClient 创建级联客户端。
-func NewCascadeClient(s *Server, parentAddr, parentID, deviceID, username, password string) *CascadeClient {
+func NewCascadeClient(server *Server, parentAddr, parentID, deviceID, username, password string) *CascadeClient {
 	return &CascadeClient{
-		server:     s,
+		server:     server,
 		parentAddr: parentAddr,
 		parentID:   parentID,
 		deviceID:   deviceID,
@@ -44,239 +44,239 @@ type sipCtlConn struct {
 
 func newSIPConn(conn net.Conn) *sipCtlConn { return &sipCtlConn{conn: conn} }
 
-func (c *sipCtlConn) addr() string {
-	if c == nil || c.conn == nil {
+func (sipCtlConn2 *sipCtlConn) addr() string {
+	if sipCtlConn2 == nil || sipCtlConn2.conn == nil {
 		return ""
 	}
-	return c.conn.RemoteAddr().String()
+	return sipCtlConn2.conn.RemoteAddr().String()
 }
 
-func (c *sipCtlConn) localAddr() string {
-	if c == nil || c.conn == nil {
+func (sipCtlConn2 *sipCtlConn) localAddr() string {
+	if sipCtlConn2 == nil || sipCtlConn2.conn == nil {
 		return ""
 	}
-	return c.conn.LocalAddr().String()
+	return sipCtlConn2.conn.LocalAddr().String()
 }
 
-func (c *sipCtlConn) write(data []byte) error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.closed || c.conn == nil {
+func (sipCtlConn2 *sipCtlConn) write(data []byte) error {
+	sipCtlConn2.mu.Lock()
+	defer sipCtlConn2.mu.Unlock()
+	if sipCtlConn2.closed || sipCtlConn2.conn == nil {
 		return net.ErrClosed
 	}
-	_, err := c.conn.Write(data)
+	_, err := sipCtlConn2.conn.Write(data)
 	return err
 }
 
-func (c *sipCtlConn) close() {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if !c.closed && c.conn != nil {
-		c.closed = true
-		c.conn.Close()
+func (sipCtlConn2 *sipCtlConn) close() {
+	sipCtlConn2.mu.Lock()
+	defer sipCtlConn2.mu.Unlock()
+	if !sipCtlConn2.closed && sipCtlConn2.conn != nil {
+		sipCtlConn2.closed = true
+		sipCtlConn2.conn.Close()
 	}
 }
 
 // Start 启动注册与心跳，保持与上级平台的级联注册。
-func (c *CascadeClient) Start() error {
-	conn, err := net.Dial("udp", c.parentAddr)
+func (cascadeClient *CascadeClient) Start() error {
+	conn, err := net.Dial("udp", cascadeClient.parentAddr)
 	if err != nil {
 		return err
 	}
-	c.conn = newSIPConn(conn)
-	c.running = true
-	go c.run()
+	cascadeClient.conn = newSIPConn(conn)
+	cascadeClient.running = true
+	go cascadeClient.run()
 	return nil
 }
 
 // Stop 注销并关闭级联连接。
-func (c *CascadeClient) Stop() {
-	c.running = false
-	c.stopRelay()
-	if c.isRegistered() {
-		c.sendParentMessage("BYE", "", "")
+func (cascadeClient *CascadeClient) Stop() {
+	cascadeClient.running = false
+	cascadeClient.stopRelay()
+	if cascadeClient.isRegistered() {
+		cascadeClient.sendParentMessage("BYE", "", "")
 	}
-	if c.conn != nil {
-		c.conn.close()
+	if cascadeClient.conn != nil {
+		cascadeClient.conn.close()
 	}
 }
 
 // Status 返回级联状态描述。
-func (c *CascadeClient) Status() string {
-	if !c.running {
+func (cascadeClient *CascadeClient) Status() string {
+	if !cascadeClient.running {
 		return "stopped"
 	}
-	if c.isRegistered() {
+	if cascadeClient.isRegistered() {
 		return "registered"
 	}
 	return "connecting"
 }
 
 // run 收上级平台下行报文。
-func (c *CascadeClient) run() {
+func (cascadeClient *CascadeClient) run() {
 	buf := make([]byte, 64*1024)
-	for c.running {
-		if c.conn == nil || c.conn.conn == nil {
+	for cascadeClient.running {
+		if cascadeClient.conn == nil || cascadeClient.conn.conn == nil {
 			return
 		}
-		_ = c.conn.conn.SetReadDeadline(time.Now().Add(time.Second))
-		n, err := c.conn.conn.Read(buf)
+		_ = cascadeClient.conn.conn.SetReadDeadline(time.Now().Add(time.Second))
+		value, err := cascadeClient.conn.conn.Read(buf)
 		if err != nil {
 			if ne, ok := err.(net.Error); ok && ne.Timeout() {
-				c.keepalive()
+				cascadeClient.keepalive()
 				continue
 			}
 			return
 		}
-		msg, err := parseSIPMessage(buf[:n])
+		msg, err := parseSIPMessage(buf[:value])
 		if err != nil {
 			continue
 		}
 		if msg.Method == "" {
-			c.handleResponse(msg)
+			cascadeClient.handleResponse(msg)
 			continue
 		}
-		go c.dispatchRequest(msg)
+		go cascadeClient.dispatchRequest(msg)
 	}
 }
 
-func (c *CascadeClient) dispatchRequest(msg *sipMessage) {
-	peer := c.conn.conn.RemoteAddr()
+func (cascadeClient *CascadeClient) dispatchRequest(msg *sipMessage) {
+	peer := cascadeClient.conn.conn.RemoteAddr()
 	switch msg.Method {
 	case "REGISTER":
-		c.sendParentResponse(msg, peer, 401, "Unauthorized", challengeHeader(c.getChallenge()))
+		cascadeClient.sendParentResponse(msg, peer, 401, "Unauthorized", challengeHeader(cascadeClient.getChallenge()))
 	case "MESSAGE":
-		c.HandleQuery(msg, peer)
+		cascadeClient.HandleQuery(msg, peer)
 	case "SUBSCRIBE":
-		c.HandleSubscribe(msg, peer)
+		cascadeClient.HandleSubscribe(msg, peer)
 	default:
-		c.sendParentResponse(msg, peer, 200, "OK", "")
+		cascadeClient.sendParentResponse(msg, peer, 200, "OK", "")
 	}
 }
 
 // ---------- 注册与鉴权 ----------
 
-func (c *CascadeClient) getChallenge() string {
-	c.server.mu.RLock()
-	nonce := c.server.nonce
-	c.server.mu.RUnlock()
+func (cascadeClient *CascadeClient) getChallenge() string {
+	cascadeClient.server.mu.RLock()
+	nonce := cascadeClient.server.nonce
+	cascadeClient.server.mu.RUnlock()
 	if nonce == "" {
 		nonce = newChallenge()
 	}
 	return nonce
 }
 
-func (c *CascadeClient) isRegistered() bool {
-	c.server.mu.RLock()
-	defer c.server.mu.RUnlock()
-	if d, ok := c.server.devices[c.deviceID]; ok {
-		return d.Registered
+func (cascadeClient *CascadeClient) isRegistered() bool {
+	cascadeClient.server.mu.RLock()
+	defer cascadeClient.server.mu.RUnlock()
+	if item, ok := cascadeClient.server.devices[cascadeClient.deviceID]; ok {
+		return item.Registered
 	}
 	return false
 }
 
-func (c *CascadeClient) isFromParent(msg *sipMessage) bool {
+func (cascadeClient *CascadeClient) isFromParent(msg *sipMessage) bool {
 	from := msg.get("From")
-	return strings.Contains(from, c.parentID)
+	return strings.Contains(from, cascadeClient.parentID)
 }
 
 // sendRegister 发送 REGISTER（携带 Digest 鉴权）。
-func (c *CascadeClient) sendRegister(auth bool) error {
-	if c.conn == nil {
+func (cascadeClient *CascadeClient) sendRegister(auth bool) error {
+	if cascadeClient.conn == nil {
 		return net.ErrClosed
 	}
-	from := "<sip:" + c.username + "@" + c.parentID + ">"
-	to := "<sip:" + c.parentID + "@" + c.parentID + ">"
+	from := "<sip:" + cascadeClient.username + "@" + cascadeClient.parentID + ">"
+	to := "<sip:" + cascadeClient.parentID + "@" + cascadeClient.parentID + ">"
 	extra := map[string]string{
 		"Max-Forwards": "70",
 		"Expires":      "3600",
-		"Contact":      "<sip:" + c.deviceID + "@" + outboundHost(nil) + ">",
+		"Contact":      "<sip:" + cascadeClient.deviceID + "@" + outboundHost(nil) + ">",
 	}
 	if auth {
-		extra["Authorization"] = buildAuth(c.username, c.password, c.getChallenge())
+		extra["Authorization"] = buildAuth(cascadeClient.username, cascadeClient.password, cascadeClient.getChallenge())
 	}
-	data := buildRequest("REGISTER", "sip:"+c.parentID+":"+c.parentAddr, from, to,
-		newCallID(), fmtCSeq(nextCSeq()), c.localAddr(), extra, "")
-	return c.conn.write(data)
+	data := buildRequest("REGISTER", "sip:"+cascadeClient.parentID+":"+cascadeClient.parentAddr, from, to,
+		newCallID(), fmtCSeq(nextCSeq()), cascadeClient.localAddr(), extra, "")
+	return cascadeClient.conn.write(data)
 }
 
 // buildAuthHeader 构造完整 Authorization 头。
-func (c *CascadeClient) buildAuth(username, password, nonce string) string {
+func (cascadeClient *CascadeClient) buildAuth(username, password, nonce string) string {
 	return md5HexStr(username + ":" + password + ":" + nonce)
 }
 
-func (c *CascadeClient) keepalive() {
-	if !c.running {
+func (cascadeClient *CascadeClient) keepalive() {
+	if !cascadeClient.running {
 		return
 	}
 	body := `<?xml version="1.0"?>` +
 		`<Notify><CmdType>Keepalive</CmdType><SN>` + newCatalogSN() + `</SN>` +
-		`<DeviceID>` + escapeXML(c.deviceID) + `</DeviceID></Notify>`
-	_ = c.sendParentMessage("MESSAGE", "", body)
+		`<DeviceID>` + escapeXML(cascadeClient.deviceID) + `</DeviceID></Notify>`
+	_ = cascadeClient.sendParentMessage("MESSAGE", "", body)
 }
 
-func (c *CascadeClient) handleResponse(msg *sipMessage) {
+func (cascadeClient *CascadeClient) handleResponse(msg *sipMessage) {
 	if msg.Code == 401 {
-		_ = c.sendRegister(true)
+		_ = cascadeClient.sendRegister(true)
 		return
 	}
 	if msg.Code == 200 {
-		c.server.mu.Lock()
-		d, ok := c.server.devices[c.deviceID]
+		cascadeClient.server.mu.Lock()
+		item, ok := cascadeClient.server.devices[cascadeClient.deviceID]
 		if !ok {
-			d = &DeviceInfo{ID: c.deviceID, Name: "cascade", Registered: false, Channels: map[string]*ChannelInfo{}}
-			c.server.devices[c.deviceID] = d
+			item = &DeviceInfo{ID: cascadeClient.deviceID, Name: "cascade", Registered: false, Channels: map[string]*ChannelInfo{}}
+			cascadeClient.server.devices[cascadeClient.deviceID] = item
 		}
-		d.Registered = true
-		d.Online = true
-		d.LastKeepalive = time.Now()
-		if d.Channels == nil {
-			d.Channels = map[string]*ChannelInfo{}
+		item.Registered = true
+		item.Online = true
+		item.LastKeepalive = time.Now()
+		if item.Channels == nil {
+			item.Channels = map[string]*ChannelInfo{}
 		}
-		c.server.mu.Unlock()
+		cascadeClient.server.mu.Unlock()
 		go func() {
-			_ = c.pushCatalogIfChanged(c.deviceID + ":" + "online")
-			_ = c.pushDeviceInfo(&DeviceInfo{ID: c.deviceID, Name: c.displayName()})
+			_ = cascadeClient.pushCatalogIfChanged(cascadeClient.deviceID + ":" + "online")
+			_ = cascadeClient.pushDeviceInfo(&DeviceInfo{ID: cascadeClient.deviceID, Name: cascadeClient.displayName()})
 		}()
 	}
 }
 
-func (c *CascadeClient) setRegisterError(err error) {
-	c.server.mu.Lock()
-	defer c.server.mu.Unlock()
-	if d, ok := c.server.devices[c.deviceID]; ok {
-		d.Registered = false
+func (cascadeClient *CascadeClient) setRegisterError(err error) {
+	cascadeClient.server.mu.Lock()
+	defer cascadeClient.server.mu.Unlock()
+	if item, ok := cascadeClient.server.devices[cascadeClient.deviceID]; ok {
+		item.Registered = false
 	}
 }
 
 // ---------- 报文收发 ----------
 
-func (c *CascadeClient) sendParentMessage(method, uri, body string) error {
-	if c.conn == nil {
+func (cascadeClient *CascadeClient) sendParentMessage(method, uri, body string) error {
+	if cascadeClient.conn == nil {
 		return net.ErrClosed
 	}
 	if uri == "" {
-		uri = "sip:" + c.parentID + ":" + c.parentAddr
+		uri = "sip:" + cascadeClient.parentID + ":" + cascadeClient.parentAddr
 	}
-	from := "<sip:" + c.username + "@" + c.parentID + ">"
-	to := "<sip:" + c.parentID + "@" + c.parentID + ">"
-	data := buildRequest(method, uri, from, to, newCallID(), fmtCSeq(nextCSeq()), c.localAddr(),
+	from := "<sip:" + cascadeClient.username + "@" + cascadeClient.parentID + ">"
+	to := "<sip:" + cascadeClient.parentID + "@" + cascadeClient.parentID + ">"
+	data := buildRequest(method, uri, from, to, newCallID(), fmtCSeq(nextCSeq()), cascadeClient.localAddr(),
 		map[string]string{"Max-Forwards": "70"}, body)
-	return c.conn.write(data)
+	return cascadeClient.conn.write(data)
 }
 
-func (c *CascadeClient) sendParentNotify(eventID string, data string) error {
-	return c.sendParentMessage("MESSAGE", "sip:"+c.parentID+":"+c.parentAddr, data)
+func (cascadeClient *CascadeClient) sendParentNotify(eventID string, data string) error {
+	return cascadeClient.sendParentMessage("MESSAGE", "sip:"+cascadeClient.parentID+":"+cascadeClient.parentAddr, data)
 }
 
-func (c *CascadeClient) sendParentEventFallback(eventID string, data string) error {
-	if c.isRegistered() {
-		return c.sendParentNotify(eventID, data)
+func (cascadeClient *CascadeClient) sendParentEventFallback(eventID string, data string) error {
+	if cascadeClient.isRegistered() {
+		return cascadeClient.sendParentNotify(eventID, data)
 	}
-	return c.sendParentMessage("NOTIFY", "sip:"+c.parentID+":"+c.parentAddr, data)
+	return cascadeClient.sendParentMessage("NOTIFY", "sip:"+cascadeClient.parentID+":"+cascadeClient.parentAddr, data)
 }
 
-func (c *CascadeClient) sendParentResponse(msg *sipMessage, peer net.Addr, code int, reason, body string) {
+func (cascadeClient *CascadeClient) sendParentResponse(msg *sipMessage, peer net.Addr, code int, reason, body string) {
 	resp := newSIPMessage()
 	resp.Code = code
 	resp.Headers["Via"] = msg.get("Via")
@@ -285,129 +285,129 @@ func (c *CascadeClient) sendParentResponse(msg *sipMessage, peer net.Addr, code 
 	resp.Headers["Call-ID"] = msg.get("Call-ID")
 	resp.Headers["CSeq"] = msg.get("CSeq")
 	resp.Body = body
-	_ = c.conn.write([]byte(resp.String()))
+	_ = cascadeClient.conn.write([]byte(resp.String()))
 }
 
 // ---------- 转发能力 ----------
 
 // ForwardAlarm 向上级转发报警事件。
-func (c *CascadeClient) ForwardAlarm(deviceID string, alarmType string) error {
+func (cascadeClient *CascadeClient) ForwardAlarm(deviceID string, alarmType string) error {
 	body := `<?xml version="1.0"?>` +
 		`<Event><AlarmPriority>3</AlarmPriority><AlarmMethod>1</AlarmMethod>` +
 		`<DeviceID>` + escapeXML(deviceID) + `</DeviceID>` +
 		`<Describe>` + escapeXML(alarmType) + `</Describe>` +
 		`<StartTime>` + formalTimeRange(time.Now()) + `</StartTime></Event>`
-	return c.sendParentMessage("MESSAGE", "sip:"+c.parentID+":"+c.parentAddr, body)
+	return cascadeClient.sendParentMessage("MESSAGE", "sip:"+cascadeClient.parentID+":"+cascadeClient.parentAddr, body)
 }
 
 // ForwardPosition 向上级转发设备位置。
-func (c *CascadeClient) ForwardPosition(deviceID string, data string) error {
-	return c.sendParentMessage("MESSAGE", "sip:"+c.parentID+":"+c.parentAddr, positionXML(deviceID, data))
+func (cascadeClient *CascadeClient) ForwardPosition(deviceID string, data string) error {
+	return cascadeClient.sendParentMessage("MESSAGE", "sip:"+cascadeClient.parentID+":"+cascadeClient.parentAddr, positionXML(deviceID, data))
 }
 
 // ForwardPTZPosition 向上级转发云台位置通知。
-func (c *CascadeClient) ForwardPTZPosition(deviceID string, data string) error {
+func (cascadeClient *CascadeClient) ForwardPTZPosition(deviceID string, data string) error {
 	body := `<?xml version="1.0"?>` +
 		`<MobilePosition><DeviceID>` + escapeXML(deviceID) + `</DeviceID>` +
 		`<PTZData>` + escapeXML(data) + `</PTZData>` +
 		`<Time>` + formalTimeRange(time.Now()) + `</Time></MobilePosition>`
-	return c.sendParentMessage("MESSAGE", "sip:"+c.parentID+":"+c.parentAddr, body)
+	return cascadeClient.sendParentMessage("MESSAGE", "sip:"+cascadeClient.parentID+":"+cascadeClient.parentAddr, body)
 }
 
 // ForwardControlAck 向上级转发控制应答。
-func (c *CascadeClient) ForwardControlAck(deviceID string) error {
-	return c.sendParentMessage("MESSAGE", "sip:"+c.parentID+":"+c.parentAddr, "")
+func (cascadeClient *CascadeClient) ForwardControlAck(deviceID string) error {
+	return cascadeClient.sendParentMessage("MESSAGE", "sip:"+cascadeClient.parentID+":"+cascadeClient.parentAddr, "")
 }
 
 // ForwardDeviceControlEx 向上级转发带扩展字段的设备控制指令。
-func (c *CascadeClient) ForwardDeviceControlEx(cmd, cmdType string) error {
+func (cascadeClient *CascadeClient) ForwardDeviceControlEx(cmd, cmdType string) error {
 	body := `<?xml version="1.0"?>` +
 		`<Control><CmdType>` + escapeXML(cmdType) + `</CmdType>` +
 		`<CmdKey><cmdName>` + escapeXML(cmd) + `</cmdName></CmdKey></Control>`
-	return c.sendParentMessage("MESSAGE", "sip:"+c.parentID+":"+c.parentAddr, body)
+	return cascadeClient.sendParentMessage("MESSAGE", "sip:"+cascadeClient.parentID+":"+cascadeClient.parentAddr, body)
 }
 
 // HandleQuery 处理上级平台查询（目录/设备信息/设备状态等）。
-func (c *CascadeClient) HandleQuery(msg *sipMessage, peer net.Addr) {
+func (cascadeClient *CascadeClient) HandleQuery(msg *sipMessage, peer net.Addr) {
 	body := msg.Body
 	cmdType := ""
 	if i := strings.Index(body, "<CmdType>"); i >= 0 {
 		rest := body[i+len("<CmdType>"):]
-		if j := strings.Index(rest, "</CmdType>"); j >= 0 {
-			cmdType = strings.TrimSpace(rest[:j])
+		if value := strings.Index(rest, "</CmdType>"); value >= 0 {
+			cmdType = strings.TrimSpace(rest[:value])
 		}
 	}
 	switch {
 	case cmdType == "Catalog" || strings.Contains(body, "<DeviceList"):
-		c.server.mu.RLock()
-		chans := c.catalogItems(nil)
-		c.server.mu.RUnlock()
-		c.sendParentResponse(msg, peer, 200, "OK", catalogXML(c.cascadeDeviceID(), newCatalogSN(), chans))
+		cascadeClient.server.mu.RLock()
+		chans := cascadeClient.catalogItems(nil)
+		cascadeClient.server.mu.RUnlock()
+		cascadeClient.sendParentResponse(msg, peer, 200, "OK", catalogXML(cascadeClient.cascadeDeviceID(), newCatalogSN(), chans))
 	case cmdType == "DeviceInfo":
-		c.server.mu.RLock()
-		d := c.server.devices[c.deviceID]
-		c.server.mu.RUnlock()
+		cascadeClient.server.mu.RLock()
+		item := cascadeClient.server.devices[cascadeClient.deviceID]
+		cascadeClient.server.mu.RUnlock()
 		resp := `<?xml version="1.0"?><Response><CmdType>DeviceInfo</CmdType><SN>` + newCatalogSN() +
-			`</SN><DeviceID>` + escapeXML(c.deviceID) + `</DeviceID><DeviceName>` + escapeXML(c.displayName()) +
-			`</DeviceName><Manufacturer>` + escapeXML(c.displayManufacturer()) + `</Manufacturer><Result>OK</Result></Response>`
-		if d != nil && d.Name != "" {
-			resp = strings.Replace(resp, escapeXML(c.displayName()), escapeXML(d.Name), 1)
+			`</SN><DeviceID>` + escapeXML(cascadeClient.deviceID) + `</DeviceID><DeviceName>` + escapeXML(cascadeClient.displayName()) +
+			`</DeviceName><Manufacturer>` + escapeXML(cascadeClient.displayManufacturer()) + `</Manufacturer><Result>OK</Result></Response>`
+		if item != nil && item.Name != "" {
+			resp = strings.Replace(resp, escapeXML(cascadeClient.displayName()), escapeXML(item.Name), 1)
 		}
-		c.sendParentResponse(msg, peer, 200, "OK", resp)
+		cascadeClient.sendParentResponse(msg, peer, 200, "OK", resp)
 	default:
-		c.sendParentResponse(msg, peer, 200, "OK", "")
+		cascadeClient.sendParentResponse(msg, peer, 200, "OK", "")
 	}
 }
 
 // HandleSubscribe 处理上级订阅请求。
-func (c *CascadeClient) HandleSubscribe(msg *sipMessage, peer net.Addr) {
-	c.sendParentResponse(msg, peer, 200, "OK", "")
+func (cascadeClient *CascadeClient) HandleSubscribe(msg *sipMessage, peer net.Addr) {
+	cascadeClient.sendParentResponse(msg, peer, 200, "OK", "")
 }
 
 // pushCatalog 主动向上级推送完整目录。
-func (c *CascadeClient) pushCatalog() error {
-	c.server.mu.RLock()
-	chans := c.catalogItems(nil)
-	c.server.mu.RUnlock()
+func (cascadeClient *CascadeClient) pushCatalog() error {
+	cascadeClient.server.mu.RLock()
+	chans := cascadeClient.catalogItems(nil)
+	cascadeClient.server.mu.RUnlock()
 	body := `<?xml version="1.0"?>` +
 		`<Response><CmdType>Catalog</CmdType><SN>` + newCatalogSN() + `</SN>` +
-		`<DeviceList>` + strings.Join(c.catalogItemXML(chans), "") + `</DeviceList></Response>`
-	return c.sendParentMessage("MESSAGE", "sip:"+c.parentID+":"+c.parentAddr, body)
+		`<DeviceList>` + strings.Join(cascadeClient.catalogItemXML(chans), "") + `</DeviceList></Response>`
+	return cascadeClient.sendParentMessage("MESSAGE", "sip:"+cascadeClient.parentID+":"+cascadeClient.parentAddr, body)
 }
 
 // pushCatalogIfChanged 目录变化时才推送。
-func (c *CascadeClient) pushCatalogIfChanged(sig string) error {
-	if c.lastCatalogSig == sig {
+func (cascadeClient *CascadeClient) pushCatalogIfChanged(sig string) error {
+	if cascadeClient.lastCatalogSig == sig {
 		return nil
 	}
-	c.lastCatalogSig = sig
-	return c.pushCatalog()
+	cascadeClient.lastCatalogSig = sig
+	return cascadeClient.pushCatalog()
 }
 
 // pushDeviceInfo 推送设备信息。
-func (c *CascadeClient) pushDeviceInfo(d *DeviceInfo) error {
-	c.server.mu.RLock()
-	defer c.server.mu.RUnlock()
-	_ = d
-	return c.pushDeviceInfoLocked(d)
+func (cascadeClient *CascadeClient) pushDeviceInfo(deviceInfo *DeviceInfo) error {
+	cascadeClient.server.mu.RLock()
+	defer cascadeClient.server.mu.RUnlock()
+	_ = deviceInfo
+	return cascadeClient.pushDeviceInfoLocked(deviceInfo)
 }
 
-func (c *CascadeClient) pushDeviceInfoLocked(d *DeviceInfo) error {
-	if d == nil || strings.TrimSpace(d.ID) == "" {
+func (cascadeClient *CascadeClient) pushDeviceInfoLocked(deviceInfo *DeviceInfo) error {
+	if deviceInfo == nil || strings.TrimSpace(deviceInfo.ID) == "" {
 		return nil
 	}
 	body := `<?xml version="1.0"?><Response><CmdType>DeviceInfo</CmdType><SN>` + newCatalogSN() +
-		`</SN><DeviceID>` + escapeXML(d.ID) + `</DeviceID><DeviceName>` + escapeXML(d.Name) +
-		`</DeviceName><Manufacturer>` + escapeXML(c.displayManufacturer()) + `</Manufacturer>` +
+		`</SN><DeviceID>` + escapeXML(deviceInfo.ID) + `</DeviceID><DeviceName>` + escapeXML(deviceInfo.Name) +
+		`</DeviceName><Manufacturer>` + escapeXML(cascadeClient.displayManufacturer()) + `</Manufacturer>` +
 		`<Model>ISMServer</Model><Firmware></Firmware><Result>OK</Result></Response>`
-	return c.sendParentMessage("MESSAGE", "sip:"+c.parentID+":"+c.parentAddr, body)
+	return cascadeClient.sendParentMessage("MESSAGE", "sip:"+cascadeClient.parentID+":"+cascadeClient.parentAddr, body)
 }
 
 // pushDeviceInfoWithRetry 带重试的设备信息推送。
-func (c *CascadeClient) pushDeviceInfoWithRetry(d *DeviceInfo, retry int) error {
+func (cascadeClient *CascadeClient) pushDeviceInfoWithRetry(deviceInfo *DeviceInfo, retry int) error {
 	var err error
 	for i := 0; i < retry; i++ {
-		if err = c.pushDeviceInfo(d); err == nil {
+		if err = cascadeClient.pushDeviceInfo(deviceInfo); err == nil {
 			return nil
 		}
 		time.Sleep(time.Duration(i+1) * time.Second)
@@ -415,61 +415,61 @@ func (c *CascadeClient) pushDeviceInfoWithRetry(d *DeviceInfo, retry int) error 
 	return err
 }
 
-func (c *CascadeClient) stopRelay() {
-	if c == nil {
+func (cascadeClient *CascadeClient) stopRelay() {
+	if cascadeClient == nil {
 		return
 	}
-	c.running = false
-	if c.conn != nil {
-		c.conn.mu.Lock()
-		if c.conn.conn != nil && !c.conn.closed {
-			_ = c.conn.conn.Close()
-			c.conn.closed = true
+	cascadeClient.running = false
+	if cascadeClient.conn != nil {
+		cascadeClient.conn.mu.Lock()
+		if cascadeClient.conn.conn != nil && !cascadeClient.conn.closed {
+			_ = cascadeClient.conn.conn.Close()
+			cascadeClient.conn.closed = true
 		}
-		c.conn.mu.Unlock()
-		c.conn = nil
+		cascadeClient.conn.mu.Unlock()
+		cascadeClient.conn = nil
 	}
 }
 
 // DeliverResponse 向上级平台投递事务响应。
-func (c *CascadeClient) DeliverResponse(msg *sipMessage, peer net.Addr, code int, body string) {
-	c.sendParentResponse(msg, peer, code, "", body)
+func (cascadeClient *CascadeClient) DeliverResponse(msg *sipMessage, peer net.Addr, code int, body string) {
+	cascadeClient.sendParentResponse(msg, peer, code, "", body)
 }
 
 // register 发起注册流程。
-func (c *CascadeClient) register() error { return c.sendRegister(false) }
+func (cascadeClient *CascadeClient) register() error { return cascadeClient.sendRegister(false) }
 
 // autoPull 开启后自动向上级推目录/设备信息。
-func (c *CascadeClient) autoPull(enabled bool) {
-	c.lastCatalogSig = ""
-	c.server.cfg.AutoPull = enabled
+func (cascadeClient *CascadeClient) autoPull(enabled bool) {
+	cascadeClient.lastCatalogSig = ""
+	cascadeClient.server.cfg.AutoPull = enabled
 }
 
-func (c *CascadeClient) cascadeDeviceID() string { return c.deviceID }
+func (cascadeClient *CascadeClient) cascadeDeviceID() string { return cascadeClient.deviceID }
 
-func (c *CascadeClient) displayName() string {
-	if c.username != "" {
-		return c.username
+func (cascadeClient *CascadeClient) displayName() string {
+	if cascadeClient.username != "" {
+		return cascadeClient.username
 	}
-	return c.deviceID
+	return cascadeClient.deviceID
 }
 
-func (c *CascadeClient) displayManufacturer() string { return "ISMServer" }
+func (cascadeClient *CascadeClient) displayManufacturer() string { return "ISMServer" }
 
-func (c *CascadeClient) catalogItems(chans []*ChannelInfo) []*ChannelInfo {
+func (cascadeClient *CascadeClient) catalogItems(chans []*ChannelInfo) []*ChannelInfo {
 	if chans != nil {
 		return chans
 	}
 	out := []*ChannelInfo{}
-	for _, d := range c.server.devices {
-		for _, ch := range d.Channels {
+	for _, value := range cascadeClient.server.devices {
+		for _, ch := range value.Channels {
 			out = append(out, ch)
 		}
 	}
 	return out
 }
 
-func (c *CascadeClient) catalogItemXML(chans []*ChannelInfo) []string {
+func (cascadeClient *CascadeClient) catalogItemXML(chans []*ChannelInfo) []string {
 	items := make([]string, 0, len(chans))
 	for _, ch := range chans {
 		items = append(items, `<Device><ID>`+escapeXML(ch.ID)+`</ID><Name>`+escapeXML(ch.Name)+
@@ -478,31 +478,31 @@ func (c *CascadeClient) catalogItemXML(chans []*ChannelInfo) []string {
 	return items
 }
 
-func (c *CascadeClient) outboundHost() string {
-	if c.conn == nil {
+func (cascadeClient *CascadeClient) outboundHost() string {
+	if cascadeClient.conn == nil {
 		return "0.0.0.0"
 	}
-	host, _, err := net.SplitHostPort(c.conn.localAddr())
+	host, _, err := net.SplitHostPort(cascadeClient.conn.localAddr())
 	if err != nil || host == "" {
-		return c.conn.localAddr()
+		return cascadeClient.conn.localAddr()
 	}
 	return host
 }
 
-func (c *CascadeClient) localAddr() string {
-	if c.conn != nil {
-		return c.conn.localAddr()
+func (cascadeClient *CascadeClient) localAddr() string {
+	if cascadeClient.conn != nil {
+		return cascadeClient.conn.localAddr()
 	}
 	return "0.0.0.0:0"
 }
 
 // ---------- 订阅跟踪 ----------
 
-func (c *CascadeClient) parentSubsFor(kind string) []*Subscription {
-	c.server.mu.RLock()
-	defer c.server.mu.RUnlock()
+func (cascadeClient *CascadeClient) parentSubsFor(kind string) []*Subscription {
+	cascadeClient.server.mu.RLock()
+	defer cascadeClient.server.mu.RUnlock()
 	out := []*Subscription{}
-	for _, sub := range c.server.subs {
+	for _, sub := range cascadeClient.server.subs {
 		if sub.Kind == kind {
 			out = append(out, sub)
 		}
@@ -511,6 +511,6 @@ func (c *CascadeClient) parentSubsFor(kind string) []*Subscription {
 }
 
 // fmtCSeq 格式化 CSeq 序号。
-func fmtCSeq(n uint32) string {
-	return strconv.FormatUint(uint64(n), 10)
+func fmtCSeq(count uint32) string {
+	return strconv.FormatUint(uint64(count), 10)
 }

@@ -16,11 +16,11 @@ func CleanFileName(name string) string {
 	name = filepath.Base(strings.ReplaceAll(name, "\\", "/"))
 	name = strings.TrimSpace(name)
 	var sb strings.Builder
-	for _, r := range name {
-		if r < 0x20 || r == 0x7f {
+	for _, value := range name {
+		if value < 0x20 || value == 0x7f {
 			continue
 		}
-		sb.WriteRune(r)
+		sb.WriteRune(value)
 	}
 	name = sb.String()
 	if len(name) > 180 {

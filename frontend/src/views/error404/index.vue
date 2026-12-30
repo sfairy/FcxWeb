@@ -3,17 +3,16 @@
 </exception-page>
 </template>
 
-<script>import * as module_22 from "@/constants/modules/5530.js";
-import * as module_23 from "@/constants/modules/comp_7832.js";
-import * as module_24 from "@/constants/modules/2f62.js";
-import * as module_26 from "@/utils/modules/2877.js";
-import * as __inline_7832 from "@/constants/modules/7832.js";
+<script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import ExceptionPageComponent from "@/components/common/ExceptionPage.vue";
+import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "Exp404",
   components: {
-    ExceptionPage: module_23.a
+    ExceptionPage: ExceptionPageComponent
   },
-  computed: module_22.a(module_22.a({}, module_24.e("setting", ["pageMinHeight"])), {}, {
+  computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["pageMinHeight"])), {}, {
     minHeight: function () {
       return this.pageMinHeight ? this.pageMinHeight + "px" : "100vh";
     }

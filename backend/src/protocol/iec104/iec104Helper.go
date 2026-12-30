@@ -22,9 +22,9 @@ const (
 
 // pointAuthCode 把点表的 auth 列（字符串或整数）归一为权限编码。
 func pointAuthCode(auth string) uint8 {
-	s := strings.ToLower(strings.TrimSpace(auth))
-	s = strings.NewReplacer("_", "", "-", "", " ", "").Replace(s)
-	switch s {
+	text := strings.ToLower(strings.TrimSpace(auth))
+	text = strings.NewReplacer("_", "", "-", "", " ", "").Replace(text)
+	switch text {
 	case "r", "read", "readonly", "ro", "1":
 		return authReadOnly
 	case "w", "write", "writeonly", "wo", "2":
@@ -32,8 +32,8 @@ func pointAuthCode(auth string) uint8 {
 	case "rw", "readwrite", "read_write", "r_w", "wr", "3":
 		return authReadWrite
 	}
-	if n, err := strconv.Atoi(strings.TrimSpace(auth)); err == nil && n >= 0 && n <= 3 {
-		return uint8(n)
+	if number, err := strconv.Atoi(strings.TrimSpace(auth)); err == nil && number >= 0 && number <= 3 {
+		return uint8(number)
 	}
 	return authUnknown
 }
@@ -46,15 +46,15 @@ func pointWritable(auth uint8) bool {
 // pointScale 解析归一化/转换系数：conversion_expression 为纯常量算式，
 // 空值返回 1，解析失败返回 1（不做缩放）。
 func pointScale(expr string) float64 {
-	e := strings.TrimSpace(expr)
-	if e == "" {
+	text := strings.TrimSpace(expr)
+	if text == "" {
 		return 1
 	}
-	f, err := strconv.ParseFloat(strings.ReplaceAll(e, "%", ""), 64)
-	if err != nil || f == 0 {
+	number, err := strconv.ParseFloat(strings.ReplaceAll(text, "%", ""), 64)
+	if err != nil || number == 0 {
 		return 1
 	}
-	return f
+	return number
 }
 
 // alarmMessage 组装报警文案：优先使用点位配置的报警信息，缺省按点位名与当前值生成。
@@ -71,8 +71,8 @@ func formatIOA(ioa uint32) string {
 }
 
 // formatIEC104Value 按定点精度格式化浮点值（最多 6 位小数，去尾随 0）。
-func formatIEC104Value(v float64) string {
-	return strconv.FormatFloat(v, 'f', -1, 64)
+func formatIEC104Value(count float64) string {
+	return strconv.FormatFloat(count, 'f', -1, 64)
 }
 
 // iec104PointAddress 组装信息体地址与类型标识：

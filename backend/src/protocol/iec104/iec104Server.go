@@ -19,8 +19,8 @@ var iecSrvGuard = struct {
 
 // defaultIEC104ListenAddr 返回 IEC104 服务端监听地址。
 func defaultIEC104ListenAddr() string {
-	if a := strings.TrimSpace(os.Getenv("IEC104_LISTEN")); a != "" {
-		return a
+	if text := strings.TrimSpace(os.Getenv("IEC104_LISTEN")); text != "" {
+		return text
 	}
 	return ":2404"
 }
@@ -94,16 +94,16 @@ func handleIEC104Conn(conn net.Conn) {
 
 // defaultIEC104CommonAddress 返回默认公共地址。
 func defaultIEC104CommonAddress() uint16 {
-	if s := strings.TrimSpace(os.Getenv("IEC104_COM_ADDR")); s != "" {
-		var n uint16
-		for i := 0; i < len(s); i++ {
-			if s[i] < '0' || s[i] > '9' {
+	if text := strings.TrimSpace(os.Getenv("IEC104_COM_ADDR")); text != "" {
+		var count uint16
+		for i := 0; i < len(text); i++ {
+			if text[i] < '0' || text[i] > '9' {
 				return 1
 			}
-			n = n*10 + uint16(s[i]-'0')
+			count = count*10 + uint16(text[i]-'0')
 		}
-		if n > 0 {
-			return n
+		if count > 0 {
+			return count
 		}
 	}
 	return 1
@@ -115,8 +115,8 @@ func stopIEC104Server() {
 	ln := iecSrvGuard.ln
 	iecSrvGuard.ln = nil
 	iecSrvGuard.started = false
-	for c := range iecSrvGuard.conns {
-		_ = c.Close()
+	for key := range iecSrvGuard.conns {
+		_ = key.Close()
 	}
 	iecSrvGuard.conns = map[net.Conn]struct{}{}
 	iecSrvGuard.Unlock()

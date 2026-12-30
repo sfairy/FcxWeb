@@ -144,9 +144,9 @@ func loadDlt645ClientMutex(name string) (*dlt645Client, bool) {
 }
 
 // storeDlt645Real 写入一条实时数据。
-func storeDlt645Real(key string, v float64) {
+func storeDlt645Real(key string, count float64) {
 	realMu.Lock()
-	realTbl[key] = v
+	realTbl[key] = count
 	realMu.Unlock()
 }
 
@@ -154,8 +154,8 @@ func storeDlt645Real(key string, v float64) {
 func loadDlt645Real(key string) (float64, bool) {
 	realMu.RLock()
 	defer realMu.RUnlock()
-	v, ok := realTbl[key]
-	return v, ok
+	item, ok := realTbl[key]
+	return item, ok
 }
 
 // cleanupDlt645Global 清理包级全局资源。
@@ -188,15 +188,15 @@ func dlt645AlarmEvent(device, key string, active bool, value float64) {
 }
 
 // appendDlt645History 缓存一条历史数据，供定时批量落库。
-func appendDlt645History(device, key string, t time.Time, v float64) {
+func appendDlt645History(device, key string, timestamp time.Time, count float64) {
 	id := device + "|" + key
 	histMu.Lock()
 	if histPending == nil {
 		histPending = map[string][]float64{}
 	}
-	histPending[id] = append(histPending[id], v)
+	histPending[id] = append(histPending[id], count)
 	histMu.Unlock()
-	_ = t
+	_ = timestamp
 }
 
 // dlt645RuntimeEvent 记录一条运行时事件。

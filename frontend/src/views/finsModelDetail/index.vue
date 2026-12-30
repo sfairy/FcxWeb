@@ -29,12 +29,10 @@
     </a-card>
 </template>
 
-<script>import * as module_4 from "@/utils/runtime/c7eb.js";
-import * as module_5 from "@/utils/runtime/1da1.js";
-import * as module_6 from "@/api/services/ea78.js";
-import * as module_9 from "@/utils/modules/2877.js";
-import * as __inline_ea78 from "@/api/services/ea78.js";
-import * as __inline_78aa from "@/constants/modules/78aa.js";
+<script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as finsApi from "@/api/services/finsApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "FinsModelDetail",
   authorize: {
@@ -53,89 +51,89 @@ export default {
   },
   methods: {
     load: function () {
-      var vm21 = this;
-      return module_5.a(module_4.a().mark(function fn23() {
-        var local24, local25;
-        return module_4.a().wrap(function (param29) {
-          for (;;) switch (param29.prev = param29.next) {
+      var componentInstance = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        var localValue, localValue2;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return vm21.loading = true, param29.prev = 1, param29.next = 4, module_6.i({
-                uuid: vm21.$route.params.uid
+              return componentInstance.loading = true, prevValue.prev = 1, prevValue.next = 4, finsApi.getFinsModelList({
+                uuid: componentInstance.$route.params.uid
               });
             case 4:
-              local24 = param29.sent;
-              local25 = local24.data && local24.data.code === 0 && Array.isArray(local24.data.list);
-              vm21.current = local25 ? local24.data.list[0] : null;
-              local25 || vm21.$message.error(local24.data && local24.data.msg ? local24.data.msg : vm21.$t("fins.loadFailed"));
-              vm21.current && vm21.$nextTick(function () {
-                return vm21.form.setFieldsValue({
-                  name: vm21.current.name,
-                  dec: vm21.current.dec
+              localValue = prevValue.sent;
+              localValue2 = localValue.data && localValue.data.code === 0 && Array.isArray(localValue.data.list);
+              componentInstance.current = localValue2 ? localValue.data.list[0] : null;
+              localValue2 || componentInstance.$message.error(localValue.data && localValue.data.msg ? localValue.data.msg : componentInstance.$t("fins.loadFailed"));
+              componentInstance.current && componentInstance.$nextTick(function () {
+                return componentInstance.form.setFieldsValue({
+                  name: componentInstance.current.name,
+                  dec: componentInstance.current.dec
                 });
               });
-              param29.next = 15;
+              prevValue.next = 15;
               break;
             case 11:
-              param29.prev = 11;
-              param29.t0 = param29.catch(1);
-              vm21.current = null;
-              vm21.$message.error(vm21.$t("fins.loadFailed"));
+              prevValue.prev = 11;
+              prevValue.t0 = prevValue.catch(1);
+              componentInstance.current = null;
+              componentInstance.$message.error(componentInstance.$t("fins.loadFailed"));
             case 15:
-              return param29.prev = 15, vm21.loading = false, param29.finish(15);
+              return prevValue.prev = 15, componentInstance.loading = false, prevValue.finish(15);
             case 18:
             case "end":
-              return param29.stop();
+              return prevValue.stop();
           }
-        }, fn23, null, [[1, 11, 15, 18]]);
+        }, resolveValue, null, [[1, 11, 15, 18]]);
       }))();
     },
-    submit: function (param31) {
-      var vm32 = this;
-      param31.preventDefault();
+    submit: function (event) {
+      var componentInstance2 = this;
+      event.preventDefault();
       !this.submitting && this.current && this.form.validateFields(function () {
-        var local35 = module_5.a(module_4.a().mark(function fn39(param37, param38) {
-          var local40;
-          return module_4.a().wrap(function (param45) {
-            for (;;) switch (param45.prev = param45.next) {
+        var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2(value, record) {
+          var localValue3;
+          return regeneratorRuntime.a().wrap(function (prevValue2) {
+            for (;;) switch (prevValue2.prev = prevValue2.next) {
               case 0:
-                if (!param37) {
-                  param45.next = 2;
+                if (!value) {
+                  prevValue2.next = 2;
                   break;
                 }
-                return param45.abrupt("return");
+                return prevValue2.abrupt("return");
               case 2:
-                return vm32.submitting = true, param45.prev = 3, param45.next = 6, module_6.h({
-                  uuid: vm32.$route.params.uid,
+                return componentInstance2.submitting = true, prevValue2.prev = 3, prevValue2.next = 6, finsApi.editFinsModel({
+                  uuid: componentInstance2.$route.params.uid,
                   data: {
-                    name: param38.name.trim(),
-                    dec: param38.dec.trim()
+                    name: record.name.trim(),
+                    dec: record.dec.trim()
                   }
                 });
               case 6:
-                if ((local40 = param45.sent).data && local40.data.code === 200) {
-                  param45.next = 10;
+                if ((localValue3 = prevValue2.sent).data && localValue3.data.code === 200) {
+                  prevValue2.next = 10;
                   break;
                 }
-                return vm32.$message.error(local40.data && local40.data.msg ? local40.data.msg : vm32.$t("fins.saveFailed")), param45.abrupt("return");
+                return componentInstance2.$message.error(localValue3.data && localValue3.data.msg ? localValue3.data.msg : componentInstance2.$t("fins.saveFailed")), prevValue2.abrupt("return");
               case 10:
-                vm32.$message.success(vm32.$t("fins.saveSuccess"));
-                vm32.back();
-                param45.next = 17;
+                componentInstance2.$message.success(componentInstance2.$t("fins.saveSuccess"));
+                componentInstance2.back();
+                prevValue2.next = 17;
                 break;
               case 14:
-                param45.prev = 14;
-                param45.t0 = param45.catch(3);
-                vm32.$message.error(vm32.$t("fins.saveFailed"));
+                prevValue2.prev = 14;
+                prevValue2.t0 = prevValue2.catch(3);
+                componentInstance2.$message.error(componentInstance2.$t("fins.saveFailed"));
               case 17:
-                return param45.prev = 17, vm32.submitting = false, param45.finish(17);
+                return prevValue2.prev = 17, componentInstance2.submitting = false, prevValue2.finish(17);
               case 20:
               case "end":
-                return param45.stop();
+                return prevValue2.stop();
             }
-          }, fn39, null, [[3, 14, 17, 20]]);
+          }, resolveValue2, null, [[3, 14, 17, 20]]);
         }));
-        return function (param47, param48) {
-          return local35.apply(this, arguments);
+        return function (itemValue, currentValue) {
+          return resolvedValue.apply(this, arguments);
         };
       }());
     },

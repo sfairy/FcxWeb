@@ -32,28 +32,28 @@ type comliSerialConnHost struct {
 }
 
 // newCOMLISerialConnHost 包装串口读写端。
-func newCOMLISerialConnHost(r io.Reader, w io.Writer) *comliSerialConnHost {
-	if r == nil || w == nil {
+func newCOMLISerialConnHost(reader io.Reader, writer io.Writer) *comliSerialConnHost {
+	if reader == nil || writer == nil {
 		return nil
 	}
-	return &comliSerialConnHost{reader: r, writer: w, mu: make(chan struct{}, 1)}
+	return &comliSerialConnHost{reader: reader, writer: writer, mu: make(chan struct{}, 1)}
 }
 
 // setDeadline 串口无显式截止时间，仅标记可用。
-func (h *comliSerialConnHost) setDeadline(t time.Time) error {
-	if h == nil {
+func (comliSerialConnHost2 *comliSerialConnHost) setDeadline(timestamp time.Time) error {
+	if comliSerialConnHost2 == nil {
 		return errCOMLISerialClosed
 	}
 	return nil
 }
 
 // readFrame 读取一帧：先读 1 字节定界，再读满一帧长度。
-func (h *comliSerialConnHost) readFrame() ([]byte, error) {
-	if h == nil || h.reader == nil {
+func (comliSerialConnHost2 *comliSerialConnHost) readFrame() ([]byte, error) {
+	if comliSerialConnHost2 == nil || comliSerialConnHost2.reader == nil {
 		return nil, errCOMLISerialClosed
 	}
 	head := make([]byte, 1)
-	if _, err := io.ReadFull(h.reader, head); err != nil {
+	if _, err := io.ReadFull(comliSerialConnHost2.reader, head); err != nil {
 		return nil, err
 	}
 	length := int(head[0])
@@ -61,15 +61,15 @@ func (h *comliSerialConnHost) readFrame() ([]byte, error) {
 		return nil, errors.New("comli: invalid serial frame length")
 	}
 	payload := make([]byte, length)
-	if _, err := io.ReadFull(h.reader, payload); err != nil {
+	if _, err := io.ReadFull(comliSerialConnHost2.reader, payload); err != nil {
 		return nil, err
 	}
 	return payload, nil
 }
 
 // writeFrame 写出 COMLI 串口帧（长度字节 + 载荷）。
-func (h *comliSerialConnHost) writeFrame(payload []byte) error {
-	if h == nil || h.writer == nil {
+func (comliSerialConnHost2 *comliSerialConnHost) writeFrame(payload []byte) error {
+	if comliSerialConnHost2 == nil || comliSerialConnHost2.writer == nil {
 		return errCOMLISerialClosed
 	}
 	if len(payload) == 0 || len(payload) > comliSerialMaxFrame {
@@ -80,12 +80,12 @@ func (h *comliSerialConnHost) writeFrame(payload []byte) error {
 	buf = append(buf, payload...)
 	written := 0
 	for written < len(buf) {
-		n, err := h.writer.Write(buf[written:])
-		written += n
+		value, err := comliSerialConnHost2.writer.Write(buf[written:])
+		written += value
 		if err != nil {
 			return err
 		}
-		if n == 0 {
+		if value == 0 {
 			return io.ErrShortWrite
 		}
 	}
@@ -93,16 +93,16 @@ func (h *comliSerialConnHost) writeFrame(payload []byte) error {
 }
 
 // closeFrameConn 关闭串口资源：置空读写端，后续帧收发返回串口不可用。
-func (h *comliSerialConnHost) closeFrameConn() error {
-	if h == nil {
+func (comliSerialConnHost2 *comliSerialConnHost) closeFrameConn() error {
+	if comliSerialConnHost2 == nil {
 		return nil
 	}
 	var err error
-	if c, ok := h.reader.(io.Closer); ok {
-		err = c.Close()
+	if closer, ok := comliSerialConnHost2.reader.(io.Closer); ok {
+		err = closer.Close()
 	}
-	h.reader = nil
-	h.writer = nil
+	comliSerialConnHost2.reader = nil
+	comliSerialConnHost2.writer = nil
 	return err
 }
 
@@ -114,10 +114,10 @@ func openCOMLISerial(device string, baud int) (*comliSerialConnHost, error) {
 	if baud <= 0 {
 		baud = 9600
 	}
-	p, err := serial.Open(device, &serial.Mode{BaudRate: baud, DataBits: 8, Parity: serial.NoParity, StopBits: serial.OneStopBit})
+	value, err := serial.Open(device, &serial.Mode{BaudRate: baud, DataBits: 8, Parity: serial.NoParity, StopBits: serial.OneStopBit})
 	if err == nil {
-		_ = p.SetReadTimeout(comliSerialDefaultTimeout)
-		return newCOMLISerialConnHost(p, p), nil
+		_ = value.SetReadTimeout(comliSerialDefaultTimeout)
+		return newCOMLISerialConnHost(value, value), nil
 	}
 	if gp, gerr := goburrow.Open(&goburrow.Config{Address: device, BaudRate: baud, DataBits: 8, StopBits: 1, Parity: "N", Timeout: comliSerialDefaultTimeout}); gerr == nil {
 		return newCOMLISerialConnHost(gp, gp), nil

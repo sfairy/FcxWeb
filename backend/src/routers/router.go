@@ -92,23 +92,23 @@ func init() {
 
 	// 控制器实例索引：contract 控制器名（去掉 Controller 后缀）→ 实例
 	ctrlMap := make(map[string]web.ControllerInterface, len(autoControllers))
-	for _, c := range autoControllers {
-		name := strings.TrimSuffix(reflect.TypeOf(c).Elem().Name(), "Controller")
-		ctrlMap[name] = c
+	for _, value := range autoControllers {
+		name := strings.TrimSuffix(reflect.TypeOf(value).Elem().Name(), "Controller")
+		ctrlMap[name] = value
 	}
 
 	// 原始路由：按 ELF routers.init.0 恢复的 545 条 PascalCase 路径精确注册
-	for _, r := range originalRoutes {
-		c, ok := ctrlMap[r.Controller]
+	for _, value2 := range originalRoutes {
+		item, ok := ctrlMap[value2.Controller]
 		if !ok {
 			continue
 		}
-		web.Router(r.Path, c, r.Mapping)
+		web.Router(value2.Path, item, value2.Mapping)
 	}
 
 	// 兼容旧前端 /v1/<controller>/<action> 小写路由（新前端已切换原始路径）
-	for _, c := range autoControllers {
-		web.AutoPrefix("/v1", c)
+	for _, value3 := range autoControllers {
+		web.AutoPrefix("/v1", value3)
 	}
 
 	// /health 健康检查

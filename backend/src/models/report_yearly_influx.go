@@ -46,14 +46,14 @@ func influxYearlyInfluxQLString(measurement, tagFilter string) string {
 }
 
 // influxYearlyNumericValue 把 Influx 返回值解析为数值（bool/string/数字统一处理）
-func influxYearlyNumericValue(v interface{}) (float64, bool) {
-	switch t := v.(type) {
+func influxYearlyNumericValue(value interface{}) (float64, bool) {
+	switch value2 := value.(type) {
 	case float64:
-		return t, true
+		return value2, true
 	case int64:
-		return float64(t), true
+		return float64(value2), true
 	case string:
-		return parseHistoryValue(t)
+		return parseHistoryValue(value2)
 	case nil:
 		return 0, false
 	}

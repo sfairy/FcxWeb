@@ -61,8 +61,8 @@ func initPollutantNames() {
 
 // PollutantName 返回污染因子编码对应的中文名称；未收录时原样返回编码。
 func PollutantName(code string) string {
-	if n, ok := pollutantNames[code]; ok {
-		return n
+	if item, ok := pollutantNames[code]; ok {
+		return item
 	}
 	return code
 }

@@ -59,168 +59,168 @@ type opcuaNodeId struct {
 var ErrOpcuaNodeID = errors.New("opcua: bad node id")
 
 // parseOpcuaNodeID 解析 "ns=2;s=Temperature"、"i=1234"、"ns=1;i=1001" 等形式。
-func parseOpcuaNodeID(s string) (opcuaNodeId, error) {
-	if _, err := upstreamCanonicalNodeID(s); err != nil {
-		return opcuaNodeId{Kind: uasNodeString, ID: s}, err
+func parseOpcuaNodeID(text string) (opcuaNodeId, error) {
+	if _, err := upstreamCanonicalNodeID(text); err != nil {
+		return opcuaNodeId{Kind: uasNodeString, ID: text}, err
 	}
-	var n opcuaNodeId
-	n.Kind = uasNodeString
-	n.ID = s
-	if !strings.Contains(s, "=") {
-		if v, err := strconv.Atoi(s); err == nil {
-			n.Kind = uasNodeNum
-			n.ID = strconv.Itoa(v)
-			return n, nil
+	var opcuaNodeId2 opcuaNodeId
+	opcuaNodeId2.Kind = uasNodeString
+	opcuaNodeId2.ID = text
+	if !strings.Contains(text, "=") {
+		if number, err := strconv.Atoi(text); err == nil {
+			opcuaNodeId2.Kind = uasNodeNum
+			opcuaNodeId2.ID = strconv.Itoa(number)
+			return opcuaNodeId2, nil
 		}
-		return n, nil
+		return opcuaNodeId2, nil
 	}
-	for _, seg := range strings.Split(s, ";") {
+	for _, seg := range strings.Split(text, ";") {
 		i := strings.IndexByte(seg, '=')
 		if i <= 0 {
-			return n, ErrOpcuaNodeID
+			return opcuaNodeId2, ErrOpcuaNodeID
 		}
-		k, v := strings.ToLower(seg[:i]), seg[i+1:]
-		switch k {
+		text2, items := strings.ToLower(seg[:i]), seg[i+1:]
+		switch text2 {
 		case "ns", "nsu":
-			idx, err := strconv.Atoi(v)
+			idx, err := strconv.Atoi(items)
 			if err != nil {
-				return n, ErrOpcuaNodeID
+				return opcuaNodeId2, ErrOpcuaNodeID
 			}
-			n.Namespace = idx
+			opcuaNodeId2.Namespace = idx
 		case "i":
-			n.Kind = uasNodeNum
-			n.ID = v
+			opcuaNodeId2.Kind = uasNodeNum
+			opcuaNodeId2.ID = items
 		case "s":
-			n.Kind = uasNodeString
-			n.ID = v
+			opcuaNodeId2.Kind = uasNodeString
+			opcuaNodeId2.ID = items
 		case "g":
-			n.Kind = uasNodeGUID
-			n.ID = strings.ToLower(v)
+			opcuaNodeId2.Kind = uasNodeGUID
+			opcuaNodeId2.ID = strings.ToLower(items)
 		case "b":
-			n.Kind = uasNodeByte
-			n.ID = v
+			opcuaNodeId2.Kind = uasNodeByte
+			opcuaNodeId2.ID = items
 		default:
-			return n, ErrOpcuaNodeID
+			return opcuaNodeId2, ErrOpcuaNodeID
 		}
 	}
-	return n, nil
+	return opcuaNodeId2, nil
 }
 
 // encodeString 编码 UA 字符串（长度 4 字节，-1 表示 null）。
-func encodeString(s string) []byte {
-	if s == "" {
+func encodeString(text string) []byte {
+	if text == "" {
 		return []byte{0xFF, 0xFF, 0xFF, 0xFF}
 	}
-	out := make([]byte, 4+len(s))
-	binary.BigEndian.PutUint32(out, uint32(len(s)))
-	copy(out[4:], s)
+	out := make([]byte, 4+len(text))
+	binary.BigEndian.PutUint32(out, uint32(len(text)))
+	copy(out[4:], text)
 	return out
 }
 
 // decodeString 解码 UA 字符串。
-func decodeString(b []byte) (string, []byte, error) {
-	if len(b) < 4 {
+func decodeString(payload []byte) (string, []byte, error) {
+	if len(payload) < 4 {
 		return "", nil, errors.New("opcua: short string")
 	}
-	n := int(int32(binary.BigEndian.Uint32(b[:4])))
-	if n < 0 {
-		return "", b[4:], nil
+	value := int(int32(binary.BigEndian.Uint32(payload[:4])))
+	if value < 0 {
+		return "", payload[4:], nil
 	}
-	if len(b) < 4+n {
+	if len(payload) < 4+value {
 		return "", nil, errors.New("opcua: truncated string")
 	}
-	return string(b[4 : 4+n]), b[4+n:], nil
+	return string(payload[4 : 4+value]), payload[4+value:], nil
 }
 
 // encodeNodeId 编码 NodeId 为 UA 二进制。
-func encodeNodeId(n opcuaNodeId) []byte {
+func encodeNodeId(opcuaNodeId2 opcuaNodeId) []byte {
 	out := make([]byte, 0, 16)
-	switch n.Kind {
+	switch opcuaNodeId2.Kind {
 	case uasNodeNum:
 		out = append(out, uasNodeTwoByte, 0x00)
-		var b [2]byte
-		v, _ := strconv.Atoi(n.ID)
-		binary.BigEndian.PutUint16(b[:], uint16(v))
-		out = append(out, b[:]...)
+		var items [2]byte
+		number, _ := strconv.Atoi(opcuaNodeId2.ID)
+		binary.BigEndian.PutUint16(items[:], uint16(number))
+		out = append(out, items[:]...)
 	case uasNodeGUID:
 		out = append(out, uasNodeGUID, 0x00)
-		out = append(out, n.ID...)
+		out = append(out, opcuaNodeId2.ID...)
 	default:
 		out = append(out, uasNodeString, 0x00)
-		out = append(out, encodeString(n.ID)...)
+		out = append(out, encodeString(opcuaNodeId2.ID)...)
 	}
 	// 命名空间索引（0 省略）
-	if n.Namespace != 0 {
-		out = append(out, byte(n.Namespace))
+	if opcuaNodeId2.Namespace != 0 {
+		out = append(out, byte(opcuaNodeId2.Namespace))
 	}
 	return out
 }
 
 // encodeVariant 编码一个 Double 值。
-func encodeVariant(f float64) []byte {
+func encodeVariant(count float64) []byte {
 	out := []byte{uasVSDouble, 0x00}
-	var b [8]byte
-	binary.BigEndian.PutUint64(b[:], math.Float64bits(f))
-	return append(out, b[:]...)
+	var items [8]byte
+	binary.BigEndian.PutUint64(items[:], math.Float64bits(count))
+	return append(out, items[:]...)
 }
 
 // decodeVariant 解码一个数值型 Variant。
-func decodeVariant(b []byte) (float64, []byte, error) {
-	if len(b) < 1 {
+func decodeVariant(payload []byte) (float64, []byte, error) {
+	if len(payload) < 1 {
 		return 0, nil, errors.New("opcua: short variant")
 	}
-	vt := b[0]
-	b = b[1:]
+	vt := payload[0]
+	payload = payload[1:]
 	switch vt {
 	case uasVSBoolean:
-		if len(b) < 1 {
+		if len(payload) < 1 {
 			return 0, nil, errors.New("opcua: short bool")
 		}
-		f := 0.0
-		if b[0] != 0 {
-			f = 1
+		number := 0.0
+		if payload[0] != 0 {
+			number = 1
 		}
-		return f, b[1:], nil
+		return number, payload[1:], nil
 	case uasVSByte:
-		if len(b) < 1 {
+		if len(payload) < 1 {
 			return 0, nil, errors.New("opcua: short byte")
 		}
-		return float64(b[0]), b[1:], nil
+		return float64(payload[0]), payload[1:], nil
 	case uasVSInt16:
-		if len(b) < 2 {
+		if len(payload) < 2 {
 			return 0, nil, errors.New("opcua: short int16")
 		}
-		return float64(int16(binary.BigEndian.Uint16(b))), b[2:], nil
+		return float64(int16(binary.BigEndian.Uint16(payload))), payload[2:], nil
 	case uasVSUInt16:
-		if len(b) < 2 {
+		if len(payload) < 2 {
 			return 0, nil, errors.New("opcua: short uint16")
 		}
-		return float64(binary.BigEndian.Uint16(b)), b[2:], nil
+		return float64(binary.BigEndian.Uint16(payload)), payload[2:], nil
 	case uasVSInt32:
-		if len(b) < 4 {
+		if len(payload) < 4 {
 			return 0, nil, errors.New("opcua: short int32")
 		}
-		return float64(int32(binary.BigEndian.Uint32(b))), b[4:], nil
+		return float64(int32(binary.BigEndian.Uint32(payload))), payload[4:], nil
 	case uasVSUInt32:
-		if len(b) < 4 {
+		if len(payload) < 4 {
 			return 0, nil, errors.New("opcua: short uint32")
 		}
-		return float64(binary.BigEndian.Uint32(b)), b[4:], nil
+		return float64(binary.BigEndian.Uint32(payload)), payload[4:], nil
 	case uasVSInt64:
-		if len(b) < 8 {
+		if len(payload) < 8 {
 			return 0, nil, errors.New("opcua: short int64")
 		}
-		return float64(int64(binary.BigEndian.Uint64(b))), b[8:], nil
+		return float64(int64(binary.BigEndian.Uint64(payload))), payload[8:], nil
 	case uasVSFloat:
-		if len(b) < 4 {
+		if len(payload) < 4 {
 			return 0, nil, errors.New("opcua: short float32")
 		}
-		return float64(math.Float32frombits(binary.BigEndian.Uint32(b))), b[4:], nil
+		return float64(math.Float32frombits(binary.BigEndian.Uint32(payload))), payload[4:], nil
 	case uasVSDouble:
-		if len(b) < 8 {
+		if len(payload) < 8 {
 			return 0, nil, errors.New("opcua: short float64")
 		}
-		return math.Float64frombits(binary.BigEndian.Uint64(b)), b[8:], nil
+		return math.Float64frombits(binary.BigEndian.Uint64(payload)), payload[8:], nil
 	default:
 		return 0, nil, fmt.Errorf("opcua: unsupported variant type 0x%02x", vt)
 	}
@@ -233,10 +233,10 @@ func buildReadRequest(nodes []string) ([]byte, error) {
 	out = append(out, 0) // 结点编码位 0
 	out = append(out, 0, 0, 0, 0)
 	out = append(out, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF) // 空时间戳
-	var n int32 = int32(len(nodes))
-	out = binary.BigEndian.AppendUint32(out, uint32(n))
-	for _, s := range nodes {
-		nid, err := parseOpcuaNodeID(s)
+	var count int32 = int32(len(nodes))
+	out = binary.BigEndian.AppendUint32(out, uint32(count))
+	for _, value := range nodes {
+		nid, err := parseOpcuaNodeID(value)
 		if err != nil {
 			return nil, err
 		}
@@ -248,39 +248,39 @@ func buildReadRequest(nodes []string) ([]byte, error) {
 }
 
 // buildWriteRequest 构造 Write 服务请求体。
-func buildWriteRequest(node string, v float64) ([]byte, error) {
+func buildWriteRequest(node string, count float64) ([]byte, error) {
 	nid, err := parseOpcuaNodeID(node)
 	if err != nil {
 		return nil, err
 	}
 	out := []byte{0, 0, 0, 0, 0}
 	out = append(out, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF)
-	var n int32 = 1
-	out = binary.BigEndian.AppendUint32(out, uint32(n))
+	var count2 int32 = 1
+	out = binary.BigEndian.AppendUint32(out, uint32(count2))
 	out = append(out, encodeNodeId(nid)...)
 	out = append(out, 0x00)                   // 索引范围
 	out = append(out, 0x00, 0x00, 0x00, 0x00) // attributeId = Value
 	var sn int32 = 1
 	out = binary.BigEndian.AppendUint32(out, uint32(sn))
-	out = append(out, encodeVariant(v)...)
+	out = append(out, encodeVariant(count)...)
 	return out, nil
 }
 
 // parseStatusResults 解析结果状态码列表。
-func parseStatusResults(b []byte) ([]uint32, error) {
-	if len(b) < 4 {
+func parseStatusResults(payload []byte) ([]uint32, error) {
+	if len(payload) < 4 {
 		return nil, errors.New("opcua: short results header")
 	}
-	n := int(binary.BigEndian.Uint32(b[:4]))
-	if n < 0 || n > 4096 || len(b) < 4+4*n {
+	value := int(binary.BigEndian.Uint32(payload[:4]))
+	if value < 0 || value > 4096 || len(payload) < 4+4*value {
 		return nil, errors.New("opcua: bad results count")
 	}
-	out := make([]uint32, n)
-	for i := 0; i < n; i++ {
-		out[i] = binary.BigEndian.Uint32(b[4+4*i : 8+4*i])
+	out := make([]uint32, value)
+	for i := 0; i < value; i++ {
+		out[i] = binary.BigEndian.Uint32(payload[4+4*i : 8+4*i])
 	}
 	return out, nil
 }
 
 // isGoodStatus 判断状态码是否为 Good（含 Uncertain 高位区分）。
-func isGoodStatus(s uint32) bool { return s>>30 == 0 }
+func isGoodStatus(count uint32) bool { return count>>30 == 0 }

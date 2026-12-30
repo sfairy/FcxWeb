@@ -11,49 +11,49 @@ import (
 // encodeValueWithOptions 按数据类型与字序把值编码为字节。
 func encodeValueWithOptions(value string, dataType, wordOrder, bytePosition string) []byte {
 	dataType = finsEngineeringDataType(dataType)
-	f, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	number, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
 	switch dataType {
 	case "bool":
-		if f != 0 {
+		if number != 0 {
 			return []byte{1}
 		}
 		return []byte{0}
 	case "int16", "uint16":
 		out := make([]byte, 2)
-		binary.BigEndian.PutUint16(out, uint16(int16(f)))
+		binary.BigEndian.PutUint16(out, uint16(int16(number)))
 		if normalizeWordOrder(wordOrder) == "low" {
 			return []byte{out[1], out[0]}
 		}
 		return out
 	case "int32", "uint32":
 		out := make([]byte, 4)
-		putWords32(out, int32(f), wordOrder)
+		putWords32(out, int32(number), wordOrder)
 		return out
 	case "int64", "uint64":
 		out := make([]byte, 8)
-		putWords64(out, int64(f), wordOrder)
+		putWords64(out, int64(number), wordOrder)
 		return out
 	case "float32":
 		out := make([]byte, 4)
-		binary.BigEndian.PutUint32(out, math.Float32bits(float32(f)))
+		binary.BigEndian.PutUint32(out, math.Float32bits(float32(number)))
 		return out
 	case "float64":
 		out := make([]byte, 8)
-		binary.BigEndian.PutUint64(out, math.Float64bits(f))
+		binary.BigEndian.PutUint64(out, math.Float64bits(number))
 		return out
 	case "string":
 		return []byte(strings.TrimSpace(value))
 	}
 	out := make([]byte, 2)
-	binary.BigEndian.PutUint16(out, uint16(int16(f)))
+	binary.BigEndian.PutUint16(out, uint16(int16(number)))
 	return out
 }
 
 // normalizeFinsAlarmValue 归一化报警值：解析失败按 0 处理。
 func normalizeFinsAlarmValue(value string) float64 {
-	f, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	number, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
 	if err != nil {
 		return 0
 	}
-	return f
+	return number
 }

@@ -12,17 +12,17 @@ import (
 )
 
 // addAssetPath 向资产路径清单追加路径（去重、统一斜杠）
-func addAssetPath(paths *[]string, p string) {
-	p = strings.TrimSpace(filepath.ToSlash(p))
-	if p == "" {
+func addAssetPath(paths *[]string, text string) {
+	text = strings.TrimSpace(filepath.ToSlash(text))
+	if text == "" {
 		return
 	}
 	for _, exist := range *paths {
-		if exist == p {
+		if exist == text {
 			return
 		}
 	}
-	*paths = append(*paths, p)
+	*paths = append(*paths, text)
 }
 
 // buildCanvasSection 构建 LVGL 运行时画布段：{width,height,bg_color,objects:[...]}
@@ -42,16 +42,16 @@ func buildCanvasSection(canvas map[string]interface{}) map[string]interface{} {
 // buildShapesSection 构建 LVGL 运行时形状段：按 type 分组统计图形对象
 func buildShapesSection(objects []interface{}) map[string]int {
 	section := make(map[string]int)
-	for _, o := range objects {
-		m, ok := o.(map[string]interface{})
+	for _, value := range objects {
+		mapping, ok := value.(map[string]interface{})
 		if !ok {
 			continue
 		}
-		t, _ := m["type"].(string)
-		if t == "" {
-			t = "unknown"
+		text, _ := mapping["type"].(string)
+		if text == "" {
+			text = "unknown"
 		}
-		section[t]++
+		section[text]++
 	}
 	return section
 }
@@ -61,8 +61,8 @@ func collectAssetPathsFromText(text string) []string {
 	re := regexp.MustCompile(`(?:/)?(?:assets|static)/[A-Za-z0-9_./\u4e00-\u9fa5-]+`)
 	hits := re.FindAllString(text, -1)
 	paths := make([]string, 0, len(hits))
-	for _, h := range hits {
-		addAssetPath(&paths, h)
+	for _, value := range hits {
+		addAssetPath(&paths, value)
 	}
 	return paths
 }
@@ -73,19 +73,19 @@ func collectLVGLRuntimeAssetsFromJSONText(text string) []string {
 	if err := json.Unmarshal([]byte(text), &doc); err != nil {
 		return collectAssetPathsFromText(text)
 	}
-	b, _ := json.Marshal(doc)
-	return collectAssetPathsFromText(string(b))
+	payload, _ := json.Marshal(doc)
+	return collectAssetPathsFromText(string(payload))
 }
 
 // redirectToCasServer 重定向到 CAS 单点登录服务器（service 为回调地址）
-func redirectToCasServer(w http.ResponseWriter, r *http.Request, casServer, service string) {
-	u, err := url.Parse(strings.TrimSuffix(casServer, "/") + "/login")
+func redirectToCasServer(writer http.ResponseWriter, request *http.Request, casServer, service string) {
+	value, err := url.Parse(strings.TrimSuffix(casServer, "/") + "/login")
 	if err != nil {
-		http.Error(w, "CAS 服务地址非法", http.StatusBadRequest)
+		http.Error(writer, "CAS 服务地址非法", http.StatusBadRequest)
 		return
 	}
-	q := u.Query()
-	q.Set("service", service)
-	u.RawQuery = q.Encode()
-	http.Redirect(w, r, u.String(), http.StatusFound)
+	value2 := value.Query()
+	value2.Set("service", service)
+	value.RawQuery = value2.Encode()
+	http.Redirect(writer, request, value.String(), http.StatusFound)
 }

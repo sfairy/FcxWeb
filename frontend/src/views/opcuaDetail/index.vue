@@ -102,7 +102,7 @@
                             <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
                               <a-button type="primary" htmlType="submit">
                                 {{ $t("dataModel.add") }}</a-button>
-                                <a-button style="margin-left: 8px" @click="(event347) => (onBlackCLK())">
+                                <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
                                   {{ $t("dataModel.back") }}</a-button>
                                 </a-form-item>
                               </a-form>
@@ -110,14 +110,10 @@
                           </a-card>
 </template>
 
-<script>import * as module_266 from "@/api/services/52ae.js";
-import * as module_267 from "@/api/services/8448.js";
-import * as module_268 from "@/constants/modules/456a.js";
-import * as module_270 from "@/utils/modules/2877.js";
-import * as __inline_52ae from "@/api/services/52ae.js";
-import * as __inline_8448 from "@/api/services/8448.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_5a35 from "@/constants/modules/5a35.js";
+<script>import * as snmpApi from "@/api/services/snmpApi.js";
+import * as opcuaApi from "@/api/services/opcuaApi.js";
+import * as displayModelApi from "@/api/services/displayModelApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "OPCUAModelDetail",
   data: function () {
@@ -149,104 +145,104 @@ export default {
   methods: {
     getConfigurationModel: function () {
       this.configurationModel = [];
-      var vm281 = this;
-      module_268.p({
+      var componentInstance = this;
+      displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (param283) {
-        var record284 = {};
-        if (null != param283.data.list) {
-          for (var local285 = 0; local285 < param283.data.list.length; local285++) {
-            record284.name = param283.data.list[local285].name;
-            record284.description = param283.data.list[local285].description;
-            record284.uuid = param283.data.list[local285].displayUid;
-            vm281.configurationModel.push(record284);
-            record284 = {};
+      }).then(function (response) {
+        var resultRecord = {};
+        if (null != response.data.list) {
+          for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+            resultRecord.name = response.data.list[numericValue].name;
+            resultRecord.description = response.data.list[numericValue].description;
+            resultRecord.uuid = response.data.list[numericValue].displayUid;
+            componentInstance.configurationModel.push(resultRecord);
+            resultRecord = {};
           }
         }
       });
     },
-    GetDisplayPage: function (param289) {
-      var record290 = {
-          muid: param289
+    GetDisplayPage: function (itemValue) {
+      var muidRecord = {
+          muid: itemValue
         },
-        vm291 = this;
-      module_268.q(record290).then(function (param295) {
-        if (vm291.displayPageList = [], param295.data.code == 0) {
-          var local296 = param295.data.layer;
-          if (!Array.isArray(local296)) local296 = [];
-          if (local296.length > 0) for (var local297 = 0; local297 < local296.length; local297++) {
-            var record298 = {};
-            record298.label = local296[local297].PageName;
-            record298.value = local296[local297].PageId;
-            record298.pageType = local296[local297].PageType;
-            record298.pageModelUuid = local296[local297].modelId;
-            vm291.displayPageList.push(record298);
+        componentInstance2 = this;
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response2) {
+        if (componentInstance2.displayPageList = [], response2.data.code == 0) {
+          var layerValue = response2.data.layer;
+          if (!Array.isArray(layerValue)) layerValue = [];
+          if (layerValue.length > 0) for (var numericValue2 = 0; numericValue2 < layerValue.length; numericValue2++) {
+            var resultRecord2 = {};
+            resultRecord2.label = layerValue[numericValue2].PageName;
+            resultRecord2.value = layerValue[numericValue2].PageId;
+            resultRecord2.pageType = layerValue[numericValue2].PageType;
+            resultRecord2.pageModelUuid = layerValue[numericValue2].modelId;
+            componentInstance2.displayPageList.push(resultRecord2);
           }
         }
       });
     },
     getSingleModelDetail: function () {
-      var vm303 = this,
-        record304 = {
+      var componentInstance3 = this,
+        uuidRecord = {
           uuid: this.$route.params.uid
         };
       this.messageShowLoad = true;
-      module_266.c(record304).then(function (param307) {
-        vm303.GetDisplayPage(param307.data.data.configUid);
-        vm303.messageShowLoad = false;
-        vm303.modbusConnectType = param307.data.data.modbusConnectType;
-        vm303.form.setFieldsValue({
-          name: param307.data.data.name,
-          dec: param307.data.data.dec,
-          configurationModel: param307.data.data.configUid,
-          configurationPageUUID: param307.data.data.PageUUID,
-          gatherNumber: String(param307.data.data.gatherNumber == null ? "" : param307.data.data.gatherNumber),
-          opcuaConnectType: String(param307.data.data.OPCUAConnectType == null ? "" : param307.data.data.OPCUAConnectType),
-          SecurityPolicy: String(param307.data.data.OPCUASecurityPolicies == null ? "" : param307.data.data.OPCUASecurityPolicies),
-          SecurityModes: String(param307.data.data.OPCUASecurityModes == null ? "" : param307.data.data.OPCUASecurityModes),
-          Authentication: String(param307.data.data.OPCUAAuthModes == null ? "" : param307.data.data.OPCUAAuthModes)
+      snmpApi.snmpmodelget(uuidRecord).then(function (response3) {
+        componentInstance3.GetDisplayPage(response3.data.data.configUid);
+        componentInstance3.messageShowLoad = false;
+        componentInstance3.modbusConnectType = response3.data.data.modbusConnectType;
+        componentInstance3.form.setFieldsValue({
+          name: response3.data.data.name,
+          dec: response3.data.data.dec,
+          configurationModel: response3.data.data.configUid,
+          configurationPageUUID: response3.data.data.PageUUID,
+          gatherNumber: String(response3.data.data.gatherNumber == null ? "" : response3.data.data.gatherNumber),
+          opcuaConnectType: String(response3.data.data.OPCUAConnectType == null ? "" : response3.data.data.OPCUAConnectType),
+          SecurityPolicy: String(response3.data.data.OPCUASecurityPolicies == null ? "" : response3.data.data.OPCUASecurityPolicies),
+          SecurityModes: String(response3.data.data.OPCUASecurityModes == null ? "" : response3.data.data.OPCUASecurityModes),
+          Authentication: String(response3.data.data.OPCUAAuthModes == null ? "" : response3.data.data.OPCUAAuthModes)
         });
-        vm303.Authentication = param307.data.data.OPCUAAuthModes;
+        componentInstance3.Authentication = response3.data.data.OPCUAAuthModes;
         setTimeout(function () {
-          param307.data.data.OPCUAAuthModes == 2 ? vm303.form.setFieldsValue({
-            AuthenticationUser: param307.data.data.OPCUAConnectUserName,
-            AuthenticationPassword: param307.data.data.OPCUAConnectPassword
-          }) : param307.data.data.OPCUAAuthModes == 3 && vm303.form.setFieldsValue({
-            CertificatePath: param307.data.data.OPCUACertificatePath,
-            CertificatePrivateKey: param307.data.data.OPCUAPrivateKeyPath
+          response3.data.data.OPCUAAuthModes == 2 ? componentInstance3.form.setFieldsValue({
+            AuthenticationUser: response3.data.data.OPCUAConnectUserName,
+            AuthenticationPassword: response3.data.data.OPCUAConnectPassword
+          }) : response3.data.data.OPCUAAuthModes == 3 && componentInstance3.form.setFieldsValue({
+            CertificatePath: response3.data.data.OPCUACertificatePath,
+            CertificatePrivateKey: response3.data.data.OPCUAPrivateKeyPath
           });
         }, 500);
       });
     },
-    onSubmit: function (param309) {
-      var vm310 = this;
-      param309.preventDefault();
-      var vm311 = this;
-      this.form.validateFields(function (param315) {
-        if (!param315) {
-          vm310.messageShowLoad = true;
-          var record316 = {
-            uuid: vm310.$route.params.uid,
+    onSubmit: function (event) {
+      var componentInstance4 = this;
+      event.preventDefault();
+      var componentInstance5 = this;
+      this.form.validateFields(function (currentValue) {
+        if (!currentValue) {
+          componentInstance4.messageShowLoad = true;
+          var uuidRecord2 = {
+            uuid: componentInstance4.$route.params.uid,
             data: {
-              name: vm310.form.getFieldValue("name"),
-              dec: vm310.form.getFieldValue("dec"),
-              configUid: vm310.form.getFieldValue("configurationModel"),
-              PageUUID: vm310.form.getFieldValue("configurationPageUUID"),
+              name: componentInstance4.form.getFieldValue("name"),
+              dec: componentInstance4.form.getFieldValue("dec"),
+              configUid: componentInstance4.form.getFieldValue("configurationModel"),
+              PageUUID: componentInstance4.form.getFieldValue("configurationPageUUID"),
               type: 3,
-              gatherNumber: parseInt(vm310.form.getFieldValue("gatherNumber")),
-              OPCUAConnectType: parseInt(vm310.form.getFieldValue("opcuaConnectType")),
-              OPCUASecurityPolicies: parseInt(vm310.form.getFieldValue("SecurityPolicy")),
-              OPCUASecurityModes: parseInt(vm310.form.getFieldValue("SecurityModes")),
-              OPCUAAuthModes: parseInt(vm310.form.getFieldValue("Authentication"))
+              gatherNumber: parseInt(componentInstance4.form.getFieldValue("gatherNumber")),
+              OPCUAConnectType: parseInt(componentInstance4.form.getFieldValue("opcuaConnectType")),
+              OPCUASecurityPolicies: parseInt(componentInstance4.form.getFieldValue("SecurityPolicy")),
+              OPCUASecurityModes: parseInt(componentInstance4.form.getFieldValue("SecurityModes")),
+              OPCUAAuthModes: parseInt(componentInstance4.form.getFieldValue("Authentication"))
             }
           };
-          record316.data.OPCUAAuthModes == 2 ? (record316.data.OPCUAConnectUserName = vm310.form.getFieldValue("AuthenticationUser"), record316.data.OPCUAConnectPassword = vm310.form.getFieldValue("AuthenticationPassword")) : record316.data.OPCUAAuthModes == 3 && (record316.data.OPCUACertificatePath = vm310.form.getFieldValue("CertificatePath"), record316.data.OPCUAPrivateKeyPath = vm310.form.getFieldValue("CertificatePrivateKey"));
-          module_267.c(record316).then(function (param319) {
-            vm311.messageShowLoad = false;
-            param319.data.code == 200 ? vm311.$message.success(vm311.$t("dataModel.editSuccess"), 3) : vm311.$message.error(vm311.$t("dataModel.editFailed"), 3);
+          uuidRecord2.data.OPCUAAuthModes == 2 ? (uuidRecord2.data.OPCUAConnectUserName = componentInstance4.form.getFieldValue("AuthenticationUser"), uuidRecord2.data.OPCUAConnectPassword = componentInstance4.form.getFieldValue("AuthenticationPassword")) : uuidRecord2.data.OPCUAAuthModes == 3 && (uuidRecord2.data.OPCUACertificatePath = componentInstance4.form.getFieldValue("CertificatePath"), uuidRecord2.data.OPCUAPrivateKeyPath = componentInstance4.form.getFieldValue("CertificatePrivateKey"));
+          opcuaApi.opcuaModelEdit(uuidRecord2).then(function (response4) {
+            componentInstance5.messageShowLoad = false;
+            response4.data.code == 200 ? componentInstance5.$message.success(componentInstance5.$t("dataModel.editSuccess"), 3) : componentInstance5.$message.error(componentInstance5.$t("dataModel.editFailed"), 3);
           }).catch(function () {
-            vm311.messageShowLoad = false;
-            vm311.$message.error(vm311.$t("loginPage.serverError"), 3);
+            componentInstance5.messageShowLoad = false;
+            componentInstance5.$message.error(componentInstance5.$t("loginPage.serverError"), 3);
           });
         }
       });
@@ -254,20 +250,20 @@ export default {
     onBlackCLK: function () {
       this.$router.push("/DeviceModel/OPCUAModel");
     },
-    handleSelectChange: function (param321) {
-      this.modbusConnectType = param321;
+    handleSelectChange: function (fieldValue) {
+      this.modbusConnectType = fieldValue;
     },
-    handleConnectionSelectChange: function (param323) {
-      this.OPCUAConnectType = param323;
+    handleConnectionSelectChange: function (entryValue) {
+      this.OPCUAConnectType = entryValue;
     },
-    handleSecurityModesChange: function (param325) {
-      this.SecurityModes = param325;
+    handleSecurityModesChange: function (dataValue) {
+      this.SecurityModes = dataValue;
     },
-    handleSecurityPolicyChange: function (param327) {
-      this.SecurityPolicy = param327;
+    handleSecurityPolicyChange: function (optionValue) {
+      this.SecurityPolicy = optionValue;
     },
-    handleAuthenticationChange: function (param329) {
-      this.Authentication = param329;
+    handleAuthenticationChange: function (inputValue) {
+      this.Authentication = inputValue;
     }
   }
 };</script>

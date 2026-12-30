@@ -26,10 +26,10 @@ func MakeSystemDataPthread() {
 }
 
 // parseFloatSafe 解析浮点，失败返回 0。
-func parseFloatSafe(s string) float64 {
-	v, err := strconv.ParseFloat(s, 64)
+func parseFloatSafe(text string) float64 {
+	number, err := strconv.ParseFloat(text, 64)
 	if err != nil {
 		return 0
 	}
-	return v
+	return number
 }

@@ -92,8 +92,8 @@ func ModbusTcpServerHandler(conn net.Conn) {
 func readFull(conn net.Conn, buf []byte) (int, error) {
 	read := 0
 	for read < len(buf) {
-		n, err := conn.Read(buf[read:])
-		read += n
+		value, err := conn.Read(buf[read:])
+		read += value
 		if err != nil {
 			return read, err
 		}

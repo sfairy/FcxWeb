@@ -10,8 +10,8 @@ var (
 )
 
 // SetStatusProvider 注册冗余状态提供者。传 nil 表示清除注册。
-func SetStatusProvider(p StatusProvider) {
-	statusProvider = p
+func SetStatusProvider(statusProvider2 StatusProvider) {
+	statusProvider = statusProvider2
 }
 
 // CurrentStatusProvider 返回当前节点是否处于活动状态。

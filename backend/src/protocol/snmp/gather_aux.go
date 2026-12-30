@@ -26,11 +26,11 @@ import (
 // 返回新建索引；points 为空时返回空 map。
 func indexSNMPPoints(points []*SnmpPoint) map[string]int {
 	idx := make(map[string]int, len(points))
-	for i, p := range points {
-		if p == nil {
+	for i, value := range points {
+		if value == nil {
 			continue
 		}
-		oid := normalizedSNMPOID(p.OID)
+		oid := normalizedSNMPOID(value.OID)
 		if oid == "" {
 			continue
 		}
@@ -61,53 +61,53 @@ func resetSnmpChan() {
 
 // snmpEngineeringValue 按点位的转换表达式把原始 OID 值换算为工程量。
 // 支持线性表达式 "a+b*x"（b、a 可为小数），表达式为空或非法时原样返回原始值。
-func snmpEngineeringValue(p *SnmpPoint, raw string) string {
-	if p == nil || p.Point == nil {
+func snmpEngineeringValue(snmpPoint *SnmpPoint, raw string) string {
+	if snmpPoint == nil || snmpPoint.Point == nil {
 		return raw
 	}
-	expr := strings.TrimSpace(p.Point.ConversionExpression)
+	expr := strings.TrimSpace(snmpPoint.Point.ConversionExpression)
 	if expr == "" {
 		return raw
 	}
-	x, err := strconv.ParseFloat(strings.TrimSpace(raw), 64)
+	number, err := strconv.ParseFloat(strings.TrimSpace(raw), 64)
 	if err != nil {
 		return raw
 	}
-	a, b, ok := parseLinearExpression(expr)
+	value, value2, ok := parseLinearExpression(expr)
 	if !ok {
 		return raw
 	}
-	return strconv.FormatFloat(a+b*x, 'f', -1, 64)
+	return strconv.FormatFloat(value+value2*number, 'f', -1, 64)
 }
 
 // parseLinearExpression 解析 "a+b*x" 形式的线性表达式，返回系数 a、b。
 // 仅接受 "+"/"-" 两个二元项的简单线性式，无法解析时返回 false。
 func parseLinearExpression(expr string) (float64, float64, bool) {
-	e := strings.ReplaceAll(strings.TrimSpace(expr), " ", "")
-	if e == "" {
+	text := strings.ReplaceAll(strings.TrimSpace(expr), " ", "")
+	if text == "" {
 		return 0, 0, false
 	}
 	// 拆出系数项（含 *）与常数项
 	constant := float64(0)
 	slope := float64(0)
 	foundSlope := false
-	for _, term := range strings.Split(e, "+") {
+	for _, term := range strings.Split(text, "+") {
 		// strings.Split 不会处理 "-x"，此处按符号再切一次
 		for _, sub := range splitSignedTerms(term) {
 			if !strings.Contains(sub, "*") {
-				v, err := strconv.ParseFloat(sub, 64)
+				number, err := strconv.ParseFloat(sub, 64)
 				if err != nil {
 					return 0, 0, false
 				}
-				constant += v
+				constant += number
 				continue
 			}
 			parts := strings.SplitN(sub, "*", 2)
-			k, err := strconv.ParseFloat(strings.TrimSuffix(parts[0], "*"), 64)
+			number2, err := strconv.ParseFloat(strings.TrimSuffix(parts[0], "*"), 64)
 			if err != nil {
 				return 0, 0, false
 			}
-			slope += k
+			slope += number2
 			foundSlope = true
 		}
 	}
@@ -137,11 +137,11 @@ func snmpReconnectDelay(failedTimes int) time.Duration {
 	if failedTimes <= 0 {
 		return gatherTick
 	}
-	d := time.Duration(failedTimes) * snmpReconnectStep
-	if d > snmpMaxReconnectDelay {
+	value := time.Duration(failedTimes) * snmpReconnectStep
+	if value > snmpMaxReconnectDelay {
 		return snmpMaxReconnectDelay
 	}
-	return d
+	return value
 }
 
 // SNMP 重连退避参数。
@@ -156,19 +156,19 @@ const (
 var snmpGlobalCtl *SnmpCtl
 
 // reset 复位控制器运行时状态（保留点表结构，清空值与历史缓存）。
-func (c *SnmpCtl) reset() {
-	if c == nil {
+func (snmpCtl *SnmpCtl) reset() {
+	if snmpCtl == nil {
 		return
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	for _, p := range c.points {
-		if p == nil {
+	snmpCtl.mu.Lock()
+	defer snmpCtl.mu.Unlock()
+	for _, value := range snmpCtl.points {
+		if value == nil {
 			continue
 		}
-		p.LastValue = ""
-		p.AlarmActive = false
+		value.LastValue = ""
+		value.AlarmActive = false
 	}
-	c.history = map[string][]string{}
-	c.nextReq = 0
+	snmpCtl.history = map[string][]string{}
+	snmpCtl.nextReq = 0
 }

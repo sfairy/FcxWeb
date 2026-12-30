@@ -15,90 +15,90 @@ type DLT645DeviceModelController struct {
 }
 
 // ModelDataAdd 新增 DLT645 点位数据
-func (c *DLT645DeviceModelController) ModelDataAdd() {
-	var m models.Dlt645DevicesDataModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (dLT645DeviceModelController *DLT645DeviceModelController) ModelDataAdd() {
+	var dlt645DevicesDataModel models.Dlt645DevicesDataModel
+	if err := json.Unmarshal(dLT645DeviceModelController.Ctx.Input.RequestBody, &dlt645DevicesDataModel); err != nil {
+		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	m.ID = 0
-	if err := m.Create(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	dlt645DevicesDataModel.ID = 0
+	if err := dlt645DevicesDataModel.Create(); err != nil {
+		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": m}
-	c.ServeJSON()
+	dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": dlt645DevicesDataModel}
+	dLT645DeviceModelController.ServeJSON()
 }
 
 // ModelDataDel 删除 DLT645 点位数据
-func (c *DLT645DeviceModelController) ModelDataDel() {
-	id := c.GetString("id")
+func (dLT645DeviceModelController *DLT645DeviceModelController) ModelDataDel() {
+	id := dLT645DeviceModelController.GetString("id")
 	if id == "" {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
-		c.ServeJSON()
+		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
+		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	m, err := models.FindDlt645DevicesDataModelByID(id)
+	value, err := models.FindDlt645DevicesDataModelByID(id)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	if err := m.Delete(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := value.Delete(); err != nil {
+		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	dLT645DeviceModelController.ServeJSON()
 }
 
 // ModelDataEdit 编辑 DLT645 点位数据
-func (c *DLT645DeviceModelController) ModelDataEdit() {
-	var m models.Dlt645DevicesDataModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (dLT645DeviceModelController *DLT645DeviceModelController) ModelDataEdit() {
+	var dlt645DevicesDataModel models.Dlt645DevicesDataModel
+	if err := json.Unmarshal(dLT645DeviceModelController.Ctx.Input.RequestBody, &dlt645DevicesDataModel); err != nil {
+		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	old, err := models.FindDlt645DevicesDataModelByID(c.GetString("id"))
+	old, err := models.FindDlt645DevicesDataModelByID(dLT645DeviceModelController.GetString("id"))
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	m.ID = old.ID
-	if err := m.Update(); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	dlt645DevicesDataModel.ID = old.ID
+	if err := dlt645DevicesDataModel.Update(); err != nil {
+		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	dLT645DeviceModelController.ServeJSON()
 }
 
 // ModelDataList 分页查询 DLT645 点位数据列表
-func (c *DLT645DeviceModelController) ModelDataList() {
-	page, _ := c.GetInt("page", 1)
-	size, _ := c.GetInt("size", 20)
+func (dLT645DeviceModelController *DLT645DeviceModelController) ModelDataList() {
+	page, _ := dLT645DeviceModelController.GetInt("page", 1)
+	size, _ := dLT645DeviceModelController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if v := c.GetString("name"); v != "" {
-		filters["name"] = "~" + v
+	if value := dLT645DeviceModelController.GetString("name"); value != "" {
+		filters["name"] = "~" + value
 	}
-	if v := c.GetString("uuid"); v != "" {
-		filters["uuid"] = v
+	if value2 := dLT645DeviceModelController.GetString("uuid"); value2 != "" {
+		filters["uuid"] = value2
 	}
-	if v := c.GetString("muid"); v != "" {
-		filters["muid"] = v
+	if value3 := dLT645DeviceModelController.GetString("muid"); value3 != "" {
+		filters["muid"] = value3
 	}
 	list, total, err := models.ListDlt645DevicesDataModel(page, size, filters)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		dLT645DeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
-	c.ServeJSON()
+	dLT645DeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	dLT645DeviceModelController.ServeJSON()
 }

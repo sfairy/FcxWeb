@@ -33,8 +33,8 @@ func upstreamBacnetClient() (*bacip.Client, error) {
 					continue
 				}
 				if as, err := it.Addrs(); err == nil {
-					for _, a := range as {
-						if ipn, ok := a.(*net.IPNet); ok && ipn.IP.To4() != nil {
+					for _, value := range as {
+						if ipn, ok := value.(*net.IPNet); ok && ipn.IP.To4() != nil {
 							iface = it.Name
 							break
 						}
@@ -49,13 +49,13 @@ func upstreamBacnetClient() (*bacip.Client, error) {
 	if iface == "" {
 		iface = "lo0"
 	}
-	c, err := bacip.NewClient(iface, 0)
+	value2, err := bacip.NewClient(iface, 0)
 	if err != nil {
 		return nil, err
 	}
-	upstreamBacnet.client = c
+	upstreamBacnet.client = value2
 	upstreamBacnet.iface = iface
-	return c, nil
+	return value2, nil
 }
 
 func upstreamBacnetDevice(dev *BacnetDeviceInfo) (bacnet.Device, error) {
@@ -73,23 +73,23 @@ func upstreamBacnetDevice(dev *BacnetDeviceInfo) (bacnet.Device, error) {
 }
 
 // upstreamReadPresentValue 通过上游 BACnet 客户端读取 Present_Value。
-func upstreamReadPresentValue(dev *BacnetDeviceInfo, p BacnetPoint) (float64, error) {
-	c, err := upstreamBacnetClient()
+func upstreamReadPresentValue(dev *BacnetDeviceInfo, bacnetPoint BacnetPoint) (float64, error) {
+	value, err := upstreamBacnetClient()
 	if err != nil {
 		return 0, err
 	}
-	d, err := upstreamBacnetDevice(dev)
+	value2, err := upstreamBacnetDevice(dev)
 	if err != nil {
 		return 0, err
 	}
-	prop := bacnet.PropertyIdentifier{Type: bacnet.PropertyType(p.Prop)}
-	if p.Prop == 0 {
+	prop := bacnet.PropertyIdentifier{Type: bacnet.PropertyType(bacnetPoint.Prop)}
+	if bacnetPoint.Prop == 0 {
 		prop.Type = bacnet.PresentValue
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
-	val, err := c.ReadProperty(ctx, d, bacip.ReadProperty{
-		ObjectID: bacnet.ObjectID{Type: bacnet.ObjectType(p.Object), Instance: bacnet.ObjectInstance(p.Instance)},
+	val, err := value.ReadProperty(ctx, value2, bacip.ReadProperty{
+		ObjectID: bacnet.ObjectID{Type: bacnet.ObjectType(bacnetPoint.Object), Instance: bacnet.ObjectInstance(bacnetPoint.Instance)},
 		Property: prop,
 	})
 	if err != nil {
@@ -99,46 +99,46 @@ func upstreamReadPresentValue(dev *BacnetDeviceInfo, p BacnetPoint) (float64, er
 }
 
 // upstreamWritePresentValue 通过上游 BACnet 客户端写入 Present_Value。
-func upstreamWritePresentValue(dev *BacnetDeviceInfo, p BacnetPoint, v float64) error {
-	c, err := upstreamBacnetClient()
+func upstreamWritePresentValue(dev *BacnetDeviceInfo, bacnetPoint BacnetPoint, count float64) error {
+	value, err := upstreamBacnetClient()
 	if err != nil {
 		return err
 	}
-	d, err := upstreamBacnetDevice(dev)
+	value2, err := upstreamBacnetDevice(dev)
 	if err != nil {
 		return err
 	}
-	prop := bacnet.PropertyIdentifier{Type: bacnet.PropertyType(p.Prop)}
-	if p.Prop == 0 {
+	prop := bacnet.PropertyIdentifier{Type: bacnet.PropertyType(bacnetPoint.Prop)}
+	if bacnetPoint.Prop == 0 {
 		prop.Type = bacnet.PresentValue
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
-	return c.WriteProperty(ctx, d, bacip.WriteProperty{
-		ObjectID:      bacnet.ObjectID{Type: bacnet.ObjectType(p.Object), Instance: bacnet.ObjectInstance(p.Instance)},
+	return value.WriteProperty(ctx, value2, bacip.WriteProperty{
+		ObjectID:      bacnet.ObjectID{Type: bacnet.ObjectType(bacnetPoint.Object), Instance: bacnet.ObjectInstance(bacnetPoint.Instance)},
 		Property:      prop,
-		PropertyValue: bacnet.PropertyValue{Type: bacnet.TypeReal, Value: float32(v)},
+		PropertyValue: bacnet.PropertyValue{Type: bacnet.TypeReal, Value: float32(count)},
 	})
 }
 
 func bacnetValueToFloat(val interface{}) (float64, error) {
-	switch x := val.(type) {
+	switch value := val.(type) {
 	case float32:
-		return float64(x), nil
+		return float64(value), nil
 	case float64:
-		return x, nil
+		return value, nil
 	case uint16:
-		return float64(x), nil
+		return float64(value), nil
 	case uint32:
-		return float64(x), nil
+		return float64(value), nil
 	case int16:
-		return float64(x), nil
+		return float64(value), nil
 	case int32:
-		return float64(x), nil
+		return float64(value), nil
 	case uint8:
-		return float64(x), nil
+		return float64(value), nil
 	case bool:
-		if x {
+		if value {
 			return 1, nil
 		}
 		return 0, nil

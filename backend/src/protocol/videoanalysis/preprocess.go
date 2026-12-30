@@ -10,12 +10,12 @@ import (
 
 // letterboxFrame 将帧等比缩放并填充到 size×size，返回缩放参数。
 func letterboxFrame(img image.Image, size int) (image.Image, float64, int, int, int) {
-	b := img.Bounds()
-	if b.Dx() <= 0 || b.Dy() <= 0 || size <= 0 {
+	value := img.Bounds()
+	if value.Dx() <= 0 || value.Dy() <= 0 || size <= 0 {
 		return img, 1, 0, 0, 0
 	}
-	scale := minFloat(float64(size)/float64(b.Dx()), float64(size)/float64(b.Dy()))
-	nw, nh := int(float64(b.Dx())*scale), int(float64(b.Dy())*scale)
+	scale := minFloat(float64(size)/float64(value.Dx()), float64(size)/float64(value.Dy()))
+	nw, nh := int(float64(value.Dx())*scale), int(float64(value.Dy())*scale)
 	if nw <= 0 {
 		nw = 1
 	}
@@ -25,42 +25,42 @@ func letterboxFrame(img image.Image, size int) (image.Image, float64, int, int, 
 	padX, padY := (size-nw)/2, (size-nh)/2
 	out := image.NewRGBA(image.Rect(0, 0, size, size))
 	filled := color.RGBA{R: 114, G: 114, B: 114, A: 255}
-	for y := 0; y < size; y++ {
-		for x := 0; x < size; x++ {
-			out.Set(x, y, filled)
+	for number := 0; number < size; number++ {
+		for number2 := 0; number2 < size; number2++ {
+			out.Set(number2, number, filled)
 		}
 	}
-	for y := 0; y < nh; y++ {
-		for x := 0; x < nw; x++ {
-			out.Set(padX+x, padY+y, imgAt(img, b.Min.X+x, b.Min.Y+y))
+	for number3 := 0; number3 < nh; number3++ {
+		for number4 := 0; number4 < nw; number4++ {
+			out.Set(padX+number4, padY+number3, imgAt(img, value.Min.X+number4, value.Min.Y+number3))
 		}
 	}
 	return out, scale, padX, padY, nw
 }
 
 // imgAt 读取原图指定坐标颜色
-func imgAt(img image.Image, x, y int) color.Color { return img.At(x, y) }
+func imgAt(img image.Image, count, count2 int) color.Color { return img.At(count, count2) }
 
 // prepareFrameInput 按模型配置将帧预处理为输入结构。
-func prepareFrameInput(f FrameInput, cfg AnalysisConfig) *FrameInput {
-	if len(f.Data) == 0 {
+func prepareFrameInput(frameInput FrameInput, cfg AnalysisConfig) *FrameInput {
+	if len(frameInput.Data) == 0 {
 		return nil
 	}
 	size := cfg.InputSize
 	if size <= 0 {
 		size = DefaultInputSize
 	}
-	if f.Width <= 0 || f.Height <= 0 {
-		f.Width, f.Height = size, size
+	if frameInput.Width <= 0 || frameInput.Height <= 0 {
+		frameInput.Width, frameInput.Height = size, size
 	}
-	out := f
+	out := frameInput
 	out.Size = size * size
 	out.Channels = 3
 	out.Format = "NCHW"
 	if len(out.Data) < out.Size*out.Size*3 {
 		next := make([]byte, out.Size*out.Size*3)
 		for i := range next {
-			next[i] = f.Data[i%len(f.Data)]
+			next[i] = frameInput.Data[i%len(frameInput.Data)]
 		}
 		out.Data = next
 	}
@@ -68,31 +68,31 @@ func prepareFrameInput(f FrameInput, cfg AnalysisConfig) *FrameInput {
 }
 
 // prepareInputNCHW 将帧展平为 NCHW float32 张量（归一化到 0~1）。
-func prepareInputNCHW(f *FrameInput, spec TensorSpec) []float32 {
-	if f == nil || spec.Size <= 0 {
+func prepareInputNCHW(frameInput *FrameInput, spec TensorSpec) []float32 {
+	if frameInput == nil || spec.Size <= 0 {
 		return nil
 	}
-	n := spec.Size * spec.Size * spec.Channels
-	out := make([]float32, n)
-	src := f.Data
-	for i := 0; i < n; i++ {
-		var v byte
+	value := spec.Size * spec.Size * spec.Channels
+	out := make([]float32, value)
+	src := frameInput.Data
+	for i := 0; i < value; i++ {
+		var data byte
 		if i < len(src) {
-			v = src[i]
+			data = src[i]
 		}
-		out[i] = float32(v) / 255
+		out[i] = float32(data) / 255
 	}
 	return out
 }
 
 // prepareInputNHWCU8 将帧展平为 NHWC uint8 张量。
-func prepareInputNHWCU8(f *FrameInput, spec TensorSpec) []byte {
-	if f == nil || spec.Size <= 0 {
+func prepareInputNHWCU8(frameInput *FrameInput, spec TensorSpec) []byte {
+	if frameInput == nil || spec.Size <= 0 {
 		return nil
 	}
-	n := spec.Size * spec.Size * spec.Channels
-	out := make([]byte, n)
-	copy(out, f.Data)
+	value := spec.Size * spec.Size * spec.Channels
+	out := make([]byte, value)
+	copy(out, frameInput.Data)
 	return out
 }
 
@@ -106,13 +106,13 @@ func decodeYOLOOutput(tensor any, spec TensorSpec, classCount int) []Detection {
 		spec.Size = DefaultInputSize
 	}
 	var fs []float32
-	switch v := tensor.(type) {
+	switch value := tensor.(type) {
 	case []float32:
-		fs = v
+		fs = value
 	case []byte:
-		fs = make([]float32, len(v))
-		for i, b := range v {
-			fs[i] = float32(b)
+		fs = make([]float32, len(value))
+		for i, value2 := range value {
+			fs[i] = float32(value2)
 		}
 	default:
 		return nil
@@ -127,9 +127,9 @@ func decodeYOLOOutput(tensor any, spec TensorSpec, classCount int) []Detection {
 	}
 	candidates = append(candidates, 84, 85)
 	var channels, anchors int
-	for _, c := range candidates {
-		if c > 0 && len(fs)%c == 0 {
-			channels, anchors = c, len(fs)/c
+	for _, value3 := range candidates {
+		if value3 > 0 && len(fs)%value3 == 0 {
+			channels, anchors = value3, len(fs)/value3
 			break
 		}
 	}
@@ -138,58 +138,58 @@ func decodeYOLOOutput(tensor any, spec TensorSpec, classCount int) []Detection {
 	}
 	channelFirst := true
 	// 若通道数不是候选常见值且锚点较少，仍按通道优先解释（YOLOv8 默认布局）。
-	at := func(ch, a int) float32 {
+	at := func(ch, count int) float32 {
 		if channelFirst {
-			return fs[ch*anchors+a]
+			return fs[ch*anchors+count]
 		}
-		return fs[a*channels+ch]
+		return fs[count*channels+ch]
 	}
 	scale := float64(spec.Size)
 	dets := make([]Detection, 0, 64)
-	for a := 0; a < anchors; a++ {
-		cx, cy, w, h := float64(at(0, a)), float64(at(1, a)), float64(at(2, a)), float64(at(3, a))
-		if w <= 0 || h <= 0 {
+	for number := 0; number < anchors; number++ {
+		cx, cy, value4, value5 := float64(at(0, number)), float64(at(1, number)), float64(at(2, number)), float64(at(3, number))
+		if value4 <= 0 || value5 <= 0 {
 			continue
 		}
 		// 像素坐标归一化到 0~1。
-		if cx > 1.5 || cy > 1.5 || w > 1.5 || h > 1.5 {
-			cx, cy, w, h = cx/scale, cy/scale, w/scale, h/scale
+		if cx > 1.5 || cy > 1.5 || value4 > 1.5 || value5 > 1.5 {
+			cx, cy, value4, value5 = cx/scale, cy/scale, value4/scale, value5/scale
 		}
 		bestClass, bestScore := -1, 0.0
 		nClass := channels - 4
 		if nClass > classCount {
 			nClass = classCount
 		}
-		for c := 0; c < nClass; c++ {
-			raw := float64(at(4+c, a))
+		for number2 := 0; number2 < nClass; number2++ {
+			raw := float64(at(4+number2, number))
 			score := raw
 			// YOLOv8 输出类别分数 logits；负值或超出 0~1 时做 sigmoid。
 			if raw < 0 || raw > 1 {
 				score = 1.0 / (1.0 + math.Exp(-raw))
 			}
 			if score > bestScore {
-				bestScore, bestClass = score, c
+				bestScore, bestClass = score, number2
 			}
 		}
 		if bestClass < 0 || bestScore < DefaultScoreThresh {
 			continue
 		}
-		x := clamp(cx-w/2, 0, 1)
-		y := clamp(cy-h/2, 0, 1)
+		value6 := clamp(cx-value4/2, 0, 1)
+		value7 := clamp(cy-value5/2, 0, 1)
 		dets = append(dets, Detection{
 			Class:     bestClass,
 			ClassName: classNameAt(bestClass),
 			Score:     bestScore,
-			X:         x,
-			Y:         y,
-			W:         clamp(w, 0, 1-x),
-			H:         clamp(h, 0, 1-y),
+			X:         value6,
+			Y:         value7,
+			W:         clamp(value4, 0, 1-value6),
+			H:         clamp(value5, 0, 1-value7),
 		})
 		if len(dets) >= DefaultMaxDet*4 {
 			break
 		}
 	}
-	sort.Slice(dets, func(i, j int) bool { return dets[i].Score > dets[j].Score })
+	sort.Slice(dets, func(i, count2 int) bool { return dets[i].Score > dets[count2].Score })
 	if len(dets) > DefaultMaxDet {
 		dets = dets[:DefaultMaxDet]
 	}
@@ -197,57 +197,57 @@ func decodeYOLOOutput(tensor any, spec TensorSpec, classCount int) []Detection {
 }
 
 // drawDetectionBox 在帧上绘制检测框与类别标签。
-func drawDetectionBox(img *image.RGBA, d Detection, bounds image.Rectangle) {
+func drawDetectionBox(img *image.RGBA, detection Detection, bounds image.Rectangle) {
 	if img == nil {
 		return
 	}
-	x1 := bounds.Min.X + int(d.X*float64(bounds.Dx()))
-	y1 := bounds.Min.Y + int(d.Y*float64(bounds.Dy()))
-	x2 := bounds.Min.X + int((d.X+d.W)*float64(bounds.Dx()))
-	y2 := bounds.Min.Y + int((d.Y+d.H)*float64(bounds.Dy()))
-	c := colorForClass(d.Class)
-	fillRect(img, x1, y1, x2, x1+1, c)
-	fillRect(img, x1, y2, x2, y2+1, c)
-	fillRect(img, x1, y1, x1+1, y2, c)
-	fillRect(img, x2, y1, x2+1, y2, c)
+	x1 := bounds.Min.X + int(detection.X*float64(bounds.Dx()))
+	y1 := bounds.Min.Y + int(detection.Y*float64(bounds.Dy()))
+	x2 := bounds.Min.X + int((detection.X+detection.W)*float64(bounds.Dx()))
+	y2 := bounds.Min.Y + int((detection.Y+detection.H)*float64(bounds.Dy()))
+	value := colorForClass(detection.Class)
+	fillRect(img, x1, y1, x2, x1+1, value)
+	fillRect(img, x1, y2, x2, y2+1, value)
+	fillRect(img, x1, y1, x1+1, y2, value)
+	fillRect(img, x2, y1, x2+1, y2, value)
 }
 
 // fillRect 在图像上以指定颜色绘制实心矩形（裁剪到边界内）。
-func fillRect(img *image.RGBA, x1, y1, x2, y2 int, c color.RGBA) {
+func fillRect(img *image.RGBA, x1, y1, x2, y2 int, rGBA color.RGBA) {
 	if img == nil {
 		return
 	}
-	b := img.Bounds()
-	x1, x2 = maxInt(b.Min.X, minInt(x1, x2)), minInt(b.Max.X, maxInt(x1, x2))
-	y1, y2 = maxInt(b.Min.Y, minInt(y1, y2)), minInt(b.Max.Y, maxInt(y1, y2))
-	for y := y1; y < y2; y++ {
-		for x := x1; x < x2; x++ {
-			img.Set(x, y, c)
+	value := img.Bounds()
+	x1, x2 = maxInt(value.Min.X, minInt(x1, x2)), minInt(value.Max.X, maxInt(x1, x2))
+	y1, y2 = maxInt(value.Min.Y, minInt(y1, y2)), minInt(value.Max.Y, maxInt(y1, y2))
+	for value2 := y1; value2 < y2; value2++ {
+		for value3 := x1; value3 < x2; value3++ {
+			img.Set(value3, value2, rGBA)
 		}
 	}
 }
 
 // enqueueLatestFrame 将帧压入最新帧队列（丢弃积压，只保留最新）。
-func enqueueLatestFrame(q *packetQueue, p Packet) {
-	if q == nil {
+func enqueueLatestFrame(packetQueue2 *packetQueue, packet Packet) {
+	if packetQueue2 == nil {
 		return
 	}
-	q.setCodec(p.Codec)
-	q.push(p)
+	packetQueue2.setCodec(packet.Codec)
+	packetQueue2.push(packet)
 }
 
 // maxInt 取较大整数
-func maxInt(a, b int) int {
-	if a > b {
-		return a
+func maxInt(count, count2 int) int {
+	if count > count2 {
+		return count
 	}
-	return b
+	return count2
 }
 
 // minInt 取较小整数
-func minInt(a, b int) int {
-	if a < b {
-		return a
+func minInt(count, count2 int) int {
+	if count < count2 {
+		return count
 	}
-	return b
+	return count2
 }

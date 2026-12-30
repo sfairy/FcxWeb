@@ -19,9 +19,9 @@ type deviceOutputNode struct {
 func deviceOutputPath(deviceID, nodeID, field string) string {
 	parts := []string{strings.TrimSpace(deviceID), strings.TrimSpace(nodeID), strings.TrimSpace(field)}
 	out := make([]string, 0, len(parts))
-	for _, p := range parts {
-		if p != "" {
-			out = append(out, p)
+	for _, value := range parts {
+		if value != "" {
+			out = append(out, value)
 		}
 	}
 	return strings.Join(out, "/")
@@ -33,20 +33,20 @@ func resolveDeviceOutputValue(node deviceOutputNode, runtime map[string]any) (an
 	if runtime == nil {
 		return nil, false
 	}
-	if p := deviceOutputPath(node.DeviceID, node.NodeID, node.Field); p != "" {
-		if v, ok := runtime[p]; ok {
-			return v, true
+	if value := deviceOutputPath(node.DeviceID, node.NodeID, node.Field); value != "" {
+		if item, ok := runtime[value]; ok {
+			return item, true
 		}
 	}
-	if p := deviceOutputPath(node.ID, node.NodeID, ""); p != "" {
-		if v, ok := runtime[p]; ok {
-			return v, true
+	if value2 := deviceOutputPath(node.ID, node.NodeID, ""); value2 != "" {
+		if item2, ok := runtime[value2]; ok {
+			return item2, true
 		}
 	}
 	return nil, false
 }
 
 // String 输出节点可读描述（诊断/日志使用）。
-func (n deviceOutputNode) String() string {
-	return fmt.Sprintf("device=%s node=%s field=%s", n.DeviceID, n.NodeID, n.Field)
+func (deviceOutputNode2 deviceOutputNode) String() string {
+	return fmt.Sprintf("device=%s node=%s field=%s", deviceOutputNode2.DeviceID, deviceOutputNode2.NodeID, deviceOutputNode2.Field)
 }

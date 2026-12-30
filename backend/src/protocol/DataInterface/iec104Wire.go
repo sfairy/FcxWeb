@@ -96,27 +96,27 @@ type iec104APDU struct {
 
 // iec104EncodeControl 按 I/S/U 格式编码 4 字节控制域。
 func iec104EncodeControl(kind byte, snd, rcv uint16, ufmt byte) []byte {
-	var b [4]byte
+	var items [4]byte
 	switch kind {
 	case 'I':
-		v := uint32(snd&0x7FFF) << 17 // 序号 15bit 左移 1 位后占 3 字节
-		v |= uint32(rcv&0x7FFF) << 1
-		v |= 0 // bit0 = 0
-		b[0] = byte(v)
-		b[1] = byte(v >> 8)
-		b[2] = byte(v >> 16)
-		b[3] = 0
+		value := uint32(snd&0x7FFF) << 17 // 序号 15bit 左移 1 位后占 3 字节
+		value |= uint32(rcv&0x7FFF) << 1
+		value |= 0 // bit0 = 0
+		items[0] = byte(value)
+		items[1] = byte(value >> 8)
+		items[2] = byte(value >> 16)
+		items[3] = 0
 	case 'S':
-		v := uint32(rcv&0x7FFF) << 1
-		b[0] = byte(v)
-		b[1] = byte(v >> 8)
-		b[2] = byte(v >> 16)
-		b[3] = 0x01 // S 格式标识
+		value2 := uint32(rcv&0x7FFF) << 1
+		items[0] = byte(value2)
+		items[1] = byte(value2 >> 8)
+		items[2] = byte(value2 >> 16)
+		items[3] = 0x01 // S 格式标识
 	case 'U':
-		b[0] = ufmt | 0x03 // STARTDT/STOPDT/TESTFR 置位 + 固定 bit0/1
-		b[1], b[2], b[3] = 0, 0, 0
+		items[0] = ufmt | 0x03 // STARTDT/STOPDT/TESTFR 置位 + 固定 bit0/1
+		items[1], items[2], items[3] = 0, 0, 0
 	}
-	return b[:]
+	return items[:]
 }
 
 // iec104EncodeASDU 编码 ASDU（头部 6 字节 + 信息体）。
@@ -149,49 +149,49 @@ func iec104APCU(buf []byte) (iec104APDU, int, error) {
 	if buf[0] != iec104StartByte {
 		return iec104APDU{}, 0, errIEC104StartByte
 	}
-	l := uint16(buf[1])
-	if int(2+l) > len(buf) {
+	value := uint16(buf[1])
+	if int(2+value) > len(buf) {
 		return iec104APDU{}, 0, errIEC104ShortAPDU
 	}
 	ctrl := buf[2:6]
 	c0 := uint32(ctrl[0]) | uint32(ctrl[1])<<8 | uint32(ctrl[2])<<16 | uint32(ctrl[3])<<24
-	var a iec104APDU
-	a.Len = l
+	var iec104APDU2 iec104APDU
+	iec104APDU2.Len = value
 	switch {
 	case ctrl[0]&0x01 == 0: // I 格式
-		a.Kind = 'I'
-		a.Snd = uint16((c0 >> 17) & 0x7FFF)
-		a.Rcv = uint16((c0 >> 1) & 0x7FFF)
+		iec104APDU2.Kind = 'I'
+		iec104APDU2.Snd = uint16((c0 >> 17) & 0x7FFF)
+		iec104APDU2.Rcv = uint16((c0 >> 1) & 0x7FFF)
 	case ctrl[0]&0x03 == 0x01: // S 格式
-		a.Kind = 'S'
-		a.Rcv = uint16((c0 >> 1) & 0x7FFF)
+		iec104APDU2.Kind = 'S'
+		iec104APDU2.Rcv = uint16((c0 >> 1) & 0x7FFF)
 	default: // U 格式
-		a.Kind = 'U'
-		a.U = ctrl[0]
+		iec104APDU2.Kind = 'U'
+		iec104APDU2.U = ctrl[0]
 	}
-	return a, 2 + int(l), nil
+	return iec104APDU2, 2 + int(value), nil
 }
 
 // iec104DecodeASDU 解析 ASDU 头部与信息体。
-func iec104DecodeASDU(b []byte) (*iec104ASDU, error) {
-	if len(b) < 6 {
+func iec104DecodeASDU(payload []byte) (*iec104ASDU, error) {
+	if len(payload) < 6 {
 		return nil, errIEC104ShortAPDU
 	}
-	a := &iec104ASDU{
-		TypeID:     b[0],
-		VS:         b[1],
-		COT:        binary.LittleEndian.Uint16(b[2:4]),
-		COMA:       binary.LittleEndian.Uint16(b[4:6]),
-		Originator: b[3] >> 6, // 高 2 位
+	iec104ASDU2 := &iec104ASDU{
+		TypeID:     payload[0],
+		VS:         payload[1],
+		COT:        binary.LittleEndian.Uint16(payload[2:4]),
+		COMA:       binary.LittleEndian.Uint16(payload[4:6]),
+		Originator: payload[3] >> 6, // 高 2 位
 	}
-	a.Cause = b[2] & 0x3F
-	if len(b) >= 9 {
-		a.IOA = uint32(b[6]) | uint32(b[7])<<8 | uint32(b[8])<<16
+	iec104ASDU2.Cause = payload[2] & 0x3F
+	if len(payload) >= 9 {
+		iec104ASDU2.IOA = uint32(payload[6]) | uint32(payload[7])<<8 | uint32(payload[8])<<16
 	}
-	if len(b) > 9 {
-		a.Body = b[9:]
+	if len(payload) > 9 {
+		iec104ASDU2.Body = payload[9:]
 	}
-	return a, nil
+	return iec104ASDU2, nil
 }
 
 // iec104SequenceCount 返回可变结构限定词中的信息体数目。
@@ -201,36 +201,36 @@ func iec104SequenceCount(vs uint8) int { return int(vs & 0x7F) }
 func iec104IsSequenceSet(vs uint8) bool { return vs&0x80 != 0 }
 
 // iec104DecodeValue 按类型信息把信息体原始字节解码为 float64（调试通道展示用）。
-func iec104DecodeValue(b []byte, ti iec104TypeInfo) float64 {
-	if len(b) == 0 {
+func iec104DecodeValue(payload []byte, ti iec104TypeInfo) float64 {
+	if len(payload) == 0 {
 		return 0
 	}
-	var v float64
+	var count float64
 	switch ti.Kind {
 	case 0:
-		if b[0] != 0 {
-			v = 1
+		if payload[0] != 0 {
+			count = 1
 		}
 	case 1:
-		if len(b) >= 2 {
-			v = float64(int16(binary.LittleEndian.Uint16(b)))
+		if len(payload) >= 2 {
+			count = float64(int16(binary.LittleEndian.Uint16(payload)))
 		}
 	case 2:
-		if len(b) >= 4 {
-			v = float64(int32(binary.LittleEndian.Uint32(b)))
+		if len(payload) >= 4 {
+			count = float64(int32(binary.LittleEndian.Uint32(payload)))
 		}
 	case 3:
-		if len(b) >= 4 {
-			v = float64(math.Float32frombits(binary.LittleEndian.Uint32(b)))
+		if len(payload) >= 4 {
+			count = float64(math.Float32frombits(binary.LittleEndian.Uint32(payload)))
 		}
 	default:
-		if len(b) >= 8 {
-			v = math.Float64frombits(binary.LittleEndian.Uint64(b))
-		} else if len(b) >= 4 {
-			v = float64(math.Float32frombits(binary.LittleEndian.Uint32(b)))
+		if len(payload) >= 8 {
+			count = math.Float64frombits(binary.LittleEndian.Uint64(payload))
+		} else if len(payload) >= 4 {
+			count = float64(math.Float32frombits(binary.LittleEndian.Uint32(payload)))
 		}
 	}
-	return v * func() float64 {
+	return count * func() float64 {
 		if ti.Scale == 0 {
 			return 1
 		}
@@ -239,34 +239,34 @@ func iec104DecodeValue(b []byte, ti iec104TypeInfo) float64 {
 }
 
 // iec104EncodeValue 按类型信息把 float64 编码为信息体原始字节。
-func iec104EncodeValue(v float64, ti iec104TypeInfo) []byte {
+func iec104EncodeValue(count float64, ti iec104TypeInfo) []byte {
 	if ti.Scale != 0 {
-		v = v / ti.Scale
+		count = count / ti.Scale
 	}
 	switch ti.Kind {
 	case 0:
-		if v != 0 {
+		if count != 0 {
 			return []byte{1}
 		}
 		return []byte{0}
 	case 1:
-		b := make([]byte, 2)
-		binary.LittleEndian.PutUint16(b, uint16(int16(v)))
-		return b
+		items := make([]byte, 2)
+		binary.LittleEndian.PutUint16(items, uint16(int16(count)))
+		return items
 	case 2:
-		b := make([]byte, 4)
-		binary.LittleEndian.PutUint32(b, uint32(int32(v)))
-		return b
+		items2 := make([]byte, 4)
+		binary.LittleEndian.PutUint32(items2, uint32(int32(count)))
+		return items2
 	case 3:
-		b := make([]byte, 4)
-		binary.LittleEndian.PutUint32(b, math.Float32bits(float32(v)))
-		return b
+		items3 := make([]byte, 4)
+		binary.LittleEndian.PutUint32(items3, math.Float32bits(float32(count)))
+		return items3
 	default:
-		b := make([]byte, 8)
-		binary.LittleEndian.PutUint64(b, math.Float64bits(v))
-		return b
+		items4 := make([]byte, 8)
+		binary.LittleEndian.PutUint64(items4, math.Float64bits(count))
+		return items4
 	}
 }
 
 // iec104DeadlineAfter 返回一次读写等待的截止时间（连接侧超时用）。
-func iec104DeadlineAfter(d time.Duration) time.Time { return time.Now().Add(d) }
+func iec104DeadlineAfter(duration time.Duration) time.Time { return time.Now().Add(duration) }

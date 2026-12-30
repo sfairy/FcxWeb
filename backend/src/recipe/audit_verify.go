@@ -17,12 +17,12 @@ import (
 )
 
 // mustMarshal 稳定序列化（map 键有序由 encoding/json 保证），失败时返回 nil。
-func mustMarshal(v interface{}) []byte {
-	b, err := json.Marshal(v)
+func mustMarshal(value interface{}) []byte {
+	payload, err := json.Marshal(value)
 	if err != nil {
 		return nil
 	}
-	return b
+	return payload
 }
 
 // VersionContentHash 计算版本内容哈希：对版本明细做稳定序列化后取 sha256 前 64 位十六进制。
@@ -30,11 +30,11 @@ func VersionContentHash(items []Item) string {
 	cloned := make([]Item, len(items))
 	copy(cloned, items)
 	sortItems(cloned)
-	b := mustMarshal(cloned)
-	if b == nil {
+	value := mustMarshal(cloned)
+	if value == nil {
 		return ""
 	}
-	sum := sha256.Sum256(b)
+	sum := sha256.Sum256(value)
 	return hex.EncodeToString(sum[:])
 }
 
@@ -45,137 +45,137 @@ func ComputeHash(payload string) string {
 }
 
 // ExecutionHashInput 拼接执行审计链输入：prev_hash|recipe|version|status|total|succeeded|failed|started。
-func ExecutionHashInput(e Execution) string {
+func ExecutionHashInput(execution Execution) string {
 	return strings.Join([]string{
-		e.PrevHash,
-		e.RecipeUUID,
-		e.VersionUUID,
-		strconv.Itoa(e.Status),
-		strconv.Itoa(e.Total),
-		strconv.Itoa(e.Succeeded),
-		strconv.Itoa(e.Failed),
-		e.StartedAt.UTC().Format(time.RFC3339Nano),
-		e.ErrorMessage,
+		execution.PrevHash,
+		execution.RecipeUUID,
+		execution.VersionUUID,
+		strconv.Itoa(execution.Status),
+		strconv.Itoa(execution.Total),
+		strconv.Itoa(execution.Succeeded),
+		strconv.Itoa(execution.Failed),
+		execution.StartedAt.UTC().Format(time.RFC3339Nano),
+		execution.ErrorMessage,
 	}, "|")
 }
 
 // ---------------- 模型 ↔ 领域对象 ----------------
 
 // recipeFromModel 将数据库模型转换为领域对象。
-func recipeFromModel(m *models.DataRecipe) *Definition {
-	if m == nil {
+func recipeFromModel(dataRecipe *models.DataRecipe) *Definition {
+	if dataRecipe == nil {
 		return nil
 	}
-	d := &Definition{
-		RecipeUUID:      m.RecipeUuid,
-		RecipeNo:        m.RecipeNo,
-		ProjectUUID:     m.ProjectUuid,
-		Name:            m.Name,
-		Description:     m.Description,
-		RequireApproval: m.RequireApproval,
+	definition := &Definition{
+		RecipeUUID:      dataRecipe.RecipeUuid,
+		RecipeNo:        dataRecipe.RecipeNo,
+		ProjectUUID:     dataRecipe.ProjectUuid,
+		Name:            dataRecipe.Name,
+		Description:     dataRecipe.Description,
+		RequireApproval: dataRecipe.RequireApproval,
 		Items:           nil,
 	}
-	if strings.TrimSpace(m.DraftJson) != "" {
-		_ = d.UnmarshalJSON([]byte(m.DraftJson))
+	if strings.TrimSpace(dataRecipe.DraftJson) != "" {
+		_ = definition.UnmarshalJSON([]byte(dataRecipe.DraftJson))
 	}
-	return d
+	return definition
 }
 
 // versionFromModel 将版本模型转换为领域对象（items_json 解析失败时返回空明细）。
-func versionFromModel(m *models.DataRecipeVersion) *Version {
-	if m == nil {
+func versionFromModel(dataRecipeVersion *models.DataRecipeVersion) *Version {
+	if dataRecipeVersion == nil {
 		return nil
 	}
-	v := &Version{
-		VersionUUID: m.VersionUuid,
-		RecipeUUID:  m.RecipeUuid,
-		Version:     m.Version,
-		StopOnError: m.StopOnError,
-		PublishedBy: m.PublishedBy,
-		PublishedAt: m.PublishedAt,
+	version := &Version{
+		VersionUUID: dataRecipeVersion.VersionUuid,
+		RecipeUUID:  dataRecipeVersion.RecipeUuid,
+		Version:     dataRecipeVersion.Version,
+		StopOnError: dataRecipeVersion.StopOnError,
+		PublishedBy: dataRecipeVersion.PublishedBy,
+		PublishedAt: dataRecipeVersion.PublishedAt,
 	}
-	if strings.TrimSpace(m.ItemsJson) != "" {
+	if strings.TrimSpace(dataRecipeVersion.ItemsJson) != "" {
 		var items []Item
-		if err := json.Unmarshal([]byte(m.ItemsJson), &items); err == nil {
-			v.Items = items
+		if err := json.Unmarshal([]byte(dataRecipeVersion.ItemsJson), &items); err == nil {
+			version.Items = items
 		}
 	}
-	sortItems(v.Items)
-	v.ContentHash = VersionContentHash(v.Items)
-	return v
+	sortItems(version.Items)
+	version.ContentHash = VersionContentHash(version.Items)
+	return version
 }
 
 // approvalFromModel 将审批模型转换为领域对象。
-func approvalFromModel(m *models.DataRecipeApproval) *Approval {
-	if m == nil {
+func approvalFromModel(dataRecipeApproval *models.DataRecipeApproval) *Approval {
+	if dataRecipeApproval == nil {
 		return nil
 	}
 	return &Approval{
-		ApprovalUUID: m.ApprovalUuid,
-		RecipeUUID:   m.RecipeUuid,
-		VersionUUID:  m.VersionUuid,
-		Decision:     m.Decision,
-		ApprovedBy:   m.ApprovedBy,
-		Comment:      m.Comment,
-		ContentHash:  m.ContentHash,
-		DecidedAt:    m.DecidedAt,
+		ApprovalUUID: dataRecipeApproval.ApprovalUuid,
+		RecipeUUID:   dataRecipeApproval.RecipeUuid,
+		VersionUUID:  dataRecipeApproval.VersionUuid,
+		Decision:     dataRecipeApproval.Decision,
+		ApprovedBy:   dataRecipeApproval.ApprovedBy,
+		Comment:      dataRecipeApproval.Comment,
+		ContentHash:  dataRecipeApproval.ContentHash,
+		DecidedAt:    dataRecipeApproval.DecidedAt,
 	}
 }
 
 // scheduleFromModel 将调度模型转换为领域对象。
-func scheduleFromModel(m *models.DataRecipeSchedule) *Schedule {
-	if m == nil {
+func scheduleFromModel(dataRecipeSchedule *models.DataRecipeSchedule) *Schedule {
+	if dataRecipeSchedule == nil {
 		return nil
 	}
 	return &Schedule{
-		ScheduleUUID:   m.ScheduleUuid,
-		RecipeUUID:     m.RecipeUuid,
-		ProjectUUID:    m.ProjectUuid,
-		Name:           m.Name,
-		CronExpression: m.CronExpression,
-		BatchNo:        m.BatchNo,
-		Enabled:        m.Enabled,
-		LastRunAt:      m.LastRunAt,
-		CreatedBy:      m.CreatedBy,
+		ScheduleUUID:   dataRecipeSchedule.ScheduleUuid,
+		RecipeUUID:     dataRecipeSchedule.RecipeUuid,
+		ProjectUUID:    dataRecipeSchedule.ProjectUuid,
+		Name:           dataRecipeSchedule.Name,
+		CronExpression: dataRecipeSchedule.CronExpression,
+		BatchNo:        dataRecipeSchedule.BatchNo,
+		Enabled:        dataRecipeSchedule.Enabled,
+		LastRunAt:      dataRecipeSchedule.LastRunAt,
+		CreatedBy:      dataRecipeSchedule.CreatedBy,
 	}
 }
 
 // executionFromModel 将执行模型转换为领域对象。
-func executionFromModel(m *models.DataRecipeExecution) *Execution {
-	if m == nil {
+func executionFromModel(dataRecipeExecution *models.DataRecipeExecution) *Execution {
+	if dataRecipeExecution == nil {
 		return nil
 	}
 	return &Execution{
-		ExecutionUUID: m.ExecutionUuid,
-		RecipeUUID:    m.RecipeUuid,
-		VersionUUID:   m.VersionUuid,
-		ProjectUUID:   m.ProjectUuid,
-		Status:        m.Status,
-		Total:         m.Total,
-		Succeeded:     m.Succeeded,
-		Failed:        m.Failed,
-		ErrorMessage:  m.ErrorMessage,
-		StartedAt:     m.StartedAt,
-		FinishedAt:    m.FinishedAt,
-		TriggeredBy:   m.TriggeredBy,
-		BatchNo:       m.BatchNo,
-		PrevHash:      m.PrevHash,
-		Hash:          m.Hash,
+		ExecutionUUID: dataRecipeExecution.ExecutionUuid,
+		RecipeUUID:    dataRecipeExecution.RecipeUuid,
+		VersionUUID:   dataRecipeExecution.VersionUuid,
+		ProjectUUID:   dataRecipeExecution.ProjectUuid,
+		Status:        dataRecipeExecution.Status,
+		Total:         dataRecipeExecution.Total,
+		Succeeded:     dataRecipeExecution.Succeeded,
+		Failed:        dataRecipeExecution.Failed,
+		ErrorMessage:  dataRecipeExecution.ErrorMessage,
+		StartedAt:     dataRecipeExecution.StartedAt,
+		FinishedAt:    dataRecipeExecution.FinishedAt,
+		TriggeredBy:   dataRecipeExecution.TriggeredBy,
+		BatchNo:       dataRecipeExecution.BatchNo,
+		PrevHash:      dataRecipeExecution.PrevHash,
+		Hash:          dataRecipeExecution.Hash,
 	}
 }
 
 // resultFromItem 将执行明细模型转换为执行结果。
-func resultFromItem(m *models.DataRecipeExecutionItem) Result {
+func resultFromItem(dataRecipeExecutionItem *models.DataRecipeExecutionItem) Result {
 	return Result{
-		Index:         m.ItemIndex,
-		DeviceKey:     m.DeviceKey,
-		PointKey:      m.PointKey,
-		ExpectedValue: m.Value,
-		ActualValue:   m.ActualValue,
-		Verified:      m.Verified,
-		Success:       m.Success,
-		Attempts:      m.Attempts,
-		ErrorMessage:  m.ErrorMessage,
+		Index:         dataRecipeExecutionItem.ItemIndex,
+		DeviceKey:     dataRecipeExecutionItem.DeviceKey,
+		PointKey:      dataRecipeExecutionItem.PointKey,
+		ExpectedValue: dataRecipeExecutionItem.Value,
+		ActualValue:   dataRecipeExecutionItem.ActualValue,
+		Verified:      dataRecipeExecutionItem.Verified,
+		Success:       dataRecipeExecutionItem.Success,
+		Attempts:      dataRecipeExecutionItem.Attempts,
+		ErrorMessage:  dataRecipeExecutionItem.ErrorMessage,
 	}
 }
 
@@ -203,8 +203,8 @@ func ParseCron(expr string) (time.Time, error) {
 	if len(parts) != 5 {
 		return time.Time{}, fmt.Errorf("recipe: cron 表达式需 5 段: %q", expr)
 	}
-	for i, p := range parts {
-		if err := validateCronField(p, cronFields[i]); err != nil {
+	for i, value := range parts {
+		if err := validateCronField(value, cronFields[i]); err != nil {
 			return time.Time{}, err
 		}
 	}
@@ -212,15 +212,15 @@ func ParseCron(expr string) (time.Time, error) {
 }
 
 // validateCronField 校验单个 cron 字段。
-func validateCronField(expr string, f cronField) error {
+func validateCronField(expr string, cronField2 cronField) error {
 	for _, part := range strings.Split(expr, ",") {
 		step := 1
 		if idx := strings.Index(part, "/"); idx >= 0 {
-			v, err := strconv.Atoi(part[idx+1:])
-			if err != nil || v <= 0 {
-				return fmt.Errorf("recipe: cron %s 步长非法: %q", f.name, part)
+			number, err := strconv.Atoi(part[idx+1:])
+			if err != nil || number <= 0 {
+				return fmt.Errorf("recipe: cron %s 步长非法: %q", cronField2.name, part)
 			}
-			step = v
+			step = number
 			part = part[:idx]
 		}
 		if part == "*" {
@@ -229,14 +229,14 @@ func validateCronField(expr string, f cronField) error {
 		if idx := strings.Index(part, "-"); idx >= 0 {
 			lo, err1 := strconv.Atoi(part[:idx])
 			hi, err2 := strconv.Atoi(part[idx+1:])
-			if err1 != nil || err2 != nil || lo < f.min || hi > f.max || lo > hi {
-				return fmt.Errorf("recipe: cron %s 区间非法: %q", f.name, part)
+			if err1 != nil || err2 != nil || lo < cronField2.min || hi > cronField2.max || lo > hi {
+				return fmt.Errorf("recipe: cron %s 区间非法: %q", cronField2.name, part)
 			}
 			continue
 		}
-		v, err := strconv.Atoi(part)
-		if err != nil || v < f.min || v > f.max {
-			return fmt.Errorf("recipe: cron %s 取值非法: %q", f.name, part)
+		number2, err := strconv.Atoi(part)
+		if err != nil || number2 < cronField2.min || number2 > cronField2.max {
+			return fmt.Errorf("recipe: cron %s 取值非法: %q", cronField2.name, part)
 		}
 		_ = step
 	}
@@ -245,17 +245,17 @@ func validateCronField(expr string, f cronField) error {
 
 // nextCronAfter 从 from 起计算下一次触发时间（按分钟粒度向后搜索，上限 366 天）。
 func nextCronAfter(parts []string, from time.Time) time.Time {
-	t := from.Truncate(time.Minute).Add(time.Minute)
-	limit := t.Add(366 * 24 * time.Hour)
-	for t.Before(limit) {
-		if matchCronField(parts[0], t.Minute(), 0, 59) &&
-			matchCronField(parts[1], t.Hour(), 0, 23) &&
-			matchCronField(parts[2], t.Day(), 1, 31) &&
-			matchCronField(parts[3], int(t.Month()), 1, 12) &&
-			matchCronField(parts[4], int(t.Weekday()), 0, 6) {
-			return t
+	value := from.Truncate(time.Minute).Add(time.Minute)
+	limit := value.Add(366 * 24 * time.Hour)
+	for value.Before(limit) {
+		if matchCronField(parts[0], value.Minute(), 0, 59) &&
+			matchCronField(parts[1], value.Hour(), 0, 23) &&
+			matchCronField(parts[2], value.Day(), 1, 31) &&
+			matchCronField(parts[3], int(value.Month()), 1, 12) &&
+			matchCronField(parts[4], int(value.Weekday()), 0, 6) {
+			return value
 		}
-		t = t.Add(time.Minute)
+		value = value.Add(time.Minute)
 	}
 	return time.Time{}
 }
@@ -270,8 +270,8 @@ func matchCronField(expr string, value, min, max int) bool {
 		lo := min
 		_ = max
 		if idx := strings.Index(part, "/"); idx >= 0 {
-			if v, err := strconv.Atoi(part[idx+1:]); err == nil && v > 0 {
-				step = v
+			if number, err := strconv.Atoi(part[idx+1:]); err == nil && number > 0 {
+				step = number
 			}
 			part = part[:idx]
 		}
@@ -282,14 +282,14 @@ func matchCronField(expr string, value, min, max int) bool {
 			continue
 		}
 		if idx := strings.Index(part, "-"); idx >= 0 {
-			a, err1 := strconv.Atoi(part[:idx])
-			b, err2 := strconv.Atoi(part[idx+1:])
-			if err1 == nil && err2 == nil && value >= a && value <= b && (value-a)%step == 0 {
+			number2, err1 := strconv.Atoi(part[:idx])
+			number3, err2 := strconv.Atoi(part[idx+1:])
+			if err1 == nil && err2 == nil && value >= number2 && value <= number3 && (value-number2)%step == 0 {
 				return true
 			}
 			continue
 		}
-		if v, err := strconv.Atoi(part); err == nil && v == value {
+		if number4, err := strconv.Atoi(part); err == nil && number4 == value {
 			return true
 		}
 	}
@@ -301,19 +301,19 @@ func matchCronField(expr string, value, min, max int) bool {
 // ValuesMatch 比较期望值与实际值：
 // 数值型按 tolerance 绝对偏差判定，其余按去空白后的字符串相等判定。
 func ValuesMatch(expected, actual, tolerance string) bool {
-	e := strings.TrimSpace(expected)
-	a := strings.TrimSpace(actual)
-	if e == a {
+	text := strings.TrimSpace(expected)
+	text2 := strings.TrimSpace(actual)
+	if text == text2 {
 		return true
 	}
-	ev, eerr := strconv.ParseFloat(e, 64)
-	av, aerr := strconv.ParseFloat(a, 64)
+	ev, eerr := strconv.ParseFloat(text, 64)
+	av, aerr := strconv.ParseFloat(text2, 64)
 	if eerr != nil || aerr != nil {
 		return false
 	}
 	tol := 1e-9
-	if t := strings.TrimSpace(tolerance); t != "" {
-		if tv, err := strconv.ParseFloat(t, 64); err == nil {
+	if text3 := strings.TrimSpace(tolerance); text3 != "" {
+		if tv, err := strconv.ParseFloat(text3, 64); err == nil {
 			tol = tv
 		}
 	}
@@ -327,14 +327,14 @@ func ValuesMatch(expected, actual, tolerance string) bool {
 // ---------------- 校验回读参数 ----------------
 
 // verifyRetries 回读重试次数，默认 3。
-func verifyRetries(n int) int {
-	if n <= 0 {
+func verifyRetries(count int) int {
+	if count <= 0 {
 		return 3
 	}
-	if n > 10 {
+	if count > 10 {
 		return 10
 	}
-	return n
+	return count
 }
 
 // verifyDelayMs 回读重试间隔（毫秒），默认 500。
@@ -360,11 +360,11 @@ func verifyIntervalMs(ms int) int {
 }
 
 // SleepWithContext 已废弃的休眠包装：返回 nil 以兼容旧的调用点。
-func SleepWithContext(d time.Duration) error {
-	if d <= 0 {
+func SleepWithContext(duration time.Duration) error {
+	if duration <= 0 {
 		return nil
 	}
-	time.Sleep(d)
+	time.Sleep(duration)
 	return nil
 }
 
@@ -374,8 +374,8 @@ func freshRecipeObservation(observedAt time.Time, windowMs int) bool {
 	if observedAt.IsZero() {
 		return false
 	}
-	w := time.Duration(verifyIntervalMs(windowMs)) * time.Millisecond
-	return time.Since(observedAt) <= w
+	value := time.Duration(verifyIntervalMs(windowMs)) * time.Millisecond
+	return time.Since(observedAt) <= value
 }
 
 // recipeFeedbackMatches 判断回读反馈与期望值是否一致。
@@ -389,9 +389,9 @@ func recipeFeedbackMatches(expected, actual, tolerance string, verified bool) bo
 // resolveRecipeFeedback 从执行结果集中解析指定明细的回读反馈值，
 // 未找到返回空串与 false。
 func resolveRecipeFeedback(results []Result, deviceKey, pointKey string) (string, bool) {
-	for _, r := range results {
-		if r.DeviceKey == deviceKey && r.PointKey == pointKey {
-			return r.ActualValue, r.Success
+	for _, value := range results {
+		if value.DeviceKey == deviceKey && value.PointKey == pointKey {
+			return value.ActualValue, value.Success
 		}
 	}
 	return "", false
@@ -400,14 +400,14 @@ func resolveRecipeFeedback(results []Result, deviceKey, pointKey string) (string
 // ---------------- 校验辅助 ----------------
 
 // ensureExecutable 校验版本可执行：明细非空且关键键完整。
-func ensureExecutable(v *Version) error {
-	if v == nil {
+func ensureExecutable(version *Version) error {
+	if version == nil {
 		return errors.New("recipe: 版本为空")
 	}
-	if len(v.Items) == 0 {
+	if len(version.Items) == 0 {
 		return errors.New("recipe: 版本明细为空，不可执行")
 	}
-	for _, it := range v.Items {
+	for _, it := range version.Items {
 		if strings.TrimSpace(it.DeviceKey) == "" || strings.TrimSpace(it.PointKey) == "" {
 			return errors.New("recipe: 版本明细 device_key/point_key 不完整")
 		}
@@ -418,11 +418,11 @@ func ensureExecutable(v *Version) error {
 // countUniqueExecutions 统计结果集中唯一执行数（按 ExecutionUUID 去重）。
 func countUniqueExecutions(uuids []string) int {
 	seen := make(map[string]bool, len(uuids))
-	for _, u := range uuids {
-		if u == "" {
+	for _, value := range uuids {
+		if value == "" {
 			continue
 		}
-		seen[u] = true
+		seen[value] = true
 	}
 	return len(seen)
 }
@@ -442,13 +442,13 @@ func normalizeRecipeHeader(no string) string {
 }
 
 // plain 去除字符串两端空白与不可见控制字符。
-func plain(s string) string {
-	return strings.Map(func(r rune) rune {
-		if r < 0x20 || r == 0x7f {
+func plain(text string) string {
+	return strings.Map(func(data rune) rune {
+		if data < 0x20 || data == 0x7f {
 			return -1
 		}
-		return r
-	}, strings.TrimSpace(s))
+		return data
+	}, strings.TrimSpace(text))
 }
 
 // data 取明细项的值字符串，key 为空时返回空串。
@@ -477,18 +477,18 @@ func writeField(deviceKey, pointKey string) string {
 }
 
 // writeOutcome 依据回读结果生成写入结论描述。
-func writeOutcome(r Result) string {
+func writeOutcome(result Result) string {
 	switch {
-	case r.Success && r.Verified:
+	case result.Success && result.Verified:
 		return "verified"
-	case r.Success:
+	case result.Success:
 		return "written"
-	case r.ErrorMessage != "":
-		return "failed: " + r.ErrorMessage
+	case result.ErrorMessage != "":
+		return "failed: " + result.ErrorMessage
 	default:
 		return "failed"
 	}
 }
 
 // crc32Checksum 返回字符串 CRC32（用于批次号等轻量校验）。
-func crc32Checksum(s string) uint32 { return crc32.ChecksumIEEE([]byte(s)) }
+func crc32Checksum(text string) uint32 { return crc32.ChecksumIEEE([]byte(text)) }

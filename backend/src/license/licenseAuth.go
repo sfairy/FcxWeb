@@ -95,27 +95,27 @@ func CheckLicense(licenseStr string) LicenseInfo {
 }
 
 // isExpired 判断到期时间是否已过（保留当天）。
-func isExpired(t time.Time) bool {
-	return time.Now().After(t.Add(24*time.Hour - time.Second))
+func isExpired(timestamp time.Time) bool {
+	return time.Now().After(timestamp.Add(24*time.Hour - time.Second))
 }
 
 // GetPhysicalID 按 app.conf CheckMachineCodeType 生成机器码；失败回退组合码。
 func GetPhysicalID() string {
 	switch config.AppInt("CheckMachineCodeType", 0) {
 	case 1:
-		if c, err := generateCpuMachineCode(); err == nil {
-			return c
+		if value, err := generateCpuMachineCode(); err == nil {
+			return value
 		}
 	case 2:
-		if c, err := generateNetMachineCode(); err == nil {
-			return c
+		if value2, err := generateNetMachineCode(); err == nil {
+			return value2
 		}
 	}
-	if c, err := generateNetMachineCode(); err == nil {
-		return c
+	if value3, err := generateNetMachineCode(); err == nil {
+		return value3
 	}
-	h := sha256.Sum256([]byte(runtime.GOOS + "|" + hostname()))
-	return hex.EncodeToString(h[:8])
+	value4 := sha256.Sum256([]byte(runtime.GOOS + "|" + hostname()))
+	return hex.EncodeToString(value4[:8])
 }
 
 func hostname() string {
@@ -129,15 +129,15 @@ func hostname() string {
 // 其他平台回退 hostid/hostname 摘要）。
 func generateCpuMachineCode() (string, error) {
 	if runtime.GOOS == "linux" {
-		if b, err := exec.Command("sh", "-c", "cat /proc/cpuinfo | grep -i serial | head -1").Output(); err == nil {
-			s := strings.TrimSpace(string(b))
-			if s != "" {
-				return shortHash(s), nil
+		if value, err := exec.Command("sh", "-c", "cat /proc/cpuinfo | grep -i serial | head -1").Output(); err == nil {
+			text := strings.TrimSpace(string(value))
+			if text != "" {
+				return shortHash(text), nil
 			}
 		}
 	}
-	if b, err := exec.Command("sh", "-c", "hostid").Output(); err == nil {
-		return shortHash(strings.TrimSpace(string(b))), nil
+	if value2, err := exec.Command("sh", "-c", "hostid").Output(); err == nil {
+		return shortHash(strings.TrimSpace(string(value2))), nil
 	}
 	return "", errors.New("无法获取 CPU 机器码")
 }
@@ -162,27 +162,27 @@ func generateNetMachineCode() (string, error) {
 	return shortHash(macs[0]), nil
 }
 
-func shortHash(s string) string {
-	h := md5.Sum([]byte(s))
-	return hex.EncodeToString(h[:])
+func shortHash(text string) string {
+	value := md5.Sum([]byte(text))
+	return hex.EncodeToString(value[:])
 }
 
 // GetMd5String 计算字符串 md5（导出包装）。
-func GetMd5String(s string) string { return getMd5String(s) }
+func GetMd5String(text string) string { return getMd5String(text) }
 
 // getMd5String 计算字符串 md5 十六进制。
-func getMd5String(s string) string {
-	h := md5.Sum([]byte(s))
-	return hex.EncodeToString(h[:])
+func getMd5String(text string) string {
+	value := md5.Sum([]byte(text))
+	return hex.EncodeToString(value[:])
 }
 
 // DePwdCode 解密前端传入的密码串（AES 解密 + PKCS7 去填充）。
 func DePwdCode(cipherText string) (string, error) {
-	b, err := AesDeCrypt(cipherText)
+	value, err := AesDeCrypt(cipherText)
 	if err != nil {
 		return "", err
 	}
-	return string(PKCS7UnPadding(b)), nil
+	return string(PKCS7UnPadding(value)), nil
 }
 
 // AesDeCrypt AES-128-CBC 解密（hex 输入），密钥 authAesKey，IV 取前 16 字节。
@@ -237,11 +237,11 @@ func AuthKeySM4Decrypt(licenseStr string) (string, error) {
 }
 
 func decodeLicensePayload(licenseStr string) (key, ct []byte, err error) {
-	s := strings.TrimSpace(licenseStr)
-	if b, e := hex.DecodeString(s); e == nil {
-		return authSm4Key, b, nil
+	text := strings.TrimSpace(licenseStr)
+	if value, value2 := hex.DecodeString(text); value2 == nil {
+		return authSm4Key, value, nil
 	}
-	return authSm4Key, []byte(s), nil
+	return authSm4Key, []byte(text), nil
 }
 
 // SM4Decrypt SM4-ECB 解密（PKCS7 填充由调用方处理）。
@@ -249,7 +249,7 @@ func SM4Decrypt(key, data []byte) ([]byte, error) {
 	if len(key) != 16 {
 		return nil, errors.New("SM4 密钥长度必须为 16 字节")
 	}
-	c, err := sm4.NewCipher(key)
+	value, err := sm4.NewCipher(key)
 	if err != nil {
 		return nil, err
 	}
@@ -259,7 +259,7 @@ func SM4Decrypt(key, data []byte) ([]byte, error) {
 	out := make([]byte, len(data))
 	bs := sm4.BlockSize
 	for i := 0; i < len(data); i += bs {
-		c.Decrypt(out[i:i+bs], data[i:i+bs])
+		value.Decrypt(out[i:i+bs], data[i:i+bs])
 	}
 	return out, nil
 }
@@ -269,11 +269,11 @@ func PKCS7UnPadding(data []byte) []byte {
 	if len(data) == 0 {
 		return data
 	}
-	n := int(data[len(data)-1])
-	if n <= 0 || n > sm4.BlockSize || n > len(data) {
+	value := int(data[len(data)-1])
+	if value <= 0 || value > sm4.BlockSize || value > len(data) {
 		return data
 	}
-	return data[:len(data)-n]
+	return data[:len(data)-value]
 }
 
 // unPaddingLastGroup 兼容旧实现的最后一组去填充。

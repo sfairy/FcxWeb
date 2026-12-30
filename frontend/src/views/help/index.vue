@@ -5,9 +5,7 @@
 </div>
 </template>
 
-<script>import * as module_17 from "@/utils/modules/2877.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_4acf from "@/constants/modules/4acf.js";
+<script>import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "help",
   data: function () {
@@ -21,9 +19,9 @@ export default {
     this.height = window.innerHeight;
   },
   methods: {
-    handleAnchorClick: function (param25, param26) {
-      param25.preventDefault();
-      document.getElementById(param26.href).scrollIntoView({
+    handleAnchorClick: function (event, hrefValue) {
+      event.preventDefault();
+      document.getElementById(hrefValue.href).scrollIntoView({
         block: "start",
         behavior: "smooth"
       });

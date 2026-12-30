@@ -26,25 +26,25 @@ func DecodeEnvelope(data []byte) (root string, inner []byte, err error) {
 	start := -1
 	for {
 		off := int(dec.InputOffset())
-		tok, e := dec.Token()
-		if e != nil {
+		tok, value := dec.Token()
+		if value != nil {
 			if root != "" && start >= 0 {
 				return root, data[start:off], nil
 			}
-			return "", nil, e
+			return "", nil, value
 		}
-		switch t := tok.(type) {
+		switch value2 := tok.(type) {
 		case xml.StartElement:
-			stack = append(stack, t.Name.Local)
+			stack = append(stack, value2.Name.Local)
 			if len(stack) == 1 {
-				root = t.Name.Local
+				root = value2.Name.Local
 				dec := xml.NewDecoder(strings.NewReader(string(data)))
 				dec.Token()
 				start = int(dec.InputOffset())
 			}
 		case xml.EndElement:
 			if len(stack) == 1 {
-				end := int(dec.InputOffset()) - len("</"+t.Name.Local+">")
+				end := int(dec.InputOffset()) - len("</"+value2.Name.Local+">")
 				if start <= 0 {
 					start = 0
 				}
@@ -66,22 +66,22 @@ func Encode(root string, inner []byte) ([]byte, error) {
 	if root == "" {
 		return nil, errors.New("manscdp: empty root element")
 	}
-	var b strings.Builder
-	b.WriteString("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<")
-	b.WriteString(root)
-	b.WriteString(">")
-	b.Write(inner)
-	b.WriteString("</")
-	b.WriteString(root)
-	b.WriteString(">")
-	return []byte(b.String()), nil
+	var builder strings.Builder
+	builder.WriteString("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<")
+	builder.WriteString(root)
+	builder.WriteString(">")
+	builder.Write(inner)
+	builder.WriteString("</")
+	builder.WriteString(root)
+	builder.WriteString(">")
+	return []byte(builder.String()), nil
 }
 
 // EncodeAlarmNotify 编码告警通知。
 func EncodeAlarmNotify(deviceID, alarmType string) []byte {
 	inner := "<DeviceID>" + escape(deviceID) + "</DeviceID><AlarmType>" + escape(alarmType) + "</AlarmType>"
-	b, _ := Encode("Notify", []byte(inner))
-	return b
+	value, _ := Encode("Notify", []byte(inner))
+	return value
 }
 
 // EncodePositionNotify 编码设备位置通知。
@@ -89,8 +89,8 @@ func EncodePositionNotify(deviceID string, lng, lat, zoom float64) []byte {
 	inner := "<DeviceID>" + escape(deviceID) + "</DeviceID><Longitude>" + strconv.FormatFloat(lng, 'f', 6, 64) +
 		"</Longitude><Latitude>" + strconv.FormatFloat(lat, 'f', 6, 64) + "</Latitude><Zoom>" +
 		strconv.FormatFloat(zoom, 'f', 2, 64) + "</Zoom>"
-	b, _ := Encode("Notify", []byte(inner))
-	return b
+	value, _ := Encode("Notify", []byte(inner))
+	return value
 }
 
 // ParseAlarmNotify 解析告警通知中的设备与告警类型。
@@ -103,10 +103,10 @@ func ParseAlarmNotify(body []byte) (deviceID, alarmType string) {
 func ParsePTZPosition(body string) (lng, lat, zoom float64, err error) {
 	leaves := parseNotifyLeaves(body)
 	parse := func(keys ...string) (float64, bool) {
-		for _, k := range keys {
-			if raw, ok := leaves[k]; ok {
-				if v, e := strconv.ParseFloat(strings.TrimSpace(raw), 64); e == nil {
-					return v, true
+		for _, value := range keys {
+			if raw, ok := leaves[value]; ok {
+				if number, number2 := strconv.ParseFloat(strings.TrimSpace(raw), 64); number2 == nil {
+					return number, true
 				}
 			}
 		}
@@ -118,10 +118,10 @@ func ParsePTZPosition(body string) (lng, lat, zoom float64, err error) {
 		// 兼容逗号分隔 "lng,lat[,zoom]"
 		parts := strings.Split(strings.TrimSpace(body), ",")
 		if len(parts) >= 2 {
-			a, e1 := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64)
-			b, e2 := strconv.ParseFloat(strings.TrimSpace(parts[1]), 64)
+			number3, e1 := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64)
+			number4, e2 := strconv.ParseFloat(strings.TrimSpace(parts[1]), 64)
 			if e1 == nil && e2 == nil {
-				lng, lat = a, b
+				lng, lat = number3, number4
 				ok1, ok2 = true, true
 			}
 		}
@@ -153,9 +153,9 @@ func firstRawValue(body string, tags ...string) string {
 			continue
 		}
 		rest := body[i+len(open):]
-		if j := strings.Index(rest, "</"+tag+">"); j >= 0 {
-			if v := strings.TrimSpace(rest[:j]); v != "" {
-				return v
+		if value := strings.Index(rest, "</"+tag+">"); value >= 0 {
+			if text := strings.TrimSpace(rest[:value]); text != "" {
+				return text
 			}
 		}
 	}
@@ -173,15 +173,15 @@ func parseNotifyLeaves(body string) map[string]string {
 		if err != nil {
 			break
 		}
-		switch t := tok.(type) {
+		switch value := tok.(type) {
 		case xml.StartElement:
 			if len(stack) > 0 && text.Len() > 0 {
 				out[stack[len(stack)-1]] = strings.TrimSpace(text.String())
 				text.Reset()
 			}
-			stack = append(stack, t.Name.Local)
+			stack = append(stack, value.Name.Local)
 		case xml.CharData:
-			text.Write(t)
+			text.Write(value)
 		case xml.EndElement:
 			if len(stack) > 0 {
 				if text.Len() > 0 {
@@ -197,8 +197,8 @@ func parseNotifyLeaves(body string) map[string]string {
 	return out
 }
 
-func escape(s string) string {
-	var b strings.Builder
-	_ = xml.EscapeText(&b, []byte(s))
-	return b.String()
+func escape(text string) string {
+	var builder strings.Builder
+	_ = xml.EscapeText(&builder, []byte(text))
+	return builder.String()
 }

@@ -14,8 +14,8 @@ import (
 
 // defaultDLT645ListenAddr 返回 DL/T645 TCP 接入监听地址（环境变量覆盖）。
 func defaultDLT645ListenAddr() string {
-	if a := strings.TrimSpace(os.Getenv("DLT645_LISTEN")); a != "" {
-		return a
+	if text := strings.TrimSpace(os.Getenv("DLT645_LISTEN")); text != "" {
+		return text
 	}
 	return ":18802"
 }
@@ -97,16 +97,16 @@ func dlt645PollOnce(ctl *DLT645Ctl) {
 			dlt645RuntimeEvent("gather", muid, err)
 			continue
 		}
-		for _, p := range info.Points {
-			v, ok := loadDlt645Real(muid + "|" + p.Key)
+		for _, value := range info.Points {
+			value2, ok := loadDlt645Real(muid + "|" + value.Key)
 			if !ok {
 				continue
 			}
-			ctl.RealData[muid+"|"+p.Key] = v
-			common.SetRealPoint(muid, p.Key, strconv.FormatFloat(v, 'f', -1, 64), v, common.QualityGood, time.Now(), false, 0)
+			ctl.RealData[muid+"|"+value.Key] = value2
+			common.SetRealPoint(muid, value.Key, strconv.FormatFloat(value2, 'f', -1, 64), value2, common.QualityGood, time.Now(), false, 0)
 			if models.DB != nil {
-				_ = models.DB.Model(&models.DeviceRealData{}).Where("uuid = ?", p.Key).
-					Updates(map[string]any{"value": strconv.FormatFloat(v, 'f', -1, 64), "updated_at": time.Now()}).Error
+				_ = models.DB.Model(&models.DeviceRealData{}).Where("uuid = ?", value.Key).
+					Updates(map[string]any{"value": strconv.FormatFloat(value2, 'f', -1, 64), "updated_at": time.Now()}).Error
 			}
 		}
 		_ = ctl.DealWithDLT645HistoryData(muid, "", time.Now(), 0)
@@ -129,13 +129,13 @@ func dlt645MeterAddress(dev *models.DevicesModel, fallback string) string {
 }
 
 // isDLT645MeterAddr 判断字符串是否为 12 位十进制表号。
-func isDLT645MeterAddr(s string) bool {
-	s = strings.TrimSpace(s)
-	if len(s) != 12 {
+func isDLT645MeterAddr(text string) bool {
+	text = strings.TrimSpace(text)
+	if len(text) != 12 {
 		return false
 	}
-	for i := 0; i < len(s); i++ {
-		if s[i] < '0' || s[i] > '9' {
+	for i := 0; i < len(text); i++ {
+		if text[i] < '0' || text[i] > '9' {
 			return false
 		}
 	}
@@ -143,43 +143,43 @@ func isDLT645MeterAddr(s string) bool {
 }
 
 // parseDLT645DI 解析数据标识（支持 0x 前缀与十进制/十六进制字符串）。
-func parseDLT645DI(s string) ([3]byte, bool) {
+func parseDLT645DI(text string) ([3]byte, bool) {
 	var di [3]byte
-	s = strings.TrimSpace(strings.ToLower(s))
-	s = strings.TrimPrefix(s, "0x")
-	if s == "" {
+	text = strings.TrimSpace(strings.ToLower(text))
+	text = strings.TrimPrefix(text, "0x")
+	if text == "" {
 		return di, false
 	}
 	base := 16
-	if strings.ContainsAny(s, "abcdef") {
+	if strings.ContainsAny(text, "abcdef") {
 		base = 16
-	} else if len(s) <= 8 {
+	} else if len(text) <= 8 {
 		// 通常为 6 位十六进制 DI（如 020101）
 		base = 16
 	}
-	n, err := strconv.ParseUint(s, base, 32)
+	number, err := strconv.ParseUint(text, base, 32)
 	if err != nil {
-		n2, err2 := strconv.ParseUint(s, 16, 32)
+		n2, err2 := strconv.ParseUint(text, 16, 32)
 		if err2 != nil {
 			return di, false
 		}
-		n = n2
+		number = n2
 	}
-	di = [3]byte{byte(n >> 16), byte(n >> 8), byte(n)}
+	di = [3]byte{byte(number >> 16), byte(number >> 8), byte(number)}
 	return di, true
 }
 
 // parseDLT645Scale 解析换算系数（空/非法返回 1）。
 func parseDLT645Scale(expr string) float64 {
-	e := strings.TrimSpace(expr)
-	if e == "" {
+	text := strings.TrimSpace(expr)
+	if text == "" {
 		return 1
 	}
-	f, err := strconv.ParseFloat(strings.TrimSuffix(e, "%"), 64)
-	if err != nil || f == 0 {
+	number, err := strconv.ParseFloat(strings.TrimSuffix(text, "%"), 64)
+	if err != nil || number == 0 {
 		return 1
 	}
-	return f
+	return number
 }
 
 // dlt645AddrText 格式化地址用于错误日志。

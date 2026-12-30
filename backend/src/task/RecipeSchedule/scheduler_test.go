@@ -7,11 +7,11 @@ import (
 )
 
 func TestScheduleInterval(t *testing.T) {
-	if d, ok := scheduleInterval("@every 5m"); !ok || d != 5*time.Minute {
-		t.Fatalf("@every 5m 解析错误: %v %v", d, ok)
+	if value, ok := scheduleInterval("@every 5m"); !ok || value != 5*time.Minute {
+		t.Fatalf("@every 5m 解析错误: %v %v", value, ok)
 	}
-	if d, ok := scheduleInterval("*/10 * * * *"); !ok || d != time.Minute {
-		t.Fatalf("分钟级 cron 应返回 1 分钟: %v %v", d, ok)
+	if value2, ok := scheduleInterval("*/10 * * * *"); !ok || value2 != time.Minute {
+		t.Fatalf("分钟级 cron 应返回 1 分钟: %v %v", value2, ok)
 	}
 	if _, ok := scheduleInterval("@every abc"); ok {
 		t.Fatal("非法 @every 应失败")

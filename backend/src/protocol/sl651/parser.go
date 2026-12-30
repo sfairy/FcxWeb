@@ -33,8 +33,8 @@ func parseSL651HexBody(body []byte) []byte {
 	}
 	out := make([]byte, len(hexs)/2)
 	for i := range out {
-		v, _ := strconv.ParseUint(hexs[2*i:2*i+2], 16, 8)
-		out[i] = byte(v)
+		number, _ := strconv.ParseUint(hexs[2*i:2*i+2], 16, 8)
+		out[i] = byte(number)
 	}
 	return out
 }
@@ -59,29 +59,29 @@ func sl651BCDValue(body []byte) (float64, bool) {
 		return 0, false
 	}
 	var digits strings.Builder
-	for _, b := range body[:4] {
-		hi, lo := bcdDigits(b)
+	for _, value := range body[:4] {
+		hi, lo := bcdDigits(value)
 		if hi > 9 || lo > 9 {
 			return 0, false
 		}
 		digits.WriteByte(byte('0' + hi))
 		digits.WriteByte(byte('0' + lo))
 	}
-	v, err := strconv.ParseFloat(digits.String(), 64)
-	return v, err == nil
+	number, err := strconv.ParseFloat(digits.String(), 64)
+	return number, err == nil
 }
 
 // SL651ReportTimeBCD 将时间编码为 SL651 6 字节 BCD 时间（yy-MM-dd-HH-mm-ss）。
-func SL651ReportTimeBCD(t time.Time) []byte {
-	encode := func(v int) byte {
-		return byte((v/10)%10)<<4 | byte(v%10)
+func SL651ReportTimeBCD(timestamp time.Time) []byte {
+	encode := func(count int) byte {
+		return byte((count/10)%10)<<4 | byte(count%10)
 	}
 	return []byte{
-		encode(t.Year() % 100),
-		encode(int(t.Month())),
-		encode(t.Day()),
-		encode(t.Hour()),
-		encode(t.Minute()),
-		encode(t.Second()),
+		encode(timestamp.Year() % 100),
+		encode(int(timestamp.Month())),
+		encode(timestamp.Day()),
+		encode(timestamp.Hour()),
+		encode(timestamp.Minute()),
+		encode(timestamp.Second()),
 	}
 }

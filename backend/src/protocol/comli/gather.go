@@ -27,13 +27,13 @@ func runCOMLIGather() {
 		case <-comliCloseSignal:
 			comliClientMu.Lock()
 			clients := make([]*Client, 0, len(comliClients))
-			for _, c := range comliClients {
-				clients = append(clients, c)
+			for _, value := range comliClients {
+				clients = append(clients, value)
 			}
 			comliClients = map[string]*Client{}
 			comliClientMu.Unlock()
-			for _, c := range clients {
-				_ = c.Close()
+			for _, value2 := range clients {
+				_ = value2.Close()
 			}
 			return
 		case <-ticker.C:
@@ -53,12 +53,12 @@ func startEnabledCOMLIDevices() {
 		return
 	}
 	groups := map[int][]COMLINode{}
-	for _, p := range points {
-		groups[p.Station] = append(groups[p.Station], COMLINode{
-			Station: p.Station,
+	for _, value := range points {
+		groups[value.Station] = append(groups[value.Station], COMLINode{
+			Station: value.Station,
 			Table:   "comli",
-			Offset:  p.Address,
-			Count:   comliNodeCount(p),
+			Offset:  value.Address,
+			Count:   comliNodeCount(value),
 		})
 	}
 	for station, nodes := range groups {
@@ -75,9 +75,9 @@ func startEnabledCOMLIDevices() {
 }
 
 // comliNodeCount 节点寄存器数量：按字符串长度折算字数，缺省 1。
-func comliNodeCount(p models.ComliDevicesDataModel) int {
-	if p.StringLength > 0 {
-		return (p.StringLength + 1) / 2
+func comliNodeCount(comliDevicesDataModel models.ComliDevicesDataModel) int {
+	if comliDevicesDataModel.StringLength > 0 {
+		return (comliDevicesDataModel.StringLength + 1) / 2
 	}
 	return 1
 }

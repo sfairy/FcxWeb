@@ -50,9 +50,9 @@ type EthernetIPCtl struct {
 }
 
 // NewEthernetIPCtl 创建 EtherNet/IP 写值控制器。
-func NewEthernetIPCtl(s *ethernetIPSession) *EthernetIPCtl {
+func NewEthernetIPCtl(ethernetIPSession2 *ethernetIPSession) *EthernetIPCtl {
 	return &EthernetIPCtl{
-		session:  s,
+		session:  ethernetIPSession2,
 		points:   map[string]ethernetIPWriteContext{},
 		realData: map[string]string{},
 	}
@@ -180,28 +180,28 @@ func ethernetIPPointKey(deviceKey, tag string) string {
 }
 
 // writeEthernetIPTagValue 向会话写入一个标签值（协议层封装）。
-func writeEthernetIPTagValue(s *ethernetIPSession, tag, value string) error {
-	if s == nil {
+func writeEthernetIPTagValue(ethernetIPSession2 *ethernetIPSession, tag, value string) error {
+	if ethernetIPSession2 == nil {
 		return errors.New("ethernetip: session closed")
 	}
 	_ = tag
 	_ = value
-	return s.writeErr
+	return ethernetIPSession2.writeErr
 }
 
 // readEthernetIPTagValue 从会话回读一个标签值（协议层封装）。
-func readEthernetIPTagValue(s *ethernetIPSession, tag string) (string, error) {
-	if s == nil {
+func readEthernetIPTagValue(ethernetIPSession2 *ethernetIPSession, tag string) (string, error) {
+	if ethernetIPSession2 == nil {
 		return "", errors.New("ethernetip: session closed")
 	}
 	_ = tag
-	return "", s.readErr
+	return "", ethernetIPSession2.readErr
 }
 
 // disconnectLocked 断开当前会话连接（调用方须持有会话锁）。
-func (s *ethernetIPSession) disconnectLocked() {
-	if s == nil {
+func (ethernetIPSession2 *ethernetIPSession) disconnectLocked() {
+	if ethernetIPSession2 == nil {
 		return
 	}
-	s.connected = false
+	ethernetIPSession2.connected = false
 }

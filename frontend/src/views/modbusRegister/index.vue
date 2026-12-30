@@ -31,53 +31,53 @@
                 {{ " "+$t("dataModel.delete")+" " }}</a-button>
                 <a-divider type="vertical">
                 </a-divider>
-                <a-button type="link" @click="(event237) => { registerGroupListTable=true; }">
+                <a-button type="link" @click="(clickEvent) => { registerGroupListTable=true; }">
                   <a-icon type="backward">
                   </a-icon>
                   {{ " "+$t("dataModel.modbusModel.Back") }}</a-button>
                 </a-space>
                 <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
                   <a-table :loading="false" :pagination="pagination" row-key="uuid" :row-selection="rowSelection" :columns="columns" :data-source="dataSource" class="ant-table-tbody">
-                    <template v-for="(event273, event274) in columns">
+                    <template v-for="(vforEvent, vforEvent2) in columns">
                       <template>
-                        <span :key="event274">
-                          {{ $t(event273.slotName) }}</span>
+                        <span :key="vforEvent2">
+                          {{ $t(vforEvent.slotName) }}</span>
                         </template>
                       </template>
-                      <template #filterDropdown="slotProps">
+                      <template #filterDropdown="slotScope">
                         <div style="padding: 8px">
-                          <a-input :placeholder="'Search '.concat(slotProps.column.dataIndex)" :value="(slotProps.selectedKeys || [])[0]" v-ant-ref="function(event251){return searchInput=event251;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(event253) => (slotProps.setSelectedKeys([event253.target.value]))" @pressEnter="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
+                          <a-input :placeholder="'Search '.concat(slotScope.column.dataIndex)" :value="(slotScope.selectedKeys || [])[0]" v-ant-ref="function(vantrefEvent){return searchInput=vantrefEvent;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(changeEvent) => (slotScope.setSelectedKeys([changeEvent.target.value]))" @pressEnter="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
                           </a-input>
-                          <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotProps.selectedKeys, slotProps.confirm, slotProps.column.dataIndex))">
+                          <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
                             {{ " "+$t("readData.Search")+" " }}</a-button>
-                            <a-button size="small" style="width: 90px" @click="() => (handleReset(slotProps.clearFilters))">
+                            <a-button size="small" style="width: 90px" @click="() => (handleReset(slotScope.clearFilters))">
                               {{ " "+$t("readData.Reset")+" " }}</a-button>
                             </div>
                           </template>
-                          <template #filterIcon="slotProps">
-                            <a-icon :style="{color:slotProps?'#108ee9':void 0}" type="search">
+                          <template #filterIcon="slotScope">
+                            <a-icon :style="{color:slotScope?'#108ee9':void 0}" type="search">
                             </a-icon>
                           </template>
-                          <template #oidName="slotProps">
+                          <template #oidName="slotScope">
                             <template v-if="searchText&&searchedColumn==='oidName'">
                               <span>
-                                <template v-for="(event265, event266) in slotProps.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
-                                  <template v-if="event265.toLowerCase()===searchText.toLowerCase()">
-                                    <mark :key="event266" class="highlight">
-                                      {{ $t(event265) }}</mark>
+                                <template v-for="(vforEvent3, vforEvent4) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
+                                  <template v-if="vforEvent3.toLowerCase()===searchText.toLowerCase()">
+                                    <mark :key="vforEvent4" class="highlight">
+                                      {{ $t(vforEvent3) }}</mark>
                                     </template>
                                     <template v-else>
-                                      {{ $t(event265) }}</template>
+                                      {{ $t(vforEvent3) }}</template>
                                     </template>
                                   </span>
                                 </template>
                                 <template v-else>
-                                  {{ " "+$t(slotProps)+" " }}</template>
+                                  {{ " "+$t(slotScope)+" " }}</template>
                                 </template>
-                                <template #action="slotProps">
+                                <template #action="slotScope">
                                   <div class="editable-row-operations">
                                     <span>
-                                      <a @click="() => (edit(slotIndex))">
+                                      <a @click="() => (edit(slotData))">
                                         <a-icon type="edit">
                                         </a-icon>
                                         {{ " "+$t("dataModel.edit") }}</a>
@@ -320,7 +320,7 @@
                                                                                                                 </a-row>
                                                                                                               </a-form>
                                                                                                               <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
-                                                                                                                <a-button :style="{marginRight:'8px'}" type="primary" @click="(event277) => (save())">
+                                                                                                                <a-button :style="{marginRight:'8px'}" type="primary" @click="(clickEvent2) => (save())">
                                                                                                                   {{ " "+(isEditRegisterTrue?$t("device.EditButton"):$t("dataModel.modbusModel.add"))+" " }}
                                                                                                                 </a-button>
                                                                                                                 <a-button @click="onClose">
@@ -334,45 +334,45 @@
                                                                                                       <template v-if="registerGroupListTable">
                                                                                                         <a-card style="min-height: 400px">
                                                                                                           <a-space class="operator">
-                                                                                                            <a-button type="primary" @click="(event279) => { RegisterVisible=true,isEditTrue=false; }">
+                                                                                                            <a-button type="primary" @click="(clickEvent3) => { RegisterVisible=true,isEditTrue=false; }">
                                                                                                               <a-icon type="plus">
                                                                                                               </a-icon>
                                                                                                               {{ " "+$t("dataModel.modbusModel.RegisterGroup") }}</a-button>
-                                                                                                              <a-button type="default" @click="(event281) => (onBlackCLK())">
+                                                                                                              <a-button type="default" @click="(clickEvent4) => (onBlackCLK())">
                                                                                                                 <a-icon type="backward">
                                                                                                                 </a-icon>
                                                                                                                 {{ " "+$t("dataModel.modbusModel.Back") }}</a-button>
                                                                                                               </a-space>
                                                                                                               <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
                                                                                                                 <a-table :pagination="pagination" row-key="uuid" :columns="registerGroupColumns" :data-source="registerGroupDataSource" class="ant-table-tbody">
-                                                                                                                  <template v-for="(event291, event292) in registerGroupColumns">
+                                                                                                                  <template v-for="(vforEvent5, vforEvent6) in registerGroupColumns">
                                                                                                                     <template>
-                                                                                                                      <span :key="event292">
-                                                                                                                        {{ $t(event291.slotName) }}</span>
+                                                                                                                      <span :key="vforEvent6">
+                                                                                                                        {{ $t(vforEvent5.slotName) }}</span>
                                                                                                                       </template>
                                                                                                                     </template>
-                                                                                                                    <template #function="slotProps">
-                                                                                                                      <template v-if="1==slotProps.text">
+                                                                                                                    <template #function="slotScope">
+                                                                                                                      <template v-if="1==slotScope.text">
                                                                                                                         <span>
-                                                                                                                          {{ " 0"+slotProps+" "+$t("dataModel.modbusModel.FunctionReadCoils") }}
+                                                                                                                          {{ " 0"+slotScope+" "+$t("dataModel.modbusModel.FunctionReadCoils") }}
                                                                                                                         </span>
                                                                                                                       </template>
                                                                                                                       <template v-else>
-                                                                                                                        <template v-if="2==slotProps.text">
+                                                                                                                        <template v-if="2==slotScope.text">
                                                                                                                           <span>
-                                                                                                                            {{ " 0"+slotProps+" "+$t("dataModel.modbusModel.FunctionReadDisCrete") }}
+                                                                                                                            {{ " 0"+slotScope+" "+$t("dataModel.modbusModel.FunctionReadDisCrete") }}
                                                                                                                           </span>
                                                                                                                         </template>
                                                                                                                         <template v-else>
-                                                                                                                          <template v-if="3==slotProps.text">
+                                                                                                                          <template v-if="3==slotScope.text">
                                                                                                                             <span>
-                                                                                                                              {{ " 0"+slotProps+" "+$t("dataModel.modbusModel.FunctionReadHoldingRegisters") }}
+                                                                                                                              {{ " 0"+slotScope+" "+$t("dataModel.modbusModel.FunctionReadHoldingRegisters") }}
                                                                                                                             </span>
                                                                                                                           </template>
                                                                                                                           <template v-else>
-                                                                                                                            <template v-if="4==slotProps.text">
+                                                                                                                            <template v-if="4==slotScope.text">
                                                                                                                               <span>
-                                                                                                                                {{ " 0"+slotProps+" "+$t("dataModel.modbusModel.FunctionReadInputRegisters") }}
+                                                                                                                                {{ " 0"+slotScope+" "+$t("dataModel.modbusModel.FunctionReadInputRegisters") }}
                                                                                                                               </span>
                                                                                                                             </template>
                                                                                                                             <template v-else>
@@ -381,10 +381,10 @@
                                                                                                                         </template>
                                                                                                                       </template>
                                                                                                                     </template>
-                                                                                                                    <template #action="slotProps">
+                                                                                                                    <template #action="slotScope">
                                                                                                                       <div class="editable-row-operations">
                                                                                                                         <span>
-                                                                                                                          <a @click="() => (editRegisterConfig(slotIndex))">
+                                                                                                                          <a @click="() => (editRegisterConfig(slotData))">
                                                                                                                             <a-icon type="edit">
                                                                                                                             </a-icon>
                                                                                                                             {{ " "+$t("dataModel.modbusModel.edit") }}</a>
@@ -392,14 +392,14 @@
                                                                                                                           <a-divider type="vertical">
                                                                                                                           </a-divider>
                                                                                                                           <span>
-                                                                                                                            <a @click="() => (registerConfig(slotIndex.uuid))">
+                                                                                                                            <a @click="() => (registerConfig(slotData.uuid))">
                                                                                                                               <a-icon type="caret-right">
                                                                                                                               </a-icon>
                                                                                                                               {{ " "+$t("dataModel.modbusModel.RegisterGroupConfig") }}</a>
                                                                                                                             </span>
                                                                                                                             <a-divider type="vertical">
                                                                                                                             </a-divider>
-                                                                                                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event289) => (deleteRegisterGroupRecord(slotIndex.uuid))">
+                                                                                                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRegisterGroupRecord(slotData.uuid))">
                                                                                                                               <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                                                                                               </a-icon>
                                                                                                                               <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -420,7 +420,7 @@
                                                                                                                       <div>
                                                                                                                         <a-button key="submit" type="primary" @click="addRegisterGroup">
                                                                                                                           {{ " "+$t("component.deviceDataModel.submit")+" " }}</a-button>
-                                                                                                                          <a-button key="back" @click="(event297) => { RegisterVisible=false; }">
+                                                                                                                          <a-button key="back" @click="(clickEvent5) => { RegisterVisible=false; }">
                                                                                                                             {{ " "+$t("component.deviceDataModel.cancel")+" " }}</a-button>
                                                                                                                           </div>
                                                                                                                         </template>
@@ -460,22 +460,19 @@
                                                                                                                     </div>
 </template>
 
-<script>import * as module_4 from "@/utils/modules/2909.js";
-import * as module_5 from "@/utils/runtime/c7eb.js";
-import * as module_6 from "@/utils/modules/53ca.js";
-import * as module_7 from "@/utils/runtime/1da1.js";
-import * as module_8 from "@/api/services/63c5.js";
-import * as module_9 from "@/constants/routes.js";
-import * as module_10 from "@/utils/modules/e39e.js";
-import * as module_13 from "@/utils/modules/2877.js";
-import * as __inline_63c5 from "@/api/services/63c5.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_c2a9 from "@/constants/modules/c2a9.js";
-var list11 = [];
+<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import typeofValue from "@babel/runtime/helpers/esm/typeof";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as modbusApi from "@/api/services/modbusApi.js";
+import * as routes from "@/constants/routes.js";
+import * as excelExportUtils from "@/utils/modules/excelExportUtils.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+var itemList = [];
 export default {
   name: "ModbusModelRegister",
   data: function () {
-    var vm29 = this;
+    var componentInstance = this;
     return {
       isEditRegisterTrue: true,
       isEditTrue: false,
@@ -483,7 +480,7 @@ export default {
         pageSize: 15,
         showSizeChanger: true
       },
-      localUpgradeUrl: module_9.LOCALUPGATEDATAMODEL + "/" + this.$route.params.uid,
+      localUpgradeUrl: routes.LOCALUPGATEDATAMODEL + "/" + this.$route.params.uid,
       DataRecordType: 0,
       dataRecordExactlyInterval: 0,
       registerGroupListTable: true,
@@ -516,8 +513,8 @@ export default {
         "转换关系": "conversionExpression",
         "是否告警(是,否)": {
           field: "alarm",
-          callback: function (param31) {
-            switch (param31) {
+          callback: function (itemValue) {
+            switch (itemValue) {
               case 0:
                 return "否";
               case 1:
@@ -527,8 +524,8 @@ export default {
         },
         "告警等级(提示、次要、重要、紧急、致命)": {
           field: "alarmLevel",
-          callback: function (param33) {
-            switch (param33) {
+          callback: function (currentValue) {
+            switch (currentValue) {
               case 0:
                 return "提示";
               case 1:
@@ -546,8 +543,8 @@ export default {
         "告警消除消息": "AlarmClearMessage",
         "是否存储(是,否)": {
           field: "record",
-          callback: function (param35) {
-            switch (param35) {
+          callback: function (fieldValue) {
+            switch (fieldValue) {
               case 0:
                 return "否";
               case 1:
@@ -557,8 +554,8 @@ export default {
         },
         "存储类型(变化存储、定时存储、即时存储)": {
           field: "RecordType",
-          callback: function (param37) {
-            switch (param37) {
+          callback: function (entryValue) {
+            switch (entryValue) {
               case 0:
                 return "变化存储";
               case 1:
@@ -589,12 +586,12 @@ export default {
         },
         width: "20%",
         dataIndex: "name",
-        onFilter: function (param39, param40) {
-          return param40.name.toString().toLowerCase().includes(param39.toLowerCase());
+        onFilter: function (toLowerCaseValue, recordData) {
+          return recordData.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
         },
-        onFilterDropdownVisibleChange: function (param43) {
-          param43 && setTimeout(function () {
-            vm29.searchInput.focus();
+        onFilterDropdownVisibleChange: function (dataValue) {
+          dataValue && setTimeout(function () {
+            componentInstance.searchInput.focus();
           }, 0);
         }
       }, {
@@ -682,7 +679,7 @@ export default {
           customRender: "action"
         }
       }],
-      dataSource: list11,
+      dataSource: itemList,
       dataType: "Short",
       registerGroupDataSource: [],
       selectedRows: []
@@ -701,384 +698,384 @@ export default {
   },
   methods: {
     handleExport: function () {
-      var vm45 = this;
-      return module_7.a(module_5.a().mark(function fn47() {
-        var local48;
-        return module_5.a().wrap(function (param51) {
-          for (;;) switch (param51.prev = param51.next) {
+      var componentInstance2 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        var localValue;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return local48 = vm45.dataSource.map(function (param53) {
-                var record54 = {};
-                for (var local55 in vm45.json_fields_cn) {
-                  var local56 = vm45.json_fields_cn[local55];
-                  if ("string" == typeof local56) record54[local55] = param53[local56];else {
-                    if ("object" === module_6.a(local56) && local56.field) {
-                      var local57 = param53[local56.field];
-                      local56.callback ? record54[local55] = local56.callback(local57) : record54[local55] = local57;
+              return localValue = componentInstance2.dataSource.map(function (item) {
+                var resultRecord = {};
+                for (var localValue2 in componentInstance2.json_fields_cn) {
+                  var localValue2Value = componentInstance2.json_fields_cn[localValue2];
+                  if ("string" == typeof localValue2Value) resultRecord[localValue2] = item[localValue2Value];else {
+                    if ("object" === typeofValue(localValue2Value) && localValue2Value.field) {
+                      var memberValue = item[localValue2Value.field];
+                      localValue2Value.callback ? resultRecord[localValue2] = localValue2Value.callback(memberValue) : resultRecord[localValue2] = memberValue;
                     }
                   }
                 }
-                return record54;
-              }), param51.next = 3, module_10.b(local48, vm45.json_fields_cn, vm45.exportName, "", false);
+                return resultRecord;
+              }), prevValue.next = 3, excelExportUtils.cloneExportDescriptor(localValue, componentInstance2.json_fields_cn, componentInstance2.exportName, "", false);
             case 3:
             case "end":
-              return param51.stop();
+              return prevValue.stop();
           }
-        }, fn47);
+        }, resolveValue);
       }))();
     },
-    isSpec: function (param63) {
-      return /[~!@#$%^&*<>|'-]/gi.test(param63);
+    isSpec: function (optionValue) {
+      return /[~!@#$%^&*<>|'-]/gi.test(optionValue);
     },
-    isValidateTxtNonSpec: function (param65, param66, param67) {
-      if (null != param66 && "" !== param66) {
-        var local68 = param66.charAt(0);
-        this.isSpec(param66) || -1 !== param66.indexOf(" ") || !isNaN(parseFloat(local68)) && isFinite(local68) ? param67(new Error(this.$t("status.noSpecialCharOrSpace"))) : param67();
-      } else param67();
+    isValidateTxtNonSpec: function (inputValue, charAtValue, resultValue) {
+      if (null != charAtValue && "" !== charAtValue) {
+        var charAtValue2 = charAtValue.charAt(0);
+        this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? resultValue(new Error(this.$t("status.noSpecialCharOrSpace"))) : resultValue();
+      } else resultValue();
     },
-    handleSearch: function (param73, param74, param75) {
-      param74();
-      this.searchText = param73[0];
-      this.searchedColumn = param75;
+    handleSearch: function (selectedValue, cellValue, rowValue) {
+      cellValue();
+      this.searchText = selectedValue[0];
+      this.searchedColumn = rowValue;
     },
-    handleReset: function (param79) {
-      param79();
+    handleReset: function (payloadValue) {
+      payloadValue();
       this.searchText = "";
     },
-    localUpgradeCharge: function (param81) {
-      if (this.dataSource = [], this.messageShowLoad = true, "done" === param81.file.status) {
-        var local82 = param81.file.response;
-        local82.Code == 0 ? (this.$message.success("".concat(param81.file.name, " ") + this.$t("dataModel.importSuccess")), this.registerAddressList(this.registerUUID)) : -2 == local82.Code ? this.$message.error("".concat(param81.file.name, " ") + this.$t("dataModel.FormatError")) : this.$message.error("".concat(param81.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
-      } else param81.file.status;
+    localUpgradeCharge: function (fileValue) {
+      if (this.dataSource = [], this.messageShowLoad = true, "done" === fileValue.file.status) {
+        var responseValue = fileValue.file.response;
+        responseValue.Code == 0 ? (this.$message.success("".concat(fileValue.file.name, " ") + this.$t("dataModel.importSuccess")), this.registerAddressList(this.registerUUID)) : -2 == responseValue.Code ? this.$message.error("".concat(fileValue.file.name, " ") + this.$t("dataModel.FormatError")) : this.$message.error("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
+      } else fileValue.file.status;
       this.messageShowLoad = false;
     },
-    onCellChange: function (param85, param86) {
-      var record87 = {
-          uuid: param85.uuid,
-          name: param86.target.value,
-          auth: param85.auth,
-          type: param85.type,
-          ByteOrder: param85.ByteOrder,
-          unit: param85.unit,
-          conversionExpression: param85.conversionExpression,
-          alarm: param85.alarm,
-          alarmLevel: param85.alarmLevel,
-          AlarmMessage: param85.AlarmMessage,
-          AlarmClearMessage: param85.AlarmClearMessage,
-          record: param85.record,
-          RecordType: param85.RecordType,
-          recordInterval: param85.recordInterval,
-          RecordDataCharge: param85.RecordDataCharge
+    onCellChange: function (recordItem, event) {
+      var entityRecord = {
+          uuid: recordItem.uuid,
+          name: event.target.value,
+          auth: recordItem.auth,
+          type: recordItem.type,
+          ByteOrder: recordItem.ByteOrder,
+          unit: recordItem.unit,
+          conversionExpression: recordItem.conversionExpression,
+          alarm: recordItem.alarm,
+          alarmLevel: recordItem.alarmLevel,
+          AlarmMessage: recordItem.AlarmMessage,
+          AlarmClearMessage: recordItem.AlarmClearMessage,
+          record: recordItem.record,
+          RecordType: recordItem.RecordType,
+          recordInterval: recordItem.recordInterval,
+          RecordDataCharge: recordItem.RecordDataCharge
         },
-        vm88 = this;
-      module_8.l(record87).then(function (param93) {
-        if (param93.data.code == 200) {
-          var local94 = module_4.a(vm88.dataSource),
-            local95 = local94.filter(function (param99) {
-              return vm88.editingKey === param99.uuid;
+        componentInstance3 = this;
+      modbusApi.modbusModelRegisterEdit(entityRecord).then(function (response2) {
+        if (response2.data.code == 200) {
+          var computedValue = toConsumableArray(componentInstance3.dataSource),
+            memberValue2 = computedValue.filter(function (item2) {
+              return componentInstance3.editingKey === item2.uuid;
             })[0];
-          local95 && (local95.name = param86.target.value, local95.auth = param85.auth, local95.type = param85.type, local95.ByteOrder = param85.ByteOrder, local95.unit = param85.unit, local95.conversionExpression = param85.conversionExpression, local95.alarm = param85.alarm, local95.alarmLevel = param85.alarmLevel, local95.AlarmMessage = param85.AlarmMessage, local95.AlarmClearMessage = param85.AlarmClearMessage, local95.record = param85.record, local95.RecordType = param85.RecordType, local95.recordInterval = param85.recordInterval, local95.RecordDataCharge = param85.RecordDataCharge, vm88.dataSource = local94);
-          vm88.editVisible = false;
-        } else vm88.$message.error(vm88.$t("dataModel.saveFailed"));
+          memberValue2 && (memberValue2.name = event.target.value, memberValue2.auth = recordItem.auth, memberValue2.type = recordItem.type, memberValue2.ByteOrder = recordItem.ByteOrder, memberValue2.unit = recordItem.unit, memberValue2.conversionExpression = recordItem.conversionExpression, memberValue2.alarm = recordItem.alarm, memberValue2.alarmLevel = recordItem.alarmLevel, memberValue2.AlarmMessage = recordItem.AlarmMessage, memberValue2.AlarmClearMessage = recordItem.AlarmClearMessage, memberValue2.record = recordItem.record, memberValue2.RecordType = recordItem.RecordType, memberValue2.recordInterval = recordItem.recordInterval, memberValue2.RecordDataCharge = recordItem.RecordDataCharge, componentInstance3.dataSource = computedValue);
+          componentInstance3.editVisible = false;
+        } else componentInstance3.$message.error(componentInstance3.$t("dataModel.saveFailed"));
       });
     },
-    changeDataType: function (param101) {
-      this.dataType = param101;
+    changeDataType: function (valueA) {
+      this.dataType = valueA;
     },
     onClose: function () {
       this.editVisible = false;
     },
-    findDataTableSelectIndex: function (param103) {
-      for (var local104 = 0; local104 < this.selectDataTableUuid.length; local104++) if (this.selectDataTableUuid[local104] == param103) return local104;
+    findDataTableSelectIndex: function (valueB) {
+      for (var numericValue = 0; numericValue < this.selectDataTableUuid.length; numericValue++) if (this.selectDataTableUuid[numericValue] == valueB) return numericValue;
       return -1;
     },
-    onDataTableSelect: function (param107, param108, param109) {
-      if (param108) this.selectDataTableUuid.push(param107.uuid);else {
-        var local110 = this.findDataTableSelectIndex(param107.uuid);
-        -1 != local110 && this.selectDataTableUuid.splice(local110, 1);
+    onDataTableSelect: function (recordInfo, valueC, valueD) {
+      if (valueC) this.selectDataTableUuid.push(recordInfo.uuid);else {
+        var findDataTableSelectIndexValue = this.findDataTableSelectIndex(recordInfo.uuid);
+        -1 != findDataTableSelectIndexValue && this.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
       }
     },
-    onDataTableSelectAll: function (param115, param116, param117) {
-      if (param115) for (var local118 = 0; local118 < param116.length; local118++) {
-        -1 == this.findDataTableSelectIndex(param116[local118].uuid) && this.selectDataTableUuid.push(param116[local118].uuid);
-      } else for (var local119 = 0; local119 < param117.length; local119++) {
-        var local120 = this.findDataTableSelectIndex(param117[local119].uuid);
-        -1 != local120 && this.selectDataTableUuid.splice(local120, 1);
+    onDataTableSelectAll: function (valueE, lengthValue, lengthValue2) {
+      if (valueE) for (var numericValue2 = 0; numericValue2 < lengthValue.length; numericValue2++) {
+        -1 == this.findDataTableSelectIndex(lengthValue[numericValue2].uuid) && this.selectDataTableUuid.push(lengthValue[numericValue2].uuid);
+      } else for (var numericValue3 = 0; numericValue3 < lengthValue2.length; numericValue3++) {
+        var findDataTableSelectIndexValue2 = this.findDataTableSelectIndex(lengthValue2[numericValue3].uuid);
+        -1 != findDataTableSelectIndexValue2 && this.selectDataTableUuid.splice(findDataTableSelectIndexValue2, 1);
       }
     },
     addRegister: function () {
       this.isEditRegisterTrue = false;
       this.editVisible = true;
     },
-    edit: function (param127) {
-      var vm128 = this;
+    edit: function (recordEntry) {
+      var componentInstance4 = this;
       this.isEditRegisterTrue = true;
-      this.editingKey = param127.uuid;
-      this.alarmStatus = param127.alarm;
-      this.recordStatus = param127.record;
+      this.editingKey = recordEntry.uuid;
+      this.alarmStatus = recordEntry.alarm;
+      this.recordStatus = recordEntry.record;
       this.ShowRegisterLoading = true;
-      this.DataRecordType = param127.RecordType;
-      param127.recordInterval == 0 && (param127.recordInterval = 1);
-      this.dataType = param127.type;
+      this.DataRecordType = recordEntry.RecordType;
+      recordEntry.recordInterval == 0 && (recordEntry.recordInterval = 1);
+      this.dataType = recordEntry.type;
       setTimeout(function () {
-        vm128.EditForm.setFieldsValue({
-          name: param127.name,
-          registerAddress: param127.registerAddress.toString(),
-          dataType: param127.type,
-          dataAuth: param127.auth,
-          dataUnit: param127.unit,
-          NodeIDDec: param127.Description,
-          FloatAccuracy: param127.FloatAccuracy,
-          ConversionExpression: param127.conversionExpression
+        componentInstance4.EditForm.setFieldsValue({
+          name: recordEntry.name,
+          registerAddress: recordEntry.registerAddress.toString(),
+          dataType: recordEntry.type,
+          dataAuth: recordEntry.auth,
+          dataUnit: recordEntry.unit,
+          NodeIDDec: recordEntry.Description,
+          FloatAccuracy: recordEntry.FloatAccuracy,
+          ConversionExpression: recordEntry.conversionExpression
         });
-        "Long" != param127.type && "Float" != param127.type && "Float64" != param127.type && "Long64" != param127.type || vm128.EditForm.setFieldsValue({
-          ByteOrder: param127.ByteOrder
+        "Long" != recordEntry.type && "Float" != recordEntry.type && "Float64" != recordEntry.type && "Long64" != recordEntry.type || componentInstance4.EditForm.setFieldsValue({
+          ByteOrder: recordEntry.ByteOrder
         });
-        param127.alarm == 1 ? vm128.EditForm.setFieldsValue({
-          dataAlarm: param127.alarm.toString(),
-          AlarmLevel: param127.alarmLevel.toString(),
-          dataRecord: param127.record.toString(),
-          AlarmMessage: param127.AlarmMessage,
-          AlarmClearMessage: param127.AlarmClearMessage
-        }) : param127.record == 1 ? vm128.EditForm.setFieldsValue({
-          dataAlarm: param127.alarm.toString(),
-          dataRecord: param127.record.toString(),
-          dataRecordType: param127.RecordType.toString(),
-          dataRecordChargeValue: param127.RecordDataCharge.toString(),
-          dataRecordExactlyInterval: void 0 !== param127.RecordDataTimely ? param127.RecordDataTimely.toString() : "",
-          dataRecordTime: param127.recordInterval.toString()
-        }) : vm128.EditForm.setFieldsValue({
-          dataRecord: param127.record.toString(),
-          dataAlarm: param127.alarm.toString()
+        recordEntry.alarm == 1 ? componentInstance4.EditForm.setFieldsValue({
+          dataAlarm: recordEntry.alarm.toString(),
+          AlarmLevel: recordEntry.alarmLevel.toString(),
+          dataRecord: recordEntry.record.toString(),
+          AlarmMessage: recordEntry.AlarmMessage,
+          AlarmClearMessage: recordEntry.AlarmClearMessage
+        }) : recordEntry.record == 1 ? componentInstance4.EditForm.setFieldsValue({
+          dataAlarm: recordEntry.alarm.toString(),
+          dataRecord: recordEntry.record.toString(),
+          dataRecordType: recordEntry.RecordType.toString(),
+          dataRecordChargeValue: recordEntry.RecordDataCharge.toString(),
+          dataRecordExactlyInterval: void 0 !== recordEntry.RecordDataTimely ? recordEntry.RecordDataTimely.toString() : "",
+          dataRecordTime: recordEntry.recordInterval.toString()
+        }) : componentInstance4.EditForm.setFieldsValue({
+          dataRecord: recordEntry.record.toString(),
+          dataAlarm: recordEntry.alarm.toString()
         });
-        vm128.ShowRegisterLoading = false;
+        componentInstance4.ShowRegisterLoading = false;
       }, 1000);
       this.editVisible = true;
     },
     save: function () {
-      var vm131 = this;
-      if (this.isEditRegisterTrue) this.EditForm.validateFields(function (param135) {
-        if (!param135) {
-          var record136 = {
-              uuid: vm131.editingKey,
-              name: vm131.EditForm.getFieldValue("name"),
-              registerAddress: parseInt(vm131.EditForm.getFieldValue("registerAddress")),
-              auth: vm131.EditForm.getFieldValue("dataAuth"),
-              type: vm131.EditForm.getFieldValue("dataType"),
-              ByteOrder: vm131.EditForm.getFieldValue("ByteOrder"),
-              unit: vm131.EditForm.getFieldValue("dataUnit"),
-              conversionExpression: vm131.EditForm.getFieldValue("ConversionExpression"),
-              alarm: parseInt(vm131.EditForm.getFieldValue("dataAlarm")),
-              alarmLevel: parseInt(vm131.EditForm.getFieldValue("AlarmLevel")),
-              AlarmMessage: vm131.EditForm.getFieldValue("AlarmMessage"),
-              AlarmClearMessage: vm131.EditForm.getFieldValue("AlarmClearMessage"),
-              record: parseInt(vm131.EditForm.getFieldValue("dataRecord")),
-              RecordType: parseInt(vm131.EditForm.getFieldValue("dataRecordType")),
-              recordInterval: parseInt(vm131.EditForm.getFieldValue("dataRecordTime")),
-              FloatAccuracy: vm131.EditForm.getFieldValue("FloatAccuracy"),
-              RecordDataCharge: vm131.EditForm.getFieldValue("dataRecordChargeValue") ? vm131.EditForm.getFieldValue("dataRecordChargeValue").toString() : "",
-              RecordDataTimely: vm131.EditForm.getFieldValue("dataRecordExactlyInterval") ? vm131.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : ""
+      var componentInstance5 = this;
+      if (this.isEditRegisterTrue) this.EditForm.validateFields(function (valueF) {
+        if (!valueF) {
+          var entityRecord2 = {
+              uuid: componentInstance5.editingKey,
+              name: componentInstance5.EditForm.getFieldValue("name"),
+              registerAddress: parseInt(componentInstance5.EditForm.getFieldValue("registerAddress")),
+              auth: componentInstance5.EditForm.getFieldValue("dataAuth"),
+              type: componentInstance5.EditForm.getFieldValue("dataType"),
+              ByteOrder: componentInstance5.EditForm.getFieldValue("ByteOrder"),
+              unit: componentInstance5.EditForm.getFieldValue("dataUnit"),
+              conversionExpression: componentInstance5.EditForm.getFieldValue("ConversionExpression"),
+              alarm: parseInt(componentInstance5.EditForm.getFieldValue("dataAlarm")),
+              alarmLevel: parseInt(componentInstance5.EditForm.getFieldValue("AlarmLevel")),
+              AlarmMessage: componentInstance5.EditForm.getFieldValue("AlarmMessage"),
+              AlarmClearMessage: componentInstance5.EditForm.getFieldValue("AlarmClearMessage"),
+              record: parseInt(componentInstance5.EditForm.getFieldValue("dataRecord")),
+              RecordType: parseInt(componentInstance5.EditForm.getFieldValue("dataRecordType")),
+              recordInterval: parseInt(componentInstance5.EditForm.getFieldValue("dataRecordTime")),
+              FloatAccuracy: componentInstance5.EditForm.getFieldValue("FloatAccuracy"),
+              RecordDataCharge: componentInstance5.EditForm.getFieldValue("dataRecordChargeValue") ? componentInstance5.EditForm.getFieldValue("dataRecordChargeValue").toString() : "",
+              RecordDataTimely: componentInstance5.EditForm.getFieldValue("dataRecordExactlyInterval") ? componentInstance5.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : ""
             },
-            local137 = vm131;
-          module_8.l(record136).then(function (param141) {
-            if (param141.data.code == 200) {
-              var local142 = module_4.a(local137.dataSource),
-                local143 = local142.filter(function (param147) {
-                  return local137.editingKey === param147.uuid;
+            localValue3 = componentInstance5;
+          modbusApi.modbusModelRegisterEdit(entityRecord2).then(function (response3) {
+            if (response3.data.code == 200) {
+              var computedValue2 = toConsumableArray(localValue3.dataSource),
+                memberValue3 = computedValue2.filter(function (item3) {
+                  return localValue3.editingKey === item3.uuid;
                 })[0];
-              local143 && (local143.name = local137.EditForm.getFieldValue("name"), local143.registerAddress = local137.EditForm.getFieldValue("registerAddress"), local143.auth = local137.EditForm.getFieldValue("dataAuth"), local143.type = local137.EditForm.getFieldValue("dataType"), local143.ByteOrder = local137.EditForm.getFieldValue("ByteOrder"), local143.unit = local137.EditForm.getFieldValue("dataUnit"), local143.conversionExpression = local137.EditForm.getFieldValue("ConversionExpression"), local143.alarm = parseInt(local137.EditForm.getFieldValue("dataAlarm")), local143.alarmLevel = parseInt(local137.EditForm.getFieldValue("AlarmLevel")), local143.AlarmMessage = local137.EditForm.getFieldValue("AlarmMessage"), local143.AlarmClearMessage = local137.EditForm.getFieldValue("AlarmClearMessage"), local143.record = parseInt(local137.EditForm.getFieldValue("dataRecord")), local143.RecordType = parseInt(local137.EditForm.getFieldValue("dataRecordType")), local143.recordInterval = parseInt(local137.EditForm.getFieldValue("dataRecordTime")), local143.FloatAccuracy = local137.EditForm.getFieldValue("FloatAccuracy"), local143.RecordDataCharge = local137.EditForm.getFieldValue("dataRecordChargeValue") ? local137.EditForm.getFieldValue("dataRecordChargeValue").toString() : "", local143.RecordDataTimely = local137.EditForm.getFieldValue("dataRecordExactlyInterval") ? local137.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : "", local137.dataSource = local142);
-              local137.$message.success(local137.$t("dataModel.saveSuccess"));
-              local137.editVisible = false;
-            } else local137.$message.error(local137.$t("dataModel.saveFailed"));
+              memberValue3 && (memberValue3.name = localValue3.EditForm.getFieldValue("name"), memberValue3.registerAddress = localValue3.EditForm.getFieldValue("registerAddress"), memberValue3.auth = localValue3.EditForm.getFieldValue("dataAuth"), memberValue3.type = localValue3.EditForm.getFieldValue("dataType"), memberValue3.ByteOrder = localValue3.EditForm.getFieldValue("ByteOrder"), memberValue3.unit = localValue3.EditForm.getFieldValue("dataUnit"), memberValue3.conversionExpression = localValue3.EditForm.getFieldValue("ConversionExpression"), memberValue3.alarm = parseInt(localValue3.EditForm.getFieldValue("dataAlarm")), memberValue3.alarmLevel = parseInt(localValue3.EditForm.getFieldValue("AlarmLevel")), memberValue3.AlarmMessage = localValue3.EditForm.getFieldValue("AlarmMessage"), memberValue3.AlarmClearMessage = localValue3.EditForm.getFieldValue("AlarmClearMessage"), memberValue3.record = parseInt(localValue3.EditForm.getFieldValue("dataRecord")), memberValue3.RecordType = parseInt(localValue3.EditForm.getFieldValue("dataRecordType")), memberValue3.recordInterval = parseInt(localValue3.EditForm.getFieldValue("dataRecordTime")), memberValue3.FloatAccuracy = localValue3.EditForm.getFieldValue("FloatAccuracy"), memberValue3.RecordDataCharge = localValue3.EditForm.getFieldValue("dataRecordChargeValue") ? localValue3.EditForm.getFieldValue("dataRecordChargeValue").toString() : "", memberValue3.RecordDataTimely = localValue3.EditForm.getFieldValue("dataRecordExactlyInterval") ? localValue3.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : "", localValue3.dataSource = computedValue2);
+              localValue3.$message.success(localValue3.$t("dataModel.saveSuccess"));
+              localValue3.editVisible = false;
+            } else localValue3.$message.error(localValue3.$t("dataModel.saveFailed"));
           });
         }
       });else {
-        var vm132 = this;
-        this.EditForm.validateFields(function (param149) {
-          if (!param149) {
-            var record150 = {
-              registerGroupUuid: vm131.registerUUID,
-              muid: vm131.$route.params.uid,
-              name: vm131.EditForm.getFieldValue("name"),
-              registerAddress: parseInt(vm131.EditForm.getFieldValue("registerAddress")),
-              auth: vm131.EditForm.getFieldValue("dataAuth"),
-              type: vm131.EditForm.getFieldValue("dataType"),
-              ByteOrder: vm131.EditForm.getFieldValue("ByteOrder"),
-              unit: vm131.EditForm.getFieldValue("dataUnit"),
-              conversionExpression: vm131.EditForm.getFieldValue("ConversionExpression"),
-              alarm: parseInt(vm131.EditForm.getFieldValue("dataAlarm")),
-              alarmLevel: parseInt(vm131.EditForm.getFieldValue("AlarmLevel")),
-              AlarmMessage: vm131.EditForm.getFieldValue("AlarmMessage"),
-              AlarmClearMessage: vm131.EditForm.getFieldValue("AlarmClearMessage"),
-              record: parseInt(vm131.EditForm.getFieldValue("dataRecord")),
-              RecordType: parseInt(vm131.EditForm.getFieldValue("dataRecordType")),
-              recordInterval: parseInt(vm131.EditForm.getFieldValue("dataRecordTime")),
-              FloatAccuracy: vm131.EditForm.getFieldValue("FloatAccuracy"),
-              RecordDataCharge: vm131.EditForm.getFieldValue("dataRecordChargeValue") ? vm131.EditForm.getFieldValue("dataRecordChargeValue").toString() : "",
-              RecordDataTimely: vm131.EditForm.getFieldValue("dataRecordExactlyInterval") ? vm131.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : ""
+        var componentInstance6 = this;
+        this.EditForm.validateFields(function (valueG) {
+          if (!valueG) {
+            var registerGroupUuidRecord = {
+              registerGroupUuid: componentInstance5.registerUUID,
+              muid: componentInstance5.$route.params.uid,
+              name: componentInstance5.EditForm.getFieldValue("name"),
+              registerAddress: parseInt(componentInstance5.EditForm.getFieldValue("registerAddress")),
+              auth: componentInstance5.EditForm.getFieldValue("dataAuth"),
+              type: componentInstance5.EditForm.getFieldValue("dataType"),
+              ByteOrder: componentInstance5.EditForm.getFieldValue("ByteOrder"),
+              unit: componentInstance5.EditForm.getFieldValue("dataUnit"),
+              conversionExpression: componentInstance5.EditForm.getFieldValue("ConversionExpression"),
+              alarm: parseInt(componentInstance5.EditForm.getFieldValue("dataAlarm")),
+              alarmLevel: parseInt(componentInstance5.EditForm.getFieldValue("AlarmLevel")),
+              AlarmMessage: componentInstance5.EditForm.getFieldValue("AlarmMessage"),
+              AlarmClearMessage: componentInstance5.EditForm.getFieldValue("AlarmClearMessage"),
+              record: parseInt(componentInstance5.EditForm.getFieldValue("dataRecord")),
+              RecordType: parseInt(componentInstance5.EditForm.getFieldValue("dataRecordType")),
+              recordInterval: parseInt(componentInstance5.EditForm.getFieldValue("dataRecordTime")),
+              FloatAccuracy: componentInstance5.EditForm.getFieldValue("FloatAccuracy"),
+              RecordDataCharge: componentInstance5.EditForm.getFieldValue("dataRecordChargeValue") ? componentInstance5.EditForm.getFieldValue("dataRecordChargeValue").toString() : "",
+              RecordDataTimely: componentInstance5.EditForm.getFieldValue("dataRecordExactlyInterval") ? componentInstance5.EditForm.getFieldValue("dataRecordExactlyInterval").toString() : ""
             };
-            module_8.j(record150).then(function (param153) {
-              param153.data.code == 200 ? (vm132.registerAddressList(vm132.registerUUID), vm132.$message.success(vm132.$t("dataModel.saveSuccess")), vm132.editVisible = false) : vm132.$message.error(vm132.$t("dataModel.saveFailed"));
+            modbusApi.modbusModelRegisterAdd(registerGroupUuidRecord).then(function (response4) {
+              response4.data.code == 200 ? (componentInstance6.registerAddressList(componentInstance6.registerUUID), componentInstance6.$message.success(componentInstance6.$t("dataModel.saveSuccess")), componentInstance6.editVisible = false) : componentInstance6.$message.error(componentInstance6.$t("dataModel.saveFailed"));
             });
           }
         });
       }
     },
     addRegisterGroup: function () {
-      var vm155 = this;
-      this.isEditTrue ? this.RegisterForm.validateFields(function (param157) {
-        if (!param157) {
-          var record158 = {
-              uuid: vm155.registerUUID,
-              name: vm155.RegisterForm.getFieldValue("RegisterGroupName"),
-              function: parseInt(vm155.RegisterForm.getFieldValue("RegisterFunction")),
-              registerStart: parseInt(vm155.RegisterForm.getFieldValue("RegisterStartAddress")),
-              registerCount: parseInt(vm155.RegisterForm.getFieldValue("RegisterCount"))
+      var componentInstance7 = this;
+      this.isEditTrue ? this.RegisterForm.validateFields(function (valueH) {
+        if (!valueH) {
+          var entityRecord3 = {
+              uuid: componentInstance7.registerUUID,
+              name: componentInstance7.RegisterForm.getFieldValue("RegisterGroupName"),
+              function: parseInt(componentInstance7.RegisterForm.getFieldValue("RegisterFunction")),
+              registerStart: parseInt(componentInstance7.RegisterForm.getFieldValue("RegisterStartAddress")),
+              registerCount: parseInt(componentInstance7.RegisterForm.getFieldValue("RegisterCount"))
             },
-            instance159 = new RegExp(/^[0-9]*$/);
-          if (!instance159.test(record158.registerCount) || !instance159.test(record158.registerStart)) return void vm155.$message.error(vm155.$t("dataModel.modbusModel.MustBeNumber"));
-          if (record158.registerCount > 125 || record158.registerCount <= 0 || !instance159.test(record158.registerCount) || !instance159.test(record158.registerStart)) return void vm155.$message.error(vm155.$t("dataModel.modbusModel.RegisterQuantityError"));
-          vm155.RegisterVisible = false;
-          var local160 = vm155;
-          vm155.messageShowLoad = true;
-          module_8.h(record158).then(function (param165) {
-            local160.messageShowLoad = false;
-            param165.data.code == 2002 ? (local160.registerGroupList(), local160.$message.success(local160.$t("dataModel.saveSuccess"))) : param165.data.code == 2001 ? local160.$message.error(local160.$t("dataModel.modbusModel.RegisterExist")) : local160.$message.error(local160.$t("dataModel.saveFailed"));
+            patternValue = new RegExp(/^[0-9]*$/);
+          if (!patternValue.test(entityRecord3.registerCount) || !patternValue.test(entityRecord3.registerStart)) return void componentInstance7.$message.error(componentInstance7.$t("dataModel.modbusModel.MustBeNumber"));
+          if (entityRecord3.registerCount > 125 || entityRecord3.registerCount <= 0 || !patternValue.test(entityRecord3.registerCount) || !patternValue.test(entityRecord3.registerStart)) return void componentInstance7.$message.error(componentInstance7.$t("dataModel.modbusModel.RegisterQuantityError"));
+          componentInstance7.RegisterVisible = false;
+          var localValue4 = componentInstance7;
+          componentInstance7.messageShowLoad = true;
+          modbusApi.modbusModelRegisterGroupEdit(entityRecord3).then(function (response5) {
+            localValue4.messageShowLoad = false;
+            response5.data.code == 2002 ? (localValue4.registerGroupList(), localValue4.$message.success(localValue4.$t("dataModel.saveSuccess"))) : response5.data.code == 2001 ? localValue4.$message.error(localValue4.$t("dataModel.modbusModel.RegisterExist")) : localValue4.$message.error(localValue4.$t("dataModel.saveFailed"));
           }).catch(function () {
-            local160.messageShowLoad = false;
-            local160.$message.error(local160.$t("loginPage.serverError"), 3);
+            localValue4.messageShowLoad = false;
+            localValue4.$message.error(localValue4.$t("loginPage.serverError"), 3);
           });
         }
-      }) : this.RegisterForm.validateFields(function (param167) {
-        if (!param167) {
-          var record168 = {
-              muid: vm155.$route.params.uid,
-              name: vm155.RegisterForm.getFieldValue("RegisterGroupName"),
-              function: parseInt(vm155.RegisterForm.getFieldValue("RegisterFunction")),
-              registerStart: parseInt(vm155.RegisterForm.getFieldValue("RegisterStartAddress")),
-              registerCount: parseInt(vm155.RegisterForm.getFieldValue("RegisterCount"))
+      }) : this.RegisterForm.validateFields(function (valueJ) {
+        if (!valueJ) {
+          var muidRecord = {
+              muid: componentInstance7.$route.params.uid,
+              name: componentInstance7.RegisterForm.getFieldValue("RegisterGroupName"),
+              function: parseInt(componentInstance7.RegisterForm.getFieldValue("RegisterFunction")),
+              registerStart: parseInt(componentInstance7.RegisterForm.getFieldValue("RegisterStartAddress")),
+              registerCount: parseInt(componentInstance7.RegisterForm.getFieldValue("RegisterCount"))
             },
-            instance169 = new RegExp(/^[0-9]*$/);
-          if (!instance169.test(record168.registerCount) || !instance169.test(record168.registerStart)) return void vm155.$message.error(vm155.$t("dataModel.modbusModel.MustBeNumber"));
-          if (record168.registerCount > 125 || record168.registerCount <= 0 || !instance169.test(record168.registerCount) || !instance169.test(record168.registerStart)) return void vm155.$message.error(vm155.$t("dataModel.modbusModel.RegisterQuantityError"));
-          vm155.RegisterVisible = false;
-          var local170 = vm155;
-          vm155.messageShowLoad = true;
-          module_8.f(record168).then(function (param175) {
-            local170.messageShowLoad = false;
-            param175.data.code == 2002 ? (local170.registerGroupList(), local170.$message.success(local170.$t("dataModel.saveSuccess"))) : param175.data.code == 2001 ? local170.$message.error(local170.$t("dataModel.modbusModel.RegisterExist")) : local170.$message.error(local170.$t("dataModel.saveFailed"));
+            patternValue2 = new RegExp(/^[0-9]*$/);
+          if (!patternValue2.test(muidRecord.registerCount) || !patternValue2.test(muidRecord.registerStart)) return void componentInstance7.$message.error(componentInstance7.$t("dataModel.modbusModel.MustBeNumber"));
+          if (muidRecord.registerCount > 125 || muidRecord.registerCount <= 0 || !patternValue2.test(muidRecord.registerCount) || !patternValue2.test(muidRecord.registerStart)) return void componentInstance7.$message.error(componentInstance7.$t("dataModel.modbusModel.RegisterQuantityError"));
+          componentInstance7.RegisterVisible = false;
+          var localValue5 = componentInstance7;
+          componentInstance7.messageShowLoad = true;
+          modbusApi.modbusModelRegisterGroupAdd(muidRecord).then(function (response6) {
+            localValue5.messageShowLoad = false;
+            response6.data.code == 2002 ? (localValue5.registerGroupList(), localValue5.$message.success(localValue5.$t("dataModel.saveSuccess"))) : response6.data.code == 2001 ? localValue5.$message.error(localValue5.$t("dataModel.modbusModel.RegisterExist")) : localValue5.$message.error(localValue5.$t("dataModel.saveFailed"));
           }).catch(function () {
-            local170.messageShowLoad = false;
-            local170.$message.error(local170.$t("loginPage.serverError"), 3);
+            localValue5.messageShowLoad = false;
+            localValue5.$message.error(localValue5.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
     registerGroupList: function () {
-      var vm177 = this;
+      var componentInstance8 = this;
       this.messageShowLoad = true;
-      vm177.registerGroupDataSource = [];
-      var record178 = {
+      componentInstance8.registerGroupDataSource = [];
+      var muidRecord2 = {
         muid: this.$route.params.uid
       };
-      module_8.i(record178).then(function (param181) {
-        vm177.messageShowLoad = false;
-        vm177.registerGroupDataSource = null == param181.data.list ? [] : param181.data.list;
+      modbusApi.modbusModelRegisterGroupList(muidRecord2).then(function (response7) {
+        componentInstance8.messageShowLoad = false;
+        componentInstance8.registerGroupDataSource = null == response7.data.list ? [] : response7.data.list;
       });
     },
-    deleteRegisterGroupRecord: function (param183) {
-      var vm184 = this,
-        record185 = {
-          uuid: param183
+    deleteRegisterGroupRecord: function (valueK) {
+      var componentInstance9 = this,
+        uuidRecord = {
+          uuid: valueK
         };
       this.messageShowLoad = true;
-      module_8.g(record185).then(function (param189) {
-        param189.data.code == 0 ? (vm184.registerGroupDataSource = vm184.registerGroupDataSource.filter(function (param191) {
-          return param191.uuid !== param183;
-        }), vm184.selectedRows = vm184.selectedRows.filter(function (param193) {
-          return param193.uuid !== param183;
-        }), vm184.$message.success(vm184.$t("dataModel.modbusModel.RegisterDeLSuccess"))) : param189.data.code == 2002 && vm184.$message.success(vm184.$t("dataModel.modbusModel.RegisterDeLFailed"));
-        vm184.messageShowLoad = false;
+      modbusApi.modbusModelRegisterGroupDel(uuidRecord).then(function (response8) {
+        response8.data.code == 0 ? (componentInstance9.registerGroupDataSource = componentInstance9.registerGroupDataSource.filter(function (item4) {
+          return item4.uuid !== valueK;
+        }), componentInstance9.selectedRows = componentInstance9.selectedRows.filter(function (item5) {
+          return item5.uuid !== valueK;
+        }), componentInstance9.$message.success(componentInstance9.$t("dataModel.modbusModel.RegisterDeLSuccess"))) : response8.data.code == 2002 && componentInstance9.$message.success(componentInstance9.$t("dataModel.modbusModel.RegisterDeLFailed"));
+        componentInstance9.messageShowLoad = false;
       });
     },
-    registerConfig: function (param195) {
+    registerConfig: function (valueL) {
       this.registerGroupListTable = false;
-      this.registerUUID = param195;
-      this.registerAddressList(param195);
+      this.registerUUID = valueL;
+      this.registerAddressList(valueL);
     },
-    editRegisterConfig: function (param197) {
+    editRegisterConfig: function (optionRecord) {
       this.isEditTrue = true;
-      this.registerUUID = param197.uuid;
+      this.registerUUID = optionRecord.uuid;
       this.RegisterVisible = true;
-      var vm198 = this;
+      var componentInstance10 = this;
       setTimeout(function () {
-        vm198.RegisterForm.setFieldsValue({
-          RegisterGroupName: param197.name,
-          RegisterFunction: param197.function.toString(),
-          RegisterStartAddress: param197.registerStart.toString(),
-          RegisterCount: param197.registerCount.toString()
+        componentInstance10.RegisterForm.setFieldsValue({
+          RegisterGroupName: optionRecord.name,
+          RegisterFunction: optionRecord.function.toString(),
+          RegisterStartAddress: optionRecord.registerStart.toString(),
+          RegisterCount: optionRecord.registerCount.toString()
         });
       }, 100);
     },
-    registerAddressList: function (param201) {
+    registerAddressList: function (valueM) {
       this.messageShowLoad = true;
-      var vm202 = this;
-      vm202.dataSource = [];
-      var record203 = {
-        uuid: param201
+      var componentInstance11 = this;
+      componentInstance11.dataSource = [];
+      var uuidRecord2 = {
+        uuid: valueM
       };
-      module_8.m(record203).then(function (param207) {
-        vm202.dataSource = null == param207.data.list ? [] : param207.data.list;
-        vm202.messageShowLoad = false;
+      modbusApi.modbusModelRegisterList(uuidRecord2).then(function (response9) {
+        componentInstance11.dataSource = null == response9.data.list ? [] : response9.data.list;
+        componentInstance11.messageShowLoad = false;
       });
     },
     deleteRecord: function () {
-      var vm209 = this;
+      var componentInstance12 = this;
       this.$confirm({
-        content: vm209.$t("dataModel.deleteConfirm"),
-        okText: vm209.$t("displayModel.ConfirmOk"),
+        content: componentInstance12.$t("dataModel.deleteConfirm"),
+        okText: componentInstance12.$t("displayModel.ConfirmOk"),
         onOk: function () {
-          if (vm209.selectDataTableUuid.length != 0) {
-            var record211 = {
-              uuid: vm209.selectDataTableUuid
+          if (componentInstance12.selectDataTableUuid.length != 0) {
+            var uuidRecord3 = {
+              uuid: componentInstance12.selectDataTableUuid
             };
-            module_8.k(record211).then(function (param213) {
-              if (param213.data.code == 0) {
-                vm209.$message.success(vm209.$t("dataModel.deleteSuccess"));
-                for (var handler214 = function (param219) {
-                    vm209.dataSource = vm209.dataSource.filter(function (param221) {
-                      return param221.uuid !== vm209.selectDataTableUuid[param219];
+            modbusApi.modbusModelRegisterDel(uuidRecord3).then(function (response10) {
+              if (response10.data.code == 0) {
+                componentInstance12.$message.success(componentInstance12.$t("dataModel.deleteSuccess"));
+                for (var handleAction = function (valueN) {
+                    componentInstance12.dataSource = componentInstance12.dataSource.filter(function (item6) {
+                      return item6.uuid !== componentInstance12.selectDataTableUuid[valueN];
                     });
-                    vm209.selectedRows = vm209.selectedRows.filter(function (param223) {
-                      return param223.uuid !== vm209.selectDataTableUuid[param219];
+                    componentInstance12.selectedRows = componentInstance12.selectedRows.filter(function (item7) {
+                      return item7.uuid !== componentInstance12.selectDataTableUuid[valueN];
                     });
-                  }, local215 = 0; local215 < vm209.selectDataTableUuid.length; local215++) handler214(local215);
-                vm209.selectDataTableUuid = [];
-              } else vm209.$message.error(vm209.$t("dataModel.deleteFailed"));
+                  }, numericValue4 = 0; numericValue4 < componentInstance12.selectDataTableUuid.length; numericValue4++) handleAction(numericValue4);
+                componentInstance12.selectDataTableUuid = [];
+              } else componentInstance12.$message.error(componentInstance12.$t("dataModel.deleteFailed"));
             });
           }
         },
-        cancelText: vm209.$t("displayModel.ConfirmCancel"),
+        cancelText: componentInstance12.$t("displayModel.ConfirmCancel"),
         onCancel: function () {}
       });
     },
     onBlackCLK: function () {
       this.$router.push("/DeviceModel/ModbusModel");
     },
-    alarmCharge: function (param225) {
-      this.alarmStatus = parseInt(param225);
-      var vm226 = this;
+    alarmCharge: function (valueP) {
+      this.alarmStatus = parseInt(valueP);
+      var componentInstance13 = this;
       this.$nextTick(function () {
-        vm226.EditForm.setFieldsValue({
+        componentInstance13.EditForm.setFieldsValue({
           AlarmLevel: "0"
         });
       });
     },
-    recordCharge: function (param229) {
-      this.recordStatus = parseInt(param229);
+    recordCharge: function (valueQ) {
+      this.recordStatus = parseInt(valueQ);
     },
-    chargeDataRecordType: function (param231) {
-      this.DataRecordType = parseInt(param231);
+    chargeDataRecordType: function (valueR) {
+      this.DataRecordType = parseInt(valueR);
     }
   }
 };</script>

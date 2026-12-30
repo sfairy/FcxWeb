@@ -17,20 +17,20 @@ type pointOrder struct {
 
 // acceptRemoteEpoch 尝试接受远端纪元推进：纪元更大，或同纪元下时间戳更新时生效，
 // 返回是否接受。用于乱序/回退远端数据的丢弃判定。
-func (p *pointOrder) acceptRemoteEpoch(epoch, ts int64) bool {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	if epoch > p.remoteEpoch || (epoch == p.remoteEpoch && ts > p.remoteTS) {
-		p.remoteEpoch = epoch
-		p.remoteTS = ts
+func (pointOrder2 *pointOrder) acceptRemoteEpoch(epoch, ts int64) bool {
+	pointOrder2.mu.Lock()
+	defer pointOrder2.mu.Unlock()
+	if epoch > pointOrder2.remoteEpoch || (epoch == pointOrder2.remoteEpoch && ts > pointOrder2.remoteTS) {
+		pointOrder2.remoteEpoch = epoch
+		pointOrder2.remoteTS = ts
 		return true
 	}
 	return false
 }
 
 // writeGeneration 返回并递增本地写代际计数（原子自增）。
-func (p *pointOrder) writeGeneration() uint64 {
-	return atomic.AddUint64(&p.generation, 1)
+func (pointOrder2 *pointOrder) writeGeneration() uint64 {
+	return atomic.AddUint64(&pointOrder2.generation, 1)
 }
 
 type timedHistoryWriteSession struct {
@@ -40,47 +40,47 @@ type timedHistoryWriteSession struct {
 }
 
 // add 添加一条定时历史写入：仅当时间戳比已记录的更新时记录，返回是否接受。
-func (s *timedHistoryWriteSession) add(key string, ts int64) bool {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.state == nil {
-		s.state = make(map[string]int64)
+func (timedHistoryWriteSession2 *timedHistoryWriteSession) add(key string, ts int64) bool {
+	timedHistoryWriteSession2.mu.Lock()
+	defer timedHistoryWriteSession2.mu.Unlock()
+	if timedHistoryWriteSession2.state == nil {
+		timedHistoryWriteSession2.state = make(map[string]int64)
 	}
-	if prev, ok := s.state[key]; ok && ts <= prev {
+	if prev, ok := timedHistoryWriteSession2.state[key]; ok && ts <= prev {
 		return false
 	}
-	s.state[key] = ts
+	timedHistoryWriteSession2.state[key] = ts
 	return true
 }
 
 // commit 提交会话内累积的写入状态，返回提交条目数。
-func (s *timedHistoryWriteSession) commit() int {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	n := len(s.state)
-	if n > 0 {
-		snapshot := make(map[string]int64, n)
-		for k, v := range s.state {
-			snapshot[k] = v
+func (timedHistoryWriteSession2 *timedHistoryWriteSession) commit() int {
+	timedHistoryWriteSession2.mu.Lock()
+	defer timedHistoryWriteSession2.mu.Unlock()
+	count := len(timedHistoryWriteSession2.state)
+	if count > 0 {
+		snapshot := make(map[string]int64, count)
+		for key, value := range timedHistoryWriteSession2.state {
+			snapshot[key] = value
 		}
 		go saveTimedHistoryState(snapshot)
 		putTimedHistoryState()
-		s.state = make(map[string]int64)
+		timedHistoryWriteSession2.state = make(map[string]int64)
 	}
-	s.started = false
-	return n
+	timedHistoryWriteSession2.started = false
+	return count
 }
 
 // setState 用给定快照整体替换会话状态，返回替换条目数。
-func (s *timedHistoryWriteSession) setState(state map[string]int64) int {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.state = make(map[string]int64, len(state))
-	for k, v := range state {
-		s.state[k] = v
+func (timedHistoryWriteSession2 *timedHistoryWriteSession) setState(state map[string]int64) int {
+	timedHistoryWriteSession2.mu.Lock()
+	defer timedHistoryWriteSession2.mu.Unlock()
+	timedHistoryWriteSession2.state = make(map[string]int64, len(state))
+	for key, value := range state {
+		timedHistoryWriteSession2.state[key] = value
 	}
-	s.started = true
-	return len(s.state)
+	timedHistoryWriteSession2.started = true
+	return len(timedHistoryWriteSession2.state)
 }
 
 // timedHistorySessionPool 定时历史写会话对象池（减少高频采集下的分配）。
@@ -92,13 +92,13 @@ func putTimedHistoryState() {
 }
 
 // putTimedHistoryStateFresh 归还一个全新会话（调用方已清理状态）
-func putTimedHistoryStateFresh(s *timedHistoryWriteSession) {
-	if s == nil {
+func putTimedHistoryStateFresh(timedHistoryWriteSession2 *timedHistoryWriteSession) {
+	if timedHistoryWriteSession2 == nil {
 		return
 	}
-	s.state = nil
-	s.started = false
-	timedHistorySessionPool.Put(s)
+	timedHistoryWriteSession2.state = nil
+	timedHistoryWriteSession2.started = false
+	timedHistorySessionPool.Put(timedHistoryWriteSession2)
 }
 
 // takeTimedHistoryState 从池中取会话

@@ -32,14 +32,14 @@ var runtimeLogLevelOrder = map[string]int{
 
 // runtimeLogLevelRank 归一化级别为规范名（error/warn/info/debug），未知按 info
 func runtimeLogLevelRank(level string) string {
-	l := strings.ToLower(strings.TrimSpace(level))
+	text := strings.ToLower(strings.TrimSpace(level))
 	switch {
-	case strings.Contains(l, "emerg"), strings.Contains(l, "alert"),
-		strings.Contains(l, "crit"), strings.Contains(l, "fatal"), strings.Contains(l, "panic"):
+	case strings.Contains(text, "emerg"), strings.Contains(text, "alert"),
+		strings.Contains(text, "crit"), strings.Contains(text, "fatal"), strings.Contains(text, "panic"):
 		return "error"
-	case strings.Contains(l, "warn"):
+	case strings.Contains(text, "warn"):
 		return "warn"
-	case strings.Contains(l, "debug"), strings.Contains(l, "trace"):
+	case strings.Contains(text, "debug"), strings.Contains(text, "trace"):
 		return "debug"
 	}
 	return "info"
@@ -56,32 +56,32 @@ func runtimeLogStatusForLevel(level string) string {
 
 // runtimeLogFingerprint 计算事件指纹：module + event_code + 关键上下文（设备/远端地址）。
 // 指纹相同视为同一类事件，用于 occurrence_count 去重累加（对应 idx_runtime_log_fingerprint_status）。
-func runtimeLogFingerprint(e *RuntimeLogEvent) string {
-	if e == nil {
+func runtimeLogFingerprint(runtimeLogEvent *RuntimeLogEvent) string {
+	if runtimeLogEvent == nil {
 		return ""
 	}
-	h := sha256.New()
-	h.Write([]byte(strings.ToLower(strings.TrimSpace(e.Module))))
-	h.Write([]byte{0})
-	h.Write([]byte(strings.ToLower(strings.TrimSpace(e.EventCode))))
-	h.Write([]byte{0})
-	h.Write([]byte(strings.TrimSpace(e.ProjectUuid)))
-	h.Write([]byte{0})
-	h.Write([]byte(strings.TrimSpace(e.DeviceUuid)))
-	h.Write([]byte{0})
-	h.Write([]byte(strings.TrimSpace(e.RemoteAddress)))
-	return hex.EncodeToString(h.Sum(nil))
+	value := sha256.New()
+	value.Write([]byte(strings.ToLower(strings.TrimSpace(runtimeLogEvent.Module))))
+	value.Write([]byte{0})
+	value.Write([]byte(strings.ToLower(strings.TrimSpace(runtimeLogEvent.EventCode))))
+	value.Write([]byte{0})
+	value.Write([]byte(strings.TrimSpace(runtimeLogEvent.ProjectUuid)))
+	value.Write([]byte{0})
+	value.Write([]byte(strings.TrimSpace(runtimeLogEvent.DeviceUuid)))
+	value.Write([]byte{0})
+	value.Write([]byte(strings.TrimSpace(runtimeLogEvent.RemoteAddress)))
+	return hex.EncodeToString(value.Sum(nil))
 }
 
 // ensureHistoryDeliveryColumn 幂等补齐 runtime_log_event 的历史投递列
 // （resolved_at 用于标记已恢复时间，早期库缺失时补列）。
 func ensureHistoryDeliveryColumn() error {
 	db := ensureDB()
-	var n int64
-	if err := db.Raw("SELECT COUNT(*) FROM pragma_table_info('runtime_log_event') WHERE name = 'resolved_at'").Scan(&n).Error; err != nil {
+	var count int64
+	if err := db.Raw("SELECT COUNT(*) FROM pragma_table_info('runtime_log_event') WHERE name = 'resolved_at'").Scan(&count).Error; err != nil {
 		return err
 	}
-	if n > 0 {
+	if count > 0 {
 		return nil
 	}
 	if err := db.Exec("ALTER TABLE runtime_log_event ADD COLUMN resolved_at datetime").Error; err != nil {
@@ -106,30 +106,30 @@ type runtimeLogQuery struct {
 }
 
 // applyRuntimeLogQuery 将查询条件应用到 GORM 语句（关键字用 LIKE 模糊匹配，其余等值）
-func applyRuntimeLogQuery(tx *gorm.DB, q runtimeLogQuery) *gorm.DB {
-	if q.Module != "" {
-		tx = tx.Where("module = ?", q.Module)
+func applyRuntimeLogQuery(tx *gorm.DB, runtimeLogQuery2 runtimeLogQuery) *gorm.DB {
+	if runtimeLogQuery2.Module != "" {
+		tx = tx.Where("module = ?", runtimeLogQuery2.Module)
 	}
-	if q.EventCode != "" {
-		tx = tx.Where("event_code = ?", q.EventCode)
+	if runtimeLogQuery2.EventCode != "" {
+		tx = tx.Where("event_code = ?", runtimeLogQuery2.EventCode)
 	}
-	if q.Status != "" {
-		tx = tx.Where("status = ?", q.Status)
+	if runtimeLogQuery2.Status != "" {
+		tx = tx.Where("status = ?", runtimeLogQuery2.Status)
 	}
-	if q.Level != "" {
-		tx = tx.Where("level = ?", runtimeLogLevelRank(q.Level))
+	if runtimeLogQuery2.Level != "" {
+		tx = tx.Where("level = ?", runtimeLogLevelRank(runtimeLogQuery2.Level))
 	}
-	if q.Keyword != "" {
-		tx = tx.Where("message LIKE ?", "%"+q.Keyword+"%")
+	if runtimeLogQuery2.Keyword != "" {
+		tx = tx.Where("message LIKE ?", "%"+runtimeLogQuery2.Keyword+"%")
 	}
-	if q.ProjectUuid != "" {
-		tx = tx.Where("project_uuid = ?", q.ProjectUuid)
+	if runtimeLogQuery2.ProjectUuid != "" {
+		tx = tx.Where("project_uuid = ?", runtimeLogQuery2.ProjectUuid)
 	}
-	if !q.Start.IsZero() {
-		tx = tx.Where("last_seen_at >= ?", q.Start)
+	if !runtimeLogQuery2.Start.IsZero() {
+		tx = tx.Where("last_seen_at >= ?", runtimeLogQuery2.Start)
 	}
-	if !q.End.IsZero() {
-		tx = tx.Where("last_seen_at <= ?", q.End)
+	if !runtimeLogQuery2.End.IsZero() {
+		tx = tx.Where("last_seen_at <= ?", runtimeLogQuery2.End)
 	}
 	return tx
 }
@@ -137,8 +137,8 @@ func applyRuntimeLogQuery(tx *gorm.DB, q runtimeLogQuery) *gorm.DB {
 // UpsertRuntimeLogEvent 按指纹写入或累加运行日志事件：
 // 已存在未恢复的同指纹事件时 occurrence_count+1、刷新 last_seen_at；
 // 否则新建事件（首次出现时间置为 now，状态由级别推断）。
-func UpsertRuntimeLogEvent(e *RuntimeLogEvent) error {
-	if e == nil || strings.TrimSpace(e.EventCode) == "" {
+func UpsertRuntimeLogEvent(runtimeLogEvent *RuntimeLogEvent) error {
+	if runtimeLogEvent == nil || strings.TrimSpace(runtimeLogEvent.EventCode) == "" {
 		return nil
 	}
 	if err := ensureHistoryDeliveryColumn(); err != nil {
@@ -146,46 +146,46 @@ func UpsertRuntimeLogEvent(e *RuntimeLogEvent) error {
 	}
 	db := ensureDB()
 	now := time.Now()
-	e.Fingerprint = strings.TrimSpace(e.Fingerprint)
-	if e.Fingerprint == "" {
-		e.Fingerprint = runtimeLogFingerprint(e)
+	runtimeLogEvent.Fingerprint = strings.TrimSpace(runtimeLogEvent.Fingerprint)
+	if runtimeLogEvent.Fingerprint == "" {
+		runtimeLogEvent.Fingerprint = runtimeLogFingerprint(runtimeLogEvent)
 	}
-	e.Level = runtimeLogLevelRank(e.Level)
-	if strings.TrimSpace(e.Status) == "" {
-		e.Status = runtimeLogStatusForLevel(e.Level)
+	runtimeLogEvent.Level = runtimeLogLevelRank(runtimeLogEvent.Level)
+	if strings.TrimSpace(runtimeLogEvent.Status) == "" {
+		runtimeLogEvent.Status = runtimeLogStatusForLevel(runtimeLogEvent.Level)
 	}
 	var exist RuntimeLogEvent
-	err := db.Where("fingerprint = ? AND status = ?", e.Fingerprint, runtimeLogStatusOpen).
+	err := db.Where("fingerprint = ? AND status = ?", runtimeLogEvent.Fingerprint, runtimeLogStatusOpen).
 		Order("last_seen_at DESC").First(&exist).Error
 	if err == nil {
 		updates := map[string]interface{}{
 			"occurrence_count": exist.OccurrenceCount + 1,
 			"last_seen_at":     now,
-			"level":            e.Level,
+			"level":            runtimeLogEvent.Level,
 		}
-		if e.Message != "" {
-			updates["message"] = e.Message
+		if runtimeLogEvent.Message != "" {
+			updates["message"] = runtimeLogEvent.Message
 		}
-		if e.ErrorDetail != "" {
-			updates["error_detail"] = e.ErrorDetail
+		if runtimeLogEvent.ErrorDetail != "" {
+			updates["error_detail"] = runtimeLogEvent.ErrorDetail
 		}
-		if e.ContextJson != "" {
-			updates["context_json"] = e.ContextJson
+		if runtimeLogEvent.ContextJson != "" {
+			updates["context_json"] = runtimeLogEvent.ContextJson
 		}
 		return db.Model(&RuntimeLogEvent{}).Where("id = ?", exist.ID).Updates(updates).Error
 	}
 	if err != gorm.ErrRecordNotFound {
 		return err
 	}
-	if e.FirstSeenAt.IsZero() {
-		e.FirstSeenAt = now
+	if runtimeLogEvent.FirstSeenAt.IsZero() {
+		runtimeLogEvent.FirstSeenAt = now
 	}
-	e.LastSeenAt = now
-	e.OccurrenceCount = 1
-	if e.Status == "" {
-		e.Status = runtimeLogStatusOpen
+	runtimeLogEvent.LastSeenAt = now
+	runtimeLogEvent.OccurrenceCount = 1
+	if runtimeLogEvent.Status == "" {
+		runtimeLogEvent.Status = runtimeLogStatusOpen
 	}
-	return db.Create(e).Error
+	return db.Create(runtimeLogEvent).Error
 }
 
 // ResolveRuntimeLogEvent 标记事件已恢复（按 id 或指纹）：写入 resolved_at 与 resolved 状态
@@ -218,13 +218,13 @@ var (
 )
 
 // dispatchRuntimeEvent 事件落库后广播给已注册回调（回调异常不影响主流程）
-func dispatchRuntimeEvent(e *RuntimeLogEvent) {
+func dispatchRuntimeEvent(runtimeLogEvent *RuntimeLogEvent) {
 	runtimeEventMu.RLock()
 	list := make([]RuntimeEventCallback, len(runtimeEventCallbacks))
 	copy(list, runtimeEventCallbacks)
 	runtimeEventMu.RUnlock()
 	for _, cb := range list {
-		cb(e)
+		cb(runtimeLogEvent)
 	}
 }
 
@@ -249,14 +249,14 @@ func NormalizeRuntimeLogInfoStatuses() (int64, error) {
 		return 0, err
 	}
 	var affected int64
-	for _, e := range list {
-		want := runtimeLogStatusForLevel(e.Level)
+	for _, value := range list {
+		want := runtimeLogStatusForLevel(value.Level)
 		updates := map[string]interface{}{}
-		if e.Status != want {
+		if value.Status != want {
 			updates["status"] = want
 		}
-		if want == runtimeLogStatusResolved && e.ResolvedAt.IsZero() {
-			at := e.LastSeenAt
+		if want == runtimeLogStatusResolved && value.ResolvedAt.IsZero() {
+			at := value.LastSeenAt
 			if at.IsZero() {
 				at = time.Now()
 			}
@@ -265,7 +265,7 @@ func NormalizeRuntimeLogInfoStatuses() (int64, error) {
 		if len(updates) == 0 {
 			continue
 		}
-		if err := db.Model(&RuntimeLogEvent{}).Where("id = ?", e.ID).Updates(updates).Error; err != nil {
+		if err := db.Model(&RuntimeLogEvent{}).Where("id = ?", value.ID).Updates(updates).Error; err != nil {
 			return affected, err
 		}
 		affected++

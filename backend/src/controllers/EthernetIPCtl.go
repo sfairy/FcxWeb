@@ -20,20 +20,20 @@ func ethernetIPMessage(imported int, warnings []string) string {
 }
 
 // validateEthernetIPPackageRealData 校验 Ethernet/IP 实时数据行：Tag 名/类型合法性
-func validateEthernetIPPackageRealData(m *models.EthernetipDevicesDataModel) error {
-	if m == nil {
+func validateEthernetIPPackageRealData(ethernetipDevicesDataModel *models.EthernetipDevicesDataModel) error {
+	if ethernetipDevicesDataModel == nil {
 		return errors.New("点位为空")
 	}
-	if m.Name == "" {
+	if ethernetipDevicesDataModel.Name == "" {
 		return errors.New("名称为空")
 	}
-	if strings.TrimSpace(m.TagName) == "" {
+	if strings.TrimSpace(ethernetipDevicesDataModel.TagName) == "" {
 		return errors.New("Tag 名为空")
 	}
-	switch strings.ToLower(m.Type) {
+	switch strings.ToLower(ethernetipDevicesDataModel.Type) {
 	case "bool", "int", "dint", "real", "float", "string":
 	default:
-		return errors.New("未知数据类型: " + m.Type)
+		return errors.New("未知数据类型: " + ethernetipDevicesDataModel.Type)
 	}
 	return nil
 }

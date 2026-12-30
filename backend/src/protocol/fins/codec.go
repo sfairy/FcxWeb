@@ -134,11 +134,11 @@ func parseFinsTag(tag string) (byte, int, bool) {
 }
 
 // waitFinsTransportInterval 按间隔等待或提前退出，返回是否等待完成。
-func waitFinsTransportInterval(d time.Duration, done <-chan struct{}) bool {
-	if d <= 0 {
+func waitFinsTransportInterval(duration time.Duration, done <-chan struct{}) bool {
+	if duration <= 0 {
 		return true
 	}
-	timer := time.NewTimer(d)
+	timer := time.NewTimer(duration)
 	defer timer.Stop()
 	select {
 	case <-timer.C:
@@ -182,15 +182,15 @@ func finsCheckEndCode(frame []byte) error {
 }
 
 // readFinsWords 从指定区读取若干字（经 TCP 传输）。
-func readFinsWords(t *tcpTransport, area byte, offset, words int) ([]byte, error) {
-	if t == nil {
+func readFinsWords(tcpTransport2 *tcpTransport, area byte, offset, words int) ([]byte, error) {
+	if tcpTransport2 == nil {
 		return nil, errFinsTransportClosed
 	}
 	if words <= 0 || words > 0x24F {
 		return nil, errFinsArgs
 	}
 	payload := finsReadPayload(0x01, area, finsAddressWord(offset), words)
-	frame, err := t.exchange(payload)
+	frame, err := tcpTransport2.exchange(payload)
 	if err != nil {
 		return nil, err
 	}
@@ -204,8 +204,8 @@ func readFinsWords(t *tcpTransport, area byte, offset, words int) ([]byte, error
 }
 
 // writeFinsWords 向指定区写入若干字。
-func writeFinsWords(t *tcpTransport, area byte, offset int, data []byte) error {
-	if t == nil {
+func writeFinsWords(tcpTransport2 *tcpTransport, area byte, offset int, data []byte) error {
+	if tcpTransport2 == nil {
 		return errFinsTransportClosed
 	}
 	if len(data) == 0 || len(data)%2 != 0 {
@@ -214,7 +214,7 @@ func writeFinsWords(t *tcpTransport, area byte, offset int, data []byte) error {
 	words := len(data) / 2
 	payload := finsWritePayload(0x01, area, finsAddressWord(offset), words)
 	payload = append(payload, data...)
-	frame, err := t.exchange(payload)
+	frame, err := tcpTransport2.exchange(payload)
 	if err != nil {
 		return err
 	}
@@ -222,15 +222,15 @@ func writeFinsWords(t *tcpTransport, area byte, offset int, data []byte) error {
 }
 
 // readFinsBits 从指定区位读取若干位。
-func readFinsBits(t *tcpTransport, area byte, offset, bits int) ([]bool, error) {
-	if t == nil {
+func readFinsBits(tcpTransport2 *tcpTransport, area byte, offset, bits int) ([]bool, error) {
+	if tcpTransport2 == nil {
 		return nil, errFinsTransportClosed
 	}
 	if bits <= 0 || bits > 0x24F*16 {
 		return nil, errFinsArgs
 	}
 	words := (bits + 15) / 16
-	raw, err := readFinsWords(t, area, offset, words)
+	raw, err := readFinsWords(tcpTransport2, area, offset, words)
 	if err != nil {
 		return nil, err
 	}
@@ -246,34 +246,34 @@ func readFinsBits(t *tcpTransport, area byte, offset, bits int) ([]bool, error) 
 }
 
 // writeFinsBits 向指定区位写入若干位（读改写）。
-func writeFinsBits(t *tcpTransport, area byte, offset int, bits []bool) error {
-	if t == nil {
+func writeFinsBits(tcpTransport2 *tcpTransport, area byte, offset int, bits []bool) error {
+	if tcpTransport2 == nil {
 		return errFinsTransportClosed
 	}
 	if len(bits) == 0 || len(bits) > 0x24F*16 {
 		return errFinsArgs
 	}
 	words := (len(bits) + 15) / 16
-	raw, err := readFinsWords(t, area, offset, words)
+	raw, err := readFinsWords(tcpTransport2, area, offset, words)
 	if err != nil {
 		return err
 	}
 	for len(raw) < words*2 {
 		raw = append(raw, 0)
 	}
-	for i, b := range bits {
+	for i, value := range bits {
 		byteIdx := i / 8
 		if byteIdx >= len(raw) {
 			break
 		}
 		mask := byte(1) << (uint(i) % 8)
-		if b {
+		if value {
 			raw[byteIdx] |= mask
 		} else {
 			raw[byteIdx] &^= mask
 		}
 	}
-	return writeFinsWords(t, area, offset, raw)
+	return writeFinsWords(tcpTransport2, area, offset, raw)
 }
 
 // 进程级 FINS 会话 ID 状态。

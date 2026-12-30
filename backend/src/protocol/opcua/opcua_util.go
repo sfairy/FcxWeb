@@ -19,10 +19,10 @@ type opcuaLogger struct {
 }
 
 // Printf 输出一行日志到 stderr。
-func (l *opcuaLogger) Printf(format string, v ...interface{}) {
-	l.mu.Lock()
-	defer l.mu.Unlock()
-	_, _ = fmt.Fprintf(os.Stderr, format+"\n", v...)
+func (opcuaLogger2 *opcuaLogger) Printf(format string, items ...interface{}) {
+	opcuaLogger2.mu.Lock()
+	defer opcuaLogger2.mu.Unlock()
+	_, _ = fmt.Fprintf(os.Stderr, format+"\n", items...)
 }
 
 // stdOpcuaLogger 为包默认日志器。
@@ -36,25 +36,25 @@ func init() {
 }
 
 // parseFloat 解析浮点数，支持科学计数法。
-func parseFloat(s string) (float64, error) {
-	v, err := strconv.ParseFloat(s, 64)
+func parseFloat(text string) (float64, error) {
+	number, err := strconv.ParseFloat(text, 64)
 	if err != nil {
 		return 0, err
 	}
-	if math.IsInf(v, 0) || math.IsNaN(v) {
+	if math.IsInf(number, 0) || math.IsNaN(number) {
 		return 0, errors.New("opcua: non-finite number")
 	}
-	return v, nil
+	return number, nil
 }
 
 // formatDecimal 将已放大的整数值按精度格式化为十进制字符串。
-func formatDecimal(v float64, precision int) string {
-	neg := v < 0
+func formatDecimal(count float64, precision int) string {
+	neg := count < 0
 	if neg {
-		v = -v
+		count = -count
 	}
-	iv := int64(v)
-	frac := v - float64(iv)
+	iv := int64(count)
+	frac := count - float64(iv)
 	// 四舍五入
 	if frac >= 0.5 {
 		iv++
@@ -77,12 +77,12 @@ func formatDecimal(v float64, precision int) string {
 }
 
 // padRight 右侧补位至指定长度。
-func padRight(s string, c byte, n int) string {
-	for len(s) < n {
-		s += string(c)
+func padRight(text string, data byte, count int) string {
+	for len(text) < count {
+		text += string(data)
 	}
-	if len(s) > n {
-		s = s[:n]
+	if len(text) > count {
+		text = text[:count]
 	}
-	return s
+	return text
 }

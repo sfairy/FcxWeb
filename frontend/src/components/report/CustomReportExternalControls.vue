@@ -56,19 +56,19 @@
                               <div class="external-control">
                                 <label>
                                   {{ $t("customReport.externalTimeColumn") }}</label>
-                                  <a-select :value="value.externalTimeColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoTimeFilter')" @change="(event2511) => (changeMapping('externalTimeColumn',event2511))">
+                                  <a-select :value="value.externalTimeColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoTimeFilter')" @change="(changeEvent) => (changeMapping('externalTimeColumn',changeEvent))">
                                   </a-select>
                                 </div>
                                 <div class="external-control">
                                   <label>
                                     {{ $t("customReport.externalDeviceColumn") }}</label>
-                                    <a-select :value="value.externalDeviceColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoDeviceFilter')" @change="(event2515) => (changeMapping('externalDeviceColumn',event2515))">
+                                    <a-select :value="value.externalDeviceColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoDeviceFilter')" @change="(changeEvent2) => (changeMapping('externalDeviceColumn',changeEvent2))">
                                     </a-select>
                                   </div>
                                   <div class="external-control">
                                     <label>
                                       {{ $t("customReport.externalDataColumn") }}</label>
-                                      <a-select :value="value.externalDataColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoDataFilter')" @change="(event2519) => (changeMapping('externalDataColumn',event2519))">
+                                      <a-select :value="value.externalDataColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoDataFilter')" @change="(changeEvent3) => (changeMapping('externalDataColumn',changeEvent3))">
                                       </a-select>
                                     </div>
                                   </div>
@@ -81,7 +81,7 @@
                                       <div class="external-control">
                                         <label>
                                           {{ $t("customReport.externalDeviceFilterValue") }}</label>
-                                          <a-select :value="value.deviceUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="deviceValuesLoading" max-tag-count="2" :placeholder="$t('customReport.externalAllDevices')" @change="(event2523) => (changeValues('deviceUuids',event2523))">
+                                          <a-select :value="value.deviceUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="deviceValuesLoading" max-tag-count="2" :placeholder="$t('customReport.externalAllDevices')" @change="(changeEvent4) => (changeValues('deviceUuids',changeEvent4))">
                                           </a-select>
                                         </div>
                                       </template>
@@ -91,7 +91,7 @@
                                         <div class="external-control">
                                           <label>
                                             {{ $t("customReport.externalDataFilterValue") }}</label>
-                                            <a-select :value="value.dataUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="dataValuesLoading" max-tag-count="2" :placeholder="$t('customReport.externalAllDataPoints')" @change="(event2527) => (changeValues('dataUuids',event2527))">
+                                            <a-select :value="value.dataUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="dataValuesLoading" max-tag-count="2" :placeholder="$t('customReport.externalAllDataPoints')" @change="(changeEvent5) => (changeValues('dataUuids',changeEvent5))">
                                             </a-select>
                                           </div>
                                         </template>
@@ -115,15 +115,13 @@
                               </div>
 </template>
 
-<script>import * as module_2320 from "@/utils/modules/2909.js";
-import * as module_2321 from "@/utils/modules/ade3.js";
-import * as module_2322 from "@/utils/runtime/c7eb.js";
-import * as module_2323 from "@/utils/runtime/1da1.js";
-import * as module_2324 from "@/constants/modules/5530.js";
-import * as module_2325 from "@/api/services/41b1.js";
-import * as module_2328 from "@/utils/modules/2877.js";
-import * as __inline_41b1 from "@/api/services/41b1.js";
-import * as __inline_b7ef6 from "@/constants/modules/b7ef6.js";
+<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as customReportApi from "@/api/services/customReportApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "CustomReportExternalControls",
   props: {
@@ -163,8 +161,8 @@ export default {
       return this.isExternal ? this.dataset.slice(9) : "";
     },
     outputFields: function () {
-      return this.fields.filter(function (param2343) {
-        return !param2343.filterOnly;
+      return this.fields.filter(function (item) {
+        return !item.filterOnly;
       });
     },
     sqlMode: function () {
@@ -172,10 +170,10 @@ export default {
     }
   },
   watch: {
-    "value.externalTable": function (param2345) {
-      this.isExternal && !this.sqlMode && param2345 && param2345 !== this.activeTable && this.loadColumns(param2345, ++this.requestGeneration);
+    "value.externalTable": function (itemValue) {
+      this.isExternal && !this.sqlMode && itemValue && itemValue !== this.activeTable && this.loadColumns(itemValue, ++this.requestGeneration);
     },
-    dataset: function (param2347, param2348) {
+    dataset: function (currentValue, fieldValue) {
       this.requestGeneration += 1;
       this.tables = [];
       this.fields = [];
@@ -185,7 +183,7 @@ export default {
       this.tablesLoading = false;
       this.columnsLoading = false;
       this.resetSQLState();
-      String(param2348 || "").startsWith("external:") && String(param2347 || "").startsWith("external:") && param2348 !== param2347 ? (this.emitValue({
+      String(fieldValue || "").startsWith("external:") && String(currentValue || "").startsWith("external:") && fieldValue !== currentValue ? (this.emitValue({
         externalTable: "",
         externalColumns: [],
         externalTimeColumn: "",
@@ -205,257 +203,257 @@ export default {
     this.requestGeneration += 1;
   },
   methods: {
-    emitValue: function (param2351) {
-      this.$emit("input", module_2324.a(module_2324.a({}, this.value), param2351));
+    emitValue: function (entryValue) {
+      this.$emit("input", extendsHelper(extendsHelper({}, this.value), entryValue));
     },
     loadTables: function () {
-      var vm2353 = this;
-      return module_2323.a(module_2322.a().mark(function fn2355() {
-        var local2356, local2357, local2358, local2359, local2360;
-        return module_2322.a().wrap(function (param2367) {
-          for (;;) switch (param2367.prev = param2367.next) {
+      var componentInstance = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        var localValue, localValue2, localValue3, localValue4, localValue5;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              if (vm2353.sourceUuid) {
-                param2367.next = 2;
+              if (componentInstance.sourceUuid) {
+                prevValue.next = 2;
                 break;
               }
-              return param2367.abrupt("return");
+              return prevValue.abrupt("return");
             case 2:
-              return local2356 = ++vm2353.requestGeneration, vm2353.tablesLoading = true, param2367.prev = 4, param2367.next = 7, module_2325.s(vm2353.sourceUuid);
+              return localValue = ++componentInstance.requestGeneration, componentInstance.tablesLoading = true, prevValue.prev = 4, prevValue.next = 7, customReportApi.customReportDataSourceTables(componentInstance.sourceUuid);
             case 7:
-              if (local2357 = param2367.sent, (local2358 = local2357 && local2357.data) && Number(local2358.code) === 0) {
-                param2367.next = 11;
+              if (localValue2 = prevValue.sent, (localValue3 = localValue2 && localValue2.data) && Number(localValue3.code) === 0) {
+                prevValue.next = 11;
                 break;
               }
-              throw new Error(local2358 && local2358.error ? local2358.error : vm2353.$t("customReport.operationFailed"));
+              throw new Error(localValue3 && localValue3.error ? localValue3.error : componentInstance.$t("customReport.operationFailed"));
             case 11:
-              if (local2356 === vm2353.requestGeneration) {
-                param2367.next = 13;
+              if (localValue === componentInstance.requestGeneration) {
+                prevValue.next = 13;
                 break;
               }
-              return param2367.abrupt("return");
+              return prevValue.abrupt("return");
             case 13:
-              if (vm2353.tables = Array.isArray(local2358.tables) ? local2358.tables : [], local2359 = vm2353.tables.find(function (param2369) {
-                return param2369.name === vm2353.value.externalTable;
-              }), local2360 = local2359 ? local2359.name : vm2353.value.externalTable || vm2353.tables[0] && vm2353.tables[0].name || "", vm2353.activeTable = local2360, local2360 !== vm2353.value.externalTable && vm2353.emitValue({
-                externalTable: local2360,
+              if (componentInstance.tables = Array.isArray(localValue3.tables) ? localValue3.tables : [], localValue4 = componentInstance.tables.find(function (item2) {
+                return item2.name === componentInstance.value.externalTable;
+              }), localValue5 = localValue4 ? localValue4.name : componentInstance.value.externalTable || componentInstance.tables[0] && componentInstance.tables[0].name || "", componentInstance.activeTable = localValue5, localValue5 !== componentInstance.value.externalTable && componentInstance.emitValue({
+                externalTable: localValue5,
                 externalColumns: [],
                 externalDeviceColumn: "",
                 externalDataColumn: "",
                 externalTimeColumn: "",
                 deviceUuids: [],
                 dataUuids: []
-              }), !local2360) {
-                param2367.next = 23;
+              }), !localValue5) {
+                prevValue.next = 23;
                 break;
               }
-              return param2367.next = 21, vm2353.loadColumns(local2360, local2356);
+              return prevValue.next = 21, componentInstance.loadColumns(localValue5, localValue);
             case 21:
-              param2367.next = 24;
+              prevValue.next = 24;
               break;
             case 23:
-              vm2353.$emit("fields", []);
+              componentInstance.$emit("fields", []);
             case 24:
-              param2367.next = 29;
+              prevValue.next = 29;
               break;
             case 26:
-              param2367.prev = 26;
-              param2367.t0 = param2367.catch(4);
-              local2356 === vm2353.requestGeneration && (vm2353.tables = [], vm2353.$emit("fields", []), vm2353.$message.error(param2367.t0.message || vm2353.$t("customReport.operationFailed")));
+              prevValue.prev = 26;
+              prevValue.t0 = prevValue.catch(4);
+              localValue === componentInstance.requestGeneration && (componentInstance.tables = [], componentInstance.$emit("fields", []), componentInstance.$message.error(prevValue.t0.message || componentInstance.$t("customReport.operationFailed")));
             case 29:
-              return param2367.prev = 29, local2356 === vm2353.requestGeneration && (vm2353.tablesLoading = false), param2367.finish(29);
+              return prevValue.prev = 29, localValue === componentInstance.requestGeneration && (componentInstance.tablesLoading = false), prevValue.finish(29);
             case 32:
             case "end":
-              return param2367.stop();
+              return prevValue.stop();
           }
-        }, fn2355, null, [[4, 26, 29, 32]]);
+        }, resolveValue, null, [[4, 26, 29, 32]]);
       }))();
     },
-    changeTable: function (param2371) {
-      var vm2372 = this;
-      return module_2323.a(module_2322.a().mark(function fn2375() {
-        var local2376;
-        return module_2322.a().wrap(function (param2379) {
-          for (;;) switch (param2379.prev = param2379.next) {
+    changeTable: function (dataValue) {
+      var componentInstance2 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
+        var localValue6;
+        return regeneratorRuntime.a().wrap(function (prevValue2) {
+          for (;;) switch (prevValue2.prev = prevValue2.next) {
             case 0:
-              if (vm2372.activeTable = param2371 || "", vm2372.emitValue({
-                externalTable: param2371 || "",
+              if (componentInstance2.activeTable = dataValue || "", componentInstance2.emitValue({
+                externalTable: dataValue || "",
                 externalColumns: [],
                 externalDeviceColumn: "",
                 externalDataColumn: "",
                 externalTimeColumn: "",
                 deviceUuids: [],
                 dataUuids: []
-              }), vm2372.fields = [], vm2372.deviceValues = [], vm2372.dataValues = [], local2376 = ++vm2372.requestGeneration, !param2371) {
-                param2379.next = 11;
+              }), componentInstance2.fields = [], componentInstance2.deviceValues = [], componentInstance2.dataValues = [], localValue6 = ++componentInstance2.requestGeneration, !dataValue) {
+                prevValue2.next = 11;
                 break;
               }
-              return param2379.next = 9, vm2372.loadColumns(param2371, local2376);
+              return prevValue2.next = 9, componentInstance2.loadColumns(dataValue, localValue6);
             case 9:
-              param2379.next = 12;
+              prevValue2.next = 12;
               break;
             case 11:
-              vm2372.$emit("fields", []);
+              componentInstance2.$emit("fields", []);
             case 12:
             case "end":
-              return param2379.stop();
+              return prevValue2.stop();
           }
-        }, fn2375);
+        }, resolveValue2);
       }))();
     },
-    loadColumns: function (param2381) {
-      var local2382 = arguments,
-        vm2383 = this;
-      return module_2323.a(module_2322.a().mark(function fn2387() {
-        var local2388, local2389, local2390, local2391, local2392, local2393, local2394, local2395, local2396, local2397, local2398, local2399;
-        return module_2322.a().wrap(function (param2413) {
-          for (;;) switch (param2413.prev = param2413.next) {
+    loadColumns: function (optionValue) {
+      var localValue7 = arguments,
+        componentInstance3 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue3() {
+        var localValue8, localValue9, localValue10, localValue11, localValue12, localValue13, localValue14, localValue15, localValue16, localValue17, localValue18, localValue19;
+        return regeneratorRuntime.a().wrap(function (prevValue3) {
+          for (;;) switch (prevValue3.prev = prevValue3.next) {
             case 0:
-              return local2388 = local2382.length > 1 && void 0 !== local2382[1] ? local2382[1] : vm2383.requestGeneration, vm2383.activeTable = param2381, vm2383.columnsLoading = true, param2413.prev = 3, param2413.next = 6, module_2325.r(vm2383.sourceUuid, param2381);
+              return localValue8 = localValue7.length > 1 && void 0 !== localValue7[1] ? localValue7[1] : componentInstance3.requestGeneration, componentInstance3.activeTable = optionValue, componentInstance3.columnsLoading = true, prevValue3.prev = 3, prevValue3.next = 6, customReportApi.customReportDataSourceColumns(componentInstance3.sourceUuid, optionValue);
             case 6:
-              if (local2389 = param2413.sent, (local2390 = local2389 && local2389.data) && Number(local2390.code) === 0) {
-                param2413.next = 10;
+              if (localValue9 = prevValue3.sent, (localValue10 = localValue9 && localValue9.data) && Number(localValue10.code) === 0) {
+                prevValue3.next = 10;
                 break;
               }
-              throw new Error(local2390 && local2390.error ? local2390.error : vm2383.$t("customReport.operationFailed"));
+              throw new Error(localValue10 && localValue10.error ? localValue10.error : componentInstance3.$t("customReport.operationFailed"));
             case 10:
-              if (local2388 === vm2383.requestGeneration) {
-                param2413.next = 12;
+              if (localValue8 === componentInstance3.requestGeneration) {
+                prevValue3.next = 12;
                 break;
               }
-              return param2413.abrupt("return");
+              return prevValue3.abrupt("return");
             case 12:
-              return vm2383.fields = Array.isArray(local2390.columns) ? local2390.columns : [], local2391 = new Set(vm2383.fields.map(function (param2415) {
-                return param2415.name;
-              })), local2392 = (vm2383.value.externalColumns || []).filter(function (param2417) {
-                var local2418 = vm2383.fields.find(function (param2421) {
-                  return param2421.name === param2417;
+              return componentInstance3.fields = Array.isArray(localValue10.columns) ? localValue10.columns : [], localValue11 = new Set(componentInstance3.fields.map(function (item3) {
+                return item3.name;
+              })), localValue12 = (componentInstance3.value.externalColumns || []).filter(function (item4) {
+                var findValue = componentInstance3.fields.find(function (item5) {
+                  return item5.name === item4;
                 });
-                return local2391.has(param2417) && local2418 && !local2418.filterOnly;
-              }), local2393 = local2392.length ? local2392 : vm2383.outputFields.map(function (param2423) {
-                return param2423.name;
-              }), local2394 = vm2383.fields.find(function (param2425) {
-                return "datetime" === String(param2425.type).toLowerCase() || /time|date/i.test(param2425.name);
-              }), local2395 = vm2383.fields.find(function (param2427) {
-                return /device|equipment|asset|machine/i.test(param2427.name);
-              }), local2396 = vm2383.fields.find(function (param2429) {
-                return param2429.filterOnly;
-              }) || vm2383.fields.find(function (param2431) {
-                return /point|tag|data/i.test(param2431.name);
-              }), local2397 = local2391.has(vm2383.value.externalTimeColumn) ? vm2383.value.externalTimeColumn : local2394 ? local2394.name : "", local2398 = local2391.has(vm2383.value.externalDeviceColumn) ? vm2383.value.externalDeviceColumn : local2395 ? local2395.name : "", local2399 = local2391.has(vm2383.value.externalDataColumn) ? vm2383.value.externalDataColumn : local2396 ? local2396.name : "", vm2383.emitValue({
-                externalColumns: local2393,
-                externalTimeColumn: local2397,
-                externalDeviceColumn: local2398,
-                externalDataColumn: local2399
-              }), vm2383.$emit("fields", vm2383.outputFields), param2413.next = 26, vm2383.loadFilterValues(local2388, {
-                table: param2381,
-                deviceColumn: local2398,
-                dataColumn: local2399
+                return localValue11.has(item4) && findValue && !findValue.filterOnly;
+              }), localValue13 = localValue12.length ? localValue12 : componentInstance3.outputFields.map(function (item6) {
+                return item6.name;
+              }), localValue14 = componentInstance3.fields.find(function (item7) {
+                return "datetime" === String(item7.type).toLowerCase() || /time|date/i.test(item7.name);
+              }), localValue15 = componentInstance3.fields.find(function (item8) {
+                return /device|equipment|asset|machine/i.test(item8.name);
+              }), localValue16 = componentInstance3.fields.find(function (item9) {
+                return item9.filterOnly;
+              }) || componentInstance3.fields.find(function (item10) {
+                return /point|tag|data/i.test(item10.name);
+              }), localValue17 = localValue11.has(componentInstance3.value.externalTimeColumn) ? componentInstance3.value.externalTimeColumn : localValue14 ? localValue14.name : "", localValue18 = localValue11.has(componentInstance3.value.externalDeviceColumn) ? componentInstance3.value.externalDeviceColumn : localValue15 ? localValue15.name : "", localValue19 = localValue11.has(componentInstance3.value.externalDataColumn) ? componentInstance3.value.externalDataColumn : localValue16 ? localValue16.name : "", componentInstance3.emitValue({
+                externalColumns: localValue13,
+                externalTimeColumn: localValue17,
+                externalDeviceColumn: localValue18,
+                externalDataColumn: localValue19
+              }), componentInstance3.$emit("fields", componentInstance3.outputFields), prevValue3.next = 26, componentInstance3.loadFilterValues(localValue8, {
+                table: optionValue,
+                deviceColumn: localValue18,
+                dataColumn: localValue19
               });
             case 26:
-              param2413.next = 31;
+              prevValue3.next = 31;
               break;
             case 28:
-              param2413.prev = 28;
-              param2413.t0 = param2413.catch(3);
-              local2388 === vm2383.requestGeneration && (vm2383.fields = [], vm2383.$emit("fields", []), vm2383.$message.error(param2413.t0.message || vm2383.$t("customReport.operationFailed")));
+              prevValue3.prev = 28;
+              prevValue3.t0 = prevValue3.catch(3);
+              localValue8 === componentInstance3.requestGeneration && (componentInstance3.fields = [], componentInstance3.$emit("fields", []), componentInstance3.$message.error(prevValue3.t0.message || componentInstance3.$t("customReport.operationFailed")));
             case 31:
-              return param2413.prev = 31, local2388 === vm2383.requestGeneration && (vm2383.columnsLoading = false), param2413.finish(31);
+              return prevValue3.prev = 31, localValue8 === componentInstance3.requestGeneration && (componentInstance3.columnsLoading = false), prevValue3.finish(31);
             case 34:
             case "end":
-              return param2413.stop();
+              return prevValue3.stop();
           }
-        }, fn2387, null, [[3, 28, 31, 34]]);
+        }, resolveValue3, null, [[3, 28, 31, 34]]);
       }))();
     },
-    changeColumns: function (param2433) {
+    changeColumns: function (inputValue) {
       this.emitValue({
-        externalColumns: param2433 || []
+        externalColumns: inputValue || []
       });
     },
-    changeMapping: function (param2435, param2436) {
-      var local2437 = module_2321.a({}, param2435, param2436 || "");
-      "externalDeviceColumn" === param2435 && (local2437.deviceUuids = []);
-      "externalDataColumn" === param2435 && (local2437.dataUuids = []);
-      this.emitValue(local2437);
+    changeMapping: function (resultValue, selectedValue) {
+      var computedValue = objectSpread({}, resultValue, selectedValue || "");
+      "externalDeviceColumn" === resultValue && (computedValue.deviceUuids = []);
+      "externalDataColumn" === resultValue && (computedValue.dataUuids = []);
+      this.emitValue(computedValue);
       this.loadFilterValues(this.requestGeneration, {
-        deviceColumn: "externalDeviceColumn" === param2435 ? param2436 : this.value.externalDeviceColumn,
-        dataColumn: "externalDataColumn" === param2435 ? param2436 : this.value.externalDataColumn
+        deviceColumn: "externalDeviceColumn" === resultValue ? selectedValue : this.value.externalDeviceColumn,
+        dataColumn: "externalDataColumn" === resultValue ? selectedValue : this.value.externalDataColumn
       });
     },
-    loadFilterValues: function (param2441) {
-      var local2442 = arguments,
-        vm2443 = this;
-      return module_2323.a(module_2322.a().mark(function fn2447() {
-        var local2448, local2449, local2450, local2451, local2452, local2453, local2454, local2455, local2456, local2457;
-        return module_2322.a().wrap(function (param2469) {
-          for (;;) switch (param2469.prev = param2469.next) {
+    loadFilterValues: function (cellValue) {
+      var localValue20 = arguments,
+        componentInstance4 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue4() {
+        var localValue21, localValue22, localValue23, localValue24, localValue25, localValue26, localValue27, localValue28, localValue29, localValue30;
+        return regeneratorRuntime.a().wrap(function (prevValue4) {
+          for (;;) switch (prevValue4.prev = prevValue4.next) {
             case 0:
-              if (local2449 = (local2448 = local2442.length > 1 && void 0 !== local2442[1] ? local2442[1] : {}).table || vm2443.value.externalTable, local2450 = void 0 !== local2448.deviceColumn ? local2448.deviceColumn : vm2443.value.externalDeviceColumn, local2451 = void 0 !== local2448.dataColumn ? local2448.dataColumn : vm2443.value.externalDataColumn, local2449) {
-                param2469.next = 6;
+              if (localValue22 = (localValue21 = localValue20.length > 1 && void 0 !== localValue20[1] ? localValue20[1] : {}).table || componentInstance4.value.externalTable, localValue23 = void 0 !== localValue21.deviceColumn ? localValue21.deviceColumn : componentInstance4.value.externalDeviceColumn, localValue24 = void 0 !== localValue21.dataColumn ? localValue21.dataColumn : componentInstance4.value.externalDataColumn, localValue22) {
+                prevValue4.next = 6;
                 break;
               }
-              return param2469.abrupt("return");
+              return prevValue4.abrupt("return");
             case 6:
-              if (local2450 || (vm2443.deviceValues = []), local2451 || (vm2443.dataValues = []), !local2450) {
-                param2469.next = 24;
+              if (localValue23 || (componentInstance4.deviceValues = []), localValue24 || (componentInstance4.dataValues = []), !localValue23) {
+                prevValue4.next = 24;
                 break;
               }
-              return vm2443.deviceValuesLoading = true, param2469.prev = 10, param2469.next = 13, module_2325.t(vm2443.sourceUuid, local2449, local2450);
+              return componentInstance4.deviceValuesLoading = true, prevValue4.prev = 10, prevValue4.next = 13, customReportApi.customReportDataSourceValues(componentInstance4.sourceUuid, localValue22, localValue23);
             case 13:
-              local2452 = param2469.sent;
-              local2453 = local2452 && local2452.data;
-              param2441 === vm2443.requestGeneration && local2450 === vm2443.value.externalDeviceColumn && local2449 === vm2443.value.externalTable && local2453 && Number(local2453.code) === 0 && (local2454 = Array.isArray(vm2443.value.deviceUuids) ? vm2443.value.deviceUuids : [], vm2443.deviceValues = Array.from(new Set([].concat(module_2320.a(local2454), module_2320.a(Array.isArray(local2453.values) ? local2453.values : [])))));
-              param2469.next = 21;
+              localValue25 = prevValue4.sent;
+              localValue26 = localValue25 && localValue25.data;
+              cellValue === componentInstance4.requestGeneration && localValue23 === componentInstance4.value.externalDeviceColumn && localValue22 === componentInstance4.value.externalTable && localValue26 && Number(localValue26.code) === 0 && (localValue27 = Array.isArray(componentInstance4.value.deviceUuids) ? componentInstance4.value.deviceUuids : [], componentInstance4.deviceValues = Array.from(new Set([].concat(toConsumableArray(localValue27), toConsumableArray(Array.isArray(localValue26.values) ? localValue26.values : [])))));
+              prevValue4.next = 21;
               break;
             case 18:
-              param2469.prev = 18;
-              param2469.t0 = param2469.catch(10);
-              param2441 === vm2443.requestGeneration && (vm2443.deviceValues = []);
+              prevValue4.prev = 18;
+              prevValue4.t0 = prevValue4.catch(10);
+              cellValue === componentInstance4.requestGeneration && (componentInstance4.deviceValues = []);
             case 21:
-              return param2469.prev = 21, param2441 === vm2443.requestGeneration && (vm2443.deviceValuesLoading = false), param2469.finish(21);
+              return prevValue4.prev = 21, cellValue === componentInstance4.requestGeneration && (componentInstance4.deviceValuesLoading = false), prevValue4.finish(21);
             case 24:
-              if (!local2451) {
-                param2469.next = 40;
+              if (!localValue24) {
+                prevValue4.next = 40;
                 break;
               }
-              return vm2443.dataValuesLoading = true, param2469.prev = 26, param2469.next = 29, module_2325.t(vm2443.sourceUuid, local2449, local2451);
+              return componentInstance4.dataValuesLoading = true, prevValue4.prev = 26, prevValue4.next = 29, customReportApi.customReportDataSourceValues(componentInstance4.sourceUuid, localValue22, localValue24);
             case 29:
-              local2455 = param2469.sent;
-              local2456 = local2455 && local2455.data;
-              param2441 === vm2443.requestGeneration && local2451 === vm2443.value.externalDataColumn && local2449 === vm2443.value.externalTable && local2456 && Number(local2456.code) === 0 && (local2457 = Array.isArray(vm2443.value.dataUuids) ? vm2443.value.dataUuids : [], vm2443.dataValues = Array.from(new Set([].concat(module_2320.a(local2457), module_2320.a(Array.isArray(local2456.values) ? local2456.values : [])))));
-              param2469.next = 37;
+              localValue28 = prevValue4.sent;
+              localValue29 = localValue28 && localValue28.data;
+              cellValue === componentInstance4.requestGeneration && localValue24 === componentInstance4.value.externalDataColumn && localValue22 === componentInstance4.value.externalTable && localValue29 && Number(localValue29.code) === 0 && (localValue30 = Array.isArray(componentInstance4.value.dataUuids) ? componentInstance4.value.dataUuids : [], componentInstance4.dataValues = Array.from(new Set([].concat(toConsumableArray(localValue30), toConsumableArray(Array.isArray(localValue29.values) ? localValue29.values : [])))));
+              prevValue4.next = 37;
               break;
             case 34:
-              param2469.prev = 34;
-              param2469.t1 = param2469.catch(26);
-              param2441 === vm2443.requestGeneration && (vm2443.dataValues = []);
+              prevValue4.prev = 34;
+              prevValue4.t1 = prevValue4.catch(26);
+              cellValue === componentInstance4.requestGeneration && (componentInstance4.dataValues = []);
             case 37:
-              return param2469.prev = 37, param2441 === vm2443.requestGeneration && (vm2443.dataValuesLoading = false), param2469.finish(37);
+              return prevValue4.prev = 37, cellValue === componentInstance4.requestGeneration && (componentInstance4.dataValuesLoading = false), prevValue4.finish(37);
             case 40:
             case "end":
-              return param2469.stop();
+              return prevValue4.stop();
           }
-        }, fn2447, null, [[10, 18, 21, 24], [26, 34, 37, 40]]);
+        }, resolveValue4, null, [[10, 18, 21, 24], [26, 34, 37, 40]]);
       }))();
     },
-    changeValues: function (param2471, param2472) {
-      this.emitValue(module_2321.a({}, param2471, param2472 || []));
+    changeValues: function (rowValue, payloadValue) {
+      this.emitValue(objectSpread({}, rowValue, payloadValue || []));
     },
     resetSQLState: function () {
       this.sqlState = "";
       this.sqlMessage = "";
     },
-    changeMode: function (param2475) {
-      var local2476 = "sql" === param2475.target.value;
-      if (local2476 !== this.sqlMode) {
+    changeMode: function (event) {
+      var computedValue2 = "sql" === event.target.value;
+      if (computedValue2 !== this.sqlMode) {
         this.requestGeneration += 1;
         this.tablesLoading = false;
         this.columnsLoading = false;
-        var local2477 = String(this.value.externalSql || "");
-        local2476 ? (this.emitValue({
+        var stringValue = String(this.value.externalSql || "");
+        computedValue2 ? (this.emitValue({
           externalSqlMode: true,
-          externalSql: local2477,
+          externalSql: stringValue,
           externalTable: "",
           externalColumns: [],
           externalTimeColumn: "",
@@ -465,76 +463,76 @@ export default {
           dataUuids: []
         }), this.fields = [], this.deviceValues = [], this.dataValues = [], this.tables = [], this.activeTable = "", this.resetSQLState(), this.$emit("fields", [])) : (this.emitValue({
           externalSqlMode: false,
-          externalSql: local2477,
+          externalSql: stringValue,
           deviceUuids: [],
           dataUuids: []
         }), this.fields = [], this.deviceValues = [], this.dataValues = [], this.tables = [], this.activeTable = "", this.resetSQLState(), this.loadTables());
       }
     },
-    changeSQL: function (param2481) {
+    changeSQL: function (eventInfo) {
       this.emitValue({
-        externalSql: param2481.target.value
+        externalSql: eventInfo.target.value
       });
       this.resetSQLState();
     },
     runSQLPreview: function () {
-      var vm2483 = this;
-      return module_2323.a(module_2322.a().mark(function fn2485() {
-        var local2486, local2487, local2488, local2489, local2490, local2491;
-        return module_2322.a().wrap(function (param2499) {
-          for (;;) switch (param2499.prev = param2499.next) {
+      var componentInstance5 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue5() {
+        var localValue31, localValue32, localValue33, localValue34, localValue35, localValue36;
+        return regeneratorRuntime.a().wrap(function (prevValue5) {
+          for (;;) switch (prevValue5.prev = prevValue5.next) {
             case 0:
-              if (local2486 = String(vm2483.value.externalSql || "").trim()) {
-                param2499.next = 4;
+              if (localValue31 = String(componentInstance5.value.externalSql || "").trim()) {
+                prevValue5.next = 4;
                 break;
               }
-              return vm2483.$message.warning(vm2483.$t("customReport.externalSqlRequired")), param2499.abrupt("return");
+              return componentInstance5.$message.warning(componentInstance5.$t("customReport.externalSqlRequired")), prevValue5.abrupt("return");
             case 4:
-              return vm2483.sqlPreviewLoading = true, param2499.prev = 5, param2499.next = 8, module_2325.C({
-                uuid: vm2483.sourceUuid,
-                sql: local2486,
-                deviceUuids: Array.isArray(vm2483.value.deviceUuids) ? vm2483.value.deviceUuids : [],
-                dataUuids: Array.isArray(vm2483.value.dataUuids) ? vm2483.value.dataUuids : []
+              return componentInstance5.sqlPreviewLoading = true, prevValue5.prev = 5, prevValue5.next = 8, customReportApi.customReportDataSourceSQLPreview({
+                uuid: componentInstance5.sourceUuid,
+                sql: localValue31,
+                deviceUuids: Array.isArray(componentInstance5.value.deviceUuids) ? componentInstance5.value.deviceUuids : [],
+                dataUuids: Array.isArray(componentInstance5.value.dataUuids) ? componentInstance5.value.dataUuids : []
               });
             case 8:
-              if (local2487 = param2499.sent, (local2488 = local2487 && local2487.data) && Number(local2488.code) === 0) {
-                param2499.next = 12;
+              if (localValue32 = prevValue5.sent, (localValue33 = localValue32 && localValue32.data) && Number(localValue33.code) === 0) {
+                prevValue5.next = 12;
                 break;
               }
-              throw new Error(local2488 && local2488.error ? local2488.error : vm2483.$t("customReport.externalSqlExecuteFailed"));
+              throw new Error(localValue33 && localValue33.error ? localValue33.error : componentInstance5.$t("customReport.externalSqlExecuteFailed"));
             case 12:
-              local2489 = Array.isArray(local2488.columns) ? local2488.columns : [];
-              local2490 = local2489.map(function (param2501) {
+              localValue34 = Array.isArray(localValue33.columns) ? localValue33.columns : [];
+              localValue35 = localValue34.map(function (item11) {
                 return {
-                  name: param2501.name,
-                  label: param2501.label || param2501.name,
-                  type: param2501.type || "string"
+                  name: item11.name,
+                  label: item11.label || item11.name,
+                  type: item11.type || "string"
                 };
               });
-              vm2483.fields = local2490;
-              vm2483.$emit("fields", local2490);
-              vm2483.sqlState = "success";
-              local2491 = Array.isArray(local2488.rows) ? local2488.rows.length : 0;
-              vm2483.sqlMessage = vm2483.$t("customReport.externalSqlSuccess", {
-                rowCount: local2491,
-                fieldCount: local2490.length
+              componentInstance5.fields = localValue35;
+              componentInstance5.$emit("fields", localValue35);
+              componentInstance5.sqlState = "success";
+              localValue36 = Array.isArray(localValue33.rows) ? localValue33.rows.length : 0;
+              componentInstance5.sqlMessage = componentInstance5.$t("customReport.externalSqlSuccess", {
+                rowCount: localValue36,
+                fieldCount: localValue35.length
               });
-              param2499.next = 27;
+              prevValue5.next = 27;
               break;
             case 21:
-              param2499.prev = 21;
-              param2499.t0 = param2499.catch(5);
-              vm2483.fields = [];
-              vm2483.$emit("fields", []);
-              vm2483.sqlState = "error";
-              vm2483.sqlMessage = param2499.t0.message || vm2483.$t("customReport.externalSqlExecuteFailed");
+              prevValue5.prev = 21;
+              prevValue5.t0 = prevValue5.catch(5);
+              componentInstance5.fields = [];
+              componentInstance5.$emit("fields", []);
+              componentInstance5.sqlState = "error";
+              componentInstance5.sqlMessage = prevValue5.t0.message || componentInstance5.$t("customReport.externalSqlExecuteFailed");
             case 27:
-              return param2499.prev = 27, vm2483.sqlPreviewLoading = false, param2499.finish(27);
+              return prevValue5.prev = 27, componentInstance5.sqlPreviewLoading = false, prevValue5.finish(27);
             case 30:
             case "end":
-              return param2499.stop();
+              return prevValue5.stop();
           }
-        }, fn2485, null, [[5, 21, 27, 30]]);
+        }, resolveValue5, null, [[5, 21, 27, 30]]);
       }))();
     }
   }

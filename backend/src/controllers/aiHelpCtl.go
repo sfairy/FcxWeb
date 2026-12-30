@@ -23,17 +23,17 @@ type aiHelpKnowledge struct {
 // loadHelpKnowledge 加载帮助助手知识：读取 conf/skill/AIHelpPrompt.md，
 // 按 ai.conf helppromptbudget 决定是否裁剪。
 func loadHelpKnowledge() aiHelpKnowledge {
-	k := aiHelpKnowledge{}
+	aiHelpKnowledge2 := aiHelpKnowledge{}
 	cfg, err := loadAIConfig()
 	if err == nil {
-		k.budget = cfg.HelpPromptBudge
+		aiHelpKnowledge2.budget = cfg.HelpPromptBudge
 	}
-	k.systemPrompt = loadSkillPrompt("AIHelpPrompt.md")
-	if k.budget > 0 && len([]rune(k.systemPrompt)) > k.budget {
+	aiHelpKnowledge2.systemPrompt = loadSkillPrompt("AIHelpPrompt.md")
+	if aiHelpKnowledge2.budget > 0 && len([]rune(aiHelpKnowledge2.systemPrompt)) > aiHelpKnowledge2.budget {
 		// 超预算：用索引按提问裁剪（由调用方 aiHelpSecondPass 传入 query）
-		k.systemPrompt = k.systemPrompt[:k.budget] + "\n…（内容超预算已截断）"
+		aiHelpKnowledge2.systemPrompt = aiHelpKnowledge2.systemPrompt[:aiHelpKnowledge2.budget] + "\n…（内容超预算已截断）"
 	}
-	return k
+	return aiHelpKnowledge2
 }
 
 // aiHelpSecondPass 两遍问答第二遍：把第一遍提取的数据查询结果注入上下文后重新提问。
@@ -46,14 +46,14 @@ func aiHelpSecondPass(question string, firstAnswer string, images []string) (str
 	cfg, _ := loadAIConfig()
 	lim := aiHelpLimitsForBudget(cfg.HelpPromptBudge)
 	var results []string
-	for _, q := range queries {
-		rows, err := aiHelpExecuteDataQuery(q, lim)
+	for _, value := range queries {
+		rows, err := aiHelpExecuteDataQuery(value, lim)
 		if err != nil {
 			results = append(results, "查询失败: "+err.Error())
 			continue
 		}
-		b, _ := json.Marshal(rows)
-		results = append(results, string(b))
+		payload, _ := json.Marshal(rows)
+		results = append(results, string(payload))
 	}
 	knowledge := loadHelpKnowledge()
 	messages := buildAIHelpMessages(
@@ -77,15 +77,15 @@ func aiHelpRunDataQuery(answer string) string {
 	cfg, _ := loadAIConfig()
 	lim := aiHelpLimitsForBudget(cfg.HelpPromptBudge)
 	var sb strings.Builder
-	for _, q := range queries {
-		rows, err := aiHelpExecuteDataQuery(q, lim)
+	for _, value := range queries {
+		rows, err := aiHelpExecuteDataQuery(value, lim)
 		if err != nil {
 			sb.WriteString("查询失败: " + err.Error() + "\n")
 			continue
 		}
-		for _, r := range rows {
-			b, _ := json.Marshal(r)
-			sb.Write(append(b, '\n'))
+		for _, value2 := range rows {
+			payload, _ := json.Marshal(value2)
+			sb.Write(append(payload, '\n'))
 		}
 	}
 	return sb.String()

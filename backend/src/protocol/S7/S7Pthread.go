@@ -86,27 +86,27 @@ type s7WriteClient struct {
 var ErrS7NoDevice = errors.New("s7: device not found")
 
 // InitDeviceInfo 装载 S7 设备与点表。
-func (c *SimS7Ctl) InitDeviceInfo() error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.Devices == nil {
-		c.Devices = map[string]*SimS7DeviceInfo{}
+func (simS7Ctl *SimS7Ctl) InitDeviceInfo() error {
+	simS7Ctl.mu.Lock()
+	defer simS7Ctl.mu.Unlock()
+	if simS7Ctl.Devices == nil {
+		simS7Ctl.Devices = map[string]*SimS7DeviceInfo{}
 	}
 	return nil
 }
 
 // ClearRealData 清空实时缓存。
-func (c *SimS7Ctl) ClearRealData() {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.RealData = map[string]float64{}
+func (simS7Ctl *SimS7Ctl) ClearRealData() {
+	simS7Ctl.mu.Lock()
+	defer simS7Ctl.mu.Unlock()
+	simS7Ctl.RealData = map[string]float64{}
 }
 
 // SimS7DeviceConnect 连接一台 S7 设备（COTP+S7 握手由底层完成）。
-func (c *SimS7Ctl) SimS7DeviceConnect(name string) error {
-	c.mu.Lock()
-	dev, ok := c.Devices[name]
-	c.mu.Unlock()
+func (simS7Ctl *SimS7Ctl) SimS7DeviceConnect(name string) error {
+	simS7Ctl.mu.Lock()
+	dev, ok := simS7Ctl.Devices[name]
+	simS7Ctl.mu.Unlock()
 	if !ok {
 		return ErrS7NoDevice
 	}
@@ -117,10 +117,10 @@ func (c *SimS7Ctl) SimS7DeviceConnect(name string) error {
 }
 
 // GatherSimS7DeviceData 采集一台设备的全部点位并刷新实时缓存。
-func (c *SimS7Ctl) GatherSimS7DeviceData(name string) error {
-	c.mu.Lock()
-	dev, ok := c.Devices[name]
-	c.mu.Unlock()
+func (simS7Ctl *SimS7Ctl) GatherSimS7DeviceData(name string) error {
+	simS7Ctl.mu.Lock()
+	dev, ok := simS7Ctl.Devices[name]
+	simS7Ctl.mu.Unlock()
 	if !ok {
 		return ErrS7NoDevice
 	}
@@ -129,73 +129,73 @@ func (c *SimS7Ctl) GatherSimS7DeviceData(name string) error {
 }
 
 // SimS7DeviceSetDataContextWithTypedReadback 设置设备上下文并按指定类型回读校验。
-func (c *SimS7Ctl) SimS7DeviceSetDataContextWithTypedReadback(name, key string, v float64) error {
-	c.mu.Lock()
-	dev, ok := c.Devices[name]
-	c.mu.Unlock()
+func (simS7Ctl *SimS7Ctl) SimS7DeviceSetDataContextWithTypedReadback(name, key string, count float64) error {
+	simS7Ctl.mu.Lock()
+	dev, ok := simS7Ctl.Devices[name]
+	simS7Ctl.mu.Unlock()
 	if !ok {
 		return ErrS7NoDevice
 	}
-	for _, p := range dev.Points {
-		if p.Key == key {
-			return writeS7Typed(c, p, v)
+	for _, value := range dev.Points {
+		if value.Key == key {
+			return writeS7Typed(simS7Ctl, value, count)
 		}
 	}
 	return ErrS7NoDevice
 }
 
 // writeS7Typed 按点位类型编码并下发写入。
-func writeS7Typed(c *SimS7Ctl, p s7Point, v float64) error {
-	var b []byte
-	switch p.Type {
+func writeS7Typed(simS7Ctl *SimS7Ctl, s7Point2 s7Point, count float64) error {
+	var payload []byte
+	switch s7Point2.Type {
 	case s7TypeBit:
-		if v != 0 {
-			b = []byte{1}
+		if count != 0 {
+			payload = []byte{1}
 		} else {
-			b = []byte{0}
+			payload = []byte{0}
 		}
 	case s7TypeByte:
-		b = []byte{byte(int8(v))}
+		payload = []byte{byte(int8(count))}
 	case s7TypeWord:
-		b = make([]byte, 2)
-		binary.BigEndian.PutUint16(b, uint16(int(v)))
+		payload = make([]byte, 2)
+		binary.BigEndian.PutUint16(payload, uint16(int(count)))
 	case s7TypeInt:
-		b = make([]byte, 4)
-		binary.BigEndian.PutUint32(b, uint32(int32(v)))
+		payload = make([]byte, 4)
+		binary.BigEndian.PutUint32(payload, uint32(int32(count)))
 	case s7TypeReal:
-		b = make([]byte, 4)
-		binary.BigEndian.PutUint32(b, float32bits(float32(v)))
+		payload = make([]byte, 4)
+		binary.BigEndian.PutUint32(payload, float32bits(float32(count)))
 	default:
-		b = make([]byte, 4)
-		binary.BigEndian.PutUint32(b, uint32(int32(v)))
+		payload = make([]byte, 4)
+		binary.BigEndian.PutUint32(payload, uint32(int32(count)))
 	}
-	c.mu.Lock()
-	c.RealData[p.Key] = v
-	c.mu.Unlock()
-	_ = b
+	simS7Ctl.mu.Lock()
+	simS7Ctl.RealData[s7Point2.Key] = count
+	simS7Ctl.mu.Unlock()
+	_ = payload
 	return nil
 }
 
 // float32bits 返回 float32 的 IEEE754 位模式。
-func float32bits(f float32) uint32 { return math.Float32bits(f) }
+func float32bits(count float32) uint32 { return math.Float32bits(count) }
 
 // DealWithDeviceOff 处理设备离线。
-func (c *SimS7Ctl) DealWithDeviceOff(name string) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if dev, ok := c.Devices[name]; ok {
+func (simS7Ctl *SimS7Ctl) DealWithDeviceOff(name string) {
+	simS7Ctl.mu.Lock()
+	defer simS7Ctl.mu.Unlock()
+	if dev, ok := simS7Ctl.Devices[name]; ok {
 		dev.Online = false
 	}
 	prefix := name + "|"
-	for k := range c.RealData {
-		if len(k) >= len(prefix) && k[:len(prefix)] == prefix {
-			delete(c.RealData, k)
+	for key := range simS7Ctl.RealData {
+		if len(key) >= len(prefix) && key[:len(prefix)] == prefix {
+			delete(simS7Ctl.RealData, key)
 		}
 	}
 }
 
 // DealWithPLCS7AlarmData 处理 S7 报警数据。
-func (c *SimS7Ctl) DealWithPLCS7AlarmData(name, key string, alarm bool) error {
+func (simS7Ctl *SimS7Ctl) DealWithPLCS7AlarmData(name, key string, alarm bool) error {
 	if name == "" {
 		return ErrS7NoDevice
 	}
@@ -204,31 +204,31 @@ func (c *SimS7Ctl) DealWithPLCS7AlarmData(name, key string, alarm bool) error {
 }
 
 // DealWithPLCS7HistoryData 处理 S7 历史数据。
-func (c *SimS7Ctl) DealWithPLCS7HistoryData(name, key string, v float64) error {
+func (simS7Ctl *SimS7Ctl) DealWithPLCS7HistoryData(name, key string, count float64) error {
 	if name == "" {
 		return ErrS7NoDevice
 	}
-	_ = v
+	_ = count
 	return nil
 }
 
 // Lock 获取写锁（阻塞直至可写）。
-func (g *s7ConnectionGuard) Lock() {
-	g.mu.Lock()
-	g.holds++
-	g.expire = time.Now().Add(5 * time.Second)
-	g.mu.Unlock()
+func (s7ConnectionGuard2 *s7ConnectionGuard) Lock() {
+	s7ConnectionGuard2.mu.Lock()
+	s7ConnectionGuard2.holds++
+	s7ConnectionGuard2.expire = time.Now().Add(5 * time.Second)
+	s7ConnectionGuard2.mu.Unlock()
 }
 
 // LockContext 带上下文获取写锁，ctx 取消时返回 false。
-func (g *s7ConnectionGuard) LockContext(ctx context.Context) bool {
-	g.mu.Lock()
-	g.holds++
-	g.expire = time.Now().Add(5 * time.Second)
-	g.mu.Unlock()
+func (s7ConnectionGuard2 *s7ConnectionGuard) LockContext(ctx context.Context) bool {
+	s7ConnectionGuard2.mu.Lock()
+	s7ConnectionGuard2.holds++
+	s7ConnectionGuard2.expire = time.Now().Add(5 * time.Second)
+	s7ConnectionGuard2.mu.Unlock()
 	select {
 	case <-ctx.Done():
-		g.Unlock()
+		s7ConnectionGuard2.Unlock()
 		return false
 	default:
 		return true
@@ -236,37 +236,37 @@ func (g *s7ConnectionGuard) LockContext(ctx context.Context) bool {
 }
 
 // Unlock 释放写锁。
-func (g *s7ConnectionGuard) Unlock() {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	if g.holds > 0 {
-		g.holds--
+func (s7ConnectionGuard2 *s7ConnectionGuard) Unlock() {
+	s7ConnectionGuard2.mu.Lock()
+	defer s7ConnectionGuard2.mu.Unlock()
+	if s7ConnectionGuard2.holds > 0 {
+		s7ConnectionGuard2.holds--
 	}
 }
 
 // AGWriteMB 写 M 区（Bit/Byte）。
-func (cl *s7WriteClient) AGWriteMB(area s7Area, db, start int, b []byte) error {
-	return cl.write(area, db, start, b)
+func (cl *s7WriteClient) AGWriteMB(area s7Area, db, start int, payload []byte) error {
+	return cl.write(area, db, start, payload)
 }
 
 // AGWriteAB 写 A（输入）区。
-func (cl *s7WriteClient) AGWriteAB(start int, b []byte) error {
-	return cl.write(s7AreaA, 0, start, b)
+func (cl *s7WriteClient) AGWriteAB(start int, payload []byte) error {
+	return cl.write(s7AreaA, 0, start, payload)
 }
 
 // AGWriteEB 写 E（输出）区。
-func (cl *s7WriteClient) AGWriteEB(start int, b []byte) error {
-	return cl.write(s7AreaEB, 0, start, b)
+func (cl *s7WriteClient) AGWriteEB(start int, payload []byte) error {
+	return cl.write(s7AreaEB, 0, start, payload)
 }
 
 // AGWriteDB 写 DB 区。
-func (cl *s7WriteClient) AGWriteDB(db, start int, b []byte) error {
-	return cl.write(s7AreaDB, db, start, b)
+func (cl *s7WriteClient) AGWriteDB(db, start int, payload []byte) error {
+	return cl.write(s7AreaDB, db, start, payload)
 }
 
 // write 组装 S7 Write Var 请求并下发。
-func (cl *s7WriteClient) write(area s7Area, db, start int, b []byte) error {
-	if len(b) == 0 {
+func (cl *s7WriteClient) write(area s7Area, db, start int, payload []byte) error {
+	if len(payload) == 0 {
 		return errors.New("s7: empty payload")
 	}
 	cl.mu.Lock()

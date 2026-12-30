@@ -63,11 +63,11 @@ func buildUUIDRealDataBatchUpdate(uuids []string, values map[string]string, now 
 		return nil
 	}
 	for _, uuid := range uuids {
-		v, ok := values[uuid]
+		item, ok := values[uuid]
 		if !ok {
 			continue
 		}
-		if err := db.Exec("UPDATE device_real_data SET value = ?, updated_at = ? WHERE uuid = ?", v, now, uuid).Error; err != nil {
+		if err := db.Exec("UPDATE device_real_data SET value = ?, updated_at = ? WHERE uuid = ?", item, now, uuid).Error; err != nil {
 			return err
 		}
 	}
@@ -77,8 +77,8 @@ func buildUUIDRealDataBatchUpdate(uuids []string, values map[string]string, now 
 // buildRealDataBatchUpdate 构造批量更新（values 为 uuid -> 值）
 func buildRealDataBatchUpdate(values map[string]string, now time.Time) error {
 	uuids := make([]string, 0, len(values))
-	for u := range values {
-		uuids = append(uuids, u)
+	for key := range values {
+		uuids = append(uuids, key)
 	}
 	return buildUUIDRealDataBatchUpdate(uuids, values, now)
 }

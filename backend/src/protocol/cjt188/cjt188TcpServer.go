@@ -27,11 +27,11 @@ func Cjt188TcpServerStop() {
 		_ = tcpListener.Close()
 		tcpListener = nil
 	}
-	for k, c := range tcpConns {
-		if c != nil {
-			_ = c.Close()
+	for key, value := range tcpConns {
+		if value != nil {
+			_ = value.Close()
 		}
-		delete(tcpConns, k)
+		delete(tcpConns, key)
 	}
 	tcpMu.Unlock()
 }
@@ -55,7 +55,7 @@ func Cjt188TcpServer(addr string) error {
 }
 
 // Cjt188TcpServerHandler 接受连接并逐条处理上行帧。
-func Cjt188TcpServerHandler(l net.Listener) {
+func Cjt188TcpServerHandler(listener net.Listener) {
 	defer func() {
 		tcpMu.Lock()
 		if tcpListener != nil {
@@ -65,7 +65,7 @@ func Cjt188TcpServerHandler(l net.Listener) {
 		tcpMu.Unlock()
 	}()
 	for {
-		nc, err := l.Accept()
+		nc, err := listener.Accept()
 		if err != nil {
 			return
 		}
@@ -80,20 +80,20 @@ func cjt188ServeConn(nc net.Conn) {
 	tmp := make([]byte, 512)
 	for {
 		_ = nc.SetReadDeadline(time.Now().Add(120 * time.Second))
-		n, err := nc.Read(tmp)
-		if n > 0 {
-			buf = append(buf, tmp[:n]...)
+		value, err := nc.Read(tmp)
+		if value > 0 {
+			buf = append(buf, tmp[:value]...)
 			for {
 				frame, rest, ferr := readCjt188RegisterPack(buf)
 				if ferr != nil || len(rest) == len(buf) {
 					break
 				}
 				buf = rest
-				p, derr := cjt188pack.Decode(frame)
+				value2, derr := cjt188pack.Decode(frame)
 				if derr != nil {
 					continue
 				}
-				cjt188OnFrame(nc.RemoteAddr().String(), p)
+				cjt188OnFrame(nc.RemoteAddr().String(), value2)
 			}
 		}
 		if err != nil {
@@ -103,30 +103,30 @@ func cjt188ServeConn(nc net.Conn) {
 }
 
 // cjt188OnFrame 处理一帧解析结果：读应答数据写入实时总线。
-func cjt188OnFrame(peer string, p *cjt188pack.Protocol) {
-	items, derr := cjt188pack.DecodeData(p.Data)
+func cjt188OnFrame(peer string, protocol *cjt188pack.Protocol) {
+	items, derr := cjt188pack.DecodeData(protocol.Data)
 	if derr != nil || len(items) == 0 {
 		return
 	}
 	dev := peer
 	for _, it := range items {
-		v := it.GetFloat64ValueUnsigned()
-		common.SetRealPoint(dev, it.GetDataTypeStr(), formatCjt188Value(v), v, common.QualityGood, time.Now(), false, 0)
+		value := it.GetFloat64ValueUnsigned()
+		common.SetRealPoint(dev, it.GetDataTypeStr(), formatCjt188Value(value), value, common.QualityGood, time.Now(), false, 0)
 	}
 	cjt188RuntimeEvent(dev, true)
 }
 
 // formatCjt188Value 将数值格式化为字符串（保留 3 位小数）。
-func formatCjt188Value(v float64) string {
-	return fmt.Sprintf("%.3f", v)
+func formatCjt188Value(count float64) string {
+	return fmt.Sprintf("%.3f", count)
 }
 
 // getCjt188TcpServerConn 获取某表号当前链路。
 func getCjt188TcpServerConn(meterID string) (net.Conn, bool) {
 	tcpMu.Lock()
 	defer tcpMu.Unlock()
-	if c, ok := tcpConns[meterID]; ok {
-		return c, true
+	if item, ok := tcpConns[meterID]; ok {
+		return item, true
 	}
 	return nil, false
 }

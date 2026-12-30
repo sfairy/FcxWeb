@@ -24,23 +24,23 @@ type alarmActionNode struct {
 
 // New 创建报警动作节点。
 func New(nodeType string, engine *Engine) Node {
-	n := &alarmActionNode{baseNode: baseNode{nodeType: nodeType, engine: engine}}
-	return n
+	alarmActionNode2 := &alarmActionNode{baseNode: baseNode{nodeType: nodeType, engine: engine}}
+	return alarmActionNode2
 }
 
 // Init 初始化报警动作节点：读取阈值与动作方向。
-func (n *alarmActionNode) Init(ctx context.Context, cfg map[string]interface{}) error {
-	if err := n.baseNode.Init(ctx, cfg); err != nil {
+func (alarmActionNode2 *alarmActionNode) Init(ctx context.Context, cfg map[string]interface{}) error {
+	if err := alarmActionNode2.baseNode.Init(ctx, cfg); err != nil {
 		return err
 	}
-	if n.str("action", "") == "" {
-		n.cfg["action"] = alarmRaise
+	if alarmActionNode2.str("action", "") == "" {
+		alarmActionNode2.cfg["action"] = alarmRaise
 	}
 	return nil
 }
 
 // OnMsg 依据阈值判定是否产生报警动作消息。
-func (n *alarmActionNode) OnMsg(ctx context.Context, msg Message) ([]Message, error) {
+func (alarmActionNode2 *alarmActionNode) OnMsg(ctx context.Context, msg Message) ([]Message, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
@@ -51,8 +51,8 @@ func (n *alarmActionNode) OnMsg(ctx context.Context, msg Message) ([]Message, er
 	if !ok {
 		return nil, nil
 	}
-	threshold, hasThreshold := toFloat64(n.str("threshold", ""))
-	action := n.str("action", alarmRaise)
+	threshold, hasThreshold := toFloat64(alarmActionNode2.str("threshold", ""))
+	action := alarmActionNode2.str("action", alarmRaise)
 	raise := action != alarmClear
 	if hasThreshold {
 		if value >= threshold {
@@ -64,19 +64,19 @@ func (n *alarmActionNode) OnMsg(ctx context.Context, msg Message) ([]Message, er
 	if !raise {
 		return nil, nil
 	}
-	level, _ := strconv.Atoi(n.str("level", "1"))
+	level, _ := strconv.Atoi(alarmActionNode2.str("level", "1"))
 	out := Message{
 		FlowUUID:  msg.FlowUUID,
-		NodeID:    n.Type(),
+		NodeID:    alarmActionNode2.Type(),
 		DataType:  "alarm",
 		Key:       messagePointKey(msg),
 		Value:     firstValue(msg),
 		Timestamp: time.Now(),
 		Payload: map[string]interface{}{
-			"device_key": n.str("device_key", ""),
+			"device_key": alarmActionNode2.str("device_key", ""),
 			"level":      level,
-			"action":     n.str("action", alarmRaise),
-			"message":    n.str("alarm_message", "流程触发报警"),
+			"action":     alarmActionNode2.str("action", alarmRaise),
+			"message":    alarmActionNode2.str("alarm_message", "流程触发报警"),
 		},
 		TellNext: true,
 	}

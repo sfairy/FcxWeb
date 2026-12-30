@@ -48,12 +48,12 @@ func TestParseIEC104AndMQTTFlexibleNumbers(t *testing.T) {
 }
 
 func TestModbusEncodeDecodeRoundTrip(t *testing.T) {
-	m := models.ModbusTcpDataPushModel{FunctionCode: 3, Type: "float32", ByteOrder: "CDAB"}
-	words := encodeModbusWords(m, 123.5)
+	modbusTcpDataPushModel := models.ModbusTcpDataPushModel{FunctionCode: 3, Type: "float32", ByteOrder: "CDAB"}
+	words := encodeModbusWords(modbusTcpDataPushModel, 123.5)
 	if len(words) != 2 {
 		t.Fatalf("words = %d", len(words))
 	}
-	if got := decodeModbusWords(m, words); got < 123.499 || got > 123.501 {
+	if got := decodeModbusWords(modbusTcpDataPushModel, words); got < 123.499 || got > 123.501 {
 		t.Fatalf("roundtrip float32 = %v", got)
 	}
 	m2 := models.ModbusTcpDataPushModel{FunctionCode: 3, Type: "int16", ByteOrder: "ABCD"}

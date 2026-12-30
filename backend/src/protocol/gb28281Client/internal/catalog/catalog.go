@@ -64,24 +64,24 @@ func NewCatalog() *Catalog {
 }
 
 // Configure 设置目录控制器参数与传输层。
-func (c *Catalog) Configure(deviceID, serverID, localIP, serverAddr string, t *sip.Transport) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.DeviceID = deviceID
-	c.ServerID = serverID
-	c.LocalIP = localIP
-	c.ServerAddr = serverAddr
-	c.transport = t
-	if c.Domain == "" {
-		c.Domain = sip.SIPRealm()
+func (catalog *Catalog) Configure(deviceID, serverID, localIP, serverAddr string, transport2 *sip.Transport) {
+	catalog.mu.Lock()
+	defer catalog.mu.Unlock()
+	catalog.DeviceID = deviceID
+	catalog.ServerID = serverID
+	catalog.LocalIP = localIP
+	catalog.ServerAddr = serverAddr
+	catalog.transport = transport2
+	if catalog.Domain == "" {
+		catalog.Domain = sip.SIPRealm()
 	}
 }
 
 // Items 返回最近一次目录查询得到的条目副本。
-func (c *Catalog) Items() []catalogItem {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	return append([]catalogItem(nil), c.cached...)
+func (catalog *Catalog) Items() []catalogItem {
+	catalog.mu.Lock()
+	defer catalog.mu.Unlock()
+	return append([]catalogItem(nil), catalog.cached...)
 }
 
 // deviceInfo 为设备信息（CmdType=DeviceInfo）应答载荷。
@@ -92,15 +92,15 @@ type deviceInfo struct {
 }
 
 // ContentType 返回 XML 根标签名。
-func (d *deviceInfo) ContentType() string { return "Response" }
+func (deviceInfo2 *deviceInfo) ContentType() string { return "Response" }
 
 // Data 返回序列化后的应答 XML 正文。
-func (d *deviceInfo) Data() []byte {
-	b, err := xml.Marshal(d)
+func (deviceInfo2 *deviceInfo) Data() []byte {
+	value, err := xml.Marshal(deviceInfo2)
 	if err != nil {
 		return nil
 	}
-	return b
+	return value
 }
 
 // catalogInfo 为目录（CmdType=Catalog）应答载荷。
@@ -111,20 +111,20 @@ type catalogInfo struct {
 }
 
 // ContentType 返回 XML 根标签名。
-func (c *catalogInfo) ContentType() string { return "Response" }
+func (catalogInfo2 *catalogInfo) ContentType() string { return "Response" }
 
 // Data 返回序列化后的应答 XML 正文。
-func (c *catalogInfo) Data() []byte {
-	b, err := xml.Marshal(c)
+func (catalogInfo2 *catalogInfo) Data() []byte {
+	value, err := xml.Marshal(catalogInfo2)
 	if err != nil {
 		return nil
 	}
-	return b
+	return value
 }
 
 // onOff 把 GB28181 在线状态字（OK/FAIL/MAYBE 与 1/0）归一化为 ON/OFF。
-func onOff(s string) string {
-	switch strings.ToUpper(strings.TrimSpace(s)) {
+func onOff(text string) string {
+	switch strings.ToUpper(strings.TrimSpace(text)) {
 	case "OK", "ON", "ONLINE", "1", "TRUE":
 		return "ON"
 	default:
@@ -133,23 +133,23 @@ func onOff(s string) string {
 }
 
 // NotifyCatalogChange 目录发生变化时发出订阅通知（NOTIFY Catalog）。
-func (c *Catalog) NotifyCatalogChange(ctx context.Context, items []catalogItem) {
-	c.mu.Lock()
-	c.cached = items
-	c.cseq++
-	cseq := c.cseq
-	serverID := c.ServerID
-	deviceID := c.DeviceID
-	sub := c.Subscription
-	c.mu.Unlock()
+func (catalog *Catalog) NotifyCatalogChange(ctx context.Context, items []catalogItem) {
+	catalog.mu.Lock()
+	catalog.cached = items
+	catalog.cseq++
+	cseq := catalog.cseq
+	serverID := catalog.ServerID
+	deviceID := catalog.DeviceID
+	sub := catalog.Subscription
+	catalog.mu.Unlock()
 
-	info := c.buildItems(items)
+	info := catalog.buildItems(items)
 	body := info.Data()
-	target := "sip:" + serverID + "@" + c.serverHost()
+	target := "sip:" + serverID + "@" + catalog.serverHost()
 	headers := [][2]string{
-		{"Via", "SIP/2.0/UDP " + c.viaHost() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
-		{"From", "<sip:" + deviceID + "@" + c.Domain + ">"},
-		{"To", "<sip:" + serverID + "@" + c.Domain + ">"},
+		{"Via", "SIP/2.0/UDP " + catalog.viaHost() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
+		{"From", "<sip:" + deviceID + "@" + catalog.Domain + ">"},
+		{"To", "<sip:" + serverID + "@" + catalog.Domain + ">"},
 		{"Call-ID", sip.NewNonce()},
 		{"CSeq", strconv.Itoa(cseq) + " MESSAGE"},
 		{"Max-Forwards", "70"},
@@ -162,52 +162,52 @@ func (c *Catalog) NotifyCatalogChange(ctx context.Context, items []catalogItem) 
 		)
 	}
 	if sub == nil {
-		c.transmit(ctx, sip.BuildRequest("MESSAGE", target, headers, body))
+		catalog.transmit(ctx, sip.BuildRequest("MESSAGE", target, headers, body))
 		return
 	}
-	c.sendNotify(ctx, target, headers, body)
+	catalog.sendNotify(ctx, target, headers, body)
 }
 
 // buildItems 依据条目列表构造目录应答载荷（含 SumNum 与 DeviceList）。
-func (c *Catalog) buildItems(items []catalogItem) *catalogInfo {
+func (catalog *Catalog) buildItems(items []catalogItem) *catalogInfo {
 	list := make([]catalogItem, 0, len(items))
 	for _, it := range items {
 		it.Status = onOff(it.Info.Online)
 		list = append(list, it)
 	}
 	return &catalogInfo{
-		DeviceID:   c.DeviceID,
+		DeviceID:   catalog.DeviceID,
 		SumNum:     len(list),
 		DeviceList: list,
 	}
 }
 
 // makeCatalogRespFromReq 依据平台的目录查询请求构造应答消息。
-func (c *Catalog) makeCatalogRespFromReq(req *sip.Message, items []catalogItem) *sip.Message {
-	c.mu.Lock()
-	c.cached = items
-	c.cseq++
-	c.mu.Unlock()
+func (catalog *Catalog) makeCatalogRespFromReq(req *sip.Message, items []catalogItem) *sip.Message {
+	catalog.mu.Lock()
+	catalog.cached = items
+	catalog.cseq++
+	catalog.mu.Unlock()
 
-	info := c.buildItems(items)
+	info := catalog.buildItems(items)
 	return sip.BuildResponse(req, 200, "OK", [][2]string{
 		{"Content-Type", MANSCDPContent},
 	}, info.Data())
 }
 
 // sendCatalogResp 直接发送目录应答 MESSAGE（不依赖入站请求）。
-func (c *Catalog) sendCatalogResp(ctx context.Context, to string, items []catalogItem) {
-	c.mu.Lock()
-	c.cached = items
-	c.cseq++
-	cseq := c.cseq
-	deviceID := c.DeviceID
-	c.mu.Unlock()
+func (catalog *Catalog) sendCatalogResp(ctx context.Context, to string, items []catalogItem) {
+	catalog.mu.Lock()
+	catalog.cached = items
+	catalog.cseq++
+	cseq := catalog.cseq
+	deviceID := catalog.DeviceID
+	catalog.mu.Unlock()
 
-	info := c.buildItems(items)
-	c.transmit(ctx, sip.BuildRequest("MESSAGE", to, [][2]string{
-		{"Via", "SIP/2.0/UDP " + c.viaHost() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
-		{"From", "<sip:" + deviceID + "@" + c.Domain + ">"},
+	info := catalog.buildItems(items)
+	catalog.transmit(ctx, sip.BuildRequest("MESSAGE", to, [][2]string{
+		{"Via", "SIP/2.0/UDP " + catalog.viaHost() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
+		{"From", "<sip:" + deviceID + "@" + catalog.Domain + ">"},
 		{"To", to},
 		{"Call-ID", sip.NewNonce()},
 		{"CSeq", strconv.Itoa(cseq) + " MESSAGE"},
@@ -217,17 +217,17 @@ func (c *Catalog) sendCatalogResp(ctx context.Context, to string, items []catalo
 }
 
 // sendDeviceInfoResp 回复设备信息（CmdType=DeviceInfo）应答。
-func (c *Catalog) sendDeviceInfoResp(ctx context.Context, to, name string) {
-	c.mu.Lock()
-	c.cseq++
-	cseq := c.cseq
-	deviceID := c.DeviceID
-	c.mu.Unlock()
+func (catalog *Catalog) sendDeviceInfoResp(ctx context.Context, to, name string) {
+	catalog.mu.Lock()
+	catalog.cseq++
+	cseq := catalog.cseq
+	deviceID := catalog.DeviceID
+	catalog.mu.Unlock()
 
 	info := &deviceInfo{DeviceID: deviceID, DeviceName: name, Result: "OK"}
-	c.transmit(ctx, sip.BuildRequest("MESSAGE", to, [][2]string{
-		{"Via", "SIP/2.0/UDP " + c.viaHost() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
-		{"From", "<sip:" + deviceID + "@" + c.Domain + ">"},
+	catalog.transmit(ctx, sip.BuildRequest("MESSAGE", to, [][2]string{
+		{"Via", "SIP/2.0/UDP " + catalog.viaHost() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
+		{"From", "<sip:" + deviceID + "@" + catalog.Domain + ">"},
 		{"To", to},
 		{"Call-ID", sip.NewNonce()},
 		{"CSeq", strconv.Itoa(cseq) + " MESSAGE"},
@@ -238,119 +238,119 @@ func (c *Catalog) sendDeviceInfoResp(ctx context.Context, to, name string) {
 
 // DeviceInfoHandle 处理设备信息应答/请求：CmdType=DeviceInfo，
 // 请求时回复应答，应答时返回设备名。
-func (c *Catalog) DeviceInfoHandle(data []byte) (name string, resp []byte, err error) {
-	var d deviceInfo
-	if e := xml.Unmarshal(data, &d); e != nil {
-		return "", nil, e
+func (catalog *Catalog) DeviceInfoHandle(data []byte) (name string, resp []byte, err error) {
+	var deviceInfo2 deviceInfo
+	if value := xml.Unmarshal(data, &deviceInfo2); value != nil {
+		return "", nil, value
 	}
-	if d.DeviceName == "" && d.Result == "" {
+	if deviceInfo2.DeviceName == "" && deviceInfo2.Result == "" {
 		// 空载荷：视为平台请求，回复 OK 应答。
-		return d.DeviceID, (&deviceInfo{DeviceID: d.DeviceID, Result: "OK"}).Data(), nil
+		return deviceInfo2.DeviceID, (&deviceInfo{DeviceID: deviceInfo2.DeviceID, Result: "OK"}).Data(), nil
 	}
-	return d.DeviceName, d.Data(), nil
+	return deviceInfo2.DeviceName, deviceInfo2.Data(), nil
 }
 
 // Handle 分发入站 SIP 报文：2xx 事务应答、目录订阅刷新、目录通知。
-func (c *Catalog) Handle(ctx context.Context, m *sip.Message) error {
-	if m == nil {
+func (catalog *Catalog) Handle(ctx context.Context, message *sip.Message) error {
+	if message == nil {
 		return nil
 	}
-	if !m.IsRequest {
-		c.handleResponse(m)
+	if !message.IsRequest {
+		catalog.handleResponse(message)
 		return nil
 	}
-	switch m.Method {
+	switch message.Method {
 	case "MESSAGE":
-		c.handleCatalogQuery(ctx, m)
+		catalog.handleCatalogQuery(ctx, message)
 	case "SUBSCRIBE":
-		c.handleSubscribe(ctx, m)
+		catalog.handleSubscribe(ctx, message)
 	case "NOTIFY":
-		c.handleNotify(m)
+		catalog.handleNotify(message)
 	}
 	return nil
 }
 
 // handleResponse 处理目录相关事务响应（更新订阅有效期）。
-func (c *Catalog) handleResponse(resp *sip.Message) {
+func (catalog *Catalog) handleResponse(resp *sip.Message) {
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		return
 	}
-	c.mu.Lock()
-	c.Subscription = subscribe.NewSubscription(resp.Headers, c.DeviceID, "Catalog")
-	c.mu.Unlock()
+	catalog.mu.Lock()
+	catalog.Subscription = subscribe.NewSubscription(resp.Headers, catalog.DeviceID, "Catalog")
+	catalog.mu.Unlock()
 }
 
 // handleCatalogQuery 处理平台目录查询：解析 Query/CmdType，回复目录应答。
-func (c *Catalog) handleCatalogQuery(ctx context.Context, req *sip.Message) {
+func (catalog *Catalog) handleCatalogQuery(ctx context.Context, req *sip.Message) {
 	_, _, _, _, devices, err := subscribe.Parse(req.Body)
 	if err != nil {
-		c.sendCatalogResp(ctx, sipHeader(req, "From"), nil)
+		catalog.sendCatalogResp(ctx, sipHeader(req, "From"), nil)
 		return
 	}
 	items := make([]catalogItem, 0, len(devices))
-	for _, d := range devices {
+	for _, value := range devices {
 		items = append(items, catalogItem{
-			DeviceID: d.DeviceID,
-			Name:     d.Name,
-			Status:   d.Status,
+			DeviceID: value.DeviceID,
+			Name:     value.Name,
+			Status:   value.Status,
 			Info: catalogInfoItem{
-				DeviceName:  d.Name,
-				Online:      d.Info.Online,
-				Status:      d.Status,
-				ChannelLoss: d.Info.ChannelLoss,
+				DeviceName:  value.Name,
+				Online:      value.Info.Online,
+				Status:      value.Status,
+				ChannelLoss: value.Info.ChannelLoss,
 			},
 		})
 	}
-	c.mu.Lock()
-	c.cached = items
-	c.cseq++
-	c.mu.Unlock()
-	info := c.buildItems(items)
-	c.transmit(ctx, sip.BuildResponse(req, 200, "OK", [][2]string{
+	catalog.mu.Lock()
+	catalog.cached = items
+	catalog.cseq++
+	catalog.mu.Unlock()
+	info := catalog.buildItems(items)
+	catalog.transmit(ctx, sip.BuildResponse(req, 200, "OK", [][2]string{
 		{"Content-Type", MANSCDPContent},
 	}, info.Data()))
 }
 
 // handleSubscribe 处理平台 SUBSCRIBE(Catalog)：回复 200 并记录订阅。
-func (c *Catalog) handleSubscribe(ctx context.Context, req *sip.Message) {
-	c.mu.Lock()
-	c.cseq++
-	c.mu.Unlock()
+func (catalog *Catalog) handleSubscribe(ctx context.Context, req *sip.Message) {
+	catalog.mu.Lock()
+	catalog.cseq++
+	catalog.mu.Unlock()
 
 	resp := sip.BuildResponse(req, 200, "OK", [][2]string{
 		{"Event", sipHeader(req, "Event")},
 		{"Subscription-State", "active;expires=" + strconv.Itoa(subscribe.SubscriptionInterval(0))},
 		{"Expires", strconv.Itoa(subscribe.SubscriptionInterval(0))},
 	}, nil)
-	c.mu.Lock()
-	c.Subscription = subscribe.NewSubscription(resp.Headers, c.DeviceID, "Catalog")
-	c.mu.Unlock()
-	c.transmit(ctx, resp)
+	catalog.mu.Lock()
+	catalog.Subscription = subscribe.NewSubscription(resp.Headers, catalog.DeviceID, "Catalog")
+	catalog.mu.Unlock()
+	catalog.transmit(ctx, resp)
 }
 
 // handleNotify 处理平台/设备侧目录 NOTIFY：解析条目并合并到本地目录。
-func (c *Catalog) handleNotify(m *sip.Message) {
-	_, _, _, _, devices, err := subscribe.Parse(m.Body)
+func (catalog *Catalog) handleNotify(message *sip.Message) {
+	_, _, _, _, devices, err := subscribe.Parse(message.Body)
 	if err != nil || len(devices) == 0 {
 		return
 	}
 	items := make([]catalogItem, 0, len(devices))
-	for _, d := range devices {
-		items = append(items, catalogItem{DeviceID: d.DeviceID, Name: d.Name, Status: d.Status})
+	for _, value := range devices {
+		items = append(items, catalogItem{DeviceID: value.DeviceID, Name: value.Name, Status: value.Status})
 	}
-	c.mu.Lock()
-	c.cached = c.buildItems(items).DeviceList
-	c.mu.Unlock()
+	catalog.mu.Lock()
+	catalog.cached = catalog.buildItems(items).DeviceList
+	catalog.mu.Unlock()
 }
 
 // newMessage 构造一条目录相关 MESSAGE（cmdType 为 CmdType，body 为原始 XML）。
-func (c *Catalog) newMessage(method, to, callID string, cseq int, body []byte) *sip.Message {
-	c.mu.Lock()
-	deviceID := c.DeviceID
-	c.mu.Unlock()
+func (catalog *Catalog) newMessage(method, to, callID string, cseq int, body []byte) *sip.Message {
+	catalog.mu.Lock()
+	deviceID := catalog.DeviceID
+	catalog.mu.Unlock()
 	return sip.BuildRequest(method, to, [][2]string{
-		{"Via", "SIP/2.0/UDP " + c.viaHost() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
-		{"From", "<sip:" + deviceID + "@" + c.Domain + ">"},
+		{"Via", "SIP/2.0/UDP " + catalog.viaHost() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
+		{"From", "<sip:" + deviceID + "@" + catalog.Domain + ">"},
 		{"To", to},
 		{"Call-ID", callID},
 		{"CSeq", strconv.Itoa(cseq) + " " + method},
@@ -360,50 +360,50 @@ func (c *Catalog) newMessage(method, to, callID string, cseq int, body []byte) *
 }
 
 // sendNotify 在已有订阅下发送 NOTIFY 目录通知。
-func (c *Catalog) sendNotify(ctx context.Context, to string, headers [][2]string, body []byte) {
+func (catalog *Catalog) sendNotify(ctx context.Context, to string, headers [][2]string, body []byte) {
 	headers = append(headers, [2]string{"Event", "Catalog"})
-	c.mu.Lock()
-	cNotifyEvent := c.NotifyEvent
-	c.mu.Unlock()
+	catalog.mu.Lock()
+	cNotifyEvent := catalog.NotifyEvent
+	catalog.mu.Unlock()
 	if cNotifyEvent != "" {
 		headers[len(headers)-1][1] = cNotifyEvent
 	}
-	c.transmit(ctx, sip.BuildRequest("NOTIFY", to, headers, body))
+	catalog.transmit(ctx, sip.BuildRequest("NOTIFY", to, headers, body))
 }
 
 // transmit 通过传输层发出消息。
-func (c *Catalog) transmit(ctx context.Context, m *sip.Message) {
-	c.mu.Lock()
-	t := c.transport
-	c.mu.Unlock()
-	if t == nil {
+func (catalog *Catalog) transmit(ctx context.Context, message *sip.Message) {
+	catalog.mu.Lock()
+	transport2 := catalog.transport
+	catalog.mu.Unlock()
+	if transport2 == nil {
 		return
 	}
-	_ = t.Send(ctx, m)
+	_ = transport2.Send(ctx, message)
 }
 
 // viaHost 返回本地 Via host:port。
-func (c *Catalog) viaHost() string {
-	if c.LocalIP == "" {
+func (catalog *Catalog) viaHost() string {
+	if catalog.LocalIP == "" {
 		return sip.ProbeOutboundIP() + ":5060"
 	}
-	return c.LocalIP
+	return catalog.LocalIP
 }
 
 // sipHeader 读取消息头域值（大小写不敏感）。
-func sipHeader(m *sip.Message, name string) string {
-	for _, h := range m.Headers {
-		if strings.EqualFold(h[0], name) {
-			return h[1]
+func sipHeader(message *sip.Message, name string) string {
+	for _, value := range message.Headers {
+		if strings.EqualFold(value[0], name) {
+			return value[1]
 		}
 	}
 	return ""
 }
 
 // serverHost 返回平台地址 host:port。
-func (c *Catalog) serverHost() string {
-	if c.ServerAddr == "" {
-		return c.ServerID + ":5060"
+func (catalog *Catalog) serverHost() string {
+	if catalog.ServerAddr == "" {
+		return catalog.ServerID + ":5060"
 	}
-	return c.ServerAddr
+	return catalog.ServerAddr
 }

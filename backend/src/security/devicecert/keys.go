@@ -28,11 +28,11 @@ func parsePrivateKey(pemBytes []byte) (interface{}, error) {
 	if blk == nil {
 		return nil, errors.New("私钥 PEM 解析失败")
 	}
-	if k, err := x509.ParsePKCS8PrivateKey(blk.Bytes); err == nil {
-		return k, nil
+	if value, err := x509.ParsePKCS8PrivateKey(blk.Bytes); err == nil {
+		return value, nil
 	}
-	if k, err := x509.ParsePKCS1PrivateKey(blk.Bytes); err == nil {
-		return k, nil
+	if value2, err := x509.ParsePKCS1PrivateKey(blk.Bytes); err == nil {
+		return value2, nil
 	}
 	return nil, errors.New("不支持的私钥格式")
 }

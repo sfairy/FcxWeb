@@ -51,17 +51,17 @@ func ctl() *IEC61850Ctl {
 
 // IEC61850CloseChan 关闭采集通道（停止采集循环的唤醒源）。
 func IEC61850CloseChan() {
-	c := ctl()
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.gatherCh != nil {
-		close(c.gatherCh)
-		c.gatherCh = nil
+	value := ctl()
+	value.mu.Lock()
+	defer value.mu.Unlock()
+	if value.gatherCh != nil {
+		close(value.gatherCh)
+		value.gatherCh = nil
 	}
-	c.closed = true
-	if c.conn != nil && c.conn.Conn != nil {
-		_ = c.conn.Conn.Close()
-		c.conn = nil
+	value.closed = true
+	if value.conn != nil && value.conn.Conn != nil {
+		_ = value.conn.Conn.Close()
+		value.conn = nil
 	}
 }
 
@@ -69,61 +69,61 @@ func IEC61850CloseChan() {
 // 装载点表 → 连接设备 → 周期读取点位写入实时总线。
 // 连接失败按 ReconnectBackoff 退避重试，通道关闭后退出。
 func Iec61850GatherStart() {
-	c := ctl()
-	c.mu.Lock()
-	if c.gatherCh == nil {
-		c.gatherCh = make(chan struct{}, 1)
+	value := ctl()
+	value.mu.Lock()
+	if value.gatherCh == nil {
+		value.gatherCh = make(chan struct{}, 1)
 	}
-	ch := c.gatherCh
-	c.mu.Unlock()
+	ch := value.gatherCh
+	value.mu.Unlock()
 
-	if err := c.InitDeviceInfo(); err != nil {
+	if err := value.InitDeviceInfo(); err != nil {
 		return
 	}
 	go func() {
 		defer func() { _ = recover() }()
 		for {
-			c.mu.Lock()
-			closed := c.closed
-			c.mu.Unlock()
+			value.mu.Lock()
+			closed := value.closed
+			value.mu.Unlock()
 			if closed {
 				return
 			}
-			if c.DeviceAddress == "" {
+			if value.DeviceAddress == "" {
 				time.Sleep(time.Second)
 				continue
 			}
-			if err := c.IEC61850DeviceConnect(c.DeviceAddress); err != nil {
+			if err := value.IEC61850DeviceConnect(value.DeviceAddress); err != nil {
 				time.Sleep(common.ReconnectBackoff(1, time.Second, 30*time.Second))
 				continue
 			}
-			gatherLoop(c, ch)
-			c.mu.Lock()
-			if c.conn != nil && c.conn.Conn != nil {
-				_ = c.closeIEC61850ConnectionLocked()
+			gatherLoop(value, ch)
+			value.mu.Lock()
+			if value.conn != nil && value.conn.Conn != nil {
+				_ = value.closeIEC61850ConnectionLocked()
 			}
-			c.mu.Unlock()
+			value.mu.Unlock()
 		}
 	}()
 }
 
 // gatherLoop 采集主循环：周期读点 → 写实时总线 → 等唤醒或超时。
-func gatherLoop(c *IEC61850Ctl, ch chan struct{}) {
+func gatherLoop(iEC61850Ctl *IEC61850Ctl, ch chan struct{}) {
 	ticker := time.NewTicker(2 * time.Second)
 	defer ticker.Stop()
 	for {
-		c.mu.Lock()
-		points := make([]*models.Iec61850DevicesDataModel, 0, len(c.Points))
-		for _, p := range c.Points {
-			points = append(points, p)
+		iEC61850Ctl.mu.Lock()
+		points := make([]*models.Iec61850DevicesDataModel, 0, len(iEC61850Ctl.Points))
+		for _, value := range iEC61850Ctl.Points {
+			points = append(points, value)
 		}
-		c.mu.Unlock()
-		for _, p := range points {
-			v, ok := iec61850EngineeringReadValue(p)
+		iEC61850Ctl.mu.Unlock()
+		for _, value2 := range points {
+			value3, ok := iec61850EngineeringReadValue(value2)
 			if !ok {
 				continue
 			}
-			common.SetRealPoint("", p.Nodeid, v.Value, v.Numeric, common.QualityGood, time.Now(), p.IsRecord == 1, time.Duration(p.RecordInterval)*time.Second)
+			common.SetRealPoint("", value2.Nodeid, value3.Value, value3.Numeric, common.QualityGood, time.Now(), value2.IsRecord == 1, time.Duration(value2.RecordInterval)*time.Second)
 		}
 		select {
 		case <-ch:
@@ -148,11 +148,11 @@ func iec61850ControlObjectReference(muid, nodeID string) string {
 }
 
 // parseLinearConversion 解析线性变换表达式 "x*k+b"（k 缺省 1，b 缺省 0）。
-func parseLinearConversion(expr string) (k, b float64, ok bool) {
-	k, b = 1, 0
+func parseLinearConversion(expr string) (count, count2 float64, ok bool) {
+	count, count2 = 1, 0
 	expr = strings.ReplaceAll(expr, " ", "")
 	if expr == "" {
-		return k, b, true
+		return count, count2, true
 	}
 	var kStr, bStr string
 	if idx := strings.Index(expr, "+"); idx > 0 {
@@ -162,21 +162,21 @@ func parseLinearConversion(expr string) (k, b float64, ok bool) {
 	} else {
 		kStr = expr
 	}
-	if v, err := parseFloat(kStr); err == nil {
-		k = v
+	if value, err := parseFloat(kStr); err == nil {
+		count = value
 	}
 	if bStr != "" {
-		if v, err := parseFloat(bStr); err == nil {
-			b = v
+		if value2, err := parseFloat(bStr); err == nil {
+			count2 = value2
 		}
 	}
-	return k, b, true
+	return count, count2, true
 }
 
-func parseFloat(s string) (float64, error) {
-	var f float64
-	_, err := fmt.Sscanf(s, "%g", &f)
-	return f, err
+func parseFloat(text string) (float64, error) {
+	var count float64
+	_, err := fmt.Sscanf(text, "%g", &count)
+	return count, err
 }
 
 // iec61850FunctionalConstraintFromFunType 由功能类型（fun_type）推导功能约束：
@@ -220,30 +220,30 @@ func iec61850SettingGroupReference(muid string, group int) string {
 
 // isChanClose 判断采集通道是否已关闭（关闭后采集循环应退出）。
 func isChanClose() bool {
-	c := ctl()
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	return c.closed || c.gatherCh == nil
+	value := ctl()
+	value.mu.Lock()
+	defer value.mu.Unlock()
+	return value.closed || value.gatherCh == nil
 }
 
 // resetIEC61850Chan 复位采集通道（关闭旧通道并重建），用于设备地址变更后重启采集。
 func resetIEC61850Chan() {
-	c := ctl()
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.gatherCh != nil {
-		close(c.gatherCh)
+	value := ctl()
+	value.mu.Lock()
+	defer value.mu.Unlock()
+	if value.gatherCh != nil {
+		close(value.gatherCh)
 	}
-	c.gatherCh = make(chan struct{}, 1)
-	c.closed = false
+	value.gatherCh = make(chan struct{}, 1)
+	value.closed = false
 }
 
 // waitForGather 等待采集唤醒（反馈到达/新数据/超时），返回是否被唤醒。
 func waitForGather() bool {
-	c := ctl()
-	c.mu.Lock()
-	ch := c.gatherCh
-	c.mu.Unlock()
+	value := ctl()
+	value.mu.Lock()
+	ch := value.gatherCh
+	value.mu.Unlock()
 	if ch == nil {
 		return false
 	}

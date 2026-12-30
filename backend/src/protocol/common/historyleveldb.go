@@ -50,8 +50,8 @@ var (
 // configureHistoryLevelDBCapacity 读取容量阈值配置（幂等）
 func configureHistoryLevelDBCapacity() {
 	levelDBCfgOnce.Do(func() {
-		if v := appIntDefault("historyLevelDBCapacity", defaultLevelDBCapacity); v > 0 {
-			levelDBCapacity = v
+		if value := appIntDefault("historyLevelDBCapacity", defaultLevelDBCapacity); value > 0 {
+			levelDBCapacity = value
 		}
 	})
 }
@@ -62,15 +62,15 @@ func appIntDefault(key string, def int64) int64 {
 	if err != nil || sec == nil {
 		return def
 	}
-	v := strings.TrimSpace(sec.Key(key).String())
-	if v == "" {
+	text := strings.TrimSpace(sec.Key(key).String())
+	if text == "" {
 		return def
 	}
-	n, err := strconv.ParseInt(v, 10, 64)
+	number, err := strconv.ParseInt(text, 10, 64)
 	if err != nil {
 		return def
 	}
-	return n
+	return number
 }
 
 // startHistoryLevelDBCapacityMonitor 启动容量巡检协程（幂等）
@@ -186,11 +186,11 @@ func TryWithSaveHistoryDataLevelDB(fn func() error) bool {
 
 // newHistoryLevelDBKeyNonce 生成 16 位随机十六进制串（键去重后缀）
 func newHistoryLevelDBKeyNonce() string {
-	var b [8]byte
-	if _, err := rand.Read(b[:]); err != nil {
+	var items [8]byte
+	if _, err := rand.Read(items[:]); err != nil {
 		return "0000000000000000"
 	}
-	return hex.EncodeToString(b[:])
+	return hex.EncodeToString(items[:])
 }
 
 // newHistoryLevelDBKey 组装 LevelDB 键：前缀 + 时间戳 + 随机后缀
@@ -199,20 +199,20 @@ func newHistoryLevelDBKey(prefix string, ts int64) string {
 }
 
 // itoa 十进制转字符串（避免引入 strconv 的格式化开销路径）
-func itoa(v int64) string {
-	if v == 0 {
+func itoa(count int64) string {
+	if count == 0 {
 		return "0"
 	}
-	neg := v < 0
+	neg := count < 0
 	if neg {
-		v = -v
+		count = -count
 	}
 	var buf [20]byte
 	i := len(buf)
-	for v > 0 {
+	for count > 0 {
 		i--
-		buf[i] = byte('0' + v%10)
-		v /= 10
+		buf[i] = byte('0' + count%10)
+		count /= 10
 	}
 	if neg {
 		i--
@@ -236,8 +236,8 @@ func timedHistoryStateFile() string {
 // loadTimedHistoryState 从数据目录加载持久化的定时历史状态。
 func loadTimedHistoryState() {
 	state := map[string]int64{}
-	if b, err := os.ReadFile(timedHistoryStateFile()); err == nil && len(b) > 0 {
-		_ = json.Unmarshal(b, &state)
+	if content, err := os.ReadFile(timedHistoryStateFile()); err == nil && len(content) > 0 {
+		_ = json.Unmarshal(content, &state)
 	}
 	if len(state) == 0 {
 		timedStates.mu.Lock()
@@ -258,13 +258,13 @@ func saveTimedHistoryState(state map[string]int64) {
 	if err := os.MkdirAll(levelDBDir, 0o750); err != nil {
 		return
 	}
-	b, err := json.Marshal(state)
+	payload, err := json.Marshal(state)
 	if err != nil {
 		return
 	}
 	path := timedHistoryStateFile()
 	tmp := path + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o640); err != nil {
+	if err := os.WriteFile(tmp, payload, 0o640); err != nil {
 		return
 	}
 	_ = os.Rename(tmp, path)

@@ -61,26 +61,26 @@ func bridgeConnection(hook *ISMHook, conn net.Conn) {
 	clientID := ""
 	for {
 		_ = conn.SetReadDeadline(time.Now().Add(60 * time.Second))
-		p, err := readMQTTPacket(conn)
+		value, err := readMQTTPacket(conn)
 		if err != nil {
 			if clientID != "" {
 				hook.OnDisconnect(clientID, 0)
 			}
 			return
 		}
-		switch p.Type {
+		switch value.Type {
 		case mqttConnect:
-			clientID = p.Client
-			hook.OnConnect(p)
+			clientID = value.Client
+			hook.OnConnect(value)
 			if upstream == "" {
 				upstream = upstreamForTopic("")
 			}
 			writeMQTTConnack(conn)
 		case mqttPublish:
-			if p.Topic != "" {
-				hook.OnSubscribe(p.Client, p.Topic, p.QoS)
+			if value.Topic != "" {
+				hook.OnSubscribe(value.Client, value.Topic, value.QoS)
 			}
-			forwardToUpstream(upstream, p)
+			forwardToUpstream(upstream, value)
 		case mqttDisconnect:
 			if clientID != "" {
 				hook.OnDisconnect(clientID, 0)
@@ -91,8 +91,8 @@ func bridgeConnection(hook *ISMHook, conn net.Conn) {
 }
 
 // forwardToUpstream 把发布报文转发到上游 Broker（尽力而为）。
-func forwardToUpstream(upstream string, p *hookPacket) {
-	if upstream == "" || p == nil {
+func forwardToUpstream(upstream string, hookPacket2 *hookPacket) {
+	if upstream == "" || hookPacket2 == nil {
 		return
 	}
 	conn, err := net.DialTimeout("tcp", upstream, 3*time.Second)
@@ -101,7 +101,7 @@ func forwardToUpstream(upstream string, p *hookPacket) {
 	}
 	defer func() { _ = conn.Close() }()
 	_ = conn.SetDeadline(time.Now().Add(3 * time.Second))
-	_, _ = conn.Write(encodeMQTTDeliver(p))
+	_, _ = conn.Write(encodeMQTTDeliver(hookPacket2))
 }
 
 // readMQTTPacket 从连接读取一条 MQTT 控制报文（固定头 + 剩余长度）。
@@ -130,20 +130,20 @@ func readMQTTPacket(conn net.Conn) (*hookPacket, error) {
 			return nil, err
 		}
 	}
-	p := &hookPacket{Type: header[0] >> 4}
-	switch p.Type {
+	hookPacket2 := &hookPacket{Type: header[0] >> 4}
+	switch hookPacket2.Type {
 	case mqttConnect:
-		p.Client = mqttClientIDFromConnect(body)
+		hookPacket2.Client = mqttClientIDFromConnect(body)
 	case mqttPublish:
 		topicLen := int(binary.BigEndian.Uint16(body))
 		if 2+topicLen <= len(body) {
-			p.Topic = string(body[2 : 2+topicLen])
-			p.Payload = body[2+topicLen:]
+			hookPacket2.Topic = string(body[2 : 2+topicLen])
+			hookPacket2.Payload = body[2+topicLen:]
 		}
-		p.QoS = (header[0] >> 1) & 0x03
-		p.Retain = header[0]&0x01 != 0
+		hookPacket2.QoS = (header[0] >> 1) & 0x03
+		hookPacket2.Retain = header[0]&0x01 != 0
 	}
-	return p, nil
+	return hookPacket2, nil
 }
 
 // mqttClientIDFromConnect 从 CONNECT 体解析 ClientID（变体长度前缀）。
@@ -170,12 +170,12 @@ func writeMQTTConnack(conn net.Conn) {
 }
 
 // encodeMQTTDeliver 把发布报文编码为可转发的 PUBLISH 帧。
-func encodeMQTTDeliver(p *hookPacket) []byte {
-	topic := p.Topic
-	body := make([]byte, 2+len(topic)+len(p.Payload))
+func encodeMQTTDeliver(hookPacket2 *hookPacket) []byte {
+	topic := hookPacket2.Topic
+	body := make([]byte, 2+len(topic)+len(hookPacket2.Payload))
 	binary.BigEndian.PutUint16(body, uint16(len(topic)))
 	copy(body[2:], topic)
-	copy(body[2+len(topic):], p.Payload)
+	copy(body[2+len(topic):], hookPacket2.Payload)
 	return append(encodeMQTTVarint(mqttPublish<<4, body), body...)
 }
 

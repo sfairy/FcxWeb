@@ -101,59 +101,59 @@ func finishHistoryDataBatch(batch []*HistoryDataRecord) error {
 // ---------------- Influx 查询/写入辅助 ----------------
 
 // influxQLIdentifier 转义 InfluxQL 标识符（非法字符时加双引号）
-func influxQLIdentifier(s string) string {
-	if s == "" {
+func influxQLIdentifier(text string) string {
+	if text == "" {
 		return `""`
 	}
 	need := false
-	for i := 0; i < len(s); i++ {
-		c := s[i]
-		ok := (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' ||
-			(c >= '0' && c <= '9' && i > 0)
+	for i := 0; i < len(text); i++ {
+		item := text[i]
+		ok := (item >= 'a' && item <= 'z') || (item >= 'A' && item <= 'Z') || item == '_' ||
+			(item >= '0' && item <= '9' && i > 0)
 		if !ok {
 			need = true
 			break
 		}
 	}
 	if !need {
-		return s
+		return text
 	}
-	return `"` + strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(s) + `"`
+	return `"` + strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(text) + `"`
 }
 
 // influxQLString 转义 InfluxQL 字符串字面量
-func influxQLString(s string) string {
-	return "'" + strings.NewReplacer(`\`, `\\`, `'`, `\'`).Replace(s) + "'"
+func influxQLString(text string) string {
+	return "'" + strings.NewReplacer(`\`, `\\`, `'`, `\'`).Replace(text) + "'"
 }
 
 // influxFluxTime Flux 时间字面量（RFC3339Nano，UTC）
-func influxFluxTime(t time.Time) string {
-	return strconv.Quote(t.UTC().Format(time.RFC3339Nano))
+func influxFluxTime(timestamp time.Time) string {
+	return strconv.Quote(timestamp.UTC().Format(time.RFC3339Nano))
 }
 
 // translateFluxHistoryQuery 把 InfluxQL 风格查询翻译为 Flux（按 measurement/tag/时间范围）
 func translateFluxHistoryQuery(measurement string, tags map[string]string, start, end time.Time, aggregate string) string {
-	var b strings.Builder
-	b.WriteString("from(bucket: ")
-	b.WriteString(influxQLString(measurement))
-	b.WriteString(") |> range(start: ")
-	b.WriteString(influxFluxTime(start))
-	b.WriteString(", stop: ")
-	b.WriteString(influxFluxTime(end))
-	b.WriteString(")")
-	for k, v := range tags {
-		b.WriteString(" |> filter(fn: (r) => r[")
-		b.WriteString(influxQLString(k))
-		b.WriteString("] == ")
-		b.WriteString(influxQLString(v))
-		b.WriteString(")")
+	var builder strings.Builder
+	builder.WriteString("from(bucket: ")
+	builder.WriteString(influxQLString(measurement))
+	builder.WriteString(") |> range(start: ")
+	builder.WriteString(influxFluxTime(start))
+	builder.WriteString(", stop: ")
+	builder.WriteString(influxFluxTime(end))
+	builder.WriteString(")")
+	for key, value := range tags {
+		builder.WriteString(" |> filter(fn: (r) => r[")
+		builder.WriteString(influxQLString(key))
+		builder.WriteString("] == ")
+		builder.WriteString(influxQLString(value))
+		builder.WriteString(")")
 	}
 	if aggregate != "" {
-		b.WriteString(" |> aggregateWindow(every: ")
-		b.WriteString(influxQLString(aggregate))
-		b.WriteString(", fn: last)")
+		builder.WriteString(" |> aggregateWindow(every: ")
+		builder.WriteString(influxQLString(aggregate))
+		builder.WriteString(", fn: last)")
 	}
-	return b.String()
+	return builder.String()
 }
 
 // influxHistoryV3Statement 构造 InfluxDB v3 风格查询语句（bucket + 时间范围 + 过滤）
@@ -161,8 +161,8 @@ func influxHistoryV3Statement(bucket, measurement string, tags map[string]string
 	var conds []string
 	conds = append(conds, "time >= "+influxFluxTime(start))
 	conds = append(conds, "time <= "+influxFluxTime(end))
-	for k, v := range tags {
-		conds = append(conds, influxQLIdentifier(k)+" = "+influxQLString(v))
+	for key, value := range tags {
+		conds = append(conds, influxQLIdentifier(key)+" = "+influxQLString(value))
 	}
 	return fmt.Sprintf("SELECT * FROM %s WHERE %s", influxQLIdentifier(measurement), strings.Join(conds, " AND "))
 }
@@ -170,16 +170,16 @@ func influxHistoryV3Statement(bucket, measurement string, tags map[string]string
 // convertInfluxV2Points 把查询结果行转换为实时点值（result.Record() -> PointValue）
 func convertInfluxV2Points(record map[string]string) PointValue {
 	pv := PointValue{Quality: QualityUninitialized}
-	if v, ok := record["result"]; ok {
-		pv.Value = v
-		if f, err := strconv.ParseFloat(v, 64); err == nil {
-			pv.Numeric = f
+	if item, ok := record["result"]; ok {
+		pv.Value = item
+		if number, err := strconv.ParseFloat(item, 64); err == nil {
+			pv.Numeric = number
 			pv.Quality = QualityGood
 		}
 	}
 	if ts, ok := record["time"]; ok {
-		if n, err := strconv.ParseInt(ts, 10, 64); err == nil {
-			pv.TS = n
+		if number2, err := strconv.ParseInt(ts, 10, 64); err == nil {
+			pv.TS = number2
 		}
 	}
 	return pv
@@ -188,8 +188,8 @@ func convertInfluxV2Points(record map[string]string) PointValue {
 // normalizeInfluxHistoryRow 规范化查询行：列名小写、去空白
 func normalizeInfluxHistoryRow(record map[string]string) map[string]string {
 	out := make(map[string]string, len(record))
-	for k, v := range record {
-		out[strings.ToLower(strings.TrimSpace(k))] = strings.TrimSpace(v)
+	for key, value := range record {
+		out[strings.ToLower(strings.TrimSpace(key))] = strings.TrimSpace(value)
 	}
 	return out
 }

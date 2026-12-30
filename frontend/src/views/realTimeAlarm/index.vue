@@ -85,43 +85,43 @@
                                                       </tr>
                                                     </thead>
                                                     <tbody>
-                                                      <template v-for="(event259, event260) in pagedAlarms">
-                                                        <tr :key="rowKey(event259,event260)" :class="{sel:selectedAlarm&&rowKey(event259,event260)===selectedKey}" @click="(event263) => (selectAlarm(event259,event260))">
+                                                      <template v-for="(vforEvent, vforEvent2) in pagedAlarms">
+                                                        <tr :key="rowKey(vforEvent,vforEvent2)" :class="{sel:selectedAlarm&&rowKey(vforEvent,vforEvent2)===selectedKey}" @click="(clickEvent) => (selectAlarm(vforEvent,vforEvent2))">
                                                           <td>
-                                                            <span :class="levelInfo(event259.AlarmLevel).cls" class="aw-lv">
-                                                              {{ levelInfo(event259.AlarmLevel).text }}</span>
+                                                            <span :class="levelInfo(vforEvent.AlarmLevel).cls" class="aw-lv">
+                                                              {{ levelInfo(vforEvent.AlarmLevel).text }}</span>
                                                             </td>
-                                                            <td :title="alarmText(event259)" class="aw-ct">
-                                                              {{ alarmText(event259) }}</td>
-                                                              <td :title="event259.DeviceName">
-                                                                {{ event259.DeviceName||"-" }}</td>
+                                                            <td :title="alarmText(vforEvent)" class="aw-ct">
+                                                              {{ alarmText(vforEvent) }}</td>
+                                                              <td :title="vforEvent.DeviceName">
+                                                                {{ vforEvent.DeviceName||"-" }}</td>
                                                                 <td class="aw-val">
-                                                                  {{ currentValue(event259) }}</td>
+                                                                  {{ currentValue(vforEvent) }}</td>
                                                                   <td>
-                                                                    {{ formatTime(event259.HappenTime) }}</td>
+                                                                    {{ formatTime(vforEvent.HappenTime) }}</td>
                                                                     <td>
-                                                                      {{ durationOf(event259.HappenTime) }}</td>
+                                                                      {{ durationOf(vforEvent.HappenTime) }}</td>
                                                                       <td>
-                                                                        <span :class="{done:'done'===statusOf(event259)}" class="aw-stt">
+                                                                        <span :class="{done:'done'===statusOf(vforEvent)}" class="aw-stt">
                                                                           <i>
                                                                           </i>
-                                                                          {{ statusText(event259) }}</span>
+                                                                          {{ statusText(vforEvent) }}</span>
                                                                         </td>
                                                                         <td>
-                                                                          <template v-if="'done'!==statusOf(event259)">
-                                                                            <a @click="(event265) => (event265.stopPropagation(),quickClear(event259,event265))">
+                                                                          <template v-if="'done'!==statusOf(vforEvent)">
+                                                                            <a @click="(clickEvent2) => (clickEvent2.stopPropagation(),quickClear(vforEvent,clickEvent2))">
                                                                               {{ ui.ack }}</a>
                                                                             </template>
                                                                             <template v-else>
-                                                                              <a @click="(event267) => (event267.stopPropagation(),selectAlarm(event259,event260))">
+                                                                              <a @click="(clickEvent3) => (clickEvent3.stopPropagation(),selectAlarm(vforEvent,vforEvent2))">
                                                                                 {{ ui.detail }}</a>
                                                                               </template>
                                                                               <a-divider type="vertical">
                                                                               </a-divider>
-                                                                              <a-popconfirm :title="$t('alarm.current.AlarmMaskTips')" @confirm="(event269) => (ShieldAlarm(event259,1))">
+                                                                              <a-popconfirm :title="$t('alarm.current.AlarmMaskTips')" @confirm="(confirmEvent) => (ShieldAlarm(vforEvent,1))">
                                                                                 <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                                                 </a-icon>
-                                                                                <a @click="(event271) => { event271.stopPropagation(); }">
+                                                                                <a @click="(clickEvent4) => { clickEvent4.stopPropagation(); }">
                                                                                   {{ ui.shield }}</a>
                                                                                 </a-popconfirm>
                                                                               </td>
@@ -146,7 +146,7 @@
                                                                         </div>
                                                                       </div>
                                                                     </div>
-                                                                    <a-drawer :visible="detailVisible" width="620" placement="right" :bodyStyle="{padding:0}" :closable="false" class="aw-drawer" @close="(event273) => { detailVisible=false; }">
+                                                                    <a-drawer :visible="detailVisible" width="620" placement="right" :bodyStyle="{padding:0}" :closable="false" class="aw-drawer" @close="(closeEvent) => { detailVisible=false; }">
                                                                       <template v-if="selectedAlarm">
                                                                         <div class="aw-detail-pop">
                                                                           <div class="aw-det-h">
@@ -165,7 +165,7 @@
                                                                                     <span>
                                                                                       {{ ui.rule+" "+ruleText(selectedAlarm) }}</span>
                                                                                     </div>
-                                                                                    <button :title="ui.close" class="aw-det-close" @click="(event275) => { detailVisible=false; }">
+                                                                                    <button :title="ui.close" class="aw-det-close" @click="(clickEvent5) => { detailVisible=false; }">
                                                                                       <a-icon type="close">
                                                                                       </a-icon>
                                                                                     </button>
@@ -262,19 +262,19 @@
                                                                                                                       </div>
                                                                                                                     </div>
                                                                                                                     <div class="aw-det-foot">
-                                                                                                                      <a-button :class="{'aw-btn-done':'done'===statusOf(selectedAlarm)}" :disabled="'done'===statusOf(selectedAlarm)" class="aw-btn aw-btn-ok" @click="(event281) => (ClearAlarm(selectedAlarm))">
+                                                                                                                      <a-button :class="{'aw-btn-done':'done'===statusOf(selectedAlarm)}" :disabled="'done'===statusOf(selectedAlarm)" class="aw-btn aw-btn-ok" @click="(clickEvent6) => (ClearAlarm(selectedAlarm))">
                                                                                                                         <a-icon type="check">
                                                                                                                         </a-icon>
                                                                                                                         {{ "done"===statusOf(selectedAlarm)?ui.acked:ui.ackFull }}</a-button>
                                                                                                                         <template v-if="canCreateMaintenanceOrder">
-                                                                                                                          <a-button :disabled="!!selectedAlarm.work_order_uuid" class="aw-btn aw-btn-pri" @click="(event283) => (CreateMaintenanceRepair(selectedAlarm))">
+                                                                                                                          <a-button :disabled="!!selectedAlarm.work_order_uuid" class="aw-btn aw-btn-pri" @click="(clickEvent7) => (CreateMaintenanceRepair(selectedAlarm))">
                                                                                                                             <a-icon type="tool">
                                                                                                                             </a-icon>
                                                                                                                             {{ ui.createOrder }}</a-button>
                                                                                                                           </template>
                                                                                                                           <template v-else>
                                                                                                                           </template>
-                                                                                                                          <a-popconfirm :title="$t('alarm.current.AlarmMaskTips')" @confirm="(event285) => (ShieldAlarm(selectedAlarm,1))">
+                                                                                                                          <a-popconfirm :title="$t('alarm.current.AlarmMaskTips')" @confirm="(confirmEvent2) => (ShieldAlarm(selectedAlarm,1))">
                                                                                                                             <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                                                                                             </a-icon>
                                                                                                                             <a-button class="aw-btn">
@@ -291,23 +291,21 @@
                                                                                                                   </div>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_10 from "@/utils/runtime/c7eb.js";
-import * as module_11 from "@/utils/runtime/1da1.js";
-import * as module_12 from "@/constants/modules/600d.js";
-import * as module_13 from "@/constants/modules/3d15.js";
-import * as module_14 from "@/constants/modules/c1df.js";
-import * as module_16 from "@/utils/modules/cf45.js";
-import * as module_17 from "@/utils/modules/e39e.js";
-import * as module_19 from "@/utils/modules/2877.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_f7c8 from "@/constants/modules/f7c8.js";
-const local15 = __interopDefault(module_14);
+<script>import { interopDefault } from "@/utils/runtime.js";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as monitorApi from "@/api/services/monitorApi.js";
+import * as alarmApi from "@/api/services/alarmApi.js";
+import * as moment from "@/constants/modules/moment.js";
+import * as dateFormat from "@/utils/modules/dateFormat.js";
+import * as excelExportUtils from "@/utils/modules/excelExportUtils.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(moment);
 export default {
   name: "CurrentAlarm",
   components: {},
   data: function () {
-    var vm35 = this;
+    var componentInstance = this;
     return {
       dataZ: [],
       valueData: "",
@@ -324,54 +322,54 @@ export default {
       json_fields_cn: {
         "名称": {
           field: "AlarmName",
-          callback: function (param37) {
-            return vm35.$t(param37);
+          callback: function (value) {
+            return componentInstance.$t(value);
           }
         },
         "设备": "DeviceName",
         "告警显示": {
           field: "AlarmMessage",
-          callback: function (param39) {
-            return vm35.$t(param39);
+          callback: function (itemValue) {
+            return componentInstance.$t(itemValue);
           }
         },
         "告警时间": {
           field: "HappenTime",
-          callback: function (param41) {
-            return module_16.a(param41, "yyyy-MM-dd hh:mm:ss");
+          callback: function (fieldValue) {
+            return dateFormat.formatDateTimeValue(fieldValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         "告警等级": {
           field: "alarmLevel",
-          callback: function (param43) {
-            return vm35.levelText(param43);
+          callback: function (entryValue) {
+            return componentInstance.levelText(entryValue);
           }
         }
       },
       json_fields_en: {
         AlarmName: {
           field: "AlarmName",
-          callback: function (param45) {
-            return vm35.$t(param45);
+          callback: function (dataValue) {
+            return componentInstance.$t(dataValue);
           }
         },
         DeviceName: "DeviceName",
         AlarmMessage: {
           field: "AlarmMessage",
-          callback: function (param47) {
-            return vm35.$t(param47);
+          callback: function (optionValue) {
+            return componentInstance.$t(optionValue);
           }
         },
         HappenTime: {
           field: "HappenTime",
-          callback: function (param49) {
-            return module_16.a(param49, "yyyy-MM-dd hh:mm:ss");
+          callback: function (inputValue) {
+            return dateFormat.formatDateTimeValue(inputValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         AlarmLevel: {
           field: "alarmLevel",
-          callback: function (param51) {
-            return vm35.levelText(param51);
+          callback: function (resultValue) {
+            return componentInstance.levelText(resultValue);
           }
         }
       },
@@ -404,169 +402,169 @@ export default {
   },
   computed: {
     canCreateMaintenanceOrder: function () {
-      return (this.$store.getters["account/roles"] || []).some(function (param53) {
-        return "Admin" === param53 || "Operator" === param53 || "Admin" === param53.id || "Operator" === param53.id;
+      return (this.$store.getters["account/roles"] || []).some(function (item) {
+        return "Admin" === item || "Operator" === item || "Admin" === item.id || "Operator" === item.id;
       });
     },
     zh: function () {
       return "CN" === this.$i18n.locale;
     },
     ui: function () {
-      var local55 = this.zh;
+      var zhValue = this.zh;
       return {
-        title: local55 ? "实时告警工作台" : "Live Alarm Workbench",
-        live: local55 ? "实时接入中" : "Live",
-        updated: local55 ? "数据更新于" : "Updated at",
-        refresh: local55 ? "刷新" : "Refresh",
-        export: local55 ? "导出" : "Export",
-        unit: local55 ? "条" : "",
-        deviceList: local55 ? "全部设备" : "All devices",
-        dataList: local55 ? "告警数据" : "Alarm data",
-        allLevel: local55 ? "全部等级" : "All levels",
-        allStatus: local55 ? "全部状态" : "All status",
-        lvUrgency: local55 ? "紧急" : "Urgent",
-        lvImportant: local55 ? "重要" : "Important",
-        lvMinor: local55 ? "次要" : "Minor",
-        lvTips: local55 ? "提示" : "Info",
-        stUnconfirmed: local55 ? "未确认" : "Unconfirmed",
-        stProcessing: local55 ? "处理中" : "Processing",
-        close: local55 ? "关闭" : "Close",
-        stRestored: local55 ? "已恢复" : "Restored",
-        searchPh: local55 ? "搜索设备 / 告警内容" : "Search device / alarm",
-        reset: local55 ? "重置" : "Reset",
-        query: local55 ? "查询" : "Query",
-        alarmList: local55 ? "告警列表" : "Alarm list",
-        total: local55 ? "共" : "Total",
-        colLevel: local55 ? "等级" : "Level",
-        colContent: local55 ? "告警内容" : "Content",
-        colDevice: local55 ? "设备 / 位置" : "Device / Location",
-        colValue: local55 ? "当前值" : "Value",
-        colTime: local55 ? "发生时间" : "Time",
-        colDuration: local55 ? "持续" : "Duration",
-        colStatus: local55 ? "状态" : "Status",
-        colAction: local55 ? "操作" : "Action",
-        ack: local55 ? "确认" : "Ack",
-        ackFull: local55 ? "确认告警" : "Acknowledge",
-        acked: local55 ? "已确认" : "Acknowledged",
-        detail: local55 ? "详情" : "Detail",
-        shield: local55 ? "屏蔽" : "Shield",
-        noData: local55 ? "暂无告警数据" : "No alarms",
-        showing: local55 ? "显示" : "Showing",
-        alarmNo: local55 ? "告警编号：" : "No.",
-        rule: local55 ? "规则：" : "Rule:",
-        relatedDevice: local55 ? "关联设备" : "Related device",
-        deviceUuid: local55 ? "设备 UUID：" : "Device UUID:",
-        active: local55 ? "在线" : "Online",
-        dataPoint: local55 ? "点位" : "Point",
-        trend: local55 ? "实时趋势（近 30 分钟）" : "Trend (last 30 min)",
-        trendTip: local55 ? "（示意）" : "(demo)",
-        alarmDetail: local55 ? "告警详情" : "Alarm detail",
-        currentValue: local55 ? "当前值" : "Current value",
-        firstTime: local55 ? "首次发生" : "First occurred",
-        duration: local55 ? "持续时长" : "Duration",
-        level: local55 ? "等级" : "Level",
-        progress: local55 ? "处置进度" : "Progress",
-        tlTrigger: local55 ? "告警触发" : "Triggered",
-        tlOrder: local55 ? "已创建工单" : "Work order created",
-        tlNoOrder: local55 ? "待创建工单" : "No work order",
-        tlNoOrderDesc: local55 ? "尚未派发处理工单" : "No repair order dispatched",
-        tlOrderNo: local55 ? "工单号 " : "Order ",
-        tlWaiting: local55 ? "等待确认" : "Awaiting ack",
-        tlCurrent: local55 ? "当前节点 · " : "Current · ",
-        tlRecovered: local55 ? "告警已恢复" : "Recovered",
-        createOrder: local55 ? "创建工单" : "Create work order",
-        selectTip: local55 ? "请从左侧选择一条告警查看详情" : "Select an alarm to view details",
-        thresholdLine: local55 ? "阈值" : "Threshold",
-        urgentFoot: local55 ? "需立即处理" : "Needs immediate action",
-        importantFoot: local55 ? "较昨日 +3" : "+3 vs yesterday",
-        minorFoot: local55 ? "已确认 11 条" : "11 acknowledged",
-        tipsFoot: local55 ? "今日新增 6 条" : "6 new today"
+        title: zhValue ? "实时告警工作台" : "Live Alarm Workbench",
+        live: zhValue ? "实时接入中" : "Live",
+        updated: zhValue ? "数据更新于" : "Updated at",
+        refresh: zhValue ? "刷新" : "Refresh",
+        export: zhValue ? "导出" : "Export",
+        unit: zhValue ? "条" : "",
+        deviceList: zhValue ? "全部设备" : "All devices",
+        dataList: zhValue ? "告警数据" : "Alarm data",
+        allLevel: zhValue ? "全部等级" : "All levels",
+        allStatus: zhValue ? "全部状态" : "All status",
+        lvUrgency: zhValue ? "紧急" : "Urgent",
+        lvImportant: zhValue ? "重要" : "Important",
+        lvMinor: zhValue ? "次要" : "Minor",
+        lvTips: zhValue ? "提示" : "Info",
+        stUnconfirmed: zhValue ? "未确认" : "Unconfirmed",
+        stProcessing: zhValue ? "处理中" : "Processing",
+        close: zhValue ? "关闭" : "Close",
+        stRestored: zhValue ? "已恢复" : "Restored",
+        searchPh: zhValue ? "搜索设备 / 告警内容" : "Search device / alarm",
+        reset: zhValue ? "重置" : "Reset",
+        query: zhValue ? "查询" : "Query",
+        alarmList: zhValue ? "告警列表" : "Alarm list",
+        total: zhValue ? "共" : "Total",
+        colLevel: zhValue ? "等级" : "Level",
+        colContent: zhValue ? "告警内容" : "Content",
+        colDevice: zhValue ? "设备 / 位置" : "Device / Location",
+        colValue: zhValue ? "当前值" : "Value",
+        colTime: zhValue ? "发生时间" : "Time",
+        colDuration: zhValue ? "持续" : "Duration",
+        colStatus: zhValue ? "状态" : "Status",
+        colAction: zhValue ? "操作" : "Action",
+        ack: zhValue ? "确认" : "Ack",
+        ackFull: zhValue ? "确认告警" : "Acknowledge",
+        acked: zhValue ? "已确认" : "Acknowledged",
+        detail: zhValue ? "详情" : "Detail",
+        shield: zhValue ? "屏蔽" : "Shield",
+        noData: zhValue ? "暂无告警数据" : "No alarms",
+        showing: zhValue ? "显示" : "Showing",
+        alarmNo: zhValue ? "告警编号：" : "No.",
+        rule: zhValue ? "规则：" : "Rule:",
+        relatedDevice: zhValue ? "关联设备" : "Related device",
+        deviceUuid: zhValue ? "设备 UUID：" : "Device UUID:",
+        active: zhValue ? "在线" : "Online",
+        dataPoint: zhValue ? "点位" : "Point",
+        trend: zhValue ? "实时趋势（近 30 分钟）" : "Trend (last 30 min)",
+        trendTip: zhValue ? "（示意）" : "(demo)",
+        alarmDetail: zhValue ? "告警详情" : "Alarm detail",
+        currentValue: zhValue ? "当前值" : "Current value",
+        firstTime: zhValue ? "首次发生" : "First occurred",
+        duration: zhValue ? "持续时长" : "Duration",
+        level: zhValue ? "等级" : "Level",
+        progress: zhValue ? "处置进度" : "Progress",
+        tlTrigger: zhValue ? "告警触发" : "Triggered",
+        tlOrder: zhValue ? "已创建工单" : "Work order created",
+        tlNoOrder: zhValue ? "待创建工单" : "No work order",
+        tlNoOrderDesc: zhValue ? "尚未派发处理工单" : "No repair order dispatched",
+        tlOrderNo: zhValue ? "工单号 " : "Order ",
+        tlWaiting: zhValue ? "等待确认" : "Awaiting ack",
+        tlCurrent: zhValue ? "当前节点 · " : "Current · ",
+        tlRecovered: zhValue ? "告警已恢复" : "Recovered",
+        createOrder: zhValue ? "创建工单" : "Create work order",
+        selectTip: zhValue ? "请从左侧选择一条告警查看详情" : "Select an alarm to view details",
+        thresholdLine: zhValue ? "阈值" : "Threshold",
+        urgentFoot: zhValue ? "需立即处理" : "Needs immediate action",
+        importantFoot: zhValue ? "较昨日 +3" : "+3 vs yesterday",
+        minorFoot: zhValue ? "已确认 11 条" : "11 acknowledged",
+        tipsFoot: zhValue ? "今日新增 6 条" : "6 new today"
       };
     },
     statCards: function () {
-      var local57 = this.levelCounts;
+      var levelCountsValue = this.levelCounts;
       return this.zh, [{
         lv: "4",
         label: this.ui.lvUrgency,
-        count: local57[4] + local57[3],
+        count: levelCountsValue[4] + levelCountsValue[3],
         color: "#ef4444",
         icon: "alert",
-        foot: "".concat(this.ui.urgentFoot, " · <b style=\"color:#ef4444\">").concat(local57[4] + local57[3], " ").concat(this.ui.unit, "</b>")
+        foot: "".concat(this.ui.urgentFoot, " · <b style=\"color:#ef4444\">").concat(levelCountsValue[4] + levelCountsValue[3], " ").concat(this.ui.unit, "</b>")
       }, {
         lv: "3",
         label: this.ui.lvImportant,
-        count: local57[2],
+        count: levelCountsValue[2],
         color: "#f59e0b",
         icon: "alert",
         foot: "".concat(this.ui.importantFoot)
       }, {
         lv: "2",
         label: this.ui.lvMinor,
-        count: local57[1],
+        count: levelCountsValue[1],
         color: "#13c2c2",
         icon: "info",
         foot: "".concat(this.ui.minorFoot)
       }, {
         lv: "1",
         label: this.ui.lvTips,
-        count: local57[0],
+        count: levelCountsValue[0],
         color: "#9aa7bb",
         icon: "info",
         foot: "".concat(this.ui.tipsFoot)
       }];
     },
     levelCounts: function () {
-      var record59 = {
+      var resultRecord = {
         0: 0,
         1: 0,
         2: 0,
         3: 0,
         4: 0
       };
-      return this.dataSource.forEach(function (param61) {
-        var local62 = Number(param61.AlarmLevel);
-        local62 in record59 && record59[local62]++;
-      }), record59;
+      return this.dataSource.forEach(function (item2) {
+        var numericValue = Number(item2.AlarmLevel);
+        numericValue in resultRecord && resultRecord[numericValue]++;
+      }), resultRecord;
     },
     filteredAlarms: function () {
-      var vm65 = this,
-        local66 = (this.keyword || "").trim().toLowerCase();
-      return this.dataSource.filter(function (param69) {
-        var local70 = vm65.levelGroup(param69.AlarmLevel),
-          local71 = vm65.statusOf(param69);
-        if (vm65.levelFilter && local70 !== String(vm65.levelFilter)) return false;
-        if (vm65.statusFilter && local71 !== String(vm65.statusFilter)) return false;
-        if (local66 && ((param69.DeviceName || "") + " " + vm65.alarmText(param69) + " " + vm65.currentValue(param69)).toLowerCase().indexOf(local66) < 0) return false;
+      var componentInstance2 = this,
+        normalizedText = (this.keyword || "").trim().toLowerCase();
+      return this.dataSource.filter(function (item3) {
+        var levelGroupValue = componentInstance2.levelGroup(item3.AlarmLevel),
+          statusOfValue = componentInstance2.statusOf(item3);
+        if (componentInstance2.levelFilter && levelGroupValue !== String(componentInstance2.levelFilter)) return false;
+        if (componentInstance2.statusFilter && statusOfValue !== String(componentInstance2.statusFilter)) return false;
+        if (normalizedText && ((item3.DeviceName || "") + " " + componentInstance2.alarmText(item3) + " " + componentInstance2.currentValue(item3)).toLowerCase().indexOf(normalizedText) < 0) return false;
         return true;
       });
     },
     pagedAlarms: function () {
-      var local75 = (this.page - 1) * this.pageSize;
-      return this.filteredAlarms.slice(local75, local75 + this.pageSize);
+      var computedValue2 = (this.page - 1) * this.pageSize;
+      return this.filteredAlarms.slice(computedValue2, computedValue2 + this.pageSize);
     },
     rangeText: function () {
-      var local77 = this.filteredAlarms.length;
-      if (!local77) return "0 - 0 / 0";
-      var local78 = (this.page - 1) * this.pageSize + 1,
-        local79 = Math.min(this.page * this.pageSize, local77);
-      return "".concat(local78, "-").concat(local79, " / ").concat(local77);
+      var itemCount = this.filteredAlarms.length;
+      if (!itemCount) return "0 - 0 / 0";
+      var combinedText = (this.page - 1) * this.pageSize + 1,
+        minValue = Math.min(this.page * this.pageSize, itemCount);
+      return "".concat(combinedText, "-").concat(minValue, " / ").concat(itemCount);
     },
     updateTime: function () {
-      return module_16.a(new Date(this.nowTick), "hh:mm:ss");
+      return dateFormat.formatDateTimeValue(new Date(this.nowTick), "hh:mm:ss");
     }
   },
   authorize: {
     deleteRecord: "delete"
   },
   mounted: function () {
-    var vm83 = this;
+    var componentInstance3 = this;
     this.getMonitorTree();
     this.GetDeviceModelDataList();
     "CN" == this.$i18n.locale ? this.json_fields = this.json_fields_cn : this.json_fields = this.json_fields_en;
-    this.exportName = this.$t("alarm.current.CurrentAlarmReport") + "." + module_16.a(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
+    this.exportName = this.$t("alarm.current.CurrentAlarmReport") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
     this.QueryAlarmList();
     this._tick = setInterval(function () {
-      vm83.nowTick = Date.now();
+      componentInstance3.nowTick = Date.now();
     }, 1000);
   },
   activated: function () {
@@ -577,37 +575,37 @@ export default {
     this._tick && clearInterval(this._tick);
   },
   filters: {
-    formatDate: function (param85) {
-      return module_16.a(param85, "yyyy-MM-dd hh:mm:ss");
+    formatDate: function (selectedValue) {
+      return dateFormat.formatDateTimeValue(selectedValue, "yyyy-MM-dd hh:mm:ss");
     }
   },
   created: function () {},
   watch: {
     $i18n: function () {
       "CN" == this.$i18n.locale ? this.json_fields = this.json_fields_cn : this.json_fields = this.json_fields_en;
-      this.exportName = this.$t("alarm.current.CurrentAlarmReport") + "." + module_16.a(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
+      this.exportName = this.$t("alarm.current.CurrentAlarmReport") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
     },
     filteredAlarms: function () {
       this.page > Math.max(1, Math.ceil(this.filteredAlarms.length / this.pageSize)) && (this.page = 1);
     }
   },
   methods: {
-    levelGroup: function (param87) {
-      var local88 = Number(param87);
-      return local88 >= 3 ? "4" : local88 === 2 ? "3" : local88 === 1 ? "2" : "1";
+    levelGroup: function (cellValue) {
+      var numericValue2 = Number(cellValue);
+      return numericValue2 >= 3 ? "4" : numericValue2 === 2 ? "3" : numericValue2 === 1 ? "2" : "1";
     },
-    levelInfo: function (param91) {
-      var local92 = Number(param91);
-      return local92 >= 4 ? {
+    levelInfo: function (rowValue) {
+      var numericValue3 = Number(rowValue);
+      return numericValue3 >= 4 ? {
         cls: "l4",
         text: this.$t("dataModel.alarm.Deadly")
-      } : local92 === 3 ? {
+      } : numericValue3 === 3 ? {
         cls: "l4",
         text: this.$t("dataModel.alarm.Urgency")
-      } : local92 === 2 ? {
+      } : numericValue3 === 2 ? {
         cls: "l3",
         text: this.$t("dataModel.alarm.Importance")
-      } : local92 === 1 ? {
+      } : numericValue3 === 1 ? {
         cls: "l2",
         text: this.$t("dataModel.alarm.Minor")
       } : {
@@ -615,92 +613,92 @@ export default {
         text: this.$t("dataModel.alarm.Tips")
       };
     },
-    levelText: function (param95) {
-      return this.levelInfo(param95).text;
+    levelText: function (payloadValue) {
+      return this.levelInfo(payloadValue).text;
     },
-    tr: function (param97) {
-      if (!param97) return "";
-      if ("string" == typeof param97 && param97.indexOf(".") >= 0) {
-        var local98 = this.$t(param97);
-        if (local98 && local98 !== param97) return local98;
+    tr: function (indexOfValue) {
+      if (!indexOfValue) return "";
+      if ("string" == typeof indexOfValue && indexOfValue.indexOf(".") >= 0) {
+        var $tValue = this.$t(indexOfValue);
+        if ($tValue && $tValue !== indexOfValue) return $tValue;
       }
-      return param97;
+      return indexOfValue;
     },
-    alarmText: function (param101) {
-      return this.tr(param101.AlarmName) || this.tr(param101.AlarmMessage) || "-";
+    alarmText: function (alarmNameValue) {
+      return this.tr(alarmNameValue.AlarmName) || this.tr(alarmNameValue.AlarmMessage) || "-";
     },
-    ruleText: function (param103) {
-      return this.tr(param103.DataName) || this.tr(param103.AlarmName) || "-";
+    ruleText: function (dataNameValue) {
+      return this.tr(dataNameValue.DataName) || this.tr(dataNameValue.AlarmName) || "-";
     },
-    currentValue: function (param105) {
-      return this.tr(param105.CurrentValue || param105.Value || param105.AlarmValue) || this.tr(param105.AlarmMessage) || "-";
+    currentValue: function (currentValueValue) {
+      return this.tr(currentValueValue.CurrentValue || currentValueValue.Value || currentValueValue.AlarmValue) || this.tr(currentValueValue.AlarmMessage) || "-";
     },
-    formatTime: function (param107) {
-      return param107 ? module_16.a(param107, "hh:mm:ss") : "-";
+    formatTime: function (valueA) {
+      return valueA ? dateFormat.formatDateTimeValue(valueA, "hh:mm:ss") : "-";
     },
-    durationOf: function (param109) {
-      if (!param109) return "-";
-      var local110 = local15.a(param109);
-      if (!local110.isValid()) return "-";
-      var local111 = Math.max(0, Math.floor((this.nowTick - local110.valueOf()) / 60000));
-      if (local111 < 1) return this.zh ? "刚刚" : "just now";
-      if (local111 < 60) return this.zh ? local111 + " 分钟" : local111 + " min";
-      var local112 = Math.floor(local111 / 60),
-        local113 = local111 % 60;
-      return this.zh ? local112 + " 小时" + (local113 ? " " + local113 + " 分钟" : "") : local112 + " h" + (local113 ? " " + local113 + " m" : "");
+    durationOf: function (valueB) {
+      if (!valueB) return "-";
+      var resolvedValue = computedValue.a(valueB);
+      if (!resolvedValue.isValid()) return "-";
+      var maxValue = Math.max(0, Math.floor((this.nowTick - resolvedValue.valueOf()) / 60000));
+      if (maxValue < 1) return this.zh ? "刚刚" : "just now";
+      if (maxValue < 60) return this.zh ? maxValue + " 分钟" : maxValue + " min";
+      var floorValue = Math.floor(maxValue / 60),
+        computedValue3 = maxValue % 60;
+      return this.zh ? floorValue + " 小时" + (computedValue3 ? " " + computedValue3 + " 分钟" : "") : floorValue + " h" + (computedValue3 ? " " + computedValue3 + " m" : "");
     },
-    timelineOf: function (param119) {
-      if (!param119) return [];
-      var local120 = this.ui,
-        list121 = [];
-      return list121.push({
+    timelineOf: function (happenTimeValue) {
+      if (!happenTimeValue) return [];
+      var uiValue = this.ui,
+        itemList = [];
+      return itemList.push({
         cls: "warn",
-        title: local120.tlTrigger,
-        desc: this.formatTime(param119.HappenTime) + " · " + this.alarmText(param119)
-      }), param119.work_order_uuid ? list121.push({
+        title: uiValue.tlTrigger,
+        desc: this.formatTime(happenTimeValue.HappenTime) + " · " + this.alarmText(happenTimeValue)
+      }), happenTimeValue.work_order_uuid ? itemList.push({
         cls: "",
-        title: local120.tlOrder,
-        desc: local120.tlOrderNo + String(param119.work_order_uuid).slice(-8)
-      }) : list121.push({
+        title: uiValue.tlOrder,
+        desc: uiValue.tlOrderNo + String(happenTimeValue.work_order_uuid).slice(-8)
+      }) : itemList.push({
         cls: "",
-        title: local120.tlNoOrder,
-        desc: local120.tlNoOrderDesc
-      }), this.isCleared(param119) ? list121.push({
+        title: uiValue.tlNoOrder,
+        desc: uiValue.tlNoOrderDesc
+      }), this.isCleared(happenTimeValue) ? itemList.push({
         cls: "act",
-        title: local120.tlRecovered,
-        desc: this.formatTime(param119.ClearTime)
-      }) : list121.push({
+        title: uiValue.tlRecovered,
+        desc: this.formatTime(happenTimeValue.ClearTime)
+      }) : itemList.push({
         cls: "act",
-        title: local120.tlWaiting,
-        desc: local120.tlCurrent + this.durationOf(param119.HappenTime)
-      }), list121;
+        title: uiValue.tlWaiting,
+        desc: uiValue.tlCurrent + this.durationOf(happenTimeValue.HappenTime)
+      }), itemList;
     },
-    isCleared: function (param125) {
-      if (!param125 || !param125.ClearTime) return false;
-      var local126 = local15.a(param125.ClearTime);
-      return !!local126.isValid() && local126.year() > 2007;
+    isCleared: function (clearTimeValue) {
+      if (!clearTimeValue || !clearTimeValue.ClearTime) return false;
+      var resolvedValue2 = computedValue.a(clearTimeValue.ClearTime);
+      return !!resolvedValue2.isValid() && resolvedValue2.year() > 2007;
     },
-    statusOf: function (param129) {
-      return this.isCleared(param129) ? "done" : param129.work_order_uuid ? "2" : "1";
+    statusOf: function (workOrderUuidValue) {
+      return this.isCleared(workOrderUuidValue) ? "done" : workOrderUuidValue.work_order_uuid ? "2" : "1";
     },
-    statusText: function (param131) {
-      var local132 = this.statusOf(param131);
-      return "done" === local132 ? this.ui.stRestored : "2" === local132 ? this.ui.stProcessing : this.ui.stUnconfirmed;
+    statusText: function (valueC) {
+      var statusOfValue2 = this.statusOf(valueC);
+      return "done" === statusOfValue2 ? this.ui.stRestored : "2" === statusOfValue2 ? this.ui.stProcessing : this.ui.stUnconfirmed;
     },
-    rowKey: function (param135, param136) {
-      return (param135.DeviceUuid || "") + "_" + (param135.DataUuid || "") + "_" + param136;
+    rowKey: function (deviceUuidValue, valueD) {
+      return (deviceUuidValue.DeviceUuid || "") + "_" + (deviceUuidValue.DataUuid || "") + "_" + valueD;
     },
-    selectAlarm: function (param139, param140) {
-      this.selectedAlarm = param139;
-      this.selectedKey = this.rowKey(param139, param140);
+    selectAlarm: function (valueE, valueF) {
+      this.selectedAlarm = valueE;
+      this.selectedKey = this.rowKey(valueE, valueF);
       this.detailVisible = true;
     },
-    clickStat: function (param143) {
-      this.levelFilter = this.levelFilter === param143 ? void 0 : param143;
+    clickStat: function (valueG) {
+      this.levelFilter = this.levelFilter === valueG ? void 0 : valueG;
       this.page = 1;
     },
-    onPageChange: function (param145) {
-      this.page = param145;
+    onPageChange: function (valueH) {
+      this.page = valueH;
     },
     onFilterChange: function () {
       this.page = 1;
@@ -715,150 +713,150 @@ export default {
       this.GetDeviceModelDataList();
       this.QueryAlarmList();
     },
-    quickClear: function (param147, param148) {
-      param148.stopPropagation();
-      this.ClearAlarm(param147);
+    quickClear: function (valueJ, event) {
+      event.stopPropagation();
+      this.ClearAlarm(valueJ);
     },
-    ClearAlarm: function (param151) {
-      var vm152 = this;
-      vm152.dataSource = [];
-      var record153 = {
+    ClearAlarm: function (deviceUuidValue2) {
+      var componentInstance4 = this;
+      componentInstance4.dataSource = [];
+      var entityRecord = {
         type: 1,
         update: {
-          duid: param151.DeviceUuid,
-          uuid: param151.DataUuid
+          duid: deviceUuidValue2.DeviceUuid,
+          uuid: deviceUuidValue2.DataUuid
         }
       };
       this.messageShowLoad = true;
-      module_13.g(record153).then(function (param157) {
-        param157.data.code == 0 ? (vm152.QueryAlarmList(), vm152.$message.success(vm152.$t("alarm.current.ClearSuccess"), 3)) : vm152.$message.error(vm152.$t("alarm.current.ClearFailed"), 3);
-        vm152.messageShowLoad = false;
+      alarmApi.alarmOpt(entityRecord).then(function (response) {
+        response.data.code == 0 ? (componentInstance4.QueryAlarmList(), componentInstance4.$message.success(componentInstance4.$t("alarm.current.ClearSuccess"), 3)) : componentInstance4.$message.error(componentInstance4.$t("alarm.current.ClearFailed"), 3);
+        componentInstance4.messageShowLoad = false;
       }).catch(function () {
-        vm152.messageShowLoad = false;
-        vm152.$message.error(vm152.$t("loginPage.serverError"), 3);
+        componentInstance4.messageShowLoad = false;
+        componentInstance4.$message.error(componentInstance4.$t("loginPage.serverError"), 3);
       });
     },
-    ShieldAlarm: function (param159, param160) {
-      var vm161 = this,
-        record162 = {
+    ShieldAlarm: function (deviceUuidValue3, valueK) {
+      var componentInstance5 = this,
+        entityRecord2 = {
           type: 2,
           update: {
-            duid: param159.DeviceUuid,
-            uuid: param159.DataUuid,
-            AlarmShield: param160
+            duid: deviceUuidValue3.DeviceUuid,
+            uuid: deviceUuidValue3.DataUuid,
+            AlarmShield: valueK
           }
         };
       this.messageShowLoad = true;
-      module_13.g(record162).then(function (param167) {
-        param167.data.code == 0 ? (vm161.QueryAlarmList(), vm161.$message.success(vm161.$t("alarm.current.ShieldSuccess"), 3)) : vm161.$message.error(vm161.$t("alarm.current.ShieldFailed"), 3);
-        vm161.messageShowLoad = false;
+      alarmApi.alarmOpt(entityRecord2).then(function (response2) {
+        response2.data.code == 0 ? (componentInstance5.QueryAlarmList(), componentInstance5.$message.success(componentInstance5.$t("alarm.current.ShieldSuccess"), 3)) : componentInstance5.$message.error(componentInstance5.$t("alarm.current.ShieldFailed"), 3);
+        componentInstance5.messageShowLoad = false;
       }).catch(function () {
-        vm161.messageShowLoad = false;
-        vm161.$message.error(vm161.$t("loginPage.serverError"), 3);
+        componentInstance5.messageShowLoad = false;
+        componentInstance5.$message.error(componentInstance5.$t("loginPage.serverError"), 3);
       });
     },
-    CreateMaintenanceRepair: function (param169) {
+    CreateMaintenanceRepair: function (iDValue) {
       this.$router.push({
         path: "/Maintenance/MaintenanceRepair",
         query: {
-          alarm_id: String(param169.ID || ""),
-          device_uuid: param169.DeviceUuid || "",
-          device_name: param169.DeviceName || "",
+          alarm_id: String(iDValue.ID || ""),
+          device_uuid: iDValue.DeviceUuid || "",
+          device_name: iDValue.DeviceName || "",
           alarm_prefill: "1"
         }
       });
     },
-    handleSearch: function (param171) {
-      var vm172 = this;
-      this.valueData = param171;
-      param171 ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function (param175) {
-        param175.name.indexOf(param171) >= 0 && vm172.frontDataZ.push(param175);
+    handleSearch: function (valueL) {
+      var componentInstance6 = this;
+      this.valueData = valueL;
+      valueL ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function (item4) {
+        item4.name.indexOf(valueL) >= 0 && componentInstance6.frontDataZ.push(item4);
       }), this.allDataZ = this.frontDataZ, this.frontDataZ = this.frontDataZ.slice(0, 100)) : this.GetDeviceModelDataList();
     },
-    handlePopupScroll: function (param177) {
-      var local178 = param177.target,
-        local179 = local178.scrollHeight - local178.scrollTop,
-        local180 = local178.clientHeight;
-      if (local179 === 0 && local180 === 0) this.scrollPage = 1;else {
-        if (local179 < local180 + 5) {
+    handlePopupScroll: function (eventInfo) {
+      var targetValue = eventInfo.target,
+        computedValue4 = targetValue.scrollHeight - targetValue.scrollTop,
+        clientHeightValue = targetValue.clientHeight;
+      if (computedValue4 === 0 && clientHeightValue === 0) this.scrollPage = 1;else {
+        if (computedValue4 < clientHeightValue + 5) {
           this.scrollPage = this.scrollPage + 1;
-          var local181 = this.scrollPage,
-            local182 = this.treePageSize * (local181 || 1),
-            list183 = [],
-            local184 = "";
-          local184 = this.dataZ.length > local182 ? local182 : this.dataZ.length;
-          this.valueData ? this.allDataZ.forEach(function (param193, param194) {
-            param194 < local184 && list183.push(param193);
-          }) : this.dataZ.forEach(function (param197, param198) {
-            param198 < local184 && list183.push(param197);
+          var scrollPageValue = this.scrollPage,
+            computedValue5 = this.treePageSize * (scrollPageValue || 1),
+            itemList2 = [],
+            textValue = "";
+          textValue = this.dataZ.length > computedValue5 ? computedValue5 : this.dataZ.length;
+          this.valueData ? this.allDataZ.forEach(function (item5, itemIndex) {
+            itemIndex < textValue && itemList2.push(item5);
+          }) : this.dataZ.forEach(function (item6, itemIndex2) {
+            itemIndex2 < textValue && itemList2.push(item6);
           });
-          this.frontDataZ = list183;
+          this.frontDataZ = itemList2;
         }
       }
     },
     handleExport: function () {
-      var vm201 = this;
-      return module_11.a(module_10.a().mark(function fn203() {
-        return module_10.a().wrap(function (param205) {
-          for (;;) switch (param205.prev = param205.next) {
+      var componentInstance7 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return vm201.isLoadExecl = true, vm201.loadExecl = vm201.$message.loading(vm201.$t("reporting.DataHistory.LoadingExecl"), 0), param205.prev = 2, param205.next = 5, module_17.a(vm201.dataSource, vm201.json_fields, vm201.exportName.replace(".xls", ""));
+              return componentInstance7.isLoadExecl = true, componentInstance7.loadExecl = componentInstance7.$message.loading(componentInstance7.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstance7.dataSource, componentInstance7.json_fields, componentInstance7.exportName.replace(".xls", ""));
             case 5:
-              return param205.prev = 5, vm201.$message.destroy(vm201.loadExecl), vm201.isLoadExecl = false, param205.finish(5);
+              return prevValue.prev = 5, componentInstance7.$message.destroy(componentInstance7.loadExecl), componentInstance7.isLoadExecl = false, prevValue.finish(5);
             case 9:
             case "end":
-              return param205.stop();
+              return prevValue.stop();
           }
-        }, fn203, null, [[2,, 5, 9]]);
+        }, resolveValue, null, [[2,, 5, 9]]);
       }))();
     },
-    filterOption: function (param207, param208) {
-      return param208.componentOptions.children[0].text.toLowerCase().indexOf(param207.toLowerCase()) >= 0;
+    filterOption: function (toLowerCaseValue, componentOptionsValue) {
+      return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
     },
-    SelectTreeDevice: function (param211, param212, param213) {
+    SelectTreeDevice: function (valueM, valueN, valueP) {
       this.GetDeviceModelDataList();
     },
     GetDeviceModelDataList: function () {
-      var vm217 = this;
+      var componentInstance8 = this;
       this.AlarmDataTree = [];
-      vm217.dataZ = [];
-      vm217.frontDataZ = [];
-      var record218 = {
+      componentInstance8.dataZ = [];
+      componentInstance8.frontDataZ = [];
+      var selectDeviceRecord = {
         SelectDevice: this.SelectDevice,
         getType: 1
       };
-      module_12.b(record218).then(function (param221) {
-        if (param221.data.code == 0) {
-          for (var local222 = 0; local222 < param221.data.list.length; local222++) if (void 0 !== param221.data.list[local222].DataList && null != param221.data.list[local222].DataList) {
-            for (var local223 = 0; local223 < param221.data.list[local222].DataList.length; local223++) {
-              vm217.dataZ.push(param221.data.list[local222].DataList[local223]);
-              vm217.AlarmDataTree.push(param221.data.list[local222].DataList[local223]);
+      monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (response3) {
+        if (response3.data.code == 0) {
+          for (var numericValue4 = 0; numericValue4 < response3.data.list.length; numericValue4++) if (void 0 !== response3.data.list[numericValue4].DataList && null != response3.data.list[numericValue4].DataList) {
+            for (var numericValue5 = 0; numericValue5 < response3.data.list[numericValue4].DataList.length; numericValue5++) {
+              componentInstance8.dataZ.push(response3.data.list[numericValue4].DataList[numericValue5]);
+              componentInstance8.AlarmDataTree.push(response3.data.list[numericValue4].DataList[numericValue5]);
             }
           }
-          vm217.frontDataZ = vm217.dataZ.slice(0, 100);
+          componentInstance8.frontDataZ = componentInstance8.dataZ.slice(0, 100);
         }
       });
     },
     getMonitorTree: function () {
-      var vm227 = this;
+      var componentInstance9 = this;
       this.deviceTreeData = [];
-      module_12.j().then(function (param229) {
-        param229.data.code == 0 && (vm227.deviceTreeData = param229.data.list);
+      monitorApi.monitorTree().then(function (response4) {
+        response4.data.code == 0 && (componentInstance9.deviceTreeData = response4.data.list);
       });
     },
     QueryAlarmList: function () {
-      var vm231 = this,
-        record232 = {
+      var componentInstance10 = this,
+        deviceListRecord = {
           deviceList: this.SelectDevice,
           dataList: this.SelectAlarmData
         };
       this.messageShowLoad = true;
-      module_13.e(record232).then(function (param235) {
-        param235.data.code == 0 && (vm231.dataSource = param235.data.list || [], vm231.dataSource.length && !vm231.selectedAlarm && (vm231.selectedAlarm = vm231.dataSource[0], vm231.selectedKey = vm231.rowKey(vm231.dataSource[0], 0)), vm231.dataSource.length || (vm231.selectedAlarm = null));
-        vm231.messageShowLoad = false;
+      alarmApi.getCurrentAlarmList(deviceListRecord).then(function (response5) {
+        response5.data.code == 0 && (componentInstance10.dataSource = response5.data.list || [], componentInstance10.dataSource.length && !componentInstance10.selectedAlarm && (componentInstance10.selectedAlarm = componentInstance10.dataSource[0], componentInstance10.selectedKey = componentInstance10.rowKey(componentInstance10.dataSource[0], 0)), componentInstance10.dataSource.length || (componentInstance10.selectedAlarm = null));
+        componentInstance10.messageShowLoad = false;
       }).catch(function () {
-        vm231.messageShowLoad = false;
-        vm231.$message.error(vm231.$t("loginPage.serverError"), 3);
+        componentInstance10.messageShowLoad = false;
+        componentInstance10.$message.error(componentInstance10.$t("loginPage.serverError"), 3);
       });
     }
   }

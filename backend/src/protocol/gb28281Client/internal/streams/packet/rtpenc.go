@@ -86,64 +86,64 @@ func NewRRtpTransfer() *RtpTransfer {
 }
 
 // SetPayloadType 设置载荷类型。
-func (r *RtpTransfer) SetPayloadType(pt byte) {
-	r.mu.Lock()
-	r.PT = pt
-	r.mu.Unlock()
+func (rtpTransfer *RtpTransfer) SetPayloadType(pt byte) {
+	rtpTransfer.mu.Lock()
+	rtpTransfer.PT = pt
+	rtpTransfer.mu.Unlock()
 }
 
 // SetStreamType 设置流类型（视频/音频）。
-func (r *RtpTransfer) SetStreamType(t int) {
-	r.mu.Lock()
-	r.StreamType = t
-	r.mu.Unlock()
+func (rtpTransfer *RtpTransfer) SetStreamType(count int) {
+	rtpTransfer.mu.Lock()
+	rtpTransfer.StreamType = count
+	rtpTransfer.mu.Unlock()
 }
 
 // SetAudio 开启/关闭音频转发。
-func (r *RtpTransfer) SetAudio(on bool) {
-	r.mu.Lock()
-	r.AudioOn = on
+func (rtpTransfer *RtpTransfer) SetAudio(on bool) {
+	rtpTransfer.mu.Lock()
+	rtpTransfer.AudioOn = on
 	if on {
-		r.StreamType = streamTypeAudio
+		rtpTransfer.StreamType = streamTypeAudio
 	}
-	r.mu.Unlock()
+	rtpTransfer.mu.Unlock()
 }
 
 // IsH265 返回当前流是否为 H.265。
-func (r *RtpTransfer) IsH265() bool {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	return r.IsH265Flag
+func (rtpTransfer *RtpTransfer) IsH265() bool {
+	rtpTransfer.mu.Lock()
+	defer rtpTransfer.mu.Unlock()
+	return rtpTransfer.IsH265Flag
 }
 
 // Send2data 推送一段 ES 数据（自动封装 RTP）。
-func (r *RtpTransfer) Send2data(data []byte) error {
-	return r.pushPayload(data, false)
+func (rtpTransfer *RtpTransfer) Send2data(data []byte) error {
+	return rtpTransfer.pushPayload(data, false)
 }
 
 // SendAudioData 推送一段音频数据。
-func (r *RtpTransfer) SendAudioData(data []byte) error {
-	r.mu.Lock()
-	r.AudioOn = true
-	r.StreamType = streamTypeAudio
-	r.mu.Unlock()
-	return r.pushPayload(data, true)
+func (rtpTransfer *RtpTransfer) SendAudioData(data []byte) error {
+	rtpTransfer.mu.Lock()
+	rtpTransfer.AudioOn = true
+	rtpTransfer.StreamType = streamTypeAudio
+	rtpTransfer.mu.Unlock()
+	return rtpTransfer.pushPayload(data, true)
 }
 
 // pushPayload 将负载分片后入队发送。
-func (r *RtpTransfer) pushPayload(data []byte, audio bool) error {
-	r.mu.Lock()
-	if len(r.writeCh) == 0 && len(data) == 0 {
-		r.mu.Unlock()
+func (rtpTransfer *RtpTransfer) pushPayload(data []byte, audio bool) error {
+	rtpTransfer.mu.Lock()
+	if len(rtpTransfer.writeCh) == 0 && len(data) == 0 {
+		rtpTransfer.mu.Unlock()
 		return nil
 	}
-	maxLen := r.PayloadLen
-	r.lastActive = time.Now()
-	r.mu.Unlock()
-	for _, frag := range r.fragmentation(data, maxLen) {
+	maxLen := rtpTransfer.PayloadLen
+	rtpTransfer.lastActive = time.Now()
+	rtpTransfer.mu.Unlock()
+	for _, frag := range rtpTransfer.fragmentation(data, maxLen) {
 		select {
-		case r.writeCh <- frag:
-		case <-r.stopCh:
+		case rtpTransfer.writeCh <- frag:
+		case <-rtpTransfer.stopCh:
 			return nil
 		default:
 			return nil
@@ -153,7 +153,7 @@ func (r *RtpTransfer) pushPayload(data []byte, audio bool) error {
 }
 
 // fragmentation 按 MTU 对负载做 RTP 分片（每片一个 RTP 头 + 负载块）。
-func (r *RtpTransfer) fragmentation(data []byte, maxLen int) [][]byte {
+func (rtpTransfer *RtpTransfer) fragmentation(data []byte, maxLen int) [][]byte {
 	if maxLen <= 12 {
 		maxLen = 1400
 	}
@@ -172,51 +172,51 @@ func (r *RtpTransfer) fragmentation(data []byte, maxLen int) [][]byte {
 }
 
 // encRtpHeader 为一段负载生成 RTP 头。
-func (r *RtpTransfer) encRtpHeader(payload []byte, marker bool) []byte {
-	r.mu.Lock()
-	seq := r.Seq
-	ts := r.TS
-	ssrc := r.SSRC
-	pt := r.PT
-	r.Seq++
-	r.TS += uint32(len(payload))
-	r.sentPackets++
-	r.sentBytes += uint64(len(payload)) + 12
-	r.mu.Unlock()
-	h := make([]byte, 12, 12+len(payload))
-	m := byte(0)
+func (rtpTransfer *RtpTransfer) encRtpHeader(payload []byte, marker bool) []byte {
+	rtpTransfer.mu.Lock()
+	seq := rtpTransfer.Seq
+	ts := rtpTransfer.TS
+	ssrc := rtpTransfer.SSRC
+	pt := rtpTransfer.PT
+	rtpTransfer.Seq++
+	rtpTransfer.TS += uint32(len(payload))
+	rtpTransfer.sentPackets++
+	rtpTransfer.sentBytes += uint64(len(payload)) + 12
+	rtpTransfer.mu.Unlock()
+	items := make([]byte, 12, 12+len(payload))
+	value := byte(0)
 	if marker {
-		m = 0x80
+		value = 0x80
 	}
-	h[0] = 0x80 | m
-	h[1] = pt & 0x7F
-	binary.BigEndian.PutUint16(h[2:], seq)
-	binary.BigEndian.PutUint32(h[4:], ts)
-	binary.BigEndian.PutUint32(h[8:], ssrc)
-	return h
+	items[0] = 0x80 | value
+	items[1] = pt & 0x7F
+	binary.BigEndian.PutUint16(items[2:], seq)
+	binary.BigEndian.PutUint32(items[4:], ts)
+	binary.BigEndian.PutUint32(items[8:], ssrc)
+	return items
 }
 
 // writeLoop 从队列取出 RTP 包并按传输方式下发。
-func (r *RtpTransfer) writeLoop() {
-	defer close(r.doneCh)
+func (rtpTransfer *RtpTransfer) writeLoop() {
+	defer close(rtpTransfer.doneCh)
 	for {
 		select {
-		case p := <-r.writeCh:
-			r.dispatch(p)
-			r.resetIdleTimer()
-		case <-r.stopCh:
-			r.drainAndClose()
+		case writeCh2 := <-rtpTransfer.writeCh:
+			rtpTransfer.dispatch(writeCh2)
+			rtpTransfer.resetIdleTimer()
+		case <-rtpTransfer.stopCh:
+			rtpTransfer.drainAndClose()
 			return
 		}
 	}
 }
 
 // drainAndClose 退出前排空队列。
-func (r *RtpTransfer) drainAndClose() {
+func (rtpTransfer *RtpTransfer) drainAndClose() {
 	for {
 		select {
-		case p := <-r.writeCh:
-			r.dispatch(p)
+		case writeCh2 := <-rtpTransfer.writeCh:
+			rtpTransfer.dispatch(writeCh2)
 		default:
 			return
 		}
@@ -224,28 +224,28 @@ func (r *RtpTransfer) drainAndClose() {
 }
 
 // dispatch 按当前传输方式下发一个 RTP 包。
-func (r *RtpTransfer) dispatch(pkt []byte) {
-	r.mu.Lock()
-	mode := r.Mode
-	r.mu.Unlock()
+func (rtpTransfer *RtpTransfer) dispatch(pkt []byte) {
+	rtpTransfer.mu.Lock()
+	mode := rtpTransfer.Mode
+	rtpTransfer.mu.Unlock()
 	switch mode {
 	case writeModeUDP:
-		r.write4udp(pkt)
+		rtpTransfer.write4udp(pkt)
 	case writeModeTCPActive:
-		r.write4tcpactive(pkt)
+		rtpTransfer.write4tcpactive(pkt)
 	case writeModeTCPPassive:
-		r.write4tcppassive(pkt)
+		rtpTransfer.write4tcppassive(pkt)
 	case writeModeFile:
-		r.write4file(pkt)
+		rtpTransfer.write4file(pkt)
 	}
 }
 
 // write4udp 通过 UDP 发送一个 RTP 包。
-func (r *RtpTransfer) write4udp(pkt []byte) {
-	r.mu.Lock()
-	conn := r.conn
-	remote := r.Remote
-	r.mu.Unlock()
+func (rtpTransfer *RtpTransfer) write4udp(pkt []byte) {
+	rtpTransfer.mu.Lock()
+	conn := rtpTransfer.conn
+	remote := rtpTransfer.Remote
+	rtpTransfer.mu.Unlock()
 	if conn == nil || remote == "" {
 		return
 	}
@@ -253,19 +253,19 @@ func (r *RtpTransfer) write4udp(pkt []byte) {
 }
 
 // write4tcpactive 通过 TCP 主动连接发送（RFC 4145，RTP/AVP-TCP）。
-func (r *RtpTransfer) write4tcpactive(pkt []byte) {
-	r.mu.Lock()
-	remote := r.Remote
-	conn := r.conn
-	r.mu.Unlock()
+func (rtpTransfer *RtpTransfer) write4tcpactive(pkt []byte) {
+	rtpTransfer.mu.Lock()
+	remote := rtpTransfer.Remote
+	conn := rtpTransfer.conn
+	rtpTransfer.mu.Unlock()
 	if conn == nil && remote != "" {
 		nc, err := net.DialTimeout("tcp", remote, 5*time.Second)
 		if err != nil {
 			return
 		}
-		r.mu.Lock()
-		r.conn = nc
-		r.mu.Unlock()
+		rtpTransfer.mu.Lock()
+		rtpTransfer.conn = nc
+		rtpTransfer.mu.Unlock()
 		conn = nc
 	}
 	if conn == nil {
@@ -275,10 +275,10 @@ func (r *RtpTransfer) write4tcpactive(pkt []byte) {
 }
 
 // write4tcppassive 通过 TCP 被动连接发送（服务端已 accept）。
-func (r *RtpTransfer) write4tcppassive(pkt []byte) {
-	r.mu.Lock()
-	conn := r.conn
-	r.mu.Unlock()
+func (rtpTransfer *RtpTransfer) write4tcppassive(pkt []byte) {
+	rtpTransfer.mu.Lock()
+	conn := rtpTransfer.conn
+	rtpTransfer.mu.Unlock()
 	if conn == nil {
 		return
 	}
@@ -286,10 +286,10 @@ func (r *RtpTransfer) write4tcppassive(pkt []byte) {
 }
 
 // write4file 将 RTP 包写入本地文件（录制/回放场景）。
-func (r *RtpTransfer) write4file(pkt []byte) {
-	r.mu.Lock()
-	conn := r.conn
-	r.mu.Unlock()
+func (rtpTransfer *RtpTransfer) write4file(pkt []byte) {
+	rtpTransfer.mu.Lock()
+	conn := rtpTransfer.conn
+	rtpTransfer.mu.Unlock()
 	if conn == nil {
 		return
 	}
@@ -297,35 +297,35 @@ func (r *RtpTransfer) write4file(pkt []byte) {
 }
 
 // Service 启动转发服务（写循环 + RTCP）。
-func (r *RtpTransfer) Service(remote string) error {
-	r.mu.Lock()
-	r.Remote = remote
-	r.mu.Unlock()
-	go r.writeLoop()
-	r.startRTCP()
+func (rtpTransfer *RtpTransfer) Service(remote string) error {
+	rtpTransfer.mu.Lock()
+	rtpTransfer.Remote = remote
+	rtpTransfer.mu.Unlock()
+	go rtpTransfer.writeLoop()
+	rtpTransfer.startRTCP()
 	return nil
 }
 
 // resetIdleTimer 复位空闲计时器，超时后自动结束。
-func (r *RtpTransfer) resetIdleTimer() {
-	r.mu.Lock()
-	t := r.IdleTimeout
-	if r.idleTimer != nil {
-		r.idleTimer.Reset(t)
+func (rtpTransfer *RtpTransfer) resetIdleTimer() {
+	rtpTransfer.mu.Lock()
+	idleTimeout := rtpTransfer.IdleTimeout
+	if rtpTransfer.idleTimer != nil {
+		rtpTransfer.idleTimer.Reset(idleTimeout)
 	}
-	r.mu.Unlock()
+	rtpTransfer.mu.Unlock()
 }
 
 // markDone 标记转发结束，唤醒等待者。
-func (r *RtpTransfer) markDone() {
-	r.mu.Lock()
-	if r.doneCh == nil {
-		r.mu.Unlock()
+func (rtpTransfer *RtpTransfer) markDone() {
+	rtpTransfer.mu.Lock()
+	if rtpTransfer.doneCh == nil {
+		rtpTransfer.mu.Unlock()
 		return
 	}
-	ch := r.doneCh
-	r.doneCh = nil
-	r.mu.Unlock()
+	ch := rtpTransfer.doneCh
+	rtpTransfer.doneCh = nil
+	rtpTransfer.mu.Unlock()
 	select {
 	case <-ch:
 	default:
@@ -334,17 +334,17 @@ func (r *RtpTransfer) markDone() {
 }
 
 // Exit 停止转发服务并回收资源。
-func (r *RtpTransfer) Exit() {
-	r.mu.Lock()
-	if r.stopCh != nil {
-		close(r.stopCh)
-		r.stopCh = nil
+func (rtpTransfer *RtpTransfer) Exit() {
+	rtpTransfer.mu.Lock()
+	if rtpTransfer.stopCh != nil {
+		close(rtpTransfer.stopCh)
+		rtpTransfer.stopCh = nil
 	}
-	conn := r.conn
-	rtcpConn := r.rtcpConn
-	r.conn = nil
-	r.rtcpConn = nil
-	r.mu.Unlock()
+	conn := rtpTransfer.conn
+	rtcpConn := rtpTransfer.rtcpConn
+	rtpTransfer.conn = nil
+	rtpTransfer.rtcpConn = nil
+	rtpTransfer.mu.Unlock()
 	if conn != nil {
 		func() {
 			_ = conn.Close()
@@ -353,5 +353,5 @@ func (r *RtpTransfer) Exit() {
 	if rtcpConn != nil {
 		_ = rtcpConn.Close()
 	}
-	r.markDone()
+	rtpTransfer.markDone()
 }

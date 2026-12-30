@@ -10,8 +10,8 @@ import (
 func drainCjt188LateResponse(buf []byte, read func([]byte) (int, error)) {
 	tmp := make([]byte, 256)
 	for {
-		n, err := read(tmp)
-		if n > 0 {
+		value, err := read(tmp)
+		if value > 0 {
 			continue
 		}
 		if err != nil {
@@ -46,16 +46,16 @@ func flushCjt188Pending(buf []byte) []byte { return buf[:0] }
 // readCjt188Frame 从连接中按字节流式读取一个完整 CJT188 帧：
 // 以 0x10 起始、0x16 结束，并按数据长度域推算帧长，校验和在此校验。
 // 读不满一帧或校验失败返回错误。
-func readCjt188Frame(r io.Reader, deadline time.Time) ([]byte, error) {
+func readCjt188Frame(reader io.Reader, deadline time.Time) ([]byte, error) {
 	// 帧头：10 + 地址 7 + 控制 1 + 长度 1
 	head := make([]byte, 1+cjt188AddrLen+2)
 	for {
 		if !time.Now().Before(deadline) {
 			return nil, errors.New("cjt188: read frame timeout")
 		}
-		n, err := io.ReadFull(r, head)
+		value, err := io.ReadFull(reader, head)
 		if err != nil {
-			if n > 0 {
+			if value > 0 {
 				continue
 			}
 			return nil, err
@@ -71,7 +71,7 @@ func readCjt188Frame(r io.Reader, deadline time.Time) ([]byte, error) {
 	frame = append(frame, head...)
 	if dlen > 0 {
 		body := make([]byte, dlen+2) // 数据 + 校验 + 结束符
-		if _, err := io.ReadFull(r, body); err != nil {
+		if _, err := io.ReadFull(reader, body); err != nil {
 			return nil, err
 		}
 		frame = append(frame, body...)
@@ -84,8 +84,8 @@ func readCjt188Frame(r io.Reader, deadline time.Time) ([]byte, error) {
 
 // readCjt188Response 在超时窗口内读取一帧并解析为 Protocol；
 // 若对端返回异常应答控制码，则以 *Exception 返回。
-func readCjt188Response(r io.Reader, deadline time.Time) (*Protocol, error) {
-	raw, err := readCjt188Frame(r, deadline)
+func readCjt188Response(reader io.Reader, deadline time.Time) (*Protocol, error) {
+	raw, err := readCjt188Frame(reader, deadline)
 	if err != nil {
 		return nil, err
 	}
@@ -96,11 +96,11 @@ func readCjt188Response(r io.Reader, deadline time.Time) (*Protocol, error) {
 	if ctrl&0x80 != 0 && (ctrl&0x3F) == cjt188CtrlException {
 		return nil, &Exception{Code: ctrl & 0x3F}
 	}
-	p, err := decodeProtocolFrame(raw)
+	value, err := decodeProtocolFrame(raw)
 	if err != nil {
 		return nil, err
 	}
-	return p, nil
+	return value, nil
 }
 
 // validateCjt188Request 校验请求帧：定界符、长度、校验和。

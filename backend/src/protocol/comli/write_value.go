@@ -56,9 +56,9 @@ type COMLICtl struct {
 }
 
 // NewCOMLICtl 创建 COMLI 写值控制器。
-func NewCOMLICtl(c *Client) *COMLICtl {
+func NewCOMLICtl(client *Client) *COMLICtl {
 	return &COMLICtl{
-		client:   c,
+		client:   client,
 		points:   map[string]comliWriteContext{},
 		realData: map[string]string{},
 	}
@@ -77,11 +77,11 @@ func (ctl *COMLICtl) SetDataForPointWithFeedbackCommit(ctx context.Context, devi
 	if station < 0 || station > 255 || offset < 0 {
 		return errCOMLIArgs
 	}
-	v, err := strconv.ParseUint(value, 10, 16)
+	number, err := strconv.ParseUint(value, 10, 16)
 	if err != nil {
 		return errCOMLIArgs
 	}
-	ok, err := ctl.setData(ctx, deviceKey, COMLINode{Station: station, Table: table, Offset: offset, Count: 1}, []uint16{uint16(v)})
+	ok, err := ctl.setData(ctx, deviceKey, COMLINode{Station: station, Table: table, Offset: offset, Count: 1}, []uint16{uint16(number)})
 	if err != nil {
 		ctl.notify(deviceKey, value, err)
 		return err

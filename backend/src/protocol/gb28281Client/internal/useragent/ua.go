@@ -75,111 +75,111 @@ func NewService() *Service {
 }
 
 // Configure 设置 UA 参数与传输层，并挂钩退出信号。
-func (s *Service) Configure(gbid, serverID, password, localAddr, serverAddr, projectUUID string, t *sip.Transport) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.gbid = gbid
-	s.ServerID = serverID
-	s.Password = password
-	s.LocalAddr = localAddr
-	s.ServerAddr = serverAddr
-	s.projectUUID = projectUUID
-	s.transport = t
-	if s.Domain == "" {
-		s.Domain = sip.SIPRealm()
+func (service *Service) Configure(gbid, serverID, password, localAddr, serverAddr, projectUUID string, transport2 *sip.Transport) {
+	service.mu.Lock()
+	defer service.mu.Unlock()
+	service.gbid = gbid
+	service.ServerID = serverID
+	service.Password = password
+	service.LocalAddr = localAddr
+	service.ServerAddr = serverAddr
+	service.projectUUID = projectUUID
+	service.transport = transport2
+	if service.Domain == "" {
+		service.Domain = sip.SIPRealm()
 	}
-	s.hookSignals()
+	service.hookSignals()
 }
 
 // GBID 返回本地国标编号（GB/T 28181 20 位设备/平台编码）。
-func (s *Service) GBID() string {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.gbid
+func (service *Service) GBID() string {
+	service.mu.Lock()
+	defer service.mu.Unlock()
+	return service.gbid
 }
 
 // ProjectUUID 返回工程唯一标识（用于多工程实例区分）。
-func (s *Service) ProjectUUID() string {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.projectUUID
+func (service *Service) ProjectUUID() string {
+	service.mu.Lock()
+	defer service.mu.Unlock()
+	return service.projectUUID
 }
 
 // Status 返回 UA 运行状态摘要。
-func (s *Service) Status() string {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.closed {
+func (service *Service) Status() string {
+	service.mu.Lock()
+	defer service.mu.Unlock()
+	if service.closed {
 		return "Closed"
 	}
-	return "Running:dialogs=" + strconv.Itoa(len(s.dialogs)) +
-		",msgs=" + strconv.Itoa(s.msgs) +
-		",notifies=" + strconv.Itoa(s.notifies) +
-		",alarms=" + strconv.Itoa(s.alarms)
+	return "Running:dialogs=" + strconv.Itoa(len(service.dialogs)) +
+		",msgs=" + strconv.Itoa(service.msgs) +
+		",notifies=" + strconv.Itoa(service.notifies) +
+		",alarms=" + strconv.Itoa(service.alarms)
 }
 
 // SetAudioSink 设置语音广播/对讲音频输出端。
-func (s *Service) SetAudioSink(sink interface{}) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.audioSink = sink
+func (service *Service) SetAudioSink(sink interface{}) {
+	service.mu.Lock()
+	defer service.mu.Unlock()
+	service.audioSink = sink
 }
 
 // Close 关闭 UA：发送对话内 BYE/SUBSCRIBE 终止并停止信号监听。
-func (s *Service) Close() {
-	s.once.Do(func() {
-		s.mu.Lock()
-		s.closed = true
-		for key, d := range s.dialogs {
-			if !d.Active {
+func (service *Service) Close() {
+	service.once.Do(func() {
+		service.mu.Lock()
+		service.closed = true
+		for key, value := range service.dialogs {
+			if !value.Active {
 				continue
 			}
-			d.Active = false
-			delete(s.dialogs, key)
+			value.Active = false
+			delete(service.dialogs, key)
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 		defer cancel()
-		s.transmitAll(ctx)
-		s.mu.Unlock()
-		close(s.sigStop)
+		service.transmitAll(ctx)
+		service.mu.Unlock()
+		close(service.sigStop)
 	})
 }
 
 // transmitAll 关闭时清空待发队列并发出 BYE 结束活跃对话。
-func (s *Service) transmitAll(ctx context.Context) {
-	if s == nil {
+func (service *Service) transmitAll(ctx context.Context) {
+	if service == nil {
 		return
 	}
-	for key, d := range s.dialogs {
-		if d == nil {
-			delete(s.dialogs, key)
+	for key, value := range service.dialogs {
+		if value == nil {
+			delete(service.dialogs, key)
 			continue
 		}
-		if !d.Active {
+		if !value.Active {
 			continue
 		}
-		d.Active = false
-		if s.transport != nil && d.RemoteURI != "" {
+		value.Active = false
+		if service.transport != nil && value.RemoteURI != "" {
 			msg := &sip.Message{
 				IsRequest: true,
 				Method:    "BYE",
-				URI:       "sip:" + d.RemoteURI,
+				URI:       "sip:" + value.RemoteURI,
 				Version:   "SIP/2.0",
 				Headers: [][2]string{
-					{"Call-ID", d.CallID},
-					{"CSeq", strconv.Itoa(s.cseq) + " BYE"},
+					{"Call-ID", value.CallID},
+					{"CSeq", strconv.Itoa(service.cseq) + " BYE"},
 				},
 			}
-			_ = s.transport.Send(ctx, msg)
-			s.cseq++
+			_ = service.transport.Send(ctx, msg)
+			service.cseq++
 		}
-		delete(s.dialogs, key)
+		delete(service.dialogs, key)
 	}
 }
 
 // hookSignals 挂钩 SIGINT/SIGTERM，收到退出信号时关闭 UA。
-func (s *Service) hookSignals() {
-	if s.transport == nil {
+func (service *Service) hookSignals() {
+	if service.transport == nil {
 		return
 	}
 	go func() {
@@ -189,11 +189,11 @@ func (s *Service) hookSignals() {
 		for {
 			select {
 			case sig := <-ch:
-				s.onSignal(sig)
-				if s.isClosed() {
+				service.onSignal(sig)
+				if service.isClosed() {
 					return
 				}
-			case <-s.sigStop:
+			case <-service.sigStop:
 				return
 			}
 		}
@@ -201,48 +201,48 @@ func (s *Service) hookSignals() {
 }
 
 // isClosed 返回 UA 是否已关闭。
-func (s *Service) isClosed() bool {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.closed
+func (service *Service) isClosed() bool {
+	service.mu.Lock()
+	defer service.mu.Unlock()
+	return service.closed
 }
 
 // onSignal 处理一个操作系统信号：SIGUSR1 输出状态，其余触发关闭。
-func (s *Service) onSignal(sig os.Signal) {
+func (service *Service) onSignal(sig os.Signal) {
 	switch sig {
 	case sigUSR1:
-		_ = s.Status()
+		_ = service.Status()
 	default:
-		s.Close()
+		service.Close()
 	}
 }
 
 // HookSignal 供外部信号源投递信号给 onSignal。
-func (s *Service) HookSignal(sig os.Signal) { s.onSignal(sig) }
+func (service *Service) HookSignal(sig os.Signal) { service.onSignal(sig) }
 
 // localAddr 返回本地信令地址（未配置时探测出口地址）。
-func (s *Service) localAddr() string {
-	if s.LocalAddr == "" {
+func (service *Service) localAddr() string {
+	if service.LocalAddr == "" {
 		return sip.ProbeOutboundIP() + ":5060"
 	}
-	return s.LocalAddr
+	return service.LocalAddr
 }
 
 // serverHost 返回平台地址 host:port。
-func (s *Service) serverHost() string {
-	if s.ServerAddr == "" {
-		return s.ServerID + ":5060"
+func (service *Service) serverHost() string {
+	if service.ServerAddr == "" {
+		return service.ServerID + ":5060"
 	}
-	return s.ServerAddr
+	return service.ServerAddr
 }
 
 // makeMessageResp 由入站请求构造 200 OK 应答（内部复用入口）。
-func (s *Service) makeMessageResp(req *sip.Message, extra [][2]string, body []byte) *sip.Message {
-	return s.MakeMessageResp(req, extra, body)
+func (service *Service) makeMessageResp(req *sip.Message, extra [][2]string, body []byte) *sip.Message {
+	return service.MakeMessageResp(req, extra, body)
 }
 
 // MakeMessageResp 由入站请求构造 200 OK 应答（复制 Via/From/To/Call-ID/CSeq）。
-func (s *Service) MakeMessageResp(req *sip.Message, extra [][2]string, body []byte) *sip.Message {
+func (service *Service) MakeMessageResp(req *sip.Message, extra [][2]string, body []byte) *sip.Message {
 	if req == nil {
 		return nil
 	}
@@ -250,11 +250,11 @@ func (s *Service) MakeMessageResp(req *sip.Message, extra [][2]string, body []by
 }
 
 // newDeviceMessage 构造一条发往平台的 MESSAGE（XML 正文）。
-func (s *Service) newDeviceMessage(to, callID string, cseq int, body []byte) *sip.Message {
+func (service *Service) newDeviceMessage(to, callID string, cseq int, body []byte) *sip.Message {
 	return sip.BuildRequest("MESSAGE", to, [][2]string{
-		{"Via", "SIP/2.0/UDP " + s.localAddr() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
-		{"From", "<sip:" + s.gbid + "@" + s.Domain + ">;tag=" + sip.NewNonce()},
-		{"To", "<sip:" + s.ServerID + "@" + s.Domain + ">"},
+		{"Via", "SIP/2.0/UDP " + service.localAddr() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
+		{"From", "<sip:" + service.gbid + "@" + service.Domain + ">;tag=" + sip.NewNonce()},
+		{"To", "<sip:" + service.ServerID + "@" + service.Domain + ">"},
 		{"Call-ID", callID},
 		{"CSeq", strconv.Itoa(cseq) + " MESSAGE"},
 		{"Max-Forwards", "70"},
@@ -263,19 +263,19 @@ func (s *Service) newDeviceMessage(to, callID string, cseq int, body []byte) *si
 }
 
 // sendNotify 发送一条 NOTIFY（订阅事件推送）。
-func (s *Service) sendNotify(ctx context.Context, to, event, state string, body []byte) {
-	s.mu.Lock()
-	s.cseq++
-	cseq := s.cseq
-	s.notifies++
-	gbid := s.gbid
-	s.mu.Unlock()
+func (service *Service) sendNotify(ctx context.Context, to, event, state string, body []byte) {
+	service.mu.Lock()
+	service.cseq++
+	cseq := service.cseq
+	service.notifies++
+	gbid := service.gbid
+	service.mu.Unlock()
 
 	callID := sip.NewNonce()
-	m := sip.BuildRequest("NOTIFY", to, [][2]string{
-		{"Via", "SIP/2.0/UDP " + s.localAddr() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
-		{"From", "<sip:" + gbid + "@" + s.Domain + ">;tag=" + sip.NewNonce()},
-		{"To", "<sip:" + s.ServerID + "@" + s.Domain + ">"},
+	value := sip.BuildRequest("NOTIFY", to, [][2]string{
+		{"Via", "SIP/2.0/UDP " + service.localAddr() + ";branch=z9hG4bK" + sip.NewNonce() + ";rport"},
+		{"From", "<sip:" + gbid + "@" + service.Domain + ">;tag=" + sip.NewNonce()},
+		{"To", "<sip:" + service.ServerID + "@" + service.Domain + ">"},
 		{"Call-ID", callID},
 		{"CSeq", strconv.Itoa(cseq) + " NOTIFY"},
 		{"Max-Forwards", "70"},
@@ -283,95 +283,95 @@ func (s *Service) sendNotify(ctx context.Context, to, event, state string, body 
 		{"Subscription-State", state},
 		{"Content-Type", MANSCDPContent},
 	}, body)
-	s.transmit(ctx, m)
+	service.transmit(ctx, value)
 }
 
 // RaiseAlarm 上报告警（CmdType=Alarm），body 为 MANSCDP 告警 XML。
-func (s *Service) RaiseAlarm(ctx context.Context, alarmXML []byte) {
-	s.mu.Lock()
-	s.alarms++
-	s.mu.Unlock()
-	to := "sip:" + s.ServerID + "@" + s.serverHost()
-	s.transmit(ctx, s.newDeviceMessage(to, sip.NewNonce(), s.nextCSeq(), alarmXML))
+func (service *Service) RaiseAlarm(ctx context.Context, alarmXML []byte) {
+	service.mu.Lock()
+	service.alarms++
+	service.mu.Unlock()
+	to := "sip:" + service.ServerID + "@" + service.serverHost()
+	service.transmit(ctx, service.newDeviceMessage(to, sip.NewNonce(), service.nextCSeq(), alarmXML))
 }
 
 // nextCSeq 自增并返回下一个 CSeq。
-func (s *Service) nextCSeq() int {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.cseq++
-	return s.cseq
+func (service *Service) nextCSeq() int {
+	service.mu.Lock()
+	defer service.mu.Unlock()
+	service.cseq++
+	return service.cseq
 }
 
 // transmit 通过传输层发出消息。
-func (s *Service) transmit(ctx context.Context, m *sip.Message) {
-	s.mu.Lock()
-	t := s.transport
-	s.mu.Unlock()
-	if t == nil || m == nil {
+func (service *Service) transmit(ctx context.Context, message *sip.Message) {
+	service.mu.Lock()
+	transport2 := service.transport
+	service.mu.Unlock()
+	if transport2 == nil || message == nil {
 		return
 	}
-	_ = t.Send(ctx, m)
+	_ = transport2.Send(ctx, message)
 }
 
 // HandleIncommingMsg 分发入站 SIP 报文到各业务处理器。
-func (s *Service) HandleIncommingMsg(ctx context.Context, m *sip.Message) {
-	if m == nil {
+func (service *Service) HandleIncommingMsg(ctx context.Context, message *sip.Message) {
+	if message == nil {
 		return
 	}
-	s.mu.Lock()
-	s.msgs++
-	closed := s.closed
-	s.mu.Unlock()
-	if closed || !m.IsRequest {
+	service.mu.Lock()
+	service.msgs++
+	closed := service.closed
+	service.mu.Unlock()
+	if closed || !message.IsRequest {
 		return
 	}
-	switch m.Method {
+	switch message.Method {
 	case "MESSAGE":
-		s.handleMsg(ctx, m)
+		service.handleMsg(ctx, message)
 	case "SUBSCRIBE":
-		s.handleSubscribe(ctx, m)
+		service.handleSubscribe(ctx, message)
 	case "DeviceControl", "DEVICECONTROL":
-		s.handleDeviceControl(ctx, m)
+		service.handleDeviceControl(ctx, message)
 	default:
-		s.transmit(ctx, s.MakeMessageResp(m, [][2]string{{"Content-Type", MANSCDPContent}}, nil))
+		service.transmit(ctx, service.MakeMessageResp(message, [][2]string{{"Content-Type", MANSCDPContent}}, nil))
 	}
 }
 
 // handleMsg 处理入站 MESSAGE：按 CmdType 分派目录/设备控制/录像检索。
-func (s *Service) handleMsg(ctx context.Context, req *sip.Message) {
+func (service *Service) handleMsg(ctx context.Context, req *sip.Message) {
 	switch msgType(req.Body) {
 	case "DeviceControl", "DeviceConfig":
-		s.handleDeviceControl(ctx, req)
+		service.handleDeviceControl(ctx, req)
 	case "RecordInfo":
-		s.handleRecordInfo(ctx, req)
+		service.handleRecordInfo(ctx, req)
 	case "Catalog":
-		s.transmit(ctx, s.MakeMessageResp(req, [][2]string{{"Content-Type", MANSCDPContent}}, nil))
+		service.transmit(ctx, service.MakeMessageResp(req, [][2]string{{"Content-Type", MANSCDPContent}}, nil))
 	default:
-		s.transmit(ctx, s.MakeMessageResp(req, [][2]string{{"Content-Type", MANSCDPContent}}, nil))
+		service.transmit(ctx, service.MakeMessageResp(req, [][2]string{{"Content-Type", MANSCDPContent}}, nil))
 	}
 }
 
 // handleSubscribe 处理 SUBSCRIBE：登记 dialog 并后台按计划刷新订阅有效期。
-func (s *Service) handleSubscribe(ctx context.Context, req *sip.Message) {
+func (service *Service) handleSubscribe(ctx context.Context, req *sip.Message) {
 	expires := subscribe.SubscriptionInterval(0)
-	for _, h := range req.Headers {
-		if strings.EqualFold(h[0], "Subscription-State") {
-			expires = subscribe.IntervalFromHeader(h[1])
+	for _, value := range req.Headers {
+		if strings.EqualFold(value[0], "Subscription-State") {
+			expires = subscribe.IntervalFromHeader(value[1])
 			break
 		}
-		if strings.EqualFold(h[0], "Expires") {
-			expires = subscribe.IntervalFromHeader(h[1])
+		if strings.EqualFold(value[0], "Expires") {
+			expires = subscribe.IntervalFromHeader(value[1])
 			break
 		}
 	}
-	resp := s.MakeMessageResp(req, [][2]string{
+	resp := service.MakeMessageResp(req, [][2]string{
 		{"Event", sipHeader(req, "Event")},
 		{"Expires", strconv.Itoa(expires)},
 		{"Subscription-State", "active;expires=" + strconv.Itoa(expires)},
 	}, nil)
 
-	d := &dialog{
+	dialog2 := &dialog{
 		CallID:      req.CallID(),
 		LocalTag:    sipHeader(req, "From"),
 		RemoteTag:   sipHeader(req, "To"),
@@ -380,11 +380,11 @@ func (s *Service) handleSubscribe(ctx context.Context, req *sip.Message) {
 		Established: time.Now(),
 		Expires:     time.Now().Add(time.Duration(expires) * time.Second),
 	}
-	s.mu.Lock()
-	s.dialogs[d.LocalTag] = d
-	s.mu.Unlock()
+	service.mu.Lock()
+	service.dialogs[dialog2.LocalTag] = dialog2
+	service.mu.Unlock()
 
-	s.transmit(ctx, resp)
+	service.transmit(ctx, resp)
 
 	// 订阅到期前主动发送 NOTIFY 刷新事件。
 	refresh := time.Duration(expires) * time.Second / 2
@@ -393,17 +393,17 @@ func (s *Service) handleSubscribe(ctx context.Context, req *sip.Message) {
 	}
 	go func() {
 		defer func() { recover() }()
-		t := time.NewTimer(refresh)
-		defer t.Stop()
+		value2 := time.NewTimer(refresh)
+		defer value2.Stop()
 		select {
 		case <-ctx.Done():
-		case <-s.sigStop:
-		case <-t.C:
-			s.mu.Lock()
-			d.Active = !s.closed
-			s.mu.Unlock()
-			if d.Active {
-				s.sendNotify(ctx, "sip:"+s.ServerID+"@"+s.serverHost(),
+		case <-service.sigStop:
+		case <-value2.C:
+			service.mu.Lock()
+			dialog2.Active = !service.closed
+			service.mu.Unlock()
+			if dialog2.Active {
+				service.sendNotify(ctx, "sip:"+service.ServerID+"@"+service.serverHost(),
 					sipHeader(req, "Event"),
 					"active;expires="+strconv.Itoa(expires), nil)
 			}
@@ -412,15 +412,15 @@ func (s *Service) handleSubscribe(ctx context.Context, req *sip.Message) {
 }
 
 // handleDeviceControl 处理设备控制（PTZ 命令/云台指令），回复 200 OK。
-func (s *Service) handleDeviceControl(ctx context.Context, req *sip.Message) {
-	s.transmit(ctx, s.MakeMessageResp(req, [][2]string{{"Content-Type", MANSCDPContent}}, nil))
+func (service *Service) handleDeviceControl(ctx context.Context, req *sip.Message) {
+	service.transmit(ctx, service.MakeMessageResp(req, [][2]string{{"Content-Type", MANSCDPContent}}, nil))
 }
 
 // handleRecordInfo 处理录像检索（CmdType=RecordInfo），回复检索结果。
-func (s *Service) handleRecordInfo(ctx context.Context, req *sip.Message) {
-	var q recordQuery
-	_ = xml.Unmarshal(req.Body, &q)
-	s.transmit(ctx, s.MakeMessageResp(req, [][2]string{{"Content-Type", MANSCDPContent}}, nil))
+func (service *Service) handleRecordInfo(ctx context.Context, req *sip.Message) {
+	var recordQuery2 recordQuery
+	_ = xml.Unmarshal(req.Body, &recordQuery2)
+	service.transmit(ctx, service.MakeMessageResp(req, [][2]string{{"Content-Type", MANSCDPContent}}, nil))
 }
 
 // recordQuery 为录像检索查询条件。
@@ -447,10 +447,10 @@ func msgType(body []byte) string {
 }
 
 // sipHeader 读取消息头域值（大小写不敏感）。
-func sipHeader(m *sip.Message, name string) string {
-	for _, h := range m.Headers {
-		if strings.EqualFold(h[0], name) {
-			return h[1]
+func sipHeader(message *sip.Message, name string) string {
+	for _, value := range message.Headers {
+		if strings.EqualFold(value[0], name) {
+			return value[1]
 		}
 	}
 	return ""

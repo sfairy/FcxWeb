@@ -30,48 +30,48 @@ func newRTPJitterBuffer() *rtpJitterBuffer {
 }
 
 // Push 输入一个 RTP payload（seq 序列号）。乱序时暂存，连续时按序排出。
-func (b *rtpJitterBuffer) Push(seq uint16, data []byte) {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-	if !b.hasInit {
-		b.next = seq
-		b.hasInit = true
-	} else if int16(seq-b.next) < 0 {
+func (rtpJitterBuffer2 *rtpJitterBuffer) Push(seq uint16, data []byte) {
+	rtpJitterBuffer2.mu.Lock()
+	defer rtpJitterBuffer2.mu.Unlock()
+	if !rtpJitterBuffer2.hasInit {
+		rtpJitterBuffer2.next = seq
+		rtpJitterBuffer2.hasInit = true
+	} else if int16(seq-rtpJitterBuffer2.next) < 0 {
 		return // 过旧包丢弃（16bit 回绕保护）
 	}
-	if _, dup := b.pending[seq]; dup {
-		b.dup++
+	if _, dup := rtpJitterBuffer2.pending[seq]; dup {
+		rtpJitterBuffer2.dup++
 		return
 	}
-	b.pending[seq] = data
-	b.total++
+	rtpJitterBuffer2.pending[seq] = data
+	rtpJitterBuffer2.total++
 	for {
-		payload, ok := b.pending[b.next]
+		payload, ok := rtpJitterBuffer2.pending[rtpJitterBuffer2.next]
 		if !ok {
 			break
 		}
-		delete(b.pending, b.next)
-		b.ordered = append(b.ordered, payload)
-		b.next++
+		delete(rtpJitterBuffer2.pending, rtpJitterBuffer2.next)
+		rtpJitterBuffer2.ordered = append(rtpJitterBuffer2.ordered, payload)
+		rtpJitterBuffer2.next++
 	}
 }
 
 // Drain 取出全部按序数据并清空。
-func (b *rtpJitterBuffer) Drain() [][]byte {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-	return b.drain()
+func (rtpJitterBuffer2 *rtpJitterBuffer) Drain() [][]byte {
+	rtpJitterBuffer2.mu.Lock()
+	defer rtpJitterBuffer2.mu.Unlock()
+	return rtpJitterBuffer2.drain()
 }
 
-func (b *rtpJitterBuffer) drain() [][]byte {
-	out := b.ordered
-	b.ordered = nil
+func (rtpJitterBuffer2 *rtpJitterBuffer) drain() [][]byte {
+	out := rtpJitterBuffer2.ordered
+	rtpJitterBuffer2.ordered = nil
 	return out
 }
 
 // Stats 返回（总包数，重复计数）。
-func (b *rtpJitterBuffer) Stats() (uint64, uint64) {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-	return b.total, b.dup
+func (rtpJitterBuffer2 *rtpJitterBuffer) Stats() (uint64, uint64) {
+	rtpJitterBuffer2.mu.Lock()
+	defer rtpJitterBuffer2.mu.Unlock()
+	return rtpJitterBuffer2.total, rtpJitterBuffer2.dup
 }

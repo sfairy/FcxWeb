@@ -24,19 +24,19 @@ type trackInfo struct {
 // 按 SSRC 在会话表中定位对应 inviteSession，
 // 更新其码流统计（帧数/字节数）与活跃状态；
 // 会话不存在时静默忽略（流可能已随 BYE 拆除）。
-func (t *trackInfo) apply(iv *Invite, callID string) {
-	if t == nil || iv == nil {
+func (trackInfo2 *trackInfo) apply(iv *Invite, callID string) {
+	if trackInfo2 == nil || iv == nil {
 		return
 	}
 	iv.mu.Lock()
 	defer iv.mu.Unlock()
-	s, ok := iv.Sessions[callID]
-	if !ok || s == nil {
+	item, ok := iv.Sessions[callID]
+	if !ok || item == nil {
 		return
 	}
-	s.mu.Lock()
-	s.Frames = t.Frames
-	s.Bytes = t.Bytes
-	s.Active = true
-	s.mu.Unlock()
+	item.mu.Lock()
+	item.Frames = trackInfo2.Frames
+	item.Bytes = trackInfo2.Bytes
+	item.Active = true
+	item.mu.Unlock()
 }

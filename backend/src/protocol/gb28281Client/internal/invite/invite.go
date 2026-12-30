@@ -224,9 +224,9 @@ func (iv *Invite) retransmit200(msg *sipMessage) {
 	go func(id string, resp string) {
 		for i := 0; i < inviteMaxRetrans; i++ {
 			iv.mu.Lock()
-			s, ok := iv.Sessions[id]
+			item, ok := iv.Sessions[id]
 			iv.mu.Unlock()
-			if !ok || !s.Active {
+			if !ok || !item.Active {
 				return
 			}
 			time.Sleep(inviteRetransInterval)
@@ -251,26 +251,26 @@ func (iv *Invite) rejectAndClean(callID string, code int, req *sipMessage) {
 // pushFrames 向已建立的会话推送媒体帧。
 func (iv *Invite) pushFrames(callID string, frames []byte) error {
 	iv.mu.Lock()
-	s, ok := iv.Sessions[callID]
+	item, ok := iv.Sessions[callID]
 	iv.mu.Unlock()
 	if !ok {
 		return ErrInviteNoSession
 	}
-	s.mu.Lock()
-	if !s.Active {
-		s.mu.Unlock()
+	item.mu.Lock()
+	if !item.Active {
+		item.mu.Unlock()
 		return ErrInviteNoSession
 	}
-	s.Frames++
-	s.Bytes += int64(len(frames))
-	s.mu.Unlock()
+	item.Frames++
+	item.Bytes += int64(len(frames))
+	item.mu.Unlock()
 	return nil
 }
 
 // stopSession 结束并回收一路会话。
 func (iv *Invite) stopSession(callID string) {
 	iv.mu.Lock()
-	s, ok := iv.Sessions[callID]
+	item, ok := iv.Sessions[callID]
 	if ok {
 		delete(iv.Sessions, callID)
 		iv.Running--
@@ -279,11 +279,11 @@ func (iv *Invite) stopSession(callID string) {
 	if !ok {
 		return
 	}
-	s.mu.Lock()
-	s.Active = false
-	done := s.Done
-	s.Done = nil
-	s.mu.Unlock()
+	item.mu.Lock()
+	item.Active = false
+	done := item.Done
+	item.Done = nil
+	item.mu.Unlock()
 	if done != nil {
 		go func() {
 			func() {
@@ -328,18 +328,18 @@ func (iv *Invite) sendLive(channel string) error {
 	if err != nil {
 		return err
 	}
-	s := &inviteSession{Channel: channel, CallID: callID, SSRC: ssrcWithText(channel),
+	inviteSession2 := &inviteSession{Channel: channel, CallID: callID, SSRC: ssrcWithText(channel),
 		Direction: "recvonly", StartTime: time.Now(), Active: true, Done: make(chan struct{})}
 	iv.mu.Lock()
 	if iv.Sessions == nil {
 		iv.Sessions = map[string]*inviteSession{}
 	}
-	iv.Sessions[callID] = s
+	iv.Sessions[callID] = inviteSession2
 	iv.Running++
 	iv.mu.Unlock()
-	s.mu.Lock()
-	done := s.Done
-	s.mu.Unlock()
+	inviteSession2.mu.Lock()
+	done := inviteSession2.Done
+	inviteSession2.mu.Unlock()
 	go func() {
 		defer close(done)
 		go func() {
@@ -347,9 +347,9 @@ func (iv *Invite) sendLive(channel string) error {
 			iv.stopSession(callID)
 		}()
 		for {
-			s.mu.Lock()
-			active := s.Active
-			s.mu.Unlock()
+			inviteSession2.mu.Lock()
+			active := inviteSession2.Active
+			inviteSession2.mu.Unlock()
 			if !active {
 				return
 			}
@@ -378,29 +378,29 @@ func (iv *Invite) sendPlayback(channel string, start, stop time.Time) error {
 	if err != nil {
 		return err
 	}
-	s := &inviteSession{Channel: channel, CallID: callID, SSRC: ssrcWithText(channel),
+	inviteSession2 := &inviteSession{Channel: channel, CallID: callID, SSRC: ssrcWithText(channel),
 		Direction: "playback", StartTime: start, StopTime: stop, Active: true, Done: make(chan struct{})}
 	iv.mu.Lock()
 	if iv.Sessions == nil {
 		iv.Sessions = map[string]*inviteSession{}
 	}
-	iv.Sessions[callID] = s
+	iv.Sessions[callID] = inviteSession2
 	iv.Running++
 	iv.mu.Unlock()
 	go func() {
 		go func() {
-			<-s.Done
+			<-inviteSession2.Done
 			iv.finishPlaybackBye(callID, channel)
 		}()
 		for {
-			s.mu.Lock()
-			active := s.Active
-			s.mu.Unlock()
+			inviteSession2.mu.Lock()
+			active := inviteSession2.Active
+			inviteSession2.mu.Unlock()
 			if !active {
 				return
 			}
 			select {
-			case <-s.Done:
+			case <-inviteSession2.Done:
 				return
 			case <-time.After(inviteAckTimeout):
 				iv.mu.Lock()
@@ -425,13 +425,13 @@ func (iv *Invite) sendRtspFile(channel, file string) error {
 	if err != nil {
 		return err
 	}
-	s := &inviteSession{Channel: channel, CallID: callID, SSRC: ssrcWithText(file),
+	inviteSession2 := &inviteSession{Channel: channel, CallID: callID, SSRC: ssrcWithText(file),
 		Direction: "download", StartTime: time.Now(), Active: true, Done: make(chan struct{})}
 	iv.mu.Lock()
 	if iv.Sessions == nil {
 		iv.Sessions = map[string]*inviteSession{}
 	}
-	iv.Sessions[callID] = s
+	iv.Sessions[callID] = inviteSession2
 	iv.Running++
 	iv.mu.Unlock()
 	return nil

@@ -155,8 +155,8 @@ func connackCode(body []byte) byte {
 func readFullConn(conn net.Conn, buf []byte) (int, error) {
 	total := 0
 	for total < len(buf) {
-		n, err := conn.Read(buf[total:])
-		total += n
+		value, err := conn.Read(buf[total:])
+		total += value
 		if err != nil {
 			return total, err
 		}
@@ -202,9 +202,9 @@ func encodeMqttDisconnect() []byte {
 }
 
 // encodeMqttString 编码 MQTT UTF-8 字符串（2 字节长度前缀）。
-func encodeMqttString(s string) []byte {
-	out := []byte{byte(len(s) >> 8), byte(len(s))}
-	return append(out, s...)
+func encodeMqttString(text string) []byte {
+	out := []byte{byte(len(text) >> 8), byte(len(text))}
+	return append(out, text...)
 }
 
 // encodeMqttPacket 组装控制报文：固定头 + 剩余长度（变长编码）。
@@ -229,12 +229,12 @@ func encodeMqttPacket(header byte, body []byte) []byte {
 func decodeMqttRemainingLength(buf []byte) (int, int, error) {
 	multiplier := 1
 	value := 0
-	for i, b := range buf {
+	for i, value2 := range buf {
 		if i >= 4 {
 			return 0, 0, errors.New("mqtt: malformed remaining length")
 		}
-		value += int(b&0x7F) * multiplier
-		if b&0x80 == 0 {
+		value += int(value2&0x7F) * multiplier
+		if value2&0x80 == 0 {
 			return value, i + 1, nil
 		}
 		multiplier *= 128
@@ -464,11 +464,11 @@ func deliverMqttMessage(ctl *MqttCtl, fallbackTopic string, body []byte) {
 }
 
 // waitMqttInterval 按间隔等待或提前退出。
-func waitMqttInterval(d time.Duration, done <-chan struct{}) bool {
-	if d <= 0 {
+func waitMqttInterval(duration time.Duration, done <-chan struct{}) bool {
+	if duration <= 0 {
 		return true
 	}
-	timer := time.NewTimer(d)
+	timer := time.NewTimer(duration)
 	defer timer.Stop()
 	select {
 	case <-timer.C:
@@ -563,42 +563,42 @@ func resetMqttChan() {
 }
 
 // str2bytes 字符串转字节（等价于 []byte(s)，保留符号还原名）。
-func str2bytes(s string) []byte {
-	return []byte(s)
+func str2bytes(text string) []byte {
+	return []byte(text)
 }
 
 // bytes2str 字节转字符串。
-func bytes2str(b []byte) string {
-	return string(b)
+func bytes2str(payload []byte) string {
+	return string(payload)
 }
 
 // traverseJSON 深度优先遍历 JSON，把标量路径与值收集为映射。
 func traverseJSON(data []byte, out map[string]string, prefix string) {
-	var v any
-	if err := json.Unmarshal(data, &v); err != nil {
+	var value any
+	if err := json.Unmarshal(data, &value); err != nil {
 		return
 	}
-	collectJSONValue(v, out, prefix)
+	collectJSONValue(value, out, prefix)
 }
 
 // collectJSONValue 递归收集 JSON 值。
-func collectJSONValue(v any, out map[string]string, prefix string) {
-	switch x := v.(type) {
+func collectJSONValue(value any, out map[string]string, prefix string) {
+	switch value2 := value.(type) {
 	case map[string]any:
-		for k, child := range x {
-			key := k
+		for key2, child := range value2 {
+			key := key2
 			if prefix != "" {
-				key = prefix + "/" + k
+				key = prefix + "/" + key2
 			}
 			collectJSONValue(child, out, key)
 		}
 	case []any:
-		for i, child := range x {
+		for i, child := range value2 {
 			key := fmt.Sprintf("%s/%d", prefix, i)
 			collectJSONValue(child, out, key)
 		}
 	default:
-		out[prefix] = fmt.Sprintf("%v", v)
+		out[prefix] = fmt.Sprintf("%v", value)
 	}
 }
 

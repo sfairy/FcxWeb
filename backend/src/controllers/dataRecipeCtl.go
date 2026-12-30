@@ -17,15 +17,15 @@ func fillDataRecipeApprovalNames(items []*models.DataRecipeApproval) {
 		return
 	}
 	uuids := make([]string, 0, len(items))
-	for _, a := range items {
-		if a.ApprovedBy != "" {
-			uuids = append(uuids, a.ApprovedBy)
+	for _, value := range items {
+		if value.ApprovedBy != "" {
+			uuids = append(uuids, value.ApprovedBy)
 		}
 	}
 	names := userNameMap(maintenanceUniqueStrings(uuids))
-	for _, a := range items {
-		if n, ok := names[a.ApprovedBy]; ok {
-			a.ApprovedBy = n
+	for _, value2 := range items {
+		if item, ok := names[value2.ApprovedBy]; ok {
+			value2.ApprovedBy = item
 		}
 	}
 }
@@ -36,15 +36,15 @@ func fillDataRecipeVersionNames(items []*models.DataRecipeVersion) {
 		return
 	}
 	uuids := make([]string, 0, len(items))
-	for _, v := range items {
-		if v.PublishedBy != "" {
-			uuids = append(uuids, v.PublishedBy)
+	for _, value := range items {
+		if value.PublishedBy != "" {
+			uuids = append(uuids, value.PublishedBy)
 		}
 	}
 	names := userNameMap(maintenanceUniqueStrings(uuids))
-	for _, v := range items {
-		if n, ok := names[v.PublishedBy]; ok {
-			v.PublishedBy = n
+	for _, value2 := range items {
+		if item, ok := names[value2.PublishedBy]; ok {
+			value2.PublishedBy = item
 		}
 	}
 }
@@ -57,12 +57,12 @@ func userNameMap(uuids []string) map[string]string {
 	}
 	var users []*models.User
 	models.EnsureDB().Where("uuid IN ?", uuids).Find(&users)
-	for _, u := range users {
-		name := u.Name
+	for _, value := range users {
+		name := value.Name
 		if name == "" {
-			name = u.Username
+			name = value.Username
 		}
-		out[u.Uuid] = name
+		out[value.Uuid] = name
 	}
 	return out
 }

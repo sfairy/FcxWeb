@@ -19,11 +19,11 @@ var (
 func init() {
 	// 默认使用东八区，ConfigureLocal 依据 systimeconfig.conf 覆盖。
 	once.Do(func() {
-		l, err := time.LoadLocation("Asia/Shanghai")
+		value, err := time.LoadLocation("Asia/Shanghai")
 		if err != nil {
-			l = time.FixedZone("CST", 8*3600)
+			value = time.FixedZone("CST", 8*3600)
 		}
-		loc = l
+		loc = value
 	})
 }
 
@@ -31,9 +31,9 @@ func init() {
 // 读取失败时保持默认 Asia/Shanghai。
 func ConfigureLocal() {
 	tz := ""
-	b, err := os.ReadFile("conf/systimeconfig.conf")
+	content, err := os.ReadFile("conf/systimeconfig.conf")
 	if err == nil {
-		for _, line := range strings.Split(string(b), "\n") {
+		for _, line := range strings.Split(string(content), "\n") {
 			line = strings.TrimSpace(line)
 			if strings.HasPrefix(line, "timezone=") {
 				tz = strings.TrimSpace(strings.TrimPrefix(line, "timezone="))
@@ -43,14 +43,14 @@ func ConfigureLocal() {
 	if tz == "" {
 		return
 	}
-	l, err := time.LoadLocation(tz)
+	value, err := time.LoadLocation(tz)
 	if err != nil {
 		return
 	}
 	mu.Lock()
-	loc = l
+	loc = value
 	mu.Unlock()
-	time.Local = l
+	time.Local = value
 }
 
 // Location 返回当前配置的时间位置。
@@ -64,4 +64,4 @@ func Location() *time.Location {
 func Now() time.Time { return time.Now().In(Location()) }
 
 // In 将时间转换到当前配置时区。
-func In(t time.Time) time.Time { return t.In(Location()) }
+func In(timestamp time.Time) time.Time { return timestamp.In(Location()) }

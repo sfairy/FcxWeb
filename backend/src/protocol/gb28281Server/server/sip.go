@@ -28,25 +28,25 @@ func newSIPMessage() *sipMessage {
 	return &sipMessage{Headers: map[string]string{}}
 }
 
-func (m *sipMessage) get(k string) string {
-	if v, ok := m.Headers[k]; ok {
-		return v
+func (sipMessage2 *sipMessage) get(text string) string {
+	if item, ok := sipMessage2.Headers[text]; ok {
+		return item
 	}
-	for _, e := range m.Extra {
-		idx := strings.Index(e, ":")
-		if idx > 0 && strings.EqualFold(strings.TrimSpace(e[:idx]), k) {
-			return strings.TrimSpace(e[idx+1:])
+	for _, value := range sipMessage2.Extra {
+		idx := strings.Index(value, ":")
+		if idx > 0 && strings.EqualFold(strings.TrimSpace(value[:idx]), text) {
+			return strings.TrimSpace(value[idx+1:])
 		}
 	}
 	return ""
 }
 
 // branchOf 提取顶层 Via 的 branch 参数。
-func (m *sipMessage) branchOf() string {
-	if m.branch != "" {
-		return m.branch
+func (sipMessage2 *sipMessage) branchOf() string {
+	if sipMessage2.branch != "" {
+		return sipMessage2.branch
 	}
-	via := m.get("Via")
+	via := sipMessage2.get("Via")
 	idx := strings.Index(via, "branch=")
 	if idx < 0 {
 		return ""
@@ -55,7 +55,7 @@ func (m *sipMessage) branchOf() string {
 	if sp := strings.IndexAny(rest, " ;,"); sp >= 0 {
 		rest = rest[:sp]
 	}
-	m.branch = rest
+	sipMessage2.branch = rest
 	return rest
 }
 
@@ -72,18 +72,18 @@ func tagOf(header string) string {
 	return rest
 }
 
-func (m *sipMessage) from() string {
-	if m.fromTag == "" {
-		m.fromTag = tagOf(m.get("From"))
+func (sipMessage2 *sipMessage) from() string {
+	if sipMessage2.fromTag == "" {
+		sipMessage2.fromTag = tagOf(sipMessage2.get("From"))
 	}
-	return fmt.Sprintf("%s;tag=%s", m.get("From"), m.fromTag)
+	return fmt.Sprintf("%s;tag=%s", sipMessage2.get("From"), sipMessage2.fromTag)
 }
 
-func (m *sipMessage) to() string {
-	if m.toTag == "" {
-		m.toTag = tagOf(m.get("To"))
+func (sipMessage2 *sipMessage) to() string {
+	if sipMessage2.toTag == "" {
+		sipMessage2.toTag = tagOf(sipMessage2.get("To"))
 	}
-	return fmt.Sprintf("%s;tag=%s", m.get("To"), m.toTag)
+	return fmt.Sprintf("%s;tag=%s", sipMessage2.get("To"), sipMessage2.toTag)
 }
 
 // parseSIPMessage 解析 SIP 报文（UDP 数据报，CRLF 分隔）。
@@ -92,7 +92,7 @@ func parseSIPMessage(data []byte) (*sipMessage, error) {
 	if len(lines) == 0 || lines[0] == "" {
 		return nil, fmt.Errorf("empty sip message")
 	}
-	m := newSIPMessage()
+	value := newSIPMessage()
 	first := lines[0]
 	idx := strings.Index(first, " ")
 	if idx <= 0 {
@@ -108,10 +108,10 @@ func parseSIPMessage(data []byte) (*sipMessage, error) {
 		if err != nil {
 			return nil, fmt.Errorf("bad status code: %q", first)
 		}
-		m.Code = code
+		value.Code = code
 	} else {
-		m.Method = first[:idx]
-		m.uri = rest
+		value.Method = first[:idx]
+		value.uri = rest
 	}
 	// headers
 	bodyStart := -1
@@ -127,78 +127,78 @@ func parseSIPMessage(data []byte) (*sipMessage, error) {
 		key := strings.TrimSpace(ln[:hi])
 		val := strings.TrimSpace(ln[hi+1:])
 		if strings.EqualFold(key, "Via") {
-			m.Extra = append(m.Extra, ln)
+			value.Extra = append(value.Extra, ln)
 		} else {
-			m.Headers[key] = val
+			value.Headers[key] = val
 		}
 	}
 	if bodyStart >= 0 {
-		m.Body = strings.Join(lines[bodyStart:], "\r\n")
+		value.Body = strings.Join(lines[bodyStart:], "\r\n")
 	}
-	m.fromTag = tagOf(m.get("From"))
-	m.toTag = tagOf(m.get("To"))
-	m.cseq = m.get("CSeq")
-	m.branch = m.branchOf()
-	return m, nil
+	value.fromTag = tagOf(value.get("From"))
+	value.toTag = tagOf(value.get("To"))
+	value.cseq = value.get("CSeq")
+	value.branch = value.branchOf()
+	return value, nil
 }
 
-func (m *sipMessage) String() string {
-	var b strings.Builder
-	if m.Code > 0 {
-		b.WriteString("SIP/2.0 ")
-		b.WriteString(strconv.Itoa(m.Code))
-		b.WriteString(" OK\r\n")
+func (sipMessage2 *sipMessage) String() string {
+	var builder strings.Builder
+	if sipMessage2.Code > 0 {
+		builder.WriteString("SIP/2.0 ")
+		builder.WriteString(strconv.Itoa(sipMessage2.Code))
+		builder.WriteString(" OK\r\n")
 	} else {
-		b.WriteString(m.Method)
-		b.WriteString(" ")
-		b.WriteString(m.uri)
-		b.WriteString(" SIP/2.0\r\n")
+		builder.WriteString(sipMessage2.Method)
+		builder.WriteString(" ")
+		builder.WriteString(sipMessage2.uri)
+		builder.WriteString(" SIP/2.0\r\n")
 	}
-	for _, e := range m.Extra {
-		b.WriteString(e)
-		b.WriteString("\r\n")
+	for _, value := range sipMessage2.Extra {
+		builder.WriteString(value)
+		builder.WriteString("\r\n")
 	}
-	keys := make([]string, 0, len(m.Headers))
-	for k := range m.Headers {
-		keys = append(keys, k)
+	keys := make([]string, 0, len(sipMessage2.Headers))
+	for key := range sipMessage2.Headers {
+		keys = append(keys, key)
 	}
-	for _, k := range keys {
-		b.WriteString(k)
-		b.WriteString(": ")
-		b.WriteString(m.Headers[k])
-		b.WriteString("\r\n")
+	for _, value2 := range keys {
+		builder.WriteString(value2)
+		builder.WriteString(": ")
+		builder.WriteString(sipMessage2.Headers[value2])
+		builder.WriteString("\r\n")
 	}
-	b.WriteString("\r\n")
-	if m.Body != "" {
-		b.WriteString(m.Body)
+	builder.WriteString("\r\n")
+	if sipMessage2.Body != "" {
+		builder.WriteString(sipMessage2.Body)
 	}
-	return b.String()
+	return builder.String()
 }
 
 // buildRequest 构造 SIP 请求报文。
 func buildRequest(method, uri, from, to, callID, cseq, src string, extra map[string]string, body string) []byte {
-	m := newSIPMessage()
-	m.Method = method
-	m.uri = uri
-	m.Extra = append(m.Extra, "Via: SIP/2.0/UDP "+src+";branch="+branchParam())
-	m.Headers["From"] = from
-	m.Headers["To"] = to
-	m.Headers["Call-ID"] = callID
-	m.Headers["CSeq"] = cseq + " " + method
-	for k, v := range extra {
-		m.Headers[k] = v
+	value := newSIPMessage()
+	value.Method = method
+	value.uri = uri
+	value.Extra = append(value.Extra, "Via: SIP/2.0/UDP "+src+";branch="+branchParam())
+	value.Headers["From"] = from
+	value.Headers["To"] = to
+	value.Headers["Call-ID"] = callID
+	value.Headers["CSeq"] = cseq + " " + method
+	for key, value2 := range extra {
+		value.Headers[key] = value2
 	}
-	m.Body = body
-	return []byte(m.String())
+	value.Body = body
+	return []byte(value.String())
 }
 
 // branchParam 生成 Via branch（ RFC3261 要求以 z 开头）。
 func branchParam() string {
-	b := make([]byte, 15)
-	if _, err := rand.Read(b); err != nil {
+	items := make([]byte, 15)
+	if _, err := rand.Read(items); err != nil {
 		return "z9e6c7d8a1b2c3d4e5"
 	}
-	return "z" + fmt.Sprintf("%x", b)
+	return "z" + fmt.Sprintf("%x", items)
 }
 
 // buildAuth 计算鉴权摘要 response = md5(username:realm:password) 按 GB28181 约定为 md5(username:password:nonce)。
@@ -258,34 +258,34 @@ func BuildSDP(local net.Addr, ssrc uint32, transport string) string {
 		} else if tcp, ok := local.(*net.TCPAddr); ok {
 			host, port = tcp.IP.String(), tcp.Port
 		} else {
-			h, p, e := net.SplitHostPort(local.String())
-			if e == nil {
-				host = h
-				if pn, pe := strconv.Atoi(p); pe == nil {
+			value, value2, value3 := net.SplitHostPort(local.String())
+			if value3 == nil {
+				host = value
+				if pn, pe := strconv.Atoi(value2); pe == nil {
 					port = pn
 				}
 			}
 		}
 	}
-	var b strings.Builder
-	b.WriteString("v=0\r\n")
-	b.WriteString("o=34020000000000000001 0 0 IN IP4 " + host + "\r\n")
-	b.WriteString("s=Play\r\n")
-	b.WriteString("u=" + fmt.Sprintf("%d:0", ssrc) + "\r\n")
-	b.WriteString("c=IN IP4 " + host + "\r\n")
+	var builder strings.Builder
+	builder.WriteString("v=0\r\n")
+	builder.WriteString("o=34020000000000000001 0 0 IN IP4 " + host + "\r\n")
+	builder.WriteString("s=Play\r\n")
+	builder.WriteString("u=" + fmt.Sprintf("%d:0", ssrc) + "\r\n")
+	builder.WriteString("c=IN IP4 " + host + "\r\n")
 	if transport == "TCP" {
-		b.WriteString("t=0 0\r\n")
-		b.WriteString("m=video " + strconv.Itoa(port) + " TCP RTP/AVP 96\r\n")
-		b.WriteString("a=recvonly\r\n")
-		b.WriteString("a=setup:passive\r\n")
+		builder.WriteString("t=0 0\r\n")
+		builder.WriteString("m=video " + strconv.Itoa(port) + " TCP RTP/AVP 96\r\n")
+		builder.WriteString("a=recvonly\r\n")
+		builder.WriteString("a=setup:passive\r\n")
 	} else {
-		b.WriteString("t=0 0\r\n")
-		b.WriteString("m=video " + strconv.Itoa(port) + " RTP/AVP 96\r\n")
-		b.WriteString("a=recvonly\r\n")
+		builder.WriteString("t=0 0\r\n")
+		builder.WriteString("m=video " + strconv.Itoa(port) + " RTP/AVP 96\r\n")
+		builder.WriteString("a=recvonly\r\n")
 	}
-	b.WriteString(fmt.Sprintf("y=%010d\r\n", ssrc))
-	b.WriteString("a=rtpmap:96 PS/90000\r\n")
-	return b.String()
+	builder.WriteString(fmt.Sprintf("y=%010d\r\n", ssrc))
+	builder.WriteString("a=rtpmap:96 PS/90000\r\n")
+	return builder.String()
 }
 
 // talkTransportFromSDP 从对讲 INVITE SDP 判定传输方式与端口。
@@ -341,15 +341,15 @@ func outboundHost(conn net.PacketConn) string {
 
 // hostFor 从 From/To/Contact 头中提炼设备信令 host。
 func hostFor(addr string) string {
-	if h, _, err := net.SplitHostPort(addr); err == nil {
-		return h
+	if value, _, err := net.SplitHostPort(addr); err == nil {
+		return value
 	}
 	return addr
 }
 
 // rtpTimestampSeed 基于当前时间生成 RTP 时间戳基数（90kHz）。
 func rtpTimestampSeed() uint32 {
-	var b [4]byte
-	binary.BigEndian.PutUint32(b[:], uint32(time.Now().UnixNano()))
-	return binary.BigEndian.Uint32(b[:]) ^ 0x52545000
+	var items [4]byte
+	binary.BigEndian.PutUint32(items[:], uint32(time.Now().UnixNano()))
+	return binary.BigEndian.Uint32(items[:]) ^ 0x52545000
 }

@@ -79,22 +79,22 @@ func ptzXML(deviceID, cmd, channel string) string {
 
 // catalogXML 构造目录响应 XML。
 func catalogXML(deviceID, sn string, chans []*ChannelInfo) string {
-	var b strings.Builder
-	b.WriteString(`<?xml version="1.0"?>`)
-	b.WriteString(fmt.Sprintf(`<DeviceList Num="%d" Version="1.0" SN="%s">`, len(chans), escapeXML(sn)))
-	for i, c := range chans {
-		b.WriteString(fmt.Sprintf(`<Device><ID>%s</ID><Name>%s</Name>`+
+	var builder strings.Builder
+	builder.WriteString(`<?xml version="1.0"?>`)
+	builder.WriteString(fmt.Sprintf(`<DeviceList Num="%d" Version="1.0" SN="%s">`, len(chans), escapeXML(sn)))
+	for i, value := range chans {
+		builder.WriteString(fmt.Sprintf(`<Device><ID>%s</ID><Name>%s</Name>`+
 			`<Manufacturer></Manufacturer><Model></Model><Owner></Owner>`+
 			`<CivilCode></CivilCode><Address></Address><Parental>%s</Parental>`+
 			`<ParentIDs></ParentIDs><Status>%s</Status><Info></Info>`+
 			`<PTZType></PTZType><PositionType></PositionType><PositionBelng></PositionBelng>`+
 			`<MapLabel></MapLabel><ResourceCA></ResourceCA><IPAddress></IPAddress>`,
-			escapeXML(c.ID), escapeXML(c.Name), escapeXML(deviceID), escapeXML(c.Status)))
+			escapeXML(value.ID), escapeXML(value.Name), escapeXML(deviceID), escapeXML(value.Status)))
 		_ = i
-		b.WriteString(`</Device>`)
+		builder.WriteString(`</Device>`)
 	}
-	b.WriteString(`</DeviceList>`)
-	return b.String()
+	builder.WriteString(`</DeviceList>`)
+	return builder.String()
 }
 
 // notifyXML 构造通用 Notify XML。
@@ -161,22 +161,22 @@ func parseCatalogXML(body string) (string, []*ChannelInfo, error) {
 	}
 	deviceID := strings.TrimSpace(doc.DeviceID)
 	chans := make([]*ChannelInfo, 0, len(doc.DeviceList.Devices))
-	for _, d := range doc.DeviceList.Devices {
-		id := strings.TrimSpace(d.ID)
+	for _, value := range doc.DeviceList.Devices {
+		id := strings.TrimSpace(value.ID)
 		if id == "" {
 			continue
 		}
-		parent := strings.TrimSpace(d.Parental)
+		parent := strings.TrimSpace(value.Parental)
 		if parent == "" {
 			parent = deviceID
 		}
-		status := strings.TrimSpace(d.Status)
+		status := strings.TrimSpace(value.Status)
 		if status == "" {
 			status = "ON"
 		}
 		chans = append(chans, &ChannelInfo{
 			ID:       id,
-			Name:     strings.TrimSpace(d.Name),
+			Name:     strings.TrimSpace(value.Name),
 			DeviceID: parent,
 			Status:   status,
 		})

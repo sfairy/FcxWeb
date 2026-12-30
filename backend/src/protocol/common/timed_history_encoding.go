@@ -41,8 +41,8 @@ func TimedHistoryStateSummary() (int, string) {
 	timedStates.mu.Lock()
 	defer timedStates.mu.Unlock()
 	keys := make([]string, 0, len(timedStates.state))
-	for k := range timedStates.state {
-		keys = append(keys, k)
+	for key := range timedStates.state {
+		keys = append(keys, key)
 	}
 	return len(keys), hex.EncodeToString([]byte(strings.Join(keys, ",")))
 }

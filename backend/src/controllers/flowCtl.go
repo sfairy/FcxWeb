@@ -29,17 +29,17 @@ func aiHelpFindFlow(draftJson, keyword string) []string {
 	}
 	kw := strings.ToLower(keyword)
 	var walk func(v interface{})
-	walk = func(v interface{}) {
-		switch t := v.(type) {
+	walk = func(value interface{}) {
+		switch value2 := value.(type) {
 		case map[string]interface{}:
-			if name, ok := t["name"].(string); ok && strings.Contains(strings.ToLower(name), kw) {
+			if name, ok := value2["name"].(string); ok && strings.Contains(strings.ToLower(name), kw) {
 				hits = append(hits, name)
 			}
-			for _, child := range t {
+			for _, child := range value2 {
 				walk(child)
 			}
 		case []interface{}:
-			for _, child := range t {
+			for _, child := range value2 {
 				walk(child)
 			}
 		}
@@ -78,15 +78,15 @@ func validateFlowDSL(draftJson string) error {
 	if len(nodes) == 0 {
 		return errors.New("流程 DSL nodes 为空")
 	}
-	for i, n := range nodes {
-		m, ok := n.(map[string]interface{})
+	for i, value := range nodes {
+		mapping, ok := value.(map[string]interface{})
 		if !ok {
 			return errors.New("节点必须是对象")
 		}
-		if _, ok := m["id"]; !ok {
+		if _, ok := mapping["id"]; !ok {
 			return errors.New("节点缺少 id")
 		}
-		if _, ok := m["type"]; !ok && flowComponentCategory("") == "" {
+		if _, ok := mapping["type"]; !ok && flowComponentCategory("") == "" {
 			return errors.New("节点缺少 type")
 		}
 		_ = i

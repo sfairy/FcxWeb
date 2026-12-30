@@ -34,8 +34,8 @@ type scheduleJob struct {
 }
 
 // Run 执行一次配方下发：生成执行记录与明细并落库。
-func (j *scheduleJob) Run() {
-	runScheduleJob(j.schedule)
+func (scheduleJob2 *scheduleJob) Run() {
+	runScheduleJob(scheduleJob2.schedule)
 }
 
 // jobRegistry 调度任务注册表。
@@ -59,40 +59,40 @@ func RemoveRecipeSchedule() {
 	jobs := registry.jobs
 	registry.jobs = make(map[string]*scheduleJob)
 	registry.mu.Unlock()
-	for _, j := range jobs {
-		j.cancel()
-		<-j.done
+	for _, value := range jobs {
+		value.cancel()
+		<-value.done
 	}
 }
 
 // registerAll 加载全部启用的配方计划并逐一注册。
 func registerAll() {
 	list := scheduleFromModel()
-	for _, s := range list {
-		registerSchedule(s)
+	for _, value := range list {
+		registerSchedule(value)
 	}
 }
 
 // registerSchedule 注册单个配方计划：启动按周期检查到点的协程。
-func registerSchedule(s *models.DataRecipeSchedule) {
-	if s == nil || !s.Enabled {
+func registerSchedule(dataRecipeSchedule *models.DataRecipeSchedule) {
+	if dataRecipeSchedule == nil || !dataRecipeSchedule.Enabled {
 		return
 	}
 	registry.mu.Lock()
-	if _, ok := registry.jobs[s.ScheduleUuid]; ok {
+	if _, ok := registry.jobs[dataRecipeSchedule.ScheduleUuid]; ok {
 		registry.mu.Unlock()
 		return
 	}
 	ctx, cancel := context.WithCancel(context.Background())
-	j := &scheduleJob{schedule: s, cancel: cancel, done: make(chan struct{})}
-	registry.jobs[s.ScheduleUuid] = j
+	scheduleJob2 := &scheduleJob{schedule: dataRecipeSchedule, cancel: cancel, done: make(chan struct{})}
+	registry.jobs[dataRecipeSchedule.ScheduleUuid] = scheduleJob2
 	registry.mu.Unlock()
-	go jobLoop(ctx, j)
+	go jobLoop(ctx, scheduleJob2)
 }
 
 // jobLoop 调度协程：每分钟检查一次，到点执行并更新 last_run_at。
-func jobLoop(ctx context.Context, j *scheduleJob) {
-	defer close(j.done)
+func jobLoop(ctx context.Context, scheduleJob2 *scheduleJob) {
+	defer close(scheduleJob2.done)
 	ticker := time.NewTicker(time.Minute)
 	defer ticker.Stop()
 	for {
@@ -100,19 +100,19 @@ func jobLoop(ctx context.Context, j *scheduleJob) {
 		case <-ctx.Done():
 			return
 		case now := <-ticker.C:
-			interval, ok := scheduleInterval(j.schedule.CronExpression)
+			interval, ok := scheduleInterval(scheduleJob2.schedule.CronExpression)
 			if !ok {
-				log.Printf("[RecipeSchedule] cron 解析失败，跳过计划 %s: %q", j.schedule.ScheduleUuid, j.schedule.CronExpression)
+				log.Printf("[RecipeSchedule] cron 解析失败，跳过计划 %s: %q", scheduleJob2.schedule.ScheduleUuid, scheduleJob2.schedule.CronExpression)
 				return
 			}
-			last := j.schedule.LastRunAt
+			last := scheduleJob2.schedule.LastRunAt
 			if last.IsZero() || now.Sub(last) >= interval {
-				j.Run()
+				scheduleJob2.Run()
 				registry.mu.Lock()
-				if cur, ok := registry.jobs[j.schedule.ScheduleUuid]; ok {
+				if cur, ok := registry.jobs[scheduleJob2.schedule.ScheduleUuid]; ok {
 					cur.schedule.LastRunAt = now
 					registry.mu.Unlock()
-					updateScheduleLastRun(j.schedule.ScheduleUuid, now)
+					updateScheduleLastRun(scheduleJob2.schedule.ScheduleUuid, now)
 				} else {
 					registry.mu.Unlock()
 				}
@@ -165,11 +165,11 @@ func RecipeSchedulePthread() {
 func scheduleInterval(expr string) (time.Duration, bool) {
 	expr = strings.TrimSpace(expr)
 	if strings.HasPrefix(expr, "@every") {
-		d, err := time.ParseDuration(strings.TrimSpace(strings.TrimPrefix(expr, "@every")))
-		if err != nil || d <= 0 {
+		value, err := time.ParseDuration(strings.TrimSpace(strings.TrimPrefix(expr, "@every")))
+		if err != nil || value <= 0 {
 			return 0, false
 		}
-		return d, true
+		return value, true
 	}
 	// 分钟级 cron：最小粒度 1 分钟
 	fields := strings.Fields(expr)
@@ -189,32 +189,32 @@ type recipeItem struct {
 }
 
 // runScheduleJob 执行一次配方下发：解析版本明细，生成执行记录落库。
-func runScheduleJob(s *models.DataRecipeSchedule) {
+func runScheduleJob(dataRecipeSchedule *models.DataRecipeSchedule) {
 	db := models.EnsureDB()
-	if db == nil || s == nil {
+	if db == nil || dataRecipeSchedule == nil {
 		return
 	}
 	var recipe models.DataRecipe
-	if err := db.Where("recipe_uuid = ?", s.RecipeUuid).First(&recipe).Error; err != nil {
-		log.Printf("[RecipeSchedule] 配方不存在 recipe_uuid=%s: %v", s.RecipeUuid, err)
+	if err := db.Where("recipe_uuid = ?", dataRecipeSchedule.RecipeUuid).First(&recipe).Error; err != nil {
+		log.Printf("[RecipeSchedule] 配方不存在 recipe_uuid=%s: %v", dataRecipeSchedule.RecipeUuid, err)
 		return
 	}
 	var version models.DataRecipeVersion
 	if err := db.Where("version_uuid = ?", recipe.PublishedVersionUuid).First(&version).Error; err != nil {
-		log.Printf("[RecipeSchedule] 配方发布版本不存在 recipe_uuid=%s: %v", s.RecipeUuid, err)
+		log.Printf("[RecipeSchedule] 配方发布版本不存在 recipe_uuid=%s: %v", dataRecipeSchedule.RecipeUuid, err)
 		return
 	}
 	items := parseRecipeItems(version.ItemsJson)
 	execution := &models.DataRecipeExecution{
 		ExecutionUuid: newUUID(),
-		RecipeUuid:    s.RecipeUuid,
+		RecipeUuid:    dataRecipeSchedule.RecipeUuid,
 		VersionUuid:   version.VersionUuid,
-		ProjectUuid:   s.ProjectUuid,
+		ProjectUuid:   dataRecipeSchedule.ProjectUuid,
 		Status:        1,
 		Total:         len(items),
 		StartedAt:     time.Now(),
 		TriggeredBy:   "schedule",
-		BatchNo:       s.BatchNo,
+		BatchNo:       dataRecipeSchedule.BatchNo,
 	}
 	// 无真机环境：逐项标记成功落库（只落库+日志）
 	for i, item := range items {
@@ -245,7 +245,7 @@ func runScheduleJob(s *models.DataRecipeSchedule) {
 		log.Printf("[RecipeSchedule] 落库执行记录失败: %v", err)
 		return
 	}
-	log.Printf("[RecipeSchedule] 配方 [%s] 下发完成: 成功 %d/%d", s.Name, execution.Succeeded, execution.Total)
+	log.Printf("[RecipeSchedule] 配方 [%s] 下发完成: 成功 %d/%d", dataRecipeSchedule.Name, execution.Succeeded, execution.Total)
 }
 
 // parseRecipeItems 解析配方版本明细 JSON（非法时返回空）。

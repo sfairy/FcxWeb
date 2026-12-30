@@ -32,7 +32,7 @@ import (
 type TaskJobPthread struct{}
 
 // Run 执行一次任务动作并交由 runTaskPlan 路由到具体实现。
-func (j *TaskJobPthread) Run(plan *models.TaskPlanList) {
+func (taskJobPthread *TaskJobPthread) Run(plan *models.TaskPlanList) {
 	if plan == nil {
 		return
 	}
@@ -137,16 +137,16 @@ func checkDirSize(maxDirSize int) {
 		size    int64
 	}
 	files := make([]fileInfo, 0, len(entries))
-	for _, e := range entries {
-		if e.IsDir() {
+	for _, value := range entries {
+		if value.IsDir() {
 			continue
 		}
-		info, err := e.Info()
+		info, err := value.Info()
 		if err != nil {
 			continue
 		}
 		total += info.Size()
-		files = append(files, fileInfo{path: filepath.Join(dir, e.Name()), modTime: info.ModTime(), size: info.Size()})
+		files = append(files, fileInfo{path: filepath.Join(dir, value.Name()), modTime: info.ModTime(), size: info.Size()})
 	}
 	if total <= int64(maxDirSize)*1024*1024 {
 		return
@@ -217,8 +217,8 @@ func exportReportTemplete() {
 			if err := os.MkdirAll(dir, 0o750); err != nil {
 				continue
 			}
-			b, _ := json.MarshalIndent(tpl, "", "  ")
-			if err := os.WriteFile(filepath.Join(dir, tpl.Uuid+".json"), b, 0o640); err != nil {
+			payload, _ := json.MarshalIndent(tpl, "", "  ")
+			if err := os.WriteFile(filepath.Join(dir, tpl.Uuid+".json"), payload, 0o640); err != nil {
 				log.Printf("[TaskPlan] exportReportTemplete 写入失败 uuid=%s: %v", tpl.Uuid, err)
 			}
 		}
@@ -242,8 +242,8 @@ func exportSQLReportTemplete() {
 			if err := os.MkdirAll(dir, 0o750); err != nil {
 				continue
 			}
-			b, _ := json.MarshalIndent(tpl, "", "  ")
-			if err := os.WriteFile(filepath.Join(dir, tpl.Uuid+"_sql.json"), b, 0o640); err != nil {
+			payload, _ := json.MarshalIndent(tpl, "", "  ")
+			if err := os.WriteFile(filepath.Join(dir, tpl.Uuid+"_sql.json"), payload, 0o640); err != nil {
 				log.Printf("[TaskPlan] exportSQLReportTemplete 写入失败 uuid=%s: %v", tpl.Uuid, err)
 			}
 		}
@@ -314,9 +314,9 @@ func parseScriptUUIDs(raw string) []string {
 			return items
 		}
 	}
-	for _, p := range strings.FieldsFunc(raw, func(r rune) bool { return r == ',' || r == '\n' || r == ';' }) {
-		if s := strings.TrimSpace(p); s != "" {
-			items = append(items, s)
+	for _, value := range strings.FieldsFunc(raw, func(data rune) bool { return data == ',' || data == '\n' || data == ';' }) {
+		if text := strings.TrimSpace(value); text != "" {
+			items = append(items, text)
 		}
 	}
 	return items

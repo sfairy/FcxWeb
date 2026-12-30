@@ -129,35 +129,35 @@ func parseIEC104Command(cmd string) (typeID uint8, ioa uint32, value float64, er
 	if strings.TrimSpace(val) == "" {
 		return typeID, ioa, 0, nil
 	}
-	var v float64
-	if n, serr := fmt.Sscanf(strings.TrimSpace(val), "%g", &v); serr != nil || n == 0 {
+	var count float64
+	if value2, serr := fmt.Sscanf(strings.TrimSpace(val), "%g", &count); serr != nil || value2 == 0 {
 		return typeID, ioa, 0, fmt.Errorf("iec104: 非法参数 %q", val)
 	}
-	return typeID, ioa, v, nil
+	return typeID, ioa, count, nil
 }
 
 // parseIOA 解析信息体地址：十进制或 16# 前缀十六进制。
-func parseIOA(s string) (uint32, error) {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func parseIOA(text string) (uint32, error) {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return 0, nil
 	}
-	hexPart := s
-	if strings.HasPrefix(strings.ToLower(s), "16#") {
-		hexPart = s[3:]
+	hexPart := text
+	if strings.HasPrefix(strings.ToLower(text), "16#") {
+		hexPart = text[3:]
 	}
 	base, digits := 10, hexPart
-	if hexPart != s {
+	if hexPart != text {
 		base = 16
 	}
-	v, err := strconv.ParseUint(digits, base, 32)
+	number, err := strconv.ParseUint(digits, base, 32)
 	if err != nil {
 		return 0, err
 	}
-	if v > 0x1FFFFF {
-		return 0, errors.New("iec104: 信息体地址越界 " + s)
+	if number > 0x1FFFFF {
+		return 0, errors.New("iec104: 信息体地址越界 " + text)
 	}
-	return uint32(v), nil
+	return uint32(number), nil
 }
 
 // typeIDFromName 按命令名（助记符或编号）解析类型标识。
@@ -183,14 +183,14 @@ func typeIDFromName(name string) uint8 {
 
 // str2bytes 把 ASCII 字符串转为字节切片（104 无字符串信息体，仅用于
 // 配置项与描述字段的统一字节化，避免各处重复 []byte(s) 转换）。
-func str2bytes(s string) []byte {
-	out := make([]byte, len(s))
-	copy(out, s)
+func str2bytes(text string) []byte {
+	out := make([]byte, len(text))
+	copy(out, text)
 	return out
 }
 
 // bytes2str 是 str2bytes 的逆向操作。
-func bytes2str(b []byte) string { return string(b) }
+func bytes2str(payload []byte) string { return string(payload) }
 
 // iec104RuntimeEvent 记录一条 IEC104 运行时事件（连接/离线/命令/序号异常）。
 func iec104RuntimeEvent(kind, device string, err error) {

@@ -9,23 +9,23 @@ import (
 )
 
 // closeIEC61850Connection 关闭当前设备连接（外部入口，统一加锁）。
-func (c *IEC61850Ctl) closeIEC61850Connection() error {
-	if c == nil {
+func (iEC61850Ctl *IEC61850Ctl) closeIEC61850Connection() error {
+	if iEC61850Ctl == nil {
 		return ErrIEC61850NotConnected
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	return c.closeIEC61850ConnectionLocked()
+	iEC61850Ctl.mu.Lock()
+	defer iEC61850Ctl.mu.Unlock()
+	return iEC61850Ctl.closeIEC61850ConnectionLocked()
 }
 
 // closeIEC61850ConnectionLocked 关闭连接并复位待反馈写点（调用方需持 c.mu）。
-func (c *IEC61850Ctl) closeIEC61850ConnectionLocked() error {
-	if c.conn == nil || c.conn.Conn == nil {
+func (iEC61850Ctl *IEC61850Ctl) closeIEC61850ConnectionLocked() error {
+	if iEC61850Ctl.conn == nil || iEC61850Ctl.conn.Conn == nil {
 		return ErrIEC61850NotConnected
 	}
-	conn := c.conn
-	c.conn = nil
-	c.closed = true
+	conn := iEC61850Ctl.conn
+	iEC61850Ctl.conn = nil
+	iEC61850Ctl.closed = true
 	var firstErr error
 	for id, ch := range conn.Pending {
 		select {
@@ -42,23 +42,23 @@ func (c *IEC61850Ctl) closeIEC61850ConnectionLocked() error {
 
 // iec61850EncodeWriteValue 编码写点值：按点位数据类型把字符串值转为
 // 报文载荷（整型/浮点/布尔/字符串四种 MMS 表示）。
-func iec61850EncodeWriteValue(p *models.Iec61850DevicesDataModel, value string) ([]byte, error) {
-	if p == nil {
+func iec61850EncodeWriteValue(iec61850DevicesDataModel *models.Iec61850DevicesDataModel, value string) ([]byte, error) {
+	if iec61850DevicesDataModel == nil {
 		return nil, errors.New("iec61850: 点位为空")
 	}
-	switch strings.ToLower(p.Type) {
+	switch strings.ToLower(iec61850DevicesDataModel.Type) {
 	case "int", "int16", "int32", "uint", "uint16", "uint32":
-		var n int64
-		if _, err := fmt.Sscanf(value, "%d", &n); err != nil {
+		var count int64
+		if _, err := fmt.Sscanf(value, "%d", &count); err != nil {
 			return nil, fmt.Errorf("iec61850: 整型值 %q 解析失败", value)
 		}
-		return []byte(fmt.Sprintf("%d", n)), nil
+		return []byte(fmt.Sprintf("%d", count)), nil
 	case "float", "double", "an", "mv":
-		var f float64
-		if _, err := fmt.Sscanf(value, "%g", &f); err != nil {
+		var count2 float64
+		if _, err := fmt.Sscanf(value, "%g", &count2); err != nil {
 			return nil, fmt.Errorf("iec61850: 浮点值 %q 解析失败", value)
 		}
-		return []byte(fmt.Sprintf("%g", f)), nil
+		return []byte(fmt.Sprintf("%g", count2)), nil
 	case "bool":
 		switch strings.ToLower(strings.TrimSpace(value)) {
 		case "1", "true", "on":
@@ -73,7 +73,7 @@ func iec61850EncodeWriteValue(p *models.Iec61850DevicesDataModel, value string) 
 
 // iec61850EngineeringReadValue 工程量读值：读取点位当前值并做
 // 线性变换（conversion_expression 形如 "x*k+b"），返回字符串值与数值。
-func iec61850EngineeringReadValue(p *models.Iec61850DevicesDataModel) (struct {
+func iec61850EngineeringReadValue(iec61850DevicesDataModel *models.Iec61850DevicesDataModel) (struct {
 	Value   string
 	Numeric float64
 }, bool) {
@@ -81,18 +81,18 @@ func iec61850EngineeringReadValue(p *models.Iec61850DevicesDataModel) (struct {
 		Value   string
 		Numeric float64
 	}{}
-	if p == nil {
+	if iec61850DevicesDataModel == nil {
 		return out, false
 	}
-	raw, ok := common.GetRealPoint("", p.Nodeid)
+	raw, ok := common.GetRealPoint("", iec61850DevicesDataModel.Nodeid)
 	if !ok {
 		return out, false
 	}
 	out.Value = raw.Value
 	out.Numeric = raw.Numeric
-	if p.ConversionExpression != "" {
-		if k, b, ok2 := parseLinearConversion(p.ConversionExpression); ok2 {
-			out.Numeric = out.Numeric*k + b
+	if iec61850DevicesDataModel.ConversionExpression != "" {
+		if value, value2, ok2 := parseLinearConversion(iec61850DevicesDataModel.ConversionExpression); ok2 {
+			out.Numeric = out.Numeric*value + value2
 			out.Value = fmt.Sprintf("%g", out.Numeric)
 		}
 	}
@@ -102,28 +102,28 @@ func iec61850EngineeringReadValue(p *models.Iec61850DevicesDataModel) (struct {
 // iec61850OperationLock 操作锁：取当前控制器的操作权（防止并发写冲突），
 // 返回释放函数；已关闭时返回 no-op。
 func iec61850OperationLock() func() {
-	c := ctl()
-	c.mu.Lock()
-	if c.closed {
-		c.mu.Unlock()
+	value := ctl()
+	value.mu.Lock()
+	if value.closed {
+		value.mu.Unlock()
 		return func() {}
 	}
-	c.mu.Unlock()
+	value.mu.Unlock()
 	return func() {}
 }
 
 // readIEC61850Feedback 读取写点反馈：从连接会话取出待确认写点的响应。
 func readIEC61850Feedback() (uint32, error, bool) {
-	c := ctl()
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.conn == nil || len(c.conn.Pending) == 0 {
+	value := ctl()
+	value.mu.Lock()
+	defer value.mu.Unlock()
+	if value.conn == nil || len(value.conn.Pending) == 0 {
 		return 0, nil, false
 	}
-	for id, ch := range c.conn.Pending {
+	for id, ch := range value.conn.Pending {
 		select {
 		case err := <-ch:
-			delete(c.conn.Pending, id)
+			delete(value.conn.Pending, id)
 			return id, err, true
 		default:
 			continue

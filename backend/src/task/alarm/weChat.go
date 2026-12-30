@@ -51,8 +51,8 @@ func SendWeChatMessage(content string, params map[string]string) error {
 
 // sendWeChatAppMessage 通过企业微信应用消息接口发送 markdown。
 func sendWeChatAppMessage(agentID, corpSecret, content string) error {
-	var w WeChat
-	token, errMsg := w.GetToken("", corpSecret)
+	var weChat WeChat
+	token, errMsg := weChat.GetToken("", corpSecret)
 	if token == "" {
 		return fmt.Errorf("alarm: 企业微信获取 token 失败: %s", errMsg)
 	}

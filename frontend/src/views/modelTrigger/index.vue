@@ -204,7 +204,7 @@
                                         </a-drawer>
                                       </a-spin>
                                       <a-space class="operator">
-                                        <a-button type="primary" icon="plus" @click="(event137) => (ShowAddTrigger('add'))">
+                                        <a-button type="primary" icon="plus" @click="(clickEvent) => (ShowAddTrigger('add'))">
                                           {{ $t("dataModel.newModel") }}</a-button>
                                           <a-button type="default" icon="sync" :loading="messageShowLoad" @click="GetTriggerList">
                                             {{ $t("dataModel.refModel") }}</a-button>
@@ -212,25 +212,25 @@
                                           <div>
                                             <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
                                               <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="TriggerName">
-                                                <template v-for="(event151, event152) in columns">
+                                                <template v-for="(vforEvent, vforEvent2) in columns">
                                                   <template>
-                                                    <span :key="event152">
-                                                      {{ $t(event151.slotName) }}</span>
+                                                    <span :key="vforEvent2">
+                                                      {{ $t(vforEvent.slotName) }}</span>
                                                     </template>
                                                   </template>
-                                                  <template #TriggerType="slotProps">
+                                                  <template #TriggerType="slotScope">
                                                     <div>
-                                                      <template v-if="1==slotProps.text">
+                                                      <template v-if="1==slotScope.text">
                                                         <span>
                                                           {{ " "+$t("alarm.trigger.TriggerLinkType")+" " }}</span>
                                                         </template>
                                                         <template v-else>
-                                                          <template v-if="2==slotProps.text">
+                                                          <template v-if="2==slotScope.text">
                                                             <span>
                                                               {{ " "+$t("alarm.trigger.TriggerAlarmType")+" " }}</span>
                                                             </template>
                                                             <template v-else>
-                                                              <template v-if="3==slotProps.text">
+                                                              <template v-if="3==slotScope.text">
                                                                 <span>
                                                                   {{ " "+$t("alarm.trigger.TriggerLinkAndAlarmType")+" " }}</span>
                                                                 </template>
@@ -240,22 +240,22 @@
                                                             </template>
                                                           </div>
                                                         </template>
-                                                        <template #UpdatedAt="slotProps">
+                                                        <template #UpdatedAt="slotScope">
                                                           <div>
                                                             <span>
-                                                              {{ " "+formatDate(slotProps)+" " }}</span>
+                                                              {{ " "+formatDate(slotScope)+" " }}</span>
                                                             </div>
                                                           </template>
-                                                          <template #action="slotProps">
+                                                          <template #action="slotScope">
                                                             <div>
-                                                              <a type="link" style="cursor: pointer; color: #13C2C2" @click="(event147) => (gotoEditTrigger(slotIndex))">
+                                                              <a type="link" style="cursor: pointer; color: #13C2C2" @click="(clickEvent2) => (gotoEditTrigger(slotData))">
                                                                 <a-icon type="edit">
                                                                 </a-icon>
                                                                 <span style="margin-left: 2px">
                                                                   {{ $t("alarm.trigger.Detail") }}</span>
                                                                 </a>
                                                                 |
-                                                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event149) => (deleteRecord(slotIndex))">
+                                                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData))">
                                                                   <a-icon slot="icon" type="question-circle-o" style="color: red">
                                                                   </a-icon>
                                                                   <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -271,14 +271,11 @@
                                                       </a-card>
 </template>
 
-<script>import * as module_10 from "@/constants/modules/600d.js";
-import * as module_11 from "@/api/services/52ae.js";
-import * as module_12 from "@/constants/modules/3d15.js";
-import * as module_13 from "@/utils/modules/cf45.js";
-import * as module_15 from "@/utils/modules/2877.js";
-import * as __inline_52ae from "@/api/services/52ae.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_d76d from "@/constants/modules/d76d.js";
+<script>import * as monitorApi from "@/api/services/monitorApi.js";
+import * as snmpApi from "@/api/services/snmpApi.js";
+import * as alarmApi from "@/api/services/alarmApi.js";
+import * as dateFormat from "@/utils/modules/dateFormat.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "trigger",
   data: function () {
@@ -360,8 +357,8 @@ export default {
     this._hasBeenActivated = true;
   },
   filters: {
-    formatDate: function (param27) {
-      return module_13.a(param27, "yyyy-MM-dd hh:mm:ss");
+    formatDate: function (value) {
+      return dateFormat.formatDateTimeValue(value, "yyyy-MM-dd hh:mm:ss");
     }
   },
   created: function () {
@@ -370,87 +367,87 @@ export default {
     this.GetTriggerList();
   },
   methods: {
-    onTriggerAlarmSwitchChange: function (param29) {
-      this.TriggerAlarmSwitchStatus = param29;
+    onTriggerAlarmSwitchChange: function (itemValue) {
+      this.TriggerAlarmSwitchStatus = itemValue;
     },
-    onTriggerLinkageSwitch: function (param31) {
-      this.TriggerLinkageSwitchStatus = param31;
+    onTriggerLinkageSwitch: function (currentValue) {
+      this.TriggerLinkageSwitchStatus = currentValue;
     },
-    getDeviceDataModel: function (param33, param34) {
-      var record35 = {
-        muid: param34,
+    getDeviceDataModel: function (fieldValue, entryValue) {
+      var muidRecord = {
+        muid: entryValue,
         type: this.DeviceType
       };
-      param33 == 1 ? this.dataModelList = [] : this.dataLinkModelList = [];
-      var vm36 = this;
-      return this.messageShowLoad = true, module_11.a(record35).then(function (param41) {
-        if (vm36.messageShowLoad = false, param41.data.mibs.length > 0) {
-          for (var record42 = {}, local43 = 0; local43 < param41.data.mibs.length; local43++) {
-            record42.id = local43.toString();
-            record42.name = param41.data.mibs[local43].name;
-            record42.uuid = param41.data.mibs[local43].uuid;
-            param33 == 1 ? vm36.dataModelList.push(record42) : vm36.dataLinkModelList.push(record42);
-            record42 = {};
+      fieldValue == 1 ? this.dataModelList = [] : this.dataLinkModelList = [];
+      var componentInstance = this;
+      return this.messageShowLoad = true, snmpApi.snmpmodelgetmibs2(muidRecord).then(function (response) {
+        if (componentInstance.messageShowLoad = false, response.data.mibs.length > 0) {
+          for (var resultRecord = {}, numericValue = 0; numericValue < response.data.mibs.length; numericValue++) {
+            resultRecord.id = numericValue.toString();
+            resultRecord.name = response.data.mibs[numericValue].name;
+            resultRecord.uuid = response.data.mibs[numericValue].uuid;
+            fieldValue == 1 ? componentInstance.dataModelList.push(resultRecord) : componentInstance.dataLinkModelList.push(resultRecord);
+            resultRecord = {};
           }
         }
       });
     },
-    changeDeviceType: function (param47) {
-      return this.DeviceType = param47, this.dataModelList = [], this.supportDeviceModelList = [], this.isEdit != 1 && this.form.setFieldsValue({
+    changeDeviceType: function (dataValue) {
+      return this.DeviceType = dataValue, this.dataModelList = [], this.supportDeviceModelList = [], this.isEdit != 1 && this.form.setFieldsValue({
         DeviceModel: "",
         DeviceModelData: ""
       }), this.getModelList(1);
     },
-    changeDeviceModel: function (param49) {
+    changeDeviceModel: function (optionValue) {
       return this.dataModelList = [], this.isEdit != 1 && this.form.setFieldsValue({
         DeviceModelData: ""
-      }), this.getDeviceDataModel(1, param49);
+      }), this.getDeviceDataModel(1, optionValue);
     },
-    changeCondition: function (param51) {
-      this.conditionExpress = param51;
+    changeCondition: function (inputValue) {
+      this.conditionExpress = inputValue;
     },
     getSupportDevice: function () {
-      var vm53 = this;
-      module_10.m().then(function (param55) {
-        vm53.supportDeviceList = param55.data.list;
-        vm53.supportLinkDeviceList = param55.data.list;
+      var componentInstance2 = this;
+      monitorApi.supportDevice().then(function (response2) {
+        componentInstance2.supportDeviceList = response2.data.list;
+        componentInstance2.supportLinkDeviceList = response2.data.list;
       });
     },
-    getModelList: function (param57) {
-      var vm58 = this;
-      param57 == 1 ? this.supportDeviceModelList = [] : (param57 == 2 || (this.supportDeviceModelList = []), this.supportLinkDeviceModelList = []);
-      var record59 = {
+    getModelList: function (resultValue) {
+      var componentInstance3 = this;
+      resultValue == 1 ? this.supportDeviceModelList = [] : (resultValue == 2 || (this.supportDeviceModelList = []), this.supportLinkDeviceModelList = []);
+      var entityRecord = {
         type: this.DeviceType
       };
-      return module_11.j(record59).then(function (param63) {
-        var record64 = {};
-        if (null != param63.data.list) {
-          for (var local65 = 0; local65 < param63.data.list.length; local65++) {
-            record64.uuid = param63.data.list[local65].uuid;
-            record64.modelName = param63.data.list[local65].name;
-            param57 == 1 ? vm58.supportDeviceModelList.push(record64) : (param57 == 2 || vm58.supportDeviceModelList.push(record64), vm58.supportLinkDeviceModelList.push(record64));
-            record64 = {};
+      return snmpApi.snmpmodellist(entityRecord).then(function (response3) {
+        var resultRecord2 = {};
+        if (null != response3.data.list) {
+          for (var numericValue2 = 0; numericValue2 < response3.data.list.length; numericValue2++) {
+            resultRecord2.uuid = response3.data.list[numericValue2].uuid;
+            resultRecord2.modelName = response3.data.list[numericValue2].name;
+            resultValue == 1 ? componentInstance3.supportDeviceModelList.push(resultRecord2) : (resultValue == 2 || componentInstance3.supportDeviceModelList.push(resultRecord2), componentInstance3.supportLinkDeviceModelList.push(resultRecord2));
+            resultRecord2 = {};
           }
         }
       });
     },
-    filterOption: function (param69, param70) {
-      return param70.componentOptions.children[0].text.toLowerCase().indexOf(param69.toLowerCase()) >= 0;
+    filterOption: function (toLowerCaseValue, componentOptionsValue) {
+      return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
     },
-    deleteRecord: function (param73) {
-      var record74 = {
-          ID: parseInt(param73.ID),
-          name: param73.TriggerName
+    deleteRecord: function (iDValue) {
+      var iDRecord = {
+          ID: parseInt(iDValue.ID),
+          name: iDValue.TriggerName
         },
-        vm75 = this;
-      module_12.b(record74).then(function (param79) {
-        param79.data.code == 0 ? (vm75.dataSource = vm75.dataSource.filter(function (param81) {
-          return param81.ID !== param73.ID;
-        }), vm75.selectedRows = vm75.selectedRows.filter(function (param83) {
-          return param83.ID !== param73.ID;
-        })) : param79.data.code == 2004 && vm75.$message.error(vm75.$t("dataModel.modelBand"));
+        componentInstance4 = this;
+      alarmApi.alarmTriggerDel(iDRecord).then(function (response4) {
+        response4.data.code == 0 ? (componentInstance4.dataSource = componentInstance4.dataSource.filter(function (item) {
+          return item.ID !== iDValue.ID;
+        }), componentInstance4.selectedRows = componentInstance4.selectedRows.filter(function (item2) {
+          return item2.ID !== iDValue.ID;
+        })) : response4.data.code == 2004 && componentInstance4.$message.error(componentInstance4.$t("dataModel.modelBand"));
       }).catch(function () {
-        vm75.$message.error(vm75.$t("loginPage.serverError"), 3);
+        componentInstance4.$message.error(componentInstance4.$t("loginPage.serverError"), 3);
       });
     },
     ShowAddTrigger: function () {
@@ -472,127 +469,127 @@ export default {
       this.isEdit = false;
     },
     AddTriggerBtn: function () {
-      var vm85 = this;
-      this.TriggerAlarmSwitchStatus != 0 || this.TriggerLinkageSwitchStatus != 0 ? this.form.validateFields(function (param87) {
-        if (!param87) {
-          var record88 = {
-            TriggerName: vm85.form.getFieldValue("TriggerAddName"),
-            TriggerDeviceModelUuid: vm85.form.getFieldValue("DeviceModel"),
-            TriggerModelDataUuid: vm85.form.getFieldValue("DeviceModelData"),
-            TriggerCondition: vm85.form.getFieldValue("TriggerCondition"),
-            TriggerDeviceType: parseInt(vm85.form.getFieldValue("DeviceType")),
-            TriggerXValue: vm85.form.getFieldValue("XValue"),
-            TriggerKeepTime: parseInt(vm85.form.getFieldValue("TriggerKeepTime"))
+      var componentInstance5 = this;
+      this.TriggerAlarmSwitchStatus != 0 || this.TriggerLinkageSwitchStatus != 0 ? this.form.validateFields(function (selectedValue) {
+        if (!selectedValue) {
+          var triggerNameRecord = {
+            TriggerName: componentInstance5.form.getFieldValue("TriggerAddName"),
+            TriggerDeviceModelUuid: componentInstance5.form.getFieldValue("DeviceModel"),
+            TriggerModelDataUuid: componentInstance5.form.getFieldValue("DeviceModelData"),
+            TriggerCondition: componentInstance5.form.getFieldValue("TriggerCondition"),
+            TriggerDeviceType: parseInt(componentInstance5.form.getFieldValue("DeviceType")),
+            TriggerXValue: componentInstance5.form.getFieldValue("XValue"),
+            TriggerKeepTime: parseInt(componentInstance5.form.getFieldValue("TriggerKeepTime"))
           };
-          if ("&&" != record88.TriggerCondition && "||" != record88.TriggerCondition || (record88.TriggerYValue = vm85.form.getFieldValue("YValue")), vm85.TriggerAlarmSwitchStatus && (record88.TriggerAlarmShowText = vm85.form.getFieldValue("TriggerAlarmShowText"), record88.TriggerAlarmHideText = vm85.form.getFieldValue("TriggerAlarmHideText"), record88.TriggerAlarmLevel = parseInt(vm85.form.getFieldValue("AlarmLevel"))), vm85.TriggerLinkageSwitchStatus && (record88.TriggerLinkDeviceType = parseInt(vm85.form.getFieldValue("DeviceType")), record88.TriggerLinkdeviceModelUuid = vm85.form.getFieldValue("DeviceModel"), record88.TriggerLinkModelDataUuid = vm85.form.getFieldValue("DeviceLinkModelData"), record88.TriggerLinkageAlarmValue = vm85.form.getFieldValue("TriggerLinkageAlarmValue"), record88.TriggerLinkageAlarmClearValue = vm85.form.getFieldValue("TriggerLinkageAlarmClearValue")), vm85.TriggerAlarmSwitchStatus == 1 && vm85.TriggerLinkageSwitchStatus == 1) record88.TriggerType = 3;else {
-            if (vm85.TriggerLinkageSwitchStatus) record88.TriggerType = 1;else {
-              if (!vm85.TriggerAlarmSwitchStatus) return void vm85.$message.error(vm85.$t("alarm.trigger.TriggerParamsError"), 3);
-              record88.TriggerType = 2;
+          if ("&&" != triggerNameRecord.TriggerCondition && "||" != triggerNameRecord.TriggerCondition || (triggerNameRecord.TriggerYValue = componentInstance5.form.getFieldValue("YValue")), componentInstance5.TriggerAlarmSwitchStatus && (triggerNameRecord.TriggerAlarmShowText = componentInstance5.form.getFieldValue("TriggerAlarmShowText"), triggerNameRecord.TriggerAlarmHideText = componentInstance5.form.getFieldValue("TriggerAlarmHideText"), triggerNameRecord.TriggerAlarmLevel = parseInt(componentInstance5.form.getFieldValue("AlarmLevel"))), componentInstance5.TriggerLinkageSwitchStatus && (triggerNameRecord.TriggerLinkDeviceType = parseInt(componentInstance5.form.getFieldValue("DeviceType")), triggerNameRecord.TriggerLinkdeviceModelUuid = componentInstance5.form.getFieldValue("DeviceModel"), triggerNameRecord.TriggerLinkModelDataUuid = componentInstance5.form.getFieldValue("DeviceLinkModelData"), triggerNameRecord.TriggerLinkageAlarmValue = componentInstance5.form.getFieldValue("TriggerLinkageAlarmValue"), triggerNameRecord.TriggerLinkageAlarmClearValue = componentInstance5.form.getFieldValue("TriggerLinkageAlarmClearValue")), componentInstance5.TriggerAlarmSwitchStatus == 1 && componentInstance5.TriggerLinkageSwitchStatus == 1) triggerNameRecord.TriggerType = 3;else {
+            if (componentInstance5.TriggerLinkageSwitchStatus) triggerNameRecord.TriggerType = 1;else {
+              if (!componentInstance5.TriggerAlarmSwitchStatus) return void componentInstance5.$message.error(componentInstance5.$t("alarm.trigger.TriggerParamsError"), 3);
+              triggerNameRecord.TriggerType = 2;
             }
           }
-          var local89 = vm85;
-          module_12.a(record88).then(function (param93) {
-            param93.data.code == 0 ? (local89.GetTriggerList(), local89.visible = false, local89.$message.success(local89.$t("alarm.trigger.AddSuccess"), 3)) : param93.data.code == 3001 ? local89.$message.error(local89.$t("alarm.trigger.NameExist"), 3) : param93.data.code == 3004 ? local89.$message.error(local89.$t("alarm.trigger.BangDing"), 3) : local89.$message.error(local89.$t("alarm.trigger.AddFailed"), 3);
+          var localValue = componentInstance5;
+          alarmApi.alarmTriggerAdd(triggerNameRecord).then(function (response5) {
+            response5.data.code == 0 ? (localValue.GetTriggerList(), localValue.visible = false, localValue.$message.success(localValue.$t("alarm.trigger.AddSuccess"), 3)) : response5.data.code == 3001 ? localValue.$message.error(localValue.$t("alarm.trigger.NameExist"), 3) : response5.data.code == 3004 ? localValue.$message.error(localValue.$t("alarm.trigger.BangDing"), 3) : localValue.$message.error(localValue.$t("alarm.trigger.AddFailed"), 3);
           }).catch(function () {
-            local89.$message.error(local89.$t("loginPage.serverError"), 3);
+            localValue.$message.error(localValue.$t("loginPage.serverError"), 3);
           });
         }
       }) : this.$message.error(this.$t("alarm.trigger.TriggerParamsError"), 3);
     },
     EditTriggerBtn: function () {
-      var vm95 = this;
-      this.TriggerAlarmSwitchStatus != 0 || this.TriggerLinkageSwitchStatus != 0 ? this.form.validateFields(function (param97) {
-        if (!param97) {
-          var record98 = {
-            ID: parseInt(vm95.editTriggerID),
-            TriggerName: vm95.form.getFieldValue("TriggerAddName"),
-            TriggerDeviceModelUuid: vm95.form.getFieldValue("DeviceModel"),
-            TriggerModelDataUuid: vm95.form.getFieldValue("DeviceModelData"),
-            TriggerCondition: vm95.form.getFieldValue("TriggerCondition"),
-            TriggerDeviceType: parseInt(vm95.form.getFieldValue("DeviceType")),
-            TriggerXValue: vm95.form.getFieldValue("XValue"),
-            TriggerKeepTime: parseInt(vm95.form.getFieldValue("TriggerKeepTime"))
+      var componentInstance6 = this;
+      this.TriggerAlarmSwitchStatus != 0 || this.TriggerLinkageSwitchStatus != 0 ? this.form.validateFields(function (cellValue) {
+        if (!cellValue) {
+          var iDRecord2 = {
+            ID: parseInt(componentInstance6.editTriggerID),
+            TriggerName: componentInstance6.form.getFieldValue("TriggerAddName"),
+            TriggerDeviceModelUuid: componentInstance6.form.getFieldValue("DeviceModel"),
+            TriggerModelDataUuid: componentInstance6.form.getFieldValue("DeviceModelData"),
+            TriggerCondition: componentInstance6.form.getFieldValue("TriggerCondition"),
+            TriggerDeviceType: parseInt(componentInstance6.form.getFieldValue("DeviceType")),
+            TriggerXValue: componentInstance6.form.getFieldValue("XValue"),
+            TriggerKeepTime: parseInt(componentInstance6.form.getFieldValue("TriggerKeepTime"))
           };
-          "&&" != record98.TriggerCondition && "||" != record98.TriggerCondition || (record98.TriggerYValue = vm95.form.getFieldValue("YValue"));
-          vm95.TriggerAlarmSwitchStatus && (record98.TriggerAlarmShowText = vm95.form.getFieldValue("TriggerAlarmShowText"), record98.TriggerAlarmHideText = vm95.form.getFieldValue("TriggerAlarmHideText"), record98.TriggerAlarmLevel = parseInt(vm95.form.getFieldValue("AlarmLevel")));
-          vm95.TriggerLinkageSwitchStatus && (record98.TriggerLinkDeviceType = parseInt(vm95.form.getFieldValue("DeviceType")), record98.TriggerLinkdeviceModelUuid = vm95.form.getFieldValue("DeviceModel"), record98.TriggerLinkModelDataUuid = vm95.form.getFieldValue("DeviceLinkModelData"), record98.TriggerLinkageAlarmValue = vm95.form.getFieldValue("TriggerLinkageAlarmValue"), record98.TriggerLinkageAlarmClearValue = vm95.form.getFieldValue("TriggerLinkageAlarmClearValue"));
-          vm95.TriggerAlarmSwitchStatus == 1 && vm95.TriggerLinkageSwitchStatus == 1 ? record98.TriggerType = 3 : vm95.TriggerLinkageSwitchStatus ? record98.TriggerType = 1 : vm95.TriggerAlarmSwitchStatus && (record98.TriggerType = 2);
-          var local99 = vm95;
-          module_12.c(record98).then(function (param103) {
-            param103.data.code == 0 ? (local99.GetTriggerList(), local99.visible = false, local99.$message.success(local99.$t("alarm.trigger.EditSuccess"), 3)) : param103.data.code == 3001 ? local99.$message.error(local99.$t("alarm.trigger.NameExist"), 3) : param103.data.code == 3002 ? local99.$message.error(local99.$t("alarm.trigger.AddFailed"), 3) : param103.data.code == 3004 ? local99.$message.error(local99.$t("alarm.trigger.BangDing"), 3) : local99.$message.error(local99.$t("alarm.trigger.AddFailed"), 3);
+          "&&" != iDRecord2.TriggerCondition && "||" != iDRecord2.TriggerCondition || (iDRecord2.TriggerYValue = componentInstance6.form.getFieldValue("YValue"));
+          componentInstance6.TriggerAlarmSwitchStatus && (iDRecord2.TriggerAlarmShowText = componentInstance6.form.getFieldValue("TriggerAlarmShowText"), iDRecord2.TriggerAlarmHideText = componentInstance6.form.getFieldValue("TriggerAlarmHideText"), iDRecord2.TriggerAlarmLevel = parseInt(componentInstance6.form.getFieldValue("AlarmLevel")));
+          componentInstance6.TriggerLinkageSwitchStatus && (iDRecord2.TriggerLinkDeviceType = parseInt(componentInstance6.form.getFieldValue("DeviceType")), iDRecord2.TriggerLinkdeviceModelUuid = componentInstance6.form.getFieldValue("DeviceModel"), iDRecord2.TriggerLinkModelDataUuid = componentInstance6.form.getFieldValue("DeviceLinkModelData"), iDRecord2.TriggerLinkageAlarmValue = componentInstance6.form.getFieldValue("TriggerLinkageAlarmValue"), iDRecord2.TriggerLinkageAlarmClearValue = componentInstance6.form.getFieldValue("TriggerLinkageAlarmClearValue"));
+          componentInstance6.TriggerAlarmSwitchStatus == 1 && componentInstance6.TriggerLinkageSwitchStatus == 1 ? iDRecord2.TriggerType = 3 : componentInstance6.TriggerLinkageSwitchStatus ? iDRecord2.TriggerType = 1 : componentInstance6.TriggerAlarmSwitchStatus && (iDRecord2.TriggerType = 2);
+          var localValue2 = componentInstance6;
+          alarmApi.alarmTriggerEdit(iDRecord2).then(function (response6) {
+            response6.data.code == 0 ? (localValue2.GetTriggerList(), localValue2.visible = false, localValue2.$message.success(localValue2.$t("alarm.trigger.EditSuccess"), 3)) : response6.data.code == 3001 ? localValue2.$message.error(localValue2.$t("alarm.trigger.NameExist"), 3) : response6.data.code == 3002 ? localValue2.$message.error(localValue2.$t("alarm.trigger.AddFailed"), 3) : response6.data.code == 3004 ? localValue2.$message.error(localValue2.$t("alarm.trigger.BangDing"), 3) : localValue2.$message.error(localValue2.$t("alarm.trigger.AddFailed"), 3);
           }).catch(function () {
-            local99.$message.error(local99.$t("loginPage.serverError"), 3);
+            localValue2.$message.error(localValue2.$t("loginPage.serverError"), 3);
           });
         }
       }) : this.$message.error(this.$t("alarm.trigger.TriggerParamsError"), 3);
     },
     GetTriggerList: function () {
-      var vm105 = this;
+      var componentInstance7 = this;
       this.dataSource = [];
       this.messageShowLoad = true;
-      module_12.d().then(function (param107) {
-        vm105.messageShowLoad = false;
-        param107.data.code == 0 && (vm105.dataSource = param107.data.list);
+      alarmApi.getAlarmTriggerList().then(function (response7) {
+        componentInstance7.messageShowLoad = false;
+        response7.data.code == 0 && (componentInstance7.dataSource = response7.data.list);
       }).catch(function () {
-        vm105.messageShowLoad = false;
-        vm105.$message.error(vm105.$t("loginPage.serverError"), 3);
+        componentInstance7.messageShowLoad = false;
+        componentInstance7.$message.error(componentInstance7.$t("loginPage.serverError"), 3);
       });
     },
-    gotoEditTrigger: function (param109) {
-      var vm110 = this;
+    gotoEditTrigger: function (iDValue2) {
+      var componentInstance8 = this;
       this.isEdit = true;
-      this.editTriggerID = param109.ID;
+      this.editTriggerID = iDValue2.ID;
       this.ShowRegisterLoading = true;
-      param109.TriggerType == 3 ? (this.TriggerAlarmSwitchStatus = true, this.TriggerLinkageSwitchStatus = true) : param109.TriggerType == 1 ? (this.TriggerAlarmSwitchStatus = false, this.TriggerLinkageSwitchStatus = true) : param109.TriggerType == 2 && (this.TriggerLinkageSwitchStatus = false, this.TriggerAlarmSwitchStatus = true);
-      this.conditionExpress = param109.TriggerCondition;
+      iDValue2.TriggerType == 3 ? (this.TriggerAlarmSwitchStatus = true, this.TriggerLinkageSwitchStatus = true) : iDValue2.TriggerType == 1 ? (this.TriggerAlarmSwitchStatus = false, this.TriggerLinkageSwitchStatus = true) : iDValue2.TriggerType == 2 && (this.TriggerLinkageSwitchStatus = false, this.TriggerAlarmSwitchStatus = true);
+      this.conditionExpress = iDValue2.TriggerCondition;
       this.visible = true;
-      this.changeDeviceType(param109.TriggerDeviceType).then(function () {
-        return vm110.changeDeviceModel(param109.TriggerDeviceModelUuid);
+      this.changeDeviceType(iDValue2.TriggerDeviceType).then(function () {
+        return componentInstance8.changeDeviceModel(iDValue2.TriggerDeviceModelUuid);
       }).then(function () {
-        vm110.applyEditFormValues(param109);
+        componentInstance8.applyEditFormValues(iDValue2);
       }).catch(function () {
-        vm110.applyEditFormValues(param109);
+        componentInstance8.applyEditFormValues(iDValue2);
       });
     },
-    applyEditFormValues: function (param113) {
+    applyEditFormValues: function (triggerNameValue) {
       this.form.setFieldsValue({
-        TriggerAddName: param113.TriggerName,
-        DeviceType: param113.TriggerDeviceType,
-        DeviceModel: param113.TriggerDeviceModelUuid,
-        DeviceModelData: param113.TriggerModelDataUuid,
-        TriggerCondition: param113.TriggerCondition,
-        XValue: param113.TriggerXValue,
-        TriggerKeepTime: param113.TriggerKeepTime.toString()
+        TriggerAddName: triggerNameValue.TriggerName,
+        DeviceType: triggerNameValue.TriggerDeviceType,
+        DeviceModel: triggerNameValue.TriggerDeviceModelUuid,
+        DeviceModelData: triggerNameValue.TriggerModelDataUuid,
+        TriggerCondition: triggerNameValue.TriggerCondition,
+        XValue: triggerNameValue.TriggerXValue,
+        TriggerKeepTime: triggerNameValue.TriggerKeepTime.toString()
       });
-      "&&" != param113.TriggerCondition && "||" != param113.TriggerCondition || this.form.setFieldsValue({
-        YValue: param113.TriggerYValue
+      "&&" != triggerNameValue.TriggerCondition && "||" != triggerNameValue.TriggerCondition || this.form.setFieldsValue({
+        YValue: triggerNameValue.TriggerYValue
       });
-      param113.TriggerType == 3 ? this.form.setFieldsValue({
+      triggerNameValue.TriggerType == 3 ? this.form.setFieldsValue({
         TriggerAlarmSwitch: true,
         TriggerLinkageSwitch: true,
-        TriggerAlarmShowText: param113.TriggerAlarmShowText,
-        TriggerAlarmHideText: param113.TriggerAlarmHideText,
-        AlarmLevel: param113.TriggerAlarmLevel.toString(),
-        DeviceLinkModelData: param113.TriggerLinkModelDataUuid,
-        TriggerLinkageAlarmValue: param113.TriggerLinkageAlarmValue,
-        TriggerLinkageAlarmClearValue: param113.TriggerLinkageAlarmClearValue
-      }) : param113.TriggerType == 1 ? this.form.setFieldsValue({
+        TriggerAlarmShowText: triggerNameValue.TriggerAlarmShowText,
+        TriggerAlarmHideText: triggerNameValue.TriggerAlarmHideText,
+        AlarmLevel: triggerNameValue.TriggerAlarmLevel.toString(),
+        DeviceLinkModelData: triggerNameValue.TriggerLinkModelDataUuid,
+        TriggerLinkageAlarmValue: triggerNameValue.TriggerLinkageAlarmValue,
+        TriggerLinkageAlarmClearValue: triggerNameValue.TriggerLinkageAlarmClearValue
+      }) : triggerNameValue.TriggerType == 1 ? this.form.setFieldsValue({
         TriggerAlarmSwitch: false,
         TriggerLinkageSwitch: true,
-        DeviceLinkModelData: param113.TriggerLinkModelDataUuid,
-        TriggerLinkageAlarmValue: param113.TriggerLinkageAlarmValue,
-        TriggerLinkageAlarmClearValue: param113.TriggerLinkageAlarmClearValue
-      }) : param113.TriggerType == 2 && this.form.setFieldsValue({
+        DeviceLinkModelData: triggerNameValue.TriggerLinkModelDataUuid,
+        TriggerLinkageAlarmValue: triggerNameValue.TriggerLinkageAlarmValue,
+        TriggerLinkageAlarmClearValue: triggerNameValue.TriggerLinkageAlarmClearValue
+      }) : triggerNameValue.TriggerType == 2 && this.form.setFieldsValue({
         TriggerAlarmSwitch: true,
         TriggerLinkageSwitch: false,
-        TriggerAlarmShowText: param113.TriggerAlarmShowText,
-        TriggerAlarmHideText: param113.TriggerAlarmHideText,
-        AlarmLevel: param113.TriggerAlarmLevel.toString()
+        TriggerAlarmShowText: triggerNameValue.TriggerAlarmShowText,
+        TriggerAlarmHideText: triggerNameValue.TriggerAlarmHideText,
+        AlarmLevel: triggerNameValue.TriggerAlarmLevel.toString()
       });
       this.ShowRegisterLoading = false;
     },
-    afterVisibleChange: function (param115) {
-      param115 || (this.edit = false);
+    afterVisibleChange: function (rowValue) {
+      rowValue || (this.edit = false);
     },
     onClose: function () {
       this.visible = false;

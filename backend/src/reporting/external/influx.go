@@ -25,8 +25,8 @@ func influxURL(addr string) string {
 }
 
 // influxFieldType Influx 字段类型归一化（float/int/bool/string → 类型名）。
-func influxFieldType(v string) string {
-	switch strings.ToLower(strings.TrimSpace(v)) {
+func influxFieldType(text string) string {
+	switch strings.ToLower(strings.TrimSpace(text)) {
 	case "float", "f":
 		return "float"
 	case "int", "i", "integer":
@@ -41,8 +41,8 @@ func influxFieldType(v string) string {
 }
 
 // influxFieldTypeName 字段类型名（Influx 风格）。
-func influxFieldTypeName(t string) string {
-	switch influxFieldType(t) {
+func influxFieldTypeName(text string) string {
+	switch influxFieldType(text) {
 	case "float":
 		return "float"
 	case "int":
@@ -55,13 +55,13 @@ func influxFieldTypeName(t string) string {
 }
 
 // influxSQLIdentifier 标识符转义（双引号包裹，内部转义）。
-func influxSQLIdentifier(s string) string {
-	return "\"" + strings.ReplaceAll(s, "\"", "\\\"") + "\""
+func influxSQLIdentifier(text string) string {
+	return "\"" + strings.ReplaceAll(text, "\"", "\\\"") + "\""
 }
 
 // influxSQLString 字符串值转义（单引号包裹，内部转义）。
-func influxSQLString(s string) string {
-	return "'" + strings.ReplaceAll(strings.ReplaceAll(s, "\\", "\\\\"), "'", "\\'") + "'"
+func influxSQLString(text string) string {
+	return "'" + strings.ReplaceAll(strings.ReplaceAll(text, "\\", "\\\\"), "'", "\\'") + "'"
 }
 
 // influxHTTPClient InfluxDB 1.x/2.x/3.x HTTP 查询客户端。
@@ -91,50 +91,50 @@ func newInfluxClient(addr, token string) *influxHTTPClient {
 }
 
 // influxVersion 版本探测：解析版本串首段。
-func influxVersion(v string) string {
-	parts := strings.SplitN(strings.TrimSpace(v), ".", 2)
+func influxVersion(text string) string {
+	parts := strings.SplitN(strings.TrimSpace(text), ".", 2)
 	return parts[0]
 }
 
-func (c *influxHTTPClient) endpoint(path string) string {
-	base := influxURL(strings.TrimSpace(c.Addr))
+func (influxHTTPClient2 *influxHTTPClient) endpoint(path string) string {
+	base := influxURL(strings.TrimSpace(influxHTTPClient2.Addr))
 	return strings.TrimRight(base, "/") + path
 }
 
-func (c *influxHTTPClient) httpClient() *http.Client {
-	if c.Client != nil {
-		return c.Client
+func (influxHTTPClient2 *influxHTTPClient) httpClient() *http.Client {
+	if influxHTTPClient2.Client != nil {
+		return influxHTTPClient2.Client
 	}
 	return &http.Client{Timeout: 30 * time.Second}
 }
 
 // postV1 执行 InfluxDB 1.x /query 请求并返回结果表列与行。
-func (c *influxHTTPClient) queryV1(q string) ([][]any, error) {
-	if strings.TrimSpace(c.Addr) == "" {
+func (influxHTTPClient2 *influxHTTPClient) queryV1(text string) ([][]any, error) {
+	if strings.TrimSpace(influxHTTPClient2.Addr) == "" {
 		return nil, errors.New("influx: 地址未配置")
 	}
-	if strings.TrimSpace(q) == "" {
+	if strings.TrimSpace(text) == "" {
 		return nil, errors.New("influx: 查询语句为空")
 	}
-	u, err := url.Parse(c.endpoint("/query"))
+	value, err := url.Parse(influxHTTPClient2.endpoint("/query"))
 	if err != nil {
 		return nil, err
 	}
-	params := u.Query()
-	params.Set("q", q)
+	params := value.Query()
+	params.Set("q", text)
 	params.Set("epoch", "ms")
-	if c.DB != "" {
-		params.Set("db", c.DB)
+	if influxHTTPClient2.DB != "" {
+		params.Set("db", influxHTTPClient2.DB)
 	}
-	u.RawQuery = params.Encode()
-	req, err := http.NewRequest(http.MethodGet, u.String(), nil)
+	value.RawQuery = params.Encode()
+	req, err := http.NewRequest(http.MethodGet, value.String(), nil)
 	if err != nil {
 		return nil, err
 	}
-	if c.Token != "" {
-		req.Header.Set("Authorization", "Token "+c.Token)
+	if influxHTTPClient2.Token != "" {
+		req.Header.Set("Authorization", "Token "+influxHTTPClient2.Token)
 	}
-	resp, err := c.httpClient().Do(req)
+	resp, err := influxHTTPClient2.httpClient().Do(req)
 	if err != nil {
 		return nil, err
 	}
@@ -159,11 +159,11 @@ func (c *influxHTTPClient) queryV1(q string) ([][]any, error) {
 		return nil, fmt.Errorf("influx: decode response: %w", err)
 	}
 	var out [][]any
-	for _, r := range doc.Results {
-		if r.Error != "" {
-			return nil, errors.New("influx: " + r.Error)
+	for _, value2 := range doc.Results {
+		if value2.Error != "" {
+			return nil, errors.New("influx: " + value2.Error)
 		}
-		for _, sr := range r.Series {
+		for _, sr := range value2.Series {
 			row := make([]any, 0, len(sr.Columns))
 			for _, col := range sr.Columns {
 				row = append(row, col)
@@ -187,14 +187,14 @@ func RunInfluxQL(client any, query string) ([][]any, error) {
 	if err := ValidateReadOnlySQL(query); err != nil {
 		return nil, err
 	}
-	switch c := client.(type) {
+	switch value := client.(type) {
 	case *influxHTTPClient:
-		if c == nil {
+		if value == nil {
 			return nil, errors.New("influx: 客户端未初始化")
 		}
-		return c.queryV1(query)
+		return value.queryV1(query)
 	case string:
-		return newInfluxClient(c, "").queryV1(query)
+		return newInfluxClient(value, "").queryV1(query)
 	default:
 		return nil, fmt.Errorf("influx: 不支持的客户端类型 %T", client)
 	}
@@ -235,8 +235,8 @@ func listInfluxColumns(client any, measurement string) ([]string, error) {
 	if strings.TrimSpace(measurement) == "" {
 		return nil, errors.New("influx: measurement 必填")
 	}
-	q := "SHOW FIELD KEYS FROM " + influxSQLIdentifier(measurement)
-	rows, err := RunInfluxQL(client, q)
+	value := "SHOW FIELD KEYS FROM " + influxSQLIdentifier(measurement)
+	rows, err := RunInfluxQL(client, value)
 	if err != nil {
 		return nil, err
 	}
@@ -252,16 +252,16 @@ func listInfluxValues(client any, measurement, field string) ([]string, error) {
 	if strings.TrimSpace(measurement) == "" || strings.TrimSpace(field) == "" {
 		return nil, errors.New("influx: measurement 与 field 必填")
 	}
-	q := fmt.Sprintf("SELECT DISTINCT %s FROM %s LIMIT 1000", influxSQLIdentifier(field), influxSQLIdentifier(measurement))
-	rows, err := RunInfluxQL(client, q)
+	text := fmt.Sprintf("SELECT DISTINCT %s FROM %s LIMIT 1000", influxSQLIdentifier(field), influxSQLIdentifier(measurement))
+	rows, err := RunInfluxQL(client, text)
 	if err != nil {
 		return nil, err
 	}
 	vals := columnValues(rows, field)
 	if len(vals) == 0 && len(rows) > 1 {
-		for _, r := range rows[1:] {
-			if len(r) > 1 && r[1] != nil {
-				vals = append(vals, fmt.Sprint(r[1]))
+		for _, value := range rows[1:] {
+			if len(value) > 1 && value[1] != nil {
+				vals = append(vals, fmt.Sprint(value[1]))
 			}
 		}
 	}
@@ -275,8 +275,8 @@ func columnValues(rows [][]any, col string) []string {
 	}
 	header := rows[0]
 	idx := -1
-	for i, h := range header {
-		if strings.EqualFold(fmt.Sprint(h), col) {
+	for i, value := range header {
+		if strings.EqualFold(fmt.Sprint(value), col) {
 			idx = i
 			break
 		}
@@ -286,14 +286,14 @@ func columnValues(rows [][]any, col string) []string {
 	}
 	var out []string
 	seen := map[string]bool{}
-	for _, r := range rows[1:] {
-		if idx >= len(r) || r[idx] == nil {
+	for _, value2 := range rows[1:] {
+		if idx >= len(value2) || value2[idx] == nil {
 			continue
 		}
-		v := strings.TrimSpace(fmt.Sprint(r[idx]))
-		if v != "" && !seen[v] {
-			seen[v] = true
-			out = append(out, v)
+		text := strings.TrimSpace(fmt.Sprint(value2[idx]))
+		if text != "" && !seen[text] {
+			seen[text] = true
+			out = append(out, text)
 		}
 	}
 	return out
@@ -326,16 +326,16 @@ func queryInflux3(client any, flux string) ([][]any, error) {
 	if client == nil {
 		return nil, errors.New("influx: 客户端未初始化")
 	}
-	var c *influxHTTPClient
-	switch t := client.(type) {
+	var influxHTTPClient2 *influxHTTPClient
+	switch value := client.(type) {
 	case *influxHTTPClient:
-		c = t
+		influxHTTPClient2 = value
 	case string:
-		c = newInfluxClient(t, "")
+		influxHTTPClient2 = newInfluxClient(value, "")
 	default:
 		return nil, fmt.Errorf("influx: 不支持的客户端类型 %T", client)
 	}
-	if c == nil || strings.TrimSpace(c.Addr) == "" {
+	if influxHTTPClient2 == nil || strings.TrimSpace(influxHTTPClient2.Addr) == "" {
 		return nil, errors.New("influx: 地址未配置")
 	}
 	payload, _ := json.Marshal(map[string]any{
@@ -344,25 +344,25 @@ func queryInflux3(client any, flux string) ([][]any, error) {
 			"annotations": []string{},
 		},
 	})
-	u, err := url.Parse(c.endpoint("/api/v2/query"))
+	value2, err := url.Parse(influxHTTPClient2.endpoint("/api/v2/query"))
 	if err != nil {
 		return nil, err
 	}
-	params := u.Query()
-	if c.Org != "" {
-		params.Set("org", c.Org)
+	params := value2.Query()
+	if influxHTTPClient2.Org != "" {
+		params.Set("org", influxHTTPClient2.Org)
 	}
-	u.RawQuery = params.Encode()
-	req, err := http.NewRequest(http.MethodPost, u.String(), bytes.NewReader(payload))
+	value2.RawQuery = params.Encode()
+	req, err := http.NewRequest(http.MethodPost, value2.String(), bytes.NewReader(payload))
 	if err != nil {
 		return nil, err
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/csv")
-	if c.Token != "" {
-		req.Header.Set("Authorization", "Token "+c.Token)
+	if influxHTTPClient2.Token != "" {
+		req.Header.Set("Authorization", "Token "+influxHTTPClient2.Token)
 	}
-	resp, err := c.httpClient().Do(req)
+	resp, err := influxHTTPClient2.httpClient().Do(req)
 	if err != nil {
 		return nil, err
 	}
@@ -407,10 +407,10 @@ func testInflux(addr, token string) error {
 	if strings.TrimSpace(addr) == "" {
 		return errors.New("influx: 地址未配置")
 	}
-	c := newInfluxClient(addr, token)
-	client := c.httpClient()
-	for _, p := range []string{"/ping", "/health"} {
-		req, err := http.NewRequest(http.MethodGet, strings.TrimRight(influxURL(addr), "/")+p, nil)
+	value := newInfluxClient(addr, token)
+	client := value.httpClient()
+	for _, value2 := range []string{"/ping", "/health"} {
+		req, err := http.NewRequest(http.MethodGet, strings.TrimRight(influxURL(addr), "/")+value2, nil)
 		if err != nil {
 			continue
 		}

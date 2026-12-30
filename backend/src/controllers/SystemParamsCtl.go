@@ -94,8 +94,8 @@ func setSystemTimeZone(timezone string) error {
 	}
 	// 尽力写入 systimeconfig.conf（文件不存在时跳过）
 	path := filepath.Join("conf", "systimeconfig.conf")
-	if b, err := os.ReadFile(path); err == nil {
-		_ = os.WriteFile(path, []byte(strings.ReplaceAll(string(b), "timezone=", "timezone="+timezone)), 0o644)
+	if content, err := os.ReadFile(path); err == nil {
+		_ = os.WriteFile(path, []byte(strings.ReplaceAll(string(content), "timezone=", "timezone="+timezone)), 0o644)
 	}
 	return nil
 }

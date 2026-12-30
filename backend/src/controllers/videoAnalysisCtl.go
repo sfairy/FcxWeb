@@ -18,31 +18,31 @@ import (
 // ==================== 内部辅助 ====================
 
 // videoOK 输出成功响应
-func (c *VideoController) videoOK(data interface{}) {
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": data}
-	c.ServeJSON()
+func (videoController *VideoController) videoOK(data interface{}) {
+	videoController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": data}
+	videoController.ServeJSON()
 }
 
 // videoFail 输出失败响应
-func (c *VideoController) videoFail(err error) {
+func (videoController *VideoController) videoFail(err error) {
 	msg := "ok"
 	if err != nil {
 		msg = err.Error()
 	}
-	c.Data["json"] = map[string]interface{}{"code": 1, "msg": msg}
-	c.ServeJSON()
+	videoController.Data["json"] = map[string]interface{}{"code": 1, "msg": msg}
+	videoController.ServeJSON()
 }
 
 // videoBody 解析 JSON 请求体
-func (c *VideoController) videoBody(v interface{}) error {
-	if len(c.Ctx.Input.RequestBody) == 0 {
+func (videoController *VideoController) videoBody(value interface{}) error {
+	if len(videoController.Ctx.Input.RequestBody) == 0 {
 		return errors.New("empty request body")
 	}
-	return json.Unmarshal(c.Ctx.Input.RequestBody, v)
+	return json.Unmarshal(videoController.Ctx.Input.RequestBody, value)
 }
 
 // videoUUID 生成视频通道 uuid
-func (c *VideoController) videoUUID(uuid string) string {
+func (videoController *VideoController) videoUUID(uuid string) string {
 	if uuid == "" {
 		return models.RandString(16)
 	}
@@ -50,21 +50,21 @@ func (c *VideoController) videoUUID(uuid string) string {
 }
 
 // videoFind 按 id 或 uuid 定位视频通道
-func (c *VideoController) videoFind(id, uuid string) (*models.ProjectVideoList, error) {
+func (videoController *VideoController) videoFind(id, uuid string) (*models.ProjectVideoList, error) {
 	if id != "" {
-		n, err := strconv.ParseUint(id, 10, 64)
+		number, err := strconv.ParseUint(id, 10, 64)
 		if err == nil {
-			return models.GetProjectVideoList(uint(n))
+			return models.GetProjectVideoList(uint(number))
 		}
 	}
 	if uuid != "" {
-		list, err := models.GetAllVideoList(c.GetString("project_uuid"))
+		list, err := models.GetAllVideoList(videoController.GetString("project_uuid"))
 		if err != nil {
 			return nil, err
 		}
-		for _, v := range list {
-			if v.Uuid == uuid {
-				return v, nil
+		for _, value := range list {
+			if value.Uuid == uuid {
+				return value, nil
 			}
 		}
 	}
@@ -72,7 +72,7 @@ func (c *VideoController) videoFind(id, uuid string) (*models.ProjectVideoList, 
 }
 
 // videoRecordRoot 录像/抓拍根目录（与 videoServer 配置一致）
-func (c *VideoController) videoRecordRoot() string {
+func (videoController *VideoController) videoRecordRoot() string {
 	if root := videoServer.Config().RecordRoot; root != "" {
 		return root
 	}
@@ -80,7 +80,7 @@ func (c *VideoController) videoRecordRoot() string {
 }
 
 // videoStreamURL 按格式返回对外播放地址（与 videoServer 内部规则一致）
-func (c *VideoController) videoStreamURL(uuid, format string) string {
+func (videoController *VideoController) videoStreamURL(uuid, format string) string {
 	cfg := videoServer.Config()
 	port := cfg.GetWebRTCPortMin()
 	if port == 0 {
@@ -99,22 +99,22 @@ func (c *VideoController) videoStreamURL(uuid, format string) string {
 }
 
 // videoSnapTree 将目录中的抓拍图片按日期前缀分组
-func (c *VideoController) videoSnapTree(root string) map[string][]string {
+func (videoController *VideoController) videoSnapTree(root string) map[string][]string {
 	tree := make(map[string][]string)
 	entries, err := os.ReadDir(root)
 	if err != nil {
 		return tree
 	}
-	for _, e := range entries {
-		if e.IsDir() {
+	for _, value := range entries {
+		if value.IsDir() {
 			continue
 		}
-		ext := strings.ToLower(filepath.Ext(e.Name()))
+		ext := strings.ToLower(filepath.Ext(value.Name()))
 		if ext != ".jpg" && ext != ".jpeg" && ext != ".png" {
 			continue
 		}
-		stamp := strings.SplitN(e.Name(), "-", 2)[0]
-		tree[stamp] = append(tree[stamp], e.Name())
+		stamp := strings.SplitN(value.Name(), "-", 2)[0]
+		tree[stamp] = append(tree[stamp], value.Name())
 	}
 	return tree
 }
@@ -126,9 +126,9 @@ func videoDirEntries(root string) []string {
 		return nil
 	}
 	out := make([]string, 0, len(entries))
-	for _, e := range entries {
-		if e.IsDir() {
-			out = append(out, e.Name())
+	for _, value := range entries {
+		if value.IsDir() {
+			out = append(out, value.Name())
 		}
 	}
 	return out
@@ -137,15 +137,15 @@ func videoDirEntries(root string) []string {
 // ==================== AI 模型管理 ====================
 
 // AIModelList 查询 AI 分析模型列表
-func (c *VideoController) AIModelList() {
-	c.videoOK(videoServer.ReadAnalysisConfig())
+func (videoController *VideoController) AIModelList() {
+	videoController.videoOK(videoServer.ReadAnalysisConfig())
 }
 
 // AIModelSettings 覆盖保存 AI 分析模型配置
-func (c *VideoController) AIModelSettings() {
+func (videoController *VideoController) AIModelSettings() {
 	var items []videoServer.AnalysisModelItem
-	if err := c.videoBody(&items); err != nil {
-		c.videoFail(err)
+	if err := videoController.videoBody(&items); err != nil {
+		videoController.videoFail(err)
 		return
 	}
 	for i := range items {
@@ -155,18 +155,18 @@ func (c *VideoController) AIModelSettings() {
 		items[i].Engine = videoanalysis.NormalizeEngine(items[i].Engine)
 	}
 	if err := videoServer.UpdateAnalysisConfig(items); err != nil {
-		c.videoFail(err)
+		videoController.videoFail(err)
 		return
 	}
-	c.videoOK(items)
+	videoController.videoOK(items)
 }
 
 // AIModelEnable 启用/禁用 AI 分析模型
-func (c *VideoController) AIModelEnable() {
-	uuid := c.GetString("uuid")
-	enabled, _ := c.GetBool("enabled", true)
+func (videoController *VideoController) AIModelEnable() {
+	uuid := videoController.GetString("uuid")
+	enabled, _ := videoController.GetBool("enabled", true)
 	if uuid == "" {
-		c.videoFail(errors.New("uuid required"))
+		videoController.videoFail(errors.New("uuid required"))
 		return
 	}
 	items := videoServer.ReadAnalysisConfig()
@@ -178,21 +178,21 @@ func (c *VideoController) AIModelEnable() {
 		}
 	}
 	if !found {
-		c.videoFail(errors.New("model not found"))
+		videoController.videoFail(errors.New("model not found"))
 		return
 	}
 	if err := videoServer.UpdateAnalysisConfig(items); err != nil {
-		c.videoFail(err)
+		videoController.videoFail(err)
 		return
 	}
-	c.videoOK(nil)
+	videoController.videoOK(nil)
 }
 
 // AIModelDelete 删除 AI 分析模型配置项
-func (c *VideoController) AIModelDelete() {
-	uuid := c.GetString("uuid")
+func (videoController *VideoController) AIModelDelete() {
+	uuid := videoController.GetString("uuid")
 	if uuid == "" {
-		c.videoFail(errors.New("uuid required"))
+		videoController.videoFail(errors.New("uuid required"))
 		return
 	}
 	items := videoServer.ReadAnalysisConfig()
@@ -206,36 +206,36 @@ func (c *VideoController) AIModelDelete() {
 		out = append(out, it)
 	}
 	if !found {
-		c.videoFail(errors.New("model not found"))
+		videoController.videoFail(errors.New("model not found"))
 		return
 	}
 	if err := videoServer.UpdateAnalysisConfig(out); err != nil {
-		c.videoFail(err)
+		videoController.videoFail(err)
 		return
 	}
-	c.videoOK(nil)
+	videoController.videoOK(nil)
 }
 
 // AIModelUpload 上传 AI 模型文件到分析模型目录
-func (c *VideoController) AIModelUpload() {
-	file, header, err := c.GetFile("file")
+func (videoController *VideoController) AIModelUpload() {
+	file, header, err := videoController.GetFile("file")
 	if err != nil {
-		c.videoFail(err)
+		videoController.videoFail(err)
 		return
 	}
 	defer file.Close()
 	dir := filepath.Join("data", "tpl", "analysis")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
-		c.videoFail(err)
+		videoController.videoFail(err)
 		return
 	}
 	name := filepath.Base(header.Filename)
 	path := filepath.Join(dir, name)
-	if err := c.SaveToFile(header.Filename, path); err != nil {
-		c.videoFail(err)
+	if err := videoController.SaveToFile(header.Filename, path); err != nil {
+		videoController.videoFail(err)
 		return
 	}
-	c.videoOK(map[string]interface{}{"name": name, "path": path})
+	videoController.videoOK(map[string]interface{}{"name": name, "path": path})
 }
 
 // ==================== 通道管理（RTSP / 本地摄像头） ====================
@@ -243,25 +243,25 @@ func (c *VideoController) AIModelUpload() {
 // ==================== 直播 / 回放 / 状态 ====================
 
 // SetVideoAnalysisModels 设置视频通道关联的分析模型
-func (c *VideoController) SetVideoAnalysisModels() {
+func (videoController *VideoController) SetVideoAnalysisModels() {
 	var body struct {
 		Models []string `json:"models"`
 	}
-	if err := c.videoBody(&body); err != nil {
-		c.videoFail(err)
+	if err := videoController.videoBody(&body); err != nil {
+		videoController.videoFail(err)
 		return
 	}
-	v, err := c.videoFind(c.GetString("id"), c.GetString("uuid"))
+	value, err := videoController.videoFind(videoController.GetString("id"), videoController.GetString("uuid"))
 	if err != nil {
-		c.videoFail(err)
+		videoController.videoFail(err)
 		return
 	}
-	v.AnalysisModels = strings.Join(body.Models, ",")
-	if err := models.VideoUpdate(v); err != nil {
-		c.videoFail(err)
+	value.AnalysisModels = strings.Join(body.Models, ",")
+	if err := models.VideoUpdate(value); err != nil {
+		videoController.videoFail(err)
 		return
 	}
-	c.videoOK(v)
+	videoController.videoOK(value)
 }
 
 // ==================== GB28181 ====================

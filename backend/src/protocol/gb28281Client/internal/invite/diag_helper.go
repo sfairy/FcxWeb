@@ -28,8 +28,8 @@ var annexBStartCode = []byte{0x00, 0x00, 0x00, 0x01}
 var ErrNoNAL = errors.New("invite: no nal units")
 
 // h264NALType 返回 Annex-B NAL 头字节中的类型（H.264 低 5 位）。
-func h264NALType(b byte) byte {
-	return b & 0x1F
+func h264NALType(data byte) byte {
+	return data & 0x1F
 }
 
 // nalStats 为一段码流的 NAL 统计结果。
@@ -42,31 +42,31 @@ type nalStats struct {
 
 // h264NALSummary 统计一段码流中的 SPS/PPS/IDR 数量，用于码流健康判断。
 func h264NALSummary(stream []byte) (sps, pps, idr, total int) {
-	s := summarizeNAL(stream)
-	return s.SPS, s.PPS, s.IDR, s.Total
+	value := summarizeNAL(stream)
+	return value.SPS, value.PPS, value.IDR, value.Total
 }
 
 // summarizeNAL 统计一段 Annex-B 码流中的 NAL 分布。
 func summarizeNAL(stream []byte) nalStats {
-	var s nalStats
+	var nalStats2 nalStats
 	offs := findNALOffsets(stream)
 	for _, off := range offs {
-		s.Total++
+		nalStats2.Total++
 		nal := stream[off:]
 		if len(nal) == 0 {
 			continue
 		}
-		h := nal[0]
+		item := nal[0]
 		switch {
-		case h == nalTypeSPS:
-			s.SPS++
-		case h == nalTypePPS:
-			s.PPS++
-		case h&0x1F == nalTypeIDR && h < 0x80:
-			s.IDR++
+		case item == nalTypeSPS:
+			nalStats2.SPS++
+		case item == nalTypePPS:
+			nalStats2.PPS++
+		case item&0x1F == nalTypeIDR && item < 0x80:
+			nalStats2.IDR++
 		}
 	}
-	return s
+	return nalStats2
 }
 
 // findNALOffsets 返回所有起始码后的负载偏移。
@@ -110,13 +110,13 @@ func annexBParameterSets(stream []byte) (sps, pps [][]byte) {
 		if off >= len(stream) {
 			continue
 		}
-		h := stream[off]
+		item := stream[off]
 		end := off + 1
 		for end < len(stream) && !(stream[end] == 0 && end+2 < len(stream) && stream[end+1] == 0 && stream[end+2] == 1) {
 			end++
 		}
 		nal := append([]byte(nil), stream[off:end]...)
-		switch h & 0x1F {
+		switch item & 0x1F {
 		case nalTypeSPS:
 			sps = append(sps, nal)
 		case nalTypePPS:
@@ -130,45 +130,45 @@ func annexBParameterSets(stream []byte) (sps, pps [][]byte) {
 func liveParameterSets(stream []byte) []byte {
 	sps, pps := annexBParameterSets(stream)
 	var out []byte
-	for _, s := range sps {
-		out = append(out, s...)
+	for _, value := range sps {
+		out = append(out, value...)
 	}
-	for _, p := range pps {
-		out = append(out, p...)
+	for _, value2 := range pps {
+		out = append(out, value2...)
 	}
 	return out
 }
 
 // ssrcWithText 由文本生成稳定的 SSRC（FNV-1a）。
-func ssrcWithText(s string) uint32 {
+func ssrcWithText(text string) uint32 {
 	const (
 		offset = 2166136261
 		prime  = 16777619
 	)
-	h := uint32(offset)
-	for i := 0; i < len(s); i++ {
-		h ^= uint32(s[i])
-		h *= prime
+	value := uint32(offset)
+	for i := 0; i < len(text); i++ {
+		value ^= uint32(text[i])
+		value *= prime
 	}
-	if h == 0 {
-		h = 1
+	if value == 0 {
+		value = 1
 	}
-	return h
+	return value
 }
 
 // sdpBrief 生成 SDP 摘要（媒体行 + y= + 方向），用于日志。
 func sdpBrief(sdp string) string {
 	tracks := parseTracks(sdp)
 	parts := make([]string, 0, 4)
-	for _, t := range tracks {
-		parts = append(parts, t.Media+":"+strconv.Itoa(t.Port)+":"+strconv.Itoa(int(t.RTPMap)))
+	for _, value := range tracks {
+		parts = append(parts, value.Media+":"+strconv.Itoa(value.Port)+":"+strconv.Itoa(int(value.RTPMap)))
 	}
-	if y := parseSDPY(sdp); y != "" {
-		parts = append(parts, "y="+y)
+	if value2 := parseSDPY(sdp); value2 != "" {
+		parts = append(parts, "y="+value2)
 	}
 	parts = append(parts, parseSDPDirection(sdp))
-	if t := parseSDPTime(sdp); !t.Start.IsZero() {
-		parts = append(parts, t.Start.Format(time.RFC3339))
+	if value3 := parseSDPTime(sdp); !value3.Start.IsZero() {
+		parts = append(parts, value3.Start.Format(time.RFC3339))
 	}
 	return strings.Join(parts, " ")
 }
@@ -177,7 +177,7 @@ func sdpBrief(sdp string) string {
 func parseTracks(sdp string) []sdpTrack { return parseSDPTracks(sdp) }
 
 // tagOf 从 SIP 头（From/To）中取 tag 参数。
-func tagOf(h string) string { return sipTag(h) }
+func tagOf(text string) string { return sipTag(text) }
 
 // localSSRC 由本地 IP 与设备号生成 SSRC。
 func localSSRC(localIP, deviceID string) uint32 { return ssrcWithText(localIP + ":" + deviceID) }
@@ -200,15 +200,15 @@ func parseDownloadSDP(sdp string) downloadSDPInfo {
 
 // parseDownloadSpeed 解析 a=downloadspeed= 行（单位 Mbps），缺省 1。
 func parseDownloadSpeed(sdp string) float64 {
-	v, ok := sdpAttr(sdp, "downloadspeed")
+	value, ok := sdpAttr(sdp, "downloadspeed")
 	if !ok {
 		return 1
 	}
-	f, err := strconv.ParseFloat(strings.TrimSpace(v), 64)
-	if err != nil || f <= 0 {
+	number, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	if err != nil || number <= 0 {
 		return 1
 	}
-	return f
+	return number
 }
 
 // parsePlaybackSDP 解析回放 SDP，返回国标码与起止时间。
@@ -218,15 +218,15 @@ func parsePlaybackSDP(sdp string) (channel string, start, stop time.Time) {
 
 // parsePlaybackTime 解析 SDP t= 行的起止时间。
 func parsePlaybackTime(sdp string) (start, stop time.Time) {
-	t := parseSDPTime(sdp)
-	return t.Start, t.Stop
+	value := parseSDPTime(sdp)
+	return value.Start, value.Stop
 }
 
 // parseTalkSDP 解析语音广播 SDP，返回国标码与端口。
 func parseTalkSDP(sdp string) (channel string, port int) {
-	for _, t := range parseSDPTracks(sdp) {
-		if t.Media == "audio" {
-			return parseSDPY(sdp), t.Port
+	for _, value := range parseSDPTracks(sdp) {
+		if value.Media == "audio" {
+			return parseSDPY(sdp), value.Port
 		}
 	}
 	return parseSDPY(sdp), 0
@@ -239,11 +239,11 @@ func pickRecordFile(files []string, at time.Time) string {
 	}
 	best := files[0]
 	bestDiff := absDuration(at.Sub(time.Unix(0, 0)))
-	for _, f := range files[1:] {
-		if ts := parseFileNameTime(f); !ts.IsZero() {
-			if d := absDuration(at.Sub(ts)); d < bestDiff {
-				bestDiff = d
-				best = f
+	for _, value := range files[1:] {
+		if ts := parseFileNameTime(value); !ts.IsZero() {
+			if value2 := absDuration(at.Sub(ts)); value2 < bestDiff {
+				bestDiff = value2
+				best = value
 			}
 		}
 	}
@@ -257,40 +257,40 @@ func parseFileNameTime(name string) time.Time {
 		base = base[i+1:]
 	}
 	for i := 0; i+14 <= len(base); i++ {
-		s := base[i : i+14]
-		if !isAllDigits(s) {
+		items := base[i : i+14]
+		if !isAllDigits(items) {
 			continue
 		}
-		if t, err := time.ParseInLocation("20060102150405", s, time.Local); err == nil {
-			return t
+		if timestamp, err := time.ParseInLocation("20060102150405", items, time.Local); err == nil {
+			return timestamp
 		}
 	}
 	return time.Time{}
 }
 
 // isAllDigits 判断字符串是否全为数字。
-func isAllDigits(s string) bool {
-	for i := 0; i < len(s); i++ {
-		if s[i] < '0' || s[i] > '9' {
+func isAllDigits(text string) bool {
+	for i := 0; i < len(text); i++ {
+		if text[i] < '0' || text[i] > '9' {
 			return false
 		}
 	}
-	return len(s) > 0
+	return len(text) > 0
 }
 
 // absDuration 返回时长的绝对值。
-func absDuration(d time.Duration) time.Duration {
-	if d < 0 {
-		return -d
+func absDuration(duration time.Duration) time.Duration {
+	if duration < 0 {
+		return -duration
 	}
-	return d
+	return duration
 }
 
 // randomFromStartEnd 在 [start, stop) 内取一个时间，stop 不晚于 start 时返回 start。
-func randomFromStartEnd(start, stop time.Time, r *rand.Rand) time.Time {
+func randomFromStartEnd(start, stop time.Time, rand2 *rand.Rand) time.Time {
 	if !stop.After(start) {
 		return start
 	}
 	span := stop.Sub(start)
-	return start.Add(time.Duration(r.Int63n(int64(span))))
+	return start.Add(time.Duration(rand2.Int63n(int64(span))))
 }

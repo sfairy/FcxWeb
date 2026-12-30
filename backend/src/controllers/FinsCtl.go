@@ -21,17 +21,17 @@ var finsImportColumns = []string{
 // normalizeFinsImportHeader 归一化表头：去 BOM/空白，未知列忽略
 func normalizeFinsImportHeader(row []string) []string {
 	out := make([]string, len(row))
-	for i, c := range row {
-		c = strings.TrimSpace(strings.TrimPrefix(c, "\ufeff"))
-		out[i] = c
+	for i, value := range row {
+		value = strings.TrimSpace(strings.TrimPrefix(value, "\ufeff"))
+		out[i] = value
 	}
 	return out
 }
 
 // finsImportRowHasData 判断一行是否含有效数据（全空行跳过）
 func finsImportRowHasData(row []string) bool {
-	for _, c := range row {
-		if strings.TrimSpace(c) != "" {
+	for _, value := range row {
+		if strings.TrimSpace(value) != "" {
 			return true
 		}
 	}
@@ -40,8 +40,8 @@ func finsImportRowHasData(row []string) bool {
 
 // finsImportCell 按列名取单元格值（越界返回空串）
 func finsImportCell(row []string, col string) string {
-	for i, h := range finsImportColumns {
-		if h == col && i < len(row) {
+	for i, value := range finsImportColumns {
+		if value == col && i < len(row) {
 			return strings.TrimSpace(row[i])
 		}
 	}
@@ -50,14 +50,14 @@ func finsImportCell(row []string, col string) string {
 
 // finsImportInt 解析整型单元格（空/非法返回 0）
 func finsImportInt(row []string, col string) int {
-	v, _ := strconv.Atoi(finsImportCell(row, col))
-	return v
+	number, _ := strconv.Atoi(finsImportCell(row, col))
+	return number
 }
 
 // finsImportDataType 归一化数据类型单元格为模型 Type 字段值
 func finsImportDataType(row []string) string {
-	t := strings.ToLower(finsImportCell(row, "数据类型"))
-	switch t {
+	text := strings.ToLower(finsImportCell(row, "数据类型"))
+	switch text {
 	case "bool", "位":
 		return "bool"
 	case "int", "short", "ushort", "int16", "uint16", "dint", " dword":
@@ -77,7 +77,7 @@ func parseFinsImportRow(row []string, auth, muid string) (*models.FinsDevicesDat
 	if name == "" {
 		return nil, errors.New("名称为空")
 	}
-	m := &models.FinsDevicesDataModel{
+	finsDevicesDataModel := &models.FinsDevicesDataModel{
 		Name:                 name,
 		Area:                 finsImportCell(row, "区域"),
 		EmBank:               finsImportInt(row, "CIO"),
@@ -93,24 +93,24 @@ func parseFinsImportRow(row []string, auth, muid string) (*models.FinsDevicesDat
 		Description:          finsImportCell(row, "描述"),
 	}
 	if wo := finsImportCell(row, "字序"); wo != "" {
-		m.WordOrder = wo
+		finsDevicesDataModel.WordOrder = wo
 	}
 	if bp := finsImportCell(row, "字节位置"); bp != "" {
-		m.BytePosition = bp
+		finsDevicesDataModel.BytePosition = bp
 	}
-	if m.WordCount == 0 {
-		m.WordCount = 1
+	if finsDevicesDataModel.WordCount == 0 {
+		finsDevicesDataModel.WordCount = 1
 	}
-	return m, nil
+	return finsDevicesDataModel, nil
 }
 
 // readFinsImport 解析上传的 Fins 导入文件（CSV），返回点位模型列表
 func readFinsImport(data []byte, auth, muid string) ([]*models.FinsDevicesDataModel, []string) {
 	modelsList := make([]*models.FinsDevicesDataModel, 0)
 	warnings := make([]string, 0)
-	r := csv.NewReader(strings.NewReader(string(data)))
-	r.FieldsPerRecord = -1
-	records, err := r.ReadAll()
+	value := csv.NewReader(strings.NewReader(string(data)))
+	value.FieldsPerRecord = -1
+	records, err := value.ReadAll()
 	if err != nil {
 		warnings = append(warnings, "CSV 解析失败: "+err.Error())
 		return modelsList, warnings
@@ -122,12 +122,12 @@ func readFinsImport(data []byte, auth, muid string) ([]*models.FinsDevicesDataMo
 		if !finsImportRowHasData(row) {
 			continue
 		}
-		m, err := parseFinsImportRow(normalizeFinsImportHeader(row), auth, muid)
+		value2, err := parseFinsImportRow(normalizeFinsImportHeader(row), auth, muid)
 		if err != nil {
 			warnings = append(warnings, fmt.Sprintf("第 %d 行: %v", idx+1, err))
 			continue
 		}
-		modelsList = append(modelsList, m)
+		modelsList = append(modelsList, value2)
 	}
 	return modelsList, warnings
 }
@@ -151,26 +151,26 @@ func finsPackageRealDataAuth(auth string) string {
 }
 
 // validateFinsPackageRealData 校验 Fins 实时数据行：地址/字数/类型合法性
-func validateFinsPackageRealData(m *models.FinsDevicesDataModel) error {
-	if m == nil {
+func validateFinsPackageRealData(finsDevicesDataModel *models.FinsDevicesDataModel) error {
+	if finsDevicesDataModel == nil {
 		return errors.New("点位为空")
 	}
-	if m.Name == "" {
+	if finsDevicesDataModel.Name == "" {
 		return errors.New("名称为空")
 	}
-	if m.Address < 0 || m.Address > 65535 {
+	if finsDevicesDataModel.Address < 0 || finsDevicesDataModel.Address > 65535 {
 		return errors.New("地址越界")
 	}
-	if m.WordCount < 1 || m.WordCount > 100 {
+	if finsDevicesDataModel.WordCount < 1 || finsDevicesDataModel.WordCount > 100 {
 		return errors.New("字数非法")
 	}
-	if m.Bit < 0 || m.Bit > 15 {
+	if finsDevicesDataModel.Bit < 0 || finsDevicesDataModel.Bit > 15 {
 		return errors.New("位非法")
 	}
-	switch m.Type {
+	switch finsDevicesDataModel.Type {
 	case "bool", "int", "float", "string":
 	default:
-		return errors.New("未知数据类型: " + m.Type)
+		return errors.New("未知数据类型: " + finsDevicesDataModel.Type)
 	}
 	return nil
 }

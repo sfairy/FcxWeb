@@ -57,12 +57,12 @@ func SyncDevicesDataToMemory() {
 	}
 	cache.mu.Lock()
 	devMap := make(map[string]*models.DevicesModel, len(devices))
-	for _, d := range devices {
-		devMap[d.Uuid] = d
+	for _, value := range devices {
+		devMap[value.Uuid] = value
 	}
 	pointMap := make(map[string]*models.DeviceRealData, len(points))
-	for _, p := range points {
-		pointMap[p.Uuid] = p
+	for _, value2 := range points {
+		pointMap[value2.Uuid] = value2
 	}
 	cache.devices = devMap
 	cache.points = pointMap
@@ -75,8 +75,8 @@ func CachedDevices() map[string]*models.DevicesModel {
 	cache.mu.RLock()
 	defer cache.mu.RUnlock()
 	out := make(map[string]*models.DevicesModel, len(cache.devices))
-	for k, v := range cache.devices {
-		out[k] = v
+	for key, value := range cache.devices {
+		out[key] = value
 	}
 	return out
 }
@@ -86,8 +86,8 @@ func CachedPoints() map[string]*models.DeviceRealData {
 	cache.mu.RLock()
 	defer cache.mu.RUnlock()
 	out := make(map[string]*models.DeviceRealData, len(cache.points))
-	for k, v := range cache.points {
-		out[k] = v
+	for key, value := range cache.points {
+		out[key] = value
 	}
 	return out
 }

@@ -1,38 +1,38 @@
 <template>
 <a-card>
   <a-space class="operator">
-    <a-button type="primary" icon="plus" @click="(event191) => { addVisible=true,isEdit=false; }">
+    <a-button type="primary" icon="plus" @click="(clickEvent) => { addVisible=true,isEdit=false; }">
       {{ $t("dataModel.newModel") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(event193) => (refresh())">
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent2) => (refresh())">
         {{ $t("dataModel.refModel") }}</a-button>
       </a-space>
       <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
         <a-table rowKey="TaskName" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(event221, event222) in columns">
+          <template v-for="(vforEvent, vforEvent2) in columns">
             <template>
-              <span :key="event222">
-                {{ $t(event221.slotName) }}</span>
+              <span :key="vforEvent2">
+                {{ $t(vforEvent.slotName) }}</span>
               </template>
             </template>
-            <template #CronExpression="slotProps">
+            <template #CronExpression="slotScope">
               <div>
-                <template v-if="1==slotIndex.TaskType">
+                <template v-if="1==slotData.TaskType">
                   <div>
-                    {{ " "+slotProps+" " }}</div>
+                    {{ " "+slotScope+" " }}</div>
                   </template>
                   <template v-else>
                     <div>
-                      {{ " "+TaskPlanFilters(slotProps,that)+" " }}</div>
+                      {{ " "+TaskPlanFilters(slotScope,that)+" " }}</div>
                     </template>
                   </div>
                 </template>
-                <template #ExecPrvTime="slotProps">
+                <template #ExecPrvTime="slotScope">
                   <div>
-                    {{ " "+formatDate(slotProps)+" " }}</div>
+                    {{ " "+formatDate(slotScope)+" " }}</div>
                   </template>
-                  <template #TaskStatus="slotProps">
+                  <template #TaskStatus="slotScope">
                     <div>
-                      <a-switch :checked="0!=slotProps" @change="(event205) => (onChangeStatus(event205,slotIndex))">
+                      <a-switch :checked="0!=slotScope" @change="(changeEvent) => (onChangeStatus(changeEvent,slotData))">
                         <a-icon slot="checkedChildren" type="check">
                         </a-icon>
                         <a-icon slot="unCheckedChildren" type="close">
@@ -40,26 +40,26 @@
                       </a-switch>
                     </div>
                   </template>
-                  <template #TaskContent="slotProps">
+                  <template #TaskContent="slotScope">
                     <div>
-                      <template v-for="(event209, event210) in supportTaskList">
-                        <template v-if="event209.value==slotProps">
-                          <span :key="event210" class="highlight">
-                            {{ " "+$t(event209.name)+" " }}</span>
+                      <template v-for="(vforEvent3, vforEvent4) in supportTaskList">
+                        <template v-if="vforEvent3.value==slotScope">
+                          <span :key="vforEvent4" class="highlight">
+                            {{ " "+$t(vforEvent3.name)+" " }}</span>
                           </template>
                           <template v-else>
                           </template>
                         </template>
                       </div>
                     </template>
-                    <template #action="slotProps">
+                    <template #action="slotScope">
                       <div>
-                        <a style="color: #13C2C2" @click="(event217) => (GoToEdit(slotIndex))">
+                        <a style="color: #13C2C2" @click="(clickEvent3) => (GoToEdit(slotData))">
                           <a-icon type="edit">
                           </a-icon>
                           {{ $t("dataModel.modelDetail") }}</a>
                           |
-                          <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event219) => (deleteRecord(slotIndex.TaskUuid))">
+                          <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData.TaskUuid))">
                             <a-icon slot="icon" type="question-circle-o" style="color: red">
                             </a-icon>
                             <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -127,8 +127,8 @@
                             <a-row gutter="16">
                               <a-button type="link" icon="plus" @click="AddDeviceList">
                                 {{ $t("TaskPlan.TaskAddSetData") }}</a-button>
-                                <template v-for="(event235, event236) in SetDeviceList">
-                                  <a-col :key="event236" span="24">
+                                <template v-for="(vforEvent5, vforEvent6) in SetDeviceList">
+                                  <a-col :key="vforEvent6" span="24">
                                     <a-col span="12">
                                       <a-form-item :label="$t('dataModel.CustomData.DataFrom')">
                                         <a-input v-model="item.dataName">
@@ -137,7 +137,7 @@
                                               <span>
                                                 {{ $t("displayConfig.Properties.SelectValue") }}</span>
                                               </template>
-                                              <icon-font type="icon-xuanzeshuju" @click="(event241) => { ShowDeviceDataModel(),SelectDeviceIndex=event236; }">
+                                              <icon-font type="icon-xuanzeshuju" @click="(clickEvent4) => { ShowDeviceDataModel(),SelectDeviceIndex=vforEvent6; }">
                                               </icon-font>
                                             </a-tooltip>
                                           </a-input>
@@ -151,7 +151,7 @@
                                       </a-col>
                                       <a-col span="2">
                                         <a-form-item :label="$t('tableCommon.operation')">
-                                          <icon-font type="icon-shanchu" style="margin-top: 5px; font-size: 20px" @click="(event245) => (DelDeviceList(event236))">
+                                          <icon-font type="icon-shanchu" style="margin-top: 5px; font-size: 20px" @click="(clickEvent5) => (DelDeviceList(vforEvent6))">
                                           </icon-font>
                                         </a-form-item>
                                       </a-col>
@@ -228,11 +228,11 @@
                               <template v-if="isEdit">
                               </template>
                               <template v-else>
-                                <a-button :style="{marginRight:'8px'}" type="primary" @click="(event265) => (AddTaskPlan())">
+                                <a-button :style="{marginRight:'8px'}" type="primary" @click="(clickEvent6) => (AddTaskPlan())">
                                   {{ " "+$t("TaskPlan.TaskAdd")+" " }}</a-button>
                                 </template>
                                 <template v-if="isEdit">
-                                  <a-button :style="{marginRight:'8px'}" type="primary" @click="(event267) => (EditTaskPlan())">
+                                  <a-button :style="{marginRight:'8px'}" type="primary" @click="(clickEvent7) => (EditTaskPlan())">
                                     {{ " "+$t("TaskPlan.TaskEdit")+" " }}</a-button>
                                   </template>
                                   <template v-else>
@@ -246,88 +246,81 @@
                               </a-card>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_4 from "@/constants/modules/comp_a2db0.js";
-import * as module_5 from "@/constants/modules/c1df.js";
-import * as module_7 from "@/utils/runtime/c7eb.js";
-import * as module_8 from "@/utils/runtime/1da1.js";
-import * as module_9 from "@/constants/routes.js";
-import * as module_10 from "@/api/services/b775.js";
-import * as module_19 from "@/utils/modules/cf45.js";
-import * as module_20 from "@/api/services/f64d.js";
-import * as module_21 from "@/api/services/d21d.js";
-import * as module_22 from "@/api/services/6878.js";
-import * as module_24 from "@/utils/modules/2877.js";
-import * as __inline_a2db0 from "@/utils/modules/a2db0.js";
-import * as __inline_63c5 from "@/api/services/63c5.js";
-import * as __inline_f64d from "@/api/services/f64d.js";
-import * as __inline_d21d from "@/api/services/d21d.js";
-import * as __inline_6878 from "@/api/services/6878.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_8868 from "@/constants/modules/8868.js";
-const local6 = __interopDefault(module_5);
-function fn11(param51) {
-  return fn12.apply(this, arguments);
+<script>import { interopDefault } from "@/utils/runtime.js";
+import DeviceDataModelComponent from "@/components/device/deviceDataModel.vue";
+import * as moment from "@/constants/modules/moment.js";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as routes from "@/constants/routes.js";
+import * as request2 from "@/api/services/request.js";
+import * as dateFormat from "@/utils/modules/dateFormat.js";
+import * as reportTemplateApi from "@/api/services/reportTemplateApi.js";
+import * as scriptApi from "@/api/services/scriptApi.js";
+import * as sqlReportApi from "@/api/services/sqlReportApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(moment);
+function resolveValue(itemValue) {
+  return aResult.apply(this, arguments);
 }
-function fn12() {
-  return (fn12 = module_8.a(module_7.a().mark(function fn54(param53) {
-    return module_7.a().wrap(function (param57) {
-      for (;;) switch (param57.prev = param57.next) {
+function aResult() {
+  return (aResult = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue5(currentValue) {
+    return regeneratorRuntime.a().wrap(function (prevValue) {
+      for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return param57.abrupt("return", module_10.g(module_9.TASKPLANAADD, module_10.b.POST, param53));
+          return prevValue.abrupt("return", request2.request(routes.TASKPLANAADD, request2.httpMethods.POST, currentValue));
         case 1:
         case "end":
-          return param57.stop();
+          return prevValue.stop();
       }
-    }, fn54);
+    }, resolveValue5);
   }))).apply(this, arguments);
 }
-function fn13(param59) {
-  return fn14.apply(this, arguments);
+function resolveValue2(fieldValue) {
+  return aResult2.apply(this, arguments);
 }
-function fn14() {
-  return (fn14 = module_8.a(module_7.a().mark(function fn62(param61) {
-    return module_7.a().wrap(function (param65) {
-      for (;;) switch (param65.prev = param65.next) {
+function aResult2() {
+  return (aResult2 = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue6(entryValue) {
+    return regeneratorRuntime.a().wrap(function (prevValue2) {
+      for (;;) switch (prevValue2.prev = prevValue2.next) {
         case 0:
-          return param65.abrupt("return", module_10.g(module_9.TASKPLANDEL, module_10.b.POST, param61));
+          return prevValue2.abrupt("return", request2.request(routes.TASKPLANDEL, request2.httpMethods.POST, entryValue));
         case 1:
         case "end":
-          return param65.stop();
+          return prevValue2.stop();
       }
-    }, fn62);
+    }, resolveValue6);
   }))).apply(this, arguments);
 }
-function fn15(param67) {
-  return fn16.apply(this, arguments);
+function resolveValue3(dataValue) {
+  return aResult3.apply(this, arguments);
 }
-function fn16() {
-  return (fn16 = module_8.a(module_7.a().mark(function fn70(param69) {
-    return module_7.a().wrap(function (param73) {
-      for (;;) switch (param73.prev = param73.next) {
+function aResult3() {
+  return (aResult3 = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue7(optionValue) {
+    return regeneratorRuntime.a().wrap(function (prevValue3) {
+      for (;;) switch (prevValue3.prev = prevValue3.next) {
         case 0:
-          return param73.abrupt("return", module_10.g(module_9.TASKPLANEDIT, module_10.b.POST, param69));
+          return prevValue3.abrupt("return", request2.request(routes.TASKPLANEDIT, request2.httpMethods.POST, optionValue));
         case 1:
         case "end":
-          return param73.stop();
+          return prevValue3.stop();
       }
-    }, fn70);
+    }, resolveValue7);
   }))).apply(this, arguments);
 }
-function fn17() {
-  return fn18.apply(this, arguments);
+function resolveValue4() {
+  return aResult4.apply(this, arguments);
 }
-function fn18() {
-  return (fn18 = module_8.a(module_7.a().mark(function fn75() {
-    return module_7.a().wrap(function (param77) {
-      for (;;) switch (param77.prev = param77.next) {
+function aResult4() {
+  return (aResult4 = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue8() {
+    return regeneratorRuntime.a().wrap(function (prevValue4) {
+      for (;;) switch (prevValue4.prev = prevValue4.next) {
         case 0:
-          return param77.abrupt("return", module_10.g(module_9.TASKPLANLIST, module_10.b.POST));
+          return prevValue4.abrupt("return", request2.request(routes.TASKPLANLIST, request2.httpMethods.POST));
         case 1:
         case "end":
-          return param77.stop();
+          return prevValue4.stop();
       }
-    }, fn75);
+    }, resolveValue8);
   }))).apply(this, arguments);
 }
 export default {
@@ -498,7 +491,7 @@ export default {
     };
   },
   components: {
-    deviceDataModel: module_4.a
+    deviceDataModel: DeviceDataModelComponent
   },
   authorize: {
     AddTaskPlan: "add",
@@ -507,19 +500,19 @@ export default {
     deleteRecord: "delete"
   },
   filters: {
-    formatDate: function (param79) {
-      return module_19.a(param79, "yyyy-MM-dd hh:mm:ss");
+    formatDate: function (inputValue) {
+      return dateFormat.formatDateTimeValue(inputValue, "yyyy-MM-dd hh:mm:ss");
     },
-    TaskPlanFilters: function (param81, param82) {
-      var local83 = param81,
-        local84 = "";
+    TaskPlanFilters: function (resultValue, taskExecPlanListValue) {
+      var localValue = resultValue,
+        textValue = "";
       try {
-        for (var local85 = (local83 = local83.split(" "))[5].split(","), local86 = 0; local86 < local85.length; local86++) for (var local87 = 0; local87 < param82.TaskExecPlanList.length; local87++) parseInt(local85[local86]) == param82.TaskExecPlanList[local87].value && (local84 = local84 + param82.$t(param82.TaskExecPlanList[local87].name) + ",");
-        local84 = local84 + local83[2] + ":" + local83[1] + ":" + local83[0];
-      } catch (local95) {
-        local84 = param81;
+        for (var derivedList = (localValue = localValue.split(" "))[5].split(","), numericValue = 0; numericValue < derivedList.length; numericValue++) for (var numericValue2 = 0; numericValue2 < taskExecPlanListValue.TaskExecPlanList.length; numericValue2++) parseInt(derivedList[numericValue]) == taskExecPlanListValue.TaskExecPlanList[numericValue2].value && (textValue = textValue + taskExecPlanListValue.$t(taskExecPlanListValue.TaskExecPlanList[numericValue2].name) + ",");
+        textValue = textValue + localValue[2] + ":" + localValue[1] + ":" + localValue[0];
+      } catch (localValue2) {
+        textValue = resultValue;
       }
-      return local84;
+      return textValue;
     }
   },
   mounted: function () {
@@ -536,29 +529,29 @@ export default {
   created: function () {},
   methods: {
     GetScriptList: function () {
-      var vm97 = this;
+      var componentInstance = this;
       this.scriptList = [];
-      module_21.e().then(function (param99) {
-        vm97.refIconLoading = false;
-        param99.data.code == 200 ? (vm97.scriptList = param99.data.list, vm97.addVisible = false) : param99.data.code == 2001 ? vm97.$message.error(vm97.$t("displayModel.ModelExist"), 3) : param99.data.code == 2003 && vm97.$message.error(vm97.$t("displayModel.AddModelFailed"), 3);
+      scriptApi.getScriptList().then(function (response) {
+        componentInstance.refIconLoading = false;
+        response.data.code == 200 ? (componentInstance.scriptList = response.data.list, componentInstance.addVisible = false) : response.data.code == 2001 ? componentInstance.$message.error(componentInstance.$t("displayModel.ModelExist"), 3) : response.data.code == 2003 && componentInstance.$message.error(componentInstance.$t("displayModel.AddModelFailed"), 3);
       });
     },
     GetReportTempletes: function () {
-      var vm101 = this;
-      vm101.loading = true;
+      var componentInstance2 = this;
+      componentInstance2.loading = true;
       this.reportTempleteList = [];
-      module_20.d().then(function (param103) {
-        vm101.loading = false;
-        param103.data.code == 0 && (null == param103.data.list ? vm101.reportTempleteList = [] : vm101.reportTempleteList = param103.data.list);
-      }).finally(function (param105) {
-        vm101.loading = false;
+      reportTemplateApi.getReportTemplete().then(function (response2) {
+        componentInstance2.loading = false;
+        response2.data.code == 0 && (null == response2.data.list ? componentInstance2.reportTempleteList = [] : componentInstance2.reportTempleteList = response2.data.list);
+      }).finally(function (selectedValue) {
+        componentInstance2.loading = false;
       });
     },
     onClose: function () {
       this.addVisible = false;
     },
-    DelDeviceList: function (param107) {
-      this.SetDeviceList.splice(param107, 1);
+    DelDeviceList: function (cellValue) {
+      this.SetDeviceList.splice(cellValue, 1);
     },
     AddDeviceList: function () {
       this.SetDeviceList.push({
@@ -572,199 +565,199 @@ export default {
       this.refIconLoading = true;
       this.getTaskList();
     },
-    ChargeTaskContent: function (param109) {
-      this.TaskContent = param109;
+    ChargeTaskContent: function (rowValue) {
+      this.TaskContent = rowValue;
     },
-    onChangeStatus: function (param111, param112) {
-      var vm113 = this;
-      param112.Status = param111 ? 1 : 0;
-      fn15({
-        uuid: param112.TaskUuid,
-        data: param112
-      }).then(function (param117) {
-        param117.data.code == 200 ? (vm113.getTaskList(), vm113.$message.success(vm113.$t("dataModel.static.EditSuccess"), 3)) : vm113.$message.error(vm113.$t("dataModel.static.EditFailed"), 3);
+    onChangeStatus: function (payloadValue, statusValue) {
+      var componentInstance3 = this;
+      statusValue.Status = payloadValue ? 1 : 0;
+      resolveValue3({
+        uuid: statusValue.TaskUuid,
+        data: statusValue
+      }).then(function (response3) {
+        response3.data.code == 200 ? (componentInstance3.getTaskList(), componentInstance3.$message.success(componentInstance3.$t("dataModel.static.EditSuccess"), 3)) : componentInstance3.$message.error(componentInstance3.$t("dataModel.static.EditFailed"), 3);
       });
     },
-    GoToEdit: function (param119) {
-      var vm120 = this;
-      if (this.isEdit = true, this.addVisible = true, this.taskStatus = param119.Status, vm120.EditUUid = param119.TaskUuid, vm120.TaskExecPlan = [], vm120.SetDeviceList = [], "" == param119.SetDeviceList) vm120.SetDeviceList = [];else try {
-        vm120.SetDeviceList = JSON.parse(param119.SetDeviceList);
-      } catch (local133) {
-        vm120.SetDeviceList = [];
+    GoToEdit: function (statusValue2) {
+      var componentInstance4 = this;
+      if (this.isEdit = true, this.addVisible = true, this.taskStatus = statusValue2.Status, componentInstance4.EditUUid = statusValue2.TaskUuid, componentInstance4.TaskExecPlan = [], componentInstance4.SetDeviceList = [], "" == statusValue2.SetDeviceList) componentInstance4.SetDeviceList = [];else try {
+        componentInstance4.SetDeviceList = JSON.parse(statusValue2.SetDeviceList);
+      } catch (localValue3) {
+        componentInstance4.SetDeviceList = [];
       }
-      var local121 = "";
-      if (param119.TaskType == 1) {
-        vm120.TaskExecPlan.push(7);
-        local121 = param119.CronExpression;
+      var textValue2 = "";
+      if (statusValue2.TaskType == 1) {
+        componentInstance4.TaskExecPlan.push(7);
+        textValue2 = statusValue2.CronExpression;
       } else {
-        var local122 = (param119.CronExpression || "").trim().split(/\s+/);
-        if (local122.length >= 6) {
-          for (var local123 = local122[5].split(","), local124 = 0; local124 < local123.length; local124++) {
-            var local125 = parseInt(local123[local124]);
-            !isNaN(local125) && local125 >= 0 && local125 <= 6 && vm120.TaskExecPlan.push(local125);
+        var derivedList2 = (statusValue2.CronExpression || "").trim().split(/\s+/);
+        if (derivedList2.length >= 6) {
+          for (var derivedList3 = derivedList2[5].split(","), numericValue3 = 0; numericValue3 < derivedList3.length; numericValue3++) {
+            var numericValue4 = parseInt(derivedList3[numericValue3]);
+            !isNaN(numericValue4) && numericValue4 >= 0 && numericValue4 <= 6 && componentInstance4.TaskExecPlan.push(numericValue4);
           }
-          local121 = local6.a(local122[2] + ":" + local122[1] + ":" + local122[0], "HH:mm:ss");
+          textValue2 = computedValue.a(derivedList2[2] + ":" + derivedList2[1] + ":" + derivedList2[0], "HH:mm:ss");
         }
       }
-      if (vm120.TaskContent = param119.TaskContent, vm120.TaskContent == 5) try {
-        vm120.reportTemplete = JSON.parse(param119.ReportTempleteList);
-      } catch (local135) {
-        vm120.reportTemplete = [];
+      if (componentInstance4.TaskContent = statusValue2.TaskContent, componentInstance4.TaskContent == 5) try {
+        componentInstance4.reportTemplete = JSON.parse(statusValue2.ReportTempleteList);
+      } catch (localValue4) {
+        componentInstance4.reportTemplete = [];
       } else {
-        if (vm120.TaskContent == 6) try {
-          vm120.scriptListSave = JSON.parse(param119.ScriptList);
-        } catch (local137) {
-          vm120.scriptListSave = [];
+        if (componentInstance4.TaskContent == 6) try {
+          componentInstance4.scriptListSave = JSON.parse(statusValue2.ScriptList);
+        } catch (localValue5) {
+          componentInstance4.scriptListSave = [];
         } else {
-          if (vm120.TaskContent == 9) try {
-            vm120.SQLReportTemplate = JSON.parse(param119.SQLReportTempleteList);
-          } catch (local139) {
-            vm120.SQLReportTemplate = [];
+          if (componentInstance4.TaskContent == 9) try {
+            componentInstance4.SQLReportTemplate = JSON.parse(statusValue2.SQLReportTempleteList);
+          } catch (localValue6) {
+            componentInstance4.SQLReportTemplate = [];
           }
         }
       }
       setTimeout(function () {
-        vm120.PlanForm.setFieldsValue({
-          TaskName: param119.TaskName,
-          TaskTime: local121,
-          TaskContent: param119.TaskContent,
-          Description: param119.Description
+        componentInstance4.PlanForm.setFieldsValue({
+          TaskName: statusValue2.TaskName,
+          TaskTime: textValue2,
+          TaskContent: statusValue2.TaskContent,
+          Description: statusValue2.Description
         });
-        vm120.TaskContent != 3 && vm120.TaskContent != 4 || vm120.PlanForm.setFieldsValue({
-          HistoryKeepDay: param119.KeepHistoryDay.toString()
+        componentInstance4.TaskContent != 3 && componentInstance4.TaskContent != 4 || componentInstance4.PlanForm.setFieldsValue({
+          HistoryKeepDay: statusValue2.KeepHistoryDay.toString()
         });
-        vm120.TaskContent == 7 && vm120.PlanForm.setFieldsValue({
-          CheckVideoSize: param119.MaxDirSize.toString(),
-          KeepVideoDays: param119.MinFileAge.toString()
+        componentInstance4.TaskContent == 7 && componentInstance4.PlanForm.setFieldsValue({
+          CheckVideoSize: statusValue2.MaxDirSize.toString(),
+          KeepVideoDays: statusValue2.MinFileAge.toString()
         });
       }, 200);
     },
     EditTaskPlan: function () {
-      var vm141 = this;
-      this.PlanForm.validateFields(function (param143) {
-        if (!param143) {
-          var record144 = {
-            uuid: vm141.EditUUid,
+      var componentInstance5 = this;
+      this.PlanForm.validateFields(function (valueA) {
+        if (!valueA) {
+          var uuidRecord = {
+            uuid: componentInstance5.EditUUid,
             data: {
-              TaskName: vm141.PlanForm.getFieldValue("TaskName"),
-              TaskContent: vm141.PlanForm.getFieldValue("TaskContent"),
-              Description: vm141.PlanForm.getFieldValue("Description"),
-              Status: vm141.taskStatus
+              TaskName: componentInstance5.PlanForm.getFieldValue("TaskName"),
+              TaskContent: componentInstance5.PlanForm.getFieldValue("TaskContent"),
+              Description: componentInstance5.PlanForm.getFieldValue("Description"),
+              Status: componentInstance5.taskStatus
             }
           };
-          if (vm141.TaskExecPlan.includes(7)) {
-            record144.data.CronExpression = vm141.PlanForm.getFieldValue("TaskTime");
-            record144.data.TaskType = 1;
+          if (componentInstance5.TaskExecPlan.includes(7)) {
+            uuidRecord.data.CronExpression = componentInstance5.PlanForm.getFieldValue("TaskTime");
+            uuidRecord.data.TaskType = 1;
           } else {
-            var local145 = local6.a(vm141.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
-            if ((local145 = local145.split(":")).length != 3) return;
-            var local146 = local145[2] + " " + local145[1] + " " + local145[0] + " * *";
-            vm141.TaskExecPlan.length == 0 ? local146 += " ?" : local146 = local146 + " " + vm141.TaskExecPlan.join(",");
-            record144.data.CronExpression = local146;
-            record144.data.TaskType = 2;
+            var formattedText = computedValue.a(componentInstance5.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
+            if ((formattedText = formattedText.split(":")).length != 3) return;
+            var combinedText = formattedText[2] + " " + formattedText[1] + " " + formattedText[0] + " * *";
+            componentInstance5.TaskExecPlan.length == 0 ? combinedText += " ?" : combinedText = combinedText + " " + componentInstance5.TaskExecPlan.join(",");
+            uuidRecord.data.CronExpression = combinedText;
+            uuidRecord.data.TaskType = 2;
           }
-          if (vm141.TaskContent == 2 && vm141.SetDeviceList.length == 0) return void vm141.$message.error(vm141.$t("TaskPlan.SetValueEmpty"), 3);
-          if (record144.data.SetDeviceList = JSON.stringify(vm141.SetDeviceList), (vm141.TaskContent == 3 || vm141.TaskContent == 4) && (record144.data.KeepHistoryDay = parseInt(vm141.PlanForm.getFieldValue("HistoryKeepDay")), record144.data.KeepHistoryDay <= 0)) return void vm141.$message.error(vm141.$t("TaskPlan.KeepDayError"), 3);
-          if (vm141.TaskContent == 5) {
-            if (vm141.reportTemplete.length <= 0) return void vm141.$message.error(vm141.$t("TaskPlan.ReportTempleteEmpty"), 3);
-            record144.data.ReportTempleteList = JSON.stringify(vm141.reportTemplete);
+          if (componentInstance5.TaskContent == 2 && componentInstance5.SetDeviceList.length == 0) return void componentInstance5.$message.error(componentInstance5.$t("TaskPlan.SetValueEmpty"), 3);
+          if (uuidRecord.data.SetDeviceList = JSON.stringify(componentInstance5.SetDeviceList), (componentInstance5.TaskContent == 3 || componentInstance5.TaskContent == 4) && (uuidRecord.data.KeepHistoryDay = parseInt(componentInstance5.PlanForm.getFieldValue("HistoryKeepDay")), uuidRecord.data.KeepHistoryDay <= 0)) return void componentInstance5.$message.error(componentInstance5.$t("TaskPlan.KeepDayError"), 3);
+          if (componentInstance5.TaskContent == 5) {
+            if (componentInstance5.reportTemplete.length <= 0) return void componentInstance5.$message.error(componentInstance5.$t("TaskPlan.ReportTempleteEmpty"), 3);
+            uuidRecord.data.ReportTempleteList = JSON.stringify(componentInstance5.reportTemplete);
           }
-          if (vm141.TaskContent == 6) {
-            if (vm141.scriptListSave.length <= 0) return void vm141.$message.error(vm141.$t("TaskPlan.ReportTempleteEmpty"), 3);
-            record144.data.ScriptList = JSON.stringify(vm141.scriptListSave);
+          if (componentInstance5.TaskContent == 6) {
+            if (componentInstance5.scriptListSave.length <= 0) return void componentInstance5.$message.error(componentInstance5.$t("TaskPlan.ReportTempleteEmpty"), 3);
+            uuidRecord.data.ScriptList = JSON.stringify(componentInstance5.scriptListSave);
           }
-          if (vm141.TaskContent == 7 && (record144.data.MaxDirSize = parseInt(vm141.PlanForm.getFieldValue("CheckVideoSize")), record144.data.MinFileAge = parseInt(vm141.PlanForm.getFieldValue("KeepVideoDays"))), vm141.TaskContent == 9) {
-            if (vm141.SQLReportTemplate.length <= 0) return void vm141.$message.error(vm141.$t("TaskPlan.ReportTempleteEmpty"), 3);
-            record144.data.SQLReportTempleteList = JSON.stringify(vm141.SQLReportTemplate);
+          if (componentInstance5.TaskContent == 7 && (uuidRecord.data.MaxDirSize = parseInt(componentInstance5.PlanForm.getFieldValue("CheckVideoSize")), uuidRecord.data.MinFileAge = parseInt(componentInstance5.PlanForm.getFieldValue("KeepVideoDays"))), componentInstance5.TaskContent == 9) {
+            if (componentInstance5.SQLReportTemplate.length <= 0) return void componentInstance5.$message.error(componentInstance5.$t("TaskPlan.ReportTempleteEmpty"), 3);
+            uuidRecord.data.SQLReportTempleteList = JSON.stringify(componentInstance5.SQLReportTemplate);
           }
-          fn15(record144).then(function (param151) {
-            param151.data.code == 200 ? (vm141.getTaskList(), vm141.addVisible = false, vm141.isEdit = false, vm141.$message.success(vm141.$t("dataModel.static.EditSuccess"), 3)) : vm141.$message.error(vm141.$t("dataModel.static.EditFailed"), 3);
+          resolveValue3(uuidRecord).then(function (response4) {
+            response4.data.code == 200 ? (componentInstance5.getTaskList(), componentInstance5.addVisible = false, componentInstance5.isEdit = false, componentInstance5.$message.success(componentInstance5.$t("dataModel.static.EditSuccess"), 3)) : componentInstance5.$message.error(componentInstance5.$t("dataModel.static.EditFailed"), 3);
           });
         }
       });
     },
     getTaskList: function () {
-      var vm153 = this;
-      fn17().then(function (param155) {
-        vm153.refIconLoading = false;
-        param155.data.code == 200 ? vm153.dataSource = param155.data.list : param155.data.code == 2004 ? vm153.$message.error(vm153.$t("displayModel.modelHavedBind"), 3) : vm153.$message.error(vm153.$t("displayModel.DelModelFailed"), 3);
+      var componentInstance6 = this;
+      resolveValue4().then(function (response5) {
+        componentInstance6.refIconLoading = false;
+        response5.data.code == 200 ? componentInstance6.dataSource = response5.data.list : response5.data.code == 2004 ? componentInstance6.$message.error(componentInstance6.$t("displayModel.modelHavedBind"), 3) : componentInstance6.$message.error(componentInstance6.$t("displayModel.DelModelFailed"), 3);
       });
     },
     AddTaskPlan: function () {
-      var vm157 = this;
+      var componentInstance7 = this;
       this.isEdit = false;
-      this.PlanForm.validateFields(function (param159) {
-        if (!param159) {
-          var record160 = {
-            TaskName: vm157.PlanForm.getFieldValue("TaskName"),
-            TaskContent: vm157.PlanForm.getFieldValue("TaskContent"),
-            Description: vm157.PlanForm.getFieldValue("Description")
+      this.PlanForm.validateFields(function (valueB) {
+        if (!valueB) {
+          var taskNameRecord = {
+            TaskName: componentInstance7.PlanForm.getFieldValue("TaskName"),
+            TaskContent: componentInstance7.PlanForm.getFieldValue("TaskContent"),
+            Description: componentInstance7.PlanForm.getFieldValue("Description")
           };
-          if (vm157.TaskExecPlan.includes(7)) {
-            record160.CronExpression = vm157.PlanForm.getFieldValue("TaskTime");
-            record160.TaskType = 1;
+          if (componentInstance7.TaskExecPlan.includes(7)) {
+            taskNameRecord.CronExpression = componentInstance7.PlanForm.getFieldValue("TaskTime");
+            taskNameRecord.TaskType = 1;
           } else {
-            var local161 = local6.a(vm157.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
-            if ((local161 = local161.split(":")).length != 3) return;
-            var local162 = local161[2] + " " + local161[1] + " " + local161[0] + " * *";
-            vm157.TaskExecPlan.length == 0 ? local162 += " ?" : local162 = local162 + " " + vm157.TaskExecPlan.join(",");
-            record160.CronExpression = local162;
-            record160.TaskType = 2;
+            var formattedText2 = computedValue.a(componentInstance7.PlanForm.getFieldValue("TaskTime")).format("HH:mm:ss");
+            if ((formattedText2 = formattedText2.split(":")).length != 3) return;
+            var combinedText2 = formattedText2[2] + " " + formattedText2[1] + " " + formattedText2[0] + " * *";
+            componentInstance7.TaskExecPlan.length == 0 ? combinedText2 += " ?" : combinedText2 = combinedText2 + " " + componentInstance7.TaskExecPlan.join(",");
+            taskNameRecord.CronExpression = combinedText2;
+            taskNameRecord.TaskType = 2;
           }
-          if (vm157.TaskContent == 2 && vm157.SetDeviceList.length == 0) return void vm157.$message.error(vm157.$t("TaskPlan.SetValueEmpty"), 3);
-          if (record160.SetDeviceList = JSON.stringify(vm157.SetDeviceList), vm157.TaskContent == 3 || vm157.TaskContent == 4) {
-            if (record160.KeepHistoryDay = parseInt(vm157.PlanForm.getFieldValue("HistoryKeepDay")), record160.KeepHistoryDay <= 0) return void vm157.$message.error(vm157.$t("TaskPlan.KeepDayError"), 3);
+          if (componentInstance7.TaskContent == 2 && componentInstance7.SetDeviceList.length == 0) return void componentInstance7.$message.error(componentInstance7.$t("TaskPlan.SetValueEmpty"), 3);
+          if (taskNameRecord.SetDeviceList = JSON.stringify(componentInstance7.SetDeviceList), componentInstance7.TaskContent == 3 || componentInstance7.TaskContent == 4) {
+            if (taskNameRecord.KeepHistoryDay = parseInt(componentInstance7.PlanForm.getFieldValue("HistoryKeepDay")), taskNameRecord.KeepHistoryDay <= 0) return void componentInstance7.$message.error(componentInstance7.$t("TaskPlan.KeepDayError"), 3);
           } else {
-            if (vm157.TaskContent == 5) {
-              if (vm157.reportTemplete.length <= 0) return void vm157.$message.error(vm157.$t("TaskPlan.ReportTempleteEmpty"), 3);
-              record160.ReportTempleteList = JSON.stringify(vm157.reportTemplete);
+            if (componentInstance7.TaskContent == 5) {
+              if (componentInstance7.reportTemplete.length <= 0) return void componentInstance7.$message.error(componentInstance7.$t("TaskPlan.ReportTempleteEmpty"), 3);
+              taskNameRecord.ReportTempleteList = JSON.stringify(componentInstance7.reportTemplete);
             } else {
-              if (vm157.TaskContent == 6) {
-                if (vm157.scriptListSave.length <= 0) return void vm157.$message.error(vm157.$t("TaskPlan.ScriptEmpty"), 3);
-                record160.ScriptList = JSON.stringify(vm157.scriptListSave);
+              if (componentInstance7.TaskContent == 6) {
+                if (componentInstance7.scriptListSave.length <= 0) return void componentInstance7.$message.error(componentInstance7.$t("TaskPlan.ScriptEmpty"), 3);
+                taskNameRecord.ScriptList = JSON.stringify(componentInstance7.scriptListSave);
               } else {
-                if (vm157.TaskContent == 7) {
-                  record160.MaxDirSize = parseInt(vm157.PlanForm.getFieldValue("CheckVideoSize"));
-                  record160.MinFileAge = parseInt(vm157.PlanForm.getFieldValue("KeepVideoDays"));
+                if (componentInstance7.TaskContent == 7) {
+                  taskNameRecord.MaxDirSize = parseInt(componentInstance7.PlanForm.getFieldValue("CheckVideoSize"));
+                  taskNameRecord.MinFileAge = parseInt(componentInstance7.PlanForm.getFieldValue("KeepVideoDays"));
                 } else {
-                  if (vm157.TaskContent == 9) {
-                    if (vm157.SQLReportTemplate.length <= 0) return void vm157.$message.error(vm157.$t("TaskPlan.ReportTempleteEmpty"), 3);
-                    record160.SQLReportTempleteList = JSON.stringify(vm157.SQLReportTemplate);
+                  if (componentInstance7.TaskContent == 9) {
+                    if (componentInstance7.SQLReportTemplate.length <= 0) return void componentInstance7.$message.error(componentInstance7.$t("TaskPlan.ReportTempleteEmpty"), 3);
+                    taskNameRecord.SQLReportTempleteList = JSON.stringify(componentInstance7.SQLReportTemplate);
                   }
                 }
               }
             }
           }
-          fn11(record160).then(function (param167) {
-            param167.data.code == 2002 ? (vm157.getTaskList(), vm157.addVisible = false, vm157.$message.success(vm157.$t("displayModel.AddModelSuccess"), 3)) : param167.data.code == 2001 ? vm157.$message.error(vm157.$t("TaskPlan.AddExist"), 3) : -3 == param167.data.code ? vm157.$message.error(vm157.$t("TaskPlan.AddExFailed"), 3) : vm157.$message.error(vm157.$t("TaskPlan.AddFailed"), 3);
+          resolveValue(taskNameRecord).then(function (response6) {
+            response6.data.code == 2002 ? (componentInstance7.getTaskList(), componentInstance7.addVisible = false, componentInstance7.$message.success(componentInstance7.$t("displayModel.AddModelSuccess"), 3)) : response6.data.code == 2001 ? componentInstance7.$message.error(componentInstance7.$t("TaskPlan.AddExist"), 3) : -3 == response6.data.code ? componentInstance7.$message.error(componentInstance7.$t("TaskPlan.AddExFailed"), 3) : componentInstance7.$message.error(componentInstance7.$t("TaskPlan.AddFailed"), 3);
           });
         }
       });
     },
-    ShowDeviceDataModel: function (param169, param170) {
+    ShowDeviceDataModel: function (valueC, valueD) {
       this.$refs.deviceDataModel.showDataModal();
     },
-    deleteRecord: function (param173) {
-      var vm174 = this;
-      fn13({
-        TaskUuid: param173
-      }).then(function (param177) {
-        vm174.refIconLoading = false;
-        param177.data.code == 200 ? (vm174.getTaskList(), vm174.$message.success(vm174.$t("displayModel.DelModelSuccess"), 3)) : vm174.$message.error(vm174.$t("displayModel.DelModelFailed"), 3);
+    deleteRecord: function (valueE) {
+      var componentInstance8 = this;
+      resolveValue2({
+        TaskUuid: valueE
+      }).then(function (response7) {
+        componentInstance8.refIconLoading = false;
+        response7.data.code == 200 ? (componentInstance8.getTaskList(), componentInstance8.$message.success(componentInstance8.$t("displayModel.DelModelSuccess"), 3)) : componentInstance8.$message.error(componentInstance8.$t("displayModel.DelModelFailed"), 3);
       });
     },
-    onSelectData: function (param179) {
-      -1 == param179.DeviceType ? (this.SetDeviceList[this.SelectDeviceIndex].Value = "", this.SetDeviceList[this.SelectDeviceIndex].deviceSN = param179.DeviceSN, this.SetDeviceList[this.SelectDeviceIndex].dataName = param179.DeviceName + "\\" + param179.name, this.SetDeviceList[this.SelectDeviceIndex].DataSN = param179.uuid) : this.$message.error(this.$t("TaskPlan.SelectError"), 3);
+    onSelectData: function (record) {
+      -1 == record.DeviceType ? (this.SetDeviceList[this.SelectDeviceIndex].Value = "", this.SetDeviceList[this.SelectDeviceIndex].deviceSN = record.DeviceSN, this.SetDeviceList[this.SelectDeviceIndex].dataName = record.DeviceName + "\\" + record.name, this.SetDeviceList[this.SelectDeviceIndex].DataSN = record.uuid) : this.$message.error(this.$t("TaskPlan.SelectError"), 3);
     },
     GetSQLReportTemplates: function () {
-      var vm181 = this;
-      vm181.loading = true;
+      var componentInstance9 = this;
+      componentInstance9.loading = true;
       this.SqlTemplateSource = [];
-      module_22.e().then(function (param183) {
-        vm181.loading = false;
-        param183.data.code == 0 && (null == param183.data.list ? vm181.SqlTemplateSource = [] : vm181.SqlTemplateSource = param183.data.list);
-      }).finally(function (param185) {
-        vm181.loading = false;
+      sqlReportApi.getSQLReportTemplete().then(function (response8) {
+        componentInstance9.loading = false;
+        response8.data.code == 0 && (null == response8.data.list ? componentInstance9.SqlTemplateSource = [] : componentInstance9.SqlTemplateSource = response8.data.list);
+      }).finally(function (valueF) {
+        componentInstance9.loading = false;
       });
     }
   }

@@ -75,52 +75,52 @@ func parseSIPMessage(raw string) (*sipMessage, error) {
 	if len(lines) == 0 {
 		return nil, ErrSDPBrief
 	}
-	m := &sipMessage{Headers: map[string]string{}}
+	sipMessage2 := &sipMessage{Headers: map[string]string{}}
 	first := lines[0]
 	if strings.HasPrefix(first, "SIP/") {
-		f := strings.Fields(first)
-		if len(f) < 2 {
+		parts := strings.Fields(first)
+		if len(parts) < 2 {
 			return nil, ErrSDPBrief
 		}
-		code, err := strconv.Atoi(f[1])
+		code, err := strconv.Atoi(parts[1])
 		if err != nil {
 			return nil, ErrSDPBrief
 		}
-		m.StatusCode = code
+		sipMessage2.StatusCode = code
 	} else {
-		f := strings.Fields(first)
-		if len(f) < 2 {
+		parts2 := strings.Fields(first)
+		if len(parts2) < 2 {
 			return nil, ErrSDPBrief
 		}
-		m.Method = strings.ToUpper(f[0])
+		sipMessage2.Method = strings.ToUpper(parts2[0])
 	}
-	for _, l := range lines[1:] {
-		i := strings.IndexByte(l, ':')
+	for _, value := range lines[1:] {
+		i := strings.IndexByte(value, ':')
 		if i <= 0 {
 			continue
 		}
-		m.Headers[strings.ToLower(strings.TrimSpace(l[:i]))] = strings.TrimSpace(l[i+1:])
+		sipMessage2.Headers[strings.ToLower(strings.TrimSpace(value[:i]))] = strings.TrimSpace(value[i+1:])
 	}
-	m.Body = body
-	return m, nil
+	sipMessage2.Body = body
+	return sipMessage2, nil
 }
 
 // splitSIPLines 按 CRLF 或 LF 切分。
-func splitSIPLines(s string) []string {
-	s = strings.ReplaceAll(s, "\r\n", "\n")
+func splitSIPLines(text string) []string {
+	text = strings.ReplaceAll(text, "\r\n", "\n")
 	var out []string
-	for _, l := range strings.Split(s, "\n") {
-		l = strings.TrimSpace(l)
-		if l != "" {
-			out = append(out, l)
+	for _, value := range strings.Split(text, "\n") {
+		value = strings.TrimSpace(value)
+		if value != "" {
+			out = append(out, value)
 		}
 	}
 	return out
 }
 
 // tag 取 From/To 头中的 tag 参数。
-func sipTag(h string) string {
-	for _, part := range strings.Split(h, ";") {
+func sipTag(text string) string {
+	for _, part := range strings.Split(text, ";") {
 		part = strings.TrimSpace(part)
 		if strings.HasPrefix(part, "tag=") {
 			return part[4:]
@@ -130,55 +130,55 @@ func sipTag(h string) string {
 }
 
 // sipCallID 取 Call-ID。
-func sipCallID(m *sipMessage) string { return m.Headers["call-id"] }
+func sipCallID(sipMessage2 *sipMessage) string { return sipMessage2.Headers["call-id"] }
 
 // sipCSeq 取 CSeq 数字部分。
-func sipCSeq(m *sipMessage) int {
-	v := m.Headers["cseq"]
-	if i := strings.IndexByte(v, ' '); i > 0 {
-		v = v[:i]
+func sipCSeq(sipMessage2 *sipMessage) int {
+	item := sipMessage2.Headers["cseq"]
+	if i := strings.IndexByte(item, ' '); i > 0 {
+		item = item[:i]
 	}
-	n, _ := strconv.Atoi(strings.TrimSpace(v))
-	return n
+	number, _ := strconv.Atoi(strings.TrimSpace(item))
+	return number
 }
 
 // parseSDPTracks 解析 SDP 媒体行。
 func parseSDPTracks(sdp string) []sdpTrack {
 	var out []sdpTrack
-	for _, l := range strings.Split(sdp, "\n") {
-		l = strings.TrimRight(strings.TrimSpace(l), "\r")
-		if !strings.HasPrefix(l, "m=") {
+	for _, value := range strings.Split(sdp, "\n") {
+		value = strings.TrimRight(strings.TrimSpace(value), "\r")
+		if !strings.HasPrefix(value, "m=") {
 			continue
 		}
-		f := strings.Fields(l[2:])
-		t := sdpTrack{}
-		if len(f) >= 2 {
-			t.Media = f[0]
-			t.Port, _ = strconv.Atoi(f[1])
-			if len(f) >= 3 {
-				t.RTPMap = byte(mustAtoi(f[2]))
+		parts := strings.Fields(value[2:])
+		sdpTrack2 := sdpTrack{}
+		if len(parts) >= 2 {
+			sdpTrack2.Media = parts[0]
+			sdpTrack2.Port, _ = strconv.Atoi(parts[1])
+			if len(parts) >= 3 {
+				sdpTrack2.RTPMap = byte(mustAtoi(parts[2]))
 			}
 		}
-		out = append(out, t)
+		out = append(out, sdpTrack2)
 	}
 	return out
 }
 
 // mustAtoi 将字符串解析为非负整数，失败返回 0。
-func mustAtoi(s string) int {
-	n, _ := strconv.Atoi(s)
-	if n < 0 {
+func mustAtoi(text string) int {
+	number, _ := strconv.Atoi(text)
+	if number < 0 {
 		return 0
 	}
-	return n
+	return number
 }
 
 // sdpAttr 查找 a= 行取值。
 func sdpAttr(sdp, name string) (string, bool) {
-	for _, l := range strings.Split(sdp, "\n") {
-		l = strings.TrimSpace(strings.TrimRight(l, "\r"))
-		if strings.HasPrefix(l, "a="+name+"=") {
-			return strings.TrimSpace(l[len(name)+2:]), true
+	for _, value := range strings.Split(sdp, "\n") {
+		value = strings.TrimSpace(strings.TrimRight(value, "\r"))
+		if strings.HasPrefix(value, "a="+name+"=") {
+			return strings.TrimSpace(value[len(name)+2:]), true
 		}
 	}
 	return "", false
@@ -186,43 +186,43 @@ func sdpAttr(sdp, name string) (string, bool) {
 
 // parseSDPTime 解析 t= 行起止（秒级 unix 时间戳）。
 func parseSDPTime(sdp string) sipTime {
-	var t sipTime
-	for _, l := range strings.Split(sdp, "\n") {
-		l = strings.TrimSpace(strings.TrimRight(l, "\r"))
-		if !strings.HasPrefix(l, "t=") {
+	var sipTime2 sipTime
+	for _, value := range strings.Split(sdp, "\n") {
+		value = strings.TrimSpace(strings.TrimRight(value, "\r"))
+		if !strings.HasPrefix(value, "t=") {
 			continue
 		}
-		f := strings.Fields(l[2:])
-		if len(f) < 2 {
+		parts := strings.Fields(value[2:])
+		if len(parts) < 2 {
 			break
 		}
-		start, err1 := strconv.ParseInt(f[0], 10, 64)
-		stop, err2 := strconv.ParseInt(f[1], 10, 64)
+		start, err1 := strconv.ParseInt(parts[0], 10, 64)
+		stop, err2 := strconv.ParseInt(parts[1], 10, 64)
 		if err1 == nil && start > 0 {
-			t.Start = time.Unix(start, 0)
+			sipTime2.Start = time.Unix(start, 0)
 		}
 		if err2 == nil && stop > 0 && stop != 0xFFFFFFFFFFFFFF {
-			t.Stop = time.Unix(stop, 0)
+			sipTime2.Stop = time.Unix(stop, 0)
 		}
 		break
 	}
-	return t
+	return sipTime2
 }
 
 // parseSDPY 解析 y= 国标信道码（10 位）。
 func parseSDPY(sdp string) string {
-	v, _ := sdpAttr(sdp, "y")
-	if len(v) > 10 {
-		v = v[:10]
+	value, _ := sdpAttr(sdp, "y")
+	if len(value) > 10 {
+		value = value[:10]
 	}
-	return v
+	return value
 }
 
 // parseSDPDirection 解析收发方向。
 func parseSDPDirection(sdp string) string {
-	for _, d := range []string{"sendonly", "recvonly", "sendrecv", "playback", "inactive"} {
-		if strings.Contains(sdp, "a="+d) {
-			return d
+	for _, value := range []string{"sendonly", "recvonly", "sendrecv", "playback", "inactive"} {
+		if strings.Contains(sdp, "a="+value) {
+			return value
 		}
 	}
 	return "recvonly"
@@ -230,36 +230,36 @@ func parseSDPDirection(sdp string) string {
 
 // buildSDP 构造一路视频的 SDP（国标格式）。
 func buildSDP(localIP, port, channel string, dir string, start, stop time.Time) string {
-	var b strings.Builder
-	b.WriteString("v=0\r\n")
-	b.WriteString("o=" + channel + " 0 0\r\n")
-	b.WriteString("s=Play\r\n")
-	b.WriteString("i=" + channel + "\r\n")
-	b.WriteString("c=IN IP4 " + localIP + "\r\n")
+	var builder strings.Builder
+	builder.WriteString("v=0\r\n")
+	builder.WriteString("o=" + channel + " 0 0\r\n")
+	builder.WriteString("s=Play\r\n")
+	builder.WriteString("i=" + channel + "\r\n")
+	builder.WriteString("c=IN IP4 " + localIP + "\r\n")
 	if !start.IsZero() {
-		b.WriteString("t=" + strconv.FormatInt(start.Unix(), 10) + " " + strconv.FormatInt(stop.Unix(), 10) + "\r\n")
+		builder.WriteString("t=" + strconv.FormatInt(start.Unix(), 10) + " " + strconv.FormatInt(stop.Unix(), 10) + "\r\n")
 	} else {
-		b.WriteString("t=0 0\r\n")
+		builder.WriteString("t=0 0\r\n")
 	}
-	b.WriteString("m=video " + port + " RTP/AVP 96\r\n")
-	b.WriteString("a=recvonly\r\n")
-	b.WriteString("y=" + channel + "\r\n")
-	b.WriteString("a=" + dir + "\r\n")
-	return b.String()
+	builder.WriteString("m=video " + port + " RTP/AVP 96\r\n")
+	builder.WriteString("a=recvonly\r\n")
+	builder.WriteString("y=" + channel + "\r\n")
+	builder.WriteString("a=" + dir + "\r\n")
+	return builder.String()
 }
 
 // buildSIPRequest 组装一条 SIP 请求/响应报文。
 func buildSIPRequest(firstLine string, headers []string, body string) string {
-	var b strings.Builder
-	b.WriteString(firstLine + "\r\n")
-	for _, h := range headers {
-		b.WriteString(h + "\r\n")
+	var builder strings.Builder
+	builder.WriteString(firstLine + "\r\n")
+	for _, value := range headers {
+		builder.WriteString(value + "\r\n")
 	}
-	b.WriteString("\r\n")
+	builder.WriteString("\r\n")
 	if body != "" {
-		b.WriteString(body)
+		builder.WriteString(body)
 	}
-	return b.String()
+	return builder.String()
 }
 
 // sipReasonPhrase 返回响应码对应的原因短语。

@@ -42,14 +42,14 @@ func TestSplitCommandArgs(t *testing.T) {
 }
 
 func TestRequestRESTApi(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			t.Errorf("method=%s", r.Method)
+	srv := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		if request.Method != http.MethodPost {
+			t.Errorf("method=%s", request.Method)
 		}
-		b := make([]byte, 64)
-		n, _ := r.Body.Read(b)
-		w.WriteHeader(200)
-		_, _ = w.Write([]byte("ok:" + string(b[:n])))
+		items := make([]byte, 64)
+		value, _ := request.Body.Read(items)
+		writer.WriteHeader(200)
+		_, _ = writer.Write([]byte("ok:" + string(items[:value])))
 	}))
 	defer srv.Close()
 	got, err := RequestRESTApi("post", srv.URL, "ping")
@@ -74,9 +74,9 @@ func TestControlNoticeActions(t *testing.T) {
 		t.Fatal(err)
 	}
 	select {
-	case n := <-ch:
-		if !strings.Contains(n.Payload, "/monitor") || n.Source != "ism-script" {
-			t.Fatalf("bad notice %+v", n)
+	case value := <-ch:
+		if !strings.Contains(value.Payload, "/monitor") || value.Source != "ism-script" {
+			t.Fatalf("bad notice %+v", value)
 		}
 	case <-time.After(time.Second):
 		t.Fatal("timeout waiting app_page notice")
@@ -87,9 +87,9 @@ func TestControlNoticeActions(t *testing.T) {
 		t.Fatal(err)
 	}
 	select {
-	case n := <-ch2:
-		if !strings.Contains(n.Payload, "alarm text") {
-			t.Fatalf("bad notice %+v", n)
+	case value2 := <-ch2:
+		if !strings.Contains(value2.Payload, "alarm text") {
+			t.Fatalf("bad notice %+v", value2)
 		}
 	case <-time.After(time.Second):
 		t.Fatal("timeout waiting speaker notice")

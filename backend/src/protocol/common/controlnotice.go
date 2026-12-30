@@ -35,9 +35,9 @@ func init() {
 
 // PublishControlNotice 发布控制通知：异步投递给全部订阅者（满则丢最旧）
 func PublishControlNotice(topic, payload, source string) {
-	n := ControlNotice{Topic: topic, Payload: payload, Source: source, Timestamp: time.Now()}
+	controlNotice := ControlNotice{Topic: topic, Payload: payload, Source: source, Timestamp: time.Now()}
 	noticeMu.Lock()
-	noticeHistory = append(noticeHistory, n)
+	noticeHistory = append(noticeHistory, controlNotice)
 	if len(noticeHistory) > 32 {
 		noticeHistory = noticeHistory[1:]
 	}
@@ -45,7 +45,7 @@ func PublishControlNotice(topic, payload, source string) {
 	noticeMu.Unlock()
 	for _, ch := range subs {
 		select {
-		case ch <- n:
+		case ch <- controlNotice:
 		default:
 			// 通道满：丢弃最旧一条再试
 			select {
@@ -53,7 +53,7 @@ func PublishControlNotice(topic, payload, source string) {
 			default:
 			}
 			select {
-			case ch <- n:
+			case ch <- controlNotice:
 			default:
 			}
 		}
@@ -70,9 +70,9 @@ func SubscribeControlNotice(topic string) (func(), <-chan ControlNotice) {
 		noticeMu.Lock()
 		list := noticeSubs[topic]
 		out := list[:0]
-		for _, c := range list {
-			if c != ch {
-				out = append(out, c)
+		for _, value := range list {
+			if value != ch {
+				out = append(out, value)
 			}
 		}
 		noticeSubs[topic] = out

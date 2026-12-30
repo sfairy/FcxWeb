@@ -101,138 +101,138 @@ type ISMHook struct {
 }
 
 // Init 初始化钩子内部的存储结构。
-func (h *ISMHook) Init(opts map[string]interface{}) error {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.opts = opts
-	h.sess = map[string]*sessionInfo{}
-	h.subs = map[string][]subscriptionInfo{}
-	h.retained = map[string][]retainedInfo{}
-	h.flight = map[string][]inflightInfo{}
-	h.info.StartedAt = time.Now()
+func (iSMHook *ISMHook) Init(opts map[string]interface{}) error {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	iSMHook.opts = opts
+	iSMHook.sess = map[string]*sessionInfo{}
+	iSMHook.subs = map[string][]subscriptionInfo{}
+	iSMHook.retained = map[string][]retainedInfo{}
+	iSMHook.flight = map[string][]inflightInfo{}
+	iSMHook.info.StartedAt = time.Now()
 	return nil
 }
 
 // SetOpts 运行期更新钩子配置。
-func (h *ISMHook) SetOpts(opts map[string]interface{}) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	for k, v := range opts {
-		h.opts[k] = v
+func (iSMHook *ISMHook) SetOpts(opts map[string]interface{}) {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	for key, value := range opts {
+		iSMHook.opts[key] = value
 	}
 }
 
 // Provides 声明本钩子提供的能力（钩子框架据此决定回调顺序）。
-func (h *ISMHook) Provides() []string {
+func (iSMHook *ISMHook) Provides() []string {
 	return []string{"auth", "acl", "session", "retain", "qos", "stats"}
 }
 
 // OnStarted Broker 启动回调。
-func (h *ISMHook) OnStarted() {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.info.StartedAt = time.Now()
-	h.stopped = false
+func (iSMHook *ISMHook) OnStarted() {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	iSMHook.info.StartedAt = time.Now()
+	iSMHook.stopped = false
 }
 
 // OnStopped Broker 停止回调。
-func (h *ISMHook) OnStopped() {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.stopped = true
-	h.info.UpdatedAt = time.Now()
+func (iSMHook *ISMHook) OnStopped() {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	iSMHook.stopped = true
+	iSMHook.info.UpdatedAt = time.Now()
 }
 
 // ID 返回本钩子实例标识。
-func (h *ISMHook) ID() string { return "ism.mqtt.broken" }
+func (iSMHook *ISMHook) ID() string { return "ism.mqtt.broken" }
 
 // Stop 停止钩子并释放存储。
-func (h *ISMHook) Stop(ctx context.Context) error {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.stopped = true
-	h.sess = map[string]*sessionInfo{}
-	h.flight = map[string][]inflightInfo{}
+func (iSMHook *ISMHook) Stop(ctx context.Context) error {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	iSMHook.stopped = true
+	iSMHook.sess = map[string]*sessionInfo{}
+	iSMHook.flight = map[string][]inflightInfo{}
 	return nil
 }
 
 // OnAuthPacket 报文级鉴权：无存储时放行。
-func (h *ISMHook) OnAuthPacket(p *hookPacket) (bool, error) {
+func (iSMHook *ISMHook) OnAuthPacket(hookPacket2 *hookPacket) (bool, error) {
 	return true, nil
 }
 
 // OnConnectAuthenticate CONNECT 鉴权。
-func (h *ISMHook) OnConnectAuthenticate(clientID, username, password string) (bool, error) {
+func (iSMHook *ISMHook) OnConnectAuthenticate(clientID, username, password string) (bool, error) {
 	return clientID != "", nil
 }
 
 // OnConnect CONNECT 到达。
-func (h *ISMHook) OnConnect(p *hookPacket) {
-	if p == nil {
+func (iSMHook *ISMHook) OnConnect(hookPacket2 *hookPacket) {
+	if hookPacket2 == nil {
 		return
 	}
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.sess[p.Client] = &sessionInfo{ClientID: p.Client, Online: true}
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	iSMHook.sess[hookPacket2.Client] = &sessionInfo{ClientID: hookPacket2.Client, Online: true}
 }
 
 // OnDisconnect 客户端断开。
-func (h *ISMHook) OnDisconnect(clientID string, reason byte) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	if s, ok := h.sess[clientID]; ok {
-		s.Online = false
+func (iSMHook *ISMHook) OnDisconnect(clientID string, reason byte) {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	if item, ok := iSMHook.sess[clientID]; ok {
+		item.Online = false
 	}
 }
 
 // OnClientExpired 会话过期。
-func (h *ISMHook) OnClientExpired(clientID string) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	delete(h.sess, clientID)
-	delete(h.subs, clientID)
-	delete(h.flight, clientID)
+func (iSMHook *ISMHook) OnClientExpired(clientID string) {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	delete(iSMHook.sess, clientID)
+	delete(iSMHook.subs, clientID)
+	delete(iSMHook.flight, clientID)
 }
 
 // OnACLCheck ACL 校验。
-func (h *ISMHook) OnACLCheck(clientID, topic string, canPublish, canSubscribe bool) bool {
+func (iSMHook *ISMHook) OnACLCheck(clientID, topic string, canPublish, canSubscribe bool) bool {
 	return true
 }
 
 // OnSessionEstablish 会话建立前回调。
-func (h *ISMHook) OnSessionEstablish(clientID string, clean bool) error {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.sess[clientID] = &sessionInfo{ClientID: clientID, Clean: clean, Online: true}
+func (iSMHook *ISMHook) OnSessionEstablish(clientID string, clean bool) error {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	iSMHook.sess[clientID] = &sessionInfo{ClientID: clientID, Clean: clean, Online: true}
 	return nil
 }
 
 // OnSessionEstablished 会话建立后回调：刷新会话在线状态与建立时间。
-func (h *ISMHook) OnSessionEstablished(s *sessionInfo) {
-	if s == nil {
+func (iSMHook *ISMHook) OnSessionEstablished(sessionInfo2 *sessionInfo) {
+	if sessionInfo2 == nil {
 		return
 	}
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	if old, ok := h.sess[s.ClientID]; ok {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	if old, ok := iSMHook.sess[sessionInfo2.ClientID]; ok {
 		old.Online = true
 		return
 	}
-	s.Online = true
-	h.sess[s.ClientID] = s
-	h.info.Clients = len(h.sess)
-	h.info.UpdatedAt = time.Now()
+	sessionInfo2.Online = true
+	iSMHook.sess[sessionInfo2.ClientID] = sessionInfo2
+	iSMHook.info.Clients = len(iSMHook.sess)
+	iSMHook.info.UpdatedAt = time.Now()
 }
 
 // OnSelectSubscribers 选择主题订阅者。
-func (h *ISMHook) OnSelectSubscribers(topic string) []string {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
+func (iSMHook *ISMHook) OnSelectSubscribers(topic string) []string {
+	iSMHook.mu.RLock()
+	defer iSMHook.mu.RUnlock()
 	out := make([]string, 0, 4)
-	for _, subs := range h.subs {
-		for _, s := range subs {
-			if topicMatches(s.Topic, topic) {
-				out = append(out, s.ClientID)
+	for _, subs := range iSMHook.subs {
+		for _, value := range subs {
+			if topicMatches(value.Topic, topic) {
+				out = append(out, value.ClientID)
 			}
 		}
 	}
@@ -271,17 +271,17 @@ func topicMatchesTail(filter, topic string) bool {
 }
 
 // trimLead 去掉前导字符。
-func trimLead(s string, c byte) string {
-	for len(s) > 0 && s[0] == c {
-		s = s[1:]
+func trimLead(text string, data byte) string {
+	for len(text) > 0 && text[0] == data {
+		text = text[1:]
 	}
-	return s
+	return text
 }
 
 // indexByte 返回 c 在 s 中的下标，未找到返回 -1。
-func indexByte(s string, c byte) int {
-	for i := 0; i < len(s); i++ {
-		if s[i] == c {
+func indexByte(text string, data byte) int {
+	for i := 0; i < len(text); i++ {
+		if text[i] == data {
 			return i
 		}
 	}
@@ -289,265 +289,265 @@ func indexByte(s string, c byte) int {
 }
 
 // OnPacketRead 报文读取回调：记录读取事件（排障审计），PUBLISH 转投递链路。
-func (h *ISMHook) OnPacketRead(p *hookPacket) {
-	if p == nil {
+func (iSMHook *ISMHook) OnPacketRead(hookPacket2 *hookPacket) {
+	if hookPacket2 == nil {
 		return
 	}
-	if p.Type == mqttPublish {
-		h.OnPublish(p)
+	if hookPacket2.Type == mqttPublish {
+		iSMHook.OnPublish(hookPacket2)
 	}
 }
 
 // OnPacketProcessed 报文处理完成回调：PUBACK/PUBREC/PUBREL/PUBCOMP
 // 到达时清理对应客户端在途记录。
-func (h *ISMHook) OnPacketProcessed(p *hookPacket) {
-	if p == nil {
+func (iSMHook *ISMHook) OnPacketProcessed(hookPacket2 *hookPacket) {
+	if hookPacket2 == nil {
 		return
 	}
-	switch p.Type {
+	switch hookPacket2.Type {
 	case mqttPuback, mqttPubrec, mqttPubrel, mqttPubcomp:
-		h.OnQosComplete(p.Client, p.ID)
+		iSMHook.OnQosComplete(hookPacket2.Client, hookPacket2.ID)
 	}
 }
 
 // OnPacketSent 报文发送回调：QoS>0 的 PUBLISH 登记在途，等待确认。
-func (h *ISMHook) OnPacketSent(p *hookPacket) {
-	if p == nil || p.QoS == 0 {
+func (iSMHook *ISMHook) OnPacketSent(hookPacket2 *hookPacket) {
+	if hookPacket2 == nil || hookPacket2.QoS == 0 {
 		return
 	}
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.flight[p.Client] = append(h.flight[p.Client], inflightInfo{
-		ClientID: p.Client,
-		ID:       p.ID,
-		QoS:      p.QoS,
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	iSMHook.flight[hookPacket2.Client] = append(iSMHook.flight[hookPacket2.Client], inflightInfo{
+		ClientID: hookPacket2.Client,
+		ID:       hookPacket2.ID,
+		QoS:      hookPacket2.QoS,
 		SentAt:   time.Now(),
 	})
 }
 
 // OnPacketEncode 报文编码回调。
-func (h *ISMHook) OnPacketEncode(p *hookPacket) []byte {
-	if p == nil {
+func (iSMHook *ISMHook) OnPacketEncode(hookPacket2 *hookPacket) []byte {
+	if hookPacket2 == nil {
 		return nil
 	}
-	return append([]byte{p.Type << 4}, p.Payload...)
+	return append([]byte{hookPacket2.Type << 4}, hookPacket2.Payload...)
 }
 
 // OnPacketIDExhausted 报文 ID 耗尽回调：记录日志（发布方应退避重试）。
-func (h *ISMHook) OnPacketIDExhausted(clientID string) {
+func (iSMHook *ISMHook) OnPacketIDExhausted(clientID string) {
 	log.Printf("[MqttBroken] 客户端 %s 报文 ID 耗尽", clientID)
 }
 
 // OnPublish 发布到达：保留消息入库后向订阅者投递。
-func (h *ISMHook) OnPublish(p *hookPacket) {
-	if p == nil {
+func (iSMHook *ISMHook) OnPublish(hookPacket2 *hookPacket) {
+	if hookPacket2 == nil {
 		return
 	}
-	if p.Retain {
-		h.OnRetainMessage(&retainedInfo{Topic: p.Topic, Payload: p.Payload, QoS: p.QoS})
+	if hookPacket2.Retain {
+		iSMHook.OnRetainMessage(&retainedInfo{Topic: hookPacket2.Topic, Payload: hookPacket2.Payload, QoS: hookPacket2.QoS})
 	}
-	for range h.OnSelectSubscribers(p.Topic) {
-		h.OnQosPublish(p)
+	for range iSMHook.OnSelectSubscribers(hookPacket2.Topic) {
+		iSMHook.OnQosPublish(hookPacket2)
 	}
 }
 
 // OnPublished 发布完成：清理在途记录并通知保留投递完成。
-func (h *ISMHook) OnPublished(p *hookPacket) {
-	if p == nil {
+func (iSMHook *ISMHook) OnPublished(hookPacket2 *hookPacket) {
+	if hookPacket2 == nil {
 		return
 	}
-	h.OnQosComplete(p.Client, p.ID)
-	if p.Retain {
-		h.OnRetainPublished(p.Topic)
+	iSMHook.OnQosComplete(hookPacket2.Client, hookPacket2.ID)
+	if hookPacket2.Retain {
+		iSMHook.OnRetainPublished(hookPacket2.Topic)
 	}
 }
 
 // OnPublishDropped 发布被丢弃：记录日志并清理在途。
-func (h *ISMHook) OnPublishDropped(p *hookPacket) {
-	if p == nil {
+func (iSMHook *ISMHook) OnPublishDropped(hookPacket2 *hookPacket) {
+	if hookPacket2 == nil {
 		return
 	}
-	log.Printf("[MqttBroken] 发布丢弃 client=%s topic=%s id=%d", p.Client, p.Topic, p.ID)
-	h.OnQosComplete(p.Client, p.ID)
+	log.Printf("[MqttBroken] 发布丢弃 client=%s topic=%s id=%d", hookPacket2.Client, hookPacket2.Topic, hookPacket2.ID)
+	iSMHook.OnQosComplete(hookPacket2.Client, hookPacket2.ID)
 }
 
 // OnWill 遗嘱注册。
-func (h *ISMHook) OnWill(w *willInfo) *willInfo { return w }
+func (iSMHook *ISMHook) OnWill(willInfo2 *willInfo) *willInfo { return willInfo2 }
 
 // OnWillSent 遗嘱发出。
-func (h *ISMHook) OnWillSent(w *willInfo) {
-	if h == nil || w == nil {
+func (iSMHook *ISMHook) OnWillSent(willInfo2 *willInfo) {
+	if iSMHook == nil || willInfo2 == nil {
 		return
 	}
-	if h.sess != nil {
-		h.mu.RLock()
-		for _, si := range h.sess {
-			if si != nil && si.Will != nil && si.Will.Topic == w.Topic {
+	if iSMHook.sess != nil {
+		iSMHook.mu.RLock()
+		for _, si := range iSMHook.sess {
+			if si != nil && si.Will != nil && si.Will.Topic == willInfo2.Topic {
 				si.Will = nil
 			}
 		}
-		h.mu.RUnlock()
+		iSMHook.mu.RUnlock()
 	}
-	log.Printf("[MqttBroken] will sent topic=%s qos=%d retain=%v", w.Topic, w.QoS, w.Retain)
+	log.Printf("[MqttBroken] will sent topic=%s qos=%d retain=%v", willInfo2.Topic, willInfo2.QoS, willInfo2.Retain)
 }
 
 // OnSubscribe 订阅请求。
-func (h *ISMHook) OnSubscribe(clientID, topic string, qos byte) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.subs[clientID] = append(h.subs[clientID], subscriptionInfo{ClientID: clientID, Topic: topic, QoS: qos})
+func (iSMHook *ISMHook) OnSubscribe(clientID, topic string, qos byte) {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	iSMHook.subs[clientID] = append(iSMHook.subs[clientID], subscriptionInfo{ClientID: clientID, Topic: topic, QoS: qos})
 }
 
 // OnSubscribed 订阅完成：确认订阅关系已登记（日志审计）。
-func (h *ISMHook) OnSubscribed(clientID string, topics []string) {
+func (iSMHook *ISMHook) OnSubscribed(clientID string, topics []string) {
 	log.Printf("[MqttBroken] 客户端 %s 订阅 %d 个主题", clientID, len(topics))
 }
 
 // OnUnsubscribe 退订请求。
-func (h *ISMHook) OnUnsubscribe(clientID string, topics []string) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	keep := h.subs[clientID][:0]
-	for _, s := range h.subs[clientID] {
+func (iSMHook *ISMHook) OnUnsubscribe(clientID string, topics []string) {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	keep := iSMHook.subs[clientID][:0]
+	for _, value := range iSMHook.subs[clientID] {
 		drop := false
-		for _, t := range topics {
-			if s.Topic == t {
+		for _, value2 := range topics {
+			if value.Topic == value2 {
 				drop = true
 				break
 			}
 		}
 		if !drop {
-			keep = append(keep, s)
+			keep = append(keep, value)
 		}
 	}
-	h.subs[clientID] = keep
+	iSMHook.subs[clientID] = keep
 }
 
 // OnUnsubscribed 退订完成：确认退订关系已清理（日志审计）。
-func (h *ISMHook) OnUnsubscribed(clientID string, topics []string) {
+func (iSMHook *ISMHook) OnUnsubscribed(clientID string, topics []string) {
 	log.Printf("[MqttBroken] 客户端 %s 退订 %d 个主题", clientID, len(topics))
 }
 
 // OnQosPublish QoS 发布钩子：QoS>0 的发布登记在途并递增会话序号。
-func (h *ISMHook) OnQosPublish(p *hookPacket) {
-	if p == nil || p.QoS == 0 {
+func (iSMHook *ISMHook) OnQosPublish(hookPacket2 *hookPacket) {
+	if hookPacket2 == nil || hookPacket2.QoS == 0 {
 		return
 	}
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	if s, ok := h.sess[p.Client]; ok {
-		s.Seq++
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	if item, ok := iSMHook.sess[hookPacket2.Client]; ok {
+		item.Seq++
 	}
-	h.flight[p.Client] = append(h.flight[p.Client], inflightInfo{
-		ClientID: p.Client,
-		ID:       p.ID,
-		QoS:      p.QoS,
+	iSMHook.flight[hookPacket2.Client] = append(iSMHook.flight[hookPacket2.Client], inflightInfo{
+		ClientID: hookPacket2.Client,
+		ID:       hookPacket2.ID,
+		QoS:      hookPacket2.QoS,
 		SentAt:   time.Now(),
 	})
 }
 
 // OnQosComplete QoS 流程完成。
-func (h *ISMHook) OnQosComplete(clientID string, id uint16) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	list := h.flight[clientID]
+func (iSMHook *ISMHook) OnQosComplete(clientID string, id uint16) {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	list := iSMHook.flight[clientID]
 	keep := list[:0]
-	for _, f := range list {
-		if f.ID != id {
-			keep = append(keep, f)
+	for _, value := range list {
+		if value.ID != id {
+			keep = append(keep, value)
 		}
 	}
-	h.flight[clientID] = keep
+	iSMHook.flight[clientID] = keep
 }
 
 // OnQosDropped QoS 消息被丢弃：清理在途记录并记录日志。
-func (h *ISMHook) OnQosDropped(clientID string, id uint16) {
+func (iSMHook *ISMHook) OnQosDropped(clientID string, id uint16) {
 	log.Printf("[MqttBroken] QoS 消息丢弃 client=%s id=%d", clientID, id)
-	h.OnQosComplete(clientID, id)
+	iSMHook.OnQosComplete(clientID, id)
 }
 
 // OnRetainMessage 保留消息入库。
-func (h *ISMHook) OnRetainMessage(r *retainedInfo) {
-	if r == nil {
+func (iSMHook *ISMHook) OnRetainMessage(retainedInfo2 *retainedInfo) {
+	if retainedInfo2 == nil {
 		return
 	}
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.retained[r.Topic] = append(h.retained[r.Topic], *r)
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	iSMHook.retained[retainedInfo2.Topic] = append(iSMHook.retained[retainedInfo2.Topic], *retainedInfo2)
 }
 
 // OnRetainPublished 保留消息投递完成：记录日志（订阅端已收到保留消息）。
-func (h *ISMHook) OnRetainPublished(topic string) {
+func (iSMHook *ISMHook) OnRetainPublished(topic string) {
 	log.Printf("[MqttBroken] 保留消息投递完成 topic=%s", topic)
 }
 
 // OnRetainedExpired 保留消息过期清理。
-func (h *ISMHook) OnRetainedExpired(topic string) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
+func (iSMHook *ISMHook) OnRetainedExpired(topic string) {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
 	now := time.Now()
-	keep := h.retained[topic][:0]
-	for _, r := range h.retained[topic] {
-		if r.ExpireAt.IsZero() || r.ExpireAt.After(now) {
-			keep = append(keep, r)
+	keep := iSMHook.retained[topic][:0]
+	for _, value := range iSMHook.retained[topic] {
+		if value.ExpireAt.IsZero() || value.ExpireAt.After(now) {
+			keep = append(keep, value)
 		}
 	}
-	h.retained[topic] = keep
+	iSMHook.retained[topic] = keep
 }
 
 // OnSysInfoTick 运行信息定时刷新。
-func (h *ISMHook) OnSysInfoTick() {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	h.info.Clients = len(h.sess)
-	h.info.UpdatedAt = time.Now()
+func (iSMHook *ISMHook) OnSysInfoTick() {
+	iSMHook.mu.Lock()
+	defer iSMHook.mu.Unlock()
+	iSMHook.info.Clients = len(iSMHook.sess)
+	iSMHook.info.UpdatedAt = time.Now()
 }
 
 // StoredClients 返回当前在线客户端数。
-func (h *ISMHook) StoredClients() int {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	n := 0
-	for _, s := range h.sess {
-		if s.Online {
-			n++
+func (iSMHook *ISMHook) StoredClients() int {
+	iSMHook.mu.RLock()
+	defer iSMHook.mu.RUnlock()
+	number := 0
+	for _, value := range iSMHook.sess {
+		if value.Online {
+			number++
 		}
 	}
-	return n
+	return number
 }
 
 // StoredSubscriptions 返回指定客户端的订阅列表。
-func (h *ISMHook) StoredSubscriptions(clientID string) []subscriptionInfo {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	out := make([]subscriptionInfo, len(h.subs[clientID]))
-	copy(out, h.subs[clientID])
+func (iSMHook *ISMHook) StoredSubscriptions(clientID string) []subscriptionInfo {
+	iSMHook.mu.RLock()
+	defer iSMHook.mu.RUnlock()
+	out := make([]subscriptionInfo, len(iSMHook.subs[clientID]))
+	copy(out, iSMHook.subs[clientID])
 	return out
 }
 
 // StoredRetainedMessages 返回指定主题的保留消息。
-func (h *ISMHook) StoredRetainedMessages(topic string) []retainedInfo {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	out := make([]retainedInfo, len(h.retained[topic]))
-	copy(out, h.retained[topic])
+func (iSMHook *ISMHook) StoredRetainedMessages(topic string) []retainedInfo {
+	iSMHook.mu.RLock()
+	defer iSMHook.mu.RUnlock()
+	out := make([]retainedInfo, len(iSMHook.retained[topic]))
+	copy(out, iSMHook.retained[topic])
 	return out
 }
 
 // StoredInflightMessages 返回指定客户端的在途消息。
-func (h *ISMHook) StoredInflightMessages(clientID string) []inflightInfo {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	out := make([]inflightInfo, len(h.flight[clientID]))
-	copy(out, h.flight[clientID])
+func (iSMHook *ISMHook) StoredInflightMessages(clientID string) []inflightInfo {
+	iSMHook.mu.RLock()
+	defer iSMHook.mu.RUnlock()
+	out := make([]inflightInfo, len(iSMHook.flight[clientID]))
+	copy(out, iSMHook.flight[clientID])
 	return out
 }
 
 // StoredSysInfo 返回 Broker 运行信息。
-func (h *ISMHook) StoredSysInfo() sysInfo {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	return h.info
+func (iSMHook *ISMHook) StoredSysInfo() sysInfo {
+	iSMHook.mu.RLock()
+	defer iSMHook.mu.RUnlock()
+	return iSMHook.info
 }
 
 // _ 引用报文类型常量以避免未使用告警。

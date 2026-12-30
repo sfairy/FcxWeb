@@ -41,9 +41,9 @@ func waitDial(t *testing.T, addr string) net.Conn {
 	deadline := time.Now().Add(3 * time.Second)
 	var lastErr error
 	for time.Now().Before(deadline) {
-		c, err := net.DialTimeout("tcp", addr, 200*time.Millisecond)
+		value, err := net.DialTimeout("tcp", addr, 200*time.Millisecond)
 		if err == nil {
-			return c
+			return value
 		}
 		lastErr = err
 		time.Sleep(30 * time.Millisecond)
@@ -58,8 +58,8 @@ func TestHJ212ListenerProbe(t *testing.T) {
 		t.Fatalf("start HJ212 server: %v", err)
 	}
 	t.Cleanup(HJ212.HJ212TcpServerStop)
-	c := waitDial(t, addr)
-	_ = c.Close()
+	value := waitDial(t, addr)
+	_ = value.Close()
 }
 
 func TestCJT188ListenerProbe(t *testing.T) {
@@ -68,8 +68,8 @@ func TestCJT188ListenerProbe(t *testing.T) {
 		t.Fatalf("start CJT188 server: %v", err)
 	}
 	t.Cleanup(cjt188.Cjt188TcpServerStop)
-	c := waitDial(t, addr)
-	_ = c.Close()
+	value := waitDial(t, addr)
+	_ = value.Close()
 }
 
 func TestDLT645ListenerProbe(t *testing.T) {
@@ -78,8 +78,8 @@ func TestDLT645ListenerProbe(t *testing.T) {
 		t.Fatalf("start DLT645 server: %v", err)
 	}
 	t.Cleanup(dlt645.DLT645CloseChan)
-	c := waitDial(t, addr)
-	_ = c.Close()
+	value := waitDial(t, addr)
+	_ = value.Close()
 }
 
 func TestIEC104ListenerProbe(t *testing.T) {
@@ -87,8 +87,8 @@ func TestIEC104ListenerProbe(t *testing.T) {
 	t.Setenv("IEC104_LISTEN", addr)
 	iec104.Iec104GatherStart()
 	t.Cleanup(iec104.IEC104CloseChan)
-	c := waitDial(t, addr)
-	_ = c.Close()
+	value := waitDial(t, addr)
+	_ = value.Close()
 }
 
 func TestDNP3ListenerProbe(t *testing.T) {
@@ -96,8 +96,8 @@ func TestDNP3ListenerProbe(t *testing.T) {
 	t.Setenv("DNP3_LISTEN", addr)
 	dnp3.DNP3GatherStart()
 	t.Cleanup(dnp3.DNP3CloseChan)
-	c := waitDial(t, addr)
-	_ = c.Close()
+	value := waitDial(t, addr)
+	_ = value.Close()
 }
 
 func TestMQTTBrokerHandshakeProbe(t *testing.T) {
@@ -108,19 +108,19 @@ func TestMQTTBrokerHandshakeProbe(t *testing.T) {
 	defer ln.Close()
 	gotConnect := make(chan bool, 1)
 	go func() {
-		c, err := ln.Accept()
+		value, err := ln.Accept()
 		if err != nil {
 			return
 		}
-		defer c.Close()
+		defer value.Close()
 		head := make([]byte, 2)
-		if _, err := io.ReadFull(c, head); err == nil && head[0]>>4 == 1 {
+		if _, err := io.ReadFull(value, head); err == nil && head[0]>>4 == 1 {
 			body := make([]byte, int(head[1]))
-			if _, err := io.ReadFull(c, body); err == nil {
+			if _, err := io.ReadFull(value, body); err == nil {
 				gotConnect <- true
 			}
 		}
-		_, _ = c.Write([]byte{0x20, 0x02, 0x00, 0x00})
+		_, _ = value.Write([]byte{0x20, 0x02, 0x00, 0x00})
 		time.Sleep(100 * time.Millisecond)
 	}()
 	conn, err := mqtt.MqttClientConnect(ln.Addr().String(), fmt.Sprintf("gate-%d", time.Now().UnixNano()))
@@ -137,16 +137,16 @@ func TestMQTTBrokerHandshakeProbe(t *testing.T) {
 
 func TestDataInterfaceURLPushDelivers(t *testing.T) {
 	received := make(chan string, 1)
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("X-Gate") != "1" || r.Header.Get("Cookie") == "" {
-			http.Error(w, "missing headers", http.StatusBadRequest)
+	srv := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		if request.Header.Get("X-Gate") != "1" || request.Header.Get("Cookie") == "" {
+			http.Error(writer, "missing headers", http.StatusBadRequest)
 			return
 		}
-		b := make([]byte, 512)
-		n, _ := r.Body.Read(b)
-		received <- string(b[:n])
-		w.WriteHeader(http.StatusOK)
-		_, _ = w.Write([]byte("ok"))
+		items := make([]byte, 512)
+		value, _ := request.Body.Read(items)
+		received <- string(items[:value])
+		writer.WriteHeader(http.StatusOK)
+		_, _ = writer.Write([]byte("ok"))
 	}))
 	defer srv.Close()
 	common.SetRealPoint("", "gate_point", "42", 42, common.QualityGood, time.Now(), false, 0)
@@ -163,11 +163,11 @@ func TestDataInterfaceURLPushDelivers(t *testing.T) {
 	go func() { _ = ctl.UrlPushPthread(ctx) }()
 	select {
 	case body := <-received:
-		var m map[string]any
-		if err := json.Unmarshal([]byte(body), &m); err != nil {
+		var mapping map[string]any
+		if err := json.Unmarshal([]byte(body), &mapping); err != nil {
 			t.Fatalf("payload not rendered JSON: %q", body)
 		}
-		if m["value"] != float64(42) {
+		if mapping["value"] != float64(42) {
 			t.Fatalf("unexpected rendered value: %q", body)
 		}
 	case <-time.After(2 * time.Second):
@@ -181,8 +181,8 @@ func TestScriptAPIRuntimeProbe(t *testing.T) {
 		t.Fatalf("ExecCommand: %q %v", out, err)
 	}
 	got := make(chan struct{}, 1)
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		_, _ = w.Write([]byte("rest-ok"))
+	srv := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		_, _ = writer.Write([]byte("rest-ok"))
 		select {
 		case got <- struct{}{}:
 		default:
@@ -200,9 +200,9 @@ func TestScriptAPIRuntimeProbe(t *testing.T) {
 		t.Fatal(err)
 	}
 	select {
-	case n := <-ch:
-		if !strings.Contains(n.Payload, "gate-alarm") {
-			t.Fatalf("bad speaker notice: %+v", n)
+	case value := <-ch:
+		if !strings.Contains(value.Payload, "gate-alarm") {
+			t.Fatalf("bad speaker notice: %+v", value)
 		}
 	case <-time.After(time.Second):
 		t.Fatal("speaker notice timeout")

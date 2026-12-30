@@ -339,21 +339,21 @@ func (server *WsServer) Start(addr string) error {
 }
 
 // ServeHTTP 将 HTTP 请求升级为 WebSocket 并纳入连接管理。
-func (server *WsServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	if !wsIsWebSocketUpgrade(r.Header) {
-		http.Error(w, "websocket handshake required", http.StatusBadRequest)
+func (server *WsServer) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
+	if !wsIsWebSocketUpgrade(request.Header) {
+		http.Error(writer, "websocket handshake required", http.StatusBadRequest)
 		return
 	}
-	key := wsAcceptKey(r.Header.Get("Sec-WebSocket-Key"))
-	if r.ProtoMajor == 1 && strings.EqualFold(r.Header.Get("Sec-WebSocket-Version"), "13") {
-		hijacker, ok := w.(http.Hijacker)
+	key := wsAcceptKey(request.Header.Get("Sec-WebSocket-Key"))
+	if request.ProtoMajor == 1 && strings.EqualFold(request.Header.Get("Sec-WebSocket-Version"), "13") {
+		hijacker, ok := writer.(http.Hijacker)
 		if !ok {
-			http.Error(w, "hijack unsupported", http.StatusInternalServerError)
+			http.Error(writer, "hijack unsupported", http.StatusInternalServerError)
 			return
 		}
 		conn, bufw, err := hijacker.Hijack()
 		if err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
+			http.Error(writer, err.Error(), http.StatusInternalServerError)
 			return
 		}
 		_ = bufw.Flush()
@@ -370,7 +370,7 @@ func (server *WsServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		server.readLoop(wsConn)
 		return
 	}
-	http.Error(w, "unsupported websocket version", http.StatusBadRequest)
+	http.Error(writer, "unsupported websocket version", http.StatusBadRequest)
 }
 
 // readLoop 读取连接上的帧并按消息类型分派。

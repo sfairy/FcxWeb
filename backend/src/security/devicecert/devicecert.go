@@ -176,8 +176,8 @@ func ClientFingerprint(certPem []byte) string {
 	if blk == nil {
 		return ""
 	}
-	h := sha256.Sum256(blk.Bytes)
-	return hex.EncodeToString(h[:])
+	value := sha256.Sum256(blk.Bytes)
+	return hex.EncodeToString(value[:])
 }
 
 // GenerateClientBundle 为设备生成客户端证书与安装包（zip 按平台命名）。
@@ -214,8 +214,8 @@ func GenerateClientBundle(deviceUUID, platform string) (bundlePath string, certP
 	name := safeFileName("ism-device-" + deviceUUID + "-" + normalizePlatform(platform))
 	installer := makeInstaller(platform, name, certPem, keyPem)
 	defer func() {
-		if r := recover(); r != nil {
-			err = fmt.Errorf("生成安装包失败: %v", r)
+		if value := recover(); value != nil {
+			err = fmt.Errorf("生成安装包失败: %v", value)
 		}
 	}()
 	bundlePath = installer()
@@ -252,29 +252,29 @@ func writePrivateFile(name string, certPem, keyPem []byte) string {
 	return path
 }
 
-func normalizePlatform(p string) string {
-	p = strings.ToLower(strings.TrimSpace(p))
+func normalizePlatform(text string) string {
+	text = strings.ToLower(strings.TrimSpace(text))
 	switch {
-	case strings.Contains(p, "linux"):
+	case strings.Contains(text, "linux"):
 		return "linux"
-	case strings.Contains(p, "ios"), strings.Contains(p, "android"), strings.Contains(p, "mobile"):
+	case strings.Contains(text, "ios"), strings.Contains(text, "android"), strings.Contains(text, "mobile"):
 		return "mobile"
 	default:
 		return "windows"
 	}
 }
 
-func safeFileName(s string) string {
-	var b strings.Builder
-	for _, r := range s {
+func safeFileName(text string) string {
+	var builder strings.Builder
+	for _, value := range text {
 		switch {
-		case r >= 'a' && r <= 'z', r >= 'A' && r <= 'Z', r >= '0' && r <= '9', r == '-', r == '_':
-			b.WriteRune(r)
+		case value >= 'a' && value <= 'z', value >= 'A' && value <= 'Z', value >= '0' && value <= '9', value == '-', value == '_':
+			builder.WriteRune(value)
 		default:
-			b.WriteByte('-')
+			builder.WriteByte('-')
 		}
 	}
-	return b.String()
+	return builder.String()
 }
 
 func localIPAddresses() []net.IP {
@@ -288,8 +288,8 @@ func localIPAddresses() []net.IP {
 		if err != nil {
 			continue
 		}
-		for _, a := range addrs {
-			if ipnet, ok := a.(*net.IPNet); ok && !ipnet.IP.IsLoopback() {
+		for _, value := range addrs {
+			if ipnet, ok := value.(*net.IPNet); ok && !ipnet.IP.IsLoopback() {
 				out = append(out, ipnet.IP)
 			}
 		}
@@ -298,8 +298,8 @@ func localIPAddresses() []net.IP {
 }
 
 func containsIP(list []net.IP, ip net.IP) bool {
-	for _, v := range list {
-		if v.Equal(ip) {
+	for _, value := range list {
+		if value.Equal(ip) {
 			return true
 		}
 	}
@@ -308,47 +308,47 @@ func containsIP(list []net.IP, ip net.IP) bool {
 
 func randomSerial() *big.Int {
 	serialLimit := new(big.Int).Lsh(big.NewInt(1), 128)
-	n, _ := rand.Int(rand.Reader, serialLimit)
-	return n
+	value, _ := rand.Int(rand.Reader, serialLimit)
+	return value
 }
 
-func randomPassword(n int) string {
+func randomPassword(count int) string {
 	const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-	b := make([]byte, n)
-	for i := range b {
-		b[i] = chars[mrand.Intn(len(chars))]
+	items := make([]byte, count)
+	for i := range items {
+		items[i] = chars[mrand.Intn(len(chars))]
 	}
-	return string(b)
+	return string(items)
 }
 
 // base64Lines 将 PEM 内容按 64 字符折行并 base64（安装包内嵌用）。
 func base64Lines(pemBytes []byte) string {
 	const stdBase64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 	src := pemBytes
-	var b strings.Builder
+	var builder strings.Builder
 	var acc uint32
 	accBits := 0
-	for _, c := range src {
-		acc = acc<<8 | uint32(c)
+	for _, value := range src {
+		acc = acc<<8 | uint32(value)
 		accBits += 8
 		for accBits >= 6 {
 			idx := (acc >> uint(accBits-6)) & 0x3F
-			b.WriteByte(stdBase64[idx])
+			builder.WriteByte(stdBase64[idx])
 			accBits -= 6
 		}
 	}
 	if accBits > 0 {
-		b.WriteByte(stdBase64[(acc<<(6-accBits))&0x3F])
+		builder.WriteByte(stdBase64[(acc<<(6-accBits))&0x3F])
 	}
 	// 折行
-	s := b.String()
+	value2 := builder.String()
 	var out strings.Builder
-	for i := 0; i < len(s); i += 64 {
+	for i := 0; i < len(value2); i += 64 {
 		end := i + 64
-		if end > len(s) {
-			end = len(s)
+		if end > len(value2) {
+			end = len(value2)
 		}
-		out.WriteString(s[i:end])
+		out.WriteString(value2[i:end])
 		out.WriteByte('\n')
 	}
 	return out.String()

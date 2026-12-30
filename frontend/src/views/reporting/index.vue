@@ -11,15 +11,15 @@
           <a-alert type="info" show-icon="" :message="$t('customReport.runtimeMailHint')" class="runtime-mail-hint">
           </a-alert>
           <a-table size="small" row-key="uuid" :columns="eventColumns" :data-source="events" :loading="eventsLoading" :pagination="{pageSize:6}">
-            <template #enabled="slotProps">
-              <a-switch :checked="slotProps" size="small" :disabled="eventTogglingUuid===slotIndex.uuid" @change="(event495) => (toggleEvent(slotIndex))">
+            <template #enabled="slotScope">
+              <a-switch :checked="slotScope" size="small" :disabled="eventTogglingUuid===slotData.uuid" @change="(changeEvent) => (toggleEvent(slotData))">
               </a-switch>
             </template>
-            <template #actions="slotProps">
+            <template #actions="slotScope">
               <span style="display: inline-flex; gap: 8px; align-items: center">
-                <a-button type="link" icon="edit" @click="(event501) => (editEvent(slotIndex))">
+                <a-button type="link" icon="edit" @click="(clickEvent) => (editEvent(slotData))">
                   {{ $t("customReport.edit") }}</a-button>
-                  <a-popconfirm :title="$t('customReport.runtimeDeleteConfirm')" @confirm="(event503) => (removeEvent(slotIndex))">
+                  <a-popconfirm :title="$t('customReport.runtimeDeleteConfirm')" @confirm="(confirmEvent) => (removeEvent(slotData))">
                     <a-button type="link" danger="" icon="delete">
                       {{ $t("customReport.delete") }}</a-button>
                     </a-popconfirm>
@@ -35,7 +35,7 @@
                 <div class="panel-actions">
                   <a-select v-model="runFormat" style="width: 95px">
                   </a-select>
-                  <a-button icon="setting" @click="(event509) => { runParameterVisible=true; }">
+                  <a-button icon="setting" @click="(clickEvent2) => { runParameterVisible=true; }">
                     {{ $t("customReport.runtimeRunParams") }}</a-button>
                     <a-button type="primary" icon="play-circle" :loading="executing" @click="execute">
                       {{ $t("customReport.runtimeExecute") }}</a-button>
@@ -44,13 +44,13 @@
                       </div>
                     </div>
                     <a-table size="small" row-key="uuid" :columns="runColumns" :data-source="runs" :loading="runsLoading" :pagination="runsPagination" @change="changeRunsPage">
-                      <template #status="slotProps">
-                        <a-tag :color="runColor(slotProps)">
-                          {{ runText(slotProps) }}</a-tag>
+                      <template #status="slotScope">
+                        <a-tag :color="runColor(slotScope)">
+                          {{ runText(slotScope) }}</a-tag>
                         </template>
-                        <template #output="slotProps">
-                          <template v-if="slotIndex.outputPath">
-                            <a @click="(event517) => (download(slotIndex))">
+                        <template #output="slotScope">
+                          <template v-if="slotData.outputPath">
+                            <a @click="(clickEvent3) => (download(slotData))">
                               {{ $t("customReport.runtimeDownload") }}</a>
                             </template>
                             <template v-else>
@@ -58,15 +58,15 @@
                                 -</span>
                               </template>
                             </template>
-                            <template #error="slotProps">
-                              <a-tooltip :title="slotProps?String(slotProps):''">
+                            <template #error="slotScope">
+                              <a-tooltip :title="slotScope?String(slotScope):''">
                                 <span class="run-error">
-                                  {{ slotProps?friendlyError(slotProps,"-"):"-" }}</span>
+                                  {{ slotScope?friendlyError(slotScope,"-"):"-" }}</span>
                                 </a-tooltip>
                               </template>
-                              <template #actions="slotProps">
-                                <template v-if="'failed'===slotIndex.status">
-                                  <a-button type="link" icon="reload" @click="(event525) => (retry(slotIndex))">
+                              <template #actions="slotScope">
+                                <template v-if="'failed'===slotData.status">
+                                  <a-button type="link" icon="reload" @click="(clickEvent4) => (retry(slotData))">
                                     {{ $t("customReport.runtimeRetry") }}</a-button>
                                   </template>
                                   <template v-else>
@@ -111,27 +111,27 @@
                                               </div>
                                             </a-tab-pane>
                                           </a-tabs>
-                                          <a-modal :title="$t('customReport.runtimeRunParams')" width="min(520px, calc(100vw - 24px))" wrap-class-name="custom-report-dialog" v-model="runParameterVisible" @ok="(event535) => { runParameterVisible=false; }">
+                                          <a-modal :title="$t('customReport.runtimeRunParams')" width="min(520px, calc(100vw - 24px))" wrap-class-name="custom-report-dialog" v-model="runParameterVisible" @ok="(okEvent) => { runParameterVisible=false; }">
                                             <a-form layout="vertical" class="run-parameter-form">
-                                              <template v-for="event539 in runParameterDefinitions">
-                                                <a-form-item :key="event539.name" :label="event539.label||event539.name" :required="event539.required">
-                                                  <template v-if="Array.isArray(event539.options)&&event539.options.length">
-                                                    <a-select :mode="'multiselect'===String(event539.type||'').toLowerCase()?'multiple':void 0" allow-clear="" v-model="runParameterValues[parameter.name]">
+                                              <template v-for="runParameterDefinition in runParameterDefinitions">
+                                                <a-form-item :key="runParameterDefinition.name" :label="runParameterDefinition.label||runParameterDefinition.name" :required="runParameterDefinition.required">
+                                                  <template v-if="Array.isArray(runParameterDefinition.options)&&runParameterDefinition.options.length">
+                                                    <a-select :mode="'multiselect'===String(runParameterDefinition.type||'').toLowerCase()?'multiple':void 0" allow-clear="" v-model="runParameterValues[parameter.name]">
                                                     </a-select>
                                                   </template>
                                                   <template v-else>
-                                                    <template v-if="'boolean'===String(event539.type||'').toLowerCase()">
+                                                    <template v-if="'boolean'===String(runParameterDefinition.type||'').toLowerCase()">
                                                       <a-switch v-model="runParameterValues[parameter.name]">
                                                       </a-switch>
                                                     </template>
                                                     <template v-else>
-                                                      <template v-if="'number'===String(event539.type||'').toLowerCase()">
+                                                      <template v-if="'number'===String(runParameterDefinition.type||'').toLowerCase()">
                                                         <a-input-number v-model="runParameterValues[parameter.name]" style="width: 100%">
                                                         </a-input-number>
                                                       </template>
                                                       <template v-else>
-                                                        <template v-if="['date','datetime'].includes(String(event539.type||'').toLowerCase())">
-                                                          <a-date-picker :show-time="'datetime'===event539.type" :value-format="'datetime'===event539.type?'YYYY-MM-DD HH:mm:ss':'YYYY-MM-DD'" v-model="runParameterValues[parameter.name]" style="width: 100%">
+                                                        <template v-if="['date','datetime'].includes(String(runParameterDefinition.type||'').toLowerCase())">
+                                                          <a-date-picker :show-time="'datetime'===runParameterDefinition.type" :value-format="'datetime'===runParameterDefinition.type?'YYYY-MM-DD HH:mm:ss':'YYYY-MM-DD'" v-model="runParameterValues[parameter.name]" style="width: 100%">
                                                           </a-date-picker>
                                                         </template>
                                                         <template v-else>
@@ -146,7 +146,7 @@
                                               <a-form-item>
                                                 <template>
                                                   {{ $t("customReport.runtimeAdvJson")+" " }}
-                                                  <a-icon type="question-circle" :title="$t('customReport.runtimeViewDetail')" class="json-help-trigger" @click="(event553) => (openJsonHelp('run'))">
+                                                  <a-icon type="question-circle" :title="$t('customReport.runtimeViewDetail')" class="json-help-trigger" @click="(clickEvent5) => (openJsonHelp('run'))">
                                                   </a-icon>
                                                 </template>
                                                 <a-textarea rows="3" :placeholder="$t('customReport.runtimeAdvJsonPlaceholder')" v-model="runParametersText">
@@ -308,7 +308,7 @@
                                                                               <a-form-item>
                                                                                 <template>
                                                                                   {{ $t("customReport.runtimeEventConfigJson")+" " }}
-                                                                                  <a-icon type="question-circle" :title="$t('customReport.runtimeViewDetail')" class="json-help-trigger" @click="(event595) => (openJsonHelp('event'))">
+                                                                                  <a-icon type="question-circle" :title="$t('customReport.runtimeViewDetail')" class="json-help-trigger" @click="(clickEvent6) => (openJsonHelp('event'))">
                                                                                   </a-icon>
                                                                                 </template>
                                                                                 <a-textarea rows="3" :placeholder="$t('customReport.runtimeEventConfigPlaceholder')" v-model="eventDraft.config">
@@ -395,14 +395,14 @@
                                                                                                                                         <div class="json-help-param-desc">
                                                                                                                                           {{ $t("customReport.runtimeJsonPeriodOffsetDesc") }}</div>
                                                                                                                                         </div>
-                                                                                                                                        <template v-for="event603 in runParameterDefinitions">
-                                                                                                                                          <div :key="event603.name" class="json-help-param">
+                                                                                                                                        <template v-for="runParameterDefinition2 in runParameterDefinitions">
+                                                                                                                                          <div :key="runParameterDefinition2.name" class="json-help-param">
                                                                                                                                             <div class="json-help-param-head">
                                                                                                                                               <b>
-                                                                                                                                                {{ event603.label||event603.name }}</b>
+                                                                                                                                                {{ runParameterDefinition2.label||runParameterDefinition2.name }}</b>
                                                                                                                                                 <span class="json-help-param-name">
-                                                                                                                                                  {{ event603.name }}</span>
-                                                                                                                                                  <template v-if="event603.required">
+                                                                                                                                                  {{ runParameterDefinition2.name }}</span>
+                                                                                                                                                  <template v-if="runParameterDefinition2.required">
                                                                                                                                                     <a-tag color="red" class="json-help-param-tag">
                                                                                                                                                       {{ $t("customReport.runtimeRequired") }}</a-tag>
                                                                                                                                                     </template>
@@ -410,14 +410,14 @@
                                                                                                                                                     </template>
                                                                                                                                                   </div>
                                                                                                                                                   <div class="json-help-param-desc">
-                                                                                                                                                    {{ $t("customReport.runtimeJsonType")+parameterTypeText(event603.type) }}
-                                                                                                                                                    <template v-if="Array.isArray(event603.options)&&event603.options.length">
-                                                                                                                                                      {{ "；"+$t("customReport.runtimeJsonOptions")+parameterOptionsText(event603) }}
+                                                                                                                                                    {{ $t("customReport.runtimeJsonType")+parameterTypeText(runParameterDefinition2.type) }}
+                                                                                                                                                    <template v-if="Array.isArray(runParameterDefinition2.options)&&runParameterDefinition2.options.length">
+                                                                                                                                                      {{ "；"+$t("customReport.runtimeJsonOptions")+parameterOptionsText(runParameterDefinition2) }}
                                                                                                                                                     </template>
                                                                                                                                                     <template v-else>
                                                                                                                                                     </template>
-                                                                                                                                                    <template v-if="void 0!==parameterDefault(event603)&&''!==parameterDefault(event603)">
-                                                                                                                                                      {{ "；"+$t("customReport.runtimeJsonDefault")+parameterDefault(event603) }}
+                                                                                                                                                    <template v-if="void 0!==parameterDefault(runParameterDefinition2)&&''!==parameterDefault(runParameterDefinition2)">
+                                                                                                                                                      {{ "；"+$t("customReport.runtimeJsonDefault")+parameterDefault(runParameterDefinition2) }}
                                                                                                                                                     </template>
                                                                                                                                                     <template v-else>
                                                                                                                                                     </template>
@@ -436,18 +436,14 @@
                                                                                                                                         </a-modal>
 </template>
 
-<script>import * as module_152 from "@/utils/modules/53ca.js";
-import * as module_153 from "@/utils/modules/2909.js";
-import * as module_154 from "@/utils/runtime/c7eb.js";
-import * as module_155 from "@/constants/modules/5530.js";
-import * as module_156 from "@/utils/runtime/1da1.js";
-import * as module_157 from "@/api/services/41b1.js";
-import * as module_158 from "@/utils/modules/45d4.js";
-import * as module_161 from "@/utils/modules/2877.js";
-import * as __inline_41b1 from "@/api/services/41b1.js";
-import * as __inline_8ea8 from "@/constants/modules/8ea8.js";
-import * as __inline_45d4 from "@/utils/modules/45d4.js";
-import * as __inline_2675 from "@/constants/modules/2675.js";
+<script>import typeofValue from "@babel/runtime/helpers/esm/typeof";
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as customReportApi from "@/api/services/customReportApi.js";
+import * as chartRangeOptions from "@/utils/modules/chartRangeOptions.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "CustomReportRuntimePanel",
   data: function () {
@@ -543,7 +539,7 @@ export default {
       }];
     },
     eventColumns: function () {
-      var vm177 = this;
+      var componentInstance = this;
       return [{
         title: this.$t("customReport.runtimeEventName"),
         dataIndex: "name",
@@ -559,8 +555,8 @@ export default {
       }, {
         title: this.$t("customReport.runtimeSchedule"),
         key: "schedule",
-        customRender: function (param179, param180) {
-          return vm177.scheduleLabel(param180);
+        customRender: function (itemValue, currentValue) {
+          return componentInstance.scheduleLabel(currentValue);
         },
         width: 120,
         align: "center"
@@ -589,8 +585,8 @@ export default {
         dataIndex: "startedAt",
         key: "startedAt",
         width: 170,
-        customRender: function (param183) {
-          return param183 ? new Date(param183).toLocaleString() : "-";
+        customRender: function (fieldValue) {
+          return fieldValue ? new Date(fieldValue).toLocaleString() : "-";
         }
       }, {
         title: this.$t("customReport.runtimeStatus"),
@@ -619,8 +615,8 @@ export default {
         key: "durationMs",
         width: 90,
         align: "center",
-        customRender: function (param185) {
-          return "".concat(param185 || 0, " ms");
+        customRender: function (entryValue) {
+          return "".concat(entryValue || 0, " ms");
         }
       }, {
         title: this.$t("customReport.runtimeOutput"),
@@ -641,12 +637,12 @@ export default {
       }];
     },
     jsonHelpExampleText: function () {
-      var vm187 = this;
+      var componentInstance2 = this;
       if (!this.runParameterDefinitions.length) return null;
-      var local188 = this.runParameterDefinitions.map(function (param191) {
-        return "    ".concat(JSON.stringify(param191.name), ": ").concat(JSON.stringify(vm187.parameterExampleValue(param191)));
+      var derivedList = this.runParameterDefinitions.map(function (item) {
+        return "    ".concat(JSON.stringify(item.name), ": ").concat(JSON.stringify(componentInstance2.parameterExampleValue(item)));
       });
-      return "event" === this.jsonHelpTarget ? "{\n  \"parameters\": {\n".concat(local188.join(",\n"), "\n  }\n}") : "{\n".concat(local188.join(",\n"), ",\n  \"periodOffset\": -1\n}");
+      return "event" === this.jsonHelpTarget ? "{\n  \"parameters\": {\n".concat(derivedList.join(",\n"), "\n  }\n}") : "{\n".concat(derivedList.join(",\n"), ",\n  \"periodOffset\": -1\n}");
     },
     timeZoneOptions: function () {
       return [{
@@ -713,248 +709,248 @@ export default {
     }
   },
   methods: {
-    open: function (param193, param194) {
-      var vm195 = this;
-      return module_156.a(module_154.a().mark(function fn199() {
-        return module_154.a().wrap(function (param201) {
-          for (;;) switch (param201.prev = param201.next) {
+    open: function (dataValue, optionValue) {
+      var componentInstance3 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              if (param193) {
-                param201.next = 2;
+              if (dataValue) {
+                prevValue.next = 2;
                 break;
               }
-              return param201.abrupt("return");
+              return prevValue.abrupt("return");
             case 2:
-              return vm195.requestGeneration += 1, vm195.templateUuid = param193, vm195.templateName = param194 || "", vm195.events = [], vm195.runs = [], vm195.runsPagination = module_155.a(module_155.a({}, vm195.runsPagination), {}, {
+              return componentInstance3.requestGeneration += 1, componentInstance3.templateUuid = dataValue, componentInstance3.templateName = optionValue || "", componentInstance3.events = [], componentInstance3.runs = [], componentInstance3.runsPagination = extendsHelper(extendsHelper({}, componentInstance3.runsPagination), {}, {
                 current: 1,
                 total: 0
-              }), vm195.runParametersText = "", vm195.runParameterVisible = false, vm195.runParameterDefinitions = [], vm195.runParameterValues = {}, vm195.eventVisible = false, vm195.visible = true, param201.next = 16, Promise.all([vm195.loadEvents(), vm195.loadRuns(), vm195.loadRetention(), vm195.loadRunParameters()]);
+              }), componentInstance3.runParametersText = "", componentInstance3.runParameterVisible = false, componentInstance3.runParameterDefinitions = [], componentInstance3.runParameterValues = {}, componentInstance3.eventVisible = false, componentInstance3.visible = true, prevValue.next = 16, Promise.all([componentInstance3.loadEvents(), componentInstance3.loadRuns(), componentInstance3.loadRetention(), componentInstance3.loadRunParameters()]);
             case 16:
             case "end":
-              return param201.stop();
+              return prevValue.stop();
           }
-        }, fn199);
+        }, resolveValue);
       }))();
     },
     loadRunParameters: function () {
-      var vm203 = this;
-      return module_156.a(module_154.a().mark(function fn205() {
-        var local206, local207, local208, local209, local210, local211;
-        return module_154.a().wrap(function (param219) {
-          for (;;) switch (param219.prev = param219.next) {
+      var componentInstance4 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
+        var localValue, localValue2, localValue3, localValue4, localValue5, localValue6;
+        return regeneratorRuntime.a().wrap(function (prevValue2) {
+          for (;;) switch (prevValue2.prev = prevValue2.next) {
             case 0:
-              return local206 = vm203.requestGeneration, param219.prev = 1, param219.next = 4, module_157.p(vm203.templateUuid);
+              return localValue = componentInstance4.requestGeneration, prevValue2.prev = 1, prevValue2.next = 4, customReportApi.customReportTemplate7(componentInstance4.templateUuid);
             case 4:
-              if (local207 = param219.sent, local206 === vm203.requestGeneration) {
-                param219.next = 7;
+              if (localValue2 = prevValue2.sent, localValue === componentInstance4.requestGeneration) {
+                prevValue2.next = 7;
                 break;
               }
-              return param219.abrupt("return");
+              return prevValue2.abrupt("return");
             case 7:
-              if ((local208 = local207 && local207.data) && Number(local208.code) === 0 && local208.data) {
-                param219.next = 10;
+              if ((localValue3 = localValue2 && localValue2.data) && Number(localValue3.code) === 0 && localValue3.data) {
+                prevValue2.next = 10;
                 break;
               }
-              return param219.abrupt("return");
+              return prevValue2.abrupt("return");
             case 10:
-              local209 = "string" == typeof local208.data.schema ? JSON.parse(local208.data.schema) : local208.data.schema;
-              local210 = Array.isArray(local209 && local209.parameters) ? local209.parameters.filter(function (param221) {
-                return param221 && param221.name;
+              localValue4 = "string" == typeof localValue3.data.schema ? JSON.parse(localValue3.data.schema) : localValue3.data.schema;
+              localValue5 = Array.isArray(localValue4 && localValue4.parameters) ? localValue4.parameters.filter(function (item2) {
+                return item2 && item2.name;
               }) : [];
-              local211 = {};
-              local210.forEach(function (param223) {
-                var local224 = void 0 !== param223.defaultValue ? param223.defaultValue : void 0 !== param223.default ? param223.default : param223.value,
-                  local225 = String(param223.type || "").toLowerCase();
-                local211[param223.name] = "multiselect" === local225 ? Array.isArray(local224) ? local224 : local224 ? String(local224).split(",").map(function (param229) {
-                  return param229.trim();
-                }).filter(Boolean) : [] : "boolean" === local225 ? true === local224 || local224 === 1 || "true" === local224 || "1" === local224 : "number" === local225 && void 0 !== local224 && "" !== local224 ? Number(local224) : void 0 !== local224 ? local224 : "";
+              localValue6 = {};
+              localValue5.forEach(function (item3) {
+                var selectedValue = void 0 !== item3.defaultValue ? item3.defaultValue : void 0 !== item3.default ? item3.default : item3.value,
+                  normalizedText = String(item3.type || "").toLowerCase();
+                localValue6[item3.name] = "multiselect" === normalizedText ? Array.isArray(selectedValue) ? selectedValue : selectedValue ? String(selectedValue).split(",").map(function (item4) {
+                  return item4.trim();
+                }).filter(Boolean) : [] : "boolean" === normalizedText ? true === selectedValue || selectedValue === 1 || "true" === selectedValue || "1" === selectedValue : "number" === normalizedText && void 0 !== selectedValue && "" !== selectedValue ? Number(selectedValue) : void 0 !== selectedValue ? selectedValue : "";
               });
-              vm203.runParameterDefinitions = local210;
-              vm203.runParameterValues = local211;
-              param219.next = 21;
+              componentInstance4.runParameterDefinitions = localValue5;
+              componentInstance4.runParameterValues = localValue6;
+              prevValue2.next = 21;
               break;
             case 18:
-              param219.prev = 18;
-              param219.t0 = param219.catch(1);
-              local206 === vm203.requestGeneration && vm203.$message.warning(vm203.$t("customReport.runtimeParamsLoadFailed"));
+              prevValue2.prev = 18;
+              prevValue2.t0 = prevValue2.catch(1);
+              localValue === componentInstance4.requestGeneration && componentInstance4.$message.warning(componentInstance4.$t("customReport.runtimeParamsLoadFailed"));
             case 21:
             case "end":
-              return param219.stop();
+              return prevValue2.stop();
           }
-        }, fn205, null, [[1, 18]]);
+        }, resolveValue2, null, [[1, 18]]);
       }))();
     },
     loadEvents: function () {
-      var vm231 = this;
-      return module_156.a(module_154.a().mark(function fn233() {
-        var local234, local235, local236;
-        return module_154.a().wrap(function (param241) {
-          for (;;) switch (param241.prev = param241.next) {
+      var componentInstance5 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue3() {
+        var localValue7, localValue8, localValue9;
+        return regeneratorRuntime.a().wrap(function (prevValue3) {
+          for (;;) switch (prevValue3.prev = prevValue3.next) {
             case 0:
-              return local234 = vm231.requestGeneration, vm231.eventsLoading = true, param241.prev = 2, param241.next = 5, module_157.w(vm231.templateUuid);
+              return localValue7 = componentInstance5.requestGeneration, componentInstance5.eventsLoading = true, prevValue3.prev = 2, prevValue3.next = 5, customReportApi.customReportEvents(componentInstance5.templateUuid);
             case 5:
-              if (local235 = param241.sent, local234 === vm231.requestGeneration) {
-                param241.next = 8;
+              if (localValue8 = prevValue3.sent, localValue7 === componentInstance5.requestGeneration) {
+                prevValue3.next = 8;
                 break;
               }
-              return param241.abrupt("return");
+              return prevValue3.abrupt("return");
             case 8:
-              if ((local236 = local235 && local235.data) && Number(local236.code) === 0) {
-                param241.next = 11;
+              if ((localValue9 = localValue8 && localValue8.data) && Number(localValue9.code) === 0) {
+                prevValue3.next = 11;
                 break;
               }
-              throw new Error(local236 && local236.error || vm231.$t("customReport.runtimeEventsLoadFailed"));
+              throw new Error(localValue9 && localValue9.error || componentInstance5.$t("customReport.runtimeEventsLoadFailed"));
             case 11:
-              vm231.events = Array.isArray(local236.list) ? local236.list : [];
-              param241.next = 17;
+              componentInstance5.events = Array.isArray(localValue9.list) ? localValue9.list : [];
+              prevValue3.next = 17;
               break;
             case 14:
-              param241.prev = 14;
-              param241.t0 = param241.catch(2);
-              local234 === vm231.requestGeneration && vm231.$message.error(param241.t0.message || vm231.$t("customReport.runtimeEventsLoadFailed"));
+              prevValue3.prev = 14;
+              prevValue3.t0 = prevValue3.catch(2);
+              localValue7 === componentInstance5.requestGeneration && componentInstance5.$message.error(prevValue3.t0.message || componentInstance5.$t("customReport.runtimeEventsLoadFailed"));
             case 17:
-              return param241.prev = 17, local234 === vm231.requestGeneration && (vm231.eventsLoading = false), param241.finish(17);
+              return prevValue3.prev = 17, localValue7 === componentInstance5.requestGeneration && (componentInstance5.eventsLoading = false), prevValue3.finish(17);
             case 20:
             case "end":
-              return param241.stop();
+              return prevValue3.stop();
           }
-        }, fn233, null, [[2, 14, 17, 20]]);
+        }, resolveValue3, null, [[2, 14, 17, 20]]);
       }))();
     },
     loadRuns: function () {
-      var vm243 = this;
-      return module_156.a(module_154.a().mark(function fn245() {
-        var local246, local247, local248;
-        return module_154.a().wrap(function (param253) {
-          for (;;) switch (param253.prev = param253.next) {
+      var componentInstance6 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue4() {
+        var localValue10, localValue11, localValue12;
+        return regeneratorRuntime.a().wrap(function (prevValue4) {
+          for (;;) switch (prevValue4.prev = prevValue4.next) {
             case 0:
-              return local246 = vm243.requestGeneration, vm243.runsLoading = true, param253.prev = 2, param253.next = 5, module_157.y(vm243.templateUuid, vm243.runsPagination.current, vm243.runsPagination.pageSize);
+              return localValue10 = componentInstance6.requestGeneration, componentInstance6.runsLoading = true, prevValue4.prev = 2, prevValue4.next = 5, customReportApi.customReportRuns(componentInstance6.templateUuid, componentInstance6.runsPagination.current, componentInstance6.runsPagination.pageSize);
             case 5:
-              if (local247 = param253.sent, local246 === vm243.requestGeneration) {
-                param253.next = 8;
+              if (localValue11 = prevValue4.sent, localValue10 === componentInstance6.requestGeneration) {
+                prevValue4.next = 8;
                 break;
               }
-              return param253.abrupt("return");
+              return prevValue4.abrupt("return");
             case 8:
-              if ((local248 = local247 && local247.data) && Number(local248.code) === 0) {
-                param253.next = 11;
+              if ((localValue12 = localValue11 && localValue11.data) && Number(localValue12.code) === 0) {
+                prevValue4.next = 11;
                 break;
               }
-              throw new Error(local248 && local248.error || vm243.$t("customReport.runtimeRunsLoadFailed"));
+              throw new Error(localValue12 && localValue12.error || componentInstance6.$t("customReport.runtimeRunsLoadFailed"));
             case 11:
-              vm243.runs = Array.isArray(local248.list) ? local248.list : [];
-              vm243.runsPagination = module_155.a(module_155.a({}, vm243.runsPagination), {}, {
-                current: Number(local248.page) || vm243.runsPagination.current,
-                pageSize: Number(local248.pageSize) || vm243.runsPagination.pageSize,
-                total: Number(local248.total) || 0
+              componentInstance6.runs = Array.isArray(localValue12.list) ? localValue12.list : [];
+              componentInstance6.runsPagination = extendsHelper(extendsHelper({}, componentInstance6.runsPagination), {}, {
+                current: Number(localValue12.page) || componentInstance6.runsPagination.current,
+                pageSize: Number(localValue12.pageSize) || componentInstance6.runsPagination.pageSize,
+                total: Number(localValue12.total) || 0
               });
-              param253.next = 18;
+              prevValue4.next = 18;
               break;
             case 15:
-              param253.prev = 15;
-              param253.t0 = param253.catch(2);
-              local246 === vm243.requestGeneration && vm243.$message.error(param253.t0.message || vm243.$t("customReport.runtimeRunsLoadFailed"));
+              prevValue4.prev = 15;
+              prevValue4.t0 = prevValue4.catch(2);
+              localValue10 === componentInstance6.requestGeneration && componentInstance6.$message.error(prevValue4.t0.message || componentInstance6.$t("customReport.runtimeRunsLoadFailed"));
             case 18:
-              return param253.prev = 18, local246 === vm243.requestGeneration && (vm243.runsLoading = false), param253.finish(18);
+              return prevValue4.prev = 18, localValue10 === componentInstance6.requestGeneration && (componentInstance6.runsLoading = false), prevValue4.finish(18);
             case 21:
             case "end":
-              return param253.stop();
+              return prevValue4.stop();
           }
-        }, fn245, null, [[2, 15, 18, 21]]);
+        }, resolveValue4, null, [[2, 15, 18, 21]]);
       }))();
     },
     loadRetention: function () {
-      var vm255 = this;
-      return module_156.a(module_154.a().mark(function fn257() {
-        var local258, local259;
-        return module_154.a().wrap(function (param263) {
-          for (;;) switch (param263.prev = param263.next) {
+      var componentInstance7 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue5() {
+        var localValue13, localValue14;
+        return regeneratorRuntime.a().wrap(function (prevValue5) {
+          for (;;) switch (prevValue5.prev = prevValue5.next) {
             case 0:
-              return param263.prev = 0, param263.next = 3, module_157.n();
+              return prevValue5.prev = 0, prevValue5.next = 3, customReportApi.customReportRetention();
             case 3:
-              local258 = param263.sent;
-              (local259 = local258 && local258.data) && Number(local259.code) === 0 && local259.data && (vm255.retention = module_155.a(module_155.a({}, vm255.retention), local259.data));
-              param263.next = 11;
+              localValue13 = prevValue5.sent;
+              (localValue14 = localValue13 && localValue13.data) && Number(localValue14.code) === 0 && localValue14.data && (componentInstance7.retention = extendsHelper(extendsHelper({}, componentInstance7.retention), localValue14.data));
+              prevValue5.next = 11;
               break;
             case 8:
-              param263.prev = 8;
-              param263.t0 = param263.catch(0);
-              vm255.$message.error(param263.t0.message || vm255.$t("customReport.runtimeRetentionLoadFailed"));
+              prevValue5.prev = 8;
+              prevValue5.t0 = prevValue5.catch(0);
+              componentInstance7.$message.error(prevValue5.t0.message || componentInstance7.$t("customReport.runtimeRetentionLoadFailed"));
             case 11:
             case "end":
-              return param263.stop();
+              return prevValue5.stop();
           }
-        }, fn257, null, [[0, 8]]);
+        }, resolveValue5, null, [[0, 8]]);
       }))();
     },
-    loadArchiveDirs: function (param265) {
-      var vm266 = this;
-      return module_156.a(module_154.a().mark(function fn269() {
-        var local270, local271, local272;
-        return module_154.a().wrap(function (param277) {
-          for (;;) switch (param277.prev = param277.next) {
+    loadArchiveDirs: function (inputValue) {
+      var componentInstance8 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue6() {
+        var localValue15, localValue16, localValue17;
+        return regeneratorRuntime.a().wrap(function (prevValue6) {
+          for (;;) switch (prevValue6.prev = prevValue6.next) {
             case 0:
-              return vm266.archiveDirsLoading = true, param277.prev = 1, param277.next = 4, module_157.q(param265 || "");
+              return componentInstance8.archiveDirsLoading = true, prevValue6.prev = 1, prevValue6.next = 4, customReportApi.customReportArchiveDirs(inputValue || "");
             case 4:
-              if (local270 = param277.sent, (local271 = local270 && local270.data) && Number(local271.code) === 0) {
-                param277.next = 8;
+              if (localValue15 = prevValue6.sent, (localValue16 = localValue15 && localValue15.data) && Number(localValue16.code) === 0) {
+                prevValue6.next = 8;
                 break;
               }
-              throw new Error(local271 && local271.error ? local271.error : vm266.$t("customReport.runtimeDirLoadFailed"));
+              throw new Error(localValue16 && localValue16.error ? localValue16.error : componentInstance8.$t("customReport.runtimeDirLoadFailed"));
             case 8:
-              local272 = local271.data || {};
-              vm266.archiveDirs = Array.isArray(local272.dirs) ? local272.dirs : [];
-              vm266.archiveParent = local272.parent || "";
-              param277.next = 17;
+              localValue17 = localValue16.data || {};
+              componentInstance8.archiveDirs = Array.isArray(localValue17.dirs) ? localValue17.dirs : [];
+              componentInstance8.archiveParent = localValue17.parent || "";
+              prevValue6.next = 17;
               break;
             case 13:
-              param277.prev = 13;
-              param277.t0 = param277.catch(1);
-              vm266.archiveDirs = [];
-              vm266.archiveParent = "";
+              prevValue6.prev = 13;
+              prevValue6.t0 = prevValue6.catch(1);
+              componentInstance8.archiveDirs = [];
+              componentInstance8.archiveParent = "";
             case 17:
-              return param277.prev = 17, vm266.archiveDirsLoading = false, param277.finish(17);
+              return prevValue6.prev = 17, componentInstance8.archiveDirsLoading = false, prevValue6.finish(17);
             case 20:
             case "end":
-              return param277.stop();
+              return prevValue6.stop();
           }
-        }, fn269, null, [[1, 13, 17, 20]]);
+        }, resolveValue6, null, [[1, 13, 17, 20]]);
       }))();
     },
-    changeArchivePath: function (param279) {
-      var vm280 = this;
-      return module_156.a(module_154.a().mark(function fn283() {
-        var local284;
-        return module_154.a().wrap(function (param287) {
-          for (;;) switch (param287.prev = param287.next) {
+    changeArchivePath: function (resultValue) {
+      var componentInstance9 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue7() {
+        var localValue18;
+        return regeneratorRuntime.a().wrap(function (prevValue7) {
+          for (;;) switch (prevValue7.prev = prevValue7.next) {
             case 0:
-              if (void 0 !== param279 && "" !== param279) {
-                param287.next = 5;
+              if (void 0 !== resultValue && "" !== resultValue) {
+                prevValue7.next = 5;
                 break;
               }
-              return vm280.retention.archivePath = "", param287.next = 4, vm280.loadArchiveDirs("");
+              return componentInstance9.retention.archivePath = "", prevValue7.next = 4, componentInstance9.loadArchiveDirs("");
             case 4:
             case 10:
-              return param287.abrupt("return");
+              return prevValue7.abrupt("return");
             case 5:
-              if ("__parent__" !== param279) {
-                param287.next = 11;
+              if ("__parent__" !== resultValue) {
+                prevValue7.next = 11;
                 break;
               }
-              return local284 = vm280.archiveParent, vm280.retention.archivePath = "static/customReport" === local284 ? "" : local284, param287.next = 10, vm280.loadArchiveDirs(local284);
+              return localValue18 = componentInstance9.archiveParent, componentInstance9.retention.archivePath = "static/customReport" === localValue18 ? "" : localValue18, prevValue7.next = 10, componentInstance9.loadArchiveDirs(localValue18);
             case 11:
-              return vm280.retention.archivePath = param279, param287.next = 14, vm280.loadArchiveDirs(param279);
+              return componentInstance9.retention.archivePath = resultValue, prevValue7.next = 14, componentInstance9.loadArchiveDirs(resultValue);
             case 14:
             case "end":
-              return param287.stop();
+              return prevValue7.stop();
           }
-        }, fn283);
+        }, resolveValue7);
       }))();
     },
-    changeRunsPage: function (param289) {
-      this.runsPagination = module_155.a(module_155.a({}, this.runsPagination), {}, {
-        current: param289.current,
-        pageSize: param289.pageSize
+    changeRunsPage: function (pagination) {
+      this.runsPagination = extendsHelper(extendsHelper({}, this.runsPagination), {}, {
+        current: pagination.current,
+        pageSize: pagination.pageSize
       });
       this.loadRuns();
     },
@@ -982,40 +978,40 @@ export default {
       this.scheduleMonthDay = 1;
       this.eventVisible = true;
     },
-    editEvent: function (param291) {
-      var vm292 = this;
+    editEvent: function (timeZoneValue) {
+      var componentInstance10 = this;
       this.editingEvent = true;
-      this.eventDraft = module_155.a(module_155.a({}, param291), {}, {
-        timeZone: param291.timeZone || "Asia/Shanghai",
+      this.eventDraft = extendsHelper(extendsHelper({}, timeZoneValue), {}, {
+        timeZone: timeZoneValue.timeZone || "Asia/Shanghai",
         templateUuid: this.templateUuid
       });
       try {
-        var local293 = JSON.parse(param291.outputFormats || "[]");
-        this.eventFormats = Array.isArray(local293) ? local293.filter(function (param299) {
-          return vm292.supportedFormats.includes(param299);
+        var parsedData = JSON.parse(timeZoneValue.outputFormats || "[]");
+        this.eventFormats = Array.isArray(parsedData) ? parsedData.filter(function (item5) {
+          return componentInstance10.supportedFormats.includes(item5);
         }) : ["xlsx"];
-      } catch (local301) {
+      } catch (localValue19) {
         this.eventFormats = ["xlsx"];
       }
       try {
-        var local294 = JSON.parse(param291.config || "{}") || {};
-        this.fillTargetPath = local294.fill && local294.fill.targetPath || local294.target && local294.target.path || local294.fillTargetPath || local294.targetPath || "";
-        this.eventPeriodOffset = Number((local294.parameters || local294).periodOffset) || 0;
-      } catch (local303) {
+        var selectedValue2 = JSON.parse(timeZoneValue.config || "{}") || {};
+        this.fillTargetPath = selectedValue2.fill && selectedValue2.fill.targetPath || selectedValue2.target && selectedValue2.target.path || selectedValue2.fillTargetPath || selectedValue2.targetPath || "";
+        this.eventPeriodOffset = Number((selectedValue2.parameters || selectedValue2).periodOffset) || 0;
+      } catch (localValue20) {
         this.fillTargetPath = "";
         this.eventPeriodOffset = 0;
       }
-      this.parseSchedule(param291);
+      this.parseSchedule(timeZoneValue);
       this.eventVisible = true;
     },
     parseSchedule: function () {
-      var local305 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-        local306 = Number(local305.intervalSeconds) || 0,
-        local307 = String(local305.cronExpression || "").trim().split(/\s+/);
-      if (!local305.cronExpression && local306 > 0) this.scheduleMode = "interval";else {
-        if (local307.length === 6 && "0" === local307[0] && "*" === local307[3] && "*" === local307[4]) {
-          var local308 = "".concat(String(local307[1]).padStart(2, "0"), ":").concat(String(local307[2]).padStart(2, "0")),
-            record309 = {
+      var selectedValue3 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+        selectedValue4 = Number(selectedValue3.intervalSeconds) || 0,
+        derivedList2 = String(selectedValue3.cronExpression || "").trim().split(/\s+/);
+      if (!selectedValue3.cronExpression && selectedValue4 > 0) this.scheduleMode = "interval";else {
+        if (derivedList2.length === 6 && "0" === derivedList2[0] && "*" === derivedList2[3] && "*" === derivedList2[4]) {
+          var derivedList3 = "".concat(String(derivedList2[1]).padStart(2, "0"), ":").concat(String(derivedList2[2]).padStart(2, "0")),
+            sUNRecord = {
               SUN: 7,
               MON: 1,
               TUE: 2,
@@ -1024,34 +1020,34 @@ export default {
               FRI: 5,
               SAT: 6
             };
-          if ("*" === local307[5] && /^\d+$/.test(local307[1]) && /^\d+$/.test(local307[2])) return this.scheduleMode = "daily", void (this.scheduleTime = local308);
-          if ("*" !== local307[5]) {
-            var local310 = local307[5].split(",").map(function (param317) {
-              return /^\d+$/.test(param317) ? Number(param317) === 0 ? 7 : Number(param317) : record309[String(param317).toUpperCase()];
-            }).filter(function (param319) {
-              return param319 >= 1 && param319 <= 7;
+          if ("*" === derivedList2[5] && /^\d+$/.test(derivedList2[1]) && /^\d+$/.test(derivedList2[2])) return this.scheduleMode = "daily", void (this.scheduleTime = derivedList3);
+          if ("*" !== derivedList2[5]) {
+            var derivedList4 = derivedList2[5].split(",").map(function (item6) {
+              return /^\d+$/.test(item6) ? Number(item6) === 0 ? 7 : Number(item6) : sUNRecord[String(item6).toUpperCase()];
+            }).filter(function (item7) {
+              return item7 >= 1 && item7 <= 7;
             });
-            if (local310.length) return this.scheduleMode = "weekly", this.scheduleWeekdays = module_153.a(new Set(local310)).sort(function (param321, param322) {
-              return param321 - param322;
-            }), void (this.scheduleTime = local308);
+            if (derivedList4.length) return this.scheduleMode = "weekly", this.scheduleWeekdays = toConsumableArray(new Set(derivedList4)).sort(function (leftItem, leftItem2) {
+              return leftItem - leftItem2;
+            }), void (this.scheduleTime = derivedList3);
           }
         }
-        if (local307.length === 6 && "0" === local307[0] && "*" === local307[5] && "*" === local307[4] && /^\d+$/.test(local307[3]) && /^\d+$/.test(local307[1]) && /^\d+$/.test(local307[2])) return this.scheduleMode = "monthly", this.scheduleMonthDay = Math.min(Math.max(Number(local307[3]), 1), 31), void (this.scheduleTime = "".concat(String(local307[1]).padStart(2, "0"), ":").concat(String(local307[2]).padStart(2, "0")));
+        if (derivedList2.length === 6 && "0" === derivedList2[0] && "*" === derivedList2[5] && "*" === derivedList2[4] && /^\d+$/.test(derivedList2[3]) && /^\d+$/.test(derivedList2[1]) && /^\d+$/.test(derivedList2[2])) return this.scheduleMode = "monthly", this.scheduleMonthDay = Math.min(Math.max(Number(derivedList2[3]), 1), 31), void (this.scheduleTime = "".concat(String(derivedList2[1]).padStart(2, "0"), ":").concat(String(derivedList2[2]).padStart(2, "0")));
         this.scheduleMode = "advanced";
       }
     },
     scheduleLabel: function () {
-      var local325 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-      if (!local325.cronExpression && Number(local325.intervalSeconds) > 0) return this.$t("customReport.runtimeScheduleLabelInterval", {
-        seconds: local325.intervalSeconds
+      var selectedValue5 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+      if (!selectedValue5.cronExpression && Number(selectedValue5.intervalSeconds) > 0) return this.$t("customReport.runtimeScheduleLabelInterval", {
+        seconds: selectedValue5.intervalSeconds
       });
-      var local326 = String(local325.cronExpression || "").trim().split(/\s+/);
-      if (local326.length === 6 && "0" === local326[0] && "*" === local326[3] && "*" === local326[4] && /^\d+$/.test(local326[1]) && /^\d+$/.test(local326[2])) {
-        var local327 = "".concat(String(local326[1]).padStart(2, "0"), ":").concat(String(local326[2]).padStart(2, "0"));
-        if ("*" === local326[5]) return this.$t("customReport.runtimeScheduleLabelDaily", {
-          time: local327
+      var derivedList5 = String(selectedValue5.cronExpression || "").trim().split(/\s+/);
+      if (derivedList5.length === 6 && "0" === derivedList5[0] && "*" === derivedList5[3] && "*" === derivedList5[4] && /^\d+$/.test(derivedList5[1]) && /^\d+$/.test(derivedList5[2])) {
+        var derivedList6 = "".concat(String(derivedList5[1]).padStart(2, "0"), ":").concat(String(derivedList5[2]).padStart(2, "0"));
+        if ("*" === derivedList5[5]) return this.$t("customReport.runtimeScheduleLabelDaily", {
+          time: derivedList6
         });
-        var record328 = {
+        var resultRecord = {
             1: this.$t("customReport.monday"),
             2: this.$t("customReport.tuesday"),
             3: this.$t("customReport.wednesday"),
@@ -1060,405 +1056,405 @@ export default {
             6: this.$t("customReport.saturday"),
             0: this.$t("customReport.sunday")
           },
-          local329 = local326[5].split(",").map(function (param335) {
-            return /^\d+$/.test(param335) ? record328[Number(param335) === 0 ? 0 : Number(param335)] : void 0;
+          derivedList7 = derivedList5[5].split(",").map(function (item8) {
+            return /^\d+$/.test(item8) ? resultRecord[Number(item8) === 0 ? 0 : Number(item8)] : void 0;
           }).filter(Boolean);
-        if (local329.length) return this.$t("customReport.runtimeScheduleLabelWeekly", {
-          days: local329.join("、"),
-          time: local327
+        if (derivedList7.length) return this.$t("customReport.runtimeScheduleLabelWeekly", {
+          days: derivedList7.join("、"),
+          time: derivedList6
         });
       }
-      return local326.length === 6 && "0" === local326[0] && "*" === local326[5] && "*" === local326[4] && /^\d+$/.test(local326[3]) && /^\d+$/.test(local326[1]) && /^\d+$/.test(local326[2]) ? this.$t("customReport.runtimeScheduleLabelMonthly", {
-        day: Number(local326[3]),
-        time: "".concat(String(local326[1]).padStart(2, "0"), ":").concat(String(local326[2]).padStart(2, "0"))
-      }) : local325.cronExpression || this.$t("customReport.runtimeScheduleLabelNone");
+      return derivedList5.length === 6 && "0" === derivedList5[0] && "*" === derivedList5[5] && "*" === derivedList5[4] && /^\d+$/.test(derivedList5[3]) && /^\d+$/.test(derivedList5[1]) && /^\d+$/.test(derivedList5[2]) ? this.$t("customReport.runtimeScheduleLabelMonthly", {
+        day: Number(derivedList5[3]),
+        time: "".concat(String(derivedList5[1]).padStart(2, "0"), ":").concat(String(derivedList5[2]).padStart(2, "0"))
+      }) : selectedValue5.cronExpression || this.$t("customReport.runtimeScheduleLabelNone");
     },
     buildSchedule: function () {
       if ("interval" === this.scheduleMode) return Number(this.eventDraft.intervalSeconds) >= 1 ? (this.eventDraft.cronExpression = "", this.eventDraft.intervalSeconds = Math.floor(Number(this.eventDraft.intervalSeconds)), true) : (this.$message.warning(this.$t("customReport.runtimeIntervalInvalid")), false);
       if (this.eventDraft.intervalSeconds = 0, "advanced" === this.scheduleMode) return !!this.eventDraft.cronExpression || (this.$message.warning(this.$t("customReport.runtimeCronInvalid")), false);
-      var local337 = /^(\d{1,2}):(\d{1,2})$/.exec(String(this.scheduleTime || ""));
-      if (!local337 || Number(local337[1]) > 23 || Number(local337[2]) > 59) return this.$message.warning(this.$t("customReport.runtimeTimeInvalid")), false;
-      var local338 = String(Number(local337[2])).padStart(2, "0"),
-        local339 = String(Number(local337[1])).padStart(2, "0");
-      if ("daily" === this.scheduleMode) return this.eventDraft.cronExpression = "0 ".concat(local338, " ").concat(local339, " * * *"), true;
+      var execValue = /^(\d{1,2}):(\d{1,2})$/.exec(String(this.scheduleTime || ""));
+      if (!execValue || Number(execValue[1]) > 23 || Number(execValue[2]) > 59) return this.$message.warning(this.$t("customReport.runtimeTimeInvalid")), false;
+      var padStartValue = String(Number(execValue[2])).padStart(2, "0"),
+        padStartValue2 = String(Number(execValue[1])).padStart(2, "0");
+      if ("daily" === this.scheduleMode) return this.eventDraft.cronExpression = "0 ".concat(padStartValue, " ").concat(padStartValue2, " * * *"), true;
       if ("weekly" === this.scheduleMode) {
         if (!this.scheduleWeekdays.length) return this.$message.warning(this.$t("customReport.runtimeWeekdayRequired")), false;
-        var local340 = module_153.a(new Set(this.scheduleWeekdays)).sort(function (param347, param348) {
-          return param347 - param348;
-        }).map(function (param351) {
-          return param351 === 7 ? 0 : param351;
+        var joinedText = toConsumableArray(new Set(this.scheduleWeekdays)).sort(function (leftItem3, leftItem4) {
+          return leftItem3 - leftItem4;
+        }).map(function (item9) {
+          return item9 === 7 ? 0 : item9;
         }).join(",");
-        return this.eventDraft.cronExpression = "0 ".concat(local338, " ").concat(local339, " * * ").concat(local340), true;
+        return this.eventDraft.cronExpression = "0 ".concat(padStartValue, " ").concat(padStartValue2, " * * ").concat(joinedText), true;
       }
       if ("monthly" === this.scheduleMode) {
-        var local341 = Math.min(Math.max(Number(this.scheduleMonthDay) || 1, 1), 31);
-        return this.eventDraft.cronExpression = "0 ".concat(local338, " ").concat(local339, " ").concat(local341, " * *"), true;
+        var minValue = Math.min(Math.max(Number(this.scheduleMonthDay) || 1, 1), 31);
+        return this.eventDraft.cronExpression = "0 ".concat(padStartValue, " ").concat(padStartValue2, " ").concat(minValue, " * *"), true;
       }
       return true;
     },
     saveEvent: function () {
-      var vm353 = this;
-      return module_156.a(module_154.a().mark(function fn355() {
-        var local356, local357, local358, local359;
-        return module_154.a().wrap(function (param365) {
-          for (;;) switch (param365.prev = param365.next) {
+      var componentInstance11 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue8() {
+        var localValue21, localValue22, localValue23, localValue24;
+        return regeneratorRuntime.a().wrap(function (prevValue8) {
+          for (;;) switch (prevValue8.prev = prevValue8.next) {
             case 0:
-              if (!vm353.eventSaving) {
-                param365.next = 2;
+              if (!componentInstance11.eventSaving) {
+                prevValue8.next = 2;
                 break;
               }
-              return param365.abrupt("return");
+              return prevValue8.abrupt("return");
             case 2:
-              if (vm353.eventDraft.name) {
-                param365.next = 5;
+              if (componentInstance11.eventDraft.name) {
+                prevValue8.next = 5;
                 break;
               }
-              return vm353.$message.warning(vm353.$t("customReport.runtimeEventNameRequired")), param365.abrupt("return");
+              return componentInstance11.$message.warning(componentInstance11.$t("customReport.runtimeEventNameRequired")), prevValue8.abrupt("return");
             case 5:
-              if (vm353.buildSchedule()) {
-                param365.next = 7;
+              if (componentInstance11.buildSchedule()) {
+                prevValue8.next = 7;
                 break;
               }
-              return param365.abrupt("return");
+              return prevValue8.abrupt("return");
             case 7:
-              if (vm353.eventFormats.length) {
-                param365.next = 10;
+              if (componentInstance11.eventFormats.length) {
+                prevValue8.next = 10;
                 break;
               }
-              return vm353.$message.warning(vm353.$t("customReport.runtimeOutputFormatRequired")), param365.abrupt("return");
+              return componentInstance11.$message.warning(componentInstance11.$t("customReport.runtimeOutputFormatRequired")), prevValue8.abrupt("return");
             case 10:
-              if ("fill" !== vm353.eventDraft.eventType || vm353.fillTargetPath && !/^(?:[a-z]:|[\\/])|(?:^|[\\/])\.\.(?:[\\/]|$)/i.test(vm353.fillTargetPath)) {
-                param365.next = 13;
+              if ("fill" !== componentInstance11.eventDraft.eventType || componentInstance11.fillTargetPath && !/^(?:[a-z]:|[\\/])|(?:^|[\\/])\.\.(?:[\\/]|$)/i.test(componentInstance11.fillTargetPath)) {
+                prevValue8.next = 13;
                 break;
               }
-              return vm353.$message.warning(vm353.$t("customReport.runtimeFillPathInvalid")), param365.abrupt("return");
+              return componentInstance11.$message.warning(componentInstance11.$t("customReport.runtimeFillPathInvalid")), prevValue8.abrupt("return");
             case 13:
-              if (!("fill" === vm353.eventDraft.eventType && vm353.eventFormats.length > 1)) {
-                param365.next = 16;
+              if (!("fill" === componentInstance11.eventDraft.eventType && componentInstance11.eventFormats.length > 1)) {
+                prevValue8.next = 16;
                 break;
               }
-              return vm353.$message.warning(vm353.$t("customReport.runtimeFillMultiFormat")), param365.abrupt("return");
+              return componentInstance11.$message.warning(componentInstance11.$t("customReport.runtimeFillMultiFormat")), prevValue8.abrupt("return");
             case 16:
-              if (param365.prev = 16, (local356 = vm353.eventDraft.config ? JSON.parse(vm353.eventDraft.config) : {}) && "object" === module_152.a(local356) && !Array.isArray(local356)) {
-                param365.next = 20;
+              if (prevValue8.prev = 16, (localValue21 = componentInstance11.eventDraft.config ? JSON.parse(componentInstance11.eventDraft.config) : {}) && "object" === typeofValue(localValue21) && !Array.isArray(localValue21)) {
+                prevValue8.next = 20;
                 break;
               }
               throw new Error();
             case 20:
-              if (void 0 === local356.parameters || local356.parameters && "object" === module_152.a(local356.parameters) && !Array.isArray(local356.parameters)) {
-                param365.next = 22;
+              if (void 0 === localValue21.parameters || localValue21.parameters && "object" === typeofValue(localValue21.parameters) && !Array.isArray(localValue21.parameters)) {
+                prevValue8.next = 22;
                 break;
               }
               throw new Error();
             case 22:
-              param365.next = 28;
+              prevValue8.next = 28;
               break;
             case 24:
-              return param365.prev = 24, param365.t0 = param365.catch(16), vm353.$message.warning(vm353.$t("customReport.runtimeParamInvalid")), param365.abrupt("return");
+              return prevValue8.prev = 24, prevValue8.t0 = prevValue8.catch(16), componentInstance11.$message.warning(componentInstance11.$t("customReport.runtimeParamInvalid")), prevValue8.abrupt("return");
             case 28:
-              if (local356.parameters ? local356.parameters = module_155.a(module_155.a({}, local356.parameters), {}, {
-                periodOffset: vm353.eventPeriodOffset
-              }) : local356.periodOffset = vm353.eventPeriodOffset, "fill" === vm353.eventDraft.eventType && (local356.fill = module_155.a(module_155.a({}, local356.fill || {}), {}, {
-                targetPath: vm353.fillTargetPath
-              })), vm353.eventSaving = true, param365.prev = 31, local357 = module_155.a(module_155.a({}, vm353.eventDraft), {}, {
-                config: JSON.stringify(local356),
-                templateUuid: vm353.templateUuid,
-                intervalSeconds: Number(vm353.eventDraft.intervalSeconds) || 0,
-                outputFormats: JSON.stringify(vm353.eventFormats)
-              }), !vm353.editingEvent) {
-                param365.next = 39;
+              if (localValue21.parameters ? localValue21.parameters = extendsHelper(extendsHelper({}, localValue21.parameters), {}, {
+                periodOffset: componentInstance11.eventPeriodOffset
+              }) : localValue21.periodOffset = componentInstance11.eventPeriodOffset, "fill" === componentInstance11.eventDraft.eventType && (localValue21.fill = extendsHelper(extendsHelper({}, localValue21.fill || {}), {}, {
+                targetPath: componentInstance11.fillTargetPath
+              })), componentInstance11.eventSaving = true, prevValue8.prev = 31, localValue22 = extendsHelper(extendsHelper({}, componentInstance11.eventDraft), {}, {
+                config: JSON.stringify(localValue21),
+                templateUuid: componentInstance11.templateUuid,
+                intervalSeconds: Number(componentInstance11.eventDraft.intervalSeconds) || 0,
+                outputFormats: JSON.stringify(componentInstance11.eventFormats)
+              }), !componentInstance11.editingEvent) {
+                prevValue8.next = 39;
                 break;
               }
-              return param365.next = 36, module_157.K(vm353.eventDraft.uuid, local357);
+              return prevValue8.next = 36, customReportApi.customReportEvent2(componentInstance11.eventDraft.uuid, localValue22);
             case 36:
-              param365.t1 = param365.sent;
-              param365.next = 42;
+              prevValue8.t1 = prevValue8.sent;
+              prevValue8.next = 42;
               break;
             case 39:
-              return param365.next = 41, module_157.c(local357);
+              return prevValue8.next = 41, customReportApi.customReportEvent(localValue22);
             case 41:
-              param365.t1 = param365.sent;
+              prevValue8.t1 = prevValue8.sent;
             case 42:
-              if (local358 = param365.t1, (local359 = local358 && local358.data) && Number(local359.code) === 0) {
-                param365.next = 46;
+              if (localValue23 = prevValue8.t1, (localValue24 = localValue23 && localValue23.data) && Number(localValue24.code) === 0) {
+                prevValue8.next = 46;
                 break;
               }
-              throw new Error(local359 && local359.error || vm353.$t("customReport.runtimeEventSaveFailed"));
+              throw new Error(localValue24 && localValue24.error || componentInstance11.$t("customReport.runtimeEventSaveFailed"));
             case 46:
-              return vm353.eventVisible = false, param365.next = 49, vm353.loadEvents();
+              return componentInstance11.eventVisible = false, prevValue8.next = 49, componentInstance11.loadEvents();
             case 49:
-              vm353.$emit("changed");
-              param365.next = 55;
+              componentInstance11.$emit("changed");
+              prevValue8.next = 55;
               break;
             case 52:
-              param365.prev = 52;
-              param365.t2 = param365.catch(31);
-              vm353.$message.error(param365.t2.message || vm353.$t("customReport.runtimeEventSaveFailed"));
+              prevValue8.prev = 52;
+              prevValue8.t2 = prevValue8.catch(31);
+              componentInstance11.$message.error(prevValue8.t2.message || componentInstance11.$t("customReport.runtimeEventSaveFailed"));
             case 55:
-              return param365.prev = 55, vm353.eventSaving = false, param365.finish(55);
+              return prevValue8.prev = 55, componentInstance11.eventSaving = false, prevValue8.finish(55);
             case 58:
             case "end":
-              return param365.stop();
+              return prevValue8.stop();
           }
-        }, fn355, null, [[16, 24], [31, 52, 55, 58]]);
+        }, resolveValue8, null, [[16, 24], [31, 52, 55, 58]]);
       }))();
     },
-    toggleEvent: function (param367) {
-      var vm368 = this;
-      return module_156.a(module_154.a().mark(function fn371() {
-        var local372, local373, local374;
-        return module_154.a().wrap(function (param379) {
-          for (;;) switch (param379.prev = param379.next) {
+    toggleEvent: function (record) {
+      var componentInstance12 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue9() {
+        var localValue25, localValue26, localValue27;
+        return regeneratorRuntime.a().wrap(function (prevValue9) {
+          for (;;) switch (prevValue9.prev = prevValue9.next) {
             case 0:
-              if (param367 && !vm368.eventTogglingUuid) {
-                param379.next = 2;
+              if (record && !componentInstance12.eventTogglingUuid) {
+                prevValue9.next = 2;
                 break;
               }
-              return param379.abrupt("return");
+              return prevValue9.abrupt("return");
             case 2:
-              return vm368.eventTogglingUuid = param367.uuid, param379.prev = 3, local372 = module_155.a(module_155.a({}, param367), {}, {
-                enabled: !param367.enabled,
-                templateUuid: vm368.templateUuid
-              }), param379.next = 7, module_157.K(param367.uuid, local372);
+              return componentInstance12.eventTogglingUuid = record.uuid, prevValue9.prev = 3, localValue25 = extendsHelper(extendsHelper({}, record), {}, {
+                enabled: !record.enabled,
+                templateUuid: componentInstance12.templateUuid
+              }), prevValue9.next = 7, customReportApi.customReportEvent2(record.uuid, localValue25);
             case 7:
-              if (local373 = param379.sent, (local374 = local373 && local373.data) && Number(local374.code) === 0) {
-                param379.next = 11;
+              if (localValue26 = prevValue9.sent, (localValue27 = localValue26 && localValue26.data) && Number(localValue27.code) === 0) {
+                prevValue9.next = 11;
                 break;
               }
-              throw new Error(local374 && local374.error || vm368.$t("customReport.runtimeToggleFailed"));
+              throw new Error(localValue27 && localValue27.error || componentInstance12.$t("customReport.runtimeToggleFailed"));
             case 11:
-              return param379.next = 13, vm368.loadEvents();
+              return prevValue9.next = 13, componentInstance12.loadEvents();
             case 13:
-              vm368.$emit("changed");
-              vm368.$message.success(local372.enabled ? vm368.$t("customReport.runtimeEventEnabled") : vm368.$t("customReport.runtimeEventDisabled"));
-              param379.next = 20;
+              componentInstance12.$emit("changed");
+              componentInstance12.$message.success(localValue25.enabled ? componentInstance12.$t("customReport.runtimeEventEnabled") : componentInstance12.$t("customReport.runtimeEventDisabled"));
+              prevValue9.next = 20;
               break;
             case 17:
-              param379.prev = 17;
-              param379.t0 = param379.catch(3);
-              vm368.$message.error(param379.t0.message || vm368.$t("customReport.runtimeToggleFailed"));
+              prevValue9.prev = 17;
+              prevValue9.t0 = prevValue9.catch(3);
+              componentInstance12.$message.error(prevValue9.t0.message || componentInstance12.$t("customReport.runtimeToggleFailed"));
             case 20:
-              return param379.prev = 20, vm368.eventTogglingUuid = "", param379.finish(20);
+              return prevValue9.prev = 20, componentInstance12.eventTogglingUuid = "", prevValue9.finish(20);
             case 23:
             case "end":
-              return param379.stop();
+              return prevValue9.stop();
           }
-        }, fn371, null, [[3, 17, 20, 23]]);
+        }, resolveValue9, null, [[3, 17, 20, 23]]);
       }))();
     },
-    removeEvent: function (param381) {
-      var vm382 = this;
-      return module_156.a(module_154.a().mark(function fn385() {
-        var local386, local387;
-        return module_154.a().wrap(function (param391) {
-          for (;;) switch (param391.prev = param391.next) {
+    removeEvent: function (recordData) {
+      var componentInstance13 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue10() {
+        var localValue28, localValue29;
+        return regeneratorRuntime.a().wrap(function (prevValue10) {
+          for (;;) switch (prevValue10.prev = prevValue10.next) {
             case 0:
-              return param391.prev = 0, param391.next = 3, module_157.g(param381.uuid);
+              return prevValue10.prev = 0, prevValue10.next = 3, customReportApi.customReportEventDelete(recordData.uuid);
             case 3:
-              if (local386 = param391.sent, (local387 = local386 && local386.data) && Number(local387.code) === 0) {
-                param391.next = 7;
+              if (localValue28 = prevValue10.sent, (localValue29 = localValue28 && localValue28.data) && Number(localValue29.code) === 0) {
+                prevValue10.next = 7;
                 break;
               }
-              throw new Error(local387 && local387.error ? local387.error : vm382.$t("customReport.runtimeEventDeleteFailed"));
+              throw new Error(localValue29 && localValue29.error ? localValue29.error : componentInstance13.$t("customReport.runtimeEventDeleteFailed"));
             case 7:
-              return param391.next = 9, vm382.loadEvents();
+              return prevValue10.next = 9, componentInstance13.loadEvents();
             case 9:
-              vm382.$emit("changed");
-              param391.next = 15;
+              componentInstance13.$emit("changed");
+              prevValue10.next = 15;
               break;
             case 12:
-              param391.prev = 12;
-              param391.t0 = param391.catch(0);
-              vm382.$message.error(param391.t0.message || vm382.$t("customReport.runtimeEventDeleteFailed"));
+              prevValue10.prev = 12;
+              prevValue10.t0 = prevValue10.catch(0);
+              componentInstance13.$message.error(prevValue10.t0.message || componentInstance13.$t("customReport.runtimeEventDeleteFailed"));
             case 15:
             case "end":
-              return param391.stop();
+              return prevValue10.stop();
           }
-        }, fn385, null, [[0, 12]]);
+        }, resolveValue10, null, [[0, 12]]);
       }))();
     },
-    retry: function (param393) {
-      var vm394 = this;
-      return module_156.a(module_154.a().mark(function fn397() {
-        var local398, local399;
-        return module_154.a().wrap(function (param403) {
-          for (;;) switch (param403.prev = param403.next) {
+    retry: function (recordItem) {
+      var componentInstance14 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue11() {
+        var localValue30, localValue31;
+        return regeneratorRuntime.a().wrap(function (prevValue11) {
+          for (;;) switch (prevValue11.prev = prevValue11.next) {
             case 0:
-              return param403.prev = 0, param403.next = 3, module_157.F(param393.uuid);
+              return prevValue11.prev = 0, prevValue11.next = 3, customReportApi.customReportRuns2(recordItem.uuid);
             case 3:
-              if (local398 = param403.sent, (local399 = local398 && local398.data) && Number(local399.code) === 0) {
-                param403.next = 7;
+              if (localValue30 = prevValue11.sent, (localValue31 = localValue30 && localValue30.data) && Number(localValue31.code) === 0) {
+                prevValue11.next = 7;
                 break;
               }
-              throw new Error(local399 && local399.error ? local399.error : vm394.$t("customReport.runtimeRunRetryFailed"));
+              throw new Error(localValue31 && localValue31.error ? localValue31.error : componentInstance14.$t("customReport.runtimeRunRetryFailed"));
             case 7:
-              return param403.next = 9, vm394.loadRuns();
+              return prevValue11.next = 9, componentInstance14.loadRuns();
             case 9:
-              param403.next = 14;
+              prevValue11.next = 14;
               break;
             case 11:
-              param403.prev = 11;
-              param403.t0 = param403.catch(0);
-              vm394.$message.error(param403.t0.message || vm394.$t("customReport.runtimeRunRetryFailed"));
+              prevValue11.prev = 11;
+              prevValue11.t0 = prevValue11.catch(0);
+              componentInstance14.$message.error(prevValue11.t0.message || componentInstance14.$t("customReport.runtimeRunRetryFailed"));
             case 14:
             case "end":
-              return param403.stop();
+              return prevValue11.stop();
           }
-        }, fn397, null, [[0, 11]]);
+        }, resolveValue11, null, [[0, 11]]);
       }))();
     },
-    download: function (param405) {
-      var vm406 = this;
-      return module_156.a(module_154.a().mark(function fn409() {
-        var local410, local411, local412, local413, local414, local415;
-        return module_154.a().wrap(function (param423) {
-          for (;;) switch (param423.prev = param423.next) {
+    download: function (recordInfo) {
+      var componentInstance15 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue12() {
+        var localValue32, localValue33, localValue34, localValue35, localValue36, localValue37;
+        return regeneratorRuntime.a().wrap(function (prevValue12) {
+          for (;;) switch (prevValue12.prev = prevValue12.next) {
             case 0:
-              return param423.prev = 0, param423.next = 3, module_157.j(param405.uuid);
+              return prevValue12.prev = 0, prevValue12.next = 3, customReportApi.customReportRun(recordInfo.uuid);
             case 3:
-              local410 = param423.sent;
-              local411 = local410.data instanceof Blob ? local410.data : new Blob([local410.data]);
-              local412 = window.URL.createObjectURL(local411);
-              (local413 = document.createElement("a")).href = local412;
-              local414 = vm406.templateName || vm406.templateUuid;
-              local415 = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-              local413.download = "".concat(local414, "_").concat(local415, ".").concat(param405.outputFormat || "xlsx");
-              document.body.appendChild(local413);
-              local413.click();
-              document.body.removeChild(local413);
+              localValue32 = prevValue12.sent;
+              localValue33 = localValue32.data instanceof Blob ? localValue32.data : new Blob([localValue32.data]);
+              localValue34 = window.URL.createObjectURL(localValue33);
+              (localValue35 = document.createElement("a")).href = localValue34;
+              localValue36 = componentInstance15.templateName || componentInstance15.templateUuid;
+              localValue37 = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+              localValue35.download = "".concat(localValue36, "_").concat(localValue37, ".").concat(recordInfo.outputFormat || "xlsx");
+              document.body.appendChild(localValue35);
+              localValue35.click();
+              document.body.removeChild(localValue35);
               window.setTimeout(function () {
-                return window.URL.revokeObjectURL(local412);
+                return window.URL.revokeObjectURL(localValue34);
               }, 0);
-              param423.next = 20;
+              prevValue12.next = 20;
               break;
             case 17:
-              param423.prev = 17;
-              param423.t0 = param423.catch(0);
-              vm406.$message.error(vm406.$t("customReport.runtimeRunDownloadFailed"));
+              prevValue12.prev = 17;
+              prevValue12.t0 = prevValue12.catch(0);
+              componentInstance15.$message.error(componentInstance15.$t("customReport.runtimeRunDownloadFailed"));
             case 20:
             case "end":
-              return param423.stop();
+              return prevValue12.stop();
           }
-        }, fn409, null, [[0, 17]]);
+        }, resolveValue12, null, [[0, 17]]);
       }))();
     },
     execute: function () {
-      var vm425 = this;
-      return module_156.a(module_154.a().mark(function fn427() {
-        var local428, local429, local430, local431;
-        return module_154.a().wrap(function (param437) {
-          for (;;) switch (param437.prev = param437.next) {
+      var componentInstance16 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue13() {
+        var localValue38, localValue39, localValue40, localValue41;
+        return regeneratorRuntime.a().wrap(function (prevValue13) {
+          for (;;) switch (prevValue13.prev = prevValue13.next) {
             case 0:
-              if (!vm425.executing) {
-                param437.next = 2;
+              if (!componentInstance16.executing) {
+                prevValue13.next = 2;
                 break;
               }
-              return param437.abrupt("return");
+              return prevValue13.abrupt("return");
             case 2:
-              if (local428 = {}, !vm425.runParametersText) {
-                param437.next = 14;
+              if (localValue38 = {}, !componentInstance16.runParametersText) {
+                prevValue13.next = 14;
                 break;
               }
-              if (param437.prev = 4, (local428 = JSON.parse(vm425.runParametersText)) && "object" === module_152.a(local428) && !Array.isArray(local428)) {
-                param437.next = 8;
+              if (prevValue13.prev = 4, (localValue38 = JSON.parse(componentInstance16.runParametersText)) && "object" === typeofValue(localValue38) && !Array.isArray(localValue38)) {
+                prevValue13.next = 8;
                 break;
               }
               throw new Error();
             case 8:
-              param437.next = 14;
+              prevValue13.next = 14;
               break;
             case 10:
-              return param437.prev = 10, param437.t0 = param437.catch(4), vm425.$message.warning(vm425.$t("customReport.runtimeParamInvalid")), param437.abrupt("return");
+              return prevValue13.prev = 10, prevValue13.t0 = prevValue13.catch(4), componentInstance16.$message.warning(componentInstance16.$t("customReport.runtimeParamInvalid")), prevValue13.abrupt("return");
             case 14:
-              param437.prev = 14;
-              local429 = module_158.b({}, vm425.runParameterDefinitions, module_155.a(module_155.a({}, vm425.runParameterValues), local428));
-              param437.next = 23;
+              prevValue13.prev = 14;
+              localValue39 = chartRangeOptions.createChartRangeSelection({}, componentInstance16.runParameterDefinitions, extendsHelper(extendsHelper({}, componentInstance16.runParameterValues), localValue38));
+              prevValue13.next = 23;
               break;
             case 18:
-              return param437.prev = 18, param437.t1 = param437.catch(14), vm425.$message.warning(param437.t1.message || vm425.$t("customReport.runtimeParamLoading")), vm425.runParameterVisible = true, param437.abrupt("return");
+              return prevValue13.prev = 18, prevValue13.t1 = prevValue13.catch(14), componentInstance16.$message.warning(prevValue13.t1.message || componentInstance16.$t("customReport.runtimeParamLoading")), componentInstance16.runParameterVisible = true, prevValue13.abrupt("return");
             case 23:
-              return vm425.executing = true, param437.prev = 24, param437.next = 27, module_157.k(vm425.templateUuid, {
-                format: vm425.runFormat,
-                parameters: local429
+              return componentInstance16.executing = true, prevValue13.prev = 24, prevValue13.next = 27, customReportApi.customReportTemplate8(componentInstance16.templateUuid, {
+                format: componentInstance16.runFormat,
+                parameters: localValue39
               });
             case 27:
-              if (local430 = param437.sent, (local431 = local430 && local430.data) && Number(local431.code) === 0) {
-                param437.next = 31;
+              if (localValue40 = prevValue13.sent, (localValue41 = localValue40 && localValue40.data) && Number(localValue41.code) === 0) {
+                prevValue13.next = 31;
                 break;
               }
-              throw new Error(vm425.friendlyError(local431 && local431.error, vm425.$t("customReport.runtimeRunFailed")));
+              throw new Error(componentInstance16.friendlyError(localValue41 && localValue41.error, componentInstance16.$t("customReport.runtimeRunFailed")));
             case 31:
-              vm425.$message.success(vm425.$t("customReport.runtimeRunGenerateSuccess"));
-              param437.next = 37;
+              componentInstance16.$message.success(componentInstance16.$t("customReport.runtimeRunGenerateSuccess"));
+              prevValue13.next = 37;
               break;
             case 34:
-              param437.prev = 34;
-              param437.t2 = param437.catch(24);
-              vm425.$message.error(vm425.friendlyError(param437.t2, vm425.$t("customReport.runtimeRunGenerateFailed")));
+              prevValue13.prev = 34;
+              prevValue13.t2 = prevValue13.catch(24);
+              componentInstance16.$message.error(componentInstance16.friendlyError(prevValue13.t2, componentInstance16.$t("customReport.runtimeRunGenerateFailed")));
             case 37:
-              return param437.prev = 37, vm425.executing = false, vm425.runsPagination.current = 1, param437.next = 42, vm425.loadRuns();
+              return prevValue13.prev = 37, componentInstance16.executing = false, componentInstance16.runsPagination.current = 1, prevValue13.next = 42, componentInstance16.loadRuns();
             case 42:
-              return param437.finish(37);
+              return prevValue13.finish(37);
             case 43:
             case "end":
-              return param437.stop();
+              return prevValue13.stop();
           }
-        }, fn427, null, [[4, 10], [14, 18], [24, 34, 37, 43]]);
+        }, resolveValue13, null, [[4, 10], [14, 18], [24, 34, 37, 43]]);
       }))();
     },
     saveRetention: function () {
-      var vm439 = this;
-      return module_156.a(module_154.a().mark(function fn441() {
-        var local442, local443, local444;
-        return module_154.a().wrap(function (param449) {
-          for (;;) switch (param449.prev = param449.next) {
+      var componentInstance17 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue14() {
+        var localValue42, localValue43, localValue44;
+        return regeneratorRuntime.a().wrap(function (prevValue14) {
+          for (;;) switch (prevValue14.prev = prevValue14.next) {
             case 0:
-              return vm439.retentionSaving = true, param449.prev = 1, local442 = module_155.a(module_155.a({}, vm439.retention), {}, {
+              return componentInstance17.retentionSaving = true, prevValue14.prev = 1, localValue42 = extendsHelper(extendsHelper({}, componentInstance17.retention), {}, {
                 archivePath: ""
-              }), param449.next = 5, module_157.M(local442);
+              }), prevValue14.next = 5, customReportApi.customReportRetention2(localValue42);
             case 5:
-              if (local443 = param449.sent, (local444 = local443 && local443.data) && Number(local444.code) === 0) {
-                param449.next = 9;
+              if (localValue43 = prevValue14.sent, (localValue44 = localValue43 && localValue43.data) && Number(localValue44.code) === 0) {
+                prevValue14.next = 9;
                 break;
               }
-              throw new Error(local444 && local444.error ? local444.error : vm439.$t("customReport.runtimeRetentionSaveFailed"));
+              throw new Error(localValue44 && localValue44.error ? localValue44.error : componentInstance17.$t("customReport.runtimeRetentionSaveFailed"));
             case 9:
-              vm439.$message.success(vm439.$t("customReport.runtimeRetentionSaveSuccess"));
-              param449.next = 15;
+              componentInstance17.$message.success(componentInstance17.$t("customReport.runtimeRetentionSaveSuccess"));
+              prevValue14.next = 15;
               break;
             case 12:
-              param449.prev = 12;
-              param449.t0 = param449.catch(1);
-              vm439.$message.error(param449.t0.message || vm439.$t("customReport.runtimeRetentionSaveFailed"));
+              prevValue14.prev = 12;
+              prevValue14.t0 = prevValue14.catch(1);
+              componentInstance17.$message.error(prevValue14.t0.message || componentInstance17.$t("customReport.runtimeRetentionSaveFailed"));
             case 15:
-              return param449.prev = 15, vm439.retentionSaving = false, param449.finish(15);
+              return prevValue14.prev = 15, componentInstance17.retentionSaving = false, prevValue14.finish(15);
             case 18:
             case "end":
-              return param449.stop();
+              return prevValue14.stop();
           }
-        }, fn441, null, [[1, 12, 15, 18]]);
+        }, resolveValue14, null, [[1, 12, 15, 18]]);
       }))();
     },
-    runColor: function (param451) {
-      return "success" === param451 ? "green" : "running" === param451 ? "blue" : "red";
+    runColor: function (cellValue) {
+      return "success" === cellValue ? "green" : "running" === cellValue ? "blue" : "red";
     },
-    runText: function (param453) {
-      return "success" === param453 ? this.$t("customReport.runtimeRunStatusSuccess") : "running" === param453 ? this.$t("customReport.runtimeRunStatusRunning") : this.$t("customReport.runtimeRunStatusFailed");
+    runText: function (rowValue) {
+      return "success" === rowValue ? this.$t("customReport.runtimeRunStatusSuccess") : "running" === rowValue ? this.$t("customReport.runtimeRunStatusRunning") : this.$t("customReport.runtimeRunStatusFailed");
     },
-    friendlyError: function (param455, param456) {
-      var local457 = param455 && param455.message || param455 || "";
-      if (/published version/i.test(local457)) return this.$t("customReport.runtimeRunNotPublished");
-      var local458 = local457.match(/more than the configured (\d+) detail rows/i);
-      return local458 ? this.$t("customReport.runtimeRunLimitExceeded", {
-        limit: local458[1]
-      }) : local457 || param456;
+    friendlyError: function (messageValue, payloadValue) {
+      var selectedValue6 = messageValue && messageValue.message || messageValue || "";
+      if (/published version/i.test(selectedValue6)) return this.$t("customReport.runtimeRunNotPublished");
+      var matchValue = selectedValue6.match(/more than the configured (\d+) detail rows/i);
+      return matchValue ? this.$t("customReport.runtimeRunLimitExceeded", {
+        limit: matchValue[1]
+      }) : selectedValue6 || payloadValue;
     },
-    openJsonHelp: function (param463) {
-      this.jsonHelpTarget = param463;
+    openJsonHelp: function (valueA) {
+      this.jsonHelpTarget = valueA;
       this.jsonHelpVisible = true;
     },
-    parameterTypeText: function (param465) {
-      var local466 = String(param465 || "text").toLowerCase();
+    parameterTypeText: function (valueB) {
+      var normalizedText2 = String(valueB || "text").toLowerCase();
       return {
         text: this.$t("customReport.parameterTypeText"),
         number: this.$t("customReport.parameterTypeNumber"),
@@ -1467,21 +1463,21 @@ export default {
         datetime: this.$t("customReport.parameterTypeDatetime"),
         select: this.$t("customReport.parameterTypeSelect"),
         multiselect: this.$t("customReport.parameterTypeMultiselect")
-      }[local466] || this.$t("customReport.parameterTypeText");
+      }[normalizedText2] || this.$t("customReport.parameterTypeText");
     },
-    parameterOptionsText: function (param469) {
-      return param469.options.map(function (param471) {
-        return param471 && "object" === module_152.a(param471) ? String(void 0 !== param471.label ? param471.label : param471.value) : String(param471);
+    parameterOptionsText: function (optionsValue) {
+      return optionsValue.options.map(function (item10) {
+        return item10 && "object" === typeofValue(item10) ? String(void 0 !== item10.label ? item10.label : item10.value) : String(item10);
       }).join("、");
     },
-    parameterDefault: function (param473) {
-      return void 0 !== param473.defaultValue ? param473.defaultValue : param473.default;
+    parameterDefault: function (defaultValueValue) {
+      return void 0 !== defaultValueValue.defaultValue ? defaultValueValue.defaultValue : defaultValueValue.default;
     },
-    parameterExampleValue: function (param475) {
-      var local476 = String(param475.type || "text").toLowerCase(),
-        local477 = Array.isArray(param475.options) && param475.options.length ? param475.options[0] && "object" === module_152.a(param475.options[0]) ? param475.options[0].value : param475.options[0] : void 0,
-        local478 = this.parameterDefault(param475);
-      return "number" === local476 ? "number" == typeof local478 ? local478 : 100 : "boolean" === local476 ? "boolean" != typeof local478 || local478 : "date" === local476 ? "string" == typeof local478 && local478 ? local478 : "2026-10-23" : "datetime" === local476 ? "string" == typeof local478 && local478 ? local478 : "2026-10-23 08:00:00" : "multiselect" === local476 ? [void 0 !== local477 ? local477 : this.$t("customReport.parameterValueOptionOne")] : "select" === local476 ? void 0 !== local477 ? local477 : "string" == typeof local478 && local478 ? local478 : this.$t("customReport.parameterValueOptionOne") : "string" == typeof local478 && local478 ? local478 : this.$t("customReport.parameterValueExample");
+    parameterExampleValue: function (recordEntry) {
+      var normalizedText3 = String(recordEntry.type || "text").toLowerCase(),
+        selectedValue7 = Array.isArray(recordEntry.options) && recordEntry.options.length ? recordEntry.options[0] && "object" === typeofValue(recordEntry.options[0]) ? recordEntry.options[0].value : recordEntry.options[0] : void 0,
+        parameterDefaultValue = this.parameterDefault(recordEntry);
+      return "number" === normalizedText3 ? "number" == typeof parameterDefaultValue ? parameterDefaultValue : 100 : "boolean" === normalizedText3 ? "boolean" != typeof parameterDefaultValue || parameterDefaultValue : "date" === normalizedText3 ? "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : "2026-10-23" : "datetime" === normalizedText3 ? "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : "2026-10-23 08:00:00" : "multiselect" === normalizedText3 ? [void 0 !== selectedValue7 ? selectedValue7 : this.$t("customReport.parameterValueOptionOne")] : "select" === normalizedText3 ? void 0 !== selectedValue7 ? selectedValue7 : "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : this.$t("customReport.parameterValueOptionOne") : "string" == typeof parameterDefaultValue && parameterDefaultValue ? parameterDefaultValue : this.$t("customReport.parameterValueExample");
     }
   }
 };</script>

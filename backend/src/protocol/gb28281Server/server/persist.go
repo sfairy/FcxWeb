@@ -20,18 +20,18 @@ type persistDevice struct {
 }
 
 // SavePersist 将设备注册表持久化到 ism 目录。
-func (s *Server) SavePersist() error {
-	s.mu.RLock()
+func (server *Server) SavePersist() error {
+	server.mu.RLock()
 	pd := persistData{Devices: map[string]persistDevice{}}
-	for id, d := range s.devices {
-		pdd := persistDevice{ID: id, Name: d.Name, Account: d.Account, Addr: d.Addr, Channels: map[string]string{}}
-		for cid, ch := range d.Channels {
+	for id, value := range server.devices {
+		pdd := persistDevice{ID: id, Name: value.Name, Account: value.Account, Addr: value.Addr, Channels: map[string]string{}}
+		for cid, ch := range value.Channels {
 			pdd.Channels[cid] = ch.Name
 		}
 		pd.Devices[id] = pdd
 	}
-	s.mu.RUnlock()
-	path := s.persistFile()
+	server.mu.RUnlock()
+	path := server.persistFile()
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return err
 	}
@@ -43,8 +43,8 @@ func (s *Server) SavePersist() error {
 }
 
 // loadPersist 启动时恢复设备注册表。
-func (s *Server) loadPersist() {
-	data, err := os.ReadFile(s.persistFile())
+func (server *Server) loadPersist() {
+	data, err := os.ReadFile(server.persistFile())
 	if err != nil {
 		return
 	}
@@ -52,21 +52,21 @@ func (s *Server) loadPersist() {
 	if json.Unmarshal(data, &pd) != nil {
 		return
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	server.mu.Lock()
+	defer server.mu.Unlock()
 	for id, pdd := range pd.Devices {
 		chans := map[string]*ChannelInfo{}
 		for cid, name := range pdd.Channels {
 			chans[cid] = &ChannelInfo{ID: cid, Name: name, DeviceID: id, Status: "OFF"}
 		}
-		s.devices[id] = &DeviceInfo{ID: id, Name: pdd.Name, Account: pdd.Account,
+		server.devices[id] = &DeviceInfo{ID: id, Name: pdd.Name, Account: pdd.Account,
 			Addr: pdd.Addr, Channels: chans}
 	}
 }
 
-func (s *Server) persistFile() string {
-	if s.cfg.PersistPath != "" {
-		return s.cfg.PersistPath
+func (server *Server) persistFile() string {
+	if server.cfg.PersistPath != "" {
+		return server.cfg.PersistPath
 	}
 	return filepath.Join("data", "gb28181", "devices.json")
 }

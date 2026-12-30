@@ -45,36 +45,36 @@ func NewRtpReceiver(port int) *RtpReceiver {
 var ErrRtpBadHeader = errors.New("packet: bad rtp header")
 
 // LocalPort 返回实际绑定的本地端口。
-func (r *RtpReceiver) LocalPort() int {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if r.Listener == nil {
-		return r.port
+func (rtpReceiver *RtpReceiver) LocalPort() int {
+	rtpReceiver.mu.Lock()
+	defer rtpReceiver.mu.Unlock()
+	if rtpReceiver.Listener == nil {
+		return rtpReceiver.port
 	}
-	if addr, ok := r.Listener.LocalAddr().(*net.UDPAddr); ok {
+	if addr, ok := rtpReceiver.Listener.LocalAddr().(*net.UDPAddr); ok {
 		return addr.Port
 	}
-	return r.port
+	return rtpReceiver.port
 }
 
 // Start 绑定端口并开始收包。
-func (r *RtpReceiver) Start() error {
-	r.mu.Lock()
-	if r.running {
-		r.mu.Unlock()
+func (rtpReceiver *RtpReceiver) Start() error {
+	rtpReceiver.mu.Lock()
+	if rtpReceiver.running {
+		rtpReceiver.mu.Unlock()
 		return errors.New("packet: receiver already running")
 	}
-	pc, err := net.ListenPacket("udp", net.JoinHostPort("", itoa(r.port)))
+	pc, err := net.ListenPacket("udp", net.JoinHostPort("", itoa(rtpReceiver.port)))
 	if err != nil {
-		r.mu.Unlock()
+		rtpReceiver.mu.Unlock()
 		return err
 	}
-	r.Listener = pc
-	r.running = true
-	r.stopCh = make(chan struct{})
-	r.doneCh = make(chan struct{})
-	r.mu.Unlock()
-	go r.readLoop(pc)
+	rtpReceiver.Listener = pc
+	rtpReceiver.running = true
+	rtpReceiver.stopCh = make(chan struct{})
+	rtpReceiver.doneCh = make(chan struct{})
+	rtpReceiver.mu.Unlock()
+	go rtpReceiver.readLoop(pc)
 	return nil
 }
 
@@ -92,40 +92,40 @@ func itoa(port int) string {
 }
 
 // readLoop 循环收包并解析 RTP 头。
-func (r *RtpReceiver) readLoop(pc net.PacketConn) {
+func (rtpReceiver *RtpReceiver) readLoop(pc net.PacketConn) {
 	defer func() {
-		r.mu.Lock()
-		r.running = false
-		r.Listener = nil
-		r.mu.Unlock()
-		close(r.doneCh)
+		rtpReceiver.mu.Lock()
+		rtpReceiver.running = false
+		rtpReceiver.Listener = nil
+		rtpReceiver.mu.Unlock()
+		close(rtpReceiver.doneCh)
 	}()
 	buf := make([]byte, 65535)
 	for {
 		select {
-		case <-r.stopCh:
+		case <-rtpReceiver.stopCh:
 			return
 		default:
 		}
-		_ = pc.SetReadDeadline(time.Now().Add(r.timeout))
-		n, _, err := pc.ReadFrom(buf)
+		_ = pc.SetReadDeadline(time.Now().Add(rtpReceiver.timeout))
+		value, _, err := pc.ReadFrom(buf)
 		if err != nil {
 			return
 		}
-		payload, err := parseRTP(buf[:n])
+		payload, err := parseRTP(buf[:value])
 		if err != nil {
-			r.mu.Lock()
-			r.errs++
-			r.mu.Unlock()
+			rtpReceiver.mu.Lock()
+			rtpReceiver.errs++
+			rtpReceiver.mu.Unlock()
 			continue
 		}
-		r.mu.Lock()
-		r.pkts++
-		r.bytes += uint64(n)
-		r.mu.Unlock()
+		rtpReceiver.mu.Lock()
+		rtpReceiver.pkts++
+		rtpReceiver.bytes += uint64(value)
+		rtpReceiver.mu.Unlock()
 		select {
-		case r.Out <- payload:
-		case <-r.stopCh:
+		case rtpReceiver.Out <- payload:
+		case <-rtpReceiver.stopCh:
 			return
 		default:
 		}
@@ -133,51 +133,51 @@ func (r *RtpReceiver) readLoop(pc net.PacketConn) {
 }
 
 // parseRTP 解析 RTP 头，返回负载；同时校验版本与 CC 长度。
-func parseRTP(b []byte) ([]byte, error) {
-	if len(b) < 12 {
+func parseRTP(payload []byte) ([]byte, error) {
+	if len(payload) < 12 {
 		return nil, ErrRtpBadHeader
 	}
-	if b[0]>>6 != 2 {
+	if payload[0]>>6 != 2 {
 		return nil, ErrRtpBadHeader
 	}
-	cc := int(b[0] & 0x0F)
+	cc := int(payload[0] & 0x0F)
 	off := 12 + 4*cc
-	if len(b) <= off {
+	if len(payload) <= off {
 		return nil, ErrRtpBadHeader
 	}
-	return b[off:], nil
+	return payload[off:], nil
 }
 
 // rtpSSRC 解析 RTP 头中的 SSRC。
-func rtpSSRC(b []byte) (uint32, error) {
-	if len(b) < 12 {
+func rtpSSRC(payload []byte) (uint32, error) {
+	if len(payload) < 12 {
 		return 0, ErrRtpBadHeader
 	}
-	cc := int(b[0] & 0x0F)
-	if len(b) < 12+4*cc+4 {
+	cc := int(payload[0] & 0x0F)
+	if len(payload) < 12+4*cc+4 {
 		return 0, ErrRtpBadHeader
 	}
-	return binary.BigEndian.Uint32(b[8 : 12+4*cc]), nil
+	return binary.BigEndian.Uint32(payload[8 : 12+4*cc]), nil
 }
 
 // Stop 停止收包并释放端口。
-func (r *RtpReceiver) Stop() {
-	r.mu.Lock()
-	if !r.running {
-		pc := r.Listener
-		r.mu.Unlock()
+func (rtpReceiver *RtpReceiver) Stop() {
+	rtpReceiver.mu.Lock()
+	if !rtpReceiver.running {
+		pc := rtpReceiver.Listener
+		rtpReceiver.mu.Unlock()
 		if pc != nil {
 			_ = pc.Close()
 		}
 		return
 	}
-	pc := r.Listener
-	r.Listener = nil
-	r.running = false
-	stop := r.stopCh
-	done := r.doneCh
-	r.stopCh = nil
-	r.mu.Unlock()
+	pc := rtpReceiver.Listener
+	rtpReceiver.Listener = nil
+	rtpReceiver.running = false
+	stop := rtpReceiver.stopCh
+	done := rtpReceiver.doneCh
+	rtpReceiver.stopCh = nil
+	rtpReceiver.mu.Unlock()
 	close(stop)
 	_ = pc.Close()
 	<-done

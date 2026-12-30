@@ -25,14 +25,12 @@
     </a-card>
 </template>
 
-<script>import * as module_10 from "@/constants/modules/5530.js";
-import * as module_11 from "@/constants/modules/1d40.js";
-import * as module_12 from "@/constants/modules/2f62.js";
-import * as module_13 from "@/constants/routes.js";
-import * as module_14 from "@/constants/modules/89fe.js";
-import * as module_15 from "@/utils/modules/2877.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_a106 from "@/constants/modules/a106.js";
+<script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as systemApi from "@/api/services/systemApi.js";
+import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as routes from "@/constants/routes.js";
+import * as i18n from "@/constants/modules/i18n.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "SystemParams",
   data: function () {
@@ -40,7 +38,7 @@ export default {
       currentVersionDes: "",
       RemoteVersionDes: "",
       remoteVersion: "",
-      localUpgradeUrl: module_13.AUTHUPLOAD,
+      localUpgradeUrl: routes.AUTHUPLOAD,
       remoteDate: "",
       remoteVersionLog: "",
       remoteIsBete: false,
@@ -49,7 +47,7 @@ export default {
   },
   components: {},
   created: function () {},
-  computed: module_10.a(module_10.a({}, module_12.e("setting", ["isMobile", "theme", "layout", "footerLinks", "systemName", "copyright", "fixedHeader", "fixedSideBar", "fixedTabs", "versionDate", "versionBete", "systemVersion"])), {}, {
+  computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["isMobile", "theme", "layout", "footerLinks", "systemName", "copyright", "fixedHeader", "fixedSideBar", "fixedTabs", "versionDate", "versionBete", "systemVersion"])), {}, {
     systemLogo: function () {
       return this.$store.state.setting.SystemLogo;
     },
@@ -65,24 +63,24 @@ export default {
       });
     },
     BeginUpgrade: function () {
-      var vm27 = this;
+      var componentInstance = this;
       this.$confirm({
         title: this.$t("SystemUpgrade.UpgradeConfirm"),
         content: this.$t("SystemUpgrade.UpgradeContent"),
         okText: this.$t("SystemUpgrade.ConfirmUpgrade"),
         cancelText: this.$t("SystemUpgrade.ConfirmCancel"),
         onOk: function () {
-          vm27.$message.loading(vm27.$t("SystemUpgrade.BeginUpgradeLoading"), 0);
-          module_11.a().then(function (param29) {
-            vm27.$message.destroy();
-            param29.data.code == 0 ? (vm27.remoteVersion = param29.data.Result.currentVersion, vm27.remoteIsBete = param29.data.Result.IsBete, vm27.remoteDate = param29.data.Result.versionData, vm27.remoteVersionLog = param29.data.Result.currentVersionDescribeCH, vm27.RemoteVersionDes = vm27.$t("SystemUpgrade.RemoteVersion") + ":" + vm27.remoteVersion + "  (" + (vm27.remoteIsBete ? vm27.$t("SystemUpgrade.BeteVersion") : vm27.$t("SystemUpgrade.RCVersion")) + ")    " + vm27.$t("SystemUpgrade.VersionDate") + ":" + vm27.remoteDate + "    (x64)") : param29.data.code == 4006 ? vm27.$message.error(vm27.$t("SystemUpgrade.OnlineCheckNoAuth")) : vm27.$message.error(vm27.$t("SystemUpgrade.OnlineCheckError"));
+          componentInstance.$message.loading(componentInstance.$t("SystemUpgrade.BeginUpgradeLoading"), 0);
+          systemApi.beginUpgrade().then(function (response2) {
+            componentInstance.$message.destroy();
+            response2.data.code == 0 ? (componentInstance.remoteVersion = response2.data.Result.currentVersion, componentInstance.remoteIsBete = response2.data.Result.IsBete, componentInstance.remoteDate = response2.data.Result.versionData, componentInstance.remoteVersionLog = response2.data.Result.currentVersionDescribeCH, componentInstance.RemoteVersionDes = componentInstance.$t("SystemUpgrade.RemoteVersion") + ":" + componentInstance.remoteVersion + "  (" + (componentInstance.remoteIsBete ? componentInstance.$t("SystemUpgrade.BeteVersion") : componentInstance.$t("SystemUpgrade.RCVersion")) + ")    " + componentInstance.$t("SystemUpgrade.VersionDate") + ":" + componentInstance.remoteDate + "    (x64)") : response2.data.code == 4006 ? componentInstance.$message.error(componentInstance.$t("SystemUpgrade.OnlineCheckNoAuth")) : componentInstance.$message.error(componentInstance.$t("SystemUpgrade.OnlineCheckError"));
             setTimeout(function () {
-              vm27.$message.destroy();
+              componentInstance.$message.destroy();
             }, 5000);
-            vm27.messageShowLoad = false;
-          }).catch(function (param31) {
-            vm27.messageShowLoad = false;
-            vm27.$message.success(vm27.$t("SystemUpgrade.BeginUpgradeLoading"));
+            componentInstance.messageShowLoad = false;
+          }).catch(function (value) {
+            componentInstance.messageShowLoad = false;
+            componentInstance.$message.success(componentInstance.$t("SystemUpgrade.BeginUpgradeLoading"));
             setTimeout(function () {
               location.reload();
             }, 10000);
@@ -91,27 +89,27 @@ export default {
       });
     },
     OnlineUpgrade: function () {
-      var vm33 = this,
-        record34 = {
+      var componentInstance2 = this,
+        debugEnableRecord = {
           DebugEnable: this.DebugEnable
         };
       this.messageShowLoad = true;
-      module_11.I(record34).then(function (param37) {
-        param37.data.code == 0 ? (vm33.remoteVersion = param37.data.Result.currentVersion, vm33.remoteIsBete = param37.data.Result.IsBete, vm33.remoteDate = param37.data.Result.versionData, vm33.remoteVersionLog = param37.data.Result.currentVersionDescribeCH) : vm33.$message.error(vm33.$t("SystemUpgrade.OnlineCheckError"));
-        vm33.messageShowLoad = false;
-      }).catch(function (param39) {
-        vm33.messageShowLoad = false;
-        vm33.$message.error(vm33.$t("loginPage.serverError"), 3);
+      systemApi.onlineCheckUpgrade(debugEnableRecord).then(function (response3) {
+        response3.data.code == 0 ? (componentInstance2.remoteVersion = response3.data.Result.currentVersion, componentInstance2.remoteIsBete = response3.data.Result.IsBete, componentInstance2.remoteDate = response3.data.Result.versionData, componentInstance2.remoteVersionLog = response3.data.Result.currentVersionDescribeCH) : componentInstance2.$message.error(componentInstance2.$t("SystemUpgrade.OnlineCheckError"));
+        componentInstance2.messageShowLoad = false;
+      }).catch(function (itemValue) {
+        componentInstance2.messageShowLoad = false;
+        componentInstance2.$message.error(componentInstance2.$t("loginPage.serverError"), 3);
       });
     },
-    localUpgradeCharge: function (param41) {
+    localUpgradeCharge: function (fileValue) {
       this.dataSource = [];
-      if (this.messageShowLoad = true, "done" === param41.file.status) {
-        var local42 = param41.file.response;
+      if (this.messageShowLoad = true, "done" === fileValue.file.status) {
+        var responseValue = fileValue.file.response;
         this.$message.destroy();
-        local42.Code == 0 ? (this.$message.success("".concat(param41.file.name, " ") + this.$t("SystemUpgrade.AuthUploadLoading")), this.$store.state.setting.IsOEM = local42.Oem, window.location.reload()) : -2 == local42.Code ? this.$message.error("".concat(param41.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileError")) : this.$message.error("".concat(param41.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
+        responseValue.Code == 0 ? (this.$message.success("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.AuthUploadLoading")), this.$store.state.setting.IsOEM = responseValue.Oem, window.location.reload()) : -2 == responseValue.Code ? this.$message.error("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileError")) : this.$message.error("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
       } else {
-        if ("uploading" === param41.file.status) ;else "error" === param41.file.status && (this.$message.loading(this.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
+        if ("uploading" === fileValue.file.status) ;else "error" === fileValue.file.status && (this.$message.loading(this.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
           location.reload();
         }, 10000));
       }

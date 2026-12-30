@@ -51,9 +51,9 @@ func videoAlarmLevel(priority int) int {
 }
 
 // firstTimeOrNow 优先使用已解析时间，缺失时按 GB 时间字符串解析，仍失败用当前时间。
-func firstTimeOrNow(t time.Time, gbTime string) time.Time {
-	if !t.IsZero() {
-		return t
+func firstTimeOrNow(timestamp time.Time, gbTime string) time.Time {
+	if !timestamp.IsZero() {
+		return timestamp
 	}
 	if parsed, err := time.ParseInLocation("2006-01-02T15:04:05", gbTime, time.Local); err == nil {
 		return parsed

@@ -95,10 +95,10 @@
                       <div>
                         <a-form-item :label="$t('dataModel.modbusModel.ModbusType')" :labelCol="{span:7}" :wrapperCol="{span:10}">
                           <a-select v-decorator="['ModbusType',{rules:[{required:true,message:$t('dataModel.modbusModel.ModbusType'),whitespace:true}]}]">
-                            <template v-for="event93 in ModbusTCPMode">
-                              <template v-if="'TCP/IP'!=event93">
-                                <a-select-option :key="event93" :value="event93">
-                                  {{ " "+event93+" " }}</a-select-option>
+                            <template v-for="modbusTCPMode in ModbusTCPMode">
+                              <template v-if="'TCP/IP'!=modbusTCPMode">
+                                <a-select-option :key="modbusTCPMode" :value="modbusTCPMode">
+                                  {{ " "+modbusTCPMode+" " }}</a-select-option>
                                 </template>
                                 <template v-else>
                                 </template>
@@ -114,7 +114,7 @@
                   <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
                     <a-button type="primary" htmlType="submit">
                       {{ $t("dataModel.add") }}</a-button>
-                      <a-button style="margin-left: 8px" @click="(event95) => (onBlackCLK())">
+                      <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
                         {{ $t("dataModel.back") }}</a-button>
                       </a-form-item>
                     </a-form>
@@ -122,14 +122,10 @@
                 </a-card>
 </template>
 
-<script>import * as module_4 from "@/api/services/52ae.js";
-import * as module_5 from "@/api/services/63c5.js";
-import * as module_6 from "@/constants/modules/456a.js";
-import * as module_8 from "@/utils/modules/2877.js";
-import * as __inline_52ae from "@/api/services/52ae.js";
-import * as __inline_63c5 from "@/api/services/63c5.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_6815 from "@/constants/modules/6815.js";
+<script>import * as snmpApi from "@/api/services/snmpApi.js";
+import * as modbusApi from "@/api/services/modbusApi.js";
+import * as displayModelApi from "@/api/services/displayModelApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "ModbusModelImport",
   data: function () {
@@ -165,121 +161,121 @@ export default {
   methods: {
     getConfigurationModel: function () {
       this.configurationModel = [];
-      var vm19 = this;
-      module_6.p({
+      var componentInstance = this;
+      displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (param21) {
-        var record22 = {};
-        if (null != param21.data.list) {
-          for (var local23 = 0; local23 < param21.data.list.length; local23++) {
-            record22.name = param21.data.list[local23].name;
-            record22.description = param21.data.list[local23].description;
-            record22.uuid = param21.data.list[local23].displayUid;
-            vm19.configurationModel.push(record22);
-            record22 = {};
+      }).then(function (response) {
+        var resultRecord = {};
+        if (null != response.data.list) {
+          for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+            resultRecord.name = response.data.list[numericValue].name;
+            resultRecord.description = response.data.list[numericValue].description;
+            resultRecord.uuid = response.data.list[numericValue].displayUid;
+            componentInstance.configurationModel.push(resultRecord);
+            resultRecord = {};
           }
         }
       });
     },
-    GetDisplayPage: function (param27) {
-      var record28 = {
-          muid: param27
+    GetDisplayPage: function (itemValue) {
+      var muidRecord = {
+          muid: itemValue
         },
-        vm29 = this;
-      module_6.q(record28).then(function (param33) {
-        if (vm29.displayPageList = [], param33.data.code == 0) {
-          var local34 = param33.data.layer;
-          if (!Array.isArray(local34)) local34 = [];
-          if (local34.length > 0) for (var local35 = 0; local35 < local34.length; local35++) {
-            var record36 = {};
-            record36.label = local34[local35].PageName;
-            record36.value = local34[local35].PageId;
-            record36.pageType = local34[local35].PageType;
-            record36.pageModelUuid = local34[local35].modelId;
-            vm29.displayPageList.push(record36);
+        componentInstance2 = this;
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response2) {
+        if (componentInstance2.displayPageList = [], response2.data.code == 0) {
+          var layerValue = response2.data.layer;
+          if (!Array.isArray(layerValue)) layerValue = [];
+          if (layerValue.length > 0) for (var numericValue2 = 0; numericValue2 < layerValue.length; numericValue2++) {
+            var resultRecord2 = {};
+            resultRecord2.label = layerValue[numericValue2].PageName;
+            resultRecord2.value = layerValue[numericValue2].PageId;
+            resultRecord2.pageType = layerValue[numericValue2].PageType;
+            resultRecord2.pageModelUuid = layerValue[numericValue2].modelId;
+            componentInstance2.displayPageList.push(resultRecord2);
           }
         }
       });
     },
     getCommList: function () {
-      var vm41 = this;
-      module_5.a().then(function (param43) {
-        vm41.COMList = param43.data;
-        vm41.getSingleModelDetail();
+      var componentInstance3 = this;
+      modbusApi.comlist().then(function (response3) {
+        componentInstance3.COMList = response3.data;
+        componentInstance3.getSingleModelDetail();
       });
     },
     getSingleModelDetail: function () {
-      var vm45 = this,
-        record46 = {
+      var componentInstance4 = this,
+        uuidRecord = {
           uuid: this.$route.params.uid
         };
       this.messageShowLoad = true;
-      module_4.c(record46).then(function (param49) {
-        vm45.GetDisplayPage(param49.data.data.configUid);
-        vm45.messageShowLoad = false;
-        vm45.modbusConnectType = param49.data.data.modbusConnectType;
+      snmpApi.snmpmodelget(uuidRecord).then(function (response4) {
+        componentInstance4.GetDisplayPage(response4.data.data.configUid);
+        componentInstance4.messageShowLoad = false;
+        componentInstance4.modbusConnectType = response4.data.data.modbusConnectType;
         setTimeout(function () {
-          vm45.form.setFieldsValue({
-            name: param49.data.data.name,
-            dec: param49.data.data.dec,
-            timeout: String(param49.data.data.timeout == null ? "" : param49.data.data.timeout),
-            DataFormat: param49.data.data.DataFormat,
-            configurationModel: param49.data.data.configUid,
-            configurationPageUUID: param49.data.data.PageUUID,
-            modbusConnectType: param49.data.data.modbusConnectType
+          componentInstance4.form.setFieldsValue({
+            name: response4.data.data.name,
+            dec: response4.data.data.dec,
+            timeout: String(response4.data.data.timeout == null ? "" : response4.data.data.timeout),
+            DataFormat: response4.data.data.DataFormat,
+            configurationModel: response4.data.data.configUid,
+            configurationPageUUID: response4.data.data.PageUUID,
+            modbusConnectType: response4.data.data.modbusConnectType
           });
-          "Serial" == vm45.modbusConnectType ? vm45.form.setFieldsValue({
-            ModbusType: param49.data.data.modbusConnectMode,
-            SerialPort: param49.data.data.modbusCom,
-            SerialPortBaud: String(param49.data.data.serialBaud == null ? "" : param49.data.data.serialBaud),
-            SerialPortDataBit: String(param49.data.data.serialBits == null ? "" : param49.data.data.serialBits),
-            SerialPortVerifyBit: param49.data.data.serialParity,
-            SerialPortStopBit: param49.data.data.serialStopBits,
-            SerialPortFlow: param49.data.data.serialFlow
-          }) : vm45.form.setFieldsValue({
-            IpAddress: param49.data.data.modbusClientIpaddress,
-            Port: String(param49.data.data.port == null ? "" : param49.data.data.port),
-            ModbusType: param49.data.data.modbusConnectMode
+          "Serial" == componentInstance4.modbusConnectType ? componentInstance4.form.setFieldsValue({
+            ModbusType: response4.data.data.modbusConnectMode,
+            SerialPort: response4.data.data.modbusCom,
+            SerialPortBaud: String(response4.data.data.serialBaud == null ? "" : response4.data.data.serialBaud),
+            SerialPortDataBit: String(response4.data.data.serialBits == null ? "" : response4.data.data.serialBits),
+            SerialPortVerifyBit: response4.data.data.serialParity,
+            SerialPortStopBit: response4.data.data.serialStopBits,
+            SerialPortFlow: response4.data.data.serialFlow
+          }) : componentInstance4.form.setFieldsValue({
+            IpAddress: response4.data.data.modbusClientIpaddress,
+            Port: String(response4.data.data.port == null ? "" : response4.data.data.port),
+            ModbusType: response4.data.data.modbusConnectMode
           });
         }, 300);
       });
     },
-    onSubmit: function (param51) {
-      var vm52 = this;
-      param51.preventDefault();
-      var vm53 = this;
-      this.form.validateFields(function (param57) {
-        if (!param57) {
-          vm52.messageShowLoad = true;
-          var record58 = {
-            uuid: vm52.$route.params.uid,
+    onSubmit: function (event) {
+      var componentInstance5 = this;
+      event.preventDefault();
+      var componentInstance6 = this;
+      this.form.validateFields(function (currentValue) {
+        if (!currentValue) {
+          componentInstance5.messageShowLoad = true;
+          var uuidRecord2 = {
+            uuid: componentInstance5.$route.params.uid,
             data: {
-              name: vm52.form.getFieldValue("name"),
-              dec: vm52.form.getFieldValue("dec"),
+              name: componentInstance5.form.getFieldValue("name"),
+              dec: componentInstance5.form.getFieldValue("dec"),
               type: 2,
               gatherNumber: 0,
-              port: parseInt(vm52.form.getFieldValue("Port")),
-              timeout: parseInt(vm52.form.getFieldValue("timeout")),
-              DataFormat: vm52.form.getFieldValue("DataFormat"),
-              configUid: vm52.form.getFieldValue("configurationModel"),
-              PageUUID: vm52.form.getFieldValue("configurationPageUUID"),
-              modbusClientIpaddress: vm52.form.getFieldValue("IpAddress"),
-              modbusConnectType: vm52.form.getFieldValue("modbusConnectType"),
-              modbusConnectMode: vm52.form.getFieldValue("ModbusType"),
-              modbusCom: vm52.form.getFieldValue("SerialPort"),
-              serialBaud: parseInt(vm52.form.getFieldValue("SerialPortBaud")),
-              serialBits: parseInt(vm52.form.getFieldValue("SerialPortDataBit")),
-              serialParity: vm52.form.getFieldValue("SerialPortVerifyBit"),
-              serialStopBits: vm52.form.getFieldValue("SerialPortStopBit"),
-              serialFlow: vm52.form.getFieldValue("SerialPortFlow")
+              port: parseInt(componentInstance5.form.getFieldValue("Port")),
+              timeout: parseInt(componentInstance5.form.getFieldValue("timeout")),
+              DataFormat: componentInstance5.form.getFieldValue("DataFormat"),
+              configUid: componentInstance5.form.getFieldValue("configurationModel"),
+              PageUUID: componentInstance5.form.getFieldValue("configurationPageUUID"),
+              modbusClientIpaddress: componentInstance5.form.getFieldValue("IpAddress"),
+              modbusConnectType: componentInstance5.form.getFieldValue("modbusConnectType"),
+              modbusConnectMode: componentInstance5.form.getFieldValue("ModbusType"),
+              modbusCom: componentInstance5.form.getFieldValue("SerialPort"),
+              serialBaud: parseInt(componentInstance5.form.getFieldValue("SerialPortBaud")),
+              serialBits: parseInt(componentInstance5.form.getFieldValue("SerialPortDataBit")),
+              serialParity: componentInstance5.form.getFieldValue("SerialPortVerifyBit"),
+              serialStopBits: componentInstance5.form.getFieldValue("SerialPortStopBit"),
+              serialFlow: componentInstance5.form.getFieldValue("SerialPortFlow")
             }
           };
-          module_5.e(record58).then(function (param61) {
-            vm53.messageShowLoad = false;
-            param61.data.code == 200 ? vm53.$message.success(vm53.$t("dataModel.editSuccess"), 3) : vm53.$message.error(vm53.$t("dataModel.editFailed"), 3);
+          modbusApi.modbusModelEdit(uuidRecord2).then(function (response5) {
+            componentInstance6.messageShowLoad = false;
+            response5.data.code == 200 ? componentInstance6.$message.success(componentInstance6.$t("dataModel.editSuccess"), 3) : componentInstance6.$message.error(componentInstance6.$t("dataModel.editFailed"), 3);
           }).catch(function () {
-            vm53.messageShowLoad = false;
-            vm53.$message.error(vm53.$t("loginPage.serverError"), 3);
+            componentInstance6.messageShowLoad = false;
+            componentInstance6.$message.error(componentInstance6.$t("loginPage.serverError"), 3);
           });
         }
       });
@@ -287,8 +283,8 @@ export default {
     onBlackCLK: function () {
       this.$router.push("/DeviceModel/ModbusModel");
     },
-    handleSelectChange: function (param63) {
-      this.modbusConnectType = param63;
+    handleSelectChange: function (fieldValue) {
+      this.modbusConnectType = fieldValue;
     }
   }
 };</script>

@@ -28,21 +28,21 @@ type WebRTCSession struct {
 	started   time.Time
 }
 
-func (s *WebRTCSession) inFrames() <-chan []byte {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.in == nil {
-		s.in = make(chan []byte, 64)
+func (webRTCSession *WebRTCSession) inFrames() <-chan []byte {
+	webRTCSession.mu.Lock()
+	defer webRTCSession.mu.Unlock()
+	if webRTCSession.in == nil {
+		webRTCSession.in = make(chan []byte, 64)
 	}
-	return s.in
+	return webRTCSession.in
 }
 
-func (s *WebRTCSession) enqueue(frame []byte) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.pending = append(s.pending, frame)
-	if len(s.pending) > 256 {
-		s.pending = s.pending[1:]
+func (webRTCSession *WebRTCSession) enqueue(frame []byte) {
+	webRTCSession.mu.Lock()
+	defer webRTCSession.mu.Unlock()
+	webRTCSession.pending = append(webRTCSession.pending, frame)
+	if len(webRTCSession.pending) > 256 {
+		webRTCSession.pending = webRTCSession.pending[1:]
 	}
 }
 
@@ -68,45 +68,45 @@ type Depacketized struct {
 }
 
 // Push 输入一个 H264 RTP payload（FU-A 重组），返回聚合完成的帧（可为 nil）。
-func (d *RTPDepacketizer) Push(payload []byte) *Depacketized {
+func (rTPDepacketizer *RTPDepacketizer) Push(payload []byte) *Depacketized {
 	if len(payload) < 2 {
 		return nil
 	}
 	naluHead := payload[0]
 	fuIndicator := payload[1]
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	d.nalus++
+	rTPDepacketizer.mu.Lock()
+	defer rTPDepacketizer.mu.Unlock()
+	rTPDepacketizer.nalus++
 	// FU-A：bit S/E/R 位于 FU indicator 低 5 位中的 S(0x80) E(0x40)
 	if fuIndicator&0x80 != 0 || fuIndicator&0x40 != 0 {
 		naluType := fuIndicator & 0x1F
 		start := fuIndicator&0x80 != 0
 		end := fuIndicator&0x40 != 0
 		if start {
-			d.fragment = d.fragment[:0]
-			d.fragKey = naluType == 5
-			d.fragTS = binary.BigEndian.Uint32(payload[len(payload)-4:])
+			rTPDepacketizer.fragment = rTPDepacketizer.fragment[:0]
+			rTPDepacketizer.fragKey = naluType == 5
+			rTPDepacketizer.fragTS = binary.BigEndian.Uint32(payload[len(payload)-4:])
 		}
-		d.fragment = append(d.fragment, naluHead&0x60|naluType)
-		d.fragment = append(d.fragment, payload[2:]...)
+		rTPDepacketizer.fragment = append(rTPDepacketizer.fragment, naluHead&0x60|naluType)
+		rTPDepacketizer.fragment = append(rTPDepacketizer.fragment, payload[2:]...)
 		if end {
-			d.frames++
-			out := &Depacketized{IsKeyFrame: d.fragKey, Data: append([]byte(nil), d.fragment...)}
-			d.fragment = nil
+			rTPDepacketizer.frames++
+			out := &Depacketized{IsKeyFrame: rTPDepacketizer.fragKey, Data: append([]byte(nil), rTPDepacketizer.fragment...)}
+			rTPDepacketizer.fragment = nil
 			return out
 		}
 		return nil
 	}
 	// 单 NALU
-	d.frames++
+	rTPDepacketizer.frames++
 	return &Depacketized{IsKeyFrame: naluHead&0x1F == 5, Data: payload}
 }
 
 // Stats 返回（帧数，NALU 数，丢弃数）。
-func (d *RTPDepacketizer) Stats() (uint64, uint64, uint64) {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	return d.frames, d.nalus, d.drops
+func (rTPDepacketizer *RTPDepacketizer) Stats() (uint64, uint64, uint64) {
+	rTPDepacketizer.mu.Lock()
+	defer rTPDepacketizer.mu.Unlock()
+	return rTPDepacketizer.frames, rTPDepacketizer.nalus, rTPDepacketizer.drops
 }
 
 // WebRTCManager WebRTC 会话中心。
@@ -123,125 +123,125 @@ func NewWebRTCManager() *WebRTCManager {
 }
 
 // Create 创建会话并生成 offer（返回会话与 SDP offer 文本）。
-func (m *WebRTCManager) Create(id string) (*WebRTCSession, string, error) {
-	s := &WebRTCSession{
+func (webRTCManager *WebRTCManager) Create(id string) (*WebRTCSession, string, error) {
+	webRTCSession := &WebRTCSession{
 		ID:      id,
 		ready:   make(chan struct{}),
 		closed:  make(chan struct{}),
 		started: time.Now(),
 	}
 	offer := buildSDPOffer(id)
-	s.offer = offer
-	m.mu.Lock()
-	m.sess[id] = s
-	m.mu.Unlock()
-	return s, offer, nil
+	webRTCSession.offer = offer
+	webRTCManager.mu.Lock()
+	webRTCManager.sess[id] = webRTCSession
+	webRTCManager.mu.Unlock()
+	return webRTCSession, offer, nil
 }
 
 // SetAnswer 提交远端 answer，唤醒等待方。
-func (m *WebRTCManager) SetAnswer(id, answer string) error {
-	m.mu.Lock()
-	s, ok := m.sess[id]
-	m.mu.Unlock()
+func (webRTCManager *WebRTCManager) SetAnswer(id, answer string) error {
+	webRTCManager.mu.Lock()
+	item, ok := webRTCManager.sess[id]
+	webRTCManager.mu.Unlock()
 	if !ok {
 		return errors.New("media: no such webrtc session")
 	}
-	s.mu.Lock()
-	s.answer = answer
-	s.mu.Unlock()
-	s.readyOnce.Do(func() { close(s.ready) })
+	item.mu.Lock()
+	item.answer = answer
+	item.mu.Unlock()
+	item.readyOnce.Do(func() { close(item.ready) })
 	return nil
 }
 
 // Close 关闭单会话。
-func (m *WebRTCManager) Close(id string) {
-	m.mu.Lock()
-	s, ok := m.sess[id]
-	delete(m.sess, id)
-	m.mu.Unlock()
+func (webRTCManager *WebRTCManager) Close(id string) {
+	webRTCManager.mu.Lock()
+	item, ok := webRTCManager.sess[id]
+	delete(webRTCManager.sess, id)
+	webRTCManager.mu.Unlock()
 	if ok {
-		s.Close()
+		item.Close()
 	}
 }
 
 // CloseAll 关闭全部会话并停止管理器。
-func (m *WebRTCManager) CloseAll() {
-	m.once.Do(func() { close(m.done) })
-	m.mu.Lock()
-	sess := m.sess
-	m.sess = map[string]*WebRTCSession{}
-	m.mu.Unlock()
-	for _, s := range sess {
-		s.Close()
+func (webRTCManager *WebRTCManager) CloseAll() {
+	webRTCManager.once.Do(func() { close(webRTCManager.done) })
+	webRTCManager.mu.Lock()
+	sess := webRTCManager.sess
+	webRTCManager.sess = map[string]*WebRTCSession{}
+	webRTCManager.mu.Unlock()
+	for _, value := range sess {
+		value.Close()
 	}
 }
 
 // Close 关闭会话本体。
-func (s *WebRTCSession) Close() {
-	s.closeOnce.Do(func() {
-		close(s.closed)
-		s.readyOnce.Do(func() { close(s.ready) })
+func (webRTCSession *WebRTCSession) Close() {
+	webRTCSession.closeOnce.Do(func() {
+		close(webRTCSession.closed)
+		webRTCSession.readyOnce.Do(func() { close(webRTCSession.ready) })
 	})
 }
 
 // pump 会话媒体泵：从源队列搬运帧到会话发送队列。
-func (m *WebRTCManager) pump(s *WebRTCSession) {
+func (webRTCManager *WebRTCManager) pump(webRTCSession *WebRTCSession) {
 	for {
 		select {
-		case <-s.closed:
+		case <-webRTCSession.closed:
 			return
-		case <-m.done:
+		case <-webRTCManager.done:
 			return
-		case f, ok := <-s.inFrames():
+		case value, ok := <-webRTCSession.inFrames():
 			if !ok {
 				return
 			}
-			s.enqueue(f)
+			webRTCSession.enqueue(value)
 		}
 	}
 }
 
 // WaitReady 等待 answer 就绪或会话关闭。
-func (s *WebRTCSession) WaitReady(timeout time.Duration) error {
-	t := time.NewTimer(timeout)
-	defer t.Stop()
+func (webRTCSession *WebRTCSession) WaitReady(timeout time.Duration) error {
+	value := time.NewTimer(timeout)
+	defer value.Stop()
 	select {
-	case <-s.ready:
-		s.mu.Lock()
-		has := s.answer != ""
-		s.mu.Unlock()
+	case <-webRTCSession.ready:
+		webRTCSession.mu.Lock()
+		has := webRTCSession.answer != ""
+		webRTCSession.mu.Unlock()
 		if !has {
 			return errors.New("media: session closed before answer")
 		}
 		return nil
-	case <-s.closed:
+	case <-webRTCSession.closed:
 		return errors.New("media: session closed")
-	case <-t.C:
+	case <-value.C:
 		return errors.New("media: wait answer timeout")
 	}
 }
 
 // buildSDPOffer 生成最简 SDP offer（单视频 m-line）。
 func buildSDPOffer(id string) string {
-	var b bytes.Buffer
-	b.WriteString("v=0\r\n")
-	b.WriteString("o=- " + time.Now().Format("20060102150405") + " " + id + " IN IP4 0.0.0.0\r\n")
-	b.WriteString("s=ISMServer\r\n")
-	b.WriteString("t=0 0\r\n")
-	b.WriteString("a=group:BUNDLE 0\r\n")
-	b.WriteString("m=video 9 UDP/TLS/RTP/SAVPF 96\r\n")
-	b.WriteString("c=IN IP4 0.0.0.0\r\n")
-	b.WriteString("a=rtcp:9 IN IP4 0.0.0.0\r\n")
-	b.WriteString("a=ice-ufrag:" + id[:min(4, len(id))] + "\r\n")
-	b.WriteString("a=setup:actpass\r\n")
-	b.WriteString("a=mid:0\r\n")
-	b.WriteString("a=sendrecv\r\n")
-	return b.String()
+	var buffer bytes.Buffer
+	buffer.WriteString("v=0\r\n")
+	buffer.WriteString("o=- " + time.Now().Format("20060102150405") + " " + id + " IN IP4 0.0.0.0\r\n")
+	buffer.WriteString("s=ISMServer\r\n")
+	buffer.WriteString("t=0 0\r\n")
+	buffer.WriteString("a=group:BUNDLE 0\r\n")
+	buffer.WriteString("m=video 9 UDP/TLS/RTP/SAVPF 96\r\n")
+	buffer.WriteString("c=IN IP4 0.0.0.0\r\n")
+	buffer.WriteString("a=rtcp:9 IN IP4 0.0.0.0\r\n")
+	buffer.WriteString("a=ice-ufrag:" + id[:min(4, len(id))] + "\r\n")
+	buffer.WriteString("a=setup:actpass\r\n")
+	buffer.WriteString("a=mid:0\r\n")
+	buffer.WriteString("a=sendrecv\r\n")
+	return buffer.String()
 }
 
-func min(a, b int) int {
-	if a < b {
-		return a
+func min(count, count2 int) int {
+	if count < count2 {
+		return count
 	}
-	return b
+	return count2
 }

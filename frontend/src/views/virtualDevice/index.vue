@@ -3,27 +3,27 @@
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="addModel">
       {{ $t("dataModel.RESTFulData.AddModel") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(event215) => (refresh())">
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent) => (refresh())">
         {{ $t("dataModel.refModel") }}</a-button>
       </a-space>
       <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
         <a-table rowKey="key" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(event235, event236) in columns">
+          <template v-for="(vforEvent, vforEvent2) in columns">
             <template>
-              <span :key="event236">
-                {{ $t(event235.slotName) }}</span>
+              <span :key="vforEvent2">
+                {{ $t(vforEvent.slotName) }}</span>
               </template>
             </template>
-            <template #no="slotProps">
-              {{ " "+(slotProps.index+1)+" " }}</template>
-              <template #OPCUAConnectType="slotProps">
+            <template #no="slotScope">
+              {{ " "+(slotScope.index+1)+" " }}</template>
+              <template #OPCUAConnectType="slotScope">
                 <div>
-                  <template v-if="1==slotProps.text">
+                  <template v-if="1==slotScope.text">
                     <span>
                       {{ " "+$t("dataModel.opcuaModel.connectionTcp") }}</span>
                     </template>
                     <template v-else>
-                      <template v-if="2==slotProps.text">
+                      <template v-if="2==slotScope.text">
                         <span>
                           {{ " "+$t("dataModel.opcuaModel.connectionHttps") }}</span>
                         </template>
@@ -32,20 +32,20 @@
                       </template>
                     </div>
                   </template>
-                  <template #OPCUAAuthModes="slotProps">
+                  <template #OPCUAAuthModes="slotScope">
                     <div>
-                      <template v-if="1==slotProps.text">
+                      <template v-if="1==slotScope.text">
                         <span>
                           {{ " "+$t("dataModel.opcuaModel.AuthenticationAnonymous") }}</span>
                         </template>
                         <template v-else>
-                          <template v-if="2==slotProps.text">
+                          <template v-if="2==slotScope.text">
                             <span>
                               {{ " "+$t("dataModel.opcuaModel.AuthenticationUserPassword") }}
                             </span>
                           </template>
                           <template v-else>
-                            <template v-if="3==slotProps.text">
+                            <template v-if="3==slotScope.text">
                               <span>
                                 {{ " "+$t("dataModel.opcuaModel.AuthenticationCertificate") }}
                               </span>
@@ -56,19 +56,19 @@
                         </template>
                       </div>
                     </template>
-                    <template #action="slotProps">
+                    <template #action="slotScope">
                       <div>
-                        <router-link to="" style="color: #13C2C2" @click.native="(event231) => (GoToEdit(slotIndex))">
+                        <router-link to="" style="color: #13C2C2" @click.native="(clickEvent2) => (GoToEdit(slotData))">
                           <a-icon type="edit">
                           </a-icon>
                           {{ $t("dataModel.modelDetail") }}</router-link>
                           |
-                          <router-link :to="'/DeviceModel/VirtualDeviceData/'.concat(slotIndex.key)" style="color: darkorange">
+                          <router-link :to="'/DeviceModel/VirtualDeviceData/'.concat(slotData.key)" style="color: darkorange">
                             <a-icon type="unordered-list">
                             </a-icon>
                             {{ $t("dataModel.opcuaModel.NodeIDConfig") }}</router-link>
                             |
-                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(event233) => (deleteRecord(slotIndex.key))">
+                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData.key))">
                               <a-icon slot="icon" type="question-circle-o" style="color: red">
                               </a-icon>
                               <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
@@ -105,14 +105,10 @@
                     </a-card>
 </template>
 
-<script>import * as module_132 from "@/constants/modules/comp_daf8.js";
-import * as module_133 from "@/constants/modules/456a.js";
-import * as module_134 from "@/api/services/684f.js";
-import * as module_136 from "@/utils/modules/2877.js";
-import * as __inline_daf8 from "@/constants/modules/daf8.js";
-import * as __inline_684f from "@/api/services/684f.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_07c9 from "@/constants/modules/07c9.js";
+<script>import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
+import * as displayModelApi from "@/api/services/displayModelApi.js";
+import * as virtualDeviceApi from "@/api/services/virtualDeviceApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "VirtualDeviceModel",
   data: function () {
@@ -171,7 +167,7 @@ export default {
     deleteRecord: "delete"
   },
   components: {
-    Mtextarea: module_132.a
+    Mtextarea: TextareaWithCountComponent
   },
   mounted: function () {},
   activated: function () {
@@ -196,104 +192,104 @@ export default {
         configurationPageUUID: ""
       });
     },
-    GoToEdit: function (param147) {
-      var vm148 = this;
-      vm148.AddVisible = true;
-      "" != param147.configUid && this.GetDisplayPage(param147.configUid);
+    GoToEdit: function (record) {
+      var componentInstance = this;
+      componentInstance.AddVisible = true;
+      "" != record.configUid && this.GetDisplayPage(record.configUid);
       setTimeout(function () {
-        vm148.IsEdit = true;
-        vm148.EditUuid = param147.key;
-        vm148.textAreValue = param147.modelDec;
-        vm148.RESTFulForm.setFieldsValue({
-          name: param147.modelName,
-          description: param147.modelDec,
-          configurationModel: param147.configUid,
-          configurationPageUUID: param147.PageUUID
+        componentInstance.IsEdit = true;
+        componentInstance.EditUuid = record.key;
+        componentInstance.textAreValue = record.modelDec;
+        componentInstance.RESTFulForm.setFieldsValue({
+          name: record.modelName,
+          description: record.modelDec,
+          configurationModel: record.configUid,
+          configurationPageUUID: record.PageUUID
         });
       }, 500);
     },
-    GetDisplayPage: function (param151) {
-      var record152 = {
-          muid: param151
+    GetDisplayPage: function (itemValue) {
+      var muidRecord = {
+          muid: itemValue
         },
-        vm153 = this;
-      module_133.q(record152).then(function (param157) {
-        if (vm153.displayPageList = [], param157.data.code == 0) {
-          var local158 = param157.data.layer;
-          if (local158.length > 0) for (var local159 = 0; local159 < local158.length; local159++) {
-            var record160 = {};
-            record160.label = local158[local159].PageName;
-            record160.value = local158[local159].PageId;
-            record160.pageType = local158[local159].PageType;
-            record160.pageModelUuid = local158[local159].modelId;
-            vm153.displayPageList.push(record160);
+        componentInstance2 = this;
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response) {
+        if (componentInstance2.displayPageList = [], response.data.code == 0) {
+          var layerValue = response.data.layer;
+          if (layerValue.length > 0) for (var numericValue = 0; numericValue < layerValue.length; numericValue++) {
+            var resultRecord = {};
+            resultRecord.label = layerValue[numericValue].PageName;
+            resultRecord.value = layerValue[numericValue].PageId;
+            resultRecord.pageType = layerValue[numericValue].PageType;
+            resultRecord.pageModelUuid = layerValue[numericValue].modelId;
+            componentInstance2.displayPageList.push(resultRecord);
           }
         }
       });
     },
     getConfigurationModel: function () {
       this.configurationModel = [];
-      var vm165 = this;
-      module_133.p({
+      var componentInstance3 = this;
+      displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (param167) {
-        var record168 = {};
-        if (null != param167.data.list) {
-          for (var local169 = 0; local169 < param167.data.list.length; local169++) {
-            record168.name = param167.data.list[local169].name;
-            record168.description = param167.data.list[local169].description;
-            record168.uuid = param167.data.list[local169].displayUid;
-            vm165.configurationModel.push(record168);
-            record168 = {};
+      }).then(function (response2) {
+        var resultRecord2 = {};
+        if (null != response2.data.list) {
+          for (var numericValue2 = 0; numericValue2 < response2.data.list.length; numericValue2++) {
+            resultRecord2.name = response2.data.list[numericValue2].name;
+            resultRecord2.description = response2.data.list[numericValue2].description;
+            resultRecord2.uuid = response2.data.list[numericValue2].displayUid;
+            componentInstance3.configurationModel.push(resultRecord2);
+            resultRecord2 = {};
           }
         }
       });
     },
-    onAddSubmit: function (param173) {
-      var vm174 = this;
-      param173.preventDefault();
-      var vm175 = this;
-      this.IsEdit ? this.RESTFulForm.validateFields(function (param179) {
-        if (!param179) {
-          vm174.messageShowLoad = true;
-          var record180 = {
-            uuid: vm175.EditUuid,
+    onAddSubmit: function (event) {
+      var componentInstance4 = this;
+      event.preventDefault();
+      var componentInstance5 = this;
+      this.IsEdit ? this.RESTFulForm.validateFields(function (currentValue) {
+        if (!currentValue) {
+          componentInstance4.messageShowLoad = true;
+          var uuidRecord = {
+            uuid: componentInstance5.EditUuid,
             data: {
-              name: vm174.RESTFulForm.getFieldValue("name"),
-              dec: vm174.RESTFulForm.getFieldValue("description"),
-              configUid: vm174.RESTFulForm.getFieldValue("configurationModel"),
-              PageUUID: vm174.RESTFulForm.getFieldValue("configurationPageUUID"),
+              name: componentInstance4.RESTFulForm.getFieldValue("name"),
+              dec: componentInstance4.RESTFulForm.getFieldValue("description"),
+              configUid: componentInstance4.RESTFulForm.getFieldValue("configurationModel"),
+              PageUUID: componentInstance4.RESTFulForm.getFieldValue("configurationPageUUID"),
               type: 480
             }
           };
-          module_134.g(record180).then(function (param183) {
-            vm175.messageShowLoad = false;
-            param183.data.code == 200 ? vm175.$message.success(vm175.$t("dataModel.editSuccess"), 3) : vm175.$message.error(vm175.$t("dataModel.editFailed"), 3);
-            vm175.getModelList();
-            vm175.AddVisible = false;
+          virtualDeviceApi.editVirtualDeviceModel(uuidRecord).then(function (response3) {
+            componentInstance5.messageShowLoad = false;
+            response3.data.code == 200 ? componentInstance5.$message.success(componentInstance5.$t("dataModel.editSuccess"), 3) : componentInstance5.$message.error(componentInstance5.$t("dataModel.editFailed"), 3);
+            componentInstance5.getModelList();
+            componentInstance5.AddVisible = false;
           }).catch(function () {
-            vm175.messageShowLoad = false;
-            vm175.$message.error(vm175.$t("loginPage.serverError"), 3);
+            componentInstance5.messageShowLoad = false;
+            componentInstance5.$message.error(componentInstance5.$t("loginPage.serverError"), 3);
           });
         }
-      }) : this.RESTFulForm.validateFields(function (param185) {
-        if (!param185) {
-          vm174.logging = true;
-          var record186 = {
-            name: vm174.RESTFulForm.getFieldValue("name"),
-            dec: vm174.RESTFulForm.getFieldValue("description"),
-            configUid: vm174.RESTFulForm.getFieldValue("configurationModel"),
-            PageUUID: vm174.RESTFulForm.getFieldValue("configurationPageUUID"),
+      }) : this.RESTFulForm.validateFields(function (fieldValue) {
+        if (!fieldValue) {
+          componentInstance4.logging = true;
+          var entityRecord = {
+            name: componentInstance4.RESTFulForm.getFieldValue("name"),
+            dec: componentInstance4.RESTFulForm.getFieldValue("description"),
+            configUid: componentInstance4.RESTFulForm.getFieldValue("configurationModel"),
+            PageUUID: componentInstance4.RESTFulForm.getFieldValue("configurationPageUUID"),
             type: 480
           };
-          module_134.a(record186).then(function (param189) {
-            vm175.messageShowLoad = false;
-            param189.data.code == 2002 && vm175.$message.success(vm175.$t("dataModel.modelAddSuccess"), 3);
-            vm175.AddVisible = false;
-            vm175.getModelList();
+          virtualDeviceApi.addVirtualDeviceModel(entityRecord).then(function (response4) {
+            componentInstance5.messageShowLoad = false;
+            response4.data.code == 2002 && componentInstance5.$message.success(componentInstance5.$t("dataModel.modelAddSuccess"), 3);
+            componentInstance5.AddVisible = false;
+            componentInstance5.getModelList();
           }).catch(function () {
-            vm175.messageShowLoad = false;
-            vm175.$message.error(vm175.$t("loginPage.serverError"), 3);
+            componentInstance5.messageShowLoad = false;
+            componentInstance5.$message.error(componentInstance5.$t("loginPage.serverError"), 3);
           });
         }
       });
@@ -304,40 +300,40 @@ export default {
     },
     getModelList: function () {
       this.dataSource = [];
-      var vm191 = this;
+      var componentInstance6 = this;
       this.messageShowLoad = true;
-      module_134.h({
+      virtualDeviceApi.getVirtualDeviceModelList({
         type: 480
-      }).then(function (param193) {
-        var record194 = {};
-        if (vm191.refIconLoading = false, vm191.messageShowLoad = false, null != param193.data.list) {
-          for (var local195 = 0; local195 < param193.data.list.length; local195++) {
-            record194.key = param193.data.list[local195].uuid;
-            record194.no = local195 + 1;
-            record194.modelName = param193.data.list[local195].name;
-            record194.modelDec = param193.data.list[local195].dec;
-            record194.configUid = param193.data.list[local195].configUid;
-            record194.PageUUID = param193.data.list[local195].PageUUID;
-            vm191.dataSource.push(record194);
-            record194 = {};
+      }).then(function (response5) {
+        var resultRecord3 = {};
+        if (componentInstance6.refIconLoading = false, componentInstance6.messageShowLoad = false, null != response5.data.list) {
+          for (var numericValue3 = 0; numericValue3 < response5.data.list.length; numericValue3++) {
+            resultRecord3.key = response5.data.list[numericValue3].uuid;
+            resultRecord3.no = numericValue3 + 1;
+            resultRecord3.modelName = response5.data.list[numericValue3].name;
+            resultRecord3.modelDec = response5.data.list[numericValue3].dec;
+            resultRecord3.configUid = response5.data.list[numericValue3].configUid;
+            resultRecord3.PageUUID = response5.data.list[numericValue3].PageUUID;
+            componentInstance6.dataSource.push(resultRecord3);
+            resultRecord3 = {};
           }
         }
       }).catch(function () {
-        vm191.messageShowLoad = false;
-        vm191.$message.error(vm191.$t("loginPage.serverError"), 3);
+        componentInstance6.messageShowLoad = false;
+        componentInstance6.$message.error(componentInstance6.$t("loginPage.serverError"), 3);
       });
     },
-    deleteRecord: function (param199) {
-      var record200 = {
-          uuid: param199
+    deleteRecord: function (entryValue) {
+      var uuidRecord2 = {
+          uuid: entryValue
         },
-        vm201 = this;
-      module_134.f(record200).then(function (param205) {
-        param205.data.code == 200 ? (vm201.dataSource = vm201.dataSource.filter(function (param207) {
-          return param207.key !== param199;
-        }), vm201.selectedRows = vm201.selectedRows.filter(function (param209) {
-          return param209.key !== param199;
-        })) : param205.data.code == 2004 && vm201.$message.error(vm201.$t("dataModel.modelBand"));
+        componentInstance7 = this;
+      virtualDeviceApi.delVirtualDeviceModel(uuidRecord2).then(function (response6) {
+        response6.data.code == 200 ? (componentInstance7.dataSource = componentInstance7.dataSource.filter(function (item) {
+          return item.key !== entryValue;
+        }), componentInstance7.selectedRows = componentInstance7.selectedRows.filter(function (item2) {
+          return item2.key !== entryValue;
+        })) : response6.data.code == 2004 && componentInstance7.$message.error(componentInstance7.$t("dataModel.modelBand"));
       });
     }
   }

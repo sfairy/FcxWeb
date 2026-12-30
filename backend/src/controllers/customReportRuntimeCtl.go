@@ -13,8 +13,8 @@ func (CustomReportController *CustomReportController) ArchiveDirs() {
 	dispatchControllerAction(&CustomReportController.Controller, "CustomReport", "ArchiveDirs")
 }
 
-func (c *CustomReportController) CreateEvent() {
-	c.saveEvent()
+func (customReportController *CustomReportController) CreateEvent() {
+	customReportController.saveEvent()
 }
 
 func (CustomReportController *CustomReportController) CreateGroup() {
@@ -41,8 +41,8 @@ func (CustomReportController *CustomReportController) Events() {
 	dispatchControllerAction(&CustomReportController.Controller, "CustomReport", "Events")
 }
 
-func (c *CustomReportController) ExecuteReport() {
-	c.executeReport()
+func (customReportController *CustomReportController) ExecuteReport() {
+	customReportController.executeReport()
 }
 
 func (CustomReportController *CustomReportController) Groups() {
@@ -69,8 +69,8 @@ func (CustomReportController *CustomReportController) Schemes() {
 	dispatchControllerAction(&CustomReportController.Controller, "CustomReport", "Schemes")
 }
 
-func (c *CustomReportController) UpdateEvent() {
-	c.saveEvent()
+func (customReportController *CustomReportController) UpdateEvent() {
+	customReportController.saveEvent()
 }
 
 func (CustomReportController *CustomReportController) UpdateGroup() {
@@ -87,8 +87,8 @@ func customReportEventOwner(userUUID, userName string) string {
 
 // customReportGroupContains 判断分组 ID 列表是否包含指定项。
 func customReportGroupContains(groups []string, id string) bool {
-	for _, g := range groups {
-		if g == id {
+	for _, value := range groups {
+		if value == id {
 			return true
 		}
 	}
@@ -117,11 +117,11 @@ func customReportRunOwner(userUUID, userName string) string {
 }
 
 // customReportSchemeValues 提取方案参数值映射。
-func customReportSchemeValues(m map[string]interface{}) map[string]string {
+func customReportSchemeValues(mapping map[string]interface{}) map[string]string {
 	out := map[string]string{}
-	params, _ := m["parameters"].([]interface{})
-	for _, p := range params {
-		pm, ok := p.(map[string]interface{})
+	params, _ := mapping["parameters"].([]interface{})
+	for _, value := range params {
+		pm, ok := value.(map[string]interface{})
 		if !ok {
 			continue
 		}
@@ -134,10 +134,10 @@ func customReportSchemeValues(m map[string]interface{}) map[string]string {
 }
 
 // customReportSchemeView 方案视图摘要（类型 + 列数）。
-func customReportSchemeView(m map[string]interface{}) map[string]interface{} {
-	cols, _ := m["columns"].([]interface{})
+func customReportSchemeView(mapping map[string]interface{}) map[string]interface{} {
+	cols, _ := mapping["columns"].([]interface{})
 	return map[string]interface{}{
-		"type":      customReportSchemeType(m),
+		"type":      customReportSchemeType(mapping),
 		"columnNum": len(cols),
 	}
 }
@@ -153,136 +153,136 @@ func managedCustomReportDownloadPath(uuid, ext string) string {
 }
 
 // parseSchemeStringList 解析 scheme 字符串列表（JSON 数组或分隔字符串）。
-func parseSchemeStringList(v interface{}) []string {
-	switch t := v.(type) {
+func parseSchemeStringList(value interface{}) []string {
+	switch value2 := value.(type) {
 	case []string:
-		return t
+		return value2
 	case []interface{}:
-		return AutoAlignToSlice(t)
+		return AutoAlignToSlice(value2)
 	case string:
-		s := strings.TrimSpace(t)
-		if strings.HasPrefix(s, "[") {
+		text := strings.TrimSpace(value2)
+		if strings.HasPrefix(text, "[") {
 			var arr []string
-			if json.Unmarshal([]byte(s), &arr) == nil {
+			if json.Unmarshal([]byte(text), &arr) == nil {
 				return arr
 			}
 		}
-		return stringValueList(s)
+		return stringValueList(text)
 	default:
 		return nil
 	}
 }
 
 // safeCustomReportProjectPath 清洗项目/报表路径段（防目录穿越）。
-func safeCustomReportProjectPath(p string) string {
-	p = strings.TrimSpace(p)
-	p = path.Base(strings.ReplaceAll(p, "\\", "/"))
-	if p == "" || p == "." || p == ".." {
+func safeCustomReportProjectPath(text string) string {
+	text = strings.TrimSpace(text)
+	text = path.Base(strings.ReplaceAll(text, "\\", "/"))
+	if text == "" || text == "." || text == ".." {
 		return "default"
 	}
-	return p
+	return text
 }
 
 // saveEvent 创建/更新定时报表事件：校验模板存在并规范化默认字段。
-func (c *CustomReportController) saveEvent() {
+func (customReportController *CustomReportController) saveEvent() {
 	defer func() {
-		if r := recover(); r != nil {
-			respondJSON(&c.Controller, 200, map[string]interface{}{"code": -1, "msg": fmt.Sprintf("保存事件失败: %v", r)})
+		if value := recover(); value != nil {
+			respondJSON(&customReportController.Controller, 200, map[string]interface{}{"code": -1, "msg": fmt.Sprintf("保存事件失败: %v", value)})
 		}
 	}()
-	req := parseActionRequest(&c.Controller)
+	req := parseActionRequest(&customReportController.Controller)
 	req.controller, req.action = "CustomReport", "EventCreate"
 	customReportSaveEvent(req)
 }
 
 // executeReport 立即执行报表模板并生成运行记录（返回运行结果与预览数据）。
-func (c *CustomReportController) executeReport() {
+func (customReportController *CustomReportController) executeReport() {
 	defer func() {
-		if r := recover(); r != nil {
-			respondJSON(&c.Controller, 200, map[string]interface{}{"code": -1, "msg": fmt.Sprintf("执行报表失败: %v", r)})
+		if value := recover(); value != nil {
+			respondJSON(&customReportController.Controller, 200, map[string]interface{}{"code": -1, "msg": fmt.Sprintf("执行报表失败: %v", value)})
 		}
 	}()
-	req := parseActionRequest(&c.Controller)
+	req := parseActionRequest(&customReportController.Controller)
 	req.controller, req.action = "CustomReport", "TemplateRun"
 	customReportExecuteReport(req)
 }
 
 // customReportSaveEvent 事件保存公共实现（控制器与统一分发器共用）。
-func customReportSaveEvent(r *actionRequest) {
-	db := r.db()
-	if r.str("project_uuid", "projectUuid") == "" && r.projectUUID() != "" {
-		r.params["project_uuid"] = r.projectUUID()
+func customReportSaveEvent(actionRequest2 *actionRequest) {
+	db := actionRequest2.db()
+	if actionRequest2.str("project_uuid", "projectUuid") == "" && actionRequest2.projectUUID() != "" {
+		actionRequest2.params["project_uuid"] = actionRequest2.projectUUID()
 	}
-	if r.str("owner_uuid") == "" && r.userUUID() != "" {
-		r.params["owner_uuid"] = r.userUUID()
+	if actionRequest2.str("owner_uuid") == "" && actionRequest2.userUUID() != "" {
+		actionRequest2.params["owner_uuid"] = actionRequest2.userUUID()
 	}
-	if tplUUID := r.str("template_uuid", "templateUuid"); tplUUID != "" {
+	if tplUUID := actionRequest2.str("template_uuid", "templateUuid"); tplUUID != "" {
 		var cnt int64
 		if hasColumn(db, "custom_report_template", "uuid") {
 			db.Table("custom_report_template").Where("uuid = ?", tplUUID).Count(&cnt)
 			if cnt == 0 {
-				respondErr(r.c, "报表模板不存在")
+				respondErr(actionRequest2.c, "报表模板不存在")
 				return
 			}
-		} else if r.action == "EventCreate" {
-			respondErr(r.c, "custom_report_template 表不存在")
+		} else if actionRequest2.action == "EventCreate" {
+			respondErr(actionRequest2.c, "custom_report_template 表不存在")
 			return
 		}
 	}
-	if r.action == "EventCreate" {
-		if r.str("name") == "" {
-			respondErr(r.c, "缺少事件名称")
+	if actionRequest2.action == "EventCreate" {
+		if actionRequest2.str("name") == "" {
+			respondErr(actionRequest2.c, "缺少事件名称")
 			return
 		}
-		if r.str("template_uuid", "templateUuid") == "" {
-			respondErr(r.c, "缺少 template_uuid")
+		if actionRequest2.str("template_uuid", "templateUuid") == "" {
+			respondErr(actionRequest2.c, "缺少 template_uuid")
 			return
 		}
-		if r.str("event_type", "eventType") == "" {
-			r.params["event_type"] = "cron"
+		if actionRequest2.str("event_type", "eventType") == "" {
+			actionRequest2.params["event_type"] = "cron"
 		}
-		if _, ok := r.params["enabled"]; !ok {
-			r.params["enabled"] = 1
+		if _, ok := actionRequest2.params["enabled"]; !ok {
+			actionRequest2.params["enabled"] = 1
 		}
 	}
-	replaceOrCreateByUUID(r, "custom_report_event", "uuid")
+	replaceOrCreateByUUID(actionRequest2, "custom_report_event", "uuid")
 }
 
 // customReportExecuteReport 立即执行报表公共实现。
-func customReportExecuteReport(r *actionRequest) {
-	db := r.db()
-	tplUUID := r.str("template_uuid", "templateUuid", "uuid")
+func customReportExecuteReport(actionRequest2 *actionRequest) {
+	db := actionRequest2.db()
+	tplUUID := actionRequest2.str("template_uuid", "templateUuid", "uuid")
 	if tplUUID == "" {
-		respondErr(r.c, "缺少 template_uuid")
+		respondErr(actionRequest2.c, "缺少 template_uuid")
 		return
 	}
 	var tpl map[string]interface{}
 	if err := db.Table("custom_report_template").Where("uuid = ?", tplUUID).Take(&tpl).Error; err != nil {
-		respondErr(r.c, "模板不存在")
+		respondErr(actionRequest2.c, "模板不存在")
 		return
 	}
 	now := time.Now()
-	preview := previewDataset(r)
+	preview := previewDataset(actionRequest2)
 	rowsCount := int64Of(preview["total"])
 	runUUID := newUUID()
 	run := map[string]interface{}{
-		"uuid": runUUID, "template_uuid": tplUUID, "project_uuid": r.projectUUID(),
-		"owner_uuid": r.userUUID(), "status": "success", "started_at": now, "finished_at": now,
-		"duration_ms": 0, "rows": rowsCount, "output_format": r.str("output_format", "format"),
-		"parameters": r.str("parameters"), "created_at": now, "updated_at": now,
+		"uuid": runUUID, "template_uuid": tplUUID, "project_uuid": actionRequest2.projectUUID(),
+		"owner_uuid": actionRequest2.userUUID(), "status": "success", "started_at": now, "finished_at": now,
+		"duration_ms": 0, "rows": rowsCount, "output_format": actionRequest2.str("output_format", "format"),
+		"parameters": actionRequest2.str("parameters"), "created_at": now, "updated_at": now,
 	}
 	if run["output_format"] == "" {
 		run["output_format"] = "json"
 	}
 	if err := db.Table("custom_report_run").Create(run).Error; err != nil {
-		respondErr(r.c, err.Error())
+		respondErr(actionRequest2.c, err.Error())
 		return
 	}
 	// 事件执行时更新 last_run_at。
-	if evUUID := r.str("event_uuid", "eventUuid"); evUUID != "" {
+	if evUUID := actionRequest2.str("event_uuid", "eventUuid"); evUUID != "" {
 		_ = db.Table("custom_report_event").Where("uuid = ?", evUUID).Updates(map[string]interface{}{
 			"last_run_at": now, "updated_at": now,
 		}).Error
 	}
-	respondOK(r.c, map[string]interface{}{"run": run, "rows": preview["rows"], "columns": preview["columns"], "template": tpl})
+	respondOK(actionRequest2.c, map[string]interface{}{"run": run, "rows": preview["rows"], "columns": preview["columns"], "template": tpl})
 }

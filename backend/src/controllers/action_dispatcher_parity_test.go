@@ -51,32 +51,32 @@ func TestParityNoFakeSuccessResponses(t *testing.T) {
 	gaps := []string{}
 	for _, rt := range routes {
 		act := parityMappingAction(rt.Mapping)
-		var m *parityMethod
+		var parityMethod2 *parityMethod
 		for _, cand := range []string{rt.Controller + "Controller", rt.Controller} {
 			if mm, ok := byRecv[cand][act]; ok {
-				m = mm
+				parityMethod2 = mm
 				break
 			}
 		}
-		if m == nil {
+		if parityMethod2 == nil {
 			gaps = append(gaps, rt.Path+" ["+rt.Controller+":"+act+"] 未找到控制器方法")
 			continue
 		}
-		if m.Direct {
+		if parityMethod2.Direct {
 			continue // 直接 beego 实现，不经分发器
 		}
-		can := m.DAct
-		if mp, ok := canon[m.DCtrl]; ok {
-			if v, ok2 := mp[m.DAct]; ok2 {
-				can = v
+		can := parityMethod2.DAct
+		if mp, ok := canon[parityMethod2.DCtrl]; ok {
+			if item, ok2 := mp[parityMethod2.DAct]; ok2 {
+				can = item
 			}
 		}
-		if parityFallsToEmptyGeneric(m.DCtrl, can, methods, handlerOf, protoOf, tableOf) {
-			gaps = append(gaps, rt.Path+" ["+m.DCtrl+":"+can+"] 落 handleGenericAction 且 controllerTable 为空")
+		if parityFallsToEmptyGeneric(parityMethod2.DCtrl, can, methods, handlerOf, protoOf, tableOf) {
+			gaps = append(gaps, rt.Path+" ["+parityMethod2.DCtrl+":"+can+"] 落 handleGenericAction 且 controllerTable 为空")
 		}
 	}
-	for _, g := range gaps {
-		t.Error(g)
+	for _, value := range gaps {
+		t.Error(value)
 	}
 	if len(gaps) > 0 {
 		t.Fatalf("假成功缺口 %d 条，必须为 0", len(gaps))
@@ -89,19 +89,19 @@ func parityFallsToEmptyGeneric(dctrl, action string,
 	handlerOf, protoOf, tableOf map[string]string) bool {
 
 	hasTable := tableOf[dctrl] != ""
-	if h, ok := handlerOf[dctrl]; ok {
-		m := methods[h]
-		if m == nil {
+	if item, ok := handlerOf[dctrl]; ok {
+		item2 := methods[item]
+		if item2 == nil {
 			return false
 		}
-		return parityGenericHit(m.Body, action) && !hasTable
+		return parityGenericHit(item2.Body, action) && !hasTable
 	}
 	if protoOf[dctrl] != "" {
-		m := methods["handleProtocolCRUD"]
-		if m == nil {
+		item3 := methods["handleProtocolCRUD"]
+		if item3 == nil {
 			return false
 		}
-		return parityGenericHit(m.Body, action) && !hasTable
+		return parityGenericHit(item3.Body, action) && !hasTable
 	}
 	// handleAction 中既无 handler 也无 protocol 表：dispatchControllerAction 直接落兜底
 	return !hasTable
@@ -111,11 +111,11 @@ func parityFallsToEmptyGeneric(dctrl, action string,
 func parityGenericHit(body *ast.BlockStmt, action string) bool {
 	// 先检查 switch 之前的前置守卫（形如 if r.action == "X" { ...; return }）
 	guarded := false
-	ast.Inspect(body, func(n ast.Node) bool {
+	ast.Inspect(body, func(node ast.Node) bool {
 		if guarded {
 			return false
 		}
-		bs, ok := n.(*ast.IfStmt)
+		bs, ok := node.(*ast.IfStmt)
 		if !ok {
 			return true
 		}
@@ -124,7 +124,7 @@ func parityGenericHit(body *ast.BlockStmt, action string) bool {
 			return true
 		}
 		for _, side := range []ast.Expr{be.X, be.Y} {
-			if s, ok := parityUnquote(side); ok && s == action {
+			if value, ok := parityUnquote(side); ok && value == action {
 				guarded = true
 				return false
 			}
@@ -135,16 +135,16 @@ func parityGenericHit(body *ast.BlockStmt, action string) bool {
 		return false
 	}
 	hitsGeneric := false
-	ast.Inspect(body, func(n ast.Node) bool {
+	ast.Inspect(body, func(node2 ast.Node) bool {
 		if hitsGeneric {
 			return false
 		}
-		sw, ok := n.(*ast.SwitchStmt)
+		sw, ok := node2.(*ast.SwitchStmt)
 		if !ok {
 			return true
 		}
 		if se, ok := sw.Tag.(*ast.SelectorExpr); ok {
-			if x, ok := se.X.(*ast.Ident); ok && x.Name == "r" && se.Sel.Name == "action" {
+			if _, ok := se.X.(*ast.Ident); ok && se.Sel.Name == "action" {
 				for _, cs := range sw.Body.List {
 					cc, ok := cs.(*ast.CaseClause)
 					if !ok {
@@ -154,8 +154,8 @@ func parityGenericHit(body *ast.BlockStmt, action string) bool {
 						hitsGeneric = parityBodyHasGeneric(cc.Body)
 						return true
 					}
-					for _, e := range cc.List {
-						if s, ok := parityUnquote(e); ok && s == action {
+					for _, value2 := range cc.List {
+						if value3, ok := parityUnquote(value2); ok && value3 == action {
 							return true // 被覆盖
 						}
 					}
@@ -188,19 +188,19 @@ func parityGenericHit(body *ast.BlockStmt, action string) bool {
 
 // parityCaseMatches 判断 switch{} 的 case 表达式是否命中 action。
 func parityCaseMatches(exprs []ast.Expr, action string, aliases, lowerAliases map[string]bool) bool {
-	for _, e := range exprs {
+	for _, value := range exprs {
 		matched := false
-		ast.Inspect(e, func(n ast.Node) bool {
+		ast.Inspect(value, func(node ast.Node) bool {
 			// case r.action == "X" 形式的字面量比较
-			if be, ok := n.(*ast.BinaryExpr); ok && be.Op == token.EQL {
+			if be, ok := node.(*ast.BinaryExpr); ok && be.Op == token.EQL {
 				for _, side := range []ast.Expr{be.X, be.Y} {
-					if s, ok2 := parityUnquote(side); ok2 && s == action {
+					if value2, ok2 := parityUnquote(side); ok2 && value2 == action {
 						matched = true
 					}
 				}
 				return true
 			}
-			ce, ok := n.(*ast.CallExpr)
+			ce, ok := node.(*ast.CallExpr)
 			if !ok || len(ce.Args) < 2 {
 				return true
 			}
@@ -231,14 +231,14 @@ func parityCaseMatches(exprs []ast.Expr, action string, aliases, lowerAliases ma
 					matched = matched || strings.HasPrefix(action, arg)
 				}
 			case "EqualFold":
-				if o, ok2 := parityUnquote(ce.Args[1]); ok2 && strings.EqualFold(action, o) {
+				if value3, ok2 := parityUnquote(ce.Args[1]); ok2 && strings.EqualFold(action, value3) {
 					matched = true
 				}
 			}
 			// case r.action == "X" 形式的字面量比较
-			if be, ok := n.(*ast.BinaryExpr); ok && be.Op == token.EQL {
+			if be, ok := node.(*ast.BinaryExpr); ok && be.Op == token.EQL {
 				for _, side := range []ast.Expr{be.X, be.Y} {
-					if s, ok2 := parityUnquote(side); ok2 && s == action {
+					if value4, ok2 := parityUnquote(side); ok2 && value4 == action {
 						matched = true
 					}
 				}
@@ -260,8 +260,8 @@ func parityActionAliases(body *ast.BlockStmt) (map[string]bool, map[string]bool)
 	if body == nil {
 		return out, lower
 	}
-	ast.Inspect(body, func(n ast.Node) bool {
-		as, ok := n.(*ast.AssignStmt)
+	ast.Inspect(body, func(node ast.Node) bool {
+		as, ok := node.(*ast.AssignStmt)
 		if !ok || len(as.Rhs) != 1 {
 			return true
 		}
@@ -272,7 +272,7 @@ func parityActionAliases(body *ast.BlockStmt) (map[string]bool, map[string]bool)
 		if ce, ok := as.Rhs[0].(*ast.CallExpr); ok {
 			if sel, ok2 := ce.Fun.(*ast.SelectorExpr); ok2 && sel.Sel.Name == "ToLower" && len(ce.Args) > 0 {
 				if se, ok3 := ce.Args[0].(*ast.SelectorExpr); ok3 {
-					if x, ok4 := se.X.(*ast.Ident); ok4 && x.Name == "r" && se.Sel.Name == "action" {
+					if _, ok4 := se.X.(*ast.Ident); ok4 && se.Sel.Name == "action" {
 						out[id.Name] = true
 						lower[id.Name] = true
 					}
@@ -281,7 +281,7 @@ func parityActionAliases(body *ast.BlockStmt) (map[string]bool, map[string]bool)
 			return true
 		}
 		if se, ok2 := as.Rhs[0].(*ast.SelectorExpr); ok2 {
-			if x, ok3 := se.X.(*ast.Ident); ok3 && x.Name == "r" && se.Sel.Name == "action" {
+			if _, ok3 := se.X.(*ast.Ident); ok3 && se.Sel.Name == "action" {
 				out[id.Name] = true
 			}
 		}
@@ -293,8 +293,8 @@ func parityActionAliases(body *ast.BlockStmt) (map[string]bool, map[string]bool)
 func parityBodyHasGeneric(stmts []ast.Stmt) bool {
 	for _, st := range stmts {
 		found := false
-		ast.Inspect(st, func(n ast.Node) bool {
-			ce, ok := n.(*ast.CallExpr)
+		ast.Inspect(st, func(node ast.Node) bool {
+			ce, ok := node.(*ast.CallExpr)
 			if !ok {
 				return true
 			}
@@ -310,26 +310,26 @@ func parityBodyHasGeneric(stmts []ast.Stmt) bool {
 	return false
 }
 
-func parityUnquote(e ast.Expr) (string, bool) {
-	lit, ok := e.(*ast.BasicLit)
+func parityUnquote(expr ast.Expr) (string, bool) {
+	lit, ok := expr.(*ast.BasicLit)
 	if !ok || lit.Kind != token.STRING {
 		return "", false
 	}
 	return parseGoString(lit.Value)
 }
 
-func parseGoString(v string) (string, bool) {
-	if len(v) < 2 {
+func parseGoString(text string) (string, bool) {
+	if len(text) < 2 {
 		return "", false
 	}
-	q := v[0]
-	if q != '"' && q != '`' {
+	item := text[0]
+	if item != '"' && item != '`' {
 		return "", false
 	}
-	if v[len(v)-1] != q {
+	if text[len(text)-1] != item {
 		return "", false
 	}
-	return v[1 : len(v)-1], true
+	return text[1 : len(text)-1], true
 }
 
 // ---------- 源码解析辅助 ----------
@@ -347,8 +347,8 @@ func parityParse(ctlDir, routesFile string) (map[string]*ast.Package, []parityRo
 		panic(err)
 	}
 	var routes []parityRoute
-	ast.Inspect(rf, func(n ast.Node) bool {
-		vl, ok := n.(*ast.ValueSpec)
+	ast.Inspect(rf, func(node ast.Node) bool {
+		vl, ok := node.(*ast.ValueSpec)
 		if !ok {
 			return true
 		}
@@ -365,7 +365,7 @@ func parityParse(ctlDir, routesFile string) (map[string]*ast.Package, []parityRo
 				if !ok {
 					continue
 				}
-				var r parityRoute
+				var parityRoute2 parityRoute
 				for _, fe := range cl.Elts {
 					kv, ok := fe.(*ast.KeyValueExpr)
 					if !ok {
@@ -378,14 +378,14 @@ func parityParse(ctlDir, routesFile string) (map[string]*ast.Package, []parityRo
 					}
 					switch key.Name {
 					case "Path":
-						r.Path = val
+						parityRoute2.Path = val
 					case "Controller":
-						r.Controller = val
+						parityRoute2.Controller = val
 					case "Mapping":
-						r.Mapping = val
+						parityRoute2.Mapping = val
 					}
 				}
-				routes = append(routes, r)
+				routes = append(routes, parityRoute2)
 			}
 		}
 		return true
@@ -397,26 +397,26 @@ func parityIndexMethods(pkgs map[string]*ast.Package) (map[string]*parityMethod,
 	plain := map[string]*parityMethod{}
 	byRecv := map[string]map[string]*parityMethod{}
 	for _, pkg := range pkgs {
-		for _, f := range pkg.Files {
-			for _, d := range f.Decls {
-				fd, ok := d.(*ast.FuncDecl)
+		for _, value := range pkg.Files {
+			for _, value2 := range value.Decls {
+				fd, ok := value2.(*ast.FuncDecl)
 				if !ok || fd.Body == nil {
 					continue
 				}
-				m := &parityMethod{Body: fd.Body}
+				parityMethod2 := &parityMethod{Body: fd.Body}
 				recv := ""
 				if fd.Recv != nil && len(fd.Recv.List) > 0 {
 					recv = parityRecvType(fd.Recv.List[0].Type)
 				}
-				m.DCtrl, m.DAct = parityDispatchArgs(fd.Body)
-				m.Direct = m.DCtrl == ""
+				parityMethod2.DCtrl, parityMethod2.DAct = parityDispatchArgs(fd.Body)
+				parityMethod2.Direct = parityMethod2.DCtrl == ""
 				if recv == "" {
-					plain[fd.Name.Name] = m
+					plain[fd.Name.Name] = parityMethod2
 				} else {
 					if byRecv[recv] == nil {
 						byRecv[recv] = map[string]*parityMethod{}
 					}
-					byRecv[recv][fd.Name.Name] = m
+					byRecv[recv][fd.Name.Name] = parityMethod2
 				}
 			}
 		}
@@ -424,22 +424,22 @@ func parityIndexMethods(pkgs map[string]*ast.Package) (map[string]*parityMethod,
 	return plain, byRecv
 }
 
-func parityRecvType(e ast.Expr) string {
-	switch t := e.(type) {
+func parityRecvType(expr ast.Expr) string {
+	switch value := expr.(type) {
 	case *ast.StarExpr:
-		return parityRecvType(t.X)
+		return parityRecvType(value.X)
 	case *ast.Ident:
-		return t.Name
+		return value.Name
 	case *ast.IndexExpr:
-		return parityRecvType(t.X)
+		return parityRecvType(value.X)
 	}
 	return ""
 }
 
 func parityDispatchArgs(body *ast.BlockStmt) (string, string) {
 	dc, da := "", ""
-	ast.Inspect(body, func(n ast.Node) bool {
-		ce, ok := n.(*ast.CallExpr)
+	ast.Inspect(body, func(node ast.Node) bool {
+		ce, ok := node.(*ast.CallExpr)
 		if !ok {
 			return true
 		}
@@ -465,8 +465,8 @@ func parityMappingAction(mp string) string {
 func parityCanonicalAction(pkgs map[string]*ast.Package) map[string]map[string]string {
 	out := map[string]map[string]string{}
 	parityEachFunc(pkgs, "canonicalAction", func(fd *ast.FuncDecl) {
-		ast.Inspect(fd.Body, func(n ast.Node) bool {
-			as, ok := n.(*ast.AssignStmt)
+		ast.Inspect(fd.Body, func(node ast.Node) bool {
+			as, ok := node.(*ast.AssignStmt)
 			if !ok || len(as.Rhs) != 1 {
 				return true
 			}
@@ -492,9 +492,9 @@ func parityCanonicalAction(pkgs map[string]*ast.Package) map[string]map[string]s
 					if !ok {
 						continue
 					}
-					k, _ := parityUnquote(ikv.Key)
-					v, _ := parityUnquote(ikv.Value)
-					out[ctrl][k] = v
+					value, _ := parityUnquote(ikv.Key)
+					value2, _ := parityUnquote(ikv.Value)
+					out[ctrl][value] = value2
 				}
 			}
 			return true
@@ -507,8 +507,8 @@ func parityCanonicalAction(pkgs map[string]*ast.Package) map[string]map[string]s
 func parityHandleAction(pkgs map[string]*ast.Package) (map[string]string, map[string]string) {
 	handlerOf, protoOf := map[string]string{}, map[string]string{}
 	parityEachFunc(pkgs, "handleAction", func(fd *ast.FuncDecl) {
-		ast.Inspect(fd.Body, func(n ast.Node) bool {
-			sw, ok := n.(*ast.SwitchStmt)
+		ast.Inspect(fd.Body, func(node ast.Node) bool {
+			sw, ok := node.(*ast.SwitchStmt)
 			if !ok {
 				return true
 			}
@@ -516,7 +516,7 @@ func parityHandleAction(pkgs map[string]*ast.Package) (map[string]string, map[st
 			if !ok {
 				return true
 			}
-			if x, ok := se.X.(*ast.Ident); !ok || x.Name != "r" || se.Sel.Name != "controller" {
+			if _, ok := se.X.(*ast.Ident); !ok || se.Sel.Name != "controller" {
 				return true
 			}
 			for _, cs := range sw.Body.List {
@@ -525,20 +525,20 @@ func parityHandleAction(pkgs map[string]*ast.Package) (map[string]string, map[st
 					continue
 				}
 				var ctrls []string
-				for _, e := range cc.List {
-					if s, ok := parityUnquote(e); ok {
-						ctrls = append(ctrls, s)
+				for _, value := range cc.List {
+					if value2, ok := parityUnquote(value); ok {
+						ctrls = append(ctrls, value2)
 					}
 				}
 				for _, st := range cc.Body {
 					var ce *ast.CallExpr
-					switch s := st.(type) {
+					switch value3 := st.(type) {
 					case *ast.ReturnStmt:
-						if len(s.Results) == 1 {
-							ce, _ = s.Results[0].(*ast.CallExpr)
+						if len(value3.Results) == 1 {
+							ce, _ = value3.Results[0].(*ast.CallExpr)
 						}
 					case *ast.ExprStmt:
-						ce, _ = s.X.(*ast.CallExpr)
+						ce, _ = value3.X.(*ast.CallExpr)
 					}
 					if ce == nil {
 						continue
@@ -547,13 +547,13 @@ func parityHandleAction(pkgs map[string]*ast.Package) (map[string]string, map[st
 					if !ok || !strings.HasPrefix(id.Name, "handle") {
 						continue
 					}
-					for _, c := range ctrls {
+					for _, value4 := range ctrls {
 						if len(ce.Args) == 2 {
 							if tbl, ok := parityUnquote(ce.Args[1]); ok {
-								protoOf[c] = tbl
+								protoOf[value4] = tbl
 							}
 						} else {
-							handlerOf[c] = id.Name
+							handlerOf[value4] = id.Name
 						}
 					}
 				}
@@ -568,8 +568,8 @@ func parityHandleAction(pkgs map[string]*ast.Package) (map[string]string, map[st
 func parityControllerTable(pkgs map[string]*ast.Package) map[string]string {
 	out := map[string]string{}
 	parityEachFunc(pkgs, "controllerTable", func(fd *ast.FuncDecl) {
-		ast.Inspect(fd.Body, func(n ast.Node) bool {
-			sw, ok := n.(*ast.SwitchStmt)
+		ast.Inspect(fd.Body, func(node ast.Node) bool {
+			sw, ok := node.(*ast.SwitchStmt)
 			if !ok || len(sw.Body.List) == 0 {
 				return true
 			}
@@ -578,7 +578,7 @@ func parityControllerTable(pkgs map[string]*ast.Package) map[string]string {
 				if !ok || len(cc.List) != 1 || len(cc.Body) == 0 {
 					continue
 				}
-				k, ok := parityUnquote(cc.List[0])
+				value, ok := parityUnquote(cc.List[0])
 				if !ok {
 					continue
 				}
@@ -586,8 +586,8 @@ func parityControllerTable(pkgs map[string]*ast.Package) map[string]string {
 				if !ok || len(rs.Results) == 0 {
 					continue
 				}
-				if v, ok := parityUnquote(rs.Results[0]); ok {
-					out[k] = v
+				if value2, ok := parityUnquote(rs.Results[0]); ok {
+					out[value] = value2
 				}
 			}
 			return true
@@ -598,9 +598,9 @@ func parityControllerTable(pkgs map[string]*ast.Package) map[string]string {
 
 func parityEachFunc(pkgs map[string]*ast.Package, name string, fn func(*ast.FuncDecl)) {
 	for _, pkg := range pkgs {
-		for _, f := range pkg.Files {
-			for _, d := range f.Decls {
-				if fd, ok := d.(*ast.FuncDecl); ok && fd.Name.Name == name && fd.Body != nil {
+		for _, value := range pkg.Files {
+			for _, value2 := range value.Decls {
+				if fd, ok := value2.(*ast.FuncDecl); ok && fd.Name.Name == name && fd.Body != nil {
 					fn(fd)
 				}
 			}

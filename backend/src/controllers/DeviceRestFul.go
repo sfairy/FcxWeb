@@ -11,13 +11,13 @@ func normalizeRestoreSQL(sqlText string) string {
 	// 去行注释
 	lines := strings.Split(sqlText, "\n")
 	kept := make([]string, 0, len(lines))
-	for _, l := range lines {
-		if idx := strings.Index(l, "--"); idx >= 0 {
-			l = l[:idx]
+	for _, value := range lines {
+		if idx := strings.Index(value, "--"); idx >= 0 {
+			value = value[:idx]
 		}
-		l = strings.TrimSpace(l)
-		if l != "" {
-			kept = append(kept, l)
+		value = strings.TrimSpace(value)
+		if value != "" {
+			kept = append(kept, value)
 		}
 	}
 	joined := strings.Join(kept, " ")

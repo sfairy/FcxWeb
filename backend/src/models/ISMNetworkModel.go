@@ -1,8 +1,8 @@
 package models
 
 // AddConnect 新增一条外连配置
-func AddConnect(c *OutConnectList) error {
-	return ensureDB().Create(c).Error
+func AddConnect(outConnectList *OutConnectList) error {
+	return ensureDB().Create(outConnectList).Error
 }
 
 // DelConnectOut 按主键删除外连配置
@@ -11,17 +11,17 @@ func DelConnectOut(id uint) error {
 }
 
 // EditConnect 按主键更新外连配置
-func EditConnect(c *OutConnectList) error {
-	return ensureDB().Save(c).Error
+func EditConnect(outConnectList *OutConnectList) error {
+	return ensureDB().Save(outConnectList).Error
 }
 
 // EditConnectStatus 更新外连配置的启用状态（is_enable：1 启用 / 0 禁用）
 func EditConnectStatus(id uint, enabled bool) error {
-	v := 0
+	number := 0
 	if enabled {
-		v = 1
+		number = 1
 	}
-	return ensureDB().Model(&OutConnectList{}).Where("id = ?", id).Update("is_enable", v).Error
+	return ensureDB().Model(&OutConnectList{}).Where("id = ?", id).Update("is_enable", number).Error
 }
 
 // GetConnectOutList 分页查询外连配置列表

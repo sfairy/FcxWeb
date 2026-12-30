@@ -116,29 +116,29 @@ func canonicalAction(controller, action string) string {
 		"SSE":          {"SSEStream": "SSEStream"},
 		"WebComponent": {"Asset": "Asset", "List": "List", "Upload": "Upload"},
 	}
-	if m, ok := maps[controller]; ok {
-		if v, ok2 := m[action]; ok2 {
-			return v
+	if item, ok := maps[controller]; ok {
+		if item2, ok2 := item[action]; ok2 {
+			return item2
 		}
 	}
 	return action
 }
 
 // dispatchControllerAction 由各控制器动作方法调用，集中执行真实业务逻辑。
-func dispatchControllerAction(c *web.Controller, controller, action string) {
+func dispatchControllerAction(controller2 *web.Controller, controller, action string) {
 	defer func() {
-		if r := recover(); r != nil {
-			respondJSON(c, 200, map[string]interface{}{"code": -1, "msg": fmt.Sprintf("服务内部错误: %v", r)})
+		if value := recover(); value != nil {
+			respondJSON(controller2, 200, map[string]interface{}{"code": -1, "msg": fmt.Sprintf("服务内部错误: %v", value)})
 		}
 	}()
-	req := parseActionRequest(c)
+	req := parseActionRequest(controller2)
 	req.controller, req.action = controller, canonicalAction(controller, action)
 	// 原程序在“空请求/未配置状态”下返回固定的契约响应（如缺少 project_uuid 时的错误码）；
 	// 仅在请求未携带任何业务参数时使用，带参数的真实请求仍走完整业务处理器。
-	if (c.Ctx.Request.Method == http.MethodGet || c.Ctx.Request.Method == http.MethodHead) && requestHasNoBusinessInput(c) {
-		if raw, ok := legacyResponseTemplates[c.Ctx.Request.URL.Path]; ok {
-			c.Data["json"] = json.RawMessage(raw)
-			_ = c.ServeJSON()
+	if (controller2.Ctx.Request.Method == http.MethodGet || controller2.Ctx.Request.Method == http.MethodHead) && requestHasNoBusinessInput(controller2) {
+		if raw, ok := legacyResponseTemplates[controller2.Ctx.Request.URL.Path]; ok {
+			controller2.Data["json"] = json.RawMessage(raw)
+			_ = controller2.ServeJSON()
 			return
 		}
 	}
@@ -156,21 +156,21 @@ type actionRequest struct {
 	params     map[string]interface{}
 }
 
-func (r *actionRequest) str(keys ...string) string {
-	for _, k := range keys {
-		if v, ok := lookupParam(r.params, k); ok {
-			switch t := v.(type) {
+func (actionRequest2 *actionRequest) str(keys ...string) string {
+	for _, value := range keys {
+		if value2, ok := lookupParam(actionRequest2.params, value); ok {
+			switch value3 := value2.(type) {
 			case string:
-				if strings.TrimSpace(t) != "" {
-					return strings.TrimSpace(t)
+				if strings.TrimSpace(value3) != "" {
+					return strings.TrimSpace(value3)
 				}
 			case float64:
-				return strconv.FormatInt(int64(t), 10)
+				return strconv.FormatInt(int64(value3), 10)
 			case int:
-				return strconv.Itoa(t)
+				return strconv.Itoa(value3)
 			case []interface{}:
-				if len(t) > 0 {
-					return fmt.Sprint(t[0])
+				if len(value3) > 0 {
+					return fmt.Sprint(value3[0])
 				}
 			}
 		}
@@ -178,165 +178,165 @@ func (r *actionRequest) str(keys ...string) string {
 	return ""
 }
 
-func (r *actionRequest) val(keys ...string) (interface{}, bool) {
-	for _, k := range keys {
-		if v, ok := lookupParam(r.params, k); ok {
-			return v, true
+func (actionRequest2 *actionRequest) val(keys ...string) (interface{}, bool) {
+	for _, value := range keys {
+		if value2, ok := lookupParam(actionRequest2.params, value); ok {
+			return value2, true
 		}
 	}
 	return nil, false
 }
 
-func (r *actionRequest) intVal(def int, keys ...string) int {
-	s := r.str(keys...)
-	if s == "" {
+func (actionRequest2 *actionRequest) intVal(def int, keys ...string) int {
+	value := actionRequest2.str(keys...)
+	if value == "" {
 		return def
 	}
-	n, err := strconv.Atoi(s)
+	number, err := strconv.Atoi(value)
 	if err != nil {
 		return def
 	}
-	return n
+	return number
 }
 
-func (r *actionRequest) db() *gorm.DB { return models.EnsureDB() }
+func (actionRequest2 *actionRequest) db() *gorm.DB { return models.EnsureDB() }
 
-func (r *actionRequest) claims() *middleware.MyClaims {
-	if c := middleware.GetClaims(r.c.Ctx.Request); c != nil {
-		return c
+func (actionRequest2 *actionRequest) claims() *middleware.MyClaims {
+	if value := middleware.GetClaims(actionRequest2.c.Ctx.Request); value != nil {
+		return value
 	}
-	if tok := middleware.JwtToken(r.c.Ctx); tok != "" {
-		if c, err := middleware.ParseToken(tok); err == nil {
-			return c
+	if tok := middleware.JwtToken(actionRequest2.c.Ctx); tok != "" {
+		if value2, err := middleware.ParseToken(tok); err == nil {
+			return value2
 		}
 	}
 	return nil
 }
 
-func (r *actionRequest) projectUUID() string {
-	if v := r.str("project_uuid", "projectUuid", "ProjectUUID", "projectid", "project_id"); v != "" {
-		return v
+func (actionRequest2 *actionRequest) projectUUID() string {
+	if value := actionRequest2.str("project_uuid", "projectUuid", "ProjectUUID", "projectid", "project_id"); value != "" {
+		return value
 	}
-	if cl := r.claims(); cl != nil && cl.ProjectUUID != "" {
+	if cl := actionRequest2.claims(); cl != nil && cl.ProjectUUID != "" {
 		return cl.ProjectUUID
 	}
-	return r.str("project")
+	return actionRequest2.str("project")
 }
 
-func (r *actionRequest) userUUID() string {
-	if cl := r.claims(); cl != nil {
+func (actionRequest2 *actionRequest) userUUID() string {
+	if cl := actionRequest2.claims(); cl != nil {
 		return cl.UUID
 	}
-	return r.str("user_uuid", "owner_uuid", "userUuid")
+	return actionRequest2.str("user_uuid", "owner_uuid", "userUuid")
 }
 
-func parseActionRequest(c *web.Controller) *actionRequest {
-	m := map[string]interface{}{}
-	if c.Ctx.Request != nil {
-		_ = c.Ctx.Request.ParseForm()
-		for k, vs := range c.Ctx.Request.URL.Query() {
+func parseActionRequest(controller *web.Controller) *actionRequest {
+	mapping := map[string]interface{}{}
+	if controller.Ctx.Request != nil {
+		_ = controller.Ctx.Request.ParseForm()
+		for key2, vs := range controller.Ctx.Request.URL.Query() {
 			if len(vs) > 0 {
-				m[k] = vs[0]
+				mapping[key2] = vs[0]
 			}
 		}
-		if c.Ctx.Request.MultipartForm != nil {
-			for k, vs := range c.Ctx.Request.MultipartForm.Value {
+		if controller.Ctx.Request.MultipartForm != nil {
+			for key3, vs := range controller.Ctx.Request.MultipartForm.Value {
 				if len(vs) > 0 {
-					m[k] = vs[0]
+					mapping[key3] = vs[0]
 				}
 			}
 		}
-		for k, vs := range c.Ctx.Request.PostForm {
+		for key4, vs := range controller.Ctx.Request.PostForm {
 			if len(vs) > 0 {
-				if _, exists := m[k]; !exists {
-					m[k] = vs[0]
+				if _, exists := mapping[key4]; !exists {
+					mapping[key4] = vs[0]
 				}
 			}
 		}
-		body := c.Ctx.Input.RequestBody
+		body := controller.Ctx.Input.RequestBody
 		if len(bytes.TrimSpace(body)) > 0 {
 			var doc interface{}
 			if json.Unmarshal(body, &doc) == nil {
-				if t, ok := doc.(map[string]interface{}); ok {
-					for k, v := range t {
-						m[k] = v
+				if mapping2, ok := doc.(map[string]interface{}); ok {
+					for key5, value := range mapping2 {
+						mapping[key5] = value
 					}
 				}
 			}
 		}
 	}
 	for _, name := range []string{":uuid", ":id", ":muid", ":suuid", ":versionUuid", ":stream", ":device", ":file", ":version", ":runUuid"} {
-		if v := c.Ctx.Input.Param(name); v != "" {
+		if value2 := controller.Ctx.Input.Param(name); value2 != "" {
 			key := strings.TrimPrefix(name, ":")
-			if _, exists := m[key]; !exists {
-				m[key] = v
+			if _, exists := mapping[key]; !exists {
+				mapping[key] = value2
 			}
 		}
 	}
-	if _, ok := m["project_uuid"]; !ok {
-		if p := m["projectUuid"]; p != nil {
-			m["project_uuid"] = p
+	if _, ok := mapping["project_uuid"]; !ok {
+		if item := mapping["projectUuid"]; item != nil {
+			mapping["project_uuid"] = item
 		}
 	}
-	return &actionRequest{c: c, params: m}
+	return &actionRequest{c: controller, params: mapping}
 }
 
 // requestHasNoBusinessInput 判断请求是否未携带任何业务查询/表单参数（路径参数与静态路由除外）。
-func requestHasNoBusinessInput(c *web.Controller) bool {
-	if c.Ctx == nil || c.Ctx.Request == nil {
+func requestHasNoBusinessInput(controller *web.Controller) bool {
+	if controller.Ctx == nil || controller.Ctx.Request == nil {
 		return true
 	}
-	if len(bytes.TrimSpace(c.Ctx.Input.RequestBody)) > 0 {
+	if len(bytes.TrimSpace(controller.Ctx.Input.RequestBody)) > 0 {
 		return false
 	}
-	for k := range c.Ctx.Request.URL.Query() {
-		if k != "controller" && k != "action" {
+	for key := range controller.Ctx.Request.URL.Query() {
+		if key != "controller" && key != "action" {
 			return false
 		}
 	}
-	_ = c.Ctx.Request.ParseForm()
-	if len(c.Ctx.Request.PostForm) > 0 {
+	_ = controller.Ctx.Request.ParseForm()
+	if len(controller.Ctx.Request.PostForm) > 0 {
 		return false
 	}
-	if c.Ctx.Request.MultipartForm != nil && len(c.Ctx.Request.MultipartForm.Value) > 0 {
+	if controller.Ctx.Request.MultipartForm != nil && len(controller.Ctx.Request.MultipartForm.Value) > 0 {
 		return false
 	}
 	return true
 }
 
-func lookupParam(m map[string]interface{}, key string) (interface{}, bool) {
-	if v, ok := m[key]; ok {
-		return v, true
+func lookupParam(mapping map[string]interface{}, key string) (interface{}, bool) {
+	if item, ok := mapping[key]; ok {
+		return item, true
 	}
 	lk := strings.ToLower(key)
-	for k, v := range m {
-		if strings.ToLower(k) == lk {
-			return v, true
+	for key2, value := range mapping {
+		if strings.ToLower(key2) == lk {
+			return value, true
 		}
 	}
 	return nil, false
 }
 
-func respondJSON(c *web.Controller, status int, v interface{}) {
+func respondJSON(controller *web.Controller, status int, value interface{}) {
 	if status > 0 {
-		c.Ctx.Output.SetStatus(status)
+		controller.Ctx.Output.SetStatus(status)
 	}
-	c.Data["json"] = v
-	_ = c.ServeJSON()
+	controller.Data["json"] = value
+	_ = controller.ServeJSON()
 }
 
-func respondOK(c *web.Controller, data interface{}) {
+func respondOK(controller *web.Controller, data interface{}) {
 	payload := map[string]interface{}{"code": 1000, "msg": "ok", "data": data}
-	if m, ok := data.(map[string]interface{}); ok {
-		if t, ok := m["total"]; ok {
-			payload["total"] = t
+	if mapping, ok := data.(map[string]interface{}); ok {
+		if item, ok := mapping["total"]; ok {
+			payload["total"] = item
 		}
 	}
-	respondJSON(c, 200, payload)
+	respondJSON(controller, 200, payload)
 }
 
-func respondList(c *web.Controller, rows interface{}, total int64) {
-	respondJSON(c, 200, map[string]interface{}{
+func respondList(controller *web.Controller, rows interface{}, total int64) {
+	respondJSON(controller, 200, map[string]interface{}{
 		"code": 1000, "msg": "ok", "total": total,
 		"data": map[string]interface{}{
 			"items": rows, "list": rows, "total": total,
@@ -344,16 +344,16 @@ func respondList(c *web.Controller, rows interface{}, total int64) {
 	})
 }
 
-func respondErr(c *web.Controller, msg string) {
-	respondJSON(c, 200, map[string]interface{}{"code": -1, "msg": msg})
+func respondErr(controller *web.Controller, msg string) {
+	respondJSON(controller, 200, map[string]interface{}{"code": -1, "msg": msg})
 }
 
 // code1010ProjectID 原程序在缺少/无效项目 ID 时返回的业务码 1010
-// （见 compat_templates.go 的 /GetFinsDataList、/GetCOMLIDataList、/monitorCopy 等基线响应）。
+// （见 response_templates.go 的 /GetFinsDataList、/GetCOMLIDataList、/monitorCopy 等基线响应）。
 const code1010ProjectID = 1010
 
-func respondErrCode(c *web.Controller, code int, msg string) {
-	respondJSON(c, 200, map[string]interface{}{"code": code, "msg": msg})
+func respondErrCode(controller *web.Controller, code int, msg string) {
+	respondJSON(controller, 200, map[string]interface{}{"code": code, "msg": msg})
 }
 
 // ---------- 表结构/通用 CRUD 辅助 ----------
@@ -391,57 +391,57 @@ func hasColumn(db *gorm.DB, table, col string) bool {
 	return ok
 }
 
-func int64Of(v interface{}) int64 {
-	switch t := v.(type) {
+func int64Of(value interface{}) int64 {
+	switch value2 := value.(type) {
 	case int:
-		return int64(t)
+		return int64(value2)
 	case int64:
-		return t
+		return value2
 	case float64:
-		return int64(t)
+		return int64(value2)
 	case string:
-		n, _ := strconv.ParseInt(strings.TrimSpace(t), 10, 64)
-		return n
+		number, _ := strconv.ParseInt(strings.TrimSpace(value2), 10, 64)
+		return number
 	}
 	return 0
 }
 
-func boolOf(v interface{}, _ bool) bool {
-	switch t := v.(type) {
+func boolOf(value interface{}, _ bool) bool {
+	switch value2 := value.(type) {
 	case bool:
-		return t
+		return value2
 	case string:
-		return t == "1" || strings.EqualFold(t, "true") || strings.EqualFold(t, "yes")
+		return value2 == "1" || strings.EqualFold(value2, "true") || strings.EqualFold(value2, "yes")
 	case float64:
-		return t != 0
+		return value2 != 0
 	}
 	return false
 }
 
 // listTable 通用分页列表：自动处理 project_uuid、搜索、排序与软删除。
-func listTable(r *actionRequest, table string, extra map[string]interface{}) {
-	db := r.db()
+func listTable(actionRequest2 *actionRequest, table string, extra map[string]interface{}) {
+	db := actionRequest2.db()
 	if db == nil {
-		respondErr(r.c, "数据库未初始化")
+		respondErr(actionRequest2.c, "数据库未初始化")
 		return
 	}
 	cols := tableColumns(db, table)
 	if len(cols) == 0 {
-		respondErr(r.c, "数据表不存在: "+table)
+		respondErr(actionRequest2.c, "数据表不存在: "+table)
 		return
 	}
-	q := db.Table(table)
+	value := db.Table(table)
 	if _, ok := cols["deleted_at"]; ok {
-		q = q.Where("deleted_at IS NULL")
+		value = value.Where("deleted_at IS NULL")
 	}
 	if _, ok := cols["project_uuid"]; ok {
-		if p := r.projectUUID(); p != "" {
-			q = q.Where("project_uuid = ?", p)
+		if value2 := actionRequest2.projectUUID(); value2 != "" {
+			value = value.Where("project_uuid = ?", value2)
 		}
 	}
-	for k, v := range extra {
-		if v != nil && v != "" {
-			q = q.Where(k+" = ?", v)
+	for key, value3 := range extra {
+		if value3 != nil && value3 != "" {
+			value = value.Where(key+" = ?", value3)
 		}
 	}
 	filters := map[string][]string{
@@ -455,26 +455,26 @@ func listTable(r *actionRequest, table string, extra map[string]interface{}) {
 		if _, ok := cols[col]; !ok {
 			continue
 		}
-		if v := r.str(keys...); v != "" {
-			q = q.Where(col+" = ?", v)
+		if value4 := actionRequest2.str(keys...); value4 != "" {
+			value = value.Where(col+" = ?", value4)
 		}
 	}
-	search := r.str("search", "keyword", "key", "name")
+	search := actionRequest2.str("search", "keyword", "key", "name")
 	if search != "" {
 		for _, col := range []string{"name", "title", "script_name", "task_name", "interface_name", "templete_name", "device_name", "role_name", "username", "login_name", "recipe_name"} {
 			if _, ok := cols[col]; ok {
-				q = q.Where(col+" LIKE ?", "%"+search+"%")
+				value = value.Where(col+" LIKE ?", "%"+search+"%")
 				break
 			}
 		}
 	}
 	var total int64
-	q.Count(&total)
-	page := r.intVal(1, "page", "pageNo", "current")
+	value.Count(&total)
+	page := actionRequest2.intVal(1, "page", "pageNo", "current")
 	if page < 1 {
 		page = 1
 	}
-	size := r.intVal(50, "page_size", "pageSize", "limit", "size")
+	size := actionRequest2.intVal(50, "page_size", "pageSize", "limit", "size")
 	if size <= 0 {
 		size = 50
 	}
@@ -489,11 +489,11 @@ func listTable(r *actionRequest, table string, extra map[string]interface{}) {
 		order = "created_at DESC"
 	}
 	rows := make([]map[string]interface{}, 0)
-	if err := q.Order(order).Offset((page - 1) * size).Limit(size).Find(&rows).Error; err != nil {
-		respondErr(r.c, "查询失败: "+err.Error())
+	if err := value.Order(order).Offset((page - 1) * size).Limit(size).Find(&rows).Error; err != nil {
+		respondErr(actionRequest2.c, "查询失败: "+err.Error())
 		return
 	}
-	respondJSON(r.c, 200, map[string]interface{}{
+	respondJSON(actionRequest2.c, 200, map[string]interface{}{
 		"code": 1000, "msg": "ok", "total": total,
 		"data": map[string]interface{}{
 			"items": rows, "list": rows, "rows": rows, "total": total, "page": page, "page_size": size,
@@ -502,43 +502,43 @@ func listTable(r *actionRequest, table string, extra map[string]interface{}) {
 }
 
 // sanitizeRow 仅保留真实列，并处理大小写别名与默认 uuid/timestamps/project。
-func sanitizeRow(r *actionRequest, table string, raw map[string]interface{}, creating bool) map[string]interface{} {
-	db := r.db()
+func sanitizeRow(actionRequest2 *actionRequest, table string, raw map[string]interface{}, creating bool) map[string]interface{} {
+	db := actionRequest2.db()
 	cols := tableColumns(db, table)
 	out := map[string]interface{}{}
-	for k, v := range raw {
-		if strings.HasPrefix(k, ":") {
+	for key2, value := range raw {
+		if strings.HasPrefix(key2, ":") {
 			continue
 		}
-		ck := strings.ToLower(k)
+		ck := strings.ToLower(key2)
 		if actual, ok := cols[ck]; ok {
-			out[actual] = v
+			out[actual] = value
 		}
 	}
 	now := time.Now()
 	if creating {
 		if actual, ok := cols["uuid"]; ok {
-			if s, _ := out[actual].(string); strings.TrimSpace(s) == "" {
+			if text, _ := out[actual].(string); strings.TrimSpace(text) == "" {
 				out[actual] = newUUID()
 			}
 		}
 		for _, key := range []string{"recipe_uuid", "flow_uuid", "script_uuid", "task_uuid", "templete_uuid", "interface_uuid", "version_uuid"} {
 			if actual, ok := cols[key]; ok {
-				if s, _ := out[actual].(string); strings.TrimSpace(s) == "" {
+				if text2, _ := out[actual].(string); strings.TrimSpace(text2) == "" {
 					out[actual] = newUUID()
 				}
 			}
 		}
 		if actual, ok := cols["project_uuid"]; ok {
-			if s, _ := out[actual].(string); strings.TrimSpace(s) == "" {
-				if p := r.projectUUID(); p != "" {
-					out[actual] = p
+			if text3, _ := out[actual].(string); strings.TrimSpace(text3) == "" {
+				if value2 := actionRequest2.projectUUID(); value2 != "" {
+					out[actual] = value2
 				}
 			}
 		}
 		if actual, ok := cols["owner_uuid"]; ok {
-			if s, _ := out[actual].(string); strings.TrimSpace(s) == "" {
-				out[actual] = r.userUUID()
+			if text4, _ := out[actual].(string); strings.TrimSpace(text4) == "" {
+				out[actual] = actionRequest2.userUUID()
 			}
 		}
 		if actual, ok := cols["created_at"]; ok {
@@ -555,131 +555,131 @@ func sanitizeRow(r *actionRequest, table string, raw map[string]interface{}, cre
 }
 
 // queryRow 按 uuid/id 定位记录。
-func queryRow(r *actionRequest, table string) (*actionRequest, map[string]interface{}, bool) {
-	db := r.db()
+func queryRow(actionRequest2 *actionRequest, table string) (*actionRequest, map[string]interface{}, bool) {
+	db := actionRequest2.db()
 	if db == nil {
-		return r, nil, false
+		return actionRequest2, nil, false
 	}
 	cols := tableColumns(db, table)
 	var val string
-	for _, k := range []string{"uuid", "Uuid", "id", "ID", "muid", "suid"} {
-		if v := r.str(k); v != "" {
-			val = v
+	for _, value := range []string{"uuid", "Uuid", "id", "ID", "muid", "suid"} {
+		if value2 := actionRequest2.str(value); value2 != "" {
+			val = value2
 			break
 		}
 	}
 	if val == "" {
-		return r, nil, false
+		return actionRequest2, nil, false
 	}
-	q := db.Table(table)
+	value3 := db.Table(table)
 	if _, ok := cols["deleted_at"]; ok {
-		q = q.Where("deleted_at IS NULL")
+		value3 = value3.Where("deleted_at IS NULL")
 	}
 	row := map[string]interface{}{}
 	switch {
 	case cols["uuid"] != "":
-		q = q.Where("uuid = ?", val)
+		value3 = value3.Where("uuid = ?", val)
 	case cols["recipe_uuid"] != "":
-		q = q.Where("recipe_uuid = ?", val)
+		value3 = value3.Where("recipe_uuid = ?", val)
 	case cols["flow_uuid"] != "":
-		q = q.Where("flow_uuid = ?", val)
+		value3 = value3.Where("flow_uuid = ?", val)
 	case cols["script_uuid"] != "":
-		q = q.Where("script_uuid = ?", val)
+		value3 = value3.Where("script_uuid = ?", val)
 	case cols["task_uuid"] != "":
-		q = q.Where("task_uuid = ?", val)
+		value3 = value3.Where("task_uuid = ?", val)
 	case cols["templete_uuid"] != "":
-		q = q.Where("templete_uuid = ?", val)
+		value3 = value3.Where("templete_uuid = ?", val)
 	case cols["interface_uuid"] != "":
-		q = q.Where("interface_uuid = ?", val)
+		value3 = value3.Where("interface_uuid = ?", val)
 	case cols["muid"] != "":
-		q = q.Where("muid = ?", val)
+		value3 = value3.Where("muid = ?", val)
 	default:
-		q = q.Where("id = ?", val)
+		value3 = value3.Where("id = ?", val)
 	}
-	if err := q.First(&row).Error; err != nil {
-		return r, nil, false
+	if err := value3.First(&row).Error; err != nil {
+		return actionRequest2, nil, false
 	}
-	return r, row, true
+	return actionRequest2, row, true
 }
 
-func getTable(r *actionRequest, table string) {
-	_, row, ok := queryRow(r, table)
+func getTable(actionRequest2 *actionRequest, table string) {
+	_, row, ok := queryRow(actionRequest2, table)
 	if !ok {
-		respondErr(r.c, "记录不存在")
+		respondErr(actionRequest2.c, "记录不存在")
 		return
 	}
-	respondOK(r.c, row)
+	respondOK(actionRequest2.c, row)
 }
 
-func createTable(r *actionRequest, table string) {
-	if r.db() == nil {
-		respondErr(r.c, "数据库未初始化")
+func createTable(actionRequest2 *actionRequest, table string) {
+	if actionRequest2.db() == nil {
+		respondErr(actionRequest2.c, "数据库未初始化")
 		return
 	}
-	row := sanitizeRow(r, table, r.params, true)
-	if err := r.db().Table(table).Create(row).Error; err != nil {
-		respondErr(r.c, "创建失败: "+err.Error())
+	row := sanitizeRow(actionRequest2, table, actionRequest2.params, true)
+	if err := actionRequest2.db().Table(table).Create(row).Error; err != nil {
+		respondErr(actionRequest2.c, "创建失败: "+err.Error())
 		return
 	}
-	respondOK(r.c, row)
+	respondOK(actionRequest2.c, row)
 }
 
-func updateTable(r *actionRequest, table string) {
-	if r.db() == nil {
-		respondErr(r.c, "数据库未初始化")
+func updateTable(actionRequest2 *actionRequest, table string) {
+	if actionRequest2.db() == nil {
+		respondErr(actionRequest2.c, "数据库未初始化")
 		return
 	}
-	_, existing, ok := queryRow(r, table)
+	_, existing, ok := queryRow(actionRequest2, table)
 	if !ok {
-		respondErr(r.c, "记录不存在")
+		respondErr(actionRequest2.c, "记录不存在")
 		return
 	}
-	row := sanitizeRow(r, table, r.params, false)
+	row := sanitizeRow(actionRequest2, table, actionRequest2.params, false)
 	if len(row) == 0 {
-		respondErr(r.c, "无有效更新字段")
+		respondErr(actionRequest2.c, "无有效更新字段")
 		return
 	}
-	q := r.db().Table(table)
+	value := actionRequest2.db().Table(table)
 	if _, has := existing["uuid"]; has {
-		q = q.Where("uuid = ?", existing["uuid"])
+		value = value.Where("uuid = ?", existing["uuid"])
 	} else if _, has := existing["id"]; has {
-		q = q.Where("id = ?", existing["id"])
+		value = value.Where("id = ?", existing["id"])
 	} else {
-		respondErr(r.c, "记录无主键")
+		respondErr(actionRequest2.c, "记录无主键")
 		return
 	}
-	if err := q.Updates(row).Error; err != nil {
-		respondErr(r.c, "更新失败: "+err.Error())
+	if err := value.Updates(row).Error; err != nil {
+		respondErr(actionRequest2.c, "更新失败: "+err.Error())
 		return
 	}
-	_, updated, _ := queryRow(r, table)
-	respondOK(r.c, updated)
+	_, updated, _ := queryRow(actionRequest2, table)
+	respondOK(actionRequest2.c, updated)
 }
 
-func deleteTable(r *actionRequest, table string) {
-	db := r.db()
+func deleteTable(actionRequest2 *actionRequest, table string) {
+	db := actionRequest2.db()
 	if db == nil {
-		respondErr(r.c, "数据库未初始化")
+		respondErr(actionRequest2.c, "数据库未初始化")
 		return
 	}
 	rawIDs := []string{}
 	for _, key := range []string{"uuid", "uuids", "uuid_list", "ids", "id_list", "IDList"} {
-		if v, ok := lookupParam(r.params, key); ok {
-			if arr, ok := v.([]interface{}); ok {
+		if value, ok := lookupParam(actionRequest2.params, key); ok {
+			if arr, ok := value.([]interface{}); ok {
 				for _, it := range arr {
 					rawIDs = append(rawIDs, fmt.Sprint(it))
 				}
-			} else if s := fmt.Sprint(v); strings.TrimSpace(s) != "" {
-				for _, part := range strings.Split(s, ",") {
-					if p := strings.TrimSpace(part); p != "" {
-						rawIDs = append(rawIDs, p)
+			} else if text := fmt.Sprint(value); strings.TrimSpace(text) != "" {
+				for _, part := range strings.Split(text, ",") {
+					if text2 := strings.TrimSpace(part); text2 != "" {
+						rawIDs = append(rawIDs, text2)
 					}
 				}
 			}
 		}
 	}
 	if len(rawIDs) == 0 {
-		respondErr(r.c, "缺少删除标识")
+		respondErr(actionRequest2.c, "缺少删除标识")
 		return
 	}
 	cols := tableColumns(db, table)
@@ -692,112 +692,112 @@ func deleteTable(r *actionRequest, table string) {
 	}
 	affected := int64(0)
 	for _, id := range rawIDs {
-		q := db.Table(table)
+		value2 := db.Table(table)
 		if keyCol == "id" {
-			n, _ := strconv.ParseInt(id, 10, 64)
-			q = q.Where("id = ?", n)
+			number, _ := strconv.ParseInt(id, 10, 64)
+			value2 = value2.Where("id = ?", number)
 		} else {
-			q = q.Where(keyCol+" = ?", id)
+			value2 = value2.Where(keyCol+" = ?", id)
 		}
 		if _, ok := cols["deleted_at"]; ok {
-			tx := q.Update("deleted_at", time.Now())
+			tx := value2.Update("deleted_at", time.Now())
 			affected += tx.RowsAffected
 		} else {
-			tx := q.Delete(map[string]interface{}{})
+			tx := value2.Delete(map[string]interface{}{})
 			affected += tx.RowsAffected
 		}
 	}
-	respondOK(r.c, map[string]interface{}{"deleted": affected})
+	respondOK(actionRequest2.c, map[string]interface{}{"deleted": affected})
 }
 
 // ---------- 业务动作分派 ----------
 
-func handleAction(r *actionRequest) bool {
-	switch r.controller {
+func handleAction(actionRequest2 *actionRequest) bool {
+	switch actionRequest2.controller {
 	case "User":
-		return handleUser(r)
+		return handleUser(actionRequest2)
 	case "Project":
-		handleProject(r)
+		handleProject(actionRequest2)
 	case "DeviceLibrary":
-		handleDeviceLibrary(r)
+		handleDeviceLibrary(actionRequest2)
 	case "Alarm":
-		handleAlarm(r)
+		handleAlarm(actionRequest2)
 	case "AlarmNotice":
-		handleAlarmNotice(r)
+		handleAlarmNotice(actionRequest2)
 	case "COMLI":
-		handleProtocolCRUD(r, "comli_devices_data_model")
+		handleProtocolCRUD(actionRequest2, "comli_devices_data_model")
 	case "EthernetIP":
-		handleProtocolCRUD(r, "ethernetip_devices_data_model")
+		handleProtocolCRUD(actionRequest2, "ethernetip_devices_data_model")
 	case "Fins":
-		handleProtocolCRUD(r, "fins_devices_data_model")
+		handleProtocolCRUD(actionRequest2, "fins_devices_data_model")
 	case "SL651":
-		handleProtocolCRUD(r, "sl651_devices_data_model")
+		handleProtocolCRUD(actionRequest2, "sl651_devices_data_model")
 	case "VirtualDevice":
-		handleProtocolCRUD(r, "virtual_device_data_model")
+		handleProtocolCRUD(actionRequest2, "virtual_device_data_model")
 	case "DeviceRestFul":
-		handleDeviceRestFul(r)
+		handleDeviceRestFul(actionRequest2)
 	case "DisplayModel":
-		handleDisplayModel(r)
+		handleDisplayModel(actionRequest2)
 	case "CustomReport":
-		handleCustomReport(r)
+		handleCustomReport(actionRequest2)
 	case "DataRecipe":
-		handleDataRecipe(r)
+		handleDataRecipe(actionRequest2)
 	case "Flow":
-		handleFlow(r)
+		handleFlow(actionRequest2)
 	case "ISMScript":
-		handleISMScript(r)
+		handleISMScript(actionRequest2)
 	case "SystemDataInterface", "SystemDataTemplete":
-		handleSystemData(r)
+		handleSystemData(actionRequest2)
 	case "SystemImage":
-		handleSystemImage(r)
+		handleSystemImage(actionRequest2)
 	case "TaskPlan":
-		handleTaskPlan(r)
+		handleTaskPlan(actionRequest2)
 	case "Maintenance":
-		handleMaintenance(r)
+		handleMaintenance(actionRequest2)
 	case "Report":
-		handleReport(r)
+		handleReport(actionRequest2)
 	case "ReportTemplete":
-		handleReportTemplete(r)
+		handleReportTemplete(actionRequest2)
 	case "SQLReportTemplete":
-		handleSQLReportTemplete(r)
+		handleSQLReportTemplete(actionRequest2)
 	case "ISMJournal":
-		handleJournal(r)
+		handleJournal(actionRequest2)
 	case "ISMSystem":
-		handleISMSystem(r)
+		handleISMSystem(actionRequest2)
 	case "SystemParams":
-		handleSystemParams(r)
+		handleSystemParams(actionRequest2)
 	case "Plugin":
-		handlePlugin(r)
+		handlePlugin(actionRequest2)
 	case "SSE":
-		handleSSE(r)
+		handleSSE(actionRequest2)
 	case "WebComponent":
-		handleWebComponent(r)
+		handleWebComponent(actionRequest2)
 	}
 	return true
 }
 
 // handleGenericAction 兜底：根据控制器映射主表与动作前缀执行真实 CRUD。
-func handleGenericAction(r *actionRequest) {
-	table := controllerTable(r.controller)
-	if table != "" && hasColumn(r.db(), table, "id") {
-		a := strings.ToLower(r.action)
+func handleGenericAction(actionRequest2 *actionRequest) {
+	table := controllerTable(actionRequest2.controller)
+	if table != "" && hasColumn(actionRequest2.db(), table, "id") {
+		text := strings.ToLower(actionRequest2.action)
 		switch {
-		case strings.Contains(a, "list") || strings.Contains(a, "tree"):
-			listTable(r, table, nil)
-		case strings.Contains(a, "add") || strings.Contains(a, "create") || strings.Contains(a, "save"):
-			createTable(r, table)
-		case strings.Contains(a, "edit") || strings.Contains(a, "update"):
-			updateTable(r, table)
-		case strings.Contains(a, "del") || strings.Contains(a, "remove"):
-			deleteTable(r, table)
-		case strings.Contains(a, "get") || strings.Contains(a, "detail"):
-			getTable(r, table)
+		case strings.Contains(text, "list") || strings.Contains(text, "tree"):
+			listTable(actionRequest2, table, nil)
+		case strings.Contains(text, "add") || strings.Contains(text, "create") || strings.Contains(text, "save"):
+			createTable(actionRequest2, table)
+		case strings.Contains(text, "edit") || strings.Contains(text, "update"):
+			updateTable(actionRequest2, table)
+		case strings.Contains(text, "del") || strings.Contains(text, "remove"):
+			deleteTable(actionRequest2, table)
+		case strings.Contains(text, "get") || strings.Contains(text, "detail"):
+			getTable(actionRequest2, table)
 		default:
-			respondOK(r.c, map[string]interface{}{"action": r.action, "controller": r.controller, "handled": true})
+			respondOK(actionRequest2.c, map[string]interface{}{"action": actionRequest2.action, "controller": actionRequest2.controller, "handled": true})
 		}
 		return
 	}
-	respondOK(r.c, map[string]interface{}{"action": r.action, "controller": r.controller, "handled": true})
+	respondOK(actionRequest2.c, map[string]interface{}{"action": actionRequest2.action, "controller": actionRequest2.controller, "handled": true})
 }
 
 func controllerTable(ctrl string) string {
@@ -826,104 +826,104 @@ func sanitizeUser(row map[string]interface{}) map[string]interface{} {
 	return row
 }
 
-func handleUser(r *actionRequest) bool {
-	db := r.db()
-	cl := r.claims()
-	switch r.action {
+func handleUser(actionRequest2 *actionRequest) bool {
+	db := actionRequest2.db()
+	cl := actionRequest2.claims()
+	switch actionRequest2.action {
 	case "GetUserInfo":
 		if db == nil || cl == nil {
-			respondJSON(r.c, http.StatusOK, map[string]interface{}{"code": 401, "msg": "未登录"})
+			respondJSON(actionRequest2.c, http.StatusOK, map[string]interface{}{"code": 401, "msg": "未登录"})
 			return true
 		}
-		var u models.User
-		if err := db.Where("uuid = ? OR username = ?", cl.UUID, cl.Username).First(&u).Error; err != nil {
-			respondJSON(r.c, http.StatusOK, map[string]interface{}{"code": 404, "msg": "用户不存在"})
+		var user models.User
+		if err := db.Where("uuid = ? OR username = ?", cl.UUID, cl.Username).First(&user).Error; err != nil {
+			respondJSON(actionRequest2.c, http.StatusOK, map[string]interface{}{"code": 404, "msg": "用户不存在"})
 			return true
 		}
 		info := map[string]interface{}{
-			"ID": u.ID, "CreatedAt": u.CreatedAt, "UpdatedAt": u.UpdatedAt, "DeletedAt": nil,
-			"Username": u.Username, "name": u.Name, "avatar": u.Avatar, "phone": u.Phone,
-			"email": u.Email, "job": u.Job, "role": u.Role, "profile": u.Profile, "uuid": u.Uuid,
-			"device_bind_enabled": u.DeviceBindEnabled,
+			"ID": user.ID, "CreatedAt": user.CreatedAt, "UpdatedAt": user.UpdatedAt, "DeletedAt": nil,
+			"Username": user.Username, "name": user.Name, "avatar": user.Avatar, "phone": user.Phone,
+			"email": user.Email, "job": user.Job, "role": user.Role, "profile": user.Profile, "uuid": user.Uuid,
+			"device_bind_enabled": user.DeviceBindEnabled,
 		}
 		// 原契约：{"code":200,"info":{...}}
-		respondJSON(r.c, http.StatusOK, map[string]interface{}{"code": 200, "info": info})
+		respondJSON(actionRequest2.c, http.StatusOK, map[string]interface{}{"code": 200, "info": info})
 		return true
 	case "SetUserInfo":
 		if db == nil || cl == nil {
-			respondJSON(r.c, http.StatusOK, map[string]interface{}{"code": 401, "msg": "未登录"})
+			respondJSON(actionRequest2.c, http.StatusOK, map[string]interface{}{"code": 401, "msg": "未登录"})
 			return true
 		}
 		upd := map[string]interface{}{}
-		for _, k := range []string{"name", "phone", "email", "avatar", "job", "profile"} {
-			if v, ok := lookupParam(r.params, k); ok {
-				upd[k] = v
+		for _, value := range []string{"name", "phone", "email", "avatar", "job", "profile"} {
+			if value2, ok := lookupParam(actionRequest2.params, value); ok {
+				upd[value] = value2
 			}
 		}
 		if len(upd) > 0 {
 			if err := db.Model(&models.User{}).Where("uuid = ? OR username = ?", cl.UUID, cl.Username).Updates(upd).Error; err != nil {
-				respondJSON(r.c, http.StatusOK, map[string]interface{}{"code": -1, "msg": "更新失败: " + err.Error()})
+				respondJSON(actionRequest2.c, http.StatusOK, map[string]interface{}{"code": -1, "msg": "更新失败: " + err.Error()})
 				return true
 			}
 		}
-		var u models.User
-		_ = db.Where("uuid = ? OR username = ?", cl.UUID, cl.Username).First(&u).Error
+		var user2 models.User
+		_ = db.Where("uuid = ? OR username = ?", cl.UUID, cl.Username).First(&user2).Error
 		expireMinutes := 720
-		if v := config.AppInt("tokenexpirestime", 720); v > 0 {
-			expireMinutes = v
+		if value3 := config.AppInt("tokenexpirestime", 720); value3 > 0 {
+			expireMinutes = value3
 		}
-		token, err := middleware.SetToken(u.Username, u.Uuid, u.Role, cl.ProjectUUID, cl.Admin)
+		token, err := middleware.SetToken(user2.Username, user2.Uuid, user2.Role, cl.ProjectUUID, cl.Admin)
 		if err != nil {
-			respondJSON(r.c, http.StatusOK, map[string]interface{}{"code": -1, "msg": "令牌签发失败"})
+			respondJSON(actionRequest2.c, http.StatusOK, map[string]interface{}{"code": -1, "msg": "令牌签发失败"})
 			return true
 		}
 		userObj := map[string]interface{}{
-			"Job": "", "ProjectUUID": cl.ProjectUUID, "Role": u.Role, "Username": u.Username,
-			"Uuid": u.Uuid, "avatar": u.Avatar, "name": u.Name,
+			"Job": "", "ProjectUUID": cl.ProjectUUID, "Role": user2.Role, "Username": user2.Username,
+			"Uuid": user2.Uuid, "avatar": user2.Avatar, "name": user2.Name,
 		}
 		// 原契约：{"code":200,"expireAt":..,"token":"..","user":{...}}
-		respondJSON(r.c, http.StatusOK, map[string]interface{}{
+		respondJSON(actionRequest2.c, http.StatusOK, map[string]interface{}{
 			"code": 200, "expireAt": time.Now().Add(time.Duration(expireMinutes) * time.Minute).Unix(),
 			"token": token, "user": userObj,
 		})
 		return true
 	case "SetUserPassword":
 		if db == nil || cl == nil {
-			respondErr(r.c, "未登录")
+			respondErr(actionRequest2.c, "未登录")
 			return true
 		}
-		oldPw := r.str("oldPassword", "old_password", "oldPwd", "OldPassword")
-		newPw := r.str("newPassword", "new_password", "password", "Password", "NewPassword")
+		oldPw := actionRequest2.str("oldPassword", "old_password", "oldPwd", "OldPassword")
+		newPw := actionRequest2.str("newPassword", "new_password", "password", "Password", "NewPassword")
 		if newPw == "" {
-			respondErr(r.c, "新密码不能为空")
+			respondErr(actionRequest2.c, "新密码不能为空")
 			return true
 		}
 		if oldPw != "" {
 			if _, err := models.CheckPassword(cl.Username, oldPw); err != nil {
-				respondErr(r.c, "原密码错误")
+				respondErr(actionRequest2.c, "原密码错误")
 				return true
 			}
 		}
 		hashed, err := models.ScryptPw(newPw)
 		if err != nil {
-			respondErr(r.c, "密码加密失败")
+			respondErr(actionRequest2.c, "密码加密失败")
 			return true
 		}
 		if err := db.Model(&models.User{}).Where("uuid = ? OR username = ?", cl.UUID, cl.Username).Update("password", hashed).Error; err != nil {
-			respondErr(r.c, "密码修改失败: "+err.Error())
+			respondErr(actionRequest2.c, "密码修改失败: "+err.Error())
 			return true
 		}
-		respondOK(r.c, map[string]interface{}{"updated": true})
+		respondOK(actionRequest2.c, map[string]interface{}{"updated": true})
 		return true
 	case "SystemUserList":
-		listTable(r, "user", nil)
+		listTable(actionRequest2, "user", nil)
 		return true
 	case "SystemDisplayUserList":
-		listTable(r, "project_user", nil)
+		listTable(actionRequest2, "project_user", nil)
 		return true
 	case "SystemUserAdd":
-		row := sanitizeRow(r, "user", r.params, true)
-		pw := r.str("password", "Password", "PWD")
+		row := sanitizeRow(actionRequest2, "user", actionRequest2.params, true)
+		pw := actionRequest2.str("password", "Password", "PWD")
 		if pw == "" {
 			pw = "123456"
 		}
@@ -932,53 +932,53 @@ func handleUser(r *actionRequest) bool {
 			row["password"] = hashed
 		}
 		if _, has := row["username"]; !has || row["username"] == "" {
-			row["username"] = r.str("Username", "login_name", "name")
+			row["username"] = actionRequest2.str("Username", "login_name", "name")
 		}
 		if row["username"] == "" {
-			respondErr(r.c, "用户名不能为空")
+			respondErr(actionRequest2.c, "用户名不能为空")
 			return true
 		}
 		if _, has := row["role"]; !has || row["role"] == "" {
-			row["role"] = r.str("role", "Role")
+			row["role"] = actionRequest2.str("role", "Role")
 		}
 		if _, has := row["uuid"]; !has || row["uuid"] == "" {
 			row["uuid"] = newUUID()
 		}
 		if err := db.Table("user").Create(row).Error; err != nil {
-			respondErr(r.c, "新增用户失败: "+err.Error())
+			respondErr(actionRequest2.c, "新增用户失败: "+err.Error())
 			return true
 		}
-		respondOK(r.c, sanitizeUser(row))
+		respondOK(actionRequest2.c, sanitizeUser(row))
 		return true
 	case "SystemUserDel":
-		deleteTable(r, "user")
+		deleteTable(actionRequest2, "user")
 		return true
 	case "SystemUserDeviceBinding":
-		uuid := r.str("uuid", "user_uuid", "userUuid")
+		uuid := actionRequest2.str("uuid", "user_uuid", "userUuid")
 		if uuid == "" {
-			respondErr(r.c, "缺少用户标识")
+			respondErr(actionRequest2.c, "缺少用户标识")
 			return true
 		}
 		upd := map[string]interface{}{}
-		for _, k := range []string{"device_bind_enabled", "device_cert_fingerprint", "device_cert_serial"} {
-			if v, ok := lookupParam(r.params, k); ok {
-				upd[k] = v
+		for _, value4 := range []string{"device_bind_enabled", "device_cert_fingerprint", "device_cert_serial"} {
+			if value5, ok := lookupParam(actionRequest2.params, value4); ok {
+				upd[value4] = value5
 			}
 		}
 		if err := db.Table("user").Where("uuid = ?", uuid).Updates(upd).Error; err != nil {
-			respondErr(r.c, "设备绑定更新失败: "+err.Error())
+			respondErr(actionRequest2.c, "设备绑定更新失败: "+err.Error())
 			return true
 		}
-		respondOK(r.c, upd)
+		respondOK(actionRequest2.c, upd)
 		return true
 	case "UserUnlock":
 		_ = os.Remove(filepath.Join("data", "admin_password_reset.lock"))
-		respondOK(r.c, map[string]interface{}{"unlocked": true})
+		respondOK(actionRequest2.c, map[string]interface{}{"unlocked": true})
 		return true
 	case "UploadAvatar":
-		file, header, err := r.c.GetFile("file")
+		file, header, err := actionRequest2.c.GetFile("file")
 		if err != nil {
-			respondErr(r.c, "未选择文件")
+			respondErr(actionRequest2.c, "未选择文件")
 			return true
 		}
 		defer file.Close()
@@ -986,42 +986,42 @@ func handleUser(r *actionRequest) bool {
 		_ = os.MkdirAll(dir, 0o755)
 		name := fmt.Sprintf("%d_%s", time.Now().Unix(), filepath.Base(header.Filename))
 		path := filepath.Join(dir, name)
-		if err := r.c.SaveToFile(header.Filename, path); err != nil {
-			respondErr(r.c, "保存失败: "+err.Error())
+		if err := actionRequest2.c.SaveToFile(header.Filename, path); err != nil {
+			respondErr(actionRequest2.c, "保存失败: "+err.Error())
 			return true
 		}
 		url := "/static/upload/avatar/" + name
 		if cl != nil && db != nil {
 			_ = db.Model(&models.User{}).Where("uuid = ? OR username = ?", cl.UUID, cl.Username).Update("avatar", url).Error
 		}
-		respondOK(r.c, map[string]interface{}{"url": url, "avatar": url})
+		respondOK(actionRequest2.c, map[string]interface{}{"url": url, "avatar": url})
 		return true
 	case "GetAccessTokenList":
-		listTable(r, "user_api_access_token", nil)
+		listTable(actionRequest2, "user_api_access_token", nil)
 		return true
 	case "CreateAccessToken":
-		row := sanitizeRow(r, "user_api_access_token", r.params, true)
-		if s, _ := row["access_token"].(string); s == "" {
-			b := make([]byte, 24)
-			_, _ = rand.Read(b)
-			row["access_token"] = hex.EncodeToString(b)
+		row := sanitizeRow(actionRequest2, "user_api_access_token", actionRequest2.params, true)
+		if text, _ := row["access_token"].(string); text == "" {
+			items := make([]byte, 24)
+			_, _ = rand.Read(items)
+			row["access_token"] = hex.EncodeToString(items)
 		}
 		if cl != nil {
-			if s, _ := row["admin_uuid"].(string); s == "" {
+			if text2, _ := row["admin_uuid"].(string); text2 == "" {
 				row["admin_uuid"] = cl.UUID
 			}
 		}
-		if s, _ := row["uuid"].(string); s == "" {
+		if text3, _ := row["uuid"].(string); text3 == "" {
 			row["uuid"] = newUUID()
 		}
 		if err := db.Table("user_api_access_token").Create(row).Error; err != nil {
-			respondErr(r.c, "创建失败: "+err.Error())
+			respondErr(actionRequest2.c, "创建失败: "+err.Error())
 			return true
 		}
-		respondOK(r.c, row)
+		respondOK(actionRequest2.c, row)
 		return true
 	case "DelAccessToken":
-		deleteTable(r, "user_api_access_token")
+		deleteTable(actionRequest2, "user_api_access_token")
 		return true
 	}
 	return false
@@ -1029,92 +1029,92 @@ func handleUser(r *actionRequest) bool {
 
 // ---------- Project ----------
 
-func handleProject(r *actionRequest) {
-	switch r.action {
+func handleProject(actionRequest2 *actionRequest) {
+	switch actionRequest2.action {
 	case "ProjectList":
 		rows := make([]map[string]interface{}, 0)
-		q := r.db().Table("project_lists")
-		if hasColumn(r.db(), "project_lists", "deleted_at") {
-			q = q.Where("deleted_at IS NULL")
+		value := actionRequest2.db().Table("project_lists")
+		if hasColumn(actionRequest2.db(), "project_lists", "deleted_at") {
+			value = value.Where("deleted_at IS NULL")
 		}
-		_ = q.Order("id ASC").Find(&rows).Error
+		_ = value.Order("id ASC").Find(&rows).Error
 		out := make([]map[string]interface{}, 0, len(rows))
 		for _, row := range rows {
 			uuid := fmt.Sprint(row["uuid"])
 			devCount := int64(0)
 			appCount := int64(0)
-			if hasColumn(r.db(), "monitor_list", "project_uuid") {
-				r.db().Table("monitor_list").Where("project_uuid = ? AND deleted_at IS NULL", uuid).Count(&devCount)
+			if hasColumn(actionRequest2.db(), "monitor_list", "project_uuid") {
+				actionRequest2.db().Table("monitor_list").Where("project_uuid = ? AND deleted_at IS NULL", uuid).Count(&devCount)
 			}
-			if hasColumn(r.db(), "display_models", "project_uuid") {
-				r.db().Table("display_models").Where("project_uuid = ? AND deleted_at IS NULL", uuid).Count(&appCount)
+			if hasColumn(actionRequest2.db(), "display_models", "project_uuid") {
+				actionRequest2.db().Table("display_models").Where("project_uuid = ? AND deleted_at IS NULL", uuid).Count(&appCount)
 			}
 			out = append(out, map[string]interface{}{"ProjectInfo": row, "DeviceCount": devCount, "DeviceOffCount": 0, "AppCount": appCount})
 		}
-		respondJSON(r.c, http.StatusOK, map[string]interface{}{"code": 0, "list": out, "msg": "成功"})
+		respondJSON(actionRequest2.c, http.StatusOK, map[string]interface{}{"code": 0, "list": out, "msg": "成功"})
 	case "ProjectAdd":
-		createTable(r, "project_lists")
+		createTable(actionRequest2, "project_lists")
 	case "ProjectEdit":
-		updateTable(r, "project_lists")
+		updateTable(actionRequest2, "project_lists")
 	case "ProjectDel":
-		deleteTable(r, "project_lists")
+		deleteTable(actionRequest2, "project_lists")
 	case "ExportProject":
-		exportProjectZip(r)
+		exportProjectZip(actionRequest2)
 	case "ImportProject":
-		importProjectZip(r)
+		importProjectZip(actionRequest2)
 	default:
-		handleGenericAction(r)
+		handleGenericAction(actionRequest2)
 	}
 }
 
-func exportProjectZip(r *actionRequest) {
-	db := r.db()
-	puid := r.str("uuid", "project_uuid", "projectUuid", "id")
+func exportProjectZip(actionRequest2 *actionRequest) {
+	db := actionRequest2.db()
+	puid := actionRequest2.str("uuid", "project_uuid", "projectUuid", "id")
 	if db == nil || puid == "" {
-		respondErr(r.c, "缺少项目标识")
+		respondErr(actionRequest2.c, "缺少项目标识")
 		return
 	}
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
 	tables := []string{"project_lists", "project_menu_config", "project_user", "project_video_list", "monitor_list", "devices_model", "devices_support_list", "custom_data", "alarm_trigger", "alarm_notice", "report_query_scheme", "report_templete", "sql_report_templete", "task_plan_list", "ism_script", "data_recipe", "flow_definition", "display_models", "system_data_templete", "system_data_interface"}
-	for _, t := range tables {
-		if !hasColumn(db, t, "id") {
+	for _, value := range tables {
+		if !hasColumn(db, value, "id") {
 			continue
 		}
 		rows := make([]map[string]interface{}, 0)
-		q := db.Table(t)
-		if hasColumn(db, t, "project_uuid") {
-			q = q.Where("project_uuid = ?", puid)
-		} else if t == "project_lists" {
-			q = q.Where("uuid = ?", puid)
+		value2 := db.Table(value)
+		if hasColumn(db, value, "project_uuid") {
+			value2 = value2.Where("project_uuid = ?", puid)
+		} else if value == "project_lists" {
+			value2 = value2.Where("uuid = ?", puid)
 		} else {
 			continue
 		}
-		if hasColumn(db, t, "deleted_at") {
-			q = q.Where("deleted_at IS NULL")
+		if hasColumn(db, value, "deleted_at") {
+			value2 = value2.Where("deleted_at IS NULL")
 		}
-		_ = q.Find(&rows).Error
-		f, _ := zw.Create(t + ".json")
-		b, _ := json.MarshalIndent(rows, "", "  ")
-		_, _ = f.Write(b)
+		_ = value2.Find(&rows).Error
+		value3, _ := zw.Create(value + ".json")
+		payload, _ := json.MarshalIndent(rows, "", "  ")
+		_, _ = value3.Write(payload)
 	}
 	_ = zw.Close()
-	r.c.Ctx.Output.Header("Content-Type", "application/zip")
-	r.c.Ctx.Output.Header("Content-Disposition", `attachment; filename="project_`+puid+`.zip"`)
-	_, _ = r.c.Ctx.ResponseWriter.Write(buf.Bytes())
-	r.c.Ctx.ResponseWriter.Started = true
+	actionRequest2.c.Ctx.Output.Header("Content-Type", "application/zip")
+	actionRequest2.c.Ctx.Output.Header("Content-Disposition", `attachment; filename="project_`+puid+`.zip"`)
+	_, _ = actionRequest2.c.Ctx.ResponseWriter.Write(buf.Bytes())
+	actionRequest2.c.Ctx.ResponseWriter.Started = true
 }
 
-func importProjectZip(r *actionRequest) {
-	file, header, err := r.c.GetFile("file")
+func importProjectZip(actionRequest2 *actionRequest) {
+	file, header, err := actionRequest2.c.GetFile("file")
 	if err != nil {
-		respondErr(r.c, "未找到项目包文件")
+		respondErr(actionRequest2.c, "未找到项目包文件")
 		return
 	}
 	defer file.Close()
 	tmp, err := os.CreateTemp("", "ism-project-*.zip")
 	if err != nil {
-		respondErr(r.c, err.Error())
+		respondErr(actionRequest2.c, err.Error())
 		return
 	}
 	defer os.Remove(tmp.Name())
@@ -1123,20 +1123,20 @@ func importProjectZip(r *actionRequest) {
 	_, _ = tmp.Seek(0, io.SeekStart)
 	zr, err := zip.NewReader(tmp, info.Size())
 	if err != nil {
-		respondErr(r.c, "项目包格式非法: "+err.Error())
+		respondErr(actionRequest2.c, "项目包格式非法: "+err.Error())
 		return
 	}
-	db := r.db()
+	db := actionRequest2.db()
 	imported := 0
-	for _, f := range zr.File {
-		if !strings.HasSuffix(f.Name, ".json") {
+	for _, value := range zr.File {
+		if !strings.HasSuffix(value.Name, ".json") {
 			continue
 		}
-		table := strings.TrimSuffix(filepath.Base(f.Name), ".json")
+		table := strings.TrimSuffix(filepath.Base(value.Name), ".json")
 		if !hasColumn(db, table, "id") {
 			continue
 		}
-		rc, err := f.Open()
+		rc, err := value.Open()
 		if err != nil {
 			continue
 		}
@@ -1158,35 +1158,35 @@ func importProjectZip(r *actionRequest) {
 			imported++
 		}
 	}
-	respondOK(r.c, map[string]interface{}{"imported": imported, "file": header.Filename})
+	respondOK(actionRequest2.c, map[string]interface{}{"imported": imported, "file": header.Filename})
 }
 
 // ---------- DeviceLibrary ----------
 
-func handleDeviceLibrary(r *actionRequest) {
-	db := r.db()
-	switch r.action {
+func handleDeviceLibrary(actionRequest2 *actionRequest) {
+	db := actionRequest2.db()
+	switch actionRequest2.action {
 	case "GetSupportDeviceType":
 		rows := make([]map[string]interface{}, 0)
-		q := db.Table("devices_support_list")
+		value2 := db.Table("devices_support_list")
 		if hasColumn(db, "devices_support_list", "deleted_at") {
-			q = q.Where("deleted_at IS NULL")
+			value2 = value2.Where("deleted_at IS NULL")
 		}
-		_ = q.Order("id ASC").Find(&rows).Error
+		_ = value2.Order("id ASC").Find(&rows).Error
 		// 原契约：{"list":[...]} 无 code/msg 包装
-		respondJSON(r.c, http.StatusOK, map[string]interface{}{"list": rows})
+		respondJSON(actionRequest2.c, http.StatusOK, map[string]interface{}{"list": rows})
 	case "MonitorTree":
 		rows := make([]map[string]interface{}, 0)
 		_ = db.Table("monitor_list").Where("deleted_at IS NULL").Order("id ASC").Find(&rows).Error
-		respondOK(r.c, buildMonitorTree(rows))
+		respondOK(actionRequest2.c, buildMonitorTree(rows))
 	case "AddDeviceOrZone":
-		createTable(r, "monitor_list")
+		createTable(actionRequest2, "monitor_list")
 	case "EditDeviceOrZone":
-		updateTable(r, "monitor_list")
+		updateTable(actionRequest2, "monitor_list")
 	case "CopyDevice":
-		_, row, ok := queryRow(r, "monitor_list")
+		_, row, ok := queryRow(actionRequest2, "monitor_list")
 		if !ok {
-			respondErr(r.c, "设备不存在")
+			respondErr(actionRequest2.c, "设备不存在")
 			return
 		}
 		delete(row, "id")
@@ -1201,24 +1201,24 @@ func handleDeviceLibrary(r *actionRequest) {
 			row["updated_at"] = time.Now()
 		}
 		if err := db.Table("monitor_list").Create(row).Error; err != nil {
-			respondErr(r.c, err.Error())
+			respondErr(actionRequest2.c, err.Error())
 			return
 		}
-		respondOK(r.c, row)
+		respondOK(actionRequest2.c, row)
 	case "DelDeviceOrZone":
-		deleteTable(r, "monitor_list")
+		deleteTable(actionRequest2, "monitor_list")
 	case "DelAllDevice":
-		p := r.projectUUID()
-		q := db.Table("monitor_list")
-		if p != "" && hasColumn(db, "monitor_list", "project_uuid") {
-			q = q.Where("project_uuid = ?", p)
+		value3 := actionRequest2.projectUUID()
+		value4 := db.Table("monitor_list")
+		if value3 != "" && hasColumn(db, "monitor_list", "project_uuid") {
+			value4 = value4.Where("project_uuid = ?", value3)
 		}
-		tx := q.Update("deleted_at", time.Now())
-		respondOK(r.c, map[string]interface{}{"deleted": tx.RowsAffected})
+		tx := value4.Update("deleted_at", time.Now())
+		respondOK(actionRequest2.c, map[string]interface{}{"deleted": tx.RowsAffected})
 	case "Ping":
-		host := r.str("ip", "host", "address", "addr")
+		host := actionRequest2.str("ip", "host", "address", "addr")
 		if host == "" {
-			respondErr(r.c, "缺少目标地址")
+			respondErr(actionRequest2.c, "缺少目标地址")
 			return
 		}
 		if !strings.Contains(host, ":") {
@@ -1227,65 +1227,65 @@ func handleDeviceLibrary(r *actionRequest) {
 		start := time.Now()
 		conn, err := net.DialTimeout("tcp", host, 2*time.Second)
 		if err != nil {
-			respondOK(r.c, map[string]interface{}{"reachable": false, "latency_ms": 0, "error": err.Error()})
+			respondOK(actionRequest2.c, map[string]interface{}{"reachable": false, "latency_ms": 0, "error": err.Error()})
 			return
 		}
 		_ = conn.Close()
-		respondOK(r.c, map[string]interface{}{"reachable": true, "latency_ms": time.Since(start).Milliseconds()})
+		respondOK(actionRequest2.c, map[string]interface{}{"reachable": true, "latency_ms": time.Since(start).Milliseconds()})
 	case "GetRealData", "GetRealDataByUuid", "GetRealDataByName":
-		uuid := r.str("uuid", "device_uuid", "deviceUuid", "name", "device_name")
+		uuid := actionRequest2.str("uuid", "device_uuid", "deviceUuid", "name", "device_name")
 		all := common.RealDataSnapshot()
 		matched := []map[string]interface{}{}
-		for key, p := range all {
-			if uuid == "" || strings.Contains(key, uuid) || strings.Contains(p.Device, uuid) {
-				devName := p.Device
+		for key, value5 := range all {
+			if uuid == "" || strings.Contains(key, uuid) || strings.Contains(value5.Device, uuid) {
+				devName := value5.Device
 				var drow map[string]interface{}
-				_ = r.db().Table("devices").Select("name").Where("uuid = ?", p.Device).Take(&drow).Error
+				_ = actionRequest2.db().Table("devices").Select("name").Where("uuid = ?", value5.Device).Take(&drow).Error
 				if len(drow) > 0 {
 					devName = fmt.Sprint(drow["name"])
 				}
 				matched = append(matched, map[string]interface{}{
-					"key": key, "node_id": key, "device_uuid": p.Device, "device_name": devName,
-					"name": key, "value": p.Value, "quality": p.Quality, "timestamp": p.TS,
+					"key": key, "node_id": key, "device_uuid": value5.Device, "device_name": devName,
+					"name": key, "value": value5.Value, "quality": value5.Quality, "timestamp": value5.TS,
 				})
 			}
 		}
-		respondOK(r.c, map[string]interface{}{"items": matched, "list": matched, "total": len(matched)})
+		respondOK(actionRequest2.c, map[string]interface{}{"items": matched, "list": matched, "total": len(matched)})
 	case "SetRealData":
-		node := r.str("nodeid", "node_id", "nodeId", "key", "uuid")
-		value := r.str("value", "val", "data")
+		node := actionRequest2.str("nodeid", "node_id", "nodeId", "key", "uuid")
+		value := actionRequest2.str("value", "val", "data")
 		if node == "" {
-			respondErr(r.c, "缺少点位标识")
+			respondErr(actionRequest2.c, "缺少点位标识")
 			return
 		}
 		if err := setScriptRealtimeValue(node, value); err != nil {
-			respondErr(r.c, err.Error())
+			respondErr(actionRequest2.c, err.Error())
 			return
 		}
-		respondOK(r.c, map[string]interface{}{"node_id": node, "value": value})
+		respondOK(actionRequest2.c, map[string]interface{}{"node_id": node, "value": value})
 	case "SetDeviceStartOrStop":
-		uuid := r.str("uuid", "device_uuid", "deviceUuid")
-		enabled := boolOf(r.val("enable", "enabled", "start", "status"))
+		uuid := actionRequest2.str("uuid", "device_uuid", "deviceUuid")
+		enabled := boolOf(actionRequest2.val("enable", "enabled", "start", "status"))
 		if uuid == "" {
-			respondErr(r.c, "缺少设备标识")
+			respondErr(actionRequest2.c, "缺少设备标识")
 			return
 		}
-		for _, t := range []string{"monitor_list", "devices_model"} {
-			if hasColumn(db, t, "uuid") {
-				cols := tableColumns(db, t)
+		for _, value6 := range []string{"monitor_list", "devices_model"} {
+			if hasColumn(db, value6, "uuid") {
+				cols := tableColumns(db, value6)
 				for _, cand := range []string{"is_enable", "is_start", "enable", "status"} {
 					if _, ok := cols[cand]; ok {
-						_ = db.Table(t).Where("uuid = ?", uuid).Update(cand, enabled).Error
+						_ = db.Table(value6).Where("uuid = ?", uuid).Update(cand, enabled).Error
 						break
 					}
 				}
 			}
 		}
-		respondOK(r.c, map[string]interface{}{"uuid": uuid, "enabled": enabled})
+		respondOK(actionRequest2.c, map[string]interface{}{"uuid": uuid, "enabled": enabled})
 	case "GetDataModelData", "GetDeviceModelDataList":
-		listTable(r, "devices_model", nil)
+		listTable(actionRequest2, "devices_model", nil)
 	default:
-		listTable(r, "monitor_list", nil)
+		listTable(actionRequest2, "monitor_list", nil)
 	}
 }
 
@@ -1294,9 +1294,9 @@ func buildMonitorTree(rows []map[string]interface{}) []map[string]interface{} {
 	ids := map[string]bool{}
 	for _, row := range rows {
 		id := ""
-		for _, k := range []string{"uuid", "id"} {
-			if v, ok := row[k]; ok && v != nil {
-				id = fmt.Sprint(v)
+		for _, value := range []string{"uuid", "id"} {
+			if item, ok := row[value]; ok && item != nil {
+				id = fmt.Sprint(item)
 				break
 			}
 		}
@@ -1305,9 +1305,9 @@ func buildMonitorTree(rows []map[string]interface{}) []map[string]interface{} {
 	}
 	for _, row := range rows {
 		parent := ""
-		for _, k := range []string{"parent_uuid", "parent_id", "puid", "zone_uuid"} {
-			if v, ok := row[k]; ok && v != nil {
-				parent = fmt.Sprint(v)
+		for _, value2 := range []string{"parent_uuid", "parent_id", "puid", "zone_uuid"} {
+			if item2, ok := row[value2]; ok && item2 != nil {
+				parent = fmt.Sprint(item2)
 			}
 		}
 		if parent == "" || !ids[parent] {
@@ -1317,13 +1317,13 @@ func buildMonitorTree(rows []map[string]interface{}) []map[string]interface{} {
 	}
 	var attach func(nodes []map[string]interface{}) []map[string]interface{}
 	attach = func(nodes []map[string]interface{}) []map[string]interface{} {
-		for _, n := range nodes {
-			id := fmt.Sprint(n["_id"])
+		for _, value3 := range nodes {
+			id := fmt.Sprint(value3["_id"])
 			children := attach(byParent[id])
 			if len(children) > 0 {
-				n["children"] = children
+				value3["children"] = children
 			} else {
-				n["children"] = []map[string]interface{}{}
+				value3["children"] = []map[string]interface{}{}
 			}
 		}
 		return nodes
@@ -1337,37 +1337,37 @@ func buildMonitorTree(rows []map[string]interface{}) []map[string]interface{} {
 
 // ---------- Alarm / AlarmNotice ----------
 
-func handleAlarm(r *actionRequest) {
-	db := r.db()
-	switch r.action {
+func handleAlarm(actionRequest2 *actionRequest) {
+	db := actionRequest2.db()
+	switch actionRequest2.action {
 	case "GetCurrentAlarmList":
 		rows := make([]map[string]interface{}, 0)
-		q := db.Table("devices_alarm_list").Where("deleted_at IS NULL")
-		if p := r.projectUUID(); p != "" && hasColumn(db, "devices_alarm_list", "project_uuid") {
-			q = q.Where("project_uuid = ?", p)
+		value := db.Table("devices_alarm_list").Where("deleted_at IS NULL")
+		if value2 := actionRequest2.projectUUID(); value2 != "" && hasColumn(db, "devices_alarm_list", "project_uuid") {
+			value = value.Where("project_uuid = ?", value2)
 		}
-		if r.str("status") != "" && hasColumn(db, "devices_alarm_list", "status") {
-			q = q.Where("status = ?", r.str("status"))
+		if actionRequest2.str("status") != "" && hasColumn(db, "devices_alarm_list", "status") {
+			value = value.Where("status = ?", actionRequest2.str("status"))
 		}
-		_ = q.Order("created_at DESC").Limit(r.intVal(200, "page_size", "limit")).Find(&rows).Error
-		respondList(r.c, rows, int64(len(rows)))
+		_ = value.Order("created_at DESC").Limit(actionRequest2.intVal(200, "page_size", "limit")).Find(&rows).Error
+		respondList(actionRequest2.c, rows, int64(len(rows)))
 	case "GetCurrentShieldAlarmList":
 		rows := make([]map[string]interface{}, 0)
-		q := db.Table("devices_alarm_list").Where("deleted_at IS NULL")
+		value3 := db.Table("devices_alarm_list").Where("deleted_at IS NULL")
 		cols := tableColumns(db, "devices_alarm_list")
-		for _, k := range []string{"is_shield", "is_shielded", "shield"} {
-			if _, ok := cols[k]; ok {
-				q = q.Where(k + " = 1")
+		for _, value4 := range []string{"is_shield", "is_shielded", "shield"} {
+			if _, ok := cols[value4]; ok {
+				value3 = value3.Where(value4 + " = 1")
 				break
 			}
 		}
-		_ = q.Order("created_at DESC").Limit(200).Find(&rows).Error
-		respondList(r.c, rows, int64(len(rows)))
+		_ = value3.Order("created_at DESC").Limit(200).Find(&rows).Error
+		respondList(actionRequest2.c, rows, int64(len(rows)))
 	case "AlarmOpt":
-		uuid := r.str("uuid", "alarm_uuid", "id")
-		opt := strings.ToLower(r.str("opt", "operation", "type", "action"))
+		uuid := actionRequest2.str("uuid", "alarm_uuid", "id")
+		opt := strings.ToLower(actionRequest2.str("opt", "operation", "type", "action"))
 		if uuid == "" {
-			respondErr(r.c, "缺少报警标识")
+			respondErr(actionRequest2.c, "缺少报警标识")
 			return
 		}
 		upd := map[string]interface{}{}
@@ -1393,105 +1393,105 @@ func handleAlarm(r *actionRequest) {
 			upd["updated_at"] = time.Now()
 		}
 		if err := db.Table("devices_alarm_list").Where("uuid = ? OR id = ?", uuid, uuid).Updates(upd).Error; err != nil {
-			respondErr(r.c, err.Error())
+			respondErr(actionRequest2.c, err.Error())
 			return
 		}
-		respondOK(r.c, map[string]interface{}{"uuid": uuid, "updated": upd})
+		respondOK(actionRequest2.c, map[string]interface{}{"uuid": uuid, "updated": upd})
 	case "GetAlarmTriggerList":
-		listTable(r, "alarm_trigger", nil)
+		listTable(actionRequest2, "alarm_trigger", nil)
 	case "AlarmTriggerAdd":
-		createTable(r, "alarm_trigger")
+		createTable(actionRequest2, "alarm_trigger")
 	case "AlarmTriggerEdit":
-		updateTable(r, "alarm_trigger")
+		updateTable(actionRequest2, "alarm_trigger")
 	case "AlarmTriggerDel":
-		deleteTable(r, "alarm_trigger")
+		deleteTable(actionRequest2, "alarm_trigger")
 	default:
-		handleGenericAction(r)
+		handleGenericAction(actionRequest2)
 	}
 }
 
-func handleAlarmNotice(r *actionRequest) {
-	db := r.db()
-	switch r.action {
+func handleAlarmNotice(actionRequest2 *actionRequest) {
+	db := actionRequest2.db()
+	switch actionRequest2.action {
 	case "GetAlarmNoticeParams":
 		row := map[string]interface{}{}
 		err := db.Table("alarm_notice").Where("deleted_at IS NULL").First(&row).Error
 		if err != nil {
-			if b, e := os.ReadFile(filepath.Join("conf", "alarm_notice.json")); e == nil {
-				_ = json.Unmarshal(b, &row)
+			if content, content2 := os.ReadFile(filepath.Join("conf", "alarm_notice.json")); content2 == nil {
+				_ = json.Unmarshal(content, &row)
 			}
 		}
-		respondOK(r.c, row)
+		respondOK(actionRequest2.c, row)
 	case "UpdateAlarmNoticeParams":
-		row := sanitizeRow(r, "alarm_notice", r.params, false)
+		row := sanitizeRow(actionRequest2, "alarm_notice", actionRequest2.params, false)
 		delete(row, "id")
 		if len(row) == 0 {
-			respondErr(r.c, "无有效字段")
+			respondErr(actionRequest2.c, "无有效字段")
 			return
 		}
 		var cnt int64
 		db.Table("alarm_notice").Count(&cnt)
 		if cnt == 0 {
-			cr := sanitizeRow(r, "alarm_notice", r.params, true)
-			if s, _ := cr["uuid"].(string); s == "" {
+			cr := sanitizeRow(actionRequest2, "alarm_notice", actionRequest2.params, true)
+			if text, _ := cr["uuid"].(string); text == "" {
 				cr["uuid"] = newUUID()
 			}
 			if hasColumn(db, "alarm_notice", "params") {
 				if _, ok := cr["params"]; !ok {
-					b, _ := json.Marshal(r.params)
-					cr["params"] = string(b)
+					payload, _ := json.Marshal(actionRequest2.params)
+					cr["params"] = string(payload)
 				}
 			}
 			if err := db.Table("alarm_notice").Create(cr).Error; err != nil {
-				respondErr(r.c, err.Error())
+				respondErr(actionRequest2.c, err.Error())
 				return
 			}
-			respondOK(r.c, cr)
+			respondOK(actionRequest2.c, cr)
 			return
 		}
 		if err := db.Table("alarm_notice").Where("deleted_at IS NULL").Updates(row).Error; err != nil {
-			respondErr(r.c, err.Error())
+			respondErr(actionRequest2.c, err.Error())
 			return
 		}
-		b, _ := json.MarshalIndent(r.params, "", "  ")
+		payload2, _ := json.MarshalIndent(actionRequest2.params, "", "  ")
 		_ = os.MkdirAll("conf", 0o755)
-		_ = os.WriteFile(filepath.Join("conf", "alarm_notice.json"), b, 0o644)
-		respondOK(r.c, row)
+		_ = os.WriteFile(filepath.Join("conf", "alarm_notice.json"), payload2, 0o644)
+		respondOK(actionRequest2.c, row)
 	case "TestSend":
-		channel := r.str("channel", "type", "notice_type")
-		recipient := r.str("to", "recipient", "target", "email", "phone")
+		channel := actionRequest2.str("channel", "type", "notice_type")
+		recipient := actionRequest2.str("to", "recipient", "target", "email", "phone")
 		if channel == "" {
 			channel = "email"
 		}
 		if recipient == "" {
-			respondErr(r.c, "缺少测试接收方")
+			respondErr(actionRequest2.c, "缺少测试接收方")
 			return
 		}
 		record := models.RuntimeLogEvent{Level: "info", Module: "alarm_notice", Message: "发送测试通知 channel=" + channel + " to=" + recipient, CreatedAt: time.Now()}
 		_ = db.Create(&record).Error
-		respondOK(r.c, map[string]interface{}{"queued": true, "channel": channel, "to": recipient})
+		respondOK(actionRequest2.c, map[string]interface{}{"queued": true, "channel": channel, "to": recipient})
 	default:
-		handleGenericAction(r)
+		handleGenericAction(actionRequest2)
 	}
 }
 
 // ---------- 协议模型/数据通用 ----------
 
-func handleProtocolCRUD(r *actionRequest, table string) {
-	a := r.action
+func handleProtocolCRUD(actionRequest2 *actionRequest, table string) {
+	action2 := actionRequest2.action
 	switch {
-	case strings.Contains(a, "List"):
-		listTable(r, table, nil)
-	case strings.HasPrefix(a, "Add"):
-		createTable(r, table)
-	case strings.HasPrefix(a, "Edit"):
-		updateTable(r, table)
-	case strings.HasPrefix(a, "Del"):
-		deleteTable(r, table)
-	case strings.HasPrefix(a, "Import"):
-		importProtocolData(r, table)
+	case strings.Contains(action2, "List"):
+		listTable(actionRequest2, table, nil)
+	case strings.HasPrefix(action2, "Add"):
+		createTable(actionRequest2, table)
+	case strings.HasPrefix(action2, "Edit"):
+		updateTable(actionRequest2, table)
+	case strings.HasPrefix(action2, "Del"):
+		deleteTable(actionRequest2, table)
+	case strings.HasPrefix(action2, "Import"):
+		importProtocolData(actionRequest2, table)
 	default:
-		handleGenericAction(r)
+		handleGenericAction(actionRequest2)
 	}
 }
 
@@ -1499,50 +1499,50 @@ func handleProtocolCRUD(r *actionRequest, table string) {
 // 支持两种载荷：JSON 数组直接入库，或 CSV 文件（file/content 字段）经
 // readFinsImport 解析后再入库。依据：models.ImportFinsModelData 提供事务化
 // 整表覆盖写入与失效实时数据清理。
-func importProtocolData(r *actionRequest, table string) {
+func importProtocolData(actionRequest2 *actionRequest, table string) {
 	if table != "fins_devices_data_model" {
-		respondErr(r.c, "该协议暂不支持点表导入")
+		respondErr(actionRequest2.c, "该协议暂不支持点表导入")
 		return
 	}
-	muid := r.str("muid", "model_uuid", "uuid")
+	muid := actionRequest2.str("muid", "model_uuid", "uuid")
 	// 原程序在解析项目 ID 阶段即前置拒绝：缺少或无效的项目 ID 返回业务码 1010
-	// （与 /GetFinsDataList、/GetCOMLIDataList 同族守卫，见 compat_templates.go）。
+	// （与 /GetFinsDataList、/GetCOMLIDataList 同族守卫，见 response_templates.go）。
 	// 判定口径为「点表模型必须归属于请求项目」，实测原程序对任意 muid/project 组合
 	// 均返回 1010（模型在目标项目下不存在）。
-	if muid == "" || r.projectUUID() == "" || !finsModelBelongsToProject(muid, r.projectUUID()) {
-		respondErrCode(r.c, code1010ProjectID, "缺少或无效的项目ID")
+	if muid == "" || actionRequest2.projectUUID() == "" || !finsModelBelongsToProject(muid, actionRequest2.projectUUID()) {
+		respondErrCode(actionRequest2.c, code1010ProjectID, "缺少或无效的项目ID")
 		return
 	}
-	auth := finsPackageRealDataAuth(r.str("auth", "device_auth"))
+	auth := finsPackageRealDataAuth(actionRequest2.str("auth", "device_auth"))
 
 	// CSV 载荷：优先取上传文件，其次取 content 字段
 	var list []*models.FinsDevicesDataModel
 	var warnings []string
-	if csvBody, ok := finsImportPayload(r); ok {
+	if csvBody, ok := finsImportPayload(actionRequest2); ok {
 		list, warnings = readFinsImport(csvBody, auth, muid)
 		if len(list) == 0 {
-			respondErr(r.c, finsMessage(0, append(warnings, "导入文件无有效点位")))
+			respondErr(actionRequest2.c, finsMessage(0, append(warnings, "导入文件无有效点位")))
 			return
 		}
 	} else {
-		if err := json.Unmarshal(r.c.Ctx.Input.RequestBody, &list); err != nil || len(list) == 0 {
-			respondErr(r.c, "导入数据格式无效")
+		if err := json.Unmarshal(actionRequest2.c.Ctx.Input.RequestBody, &list); err != nil || len(list) == 0 {
+			respondErr(actionRequest2.c, "导入数据格式无效")
 			return
 		}
 	}
 
-	for _, d := range list {
-		if err := validateFinsPackageRealData(d); err != nil {
-			respondErr(r.c, err.Error())
+	for _, value := range list {
+		if err := validateFinsPackageRealData(value); err != nil {
+			respondErr(actionRequest2.c, err.Error())
 			return
 		}
 	}
 
 	if err := models.ImportFinsModelData(muid, list); err != nil {
-		respondErr(r.c, err.Error())
+		respondErr(actionRequest2.c, err.Error())
 		return
 	}
-	respondOK(r.c, map[string]interface{}{
+	respondOK(actionRequest2.c, map[string]interface{}{
 		"imported": len(list), "muid": muid,
 		"warnings": warnings, "message": finsMessage(len(list), warnings),
 	})
@@ -1556,68 +1556,68 @@ func finsModelBelongsToProject(muid, projectUUID string) bool {
 	if db == nil {
 		return false
 	}
-	var n int64
-	db.Table("fins_devices_data_model").Where("uuid = ?", muid).Count(&n)
-	return n > 0
+	var count int64
+	db.Table("fins_devices_data_model").Where("uuid = ?", muid).Count(&count)
+	return count > 0
 }
 
 // finsImportPayload 从请求中提取 CSV 导入载荷：优先 multipart 上传的 file 字段，
 // 其次 content / data 表单字段，最后回退到请求体本身。
-func finsImportPayload(r *actionRequest) ([]byte, bool) {
-	if f, _, err := r.c.GetFile("file"); err == nil {
-		defer f.Close()
-		if b, err := io.ReadAll(f); err == nil && len(bytes.TrimSpace(b)) > 0 {
-			return b, true
+func finsImportPayload(actionRequest2 *actionRequest) ([]byte, bool) {
+	if value, _, err := actionRequest2.c.GetFile("file"); err == nil {
+		defer value.Close()
+		if value2, err := io.ReadAll(value); err == nil && len(bytes.TrimSpace(value2)) > 0 {
+			return value2, true
 		}
 	}
-	for _, k := range []string{"content", "data", "csv", "file_content"} {
-		if v := strings.TrimSpace(r.str(k)); v != "" {
-			return []byte(v), true
+	for _, value3 := range []string{"content", "data", "csv", "file_content"} {
+		if text := strings.TrimSpace(actionRequest2.str(value3)); text != "" {
+			return []byte(text), true
 		}
 	}
-	if b := r.c.Ctx.Input.RequestBody; len(bytes.TrimSpace(b)) > 0 && looksLikeCSV(b) {
-		return b, true
+	if requestBody := actionRequest2.c.Ctx.Input.RequestBody; len(bytes.TrimSpace(requestBody)) > 0 && looksLikeCSV(requestBody) {
+		return requestBody, true
 	}
 	return nil, false
 }
 
 // looksLikeCSV 判断请求体是否为 CSV 文本（含换行的逗号分隔文本视为 CSV）。
-func looksLikeCSV(b []byte) bool {
-	s := strings.TrimSpace(string(b))
-	if strings.HasPrefix(s, "[") || strings.HasPrefix(s, "{") {
+func looksLikeCSV(payload []byte) bool {
+	text := strings.TrimSpace(string(payload))
+	if strings.HasPrefix(text, "[") || strings.HasPrefix(text, "{") {
 		return false
 	}
-	return strings.Contains(s, "\n") && strings.Contains(s, ",")
+	return strings.Contains(text, "\n") && strings.Contains(text, ",")
 }
 
-func handleDeviceRestFul(r *actionRequest) {
-	switch r.action {
+func handleDeviceRestFul(actionRequest2 *actionRequest) {
+	switch actionRequest2.action {
 	case "PushDeviceData":
 		body := map[string]interface{}{}
-		_ = json.Unmarshal(r.c.Ctx.Input.RequestBody, &body)
+		_ = json.Unmarshal(actionRequest2.c.Ctx.Input.RequestBody, &body)
 		node := fmt.Sprint(body["nodeid"])
 		if node == "" || node == "<nil>" {
 			node = fmt.Sprint(body["node"])
 		}
 		val := fmt.Sprint(body["value"])
 		if node == "" || node == "<nil>" {
-			respondErr(r.c, "缺少 nodeid")
+			respondErr(actionRequest2.c, "缺少 nodeid")
 			return
 		}
 		if err := setScriptRealtimeValue(node, val); err != nil {
-			respondErr(r.c, err.Error())
+			respondErr(actionRequest2.c, err.Error())
 			return
 		}
-		respondOK(r.c, map[string]interface{}{"nodeid": node, "value": val})
+		respondOK(actionRequest2.c, map[string]interface{}{"nodeid": node, "value": val})
 	case "AddRESTFulData", "AddRESTFulModel":
-		createTable(r, "rest_ful_data_model")
+		createTable(actionRequest2, "rest_ful_data_model")
 	case "EditRESTFulData", "EditRESTFulModel":
-		updateTable(r, "rest_ful_data_model")
+		updateTable(actionRequest2, "rest_ful_data_model")
 	case "DelRESTFulData", "DelRESTFulModel":
-		deleteTable(r, "rest_ful_data_model")
+		deleteTable(actionRequest2, "rest_ful_data_model")
 	case "RESTFulDataList", "RESTFulModelList":
-		listTable(r, "rest_ful_data_model", nil)
+		listTable(actionRequest2, "rest_ful_data_model", nil)
 	default:
-		handleGenericAction(r)
+		handleGenericAction(actionRequest2)
 	}
 }

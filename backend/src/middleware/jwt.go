@@ -43,11 +43,11 @@ func init() {
 // configuredJWTKey 返回 JWT 签名密钥：优先环境变量 JWT_KEY，其次 app.conf jwtkey，
 // 最后回退默认值（func1 为原始实现中的 ini 读取闭包，此处内联）。
 func configuredJWTKey() string {
-	if k := strings.TrimSpace(os.Getenv("JWT_KEY")); k != "" {
-		return k
+	if text := strings.TrimSpace(os.Getenv("JWT_KEY")); text != "" {
+		return text
 	}
-	if k := strings.TrimSpace(config.AppString("jwtkey", "")); k != "" {
-		return k
+	if text2 := strings.TrimSpace(config.AppString("jwtkey", "")); text2 != "" {
+		return text2
 	}
 	return "ism-jwt-default"
 }
@@ -79,16 +79,16 @@ func SetToken(username, uuid, role, projectUUID string, admin bool) (string, err
 // 同时兼容 Authorization: Bearer <jwt>、token 头与 access_token 查询参数。
 func JwtToken(ctx *bctx.Context) string {
 	for _, key := range []string{"authorization", "Authorization", "token"} {
-		if h := strings.TrimSpace(ctx.Request.Header.Get(key)); h != "" {
-			parts := strings.SplitN(h, " ", 2)
+		if text := strings.TrimSpace(ctx.Request.Header.Get(key)); text != "" {
+			parts := strings.SplitN(text, " ", 2)
 			if len(parts) == 2 && strings.EqualFold(parts[0], "Bearer") {
 				return strings.TrimSpace(parts[1])
 			}
-			return h
+			return text
 		}
 	}
-	if t := strings.TrimSpace(ctx.Input.Query("access_token")); t != "" {
-		return t
+	if text2 := strings.TrimSpace(ctx.Input.Query("access_token")); text2 != "" {
+		return text2
 	}
 	return ""
 }
@@ -117,10 +117,10 @@ func CheckToken(ctx *bctx.Context) {
 }
 
 // GetClaims 从请求上下文取出声明（可能为 nil）。
-func GetClaims(r *http.Request) *MyClaims {
-	if v := r.Context().Value(claimsKey); v != nil {
-		if c, ok := v.(*MyClaims); ok {
-			return c
+func GetClaims(request *http.Request) *MyClaims {
+	if value := request.Context().Value(claimsKey); value != nil {
+		if myClaims, ok := value.(*MyClaims); ok {
+			return myClaims
 		}
 	}
 	return nil
@@ -128,8 +128,8 @@ func GetClaims(r *http.Request) *MyClaims {
 
 // ParseToken 解析并校验 JWT。
 func ParseToken(tokenStr string) (*MyClaims, error) {
-	token, err := jwtgo.ParseWithClaims(tokenStr, &MyClaims{}, func(t *jwtgo.Token) (interface{}, error) {
-		if _, ok := t.Method.(*jwtgo.SigningMethodHMAC); !ok {
+	token, err := jwtgo.ParseWithClaims(tokenStr, &MyClaims{}, func(token2 *jwtgo.Token) (interface{}, error) {
+		if _, ok := token2.Method.(*jwtgo.SigningMethodHMAC); !ok {
 			return nil, errors.New("unexpected signing method")
 		}
 		return jwtKey, nil
@@ -147,56 +147,56 @@ func ParseToken(tokenStr string) (*MyClaims, error) {
 // ---- MyClaims 校验方法（对应符号逐一还原）----
 
 // Valid 实现 jwt.Claims 接口：逐项校验签发者/受众/过期/签发/生效时间。
-func (c *MyClaims) Valid() error {
+func (myClaims *MyClaims) Valid() error {
 	now := time.Now()
-	if err := c.VerifyIssuer(now); err != nil {
+	if err := myClaims.VerifyIssuer(now); err != nil {
 		return err
 	}
-	if err := c.VerifyAudience(now); err != nil {
+	if err := myClaims.VerifyAudience(now); err != nil {
 		return err
 	}
-	if err := c.VerifyExpiresAt(now); err != nil {
+	if err := myClaims.VerifyExpiresAt(now); err != nil {
 		return err
 	}
-	if err := c.VerifyIssuedAt(now); err != nil {
+	if err := myClaims.VerifyIssuedAt(now); err != nil {
 		return err
 	}
-	return c.VerifyNotBefore(now)
+	return myClaims.VerifyNotBefore(now)
 }
 
 // VerifyIssuer 校验签发者（缺失时跳过）。
-func (c *MyClaims) VerifyIssuer(_ time.Time) error {
-	if c.Issuer != "" && c.Issuer != "ISM" {
+func (myClaims *MyClaims) VerifyIssuer(_ time.Time) error {
+	if myClaims.Issuer != "" && myClaims.Issuer != "ISM" {
 		return errors.New("invalid issuer")
 	}
 	return nil
 }
 
 // VerifyAudience 校验受众（缺失时跳过）。
-func (c *MyClaims) VerifyAudience(_ time.Time) error { return nil }
+func (myClaims *MyClaims) VerifyAudience(_ time.Time) error { return nil }
 
 // VerifyExpiresAt 校验过期时间。
-func (c *MyClaims) VerifyExpiresAt(now time.Time) error {
-	if c.ExpiresAt == nil {
+func (myClaims *MyClaims) VerifyExpiresAt(now time.Time) error {
+	if myClaims.ExpiresAt == nil {
 		return errors.New("token has no expiration time")
 	}
-	if now.After(c.ExpiresAt.Time) {
+	if now.After(myClaims.ExpiresAt.Time) {
 		return jwtgo.ErrTokenExpired
 	}
 	return nil
 }
 
 // VerifyIssuedAt 校验签发时间不能显著晚于当前时间（允许 1 分钟时钟偏移）。
-func (c *MyClaims) VerifyIssuedAt(now time.Time) error {
-	if c.IssuedAt != nil && c.IssuedAt.Time.After(now.Add(time.Minute)) {
+func (myClaims *MyClaims) VerifyIssuedAt(now time.Time) error {
+	if myClaims.IssuedAt != nil && myClaims.IssuedAt.Time.After(now.Add(time.Minute)) {
 		return errors.New("token issued at is in the future")
 	}
 	return nil
 }
 
 // VerifyNotBefore 校验生效时间（允许 1 分钟时钟偏移）。
-func (c *MyClaims) VerifyNotBefore(now time.Time) error {
-	if c.NotBefore != nil && now.Before(c.NotBefore.Time.Add(-time.Minute)) {
+func (myClaims *MyClaims) VerifyNotBefore(now time.Time) error {
+	if myClaims.NotBefore != nil && now.Before(myClaims.NotBefore.Time.Add(-time.Minute)) {
 		return jwtgo.ErrTokenUsedBeforeIssued
 	}
 	return nil

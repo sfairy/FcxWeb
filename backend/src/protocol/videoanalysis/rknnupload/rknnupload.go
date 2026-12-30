@@ -38,32 +38,32 @@ func ExtractPackage(zipPath, destDir string) ([]string, error) {
 	}
 	var out []string
 	var total int64
-	for _, f := range zr.File {
-		if f.FileInfo().IsDir() {
+	for _, value := range zr.File {
+		if value.FileInfo().IsDir() {
 			continue
 		}
-		clean := filepath.Clean(f.Name)
+		clean := filepath.Clean(value.Name)
 		if filepath.IsAbs(clean) || strings.HasPrefix(clean, "..") {
-			return nil, fmt.Errorf("rknnupload: unsafe zip entry %q", f.Name)
+			return nil, fmt.Errorf("rknnupload: unsafe zip entry %q", value.Name)
 		}
 		target := filepath.Join(absDest, clean)
 		if !strings.HasPrefix(target, absDest+string(os.PathSeparator)) && target != absDest {
-			return nil, fmt.Errorf("rknnupload: unsafe zip entry %q", f.Name)
+			return nil, fmt.Errorf("rknnupload: unsafe zip entry %q", value.Name)
 		}
 		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
 			return nil, err
 		}
-		rc, err := f.Open()
+		rc, err := value.Open()
 		if err != nil {
 			return nil, err
 		}
 		remaining := maxExtractBytes - total
-		n, werr := WriteLimitedFile(target, rc, remaining, 0o644)
+		value2, werr := WriteLimitedFile(target, rc, remaining, 0o644)
 		_ = rc.Close()
 		if werr != nil {
 			return nil, werr
 		}
-		total += n
+		total += value2
 		out = append(out, clean)
 	}
 	return out, nil
@@ -101,13 +101,13 @@ func ParseClassNamesForm(form string) []string {
 	form = strings.Trim(form, "[]")
 	form = strings.ReplaceAll(form, "\"", "")
 	form = strings.ReplaceAll(form, "'", "")
-	fields := strings.FieldsFunc(form, func(r rune) bool {
-		return r == ',' || r == '\n' || r == ';' || r == '\r'
+	fields := strings.FieldsFunc(form, func(data rune) bool {
+		return data == ',' || data == '\n' || data == ';' || data == '\r'
 	})
 	out := make([]string, 0, len(fields))
-	for _, f := range fields {
-		if s := strings.TrimSpace(f); s != "" {
-			out = append(out, s)
+	for _, value := range fields {
+		if text := strings.TrimSpace(value); text != "" {
+			out = append(out, text)
 		}
 	}
 	return out
@@ -118,30 +118,30 @@ func ParseManifest(data []byte) (map[string]any, error) {
 	if len(data) == 0 {
 		return nil, errors.New("rknnupload: empty manifest")
 	}
-	var m map[string]any
-	if err := yaml.Unmarshal(data, &m); err != nil {
+	var mapping map[string]any
+	if err := yaml.Unmarshal(data, &mapping); err != nil {
 		return nil, err
 	}
-	if m == nil {
+	if mapping == nil {
 		return nil, errors.New("rknnupload: invalid manifest")
 	}
-	return m, nil
+	return mapping, nil
 }
 
 // WriteLimitedFile 从 r 读取最多 limit 字节写入 path，超出限制返回错误并清理不完整文件。
-func WriteLimitedFile(path string, r io.Reader, limit int64, perm os.FileMode) (int64, error) {
-	if r == nil {
+func WriteLimitedFile(path string, reader io.Reader, limit int64, perm os.FileMode) (int64, error) {
+	if reader == nil {
 		return 0, errors.New("rknnupload: nil reader")
 	}
 	if limit <= 0 {
 		return 0, errors.New("rknnupload: size limit exceeded")
 	}
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, perm)
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, perm)
 	if err != nil {
 		return 0, err
 	}
-	written, err := io.Copy(f, io.LimitReader(r, limit+1))
-	cerr := f.Close()
+	written, err := io.Copy(file, io.LimitReader(reader, limit+1))
+	cerr := file.Close()
 	if err != nil {
 		_ = os.Remove(path)
 		return written, err
@@ -158,32 +158,32 @@ func WriteLimitedFile(path string, r io.Reader, limit int64, perm os.FileMode) (
 }
 
 // anyToInts 将 any（切片/数组/字符串）转为整数切片。
-func anyToInts(v any) []int {
-	switch t := v.(type) {
+func anyToInts(value any) []int {
+	switch value2 := value.(type) {
 	case []int:
-		return append([]int(nil), t...)
+		return append([]int(nil), value2...)
 	case []any:
-		out := make([]int, 0, len(t))
-		for _, e := range t {
-			if n, ok := anyToInt(e); ok {
-				out = append(out, n)
+		out := make([]int, 0, len(value2))
+		for _, value3 := range value2 {
+			if value4, ok := anyToInt(value3); ok {
+				out = append(out, value4)
 			}
 		}
 		return out
 	case []string:
-		out := make([]int, 0, len(t))
-		for _, s := range t {
-			if n, err := strconv.Atoi(strings.TrimSpace(s)); err == nil {
-				out = append(out, n)
+		out := make([]int, 0, len(value2))
+		for _, value5 := range value2 {
+			if number, err := strconv.Atoi(strings.TrimSpace(value5)); err == nil {
+				out = append(out, number)
 			}
 		}
 		return out
 	case string:
-		parts := ParseClassNamesForm(t)
+		parts := ParseClassNamesForm(value2)
 		out := make([]int, 0, len(parts))
-		for _, p := range parts {
-			if n, err := strconv.Atoi(p); err == nil {
-				out = append(out, n)
+		for _, value6 := range parts {
+			if number2, err := strconv.Atoi(value6); err == nil {
+				out = append(out, number2)
 			}
 		}
 		return out
@@ -192,16 +192,16 @@ func anyToInts(v any) []int {
 	}
 }
 
-func anyToInt(v any) (int, bool) {
-	switch n := v.(type) {
+func anyToInt(value any) (int, bool) {
+	switch value2 := value.(type) {
 	case int:
-		return n, true
+		return value2, true
 	case int64:
-		return int(n), true
+		return int(value2), true
 	case float64:
-		return int(n), true
+		return int(value2), true
 	case string:
-		i, err := strconv.Atoi(strings.TrimSpace(n))
+		i, err := strconv.Atoi(strings.TrimSpace(value2))
 		return i, err == nil
 	default:
 		return 0, false
@@ -209,58 +209,58 @@ func anyToInt(v any) (int, bool) {
 }
 
 // anyToString 将 any 转为字符串（map/slice 使用 fmt.Sprint）。
-func anyToString(v any) string {
-	switch t := v.(type) {
+func anyToString(value any) string {
+	switch value2 := value.(type) {
 	case nil:
 		return ""
 	case string:
-		return t
+		return value2
 	case []byte:
-		return string(t)
+		return string(value2)
 	case fmt.Stringer:
-		return t.String()
+		return value2.String()
 	case int:
-		return strconv.Itoa(t)
+		return strconv.Itoa(value2)
 	case int64:
-		return strconv.FormatInt(t, 10)
+		return strconv.FormatInt(value2, 10)
 	case float64:
-		return strconv.FormatFloat(t, 'f', -1, 64)
+		return strconv.FormatFloat(value2, 'f', -1, 64)
 	case bool:
-		return strconv.FormatBool(t)
+		return strconv.FormatBool(value2)
 	default:
-		return fmt.Sprint(t)
+		return fmt.Sprint(value2)
 	}
 }
 
 // parseMetadata 解析模型包元数据（优先 YAML，其次 JSON）。
 func parseMetadata(data []byte) map[string]any {
-	if m, err := ParseManifest(data); err == nil {
-		return m
+	if value, err := ParseManifest(data); err == nil {
+		return value
 	}
 	return nil
 }
 
 // readZipEntryLimited 读取 zip 条目内容，超过 limit 报错。
-func readZipEntryLimited(f *zip.File, limit int64) ([]byte, error) {
-	if f == nil {
+func readZipEntryLimited(file *zip.File, limit int64) ([]byte, error) {
+	if file == nil {
 		return nil, errors.New("rknnupload: nil zip entry")
 	}
 	if limit <= 0 {
 		limit = 4 << 20
 	}
-	rc, err := f.Open()
+	rc, err := file.Open()
 	if err != nil {
 		return nil, err
 	}
 	defer rc.Close()
-	b, err := io.ReadAll(io.LimitReader(rc, limit+1))
+	value, err := io.ReadAll(io.LimitReader(rc, limit+1))
 	if err != nil {
 		return nil, err
 	}
-	if int64(len(b)) > limit {
-		return nil, fmt.Errorf("rknnupload: zip entry %q exceeds %d bytes", f.Name, limit)
+	if int64(len(value)) > limit {
+		return nil, fmt.Errorf("rknnupload: zip entry %q exceeds %d bytes", file.Name, limit)
 	}
-	return b, nil
+	return value, nil
 }
 
 // yamlNames 从 YAML 字节中提取名称列表。
@@ -269,24 +269,24 @@ func yamlNames(yamlData []byte) []string {
 }
 
 // findNames 递归在清单结构中查找 class_names / names / labels 字段。
-func findNames(v any) []string {
-	switch t := v.(type) {
+func findNames(value any) []string {
+	switch value2 := value.(type) {
 	case map[string]any:
 		for _, key := range []string{"class_names", "classes", "names", "labels"} {
-			if raw, ok := t[key]; ok {
+			if raw, ok := value2[key]; ok {
 				if out := toStrings(raw); len(out) > 0 {
 					return out
 				}
 			}
 		}
-		for _, raw := range t {
+		for _, raw := range value2 {
 			if out := findNames(raw); len(out) > 0 {
 				return out
 			}
 		}
 	case map[any]any:
-		for k, raw := range t {
-			if ks, ok := k.(string); ok {
+		for key2, raw := range value2 {
+			if ks, ok := key2.(string); ok {
 				switch ks {
 				case "class_names", "classes", "names", "labels":
 					if out := toStrings(raw); len(out) > 0 {
@@ -299,7 +299,7 @@ func findNames(v any) []string {
 			}
 		}
 	case []any:
-		for _, raw := range t {
+		for _, raw := range value2 {
 			if out := findNames(raw); len(out) > 0 {
 				return out
 			}
@@ -308,29 +308,29 @@ func findNames(v any) []string {
 	return nil
 }
 
-func toStrings(v any) []string {
-	switch t := v.(type) {
+func toStrings(value any) []string {
+	switch value2 := value.(type) {
 	case []any:
-		out := make([]string, 0, len(t))
-		for _, e := range t {
-			if s := strings.TrimSpace(anyToString(e)); s != "" {
-				out = append(out, s)
+		out := make([]string, 0, len(value2))
+		for _, value3 := range value2 {
+			if text := strings.TrimSpace(anyToString(value3)); text != "" {
+				out = append(out, text)
 			}
 		}
 		return out
 	case []string:
-		return append([]string(nil), t...)
+		return append([]string(nil), value2...)
 	case map[string]any:
 		// 类别索引到名称的映射
-		out := make([]string, len(t))
-		for k, e := range t {
-			if idx, err := strconv.Atoi(k); err == nil && idx >= 0 && idx < len(out) {
-				out[idx] = anyToString(e)
+		out := make([]string, len(value2))
+		for key, value4 := range value2 {
+			if idx, err := strconv.Atoi(key); err == nil && idx >= 0 && idx < len(out) {
+				out[idx] = anyToString(value4)
 			}
 		}
 		return out
 	case string:
-		return ParseClassNamesForm(t)
+		return ParseClassNamesForm(value2)
 	default:
 		return nil
 	}

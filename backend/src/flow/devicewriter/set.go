@@ -146,46 +146,46 @@ func NewEngine(deps Deps) *Engine {
 }
 
 // Subscribe 订阅写事件（发布写结果）。
-func (e *Engine) Subscribe(fn func(t setTarget, o setOutcome)) {
+func (engine *Engine) Subscribe(fn func(t setTarget, o setOutcome)) {
 	if fn == nil {
 		return
 	}
-	e.sinksMu.Lock()
-	e.sinks = append(e.sinks, fn)
-	e.sinksMu.Unlock()
+	engine.sinksMu.Lock()
+	engine.sinks = append(engine.sinks, fn)
+	engine.sinksMu.Unlock()
 }
 
 // Set 包级编排入口：把流程输出节点的一次写值请求下发到设备点位。
 // 流程：远程项目权限 -> 写协议路由 -> 命令构造下发 -> 回执解析/结果归类 ->
 // 被动点位回读反馈 -> 本地/静态数据同步 -> 写事件发布。
-func (e *Engine) Set(ctx context.Context, t setTarget) setOutcome {
-	out := setOutcome{At: e.now()}
+func (engine *Engine) Set(ctx context.Context, setTarget2 setTarget) setOutcome {
+	out := setOutcome{At: engine.now()}
 
-	if strings.TrimSpace(t.DeviceKey) == "" || strings.TrimSpace(t.PointKey) == "" {
+	if strings.TrimSpace(setTarget2.DeviceKey) == "" || strings.TrimSpace(setTarget2.PointKey) == "" {
 		out.ErrorCode = resultSkipped
 		out.ErrorMessage = "缺少设备/点位标识"
 		return out
 	}
-	if strings.TrimSpace(t.Value) == "" {
+	if strings.TrimSpace(setTarget2.Value) == "" {
 		out.ErrorCode = resultSkipped
 		out.ErrorMessage = "写入值为空"
 		return out
 	}
 
 	// 远程项目权限校验：本地项目（无 UUID）直接放行
-	if !e.remoteProjectAllowed(t.ProjectUUID, t.Username) {
+	if !engine.remoteProjectAllowed(setTarget2.ProjectUUID, setTarget2.Username) {
 		out.ErrorCode = resultSkipped
 		out.ErrorMessage = "远程项目未授权"
 		return out
 	}
 
 	// 写协议路由（依据设备类型）与点位元数据
-	protocol, meta := e.writeProtocolAndMeta(t)
+	protocol, meta := engine.writeProtocolAndMeta(setTarget2)
 
 	// 组装下发命令
-	cmd := e.requestForCommand(t, meta, protocol)
+	cmd := engine.requestForCommand(setTarget2, meta, protocol)
 
-	write := e.deps.Write
+	write := engine.deps.Write
 	if write == nil {
 		out.ErrorCode = resultSkipped
 		out.ErrorMessage = "写通道未注入"
@@ -195,7 +195,7 @@ func (e *Engine) Set(ctx context.Context, t setTarget) setOutcome {
 	out.Protocol = protocol
 
 	// 协议写 + 回执解析
-	wctx, cancel := context.WithTimeout(ctx, e.writeTimeout)
+	wctx, cancel := context.WithTimeout(ctx, engine.writeTimeout)
 	defer cancel()
 	receipt, err := write(wctx, protocol, cmd)
 	if err != nil {
@@ -209,27 +209,27 @@ func (e *Engine) Set(ctx context.Context, t setTarget) setOutcome {
 		}
 	}
 	if !out.Success {
-		e.publishWrite(t, out)
+		engine.publishWrite(setTarget2, out)
 		return out
 	}
 
 	// 被动点位：写后回读反馈确认（轮询点位由采集链路自会带回新值）
-	if !t.PollPoint {
-		actual, verified := e.passivePointFeedback(wctx, protocol, t)
+	if !setTarget2.PollPoint {
+		actual, verified := engine.passivePointFeedback(wctx, protocol, setTarget2)
 		out.ActualValue = actual
 		out.Verified = verified
 	}
 
 	// 本地缓存 + 静态数据同步
-	e.setLocal(t, normalizeAlarmValue(t.Value))
+	engine.setLocal(setTarget2, normalizeAlarmValue(setTarget2.Value))
 
-	e.publishWrite(t, out)
+	engine.publishWrite(setTarget2, out)
 	return out
 }
 
 // Set 包级便捷入口（默认引擎），与符号 flow/devicewriter.Set 对应。
-func Set(ctx context.Context, t setTarget) setOutcome {
-	return defaultEngine.Set(ctx, t)
+func Set(ctx context.Context, setTarget2 setTarget) setOutcome {
+	return defaultEngine.Set(ctx, setTarget2)
 }
 
 // defaultEngine 包级默认引擎（由装配层经 Configure 注入依赖）。
@@ -246,12 +246,12 @@ func Configure(deps Deps) {
 }
 
 // remoteProjectAllowed 远程项目权限：项目已注册（或注入放行规则）才允许远程写。
-func (e *Engine) remoteProjectAllowed(projectUUID, username string) bool {
+func (engine *Engine) remoteProjectAllowed(projectUUID, username string) bool {
 	if strings.TrimSpace(projectUUID) == "" {
 		return true // 本地项目不校验
 	}
-	custom := e.deps.RemoteAllowed
-	lookup := e.deps.Lookup
+	custom := engine.deps.RemoteAllowed
+	lookup := engine.deps.Lookup
 	if custom != nil {
 		return custom(projectUUID, username)
 	}
@@ -263,17 +263,17 @@ func (e *Engine) remoteProjectAllowed(projectUUID, username string) bool {
 
 // writeProtocolAndMeta 解析设备写协议名并附带点位元数据。
 // 协议映射按设备类型：1=Modbus、2=OPC UA、3=SNMP、4=S7 等（推断实现）。
-func (e *Engine) writeProtocolAndMeta(t setTarget) (string, PointMeta) {
-	protocol := writeProtocol(t.DeviceKey)
+func (engine *Engine) writeProtocolAndMeta(setTarget2 setTarget) (string, PointMeta) {
+	protocol := writeProtocol(setTarget2.DeviceKey)
 	var meta PointMeta
-	lookup := e.deps.Lookup
+	lookup := engine.deps.Lookup
 	if lookup != nil {
-		if p, ok := lookup.Point(t.DeviceKey, t.PointKey); ok {
-			meta = p
+		if value, ok := lookup.Point(setTarget2.DeviceKey, setTarget2.PointKey); ok {
+			meta = value
 			if meta.Feedback != "" {
-				t.FeedbackKey = meta.Feedback
+				setTarget2.FeedbackKey = meta.Feedback
 			}
-			t.PollPoint = isPolledDevice(lookup, t.DeviceKey)
+			setTarget2.PollPoint = isPolledDevice(lookup, setTarget2.DeviceKey)
 		}
 	}
 	return protocol, meta
@@ -281,13 +281,13 @@ func (e *Engine) writeProtocolAndMeta(t setTarget) (string, PointMeta) {
 
 // requestForCommand 组装协议层写命令：数据类型按值形态推断，
 // 附带点位 OID 等扩展信息。
-func (e *Engine) requestForCommand(t setTarget, meta PointMeta, protocol string) writeCommand {
+func (engine *Engine) requestForCommand(setTarget2 setTarget, meta PointMeta, protocol string) writeCommand {
 	cmd := writeCommand{
-		DeviceKey: t.DeviceKey,
-		PointKey:  t.PointKey,
-		Value:     normalizeAlarmValue(t.Value),
-		DataType:  triggerDataType(t.Value),
-		TimeoutMS: int(e.writeTimeout.Milliseconds()),
+		DeviceKey: setTarget2.DeviceKey,
+		PointKey:  setTarget2.PointKey,
+		Value:     normalizeAlarmValue(setTarget2.Value),
+		DataType:  triggerDataType(setTarget2.Value),
+		TimeoutMS: int(engine.writeTimeout.Milliseconds()),
 	}
 	if meta.OID != "" {
 		cmd.Extra = map[string]string{"oid": meta.OID, "protocol": protocol}
@@ -297,22 +297,22 @@ func (e *Engine) requestForCommand(t setTarget, meta PointMeta, protocol string)
 
 // passivePointFeedback 被动点位写后回读反馈：在超时窗口内轮询回读，
 // 直到回读值与写入值一致（数值容差比较）；无读通道时以写入受理为确认。
-func (e *Engine) passivePointFeedback(ctx context.Context, protocol string, t setTarget) (string, bool) {
-	fbKey := t.FeedbackKey
+func (engine *Engine) passivePointFeedback(ctx context.Context, protocol string, setTarget2 setTarget) (string, bool) {
+	fbKey := setTarget2.FeedbackKey
 	if strings.TrimSpace(fbKey) == "" {
-		fbKey = t.PointKey
+		fbKey = setTarget2.PointKey
 	}
-	read := e.deps.Read
+	read := engine.deps.Read
 	if read == nil {
 		return "", true // 无回读通道：写入成功即视为确认
 	}
-	deadline := time.Now().Add(e.feedbackTimeout)
+	deadline := time.Now().Add(engine.feedbackTimeout)
 	for {
-		if v, ok, err := read(ctx, protocol, t.DeviceKey, fbKey); err == nil && ok {
-			if valuesMatch(t.Value, v, "") {
-				return v, true
+		if value, ok, err := read(ctx, protocol, setTarget2.DeviceKey, fbKey); err == nil && ok {
+			if valuesMatch(setTarget2.Value, value, "") {
+				return value, true
 			}
-			return v, false
+			return value, false
 		}
 		if time.Now().After(deadline) || ctx.Err() != nil {
 			return "", false
@@ -320,28 +320,28 @@ func (e *Engine) passivePointFeedback(ctx context.Context, protocol string, t se
 		select {
 		case <-ctx.Done():
 			return "", false
-		case <-time.After(e.feedbackInterval):
+		case <-time.After(engine.feedbackInterval):
 		}
 	}
 }
 
 // setLocal 写成功后同步本地：更新最近写入缓存，并把回写值同步到
 // 静态数据（同名点位默认值），保证离线读回显一致。
-func (e *Engine) setLocal(t setTarget, value string) {
+func (engine *Engine) setLocal(setTarget2 setTarget, value string) {
 	// 复用 Writer 的本地缓存语义：以默认 Writer 记录最近写入
 	// 最近写入缓存记录在默认写入器上，供离线回显
-	defaultWriter.Write(t.DeviceKey, t.PointKey, value)
+	defaultWriter.Write(setTarget2.DeviceKey, setTarget2.PointKey, value)
 
 	// 静态数据同步（有项目上下文才落库）
-	if t.ProjectUUID != "" {
-		go e.updateStaticData(t.DeviceKey, t.PointKey, value, t.ProjectUUID)
+	if setTarget2.ProjectUUID != "" {
+		go engine.updateStaticData(setTarget2.DeviceKey, setTarget2.PointKey, value, setTarget2.ProjectUUID)
 	}
 }
 
 // updateStaticData 将回写值同步到静态数据表：按项目查询同名点位，
 // 更新其默认值，使「下次上电/重连后的初始值」与最近写入一致。
-func (e *Engine) updateStaticData(deviceKey, pointKey, value, projectUUID string) {
-	lookup := e.deps.Lookup
+func (engine *Engine) updateStaticData(deviceKey, pointKey, value, projectUUID string) {
+	lookup := engine.deps.Lookup
 	if lookup == nil {
 		return
 	}
@@ -361,22 +361,22 @@ func SetStaticDataUpdater(fn func(pointKey, value, projectUUID string)) {
 }
 
 // publishWrite 将写结果分发给全部订阅者（含错误恢复，避免单订阅者影响主流程）。
-func (e *Engine) publishWrite(t setTarget, o setOutcome) {
-	e.sinksMu.Lock()
-	sinks := make([]func(setTarget, setOutcome), len(e.sinks))
-	copy(sinks, e.sinks)
-	e.sinksMu.Unlock()
+func (engine *Engine) publishWrite(setTarget2 setTarget, setOutcome2 setOutcome) {
+	engine.sinksMu.Lock()
+	sinks := make([]func(setTarget, setOutcome), len(engine.sinks))
+	copy(sinks, engine.sinks)
+	engine.sinksMu.Unlock()
 	for _, fn := range sinks {
 		func() {
 			defer func() { _ = recover() }()
-			fn(t, o)
+			fn(setTarget2, setOutcome2)
 		}()
 	}
 }
 
 // now 当前时间（可替换）。
-func (e *Engine) now() time.Time {
-	fn := e.deps.Now
+func (engine *Engine) now() time.Time {
+	fn := engine.deps.Now
 	if fn != nil {
 		return fn()
 	}
@@ -401,40 +401,40 @@ func classifyWriteResult(ok bool, receipt writeReceipt, err error) string {
 // decodeWriteReceipt 解析协议写回执：支持 JSON（{"code":..,"message":..}）
 // 与裸串两种形态；无法识别时按未确认处理。
 func decodeWriteReceipt(raw string) writeReceipt {
-	r := writeReceipt{Raw: raw}
-	s := strings.TrimSpace(raw)
-	if s == "" {
-		r.Code = resultUnverified
-		return r
+	writeReceipt2 := writeReceipt{Raw: raw}
+	text := strings.TrimSpace(raw)
+	if text == "" {
+		writeReceipt2.Code = resultUnverified
+		return writeReceipt2
 	}
-	if strings.HasPrefix(s, "{") {
-		var m map[string]interface{}
-		if err := json.Unmarshal([]byte(s), &m); err == nil {
-			if c, ok := m["code"]; ok {
-				r.Code = resultCodeOf(anyString(c))
+	if strings.HasPrefix(text, "{") {
+		var mapping map[string]interface{}
+		if err := json.Unmarshal([]byte(text), &mapping); err == nil {
+			if item, ok := mapping["code"]; ok {
+				writeReceipt2.Code = resultCodeOf(anyString(item))
 			}
-			if msg, ok := m["message"].(string); ok {
-				r.Message = msg
+			if msg, ok := mapping["message"].(string); ok {
+				writeReceipt2.Message = msg
 			}
-			if r.Code == "" {
-				r.Code = resultUnverified
+			if writeReceipt2.Code == "" {
+				writeReceipt2.Code = resultUnverified
 			}
-			return r
+			return writeReceipt2
 		}
 	}
-	r.Code = resultCodeOf(s)
-	return r
+	writeReceipt2.Code = resultCodeOf(text)
+	return writeReceipt2
 }
 
 // anyString 任意 JSON 标量转字符串。
-func anyString(v interface{}) string {
-	switch x := v.(type) {
+func anyString(value interface{}) string {
+	switch value2 := value.(type) {
 	case string:
-		return x
+		return value2
 	case float64:
-		return strconv.FormatFloat(x, 'f', -1, 64)
+		return strconv.FormatFloat(value2, 'f', -1, 64)
 	case bool:
-		if x {
+		if value2 {
 			return "1"
 		}
 		return "0"
@@ -449,37 +449,37 @@ func isPolledDevice(lookup PointLookup, deviceKey string) bool {
 	if lookup == nil {
 		return false
 	}
-	d, ok := lookup.Device(deviceKey)
+	value, ok := lookup.Device(deviceKey)
 	if !ok {
 		return false
 	}
-	return d.Enabled && d.GatherSec > 0
+	return value.Enabled && value.GatherSec > 0
 }
 
 // normalizeAlarmValue 写值归一化：布尔串归一为 1/0，数值串压缩尾零，
 // 其余原样返回（trim）。用于报警联动与协议下发前的统一形态。
 func normalizeAlarmValue(value string) string {
-	v := strings.TrimSpace(value)
-	switch strings.ToLower(v) {
+	text := strings.TrimSpace(value)
+	switch strings.ToLower(text) {
 	case "true", "on", "open", "yes":
 		return "1"
 	case "false", "off", "close", "no":
 		return "0"
 	}
-	if f, err := strconv.ParseFloat(v, 64); err == nil {
-		return strconv.FormatFloat(f, 'f', -1, 64)
+	if number, err := strconv.ParseFloat(text, 64); err == nil {
+		return strconv.FormatFloat(number, 'f', -1, 64)
 	}
-	return v
+	return text
 }
 
 // valueKind 判定值形态：bool/number/string。
 func valueKind(value string) string {
-	v := strings.TrimSpace(strings.ToLower(value))
-	switch v {
+	text := strings.TrimSpace(strings.ToLower(value))
+	switch text {
 	case "true", "false", "on", "off", "1", "0":
 		return "bool"
 	}
-	if _, err := strconv.ParseFloat(v, 64); err == nil {
+	if _, err := strconv.ParseFloat(text, 64); err == nil {
 		return "number"
 	}
 	return "string"
@@ -520,15 +520,15 @@ func resultCodeOf(code string) string {
 // 无元数据时按标识前缀路由（modbus:/opcua:/s7:/snmp:），否则缺省 modbus。
 // 二进制确证函数名；类型映射为推断实现。
 func writeProtocol(deviceKey string) string {
-	k := strings.ToLower(strings.TrimSpace(deviceKey))
+	text := strings.ToLower(strings.TrimSpace(deviceKey))
 	switch {
-	case strings.HasPrefix(k, "opcuapub:"), strings.HasPrefix(k, "opcua:"):
+	case strings.HasPrefix(text, "opcuapub:"), strings.HasPrefix(text, "opcua:"):
 		return "opcuapub"
-	case strings.HasPrefix(k, "s7:"):
+	case strings.HasPrefix(text, "s7:"):
 		return "s7"
-	case strings.HasPrefix(k, "snmp:"):
+	case strings.HasPrefix(text, "snmp:"):
 		return "snmp"
-	case strings.HasPrefix(k, "modbus:"):
+	case strings.HasPrefix(text, "modbus:"):
 		return "modbus"
 	default:
 		return "modbus"

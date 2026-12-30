@@ -10,20 +10,20 @@ import (
 
 // renderAi2DTemplate 按需求渲染命中模板：默认值 + 需求关键词覆盖占位符，
 // 坐标等比缩放到目标画布，返回 2D 输出契约页面 JSON。
-func renderAi2DTemplate(t map[string]interface{}, prompt string, targetW, targetH int) map[string]interface{} {
-	if t == nil {
+func renderAi2DTemplate(mapping map[string]interface{}, prompt string, targetW, targetH int) map[string]interface{} {
+	if mapping == nil {
 		return nil
 	}
-	values := templateDefaultsOf(t)
+	values := templateDefaultsOf(mapping)
 	// 页面标题优先取需求派生标题
-	if name, ok := t["templateName"].(string); ok {
+	if name, ok := mapping["templateName"].(string); ok {
 		values["页面标题"] = deriveAi2DTemplateTitle(prompt, name)
 	}
-	baseW, baseH := aiCanvasSize(t)
+	baseW, baseH := aiCanvasSize(mapping)
 	if targetW <= 0 || targetH <= 0 {
 		targetW, targetH = baseW, baseH
 	}
-	cells := templateCellsOf(t)
+	cells := templateCellsOf(mapping)
 	cellList, _ := cells.([]interface{})
 	cellList = scaleAi2DTemplateCells(cellList, targetW, targetH)
 	cellList = filterAi2DTemplateCells(cellList)
@@ -35,7 +35,7 @@ func renderAi2DTemplate(t map[string]interface{}, prompt string, targetW, target
 		}
 		outCells = append(outCells, expandAi2DTemplateCell(cell, values, targetW, targetH))
 	}
-	layer, _ := t["layer"].(map[string]interface{})
+	layer, _ := mapping["layer"].(map[string]interface{})
 	if layer == nil {
 		layer = map[string]interface{}{}
 	}
@@ -46,8 +46,8 @@ func renderAi2DTemplate(t map[string]interface{}, prompt string, targetW, target
 		"layer":      layer,
 		"components": map[string]interface{}{"cells": outCells},
 		"_template": map[string]interface{}{
-			"templateId":   t["templateId"],
-			"templateName": t["templateName"],
+			"templateId":   mapping["templateId"],
+			"templateName": mapping["templateName"],
 			"matched":      true,
 		},
 	}
@@ -77,8 +77,8 @@ func buildAi2DUserContent(prompt string, canvasW, canvasH int) string {
 	var sb strings.Builder
 	fmt.Fprintf(&sb, "## 用户需求\n%s\n\n", strings.TrimSpace(prompt))
 	fmt.Fprintf(&sb, "## 画布\n目标画布 %d×%d，请按此尺寸输出 cell 坐标。\n\n", canvasW, canvasH)
-	if m := matchAi2DTemplate(prompt); m != nil && m.template != nil {
-		if section := buildAi2DTemplateSkeletonSection(m.template); section != "" {
+	if value := matchAi2DTemplate(prompt); value != nil && value.template != nil {
+		if section := buildAi2DTemplateSkeletonSection(value.template); section != "" {
 			sb.WriteString(section)
 			sb.WriteString("\n")
 		}

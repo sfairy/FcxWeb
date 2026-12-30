@@ -123,7 +123,7 @@
                               <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
                                 <a-button type="primary" htmlType="submit">
                                   {{ $t("dataModel.add") }}</a-button>
-                                  <a-button style="margin-left: 8px" @click="(event223) => (onBlackCLK())">
+                                  <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
                                     {{ $t("dataModel.back") }}</a-button>
                                   </a-form-item>
                                 </a-form>
@@ -131,12 +131,9 @@
                             </a-spin>
 </template>
 
-<script>import * as module_162 from "@/api/services/52ae.js";
-import * as module_163 from "@/constants/modules/456a.js";
-import * as module_165 from "@/utils/modules/2877.js";
-import * as __inline_52ae from "@/api/services/52ae.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_157d from "@/constants/modules/157d.js";
+<script>import * as snmpApi from "@/api/services/snmpApi.js";
+import * as displayModelApi from "@/api/services/displayModelApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "BasicForm",
   data: function () {
@@ -162,81 +159,81 @@ export default {
   methods: {
     getConfigurationModel: function () {
       this.configurationModel = [];
-      var vm175 = this;
-      module_163.p({
+      var componentInstance = this;
+      displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (param177) {
-        var record178 = {};
-        if (null != param177.data.list) {
-          for (var local179 = 0; local179 < param177.data.list.length; local179++) {
-            record178.name = param177.data.list[local179].name;
-            record178.description = param177.data.list[local179].description;
-            record178.uuid = param177.data.list[local179].displayUid;
-            vm175.configurationModel.push(record178);
-            record178 = {};
+      }).then(function (response) {
+        var resultRecord = {};
+        if (null != response.data.list) {
+          for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+            resultRecord.name = response.data.list[numericValue].name;
+            resultRecord.description = response.data.list[numericValue].description;
+            resultRecord.uuid = response.data.list[numericValue].displayUid;
+            componentInstance.configurationModel.push(resultRecord);
+            resultRecord = {};
           }
         }
       });
     },
-    GetDisplayPage: function (param183) {
-      var record184 = {
-          muid: param183
+    GetDisplayPage: function (itemValue) {
+      var muidRecord = {
+          muid: itemValue
         },
-        vm185 = this;
-      module_163.q(record184).then(function (param189) {
-        if (vm185.displayPageList = [], param189.data.code == 0) {
-          var local190 = param189.data.layer;
-          if (local190.length > 0) for (var local191 = 0; local191 < local190.length; local191++) {
-            var record192 = {};
-            record192.label = local190[local191].PageName;
-            record192.value = local190[local191].PageId;
-            record192.pageType = local190[local191].PageType;
-            record192.pageModelUuid = local190[local191].modelId;
-            vm185.displayPageList.push(record192);
+        componentInstance2 = this;
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response2) {
+        if (componentInstance2.displayPageList = [], response2.data.code == 0) {
+          var layerValue = response2.data.layer;
+          if (layerValue.length > 0) for (var numericValue2 = 0; numericValue2 < layerValue.length; numericValue2++) {
+            var resultRecord2 = {};
+            resultRecord2.label = layerValue[numericValue2].PageName;
+            resultRecord2.value = layerValue[numericValue2].PageId;
+            resultRecord2.pageType = layerValue[numericValue2].PageType;
+            resultRecord2.pageModelUuid = layerValue[numericValue2].modelId;
+            componentInstance2.displayPageList.push(resultRecord2);
           }
         }
       });
     },
-    onSubmit: function (param197) {
-      var vm198 = this;
-      param197.preventDefault();
-      this.form.validateFields(function (param201) {
-        if (!param201) {
-          vm198.messageShowLoad = true;
-          var record202 = {
-            name: vm198.form.getFieldValue("name"),
-            dec: vm198.form.getFieldValue("dec"),
-            configUid: vm198.form.getFieldValue("configurationModel"),
-            PageUUID: vm198.form.getFieldValue("configurationPageUUID"),
+    onSubmit: function (event) {
+      var componentInstance3 = this;
+      event.preventDefault();
+      this.form.validateFields(function (currentValue) {
+        if (!currentValue) {
+          componentInstance3.messageShowLoad = true;
+          var entityRecord = {
+            name: componentInstance3.form.getFieldValue("name"),
+            dec: componentInstance3.form.getFieldValue("dec"),
+            configUid: componentInstance3.form.getFieldValue("configurationModel"),
+            PageUUID: componentInstance3.form.getFieldValue("configurationPageUUID"),
             type: 1,
-            port: parseInt(vm198.form.getFieldValue("port")),
-            version: parseInt(vm198.form.getFieldValue("version")),
-            writecomm: vm198.form.getFieldValue("writecomm"),
-            readcomm: vm198.form.getFieldValue("readcomm"),
-            gatherNumber: parseInt(vm198.form.getFieldValue("gatherNumber")),
-            snmpUserName: vm198.form.getFieldValue("snmpUserName"),
-            snmpSecurityLevel: parseInt(vm198.form.getFieldValue("snmpSecurityLevel")),
-            snmpAuthAlgorithm: parseInt(vm198.form.getFieldValue("snmpAuthAlgorithm")),
-            snmpUserPassword: vm198.form.getFieldValue("snmpUserPassword"),
-            snmpPrivacyAlgorithm: parseInt(vm198.form.getFieldValue("snmpPrivacyAlgorithm")),
-            snmpPrivacyPassword: vm198.form.getFieldValue("snmpPrivacyPassword")
+            port: parseInt(componentInstance3.form.getFieldValue("port")),
+            version: parseInt(componentInstance3.form.getFieldValue("version")),
+            writecomm: componentInstance3.form.getFieldValue("writecomm"),
+            readcomm: componentInstance3.form.getFieldValue("readcomm"),
+            gatherNumber: parseInt(componentInstance3.form.getFieldValue("gatherNumber")),
+            snmpUserName: componentInstance3.form.getFieldValue("snmpUserName"),
+            snmpSecurityLevel: parseInt(componentInstance3.form.getFieldValue("snmpSecurityLevel")),
+            snmpAuthAlgorithm: parseInt(componentInstance3.form.getFieldValue("snmpAuthAlgorithm")),
+            snmpUserPassword: componentInstance3.form.getFieldValue("snmpUserPassword"),
+            snmpPrivacyAlgorithm: parseInt(componentInstance3.form.getFieldValue("snmpPrivacyAlgorithm")),
+            snmpPrivacyPassword: componentInstance3.form.getFieldValue("snmpPrivacyPassword")
           };
-          module_162.e(record202).then(vm198.afterLogin);
+          snmpApi.snmpmodeladd(entityRecord).then(componentInstance3.afterLogin);
         }
       });
     },
     onBlackCLK: function () {
       this.$router.push("/DeviceModel/SnmpModel");
     },
-    afterLogin: function (param205) {
+    afterLogin: function (response3) {
       this.messageShowLoad = false;
-      param205.data.code == 2002 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.$router.push("/DeviceModel/SnmpModel")) : param205.data.code == 2001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
+      response3.data.code == 2002 ? (this.$message.success(this.$t("dataModel.modelAddSuccess"), 3), this.$router.push("/DeviceModel/SnmpModel")) : response3.data.code == 2001 ? this.$message.error(this.$t("dataModel.modelNameRepeat"), 3) : this.$message.error(this.$t("dataModel.modelAddFailed"), 3);
     },
-    handleSelectChange: function (param207) {
-      this.version = parseInt(param207);
+    handleSelectChange: function (fieldValue) {
+      this.version = parseInt(fieldValue);
     },
-    securityLevelSelectChange: function (param209) {
-      this.securityLevel = parseInt(param209);
+    securityLevelSelectChange: function (entryValue) {
+      this.securityLevel = parseInt(entryValue);
     }
   }
 };</script>

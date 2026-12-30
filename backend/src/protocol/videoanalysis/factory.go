@@ -61,12 +61,12 @@ func NormalizeConfig(cfg AnalysisConfig) AnalysisConfig {
 		cfg.SnapshotDir = filepath.Join("record", "ai")
 	}
 	out := make([]AnalysisRule, 0, len(cfg.Rules))
-	for _, r := range cfg.Rules {
-		r.Type = r.NormalizeType()
-		if r.Threshold <= 0 {
-			r.Threshold = cfg.Threshold
+	for _, value := range cfg.Rules {
+		value.Type = value.NormalizeType()
+		if value.Threshold <= 0 {
+			value.Threshold = cfg.Threshold
 		}
-		out = append(out, r)
+		out = append(out, value)
 	}
 	cfg.Rules = out
 	return cfg
@@ -87,22 +87,22 @@ func NewPredictorForModel(path string) Predictor {
 
 // NewOnnxPredictorForModel 构造 ONNX 推理器并解析内嵌类别元数据。
 func NewOnnxPredictorForModel(path string) *OnnxPredictor {
-	p := &OnnxPredictor{ModelPath: path, InputSize: DefaultInputSize}
-	if b, err := os.ReadFile(path); err == nil {
-		if names := parseClassNames(findEmbeddedPyDict(b)); len(names) > 0 {
-			p.ClassNames = names
+	onnxPredictor := &OnnxPredictor{ModelPath: path, InputSize: DefaultInputSize}
+	if content, err := os.ReadFile(path); err == nil {
+		if names := parseClassNames(findEmbeddedPyDict(content)); len(names) > 0 {
+			onnxPredictor.ClassNames = names
 		}
 	}
-	if len(p.ClassNames) == 0 {
-		p.ClassNames = []string{"person", "face"}
+	if len(onnxPredictor.ClassNames) == 0 {
+		onnxPredictor.ClassNames = []string{"person", "face"}
 	}
-	p.ClassCount = len(p.ClassNames)
-	return p
+	onnxPredictor.ClassCount = len(onnxPredictor.ClassNames)
+	return onnxPredictor
 }
 
 // NewMultiAnalyzerWithDetections 构造多模型分析器，附带各模型初始检测能力声明。
 func NewMultiAnalyzerWithDetections(cfgs []AnalysisConfig, caps map[string][]string) *Analyzer {
-	a := &Analyzer{
+	analyzer := &Analyzer{
 		configs:      make([]AnalysisConfig, 0, len(cfgs)),
 		predictors:   make([]Predictor, 0, len(cfgs)),
 		capabilities: caps,
@@ -110,12 +110,12 @@ func NewMultiAnalyzerWithDetections(cfgs []AnalysisConfig, caps map[string][]str
 		done:         make(chan struct{}),
 		frames:       newPacketQueue(),
 	}
-	for _, c := range cfgs {
-		c = NormalizeConfig(c)
-		a.configs = append(a.configs, c)
-		a.predictors = append(a.predictors, NewPredictorForModel(c.ModelPath))
+	for _, value := range cfgs {
+		value = NormalizeConfig(value)
+		analyzer.configs = append(analyzer.configs, value)
+		analyzer.predictors = append(analyzer.predictors, NewPredictorForModel(value.ModelPath))
 	}
-	return a
+	return analyzer
 }
 
 // InferYOLOClassCount 从 ONNX 模型输出契约推断 YOLO 类别数。
@@ -160,10 +160,10 @@ func InspectONNXModel(path string) ModelInfo {
 	if !fileExists(path) {
 		return info
 	}
-	if b, err := os.ReadFile(path); err == nil {
+	if content, err := os.ReadFile(path); err == nil {
 		info.HasMeta = true
-		info.ClassNames = parseClassNames(findEmbeddedPyDict(b))
-		info.InputSize = inferInputSizeFromBytes(b)
+		info.ClassNames = parseClassNames(findEmbeddedPyDict(content))
+		info.InputSize = inferInputSizeFromBytes(content)
 	}
 	if len(info.ClassNames) == 0 {
 		info.ClassNames = []string{"person", "face"}
@@ -182,13 +182,13 @@ func InspectRknnForUpload(path string) ModelInfo {
 	if !fileExists(path) {
 		return info
 	}
-	if b, err := os.ReadFile(path); err == nil {
-		if checkRKNNFileMagic(b) {
+	if content, err := os.ReadFile(path); err == nil {
+		if checkRKNNFileMagic(content) {
 			info.HasMeta = true
-			info.InputSize = inferInputSizeFromBytes(b)
+			info.InputSize = inferInputSizeFromBytes(content)
 		}
-		info.ClassNames = parseClassNames(findEmbeddedPyDict(b))
-		info.Chip = inferRKNNChip(path, b)
+		info.ClassNames = parseClassNames(findEmbeddedPyDict(content))
+		info.Chip = inferRKNNChip(path, content)
 	}
 	if len(info.ClassNames) == 0 {
 		info.ClassNames = []string{"person", "face"}
@@ -215,13 +215,13 @@ var (
 )
 
 // fileExists 判断文件存在且非目录
-func fileExists(p string) bool {
-	st, err := os.Stat(p)
+func fileExists(text string) bool {
+	st, err := os.Stat(text)
 	return err == nil && !st.IsDir()
 }
 
 // inferRKNNChip 从文件名推断 RKNN 芯片型号
-func inferRKNNChip(path string, b []byte) string {
+func inferRKNNChip(path string, payload []byte) string {
 	name := strings.ToLower(filepath.Base(path))
 	for _, chip := range []string{"rk3562", "rk3566", "rk3568", "rk3576", "rk3588", "rv1103", "rv1106"} {
 		if strings.Contains(name, chip) {
@@ -238,8 +238,8 @@ func defaultRuntimeLibraryPath() string {
 
 // resolveRuntimeLibraryPath 依次探测可用运行时库路径（环境变量/本地 vendorBin/原项目 vendorBin）。
 func resolveRuntimeLibraryPath() string {
-	if p := firstExisting(runtimeLibraryEnv(), defaultRuntimeLibraryPath()); p != "" {
-		return p
+	if value := firstExisting(runtimeLibraryEnv(), defaultRuntimeLibraryPath()); value != "" {
+		return value
 	}
 	return native.ResolveOnnxLibrary(".")
 }
@@ -261,8 +261,8 @@ func runtimeLibraryPathFor(goos, arch string) string {
 }
 
 // isRuntimeLibraryPathForPlatform 判断运行时库路径是否与当前平台匹配
-func isRuntimeLibraryPathForPlatform(p string) bool {
-	return strings.Contains(strings.ToLower(p), strings.ToLower(runtimeGOOS()))
+func isRuntimeLibraryPathForPlatform(text string) bool {
+	return strings.Contains(strings.ToLower(text), strings.ToLower(runtimeGOOS()))
 }
 
 // archOf 返回当前 CPU 架构标识
@@ -276,82 +276,82 @@ func runtimeLibraryEnv() string { return os.Getenv("ONNXRUNTIME_LIBRARY_PATH") }
 
 // firstExisting 返回第一个存在的路径
 func firstExisting(candidates ...string) string {
-	for _, c := range candidates {
-		if c != "" && fileExists(c) {
-			return c
+	for _, value := range candidates {
+		if value != "" && fileExists(value) {
+			return value
 		}
 	}
 	return ""
 }
 
 // checkRKNNFileMagic 校验 RKNN 模型文件魔数
-func checkRKNNFileMagic(b []byte) bool {
+func checkRKNNFileMagic(payload []byte) bool {
 	magic := []byte{0x52, 0x4b, 0x4e, 0x4e} // "RKNN"
-	return len(b) >= 8 && string(b[:4]) == string(magic)
+	return len(payload) >= 8 && string(payload[:4]) == string(magic)
 }
 
 // clamp 将浮点值限制在 [lo, hi]
-func clamp(v, lo, hi float64) float64 {
-	if v < lo {
+func clamp(count, lo, hi float64) float64 {
+	if count < lo {
 		return lo
 	}
-	if v > hi {
+	if count > hi {
 		return hi
 	}
-	return v
+	return count
 }
 
 // clampInt 将整数值限制在 [lo, hi]
-func clampInt(v, lo, hi int) int {
-	if v < lo {
+func clampInt(count, lo, hi int) int {
+	if count < lo {
 		return lo
 	}
-	if v > hi {
+	if count > hi {
 		return hi
 	}
-	return v
+	return count
 }
 
 // minFloat 取较小值
-func minFloat(a, b float64) float64 {
-	if a < b {
-		return a
+func minFloat(count, count2 float64) float64 {
+	if count < count2 {
+		return count
 	}
-	return b
+	return count2
 }
 
 // maxFloat 取较大值
-func maxFloat(a, b float64) float64 {
-	if a > b {
-		return a
+func maxFloat(count, count2 float64) float64 {
+	if count > count2 {
+		return count
 	}
-	return b
+	return count2
 }
 
 // normalizeThreshold 将阈值规整到 (0, 1]
-func normalizeThreshold(t float64) float64 {
-	if t <= 0 {
+func normalizeThreshold(count float64) float64 {
+	if count <= 0 {
 		return DefaultScoreThresh
 	}
-	if t > 1 {
+	if count > 1 {
 		return 1
 	}
-	return t
+	return count
 }
 
 // intersectionOverUnion 计算两个归一化框的 IoU
-func intersectionOverUnion(a, b Detection) float64 {
-	x1 := maxFloat(a.X, b.X)
-	y1 := maxFloat(a.Y, b.Y)
-	x2 := minFloat(a.X+a.W, b.X+b.W)
-	y2 := minFloat(a.Y+a.H, b.Y+b.H)
+func intersectionOverUnion(detection, detection2 Detection) float64 {
+	x1 := maxFloat(detection.X, detection2.X)
+	y1 := maxFloat(detection.Y, detection2.Y)
+	x2 := minFloat(detection.X+detection.W, detection2.X+detection2.W)
+	y2 := minFloat(detection.Y+detection.H, detection2.Y+detection2.H)
 	iw := x2 - x1
 	ih := y2 - y1
 	if iw <= 0 || ih <= 0 {
 		return 0
 	}
 	inter := iw * ih
-	union := a.W*a.H + b.W*b.H - inter
+	union := detection.W*detection.H + detection2.W*detection2.H - inter
 	if union <= 0 {
 		return 0
 	}
@@ -367,16 +367,16 @@ func nonMaximumSuppression(dets []Detection, iouThresh float64) []Detection {
 	copy(sorted, dets)
 	sortDetections(sorted)
 	kept := make([]Detection, 0, len(sorted))
-	for _, d := range sorted {
+	for _, value := range sorted {
 		suppressed := false
-		for _, k := range kept {
-			if k.Class == d.Class && intersectionOverUnion(k, d) > iouThresh {
+		for _, value2 := range kept {
+			if value2.Class == value.Class && intersectionOverUnion(value2, value) > iouThresh {
 				suppressed = true
 				break
 			}
 		}
 		if !suppressed {
-			kept = append(kept, d)
+			kept = append(kept, value)
 		}
 	}
 	return kept
@@ -385,8 +385,8 @@ func nonMaximumSuppression(dets []Detection, iouThresh float64) []Detection {
 // sortDetections 按置信度降序排序
 func sortDetections(dets []Detection) {
 	for i := 1; i < len(dets); i++ {
-		for j := i; j > 0 && dets[j].Score > dets[j-1].Score; j-- {
-			dets[j], dets[j-1] = dets[j-1], dets[j]
+		for value := i; value > 0 && dets[value].Score > dets[value-1].Score; value-- {
+			dets[value], dets[value-1] = dets[value-1], dets[value]
 		}
 	}
 }
@@ -394,11 +394,11 @@ func sortDetections(dets []Detection) {
 // safePathComponent 清理文件名中的非法字符
 func safePathComponent(name string) string {
 	var sb strings.Builder
-	for _, r := range name {
+	for _, value := range name {
 		switch {
-		case r >= 'a' && r <= 'z', r >= 'A' && r <= 'Z', r >= '0' && r <= '9',
-			r == '-', r == '_', r == '.':
-			sb.WriteRune(r)
+		case value >= 'a' && value <= 'z', value >= 'A' && value <= 'Z', value >= '0' && value <= '9',
+			value == '-', value == '_', value == '.':
+			sb.WriteRune(value)
 		default:
 			sb.WriteByte('_')
 		}
@@ -411,20 +411,20 @@ func safePathComponent(name string) string {
 }
 
 // itoa 十进制整数字符串
-func itoa(v int) string {
-	if v == 0 {
+func itoa(count int) string {
+	if count == 0 {
 		return "0"
 	}
-	neg := v < 0
+	neg := count < 0
 	if neg {
-		v = -v
+		count = -count
 	}
 	var buf [20]byte
 	i := len(buf)
-	for v > 0 {
+	for count > 0 {
 		i--
-		buf[i] = byte('0' + v%10)
-		v /= 10
+		buf[i] = byte('0' + count%10)
+		count /= 10
 	}
 	if neg {
 		i--
@@ -434,7 +434,7 @@ func itoa(v int) string {
 }
 
 // reportAnalysisAlarm 将分析告警写入 models 告警表
-func reportAnalysisAlarm(cfg AnalysisConfig, d Detection, imagePath string) error {
+func reportAnalysisAlarm(cfg AnalysisConfig, detection Detection, imagePath string) error {
 	rec := &models.VideoAlarmRecords{
 		AlarmName:     cfg.DeviceName + "-" + cfg.Engine,
 		DeviceUuid:    cfg.DeviceID,
@@ -443,8 +443,8 @@ func reportAnalysisAlarm(cfg AnalysisConfig, d Detection, imagePath string) erro
 		DataUuid:      cfg.ChannelID,
 		ModelDataUuid: cfg.ModelPath,
 		HappenTime:    time.Now(),
-		AlarmLevel:    alarmLevelFor(d.Score),
-		AlarmMessage:  d.ClassName + " " + itoa(int(d.Score*100)) + "%",
+		AlarmLevel:    alarmLevelFor(detection.Score),
+		AlarmMessage:  detection.ClassName + " " + itoa(int(detection.Score*100)) + "%",
 		ImagePath:     imagePath,
 	}
 	if err := rec.Create(); err != nil {
@@ -453,10 +453,10 @@ func reportAnalysisAlarm(cfg AnalysisConfig, d Detection, imagePath string) erro
 	ev := &models.Gb28181AlarmEvent{
 		DeviceId:         cfg.DeviceID,
 		ChannelId:        cfg.ChannelID,
-		AlarmPriority:    alarmLevelFor(d.Score),
+		AlarmPriority:    alarmLevelFor(detection.Score),
 		AlarmMethod:      "video-analysis",
 		AlarmTime:        time.Now().Format("2006-01-02 15:04:05"),
-		AlarmDescription: d.ClassName + " " + itoa(int(d.Score*100)) + "%",
+		AlarmDescription: detection.ClassName + " " + itoa(int(detection.Score*100)) + "%",
 		AlarmType:        "ai-analysis",
 		HappenTime:       time.Now(),
 		ProjectUuid:      cfg.ProjectUUID,

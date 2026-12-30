@@ -25,12 +25,12 @@ func EvalConversionExpression(expr string, raw float64) (float64, bool) {
 	if expr == "" {
 		return raw, true
 	}
-	p := &convParser{src: expr, raw: raw}
-	v, err := p.parseExpr()
-	if err != nil || p.pos != len(p.src) {
+	convParser2 := &convParser{src: expr, raw: raw}
+	value, err := convParser2.parseExpr()
+	if err != nil || convParser2.pos != len(convParser2.src) {
 		return 0, false
 	}
-	return v, true
+	return value, true
 }
 
 // convParser 递归下降求值器（仅数字、x、+ - * / ( )）
@@ -40,114 +40,114 @@ type convParser struct {
 	raw float64
 }
 
-func (p *convParser) skipSpace() {
-	for p.pos < len(p.src) && (p.src[p.pos] == ' ' || p.src[p.pos] == '\t') {
-		p.pos++
+func (convParser2 *convParser) skipSpace() {
+	for convParser2.pos < len(convParser2.src) && (convParser2.src[convParser2.pos] == ' ' || convParser2.src[convParser2.pos] == '\t') {
+		convParser2.pos++
 	}
 }
 
-func (p *convParser) parseExpr() (float64, error) {
-	v, err := p.parseTerm()
+func (convParser2 *convParser) parseExpr() (float64, error) {
+	value, err := convParser2.parseTerm()
 	if err != nil {
 		return 0, err
 	}
 	for {
-		p.skipSpace()
-		if p.pos >= len(p.src) {
-			return v, nil
+		convParser2.skipSpace()
+		if convParser2.pos >= len(convParser2.src) {
+			return value, nil
 		}
-		switch p.src[p.pos] {
+		switch convParser2.src[convParser2.pos] {
 		case '+':
-			p.pos++
-			r, err := p.parseTerm()
+			convParser2.pos++
+			value2, err := convParser2.parseTerm()
 			if err != nil {
 				return 0, err
 			}
-			v += r
+			value += value2
 		case '-':
-			p.pos++
-			r, err := p.parseTerm()
+			convParser2.pos++
+			value3, err := convParser2.parseTerm()
 			if err != nil {
 				return 0, err
 			}
-			v -= r
+			value -= value3
 		default:
-			return v, nil
+			return value, nil
 		}
 	}
 }
 
-func (p *convParser) parseTerm() (float64, error) {
-	v, err := p.parseFactor()
+func (convParser2 *convParser) parseTerm() (float64, error) {
+	value, err := convParser2.parseFactor()
 	if err != nil {
 		return 0, err
 	}
 	for {
-		p.skipSpace()
-		if p.pos >= len(p.src) {
-			return v, nil
+		convParser2.skipSpace()
+		if convParser2.pos >= len(convParser2.src) {
+			return value, nil
 		}
-		switch p.src[p.pos] {
+		switch convParser2.src[convParser2.pos] {
 		case '*':
-			p.pos++
-			r, err := p.parseFactor()
+			convParser2.pos++
+			value2, err := convParser2.parseFactor()
 			if err != nil {
 				return 0, err
 			}
-			v *= r
+			value *= value2
 		case '/':
-			p.pos++
-			r, err := p.parseFactor()
+			convParser2.pos++
+			value3, err := convParser2.parseFactor()
 			if err != nil {
 				return 0, err
 			}
-			if r == 0 {
+			if value3 == 0 {
 				return 0, strconv.ErrSyntax
 			}
-			v /= r
+			value /= value3
 		default:
-			return v, nil
+			return value, nil
 		}
 	}
 }
 
-func (p *convParser) parseFactor() (float64, error) {
-	p.skipSpace()
-	if p.pos >= len(p.src) {
+func (convParser2 *convParser) parseFactor() (float64, error) {
+	convParser2.skipSpace()
+	if convParser2.pos >= len(convParser2.src) {
 		return 0, strconv.ErrSyntax
 	}
-	switch p.src[p.pos] {
+	switch convParser2.src[convParser2.pos] {
 	case '+':
-		p.pos++
-		return p.parseFactor()
+		convParser2.pos++
+		return convParser2.parseFactor()
 	case '-':
-		p.pos++
-		v, err := p.parseFactor()
-		return -v, err
+		convParser2.pos++
+		value, err := convParser2.parseFactor()
+		return -value, err
 	case '(':
-		p.pos++
-		v, err := p.parseExpr()
+		convParser2.pos++
+		value2, err := convParser2.parseExpr()
 		if err != nil {
 			return 0, err
 		}
-		p.skipSpace()
-		if p.pos < len(p.src) && p.src[p.pos] == ')' {
-			p.pos++
+		convParser2.skipSpace()
+		if convParser2.pos < len(convParser2.src) && convParser2.src[convParser2.pos] == ')' {
+			convParser2.pos++
 		}
-		return v, nil
+		return value2, nil
 	}
-	start := p.pos
-	for p.pos < len(p.src) && (isDigit(p.src[p.pos]) || p.src[p.pos] == '.' || p.src[p.pos] == 'x' || p.src[p.pos] == 'X') {
-		p.pos++
+	start := convParser2.pos
+	for convParser2.pos < len(convParser2.src) && (isDigit(convParser2.src[convParser2.pos]) || convParser2.src[convParser2.pos] == '.' || convParser2.src[convParser2.pos] == 'x' || convParser2.src[convParser2.pos] == 'X') {
+		convParser2.pos++
 	}
-	if start == p.pos {
+	if start == convParser2.pos {
 		return 0, strconv.ErrSyntax
 	}
-	tok := p.src[start:p.pos]
+	tok := convParser2.src[start:convParser2.pos]
 	if tok == "x" || tok == "X" {
-		return p.raw, nil
+		return convParser2.raw, nil
 	}
 	return strconv.ParseFloat(tok, 64)
 }
 
-func isDigit(c byte) bool { return c >= '0' && c <= '9' }
+func isDigit(data byte) bool { return data >= '0' && data <= '9' }

@@ -80,31 +80,31 @@ func UrlPushInterfaceStart() {
 				method = "POST"
 			}
 			headers := make(map[string]string)
-			for _, h := range conf.Header {
-				n := h.HeaderName
-				v := h.HeaderValue
-				if n == "" {
-					n = h.Name
+			for _, value := range conf.Header {
+				headerName := value.HeaderName
+				headerValue := value.HeaderValue
+				if headerName == "" {
+					headerName = value.Name
 				}
-				if v == "" {
-					v = h.Value
+				if headerValue == "" {
+					headerValue = value.Value
 				}
-				if n != "" {
-					headers[n] = v
+				if headerName != "" {
+					headers[headerName] = headerValue
 				}
 			}
 			cookies := make(map[string]string)
 			for _, ck := range conf.Cookie {
-				n := ck.CookieName
-				v := ck.CookieValue
-				if n == "" {
-					n = ck.Name
+				cookieName := ck.CookieName
+				cookieValue := ck.CookieValue
+				if cookieName == "" {
+					cookieName = ck.Name
 				}
-				if v == "" {
-					v = ck.Value
+				if cookieValue == "" {
+					cookieValue = ck.Value
 				}
-				if n != "" {
-					cookies[n] = v
+				if cookieName != "" {
+					cookies[cookieName] = cookieValue
 				}
 			}
 			ctl := &UrlPushCtl{
@@ -145,7 +145,7 @@ func resetURLPushInterfaceChan() {
 var urlPushHTTPClient = &http.Client{Timeout: 15 * time.Second}
 
 func postURLPush(endpoint, method, payload string, headers, cookies map[string]string) error {
-	u, err := url.Parse(endpoint)
+	value, err := url.Parse(endpoint)
 	if err != nil {
 		return err
 	}
@@ -157,22 +157,22 @@ func postURLPush(endpoint, method, payload string, headers, cookies map[string]s
 	if method != "GET" {
 		body = bytes.NewBufferString(payload)
 	} else if payload != "" {
-		q := u.Query()
-		q.Set("data", payload)
-		u.RawQuery = q.Encode()
+		value2 := value.Query()
+		value2.Set("data", payload)
+		value.RawQuery = value2.Encode()
 	}
-	req, err := http.NewRequest(method, u.String(), body)
+	req, err := http.NewRequest(method, value.String(), body)
 	if err != nil {
 		return err
 	}
 	if method != "GET" {
 		req.Header.Set("Content-Type", "application/json;charset=utf-8")
 	}
-	for k, v := range headers {
-		req.Header.Set(k, renderTemplate(v))
+	for key, value3 := range headers {
+		req.Header.Set(key, renderTemplate(value3))
 	}
-	for k, v := range cookies {
-		req.AddCookie(&http.Cookie{Name: k, Value: renderTemplate(v)})
+	for key2, value4 := range cookies {
+		req.AddCookie(&http.Cookie{Name: key2, Value: renderTemplate(value4)})
 	}
 	resp, err := urlPushHTTPClient.Do(req)
 	if err != nil {

@@ -35,19 +35,19 @@ func NewService() *Service {
 }
 
 // repository 返回可用仓储（nil 兜底）。
-func (s *Service) repository() *GormRepository {
-	if s == nil || s.Repository == nil {
+func (service *Service) repository() *GormRepository {
+	if service == nil || service.Repository == nil {
 		return NewRepository()
 	}
-	return s.Repository
+	return service.Repository
 }
 
 // executor 返回可用执行器（nil 兜底）。
-func (s *Service) executor() *DeviceExecutor {
-	if s == nil || s.Executor == nil {
+func (service *Service) executor() *DeviceExecutor {
+	if service == nil || service.Executor == nil {
 		return NewDeviceExecutor(nil, nil)
 	}
-	return s.Executor
+	return service.Executor
 }
 
 // validate 校验配方下发入参（二进制确证名 + 推断签名/实现）。
@@ -57,31 +57,31 @@ func (s *Service) executor() *DeviceExecutor {
 // - version：版本号非空、内容哈希非空、明细可执行；
 // - schedule：走 ValidateSchedule（含 cron 解析）。
 // 校验失败返回可读错误，调用方据此拒绝落库/下发。
-func (s *Service) validate(kind string, d *Definition, v *Version, sch *Schedule) error {
+func (service *Service) validate(kind string, definition *Definition, version *Version, sch *Schedule) error {
 	switch strings.TrimSpace(strings.ToLower(kind)) {
 	case "define", "":
-		if d == nil {
+		if definition == nil {
 			return errors.New("recipe: 定义为空")
 		}
-		if err := ValidateDraft(d); err != nil {
+		if err := ValidateDraft(definition); err != nil {
 			return err
 		}
-		repo := s.repository()
-		if repo.RecipeNoExists(d.RecipeNo, d.RecipeUUID) {
-			return fmt.Errorf("recipe: 配方编号 %s 已被占用", normalizeRecipeHeader(d.RecipeNo))
+		repo := service.repository()
+		if repo.RecipeNoExists(definition.RecipeNo, definition.RecipeUUID) {
+			return fmt.Errorf("recipe: 配方编号 %s 已被占用", normalizeRecipeHeader(definition.RecipeNo))
 		}
 		return nil
 	case "version":
-		if v == nil {
+		if version == nil {
 			return errors.New("recipe: 版本为空")
 		}
-		if strings.TrimSpace(v.Version) == "" {
+		if strings.TrimSpace(version.Version) == "" {
 			return errors.New("recipe: 版本号不能为空")
 		}
-		if strings.TrimSpace(v.ContentHash) == "" {
+		if strings.TrimSpace(version.ContentHash) == "" {
 			return errors.New("recipe: 版本内容哈希不能为空")
 		}
-		return ensureExecutable(v)
+		return ensureExecutable(version)
 	case "schedule":
 		return ValidateSchedule(sch)
 	default:

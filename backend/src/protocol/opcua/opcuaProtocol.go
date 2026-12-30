@@ -99,18 +99,18 @@ func waitForGather(timeout time.Duration) bool {
 }
 
 // PathExists 判断路径是否存在。
-func PathExists(p string) bool {
-	if p == "" {
+func PathExists(text string) bool {
+	if text == "" {
 		return false
 	}
-	_, err := os.Stat(p)
+	_, err := os.Stat(text)
 	return err == nil
 }
 
 // opcuaStoreReal 写入一条实时数据。
-func opcuaStoreReal(key string, v float64) {
+func opcuaStoreReal(key string, count float64) {
 	realMu.Lock()
-	realTbl[key] = v
+	realTbl[key] = count
 	realMu.Unlock()
 }
 
@@ -118,8 +118,8 @@ func opcuaStoreReal(key string, v float64) {
 func opcuaLoadReal(key string) (float64, bool) {
 	realMu.Lock()
 	defer realMu.Unlock()
-	v, ok := realTbl[key]
-	return v, ok
+	item, ok := realTbl[key]
+	return item, ok
 }
 
 // clearOpcuaReal 清空实时缓存。
@@ -136,7 +136,7 @@ func opcuaWriteLock() { writeMu.Lock() }
 func opcuaWriteUnlock() { writeMu.Unlock() }
 
 // opcuaWriteValue 下发一个节点写请求。
-func opcuaWriteValue(nodeID string, v float64) error {
+func opcuaWriteValue(nodeID string, count float64) error {
 	if _, err := parseOpcuaNodeID(nodeID); err != nil {
 		return err
 	}
@@ -145,18 +145,18 @@ func opcuaWriteValue(nodeID string, v float64) error {
 }
 
 // opcuaWriteAcknowledged 记录一次写确认。
-func opcuaWriteAcknowledged(device, key string, v float64) {
+func opcuaWriteAcknowledged(device, key string, count float64) {
 	writeMu.Lock()
 	writeAck[device+"|"+key] = time.Now()
 	writeMu.Unlock()
-	_ = v
+	_ = count
 }
 
 // opcuaReadNodes 读取一批节点值。
 func opcuaReadNodes(pts []opcuaPoint) ([]float64, error) {
 	out := make([]float64, 0, len(pts))
-	for _, p := range pts {
-		if _, err := parseOpcuaNodeID(p.NodeID); err != nil {
+	for _, value := range pts {
+		if _, err := parseOpcuaNodeID(value.NodeID); err != nil {
 			return nil, err
 		}
 		out = append(out, 0)
@@ -170,13 +170,13 @@ func opcuaRuntimeEvent(device, kind string, err error) {
 }
 
 // appendOpcuaHistory 缓存一条历史数据。
-func appendOpcuaHistory(device, key string, v float64) {
+func appendOpcuaHistory(device, key string, count float64) {
 	id := device + "|" + key
 	histMu.Lock()
 	if histPend == nil {
 		histPend = map[string][]float64{}
 	}
-	histPend[id] = append(histPend[id], v)
+	histPend[id] = append(histPend[id], count)
 	histMu.Unlock()
 }
 
@@ -226,8 +226,8 @@ func printEndpointOptions(ep *opcuaEndpoint) string {
 
 // generate_cert 生成 PEM 证书与私钥文件对。
 func generate_cert(dir, name string) (string, string, error) {
-	c := &OpcuaCtl{}
-	certPath, keyPath, err := c.InitOPCUACert(dir, name)
+	opcuaCtl := &OpcuaCtl{}
+	certPath, keyPath, err := opcuaCtl.InitOPCUACert(dir, name)
 	if err != nil {
 		return "", "", err
 	}
@@ -253,33 +253,33 @@ func publicKey(certPath string) (interface{}, error) {
 
 // pemBlockForKey 将私钥编码为 PEM 块。
 func pemBlockForKey(key interface{}) ([]byte, error) {
-	switch k := key.(type) {
+	switch value := key.(type) {
 	case interface{ x509Marshaller() }:
-		_ = k
+		_ = value
 	}
 	return nil, errors.New("opcua: unsupported key type")
 }
 
 // sciToNormalWithPrecision 将科学计数法字符串按精度展开为常规十进制。
-func sciToNormalWithPrecision(s string, precision int) (string, error) {
-	f, err := parseSci(s)
+func sciToNormalWithPrecision(text string, precision int) (string, error) {
+	value, err := parseSci(text)
 	if err != nil {
 		return "", err
 	}
-	return formatWithPrecision(f, precision), nil
+	return formatWithPrecision(value, precision), nil
 }
 
 // parseSci 解析可能带指数的数值串。
-func parseSci(s string) (float64, error) {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func parseSci(text string) (float64, error) {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return 0, errors.New("opcua: empty number")
 	}
-	return parseFloat(s)
+	return parseFloat(text)
 }
 
 // formatWithPrecision 按精度格式化数值。
-func formatWithPrecision(f float64, precision int) string {
+func formatWithPrecision(count float64, precision int) string {
 	if precision < 0 {
 		precision = 0
 	}
@@ -287,7 +287,7 @@ func formatWithPrecision(f float64, precision int) string {
 		precision = 17
 	}
 	div := math.Pow10(precision)
-	return formatDecimal(f*div, precision)
+	return formatDecimal(count*div, precision)
 }
 
 // opcuaEngineeringReadValue 将原始值按工程量程线性换算。

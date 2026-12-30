@@ -52,8 +52,8 @@ func buildRequest(station int, cmd byte, offset, count int) []byte {
 // comliChecksum 计算帧校验和（字节累加取低 8 位）。
 func comliChecksum(buf []byte) byte {
 	var sum byte
-	for _, b := range buf {
-		sum += b
+	for _, value := range buf {
+		sum += value
 	}
 	return sum
 }
@@ -78,11 +78,11 @@ func decodeRegisters(frame []byte) ([]uint16, error) {
 }
 
 // waitCOMLIInterval 按间隔等待或提前退出。
-func waitCOMLIInterval(d time.Duration, done <-chan struct{}) bool {
-	if d <= 0 {
+func waitCOMLIInterval(duration time.Duration, done <-chan struct{}) bool {
+	if duration <= 0 {
 		return true
 	}
-	timer := time.NewTimer(d)
+	timer := time.NewTimer(duration)
 	defer timer.Stop()
 	select {
 	case <-timer.C:

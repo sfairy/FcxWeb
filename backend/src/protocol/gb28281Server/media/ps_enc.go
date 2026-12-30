@@ -15,38 +15,38 @@ type encPSBits struct {
 }
 
 // encPSBitsInit 初始化位写缓冲。
-func encPSBitsInit(b *encPSBits) {
-	b.buf = b.buf[:0]
-	b.cur = 0
-	b.n = 0
+func encPSBitsInit(encPSBits2 *encPSBits) {
+	encPSBits2.buf = encPSBits2.buf[:0]
+	encPSBits2.cur = 0
+	encPSBits2.n = 0
 }
 
 // encPSBitsWrite 写入 nbit 位（value 低 nbit 有效），跨字节自动进位。
-func encPSBitsWrite(b *encPSBits, value uint32, nbit int) {
+func encPSBitsWrite(encPSBits2 *encPSBits, value uint32, nbit int) {
 	for i := nbit - 1; i >= 0; i-- {
-		b.cur = b.cur<<1 | byte((value>>uint(i))&1)
-		b.n++
-		if b.n == 8 {
-			b.buf = append(b.buf, b.cur)
-			b.cur = 0
-			b.n = 0
+		encPSBits2.cur = encPSBits2.cur<<1 | byte((value>>uint(i))&1)
+		encPSBits2.n++
+		if encPSBits2.n == 8 {
+			encPSBits2.buf = append(encPSBits2.buf, encPSBits2.cur)
+			encPSBits2.cur = 0
+			encPSBits2.n = 0
 		}
 	}
 }
 
 // flush 内部：将残余 bit 补零对齐到字节边界。
-func (b *encPSBits) flush() {
-	if b.n > 0 {
-		b.buf = append(b.buf, b.cur<<(8-b.n))
-		b.cur, b.n = 0, 0
+func (encPSBits2 *encPSBits) flush() {
+	if encPSBits2.n > 0 {
+		encPSBits2.buf = append(encPSBits2.buf, encPSBits2.cur<<(8-encPSBits2.n))
+		encPSBits2.cur, encPSBits2.n = 0, 0
 	}
 }
 
 // encPSMPEGCRC32 计算 MPEG-2 CRC32（多项式 0x04C11DB7，初始 0xFFFFFFFF，无反射、无异或输出）。
 func encPSMPEGCRC32(data []byte) uint32 {
 	crc := uint32(0xFFFFFFFF)
-	for _, v := range data {
-		crc ^= uint32(v) << 24
+	for _, value := range data {
+		crc ^= uint32(value) << 24
 		for i := 0; i < 8; i++ {
 			if crc&0x80000000 != 0 {
 				crc = crc<<1 ^ 0x04C11DB7
@@ -65,29 +65,29 @@ func crc32MPEG(data []byte) uint32 { return encPSMPEGCRC32(data) }
 func encPSPackHeader(scr uint32) []byte {
 	// 位域：0010 11B SCR[32..30] 111 SCR[29..15] '1' SCR[14..0] '1'
 	//       mux_rate(22bit) '1' stuffing_length
-	var b encPSBits
-	encPSBitsInit(&b)
-	encPSBitsWrite(&b, 0x0B, 4) // 0010 11B
-	encPSBitsWrite(&b, scr>>29, 3)
-	encPSBitsWrite(&b, 0x07, 3) // marker 111
-	encPSBitsWrite(&b, scr&0x7FFF, 15)
-	encPSBitsWrite(&b, 1, 1)         // marker
-	encPSBitsWrite(&b, 0x3_FFFF, 22) // mux_rate 固定 0x3_FFFF (50MB/s 上限)
-	encPSBitsWrite(&b, 1, 1)         // marker
-	encPSBitsWrite(&b, 0xFF, 8)      // stuffing_length = 0xFF? 应为 0，补一个字节
-	b.buf[len(b.buf)-1] = 0xF8       // marker 1 + stuffing 0
-	return b.buf
+	var encPSBits2 encPSBits
+	encPSBitsInit(&encPSBits2)
+	encPSBitsWrite(&encPSBits2, 0x0B, 4) // 0010 11B
+	encPSBitsWrite(&encPSBits2, scr>>29, 3)
+	encPSBitsWrite(&encPSBits2, 0x07, 3) // marker 111
+	encPSBitsWrite(&encPSBits2, scr&0x7FFF, 15)
+	encPSBitsWrite(&encPSBits2, 1, 1)            // marker
+	encPSBitsWrite(&encPSBits2, 0x3_FFFF, 22)    // mux_rate 固定 0x3_FFFF (50MB/s 上限)
+	encPSBitsWrite(&encPSBits2, 1, 1)            // marker
+	encPSBitsWrite(&encPSBits2, 0xFF, 8)         // stuffing_length = 0xFF? 应为 0，补一个字节
+	encPSBits2.buf[len(encPSBits2.buf)-1] = 0xF8 // marker 1 + stuffing 0
+	return encPSBits2.buf
 }
 
 // encPSPESPacket 封装 PES 包（stream_id + 可选 PTS + payload），payload 上限 0xFFFF。
 func encPSPESPacket(streamID byte, pts90 uint32, hasPTS bool, data []byte) []byte {
 	stuffed := make([]byte, 0, 5)
 	if hasPTS {
-		v := uint64(pts90)
+		value := uint64(pts90)
 		stuffed = append(stuffed,
-			byte(0x21|((v>>30)&0x0E)),
-			byte(v>>22), 0x01,
-			byte(v>>14), byte((v>>6)&0xFE), byte((v&0x3F)<<2)|0x01)
+			byte(0x21|((value>>30)&0x0E)),
+			byte(value>>22), 0x01,
+			byte(value>>14), byte((value>>6)&0xFE), byte((value&0x3F)<<2)|0x01)
 	}
 	pesLen := 3 + len(stuffed) + len(data) // PES_header_data_length + stuffing + payload
 	out := make([]byte, 0, 9+len(stuffed)+len(data))
@@ -115,8 +115,8 @@ func encPSProgramStreamMap(pcrPID uint16, entries ...psStreamEntry) []byte {
 	sec = append(sec, 0xE2, 0x00, 0x00) // placeholder，长度后填
 	// current_next_marker=01 由 section_end 后固定字节承载
 	body := make([]byte, 0, 32)
-	for _, e := range entries {
-		body = append(body, e.streamType|byte(e.pid>>8), byte(e.pid), 0xF0) // 无描述符长度
+	for _, value := range entries {
+		body = append(body, value.streamType|byte(value.pid>>8), byte(value.pid), 0xF0) // 无描述符长度
 	}
 	body = append(body, 0xE0|byte(pcrPID>>8), byte(pcrPID), 0xFF) // PCR PID + 无额外信息
 	sectionLen := 6 + len(body) + 4                               // 6=固定头+长度+currentnext+info + body + CRC32

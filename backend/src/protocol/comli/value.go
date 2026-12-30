@@ -33,7 +33,7 @@ func DecodeValue(data []byte, dataType, endian string) string {
 
 // EncodeValue 按类型把值编码为寄存器字节序列。
 func EncodeValue(value, dataType, endian string) []byte {
-	f, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	number, _ := strconv.ParseFloat(strings.TrimSpace(value), 64)
 	var data []byte
 	switch strings.ToLower(strings.TrimSpace(dataType)) {
 	case "string":
@@ -43,7 +43,7 @@ func EncodeValue(value, dataType, endian string) []byte {
 		}
 		return bytePermutation(data, endian)
 	case "bool":
-		if f != 0 {
+		if number != 0 {
 			data = []byte{1}
 		} else {
 			data = []byte{0}
@@ -51,6 +51,6 @@ func EncodeValue(value, dataType, endian string) []byte {
 		return data
 	}
 	data = make([]byte, 4)
-	binary.BigEndian.PutUint32(data, uint32(int32(f)))
+	binary.BigEndian.PutUint32(data, uint32(int32(number)))
 	return bytePermutation(data, endian)
 }

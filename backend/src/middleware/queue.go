@@ -20,34 +20,34 @@ func NewQueue(cap int) *Queue {
 	if cap <= 0 {
 		cap = 1024
 	}
-	q := &Queue{
+	queue := &Queue{
 		items:    make([]interface{}, 0, cap),
 		capacity: cap,
 	}
-	q.cond = sync.NewCond(&q.mu)
-	return q
+	queue.cond = sync.NewCond(&queue.mu)
+	return queue
 }
 
 // QueuePush 入队；队列满时阻塞等待（deferwrap1 为原始实现的加锁/通知闭包）。
-func (q *Queue) QueuePush(item interface{}) {
-	q.mu.Lock()
-	defer q.mu.Unlock()
-	for len(q.items) >= q.capacity {
-		q.cond.Wait()
+func (queue *Queue) QueuePush(item interface{}) {
+	queue.mu.Lock()
+	defer queue.mu.Unlock()
+	for len(queue.items) >= queue.capacity {
+		queue.cond.Wait()
 	}
-	q.items = append(q.items, item)
-	q.cond.Signal()
+	queue.items = append(queue.items, item)
+	queue.cond.Signal()
 }
 
 // QueuePull 出队；队列空时阻塞等待（deferwrap1 为原始实现的加锁/通知闭包）。
-func (q *Queue) QueuePull() interface{} {
-	q.mu.Lock()
-	defer q.mu.Unlock()
-	for len(q.items) == 0 {
-		q.cond.Wait()
+func (queue *Queue) QueuePull() interface{} {
+	queue.mu.Lock()
+	defer queue.mu.Unlock()
+	for len(queue.items) == 0 {
+		queue.cond.Wait()
 	}
-	item := q.items[0]
-	q.items = q.items[1:]
-	q.cond.Signal()
+	item := queue.items[0]
+	queue.items = queue.items[1:]
+	queue.cond.Signal()
 	return item
 }

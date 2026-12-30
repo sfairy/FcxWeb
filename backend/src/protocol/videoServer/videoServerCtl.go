@@ -20,26 +20,26 @@ var (
 )
 
 // putInt32 小端写入 32 位整数
-func putInt32(b []byte, v int32) { binary.LittleEndian.PutUint32(b, uint32(v)) }
+func putInt32(payload []byte, count int32) { binary.LittleEndian.PutUint32(payload, uint32(count)) }
 
 // putInt64 小端写入 64 位整数
-func putInt64(b []byte, v int64) { binary.LittleEndian.PutUint64(b, uint64(v)) }
+func putInt64(payload []byte, count int64) { binary.LittleEndian.PutUint64(payload, uint64(count)) }
 
 // getInt32 小端读取 32 位整数
-func getInt32(b []byte) int32 { return int32(binary.LittleEndian.Uint32(b)) }
+func getInt32(payload []byte) int32 { return int32(binary.LittleEndian.Uint32(payload)) }
 
 // getInt64 小端读取 64 位整数
-func getInt64(b []byte) int64 { return int64(binary.LittleEndian.Uint64(b)) }
+func getInt64(payload []byte) int64 { return int64(binary.LittleEndian.Uint64(payload)) }
 
 // boolToInt 布尔转 0/1
-func boolToInt(b bool) int {
-	if b {
+func boolToInt(ok bool) int {
+	if ok {
 		return 1
 	}
 	return 0
 }
 
 // atomicLoad 原子读取 uint64
-func atomicLoad(v *uint64) uint64 { return atomic.LoadUint64(v) }
+func atomicLoad(count *uint64) uint64 { return atomic.LoadUint64(count) }
 
 var _ = time.Second

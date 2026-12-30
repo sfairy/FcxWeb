@@ -22,9 +22,9 @@ func TestCompareTrigger(t *testing.T) {
 		{"!=5", 5, 5, false},
 		{">0", 0.1, 0, true},
 	}
-	for _, c := range cases {
-		if got := compareTrigger(c.cond, c.value, c.x); got != c.want {
-			t.Fatalf("compareTrigger(%q, %v, %v) = %v, want %v", c.cond, c.value, c.x, got, c.want)
+	for _, value2 := range cases {
+		if got := compareTrigger(value2.cond, value2.value, value2.x); got != value2.want {
+			t.Fatalf("compareTrigger(%q, %v, %v) = %v, want %v", value2.cond, value2.value, value2.x, got, value2.want)
 		}
 	}
 }

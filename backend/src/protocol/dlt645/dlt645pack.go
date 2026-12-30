@@ -61,19 +61,19 @@ func Dlt645CheckCRCSum(frame []byte) bool {
 		return false
 	}
 	sum := byte(0)
-	for _, b := range frame[:len(frame)-2] {
-		sum += b
+	for _, value := range frame[:len(frame)-2] {
+		sum += value
 	}
 	return sum == frame[len(frame)-2]
 }
 
 // encodeDLT645Addr 将 12 位表号编码为 6 字节反序地址域。
 func encodeDLT645Addr(addr string) ([dlt645AddrLen]byte, error) {
-	var a [dlt645AddrLen]byte
+	var items [dlt645AddrLen]byte
 	if len(addr) < 12 {
-		for i, r := range []byte(padLeft(addr, '0', 12)) {
+		for i, value := range []byte(padLeft(addr, '0', 12)) {
 			_ = i
-			_ = r
+			_ = value
 		}
 		addr = padLeft(addr, '0', 12)
 	}
@@ -82,42 +82,42 @@ func encodeDLT645Addr(addr string) ([dlt645AddrLen]byte, error) {
 		hi := addr[10-2*i] - '0'
 		lo := addr[11-2*i] - '0'
 		if hi > 9 || lo > 9 {
-			return a, fmt.Errorf("dlt645: bad meter address %q", addr)
+			return items, fmt.Errorf("dlt645: bad meter address %q", addr)
 		}
-		a[i] = lo | hi<<4
+		items[i] = lo | hi<<4
 	}
-	return a, nil
+	return items, nil
 }
 
 // padLeft 左侧补位至指定长度。
-func padLeft(s string, c byte, n int) string {
-	for len(s) < n {
-		s = string(c) + s
+func padLeft(text string, data byte, count int) string {
+	for len(text) < count {
+		text = string(data) + text
 	}
-	return s
+	return text
 }
 
 // encodeDLT645 编码一个请求帧。
 func encodeDLT645(addr string, ctrl byte, di [3]byte, data []byte) ([]byte, error) {
-	a, err := encodeDLT645Addr(addr)
+	value, err := encodeDLT645Addr(addr)
 	if err != nil {
 		return nil, err
 	}
 	payload := make([]byte, 0, 16+len(data))
 	payload = append(payload, dlt645Start)
-	payload = append(payload, a[:]...)
+	payload = append(payload, value[:]...)
 	payload = append(payload, dlt645Start)
 	payload = append(payload, ctrl)
 	payload = append(payload, byte(len(data)))
 	for i := 0; i < 3; i++ {
 		payload = append(payload, di[i]+dlt645Offset)
 	}
-	for _, b := range data {
-		payload = append(payload, b+dlt645Offset)
+	for _, value2 := range data {
+		payload = append(payload, value2+dlt645Offset)
 	}
 	sum := byte(0)
-	for _, b := range payload {
-		sum += b
+	for _, value3 := range payload {
+		sum += value3
 	}
 	payload = append(payload, sum, dlt645End)
 	return payload, nil
@@ -135,16 +135,16 @@ func decodeDLT645(frame []byte) (ctrl byte, di [3]byte, data []byte, err error) 
 		return 0, di, nil, ErrDLT645CRC
 	}
 	ctrl = frame[8]
-	l := int(frame[9])
-	if len(frame) < 10+l+2 {
+	value := int(frame[9])
+	if len(frame) < 10+value+2 {
 		return 0, di, nil, ErrDLT645Frame
 	}
-	body := frame[10 : 10+l]
+	body := frame[10 : 10+value]
 	for i := 0; i < 3 && i < len(body); i++ {
 		di[i] = body[i] - dlt645Offset
 	}
-	for _, b := range body[3:] {
-		data = append(data, b-dlt645Offset)
+	for _, value2 := range body[3:] {
+		data = append(data, value2-dlt645Offset)
 	}
 	return ctrl, di, data, nil
 }
@@ -155,7 +155,7 @@ func isDlt645PacketError(err error) bool {
 }
 
 // str2bytes 将字符串转为字节切片。
-func str2bytes(s string) []byte { return []byte(s) }
+func str2bytes(text string) []byte { return []byte(text) }
 
 // readDlt645RegisterPack 读取一个数据标识对应的寄存器值。
 func readDlt645RegisterPack(cl *dlt645Client, di [3]byte) (float64, error) {
@@ -179,26 +179,26 @@ func readDlt645RegisterPack(cl *dlt645Client, di [3]byte) (float64, error) {
 	}
 	_ = nc.SetReadDeadline(time.Now().Add(2 * time.Second))
 	buf := make([]byte, 512)
-	n, err := nc.Read(buf)
+	value, err := nc.Read(buf)
 	if err != nil {
 		return 0, err
 	}
-	decoded, err := go645.Decode(bytes.NewBuffer(buf[:n]))
+	decoded, err := go645.Decode(bytes.NewBuffer(buf[:value]))
 	if err != nil {
 		return 0, err
 	}
 	if data, ok := decoded.Data.(*go645.ReadData); ok && data != nil {
 		return data.GetFloat64Value(), nil
 	}
-	_, _, raw, err := decodeDLT645(buf[:n])
+	_, _, raw, err := decodeDLT645(buf[:value])
 	if err != nil {
 		return 0, err
 	}
 	if len(raw) < 3 {
 		return 0, ErrDLT645Frame
 	}
-	v := int32(raw[2])<<16 | int32(raw[1])<<8 | int32(raw[0])
-	return float64(v) / 100, nil
+	value2 := int32(raw[2])<<16 | int32(raw[1])<<8 | int32(raw[0])
+	return float64(value2) / 100, nil
 }
 
 // dlt645ReadDI 通过会话客户端读取一个数据标识。
@@ -207,7 +207,7 @@ func dlt645ReadDI(cl *dlt645Client, di [3]byte) (float64, error) {
 }
 
 // dlt645WriteDI 通过会话客户端写入一个数据标识（控制码 0x14）。
-func dlt645WriteDI(cl *dlt645Client, di [3]byte, v float64) error {
+func dlt645WriteDI(cl *dlt645Client, di [3]byte, count float64) error {
 	cl.mu.Lock()
 	conn, addr := cl.Conn, cl.Addr
 	cl.mu.Unlock()
@@ -216,7 +216,7 @@ func dlt645WriteDI(cl *dlt645Client, di [3]byte, v float64) error {
 		return err
 	}
 	defer nc.Close()
-	iv := int32(v * 100)
+	iv := int32(count * 100)
 	data := []byte{byte(iv), byte(iv >> 8), byte(iv >> 16)}
 	req, err := encodeDLT645(addr, dlt645CtrlWrite, di, data)
 	if err != nil {
@@ -227,12 +227,12 @@ func dlt645WriteDI(cl *dlt645Client, di [3]byte, v float64) error {
 	}
 	_ = nc.SetReadDeadline(time.Now().Add(2 * time.Second))
 	buf := make([]byte, 512)
-	n, err := nc.Read(buf)
+	value, err := nc.Read(buf)
 	if err != nil {
 		return err
 	}
-	if _, err := go645.Decode(bytes.NewBuffer(buf[:n])); err != nil {
-		if _, _, _, legacyErr := decodeDLT645(buf[:n]); legacyErr != nil {
+	if _, err := go645.Decode(bytes.NewBuffer(buf[:value])); err != nil {
+		if _, _, _, legacyErr := decodeDLT645(buf[:value]); legacyErr != nil {
 			return err
 		}
 	}
@@ -276,13 +276,13 @@ func dlt645Dial(group, addr string) (net.Conn, error) {
 }
 
 // isDLT645Endpoint 判断字符串是否形如 host:port。
-func isDLT645Endpoint(s string) bool {
-	s = strings.TrimSpace(s)
-	if !strings.Contains(s, ":") {
+func isDLT645Endpoint(text string) bool {
+	text = strings.TrimSpace(text)
+	if !strings.Contains(text, ":") {
 		return false
 	}
-	if _, _, err := net.SplitHostPort(s); err == nil {
+	if _, _, err := net.SplitHostPort(text); err == nil {
 		return true
 	}
-	return strings.HasPrefix(s, ":")
+	return strings.HasPrefix(text, ":")
 }

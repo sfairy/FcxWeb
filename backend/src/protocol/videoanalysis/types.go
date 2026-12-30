@@ -38,8 +38,8 @@ type FrameRect struct {
 }
 
 // Contains 判断点 (x, y) 是否落在区域内
-func (r FrameRect) Contains(x, y float64) bool {
-	return x >= r.X && x <= r.X+r.W && y >= r.Y && y <= r.Y+r.H
+func (frameRect FrameRect) Contains(count, count2 float64) bool {
+	return count >= frameRect.X && count <= frameRect.X+frameRect.W && count2 >= frameRect.Y && count2 <= frameRect.Y+frameRect.H
 }
 
 // Detection 单个检测框
@@ -78,8 +78,8 @@ type AnalysisRule struct {
 }
 
 // NormalizeType 归一化规则类型
-func (r *AnalysisRule) NormalizeType() string {
-	switch r.Type {
+func (analysisRule *AnalysisRule) NormalizeType() string {
+	switch analysisRule.Type {
 	case "motion", "移动侦测", "":
 		return "motion"
 	case "intrusion", "区域入侵":
@@ -89,7 +89,7 @@ func (r *AnalysisRule) NormalizeType() string {
 	case "loiter", "滞留":
 		return "loiter"
 	default:
-		return r.Type
+		return analysisRule.Type
 	}
 }
 

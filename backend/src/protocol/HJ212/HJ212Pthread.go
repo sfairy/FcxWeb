@@ -43,11 +43,11 @@ type HJ212DeviceInfo struct {
 var ErrHJ212NoDevice = errors.New("hj212: device not found")
 
 // InitDeviceInfo 从 hj212_devices_data_model 装载 HJ212 现场机点表。
-func (c *HJ212Ctl) InitDeviceInfo() error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.Devices == nil {
-		c.Devices = map[string]*HJ212DeviceInfo{}
+func (hJ212Ctl *HJ212Ctl) InitDeviceInfo() error {
+	hJ212Ctl.mu.Lock()
+	defer hJ212Ctl.mu.Unlock()
+	if hJ212Ctl.Devices == nil {
+		hJ212Ctl.Devices = map[string]*HJ212DeviceInfo{}
 	}
 	db := models.DB
 	if db == nil {
@@ -68,13 +68,13 @@ func (c *HJ212Ctl) InitDeviceInfo() error {
 		if mn == "" {
 			continue
 		}
-		dev := c.Devices[mn]
+		dev := hJ212Ctl.Devices[mn]
 		if dev == nil {
-			dev = &HJ212DeviceInfo{MN: mn, ST: "21", CN: "2011", Flag: "7", PW: c.PW}
+			dev = &HJ212DeviceInfo{MN: mn, ST: "21", CN: "2011", Flag: "7", PW: hJ212Ctl.PW}
 			if dev.PW == "" {
 				dev.PW = "200000"
 			}
-			c.Devices[mn] = dev
+			hJ212Ctl.Devices[mn] = dev
 		}
 		dev.Points = append(dev.Points, row.Uuid)
 	}
@@ -82,14 +82,14 @@ func (c *HJ212Ctl) InitDeviceInfo() error {
 }
 
 // ClearRealData 清空实时数据缓存。
-func (c *HJ212Ctl) ClearRealData() {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.RealData = map[string]float64{}
+func (hJ212Ctl *HJ212Ctl) ClearRealData() {
+	hJ212Ctl.mu.Lock()
+	defer hJ212Ctl.mu.Unlock()
+	hJ212Ctl.RealData = map[string]float64{}
 }
 
 // HJ212DevicePthread 为单台现场机的采集线程：循环读帧、解析、上报。
-func (c *HJ212Ctl) HJ212DevicePthread(ctx context.Context, dev *HJ212DeviceInfo) {
+func (hJ212Ctl *HJ212Ctl) HJ212DevicePthread(ctx context.Context, dev *HJ212DeviceInfo) {
 	if dev == nil {
 		return
 	}
@@ -99,14 +99,14 @@ func (c *HJ212Ctl) HJ212DevicePthread(ctx context.Context, dev *HJ212DeviceInfo)
 			return
 		case <-time.After(time.Second):
 		}
-		c.mu.Lock()
+		hJ212Ctl.mu.Lock()
 		dev.LastAt = time.Now()
-		c.mu.Unlock()
+		hJ212Ctl.mu.Unlock()
 	}
 }
 
 // readFromBuff 从缓冲区读取一条完整 HJ212 报文，返回报文与剩余字节。
-func (c *HJ212Ctl) readFromBuff(buf []byte) (*hj.Message, []byte, error) {
+func (hJ212Ctl *HJ212Ctl) readFromBuff(buf []byte) (*hj.Message, []byte, error) {
 	if len(buf) == 0 {
 		return nil, buf, nil
 	}
@@ -115,104 +115,104 @@ func (c *HJ212Ctl) readFromBuff(buf []byte) (*hj.Message, []byte, error) {
 		return nil, buf, nil
 	}
 	// 尝试从报文头开始增量解析
-	var m hj.Message
-	n, err := m.Decode(buf)
+	var message hj.Message
+	value, err := message.Decode(buf)
 	if err != nil {
 		return nil, buf, nil
 	}
-	return &m, buf[n:], nil
+	return &message, buf[value:], nil
 }
 
 // ParseMessage 解析一条完整报文并按 QN 分发到对应处理器。
-func (c *HJ212Ctl) ParseMessage(m *hj.Message) error {
-	if m == nil {
+func (hJ212Ctl *HJ212Ctl) ParseMessage(message *hj.Message) error {
+	if message == nil {
 		return ErrHJ212NoDevice
 	}
-	switch m.Header.QN {
+	switch message.Header.QN {
 	case "2011":
-		return c.ParseCN2011Message(m)
+		return hJ212Ctl.ParseCN2011Message(message)
 	case "2051":
-		return c.ParseCN2051Message(m)
+		return hJ212Ctl.ParseCN2051Message(message)
 	case "2061":
-		return c.ParseCN2061Message(m)
+		return hJ212Ctl.ParseCN2061Message(message)
 	default:
-		return c.ParseCN2041Message(m)
+		return hJ212Ctl.ParseCN2041Message(message)
 	}
 }
 
 // ParseCN2011Message 解析通讯协议版本号报文。
-func (c *HJ212Ctl) ParseCN2011Message(m *hj.Message) error {
-	if m == nil || m.Header.MN == "" {
+func (hJ212Ctl *HJ212Ctl) ParseCN2011Message(message *hj.Message) error {
+	if message == nil || message.Header.MN == "" {
 		return ErrHJ212NoDevice
 	}
-	var v hj.HJ212_2011
-	if _, err := v.Decode(m.Encode()); err != nil {
+	var hJ212_2011 hj.HJ212_2011
+	if _, err := hJ212_2011.Decode(message.Encode()); err != nil {
 		return err
 	}
 	return nil
 }
 
 // ParseCN2041Message 解析数据请求/应答报文（QN=2041 与 9014 共用负载格式）。
-func (c *HJ212Ctl) ParseCN2041Message(m *hj.Message) error {
-	if m == nil {
+func (hJ212Ctl *HJ212Ctl) ParseCN2041Message(message *hj.Message) error {
+	if message == nil {
 		return ErrHJ212NoDevice
 	}
-	var p hj.HJ212_2031
-	if _, err := p.Decode(m.Encode()); err != nil {
+	var hJ212_2031 hj.HJ212_2031
+	if _, err := hJ212_2031.Decode(message.Encode()); err != nil {
 		return err
 	}
 	return nil
 }
 
 // ParseCN2051Message 解析实时数据报文，将数据项写入实时缓存。
-func (c *HJ212Ctl) ParseCN2051Message(m *hj.Message) error {
-	if m == nil {
+func (hJ212Ctl *HJ212Ctl) ParseCN2051Message(message *hj.Message) error {
+	if message == nil {
 		return ErrHJ212NoDevice
 	}
-	var p hj.HJ212_2051
-	if _, err := p.Decode(m.Encode()); err != nil {
+	var hJ212_2051 hj.HJ212_2051
+	if _, err := hJ212_2051.Decode(message.Encode()); err != nil {
 		return err
 	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.RealData == nil {
-		c.RealData = map[string]float64{}
+	hJ212Ctl.mu.Lock()
+	defer hJ212Ctl.mu.Unlock()
+	if hJ212Ctl.RealData == nil {
+		hJ212Ctl.RealData = map[string]float64{}
 	}
 	now := time.Now()
-	for _, d := range p.Rtdata {
-		v := parseFloatValueOr(d.Value, 0)
-		key := m.Header.MN + "|" + d.PolluteCode
-		c.RealData[key] = v
-		common.SetRealPoint(m.Header.MN, d.PolluteCode, d.Value, v, common.QualityGood, now, false, 0)
+	for _, value := range hJ212_2051.Rtdata {
+		value2 := parseFloatValueOr(value.Value, 0)
+		key := message.Header.MN + "|" + value.PolluteCode
+		hJ212Ctl.RealData[key] = value2
+		common.SetRealPoint(message.Header.MN, value.PolluteCode, value.Value, value2, common.QualityGood, now, false, 0)
 	}
 	return nil
 }
 
 // ParseCN2061Message 解析设备工况（报警）报文。
-func (c *HJ212Ctl) ParseCN2061Message(m *hj.Message) error {
-	if m == nil {
+func (hJ212Ctl *HJ212Ctl) ParseCN2061Message(message *hj.Message) error {
+	if message == nil {
 		return ErrHJ212NoDevice
 	}
-	var p hj.HJ212_2061
-	_, err := p.Decode(m.Encode())
+	var hJ212_2061 hj.HJ212_2061
+	_, err := hJ212_2061.Decode(message.Encode())
 	return err
 }
 
 // parseFloatValue 解析 HJ212 数据项数值（无效值返回错误）。
-func parseFloatValue(s string) (float64, error) {
-	s = strings.TrimSpace(s)
-	if s == "" || s == "-" {
+func parseFloatValue(text string) (float64, error) {
+	text = strings.TrimSpace(text)
+	if text == "" || text == "-" {
 		return 0, errors.New("hj212: invalid value")
 	}
-	var v float64
+	var count float64
 	neg := false
-	for i := 0; i < len(s); i++ {
-		ch := s[i]
+	for i := 0; i < len(text); i++ {
+		ch := text[i]
 		switch {
 		case ch == '-':
 			neg = true
 		case ch >= '0' && ch <= '9':
-			v = v*10 + float64(ch-'0')
+			count = count*10 + float64(ch-'0')
 		case ch == '.':
 			continue
 		default:
@@ -220,43 +220,43 @@ func parseFloatValue(s string) (float64, error) {
 		}
 	}
 	if neg {
-		v = -v
+		count = -count
 	}
-	return v, nil
+	return count, nil
 }
 
 // parseFloatValueOr 解析失败时返回默认值。
-func parseFloatValueOr(s string, def float64) float64 {
-	v, err := parseFloatValue(s)
+func parseFloatValueOr(text string, def float64) float64 {
+	value, err := parseFloatValue(text)
 	if err != nil {
 		return def
 	}
-	return v
+	return value
 }
 
 // DataReply 向对端回写应答报文。
-func (c *HJ212Ctl) DataReply(conn net.Conn, m *hj.Message) error {
-	if conn == nil || m == nil {
+func (hJ212Ctl *HJ212Ctl) DataReply(conn net.Conn, message *hj.Message) error {
+	if conn == nil || message == nil {
 		return ErrHJ212NoDevice
 	}
-	_, err := conn.Write(m.Encode())
+	_, err := conn.Write(message.Encode())
 	return err
 }
 
 // DealWithDeviceOff 处理设备离线：清理实时缓存并记录状态。
-func (c *HJ212Ctl) DealWithDeviceOff(mn string) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
+func (hJ212Ctl *HJ212Ctl) DealWithDeviceOff(mn string) {
+	hJ212Ctl.mu.Lock()
+	defer hJ212Ctl.mu.Unlock()
 	prefix := mn + "|"
-	for k := range c.RealData {
-		if strings.HasPrefix(k, prefix) {
-			delete(c.RealData, k)
+	for key := range hJ212Ctl.RealData {
+		if strings.HasPrefix(key, prefix) {
+			delete(hJ212Ctl.RealData, key)
 		}
 	}
 }
 
 // DealWithModbusAlarmData 将 Modbus 侧报警数据转换为 HJ212 工况并上报。
-func (c *HJ212Ctl) DealWithModbusAlarmData(device, code string, alarm bool) error {
+func (hJ212Ctl *HJ212Ctl) DealWithModbusAlarmData(device, code string, alarm bool) error {
 	if device == "" {
 		return ErrHJ212NoDevice
 	}
@@ -265,7 +265,7 @@ func (c *HJ212Ctl) DealWithModbusAlarmData(device, code string, alarm bool) erro
 }
 
 // DealWithModbusHistoryData 将 Modbus 侧历史数据落库。
-func (c *HJ212Ctl) DealWithModbusHistoryData(device, code string, value float64) error {
+func (hJ212Ctl *HJ212Ctl) DealWithModbusHistoryData(device, code string, value float64) error {
 	if device == "" {
 		return ErrHJ212NoDevice
 	}

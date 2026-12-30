@@ -12,13 +12,13 @@
       </header>
       <div class="help-body">
         <nav class="help-nav">
-          <template v-for="event145 in groups">
-            <div :key="''.concat(event145.category,'-title')" class="nav-title">
-              {{ categoryName(event145.category) }}</div>
-              <template v-for="event147 in event145.components">
-                <button :key="event147.type" :class="{active:selected&&selected.type===event147.type}" class="nav-item" @click="(event149) => { selected=event147; }">
+          <template v-for="group in groups">
+            <div :key="''.concat(group.category,'-title')" class="nav-title">
+              {{ categoryName(group.category) }}</div>
+              <template v-for="component in group.components">
+                <button :key="component.type" :class="{active:selected&&selected.type===component.type}" class="nav-item" @click="(clickEvent) => { selected=component; }">
                   <span>
-                    {{ componentName(event147) }}</span>
+                    {{ componentName(component) }}</span>
                   </button>
                 </template>
               </template>
@@ -71,16 +71,16 @@
                                         <h2>
                                           {{ $t("FlowHelp.parameters") }}</h2>
                                           <template v-if="(selected.fields||[]).length">
-                                            <a-table :columns="fieldColumns" :data-source="selected.fields" :row-key="function(event151){return event151.name;}" :pagination="false" size="small" bordered="">
-                                              <template #label="slotProps">
-                                                {{ fieldText(slotIndex,"label") }}</template>
-                                                <template #required="slotProps">
-                                                  <a-tag :color="slotProps?'red':'default'">
-                                                    {{ slotProps?$t("FlowHelp.required"):$t("FlowHelp.optional") }}
+                                            <a-table :columns="fieldColumns" :data-source="selected.fields" :row-key="function(rowkeyEvent){return rowkeyEvent.name;}" :pagination="false" size="small" bordered="">
+                                              <template #label="slotScope">
+                                                {{ fieldText(slotData,"label") }}</template>
+                                                <template #required="slotScope">
+                                                  <a-tag :color="slotScope?'red':'default'">
+                                                    {{ slotScope?$t("FlowHelp.required"):$t("FlowHelp.optional") }}
                                                   </a-tag>
                                                 </template>
-                                                <template #defaultValue="slotProps">
-                                                  {{ displayValue(slotProps) }}</template>
+                                                <template #defaultValue="slotScope">
+                                                  {{ displayValue(slotScope) }}</template>
                                                 </a-table>
                                               </template>
                                               <template v-else>
@@ -154,19 +154,15 @@
                                                                 </div>
 </template>
 
-<script>import * as module_16 from "@/utils/modules/53ca.js";
-import * as module_17 from "@/constants/modules/5530.js";
-import * as module_18 from "@/utils/runtime/c7eb.js";
-import * as module_19 from "@/utils/runtime/1da1.js";
-import * as module_20 from "@/api/services/a069.js";
-import * as module_21 from "@/utils/modules/d27a.js";
-import * as module_22 from "@/utils/modules/b369.js";
-import * as module_29 from "@/utils/modules/2877.js";
-import * as __inline_a069 from "@/api/services/a069.js";
-import * as __inline_d27a from "@/utils/modules/d27a.js";
-import * as __inline_b369 from "@/utils/modules/b369.js";
-import * as __inline_5583 from "@/constants/modules/5583.js";
-var record23 = {
+<script>import typeofValue from "@babel/runtime/helpers/esm/typeof";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as flowApi from "@/api/services/flowApi.js";
+import * as endpointLabels from "@/utils/modules/endpointLabels.js";
+import * as endpointI18nMessages from "@/utils/modules/endpointI18nMessages.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+var delayRecord = {
     delay: ["延迟消息后再继续执行，适合等待设备响应或流程节流。", "设置延迟时间和最大等待消息数；延迟结束后从 Success 关系继续。", "延迟会占用待处理队列，不要设置过大的等待数量。"],
     exec: ["在服务器上执行受控命令。", "配置允许执行的命令及参数，仅用于可信的运维流程。", "高风险组件。命令权限和白名单必须由管理员严格限制。"],
     fetchNodeOutput: ["获取指定节点最近一次输出，供后续节点复用。", "填写目标节点 ID，并决定找不到输出时是否使用当前消息。", "目标节点必须已经执行，否则可能只能取得当前消息或空结果。"],
@@ -221,7 +217,7 @@ var record23 = {
     "ism/alarmAction": ["对指定告警数据点执行清除、屏蔽或取消屏蔽。", "选择设备和告警数据点，再选择操作类型。", "目标不存在走 NotFound；数据库操作失败走 Failure，成功走 Success。"],
     "ism/historyStats": ["直接计算多个数据点历史数值的统计结果。", "选择数据点并设置回看分钟数和最大记录数。", "每个点输出 count、min、max、sum、average、first、last；没有数值记录走 Empty。"]
   },
-  record24 = {
+  deviceUuidRecord = {
     deviceUuid: "device-001",
     deviceName: "Cooling unit",
     dataUuid: "temperature-uuid",
@@ -255,7 +251,7 @@ var record23 = {
     complete: true,
     updatedAt: 1784606400000
   },
-  list25 = [{
+  itemList = [{
     name: "Success",
     CN: "所有已选数据点都至少收到一次数据后，输出完整的最新值快照；之后任一点更新都会再次输出。",
     US: "Emits a complete latest-value snapshot after every selected point has reported once; every later update emits again.",
@@ -271,7 +267,7 @@ var record23 = {
     US: "The input is not JSON, dataUuid/value is missing, or the point is not in the upstream selection.",
     HK: "輸入不是 JSON、缺少 dataUuid/value，或數據點不在上游選擇列表中。"
   }],
-  list26 = [{
+  itemList2 = [{
     name: "deviceUuid / deviceName",
     type: "string",
     CN: "当前设备的 UUID 和名称。",
@@ -338,7 +334,7 @@ var record23 = {
     US: "UUID metadata for the point that triggered this update.",
     HK: "本次觸發更新的數據點 UUID 元數據。"
   }],
-  record27 = {
+  cNRecord = {
     CN: {
       purpose: "汇总同一设备的多个实时数据点，输出一份包含各点最新值的完整快照。",
       usage: "在设备数据输入中选择多个点，将 Success 连接到聚合节点，再把聚合节点的 Success 连接到条件判断或输出节点。",
@@ -429,44 +425,44 @@ export default {
       return this.guideFor(this.selected);
     },
     aggregateOutputExample: function () {
-      return JSON.stringify(record24, null, 2);
+      return JSON.stringify(deviceUuidRecord, null, 2);
     },
     groups: function () {
-      var vm49 = this,
-        local50 = this.keyword.trim().toLowerCase(),
-        record51 = {};
-      return this.components.filter(function (param55) {
-        return !local50 || "".concat(vm49.componentName(param55), " ").concat(param55.type, " ").concat(vm49.docFor(param55).purpose).toLowerCase().includes(local50);
-      }).forEach(function (param57) {
-        (record51[param57.category] || (record51[param57.category] = [])).push(param57);
-      }), Object.keys(record51).map(function (param59) {
+      var componentInstance = this,
+        normalizedText = this.keyword.trim().toLowerCase(),
+        resultRecord = {};
+      return this.components.filter(function (item) {
+        return !normalizedText || "".concat(componentInstance.componentName(item), " ").concat(item.type, " ").concat(componentInstance.docFor(item).purpose).toLowerCase().includes(normalizedText);
+      }).forEach(function (item2) {
+        (resultRecord[item2.category] || (resultRecord[item2.category] = [])).push(item2);
+      }), Object.keys(resultRecord).map(function (item3) {
         return {
-          category: param59,
-          components: record51[param59]
+          category: item3,
+          components: resultRecord[item3]
         };
       });
     }
   },
   mounted: function () {
-    var vm61 = this;
-    return module_19.a(module_18.a().mark(function fn63() {
-      var local64, local65;
-      return module_18.a().wrap(function (param69) {
-        for (;;) switch (param69.prev = param69.next) {
+    var componentInstance2 = this;
+    return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+      var localValue, localValue2;
+      return regeneratorRuntime.a().wrap(function (prevValue) {
+        for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
-            return param69.next = 2, module_20.d();
+            return prevValue.next = 2, flowApi.flowComponents();
           case 2:
-            local64 = param69.sent;
-            vm61.components = local64.data && local64.data.data || [];
-            local65 = vm61.$route && vm61.$route.query && vm61.$route.query.component;
-            vm61.selected = vm61.components.find(function (param71) {
-              return param71.type === local65;
-            }) || vm61.components[0] || null;
+            localValue = prevValue.sent;
+            componentInstance2.components = localValue.data && localValue.data.data || [];
+            localValue2 = componentInstance2.$route && componentInstance2.$route.query && componentInstance2.$route.query.component;
+            componentInstance2.selected = componentInstance2.components.find(function (item4) {
+              return item4.type === localValue2;
+            }) || componentInstance2.components[0] || null;
           case 6:
           case "end":
-            return param69.stop();
+            return prevValue.stop();
         }
-      }, fn63);
+      }, resolveValue);
     }))();
   },
   methods: {
@@ -475,34 +471,34 @@ export default {
         name: "FlowManager"
       }) : this.$router.back();
     },
-    componentName: function (param73) {
-      var local74 = module_21.a(this.$i18n.locale, param73.type);
-      if (local74) return local74;
-      if (param73.labelCn) return module_22.b(this.$i18n.locale, param73.labelCn, param73.label);
-      var local75 = "FlowManager.components.".concat(param73.type),
-        local76 = this.$t(local75);
-      return local76 === local75 ? param73.label || param73.type : local76;
+    componentName: function (record) {
+      var getEndpointLabelValue = endpointLabels.getEndpointLabel(this.$i18n.locale, record.type);
+      if (getEndpointLabelValue) return getEndpointLabelValue;
+      if (record.labelCn) return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, record.labelCn, record.label);
+      var derivedList = "FlowManager.components.".concat(record.type),
+        $tValue = this.$t(derivedList);
+      return $tValue === derivedList ? record.label || record.type : $tValue;
     },
-    componentDescription: function (param81) {
-      var local82 = this.docFor(param81);
-      return this.plainHelpText("US" === this.$i18n.locale && param81.desc || local82.usage);
+    componentDescription: function (descValue) {
+      var docForValue = this.docFor(descValue);
+      return this.plainHelpText("US" === this.$i18n.locale && descValue.desc || docForValue.usage);
     },
-    fieldText: function (param85, param86) {
-      var local87 = module_22.a(this.$i18n.locale, this.selected && this.selected.type, param85, param86);
-      if (local87) return "desc" === param86 ? this.plainHelpText(local87) : local87;
-      var local88 = "label" === param86 ? param85.labelCn : param85.descCn;
-      if (local88) {
-        var local89 = module_22.b(this.$i18n.locale, local88, "label" === param86 ? param85.label : param85.desc);
-        return "desc" === param86 ? this.plainHelpText(local89) : local89;
+    fieldText: function (recordData, itemValue) {
+      var localizeEndpointMessageValue = endpointI18nMessages.localizeEndpointMessage(this.$i18n.locale, this.selected && this.selected.type, recordData, itemValue);
+      if (localizeEndpointMessageValue) return "desc" === itemValue ? this.plainHelpText(localizeEndpointMessageValue) : localizeEndpointMessageValue;
+      var selectedValue = "label" === itemValue ? recordData.labelCn : recordData.descCn;
+      if (selectedValue) {
+        var localizeEndpointTextValue = endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue, "label" === itemValue ? recordData.label : recordData.desc);
+        return "desc" === itemValue ? this.plainHelpText(localizeEndpointTextValue) : localizeEndpointTextValue;
       }
-      return "label" === param86 ? param85.label || param85.name : this.plainHelpText(param85.desc || "");
+      return "label" === itemValue ? recordData.label || recordData.name : this.plainHelpText(recordData.desc || "");
     },
-    categoryName: function (param95) {
-      var local96 = "FlowManager.categories.".concat(param95),
-        local97 = this.$t(local96);
-      return local97 === local96 ? param95 : local97;
+    categoryName: function (currentValue) {
+      var derivedList2 = "FlowManager.categories.".concat(currentValue),
+        $tValue2 = this.$t(derivedList2);
+      return $tValue2 === derivedList2 ? currentValue : $tValue2;
     },
-    categoryColor: function (param101) {
+    categoryColor: function (fieldValue) {
       return {
         action: "green",
         common: "purple",
@@ -518,51 +514,51 @@ export default {
         file: "gold",
         knowledge: "purple",
         ism: "cyan"
-      }[param101] || "default";
+      }[fieldValue] || "default";
     },
-    guideFor: function (param103) {
-      if (!param103 || "ism/dataAggregate" !== param103.type) return null;
-      var local104 = record27[this.$i18n.locale] ? this.$i18n.locale : "US";
-      return module_17.a(module_17.a({}, record27[local104]), {}, {
-        relations: list25.map(function (param107) {
+    guideFor: function (recordItem) {
+      if (!recordItem || "ism/dataAggregate" !== recordItem.type) return null;
+      var selectedValue2 = cNRecord[this.$i18n.locale] ? this.$i18n.locale : "US";
+      return extendsHelper(extendsHelper({}, cNRecord[selectedValue2]), {}, {
+        relations: itemList.map(function (item5) {
           return {
-            name: param107.name,
-            description: param107[local104]
+            name: item5.name,
+            description: item5[selectedValue2]
           };
         }),
-        fields: list26.map(function (param109) {
+        fields: itemList2.map(function (item6) {
           return {
-            name: param109.name,
-            type: param109.type,
-            description: param109[local104]
+            name: item6.name,
+            type: item6.type,
+            description: item6[selectedValue2]
           };
         })
       });
     },
-    docFor: function (param111) {
-      var local112 = this.guideFor(param111);
-      if (local112) return {
-        purpose: local112.purpose,
-        usage: local112.usage,
-        note: local112.note
+    docFor: function (recordInfo) {
+      var guideForValue = this.guideFor(recordInfo);
+      if (guideForValue) return {
+        purpose: guideForValue.purpose,
+        usage: guideForValue.usage,
+        note: guideForValue.note
       };
-      var local113 = record23[param111.type] || ["处理流程消息。", "根据参数说明完成配置，并连接正确的输出关系。", "发布前使用测试数据校验组件行为。"];
+      var selectedValue3 = delayRecord[recordInfo.type] || ["处理流程消息。", "根据参数说明完成配置，并连接正确的输出关系。", "发布前使用测试数据校验组件行为。"];
       return "US" === this.$i18n.locale ? {
-        purpose: this.plainHelpText(param111.desc) || "Processes messages in the rule chain.",
+        purpose: this.plainHelpText(recordInfo.desc) || "Processes messages in the rule chain.",
         usage: "Configure the parameters below, then connect the output relation to the next node.",
         note: "Validate the flow with representative input before publishing it."
       } : {
-        purpose: module_22.b(this.$i18n.locale, local113[0], local113[0]),
-        usage: module_22.b(this.$i18n.locale, local113[1], local113[1]),
-        note: module_22.b(this.$i18n.locale, local113[2], local113[2])
+        purpose: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue3[0], selectedValue3[0]),
+        usage: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue3[1], selectedValue3[1]),
+        note: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue3[2], selectedValue3[2])
       };
     },
-    relations: function (param117) {
-      return param117.relationTypes && param117.relationTypes.length ? param117.relationTypes : ["Success", "Failure"];
+    relations: function (relationTypesValue) {
+      return relationTypesValue.relationTypes && relationTypesValue.relationTypes.length ? relationTypesValue.relationTypes : ["Success", "Failure"];
     },
-    relationText: function (param119, param120) {
-      var local121 = param119 && param119.relationTypeLabels;
-      return module_22.b(this.$i18n.locale, local121 && local121[param120] || {
+    relationText: function (relationTypeLabelsValue, entryValue) {
+      var selectedValue4 = relationTypeLabelsValue && relationTypeLabelsValue.relationTypeLabels;
+      return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue4 && selectedValue4[entryValue] || {
         Success: "成功",
         Pending: "等待",
         Failure: "失败",
@@ -583,38 +579,38 @@ export default {
         Uncertain: "质量不确定",
         NotFound: "未找到",
         Empty: "无数据"
-      }[param120] || param120, param120);
+      }[entryValue] || entryValue, entryValue);
     },
-    plainHelpText: function (param125) {
-      return String(param125 || "").replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, " ").replace(/https?:\/\/[^\s"'<>]+/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
+    plainHelpText: function (dataValue) {
+      return String(dataValue || "").replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, " ").replace(/https?:\/\/[^\s"'<>]+/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
     },
-    displayValue: function (param127) {
-      return null == param127 || "" === param127 ? "-" : "object" === module_16.a(param127) ? JSON.stringify(param127) : String(param127);
+    displayValue: function (optionValue) {
+      return null == optionValue || "" === optionValue ? "-" : "object" === typeofValue(optionValue) ? JSON.stringify(optionValue) : String(optionValue);
     },
-    exampleFor: function (param129) {
-      if ("ism/dataAggregate" === param129.type) return this.aggregateDslExample();
-      var record130 = {};
-      (param129.fields || []).forEach(function (param135) {
-        void 0 === param135.defaultValue || null === param135.defaultValue ? param135.required && ("deviceUuid" === param135.name ? record130[param135.name] = "device-uuid" : "dataUuid" === param135.name ? record130[param135.name] = "data-point-uuid" : "dataUuids" === param135.name ? record130[param135.name] = ["data-point-uuid-1", "data-point-uuid-2"] : "outputs" === param135.name ? record130[param135.name] = [{
+    exampleFor: function (recordEntry) {
+      if ("ism/dataAggregate" === recordEntry.type) return this.aggregateDslExample();
+      var resultRecord2 = {};
+      (recordEntry.fields || []).forEach(function (item7) {
+        void 0 === item7.defaultValue || null === item7.defaultValue ? item7.required && ("deviceUuid" === item7.name ? resultRecord2[item7.name] = "device-uuid" : "dataUuid" === item7.name ? resultRecord2[item7.name] = "data-point-uuid" : "dataUuids" === item7.name ? resultRecord2[item7.name] = ["data-point-uuid-1", "data-point-uuid-2"] : "outputs" === item7.name ? resultRecord2[item7.name] = [{
           deviceUuid: "device-uuid",
           dataUuid: "data-point-uuid",
           value: "${msg.value}"
-        }] : record130[param135.name] = "array" === param135.type || String(param135.type).startsWith("[]") ? [] : "required-value") : record130[param135.name] = param135.defaultValue;
+        }] : resultRecord2[item7.name] = "array" === item7.type || String(item7.type).startsWith("[]") ? [] : "required-value") : resultRecord2[item7.name] = item7.defaultValue;
       });
-      var local131 = "".concat(param129.type.replace(/[^a-z0-9]/gi, "_"), "_1");
+      var derivedList3 = "".concat(recordEntry.type.replace(/[^a-z0-9]/gi, "_"), "_1");
       return JSON.stringify({
         ruleChain: {
-          id: "".concat(local131, "_example"),
-          name: "".concat(this.componentName(param129), " Example"),
+          id: "".concat(derivedList3, "_example"),
+          name: "".concat(this.componentName(recordEntry), " Example"),
           root: true
         },
         metadata: {
           nodes: [{
-            id: local131,
-            type: param129.type,
-            name: this.componentName(param129),
+            id: derivedList3,
+            type: recordEntry.type,
+            name: this.componentName(recordEntry),
             debugMode: true,
-            configuration: record130,
+            configuration: resultRecord2,
             x: 240,
             y: 180
           }],
@@ -699,8 +695,8 @@ export default {
         }
       }, null, 2);
     },
-    defaultFor: function (param137) {
-      return "bool" !== param137.type && (/^(u?int|float)/.test(param137.type || "") ? 0 : /^map/.test(param137.type || "") ? {} : /^\[/.test(param137.type || "") ? [] : "");
+    defaultFor: function (entityRecord) {
+      return "bool" !== entityRecord.type && (/^(u?int|float)/.test(entityRecord.type || "") ? 0 : /^map/.test(entityRecord.type || "") ? {} : /^\[/.test(entityRecord.type || "") ? [] : "");
     }
   }
 };</script>

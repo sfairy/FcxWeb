@@ -11,8 +11,8 @@ import "strings"
 func SplitAnnexB(data []byte) [][]byte {
 	var out [][]byte
 	i := 0
-	n := len(data)
-	for i < n {
+	count := len(data)
+	for i < count {
 		// 前向寻找下一个起始码
 		start, sl, ok := findStartCode(data, i)
 		if !ok {
@@ -33,8 +33,8 @@ func SplitAnnexB(data []byte) [][]byte {
 
 // findStartCode 从 from 起找下一个起始码，返回负载起点与起始码长度（3/4 字节）。
 func findStartCode(data []byte, from int) (int, int, bool) {
-	n := len(data)
-	for i := from; i+2 < n; i++ {
+	count := len(data)
+	for i := from; i+2 < count; i++ {
 		if data[i] == 0 && data[i+1] == 0 && data[i+2] == 1 {
 			if i > 0 && data[i-1] == 0 {
 				return i - 1, 4, true
@@ -47,15 +47,15 @@ func findStartCode(data []byte, from int) (int, int, bool) {
 
 // trimEmulationPrevention 去除 NALU 尾部的防竞争字节（00 00 00 / 00 00 03 前的多余 0）。
 func trimEmulationPrevention(nalu []byte) []byte {
-	n := len(nalu)
-	for n >= 2 {
-		if nalu[n-1] == 0 {
-			n--
+	count := len(nalu)
+	for count >= 2 {
+		if nalu[count-1] == 0 {
+			count--
 			continue
 		}
 		break
 	}
-	return nalu[:n]
+	return nalu[:count]
 }
 
 // h265NalType 返回 H.265 NALU 头字节中的 nal_unit_type（6bit）。
@@ -69,29 +69,29 @@ func h265NalType(nalu []byte) int {
 // IsRandomAccessNAL 判断 H.265 NALU 是否为随机访问点：
 // IDR_W_RADL(19)/IDR_N_LP(20)/CRA_NUT(21)，以及带 BLA 前缀的 16~23。
 func IsRandomAccessNAL(nalu []byte) bool {
-	t := h265NalType(nalu)
-	if t < 0 {
+	value := h265NalType(nalu)
+	if value < 0 {
 		return false
 	}
-	return t == 19 || t == 20 || t == 21 || (t >= 16 && t <= 23)
+	return value == 19 || value == 20 || value == 21 || (value >= 16 && value <= 23)
 }
 
 // ContainsParameterSets 判断 Annex-B 帧是否携带参数集：
 // H.264：SPS(7)/PPS(8)；H.265：VPS(32)/SPS(33)/PPS(34)。
 func ContainsParameterSets(annexb []byte, codec string) bool {
-	for _, n := range SplitAnnexB(annexb) {
-		if len(n) == 0 {
+	for _, value := range SplitAnnexB(annexb) {
+		if len(value) == 0 {
 			continue
 		}
 		if strings.EqualFold(codec, "h265") || strings.EqualFold(codec, "hevc") {
-			switch h265NalType(n) {
+			switch h265NalType(value) {
 			case 32, 33, 34:
 				return true
 			}
 			continue
 		}
-		t := n[0] & 0x1F
-		if t == 7 || t == 8 {
+		value2 := value[0] & 0x1F
+		if value2 == 7 || value2 == 8 {
 			return true
 		}
 	}
@@ -101,9 +101,9 @@ func ContainsParameterSets(annexb []byte, codec string) bool {
 // FilterNALs 按谓词过滤 NALU（如剔除参数集、只保留 slice 等）。
 func FilterNALs(nalus [][]byte, keep func(nalu []byte) bool) [][]byte {
 	out := make([][]byte, 0, len(nalus))
-	for _, n := range nalus {
-		if keep(n) {
-			out = append(out, n)
+	for _, value := range nalus {
+		if keep(value) {
+			out = append(out, value)
 		}
 	}
 	return out
@@ -112,22 +112,22 @@ func FilterNALs(nalus [][]byte, keep func(nalu []byte) bool) [][]byte {
 // IsKeyFrame 判断 Annex-B 视频帧是否为关键帧：
 // H.264 含 IDR(5)/SPS(7)；H.265 含随机访问 NAL 或 IRAP 前缀类型（16~23）。
 func IsKeyFrame(annexb []byte, codec string) bool {
-	for _, n := range SplitAnnexB(annexb) {
-		if len(n) == 0 {
+	for _, value := range SplitAnnexB(annexb) {
+		if len(value) == 0 {
 			continue
 		}
 		if strings.EqualFold(codec, "h265") || strings.EqualFold(codec, "hevc") {
-			if IsRandomAccessNAL(n) {
+			if IsRandomAccessNAL(value) {
 				return true
 			}
-			t := h265NalType(n)
-			if t >= 16 && t <= 23 {
+			value2 := h265NalType(value)
+			if value2 >= 16 && value2 <= 23 {
 				return true
 			}
 			continue
 		}
-		t := n[0] & 0x1F
-		if t == 5 || t == 7 {
+		value3 := value[0] & 0x1F
+		if value3 == 5 || value3 == 7 {
 			return true
 		}
 	}
@@ -140,17 +140,17 @@ func AVCC(annexb []byte) []byte {
 	nalus := SplitAnnexB(annexb)
 	out := make([]byte, 0, len(annexb)+16)
 	var hdr [4]byte
-	for _, n := range nalus {
-		l := len(n)
-		if l == 0 {
+	for _, value := range nalus {
+		count := len(value)
+		if count == 0 {
 			continue
 		}
-		hdr[0] = byte(l >> 24)
-		hdr[1] = byte(l >> 16)
-		hdr[2] = byte(l >> 8)
-		hdr[3] = byte(l)
+		hdr[0] = byte(count >> 24)
+		hdr[1] = byte(count >> 16)
+		hdr[2] = byte(count >> 8)
+		hdr[3] = byte(count)
 		out = append(out, hdr[:]...)
-		out = append(out, n...)
+		out = append(out, value...)
 	}
 	return out
 }
@@ -170,18 +170,18 @@ func BuildVideoCodec(annexb []byte, codec string) (name string, keyFrame bool) {
 }
 
 // codecEqual 编码名等价比较（大小写不敏感，hevc≡h265、avc≡h264）。
-func codecEqual(a, b string) bool {
-	norm := func(s string) string {
-		switch strings.ToLower(s) {
+func codecEqual(text, text2 string) bool {
+	norm := func(text3 string) string {
+		switch strings.ToLower(text3) {
 		case "hevc":
 			return "h265"
 		case "avc":
 			return "h264"
 		default:
-			return strings.ToLower(s)
+			return strings.ToLower(text3)
 		}
 	}
-	return norm(a) == norm(b)
+	return norm(text) == norm(text2)
 }
 
 // videoDimensions 从 SPS 解析视频分辨率。
@@ -189,7 +189,7 @@ func codecEqual(a, b string) bool {
 // 并结合 frame_cropping；h265：按位段解析 sps_video_parameter/
 // sps_video_parameters 的 pic_width_luma/pic_height_luma（乘 MinCbSize 前取
 // cbc 公共信息编码宽度）。解析失败返回 0,0。
-func videoDimensions(sps []byte, codec string) (w, h int) {
+func videoDimensions(sps []byte, codec string) (count, count2 int) {
 	if len(sps) == 0 {
 		return 0, 0
 	}
@@ -200,7 +200,7 @@ func videoDimensions(sps []byte, codec string) (w, h int) {
 }
 
 // h264Dimensions 解析 H.264 SPS 得到分辨率（近似实现：宏块数 × 16，含裁剪修正）。
-func h264Dimensions(sps []byte) (w, h int) {
+func h264Dimensions(sps []byte) (count, count2 int) {
 	if len(sps) < 4 {
 		return 0, 0
 	}
@@ -232,12 +232,12 @@ func h264Dimensions(sps []byte) (w, h int) {
 		br.ue()
 		br.ue()
 	}
-	w = int(wMbs) * 16
-	h = int(hUnits) * 16 * (2 - boolToInt(!frameMbsOnly))
-	if w <= 0 || h <= 0 {
+	count = int(wMbs) * 16
+	count2 = int(hUnits) * 16 * (2 - boolToInt(!frameMbsOnly))
+	if count <= 0 || count2 <= 0 {
 		return 0, 0
 	}
-	return w, h
+	return count, count2
 }
 
 // profileHigh 判断 SPS 是否为 high 系列 profile（触发 chroma_format_idc 附加段）。
@@ -252,7 +252,7 @@ func profileHigh(br *bitReader, profileIDC uint32) bool {
 }
 
 // hevcDimensions 解析 H.265 SPS 得到分辨率。
-func hevcDimensions(sps []byte) (w, h int) {
+func hevcDimensions(sps []byte) (count, count2 int) {
 	if len(sps) < 8 {
 		return 0, 0
 	}
@@ -281,24 +281,24 @@ type bitReader struct {
 	pos  int // 位偏移
 }
 
-func (b *bitReader) bits(n int) uint32 {
-	var v uint32
-	for i := 0; i < n; i++ {
-		v <<= 1
-		byteIdx := b.pos >> 3
-		if byteIdx >= len(b.data) {
-			return v
+func (bitReader2 *bitReader) bits(count int) uint32 {
+	var count2 uint32
+	for i := 0; i < count; i++ {
+		count2 <<= 1
+		byteIdx := bitReader2.pos >> 3
+		if byteIdx >= len(bitReader2.data) {
+			return count2
 		}
-		v |= uint32((b.data[byteIdx] >> (7 - uint(b.pos%8))) & 1)
-		b.pos++
+		count2 |= uint32((bitReader2.data[byteIdx] >> (7 - uint(bitReader2.pos%8))) & 1)
+		bitReader2.pos++
 	}
-	return v
+	return count2
 }
 
 // ue 读取无符号 Exp-Golomb 编码。
-func (b *bitReader) ue() uint32 {
+func (bitReader2 *bitReader) ue() uint32 {
 	zeros := 0
-	for b.bits(1) == 0 {
+	for bitReader2.bits(1) == 0 {
 		zeros++
 		if zeros > 31 {
 			return 0
@@ -307,12 +307,12 @@ func (b *bitReader) ue() uint32 {
 	if zeros == 0 {
 		return 1
 	}
-	return (1 << uint(zeros)) + uint32(b.bits(zeros)) - 1
+	return (1 << uint(zeros)) + uint32(bitReader2.bits(zeros)) - 1
 }
 
 // boolToInt bool 转 int。
-func boolToInt(b bool) int {
-	if b {
+func boolToInt(ok bool) int {
+	if ok {
 		return 1
 	}
 	return 0
@@ -325,21 +325,21 @@ func runnerSignature(model ModelSpec, channel string) string {
 }
 
 // itoa 整数转十进制串（避免额外依赖的快速路径）。
-func itoa(n int) string {
-	if n == 0 {
+func itoa(count int) string {
+	if count == 0 {
 		return "0"
 	}
-	neg := n < 0
+	neg := count < 0
 	var buf [20]byte
 	i := len(buf)
-	x := n
+	value := count
 	if neg {
-		x = -n
+		value = -count
 	}
-	for x > 0 {
+	for value > 0 {
 		i--
-		buf[i] = byte('0' + x%10)
-		x /= 10
+		buf[i] = byte('0' + value%10)
+		value /= 10
 	}
 	if neg {
 		i--

@@ -74,10 +74,10 @@ func TestScanRangeAndConfirm(t *testing.T) {
 // TestDeliveryIDDeterministic 投递 ID 稳定且为 32 位十六进制
 func TestDeliveryIDDeterministic(t *testing.T) {
 	key := "dev-1/point-1/1700000000000000000"
-	a := historyDeliveryIDFromLevelDBKey(cloneHistoryLevelDbKey(key))
-	b := historyDeliveryIDFromLevelDBKey(key)
-	if a != b || len(a) != 32 {
-		t.Fatalf("投递 ID 不稳定或长度非法: %q %q", a, b)
+	value := historyDeliveryIDFromLevelDBKey(cloneHistoryLevelDbKey(key))
+	value2 := historyDeliveryIDFromLevelDBKey(key)
+	if value != value2 || len(value) != 32 {
+		t.Fatalf("投递 ID 不稳定或长度非法: %q %q", value, value2)
 	}
 }
 

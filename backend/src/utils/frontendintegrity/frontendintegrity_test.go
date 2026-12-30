@@ -34,16 +34,16 @@ func TestManifestCoversDeployRoot(t *testing.T) {
 	if _, err := os.Stat(distRoot); err != nil {
 		t.Skipf("frontend/dist not built: %v", err)
 	}
-	c, err := NewFromFile(manifestPath, distRoot)
+	value, err := NewFromFile(manifestPath, distRoot)
 	if err != nil {
 		t.Fatalf("load integrity manifest: %v", err)
 	}
 	hasStatic, hasAssets := 0, 0
-	for p := range c.manifest.Files {
-		if strings.HasPrefix(p, "static/") {
+	for key := range value.manifest.Files {
+		if strings.HasPrefix(key, "static/") {
 			hasStatic++
 		}
-		if strings.HasPrefix(p, "assets/") {
+		if strings.HasPrefix(key, "assets/") {
 			hasAssets++
 		}
 	}
@@ -55,15 +55,15 @@ func TestManifestCoversDeployRoot(t *testing.T) {
 	// chunk 名含内容哈希，dist 重新构建后清单条目会整体改名（实测 271 条改名、0 条不符），
 	// 属预期漂移，不是篡改；真正需要零差异保证的是手工维护的 /static/** 资产，
 	// 由下面的 staticDrift 断言守住。VerifyAll 保持全量调用，任何 static/ 篡改都会被捕获。
-	if bad := c.VerifyAll(); len(bad) > 0 {
+	if bad := value.VerifyAll(); len(bad) > 0 {
 		t.Fatalf("VerifyAll found %d mismatches, sample=%v", len(bad), bad[:min(3, len(bad))])
 	}
 	staticDrift := 0
-	for p, want := range c.manifest.Files {
-		if !strings.HasPrefix(p, "static/") {
+	for key2, want := range value.manifest.Files {
+		if !strings.HasPrefix(key2, "static/") {
 			continue
 		}
-		if got := c.sumFile(p); got == "" || got != want {
+		if got := value.sumFile(key2); got == "" || got != want {
 			staticDrift++
 		}
 	}
@@ -71,26 +71,26 @@ func TestManifestCoversDeployRoot(t *testing.T) {
 		t.Fatalf("static/ assets drifted from manifest: %d entries", staticDrift)
 	}
 	verified := 0
-	for p, want := range c.manifest.Files {
-		if got := c.sumFile(p); got != "" && got == want {
+	for key3, want := range value.manifest.Files {
+		if got := value.sumFile(key3); got != "" && got == want {
 			verified++
 		}
 	}
 	// 防止「全部文件缺失导致 VerifyAll 空转」的假阳性：必须真正校验到足够多的文件。
 	if verified < 1000 {
-		t.Fatalf("too few files actually verified: %d/8000+ (manifest=%d)", verified, len(c.manifest.Files))
+		t.Fatalf("too few files actually verified: %d/8000+ (manifest=%d)", verified, len(value.manifest.Files))
 	}
 	t.Logf("manifest=%d files (static=%d assets=%d), verified on disk=%d, mismatch=0",
-		len(c.manifest.Files), hasStatic, hasAssets, verified)
+		len(value.manifest.Files), hasStatic, hasAssets, verified)
 	// /assets/** 请求命中清单并校验通过
 	req := httptest.NewRequest("GET", "/assets/js/app.js", nil)
-	for p := range c.manifest.Files {
-		if strings.HasPrefix(p, "assets/js/") {
-			req = httptest.NewRequest("GET", "/"+p, nil)
+	for key4 := range value.manifest.Files {
+		if strings.HasPrefix(key4, "assets/js/") {
+			req = httptest.NewRequest("GET", "/"+key4, nil)
 			break
 		}
 	}
-	if !c.VerifyRequest(req) {
+	if !value.VerifyRequest(req) {
 		t.Fatalf("VerifyRequest rejected manifest asset: %s", req.URL.Path)
 	}
 }

@@ -7,239 +7,239 @@ import (
 )
 
 // Comlist 返回本机可用串口列表（枚举 /dev 串口设备节点）
-func (c *ModbusDeviceModelController) Comlist() {
+func (modbusDeviceModelController *ModbusDeviceModelController) Comlist() {
 	var ports []string
 	for _, pattern := range []string{"/dev/cu.*", "/dev/tty.*", "/dev/ttyS*", "/dev/ttyUSB*", "/dev/ttyACM*"} {
 		matches, err := filepath.Glob(pattern)
 		if err != nil {
 			continue
 		}
-		for _, m := range matches {
-			if isBluetoothSerialDevice(m) {
+		for _, value := range matches {
+			if isBluetoothSerialDevice(value) {
 				continue
 			}
-			ports = append(ports, m)
+			ports = append(ports, value)
 		}
 	}
-	c.Data["json"] = ports
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = ports
+	modbusDeviceModelController.ServeJSON()
 }
 
-func (c *ModbusDeviceModelController) ModelAdd() {
-	var m models.ModbusDevicesDataModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
-		c.ServeJSON()
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelAdd() {
+	var modbusDevicesDataModel models.ModbusDevicesDataModel
+	if err := json.Unmarshal(modbusDeviceModelController.Ctx.Input.RequestBody, &modbusDevicesDataModel); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusModelAdd(&m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := models.ModbusModelAdd(&modbusDevicesDataModel); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": m}
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": modbusDevicesDataModel}
+	modbusDeviceModelController.ServeJSON()
 }
 
-func (c *ModbusDeviceModelController) ModelDel() {
-	id := c.GetString("id")
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelDel() {
+	id := modbusDeviceModelController.GetString("id")
 	var body struct {
 		ID int64 `json:"id"`
 	}
-	_ = json.Unmarshal(c.Ctx.Input.RequestBody, &body)
+	_ = json.Unmarshal(modbusDeviceModelController.Ctx.Input.RequestBody, &body)
 	if id == "" && body.ID > 0 {
 		id = itoa64(body.ID)
 	}
 	if err := models.ModbusModelDel(id); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
-		c.ServeJSON()
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	modbusDeviceModelController.ServeJSON()
 }
 
-func (c *ModbusDeviceModelController) ModelEdit() {
-	var m models.ModbusDevicesDataModel
-	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
-		c.ServeJSON()
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelEdit() {
+	var modbusDevicesDataModel models.ModbusDevicesDataModel
+	if err := json.Unmarshal(modbusDeviceModelController.Ctx.Input.RequestBody, &modbusDevicesDataModel); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusModelUpdate(&m); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := models.ModbusModelUpdate(&modbusDevicesDataModel); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": m}
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": modbusDevicesDataModel}
+	modbusDeviceModelController.ServeJSON()
 }
 
-func (c *ModbusDeviceModelController) ModelList() {
-	page, _ := c.GetInt("page", 1)
-	size, _ := c.GetInt("size", 20)
-	muid := c.GetString("muid")
-	kw := c.GetString("keyword")
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelList() {
+	page, _ := modbusDeviceModelController.GetInt("page", 1)
+	size, _ := modbusDeviceModelController.GetInt("size", 20)
+	muid := modbusDeviceModelController.GetString("muid")
+	kw := modbusDeviceModelController.GetString("keyword")
 	list, total, err := models.ModBusModelList(page, size, muid, kw)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
-		c.ServeJSON()
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": -1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = respOK(c, list, total)
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = respOK(modbusDeviceModelController, list, total)
+	modbusDeviceModelController.ServeJSON()
 }
 
 // ModelRegisterAdd 新增 Modbus 寄存器组
-func (c *ModbusDeviceModelController) ModelRegisterAdd() {
-	var g models.ModbusDevicesRegisterGroup
-	if err := c.BindJSON(&g); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterAdd() {
+	var modbusDevicesRegisterGroup models.ModbusDevicesRegisterGroup
+	if err := modbusDeviceModelController.BindJSON(&modbusDevicesRegisterGroup); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusRegisterAdd(&g); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := models.ModbusRegisterAdd(&modbusDevicesRegisterGroup); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": g}
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": modbusDevicesRegisterGroup}
+	modbusDeviceModelController.ServeJSON()
 }
 
 // ModelRegisterDel 删除 Modbus 寄存器组
-func (c *ModbusDeviceModelController) ModelRegisterDel() {
-	id := c.GetString("id")
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterDel() {
+	id := modbusDeviceModelController.GetString("id")
 	if id == "" {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
-		c.ServeJSON()
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
 	if err := models.ModbusRegisterDel(id); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	modbusDeviceModelController.ServeJSON()
 }
 
 // ModelRegisterEdit 更新 Modbus 寄存器组
-func (c *ModbusDeviceModelController) ModelRegisterEdit() {
-	var g models.ModbusDevicesRegisterGroup
-	if err := c.BindJSON(&g); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterEdit() {
+	var modbusDevicesRegisterGroup models.ModbusDevicesRegisterGroup
+	if err := modbusDeviceModelController.BindJSON(&modbusDevicesRegisterGroup); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if g.ID == 0 {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
-		c.ServeJSON()
+	if modbusDevicesRegisterGroup.ID == 0 {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusRegisterEdit(&g); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := models.ModbusRegisterEdit(&modbusDevicesRegisterGroup); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": g}
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": modbusDevicesRegisterGroup}
+	modbusDeviceModelController.ServeJSON()
 }
 
 // ModelRegisterGroupAdd 新增寄存器组内点位（Modbus 数据模型）
-func (c *ModbusDeviceModelController) ModelRegisterGroupAdd() {
-	var d models.ModbusDevicesDataModel
-	if err := c.BindJSON(&d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterGroupAdd() {
+	var modbusDevicesDataModel models.ModbusDevicesDataModel
+	if err := modbusDeviceModelController.BindJSON(&modbusDevicesDataModel); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusModelAdd(&d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := models.ModbusModelAdd(&modbusDevicesDataModel); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": d}
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": modbusDevicesDataModel}
+	modbusDeviceModelController.ServeJSON()
 }
 
 // ModelRegisterGroupDel 删除寄存器组内点位
-func (c *ModbusDeviceModelController) ModelRegisterGroupDel() {
-	id := c.GetString("id")
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterGroupDel() {
+	id := modbusDeviceModelController.GetString("id")
 	if id == "" {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
-		c.ServeJSON()
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
 	if err := models.ModbusModelDel(id); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok"}
+	modbusDeviceModelController.ServeJSON()
 }
 
 // ModelRegisterGroupEdit 更新寄存器组内点位
-func (c *ModbusDeviceModelController) ModelRegisterGroupEdit() {
-	var d models.ModbusDevicesDataModel
-	if err := c.BindJSON(&d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterGroupEdit() {
+	var modbusDevicesDataModel models.ModbusDevicesDataModel
+	if err := modbusDeviceModelController.BindJSON(&modbusDevicesDataModel); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if d.ID == 0 {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
-		c.ServeJSON()
+	if modbusDevicesDataModel.ID == 0 {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	if err := models.ModbusModelUpdate(&d); err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+	if err := models.ModbusModelUpdate(&modbusDevicesDataModel); err != nil {
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": d}
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": modbusDevicesDataModel}
+	modbusDeviceModelController.ServeJSON()
 }
 
 // ModelRegisterGroupList 分页查询寄存器组内点位列表
-func (c *ModbusDeviceModelController) ModelRegisterGroupList() {
-	page, _ := c.GetInt("page", 1)
-	size, _ := c.GetInt("size", 20)
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterGroupList() {
+	page, _ := modbusDeviceModelController.GetInt("page", 1)
+	size, _ := modbusDeviceModelController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if muid := c.GetString("muid"); muid != "" {
+	if muid := modbusDeviceModelController.GetString("muid"); muid != "" {
 		filters["muid"] = muid
 	}
-	if kw := c.GetString("keyword"); kw != "" {
+	if kw := modbusDeviceModelController.GetString("keyword"); kw != "" {
 		filters["name"] = "~" + kw
 	}
 	list, total, err := models.ListModbusDevicesDataModel(page, size, filters)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	modbusDeviceModelController.ServeJSON()
 }
 
 // ModelRegisterList 分页查询 Modbus 寄存器组列表
-func (c *ModbusDeviceModelController) ModelRegisterList() {
-	page, _ := c.GetInt("page", 1)
-	size, _ := c.GetInt("size", 20)
+func (modbusDeviceModelController *ModbusDeviceModelController) ModelRegisterList() {
+	page, _ := modbusDeviceModelController.GetInt("page", 1)
+	size, _ := modbusDeviceModelController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if muid := c.GetString("muid"); muid != "" {
+	if muid := modbusDeviceModelController.GetString("muid"); muid != "" {
 		filters["muid"] = muid
 	}
-	if kw := c.GetString("keyword"); kw != "" {
+	if kw := modbusDeviceModelController.GetString("keyword"); kw != "" {
 		filters["name"] = "~" + kw
 	}
 	list, total, err := models.ModbusRegisterList(page, size, filters)
 	if err != nil {
-		c.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
-		c.ServeJSON()
+		modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
+		modbusDeviceModelController.ServeJSON()
 		return
 	}
-	c.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
-	c.ServeJSON()
+	modbusDeviceModelController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	modbusDeviceModelController.ServeJSON()
 }

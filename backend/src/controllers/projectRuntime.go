@@ -25,9 +25,9 @@ func refreshImportedProjectRuntime(projectUUID string) int64 {
 	}
 	projectRuntimeMu.Lock()
 	defer projectRuntimeMu.Unlock()
-	e := projectRuntimeCache[projectUUID]
-	e.Version++
-	e.UpdatedAt = time.Now()
-	projectRuntimeCache[projectUUID] = e
-	return e.Version
+	item := projectRuntimeCache[projectUUID]
+	item.Version++
+	item.UpdatedAt = time.Now()
+	projectRuntimeCache[projectUUID] = item
+	return item.Version
 }

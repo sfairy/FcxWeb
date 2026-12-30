@@ -46,12 +46,12 @@ const roleMenuFile = "conf/MenuConfig.json"
 
 // readRoleMenuFile 读取菜单目录配置文件（失败返回 nil）
 func readRoleMenuFile() []roleMenuNode {
-	b, err := os.ReadFile(filepath.Clean(roleMenuFile))
+	content, err := os.ReadFile(filepath.Clean(roleMenuFile))
 	if err != nil {
 		return nil
 	}
 	var nodes []roleMenuNode
-	if err := json.Unmarshal(b, &nodes); err != nil {
+	if err := json.Unmarshal(content, &nodes); err != nil {
 		return nil
 	}
 	return normalizeRoleMenu(nodes)
@@ -90,8 +90,8 @@ func buildRoleAuthData(role *models.RolesList) map[string]interface{} {
 
 // buildRoleMenuPath 计算菜单节点的完整路径（父路径 + 自身 path）
 func buildRoleMenuPath(parent string, node roleMenuNode) string {
-	p := strings.TrimSuffix(parent, "/") + "/" + strings.TrimPrefix(node.Path, "/")
-	return strings.TrimPrefix(p, "/")
+	value := strings.TrimSuffix(parent, "/") + "/" + strings.TrimPrefix(node.Path, "/")
+	return strings.TrimPrefix(value, "/")
 }
 
 // expandRoleMenuPermissions 展开角色菜单权限：选中父节点时级联包含全部子孙 key
@@ -99,12 +99,12 @@ func expandRoleMenuPermissions(nodes []roleMenuNode, selected map[string]bool) m
 	out := make(map[string]bool, len(selected))
 	var walk func(ns []roleMenuNode, parentSelected bool)
 	walk = func(ns []roleMenuNode, parentSelected bool) {
-		for _, n := range ns {
-			sel := parentSelected || selected[n.Key]
+		for _, value := range ns {
+			sel := parentSelected || selected[value.Key]
 			if sel {
-				out[n.Key] = true
+				out[value.Key] = true
 			}
-			walk(n.Children, sel)
+			walk(value.Children, sel)
 		}
 	}
 	walk(nodes, false)
@@ -114,11 +114,11 @@ func expandRoleMenuPermissions(nodes []roleMenuNode, selected map[string]bool) m
 // filterRoleMenu 按角色菜单权限过滤菜单树：保留允许节点及其父链
 func filterRoleMenu(nodes []roleMenuNode, allowed map[string]bool) []roleMenuNode {
 	out := make([]roleMenuNode, 0, len(nodes))
-	for _, n := range nodes {
-		children := filterRoleMenu(n.Children, allowed)
-		if allowRoleMenuNode(allowed, n.Key) || len(children) > 0 {
-			n.Children = children
-			out = append(out, n)
+	for _, value := range nodes {
+		children := filterRoleMenu(value.Children, allowed)
+		if allowRoleMenuNode(allowed, value.Key) || len(children) > 0 {
+			value.Children = children
+			out = append(out, value)
 		}
 	}
 	return out

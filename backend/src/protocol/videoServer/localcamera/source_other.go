@@ -24,12 +24,12 @@ func platformOpenDevice(path string, width, height, fps int) (*v4l2Source, error
 }
 
 // ReadFrame 返回不支持错误。
-func (s *v4l2Source) ReadFrame() ([]byte, error) { return nil, ErrUnsupportedPlatform }
+func (v4l2Source2 *v4l2Source) ReadFrame() ([]byte, error) { return nil, ErrUnsupportedPlatform }
 
 // Close 幂等关闭。
-func (s *v4l2Source) Close() error {
-	if s != nil {
-		s.closed = true
+func (v4l2Source2 *v4l2Source) Close() error {
+	if v4l2Source2 != nil {
+		v4l2Source2.closed = true
 	}
 	return nil
 }

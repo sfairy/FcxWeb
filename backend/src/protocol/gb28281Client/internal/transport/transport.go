@@ -54,14 +54,14 @@ func logSIP(dir, msg string) {
 }
 
 // recv 从连接读取一条 SIP 报文（受 timeout 限制）。
-func recv(t *Transport, timeout time.Duration) (string, error) {
-	if t == nil {
+func recv(transport *Transport, timeout time.Duration) (string, error) {
+	if transport == nil {
 		return "", errors.New("transport: not started")
 	}
-	t.mu.Lock()
-	conn := t.conn
-	closed := t.closed
-	t.mu.Unlock()
+	transport.mu.Lock()
+	conn := transport.conn
+	closed := transport.closed
+	transport.mu.Unlock()
 	if closed || conn == nil {
 		return "", errors.New("transport: closed")
 	}
@@ -70,36 +70,36 @@ func recv(t *Transport, timeout time.Duration) (string, error) {
 	}
 	_ = conn.SetReadDeadline(time.Now().Add(timeout))
 	buf := make([]byte, 64*1024)
-	n, err := conn.Read(buf)
+	value, err := conn.Read(buf)
 	if err != nil {
 		return "", err
 	}
-	msg := string(buf[:n])
+	msg := string(buf[:value])
 	logSIP("recv", msg)
 	return msg, nil
 }
 
 // send 将 SIP 报文写入当前连接。
-func send(t *Transport, msg string) error {
-	if t == nil {
+func send(transport *Transport, msg string) error {
+	if transport == nil {
 		return errors.New("transport: not started")
 	}
 	if msg == "" {
 		return errors.New("transport: empty message")
 	}
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	if t.closed {
+	transport.mu.Lock()
+	defer transport.mu.Unlock()
+	if transport.closed {
 		return errors.New("transport: closed")
 	}
-	if t.conn == nil {
-		conn, err := net.Dial("udp", t.serverAddr)
+	if transport.conn == nil {
+		conn, err := net.Dial("udp", transport.serverAddr)
 		if err != nil {
 			return err
 		}
-		t.conn = conn
+		transport.conn = conn
 	}
-	if _, err := t.conn.Write([]byte(msg)); err != nil {
+	if _, err := transport.conn.Write([]byte(msg)); err != nil {
 		return err
 	}
 	logSIP("send", msg)
@@ -109,42 +109,42 @@ func send(t *Transport, msg string) error {
 // SendMsg 发送 SIP 消息：
 // 报文序列化为字节流经当前连接写出（按平台地址选择 UDP/TCP），
 // 未连接时按需建连；关闭后拒绝发送。
-func (t *Transport) SendMsg(ctx context.Context, msg string) error {
-	if t == nil {
+func (transport *Transport) SendMsg(ctx context.Context, msg string) error {
+	if transport == nil {
 		return errors.New("transport: not started")
 	}
 	if msg == "" {
 		return errors.New("transport: empty message")
 	}
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	if t.closed {
+	transport.mu.Lock()
+	defer transport.mu.Unlock()
+	if transport.closed {
 		return errors.New("transport: closed")
 	}
-	if t.conn == nil {
-		conn, err := net.Dial("udp", t.serverAddr)
+	if transport.conn == nil {
+		conn, err := net.Dial("udp", transport.serverAddr)
 		if err != nil {
 			return err
 		}
-		t.conn = conn
+		transport.conn = conn
 	}
-	if _, err := t.conn.Write([]byte(msg)); err != nil {
+	if _, err := transport.conn.Write([]byte(msg)); err != nil {
 		return err
 	}
 	return nil
 }
 
 // Close 关闭传输层连接并置关闭标记。
-func (t *Transport) Close() error {
-	if t == nil {
+func (transport *Transport) Close() error {
+	if transport == nil {
 		return nil
 	}
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	t.closed = true
-	if t.conn != nil {
-		err := t.conn.Close()
-		t.conn = nil
+	transport.mu.Lock()
+	defer transport.mu.Unlock()
+	transport.closed = true
+	if transport.conn != nil {
+		err := transport.conn.Close()
+		transport.conn = nil
 		return err
 	}
 	return nil

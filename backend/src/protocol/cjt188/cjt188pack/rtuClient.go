@@ -48,79 +48,81 @@ func NewRTUClientProvider() *RTUClientProvider {
 }
 
 // SetConnect 设置自定义连接建立函数（覆盖串口打开逻辑）。
-func (p *RTUClientProvider) SetConnect(fn func() (net.Conn, error)) {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	p.setConn = fn != nil
-	p.inner.SetConnect(fn)
+func (rTUClientProvider *RTUClientProvider) SetConnect(fn func() (net.Conn, error)) {
+	rTUClientProvider.mu.Lock()
+	defer rTUClientProvider.mu.Unlock()
+	rTUClientProvider.setConn = fn != nil
+	rTUClientProvider.inner.SetConnect(fn)
 }
 
 // SetAutoReconnect 开启/关闭断线自动重连。
-func (p *RTUClientProvider) SetAutoReconnect(on bool) {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	p.auto = on
+func (rTUClientProvider *RTUClientProvider) SetAutoReconnect(on bool) {
+	rTUClientProvider.mu.Lock()
+	defer rTUClientProvider.mu.Unlock()
+	rTUClientProvider.auto = on
 }
 
 // SetBeforeCode 设置发送前导码。
-func (p *RTUClientProvider) SetBeforeCode(b byte) { p.inner.SetBeforeCode(b) }
+func (rTUClientProvider *RTUClientProvider) SetBeforeCode(data byte) {
+	rTUClientProvider.inner.SetBeforeCode(data)
+}
 
 // SetTCPTimeout 设置读写超时（RTU 模式下作为读/写超时）。
-func (p *RTUClientProvider) SetTCPTimeout(d time.Duration) {
-	p.mu.Lock()
-	p.inner.SetTCPTimeout(d, d)
-	p.mu.Unlock()
+func (rTUClientProvider *RTUClientProvider) SetTCPTimeout(duration time.Duration) {
+	rTUClientProvider.mu.Lock()
+	rTUClientProvider.inner.SetTCPTimeout(duration, duration)
+	rTUClientProvider.mu.Unlock()
 }
 
 // SetSerialConfig 设置串口参数（设备、波特率、数据位、校验位、停止位）。
-func (p *RTUClientProvider) SetSerialConfig(cfg *serialConfig) {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	p.setSerialConfig(cfg)
+func (rTUClientProvider *RTUClientProvider) SetSerialConfig(cfg *serialConfig) {
+	rTUClientProvider.mu.Lock()
+	defer rTUClientProvider.mu.Unlock()
+	rTUClientProvider.setSerialConfig(cfg)
 }
 
 // setSerialConfig 内部串口配置入口。
-func (p *RTUClientProvider) setSerialConfig(cfg *serialConfig) {
-	p.mu.Lock()
-	defer p.mu.Unlock()
+func (rTUClientProvider *RTUClientProvider) setSerialConfig(cfg *serialConfig) {
+	rTUClientProvider.mu.Lock()
+	defer rTUClientProvider.mu.Unlock()
 	if cfg == nil {
 		return
 	}
-	p.cfg = cfg
-	if p.serial == nil {
-		p.serial = newSerialPort(cfg)
+	rTUClientProvider.cfg = cfg
+	if rTUClientProvider.serial == nil {
+		rTUClientProvider.serial = newSerialPort(cfg)
 	} else {
-		p.serial.setSerialConfig(cfg)
+		rTUClientProvider.serial.setSerialConfig(cfg)
 	}
-	p.inner.setSerialConfig(cfg)
+	rTUClientProvider.inner.setSerialConfig(cfg)
 }
 
 // SetLogProvider 设置日志后端。
-func (p *RTUClientProvider) SetLogProvider(lp LogProvider, mode byte) {
-	p.inner.SetLogProvider(lp, mode)
+func (rTUClientProvider *RTUClientProvider) SetLogProvider(lp LogProvider, mode byte) {
+	rTUClientProvider.inner.SetLogProvider(lp, mode)
 }
 
 // LogMode 返回日志级别。
-func (p *RTUClientProvider) LogMode() byte { return p.inner.LogMode() }
+func (rTUClientProvider *RTUClientProvider) LogMode() byte { return rTUClientProvider.inner.LogMode() }
 
 // Debug 输出调试日志。
-func (p *RTUClientProvider) Debug(format string, args ...interface{}) {
+func (rTUClientProvider *RTUClientProvider) Debug(format string, args ...interface{}) {
 	globalLogger.Debug(format, args...)
 }
 
 // Error 输出错误日志。
-func (p *RTUClientProvider) Error(format string, args ...interface{}) {
+func (rTUClientProvider *RTUClientProvider) Error(format string, args ...interface{}) {
 	globalLogger.Error(format, args...)
 }
 
 // connect 建立 RTU 连接：优先自定义连接函数，否则打开串口设备。
-func (p *RTUClientProvider) connect() error {
-	p.mu.Lock()
-	custom := p.setConn
-	sp := p.serial
-	p.mu.Unlock()
+func (rTUClientProvider *RTUClientProvider) connect() error {
+	rTUClientProvider.mu.Lock()
+	custom := rTUClientProvider.setConn
+	sp := rTUClientProvider.serial
+	rTUClientProvider.mu.Unlock()
 	if custom {
-		return p.inner.Connect()
+		return rTUClientProvider.inner.Connect()
 	}
 	if sp == nil || sp.cfg == nil || sp.cfg.Device == "" {
 		return errors.New("cjt188: serial device not configured")
@@ -131,18 +133,18 @@ func (p *RTUClientProvider) connect() error {
 	sp.mu.Lock()
 	conn := sp.devConn
 	sp.mu.Unlock()
-	p.inner.SetConnect(func() (net.Conn, error) { return conn, nil })
-	return p.inner.Connect()
+	rTUClientProvider.inner.SetConnect(func() (net.Conn, error) { return conn, nil })
+	return rTUClientProvider.inner.Connect()
 }
 
 // Connect 建立连接。
-func (p *RTUClientProvider) Connect() error {
-	if err := p.connect(); err != nil {
-		p.mu.Lock()
-		auto := p.auto
-		p.mu.Unlock()
+func (rTUClientProvider *RTUClientProvider) Connect() error {
+	if err := rTUClientProvider.connect(); err != nil {
+		rTUClientProvider.mu.Lock()
+		auto := rTUClientProvider.auto
+		rTUClientProvider.mu.Unlock()
 		if auto {
-			go p.reconnectLoop()
+			go rTUClientProvider.reconnectLoop()
 		}
 		return err
 	}
@@ -150,12 +152,12 @@ func (p *RTUClientProvider) Connect() error {
 }
 
 // reconnectLoop 断线重连循环。
-func (p *RTUClientProvider) reconnectLoop() {
+func (rTUClientProvider *RTUClientProvider) reconnectLoop() {
 	for {
-		if p.IsConnected() {
+		if rTUClientProvider.IsConnected() {
 			return
 		}
-		if err := p.connect(); err == nil {
+		if err := rTUClientProvider.connect(); err == nil {
 			return
 		}
 		time.Sleep(time.Second)
@@ -163,58 +165,68 @@ func (p *RTUClientProvider) reconnectLoop() {
 }
 
 // close 关闭连接。
-func (p *RTUClientProvider) close() error {
-	p.mu.Lock()
-	sp := p.serial
-	p.mu.Unlock()
+func (rTUClientProvider *RTUClientProvider) close() error {
+	rTUClientProvider.mu.Lock()
+	sp := rTUClientProvider.serial
+	rTUClientProvider.mu.Unlock()
 	if sp != nil {
 		_ = sp.close()
 	}
-	return p.inner.close()
+	return rTUClientProvider.inner.close()
 }
 
 // Close 关闭客户端。
-func (p *RTUClientProvider) Close() error { return p.close() }
+func (rTUClientProvider *RTUClientProvider) Close() error { return rTUClientProvider.close() }
 
 // isConnected 内部连接状态。
-func (p *RTUClientProvider) isConnected() bool { return p.inner.isConnected() }
+func (rTUClientProvider *RTUClientProvider) isConnected() bool {
+	return rTUClientProvider.inner.isConnected()
+}
 
 // IsConnected 返回连接状态。
-func (p *RTUClientProvider) IsConnected() bool { return p.isConnected() }
+func (rTUClientProvider *RTUClientProvider) IsConnected() bool {
+	return rTUClientProvider.isConnected()
+}
 
 // EncodePrefix 以前缀封装一帧。
-func (p *RTUClientProvider) EncodePrefix(b []byte) []byte {
-	return DefaultPrefix{}.EncodePrefix(b)
+func (rTUClientProvider *RTUClientProvider) EncodePrefix(payload []byte) []byte {
+	return DefaultPrefix{}.EncodePrefix(payload)
 }
 
 // DecodePrefix 解出前缀封装内的帧内容。
-func (p *RTUClientProvider) DecodePrefix(b []byte) ([]byte, error) {
-	return DefaultPrefix{}.DecodePrefix(b)
+func (rTUClientProvider *RTUClientProvider) DecodePrefix(payload []byte) ([]byte, error) {
+	return DefaultPrefix{}.DecodePrefix(payload)
 }
 
 // Send 发送协议帧。
-func (p *RTUClientProvider) Send(pr *Protocol) (int, error) { return p.inner.Send(pr) }
+func (rTUClientProvider *RTUClientProvider) Send(pr *Protocol) (int, error) {
+	return rTUClientProvider.inner.Send(pr)
+}
 
 // SendRawFrame 发送原始帧。
-func (p *RTUClientProvider) SendRawFrame(b []byte) (int, error) { return p.inner.SendRawFrame(b) }
+func (rTUClientProvider *RTUClientProvider) SendRawFrame(payload []byte) (int, error) {
+	return rTUClientProvider.inner.SendRawFrame(payload)
+}
 
 // SendAndRead 发送并等待响应帧。
-func (p *RTUClientProvider) SendAndRead(pr *Protocol) ([]byte, error) {
-	return p.inner.SendAndRead(pr)
+func (rTUClientProvider *RTUClientProvider) SendAndRead(pr *Protocol) ([]byte, error) {
+	return rTUClientProvider.inner.SendAndRead(pr)
 }
 
 // SendRawFrameAndRead 发送原始帧并等待响应帧。
-func (p *RTUClientProvider) SendRawFrameAndRead(b []byte) ([]byte, error) {
-	return p.inner.SendRawFrameAndRead(b)
+func (rTUClientProvider *RTUClientProvider) SendRawFrameAndRead(payload []byte) ([]byte, error) {
+	return rTUClientProvider.inner.SendRawFrameAndRead(payload)
 }
 
 // ReadRawFrame 读取一个完整原始帧。
-func (p *RTUClientProvider) ReadRawFrame() ([]byte, error) { return p.inner.ReadRawFrame() }
+func (rTUClientProvider *RTUClientProvider) ReadRawFrame() ([]byte, error) {
+	return rTUClientProvider.inner.ReadRawFrame()
+}
 
 // recoverSerialResponseStream 串口流恢复：在接收缓冲中定位一帧完整响应；
 // 缓冲中残留的半帧/杂音字节被丢弃（flush），迟到帧丢弃（drain）。
 // 返回定位到的帧与剩余字节；无完整帧时返回 nil 与残留字节。
-func (p *RTUClientProvider) recoverSerialResponseStream(buf []byte, read func([]byte) (int, error)) ([]byte, []byte, error) {
+func (rTUClientProvider *RTUClientProvider) recoverSerialResponseStream(buf []byte, read func([]byte) (int, error)) ([]byte, []byte, error) {
 	for {
 		if frame, rest, ok := findCjt188Frame(buf); ok {
 			if err := validateCjt188Request(frame); err != nil {
@@ -227,9 +239,9 @@ func (p *RTUClientProvider) recoverSerialResponseStream(buf []byte, read func([]
 		}
 		// 缓冲内没有完整帧：继续读取补充
 		tmp := make([]byte, 512)
-		n, err := read(tmp)
-		if n > 0 {
-			buf = append(buf, tmp[:n]...)
+		value, err := read(tmp)
+		if value > 0 {
+			buf = append(buf, tmp[:value]...)
 			continue
 		}
 		if err != nil {

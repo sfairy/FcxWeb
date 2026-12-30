@@ -56,14 +56,14 @@ var (
 )
 
 // FindGBChannelByCode 在配置中按国标编号查找通道（未找到返回 nil）。
-func FindGBChannelByCode(c *Config, code string) *GBChannel {
-	if c == nil || code == "" {
+func FindGBChannelByCode(config *Config, code string) *GBChannel {
+	if config == nil || code == "" {
 		return nil
 	}
 	code = strings.TrimSpace(code)
-	for i := range c.Channels {
-		if strings.TrimSpace(c.Channels[i].GBCode) == code {
-			return &c.Channels[i]
+	for i := range config.Channels {
+		if strings.TrimSpace(config.Channels[i].GBCode) == code {
+			return &config.Channels[i]
 		}
 	}
 	providerMu.RLock()
@@ -115,22 +115,22 @@ func SetGBProvider(fn func(code string) *GBChannel) {
 
 // Clone 深拷贝配置：切片/映射逐项复制，返回的副本与源不共享任何可变底层存储，
 // 供配置热更新时安全交换（读侧持有旧副本不受写侧修改影响）。
-func (c *Config) Clone() *Config {
-	if c == nil {
+func (config *Config) Clone() *Config {
+	if config == nil {
 		return nil
 	}
 	out := &Config{
-		SIPPort:   c.SIPPort,
-		ID:        c.ID,
-		Domain:    c.Domain,
-		Password:  c.Password,
-		DeviceID:  c.DeviceID,
-		ServerID:  c.ServerID,
-		Transport: c.Transport,
+		SIPPort:   config.SIPPort,
+		ID:        config.ID,
+		Domain:    config.Domain,
+		Password:  config.Password,
+		DeviceID:  config.DeviceID,
+		ServerID:  config.ServerID,
+		Transport: config.Transport,
 	}
-	if c.Channels != nil {
-		out.Channels = make([]GBChannel, len(c.Channels))
-		copy(out.Channels, c.Channels)
+	if config.Channels != nil {
+		out.Channels = make([]GBChannel, len(config.Channels))
+		copy(out.Channels, config.Channels)
 	}
 	return out
 }

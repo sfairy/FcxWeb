@@ -20,26 +20,26 @@ func comliMessage(imported int, warnings []string) string {
 }
 
 // validateCOMLIPackageRealData 校验 COMLI 实时数据行：站号/地址/类型合法性
-func validateCOMLIPackageRealData(m *models.ComliDevicesDataModel) error {
-	if m == nil {
+func validateCOMLIPackageRealData(comliDevicesDataModel *models.ComliDevicesDataModel) error {
+	if comliDevicesDataModel == nil {
 		return errors.New("点位为空")
 	}
-	if m.Name == "" {
+	if comliDevicesDataModel.Name == "" {
 		return errors.New("名称为空")
 	}
-	if m.Station < 0 || m.Station > 255 {
+	if comliDevicesDataModel.Station < 0 || comliDevicesDataModel.Station > 255 {
 		return errors.New("站号越界")
 	}
-	if m.Address < 0 || m.Address > 65535 {
+	if comliDevicesDataModel.Address < 0 || comliDevicesDataModel.Address > 65535 {
 		return errors.New("地址越界")
 	}
-	if m.Bit < 0 || m.Bit > 15 {
+	if comliDevicesDataModel.Bit < 0 || comliDevicesDataModel.Bit > 15 {
 		return errors.New("位非法")
 	}
-	switch strings.ToLower(m.Type) {
+	switch strings.ToLower(comliDevicesDataModel.Type) {
 	case "bool", "int", "float", "string":
 	default:
-		return errors.New("未知数据类型: " + m.Type)
+		return errors.New("未知数据类型: " + comliDevicesDataModel.Type)
 	}
 	return nil
 }

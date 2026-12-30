@@ -111,31 +111,31 @@ func (ix *Index) score(query string, candidates []int) []int {
 		title := ix.titles[id]
 		text := ix.textOf(id)
 		value := 0
-		for _, w := range words {
-			if !strings.Contains(text, w) {
+		for _, value2 := range words {
+			if !strings.Contains(text, value2) {
 				continue
 			}
-			value += utf8.RuneCountInString(w)
-			if strings.Contains(strings.ToLower(title), w) {
-				value += utf8.RuneCountInString(w) * 2
+			value += utf8.RuneCountInString(value2)
+			if strings.Contains(strings.ToLower(title), value2) {
+				value += utf8.RuneCountInString(value2) * 2
 			}
-			if cat := ix.catalog(id); cat != "" && strings.Contains(strings.ToLower(cat), w) {
-				value += utf8.RuneCountInString(w)
+			if cat := ix.catalog(id); cat != "" && strings.Contains(strings.ToLower(cat), value2) {
+				value += utf8.RuneCountInString(value2)
 			}
 		}
 		// 轻微长度衰减：过长条目排序靠后
 		value -= len(text) / 1000
 		out = append(out, scored{id: id, value: value})
 	}
-	sort.SliceStable(out, func(a, b int) bool {
-		if out[a].value != out[b].value {
-			return out[a].value > out[b].value
+	sort.SliceStable(out, func(count, count2 int) bool {
+		if out[count].value != out[count2].value {
+			return out[count].value > out[count2].value
 		}
-		return out[a].id < out[b].id
+		return out[count].id < out[count2].id
 	})
 	ids := make([]int, 0, len(out))
-	for _, s := range out {
-		ids = append(ids, s.id)
+	for _, value3 := range out {
+		ids = append(ids, value3.id)
 	}
 	return ids
 }
@@ -184,8 +184,8 @@ func (ix *Index) Select(query string, limit int) []int {
 		hits := make(map[int]bool, len(candidates))
 		for _, id := range candidates {
 			text := ix.textOf(id)
-			for _, w := range words {
-				if strings.Contains(text, w) {
+			for _, value := range words {
+				if strings.Contains(text, value) {
 					hits[id] = true
 					break
 				}
@@ -223,18 +223,18 @@ func extractWords(query string) []string {
 	}
 	runes := []rune(compact)
 	for i := 0; i < len(runes); i++ {
-		r := runes[i]
-		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') {
-			sb.WriteRune(r)
+		item := runes[i]
+		if (item >= 'a' && item <= 'z') || (item >= 'A' && item <= 'Z') || (item >= '0' && item <= '9') {
+			sb.WriteRune(item)
 			continue
 		}
-		if r == '.' && sb.Len() > 0 {
+		if item == '.' && sb.Len() > 0 {
 			// 数字小节号（如 3.2）保留小数点
-			j := i + 1
-			if j < len(runes) && runes[j] >= '0' && runes[j] <= '9' {
-				sb.WriteRune(r)
-				sb.WriteRune(runes[j])
-				i = j
+			value := i + 1
+			if value < len(runes) && runes[value] >= '0' && runes[value] <= '9' {
+				sb.WriteRune(item)
+				sb.WriteRune(runes[value])
+				i = value
 				continue
 			}
 		}

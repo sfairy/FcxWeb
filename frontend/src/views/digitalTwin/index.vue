@@ -2,21 +2,21 @@
 <div class="digital-twin-page">
   <a-card :loading="loading" :bordered="false" :title="$t('displayModel3D.DisplayList')" class="project-list digital-twin-list-card">
     <a slot="extra">
-      <a-button type="primary" icon="plus" v-auth="`add`" @click="(event143) => { visible=true,isEditStatus=0; }">
+      <a-button type="primary" icon="plus" v-auth="`add`" @click="(clickEvent) => { visible=true,isEditStatus=0; }">
         {{ " "+$t("displayModel3D.AddModel")+" " }}</a-button>
       </a>
       <a-list :grid="{gutter:16,column:3}" :dataSource="modelList" :pagination="pagination">
-        <template #renderItem="slotProps">
+        <template #renderItem="slotScope">
           <a-list-item>
             <a-card id="display3dCard" hoverable="" class="digital-twin-card">
-              <a-card-meta :title="slotProps.name" :description="slotProps.description">
+              <a-card-meta :title="slotScope.name" :description="slotScope.description">
               </a-card-meta>
               <template #cover>
                 <vue-hover-mask>
-                  <img :src="''==slotProps.DisplayImage?'/static/images/appDefaultCover.svg':slotProps.DisplayImage" class="digital-twin-cover"/>
+                  <img :src="''==slotScope.DisplayImage?'/static/images/appDefaultCover.svg':slotScope.DisplayImage" class="digital-twin-cover"/>
                   <template #action>
-                    <div class="digital-twin-upload-mask" @click="(event149) => (updateImageIndex(slotIndex))">
-                      <a-upload progress="line" name="file" :multiple="true" :action="uploadDisPlayUrl+'/'+slotProps.uuid" :showUploadList="false" :beforeUpload="beforeUpload" @change="afterUpload">
+                    <div class="digital-twin-upload-mask" @click="(clickEvent2) => (updateImageIndex(slotData))">
+                      <a-upload progress="line" name="file" :multiple="true" :action="uploadDisPlayUrl+'/'+slotScope.uuid" :showUploadList="false" :beforeUpload="beforeUpload" @change="afterUpload">
                         <a-row>
                           <span class="digital-twin-upload-icon">
                             <a-icon type="upload">
@@ -33,16 +33,16 @@
                   </vue-hover-mask>
                 </template>
                 <template #actions>
-                  <router-link :to="'/DisPlay3DEditor/'.concat(slotProps.uuid)" target="_blank" v-auth="`edit`" class="digital-twin-action">
+                  <router-link :to="'/DisPlay3DEditor/'.concat(slotScope.uuid)" target="_blank" v-auth="`edit`" class="digital-twin-action">
                     <a-icon type="form">
                     </a-icon>
                     {{ " "+$t("displayModel3D.ModelDesign") }}</router-link>
-                    <router-link :to="'/DisPlay3DRunApp/'.concat(slotProps.uuid)" target="_blank" class="digital-twin-action">
+                    <router-link :to="'/DisPlay3DRunApp/'.concat(slotScope.uuid)" target="_blank" class="digital-twin-action">
                       <a-icon type="play-circle">
                       </a-icon>
                       {{ " "+$t("displayModel3D.modelRun") }}</router-link>
                       <a-dropdown>
-                        <a class="ant-dropdown-link digital-twin-action digital-twin-action-muted" @click="(event159) => { event159.preventDefault(); }">
+                        <a class="ant-dropdown-link digital-twin-action digital-twin-action-muted" @click="(clickEvent3) => { clickEvent3.preventDefault(); }">
                           {{ " "+$t("displayModel3D.More")+" " }}
                           <a-icon type="down">
                           </a-icon>
@@ -50,25 +50,25 @@
                         <template #overlay>
                           <a-menu>
                             <a-menu-item>
-                              <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(event151) => (ShowModelUser(slotProps.uuid))">
+                              <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(clickEvent4) => (ShowModelUser(slotScope.uuid))">
                                 <icon-font type="icon-authority" style="color: #565c64; font-size: 15px">
                                 </icon-font>
                                 {{ " "+$t("displayModel3D.Auth") }}</a>
                               </a-menu-item>
                               <a-menu-item>
-                                <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(event153) => (copyFn('/#/DisPlay3DRunApp/'.concat(slotProps.uuid)))">
+                                <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(clickEvent5) => (copyFn('/#/DisPlay3DRunApp/'.concat(slotScope.uuid)))">
                                   <a-icon type="share-alt">
                                   </a-icon>
                                   {{ " "+$t("displayModel3D.ModelShare") }}</a>
                                 </a-menu-item>
                                 <a-menu-item>
-                                  <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(event155) => (showEditModel(slotProps,slotIndex))">
+                                  <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(clickEvent6) => (showEditModel(slotScope,slotData))">
                                     <a-icon type="edit">
                                     </a-icon>
                                     {{ " "+$t("displayModel3D.ModelEdit") }}</a>
                                   </a-menu-item>
                                   <a-menu-item>
-                                    <a v-auth="`delete`" style="color: #565c64; font-size: 13px" @click="(event157) => (delModel(slotProps.uuid,slotIndex))">
+                                    <a v-auth="`delete`" style="color: #565c64; font-size: 13px" @click="(clickEvent7) => (delModel(slotScope.uuid,slotData))">
                                       <a-icon type="delete">
                                       </a-icon>
                                       {{ " "+$t("displayModel3D.ModelDelete") }}</a>
@@ -105,20 +105,17 @@
                         </a-form>
                       </a-modal>
                       <a-modal footer="" width="620" wrapClassName="display-auth-transfer-modal" :title="$t('displayModel3D.AuthManage')" :bodyStyle="{height:'450px'}" v-model="addAuthVisible">
-                        <a-transfer :listStyle="{height:'400px',width:'220px'}" :titles="[$t('displayModel3D.UserList'),$t('displayModel3D.AuthUserList')]" :data-source="UserList" show-search="" :filter-option="filterOption" :target-keys="targetKeys" :render="function(event165){return event165.title;}" @change="handleChange" @search="handleSearch">
+                        <a-transfer :listStyle="{height:'400px',width:'220px'}" :titles="[$t('displayModel3D.UserList'),$t('displayModel3D.AuthUserList')]" :data-source="UserList" show-search="" :filter-option="filterOption" :target-keys="targetKeys" :render="function(renderEvent){return renderEvent.title;}" @change="handleChange" @search="handleSearch">
                         </a-transfer>
                       </a-modal>
                     </div>
 </template>
 
-<script>import * as module_4 from "@/constants/modules/456a.js";
-import * as module_5 from "@/constants/modules/comp_c2f7.js";
-import * as module_6 from "@/constants/routes.js";
-import * as module_7 from "@/constants/modules/93d6.js";
-import * as module_9 from "@/utils/modules/2877.js";
-import * as __inline_c2f7 from "@/constants/modules/c2f7.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_e3249 from "@/constants/modules/e3249.js";
+<script>import * as displayModelApi from "@/api/services/displayModelApi.js";
+import VueHoverMaskComponent from "@/components/common/VueHoverMask.vue";
+import * as routes from "@/constants/routes.js";
+import * as userAuthApi from "@/api/services/userAuthApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "ISM3DAppList",
   data: function () {
@@ -133,7 +130,7 @@ export default {
       addAuthVisible: false,
       AddModelForm: this.$form.createForm(this),
       loading: false,
-      uploadDisPlayUrl: module_6.DISPLAYIMAGEUPLOAD,
+      uploadDisPlayUrl: routes.DISPLAYIMAGEUPLOAD,
       visible: false,
       listIndex: -1,
       pagination: {
@@ -145,7 +142,7 @@ export default {
     };
   },
   components: {
-    VueHoverMask: module_5.a
+    VueHoverMask: VueHoverMaskComponent
   },
   authorize: {
     addModel: "add",
@@ -166,24 +163,24 @@ export default {
     this._hasBeenActivated = true;
   },
   methods: {
-    filterOption: function (param21, param22) {
-      return param22.description.indexOf(param21) > -1;
+    filterOption: function (value, descriptionValue) {
+      return descriptionValue.description.indexOf(value) > -1;
     },
-    handleChange: function (param25, param26, param27) {
+    handleChange: function (itemValue, currentValue, lengthValue) {
       this.targetKeys = [];
-      for (var list28 = [], local29 = 0; local29 < param27.length; local29++) for (var local30 = 0; local30 < this.UserList.length; local30++) param27[local29] == this.UserList[local30].key && list28.push(this.UserList[local30]);
-      "right" == param26 ? this.AddModelUser(list28) : "left" == param26 && this.DelModelUser(list28);
-      this.targetKeys = param25;
+      for (var itemList = [], numericValue = 0; numericValue < lengthValue.length; numericValue++) for (var numericValue2 = 0; numericValue2 < this.UserList.length; numericValue2++) lengthValue[numericValue] == this.UserList[numericValue2].key && itemList.push(this.UserList[numericValue2]);
+      "right" == currentValue ? this.AddModelUser(itemList) : "left" == currentValue && this.DelModelUser(itemList);
+      this.targetKeys = itemValue;
     },
-    ShowModelUser: function (param37) {
+    ShowModelUser: function (fieldValue) {
       this.targetKeys = [];
-      this.selectDisplayUuid = param37;
+      this.selectDisplayUuid = fieldValue;
       this.addAuthVisible = true;
       this.GetDisplayModelUser();
     },
-    handleSearch: function (param39, param40) {},
-    updateImageIndex: function (param43) {
-      this.listIndex = param43;
+    handleSearch: function (entryValue, dataValue) {},
+    updateImageIndex: function (optionValue) {
+      this.listIndex = optionValue;
     },
     beforeUpload: function () {
       this.$message.loading({
@@ -192,152 +189,155 @@ export default {
       });
     },
     SystemUserList: function () {
-      var vm45 = this;
-      vm45.UserList = [];
-      module_7.h().then(function (param47) {
-        if (param47.data.code == 0) { var localUserList = param47.data.List || param47.data.list || []; for (var local48 = 0; local48 < localUserList.length; local48++) {
-          var record49 = {
-            key: local48.toString(),
-            title: localUserList[local48].name,
-            uuid: localUserList[local48].uuid,
-            Username: localUserList[local48].Username,
-            chosen: 2 * Math.random() > 1
-          };
-          vm45.UserList.push(record49);
-        } }
+      var componentInstance = this;
+      componentInstance.UserList = [];
+      userAuthApi.systemDisplayUserList().then(function (response2) {
+        if (response2.data.code == 0) {
+          var localUserList = response2.data.List || response2.data.list || [];
+          for (var numericValue3 = 0; numericValue3 < localUserList.length; numericValue3++) {
+            var entityRecord = {
+              key: numericValue3.toString(),
+              title: localUserList[numericValue3].name,
+              uuid: localUserList[numericValue3].uuid,
+              Username: localUserList[numericValue3].Username,
+              chosen: 2 * Math.random() > 1
+            };
+            componentInstance.UserList.push(entityRecord);
+          }
+        }
       }).finally(function () {
-        vm45.messageShowLoad = false;
-        vm45.refIconLoading = false;
+        componentInstance.messageShowLoad = false;
+        componentInstance.refIconLoading = false;
       });
     },
-    copyFn: function (param53) {
-      param53 = location.protocol + "//" + location.hostname + ":" + location.port + param53;
-      var local54 = document.createElement("input");
-      local54.setAttribute("value", param53);
-      document.body.appendChild(local54);
-      local54.select();
+    copyFn: function (inputValue) {
+      inputValue = location.protocol + "//" + location.hostname + ":" + location.port + inputValue;
+      var createElementValue = document.createElement("input");
+      createElementValue.setAttribute("value", inputValue);
+      document.body.appendChild(createElementValue);
+      createElementValue.select();
       try {
-        document.execCommand("copy") && (document.body.removeChild(local54), this.$message.success(this.$t("device.CopySuccess")));
-      } catch (local57) {
+        document.execCommand("copy") && (document.body.removeChild(createElementValue), this.$message.success(this.$t("device.CopySuccess")));
+      } catch (localValue) {
         this.$message.error(this.$t("device.CopyFailed"));
       }
     },
-    afterUpload: function (param59) {
-      if ("done" === param59.file.status) {
-        var local60 = param59.file.response;
+    afterUpload: function (fileValue) {
+      if ("done" === fileValue.file.status) {
+        var responseValue = fileValue.file.response;
         this.$message.destroy();
-        local60.Code == 200 ? (this.modelList[this.listIndex].DisplayImage = local60.Path, this.$message.success(this.$t("component.systemImageModel.uploadSuccess"))) : this.$message.error(this.$t("component.systemImageModel.uploadFailed"));
+        responseValue.Code == 200 ? (this.modelList[this.listIndex].DisplayImage = responseValue.Path, this.$message.success(this.$t("component.systemImageModel.uploadSuccess"))) : this.$message.error(this.$t("component.systemImageModel.uploadFailed"));
       }
     },
-    doWhat: function (param63) {
-      this.isEditStatus == 0 ? this.addModel(param63) : this.editModel();
+    doWhat: function (resultValue) {
+      this.isEditStatus == 0 ? this.addModel(resultValue) : this.editModel();
     },
-    addModel: function (param65) {
-      var vm66 = this;
-      param65.preventDefault();
-      this.AddModelForm.validateFields(function (param69) {
-        if (!param69) {
-          var record70 = {
-              name: vm66.AddModelForm.getFieldValue("name"),
-              description: vm66.AddModelForm.getFieldValue("description"),
+    addModel: function (event) {
+      var componentInstance2 = this;
+      event.preventDefault();
+      this.AddModelForm.validateFields(function (selectedValue) {
+        if (!selectedValue) {
+          var entityRecord2 = {
+              name: componentInstance2.AddModelForm.getFieldValue("name"),
+              description: componentInstance2.AddModelForm.getFieldValue("description"),
               DisplayType: 2
             },
-            local71 = vm66;
-          module_4.m(record70).then(function (param75) {
-            param75.data.code == 4002 ? (local71.getModelList(), local71.visible = false, local71.$message.success(local71.$t("displayModel3D.AddModelSuccess"), 3)) : param75.data.code == 4001 ? local71.$message.error(local71.$t("displayModel3D.ModelExist"), 3) : param75.data.code == 4003 ? local71.$message.error(local71.$t("displayModel3D.AddModelFailed"), 3) : param75.data.code == 4005 && local71.$message.error(local71.$t("displayModel3D.AppOutCount"), 3);
+            localValue2 = componentInstance2;
+          displayModelApi.displayModelAdd(entityRecord2).then(function (response3) {
+            response3.data.code == 4002 ? (localValue2.getModelList(), localValue2.visible = false, localValue2.$message.success(localValue2.$t("displayModel3D.AddModelSuccess"), 3)) : response3.data.code == 4001 ? localValue2.$message.error(localValue2.$t("displayModel3D.ModelExist"), 3) : response3.data.code == 4003 ? localValue2.$message.error(localValue2.$t("displayModel3D.AddModelFailed"), 3) : response3.data.code == 4005 && localValue2.$message.error(localValue2.$t("displayModel3D.AppOutCount"), 3);
           });
         }
       });
     },
-    showEditModel: function (param77, param78) {
+    showEditModel: function (record, cellValue) {
       this.visible = true;
       this.isEditStatus = 1;
-      this.editIndex = param78;
-      var vm79 = this;
+      this.editIndex = cellValue;
+      var componentInstance3 = this;
       setTimeout(function () {
-        vm79.AddModelForm.setFieldsValue({
-          name: param77.name,
-          uuid: param77.uuid,
-          description: param77.description
+        componentInstance3.AddModelForm.setFieldsValue({
+          name: record.name,
+          uuid: record.uuid,
+          description: record.description
         });
       }, 300);
     },
     editModel: function () {
-      var vm83 = this;
-      this.AddModelForm.validateFields(function (param85) {
-        if (!param85) {
-          var record86 = {
-              uuid: vm83.AddModelForm.getFieldValue("uuid"),
+      var componentInstance4 = this;
+      this.AddModelForm.validateFields(function (rowValue) {
+        if (!rowValue) {
+          var uuidRecord = {
+              uuid: componentInstance4.AddModelForm.getFieldValue("uuid"),
               updateData: {
-                name: vm83.AddModelForm.getFieldValue("name"),
-                description: vm83.AddModelForm.getFieldValue("description")
+                name: componentInstance4.AddModelForm.getFieldValue("name"),
+                description: componentInstance4.AddModelForm.getFieldValue("description")
               }
             },
-            local87 = vm83;
-          module_4.o(record86).then(function (param91) {
-            if (param91.data.code == 200) {
-              local87.visible = false;
-              for (var local92 = 0; local92 < local87.modelList.length; local92++) if (local87.modelList[local92].uuid == record86.uuid) {
-                local87.modelList[local92].name = record86.updateData.name;
-                local87.modelList[local92].description = record86.updateData.description;
+            localValue3 = componentInstance4;
+          displayModelApi.displayModelEdit(uuidRecord).then(function (response4) {
+            if (response4.data.code == 200) {
+              localValue3.visible = false;
+              for (var numericValue4 = 0; numericValue4 < localValue3.modelList.length; numericValue4++) if (localValue3.modelList[numericValue4].uuid == uuidRecord.uuid) {
+                localValue3.modelList[numericValue4].name = uuidRecord.updateData.name;
+                localValue3.modelList[numericValue4].description = uuidRecord.updateData.description;
                 break;
               }
-              local87.$message.success(local87.$t("displayModel3D.EditModelSuccess"), 3);
-            } else param91.data.code == 4001 ? local87.$message.error(local87.$t("displayModel3D.ModelExist"), 3) : param91.data.code == 500 && local87.$message.error(local87.$t("displayModel3D.EditModelFailed"), 3);
+              localValue3.$message.success(localValue3.$t("displayModel3D.EditModelSuccess"), 3);
+            } else response4.data.code == 4001 ? localValue3.$message.error(localValue3.$t("displayModel3D.ModelExist"), 3) : response4.data.code == 500 && localValue3.$message.error(localValue3.$t("displayModel3D.EditModelFailed"), 3);
           });
         }
       });
     },
-    DelModelUser: function (param95) {
-      for (var vm96 = this, list97 = [], local98 = 0; local98 < param95.length; local98++) list97.push(param95[local98].uuid);
-      var record99 = {
+    DelModelUser: function (lengthValue2) {
+      for (var componentInstance5 = this, itemList2 = [], numericValue5 = 0; numericValue5 < lengthValue2.length; numericValue5++) itemList2.push(lengthValue2[numericValue5].uuid);
+      var displayuuidRecord = {
         displayuuid: this.selectDisplayUuid,
-        users: list97
+        users: itemList2
       };
-      module_4.c(record99).finally(function () {
-        vm96.messageShowLoad = false;
-        vm96.refIconLoading = false;
+      displayModelApi.modelDelUser(displayuuidRecord).finally(function () {
+        componentInstance5.messageShowLoad = false;
+        componentInstance5.refIconLoading = false;
       });
     },
-    AddModelUser: function (param105) {
-      var vm106 = this,
-        record107 = {
+    AddModelUser: function (payloadValue) {
+      var componentInstance6 = this,
+        displayuuidRecord2 = {
           displayuuid: this.selectDisplayUuid,
-          users: param105
+          users: payloadValue
         };
-      module_4.b(record107).finally(function () {
-        vm106.messageShowLoad = false;
-        vm106.refIconLoading = false;
+      displayModelApi.modelAddUser(displayuuidRecord2).finally(function () {
+        componentInstance6.messageShowLoad = false;
+        componentInstance6.refIconLoading = false;
       });
     },
     GetDisplayModelUser: function () {
-      var vm111 = this,
-        record112 = {
+      var componentInstance7 = this,
+        displayuuidRecord3 = {
           displayuuid: this.selectDisplayUuid
         };
-      module_4.k(record112).then(function (param115) {
-        if (param115.data.code == 200) {
-          for (var local116 = 0; local116 < (param115.data.List || []).length; local116++) for (var local117 = 0; local117 < vm111.UserList.length; local117++) (param115.data.List || [])[local116].suuid == vm111.UserList[local117].uuid && vm111.targetKeys.push(vm111.UserList[local117].key);
+      displayModelApi.getModelUsers(displayuuidRecord3).then(function (response5) {
+        if (response5.data.code == 200) {
+          for (var numericValue6 = 0; numericValue6 < (response5.data.List || []).length; numericValue6++) for (var numericValue7 = 0; numericValue7 < componentInstance7.UserList.length; numericValue7++) (response5.data.List || [])[numericValue6].suuid == componentInstance7.UserList[numericValue7].uuid && componentInstance7.targetKeys.push(componentInstance7.UserList[numericValue7].key);
         }
       }).finally(function () {
-        vm111.messageShowLoad = false;
-        vm111.refIconLoading = false;
+        componentInstance7.messageShowLoad = false;
+        componentInstance7.refIconLoading = false;
       });
     },
-    delModel: function (param121, param122) {
-      var vm123 = this;
+    delModel: function (valueA, valueB) {
+      var componentInstance8 = this;
       this.$confirm({
-        title: vm123.$t("displayModel3D.DelModelConfirm"),
-        okText: vm123.$t("displayModel3D.ConfirmOk"),
+        title: componentInstance8.$t("displayModel3D.DelModelConfirm"),
+        okText: componentInstance8.$t("displayModel3D.ConfirmOk"),
         onOk: function () {
-          var record127 = {
-            displayUid: param121
+          var displayUidRecord = {
+            displayUid: valueA
           };
-          module_4.n(record127).then(function (param129) {
-            param129.data.code == 200 ? (vm123.getModelList(), vm123.$message.success(vm123.$t("displayModel3D.DelModelSuccess"), 3)) : param129.data.code == 2004 ? vm123.$message.error(vm123.$t("displayModel3D.modelHavedBind"), 3) : vm123.$message.error(vm123.$t("displayModel3D.DelModelFailed"), 3);
+          displayModelApi.displayModelDel(displayUidRecord).then(function (response6) {
+            response6.data.code == 200 ? (componentInstance8.getModelList(), componentInstance8.$message.success(componentInstance8.$t("displayModel3D.DelModelSuccess"), 3)) : response6.data.code == 2004 ? componentInstance8.$message.error(componentInstance8.$t("displayModel3D.modelHavedBind"), 3) : componentInstance8.$message.error(componentInstance8.$t("displayModel3D.DelModelFailed"), 3);
           });
         },
-        cancelText: vm123.$t("displayModel3D.ConfirmCancel"),
+        cancelText: componentInstance8.$t("displayModel3D.ConfirmCancel"),
         onCancel: function () {}
       });
     },
@@ -346,21 +346,21 @@ export default {
     },
     getModelList: function () {
       this.modelList = [];
-      var vm131 = this;
+      var componentInstance9 = this;
       this.loading = true;
-      module_4.p({
+      displayModelApi.displayModelList({
         DisplayType: 2
-      }).then(function (param133) {
-        if (null != param133.data.list) for (var local134 = 0; local134 < param133.data.list.length; local134++) {
-          var record135 = {};
-          record135.name = param133.data.list[local134].name;
-          record135.description = param133.data.list[local134].description;
-          record135.uuid = param133.data.list[local134].displayUid;
-          "" == param133.data.list[local134].DisplayImage ? record135.DisplayImage = "" : record135.DisplayImage = param133.data.list[local134].DisplayImage;
-          vm131.modelList.push(record135);
-          record135 = {};
+      }).then(function (response7) {
+        if (null != response7.data.list) for (var numericValue8 = 0; numericValue8 < response7.data.list.length; numericValue8++) {
+          var resultRecord = {};
+          resultRecord.name = response7.data.list[numericValue8].name;
+          resultRecord.description = response7.data.list[numericValue8].description;
+          resultRecord.uuid = response7.data.list[numericValue8].displayUid;
+          "" == response7.data.list[numericValue8].DisplayImage ? resultRecord.DisplayImage = "" : resultRecord.DisplayImage = response7.data.list[numericValue8].DisplayImage;
+          componentInstance9.modelList.push(resultRecord);
+          resultRecord = {};
         }
-        vm131.loading = false;
+        componentInstance9.loading = false;
       });
     }
   }

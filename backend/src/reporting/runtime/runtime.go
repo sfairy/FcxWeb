@@ -24,14 +24,14 @@ const excelColumnBase = 26
 // 支持 map[string]any / map[string]string 透传，其余返回空 map。
 func runtimeParameters(params any) map[string]Value {
 	out := make(map[string]Value, 8)
-	switch m := params.(type) {
+	switch value := params.(type) {
 	case map[string]any:
-		for k, v := range m {
-			out[strings.TrimSpace(k)] = v
+		for key, value2 := range value {
+			out[strings.TrimSpace(key)] = value2
 		}
 	case map[string]string:
-		for k, v := range m {
-			out[strings.TrimSpace(k)] = v
+		for key2, value3 := range value {
+			out[strings.TrimSpace(key2)] = value3
 		}
 	}
 	return out
@@ -52,63 +52,63 @@ func excelColumnName(col int) string {
 }
 
 // isCellReference 判断字符串是否形如单元格引用（A1 / AB12，可带 $）。
-func isCellReference(s string) bool {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func isCellReference(text string) bool {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return false
 	}
 	i := 0
-	if s[0] == '$' {
+	if text[0] == '$' {
 		i = 1
 	}
 	letters := 0
-	for i < len(s) && ((s[i] >= 'A' && s[i] <= 'Z') || (s[i] >= 'a' && s[i] <= 'z')) {
+	for i < len(text) && ((text[i] >= 'A' && text[i] <= 'Z') || (text[i] >= 'a' && text[i] <= 'z')) {
 		i++
 		letters++
 	}
 	if letters == 0 || letters > 3 {
 		return false
 	}
-	if i < len(s) && s[i] == '$' {
+	if i < len(text) && text[i] == '$' {
 		i++
 	}
 	digits := 0
-	for i < len(s) && s[i] >= '0' && s[i] <= '9' {
+	for i < len(text) && text[i] >= '0' && text[i] <= '9' {
 		i++
 		digits++
 	}
-	return digits > 0 && i == len(s)
+	return digits > 0 && i == len(text)
 }
 
 // bindingAddress 从 "{field}" / "{{field}}" 绑定串提取字段名；非绑定返回空。
-func bindingAddress(s string) string {
-	s = strings.TrimSpace(s)
-	s = strings.TrimPrefix(s, "{{")
-	s = strings.TrimSuffix(s, "}}")
-	s = strings.TrimPrefix(s, "{")
-	s = strings.TrimSuffix(s, "}")
-	s = strings.TrimSpace(s)
-	if s == "" || s == strings.TrimSpace(strings.TrimPrefix("{{"+s+"}}", "{{"+s+"}}")) && !isIdentifier(s) {
-		if !isIdentifier(s) {
+func bindingAddress(text string) string {
+	text = strings.TrimSpace(text)
+	text = strings.TrimPrefix(text, "{{")
+	text = strings.TrimSuffix(text, "}}")
+	text = strings.TrimPrefix(text, "{")
+	text = strings.TrimSuffix(text, "}")
+	text = strings.TrimSpace(text)
+	if text == "" || text == strings.TrimSpace(strings.TrimPrefix("{{"+text+"}}", "{{"+text+"}}")) && !isIdentifier(text) {
+		if !isIdentifier(text) {
 			return ""
 		}
 	}
-	if isIdentifier(s) {
-		return s
+	if isIdentifier(text) {
+		return text
 	}
 	return ""
 }
 
 // isIdentifier 判断是否为合法标识符（字母/下划线开头，允许数字与点号路径）。
-func isIdentifier(s string) bool {
-	if s == "" {
+func isIdentifier(text string) bool {
+	if text == "" {
 		return false
 	}
-	for i := 0; i < len(s); i++ {
-		c := s[i]
+	for i := 0; i < len(text); i++ {
+		item := text[i]
 		switch {
-		case c >= 'a' && c <= 'z', c >= 'A' && c <= 'Z', c == '_', c == '.':
-		case c >= '0' && c <= '9':
+		case item >= 'a' && item <= 'z', item >= 'A' && item <= 'Z', item == '_', item == '.':
+		case item >= '0' && item <= '9':
 			if i == 0 {
 				return false
 			}
@@ -120,76 +120,76 @@ func isIdentifier(s string) bool {
 }
 
 // formatQueryTime 格式化查询时间为 "2006-01-02 15:04:05"。
-func formatQueryTime(t time.Time) string {
-	if t.IsZero() {
+func formatQueryTime(timestamp time.Time) string {
+	if timestamp.IsZero() {
 		return ""
 	}
-	return t.Format("2006-01-02 15:04:05")
+	return timestamp.Format("2006-01-02 15:04:05")
 }
 
 // parseClock 解析 "HH:MM" / "HH:MM:SS" 时钟串为当日偏移。
-func parseClock(s string) (time.Duration, bool) {
-	s = strings.TrimSpace(s)
-	parts := strings.Split(s, ":")
+func parseClock(text string) (time.Duration, bool) {
+	text = strings.TrimSpace(text)
+	parts := strings.Split(text, ":")
 	if len(parts) != 2 && len(parts) != 3 {
 		return 0, false
 	}
 	nums := make([]int, 0, 3)
-	for _, p := range parts {
-		n, err := strconv.Atoi(strings.TrimSpace(p))
-		if err != nil || n < 0 {
+	for _, value := range parts {
+		number, err := strconv.Atoi(strings.TrimSpace(value))
+		if err != nil || number < 0 {
 			return 0, false
 		}
-		nums = append(nums, n)
+		nums = append(nums, number)
 	}
 	if nums[0] > 23 || nums[1] > 59 || (len(nums) == 3 && nums[2] > 59) {
 		return 0, false
 	}
-	d := time.Duration(nums[0])*time.Hour + time.Duration(nums[1])*time.Minute
+	value2 := time.Duration(nums[0])*time.Hour + time.Duration(nums[1])*time.Minute
 	if len(nums) == 3 {
-		d += time.Duration(nums[2]) * time.Second
+		value2 += time.Duration(nums[2]) * time.Second
 	}
-	return d, true
+	return value2, true
 }
 
 // parseTimeAt 解析时间字符串（RFC3339 / "2006-01-02 15:04:05" / "2006-01-02" / 时间戳）。
-func parseTimeAt(s string) time.Time {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func parseTimeAt(text string) time.Time {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return time.Time{}
 	}
 	for _, layout := range []string{time.RFC3339, "2006-01-02 15:04:05", "2006-01-02"} {
-		if t, err := time.ParseInLocation(layout, s, time.Local); err == nil {
-			return t
+		if timestamp, err := time.ParseInLocation(layout, text, time.Local); err == nil {
+			return timestamp
 		}
 	}
-	if n, err := strconv.ParseInt(s, 10, 64); err == nil {
-		return parseEpoch(n)
+	if number, err := strconv.ParseInt(text, 10, 64); err == nil {
+		return parseEpoch(number)
 	}
 	return time.Time{}
 }
 
 // parseEpoch 秒/毫秒时间戳 → 本地时间。
-func parseEpoch(n int64) time.Time {
-	if n <= 0 {
+func parseEpoch(count int64) time.Time {
+	if count <= 0 {
 		return time.Time{}
 	}
-	if n > 1e12 {
-		return time.UnixMilli(n)
+	if count > 1e12 {
+		return time.UnixMilli(count)
 	}
-	return time.Unix(n, 0)
+	return time.Unix(count, 0)
 }
 
 // parseReportDate 解析报表日期（仅日期语义）。
-func parseReportDate(s string) time.Time {
-	s = strings.TrimSpace(s)
-	if s == "" {
+func parseReportDate(text string) time.Time {
+	text = strings.TrimSpace(text)
+	if text == "" {
 		return time.Time{}
 	}
-	if t, err := time.ParseInLocation("2006-01-02", s, time.Local); err == nil {
-		return t
+	if timestamp, err := time.ParseInLocation("2006-01-02", text, time.Local); err == nil {
+		return timestamp
 	}
-	return parseTimeAt(s)
+	return parseTimeAt(text)
 }
 
 // parseReportDateAt 解析报表日期并附加当日时刻 clock（"HH:MM:SS"）。
@@ -201,35 +201,35 @@ func parseReportDateAt(dateStr, clock string) time.Time {
 	if clock == "" {
 		return day
 	}
-	if d, ok := parseClock(clock); ok {
-		return day.Add(d)
+	if value, ok := parseClock(clock); ok {
+		return day.Add(value)
 	}
 	return day
 }
 
 // reportDateValue 取行内日期字段值：支持 time.Time / 字符串 / 时间戳。
-func reportDateValue(v Value) time.Time {
-	switch t := v.(type) {
+func reportDateValue(value Value) time.Time {
+	switch value2 := value.(type) {
 	case time.Time:
-		return t
+		return value2
 	case string:
-		return parseTimeAt(t)
+		return parseTimeAt(value2)
 	case int64:
-		return parseEpoch(t)
+		return parseEpoch(value2)
 	case float64:
-		return parseEpoch(int64(t))
+		return parseEpoch(int64(value2))
 	case int:
-		return parseEpoch(int64(t))
+		return parseEpoch(int64(value2))
 	}
 	return time.Time{}
 }
 
 // dateFieldValue 依次取行的日期字段键，返回首个可解析时间。
 func dateFieldValue(row Row, keys ...string) time.Time {
-	for _, k := range keys {
-		if v, ok := row[k]; ok {
-			if t := reportDateValue(v); !t.IsZero() {
-				return t
+	for _, value := range keys {
+		if item, ok := row[value]; ok {
+			if value2 := reportDateValue(item); !value2.IsZero() {
+				return value2
 			}
 		}
 	}
@@ -238,64 +238,64 @@ func dateFieldValue(row Row, keys ...string) time.Time {
 
 // rowField 按组键取行字段字符串值（缺失返回空串）。
 func rowField(row Row, key string) string {
-	v, ok := row[key]
-	if !ok || v == nil {
+	item, ok := row[key]
+	if !ok || item == nil {
 		return ""
 	}
-	return valueToString(v)
+	return valueToString(item)
 }
 
 // valueToString 通用值 → 字符串。
-func valueToString(v Value) string {
-	switch t := v.(type) {
+func valueToString(value Value) string {
+	switch value2 := value.(type) {
 	case nil:
 		return ""
 	case string:
-		return t
+		return value2
 	case bool:
-		return strconv.FormatBool(t)
+		return strconv.FormatBool(value2)
 	case float64:
-		return formatNumber(t)
+		return formatNumber(value2)
 	case float32:
-		return formatNumber(float64(t))
+		return formatNumber(float64(value2))
 	case int:
-		return strconv.Itoa(t)
+		return strconv.Itoa(value2)
 	case int32:
-		return strconv.FormatInt(int64(t), 10)
+		return strconv.FormatInt(int64(value2), 10)
 	case int64:
-		return strconv.FormatInt(t, 10)
+		return strconv.FormatInt(value2, 10)
 	case time.Time:
-		return formatQueryTime(t)
+		return formatQueryTime(value2)
 	}
-	return fmt.Sprint(v)
+	return fmt.Sprint(value)
 }
 
 // formatNumber 数值格式化（整数不带小数点）。
-func formatNumber(f float64) string {
-	if f == float64(int64(f)) {
-		return strconv.FormatInt(int64(f), 10)
+func formatNumber(count float64) string {
+	if count == float64(int64(count)) {
+		return strconv.FormatInt(int64(count), 10)
 	}
-	return strconv.FormatFloat(f, 'f', -1, 64)
+	return strconv.FormatFloat(count, 'f', -1, 64)
 }
 
 // numericValue 值 → float64（失败 ok=false）。
-func numericValue(v Value) (float64, bool) {
-	switch t := v.(type) {
+func numericValue(value Value) (float64, bool) {
+	switch value2 := value.(type) {
 	case float64:
-		return t, true
+		return value2, true
 	case float32:
-		return float64(t), true
+		return float64(value2), true
 	case int:
-		return float64(t), true
+		return float64(value2), true
 	case int32:
-		return float64(t), true
+		return float64(value2), true
 	case int64:
-		return float64(t), true
+		return float64(value2), true
 	case string:
-		f, err := strconv.ParseFloat(strings.TrimSpace(t), 64)
-		return f, err == nil
+		number, err := strconv.ParseFloat(strings.TrimSpace(value2), 64)
+		return number, err == nil
 	case bool:
-		if t {
+		if value2 {
 			return 1, true
 		}
 		return 0, true
@@ -304,16 +304,16 @@ func numericValue(v Value) (float64, bool) {
 }
 
 // stringValue 值 → 字符串（缺失返回空）。
-func stringValue(v Value) string { return valueToString(v) }
+func stringValue(value Value) string { return valueToString(value) }
 
 // firstNonEmpty 返回首个非零值。
 func firstNonEmpty(values ...Value) Value {
-	for _, v := range values {
-		if v != nil {
-			if s, ok := v.(string); ok && strings.TrimSpace(s) == "" {
+	for _, value := range values {
+		if value != nil {
+			if text, ok := value.(string); ok && strings.TrimSpace(text) == "" {
 				continue
 			}
-			return v
+			return value
 		}
 	}
 	return nil
@@ -321,57 +321,57 @@ func firstNonEmpty(values ...Value) Value {
 
 // firstNonEmptyString 依次取键返回首个非空字符串值。
 func firstNonEmptyString(row Row, keys ...string) string {
-	for _, k := range keys {
-		if s := strings.TrimSpace(rowField(row, k)); s != "" {
-			return s
+	for _, value := range keys {
+		if text := strings.TrimSpace(rowField(row, value)); text != "" {
+			return text
 		}
 	}
 	return ""
 }
 
 // emptyValue 判断值是否为空（nil / 空串）。
-func emptyValue(v Value) bool {
-	if v == nil {
+func emptyValue(value Value) bool {
+	if value == nil {
 		return true
 	}
-	if s, ok := v.(string); ok && strings.TrimSpace(s) == "" {
+	if text, ok := value.(string); ok && strings.TrimSpace(text) == "" {
 		return true
 	}
 	return false
 }
 
 // intOption map 取整型选项。
-func intOption(m map[string]Value, key string) int {
-	if n, err := strconv.Atoi(strings.TrimSpace(valueToString(m[key]))); err == nil {
-		return n
+func intOption(mapping map[string]Value, key string) int {
+	if number, err := strconv.Atoi(strings.TrimSpace(valueToString(mapping[key]))); err == nil {
+		return number
 	}
-	switch t := m[key].(type) {
+	switch value := mapping[key].(type) {
 	case int:
-		return t
+		return value
 	case int64:
-		return int(t)
+		return int(value)
 	case float64:
-		return int(t)
+		return int(value)
 	}
 	return 0
 }
 
 // stringOption map 取字符串选项。
-func stringOption(m map[string]Value, key string) string {
-	if s, ok := m[key].(string); ok {
-		return s
+func stringOption(mapping map[string]Value, key string) string {
+	if text, ok := mapping[key].(string); ok {
+		return text
 	}
 	return ""
 }
 
 // stringSliceOption map 取字符串数组选项。
-func stringSliceOption(m map[string]Value, key string) ([]string, bool) {
-	switch t := m[key].(type) {
+func stringSliceOption(mapping map[string]Value, key string) ([]string, bool) {
+	switch value := mapping[key].(type) {
 	case []string:
-		return t, true
+		return value, true
 	case []any:
-		out := make([]string, 0, len(t))
-		for _, item := range t {
+		out := make([]string, 0, len(value))
+		for _, item := range value {
 			out = append(out, valueToString(item))
 		}
 		return out, true
@@ -380,14 +380,14 @@ func stringSliceOption(m map[string]Value, key string) ([]string, bool) {
 }
 
 // arrayOption map 取数组选项（元素保持原值）。
-func arrayOption(m map[string]Value, key string) ([]Value, bool) {
-	switch t := m[key].(type) {
+func arrayOption(mapping map[string]Value, key string) ([]Value, bool) {
+	switch value := mapping[key].(type) {
 	case []any:
-		return t, true
+		return value, true
 	case []string:
-		out := make([]Value, 0, len(t))
-		for _, s := range t {
-			out = append(out, s)
+		out := make([]Value, 0, len(value))
+		for _, value2 := range value {
+			out = append(out, value2)
 		}
 		return out, true
 	}
@@ -395,103 +395,103 @@ func arrayOption(m map[string]Value, key string) ([]Value, bool) {
 }
 
 // numberOption map 取数值选项。
-func numberOption(m map[string]Value, key string) (float64, bool) {
-	if f, err := strconv.ParseFloat(strings.TrimSpace(valueToString(m[key])), 64); err == nil && m[key] != nil {
-		return f, true
+func numberOption(mapping map[string]Value, key string) (float64, bool) {
+	if number, err := strconv.ParseFloat(strings.TrimSpace(valueToString(mapping[key])), 64); err == nil && mapping[key] != nil {
+		return number, true
 	}
-	return numericValue(m[key])
+	return numericValue(mapping[key])
 }
 
 // booleanParameter 布尔参数解析（true/1/yes/on 为真）。
-func booleanParameter(v Value) bool {
-	switch t := v.(type) {
+func booleanParameter(value Value) bool {
+	switch value2 := value.(type) {
 	case bool:
-		return t
+		return value2
 	case string:
-		switch strings.ToLower(strings.TrimSpace(t)) {
+		switch strings.ToLower(strings.TrimSpace(value2)) {
 		case "true", "1", "yes", "on":
 			return true
 		}
 		return false
 	case int:
-		return t != 0
+		return value2 != 0
 	case float64:
-		return t != 0
+		return value2 != 0
 	}
 	return false
 }
 
 // objectOption map 取子对象选项。
-func objectOption(m map[string]Value, key string) (map[string]Value, bool) {
-	if t, ok := m[key].(map[string]Value); ok {
-		return t, true
+func objectOption(mapping map[string]Value, key string) (map[string]Value, bool) {
+	if mapping2, ok := mapping[key].(map[string]Value); ok {
+		return mapping2, true
 	}
 	return nil, false
 }
 
 // cloneMap 浅拷贝 map。
-func cloneMap(m map[string]Value) map[string]Value {
-	out := make(map[string]Value, len(m))
-	for k, v := range m {
-		out[k] = v
+func cloneMap(mapping map[string]Value) map[string]Value {
+	out := make(map[string]Value, len(mapping))
+	for key, value := range mapping {
+		out[key] = value
 	}
 	return out
 }
 
 // cloneValue 深拷贝值（仅处理 map/slice 容器，标量原样返回）。
-func cloneValue(v Value) Value {
-	switch t := v.(type) {
+func cloneValue(value Value) Value {
+	switch value2 := value.(type) {
 	case map[string]any:
-		return cloneMap(t)
+		return cloneMap(value2)
 	case []any:
-		out := make([]any, len(t))
-		for i, item := range t {
+		out := make([]any, len(value2))
+		for i, item := range value2 {
 			out[i] = cloneValue(item)
 		}
 		return out
 	}
-	return v
+	return value
 }
 
 // mapOption 兼容别名：等价 objectOption。
-func mapOption(m map[string]Value, key string) (map[string]Value, bool) {
-	return objectOption(m, key)
+func mapOption(mapping map[string]Value, key string) (map[string]Value, bool) {
+	return objectOption(mapping, key)
 }
 
 // maxInt 取最大值。
-func maxInt(a, b int) int {
-	if a > b {
-		return a
+func maxInt(count, count2 int) int {
+	if count > count2 {
+		return count
 	}
-	return b
+	return count2
 }
 
 // minInt 取最小值。
-func minInt(a, b int) int {
-	if a < b {
-		return a
+func minInt(count, count2 int) int {
+	if count < count2 {
+		return count
 	}
-	return b
+	return count2
 }
 
 // maxFloat 取最大浮点。
-func maxFloat(a, b float64) float64 {
-	if a > b {
-		return a
+func maxFloat(count, count2 float64) float64 {
+	if count > count2 {
+		return count
 	}
-	return b
+	return count2
 }
 
 // maxObjectRow 求对象数组最大行号（row 字段，1 起；无则 0）。
 func maxObjectRow(items []Value) int {
 	max := 0
 	for _, item := range items {
-		m, ok := item.(map[string]any)
+		mapping, ok := item.(map[string]any)
 		if !ok {
 			continue
 		}
-		if n := intOption(m, "row"); n > max {
-			max = n
+		if value := intOption(mapping, "row"); value > max {
+			max = value
 		}
 	}
 	return max
@@ -501,35 +501,35 @@ func maxObjectRow(items []Value) int {
 func maxObjectColumn(items []Value) int {
 	max := 0
 	for _, item := range items {
-		m, ok := item.(map[string]any)
+		mapping, ok := item.(map[string]any)
 		if !ok {
 			continue
 		}
-		if n := intOption(m, "col"); n > max {
-			max = n
+		if value := intOption(mapping, "col"); value > max {
+			max = value
 		}
 	}
 	return max
 }
 
 // sortedKeys map 键升序。
-func sortedKeys(m map[string]Value) []string {
-	keys := make([]string, 0, len(m))
-	for k := range m {
-		keys = append(keys, k)
+func sortedKeys(mapping map[string]Value) []string {
+	keys := make([]string, 0, len(mapping))
+	for key := range mapping {
+		keys = append(keys, key)
 	}
 	for i := 1; i < len(keys); i++ {
-		for j := i; j > 0 && keys[j] < keys[j-1]; j-- {
-			keys[j], keys[j-1] = keys[j-1], keys[j]
+		for value := i; value > 0 && keys[value] < keys[value-1]; value-- {
+			keys[value], keys[value-1] = keys[value-1], keys[value]
 		}
 	}
 	return keys
 }
 
 // normalizeFormat 输出格式归一化（大小写无关，缺省 csv）。
-func normalizeFormat(s string) string {
-	s = strings.ToLower(strings.TrimSpace(s))
-	switch s {
+func normalizeFormat(text string) string {
+	text = strings.ToLower(strings.TrimSpace(text))
+	switch text {
 	case "xlsx", "excel":
 		return "xlsx"
 	case "pdf":
@@ -539,22 +539,22 @@ func normalizeFormat(s string) string {
 	case "", "csv":
 		return "csv"
 	}
-	return s
+	return text
 }
 
 // safeReportName 报表名安全化：去除路径分隔符与控制字符。
 func safeReportName(name string) string {
-	var b strings.Builder
-	for _, r := range name {
+	var builder strings.Builder
+	for _, value := range name {
 		switch {
-		case r == '/' || r == '\\' || r == ':' || r == '*' || r == '?' || r == '"' || r == '<' || r == '>' || r == '|':
-			b.WriteRune('_')
-		case r < 0x20:
+		case value == '/' || value == '\\' || value == ':' || value == '*' || value == '?' || value == '"' || value == '<' || value == '>' || value == '|':
+			builder.WriteRune('_')
+		case value < 0x20:
 		default:
-			b.WriteRune(r)
+			builder.WriteRune(value)
 		}
 	}
-	out := strings.TrimSpace(b.String())
+	out := strings.TrimSpace(builder.String())
 	if out == "" {
 		return "report"
 	}
@@ -564,8 +564,8 @@ func safeReportName(name string) string {
 // safeSheetName sheet 名安全化（Excel 限制 31 字符且禁 []:*?/\）。
 func safeSheetName(name string) string {
 	out := safeReportName(name)
-	for _, r := range "[]:*?/\\" {
-		out = strings.ReplaceAll(out, string(rune(r)), "_")
+	for _, value := range "[]:*?/\\" {
+		out = strings.ReplaceAll(out, string(rune(value)), "_")
 	}
 	if len(out) > 31 {
 		out = out[:31]
@@ -577,17 +577,17 @@ func safeSheetName(name string) string {
 }
 
 // safeProjectPath 项目路径安全化：清理 ".." 与绝对路径前缀。
-func safeProjectPath(p string) string {
-	p = strings.ReplaceAll(p, "\\", "/")
-	for strings.Contains(p, "../") || strings.HasPrefix(p, "/") {
-		p = strings.TrimPrefix(p, "/")
-		if idx := strings.Index(p, "../"); idx >= 0 {
-			p = p[idx+3:]
+func safeProjectPath(text string) string {
+	text = strings.ReplaceAll(text, "\\", "/")
+	for strings.Contains(text, "../") || strings.HasPrefix(text, "/") {
+		text = strings.TrimPrefix(text, "/")
+		if idx := strings.Index(text, "../"); idx >= 0 {
+			text = text[idx+3:]
 		} else {
 			break
 		}
 	}
-	return p
+	return text
 }
 
 // transformRows 行集变换：按投影字段抽取 + 可选过滤（条件字段=值）。
@@ -602,8 +602,8 @@ func transformRows(rows []Row, fields []string, filter map[string]string) []Row 
 			continue
 		}
 		nr := make(Row, len(fields))
-		for _, f := range fields {
-			nr[f] = row[f]
+		for _, value := range fields {
+			nr[value] = row[value]
 		}
 		out = append(out, nr)
 	}
@@ -612,11 +612,11 @@ func transformRows(rows []Row, fields []string, filter map[string]string) []Row 
 
 // rowsMatchFilter 行是否满足过滤条件（空条件恒真）。
 func rowsMatchFilter(row Row, filter map[string]string) bool {
-	for k, want := range filter {
+	for key, want := range filter {
 		if strings.TrimSpace(want) == "" {
 			continue
 		}
-		if strings.TrimSpace(rowField(row, k)) != strings.TrimSpace(want) {
+		if strings.TrimSpace(rowField(row, key)) != strings.TrimSpace(want) {
 			return false
 		}
 	}
@@ -624,14 +624,14 @@ func rowsMatchFilter(row Row, filter map[string]string) bool {
 }
 
 // reportGroupKey 按 group_size（秒）计算行时间窗键（"2006-01-02 15:04" 粒度对齐）。
-func reportGroupKey(t time.Time, groupSeconds int) string {
-	if t.IsZero() {
+func reportGroupKey(timestamp time.Time, groupSeconds int) string {
+	if timestamp.IsZero() {
 		return ""
 	}
 	if groupSeconds <= 0 {
-		return formatQueryTime(t)
+		return formatQueryTime(timestamp)
 	}
-	epoch := t.Unix()
+	epoch := timestamp.Unix()
 	bucket := epoch - epoch%int64(groupSeconds)
 	return time.Unix(bucket, 0).Format("2006-01-02 15:04:05")
 }
@@ -654,70 +654,70 @@ func aggregateRows(rows []Row, agg, valueField, timeField string, groupSeconds i
 	order := make([]string, 0, 16)
 	groups := map[string]*acc{}
 	for _, row := range rows {
-		t := dateFieldValue(row, timeField, "record_time", "time")
-		key := reportGroupKey(t, groupSeconds)
-		g, ok := groups[key]
+		value := dateFieldValue(row, timeField, "record_time", "time")
+		key := reportGroupKey(value, groupSeconds)
+		item, ok := groups[key]
 		if !ok {
-			g = &acc{row: cloneMap(row)}
-			g.start, g.end = t, t
-			groups[key] = g
+			item = &acc{row: cloneMap(row)}
+			item.start, item.end = value, value
+			groups[key] = item
 			order = append(order, key)
 		}
-		g.count++
-		if !t.IsZero() {
-			if g.start.IsZero() || t.Before(g.start) {
-				g.start = t
+		item.count++
+		if !value.IsZero() {
+			if item.start.IsZero() || value.Before(item.start) {
+				item.start = value
 			}
-			if g.end.IsZero() || t.After(g.end) {
-				g.end = t
+			if item.end.IsZero() || value.After(item.end) {
+				item.end = value
 			}
 		}
-		if f, ok := numericValue(row[valueField]); ok {
-			if !g.hasNum {
-				g.min, g.max, g.first, g.sum = f, f, f, f
-				g.hasNum = true
+		if value2, ok := numericValue(row[valueField]); ok {
+			if !item.hasNum {
+				item.min, item.max, item.first, item.sum = value2, value2, value2, value2
+				item.hasNum = true
 			} else {
-				if f < g.min {
-					g.min = f
+				if value2 < item.min {
+					item.min = value2
 				}
-				if f > g.max {
-					g.max = f
+				if value2 > item.max {
+					item.max = value2
 				}
-				if g.count == 2 {
-					g.last = f
+				if item.count == 2 {
+					item.last = value2
 				}
-				g.sum += f
+				item.sum += value2
 			}
 		}
 	}
 	out := make([]Row, 0, len(order))
 	for _, key := range order {
-		g := groups[key]
-		nr := cloneMap(g.row)
+		item2 := groups[key]
+		nr := cloneMap(item2.row)
 		nr["group_key"] = key
-		nr[valueField+"_count"] = g.count
-		if !g.hasNum {
+		nr[valueField+"_count"] = item2.count
+		if !item2.hasNum {
 			out = append(out, nr)
 			continue
 		}
 		switch strings.ToLower(strings.TrimSpace(agg)) {
 		case "min":
-			nr[valueField] = g.min
+			nr[valueField] = item2.min
 		case "max":
-			nr[valueField] = g.max
+			nr[valueField] = item2.max
 		case "avg":
-			nr[valueField] = g.sum / float64(g.count)
+			nr[valueField] = item2.sum / float64(item2.count)
 		case "sum":
-			nr[valueField] = g.sum
+			nr[valueField] = item2.sum
 		case "count":
-			nr[valueField] = g.count
+			nr[valueField] = item2.count
 		case "last":
-			nr[valueField] = g.last
+			nr[valueField] = item2.last
 		default: // first
-			nr[valueField] = g.first
+			nr[valueField] = item2.first
 		}
-		if !g.start.IsZero() {
-			nr["record_time"] = formatQueryTime(g.start)
+		if !item2.start.IsZero() {
+			nr["record_time"] = formatQueryTime(item2.start)
 		}
 		out = append(out, nr)
 	}
@@ -766,9 +766,9 @@ func firstNonEmptyField(rows []Row, prefer string) string {
 		return prefer
 	}
 	for _, row := range rows {
-		for _, k := range []string{"data_value", "value"} {
-			if _, ok := numericValue(row[k]); ok {
-				return k
+		for _, value := range []string{"data_value", "value"} {
+			if _, ok := numericValue(row[value]); ok {
+				return value
 			}
 		}
 	}

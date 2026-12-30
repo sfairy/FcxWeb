@@ -42,11 +42,11 @@ func commFunc1(rt *scriptRuntime, args ...float64) (float64, error) {
 		return 0, fmt.Errorf("commFunc: BitGet 缺少参数")
 	}
 	name := keyOf(args[0])
-	v, ok := rt.values[name]
+	item, ok := rt.values[name]
 	if !ok {
 		return 0, fmt.Errorf("commFunc: 未知位 %q", name)
 	}
-	if v != 0 {
+	if item != 0 {
 		return 1, nil
 	}
 	return 0, nil
@@ -61,13 +61,13 @@ func commFunc2(rt *scriptRuntime, args ...float64) (float64, error) {
 		return 0, fmt.Errorf("commFunc: BitSet 缺少参数")
 	}
 	name := keyOf(args[0])
-	v := float64(0)
+	value := float64(0)
 	if args[1] != 0 {
-		v = 1
+		value = 1
 	}
-	rt.values[name] = v
-	rt.logs = append(rt.logs, fmt.Sprintf("%s=%s", name, formatNum(v)))
-	return v, nil
+	rt.values[name] = value
+	rt.logs = append(rt.logs, fmt.Sprintf("%s=%s", name, formatNum(value)))
+	return value, nil
 }
 
 // commFunc3 设备数据读取：取变量表中的模拟量。
@@ -79,11 +79,11 @@ func commFunc3(rt *scriptRuntime, args ...float64) (float64, error) {
 		return 0, fmt.Errorf("commFunc: GetDeviceData 缺少参数")
 	}
 	name := keyOf(args[0])
-	v, ok := rt.values[name]
+	item, ok := rt.values[name]
 	if !ok {
 		return 0, fmt.Errorf("commFunc: 未知设备数据 %q", name)
 	}
-	return v, nil
+	return item, nil
 }
 
 // commFunc4 设备数据写入：把模拟量写入变量表。
@@ -141,11 +141,11 @@ var errScriptRuntime = fmt.Errorf("commFunc: 脚本运行期未初始化")
 
 // keyOf 把数值参数还原为变量名（约定：名称按 ASCII 编码存入浮点尾数，
 // 此处退化为十进制字符串键，保证脚本侧读写一致）。
-func keyOf(v float64) string {
-	return strings.TrimSpace(formatNum(v))
+func keyOf(count float64) string {
+	return strings.TrimSpace(formatNum(count))
 }
 
 // formatNum 以定点格式输出数值（最多 6 位小数，去尾随 0）。
-func formatNum(v float64) string {
-	return strconv.FormatFloat(v, 'f', -1, 64)
+func formatNum(count float64) string {
+	return strconv.FormatFloat(count, 'f', -1, 64)
 }

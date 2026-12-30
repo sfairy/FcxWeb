@@ -42,16 +42,16 @@ func ParseCasUserInfo(data []byte) (string, error) {
 }
 
 // getAdminUserFromToken 从请求 token 声明中取全局管理员用户（无声明或非管理员返回 nil）
-func getAdminUserFromToken(r *http.Request) *models.User {
-	claims := middleware.GetClaims(r)
+func getAdminUserFromToken(request *http.Request) *models.User {
+	claims := middleware.GetClaims(request)
 	if claims == nil || (!claims.Admin && claims.Role != "admin") {
 		return nil
 	}
-	u, err := models.GetUserInfoByUuid(claims.UUID)
+	value, err := models.GetUserInfoByUuid(claims.UUID)
 	if err != nil {
 		return nil
 	}
-	return u
+	return value
 }
 
 // importedProjectUsername 导入项目时为同名用户生成去重用户名（重名追加序号）

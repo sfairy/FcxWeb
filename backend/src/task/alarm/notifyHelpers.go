@@ -14,13 +14,13 @@ import (
 
 // transformGBK 简化 GBK 转换：ASCII 直通；含非 ASCII 字符时返回 nil，
 // 由调用方回退原始字节（逆向工程不引入第三方编码表）。
-func transformGBK(s string) []byte {
-	for _, r := range s {
-		if r > 0x7f {
+func transformGBK(text string) []byte {
+	for _, value := range text {
+		if value > 0x7f {
 			return nil
 		}
 	}
-	return []byte(s)
+	return []byte(text)
 }
 
 // smtpSendMail 通过 SMTP 发送纯文本邮件（失败仅记录，不 panic）。
@@ -41,27 +41,27 @@ func smtpSendMail(host, port, user, password, from, to, subject, content string)
 	if err != nil {
 		return
 	}
-	c, err := smtp.NewClient(conn, host)
+	value, err := smtp.NewClient(conn, host)
 	if err != nil {
 		_ = conn.Close()
 		return
 	}
-	defer func() { _ = c.Quit(); _ = conn.Close() }()
+	defer func() { _ = value.Quit(); _ = conn.Close() }()
 	if auth != nil {
-		_ = c.Auth(auth)
+		_ = value.Auth(auth)
 	}
 	fromAddr := from
 	if fromAddr == "" {
 		fromAddr = to
 	}
-	_ = c.Mail(fromAddr)
-	_ = c.Rcpt(to)
-	w, err := c.Data()
+	_ = value.Mail(fromAddr)
+	_ = value.Rcpt(to)
+	value2, err := value.Data()
 	if err != nil {
 		return
 	}
-	_, _ = w.Write(msg)
-	_ = w.Close()
+	_, _ = value2.Write(msg)
+	_ = value2.Close()
 }
 
 // runNoticeScript 以 POSIX shell 执行通知脚本；
@@ -85,8 +85,8 @@ func runNoticeScript(script string, params map[string]string) error {
 	}
 	cmd := exec.Command("/bin/sh", scriptPath)
 	env := os.Environ()
-	for k, v := range params {
-		env = append(env, k+"="+v)
+	for key, value := range params {
+		env = append(env, key+"="+value)
 	}
 	cmd.Env = env
 	out, err := cmd.CombinedOutput()

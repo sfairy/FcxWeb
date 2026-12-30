@@ -12,21 +12,21 @@
             <a-empty :description="$t('customReport.dataSourceEmpty')">
             </a-empty>
           </template>
-          <template #driver="slotProps">
-            {{ driverLabel(slotProps) }}</template>
-            <template #endpoint="slotProps">
+          <template #driver="slotScope">
+            {{ driverLabel(slotScope) }}</template>
+            <template #endpoint="slotScope">
               <span>
-                {{ endpoint(slotIndex) }}</span>
+                {{ endpoint(slotData) }}</span>
               </template>
-              <template #enabled="slotProps">
-                <a-tag :color="slotProps?'green':'default'">
-                  {{ slotProps?$t("customReport.dataSourceEnabled"):$t("customReport.dataSourceDisabled") }}
+              <template #enabled="slotScope">
+                <a-tag :color="slotScope?'green':'default'">
+                  {{ slotScope?$t("customReport.dataSourceEnabled"):$t("customReport.dataSourceDisabled") }}
                 </a-tag>
               </template>
-              <template #actions="slotProps">
-                <a-button type="link" icon="edit" @click="(event719) => (openEdit(slotIndex))">
+              <template #actions="slotScope">
+                <a-button type="link" icon="edit" @click="(clickEvent) => (openEdit(slotData))">
                   {{ $t("customReport.edit") }}</a-button>
-                  <a-popconfirm :title="$t('customReport.dataSourceDeleteConfirm',{name:slotIndex.name})" @confirm="(event721) => (remove(slotIndex))">
+                  <a-popconfirm :title="$t('customReport.dataSourceDeleteConfirm',{name:slotData.name})" @confirm="(confirmEvent) => (remove(slotData))">
                     <a-button type="link" danger="" icon="delete">
                       {{ $t("customReport.delete") }}</a-button>
                     </a-popconfirm>
@@ -138,15 +138,11 @@
                       </div>
 </template>
 
-<script>import * as module_614 from "@/constants/modules/5530.js";
-import * as module_615 from "@/utils/runtime/c7eb.js";
-import * as module_616 from "@/utils/runtime/1da1.js";
-import * as module_617 from "@/api/services/41b1.js";
-import * as module_618 from "@/constants/modules/8ea8.js";
-import * as module_619 from "@/utils/modules/2877.js";
-import * as __inline_41b1 from "@/api/services/41b1.js";
-import * as __inline_8ea8 from "@/constants/modules/8ea8.js";
-import * as __inline_2578 from "@/constants/modules/2578.js";
+<script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as customReportApi from "@/api/services/customReportApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "CustomReportDataSourceManager",
   data: function () {
@@ -216,17 +212,17 @@ export default {
   },
   methods: {
     open: function () {
-      var vm631 = this;
-      return module_616.a(module_615.a().mark(function fn633() {
-        return module_615.a().wrap(function (param635) {
-          for (;;) switch (param635.prev = param635.next) {
+      var componentInstance = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return vm631.visible = true, param635.next = 3, vm631.load();
+              return componentInstance.visible = true, prevValue.next = 3, componentInstance.load();
             case 3:
             case "end":
-              return param635.stop();
+              return prevValue.stop();
           }
-        }, fn633);
+        }, resolveValue);
       }))();
     },
     close: function () {
@@ -234,35 +230,35 @@ export default {
       this.formVisible = false;
     },
     load: function () {
-      var vm637 = this;
-      return module_616.a(module_615.a().mark(function fn639() {
-        var local640, local641;
-        return module_615.a().wrap(function (param645) {
-          for (;;) switch (param645.prev = param645.next) {
+      var componentInstance2 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
+        var localValue, localValue2;
+        return regeneratorRuntime.a().wrap(function (prevValue2) {
+          for (;;) switch (prevValue2.prev = prevValue2.next) {
             case 0:
-              return vm637.loading = true, param645.prev = 1, param645.next = 4, module_617.u();
+              return componentInstance2.loading = true, prevValue2.prev = 1, prevValue2.next = 4, customReportApi.customReportDataSources();
             case 4:
-              if (local640 = param645.sent, (local641 = local640 && local640.data) && Number(local641.code) === 0) {
-                param645.next = 8;
+              if (localValue = prevValue2.sent, (localValue2 = localValue && localValue.data) && Number(localValue2.code) === 0) {
+                prevValue2.next = 8;
                 break;
               }
-              throw new Error(local641 && local641.error ? local641.error : vm637.$t("customReport.operationFailed"));
+              throw new Error(localValue2 && localValue2.error ? localValue2.error : componentInstance2.$t("customReport.operationFailed"));
             case 8:
-              vm637.sources = Array.isArray(local641.sources) ? local641.sources : [];
-              vm637.drivers = Array.isArray(local641.drivers) ? local641.drivers : [];
-              param645.next = 15;
+              componentInstance2.sources = Array.isArray(localValue2.sources) ? localValue2.sources : [];
+              componentInstance2.drivers = Array.isArray(localValue2.drivers) ? localValue2.drivers : [];
+              prevValue2.next = 15;
               break;
             case 12:
-              param645.prev = 12;
-              param645.t0 = param645.catch(1);
-              vm637.$message.error(param645.t0.message || vm637.$t("customReport.operationFailed"));
+              prevValue2.prev = 12;
+              prevValue2.t0 = prevValue2.catch(1);
+              componentInstance2.$message.error(prevValue2.t0.message || componentInstance2.$t("customReport.operationFailed"));
             case 15:
-              return param645.prev = 15, vm637.loading = false, param645.finish(15);
+              return prevValue2.prev = 15, componentInstance2.loading = false, prevValue2.finish(15);
             case 18:
             case "end":
-              return param645.stop();
+              return prevValue2.stop();
           }
-        }, fn639, null, [[1, 12, 15, 18]]);
+        }, resolveValue2, null, [[1, 12, 15, 18]]);
       }))();
     },
     openCreate: function () {
@@ -283,9 +279,9 @@ export default {
       this.resetTest();
       this.formVisible = true;
     },
-    openEdit: function (param647) {
-      this.editingUuid = param647.uuid;
-      this.draft = module_614.a(module_614.a(module_614.a({}, {
+    openEdit: function (record) {
+      this.editingUuid = record.uuid;
+      this.draft = extendsHelper(extendsHelper(extendsHelper({}, {
         name: "",
         driver: "mysql",
         version: "2",
@@ -297,7 +293,7 @@ export default {
         password: "",
         filePath: "",
         enabled: true
-      }), param647), {}, {
+      }), record), {}, {
         password: ""
       });
       this.resetTest();
@@ -329,18 +325,18 @@ export default {
       this.resetTest();
     },
     payload: function () {
-      return module_614.a(module_614.a({}, this.draft), {}, {
+      return extendsHelper(extendsHelper({}, this.draft), {}, {
         uuid: this.editingUuid
       });
     },
-    defaultPort: function (param649, param650) {
-      return "influxdb" === param649 ? "3" === param650 ? "8181" : "8086" : {
+    defaultPort: function (itemValue, currentValue) {
+      return "influxdb" === itemValue ? "3" === currentValue ? "8181" : "8086" : {
         mysql: "3306",
         postgres: "5432",
         sqlserver: "1433",
         clickhouse: "9000",
         taos: "6041"
-      }[param649] || "";
+      }[itemValue] || "";
     },
     validate: function () {
       if (!this.draft.name) return this.$t("customReport.dataSourceNameRequired");
@@ -356,136 +352,136 @@ export default {
       return "";
     },
     testConnection: function () {
-      var vm653 = this;
-      return module_616.a(module_615.a().mark(function fn655() {
-        var local656, local657, local658;
-        return module_615.a().wrap(function (param663) {
-          for (;;) switch (param663.prev = param663.next) {
+      var componentInstance3 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue3() {
+        var localValue3, localValue4, localValue5;
+        return regeneratorRuntime.a().wrap(function (prevValue3) {
+          for (;;) switch (prevValue3.prev = prevValue3.next) {
             case 0:
-              if (!(local656 = vm653.validate())) {
-                param663.next = 4;
+              if (!(localValue3 = componentInstance3.validate())) {
+                prevValue3.next = 4;
                 break;
               }
-              return vm653.$message.warning(local656), param663.abrupt("return");
+              return componentInstance3.$message.warning(localValue3), prevValue3.abrupt("return");
             case 4:
-              return vm653.testing = true, vm653.resetTest(), param663.prev = 6, param663.next = 9, module_617.H(vm653.payload());
+              return componentInstance3.testing = true, componentInstance3.resetTest(), prevValue3.prev = 6, prevValue3.next = 9, customReportApi.customReportDataSourceTest(componentInstance3.payload());
             case 9:
-              if (local657 = param663.sent, (local658 = local657 && local657.data) && Number(local658.code) === 0) {
-                param663.next = 13;
+              if (localValue4 = prevValue3.sent, (localValue5 = localValue4 && localValue4.data) && Number(localValue5.code) === 0) {
+                prevValue3.next = 13;
                 break;
               }
-              throw new Error(local658 && local658.error ? local658.error : vm653.$t("customReport.dataSourceTestFailed"));
+              throw new Error(localValue5 && localValue5.error ? localValue5.error : componentInstance3.$t("customReport.dataSourceTestFailed"));
             case 13:
-              vm653.testState = "success";
-              vm653.testMessage = vm653.$t("customReport.dataSourceTestSuccess");
-              param663.next = 21;
+              componentInstance3.testState = "success";
+              componentInstance3.testMessage = componentInstance3.$t("customReport.dataSourceTestSuccess");
+              prevValue3.next = 21;
               break;
             case 17:
-              param663.prev = 17;
-              param663.t0 = param663.catch(6);
-              vm653.testState = "error";
-              vm653.testMessage = param663.t0.message || vm653.$t("customReport.dataSourceTestFailed");
+              prevValue3.prev = 17;
+              prevValue3.t0 = prevValue3.catch(6);
+              componentInstance3.testState = "error";
+              componentInstance3.testMessage = prevValue3.t0.message || componentInstance3.$t("customReport.dataSourceTestFailed");
             case 21:
-              return param663.prev = 21, vm653.testing = false, param663.finish(21);
+              return prevValue3.prev = 21, componentInstance3.testing = false, prevValue3.finish(21);
             case 24:
             case "end":
-              return param663.stop();
+              return prevValue3.stop();
           }
-        }, fn655, null, [[6, 17, 21, 24]]);
+        }, resolveValue3, null, [[6, 17, 21, 24]]);
       }))();
     },
     save: function () {
-      var vm665 = this;
-      return module_616.a(module_615.a().mark(function fn667() {
-        var local668, local669, local670, local671;
-        return module_615.a().wrap(function (param677) {
-          for (;;) switch (param677.prev = param677.next) {
+      var componentInstance4 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue4() {
+        var localValue6, localValue7, localValue8, localValue9;
+        return regeneratorRuntime.a().wrap(function (prevValue4) {
+          for (;;) switch (prevValue4.prev = prevValue4.next) {
             case 0:
-              if (!(local668 = vm665.validate())) {
-                param677.next = 4;
+              if (!(localValue6 = componentInstance4.validate())) {
+                prevValue4.next = 4;
                 break;
               }
-              return vm665.$message.warning(local668), param677.abrupt("return");
+              return componentInstance4.$message.warning(localValue6), prevValue4.abrupt("return");
             case 4:
-              if (vm665.saving = true, param677.prev = 5, local669 = vm665.payload(), !vm665.editingUuid) {
-                param677.next = 13;
+              if (componentInstance4.saving = true, prevValue4.prev = 5, localValue7 = componentInstance4.payload(), !componentInstance4.editingUuid) {
+                prevValue4.next = 13;
                 break;
               }
-              return param677.next = 10, module_617.J(vm665.editingUuid, local669);
+              return prevValue4.next = 10, customReportApi.customReportDataSource2(componentInstance4.editingUuid, localValue7);
             case 10:
-              param677.t0 = param677.sent;
-              param677.next = 16;
+              prevValue4.t0 = prevValue4.sent;
+              prevValue4.next = 16;
               break;
             case 13:
-              return param677.next = 15, module_617.b(local669);
+              return prevValue4.next = 15, customReportApi.customReportDataSource(localValue7);
             case 15:
-              param677.t0 = param677.sent;
+              prevValue4.t0 = prevValue4.sent;
             case 16:
-              if (local670 = param677.t0, (local671 = local670 && local670.data) && Number(local671.code) === 0) {
-                param677.next = 20;
+              if (localValue8 = prevValue4.t0, (localValue9 = localValue8 && localValue8.data) && Number(localValue9.code) === 0) {
+                prevValue4.next = 20;
                 break;
               }
-              throw new Error(local671 && local671.error ? local671.error : vm665.$t("customReport.operationFailed"));
+              throw new Error(localValue9 && localValue9.error ? localValue9.error : componentInstance4.$t("customReport.operationFailed"));
             case 20:
-              return vm665.$message.success(vm665.$t("customReport.dataSourceSaved")), vm665.resetDraft(), param677.next = 24, vm665.load();
+              return componentInstance4.$message.success(componentInstance4.$t("customReport.dataSourceSaved")), componentInstance4.resetDraft(), prevValue4.next = 24, componentInstance4.load();
             case 24:
-              vm665.$emit("changed");
-              param677.next = 30;
+              componentInstance4.$emit("changed");
+              prevValue4.next = 30;
               break;
             case 27:
-              param677.prev = 27;
-              param677.t1 = param677.catch(5);
-              vm665.$message.error(param677.t1.message || vm665.$t("customReport.operationFailed"));
+              prevValue4.prev = 27;
+              prevValue4.t1 = prevValue4.catch(5);
+              componentInstance4.$message.error(prevValue4.t1.message || componentInstance4.$t("customReport.operationFailed"));
             case 30:
-              return param677.prev = 30, vm665.saving = false, param677.finish(30);
+              return prevValue4.prev = 30, componentInstance4.saving = false, prevValue4.finish(30);
             case 33:
             case "end":
-              return param677.stop();
+              return prevValue4.stop();
           }
-        }, fn667, null, [[5, 27, 30, 33]]);
+        }, resolveValue4, null, [[5, 27, 30, 33]]);
       }))();
     },
-    remove: function (param679) {
-      var vm680 = this;
-      return module_616.a(module_615.a().mark(function fn683() {
-        var local684, local685;
-        return module_615.a().wrap(function (param689) {
-          for (;;) switch (param689.prev = param689.next) {
+    remove: function (recordData) {
+      var componentInstance5 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue5() {
+        var localValue10, localValue11;
+        return regeneratorRuntime.a().wrap(function (prevValue5) {
+          for (;;) switch (prevValue5.prev = prevValue5.next) {
             case 0:
-              return param689.prev = 0, param689.next = 3, module_617.f(param679.uuid);
+              return prevValue5.prev = 0, prevValue5.next = 3, customReportApi.customReportDataSourceDelete(recordData.uuid);
             case 3:
-              if (local684 = param689.sent, (local685 = local684 && local684.data) && Number(local685.code) === 0) {
-                param689.next = 7;
+              if (localValue10 = prevValue5.sent, (localValue11 = localValue10 && localValue10.data) && Number(localValue11.code) === 0) {
+                prevValue5.next = 7;
                 break;
               }
-              throw new Error(local685 && local685.error ? local685.error : vm680.$t("customReport.operationFailed"));
+              throw new Error(localValue11 && localValue11.error ? localValue11.error : componentInstance5.$t("customReport.operationFailed"));
             case 7:
-              return vm680.$message.success(vm680.$t("customReport.dataSourceDeleted")), param689.next = 10, vm680.load();
+              return componentInstance5.$message.success(componentInstance5.$t("customReport.dataSourceDeleted")), prevValue5.next = 10, componentInstance5.load();
             case 10:
-              vm680.$emit("changed");
-              param689.next = 16;
+              componentInstance5.$emit("changed");
+              prevValue5.next = 16;
               break;
             case 13:
-              param689.prev = 13;
-              param689.t0 = param689.catch(0);
-              vm680.$message.error(param689.t0.message || vm680.$t("customReport.operationFailed"));
+              prevValue5.prev = 13;
+              prevValue5.t0 = prevValue5.catch(0);
+              componentInstance5.$message.error(prevValue5.t0.message || componentInstance5.$t("customReport.operationFailed"));
             case 16:
             case "end":
-              return param689.stop();
+              return prevValue5.stop();
           }
-        }, fn683, null, [[0, 13]]);
+        }, resolveValue5, null, [[0, 13]]);
       }))();
     },
-    driverLabel: function (param691) {
-      var local692 = this.drivers.find(function (param695) {
-        return param695.value === param691;
+    driverLabel: function (fieldValue) {
+      var findValue = this.drivers.find(function (item) {
+        return item.value === fieldValue;
       });
-      return local692 ? local692.label : param691;
+      return findValue ? findValue.label : fieldValue;
     },
-    endpoint: function (param697) {
-      if ("sqlite" === param697.driver) return param697.filePath || "-";
-      var local698 = "".concat(param697.host || "-").concat(param697.port ? ":".concat(param697.port) : "");
-      return "influxdb" === param697.driver ? "".concat(local698, " / ").concat(param697.schema || "-", " / ").concat(param697.database || "-") : "".concat(local698, " / ").concat(param697.database || "-");
+    endpoint: function (driverValue) {
+      if ("sqlite" === driverValue.driver) return driverValue.filePath || "-";
+      var derivedList = "".concat(driverValue.host || "-").concat(driverValue.port ? ":".concat(driverValue.port) : "");
+      return "influxdb" === driverValue.driver ? "".concat(derivedList, " / ").concat(driverValue.schema || "-", " / ").concat(driverValue.database || "-") : "".concat(derivedList, " / ").concat(driverValue.database || "-");
     }
   }
 };</script>

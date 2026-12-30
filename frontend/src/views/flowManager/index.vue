@@ -19,16 +19,16 @@
                 {{ " "+$t("FlowManager.publish")+" " }}</a-button>
                 <span class="toolbar-divider">
                 </span>
-                <a-button :title="$t('FlowManager.undo')" icon="undo" class="toolbar-command" @click="(event1873) => { graph&&graph.undo&&graph.undo(); }">
+                <a-button :title="$t('FlowManager.undo')" icon="undo" class="toolbar-command" @click="(clickEvent) => { graph&&graph.undo&&graph.undo(); }">
                   {{ " "+$t("FlowManager.undo")+" " }}</a-button>
-                  <a-button :title="$t('FlowManager.redo')" icon="redo" class="toolbar-command" @click="(event1875) => { graph&&graph.redo&&graph.redo(); }">
+                  <a-button :title="$t('FlowManager.redo')" icon="redo" class="toolbar-command" @click="(clickEvent2) => { graph&&graph.redo&&graph.redo(); }">
                     {{ " "+$t("FlowManager.redo")+" " }}</a-button>
-                    <a-button :title="$t('FlowManager.zoomToFit')" icon="fullscreen" class="toolbar-command" @click="(event1877) => { graph&&graph.zoomToFit({padding:40}); }">
+                    <a-button :title="$t('FlowManager.zoomToFit')" icon="fullscreen" class="toolbar-command" @click="(clickEvent3) => { graph&&graph.zoomToFit({padding:40}); }">
                       {{ " "+$t("FlowManager.zoomToFit")+" " }}</a-button>
                       <div class="header-confirm-actions">
                         <a-button :title="$t('FlowManager.save')" icon="check" :loading="saving" class="header-save toolbar-command" @click="saveCurrent">
                           {{ " "+$t("FlowManager.save")+" " }}</a-button>
-                          <a-button :title="$t('FlowManager.cancel')" icon="close" class="header-cancel toolbar-command" @click="(event1879) => { current&&loadDSL(current.DraftJSON); }">
+                          <a-button :title="$t('FlowManager.cancel')" icon="close" class="header-cancel toolbar-command" @click="(clickEvent4) => { current&&loadDSL(current.DraftJSON); }">
                             {{ " "+$t("FlowManager.cancel")+" " }}</a-button>
                           </div>
                         </div>
@@ -60,7 +60,7 @@
                               <div class="toolbar-actions">
                                 <a-button :title="$t('FlowManager.debugHint')" icon="bug" :disabled="!current" class="toolbar-text-button" @click="openDebug">
                                   {{ $t("FlowManager.debug") }}</a-button>
-                                  <a-button :title="$t('FlowManager.helpHint')" icon="question-circle" class="toolbar-text-button" @click="(event1881) => (openHelp())">
+                                  <a-button :title="$t('FlowManager.helpHint')" icon="question-circle" class="toolbar-text-button" @click="(clickEvent5) => (openHelp())">
                                     {{ $t("FlowManager.help") }}</a-button>
                                   </div>
                                 </header>
@@ -109,10 +109,10 @@
                                               </div>
                                             </aside>
                                           </template>
-                                          <main ref="designer" class="designer" @dragover="(event1897) => { event1897.preventDefault(); }" @drop="(event1899) => (event1899.preventDefault(),dropComponent.apply(null,arguments))">
+                                          <main ref="designer" class="designer" @dragover="(dragoverEvent) => { dragoverEvent.preventDefault(); }" @drop="(dropEvent) => (dropEvent.preventDefault(),dropComponent.apply(null,arguments))">
                                             <div ref="graph" class="graph">
                                             </div>
-                                            <div class="canvas-toolbar" @mousedown="(event1901) => { event1901.stopPropagation(); }" @click="(event1903) => { event1903.stopPropagation(); }">
+                                            <div class="canvas-toolbar" @mousedown="(mousedownEvent) => { mousedownEvent.stopPropagation(); }" @click="(clickEvent6) => { clickEvent6.stopPropagation(); }">
                                               <span class="canvas-toolbar-label">
                                                 <a-icon type="deployment-unit">
                                                 </a-icon>
@@ -144,11 +144,11 @@
                                                   </template>
                                                   <span class="canvas-toolbar-divider">
                                                   </span>
-                                                  <a-button shape="circle" icon="fullscreen" :title="$t('FlowManager.zoomToFit')" @click="(event1905) => { graph&&graph.zoomToFit({padding:40}); }">
+                                                  <a-button shape="circle" icon="fullscreen" :title="$t('FlowManager.zoomToFit')" @click="(clickEvent7) => { graph&&graph.zoomToFit({padding:40}); }">
                                                   </a-button>
                                                 </div>
                                                 <template v-if="selectedNode">
-                                                  <div :style="nodeActionStyle" class="node-action-toolbar" @mousedown="(event1907) => { event1907.stopPropagation(); }" @click="(event1909) => { event1909.stopPropagation(); }">
+                                                  <div :style="nodeActionStyle" class="node-action-toolbar" @mousedown="(mousedownEvent2) => { mousedownEvent2.stopPropagation(); }" @click="(clickEvent8) => { clickEvent8.stopPropagation(); }">
                                                     <a-tooltip :title="$t('FlowManager.editNode')">
                                                       <a-button shape="circle" icon="edit" class="node-action-edit" @click="editSelectedNode">
                                                       </a-button>
@@ -158,11 +158,11 @@
                                                       </a-button>
                                                     </a-tooltip>
                                                     <a-tooltip :title="selectedNodeIsEndpoint?$t('FlowManager.endpointRunUnsupported'):$t('FlowManager.runFromNode')">
-                                                      <a-button shape="circle" icon="play-circle" :disabled="selectedNodeIsEndpoint||nodeExecuting" :loading="nodeExecuting&&'from'===nodeExecutionMode" class="node-action-run" @click="(event1911) => (runSelectedNode(false))">
+                                                      <a-button shape="circle" icon="play-circle" :disabled="selectedNodeIsEndpoint||nodeExecuting" :loading="nodeExecuting&&'from'===nodeExecutionMode" class="node-action-run" @click="(clickEvent9) => (runSelectedNode(false))">
                                                       </a-button>
                                                     </a-tooltip>
                                                     <a-tooltip :title="selectedNodeIsEndpoint?$t('FlowManager.endpointRunUnsupported'):$t('FlowManager.runOnlyNode')">
-                                                      <a-button shape="circle" icon="caret-right" :disabled="selectedNodeIsEndpoint||nodeExecuting" :loading="nodeExecuting&&'only'===nodeExecutionMode" class="node-action-only" @click="(event1913) => (runSelectedNode(true))">
+                                                      <a-button shape="circle" icon="caret-right" :disabled="selectedNodeIsEndpoint||nodeExecuting" :loading="nodeExecuting&&'only'===nodeExecutionMode" class="node-action-only" @click="(clickEvent10) => (runSelectedNode(true))">
                                                       </a-button>
                                                     </a-tooltip>
                                                   </div>
@@ -182,7 +182,7 @@
                                                       {{ $t("FlowManager.properties") }}</strong>
                                                       <span class="panel-header-actions">
                                                         <template v-if="selectedNode">
-                                                          <a-button type="link" icon="question-circle" :title="$t('FlowManager.componentHelp')" @click="(event1915) => (openHelp(nodeForm.type))">
+                                                          <a-button type="link" icon="question-circle" :title="$t('FlowManager.componentHelp')" @click="(clickEvent11) => (openHelp(nodeForm.type))">
                                                           </a-button>
                                                         </template>
                                                         <template v-else>
@@ -232,18 +232,18 @@
                                                                 </template>
                                                                 <template v-else>
                                                                 </template>
-                                                                <template v-for="event1921 in visibleNodeFields">
-                                                                  <a-form-item :key="event1921.name" :label="fieldText(event1921,'label')" :required="fieldIsRequired(event1921)" :help="fieldText(event1921,'desc')">
-                                                                    <flow-field-editor :field="event1921" :value="nodeForm.configuration[event1921.name]" :labeler="fieldLabeler" :option-labeler="fieldOptionLabeler" :rule-chain-options="flowRuleChainOptions" :node-options="fieldNodeOptions(event1921)" :tool-options="nodeForm.toolOptions||[]" @input="(event1923) => (setNodeField(event1921.name,event1923))">
+                                                                <template v-for="nodeField in visibleNodeFields">
+                                                                  <a-form-item :key="nodeField.name" :label="fieldText(nodeField,'label')" :required="fieldIsRequired(nodeField)" :help="fieldText(nodeField,'desc')">
+                                                                    <flow-field-editor :field="nodeField" :value="nodeForm.configuration[nodeField.name]" :labeler="fieldLabeler" :option-labeler="fieldOptionLabeler" :rule-chain-options="flowRuleChainOptions" :node-options="fieldNodeOptions(nodeField)" :tool-options="nodeForm.toolOptions||[]" @input="(inputEvent) => (setNodeField(nodeField.name,inputEvent))">
                                                                     </flow-field-editor>
                                                                   </a-form-item>
                                                                 </template>
                                                                 <template v-if="selectedNodeIsEndpoint&&endpointRouterFields.length">
                                                                   <a-divider orientation="left">
                                                                     {{ $t("FlowManager.endpointRoute") }}</a-divider>
-                                                                    <template v-for="event1925 in endpointRouterFields">
-                                                                      <a-form-item :key="'router-'.concat(event1925.name)" :label="fieldText(event1925,'label')" :required="fieldIsRequired(event1925)" :help="fieldText(event1925,'desc')">
-                                                                        <flow-field-editor :field="event1925" :value="endpointRouterConfiguration[event1925.name]" :labeler="fieldLabeler" :option-labeler="fieldOptionLabeler" :rule-chain-options="flowRuleChainOptions" :node-options="flowNodeOptions" @input="(event1927) => (setEndpointRouterField(event1925.name,event1927))">
+                                                                    <template v-for="endpointRouterField in endpointRouterFields">
+                                                                      <a-form-item :key="'router-'.concat(endpointRouterField.name)" :label="fieldText(endpointRouterField,'label')" :required="fieldIsRequired(endpointRouterField)" :help="fieldText(endpointRouterField,'desc')">
+                                                                        <flow-field-editor :field="endpointRouterField" :value="endpointRouterConfiguration[endpointRouterField.name]" :labeler="fieldLabeler" :option-labeler="fieldOptionLabeler" :rule-chain-options="flowRuleChainOptions" :node-options="flowNodeOptions" @input="(inputEvent2) => (setEndpointRouterField(endpointRouterField.name,inputEvent2))">
                                                                         </flow-field-editor>
                                                                       </a-form-item>
                                                                     </template>
@@ -265,7 +265,7 @@
                                                                         </template>
                                                                         <template v-if="'endpoint/http'===nodeForm.type">
                                                                           <a-form-item :label="$t('FlowManager.endpointMethod')">
-                                                                            <a-select :value="endpointMethod" style="width: 100%" @change="(event1935) => (setEndpointRouteProperty('method',event1935))">
+                                                                            <a-select :value="endpointMethod" style="width: 100%" @change="(changeEvent) => (setEndpointRouteProperty('method',changeEvent))">
                                                                             </a-select>
                                                                           </a-form-item>
                                                                         </template>
@@ -273,7 +273,7 @@
                                                                         </template>
                                                                         <template v-if="endpointShowFromProcessors">
                                                                           <a-form-item :label="$t('FlowManager.endpointFromProcessors')">
-                                                                            <a-select :value="endpointFromProcessors" mode="tags" style="width: 100%" @change="(event1939) => (setEndpointRouteProperty('fromProcessors',event1939))">
+                                                                            <a-select :value="endpointFromProcessors" mode="tags" style="width: 100%" @change="(changeEvent2) => (setEndpointRouteProperty('fromProcessors',changeEvent2))">
                                                                             </a-select>
                                                                           </a-form-item>
                                                                         </template>
@@ -281,7 +281,7 @@
                                                                         </template>
                                                                         <template v-if="endpointShowToProcessors">
                                                                           <a-form-item :label="$t('FlowManager.endpointToProcessors')">
-                                                                            <a-select :value="endpointToProcessors" mode="tags" style="width: 100%" @change="(event1943) => (setEndpointRouteProperty('toProcessors',event1943))">
+                                                                            <a-select :value="endpointToProcessors" mode="tags" style="width: 100%" @change="(changeEvent3) => (setEndpointRouteProperty('toProcessors',changeEvent3))">
                                                                             </a-select>
                                                                           </a-form-item>
                                                                         </template>
@@ -289,7 +289,7 @@
                                                                         </template>
                                                                         <template v-if="'endpoint/http'===nodeForm.type">
                                                                           <a-form-item :label="$t('FlowManager.endpointWait')">
-                                                                            <a-switch :checked="endpointWait" @change="(event1947) => (setEndpointRouteProperty('wait',event1947))">
+                                                                            <a-switch :checked="endpointWait" @change="(changeEvent4) => (setEndpointRouteProperty('wait',changeEvent4))">
                                                                             </a-switch>
                                                                           </a-form-item>
                                                                         </template>
@@ -297,11 +297,11 @@
                                                                         </template>
                                                                         <template v-if="'endpoint/schedule'===nodeForm.type">
                                                                           <a-form-item :label="$t('FlowManager.endpointScheduleMessage')">
-                                                                            <a-textarea :value="endpointScheduleMessage" rows="3" @change="(event1949) => (setEndpointRouteProperty('scheduleMessage',event1949.target.value))">
+                                                                            <a-textarea :value="endpointScheduleMessage" rows="3" @change="(changeEvent5) => (setEndpointRouteProperty('scheduleMessage',changeEvent5.target.value))">
                                                                             </a-textarea>
                                                                           </a-form-item>
                                                                           <a-form-item :label="$t('FlowManager.endpointScheduleType')">
-                                                                            <a-select :value="endpointScheduleType" style="width: 100%" @change="(event1951) => (setEndpointRouteProperty('scheduleType',event1951))">
+                                                                            <a-select :value="endpointScheduleType" style="width: 100%" @change="(changeEvent6) => (setEndpointRouteProperty('scheduleType',changeEvent6))">
                                                                               <a-select-option value="JSON">
                                                                                 JSON</a-select-option>
                                                                                 <a-select-option value="TEXT">
@@ -313,7 +313,7 @@
                                                                             </template>
                                                                             <template v-if="'endpoint/mcpServer'===nodeForm.type">
                                                                               <a-form-item :label="$t('FlowManager.endpointMcpDescription')">
-                                                                                <a-textarea :value="endpointMcpDescription" rows="3" @change="(event1953) => (setEndpointRouteProperty('mcpDescription',event1953.target.value))">
+                                                                                <a-textarea :value="endpointMcpDescription" rows="3" @change="(changeEvent7) => (setEndpointRouteProperty('mcpDescription',changeEvent7.target.value))">
                                                                                 </a-textarea>
                                                                               </a-form-item>
                                                                             </template>
@@ -321,7 +321,7 @@
                                                                             </template>
                                                                             <template v-if="'endpoint/mcpServer'===nodeForm.type">
                                                                               <a-form-item :label="$t('FlowManager.endpointMcpSchema')">
-                                                                                <a-textarea :value="endpointMcpInputSchema" rows="8" class="code-editor" @change="(event1955) => (setEndpointRouteProperty('mcpInputSchema',event1955.target.value))">
+                                                                                <a-textarea :value="endpointMcpInputSchema" rows="8" class="code-editor" @change="(changeEvent8) => (setEndpointRouteProperty('mcpInputSchema',changeEvent8.target.value))">
                                                                                 </a-textarea>
                                                                               </a-form-item>
                                                                             </template>
@@ -402,33 +402,33 @@
                                                                             <a-button icon="reload" :loading="loading" @click="refresh">
                                                                               {{ $t("FlowManager.refresh") }}</a-button>
                                                                             </div>
-                                                                            <a-table :columns="flowColumns" :data-source="flows" :row-key="function(event1965){return event1965.FlowUuid;}" :loading="loading" :pagination="false" bordered="">
-                                                                              <template #status="slotProps">
-                                                                                <a-tag :color="1===slotProps?'green':'orange'">
-                                                                                  {{ 1===slotProps?$t("FlowManager.running"):$t("FlowManager.unpublished") }}
+                                                                            <a-table :columns="flowColumns" :data-source="flows" :row-key="function(rowkeyEvent){return rowkeyEvent.FlowUuid;}" :loading="loading" :pagination="false" bordered="">
+                                                                              <template #status="slotScope">
+                                                                                <a-tag :color="1===slotScope?'green':'orange'">
+                                                                                  {{ 1===slotScope?$t("FlowManager.running"):$t("FlowManager.unpublished") }}
                                                                                 </a-tag>
                                                                               </template>
-                                                                              <template #updatedAt="slotProps">
-                                                                                {{ formatDateTime(slotProps) }}</template>
-                                                                                <template #operation="slotProps">
+                                                                              <template #updatedAt="slotScope">
+                                                                                {{ formatDateTime(slotScope) }}</template>
+                                                                                <template #operation="slotScope">
                                                                                   <span class="flow-operation-actions">
-                                                                                    <a-button type="link" icon="edit" @click="(event1975) => (openQuickEdit(slotIndex))">
+                                                                                    <a-button type="link" icon="edit" @click="(clickEvent12) => (openQuickEdit(slotData))">
                                                                                       {{ $t("FlowManager.edit") }}</a-button>
                                                                                       <span aria-hidden="true" class="flow-operation-divider">
                                                                                       </span>
-                                                                                      <a-button type="link" icon="branches" @click="(event1977) => (openFlow(slotIndex))">
+                                                                                      <a-button type="link" icon="branches" @click="(clickEvent13) => (openFlow(slotData))">
                                                                                         {{ $t("FlowManager.design") }}</a-button>
                                                                                         <span aria-hidden="true" class="flow-operation-divider">
                                                                                         </span>
-                                                                                        <template v-if="1===slotIndex.Status">
-                                                                                          <a-button type="link" icon="stop" @click="(event1979) => (stopFlow(slotIndex))">
+                                                                                        <template v-if="1===slotData.Status">
+                                                                                          <a-button type="link" icon="stop" @click="(clickEvent14) => (stopFlow(slotData))">
                                                                                             {{ $t("FlowManager.disable") }}</a-button>
                                                                                             <span aria-hidden="true" class="flow-operation-divider">
                                                                                             </span>
                                                                                           </template>
                                                                                           <template v-else>
                                                                                           </template>
-                                                                                          <a-popconfirm :title="$t('FlowManager.deleteConfirm')" @confirm="(event1981) => (removeFlow(slotIndex))">
+                                                                                          <a-popconfirm :title="$t('FlowManager.deleteConfirm')" @confirm="(confirmEvent) => (removeFlow(slotData))">
                                                                                             <a-button type="link" icon="delete" class="danger-link">
                                                                                               {{ $t("FlowManager.delete") }}</a-button>
                                                                                             </a-popconfirm>
@@ -437,7 +437,7 @@
                                                                                       </a-table>
                                                                                     </div>
                                                                                   </template>
-                                                                                  <a-drawer :title="$t('FlowManager.flows')" placement="left" width="300" :visible="flowDrawer" @close="(event1983) => { flowDrawer=false; }">
+                                                                                  <a-drawer :title="$t('FlowManager.flows')" placement="left" width="300" :visible="flowDrawer" @close="(closeEvent) => { flowDrawer=false; }">
                                                                                     <a-spin :spinning="loading">
                                                                                     </a-spin>
                                                                                   </a-drawer>
@@ -547,7 +547,7 @@
                                                                                                                     </section>
                                                                                                                   </div>
                                                                                                                 </a-drawer>
-                                                                                                                <a-modal :title="$t('FlowManager.edit')" :visible="quickEditVisible" :confirm-loading="quickEditing" @cancel="(event1999) => { quickEditVisible=false; }" @ok="saveQuickEdit">
+                                                                                                                <a-modal :title="$t('FlowManager.edit')" :visible="quickEditVisible" :confirm-loading="quickEditing" @cancel="(cancelEvent) => { quickEditVisible=false; }" @ok="saveQuickEdit">
                                                                                                                   <a-form layout="vertical">
                                                                                                                     <a-form-item :label="$t('FlowManager.flowName')">
                                                                                                                       <a-input v-model="quickEditForm.Name">
@@ -559,7 +559,7 @@
                                                                                                                     </a-form-item>
                                                                                                                   </a-form>
                                                                                                                 </a-modal>
-                                                                                                                <a-modal :title="deviceDataPointPlaceholder" :visible="devicePointVisible" :mask-closable="false" @cancel="(event2005) => { devicePointVisible=false; }" @ok="confirmDevicePoint">
+                                                                                                                <a-modal :title="deviceDataPointPlaceholder" :visible="devicePointVisible" :mask-closable="false" @cancel="(cancelEvent2) => { devicePointVisible=false; }" @ok="confirmDevicePoint">
                                                                                                                   <a-spin :spinning="deviceCatalogLoading">
                                                                                                                     <a-form layout="vertical">
                                                                                                                       <a-form-item :label="$t('FlowManager.chooseDevice')" required="">
@@ -577,7 +577,7 @@
                                                                                                                     </a-form>
                                                                                                                   </a-spin>
                                                                                                                 </a-modal>
-                                                                                                                <a-modal :title="endpointRouterEditing?$t('FlowManager.editRoute'):$t('FlowManager.addRoute')" :visible="endpointRouterVisible" :mask-closable="false" @cancel="(event2011) => { endpointRouterVisible=false; }" @ok="saveEndpointRouter">
+                                                                                                                <a-modal :title="endpointRouterEditing?$t('FlowManager.editRoute'):$t('FlowManager.addRoute')" :visible="endpointRouterVisible" :mask-closable="false" @cancel="(cancelEvent3) => { endpointRouterVisible=false; }" @ok="saveEndpointRouter">
                                                                                                                   <a-form layout="vertical">
                                                                                                                     <a-form-item :label="endpointRoutePathLabel" required="">
                                                                                                                       <a-input v-model="endpointRouterForm.from.path">
@@ -648,429 +648,422 @@
                                                                                                                   </div>
 </template>
 
-<script>import * as module_22 from "@/utils/modules/b85c.js";
-import * as module_23 from "@/constants/modules/5530.js";
-import * as module_24 from "@/utils/runtime/c7eb.js";
-import * as module_25 from "@/utils/runtime/1da1.js";
-import * as module_26 from "@/utils/modules/2909.js";
-import * as module_27 from "@/utils/modules/53ca.js";
-import * as module_28 from "@/constants/modules/5728.js";
-import * as module_29 from "@/api/services/a069.js";
-import * as module_30 from "@/constants/modules/600d.js";
-import * as module_31 from "@/constants/modules/3d15.js";
-import * as module_32 from "@/utils/modules/b369.js";
-import * as module_33 from "@/utils/modules/d27a.js";
-import * as module_34 from "@/utils/modules/ade3.js";
-import * as module_35 from "@/utils/modules/3835.js";
-import * as module_36 from "@/constants/modules/4fad.js";
-import * as module_37 from "@/utils/modules/2877.js";
-import * as module_40 from "@/constants/modules/5b3a.js";
-import * as __inline_a069 from "@/api/services/a069.js";
-import * as __inline_b369 from "@/utils/modules/b369.js";
-import * as __inline_d27a from "@/utils/modules/d27a.js";
-import * as __inline_7d80 from "@/constants/modules/7d80.js";
-import * as __inline_5b3a from "@/constants/modules/5b3a.js";
+<script>import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+import typeofValue from "@babel/runtime/helpers/esm/typeof";
+import * as x6 from "@/constants/modules/x6.js";
+import * as flowApi from "@/api/services/flowApi.js";
+import * as monitorApi from "@/api/services/monitorApi.js";
+import * as alarmApi from "@/api/services/alarmApi.js";
+import * as endpointI18nMessages from "@/utils/modules/endpointI18nMessages.js";
+import * as endpointLabels from "@/utils/modules/endpointLabels.js";
+import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
+import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {
   name: "FlowManager",
   components: {
-    FlowFieldEditor: module_37.a(module_36, function () {
-      var vm231 = this,
-        local232 = vm231._self._c;
-      return local232("div", {
+    FlowFieldEditor: componentNormalizer.normalizeComponent({}, function () {
+      var componentInstance = this,
+        cValue = componentInstance._self._c;
+      return cValue("div", {
         staticClass: "flow-field-editor",
-        class: "editor-".concat(vm231.editorType)
-      }, ["bool" === vm231.editorType ? local232("a-switch", {
+        class: "editor-".concat(componentInstance.editorType)
+      }, ["bool" === componentInstance.editorType ? cValue("a-switch", {
         attrs: {
-          checked: Boolean(vm231.value),
-          disabled: vm231.field.disabled
+          checked: Boolean(componentInstance.value),
+          disabled: componentInstance.field.disabled
         },
         on: {
-          change: vm231.emitValue
+          change: componentInstance.emitValue
         }
-      }) : "slider" === vm231.editorType ? local232("div", {
+      }) : "slider" === componentInstance.editorType ? cValue("div", {
         staticClass: "slider-editor"
-      }, [local232("a-slider", {
+      }, [cValue("a-slider", {
         attrs: {
-          value: vm231.numberValue,
-          min: vm231.component.min,
-          max: vm231.component.max,
-          step: vm231.component.step,
-          disabled: vm231.field.disabled
+          value: componentInstance.numberValue,
+          min: componentInstance.component.min,
+          max: componentInstance.component.max,
+          step: componentInstance.component.step,
+          disabled: componentInstance.field.disabled
         },
         on: {
-          change: vm231.emitValue
+          change: componentInstance.emitValue
         }
-      }), false !== vm231.component.showInput ? local232("a-input-number", {
+      }), false !== componentInstance.component.showInput ? cValue("a-input-number", {
         attrs: {
-          value: vm231.numberValue,
-          min: vm231.component.min,
-          max: vm231.component.max,
-          step: vm231.component.step,
-          disabled: vm231.field.disabled
+          value: componentInstance.numberValue,
+          min: componentInstance.component.min,
+          max: componentInstance.component.max,
+          step: componentInstance.component.step,
+          disabled: componentInstance.field.disabled
         },
         on: {
-          change: vm231.emitValue
+          change: componentInstance.emitValue
         }
-      }) : vm231._e()], 1) : "number" === vm231.editorType ? local232("a-input-number", {
+      }) : componentInstance._e()], 1) : "number" === componentInstance.editorType ? cValue("a-input-number", {
         staticStyle: {
           width: "100%"
         },
         attrs: {
-          value: vm231.numberValue,
-          min: vm231.component.min,
-          max: vm231.component.max,
-          step: vm231.component.step,
-          disabled: vm231.field.disabled
+          value: componentInstance.numberValue,
+          min: componentInstance.component.min,
+          max: componentInstance.component.max,
+          step: componentInstance.component.step,
+          disabled: componentInstance.field.disabled
         },
         on: {
-          change: vm231.emitValue
+          change: componentInstance.emitValue
         }
-      }) : "select" === vm231.editorType ? local232("a-select", {
+      }) : "select" === componentInstance.editorType ? cValue("a-select", {
         staticStyle: {
           width: "100%"
         },
         attrs: {
-          value: vm231.selectValue,
-          mode: vm231.selectMode,
-          "show-search": false !== vm231.component.filterable,
-          "allow-clear": false !== vm231.component.clearable && !vm231.field.required,
-          disabled: vm231.field.disabled,
-          placeholder: vm231.component.placeholder || vm231.field.label,
+          value: componentInstance.selectValue,
+          mode: componentInstance.selectMode,
+          "show-search": false !== componentInstance.component.filterable,
+          "allow-clear": false !== componentInstance.component.clearable && !componentInstance.field.required,
+          disabled: componentInstance.field.disabled,
+          placeholder: componentInstance.component.placeholder || componentInstance.field.label,
           "option-filter-prop": "children"
         },
         on: {
-          change: vm231.handleSelect
+          change: componentInstance.handleSelect
         }
-      }, vm231._l(vm231.selectOptions, function (param235) {
-        return local232("a-select-option", {
-          key: String(param235.value),
+      }, componentInstance._l(componentInstance.selectOptions, function (record) {
+        return cValue("a-select-option", {
+          key: String(record.value),
           attrs: {
-            value: param235.value
+            value: record.value
           }
-        }, [vm231._v(" " + vm231._s(vm231.optionText(param235)) + " ")]);
-      }), 1) : "ruleChainSelector" === vm231.editorType ? local232("a-select", {
+        }, [componentInstance._v(" " + componentInstance._s(componentInstance.optionText(record)) + " ")]);
+      }), 1) : "ruleChainSelector" === componentInstance.editorType ? cValue("a-select", {
         staticStyle: {
           width: "100%"
         },
         attrs: {
-          value: vm231.value,
+          value: componentInstance.value,
           "show-search": "",
           "allow-clear": "",
           "option-filter-prop": "children",
-          disabled: vm231.field.disabled
+          disabled: componentInstance.field.disabled
         },
         on: {
-          change: vm231.emitValue
+          change: componentInstance.emitValue
         }
-      }, vm231._l(vm231.ruleChainOptions, function (param237) {
-        return local232("a-select-option", {
-          key: param237.value,
+      }, componentInstance._l(componentInstance.ruleChainOptions, function (recordData) {
+        return cValue("a-select-option", {
+          key: recordData.value,
           attrs: {
-            value: param237.value
+            value: recordData.value
           }
-        }, [vm231._v(" " + vm231._s(param237.label) + " ")]);
-      }), 1) : "textarea" === vm231.editorType || "code" === vm231.editorType || "json" === vm231.editorType ? local232("a-textarea", {
+        }, [componentInstance._v(" " + componentInstance._s(recordData.label) + " ")]);
+      }), 1) : "textarea" === componentInstance.editorType || "code" === componentInstance.editorType || "json" === componentInstance.editorType ? cValue("a-textarea", {
         class: {
-          "code-editor": "code" === vm231.editorType || "json" === vm231.editorType
+          "code-editor": "code" === componentInstance.editorType || "json" === componentInstance.editorType
         },
         attrs: {
-          value: vm231.stringValue,
-          rows: vm231.component.rows || ("code" === vm231.editorType || "json" === vm231.editorType ? 8 : 4),
-          placeholder: vm231.component.placeholder,
-          disabled: vm231.field.disabled
+          value: componentInstance.stringValue,
+          rows: componentInstance.component.rows || ("code" === componentInstance.editorType || "json" === componentInstance.editorType ? 8 : 4),
+          placeholder: componentInstance.component.placeholder,
+          disabled: componentInstance.field.disabled
         },
         on: {
-          change: function (param239) {
-            "json" === vm231.editorType || "json-editor" === vm231.component.type || "tools" === vm231.component.type || "subAgents" === vm231.component.type ? vm231.emitStructured(param239.target.value) : vm231.emitValue(param239.target.value);
+          change: function (event) {
+            "json" === componentInstance.editorType || "json-editor" === componentInstance.component.type || "tools" === componentInstance.component.type || "subAgents" === componentInstance.component.type ? componentInstance.emitStructured(event.target.value) : componentInstance.emitValue(event.target.value);
           }
         }
-      }) : "struct" === vm231.editorType ? local232("div", {
+      }) : "struct" === componentInstance.editorType ? cValue("div", {
         staticClass: "nested-editor"
-      }, vm231._l(vm231.nestedFields, function (param241) {
-        return local232("div", {
-          key: param241.name,
+      }, componentInstance._l(componentInstance.nestedFields, function (recordItem) {
+        return cValue("div", {
+          key: recordItem.name,
           staticClass: "nested-field"
-        }, [local232("label", [vm231._v(vm231._s(vm231.labelText(param241))), vm231.isRequired(param241) ? local232("span", {
+        }, [cValue("label", [componentInstance._v(componentInstance._s(componentInstance.labelText(recordItem))), componentInstance.isRequired(recordItem) ? cValue("span", {
           staticClass: "required"
-        }, [vm231._v(" *")]) : vm231._e()]), local232("flow-field-editor", {
+        }, [componentInstance._v(" *")]) : componentInstance._e()]), cValue("flow-field-editor", {
           attrs: {
-            field: param241,
-            value: vm231.objectValue[param241.name],
-            labeler: vm231.labeler,
-            "option-labeler": vm231.optionLabeler,
-            "rule-chain-options": vm231.ruleChainOptions,
-            "node-options": vm231.nodeOptions,
-            "tool-options": vm231.toolOptions
+            field: recordItem,
+            value: componentInstance.objectValue[recordItem.name],
+            labeler: componentInstance.labeler,
+            "option-labeler": componentInstance.optionLabeler,
+            "rule-chain-options": componentInstance.ruleChainOptions,
+            "node-options": componentInstance.nodeOptions,
+            "tool-options": componentInstance.toolOptions
           },
           on: {
-            input: function (param243) {
-              return vm231.setObjectField(param241.name, param243);
+            input: function (itemValue) {
+              return componentInstance.setObjectField(recordItem.name, itemValue);
             }
           }
-        }), vm231.descText(param241) ? local232("small", [vm231._v(vm231._s(vm231.descText(param241)))]) : vm231._e()], 1);
-      }), 0) : "tools" === vm231.editorType ? local232("div", {
+        }), componentInstance.descText(recordItem) ? cValue("small", [componentInstance._v(componentInstance._s(componentInstance.descText(recordItem)))]) : componentInstance._e()], 1);
+      }), 0) : "tools" === componentInstance.editorType ? cValue("div", {
         staticClass: "tools-editor"
-      }, [vm231._l(vm231.toolsValue, function (param245, param246) {
-        return local232("div", {
-          key: param246,
+      }, [componentInstance._l(componentInstance.toolsValue, function (recordInfo, itemIndex) {
+        return cValue("div", {
+          key: itemIndex,
           staticClass: "tool-row-card"
-        }, [local232("div", {
+        }, [cValue("div", {
           staticClass: "tool-row-head"
-        }, [local232("a-select", {
+        }, [cValue("a-select", {
           staticStyle: {
             width: "110px"
           },
           attrs: {
-            value: param245.type || "builtin"
+            value: recordInfo.type || "builtin"
           },
           on: {
-            change: function (param249) {
-              return vm231.setTool(param246, "type", param249);
+            change: function (currentValue) {
+              return componentInstance.setTool(itemIndex, "type", currentValue);
             }
           }
-        }, [local232("a-select-option", {
+        }, [cValue("a-select-option", {
           attrs: {
             value: "builtin"
           }
-        }, [vm231._v(vm231._s(vm231.$t("FlowManager.toolBuiltin")))]), local232("a-select-option", {
+        }, [componentInstance._v(componentInstance._s(componentInstance.$t("FlowManager.toolBuiltin")))]), cValue("a-select-option", {
           attrs: {
             value: "rulechain"
           }
-        }, [vm231._v(vm231._s(vm231.$t("FlowManager.toolRuleChain")))])], 1), "builtin" === (param245.type || "builtin") ? local232("a-select", {
+        }, [componentInstance._v(componentInstance._s(componentInstance.$t("FlowManager.toolRuleChain")))])], 1), "builtin" === (recordInfo.type || "builtin") ? cValue("a-select", {
           staticStyle: {
             flex: "1"
           },
           attrs: {
-            value: param245.name,
+            value: recordInfo.name,
             "show-search": "",
             "allow-clear": "",
             "option-filter-prop": "children"
           },
           on: {
-            change: function (param251) {
-              return vm231.setBuiltinTool(param246, param251);
+            change: function (entryValue) {
+              return componentInstance.setBuiltinTool(itemIndex, entryValue);
             }
           }
-        }, vm231._l(vm231.toolOptions, function (param253) {
-          return local232("a-select-option", {
-            key: vm231.toolOptionValue(param253),
+        }, componentInstance._l(componentInstance.toolOptions, function (dataValue) {
+          return cValue("a-select-option", {
+            key: componentInstance.toolOptionValue(dataValue),
             attrs: {
-              value: vm231.toolOptionValue(param253)
+              value: componentInstance.toolOptionValue(dataValue)
             }
-          }, [vm231._v(vm231._s(vm231.toolOptionLabel(param253)))]);
-        }), 1) : local232("a-select", {
+          }, [componentInstance._v(componentInstance._s(componentInstance.toolOptionLabel(dataValue)))]);
+        }), 1) : cValue("a-select", {
           staticStyle: {
             flex: "1"
           },
           attrs: {
-            value: param245.targetId,
+            value: recordInfo.targetId,
             "show-search": "",
             "allow-clear": "",
             "option-filter-prop": "children"
           },
           on: {
-            change: function (param255) {
-              return vm231.setRuleChainToolTarget(param246, param255);
+            change: function (optionValue) {
+              return componentInstance.setRuleChainToolTarget(itemIndex, optionValue);
             }
           }
-        }, vm231._l(vm231.ruleChainOptions, function (param257) {
-          return local232("a-select-option", {
-            key: param257.value,
+        }, componentInstance._l(componentInstance.ruleChainOptions, function (recordEntry) {
+          return cValue("a-select-option", {
+            key: recordEntry.value,
             attrs: {
-              value: param257.value
+              value: recordEntry.value
             }
-          }, [vm231._v(vm231._s(param257.label))]);
-        }), 1), local232("a-button", {
+          }, [componentInstance._v(componentInstance._s(recordEntry.label))]);
+        }), 1), cValue("a-button", {
           attrs: {
             icon: "delete"
           },
           on: {
-            click: function (param259) {
-              return vm231.removeTool(param246);
+            click: function (resultValue) {
+              return componentInstance.removeTool(itemIndex);
             }
           }
-        })], 1), local232("div", {
+        })], 1), cValue("div", {
           staticClass: "tool-detail-fields"
-        }, [local232("label", [vm231._v(vm231._s(vm231.$t("FlowManager.toolName")))]), local232("a-input", {
+        }, [cValue("label", [componentInstance._v(componentInstance._s(componentInstance.$t("FlowManager.toolName")))]), cValue("a-input", {
           attrs: {
-            value: param245.name,
-            disabled: "builtin" === (param245.type || "builtin")
+            value: recordInfo.name,
+            disabled: "builtin" === (recordInfo.type || "builtin")
           },
           on: {
-            change: function (param261) {
-              return vm231.setTool(param246, "name", param261.target.value);
+            change: function (eventInfo) {
+              return componentInstance.setTool(itemIndex, "name", eventInfo.target.value);
             }
           }
-        }), local232("label", [vm231._v(vm231._s(vm231.$t("FlowManager.description")))]), local232("a-textarea", {
+        }), cValue("label", [componentInstance._v(componentInstance._s(componentInstance.$t("FlowManager.description")))]), cValue("a-textarea", {
           attrs: {
-            value: param245.description,
+            value: recordInfo.description,
             rows: 2
           },
           on: {
-            change: function (param263) {
-              return vm231.setTool(param246, "description", param263.target.value);
+            change: function (eventData) {
+              return componentInstance.setTool(itemIndex, "description", eventData.target.value);
             }
           }
-        }), "builtin" !== (param245.type || "builtin") ? [local232("label", [vm231._v(vm231._s(vm231.$t("FlowManager.toolParameters")))]), local232("a-textarea", {
+        }), "builtin" !== (recordInfo.type || "builtin") ? [cValue("label", [componentInstance._v(componentInstance._s(componentInstance.$t("FlowManager.toolParameters")))]), cValue("a-textarea", {
           staticClass: "code-editor",
           attrs: {
-            value: param245.parameters || "{}",
+            value: recordInfo.parameters || "{}",
             rows: 5
           },
           on: {
-            change: function (param265) {
-              return vm231.setTool(param246, "parameters", param265.target.value);
+            change: function (eventObject) {
+              return componentInstance.setTool(itemIndex, "parameters", eventObject.target.value);
             }
           }
-        })] : vm231._e(), vm231.toolFields(param245).length ? [local232("label", [vm231._v(vm231._s(vm231.$t("FlowManager.toolConfiguration")))]), local232("div", {
+        })] : componentInstance._e(), componentInstance.toolFields(recordInfo).length ? [cValue("label", [componentInstance._v(componentInstance._s(componentInstance.$t("FlowManager.toolConfiguration")))]), cValue("div", {
           staticClass: "nested-editor"
-        }, vm231._l(vm231.toolFields(param245), function (param267) {
-          return local232("div", {
-            key: param267.name,
+        }, componentInstance._l(componentInstance.toolFields(recordInfo), function (entityRecord) {
+          return cValue("div", {
+            key: entityRecord.name,
             staticClass: "nested-field"
-          }, [local232("label", [vm231._v(vm231._s(vm231.labelText(param267))), vm231.isRequired(param267) ? local232("span", {
+          }, [cValue("label", [componentInstance._v(componentInstance._s(componentInstance.labelText(entityRecord))), componentInstance.isRequired(entityRecord) ? cValue("span", {
             staticClass: "required"
-          }, [vm231._v(" *")]) : vm231._e()]), local232("flow-field-editor", {
+          }, [componentInstance._v(" *")]) : componentInstance._e()]), cValue("flow-field-editor", {
             attrs: {
-              field: param267,
-              value: (param245.config || {})[param267.name],
-              labeler: vm231.labeler,
-              "option-labeler": vm231.optionLabeler,
-              "rule-chain-options": vm231.ruleChainOptions,
-              "node-options": vm231.nodeOptions,
-              "tool-options": vm231.toolOptions
+              field: entityRecord,
+              value: (recordInfo.config || {})[entityRecord.name],
+              labeler: componentInstance.labeler,
+              "option-labeler": componentInstance.optionLabeler,
+              "rule-chain-options": componentInstance.ruleChainOptions,
+              "node-options": componentInstance.nodeOptions,
+              "tool-options": componentInstance.toolOptions
             },
             on: {
-              input: function (param269) {
-                return vm231.setToolConfigField(param246, param267.name, param269);
+              input: function (rowValue) {
+                return componentInstance.setToolConfigField(itemIndex, entityRecord.name, rowValue);
               }
             }
-          }), vm231.descText(param267) ? local232("small", [vm231._v(vm231._s(vm231.descText(param267)))]) : vm231._e()], 1);
-        }), 0)] : vm231._e()], 2)]);
-      }), local232("a-button", {
+          }), componentInstance.descText(entityRecord) ? cValue("small", [componentInstance._v(componentInstance._s(componentInstance.descText(entityRecord)))]) : componentInstance._e()], 1);
+        }), 0)] : componentInstance._e()], 2)]);
+      }), cValue("a-button", {
         attrs: {
           block: "",
           icon: "plus"
         },
         on: {
-          click: vm231.addTool
+          click: componentInstance.addTool
         }
-      }, [vm231._v(vm231._s(vm231.addText))])], 2) : "table" === vm231.editorType ? local232("div", {
+      }, [componentInstance._v(componentInstance._s(componentInstance.addText))])], 2) : "table" === componentInstance.editorType ? cValue("div", {
         staticClass: "table-editor"
-      }, [vm231._l(vm231.arrayValue, function (param271, param272) {
-        return local232("div", {
-          key: param272,
+      }, [componentInstance._l(componentInstance.arrayValue, function (payloadValue, itemIndex2) {
+        return cValue("div", {
+          key: itemIndex2,
           staticClass: "table-row-card"
-        }, [local232("div", {
+        }, [cValue("div", {
           staticClass: "table-row-head"
-        }, [local232("span", [vm231._v(vm231._s(param272 + 1))]), local232("a-button", {
+        }, [cValue("span", [componentInstance._v(componentInstance._s(itemIndex2 + 1))]), cValue("a-button", {
           staticClass: "remove-row",
           attrs: {
             type: "link",
             icon: "delete"
           },
           on: {
-            click: function (param275) {
-              return vm231.removeArrayRow(param272);
+            click: function (valueA) {
+              return componentInstance.removeArrayRow(itemIndex2);
             }
           }
-        })], 1), vm231._l(vm231.tableFields, function (param277) {
-          return local232("div", {
-            key: param277.name,
+        })], 1), componentInstance._l(componentInstance.tableFields, function (optionRecord) {
+          return cValue("div", {
+            key: optionRecord.name,
             staticClass: "nested-field"
-          }, [local232("label", [vm231._v(vm231._s(vm231.labelText(param277))), vm231.isRequired(param277) ? local232("span", {
+          }, [cValue("label", [componentInstance._v(componentInstance._s(componentInstance.labelText(optionRecord))), componentInstance.isRequired(optionRecord) ? cValue("span", {
             staticClass: "required"
-          }, [vm231._v(" *")]) : vm231._e()]), local232("flow-field-editor", {
+          }, [componentInstance._v(" *")]) : componentInstance._e()]), cValue("flow-field-editor", {
             attrs: {
-              field: param277,
-              value: param271 && param271[param277.name],
-              labeler: vm231.labeler,
-              "option-labeler": vm231.optionLabeler,
-              "rule-chain-options": vm231.ruleChainOptions,
-              "node-options": vm231.nodeOptions,
-              "tool-options": vm231.toolOptions
+              field: optionRecord,
+              value: payloadValue && payloadValue[optionRecord.name],
+              labeler: componentInstance.labeler,
+              "option-labeler": componentInstance.optionLabeler,
+              "rule-chain-options": componentInstance.ruleChainOptions,
+              "node-options": componentInstance.nodeOptions,
+              "tool-options": componentInstance.toolOptions
             },
             on: {
-              input: function (param279) {
-                return vm231.setTableCell(param272, param277.name, param279);
+              input: function (valueB) {
+                return componentInstance.setTableCell(itemIndex2, optionRecord.name, valueB);
               }
             }
-          }), vm231.descText(param277) ? local232("small", [vm231._v(vm231._s(vm231.descText(param277)))]) : vm231._e()], 1);
+          }), componentInstance.descText(optionRecord) ? cValue("small", [componentInstance._v(componentInstance._s(componentInstance.descText(optionRecord)))]) : componentInstance._e()], 1);
         })], 2);
-      }), local232("a-button", {
+      }), cValue("a-button", {
         attrs: {
           block: "",
           icon: "plus"
         },
         on: {
-          click: vm231.addArrayRow
+          click: componentInstance.addArrayRow
         }
-      }, [vm231._v(vm231._s(vm231.addText))])], 2) : "array" === vm231.editorType ? local232("a-select", {
+      }, [componentInstance._v(componentInstance._s(componentInstance.addText))])], 2) : "array" === componentInstance.editorType ? cValue("a-select", {
         staticStyle: {
           width: "100%"
         },
         attrs: {
-          value: vm231.arrayValue,
+          value: componentInstance.arrayValue,
           mode: "tags",
-          disabled: vm231.field.disabled
+          disabled: componentInstance.field.disabled
         },
         on: {
-          change: vm231.emitValue
+          change: componentInstance.emitValue
         }
-      }) : "map" === vm231.editorType ? local232("div", {
+      }) : "map" === componentInstance.editorType ? cValue("div", {
         staticClass: "map-editor"
-      }, [vm231._l(vm231.mapEntries, function (param281, param282) {
-        return local232("div", {
-          key: "".concat(param281.key, "-").concat(param282),
+      }, [componentInstance._l(componentInstance.mapEntries, function (currentRecord, itemIndex3) {
+        return cValue("div", {
+          key: "".concat(currentRecord.key, "-").concat(itemIndex3),
           staticClass: "map-row"
-        }, [local232("a-input", {
+        }, [cValue("a-input", {
           attrs: {
-            value: param281.key,
-            placeholder: vm231.mapKeyText
+            value: currentRecord.key,
+            placeholder: componentInstance.mapKeyText
           },
           on: {
-            change: function (param285) {
-              return vm231.setMapEntry(param282, "key", param285.target.value);
+            change: function (eventTarget) {
+              return componentInstance.setMapEntry(itemIndex3, "key", eventTarget.target.value);
             }
           }
-        }), local232("a-input", {
+        }), cValue("a-input", {
           attrs: {
-            value: param281.value,
-            placeholder: vm231.mapValueText
+            value: currentRecord.value,
+            placeholder: componentInstance.mapValueText
           },
           on: {
-            change: function (param287) {
-              return vm231.setMapEntry(param282, "value", param287.target.value);
+            change: function (nodeEvent) {
+              return componentInstance.setMapEntry(itemIndex3, "value", nodeEvent.target.value);
             }
           }
-        }), local232("a-button", {
+        }), cValue("a-button", {
           attrs: {
             icon: "delete"
           },
           on: {
-            click: function (param289) {
-              return vm231.removeMapEntry(param282);
+            click: function (valueC) {
+              return componentInstance.removeMapEntry(itemIndex3);
             }
           }
         })], 1);
-      }), local232("a-button", {
+      }), cValue("a-button", {
         attrs: {
           block: "",
           icon: "plus"
         },
         on: {
-          click: vm231.addMapEntry
+          click: componentInstance.addMapEntry
         }
-      }, [vm231._v(vm231._s(vm231.addText))])], 2) : local232("a-input", {
+      }, [componentInstance._v(componentInstance._s(componentInstance.addText))])], 2) : cValue("a-input", {
         attrs: {
-          value: vm231.stringValue,
-          type: vm231.isPassword ? "password" : "text",
-          placeholder: vm231.component.placeholder,
-          disabled: vm231.field.disabled
+          value: componentInstance.stringValue,
+          type: componentInstance.isPassword ? "password" : "text",
+          placeholder: componentInstance.component.placeholder,
+          disabled: componentInstance.field.disabled
         },
         on: {
-          change: function (param291) {
-            return vm231.emitValue(param291.target.value);
+          change: function (eventA) {
+            return componentInstance.emitValue(eventA.target.value);
           }
         }
       })], 1);
@@ -1157,67 +1150,67 @@ export default {
       return "undefined" != typeof window && window.innerWidth < 1100 ? "96%" : 920;
     },
     debugPlaybackLabel: function () {
-      var local293 = this.debugPlaybackSteps[this.debugPlaybackIndex];
-      if (!local293) return this.$t("FlowManager.playbackReady");
-      var local294 = this.debugNodeName(local293.nodeId);
-      return "completed" === this.debugPlaybackState ? this.$t("FlowManager.playbackCompleted") : "route" === local293.type && local293.relation ? "".concat(local294, " · ").concat(this.relationText(local293.relation, local293.nodeId)) : this.$t("FlowManager.playbackAtNode", {
-        node: local294
+      var memberValue = this.debugPlaybackSteps[this.debugPlaybackIndex];
+      if (!memberValue) return this.$t("FlowManager.playbackReady");
+      var debugNodeNameValue = this.debugNodeName(memberValue.nodeId);
+      return "completed" === this.debugPlaybackState ? this.$t("FlowManager.playbackCompleted") : "route" === memberValue.type && memberValue.relation ? "".concat(debugNodeNameValue, " · ").concat(this.relationText(memberValue.relation, memberValue.nodeId)) : this.$t("FlowManager.playbackAtNode", {
+        node: debugNodeNameValue
       });
     },
     debugResponseText: function () {
       return this.debugResponse ? this.formatDebugValue(this.debugResponse) : "";
     },
     debugSelectedInput: function () {
-      var vm297 = this;
-      return this.debugInputs.find(function (param299) {
-        return param299.key === vm297.debugInputKey;
+      var componentInstance2 = this;
+      return this.debugInputs.find(function (item) {
+        return item.key === componentInstance2.debugInputKey;
       }) || null;
     },
     debugSelectedPayload: function () {
-      var local301 = this.debugSelectedInput;
-      return local301 && local301.available ? local301.eventPayload ? local301.eventPayload : {
-        deviceUuid: local301.deviceUuid,
-        deviceName: local301.deviceName || "",
-        dataUuid: local301.dataUuid,
-        dataName: local301.dataName || "",
-        value: local301.value
+      var debugSelectedInputValue = this.debugSelectedInput;
+      return debugSelectedInputValue && debugSelectedInputValue.available ? debugSelectedInputValue.eventPayload ? debugSelectedInputValue.eventPayload : {
+        deviceUuid: debugSelectedInputValue.deviceUuid,
+        deviceName: debugSelectedInputValue.deviceName || "",
+        dataUuid: debugSelectedInputValue.dataUuid,
+        dataName: debugSelectedInputValue.dataName || "",
+        value: debugSelectedInputValue.value
       } : null;
     },
     debugSelectedPreview: function () {
-      var local303 = this.debugSelectedInput;
-      return local303 ? ["historyData", "historyAlarm"].includes(local303.sourceType) ? {
-        sourceNodeId: local303.nodeId,
-        configuration: local303.queryConfiguration
+      var debugSelectedInputValue2 = this.debugSelectedInput;
+      return debugSelectedInputValue2 ? ["historyData", "historyAlarm"].includes(debugSelectedInputValue2.sourceType) ? {
+        sourceNodeId: debugSelectedInputValue2.nodeId,
+        configuration: debugSelectedInputValue2.queryConfiguration
       } : this.debugSelectedPayload : null;
     },
     debugTraceGroups: function () {
-      var list305 = [];
-      return (this.debugEvents || []).forEach(function (param307) {
-        var local308 = String(param307.flowType || "").toUpperCase();
-        if ("IN" !== local308) {
-          for (var local309 = null, local310 = list305.length - 1; local310 >= 0; local310 -= 1) if (list305[local310].nodeId === param307.nodeId && !list305[local310].output) {
-            local309 = list305[local310];
+      var itemList = [];
+      return (this.debugEvents || []).forEach(function (item2) {
+        var normalizedText = String(item2.flowType || "").toUpperCase();
+        if ("IN" !== normalizedText) {
+          for (var literalValue = null, computedValue = itemList.length - 1; computedValue >= 0; computedValue -= 1) if (itemList[computedValue].nodeId === item2.nodeId && !itemList[computedValue].output) {
+            literalValue = itemList[computedValue];
             break;
           }
-          local309 || (local309 = {
-            nodeId: param307.nodeId,
+          literalValue || (literalValue = {
+            nodeId: item2.nodeId,
             input: null,
             output: null,
             logs: [],
             relation: "",
             error: ""
-          }, list305.push(local309));
-          "OUT" === local308 ? (local309.output = param307, local309.relation = param307.relation || "") : local309.logs.push(param307);
-          param307.error && (local309.error = param307.error);
-        } else list305.push({
-          nodeId: param307.nodeId,
-          input: param307,
+          }, itemList.push(literalValue));
+          "OUT" === normalizedText ? (literalValue.output = item2, literalValue.relation = item2.relation || "") : literalValue.logs.push(item2);
+          item2.error && (literalValue.error = item2.error);
+        } else itemList.push({
+          nodeId: item2.nodeId,
+          input: item2,
           output: null,
           logs: [],
           relation: "",
-          error: param307.error || ""
+          error: item2.error || ""
         });
-      }), list305;
+      }), itemList;
     },
     deviceDataBindingNode: function () {
       return ["ism/deviceInput", "ism/deviceOutput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/writeAndConfirm", "ism/deviceStatusInput", "ism/staleDetector", "ism/derivedDataOutput", "ism/alarmAction", "ism/historyStats"].includes(this.nodeForm.type);
@@ -1232,75 +1225,75 @@ export default {
       return Boolean(this.selectedNode && "ec" === (this.selectedNode.getData() || {}).componentKind);
     },
     flowRuleChainOptions: function () {
-      return (this.flows || []).map(function (param315) {
-        var local316 = param315.AdditionalInfo || param315.additionalInfo || {},
-          local317 = local316.inputSchema;
+      return (this.flows || []).map(function (item3) {
+        var selectedValue = item3.AdditionalInfo || item3.additionalInfo || {},
+          inputSchemaValue = selectedValue.inputSchema;
         return {
-          value: param315.FlowUuid,
-          label: param315.Name || param315.FlowUuid,
-          description: param315.Description || local316.description || "",
-          parameters: "string" == typeof local317 ? local317 : local317 ? JSON.stringify(local317, null, 2) : "{}"
+          value: item3.FlowUuid,
+          label: item3.Name || item3.FlowUuid,
+          description: item3.Description || selectedValue.description || "",
+          parameters: "string" == typeof inputSchemaValue ? inputSchemaValue : inputSchemaValue ? JSON.stringify(inputSchemaValue, null, 2) : "{}"
         };
       });
     },
     flowNodeOptions: function () {
-      var vm321 = this;
-      return this.graph ? this.graph.getNodes().filter(function (param323) {
-        return !vm321.selectedNode || param323.id !== vm321.selectedNode.id;
-      }).map(function (param325) {
-        var local326 = param325.getData() || {};
+      var componentInstance3 = this;
+      return this.graph ? this.graph.getNodes().filter(function (item4) {
+        return !componentInstance3.selectedNode || item4.id !== componentInstance3.selectedNode.id;
+      }).map(function (item5) {
+        var selectedValue2 = item5.getData() || {};
         return {
-          value: param325.id,
-          label: local326.name || local326.type || param325.id
+          value: item5.id,
+          label: selectedValue2.name || selectedValue2.type || item5.id
         };
       }) : [];
     },
     endpointRouterFields: function () {
       if (!this.selectedNodeIsEndpoint || !this.nodeForm.routerForm || this.nodeForm.routerForm.hide) return [];
-      var local329 = this.nodeForm.routerForm,
-        list330 = [];
-      return local329.from && local329.from.path && local329.from.path.name && list330.push(local329.from.path), list330;
+      var routerFormValue = this.nodeForm.routerForm,
+        itemList2 = [];
+      return routerFormValue.from && routerFormValue.from.path && routerFormValue.from.path.name && itemList2.push(routerFormValue.from.path), itemList2;
     },
     nodePrimaryRefField: function () {
-      return (this.nodeForm.fields || []).find(function (param333) {
-        return param333 && "primary" === param333.ref;
+      return (this.nodeForm.fields || []).find(function (item6) {
+        return item6 && "primary" === item6.ref;
       }) || null;
     },
     nodeRefMode: function () {
-      var local335 = this.nodePrimaryRefField,
-        local336 = local335 && this.nodeForm.configuration && this.nodeForm.configuration[local335.name];
-      return local336 && String(local336).startsWith("ref://") ? "shared" : "custom";
+      var nodePrimaryRefFieldValue = this.nodePrimaryRefField,
+        selectedValue3 = nodePrimaryRefFieldValue && this.nodeForm.configuration && this.nodeForm.configuration[nodePrimaryRefFieldValue.name];
+      return selectedValue3 && String(selectedValue3).startsWith("ref://") ? "shared" : "custom";
     },
     sharedRefId: function () {
-      var local339 = this.nodePrimaryRefField,
-        local340 = local339 && this.nodeForm.configuration && this.nodeForm.configuration[local339.name];
-      return local340 && String(local340).startsWith("ref://") ? String(local340).slice(6) : "";
+      var nodePrimaryRefFieldValue2 = this.nodePrimaryRefField,
+        selectedValue4 = nodePrimaryRefFieldValue2 && this.nodeForm.configuration && this.nodeForm.configuration[nodePrimaryRefFieldValue2.name];
+      return selectedValue4 && String(selectedValue4).startsWith("ref://") ? String(selectedValue4).slice(6) : "";
     },
     sharedRefOptions: function () {
-      var local343 = this.nodePrimaryRefField;
-      if (!local343) return [];
-      if (Array.isArray(local343.refCanvasEndpoints) && local343.refCanvasEndpoints.length) return this.fieldNodeOptions(local343);
-      var local344 = local343.component && local343.component.options;
-      return Array.isArray(local344) ? local344.map(function (param347) {
-        return "object" === module_27.a(param347) ? param347 : {
-          label: param347,
-          value: param347
+      var nodePrimaryRefFieldValue3 = this.nodePrimaryRefField;
+      if (!nodePrimaryRefFieldValue3) return [];
+      if (Array.isArray(nodePrimaryRefFieldValue3.refCanvasEndpoints) && nodePrimaryRefFieldValue3.refCanvasEndpoints.length) return this.fieldNodeOptions(nodePrimaryRefFieldValue3);
+      var selectedValue5 = nodePrimaryRefFieldValue3.component && nodePrimaryRefFieldValue3.component.options;
+      return Array.isArray(selectedValue5) ? selectedValue5.map(function (item7) {
+        return "object" === typeofValue(item7) ? item7 : {
+          label: item7,
+          value: item7
         };
       }) : [];
     },
     endpointRouterConfiguration: function () {
-      var local349 = this.nodeForm.routers && this.nodeForm.routers[0] || {};
+      var selectedValue6 = this.nodeForm.routers && this.nodeForm.routers[0] || {};
       return {
-        path: local349.from && null != local349.from.path ? local349.from.path : "",
-        params: Array.isArray(local349.params) ? local349.params : []
+        path: selectedValue6.from && null != selectedValue6.from.path ? selectedValue6.from.path : "",
+        params: Array.isArray(selectedValue6.params) ? selectedValue6.params : []
       };
     },
     endpointRouteVisible: function () {
       return Boolean(this.selectedNodeIsEndpoint && this.nodeForm.routerForm && !this.nodeForm.routerForm.hide);
     },
     endpointRoutePathLabel: function () {
-      var local351 = this.nodeForm.routerForm && this.nodeForm.routerForm.from && this.nodeForm.routerForm.from.path;
-      return this.fieldText(local351 || {
+      var selectedValue7 = this.nodeForm.routerForm && this.nodeForm.routerForm.from && this.nodeForm.routerForm.from.path;
+      return this.fieldText(selectedValue7 || {
         name: "path",
         label: "Path"
       }, "label") || "Path";
@@ -1312,24 +1305,24 @@ export default {
       return this.endpointRouterConfiguration.params[0] || "POST";
     },
     endpointFromProcessors: function () {
-      var local353 = this.nodeForm.routers && this.nodeForm.routers[0];
-      return local353 && local353.from && Array.isArray(local353.from.processors) ? local353.from.processors : [];
+      var selectedValue8 = this.nodeForm.routers && this.nodeForm.routers[0];
+      return selectedValue8 && selectedValue8.from && Array.isArray(selectedValue8.from.processors) ? selectedValue8.from.processors : [];
     },
     endpointToProcessors: function () {
-      var local355 = this.nodeForm.routers && this.nodeForm.routers[0];
-      return local355 && local355.to && Array.isArray(local355.to.processors) ? local355.to.processors : [];
+      var selectedValue9 = this.nodeForm.routers && this.nodeForm.routers[0];
+      return selectedValue9 && selectedValue9.to && Array.isArray(selectedValue9.to.processors) ? selectedValue9.to.processors : [];
     },
     endpointShowFromProcessors: function () {
-      var local357 = this.nodeForm.routerForm && this.nodeForm.routerForm.from && this.nodeForm.routerForm.from.processors;
-      return Boolean(this.endpointRouteVisible && (!local357 || true !== local357.hide));
+      var selectedValue10 = this.nodeForm.routerForm && this.nodeForm.routerForm.from && this.nodeForm.routerForm.from.processors;
+      return Boolean(this.endpointRouteVisible && (!selectedValue10 || true !== selectedValue10.hide));
     },
     endpointShowToProcessors: function () {
-      var local359 = this.nodeForm.routerForm && this.nodeForm.routerForm.to && this.nodeForm.routerForm.to.processors;
-      return Boolean(this.endpointRouteVisible && (!local359 || true !== local359.hide));
+      var selectedValue11 = this.nodeForm.routerForm && this.nodeForm.routerForm.to && this.nodeForm.routerForm.to.processors;
+      return Boolean(this.endpointRouteVisible && (!selectedValue11 || true !== selectedValue11.hide));
     },
     endpointWait: function () {
-      var local361 = this.nodeForm.routers && this.nodeForm.routers[0];
-      return Boolean(local361 && local361.to && local361.to.wait);
+      var selectedValue12 = this.nodeForm.routers && this.nodeForm.routers[0];
+      return Boolean(selectedValue12 && selectedValue12.to && selectedValue12.to.wait);
     },
     endpointScheduleMessage: function () {
       return this.endpointRouterConfiguration.params[0] || "";
@@ -1338,27 +1331,27 @@ export default {
       return this.endpointRouterConfiguration.params[1] || "";
     },
     endpointMcpDescription: function () {
-      var local363 = this.nodeForm.routers && this.nodeForm.routers[0];
-      return local363 && (Array.isArray(local363.params) && local363.params[0] || local363.from && local363.from.desc || local363.from && local363.from.configuration && local363.from.configuration.description) || "";
+      var selectedValue13 = this.nodeForm.routers && this.nodeForm.routers[0];
+      return selectedValue13 && (Array.isArray(selectedValue13.params) && selectedValue13.params[0] || selectedValue13.from && selectedValue13.from.desc || selectedValue13.from && selectedValue13.from.configuration && selectedValue13.from.configuration.description) || "";
     },
     endpointMcpInputSchema: function () {
-      var local365 = this.nodeForm.routers && this.nodeForm.routers[0];
-      return local365 && (Array.isArray(local365.params) && local365.params[1] || local365.from && local365.from.inputSchema) || "";
+      var selectedValue14 = this.nodeForm.routers && this.nodeForm.routers[0];
+      return selectedValue14 && (Array.isArray(selectedValue14.params) && selectedValue14.params[1] || selectedValue14.from && selectedValue14.from.inputSchema) || "";
     },
     fieldLabeler: function () {
-      var vm367 = this;
-      return function (param369, param370) {
-        return vm367.fieldText(param369, param370);
+      var componentInstance4 = this;
+      return function (valueD, valueE) {
+        return componentInstance4.fieldText(valueD, valueE);
       };
     },
     fieldOptionLabeler: function () {
-      var vm373 = this;
-      return function (param375, param376) {
-        return vm373.fieldOptionText(param375, param376);
+      var componentInstance5 = this;
+      return function (valueF, valueG) {
+        return componentInstance5.fieldOptionText(valueF, valueG);
       };
     },
     deviceDataPointFieldLabel: function () {
-      var local379 = {
+      var selectedValue15 = {
         "ism/deviceInput": "inputDataPoint",
         "ism/deviceOutput": "outputDataPoint",
         "ism/realtimeAlarm": "alarmDataPoint",
@@ -1368,10 +1361,10 @@ export default {
         "ism/staleDetector": "staleDataPoint",
         "ism/historyStats": "historyStatsDataPoint"
       }[this.nodeForm.type] || "targetDataPoint";
-      return this.$t("FlowManager.".concat(local379));
+      return this.$t("FlowManager.".concat(selectedValue15));
     },
     deviceDataPointHelp: function () {
-      var local381 = {
+      var selectedValue16 = {
         "ism/deviceInput": "inputDataPointHelp",
         "ism/deviceOutput": "outputDataPointHelp",
         "ism/realtimeAlarm": "alarmDataPointHelp",
@@ -1381,10 +1374,10 @@ export default {
         "ism/staleDetector": "staleDataPointHelp",
         "ism/historyStats": "historyStatsDataPointHelp"
       }[this.nodeForm.type] || "targetDataPointHelp";
-      return this.$t("FlowManager.".concat(local381));
+      return this.$t("FlowManager.".concat(selectedValue16));
     },
     deviceDataPointPlaceholder: function () {
-      var local383 = {
+      var selectedValue17 = {
         "ism/deviceInput": "selectInputDataPoint",
         "ism/deviceOutput": "selectOutputDataPoint",
         "ism/realtimeAlarm": "selectAlarmDataPoint",
@@ -1394,31 +1387,31 @@ export default {
         "ism/staleDetector": "selectStaleDataPoint",
         "ism/historyStats": "selectHistoryStatsDataPoint"
       }[this.nodeForm.type] || "selectTargetDataPoint";
-      return this.$t("FlowManager.".concat(local383));
+      return this.$t("FlowManager.".concat(selectedValue17));
     },
     visibleNodeFields: function () {
-      var vm385 = this,
-        local386 = (this.nodeForm.fields || []).filter(function (param389) {
-          return !param389.hide && vm385.isFieldVisible(param389) && (!vm385.isPrimaryRefField(param389) || "custom" === vm385.nodeRefMode);
+      var componentInstance6 = this,
+        derivedList = (this.nodeForm.fields || []).filter(function (item8) {
+          return !item8.hide && componentInstance6.isFieldVisible(item8) && (!componentInstance6.isPrimaryRefField(item8) || "custom" === componentInstance6.nodeRefMode);
         });
-      return this.deviceDataBindingNode ? local386.filter(function (param391) {
-        return !["deviceUuid", "dataUuid", "dataUuids"].includes(param391.name);
-      }) : local386;
+      return this.deviceDataBindingNode ? derivedList.filter(function (item9) {
+        return !["deviceUuid", "dataUuid", "dataUuids"].includes(item9.name);
+      }) : derivedList;
     },
     deviceDataPointDisplay: function () {
-      var vm393 = this;
+      var componentInstance7 = this;
       if (!this.deviceDataBindingNode) return "";
-      var local394 = this.nodeForm.additionalInfo || {},
-        local395 = local394.deviceDataBinding || local394.deviceOutputBinding || {},
-        local396 = Array.isArray(local395.dataPoints) ? local395.dataPoints : [];
-      if (local395.deviceName && local396.length) return "".concat(local395.deviceName, " / ").concat(local396.map(function (param403) {
-        return vm393.dataPointName(param403.dataName);
+      var selectedValue18 = this.nodeForm.additionalInfo || {},
+        selectedValue19 = selectedValue18.deviceDataBinding || selectedValue18.deviceOutputBinding || {},
+        selectedValue20 = Array.isArray(selectedValue19.dataPoints) ? selectedValue19.dataPoints : [];
+      if (selectedValue19.deviceName && selectedValue20.length) return "".concat(selectedValue19.deviceName, " / ").concat(selectedValue20.map(function (item10) {
+        return componentInstance7.dataPointName(item10.dataName);
       }).filter(Boolean).join("、"));
-      if (local395.deviceName && local395.dataName) return "".concat(local395.deviceName, " / ").concat(this.dataPointName(local395.dataName));
-      var local397 = this.nodeForm.configuration || {};
-      return this.deviceOnlyBindingNode && local397.deviceUuid ? local395.deviceName || this.$t("FlowManager.selectedDevice") : local397.deviceUuid && Array.isArray(local397.dataUuids) && local397.dataUuids.length ? this.$t("FlowManager.selectedDataPoints", {
-        count: local397.dataUuids.length
-      }) : local397.deviceUuid && local397.dataUuid ? this.$t("FlowManager.selectedDataPoint") : "";
+      if (selectedValue19.deviceName && selectedValue19.dataName) return "".concat(selectedValue19.deviceName, " / ").concat(this.dataPointName(selectedValue19.dataName));
+      var selectedValue21 = this.nodeForm.configuration || {};
+      return this.deviceOnlyBindingNode && selectedValue21.deviceUuid ? selectedValue19.deviceName || this.$t("FlowManager.selectedDevice") : selectedValue21.deviceUuid && Array.isArray(selectedValue21.dataUuids) && selectedValue21.dataUuids.length ? this.$t("FlowManager.selectedDataPoints", {
+        count: selectedValue21.dataUuids.length
+      }) : selectedValue21.deviceUuid && selectedValue21.dataUuid ? this.$t("FlowManager.selectedDataPoint") : "";
     },
     flowColumns: function () {
       return [{
@@ -1456,21 +1449,21 @@ export default {
       }];
     },
     catalogCategories: function () {
-      var vm405 = this,
-        record406 = {};
-      this.components.forEach(function (param411) {
-        var local412 = vm405.componentCategory(param411);
-        record406[local412] = (record406[local412] || 0) + 1;
+      var componentInstance8 = this,
+        resultRecord = {};
+      this.components.forEach(function (item11) {
+        var componentCategoryValue = componentInstance8.componentCategory(item11);
+        resultRecord[componentCategoryValue] = (resultRecord[componentCategoryValue] || 0) + 1;
       });
-      var list407 = ["ism", "endpoint", "common", "filter", "transform", "flow", "action", "external", "ai", "ci", "iot", "stats", "storage", "file", "knowledge", "other"];
-      return Object.keys(record406).sort(function (param415, param416) {
-        var local417 = list407.indexOf(param415),
-          local418 = list407.indexOf(param416);
-        return (local417 < 0 ? list407.length : local417) - (local418 < 0 ? list407.length : local418);
-      }).map(function (param423) {
+      var itemList3 = ["ism", "endpoint", "common", "filter", "transform", "flow", "action", "external", "ai", "ci", "iot", "stats", "storage", "file", "knowledge", "other"];
+      return Object.keys(resultRecord).sort(function (leftItem, leftItem2) {
+        var indexOfValue = itemList3.indexOf(leftItem),
+          indexOfValue2 = itemList3.indexOf(leftItem2);
+        return (indexOfValue < 0 ? itemList3.length : indexOfValue) - (indexOfValue2 < 0 ? itemList3.length : indexOfValue2);
+      }).map(function (item12) {
         return {
-          category: param423,
-          count: record406[param423]
+          category: item12,
+          count: resultRecord[item12]
         };
       });
     },
@@ -1481,88 +1474,88 @@ export default {
       return this.paletteSearch.trim() ? this.$t("FlowManager.searchComponents") : this.categoryLabel(this.activeCatalogCategory);
     },
     visibleComponents: function () {
-      var vm425 = this,
-        local426 = this.paletteSearch.trim().toLowerCase();
-      return this.components.filter(function (param429) {
-        return !(!local426 && vm425.componentCategory(param429) !== vm425.activeCatalogCategory) && (!local426 || "".concat(vm425.componentLabel(param429), " ").concat(param429.type, " ").concat(param429.category, " ").concat(param429.sourceCategory).toLowerCase().includes(local426));
-      }).sort(function (param431, param432) {
-        return vm425.componentLabel(param431).localeCompare(vm425.componentLabel(param432));
+      var componentInstance9 = this,
+        normalizedText2 = this.paletteSearch.trim().toLowerCase();
+      return this.components.filter(function (item13) {
+        return !(!normalizedText2 && componentInstance9.componentCategory(item13) !== componentInstance9.activeCatalogCategory) && (!normalizedText2 || "".concat(componentInstance9.componentLabel(item13), " ").concat(item13.type, " ").concat(item13.category, " ").concat(item13.sourceCategory).toLowerCase().includes(normalizedText2));
+      }).sort(function (leftItem3, leftItem4) {
+        return componentInstance9.componentLabel(leftItem3).localeCompare(componentInstance9.componentLabel(leftItem4));
       });
     },
     edgeRelation: function () {
       return this.selectedEdge ? (this.selectedEdge.getData() || {}).relation || "Success" : "";
     },
     edgeRelations: function () {
-      var vm435 = this;
+      var componentInstance10 = this;
       if (!this.selectedEdge) return [];
-      var local436 = this.graph.getCellById(this.selectedEdge.getSourceCellId()),
-        local437 = local436 && (local436.getData() || {});
-      if (local437 && "ec" === local437.componentKind) {
-        var instance438 = new Set(this.graph.getEdges().filter(function (param449) {
-            return param449 !== vm435.selectedEdge && param449.getSourceCellId() === local436.id;
-          }).map(function (param451) {
-            return (param451.getData() || {}).routerId;
+      var getCellByIdValue = this.graph.getCellById(this.selectedEdge.getSourceCellId()),
+        selectedValue22 = getCellByIdValue && (getCellByIdValue.getData() || {});
+      if (selectedValue22 && "ec" === selectedValue22.componentKind) {
+        var valueSet = new Set(this.graph.getEdges().filter(function (item14) {
+            return item14 !== componentInstance10.selectedEdge && item14.getSourceCellId() === getCellByIdValue.id;
+          }).map(function (item15) {
+            return (item15.getData() || {}).routerId;
           }).filter(Boolean)),
-          local439 = Array.isArray(local437.routers) ? local437.routers.map(function (param453) {
-            return param453 && param453.id;
-          }).filter(function (param455) {
-            return param455 && !instance438.has(param455);
+          selectedValue23 = Array.isArray(selectedValue22.routers) ? selectedValue22.routers.map(function (item16) {
+            return item16 && item16.id;
+          }).filter(function (item17) {
+            return item17 && !valueSet.has(item17);
           }) : [];
-        return this.edgeRelation && !local439.includes(this.edgeRelation) && local439.push(this.edgeRelation), local439;
+        return this.edgeRelation && !selectedValue23.includes(this.edgeRelation) && selectedValue23.push(this.edgeRelation), selectedValue23;
       }
-      var local440 = local437 && local437.relationTypes,
-        local441 = local440 && local440.length ? module_26.a(local440) : ["Success", "Failure"];
-      return this.edgeRelation && !local441.includes(this.edgeRelation) && local441.push(this.edgeRelation), local441;
+      var selectedValue24 = selectedValue22 && selectedValue22.relationTypes,
+        selectedValue25 = selectedValue24 && selectedValue24.length ? toConsumableArray(selectedValue24) : ["Success", "Failure"];
+      return this.edgeRelation && !selectedValue25.includes(this.edgeRelation) && selectedValue25.push(this.edgeRelation), selectedValue25;
     },
     edgeRelationAllowCreate: function () {
       if (!this.selectedEdge || !this.graph) return false;
-      var local457 = this.graph.getCellById(this.selectedEdge.getSourceCellId()),
-        local458 = local457 && (local457.getData() || {});
-      return Boolean(local458 && (local458.relationTypeAllowCreate || !Array.isArray(local458.relationTypes) || !local458.relationTypes.length));
+      var getCellByIdValue2 = this.graph.getCellById(this.selectedEdge.getSourceCellId()),
+        selectedValue26 = getCellByIdValue2 && (getCellByIdValue2.getData() || {});
+      return Boolean(selectedValue26 && (selectedValue26.relationTypeAllowCreate || !Array.isArray(selectedValue26.relationTypes) || !selectedValue26.relationTypes.length));
     }
   },
   watch: {
     "$i18n.locale": function () {
-      var vm461 = this;
-      this.graph && this.graph.getEdges().forEach(function (param463) {
-        var local464 = (param463.getData() || {}).relation || "Success";
-        vm461.updateEdgeLabel(param463, local464);
+      var componentInstance11 = this;
+      this.graph && this.graph.getEdges().forEach(function (item18) {
+        var selectedValue27 = (item18.getData() || {}).relation || "Success";
+        componentInstance11.updateEdgeLabel(item18, selectedValue27);
       });
     }
   },
   mounted: function () {
-    var vm467 = this;
-    return module_25.a(module_24.a().mark(function fn469() {
-      var local470;
-      return module_24.a().wrap(function (param473) {
-        for (;;) switch (param473.prev = param473.next) {
+    var componentInstance12 = this;
+    return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+      var localValue;
+      return regeneratorRuntime.a().wrap(function (prevValue) {
+        for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
-            return window.addEventListener("keydown", vm467.handleFlowKeydown), param473.next = 3, vm467.loadComponents();
+            return window.addEventListener("keydown", componentInstance12.handleFlowKeydown), prevValue.next = 3, componentInstance12.loadComponents();
           case 3:
-            if (!vm467.standaloneDesigner) {
-              param473.next = 12;
+            if (!componentInstance12.standaloneDesigner) {
+              prevValue.next = 12;
               break;
             }
-            if ((local470 = vm467.$route.params.flowUuid) && "new" !== local470) {
-              param473.next = 9;
+            if ((localValue = componentInstance12.$route.params.flowUuid) && "new" !== localValue) {
+              prevValue.next = 9;
               break;
             }
-            vm467.createNewFlow();
-            param473.next = 11;
+            componentInstance12.createNewFlow();
+            prevValue.next = 11;
             break;
           case 9:
-            return param473.next = 11, vm467.loadFlow({
-              FlowUuid: local470
+            return prevValue.next = 11, componentInstance12.loadFlow({
+              FlowUuid: localValue
             });
           case 11:
-            return param473.abrupt("return");
+            return prevValue.abrupt("return");
           case 12:
-            return param473.next = 14, vm467.refresh();
+            return prevValue.next = 14, componentInstance12.refresh();
           case 14:
           case "end":
-            return param473.stop();
+            return prevValue.stop();
         }
-      }, fn469);
+      }, resolveValue);
     }))();
   },
   beforeDestroy: function () {
@@ -1580,23 +1573,23 @@ export default {
         visibility: "hidden"
       };
     },
-    getGraphSelectedCell: function (param475) {
+    getGraphSelectedCell: function (valueH) {
       if (!this.graph || !this.graph.getSelectedCells) return null;
-      var local476 = this.graph.getSelectedCells();
-      return module_26.a(local476).reverse().find(function (param479) {
-        return "node" === param475 ? param479 && param479.isNode && param479.isNode() : param479 && param479.isEdge && param479.isEdge();
+      var getSelectedCellsValue = this.graph.getSelectedCells();
+      return toConsumableArray(getSelectedCellsValue).reverse().find(function (item19) {
+        return "node" === valueH ? item19 && item19.isNode && item19.isNode() : item19 && item19.isEdge && item19.isEdge();
       }) || null;
     },
-    handleFlowKeydown: function (param481) {
-      if (this.editorVisible && "Delete" === param481.key && !(this.debugVisible || this.devicePointVisible || this.quickEditVisible || this.endpointRouterVisible)) {
-        var local482 = param481.target,
-          local483 = local482 && local482.tagName ? local482.tagName.toLowerCase() : "";
-        ["input", "textarea", "select"].includes(local483) || local482 && local482.isContentEditable || (this.getGraphSelectedCell("node") || this.selectedNode ? (param481.preventDefault(), this.deleteSelected()) : (this.getGraphSelectedCell("edge") || this.selectedEdge) && (param481.preventDefault(), this.deleteSelectedEdge()));
+    handleFlowKeydown: function (eventB) {
+      if (this.editorVisible && "Delete" === eventB.key && !(this.debugVisible || this.devicePointVisible || this.quickEditVisible || this.endpointRouterVisible)) {
+        var targetValue = eventB.target,
+          selectedValue28 = targetValue && targetValue.tagName ? targetValue.tagName.toLowerCase() : "";
+        ["input", "textarea", "select"].includes(selectedValue28) || targetValue && targetValue.isContentEditable || (this.getGraphSelectedCell("node") || this.selectedNode ? (eventB.preventDefault(), this.deleteSelected()) : (this.getGraphSelectedCell("edge") || this.selectedEdge) && (eventB.preventDefault(), this.deleteSelectedEdge()));
       }
     },
     initGraph: function () {
-      var vm487 = this;
-      this.graph = new module_28.d({
+      var componentInstance13 = this;
+      this.graph = new x6.Graph({
         container: this.$refs.graph,
         background: {
           color: "#f4f6f8"
@@ -1625,7 +1618,7 @@ export default {
             name: "manhattan"
           },
           createEdge: function () {
-            return new module_28.k.Edge({
+            return new x6.Selection.Edge({
               attrs: {
                 line: {
                   stroke: "#78909c",
@@ -1641,7 +1634,7 @@ export default {
           }
         }
       });
-      this.graph.use(new module_28.j({
+      this.graph.use(new x6.Edge({
         enabled: true,
         multiple: false,
         rubberband: false,
@@ -1649,125 +1642,125 @@ export default {
         showNodeSelectionBox: true,
         showEdgeSelectionBox: true
       }));
-      this.graph.on("cell:selected", function (param489) {
-        var local490 = param489.cell;
-        local490 && local490.isNode && local490.isNode() ? vm487.selectNode(local490) : local490 && local490.isEdge && local490.isEdge() && (vm487.selectedNode = null, vm487.selectedEdge = local490, vm487.propertiesVisible = true, vm487.$nextTick(function () {
-          return vm487.updateNodeActionPosition();
+      this.graph.on("cell:selected", function (cellValue) {
+        var cellValue2 = cellValue.cell;
+        cellValue2 && cellValue2.isNode && cellValue2.isNode() ? componentInstance13.selectNode(cellValue2) : cellValue2 && cellValue2.isEdge && cellValue2.isEdge() && (componentInstance13.selectedNode = null, componentInstance13.selectedEdge = cellValue2, componentInstance13.propertiesVisible = true, componentInstance13.$nextTick(function () {
+          return componentInstance13.updateNodeActionPosition();
         }));
       });
-      this.graph.on("cell:unselected", function (param493) {
-        var local494 = param493.cell,
-          local495 = local494 && vm487.selectedNode && local494.id === vm487.selectedNode.id,
-          local496 = local494 && vm487.selectedEdge && local494.id === vm487.selectedEdge.id;
-        (local495 || local496) && vm487.clearGraphSelection(false);
+      this.graph.on("cell:unselected", function (cellValue3) {
+        var cellValue4 = cellValue3.cell,
+          selectedValue29 = cellValue4 && componentInstance13.selectedNode && cellValue4.id === componentInstance13.selectedNode.id,
+          selectedValue30 = cellValue4 && componentInstance13.selectedEdge && cellValue4.id === componentInstance13.selectedEdge.id;
+        (selectedValue29 || selectedValue30) && componentInstance13.clearGraphSelection(false);
       });
-      this.graph.on("node:mousedown", function (param501) {
-        var local502 = param501.node;
-        vm487.graph.resetSelection && vm487.graph.resetSelection(local502);
-        vm487.selectedNode && vm487.selectedNode.id === local502.id || vm487.selectNode(local502);
+      this.graph.on("node:mousedown", function (nodeValue) {
+        var nodeValue2 = nodeValue.node;
+        componentInstance13.graph.resetSelection && componentInstance13.graph.resetSelection(nodeValue2);
+        componentInstance13.selectedNode && componentInstance13.selectedNode.id === nodeValue2.id || componentInstance13.selectNode(nodeValue2);
       });
-      this.graph.on("node:click", function (param505) {
-        var local506 = param505.node;
-        vm487.selectedNode && vm487.selectedNode.id === local506.id || vm487.selectNode(local506);
+      this.graph.on("node:click", function (nodeValue3) {
+        var nodeValue4 = nodeValue3.node;
+        componentInstance13.selectedNode && componentInstance13.selectedNode.id === nodeValue4.id || componentInstance13.selectNode(nodeValue4);
       });
-      this.graph.on("edge:click", function (param509) {
-        var local510 = param509.edge;
-        vm487.selectedNode = null;
-        vm487.selectedEdge = local510;
-        vm487.propertiesVisible = true;
-        vm487.$nextTick(function () {
-          return vm487.updateNodeActionPosition();
+      this.graph.on("edge:click", function (edgeValue) {
+        var edgeValue2 = edgeValue.edge;
+        componentInstance13.selectedNode = null;
+        componentInstance13.selectedEdge = edgeValue2;
+        componentInstance13.propertiesVisible = true;
+        componentInstance13.$nextTick(function () {
+          return componentInstance13.updateNodeActionPosition();
         });
       });
       this.graph.on("blank:click", function () {
-        return vm487.clearGraphSelection();
+        return componentInstance13.clearGraphSelection();
       });
       this.graph.on("node:moved", function () {
-        return vm487.updateNodeActionPosition();
+        return componentInstance13.updateNodeActionPosition();
       });
       this.graph.on("node:change:position", function () {
-        return vm487.updateNodeActionPosition();
+        return componentInstance13.updateNodeActionPosition();
       });
-      this.graph.on("node:removed", function (param513) {
-        var local514 = param513.node;
-        vm487.selectedNode && vm487.selectedNode.id === local514.id && vm487.clearGraphSelection();
+      this.graph.on("node:removed", function (nodeValue5) {
+        var nodeValue6 = nodeValue5.node;
+        componentInstance13.selectedNode && componentInstance13.selectedNode.id === nodeValue6.id && componentInstance13.clearGraphSelection();
       });
       this.graph.on("scale", function () {
-        return vm487.updateNodeActionPosition();
+        return componentInstance13.updateNodeActionPosition();
       });
       this.graph.on("translate", function () {
-        return vm487.updateNodeActionPosition();
+        return componentInstance13.updateNodeActionPosition();
       });
-      this.graph.on("edge:connected", function (param517) {
-        var local518 = param517.edge,
-          local519 = vm487.graph.getCellById(local518.getSourceCellId()),
-          local520 = local519 && (local519.getData() || {});
-        if (local520 && "ec" === local520.componentKind) vm487.ensureEndpointEdgeRouter(local518);else {
-          var local521 = local520 && local520.relationTypes;
-          vm487.updateEdgeLabel(local518, local521 && local521.length ? local521[0] : "Success");
+      this.graph.on("edge:connected", function (edgeValue3) {
+        var edgeValue4 = edgeValue3.edge,
+          getCellByIdValue3 = componentInstance13.graph.getCellById(edgeValue4.getSourceCellId()),
+          selectedValue31 = getCellByIdValue3 && (getCellByIdValue3.getData() || {});
+        if (selectedValue31 && "ec" === selectedValue31.componentKind) componentInstance13.ensureEndpointEdgeRouter(edgeValue4);else {
+          var selectedValue32 = selectedValue31 && selectedValue31.relationTypes;
+          componentInstance13.updateEdgeLabel(edgeValue4, selectedValue32 && selectedValue32.length ? selectedValue32[0] : "Success");
         }
       });
     },
     loadComponents: function () {
-      var vm527 = this;
-      return module_25.a(module_24.a().mark(function fn529() {
-        var local530;
-        return module_24.a().wrap(function (param533) {
-          for (;;) switch (param533.prev = param533.next) {
+      var componentInstance14 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
+        var localValue2;
+        return regeneratorRuntime.a().wrap(function (prevValue2) {
+          for (;;) switch (prevValue2.prev = prevValue2.next) {
             case 0:
-              return param533.prev = 0, param533.next = 3, module_29.d();
+              return prevValue2.prev = 0, prevValue2.next = 3, flowApi.flowComponents();
             case 3:
-              local530 = param533.sent;
-              vm527.components = Array.isArray(local530 && local530.data && local530.data.data) ? local530.data.data : [];
-              vm527.catalogCategories.some(function (param535) {
-                return param535.category === vm527.selectedCategory;
-              }) || (vm527.selectedCategory = vm527.catalogCategories[0] && vm527.catalogCategories[0].category || "other");
-              param533.next = 11;
+              localValue2 = prevValue2.sent;
+              componentInstance14.components = Array.isArray(localValue2 && localValue2.data && localValue2.data.data) ? localValue2.data.data : [];
+              componentInstance14.catalogCategories.some(function (item20) {
+                return item20.category === componentInstance14.selectedCategory;
+              }) || (componentInstance14.selectedCategory = componentInstance14.catalogCategories[0] && componentInstance14.catalogCategories[0].category || "other");
+              prevValue2.next = 11;
               break;
             case 8:
-              param533.prev = 8;
-              param533.t0 = param533.catch(0);
-              vm527.$message.error(vm527.$t("FlowManager.componentsFailed"));
+              prevValue2.prev = 8;
+              prevValue2.t0 = prevValue2.catch(0);
+              componentInstance14.$message.error(componentInstance14.$t("FlowManager.componentsFailed"));
             case 11:
             case "end":
-              return param533.stop();
+              return prevValue2.stop();
           }
-        }, fn529, null, [[0, 8]]);
+        }, resolveValue2, null, [[0, 8]]);
       }))();
     },
     refresh: function () {
-      var vm537 = this;
-      return module_25.a(module_24.a().mark(function fn539() {
-        var local540;
-        return module_24.a().wrap(function (param543) {
-          for (;;) switch (param543.prev = param543.next) {
+      var componentInstance15 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue3() {
+        var localValue3;
+        return regeneratorRuntime.a().wrap(function (prevValue3) {
+          for (;;) switch (prevValue3.prev = prevValue3.next) {
             case 0:
-              return vm537.loading = true, param543.prev = 1, param543.next = 4, module_29.e();
+              return componentInstance15.loading = true, prevValue3.prev = 1, prevValue3.next = 4, flowApi.flowList();
             case 4:
-              local540 = param543.sent;
-              vm537.flows = Array.isArray(local540 && local540.data && local540.data.data) ? local540.data.data : [];
+              localValue3 = prevValue3.sent;
+              componentInstance15.flows = Array.isArray(localValue3 && localValue3.data && localValue3.data.data) ? localValue3.data.data : [];
             case 6:
-              return param543.prev = 6, vm537.loading = false, param543.finish(6);
+              return prevValue3.prev = 6, componentInstance15.loading = false, prevValue3.finish(6);
             case 9:
             case "end":
-              return param543.stop();
+              return prevValue3.stop();
           }
-        }, fn539, null, [[1,, 6, 9]]);
+        }, resolveValue3, null, [[1,, 6, 9]]);
       }))();
     },
-    showEditor: function (param545) {
-      var vm546 = this;
+    showEditor: function (valueJ) {
+      var componentInstance16 = this;
       this.editorVisible = true;
       this.$nextTick(function () {
-        vm546.graph || vm546.initGraph();
-        param545();
-        vm546.resizeGraph();
+        componentInstance16.graph || componentInstance16.initGraph();
+        valueJ();
+        componentInstance16.resizeGraph();
       });
     },
     resizeGraph: function () {
-      var vm549 = this;
+      var componentInstance17 = this;
       this.$nextTick(function () {
-        vm549.graph && vm549.$refs.graph && (vm549.graph.resize(vm549.$refs.graph.clientWidth, vm549.$refs.graph.clientHeight), vm549.updateNodeActionPosition());
+        componentInstance17.graph && componentInstance17.$refs.graph && (componentInstance17.graph.resize(componentInstance17.$refs.graph.clientWidth, componentInstance17.$refs.graph.clientHeight), componentInstance17.updateNodeActionPosition());
       });
     },
     togglePalette: function () {
@@ -1778,8 +1771,8 @@ export default {
       this.propertiesVisible = !this.propertiesVisible;
       this.resizeGraph();
     },
-    selectCategory: function (param551) {
-      this.selectedCategory = param551;
+    selectCategory: function (valueK) {
+      this.selectedCategory = valueK;
       this.paletteSearch = "";
     },
     closeEditor: function () {
@@ -1797,82 +1790,82 @@ export default {
       this.standaloneDesigner ? this.createNewFlow() : this.openDesigner("new");
     },
     createNewFlow: function () {
-      var vm553 = this;
+      var componentInstance18 = this;
       this.showEditor(function () {
-        vm553.current = {
+        componentInstance18.current = {
           FlowUuid: "",
-          Name: vm553.$t("FlowManager.newFlowName"),
+          Name: componentInstance18.$t("FlowManager.newFlowName"),
           Description: "",
           Status: 0,
           Version: 0
         };
-        vm553.clearDebugPlayback();
-        vm553.graph.clearCells();
-        vm553.selectedNode = null;
-        vm553.propertiesVisible = false;
-        vm553.addInput(180, 180);
+        componentInstance18.clearDebugPlayback();
+        componentInstance18.graph.clearCells();
+        componentInstance18.selectedNode = null;
+        componentInstance18.propertiesVisible = false;
+        componentInstance18.addInput(180, 180);
       });
     },
-    openFlow: function (param555) {
-      if (this.standaloneDesigner) return this.loadFlow(param555);
-      this.openDesigner(param555.FlowUuid);
+    openFlow: function (flowUuidValue) {
+      if (this.standaloneDesigner) return this.loadFlow(flowUuidValue);
+      this.openDesigner(flowUuidValue.FlowUuid);
     },
-    loadFlow: function (param557) {
-      var vm558 = this;
-      return module_25.a(module_24.a().mark(function fn561() {
-        var local562;
-        return module_24.a().wrap(function (param565) {
-          for (;;) switch (param565.prev = param565.next) {
+    loadFlow: function (flowUuidValue2) {
+      var componentInstance19 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue4() {
+        var localValue4;
+        return regeneratorRuntime.a().wrap(function (prevValue4) {
+          for (;;) switch (prevValue4.prev = prevValue4.next) {
             case 0:
-              return param565.next = 2, module_29.c(param557.FlowUuid);
+              return prevValue4.next = 2, flowApi.flowGet(flowUuidValue2.FlowUuid);
             case 2:
-              local562 = param565.sent;
-              vm558.showEditor(function () {
-                vm558.current = local562.data.data;
-                vm558.loadDSL(vm558.current.DraftJSON);
-                vm558.selectedNode = null;
-                vm558.propertiesVisible = false;
+              localValue4 = prevValue4.sent;
+              componentInstance19.showEditor(function () {
+                componentInstance19.current = localValue4.data.data;
+                componentInstance19.loadDSL(componentInstance19.current.DraftJSON);
+                componentInstance19.selectedNode = null;
+                componentInstance19.propertiesVisible = false;
               });
             case 4:
             case "end":
-              return param565.stop();
+              return prevValue4.stop();
           }
-        }, fn561);
+        }, resolveValue4);
       }))();
     },
-    openDesigner: function (param567) {
-      var local568 = this.$router.resolve({
+    openDesigner: function (valueL) {
+      var resolveValue5 = this.$router.resolve({
         name: "FlowDesigner",
         params: {
-          flowUuid: param567 || "new"
+          flowUuid: valueL || "new"
         }
       });
-      window.open(local568.href, "_blank") || (window.location.href = local568.href);
+      window.open(resolveValue5.href, "_blank") || (window.location.href = resolveValue5.href);
     },
     openHelp: function () {
-      var local571 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "",
-        local572 = this.$router.resolve({
+      var selectedValue33 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "",
+        resolveValue6 = this.$router.resolve({
           name: "FlowDesignerHelp",
-          query: local571 ? {
-            component: local571
+          query: selectedValue33 ? {
+            component: selectedValue33
           } : {}
         });
-      window.open(local572.href, "_blank") || (window.location.href = local572.href);
+      window.open(resolveValue6.href, "_blank") || (window.location.href = resolveValue6.href);
     },
     openDebug: function () {
-      var vm575 = this;
-      return module_25.a(module_24.a().mark(function fn577() {
-        return module_24.a().wrap(function (param579) {
-          for (;;) switch (param579.prev = param579.next) {
+      var componentInstance20 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue7() {
+        return regeneratorRuntime.a().wrap(function (prevValue5) {
+          for (;;) switch (prevValue5.prev = prevValue5.next) {
             case 0:
-              return vm575.debugVisible = true, vm575.debugTrace = "debug-".concat(Date.now()), vm575.debugStatus = "", vm575.debugEvents = [], vm575.debugResponse = null, vm575.clearDebugPlayback(), param579.next = 8, vm575.refreshDebugInputs();
+              return componentInstance20.debugVisible = true, componentInstance20.debugTrace = "debug-".concat(Date.now()), componentInstance20.debugStatus = "", componentInstance20.debugEvents = [], componentInstance20.debugResponse = null, componentInstance20.clearDebugPlayback(), prevValue5.next = 8, componentInstance20.refreshDebugInputs();
             case 8:
-              vm575.debugVisible && vm575.startDebugRealtimeListener();
+              componentInstance20.debugVisible && componentInstance20.startDebugRealtimeListener();
             case 9:
             case "end":
-              return param579.stop();
+              return prevValue5.stop();
           }
-        }, fn577);
+        }, resolveValue7);
       }))();
     },
     closeDebug: function () {
@@ -1884,557 +1877,557 @@ export default {
     stopDebugRealtimeListener: function () {
       this.$EventBus && (this.$EventBus.$off("readDataPush", this.handleDebugRealtimePush), this.$EventBus.$off("RealAlarm", this.handleDebugRealtimeAlarm));
     },
-    handleDebugRealtimePush: function (param581) {
-      var vm582 = this,
-        local583 = param581 && (param581.DeviceUuid || param581.deviceUuid),
-        local584 = param581 && (param581.Data || param581.data);
-      if (local583 && Array.isArray(local584) && this.debugInputs.length) {
-        var local585 = this.formatDateTime(new Date());
-        this.debugInputs = this.debugInputs.map(function (param591) {
-          if (param591.deviceUuid !== local583) return param591;
-          var local592 = local584.find(function (param597) {
-            return (param597 && (param597.ModelDataUuid || param597.modelDataUuid || param597.Uuid || param597.uuid)) === param591.dataUuid || param597 && (param597.Uuid === param591.dataUuid || param597.uuid === param591.dataUuid);
+    handleDebugRealtimePush: function (deviceUuidValue) {
+      var componentInstance21 = this,
+        selectedValue34 = deviceUuidValue && (deviceUuidValue.DeviceUuid || deviceUuidValue.deviceUuid),
+        selectedValue35 = deviceUuidValue && (deviceUuidValue.Data || deviceUuidValue.data);
+      if (selectedValue34 && Array.isArray(selectedValue35) && this.debugInputs.length) {
+        var formatDateTimeValue = this.formatDateTime(new Date());
+        this.debugInputs = this.debugInputs.map(function (item21) {
+          if (item21.deviceUuid !== selectedValue34) return item21;
+          var findValue = selectedValue35.find(function (item22) {
+            return (item22 && (item22.ModelDataUuid || item22.modelDataUuid || item22.Uuid || item22.uuid)) === item21.dataUuid || item22 && (item22.Uuid === item21.dataUuid || item22.uuid === item21.dataUuid);
           });
-          if (!local592) return param591;
-          var local593 = Object.prototype.hasOwnProperty.call(local592, "Value") ? local592.Value : local592.value;
-          return module_23.a(module_23.a({}, param591), {}, {
-            value: vm582.normalizeRealtimeValue(local593),
-            rawValue: local593,
-            updatedAt: local585,
+          if (!findValue) return item21;
+          var selectedValue36 = Object.prototype.hasOwnProperty.call(findValue, "Value") ? findValue.Value : findValue.value;
+          return extendsHelper(extendsHelper({}, item21), {}, {
+            value: componentInstance21.normalizeRealtimeValue(selectedValue36),
+            rawValue: selectedValue36,
+            updatedAt: formatDateTimeValue,
             available: true,
             error: ""
           });
         });
       }
     },
-    handleDebugRealtimeAlarm: function (param599) {
-      var vm600 = this,
-        local601 = param599 && (param599.DeviceUuid || param599.deviceUuid),
-        local602 = param599 && (param599.ModelDataUuid || param599.modelDataUuid || param599.DataUuid || param599.dataUuid);
-      local601 && local602 && this.debugInputs.length && (this.debugInputs = this.debugInputs.map(function (param607) {
-        if ("alarm" !== param607.sourceType || param607.deviceUuid !== local601 || param607.dataUuid !== local602) return param607;
-        var local608 = vm600.alarmDebugPayload(param599, param607);
-        return module_23.a(module_23.a({}, param607), {}, {
-          deviceName: local608.deviceName || param607.deviceName,
-          dataName: local608.dataName || param607.dataName,
-          value: vm600.normalizeRealtimeValue(local608.realValue),
-          rawValue: local608.realValue,
-          updatedAt: local608.happenTime || vm600.formatDateTime(new Date()),
+    handleDebugRealtimeAlarm: function (deviceUuidValue2) {
+      var componentInstance22 = this,
+        selectedValue37 = deviceUuidValue2 && (deviceUuidValue2.DeviceUuid || deviceUuidValue2.deviceUuid),
+        selectedValue38 = deviceUuidValue2 && (deviceUuidValue2.ModelDataUuid || deviceUuidValue2.modelDataUuid || deviceUuidValue2.DataUuid || deviceUuidValue2.dataUuid);
+      selectedValue37 && selectedValue38 && this.debugInputs.length && (this.debugInputs = this.debugInputs.map(function (item23) {
+        if ("alarm" !== item23.sourceType || item23.deviceUuid !== selectedValue37 || item23.dataUuid !== selectedValue38) return item23;
+        var alarmDebugPayloadValue = componentInstance22.alarmDebugPayload(deviceUuidValue2, item23);
+        return extendsHelper(extendsHelper({}, item23), {}, {
+          deviceName: alarmDebugPayloadValue.deviceName || item23.deviceName,
+          dataName: alarmDebugPayloadValue.dataName || item23.dataName,
+          value: componentInstance22.normalizeRealtimeValue(alarmDebugPayloadValue.realValue),
+          rawValue: alarmDebugPayloadValue.realValue,
+          updatedAt: alarmDebugPayloadValue.happenTime || componentInstance22.formatDateTime(new Date()),
           available: true,
-          eventPayload: local608,
+          eventPayload: alarmDebugPayloadValue,
           error: ""
         });
       }));
     },
-    alarmDebugPayload: function (param611, param612, param613) {
-      var handler614 = function (param623, param624) {
-          var local625 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
-          return param611 && Object.prototype.hasOwnProperty.call(param611, param623) ? param611[param623] : param611 && Object.prototype.hasOwnProperty.call(param611, param624) ? param611[param624] : local625;
+    alarmDebugPayload: function (valueM, dataUuidValue, valueN) {
+      var handleAction = function (valueP, valueQ) {
+          var selectedValue39 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "";
+          return valueM && Object.prototype.hasOwnProperty.call(valueM, valueP) ? valueM[valueP] : valueM && Object.prototype.hasOwnProperty.call(valueM, valueQ) ? valueM[valueQ] : selectedValue39;
         },
-        local615 = handler614("ModelDataUuid", "modelDataUuid", handler614("DataUuid", "dataUuid", param612.dataUuid)),
-        local616 = handler614("RealValue", "realValue", null == param613 ? "" : param613);
+        computedValue2 = handleAction("ModelDataUuid", "modelDataUuid", handleAction("DataUuid", "dataUuid", dataUuidValue.dataUuid)),
+        computedValue3 = handleAction("RealValue", "realValue", null == valueN ? "" : valueN);
       return {
-        deviceUuid: handler614("DeviceUuid", "deviceUuid", param612.deviceUuid),
-        deviceName: handler614("DeviceName", "deviceName", param612.deviceName || ""),
-        dataUuid: local615,
-        dataName: handler614("DataName", "dataName", param612.dataName || ""),
-        value: String(handler614("Value", "value", "1")),
-        alarmId: handler614("ID", "id", handler614("AlarmID", "alarmId", 0)),
-        alarmLevel: handler614("AlarmLevel", "alarmLevel", 0),
-        alarmMessage: handler614("AlarmMessage", "alarmMessage", ""),
-        alarmClearMessage: handler614("AlarmClearMessage", "alarmClearMessage", ""),
-        realValue: null == local616 ? "" : String(local616),
-        happenTime: handler614("HappenTime", "happenTime", "")
+        deviceUuid: handleAction("DeviceUuid", "deviceUuid", dataUuidValue.deviceUuid),
+        deviceName: handleAction("DeviceName", "deviceName", dataUuidValue.deviceName || ""),
+        dataUuid: computedValue2,
+        dataName: handleAction("DataName", "dataName", dataUuidValue.dataName || ""),
+        value: String(handleAction("Value", "value", "1")),
+        alarmId: handleAction("ID", "id", handleAction("AlarmID", "alarmId", 0)),
+        alarmLevel: handleAction("AlarmLevel", "alarmLevel", 0),
+        alarmMessage: handleAction("AlarmMessage", "alarmMessage", ""),
+        alarmClearMessage: handleAction("AlarmClearMessage", "alarmClearMessage", ""),
+        realValue: null == computedValue3 ? "" : String(computedValue3),
+        happenTime: handleAction("HappenTime", "happenTime", "")
       };
     },
     debugInputBindings: function () {
-      var vm629 = this;
+      var componentInstance23 = this;
       if (!this.graph) return [];
-      var list630 = [];
-      return this.graph.getNodes().forEach(function (param633) {
-        var local634 = param633.getData() || {},
-          local635 = local634.configuration || {},
-          local636 = Array.isArray(local635.dataUuids) ? local635.dataUuids : local635.dataUuid ? [local635.dataUuid] : [],
-          local637 = local634.additionalInfo || {},
-          local638 = local637.deviceDataBinding || local637.deviceOutputBinding || {};
-        if (["ism/historyData", "ism/historyAlarm", "ism/historyStats"].includes(local634.type)) {
-          if ((vm629.graph.getIncomingEdges(param633) || []).length || !local635.deviceUuid || !local636.filter(Boolean).length) return;
-          list630.push({
-            key: "".concat(param633.id, ":").concat(local635.deviceUuid, ":query"),
-            nodeId: param633.id,
-            sourceType: "ism/historyAlarm" === local634.type ? "historyAlarm" : "ism/historyStats" === local634.type ? "historyStats" : "historyData",
-            deviceUuid: local635.deviceUuid,
-            deviceName: local638.deviceName || "",
-            dataUuid: local636.filter(Boolean)[0],
-            dataUuids: local636.filter(Boolean),
-            dataName: (local638.dataPoints || []).map(function (param645) {
-              return param645 && param645.dataName;
+      var itemList4 = [];
+      return this.graph.getNodes().forEach(function (item24) {
+        var selectedValue40 = item24.getData() || {},
+          selectedValue41 = selectedValue40.configuration || {},
+          selectedValue42 = Array.isArray(selectedValue41.dataUuids) ? selectedValue41.dataUuids : selectedValue41.dataUuid ? [selectedValue41.dataUuid] : [],
+          selectedValue43 = selectedValue40.additionalInfo || {},
+          selectedValue44 = selectedValue43.deviceDataBinding || selectedValue43.deviceOutputBinding || {};
+        if (["ism/historyData", "ism/historyAlarm", "ism/historyStats"].includes(selectedValue40.type)) {
+          if ((componentInstance23.graph.getIncomingEdges(item24) || []).length || !selectedValue41.deviceUuid || !selectedValue42.filter(Boolean).length) return;
+          itemList4.push({
+            key: "".concat(item24.id, ":").concat(selectedValue41.deviceUuid, ":query"),
+            nodeId: item24.id,
+            sourceType: "ism/historyAlarm" === selectedValue40.type ? "historyAlarm" : "ism/historyStats" === selectedValue40.type ? "historyStats" : "historyData",
+            deviceUuid: selectedValue41.deviceUuid,
+            deviceName: selectedValue44.deviceName || "",
+            dataUuid: selectedValue42.filter(Boolean)[0],
+            dataUuids: selectedValue42.filter(Boolean),
+            dataName: (selectedValue44.dataPoints || []).map(function (item25) {
+              return item25 && item25.dataName;
             }).filter(Boolean).join("、"),
             unit: "",
-            queryConfiguration: module_23.a({}, local635)
+            queryConfiguration: extendsHelper({}, selectedValue41)
           });
-        } else "ism/deviceStatusInput" === local634.type && local635.deviceUuid ? list630.push({
-          key: "".concat(param633.id, ":").concat(local635.deviceUuid, ":status"),
-          nodeId: param633.id,
+        } else "ism/deviceStatusInput" === selectedValue40.type && selectedValue41.deviceUuid ? itemList4.push({
+          key: "".concat(item24.id, ":").concat(selectedValue41.deviceUuid, ":status"),
+          nodeId: item24.id,
           sourceType: "status",
-          deviceUuid: local635.deviceUuid,
-          deviceName: local638.deviceName || "",
+          deviceUuid: selectedValue41.deviceUuid,
+          deviceName: selectedValue44.deviceName || "",
           dataUuid: "device-status",
-          dataName: vm629.$t("FlowManager.deviceStatusSource"),
+          dataName: componentInstance23.$t("FlowManager.deviceStatusSource"),
           unit: ""
-        }) : ["ism/deviceInput", "ism/realtimeAlarm", "ism/staleDetector"].includes(local634.type) && local636.filter(Boolean).forEach(function (param647) {
-          var local648 = (local638.dataPoints || []).find(function (param651) {
-            return param651 && param651.dataUuid === param647;
+        }) : ["ism/deviceInput", "ism/realtimeAlarm", "ism/staleDetector"].includes(selectedValue40.type) && selectedValue42.filter(Boolean).forEach(function (item26) {
+          var selectedValue45 = (selectedValue44.dataPoints || []).find(function (item27) {
+            return item27 && item27.dataUuid === item26;
           }) || {};
-          list630.push({
-            key: "".concat(param633.id, ":").concat(local635.deviceUuid, ":").concat(param647),
-            nodeId: param633.id,
-            sourceType: "ism/realtimeAlarm" === local634.type ? "alarm" : "ism/staleDetector" === local634.type ? "stale" : "device",
-            deviceUuid: local635.deviceUuid,
-            deviceName: local638.deviceName || "",
-            dataUuid: param647,
-            dataName: local648.dataName || (local636.length === 1 ? local638.dataName : "") || "",
-            unit: local648.unit || (local636.length === 1 ? local638.unit : "") || ""
+          itemList4.push({
+            key: "".concat(item24.id, ":").concat(selectedValue41.deviceUuid, ":").concat(item26),
+            nodeId: item24.id,
+            sourceType: "ism/realtimeAlarm" === selectedValue40.type ? "alarm" : "ism/staleDetector" === selectedValue40.type ? "stale" : "device",
+            deviceUuid: selectedValue41.deviceUuid,
+            deviceName: selectedValue44.deviceName || "",
+            dataUuid: item26,
+            dataName: selectedValue45.dataName || (selectedValue42.length === 1 ? selectedValue44.dataName : "") || "",
+            unit: selectedValue45.unit || (selectedValue42.length === 1 ? selectedValue44.unit : "") || ""
           });
         });
-      }), list630.filter(function (param653) {
-        return param653.deviceUuid && param653.dataUuid;
+      }), itemList4.filter(function (item28) {
+        return item28.deviceUuid && item28.dataUuid;
       });
     },
     refreshDebugInputs: function () {
-      var vm655 = this;
-      return module_25.a(module_24.a().mark(function fn657() {
-        var local658, local659, local660, local661, local662, local663, local664, local665, local666, local667, local668, local669, local670;
-        return module_24.a().wrap(function (param685) {
-          for (;;) switch (param685.prev = param685.next) {
+      var componentInstance24 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue8() {
+        var localValue5, localValue6, localValue7, localValue8, localValue9, localValue10, localValue11, localValue12, localValue13, localValue14, localValue15, localValue16, localValue17;
+        return regeneratorRuntime.a().wrap(function (prevValue6) {
+          for (;;) switch (prevValue6.prev = prevValue6.next) {
             case 0:
-              if (!vm655.debugInputLoading) {
-                param685.next = 2;
+              if (!componentInstance24.debugInputLoading) {
+                prevValue6.next = 2;
                 break;
               }
-              return param685.abrupt("return");
+              return prevValue6.abrupt("return");
             case 2:
-              if ((local658 = vm655.debugInputBindings()).length) {
-                param685.next = 7;
+              if ((localValue5 = componentInstance24.debugInputBindings()).length) {
+                prevValue6.next = 7;
                 break;
               }
-              return vm655.debugInputs = [], vm655.debugInputKey = "", param685.abrupt("return");
+              return componentInstance24.debugInputs = [], componentInstance24.debugInputKey = "", prevValue6.abrupt("return");
             case 7:
-              if (local659 = vm655.debugInputKey, vm655.debugInputLoading = true, param685.prev = 9, vm655.outputDeviceTree.length) {
-                param685.next = 13;
+              if (localValue6 = componentInstance24.debugInputKey, componentInstance24.debugInputLoading = true, prevValue6.prev = 9, componentInstance24.outputDeviceTree.length) {
+                prevValue6.next = 13;
                 break;
               }
-              return param685.next = 13, vm655.loadOutputDeviceTree();
+              return prevValue6.next = 13, componentInstance24.loadOutputDeviceTree();
             case 13:
-              return local660 = {}, local661 = local658.filter(function (param687) {
-                return ["device", "alarm"].includes(param687.sourceType);
-              }), param685.next = 17, Promise.all(module_26.a(new Set(local661.map(function (param689) {
-                return param689.deviceUuid;
+              return localValue7 = {}, localValue8 = localValue5.filter(function (item29) {
+                return ["device", "alarm"].includes(item29.sourceType);
+              }), prevValue6.next = 17, Promise.all(toConsumableArray(new Set(localValue8.map(function (item30) {
+                return item30.deviceUuid;
               }))).map(function () {
-                var local691 = module_25.a(module_24.a().mark(function fn694(param693) {
-                  var local695, local696, local697, local698, local699;
-                  return module_24.a().wrap(function (param707) {
-                    for (;;) switch (param707.prev = param707.next) {
+                var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue9(valueR) {
+                  var localValue18, localValue19, localValue20, localValue21, localValue22;
+                  return regeneratorRuntime.a().wrap(function (prevValue7) {
+                    for (;;) switch (prevValue7.prev = prevValue7.next) {
                       case 0:
-                        return local695 = vm655.findOutputDevice(vm655.outputDeviceTree, param693), local696 = local695 && local695.value || {}, param707.prev = 2, param707.next = 5, module_30.k({
-                          uuid: param693,
-                          IsRemoveGW: Boolean(local696.IsRemoteGw),
-                          ProjectUuid: local696.ProjectUUID || ""
+                        return localValue18 = componentInstance24.findOutputDevice(componentInstance24.outputDeviceTree, valueR), localValue19 = localValue18 && localValue18.value || {}, prevValue7.prev = 2, prevValue7.next = 5, monitorApi.k({
+                          uuid: valueR,
+                          IsRemoveGW: Boolean(localValue19.IsRemoteGw),
+                          ProjectUuid: localValue19.ProjectUUID || ""
                         });
                       case 5:
-                        local697 = param707.sent;
-                        local698 = local697.data && local697.data.code === 0;
-                        local660[param693] = {
-                          device: local695,
-                          data: local698 && local697.data.realData || [],
-                          error: local698 ? "" : local697.data && local697.data.msg || vm655.$t("FlowManager.realtimeReadFailed")
+                        localValue20 = prevValue7.sent;
+                        localValue21 = localValue20.data && localValue20.data.code === 0;
+                        localValue7[valueR] = {
+                          device: localValue18,
+                          data: localValue21 && localValue20.data.realData || [],
+                          error: localValue21 ? "" : localValue20.data && localValue20.data.msg || componentInstance24.$t("FlowManager.realtimeReadFailed")
                         };
-                        param707.next = 14;
+                        prevValue7.next = 14;
                         break;
                       case 10:
-                        param707.prev = 10;
-                        param707.t0 = param707.catch(2);
-                        local699 = param707.t0.response && param707.t0.response.data;
-                        local660[param693] = {
-                          device: local695,
+                        prevValue7.prev = 10;
+                        prevValue7.t0 = prevValue7.catch(2);
+                        localValue22 = prevValue7.t0.response && prevValue7.t0.response.data;
+                        localValue7[valueR] = {
+                          device: localValue18,
                           data: [],
-                          error: local699 && local699.msg || param707.t0.message || vm655.$t("FlowManager.realtimeReadFailed")
+                          error: localValue22 && localValue22.msg || prevValue7.t0.message || componentInstance24.$t("FlowManager.realtimeReadFailed")
                         };
                       case 14:
                       case "end":
-                        return param707.stop();
+                        return prevValue7.stop();
                     }
-                  }, fn694, null, [[2, 10]]);
+                  }, resolveValue9, null, [[2, 10]]);
                 }));
-                return function (param709) {
-                  return local691.apply(this, arguments);
+                return function (valueS) {
+                  return resolvedValue.apply(this, arguments);
                 };
               }()));
             case 17:
-              if (local662 = local658.filter(function (param711) {
-                return "alarm" === param711.sourceType;
-              }), local663 = [], local664 = "", !local662.length) {
-                param685.next = 32;
+              if (localValue9 = localValue5.filter(function (item31) {
+                return "alarm" === item31.sourceType;
+              }), localValue10 = [], localValue11 = "", !localValue9.length) {
+                prevValue6.next = 32;
                 break;
               }
-              return param685.prev = 21, param685.next = 24, module_31.e({
-                deviceList: module_26.a(new Set(local662.map(function (param713) {
-                  return param713.deviceUuid;
+              return prevValue6.prev = 21, prevValue6.next = 24, alarmApi.getCurrentAlarmList({
+                deviceList: toConsumableArray(new Set(localValue9.map(function (item32) {
+                  return item32.deviceUuid;
                 }))),
-                dataList: module_26.a(new Set(local662.map(function (param715) {
-                  return param715.dataUuid;
+                dataList: toConsumableArray(new Set(localValue9.map(function (item33) {
+                  return item33.dataUuid;
                 })))
               });
             case 24:
-              (local665 = param685.sent).data && local665.data.code === 0 ? local663 = local665.data.list || [] : local664 = local665.data && local665.data.msg || vm655.$t("FlowManager.alarmReadFailed");
-              param685.next = 32;
+              (localValue12 = prevValue6.sent).data && localValue12.data.code === 0 ? localValue10 = localValue12.data.list || [] : localValue11 = localValue12.data && localValue12.data.msg || componentInstance24.$t("FlowManager.alarmReadFailed");
+              prevValue6.next = 32;
               break;
             case 28:
-              param685.prev = 28;
-              param685.t0 = param685.catch(21);
-              local666 = param685.t0.response && param685.t0.response.data;
-              local664 = local666 && local666.msg || param685.t0.message || vm655.$t("FlowManager.alarmReadFailed");
+              prevValue6.prev = 28;
+              prevValue6.t0 = prevValue6.catch(21);
+              localValue13 = prevValue6.t0.response && prevValue6.t0.response.data;
+              localValue11 = localValue13 && localValue13.msg || prevValue6.t0.message || componentInstance24.$t("FlowManager.alarmReadFailed");
             case 32:
-              vm655.debugInputs = local658.map(function (param717) {
-                if (["historyData", "historyAlarm", "historyStats"].includes(param717.sourceType)) {
-                  var local718 = vm655.findOutputDevice(vm655.outputDeviceTree, param717.deviceUuid);
-                  return module_23.a(module_23.a({}, param717), {}, {
-                    deviceName: param717.deviceName || local718 && local718.text || param717.deviceUuid,
-                    dataName: param717.dataName || vm655.$t("FlowManager.selectedDataPoints", {
-                      count: param717.dataUuids.length
+              componentInstance24.debugInputs = localValue5.map(function (item34) {
+                if (["historyData", "historyAlarm", "historyStats"].includes(item34.sourceType)) {
+                  var findOutputDeviceValue = componentInstance24.findOutputDevice(componentInstance24.outputDeviceTree, item34.deviceUuid);
+                  return extendsHelper(extendsHelper({}, item34), {}, {
+                    deviceName: item34.deviceName || findOutputDeviceValue && findOutputDeviceValue.text || item34.deviceUuid,
+                    dataName: item34.dataName || componentInstance24.$t("FlowManager.selectedDataPoints", {
+                      count: item34.dataUuids.length
                     }),
-                    value: vm655.$t("FlowManager.queryOnExecution"),
+                    value: componentInstance24.$t("FlowManager.queryOnExecution"),
                     rawValue: null,
-                    updatedAt: vm655.$t("FlowManager.queryUsesCurrentTime"),
+                    updatedAt: componentInstance24.$t("FlowManager.queryUsesCurrentTime"),
                     available: true,
                     eventPayload: {},
                     error: ""
                   });
                 }
-                if (["status", "stale"].includes(param717.sourceType)) {
-                  var local719 = vm655.findOutputDevice(vm655.outputDeviceTree, param717.deviceUuid),
-                    local720 = param717.deviceName || local719 && local719.text || param717.deviceUuid,
-                    local721 = "status" === param717.sourceType ? {
-                      deviceUuid: param717.deviceUuid,
-                      deviceName: local720,
+                if (["status", "stale"].includes(item34.sourceType)) {
+                  var findOutputDeviceValue2 = componentInstance24.findOutputDevice(componentInstance24.outputDeviceTree, item34.deviceUuid),
+                    selectedValue46 = item34.deviceName || findOutputDeviceValue2 && findOutputDeviceValue2.text || item34.deviceUuid,
+                    selectedValue47 = "status" === item34.sourceType ? {
+                      deviceUuid: item34.deviceUuid,
+                      deviceName: selectedValue46,
                       status: "online",
                       statusCode: 1
                     } : {
-                      deviceUuid: param717.deviceUuid,
-                      deviceName: local720,
-                      dataUuid: param717.dataUuid,
-                      dataName: param717.dataName,
+                      deviceUuid: item34.deviceUuid,
+                      deviceName: selectedValue46,
+                      dataUuid: item34.dataUuid,
+                      dataName: item34.dataName,
                       status: "stale"
                     };
-                  return module_23.a(module_23.a({}, param717), {}, {
-                    deviceName: local720,
-                    value: "status" === param717.sourceType ? "online" : "stale",
+                  return extendsHelper(extendsHelper({}, item34), {}, {
+                    deviceName: selectedValue46,
+                    value: "status" === item34.sourceType ? "online" : "stale",
                     rawValue: null,
-                    updatedAt: vm655.$t("FlowManager.queryUsesCurrentTime"),
+                    updatedAt: componentInstance24.$t("FlowManager.queryUsesCurrentTime"),
                     available: true,
-                    eventPayload: local721,
+                    eventPayload: selectedValue47,
                     error: ""
                   });
                 }
-                var local722 = local660[param717.deviceUuid] || {
+                var selectedValue48 = localValue7[item34.deviceUuid] || {
                     data: []
                   },
-                  local723 = local722.data.find(function (param739) {
-                    return param739.mduid === param717.dataUuid || param739.uuid === param717.dataUuid || param739.ModelDataUuid === param717.dataUuid;
+                  selectedValue49 = selectedValue48.data.find(function (item35) {
+                    return item35.mduid === item34.dataUuid || item35.uuid === item34.dataUuid || item35.ModelDataUuid === item34.dataUuid;
                   }) || null,
-                  local724 = local723 && Object.prototype.hasOwnProperty.call(local723, "value") ? local723.value : local723 && local723.Value,
-                  local725 = "alarm" === param717.sourceType && local663.find(function (param741) {
-                    var local742 = param741.DeviceUuid || param741.deviceUuid,
-                      local743 = param741.ModelDataUuid || param741.modelDataUuid || param741.DataUuid || param741.dataUuid;
-                    return local742 === param717.deviceUuid && local743 === param717.dataUuid;
+                  selectedValue50 = selectedValue49 && Object.prototype.hasOwnProperty.call(selectedValue49, "value") ? selectedValue49.value : selectedValue49 && selectedValue49.Value,
+                  selectedValue51 = "alarm" === item34.sourceType && localValue10.find(function (item36) {
+                    var selectedValue54 = item36.DeviceUuid || item36.deviceUuid,
+                      selectedValue55 = item36.ModelDataUuid || item36.modelDataUuid || item36.DataUuid || item36.dataUuid;
+                    return selectedValue54 === item34.deviceUuid && selectedValue55 === item34.dataUuid;
                   }) || null,
-                  local726 = local725 ? vm655.alarmDebugPayload(local725, param717, local724) : null,
-                  local727 = "alarm" === param717.sourceType ? Boolean(local725) : Boolean(local723);
-                return module_23.a(module_23.a({}, param717), {}, {
-                  deviceName: param717.deviceName || local722.device && local722.device.text || param717.deviceUuid,
-                  dataName: local723 && (local723.name || local723.DataName) || param717.dataName || param717.dataUuid,
-                  unit: local723 && (local723.unit || local723.Unit) || param717.unit || "",
-                  value: local723 ? vm655.normalizeRealtimeValue(local724) : local726 ? vm655.normalizeRealtimeValue(local726.realValue) : null,
-                  rawValue: local723 ? local724 : null,
-                  updatedAt: local726 ? local726.happenTime : local723 && (local723.UpdatedAt || local723.updatedAt || local723.UpdateTime) || "",
-                  available: local727,
-                  eventPayload: local726,
-                  error: "alarm" === param717.sourceType ? local664 || (local725 ? "" : vm655.$t("FlowManager.noActiveAlarm")) : local722.error || ""
+                  selectedValue52 = selectedValue51 ? componentInstance24.alarmDebugPayload(selectedValue51, item34, selectedValue50) : null,
+                  selectedValue53 = "alarm" === item34.sourceType ? Boolean(selectedValue51) : Boolean(selectedValue49);
+                return extendsHelper(extendsHelper({}, item34), {}, {
+                  deviceName: item34.deviceName || selectedValue48.device && selectedValue48.device.text || item34.deviceUuid,
+                  dataName: selectedValue49 && (selectedValue49.name || selectedValue49.DataName) || item34.dataName || item34.dataUuid,
+                  unit: selectedValue49 && (selectedValue49.unit || selectedValue49.Unit) || item34.unit || "",
+                  value: selectedValue49 ? componentInstance24.normalizeRealtimeValue(selectedValue50) : selectedValue52 ? componentInstance24.normalizeRealtimeValue(selectedValue52.realValue) : null,
+                  rawValue: selectedValue49 ? selectedValue50 : null,
+                  updatedAt: selectedValue52 ? selectedValue52.happenTime : selectedValue49 && (selectedValue49.UpdatedAt || selectedValue49.updatedAt || selectedValue49.UpdateTime) || "",
+                  available: selectedValue53,
+                  eventPayload: selectedValue52,
+                  error: "alarm" === item34.sourceType ? localValue11 || (selectedValue51 ? "" : componentInstance24.$t("FlowManager.noActiveAlarm")) : selectedValue48.error || ""
                 });
               });
-              local667 = vm655.debugInputs.find(function (param747) {
-                return param747.key === local659 && param747.available;
+              localValue14 = componentInstance24.debugInputs.find(function (item37) {
+                return item37.key === localValue6 && item37.available;
               });
-              local668 = vm655.debugInputs.find(function (param749) {
-                return param749.available;
+              localValue15 = componentInstance24.debugInputs.find(function (item38) {
+                return item38.available;
               });
-              vm655.debugInputKey = (local667 || local668 || vm655.debugInputs[0] || {}).key || "";
-              param685.next = 44;
+              componentInstance24.debugInputKey = (localValue14 || localValue15 || componentInstance24.debugInputs[0] || {}).key || "";
+              prevValue6.next = 44;
               break;
             case 38:
-              param685.prev = 38;
-              param685.t1 = param685.catch(9);
-              local669 = param685.t1.response && param685.t1.response.data;
-              local670 = local669 && local669.msg || param685.t1.message || vm655.$t("FlowManager.realtimeReadFailed");
-              vm655.debugInputs = local658.map(function (param751) {
-                return module_23.a(module_23.a({}, param751), {}, {
+              prevValue6.prev = 38;
+              prevValue6.t1 = prevValue6.catch(9);
+              localValue16 = prevValue6.t1.response && prevValue6.t1.response.data;
+              localValue17 = localValue16 && localValue16.msg || prevValue6.t1.message || componentInstance24.$t("FlowManager.realtimeReadFailed");
+              componentInstance24.debugInputs = localValue5.map(function (item39) {
+                return extendsHelper(extendsHelper({}, item39), {}, {
                   value: null,
                   rawValue: null,
                   updatedAt: "",
                   available: false,
-                  error: local670
+                  error: localValue17
                 });
               });
-              vm655.debugInputKey = (vm655.debugInputs[0] || {}).key || "";
+              componentInstance24.debugInputKey = (componentInstance24.debugInputs[0] || {}).key || "";
             case 44:
-              return param685.prev = 44, vm655.debugInputLoading = false, param685.finish(44);
+              return prevValue6.prev = 44, componentInstance24.debugInputLoading = false, prevValue6.finish(44);
             case 47:
             case "end":
-              return param685.stop();
+              return prevValue6.stop();
           }
-        }, fn657, null, [[9, 38, 44, 47], [21, 28]]);
+        }, resolveValue8, null, [[9, 38, 44, 47], [21, 28]]);
       }))();
     },
-    normalizeRealtimeValue: function (param753) {
-      if ("string" != typeof param753) return param753;
-      var local754 = param753.trim();
-      return "true" === local754 || "false" !== local754 && (/^-?\d+$/.test(local754) ? Number.parseInt(local754, 10) : /^-?(?:\d+\.\d*|\d*\.\d+)(?:e[+-]?\d+)?$/i.test(local754) ? Number.parseFloat(local754) : param753);
+    normalizeRealtimeValue: function (trimValue) {
+      if ("string" != typeof trimValue) return trimValue;
+      var normalizedText3 = trimValue.trim();
+      return "true" === normalizedText3 || "false" !== normalizedText3 && (/^-?\d+$/.test(normalizedText3) ? Number.parseInt(normalizedText3, 10) : /^-?(?:\d+\.\d*|\d*\.\d+)(?:e[+-]?\d+)?$/i.test(normalizedText3) ? Number.parseFloat(normalizedText3) : trimValue);
     },
-    debugInputLabel: function (param757) {
-      var local758 = "".concat(param757.deviceName || param757.deviceUuid, " / ").concat(param757.dataName || param757.dataUuid),
-        local759 = {
+    debugInputLabel: function (deviceNameValue) {
+      var derivedList2 = "".concat(deviceNameValue.deviceName || deviceNameValue.deviceUuid, " / ").concat(deviceNameValue.dataName || deviceNameValue.dataUuid),
+        selectedValue56 = {
           alarm: "realtimeAlarmSource",
           historyData: "historyDataSource",
           historyAlarm: "historyAlarmSource",
           historyStats: "historyStatsSource",
           status: "deviceStatusSource",
           stale: "staleSource"
-        }[param757.sourceType] || "deviceDataSource",
-        local760 = this.$t("FlowManager.".concat(local759));
-      return param757.available ? "[".concat(local760, "] ").concat(local758, " = ").concat(this.displayRealtimeValue(param757)).concat(param757.unit ? " ".concat(param757.unit) : "") : "[".concat(local760, "] ").concat(local758, " (").concat(param757.error || this.$t("FlowManager.realtimeUnavailable"), ")");
+        }[deviceNameValue.sourceType] || "deviceDataSource",
+        $tValue = this.$t("FlowManager.".concat(selectedValue56));
+      return deviceNameValue.available ? "[".concat($tValue, "] ").concat(derivedList2, " = ").concat(this.displayRealtimeValue(deviceNameValue)).concat(deviceNameValue.unit ? " ".concat(deviceNameValue.unit) : "") : "[".concat($tValue, "] ").concat(derivedList2, " (").concat(deviceNameValue.error || this.$t("FlowManager.realtimeUnavailable"), ")");
     },
-    displayRealtimeValue: function (param765) {
-      return param765 && param765.available ? null === param765.value ? "null" : "object" === module_27.a(param765.value) ? this.formatDebugValue(param765.value) : String(param765.value) : "-";
+    displayRealtimeValue: function (selectedRecord) {
+      return selectedRecord && selectedRecord.available ? null === selectedRecord.value ? "null" : "object" === typeofValue(selectedRecord.value) ? this.formatDebugValue(selectedRecord.value) : String(selectedRecord.value) : "-";
     },
-    debugInputValueLabel: function (param767) {
-      return this.$t(["historyData", "historyAlarm", "historyStats"].includes(param767 && param767.sourceType) ? "FlowManager.realtimeInput" : "FlowManager.currentValue");
+    debugInputValueLabel: function (sourceTypeValue) {
+      return this.$t(["historyData", "historyAlarm", "historyStats"].includes(sourceTypeValue && sourceTypeValue.sourceType) ? "FlowManager.realtimeInput" : "FlowManager.currentValue");
     },
     realtimeDebugRequest: function () {
-      var local769 = arguments,
-        vm770 = this;
-      return module_25.a(module_24.a().mark(function fn773() {
-        var local774, local775, local776, local777, local778, local779;
-        return module_24.a().wrap(function (param787) {
-          for (;;) switch (param787.prev = param787.next) {
+      var localValue23 = arguments,
+        componentInstance25 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue10() {
+        var localValue24, localValue25, localValue26, localValue27, localValue28, localValue29;
+        return regeneratorRuntime.a().wrap(function (prevValue8) {
+          for (;;) switch (prevValue8.prev = prevValue8.next) {
             case 0:
-              return local774 = local769.length > 0 && void 0 !== local769[0] ? local769[0] : "debug", param787.next = 3, vm770.refreshDebugInputs();
+              return localValue24 = localValue23.length > 0 && void 0 !== localValue23[0] ? localValue23[0] : "debug", prevValue8.next = 3, componentInstance25.refreshDebugInputs();
             case 3:
-              if (local775 = vm770.debugSelectedInput) {
-                param787.next = 7;
+              if (localValue25 = componentInstance25.debugSelectedInput) {
+                prevValue8.next = 7;
                 break;
               }
-              return vm770.$message.warning(vm770.$t("FlowManager.noConfiguredRealtimeInput")), param787.abrupt("return", null);
+              return componentInstance25.$message.warning(componentInstance25.$t("FlowManager.noConfiguredRealtimeInput")), prevValue8.abrupt("return", null);
             case 7:
-              if (local775.available) {
-                param787.next = 10;
+              if (localValue25.available) {
+                prevValue8.next = 10;
                 break;
               }
-              return vm770.$message.error(local775.error || vm770.$t("FlowManager.realtimeUnavailable")), param787.abrupt("return", null);
+              return componentInstance25.$message.error(localValue25.error || componentInstance25.$t("FlowManager.realtimeUnavailable")), prevValue8.abrupt("return", null);
             case 10:
-              return local776 = "".concat(local774, "-").concat(local775.dataUuid, "-").concat(Date.now()), vm770.debugTrace = local776, local777 = ["historyData", "historyAlarm", "historyStats"].includes(local775.sourceType), local778 = ["status", "stale"].includes(local775.sourceType), local779 = {
-                msgType: "alarm" === local775.sourceType ? "ISM_REALTIME_ALARM" : local777 ? "ISM_CONFIGURED_QUERY" : "status" === local775.sourceType ? "ISM_DEVICE_STATUS" : "stale" === local775.sourceType ? "ISM_DATA_STALE" : "ISM_DEVICE_DATA",
-                traceId: local776,
-                deviceUuid: local775.deviceUuid,
-                deviceName: local775.deviceName || "",
-                dataUuid: local775.dataUuid,
-                dataName: local775.dataName || "",
-                value: local775.value
-              }, ("alarm" === local775.sourceType || local777 || local778) && (local779.payload = local775.eventPayload), local779.startNodeId = local775.nodeId, param787.abrupt("return", local779);
+              return localValue26 = "".concat(localValue24, "-").concat(localValue25.dataUuid, "-").concat(Date.now()), componentInstance25.debugTrace = localValue26, localValue27 = ["historyData", "historyAlarm", "historyStats"].includes(localValue25.sourceType), localValue28 = ["status", "stale"].includes(localValue25.sourceType), localValue29 = {
+                msgType: "alarm" === localValue25.sourceType ? "ISM_REALTIME_ALARM" : localValue27 ? "ISM_CONFIGURED_QUERY" : "status" === localValue25.sourceType ? "ISM_DEVICE_STATUS" : "stale" === localValue25.sourceType ? "ISM_DATA_STALE" : "ISM_DEVICE_DATA",
+                traceId: localValue26,
+                deviceUuid: localValue25.deviceUuid,
+                deviceName: localValue25.deviceName || "",
+                dataUuid: localValue25.dataUuid,
+                dataName: localValue25.dataName || "",
+                value: localValue25.value
+              }, ("alarm" === localValue25.sourceType || localValue27 || localValue28) && (localValue29.payload = localValue25.eventPayload), localValue29.startNodeId = localValue25.nodeId, prevValue8.abrupt("return", localValue29);
             case 18:
             case "end":
-              return param787.stop();
+              return prevValue8.stop();
           }
-        }, fn773);
+        }, resolveValue10);
       }))();
     },
-    aggregateDebugRequests: function (param789) {
-      var local790 = this.graph && this.graph.getNodes().some(function (param797) {
-          return "ism/dataAggregate" === (param797.getData() || {}).type;
+    aggregateDebugRequests: function (traceIdValue) {
+      var selectedValue57 = this.graph && this.graph.getNodes().some(function (item40) {
+          return "ism/dataAggregate" === (item40.getData() || {}).type;
         }),
-        local791 = this.debugSelectedInput;
-      if (!local790 || !local791 || !["device", "alarm"].includes(local791.sourceType)) return [];
-      var local792 = this.debugInputs.filter(function (param799) {
-        return param799.nodeId === local791.nodeId && param799.sourceType === local791.sourceType && param799.available;
+        debugSelectedInputValue3 = this.debugSelectedInput;
+      if (!selectedValue57 || !debugSelectedInputValue3 || !["device", "alarm"].includes(debugSelectedInputValue3.sourceType)) return [];
+      var derivedList3 = this.debugInputs.filter(function (item41) {
+        return item41.nodeId === debugSelectedInputValue3.nodeId && item41.sourceType === debugSelectedInputValue3.sourceType && item41.available;
       });
-      return local792.length < 2 ? [] : local792.map(function (param801) {
-        var record802 = {
-          msgType: "alarm" === param801.sourceType ? "ISM_REALTIME_ALARM" : "ISM_DEVICE_DATA",
-          traceId: param789.traceId,
-          deviceUuid: param801.deviceUuid,
-          deviceName: param801.deviceName || "",
-          dataUuid: param801.dataUuid,
-          dataName: param801.dataName || "",
-          value: param801.value,
-          startNodeId: param801.nodeId
+      return derivedList3.length < 2 ? [] : derivedList3.map(function (item42) {
+        var msgTypeRecord = {
+          msgType: "alarm" === item42.sourceType ? "ISM_REALTIME_ALARM" : "ISM_DEVICE_DATA",
+          traceId: traceIdValue.traceId,
+          deviceUuid: item42.deviceUuid,
+          deviceName: item42.deviceName || "",
+          dataUuid: item42.dataUuid,
+          dataName: item42.dataName || "",
+          value: item42.value,
+          startNodeId: item42.nodeId
         };
-        return "alarm" === param801.sourceType && (record802.payload = param801.eventPayload), record802;
+        return "alarm" === item42.sourceType && (msgTypeRecord.payload = item42.eventPayload), msgTypeRecord;
       });
     },
     runDebug: function () {
-      var vm805 = this;
-      return module_25.a(module_24.a().mark(function fn807() {
-        var local808, local809, local810, local811, local812, local813, local814;
-        return module_24.a().wrap(function (param823) {
-          for (;;) switch (param823.prev = param823.next) {
+      var componentInstance26 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue11() {
+        var localValue30, localValue31, localValue32, localValue33, localValue34, localValue35, localValue36;
+        return regeneratorRuntime.a().wrap(function (prevValue9) {
+          for (;;) switch (prevValue9.prev = prevValue9.next) {
             case 0:
-              if (vm805.current && !vm805.debugging) {
-                param823.next = 2;
+              if (componentInstance26.current && !componentInstance26.debugging) {
+                prevValue9.next = 2;
                 break;
               }
-              return param823.abrupt("return");
+              return prevValue9.abrupt("return");
             case 2:
-              return param823.next = 4, vm805.realtimeDebugRequest("debug");
+              return prevValue9.next = 4, componentInstance26.realtimeDebugRequest("debug");
             case 4:
-              if (local808 = param823.sent) {
-                param823.next = 7;
+              if (localValue30 = prevValue9.sent) {
+                prevValue9.next = 7;
                 break;
               }
-              return param823.abrupt("return");
+              return prevValue9.abrupt("return");
             case 7:
-              return vm805.debugging = true, vm805.debugStatus = "", vm805.debugEvents = [], vm805.debugResponse = null, vm805.clearDebugPlayback(), param823.prev = 12, local809 = vm805.aggregateDebugRequests(local808), param823.next = 16, module_29.h(vm805.current.FlowUuid || "", local808, vm805.buildDSL(), local809);
+              return componentInstance26.debugging = true, componentInstance26.debugStatus = "", componentInstance26.debugEvents = [], componentInstance26.debugResponse = null, componentInstance26.clearDebugPlayback(), prevValue9.prev = 12, localValue31 = componentInstance26.aggregateDebugRequests(localValue30), prevValue9.next = 16, flowApi.flowTrigger(componentInstance26.current.FlowUuid || "", localValue30, componentInstance26.buildDSL(), localValue31);
             case 16:
-              local810 = param823.sent;
-              local811 = local810.data || {};
-              local812 = local811.data || {};
-              vm805.debugEvents = Array.isArray(local812.events) ? local812.events : [];
-              local811.code === 0 ? (local813 = vm805.debugEvents.slice().reverse().find(function (param825) {
-                return "OUT" === String(param825.flowType || "").toUpperCase();
-              }), vm805.debugStatus = "success", vm805.debugResponse = {
-                message: local811.msg || vm805.$t("FlowManager.debugSuccess"),
-                output: local813 ? vm805.parseDebugPayload(local813.messageData) : null,
-                writes: local812.writes || []
-              }) : (vm805.debugStatus = "failed", vm805.debugResponse = {
-                code: local811.code,
-                message: local811.msg || vm805.$t("FlowManager.requestFailed")
+              localValue32 = prevValue9.sent;
+              localValue33 = localValue32.data || {};
+              localValue34 = localValue33.data || {};
+              componentInstance26.debugEvents = Array.isArray(localValue34.events) ? localValue34.events : [];
+              localValue33.code === 0 ? (localValue35 = componentInstance26.debugEvents.slice().reverse().find(function (item43) {
+                return "OUT" === String(item43.flowType || "").toUpperCase();
+              }), componentInstance26.debugStatus = "success", componentInstance26.debugResponse = {
+                message: localValue33.msg || componentInstance26.$t("FlowManager.debugSuccess"),
+                output: localValue35 ? componentInstance26.parseDebugPayload(localValue35.messageData) : null,
+                writes: localValue34.writes || []
+              }) : (componentInstance26.debugStatus = "failed", componentInstance26.debugResponse = {
+                code: localValue33.code,
+                message: localValue33.msg || componentInstance26.$t("FlowManager.requestFailed")
               });
-              param823.next = 28;
+              prevValue9.next = 28;
               break;
             case 23:
-              param823.prev = 23;
-              param823.t0 = param823.catch(12);
-              local814 = param823.t0.response && param823.t0.response.data;
-              vm805.debugStatus = "failed";
-              vm805.debugResponse = {
-                message: local814 && local814.msg || param823.t0.message || vm805.$t("FlowManager.requestFailed")
+              prevValue9.prev = 23;
+              prevValue9.t0 = prevValue9.catch(12);
+              localValue36 = prevValue9.t0.response && prevValue9.t0.response.data;
+              componentInstance26.debugStatus = "failed";
+              componentInstance26.debugResponse = {
+                message: localValue36 && localValue36.msg || prevValue9.t0.message || componentInstance26.$t("FlowManager.requestFailed")
               };
             case 28:
-              return param823.prev = 28, vm805.debugging = false, vm805.startDebugPlayback(), param823.finish(28);
+              return prevValue9.prev = 28, componentInstance26.debugging = false, componentInstance26.startDebugPlayback(), prevValue9.finish(28);
             case 32:
             case "end":
-              return param823.stop();
+              return prevValue9.stop();
           }
-        }, fn807, null, [[12, 23, 28, 32]]);
+        }, resolveValue11, null, [[12, 23, 28, 32]]);
       }))();
     },
-    parseDebugPayload: function (param827) {
-      if (null == param827 || "" === param827) return null == param827 ? null : param827;
-      if ("string" != typeof param827) return param827;
+    parseDebugPayload: function (valueT) {
+      if (null == valueT || "" === valueT) return null == valueT ? null : valueT;
+      if ("string" != typeof valueT) return valueT;
       try {
-        return JSON.parse(param827);
-      } catch (local829) {
-        return param827;
+        return JSON.parse(valueT);
+      } catch (localValue37) {
+        return valueT;
       }
     },
-    formatDebugPayload: function (param831) {
-      return null == param831 || "" === param831 ? this.$t("FlowManager.noData") : this.formatDebugValue(this.parseDebugPayload(param831));
+    formatDebugPayload: function (valueU) {
+      return null == valueU || "" === valueU ? this.$t("FlowManager.noData") : this.formatDebugValue(this.parseDebugPayload(valueU));
     },
-    formatDebugValue: function (param833) {
+    formatDebugValue: function (valueV) {
       try {
-        return JSON.stringify(param833, null, 2);
-      } catch (local835) {
-        return String(null == param833 ? "" : param833);
+        return JSON.stringify(valueV, null, 2);
+      } catch (localValue38) {
+        return String(null == valueV ? "" : valueV);
       }
     },
-    debugNodeData: function (param837) {
-      var local838 = this.graph && this.graph.getCellById(param837);
-      return local838 && local838.isNode && local838.isNode() && local838.getData() || {};
+    debugNodeData: function (valueW) {
+      var selectedValue58 = this.graph && this.graph.getCellById(valueW);
+      return selectedValue58 && selectedValue58.isNode && selectedValue58.isNode() && selectedValue58.getData() || {};
     },
-    debugNodeName: function (param841) {
-      return this.debugNodeData(param841).name || param841 || this.$t("FlowManager.unknownNode");
+    debugNodeName: function (valueX) {
+      return this.debugNodeData(valueX).name || valueX || this.$t("FlowManager.unknownNode");
     },
-    debugNodeType: function (param843) {
-      return this.debugNodeData(param843).type || "";
+    debugNodeType: function (valueY) {
+      return this.debugNodeData(valueY).type || "";
     },
-    debugDuration: function (param845) {
-      return param845.input && param845.output && param845.input.timestamp && param845.output.timestamp ? Math.max(0, param845.output.timestamp - param845.input.timestamp) : null;
+    debugDuration: function (inputValue) {
+      return inputValue.input && inputValue.output && inputValue.input.timestamp && inputValue.output.timestamp ? Math.max(0, inputValue.output.timestamp - inputValue.input.timestamp) : null;
     },
-    debugTraceIcon: function (param847) {
-      return param847.error ? "close-circle" : param847.output ? "check-circle" : "loading";
+    debugTraceIcon: function (errorValue) {
+      return errorValue.error ? "close-circle" : errorValue.output ? "check-circle" : "loading";
     },
-    debugTraceClass: function (param849) {
-      return param849.error ? "debug-trace-error" : param849.output ? "debug-trace-success" : "debug-trace-running";
+    debugTraceClass: function (errorValue2) {
+      return errorValue2.error ? "debug-trace-error" : errorValue2.output ? "debug-trace-success" : "debug-trace-running";
     },
-    debugRelationColor: function (param851, param852) {
-      return param852 || ["Failure", "False"].includes(param851) ? "red" : ["Success", "True"].includes(param851) ? "green" : "blue";
+    debugRelationColor: function (valueZ, valueAA) {
+      return valueAA || ["Failure", "False"].includes(valueZ) ? "red" : ["Success", "True"].includes(valueZ) ? "green" : "blue";
     },
     buildDebugPlaybackSteps: function () {
-      var vm855 = this;
+      var componentInstance27 = this;
       if (!this.graph) return [];
-      var list856 = [];
-      return this.debugTraceGroups.forEach(function (param859) {
-        var local860 = param859.relation || "",
-          record861 = {
-            nodeId: param859.nodeId,
-            relation: local860,
-            error: param859.error || ""
+      var itemList5 = [];
+      return this.debugTraceGroups.forEach(function (item44) {
+        var selectedValue59 = item44.relation || "",
+          nodeIdRecord = {
+            nodeId: item44.nodeId,
+            relation: selectedValue59,
+            error: item44.error || ""
           };
-        if (list856.push(module_23.a(module_23.a({}, record861), {}, {
+        if (itemList5.push(extendsHelper(extendsHelper({}, nodeIdRecord), {}, {
           type: "node"
-        })), local860) {
-          var local862 = vm855.graph.getEdges().filter(function (param867) {
-            return param867.getSourceCellId() === param859.nodeId && ((param867.getData() || {}).relation || "Success") === local860;
-          }).map(function (param869) {
-            return param869.id;
+        })), selectedValue59) {
+          var derivedList4 = componentInstance27.graph.getEdges().filter(function (item45) {
+            return item45.getSourceCellId() === item44.nodeId && ((item45.getData() || {}).relation || "Success") === selectedValue59;
+          }).map(function (item46) {
+            return item46.id;
           });
-          local862.length && list856.push(module_23.a(module_23.a({}, record861), {}, {
+          derivedList4.length && itemList5.push(extendsHelper(extendsHelper({}, nodeIdRecord), {}, {
             type: "route",
-            edgeIds: local862
+            edgeIds: derivedList4
           }));
         }
-      }), list856;
+      }), itemList5;
     },
-    debugPlaybackColor: function (param871) {
-      return param871 ? param871.error || "Failure" === param871.relation ? "#f5222d" : "Pending" === param871.relation ? "#d48806" : ["Success", "True"].includes(param871.relation) ? "#52c41a" : "#1677ff" : "#1677ff";
+    debugPlaybackColor: function (errorValue3) {
+      return errorValue3 ? errorValue3.error || "Failure" === errorValue3.relation ? "#f5222d" : "Pending" === errorValue3.relation ? "#d48806" : ["Success", "True"].includes(errorValue3.relation) ? "#52c41a" : "#1677ff" : "#1677ff";
     },
-    debugCellView: function (param873) {
-      return this.graph && param873 && this.graph.findViewByCell ? this.graph.findViewByCell(param873) : null;
+    debugCellView: function (valueAB) {
+      return this.graph && valueAB && this.graph.findViewByCell ? this.graph.findViewByCell(valueAB) : null;
     },
     clearDebugPlaybackClasses: function () {
-      var vm875 = this;
-      this.graph && (this.graph.getNodes().forEach(function (param877) {
-        var local878 = vm875.debugCellView(param877);
-        local878 && local878.removeClass(["flow-debug-node-current", "flow-debug-node-waiting", "flow-debug-node-error", "flow-debug-playback-paused"]);
-      }), this.graph.getEdges().forEach(function (param881) {
-        var local882 = vm875.debugCellView(param881);
-        local882 && local882.removeClass(["flow-debug-edge-current", "flow-debug-playback-paused"]);
+      var componentInstance28 = this;
+      this.graph && (this.graph.getNodes().forEach(function (item47) {
+        var debugCellViewValue = componentInstance28.debugCellView(item47);
+        debugCellViewValue && debugCellViewValue.removeClass(["flow-debug-node-current", "flow-debug-node-waiting", "flow-debug-node-error", "flow-debug-playback-paused"]);
+      }), this.graph.getEdges().forEach(function (item48) {
+        var debugCellViewValue2 = componentInstance28.debugCellView(item48);
+        debugCellViewValue2 && debugCellViewValue2.removeClass(["flow-debug-edge-current", "flow-debug-playback-paused"]);
       }));
     },
     resetDebugPlaybackVisuals: function () {
-      var vm885 = this;
-      this.graph && (this.clearDebugPlaybackClasses(), this.graph.getNodes().forEach(function (param887) {
-        var local888 = param887.getData() || {},
-          local889 = vm885.components.find(function (param895) {
-            return param895.type === local888.type;
+      var componentInstance29 = this;
+      this.graph && (this.clearDebugPlaybackClasses(), this.graph.getNodes().forEach(function (item49) {
+        var selectedValue60 = item49.getData() || {},
+          selectedValue61 = componentInstance29.components.find(function (item50) {
+            return item50.type === selectedValue60.type;
           }) || {},
-          local890 = vm885.nodeColor(vm885.componentCategory(local889), local888.type);
-        param887.attr("body/stroke", local890.stroke);
-        param887.attr("body/strokeWidth", 1);
-      }), this.graph.getEdges().forEach(function (param897) {
-        param897.attr("line/stroke", "#909090");
-        param897.attr("line/strokeWidth", 2);
-        param897.attr("line/strokeDasharray", "");
-        param897.attr("line/targetMarker/fill", "#909090");
-        param897.attr("line/targetMarker/stroke", "#909090");
+          nodeColorValue = componentInstance29.nodeColor(componentInstance29.componentCategory(selectedValue61), selectedValue60.type);
+        item49.attr("body/stroke", nodeColorValue.stroke);
+        item49.attr("body/strokeWidth", 1);
+      }), this.graph.getEdges().forEach(function (item51) {
+        item51.attr("line/stroke", "#909090");
+        item51.attr("line/strokeWidth", 2);
+        item51.attr("line/strokeDasharray", "");
+        item51.attr("line/targetMarker/fill", "#909090");
+        item51.attr("line/targetMarker/stroke", "#909090");
       }), this.debugPlaybackActiveEdges = []);
     },
     stopDebugPlaybackTimer: function () {
@@ -2448,85 +2441,85 @@ export default {
       this.debugPlaybackSteps.length ? (this.debugPlaybackState = "playing", this.playNextDebugStep()) : this.debugPlaybackState = "idle";
     },
     playNextDebugStep: function () {
-      var vm899 = this;
+      var componentInstance30 = this;
       if (this.stopDebugPlaybackTimer(), "playing" === this.debugPlaybackState) {
         this.debugPlaybackIndex >= 0 && this.settleDebugPlaybackStep(this.debugPlaybackSteps[this.debugPlaybackIndex]);
-        var local900 = this.debugPlaybackIndex + 1;
-        local900 >= this.debugPlaybackSteps.length ? this.debugPlaybackState = "completed" : (this.debugPlaybackIndex = local900, this.applyDebugPlaybackStep(this.debugPlaybackSteps[local900]), this.debugPlaybackTimer = window.setTimeout(function () {
-          return vm899.playNextDebugStep();
+        var combinedText = this.debugPlaybackIndex + 1;
+        combinedText >= this.debugPlaybackSteps.length ? this.debugPlaybackState = "completed" : (this.debugPlaybackIndex = combinedText, this.applyDebugPlaybackStep(this.debugPlaybackSteps[combinedText]), this.debugPlaybackTimer = window.setTimeout(function () {
+          return componentInstance30.playNextDebugStep();
         }, 850));
       }
     },
-    applyDebugPlaybackStep: function (param903) {
-      var vm904 = this;
-      if (this.graph && param903) {
-        var local905 = this.debugPlaybackColor(param903),
-          local906 = this.graph.getCellById(param903.nodeId);
-        if (local906 && local906.isNode && local906.isNode()) {
-          local906.attr("body/stroke", local905);
-          local906.attr("body/strokeWidth", 4);
-          var local907 = this.debugCellView(local906);
-          local907 && (local907.addClass("flow-debug-node-current"), "Pending" === param903.relation && local907.addClass("flow-debug-node-waiting"), (param903.error || "Failure" === param903.relation) && local907.addClass("flow-debug-node-error"));
+    applyDebugPlaybackStep: function (recordA) {
+      var componentInstance31 = this;
+      if (this.graph && recordA) {
+        var debugPlaybackColorValue = this.debugPlaybackColor(recordA),
+          getCellByIdValue4 = this.graph.getCellById(recordA.nodeId);
+        if (getCellByIdValue4 && getCellByIdValue4.isNode && getCellByIdValue4.isNode()) {
+          getCellByIdValue4.attr("body/stroke", debugPlaybackColorValue);
+          getCellByIdValue4.attr("body/strokeWidth", 4);
+          var debugCellViewValue3 = this.debugCellView(getCellByIdValue4);
+          debugCellViewValue3 && (debugCellViewValue3.addClass("flow-debug-node-current"), "Pending" === recordA.relation && debugCellViewValue3.addClass("flow-debug-node-waiting"), (recordA.error || "Failure" === recordA.relation) && debugCellViewValue3.addClass("flow-debug-node-error"));
         }
-        "route" === param903.type && (this.debugPlaybackActiveEdges = param903.edgeIds || [], this.debugPlaybackActiveEdges.forEach(function (param913) {
-          var local914 = vm904.graph.getCellById(param913);
-          if (local914 && local914.isEdge && local914.isEdge()) {
-            local914.attr("line/stroke", local905);
-            local914.attr("line/strokeWidth", 3);
-            local914.attr("line/strokeDasharray", "9 7");
-            local914.attr("line/targetMarker/fill", local905);
-            local914.attr("line/targetMarker/stroke", local905);
-            var local915 = vm904.debugCellView(local914);
-            local915 && local915.addClass("flow-debug-edge-current");
+        "route" === recordA.type && (this.debugPlaybackActiveEdges = recordA.edgeIds || [], this.debugPlaybackActiveEdges.forEach(function (item52) {
+          var getCellByIdValue5 = componentInstance31.graph.getCellById(item52);
+          if (getCellByIdValue5 && getCellByIdValue5.isEdge && getCellByIdValue5.isEdge()) {
+            getCellByIdValue5.attr("line/stroke", debugPlaybackColorValue);
+            getCellByIdValue5.attr("line/strokeWidth", 3);
+            getCellByIdValue5.attr("line/strokeDasharray", "9 7");
+            getCellByIdValue5.attr("line/targetMarker/fill", debugPlaybackColorValue);
+            getCellByIdValue5.attr("line/targetMarker/stroke", debugPlaybackColorValue);
+            var debugCellViewValue4 = componentInstance31.debugCellView(getCellByIdValue5);
+            debugCellViewValue4 && debugCellViewValue4.addClass("flow-debug-edge-current");
           }
         }));
       }
     },
-    settleDebugPlaybackStep: function (param919) {
-      var vm920 = this;
-      if (this.graph && param919) {
-        var local921 = this.debugPlaybackColor(param919),
-          local922 = this.graph.getCellById(param919.nodeId);
-        if (local922 && local922.isNode && local922.isNode()) {
-          local922.attr("body/stroke", local921);
-          local922.attr("body/strokeWidth", 3);
-          var local923 = this.debugCellView(local922);
-          local923 && local923.removeClass(["flow-debug-node-current", "flow-debug-node-waiting", "flow-debug-node-error"]);
+    settleDebugPlaybackStep: function (nodeIdValue) {
+      var componentInstance32 = this;
+      if (this.graph && nodeIdValue) {
+        var debugPlaybackColorValue2 = this.debugPlaybackColor(nodeIdValue),
+          getCellByIdValue6 = this.graph.getCellById(nodeIdValue.nodeId);
+        if (getCellByIdValue6 && getCellByIdValue6.isNode && getCellByIdValue6.isNode()) {
+          getCellByIdValue6.attr("body/stroke", debugPlaybackColorValue2);
+          getCellByIdValue6.attr("body/strokeWidth", 3);
+          var debugCellViewValue5 = this.debugCellView(getCellByIdValue6);
+          debugCellViewValue5 && debugCellViewValue5.removeClass(["flow-debug-node-current", "flow-debug-node-waiting", "flow-debug-node-error"]);
         }
-        (param919.edgeIds || []).forEach(function (param929) {
-          var local930 = vm920.graph.getCellById(param929);
-          if (local930 && local930.isEdge && local930.isEdge()) {
-            local930.attr("line/stroke", local921);
-            local930.attr("line/strokeWidth", 3);
-            local930.attr("line/strokeDasharray", "");
-            var local931 = vm920.debugCellView(local930);
-            local931 && local931.removeClass(["flow-debug-edge-current", "flow-debug-playback-paused"]);
+        (nodeIdValue.edgeIds || []).forEach(function (item53) {
+          var getCellByIdValue7 = componentInstance32.graph.getCellById(item53);
+          if (getCellByIdValue7 && getCellByIdValue7.isEdge && getCellByIdValue7.isEdge()) {
+            getCellByIdValue7.attr("line/stroke", debugPlaybackColorValue2);
+            getCellByIdValue7.attr("line/strokeWidth", 3);
+            getCellByIdValue7.attr("line/strokeDasharray", "");
+            var debugCellViewValue6 = componentInstance32.debugCellView(getCellByIdValue7);
+            debugCellViewValue6 && debugCellViewValue6.removeClass(["flow-debug-edge-current", "flow-debug-playback-paused"]);
           }
         });
         this.debugPlaybackActiveEdges = [];
       }
     },
-    setDebugPlaybackPaused: function (param935) {
-      var vm936 = this,
-        local937 = this.debugPlaybackSteps[this.debugPlaybackIndex];
-      if (local937 && this.graph) {
-        var local938 = this.graph.getCellById(local937.nodeId),
-          local939 = local938 && this.debugCellView(local938);
-        local939 && (param935 ? local939.addClass("flow-debug-playback-paused") : local939.removeClass("flow-debug-playback-paused"));
-        this.debugPlaybackActiveEdges.forEach(function (param945) {
-          var local946 = vm936.graph.getCellById(param945);
-          if (local946) {
-            var local947 = vm936.debugCellView(local946);
-            local947 && (param935 ? local947.addClass("flow-debug-playback-paused") : local947.removeClass("flow-debug-playback-paused"));
+    setDebugPlaybackPaused: function (valueAC) {
+      var componentInstance33 = this,
+        memberValue2 = this.debugPlaybackSteps[this.debugPlaybackIndex];
+      if (memberValue2 && this.graph) {
+        var getCellByIdValue8 = this.graph.getCellById(memberValue2.nodeId),
+          selectedValue62 = getCellByIdValue8 && this.debugCellView(getCellByIdValue8);
+        selectedValue62 && (valueAC ? selectedValue62.addClass("flow-debug-playback-paused") : selectedValue62.removeClass("flow-debug-playback-paused"));
+        this.debugPlaybackActiveEdges.forEach(function (item54) {
+          var getCellByIdValue9 = componentInstance33.graph.getCellById(item54);
+          if (getCellByIdValue9) {
+            var debugCellViewValue7 = componentInstance33.debugCellView(getCellByIdValue9);
+            debugCellViewValue7 && (valueAC ? debugCellViewValue7.addClass("flow-debug-playback-paused") : debugCellViewValue7.removeClass("flow-debug-playback-paused"));
           }
         });
       }
     },
     toggleDebugPlayback: function () {
-      var vm951 = this;
+      var componentInstance34 = this;
       if ("playing" === this.debugPlaybackState) return this.debugPlaybackState = "paused", this.stopDebugPlaybackTimer(), void this.setDebugPlaybackPaused(true);
       "paused" === this.debugPlaybackState && (this.debugPlaybackState = "playing", this.setDebugPlaybackPaused(false), this.debugPlaybackTimer = window.setTimeout(function () {
-        return vm951.playNextDebugStep();
+        return componentInstance34.playNextDebugStep();
       }, 120));
     },
     replayDebugPlayback: function () {
@@ -2539,52 +2532,52 @@ export default {
       this.debugPlaybackIndex = -1;
       this.debugPlaybackState = "idle";
     },
-    openQuickEdit: function (param953) {
-      var vm954 = this;
-      return module_25.a(module_24.a().mark(function fn957() {
-        var local958;
-        return module_24.a().wrap(function (param961) {
-          for (;;) switch (param961.prev = param961.next) {
+    openQuickEdit: function (flowUuidValue3) {
+      var componentInstance35 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue12() {
+        var localValue39;
+        return regeneratorRuntime.a().wrap(function (prevValue10) {
+          for (;;) switch (prevValue10.prev = prevValue10.next) {
             case 0:
-              return param961.next = 2, module_29.c(param953.FlowUuid);
+              return prevValue10.next = 2, flowApi.flowGet(flowUuidValue3.FlowUuid);
             case 2:
-              local958 = param961.sent;
-              vm954.quickEditForm = module_23.a({}, local958.data.data);
-              vm954.quickEditVisible = true;
+              localValue39 = prevValue10.sent;
+              componentInstance35.quickEditForm = extendsHelper({}, localValue39.data.data);
+              componentInstance35.quickEditVisible = true;
             case 5:
             case "end":
-              return param961.stop();
+              return prevValue10.stop();
           }
-        }, fn957);
+        }, resolveValue12);
       }))();
     },
     saveQuickEdit: function () {
-      var vm963 = this;
-      return module_25.a(module_24.a().mark(function fn965() {
-        var local966;
-        return module_24.a().wrap(function (param969) {
-          for (;;) switch (param969.prev = param969.next) {
+      var componentInstance36 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue13() {
+        var localValue40;
+        return regeneratorRuntime.a().wrap(function (prevValue11) {
+          for (;;) switch (prevValue11.prev = prevValue11.next) {
             case 0:
-              if (vm963.quickEditForm.Name && vm963.quickEditForm.Name.trim()) {
-                param969.next = 2;
+              if (componentInstance36.quickEditForm.Name && componentInstance36.quickEditForm.Name.trim()) {
+                prevValue11.next = 2;
                 break;
               }
-              return param969.abrupt("return");
+              return prevValue11.abrupt("return");
             case 2:
-              return vm963.quickEditing = true, param969.prev = 3, param969.next = 6, module_29.g(vm963.quickEditForm);
+              return componentInstance36.quickEditing = true, prevValue11.prev = 3, prevValue11.next = 6, flowApi.flowSave(componentInstance36.quickEditForm);
             case 6:
-              (local966 = param969.sent).data.code === 0 ? (vm963.quickEditVisible = false, vm963.$message.success(vm963.$t("FlowManager.saveDraftSuccess")), vm963.refresh()) : vm963.$message.error(local966.data.msg || vm963.$t("FlowManager.requestFailed"));
+              (localValue40 = prevValue11.sent).data.code === 0 ? (componentInstance36.quickEditVisible = false, componentInstance36.$message.success(componentInstance36.$t("FlowManager.saveDraftSuccess")), componentInstance36.refresh()) : componentInstance36.$message.error(localValue40.data.msg || componentInstance36.$t("FlowManager.requestFailed"));
             case 8:
-              return param969.prev = 8, vm963.quickEditing = false, param969.finish(8);
+              return prevValue11.prev = 8, componentInstance36.quickEditing = false, prevValue11.finish(8);
             case 11:
             case "end":
-              return param969.stop();
+              return prevValue11.stop();
           }
-        }, fn965, null, [[3,, 8, 11]]);
+        }, resolveValue13, null, [[3,, 8, 11]]);
       }))();
     },
     ports: function () {
-      var local971 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+      var selectedValue63 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
       return {
         groups: {
           in: {
@@ -2612,76 +2605,76 @@ export default {
             }
           }
         },
-        items: [].concat(module_26.a(local971.notInput || "ec" === local971.componentKind ? [] : [{
+        items: [].concat(toConsumableArray(selectedValue63.notInput || "ec" === selectedValue63.componentKind ? [] : [{
           id: "in",
           group: "in"
-        }]), module_26.a(local971.notOutput ? [] : [{
+        }]), toConsumableArray(selectedValue63.notOutput ? [] : [{
           id: "out",
           group: "out"
         }]))
       };
     },
     addCondition: function () {
-      var local973 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 260,
-        local974 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
+      var selectedValue64 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 260,
+        selectedValue65 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
       return this.addNode("exprFilter", this.$t("FlowManager.conditionName"), {
         expr: "msg.value > 80"
-      }, local973, local974);
+      }, selectedValue64, selectedValue65);
     },
     addInput: function () {
-      var local977 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 180,
-        local978 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
+      var selectedValue66 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 180,
+        selectedValue67 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
       return this.addNode("ism/deviceInput", this.$t("FlowManager.inputName"), {
         deviceUuid: "",
         dataUuids: []
-      }, local977, local978);
+      }, selectedValue66, selectedValue67);
     },
     addOutput: function () {
-      var local981 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 520,
-        local982 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
+      var selectedValue68 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 520,
+        selectedValue69 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 220;
       return this.addNode("ism/deviceOutput", this.$t("FlowManager.outputName"), {
         deviceUuid: "",
         dataUuid: "",
         value: "${msg.value}"
-      }, local981, local982);
+      }, selectedValue68, selectedValue69);
     },
     loadDemo: function () {
-      var vm985 = this,
-        handler986 = function () {
-          vm985.graph.clearCells();
-          var local989 = vm985.addCondition(180, 180),
-            local990 = vm985.components.find(function (param1001) {
-              return "metadataTransform" === param1001.type;
+      var componentInstance37 = this,
+        handleAction2 = function () {
+          componentInstance37.graph.clearCells();
+          var addConditionValue = componentInstance37.addCondition(180, 180),
+            selectedValue70 = componentInstance37.components.find(function (item55) {
+              return "metadataTransform" === item55.type;
             }) || {},
-            local991 = vm985.components.find(function (param1003) {
-              return "end" === param1003.type;
+            selectedValue71 = componentInstance37.components.find(function (item56) {
+              return "end" === item56.type;
             }) || {},
-            local992 = vm985.addNode("metadataTransform", vm985.componentLabel(local990) || "metadataTransform", {
+            addNodeValue = componentInstance37.addNode("metadataTransform", componentInstance37.componentLabel(selectedValue70) || "metadataTransform", {
               mapping: {
                 alarm: "\"temperature_high\""
               },
               isNew: false
-            }, 450, 120, null, local990),
-            local993 = vm985.addNode("end", vm985.$t("FlowManager.demoAlarmEnd"), {}, 720, 120, null, local991),
-            local994 = vm985.addNode("end", vm985.$t("FlowManager.demoNormalEnd"), {}, 450, 300, null, local991);
-          vm985.addDemoEdge(local989, local992, "True");
-          vm985.addDemoEdge(local989, local994, "False");
-          vm985.addDemoEdge(local992, local993, "Success");
+            }, 450, 120, null, selectedValue70),
+            addNodeValue2 = componentInstance37.addNode("end", componentInstance37.$t("FlowManager.demoAlarmEnd"), {}, 720, 120, null, selectedValue71),
+            addNodeValue3 = componentInstance37.addNode("end", componentInstance37.$t("FlowManager.demoNormalEnd"), {}, 450, 300, null, selectedValue71);
+          componentInstance37.addDemoEdge(addConditionValue, addNodeValue, "True");
+          componentInstance37.addDemoEdge(addConditionValue, addNodeValue3, "False");
+          componentInstance37.addDemoEdge(addNodeValue, addNodeValue2, "Success");
         };
-      if (!this.graph.getCells().length) return handler986();
+      if (!this.graph.getCells().length) return handleAction2();
       this.$confirm({
         title: this.$t("FlowManager.demoConfirm"),
-        onOk: handler986
+        onOk: handleAction2
       });
     },
-    addDemoEdge: function (param1005, param1006, param1007) {
-      var local1008 = this.graph.addEdge({
+    addDemoEdge: function (recordB, recordC, valueAD) {
+      var addEdgeValue = this.graph.addEdge({
         source: {
-          cell: param1005.id,
+          cell: recordB.id,
           port: "out"
         },
         target: {
-          cell: param1006.id,
+          cell: recordC.id,
           port: "in"
         },
         attrs: {
@@ -2696,61 +2689,61 @@ export default {
           }
         }
       });
-      return this.updateEdgeLabel(local1008, param1007), local1008;
+      return this.updateEdgeLabel(addEdgeValue, valueAD), addEdgeValue;
     },
-    addCatalogNode: function (param1013) {
-      var vm1014 = this,
-        record1015 = {};
-      return (param1013.fields || []).forEach(function (param1019) {
-        vm1014.hasOfficialDefault(param1019.defaultValue) && (record1015[param1019.name] = vm1014.cloneFieldValue(param1019.defaultValue));
-      }), this.addNode(param1013.type, this.componentLabel(param1013), record1015, 220 + 80 * Math.random(), 160 + 100 * Math.random(), null, param1013);
+    addCatalogNode: function (recordD) {
+      var componentInstance38 = this,
+        resultRecord2 = {};
+      return (recordD.fields || []).forEach(function (item57) {
+        componentInstance38.hasOfficialDefault(item57.defaultValue) && (resultRecord2[item57.name] = componentInstance38.cloneFieldValue(item57.defaultValue));
+      }), this.addNode(recordD.type, this.componentLabel(recordD), resultRecord2, 220 + 80 * Math.random(), 160 + 100 * Math.random(), null, recordD);
     },
-    startComponentDrag: function (param1021, param1022) {
-      if (param1021.unsafe) return param1022.preventDefault();
-      this.draggingComponent = param1021;
-      param1022.dataTransfer.effectAllowed = "copy";
-      param1022.dataTransfer.setData("text/plain", param1021.type);
+    startComponentDrag: function (recordE, eventC) {
+      if (recordE.unsafe) return eventC.preventDefault();
+      this.draggingComponent = recordE;
+      eventC.dataTransfer.effectAllowed = "copy";
+      eventC.dataTransfer.setData("text/plain", recordE.type);
     },
-    dropComponent: function (param1025) {
-      var vm1026 = this,
-        local1027 = param1025.dataTransfer.getData("text/plain"),
-        local1028 = this.draggingComponent || this.components.find(function (param1037) {
-          return param1037.type === local1027;
+    dropComponent: function (eventD) {
+      var componentInstance39 = this,
+        getDataValue = eventD.dataTransfer.getData("text/plain"),
+        selectedValue72 = this.draggingComponent || this.components.find(function (item58) {
+          return item58.type === getDataValue;
         });
-      if (this.draggingComponent = null, local1028 && !local1028.unsafe && this.graph) {
-        var local1029 = this.graph.clientToLocal(param1025.clientX, param1025.clientY),
-          record1030 = {};
-        (local1028.fields || []).forEach(function (param1039) {
-          vm1026.hasOfficialDefault(param1039.defaultValue) && (record1030[param1039.name] = vm1026.cloneFieldValue(param1039.defaultValue));
+      if (this.draggingComponent = null, selectedValue72 && !selectedValue72.unsafe && this.graph) {
+        var clientToLocalValue = this.graph.clientToLocal(eventD.clientX, eventD.clientY),
+          resultRecord3 = {};
+        (selectedValue72.fields || []).forEach(function (item59) {
+          componentInstance39.hasOfficialDefault(item59.defaultValue) && (resultRecord3[item59.name] = componentInstance39.cloneFieldValue(item59.defaultValue));
         });
-        this.addNode(local1028.type, this.componentLabel(local1028), record1030, local1029.x - 85, local1029.y - 27, null, local1028);
+        this.addNode(selectedValue72.type, this.componentLabel(selectedValue72), resultRecord3, clientToLocalValue.x - 85, clientToLocalValue.y - 27, null, selectedValue72);
       }
     },
-    addNode: function (param1041, param1042, param1043, param1044, param1045, param1046, param1047, param1048) {
-      param1047 = param1047 || this.components.find(function (param1061) {
-        return param1061.type === param1041;
+    addNode: function (valueAE, valueAF, valueAG, valueAH, valueAJ, valueAK, relationTypesValue, valueAL) {
+      relationTypesValue = relationTypesValue || this.components.find(function (item60) {
+        return item60.type === valueAE;
       }) || {};
-      param1043 = this.normalizeDataPointConfiguration(param1041, param1043);
-      var local1049 = this.resolveNodeRelationTypes(param1041, param1043, param1047.relationTypes, param1047.relationTypeDynamics),
-        local1050 = this.nodeColor(this.componentCategory(param1047), param1041);
+      valueAG = this.normalizeDataPointConfiguration(valueAE, valueAG);
+      var resolveNodeRelationTypesValue = this.resolveNodeRelationTypes(valueAE, valueAG, relationTypesValue.relationTypes, relationTypesValue.relationTypeDynamics),
+        nodeColorValue2 = this.nodeColor(this.componentCategory(relationTypesValue), valueAE);
       return this.graph.addNode({
-        id: param1046,
-        x: param1044,
-        y: param1045,
+        id: valueAK,
+        x: valueAH,
+        y: valueAJ,
         width: 184,
         height: 62,
         shape: "rect",
-        ports: this.ports(param1047),
+        ports: this.ports(relationTypesValue),
         attrs: {
           body: {
-            fill: local1050.fill,
-            stroke: local1050.stroke,
+            fill: nodeColorValue2.fill,
+            stroke: nodeColorValue2.stroke,
             strokeWidth: 1.5,
             rx: 10,
             ry: 10
           },
           label: {
-            text: param1042,
+            text: valueAF,
             fill: "#21313c",
             fontSize: 13,
             fontWeight: 600,
@@ -2761,72 +2754,72 @@ export default {
           }
         },
         data: {
-          type: param1041,
-          name: param1042,
-          configuration: param1043,
-          fields: param1047.fields || [],
-          toolOptions: param1047.toolOptions || [],
-          aiProviders: param1047.aiProviders || [],
-          aiEmbeddingProviders: param1047.aiEmbeddingProviders || [],
-          relationTypes: local1049,
-          relationTypeDynamics: Boolean(param1047.relationTypeDynamics),
-          relationTypeAllowCreate: Boolean(param1047.relationTypeAllowCreate),
-          relationTypeLabels: param1047.relationTypeLabels || {},
-          notInput: Boolean(param1047.notInput || "ec" === param1047.componentKind),
-          notOutput: Boolean(param1047.notOutput),
-          nodeType: param1047.nodeType || ("ec" === param1047.componentKind ? "endpoint-node" : "simple-node"),
-          componentKind: param1047.componentKind || "",
-          routerForm: param1047.routerForm || param1047.router || null,
-          routers: param1047.routers || [],
-          additionalInfo: param1048 || {}
+          type: valueAE,
+          name: valueAF,
+          configuration: valueAG,
+          fields: relationTypesValue.fields || [],
+          toolOptions: relationTypesValue.toolOptions || [],
+          aiProviders: relationTypesValue.aiProviders || [],
+          aiEmbeddingProviders: relationTypesValue.aiEmbeddingProviders || [],
+          relationTypes: resolveNodeRelationTypesValue,
+          relationTypeDynamics: Boolean(relationTypesValue.relationTypeDynamics),
+          relationTypeAllowCreate: Boolean(relationTypesValue.relationTypeAllowCreate),
+          relationTypeLabels: relationTypesValue.relationTypeLabels || {},
+          notInput: Boolean(relationTypesValue.notInput || "ec" === relationTypesValue.componentKind),
+          notOutput: Boolean(relationTypesValue.notOutput),
+          nodeType: relationTypesValue.nodeType || ("ec" === relationTypesValue.componentKind ? "endpoint-node" : "simple-node"),
+          componentKind: relationTypesValue.componentKind || "",
+          routerForm: relationTypesValue.routerForm || relationTypesValue.router || null,
+          routers: relationTypesValue.routers || [],
+          additionalInfo: valueAL || {}
         }
       });
     },
-    selectNode: function (param1063) {
-      var vm1064 = this;
-      this.selectedNode = param1063;
+    selectNode: function (getDataValue2) {
+      var componentInstance40 = this;
+      this.selectedNode = getDataValue2;
       this.selectedEdge = null;
-      var local1065 = param1063.getData(),
-        local1066 = module_23.a({}, local1065.configuration || {});
-      (local1065.fields || []).forEach(function (param1071) {
-        !Object.prototype.hasOwnProperty.call(local1066, param1071.name) && vm1064.hasOfficialDefault(param1071.defaultValue) && (local1066[param1071.name] = vm1064.cloneFieldValue(param1071.defaultValue));
+      var getDataValue3 = getDataValue2.getData(),
+        computedValue4 = extendsHelper({}, getDataValue3.configuration || {});
+      (getDataValue3.fields || []).forEach(function (item61) {
+        !Object.prototype.hasOwnProperty.call(computedValue4, item61.name) && componentInstance40.hasOfficialDefault(item61.defaultValue) && (computedValue4[item61.name] = componentInstance40.cloneFieldValue(item61.defaultValue));
       });
       this.nodeForm = {
-        type: local1065.type,
-        name: local1065.name,
-        configuration: local1066,
-        fields: local1065.fields || [],
-        toolOptions: local1065.toolOptions || [],
-        aiProviders: local1065.aiProviders || [],
-        aiEmbeddingProviders: local1065.aiEmbeddingProviders || [],
-        relationTypes: local1065.relationTypes || [],
-        relationTypeDynamics: Boolean(local1065.relationTypeDynamics),
-        relationTypeAllowCreate: Boolean(local1065.relationTypeAllowCreate),
-        relationTypeLabels: local1065.relationTypeLabels || {},
-        componentKind: local1065.componentKind || "",
-        routerForm: JSON.parse(JSON.stringify(local1065.routerForm || null)),
-        routers: JSON.parse(JSON.stringify(local1065.routers || [])),
-        additionalInfo: JSON.parse(JSON.stringify(local1065.additionalInfo || {}))
+        type: getDataValue3.type,
+        name: getDataValue3.name,
+        configuration: computedValue4,
+        fields: getDataValue3.fields || [],
+        toolOptions: getDataValue3.toolOptions || [],
+        aiProviders: getDataValue3.aiProviders || [],
+        aiEmbeddingProviders: getDataValue3.aiEmbeddingProviders || [],
+        relationTypes: getDataValue3.relationTypes || [],
+        relationTypeDynamics: Boolean(getDataValue3.relationTypeDynamics),
+        relationTypeAllowCreate: Boolean(getDataValue3.relationTypeAllowCreate),
+        relationTypeLabels: getDataValue3.relationTypeLabels || {},
+        componentKind: getDataValue3.componentKind || "",
+        routerForm: JSON.parse(JSON.stringify(getDataValue3.routerForm || null)),
+        routers: JSON.parse(JSON.stringify(getDataValue3.routers || [])),
+        additionalInfo: JSON.parse(JSON.stringify(getDataValue3.additionalInfo || {}))
       };
-      this.syncProviderModelOptions(local1066.provider);
-      JSON.stringify(local1066) !== JSON.stringify(local1065.configuration || {}) && param1063.setData(module_23.a(module_23.a({}, local1065), {}, {
-        configuration: local1066
+      this.syncProviderModelOptions(computedValue4.provider);
+      JSON.stringify(computedValue4) !== JSON.stringify(getDataValue3.configuration || {}) && getDataValue2.setData(extendsHelper(extendsHelper({}, getDataValue3), {}, {
+        configuration: computedValue4
       }));
       this.propertiesVisible = true;
       this.$nextTick(function () {
-        return vm1064.updateNodeActionPosition();
+        return componentInstance40.updateNodeActionPosition();
       });
     },
     updateNodeActionPosition: function () {
       if (this.graph && this.selectedNode && this.$refs.designer) {
-        var local1073 = this.graph.localToClient(this.selectedNode.getBBox()),
-          local1074 = this.$refs.designer.getBoundingClientRect(),
-          local1075 = local1073.y - local1074.top >= 52;
+        var localToClientValue = this.graph.localToClient(this.selectedNode.getBBox()),
+          getBoundingClientRectValue = this.$refs.designer.getBoundingClientRect(),
+          computedValue5 = localToClientValue.y - getBoundingClientRectValue.top >= 52;
         this.nodeActionStyle = {
           visibility: "visible",
-          left: "".concat(local1073.x - local1074.left + local1073.width / 2, "px"),
-          top: "".concat(local1075 ? local1073.y - local1074.top - 8 : local1073.y - local1074.top + local1073.height + 8, "px"),
-          transform: local1075 ? "translate(-50%, -100%)" : "translate(-50%, 0)"
+          left: "".concat(localToClientValue.x - getBoundingClientRectValue.left + localToClientValue.width / 2, "px"),
+          top: "".concat(computedValue5 ? localToClientValue.y - getBoundingClientRectValue.top - 8 : localToClientValue.y - getBoundingClientRectValue.top + localToClientValue.height + 8, "px"),
+          transform: computedValue5 ? "translate(-50%, -100%)" : "translate(-50%, 0)"
         };
       } else this.nodeActionStyle = {
         visibility: "hidden"
@@ -2835,373 +2828,373 @@ export default {
     editSelectedNode: function () {
       this.selectedNode && (this.propertiesVisible = true, this.selectNode(this.selectedNode), this.resizeGraph());
     },
-    runSelectedNode: function (param1079) {
-      var vm1080 = this;
-      return module_25.a(module_24.a().mark(function fn1083() {
-        var local1084, local1085, local1086, local1087;
-        return module_24.a().wrap(function (param1093) {
-          for (;;) switch (param1093.prev = param1093.next) {
+    runSelectedNode: function (valueAM) {
+      var componentInstance41 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue14() {
+        var localValue41, localValue42, localValue43, localValue44;
+        return regeneratorRuntime.a().wrap(function (prevValue12) {
+          for (;;) switch (prevValue12.prev = prevValue12.next) {
             case 0:
-              if (vm1080.current && vm1080.selectedNode && !vm1080.selectedNodeIsEndpoint && !vm1080.nodeExecuting) {
-                param1093.next = 2;
+              if (componentInstance41.current && componentInstance41.selectedNode && !componentInstance41.selectedNodeIsEndpoint && !componentInstance41.nodeExecuting) {
+                prevValue12.next = 2;
                 break;
               }
-              return param1093.abrupt("return");
+              return prevValue12.abrupt("return");
             case 2:
-              if (vm1080.validateRequiredFields()) {
-                param1093.next = 4;
+              if (componentInstance41.validateRequiredFields()) {
+                prevValue12.next = 4;
                 break;
               }
-              return param1093.abrupt("return");
+              return prevValue12.abrupt("return");
             case 4:
-              return vm1080.nodeExecuting = true, vm1080.nodeExecutionMode = param1079 ? "only" : "from", param1093.prev = 6, param1093.next = 9, vm1080.realtimeDebugRequest("node");
+              return componentInstance41.nodeExecuting = true, componentInstance41.nodeExecutionMode = valueAM ? "only" : "from", prevValue12.prev = 6, prevValue12.next = 9, componentInstance41.realtimeDebugRequest("node");
             case 9:
-              if (local1084 = param1093.sent) {
-                param1093.next = 12;
+              if (localValue41 = prevValue12.sent) {
+                prevValue12.next = 12;
                 break;
               }
-              return param1093.abrupt("return");
+              return prevValue12.abrupt("return");
             case 12:
-              return local1085 = module_23.a(module_23.a({}, local1084), {}, {
-                startNodeId: vm1080.selectedNode.id,
-                onlyNode: param1079
-              }), param1093.next = 15, module_29.h(vm1080.current.FlowUuid || "", local1085, vm1080.buildDSL());
+              return localValue42 = extendsHelper(extendsHelper({}, localValue41), {}, {
+                startNodeId: componentInstance41.selectedNode.id,
+                onlyNode: valueAM
+              }), prevValue12.next = 15, flowApi.flowTrigger(componentInstance41.current.FlowUuid || "", localValue42, componentInstance41.buildDSL());
             case 15:
-              (local1086 = param1093.sent).data.code === 0 ? vm1080.$message.success(vm1080.$t(param1079 ? "FlowManager.runOnlyNodeSuccess" : "FlowManager.runFromNodeSuccess")) : vm1080.$message.error(local1086.data.msg || vm1080.$t("FlowManager.nodeRunFailed"));
-              param1093.next = 23;
+              (localValue43 = prevValue12.sent).data.code === 0 ? componentInstance41.$message.success(componentInstance41.$t(valueAM ? "FlowManager.runOnlyNodeSuccess" : "FlowManager.runFromNodeSuccess")) : componentInstance41.$message.error(localValue43.data.msg || componentInstance41.$t("FlowManager.nodeRunFailed"));
+              prevValue12.next = 23;
               break;
             case 19:
-              param1093.prev = 19;
-              param1093.t0 = param1093.catch(6);
-              local1087 = param1093.t0.response && param1093.t0.response.data;
-              vm1080.$message.error(local1087 && local1087.msg || param1093.t0.message || vm1080.$t("FlowManager.nodeRunFailed"));
+              prevValue12.prev = 19;
+              prevValue12.t0 = prevValue12.catch(6);
+              localValue44 = prevValue12.t0.response && prevValue12.t0.response.data;
+              componentInstance41.$message.error(localValue44 && localValue44.msg || prevValue12.t0.message || componentInstance41.$t("FlowManager.nodeRunFailed"));
             case 23:
-              return param1093.prev = 23, vm1080.nodeExecuting = false, vm1080.nodeExecutionMode = "", param1093.finish(23);
+              return prevValue12.prev = 23, componentInstance41.nodeExecuting = false, componentInstance41.nodeExecutionMode = "", prevValue12.finish(23);
             case 27:
             case "end":
-              return param1093.stop();
+              return prevValue12.stop();
           }
-        }, fn1083, null, [[6, 19, 23, 27]]);
+        }, resolveValue14, null, [[6, 19, 23, 27]]);
       }))();
     },
     applyNodeForm: function () {
       if (this.selectedNode) {
-        var local1095 = this.nodeForm,
-          local1096 = local1095.type,
-          local1097 = local1095.name,
-          local1098 = local1095.configuration,
-          local1099 = local1095.fields,
-          local1100 = local1095.toolOptions,
-          local1101 = local1095.aiProviders,
-          local1102 = local1095.aiEmbeddingProviders,
-          local1103 = local1095.additionalInfo,
-          local1104 = local1095.componentKind,
-          local1105 = local1095.routerForm,
-          local1106 = local1095.routers,
-          local1107 = local1095.relationTypeDynamics,
-          local1108 = local1095.relationTypeAllowCreate,
-          local1109 = local1095.relationTypeLabels,
-          local1110 = this.selectedNode.getData(),
-          local1111 = this.resolveNodeRelationTypes(local1096, local1098, this.nodeForm.relationTypes || local1110.relationTypes, local1107);
-        this.nodeForm.relationTypes = local1111;
-        this.selectedNode.setData(module_23.a(module_23.a({}, local1110), {}, {
-          type: local1096,
-          name: local1097,
-          configuration: local1098,
-          fields: local1099,
-          toolOptions: local1100,
-          aiProviders: local1101,
-          aiEmbeddingProviders: local1102,
-          additionalInfo: local1103,
-          componentKind: local1104,
-          routerForm: local1105,
-          routers: local1106,
-          relationTypes: local1111,
-          relationTypeDynamics: local1107,
-          relationTypeAllowCreate: local1108,
-          relationTypeLabels: local1109
+        var nodeFormValue = this.nodeForm,
+          typeValue = nodeFormValue.type,
+          nameValue = nodeFormValue.name,
+          configurationValue = nodeFormValue.configuration,
+          fieldsValue = nodeFormValue.fields,
+          toolOptionsValue = nodeFormValue.toolOptions,
+          aiProvidersValue = nodeFormValue.aiProviders,
+          aiEmbeddingProvidersValue = nodeFormValue.aiEmbeddingProviders,
+          additionalInfoValue = nodeFormValue.additionalInfo,
+          componentKindValue = nodeFormValue.componentKind,
+          routerFormValue2 = nodeFormValue.routerForm,
+          routersValue = nodeFormValue.routers,
+          relationTypeDynamicsValue = nodeFormValue.relationTypeDynamics,
+          relationTypeAllowCreateValue = nodeFormValue.relationTypeAllowCreate,
+          relationTypeLabelsValue = nodeFormValue.relationTypeLabels,
+          getDataValue4 = this.selectedNode.getData(),
+          resolveNodeRelationTypesValue2 = this.resolveNodeRelationTypes(typeValue, configurationValue, this.nodeForm.relationTypes || getDataValue4.relationTypes, relationTypeDynamicsValue);
+        this.nodeForm.relationTypes = resolveNodeRelationTypesValue2;
+        this.selectedNode.setData(extendsHelper(extendsHelper({}, getDataValue4), {}, {
+          type: typeValue,
+          name: nameValue,
+          configuration: configurationValue,
+          fields: fieldsValue,
+          toolOptions: toolOptionsValue,
+          aiProviders: aiProvidersValue,
+          aiEmbeddingProviders: aiEmbeddingProvidersValue,
+          additionalInfo: additionalInfoValue,
+          componentKind: componentKindValue,
+          routerForm: routerFormValue2,
+          routers: routersValue,
+          relationTypes: resolveNodeRelationTypesValue2,
+          relationTypeDynamics: relationTypeDynamicsValue,
+          relationTypeAllowCreate: relationTypeAllowCreateValue,
+          relationTypeLabels: relationTypeLabelsValue
         }));
-        this.selectedNode.attr("label/text", local1097);
+        this.selectedNode.attr("label/text", nameValue);
       }
     },
-    resolveNodeRelationTypes: function (param1129, param1130, param1131, param1132) {
-      var local1133 = (Array.isArray(param1131) ? param1131 : []).map(function (param1141) {
-        return "object" === module_27.a(param1141) ? param1141.value : param1141;
+    resolveNodeRelationTypes: function (valueAN, casesValue, valueAP, valueAQ) {
+      var derivedList5 = (Array.isArray(valueAP) ? valueAP : []).map(function (item62) {
+        return "object" === typeofValue(item62) ? item62.value : item62;
       }).filter(Boolean);
-      if (!param1132 || !["switch", "inclusive"].includes(param1129)) return module_26.a(new Set(local1133));
-      var local1134 = (Array.isArray(param1130 && param1130.cases) ? param1130.cases : []).map(function (param1143) {
-        return param1143 && null != param1143.then ? String(param1143.then).trim() : "";
+      if (!valueAQ || !["switch", "inclusive"].includes(valueAN)) return toConsumableArray(new Set(derivedList5));
+      var derivedList6 = (Array.isArray(casesValue && casesValue.cases) ? casesValue.cases : []).map(function (item63) {
+        return item63 && null != item63.then ? String(item63.then).trim() : "";
       }).filter(Boolean);
-      return module_26.a(new Set([].concat(module_26.a(local1134), ["Default", "Failure"])));
+      return toConsumableArray(new Set([].concat(toConsumableArray(derivedList6), ["Default", "Failure"])));
     },
-    isMultiDataPointType: function (param1145) {
-      return ["ism/deviceInput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/staleDetector", "ism/historyStats"].includes(param1145);
+    isMultiDataPointType: function (valueAR) {
+      return ["ism/deviceInput", "ism/realtimeAlarm", "ism/historyData", "ism/historyAlarm", "ism/staleDetector", "ism/historyStats"].includes(valueAR);
     },
-    dataPointName: function (param1147) {
-      return param1147 && this.$te && this.$te(param1147) ? this.$t(param1147) : param1147 || "";
+    dataPointName: function (valueAS) {
+      return valueAS && this.$te && this.$te(valueAS) ? this.$t(valueAS) : valueAS || "";
     },
-    normalizeDataPointConfiguration: function (param1149, param1150) {
-      var local1151 = module_23.a({}, param1150 || {});
-      if (!this.isMultiDataPointType(param1149)) return local1151;
-      var local1152 = Array.isArray(local1151.dataUuids) ? local1151.dataUuids : local1151.dataUuid ? [local1151.dataUuid] : [];
-      return local1151.dataUuids = module_26.a(new Set(local1152.filter(Boolean))), delete local1151.dataUuid, local1151;
+    normalizeDataPointConfiguration: function (valueAT, valueAU) {
+      var computedValue6 = extendsHelper({}, valueAU || {});
+      if (!this.isMultiDataPointType(valueAT)) return computedValue6;
+      var selectedValue73 = Array.isArray(computedValue6.dataUuids) ? computedValue6.dataUuids : computedValue6.dataUuid ? [computedValue6.dataUuid] : [];
+      return computedValue6.dataUuids = toConsumableArray(new Set(selectedValue73.filter(Boolean))), delete computedValue6.dataUuid, computedValue6;
     },
     openDevicePointSelector: function () {
-      var vm1157 = this;
-      return module_25.a(module_24.a().mark(function fn1159() {
-        var local1160, local1161, local1162, local1163;
-        return module_24.a().wrap(function (param1169) {
-          for (;;) switch (param1169.prev = param1169.next) {
+      var componentInstance42 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue15() {
+        var localValue45, localValue46, localValue47, localValue48;
+        return regeneratorRuntime.a().wrap(function (prevValue13) {
+          for (;;) switch (prevValue13.prev = prevValue13.next) {
             case 0:
-              if (local1160 = vm1157.nodeForm.configuration || {}, local1161 = vm1157.nodeForm.additionalInfo || {}, local1162 = local1161.deviceDataBinding || local1161.deviceOutputBinding || {}, local1163 = Array.isArray(local1160.dataUuids) ? local1160.dataUuids : local1160.dataUuid ? [local1160.dataUuid] : [], vm1157.devicePointForm = {
-                deviceUuid: local1160.deviceUuid || "",
-                dataUuid: vm1157.deviceDataMultiSelect ? "" : local1163[0] || "",
-                dataUuids: vm1157.deviceDataMultiSelect ? module_26.a(local1163) : [],
-                deviceName: local1162.deviceName || "",
-                dataName: local1162.dataName || "",
-                unit: local1162.unit || "",
-                dataPoints: Array.isArray(local1162.dataPoints) ? module_26.a(local1162.dataPoints) : []
-              }, vm1157.devicePointVisible = true, vm1157.outputDeviceTree.length) {
-                param1169.next = 9;
+              if (localValue45 = componentInstance42.nodeForm.configuration || {}, localValue46 = componentInstance42.nodeForm.additionalInfo || {}, localValue47 = localValue46.deviceDataBinding || localValue46.deviceOutputBinding || {}, localValue48 = Array.isArray(localValue45.dataUuids) ? localValue45.dataUuids : localValue45.dataUuid ? [localValue45.dataUuid] : [], componentInstance42.devicePointForm = {
+                deviceUuid: localValue45.deviceUuid || "",
+                dataUuid: componentInstance42.deviceDataMultiSelect ? "" : localValue48[0] || "",
+                dataUuids: componentInstance42.deviceDataMultiSelect ? toConsumableArray(localValue48) : [],
+                deviceName: localValue47.deviceName || "",
+                dataName: localValue47.dataName || "",
+                unit: localValue47.unit || "",
+                dataPoints: Array.isArray(localValue47.dataPoints) ? toConsumableArray(localValue47.dataPoints) : []
+              }, componentInstance42.devicePointVisible = true, componentInstance42.outputDeviceTree.length) {
+                prevValue13.next = 9;
                 break;
               }
-              return param1169.next = 9, vm1157.loadOutputDeviceTree();
+              return prevValue13.next = 9, componentInstance42.loadOutputDeviceTree();
             case 9:
-              if (!vm1157.devicePointForm.deviceUuid || vm1157.deviceOnlyBindingNode) {
-                param1169.next = 12;
+              if (!componentInstance42.devicePointForm.deviceUuid || componentInstance42.deviceOnlyBindingNode) {
+                prevValue13.next = 12;
                 break;
               }
-              return param1169.next = 12, vm1157.loadOutputDataPoints(vm1157.devicePointForm.deviceUuid);
+              return prevValue13.next = 12, componentInstance42.loadOutputDataPoints(componentInstance42.devicePointForm.deviceUuid);
             case 12:
             case "end":
-              return param1169.stop();
+              return prevValue13.stop();
           }
-        }, fn1159);
+        }, resolveValue15);
       }))();
     },
     loadOutputDeviceTree: function () {
-      var vm1171 = this;
-      return module_25.a(module_24.a().mark(function fn1173() {
-        var local1174, local1175;
-        return module_24.a().wrap(function (param1179) {
-          for (;;) switch (param1179.prev = param1179.next) {
+      var componentInstance43 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue16() {
+        var localValue49, localValue50;
+        return regeneratorRuntime.a().wrap(function (prevValue14) {
+          for (;;) switch (prevValue14.prev = prevValue14.next) {
             case 0:
-              return vm1171.deviceCatalogLoading = true, param1179.prev = 1, param1179.next = 4, module_30.j();
+              return componentInstance43.deviceCatalogLoading = true, prevValue14.prev = 1, prevValue14.next = 4, monitorApi.monitorTree();
             case 4:
-              local1174 = param1179.sent;
-              local1175 = local1174.data && local1174.data.code === 0 && local1174.data.list || [];
-              vm1171.outputDeviceTree = vm1171.prepareOutputDeviceTree(local1175);
+              localValue49 = prevValue14.sent;
+              localValue50 = localValue49.data && localValue49.data.code === 0 && localValue49.data.list || [];
+              componentInstance43.outputDeviceTree = componentInstance43.prepareOutputDeviceTree(localValue50);
             case 7:
-              return param1179.prev = 7, vm1171.deviceCatalogLoading = false, param1179.finish(7);
+              return prevValue14.prev = 7, componentInstance43.deviceCatalogLoading = false, prevValue14.finish(7);
             case 10:
             case "end":
-              return param1179.stop();
+              return prevValue14.stop();
           }
-        }, fn1173, null, [[1,, 7, 10]]);
+        }, resolveValue16, null, [[1,, 7, 10]]);
       }))();
     },
-    prepareOutputDeviceTree: function (param1181) {
-      var vm1182 = this;
-      return (param1181 || []).map(function (param1185) {
-        return module_23.a(module_23.a({}, param1185), {}, {
-          selectable: Boolean(param1185.value && param1185.value.type === 1),
-          children: vm1182.prepareOutputDeviceTree(param1185.children || [])
+    prepareOutputDeviceTree: function (valueAV) {
+      var componentInstance44 = this;
+      return (valueAV || []).map(function (item64) {
+        return extendsHelper(extendsHelper({}, item64), {}, {
+          selectable: Boolean(item64.value && item64.value.type === 1),
+          children: componentInstance44.prepareOutputDeviceTree(item64.children || [])
         });
       });
     },
-    findOutputDevice: function (param1187, param1188) {
-      var local1189,
-        local1190 = module_22.a(param1187 || []);
+    findOutputDevice: function (valueAW, valueAX) {
+      var localValue51,
+        computedValue7 = createForOfIteratorHelper(valueAW || []);
       try {
-        for (local1190.s(); !(local1189 = local1190.n()).done;) {
-          var local1191 = local1189.value;
-          if (local1191.key === param1188) return local1191;
-          var local1192 = this.findOutputDevice(local1191.children || [], param1188);
-          if (local1192) return local1192;
+        for (computedValue7.s(); !(localValue51 = computedValue7.n()).done;) {
+          var fieldValue = localValue51.value;
+          if (fieldValue.key === valueAX) return fieldValue;
+          var findOutputDeviceValue3 = this.findOutputDevice(fieldValue.children || [], valueAX);
+          if (findOutputDeviceValue3) return findOutputDeviceValue3;
         }
-      } catch (local1199) {
-        local1190.e(local1199);
+      } catch (localValue52) {
+        computedValue7.e(localValue52);
       } finally {
-        local1190.f();
+        computedValue7.f();
       }
       return null;
     },
-    selectOutputDevice: function (param1201) {
-      var vm1202 = this;
-      return module_25.a(module_24.a().mark(function fn1205() {
-        var local1206;
-        return module_24.a().wrap(function (param1209) {
-          for (;;) switch (param1209.prev = param1209.next) {
+    selectOutputDevice: function (valueAY) {
+      var componentInstance45 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue17() {
+        var localValue53;
+        return regeneratorRuntime.a().wrap(function (prevValue15) {
+          for (;;) switch (prevValue15.prev = prevValue15.next) {
             case 0:
-              if (local1206 = vm1202.findOutputDevice(vm1202.outputDeviceTree, param1201), vm1202.devicePointForm = {
-                deviceUuid: param1201 || "",
+              if (localValue53 = componentInstance45.findOutputDevice(componentInstance45.outputDeviceTree, valueAY), componentInstance45.devicePointForm = {
+                deviceUuid: valueAY || "",
                 dataUuid: "",
                 dataUuids: [],
-                deviceName: local1206 ? local1206.text : "",
+                deviceName: localValue53 ? localValue53.text : "",
                 dataName: "",
                 unit: "",
                 dataPoints: []
-              }, vm1202.outputDataPoints = [], !param1201 || vm1202.deviceOnlyBindingNode) {
-                param1209.next = 6;
+              }, componentInstance45.outputDataPoints = [], !valueAY || componentInstance45.deviceOnlyBindingNode) {
+                prevValue15.next = 6;
                 break;
               }
-              return param1209.next = 6, vm1202.loadOutputDataPoints(param1201);
+              return prevValue15.next = 6, componentInstance45.loadOutputDataPoints(valueAY);
             case 6:
             case "end":
-              return param1209.stop();
+              return prevValue15.stop();
           }
-        }, fn1205);
+        }, resolveValue17);
       }))();
     },
-    loadOutputDataPoints: function (param1211) {
-      var vm1212 = this;
-      return module_25.a(module_24.a().mark(function fn1215() {
-        var local1216, local1217, local1218, local1219, local1220, local1221;
-        return module_24.a().wrap(function (param1229) {
-          for (;;) switch (param1229.prev = param1229.next) {
+    loadOutputDataPoints: function (valueAZ) {
+      var componentInstance46 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue18() {
+        var localValue54, localValue55, localValue56, localValue57, localValue58, localValue59;
+        return regeneratorRuntime.a().wrap(function (prevValue16) {
+          for (;;) switch (prevValue16.prev = prevValue16.next) {
             case 0:
-              if (local1216 = vm1212.findOutputDevice(vm1212.outputDeviceTree, param1211)) {
-                param1229.next = 3;
+              if (localValue54 = componentInstance46.findOutputDevice(componentInstance46.outputDeviceTree, valueAZ)) {
+                prevValue16.next = 3;
                 break;
               }
-              return param1229.abrupt("return");
+              return prevValue16.abrupt("return");
             case 3:
-              return local1217 = vm1212.deviceDataMultiSelect ? module_26.a(vm1212.devicePointForm.dataUuids || []) : vm1212.devicePointForm.dataUuid ? [vm1212.devicePointForm.dataUuid] : [], vm1212.deviceCatalogLoading = true, param1229.prev = 5, local1218 = local1216.value || {}, param1229.next = 9, module_30.k({
-                uuid: param1211,
-                IsRemoveGW: Boolean(local1218.IsRemoteGw),
-                ProjectUuid: local1218.ProjectUUID || ""
+              return localValue55 = componentInstance46.deviceDataMultiSelect ? toConsumableArray(componentInstance46.devicePointForm.dataUuids || []) : componentInstance46.devicePointForm.dataUuid ? [componentInstance46.devicePointForm.dataUuid] : [], componentInstance46.deviceCatalogLoading = true, prevValue16.prev = 5, localValue56 = localValue54.value || {}, prevValue16.next = 9, monitorApi.k({
+                uuid: valueAZ,
+                IsRemoveGW: Boolean(localValue56.IsRemoteGw),
+                ProjectUuid: localValue56.ProjectUUID || ""
               });
             case 9:
-              local1219 = param1229.sent;
-              local1220 = local1219.data && local1219.data.code === 0 && local1219.data.realData || [];
-              vm1212.outputDataPoints = local1220.map(function (param1231) {
+              localValue57 = prevValue16.sent;
+              localValue58 = localValue57.data && localValue57.data.code === 0 && localValue57.data.realData || [];
+              componentInstance46.outputDataPoints = localValue58.map(function (item65) {
                 return {
-                  dataUuid: param1231.mduid,
-                  name: param1231.name,
-                  value: param1231.value,
-                  unit: param1231.unit || ""
+                  dataUuid: item65.mduid,
+                  name: item65.name,
+                  value: item65.value,
+                  unit: item65.unit || ""
                 };
               });
-              local1221 = vm1212.outputDataPoints.filter(function (param1233) {
-                return local1217.includes(param1233.dataUuid);
+              localValue59 = componentInstance46.outputDataPoints.filter(function (item66) {
+                return localValue55.includes(item66.dataUuid);
               });
-              vm1212.devicePointForm = module_23.a(module_23.a({}, vm1212.devicePointForm), {}, {
-                deviceName: local1216.text,
-                dataUuid: vm1212.deviceDataMultiSelect ? "" : local1221[0] ? local1221[0].dataUuid : "",
-                dataUuids: vm1212.deviceDataMultiSelect ? local1221.map(function (param1235) {
-                  return param1235.dataUuid;
+              componentInstance46.devicePointForm = extendsHelper(extendsHelper({}, componentInstance46.devicePointForm), {}, {
+                deviceName: localValue54.text,
+                dataUuid: componentInstance46.deviceDataMultiSelect ? "" : localValue59[0] ? localValue59[0].dataUuid : "",
+                dataUuids: componentInstance46.deviceDataMultiSelect ? localValue59.map(function (item67) {
+                  return item67.dataUuid;
                 }) : [],
-                dataName: local1221[0] ? local1221[0].name : "",
-                unit: local1221[0] ? local1221[0].unit : "",
-                dataPoints: local1221.map(function (param1237) {
+                dataName: localValue59[0] ? localValue59[0].name : "",
+                unit: localValue59[0] ? localValue59[0].unit : "",
+                dataPoints: localValue59.map(function (item68) {
                   return {
-                    dataUuid: param1237.dataUuid,
-                    dataName: param1237.name,
-                    unit: param1237.unit
+                    dataUuid: item68.dataUuid,
+                    dataName: item68.name,
+                    unit: item68.unit
                   };
                 })
               });
             case 14:
-              return param1229.prev = 14, vm1212.deviceCatalogLoading = false, param1229.finish(14);
+              return prevValue16.prev = 14, componentInstance46.deviceCatalogLoading = false, prevValue16.finish(14);
             case 17:
             case "end":
-              return param1229.stop();
+              return prevValue16.stop();
           }
-        }, fn1215, null, [[5,, 14, 17]]);
+        }, resolveValue18, null, [[5,, 14, 17]]);
       }))();
     },
-    selectOutputPoint: function (param1239) {
-      var local1240 = this.deviceDataMultiSelect ? Array.isArray(param1239) ? param1239 : [] : param1239 ? [param1239] : [],
-        local1241 = this.outputDataPoints.filter(function (param1245) {
-          return local1240.includes(param1245.dataUuid);
+    selectOutputPoint: function (valueBA) {
+      var selectedValue74 = this.deviceDataMultiSelect ? Array.isArray(valueBA) ? valueBA : [] : valueBA ? [valueBA] : [],
+        derivedList7 = this.outputDataPoints.filter(function (item69) {
+          return selectedValue74.includes(item69.dataUuid);
         });
-      this.devicePointForm = module_23.a(module_23.a({}, this.devicePointForm), {}, {
-        dataUuid: this.deviceDataMultiSelect ? "" : local1240[0] || "",
-        dataUuids: this.deviceDataMultiSelect ? local1240 : [],
-        dataName: local1241[0] ? local1241[0].name : "",
-        unit: local1241[0] ? local1241[0].unit : "",
-        dataPoints: local1241.map(function (param1247) {
+      this.devicePointForm = extendsHelper(extendsHelper({}, this.devicePointForm), {}, {
+        dataUuid: this.deviceDataMultiSelect ? "" : selectedValue74[0] || "",
+        dataUuids: this.deviceDataMultiSelect ? selectedValue74 : [],
+        dataName: derivedList7[0] ? derivedList7[0].name : "",
+        unit: derivedList7[0] ? derivedList7[0].unit : "",
+        dataPoints: derivedList7.map(function (item70) {
           return {
-            dataUuid: param1247.dataUuid,
-            dataName: param1247.name,
-            unit: param1247.unit
+            dataUuid: item70.dataUuid,
+            dataName: item70.name,
+            unit: item70.unit
           };
         })
       });
     },
     confirmDevicePoint: function () {
-      var local1249 = this.devicePointForm,
-        local1250 = this.deviceDataMultiSelect ? local1249.dataUuids || [] : local1249.dataUuid ? [local1249.dataUuid] : [];
-      if (!local1249.deviceUuid || !this.deviceOnlyBindingNode && !local1250.length) return this.$message.warning(this.$t(this.deviceOnlyBindingNode ? "FlowManager.deviceRequired" : "FlowManager.dataPointRequired"));
-      this.$set(this.nodeForm.configuration, "deviceUuid", local1249.deviceUuid);
-      this.deviceOnlyBindingNode ? (this.$delete(this.nodeForm.configuration, "dataUuid"), this.$delete(this.nodeForm.configuration, "dataUuids")) : this.deviceDataMultiSelect ? (this.$set(this.nodeForm.configuration, "dataUuids", module_26.a(local1250)), this.$delete(this.nodeForm.configuration, "dataUuid")) : (this.$set(this.nodeForm.configuration, "dataUuid", local1250[0]), this.$delete(this.nodeForm.configuration, "dataUuids"));
+      var devicePointFormValue = this.devicePointForm,
+        selectedValue75 = this.deviceDataMultiSelect ? devicePointFormValue.dataUuids || [] : devicePointFormValue.dataUuid ? [devicePointFormValue.dataUuid] : [];
+      if (!devicePointFormValue.deviceUuid || !this.deviceOnlyBindingNode && !selectedValue75.length) return this.$message.warning(this.$t(this.deviceOnlyBindingNode ? "FlowManager.deviceRequired" : "FlowManager.dataPointRequired"));
+      this.$set(this.nodeForm.configuration, "deviceUuid", devicePointFormValue.deviceUuid);
+      this.deviceOnlyBindingNode ? (this.$delete(this.nodeForm.configuration, "dataUuid"), this.$delete(this.nodeForm.configuration, "dataUuids")) : this.deviceDataMultiSelect ? (this.$set(this.nodeForm.configuration, "dataUuids", toConsumableArray(selectedValue75)), this.$delete(this.nodeForm.configuration, "dataUuid")) : (this.$set(this.nodeForm.configuration, "dataUuid", selectedValue75[0]), this.$delete(this.nodeForm.configuration, "dataUuids"));
       this.nodeForm.additionalInfo || this.$set(this.nodeForm, "additionalInfo", {});
       this.$set(this.nodeForm.additionalInfo, "deviceDataBinding", {
-        deviceName: local1249.deviceName,
-        dataName: local1249.dataName,
-        unit: local1249.unit,
-        dataPoints: local1249.dataPoints || []
+        deviceName: devicePointFormValue.deviceName,
+        dataName: devicePointFormValue.dataName,
+        unit: devicePointFormValue.unit,
+        dataPoints: devicePointFormValue.dataPoints || []
       });
       this.nodeForm.additionalInfo.deviceOutputBinding && this.$delete(this.nodeForm.additionalInfo, "deviceOutputBinding");
       this.applyNodeForm();
       this.devicePointVisible = false;
     },
     deleteSelected: function () {
-      var local1253 = this.getGraphSelectedCell("node") || this.selectedNode;
-      local1253 && this.graph && this.graph.getCellById(local1253.id) && (this.graph.removeNode(local1253), this.clearGraphSelection());
+      var selectedValue76 = this.getGraphSelectedCell("node") || this.selectedNode;
+      selectedValue76 && this.graph && this.graph.getCellById(selectedValue76.id) && (this.graph.removeNode(selectedValue76), this.clearGraphSelection());
     },
     buildDSL: function () {
-      var local1255 = this.graph.getNodes(),
-        local1256 = this.current.FlowUuid || "draft-".concat(Date.now()),
-        local1257 = local1255.filter(function (param1269) {
-          return "ec" !== (param1269.getData() || {}).componentKind;
-        }).map(function (param1271) {
-          var local1272 = param1271.getData(),
-            local1273 = param1271.position();
+      var getNodesValue = this.graph.getNodes(),
+        selectedValue77 = this.current.FlowUuid || "draft-".concat(Date.now()),
+        derivedList8 = getNodesValue.filter(function (item71) {
+          return "ec" !== (item71.getData() || {}).componentKind;
+        }).map(function (item72) {
+          var getDataValue5 = item72.getData(),
+            positionValue = item72.position();
           return {
-            id: param1271.id,
-            type: local1272.type,
-            name: local1272.name,
+            id: item72.id,
+            type: getDataValue5.type,
+            name: getDataValue5.name,
             debugMode: true,
-            configuration: local1272.configuration,
-            additionalInfo: module_23.a(module_23.a({}, local1272.additionalInfo || {}), {}, {
-              layoutX: local1273.x,
-              layoutY: local1273.y
+            configuration: getDataValue5.configuration,
+            additionalInfo: extendsHelper(extendsHelper({}, getDataValue5.additionalInfo || {}), {}, {
+              layoutX: positionValue.x,
+              layoutY: positionValue.y
             })
           };
         }),
-        instance1258 = new Set(local1255.filter(function (param1277) {
-          return "ec" === (param1277.getData() || {}).componentKind;
-        }).map(function (param1279) {
-          return param1279.id;
+        valueSet2 = new Set(getNodesValue.filter(function (item73) {
+          return "ec" === (item73.getData() || {}).componentKind;
+        }).map(function (item74) {
+          return item74.id;
         })),
-        local1259 = this.graph.getEdges(),
-        local1260 = local1259.filter(function (param1281) {
-          return !instance1258.has(param1281.getSourceCellId()) && !instance1258.has(param1281.getTargetCellId());
-        }).map(function (param1283) {
+        getEdgesValue = this.graph.getEdges(),
+        derivedList9 = getEdgesValue.filter(function (item75) {
+          return !valueSet2.has(item75.getSourceCellId()) && !valueSet2.has(item75.getTargetCellId());
+        }).map(function (item76) {
           return {
-            fromId: param1283.getSourceCellId(),
-            toId: param1283.getTargetCellId(),
-            type: (param1283.getData() || {}).relation || "Success"
+            fromId: item76.getSourceCellId(),
+            toId: item76.getTargetCellId(),
+            type: (item76.getData() || {}).relation || "Success"
           };
         }),
-        local1261 = local1255.filter(function (param1285) {
-          return instance1258.has(param1285.id);
-        }).map(function (param1287) {
-          var local1288 = param1287.getData(),
-            local1289 = param1287.position(),
-            local1290 = local1259.filter(function (param1299) {
-              return param1299.getSourceCellId() === param1287.id;
+        derivedList10 = getNodesValue.filter(function (item77) {
+          return valueSet2.has(item77.id);
+        }).map(function (item78) {
+          var getDataValue6 = item78.getData(),
+            positionValue2 = item78.position(),
+            derivedList11 = getEdgesValue.filter(function (item79) {
+              return item79.getSourceCellId() === item78.id;
             }),
-            local1291 = (local1288.routers || []).map(function (param1301) {
-              return JSON.parse(JSON.stringify(param1301));
+            derivedList12 = (getDataValue6.routers || []).map(function (item80) {
+              return JSON.parse(JSON.stringify(item80));
             });
-          !local1291.length && local1288.routerForm && Array.isArray(local1288.routerForm.defaultValue) && (local1291 = JSON.parse(JSON.stringify(local1288.routerForm.defaultValue)));
-          local1291.length || (local1291 = [{
-            id: "".concat(param1287.id, "-router"),
+          !derivedList12.length && getDataValue6.routerForm && Array.isArray(getDataValue6.routerForm.defaultValue) && (derivedList12 = JSON.parse(JSON.stringify(getDataValue6.routerForm.defaultValue)));
+          derivedList12.length || (derivedList12 = [{
+            id: "".concat(item78.id, "-router"),
             params: [],
             from: {
-              path: local1288.routerForm && local1288.routerForm.hide ? "*" : "",
+              path: getDataValue6.routerForm && getDataValue6.routerForm.hide ? "*" : "",
               configuration: {},
               processors: []
             },
@@ -3211,93 +3204,93 @@ export default {
               processors: []
             }
           }]);
-          "endpoint/http" !== local1288.type || Array.isArray(local1291[0].params) && local1291[0].params.length || (local1291[0].params = ["POST"]);
-          "endpoint/schedule" === local1288.type && (!Array.isArray(local1291[0].params) || local1291[0].params.length < 2) && (local1291[0].params = ["", ""]);
-          var instance1292 = new Set();
-          return local1290.forEach(function (param1303, param1304) {
-            var local1305 = param1303.getData() || {},
-              local1306 = local1305.routerId || (local1291.some(function (param1315) {
-                return param1315 && param1315.id === local1305.relation;
-              }) ? local1305.relation : ""),
-              local1307 = local1291.find(function (param1317) {
-                return param1317 && param1317.id === local1306;
-              }) || local1291[param1304] || JSON.parse(JSON.stringify(local1291[0]));
-            local1307.id = local1307.id || "".concat(param1287.id, "-router-").concat(param1304 + 1);
-            local1307.from = local1307.from || {
+          "endpoint/http" !== getDataValue6.type || Array.isArray(derivedList12[0].params) && derivedList12[0].params.length || (derivedList12[0].params = ["POST"]);
+          "endpoint/schedule" === getDataValue6.type && (!Array.isArray(derivedList12[0].params) || derivedList12[0].params.length < 2) && (derivedList12[0].params = ["", ""]);
+          var valueSet3 = new Set();
+          return derivedList11.forEach(function (item81, itemIndex4) {
+            var selectedValue78 = item81.getData() || {},
+              selectedValue79 = selectedValue78.routerId || (derivedList12.some(function (item82) {
+                return item82 && item82.id === selectedValue78.relation;
+              }) ? selectedValue78.relation : ""),
+              selectedValue80 = derivedList12.find(function (item83) {
+                return item83 && item83.id === selectedValue79;
+              }) || derivedList12[itemIndex4] || JSON.parse(JSON.stringify(derivedList12[0]));
+            selectedValue80.id = selectedValue80.id || "".concat(item78.id, "-router-").concat(itemIndex4 + 1);
+            selectedValue80.from = selectedValue80.from || {
               path: "",
               configuration: {},
               processors: []
             };
-            local1307.to = local1307.to || {
+            selectedValue80.to = selectedValue80.to || {
               configuration: {},
               processors: []
             };
-            "endpoint/mcpServer" === local1288.type && (local1307.params = Array.isArray(local1307.params) ? local1307.params : [], local1307.params[0] || (local1307.params[0] = local1307.from.desc || local1307.from.configuration && local1307.from.configuration.description || ""), local1307.params[1] || (local1307.params[1] = local1307.from.inputSchema || ""), delete local1307.from.desc, delete local1307.from.inputSchema);
-            local1307.to.path = "".concat(local1256, ":").concat(param1303.getTargetCellId());
-            var local1308 = local1291.findIndex(function (param1319) {
-              return param1319 && param1319.id === local1307.id;
+            "endpoint/mcpServer" === getDataValue6.type && (selectedValue80.params = Array.isArray(selectedValue80.params) ? selectedValue80.params : [], selectedValue80.params[0] || (selectedValue80.params[0] = selectedValue80.from.desc || selectedValue80.from.configuration && selectedValue80.from.configuration.description || ""), selectedValue80.params[1] || (selectedValue80.params[1] = selectedValue80.from.inputSchema || ""), delete selectedValue80.from.desc, delete selectedValue80.from.inputSchema);
+            selectedValue80.to.path = "".concat(selectedValue77, ":").concat(item81.getTargetCellId());
+            var findIndexValue = derivedList12.findIndex(function (item84) {
+              return item84 && item84.id === selectedValue80.id;
             });
-            local1308 >= 0 ? local1291[local1308] = local1307 : local1291.push(local1307);
-            instance1292.add(local1307.id);
-          }), local1291 = local1291.filter(function (param1321) {
-            if (instance1292.has(param1321 && param1321.id)) return true;
-            var local1322 = param1321 && param1321.to && (param1321.to.path || param1321.to.to);
-            return Boolean(local1322 && !/^node:/.test(local1322) && !String(local1322).startsWith("".concat(local1256, ":")));
+            findIndexValue >= 0 ? derivedList12[findIndexValue] = selectedValue80 : derivedList12.push(selectedValue80);
+            valueSet3.add(selectedValue80.id);
+          }), derivedList12 = derivedList12.filter(function (item85) {
+            if (valueSet3.has(item85 && item85.id)) return true;
+            var selectedValue81 = item85 && item85.to && (item85.to.path || item85.to.to);
+            return Boolean(selectedValue81 && !/^node:/.test(selectedValue81) && !String(selectedValue81).startsWith("".concat(selectedValue77, ":")));
           }), {
-            id: param1287.id,
-            type: local1288.type,
-            name: local1288.name,
+            id: item78.id,
+            type: getDataValue6.type,
+            name: getDataValue6.name,
             debugMode: true,
-            configuration: local1288.configuration,
-            additionalInfo: module_23.a(module_23.a({}, local1288.additionalInfo || {}), {}, {
-              layoutX: local1289.x,
-              layoutY: local1289.y
+            configuration: getDataValue6.configuration,
+            additionalInfo: extendsHelper(extendsHelper({}, getDataValue6.additionalInfo || {}), {}, {
+              layoutX: positionValue2.x,
+              layoutY: positionValue2.y
             }),
             processors: [],
-            routers: local1291
+            routers: derivedList12
           };
         });
       return JSON.stringify({
         ruleChain: {
-          id: local1256,
+          id: selectedValue77,
           name: this.current.Name,
           root: true
         },
         metadata: {
-          nodes: local1257,
-          connections: local1260,
-          endpoints: local1261
+          nodes: derivedList8,
+          connections: derivedList9,
+          endpoints: derivedList10
         }
       }, null, 2);
     },
-    loadDSL: function (param1325) {
-      var vm1326 = this;
-      if (this.clearDebugPlayback(), this.graph.clearCells(), param1325) try {
-        var local1327 = JSON.parse(param1325);
-        (local1327.metadata.nodes || []).forEach(function (param1331, param1332) {
-          return vm1326.addNode(param1331.type, param1331.name, param1331.configuration || {}, null != param1331.x ? param1331.x : param1331.additionalInfo && null != param1331.additionalInfo.layoutX ? param1331.additionalInfo.layoutX : 180 + 220 * param1332, null != param1331.y ? param1331.y : param1331.additionalInfo && null != param1331.additionalInfo.layoutY ? param1331.additionalInfo.layoutY : 180, param1331.id, null, param1331.additionalInfo);
+    loadDSL: function (valueBB) {
+      var componentInstance47 = this;
+      if (this.clearDebugPlayback(), this.graph.clearCells(), valueBB) try {
+        var parsedData = JSON.parse(valueBB);
+        (parsedData.metadata.nodes || []).forEach(function (item86, itemIndex5) {
+          return componentInstance47.addNode(item86.type, item86.name, item86.configuration || {}, null != item86.x ? item86.x : item86.additionalInfo && null != item86.additionalInfo.layoutX ? item86.additionalInfo.layoutX : 180 + 220 * itemIndex5, null != item86.y ? item86.y : item86.additionalInfo && null != item86.additionalInfo.layoutY ? item86.additionalInfo.layoutY : 180, item86.id, null, item86.additionalInfo);
         });
-        (local1327.metadata.endpoints || []).forEach(function (param1335, param1336) {
-          return vm1326.addNode(param1335.type, param1335.name, param1335.configuration || {}, null != param1335.x ? param1335.x : param1335.additionalInfo && null != param1335.additionalInfo.layoutX ? param1335.additionalInfo.layoutX : 80, null != param1335.y ? param1335.y : param1335.additionalInfo && null != param1335.additionalInfo.layoutY ? param1335.additionalInfo.layoutY : 120 + 90 * param1336, param1335.id, module_23.a(module_23.a({}, vm1326.components.find(function (param1339) {
-            return param1339.type === param1335.type;
+        (parsedData.metadata.endpoints || []).forEach(function (item87, itemIndex6) {
+          return componentInstance47.addNode(item87.type, item87.name, item87.configuration || {}, null != item87.x ? item87.x : item87.additionalInfo && null != item87.additionalInfo.layoutX ? item87.additionalInfo.layoutX : 80, null != item87.y ? item87.y : item87.additionalInfo && null != item87.additionalInfo.layoutY ? item87.additionalInfo.layoutY : 120 + 90 * itemIndex6, item87.id, extendsHelper(extendsHelper({}, componentInstance47.components.find(function (item88) {
+            return item88.type === item87.type;
           }) || {}), {}, {
             componentKind: "ec",
-            routers: param1335.routers || []
-          }), param1335.additionalInfo);
+            routers: item87.routers || []
+          }), item87.additionalInfo);
         });
-        (local1327.metadata.connections || []).forEach(function (param1341) {
-          var local1342 = param1341.type || "Success",
-            local1343 = vm1326.graph.addEdge({
+        (parsedData.metadata.connections || []).forEach(function (item89) {
+          var selectedValue82 = item89.type || "Success",
+            addEdgeValue2 = componentInstance47.graph.addEdge({
               source: {
-                cell: param1341.fromId,
+                cell: item89.fromId,
                 port: "out"
               },
               target: {
-                cell: param1341.toId,
+                cell: item89.toId,
                 port: "in"
               },
               data: {
-                relation: local1342
+                relation: selectedValue82
               },
               attrs: {
                 line: {
@@ -3311,30 +3304,30 @@ export default {
                 }
               }
             });
-          vm1326.updateEdgeLabel(local1343, local1342);
+          componentInstance47.updateEdgeLabel(addEdgeValue2, selectedValue82);
         });
-        (local1327.metadata.endpoints || []).forEach(function (param1347) {
-          return (param1347.routers || []).forEach(function (param1349) {
-            var local1350 = param1349.to && (param1349.to.path || param1349.to.to) || "",
-              local1351 = local1350.match(/^node:(.+)$/),
-              local1352 = local1351 ? local1351[1] : local1350.includes(":") ? local1350.split(":").pop() : "";
-            local1352 && vm1326.graph.getCellById(local1352) && vm1326.graph.addEdge({
+        (parsedData.metadata.endpoints || []).forEach(function (item90) {
+          return (item90.routers || []).forEach(function (item91) {
+            var selectedValue83 = item91.to && (item91.to.path || item91.to.to) || "",
+              matchValue = selectedValue83.match(/^node:(.+)$/),
+              selectedValue84 = matchValue ? matchValue[1] : selectedValue83.includes(":") ? selectedValue83.split(":").pop() : "";
+            selectedValue84 && componentInstance47.graph.getCellById(selectedValue84) && componentInstance47.graph.addEdge({
               source: {
-                cell: param1347.id,
+                cell: item90.id,
                 port: "out"
               },
               target: {
-                cell: local1352,
+                cell: selectedValue84,
                 port: "in"
               },
               data: {
-                relation: param1349.id || "",
-                routerId: param1349.id || ""
+                relation: item91.id || "",
+                routerId: item91.id || ""
               },
               labels: [{
                 attrs: {
                   label: {
-                    text: vm1326.endpointRouterLabel(param1349, param1347.type),
+                    text: componentInstance47.endpointRouterLabel(item91, item90.type),
                     fill: "#0759a5"
                   },
                   body: {
@@ -3359,174 +3352,174 @@ export default {
             });
           });
         });
-      } catch (local1357) {
+      } catch (localValue60) {
         this.$message.error(this.$t("FlowManager.parseFailed"));
       }
     },
     saveCurrent: function () {
-      var local1359 = arguments,
-        vm1360 = this;
-      return module_25.a(module_24.a().mark(function fn1363() {
-        var local1364, local1365, local1366, local1367;
-        return module_24.a().wrap(function (param1373) {
-          for (;;) switch (param1373.prev = param1373.next) {
+      var localValue61 = arguments,
+        componentInstance48 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue19() {
+        var localValue62, localValue63, localValue64, localValue65;
+        return regeneratorRuntime.a().wrap(function (prevValue17) {
+          for (;;) switch (prevValue17.prev = prevValue17.next) {
             case 0:
-              if (local1364 = local1359.length > 0 && void 0 !== local1359[0] ? local1359[0] : {}, vm1360.current) {
-                param1373.next = 3;
+              if (localValue62 = localValue61.length > 0 && void 0 !== localValue61[0] ? localValue61[0] : {}, componentInstance48.current) {
+                prevValue17.next = 3;
                 break;
               }
-              return param1373.abrupt("return", vm1360.newFlow());
+              return prevValue17.abrupt("return", componentInstance48.newFlow());
             case 3:
-              return local1365 = false !== local1364.notifyDraft, vm1360.saving = true, param1373.prev = 5, param1373.next = 8, module_29.g(module_23.a(module_23.a({}, vm1360.current), {}, {
-                DraftJSON: vm1360.buildDSL()
+              return localValue63 = false !== localValue62.notifyDraft, componentInstance48.saving = true, prevValue17.prev = 5, prevValue17.next = 8, flowApi.flowSave(extendsHelper(extendsHelper({}, componentInstance48.current), {}, {
+                DraftJSON: componentInstance48.buildDSL()
               }));
             case 8:
-              if ((local1366 = param1373.sent).data.code !== 0) {
-                param1373.next = 15;
+              if ((localValue64 = prevValue17.sent).data.code !== 0) {
+                prevValue17.next = 15;
                 break;
               }
-              return vm1360.current = local1366.data.data, local1365 && vm1360.$message.success(vm1360.$t("FlowManager.saveDraftSuccess")), param1373.next = 14, vm1360.refresh();
+              return componentInstance48.current = localValue64.data.data, localValue63 && componentInstance48.$message.success(componentInstance48.$t("FlowManager.saveDraftSuccess")), prevValue17.next = 14, componentInstance48.refresh();
             case 14:
-              return param1373.abrupt("return", true);
+              return prevValue17.abrupt("return", true);
             case 15:
-              return vm1360.$message.error(local1366.data.msg || vm1360.$t("FlowManager.requestFailed")), param1373.abrupt("return", false);
+              return componentInstance48.$message.error(localValue64.data.msg || componentInstance48.$t("FlowManager.requestFailed")), prevValue17.abrupt("return", false);
             case 19:
-              return param1373.prev = 19, param1373.t0 = param1373.catch(5), local1367 = param1373.t0.response && param1373.t0.response.data, vm1360.$message.error(local1367 && local1367.msg || param1373.t0.message || vm1360.$t("FlowManager.requestFailed")), param1373.abrupt("return", false);
+              return prevValue17.prev = 19, prevValue17.t0 = prevValue17.catch(5), localValue65 = prevValue17.t0.response && prevValue17.t0.response.data, componentInstance48.$message.error(localValue65 && localValue65.msg || prevValue17.t0.message || componentInstance48.$t("FlowManager.requestFailed")), prevValue17.abrupt("return", false);
             case 24:
-              return param1373.prev = 24, vm1360.saving = false, param1373.finish(24);
+              return prevValue17.prev = 24, componentInstance48.saving = false, prevValue17.finish(24);
             case 27:
             case "end":
-              return param1373.stop();
+              return prevValue17.stop();
           }
-        }, fn1363, null, [[5, 19, 24, 27]]);
+        }, resolveValue19, null, [[5, 19, 24, 27]]);
       }))();
     },
     validateCurrent: function () {
-      var vm1375 = this;
-      return module_25.a(module_24.a().mark(function fn1377() {
-        var local1378, local1379;
-        return module_24.a().wrap(function (param1383) {
-          for (;;) switch (param1383.prev = param1383.next) {
+      var componentInstance49 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue20() {
+        var localValue66, localValue67;
+        return regeneratorRuntime.a().wrap(function (prevValue18) {
+          for (;;) switch (prevValue18.prev = prevValue18.next) {
             case 0:
-              if (vm1375.validateRequiredFields()) {
-                param1383.next = 2;
+              if (componentInstance49.validateRequiredFields()) {
+                prevValue18.next = 2;
                 break;
               }
-              return param1383.abrupt("return");
+              return prevValue18.abrupt("return");
             case 2:
-              return param1383.prev = 2, param1383.next = 5, module_29.i(vm1375.current.FlowUuid, vm1375.buildDSL());
+              return prevValue18.prev = 2, prevValue18.next = 5, flowApi.flowValidate(componentInstance49.current.FlowUuid, componentInstance49.buildDSL());
             case 5:
-              (local1378 = param1383.sent).data.code === 0 ? vm1375.$message.success(vm1375.$t("FlowManager.validateSuccess")) : vm1375.$message.error(local1378.data.msg || vm1375.$t("FlowManager.requestFailed"));
-              param1383.next = 13;
+              (localValue66 = prevValue18.sent).data.code === 0 ? componentInstance49.$message.success(componentInstance49.$t("FlowManager.validateSuccess")) : componentInstance49.$message.error(localValue66.data.msg || componentInstance49.$t("FlowManager.requestFailed"));
+              prevValue18.next = 13;
               break;
             case 9:
-              param1383.prev = 9;
-              param1383.t0 = param1383.catch(2);
-              local1379 = param1383.t0.response && param1383.t0.response.data;
-              vm1375.$message.error(local1379 && local1379.msg || param1383.t0.message || vm1375.$t("FlowManager.requestFailed"));
+              prevValue18.prev = 9;
+              prevValue18.t0 = prevValue18.catch(2);
+              localValue67 = prevValue18.t0.response && prevValue18.t0.response.data;
+              componentInstance49.$message.error(localValue67 && localValue67.msg || prevValue18.t0.message || componentInstance49.$t("FlowManager.requestFailed"));
             case 13:
             case "end":
-              return param1383.stop();
+              return prevValue18.stop();
           }
-        }, fn1377, null, [[2, 9]]);
+        }, resolveValue20, null, [[2, 9]]);
       }))();
     },
     publishCurrent: function () {
-      var vm1385 = this;
-      return module_25.a(module_24.a().mark(function fn1387() {
-        var local1388, local1389;
-        return module_24.a().wrap(function (param1393) {
-          for (;;) switch (param1393.prev = param1393.next) {
+      var componentInstance50 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue21() {
+        var localValue68, localValue69;
+        return regeneratorRuntime.a().wrap(function (prevValue19) {
+          for (;;) switch (prevValue19.prev = prevValue19.next) {
             case 0:
-              if (vm1385.validateRequiredFields()) {
-                param1393.next = 2;
+              if (componentInstance50.validateRequiredFields()) {
+                prevValue19.next = 2;
                 break;
               }
-              return param1393.abrupt("return");
+              return prevValue19.abrupt("return");
             case 2:
-              return param1393.next = 4, vm1385.saveCurrent({
+              return prevValue19.next = 4, componentInstance50.saveCurrent({
                 notifyDraft: false
               });
             case 4:
-              if (param1393.sent) {
-                param1393.next = 6;
+              if (prevValue19.sent) {
+                prevValue19.next = 6;
                 break;
               }
-              return param1393.abrupt("return");
+              return prevValue19.abrupt("return");
             case 6:
-              return param1393.prev = 6, param1393.next = 9, module_29.f(vm1385.current.FlowUuid);
+              return prevValue19.prev = 6, prevValue19.next = 9, flowApi.flowPublish(componentInstance50.current.FlowUuid);
             case 9:
-              (local1388 = param1393.sent).data.code === 0 ? (vm1385.current = local1388.data.data, vm1385.$message.success(vm1385.$t("FlowManager.publishSuccess")), vm1385.refresh()) : vm1385.$message.error(local1388.data.msg || vm1385.$t("FlowManager.requestFailed"));
-              param1393.next = 17;
+              (localValue68 = prevValue19.sent).data.code === 0 ? (componentInstance50.current = localValue68.data.data, componentInstance50.$message.success(componentInstance50.$t("FlowManager.publishSuccess")), componentInstance50.refresh()) : componentInstance50.$message.error(localValue68.data.msg || componentInstance50.$t("FlowManager.requestFailed"));
+              prevValue19.next = 17;
               break;
             case 13:
-              param1393.prev = 13;
-              param1393.t0 = param1393.catch(6);
-              local1389 = param1393.t0.response && param1393.t0.response.data;
-              vm1385.$message.error(local1389 && local1389.msg || param1393.t0.message || vm1385.$t("FlowManager.requestFailed"));
+              prevValue19.prev = 13;
+              prevValue19.t0 = prevValue19.catch(6);
+              localValue69 = prevValue19.t0.response && prevValue19.t0.response.data;
+              componentInstance50.$message.error(localValue69 && localValue69.msg || prevValue19.t0.message || componentInstance50.$t("FlowManager.requestFailed"));
             case 17:
             case "end":
-              return param1393.stop();
+              return prevValue19.stop();
           }
-        }, fn1387, null, [[6, 13]]);
+        }, resolveValue21, null, [[6, 13]]);
       }))();
     },
     stopCurrent: function () {
-      var vm1395 = this;
-      return module_25.a(module_24.a().mark(function fn1397() {
-        return module_24.a().wrap(function (param1399) {
-          for (;;) switch (param1399.prev = param1399.next) {
+      var componentInstance51 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue22() {
+        return regeneratorRuntime.a().wrap(function (prevValue20) {
+          for (;;) switch (prevValue20.prev = prevValue20.next) {
             case 0:
-              return param1399.next = 2, module_29.b(vm1395.current.FlowUuid);
+              return prevValue20.next = 2, flowApi.flowDisable(componentInstance51.current.FlowUuid);
             case 2:
-              param1399.sent.data.code === 0 && (vm1395.current.Status = 0, vm1395.$message.success(vm1395.$t("FlowManager.disableSuccess")), vm1395.refresh());
+              prevValue20.sent.data.code === 0 && (componentInstance51.current.Status = 0, componentInstance51.$message.success(componentInstance51.$t("FlowManager.disableSuccess")), componentInstance51.refresh());
             case 4:
             case "end":
-              return param1399.stop();
+              return prevValue20.stop();
           }
-        }, fn1397);
+        }, resolveValue22);
       }))();
     },
-    stopFlow: function (param1401) {
-      var vm1402 = this;
-      return module_25.a(module_24.a().mark(function fn1405() {
-        return module_24.a().wrap(function (param1407) {
-          for (;;) switch (param1407.prev = param1407.next) {
+    stopFlow: function (flowUuidValue4) {
+      var componentInstance52 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue23() {
+        return regeneratorRuntime.a().wrap(function (prevValue21) {
+          for (;;) switch (prevValue21.prev = prevValue21.next) {
             case 0:
-              return param1407.next = 2, module_29.b(param1401.FlowUuid);
+              return prevValue21.next = 2, flowApi.flowDisable(flowUuidValue4.FlowUuid);
             case 2:
-              param1407.sent.data.code === 0 && (param1401.Status = 0, vm1402.$message.success(vm1402.$t("FlowManager.disableSuccess")), vm1402.refresh());
+              prevValue21.sent.data.code === 0 && (flowUuidValue4.Status = 0, componentInstance52.$message.success(componentInstance52.$t("FlowManager.disableSuccess")), componentInstance52.refresh());
             case 4:
             case "end":
-              return param1407.stop();
+              return prevValue21.stop();
           }
-        }, fn1405);
+        }, resolveValue23);
       }))();
     },
-    removeFlow: function (param1409) {
-      var vm1410 = this;
-      return module_25.a(module_24.a().mark(function fn1413() {
-        return module_24.a().wrap(function (param1415) {
-          for (;;) switch (param1415.prev = param1415.next) {
+    removeFlow: function (flowUuidValue5) {
+      var componentInstance53 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue24() {
+        return regeneratorRuntime.a().wrap(function (prevValue22) {
+          for (;;) switch (prevValue22.prev = prevValue22.next) {
             case 0:
-              return param1415.next = 2, module_29.a(param1409.FlowUuid);
+              return prevValue22.next = 2, flowApi.flowDelete(flowUuidValue5.FlowUuid);
             case 2:
-              param1415.sent.data.code === 0 && (vm1410.current && vm1410.current.FlowUuid === param1409.FlowUuid && (vm1410.current = null, vm1410.graph.clearCells()), vm1410.refresh());
+              prevValue22.sent.data.code === 0 && (componentInstance53.current && componentInstance53.current.FlowUuid === flowUuidValue5.FlowUuid && (componentInstance53.current = null, componentInstance53.graph.clearCells()), componentInstance53.refresh());
             case 4:
             case "end":
-              return param1415.stop();
+              return prevValue22.stop();
           }
-        }, fn1413);
+        }, resolveValue24);
       }))();
     },
-    componentLabel: function (param1417) {
-      var local1418 = module_33.a(this.$i18n.locale, param1417.type);
-      if (local1418) return local1418;
-      if (param1417.labelCn) return module_32.b(this.$i18n.locale, param1417.labelCn, param1417.label);
-      var local1419 = "FlowManager.components.".concat(param1417.type),
-        local1420 = this.$t(local1419);
-      if (local1420 !== local1419) return local1420;
-      var record1421 = {
+    componentLabel: function (recordF) {
+      var getEndpointLabelValue = endpointLabels.getEndpointLabel(this.$i18n.locale, recordF.type);
+      if (getEndpointLabelValue) return getEndpointLabelValue;
+      if (recordF.labelCn) return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, recordF.labelCn, recordF.label);
+      var derivedList13 = "FlowManager.components.".concat(recordF.type),
+        $tValue2 = this.$t(derivedList13);
+      if ($tValue2 !== derivedList13) return $tValue2;
+      var aiMcpClientRecord = {
         "ai/mcpClient": "MCP Client",
         "ci/gitClone": "Git Clone",
         "ci/gitCommit": "Git Commit",
@@ -3542,77 +3535,77 @@ export default {
         "x/serialOut": "Serial Output",
         "x/serialRequest": "Serial Request"
       };
-      return record1421[param1417.type] ? record1421[param1417.type] : (String(param1417.type || "").split("/").pop() || param1417.label || param1417.type || "").replace(/Node$/i, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2").replace(/\bopcua\b/gi, "OPC UA").replace(/\bmcp\b/gi, "MCP").replace(/\bmqtt\b/gi, "MQTT").replace(/\bhttp\b/gi, "HTTP").replace(/\bgrpc\b/gi, "gRPC").replace(/\bapi\b/gi, "API").replace(/^./, function (param1427) {
-        return param1427.toUpperCase();
+      return aiMcpClientRecord[recordF.type] ? aiMcpClientRecord[recordF.type] : (String(recordF.type || "").split("/").pop() || recordF.label || recordF.type || "").replace(/Node$/i, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2").replace(/\bopcua\b/gi, "OPC UA").replace(/\bmcp\b/gi, "MCP").replace(/\bmqtt\b/gi, "MQTT").replace(/\bhttp\b/gi, "HTTP").replace(/\bgrpc\b/gi, "gRPC").replace(/\bapi\b/gi, "API").replace(/^./, function (leftItem5) {
+        return leftItem5.toUpperCase();
       });
     },
-    componentCategory: function (param1429) {
-      if ("ec" === param1429.componentKind) return "endpoint";
-      var local1430 = String(param1429.type || "").toLowerCase(),
-        local1431 = String(param1429.category || "").toLowerCase(),
-        local1432 = String(param1429.sourceCategory || local1431).toLowerCase();
-      return local1430.indexOf("ism/") === 0 ? "ism" : local1430.indexOf("ai/") === 0 ? "ai" : local1430.indexOf("ci/") === 0 ? "ci" : local1432.indexOf("iot/") >= 0 || local1430.indexOf("iot/") === 0 ? "iot" : local1432.indexOf("stats/") === 0 ? "stats" : local1432.indexOf("storage/") === 0 ? "storage" : local1432.indexOf("file/") === 0 ? "file" : local1432.indexOf("knowledge/") === 0 ? "knowledge" : ["filter", "transform", "action", "external", "endpoint", "ism"].indexOf(local1431) >= 0 ? local1431 : "flow" === local1431 || "common" === local1431 ? "flow" : "filter" === local1432 || /(^|\/)filter(\/|$)/.test(local1432) ? "filter" : "transform" === local1432 || /(^|\/)transform(\/|$)/.test(local1432) ? "transform" : "flow" === local1432 || "common" === local1432 || /(^|\/)(flow|common)(\/|$)/.test(local1432) ? "flow" : "action" === local1432 || /(^|\/)action(\/|$)/.test(local1432) || local1430.indexOf("ci/") === 0 ? "action" : "endpoint" === local1432 || /(^|\/)endpoint(\/|$)/.test(local1432) ? "endpoint" : "external" === local1432 || /(^|\/)external(\/|$)/.test(local1432) || local1430.indexOf("x/") === 0 || local1430.indexOf("ai/") === 0 ? "external" : "other";
+    componentCategory: function (recordG) {
+      if ("ec" === recordG.componentKind) return "endpoint";
+      var normalizedText4 = String(recordG.type || "").toLowerCase(),
+        normalizedText5 = String(recordG.category || "").toLowerCase(),
+        normalizedText6 = String(recordG.sourceCategory || normalizedText5).toLowerCase();
+      return normalizedText4.indexOf("ism/") === 0 ? "ism" : normalizedText4.indexOf("ai/") === 0 ? "ai" : normalizedText4.indexOf("ci/") === 0 ? "ci" : normalizedText6.indexOf("iot/") >= 0 || normalizedText4.indexOf("iot/") === 0 ? "iot" : normalizedText6.indexOf("stats/") === 0 ? "stats" : normalizedText6.indexOf("storage/") === 0 ? "storage" : normalizedText6.indexOf("file/") === 0 ? "file" : normalizedText6.indexOf("knowledge/") === 0 ? "knowledge" : ["filter", "transform", "action", "external", "endpoint", "ism"].indexOf(normalizedText5) >= 0 ? normalizedText5 : "flow" === normalizedText5 || "common" === normalizedText5 ? "flow" : "filter" === normalizedText6 || /(^|\/)filter(\/|$)/.test(normalizedText6) ? "filter" : "transform" === normalizedText6 || /(^|\/)transform(\/|$)/.test(normalizedText6) ? "transform" : "flow" === normalizedText6 || "common" === normalizedText6 || /(^|\/)(flow|common)(\/|$)/.test(normalizedText6) ? "flow" : "action" === normalizedText6 || /(^|\/)action(\/|$)/.test(normalizedText6) || normalizedText4.indexOf("ci/") === 0 ? "action" : "endpoint" === normalizedText6 || /(^|\/)endpoint(\/|$)/.test(normalizedText6) ? "endpoint" : "external" === normalizedText6 || /(^|\/)external(\/|$)/.test(normalizedText6) || normalizedText4.indexOf("x/") === 0 || normalizedText4.indexOf("ai/") === 0 ? "external" : "other";
     },
-    componentSourceLabel: function (param1437) {
-      return param1437.type || param1437.sourceCategory || "";
+    componentSourceLabel: function (recordH) {
+      return recordH.type || recordH.sourceCategory || "";
     },
-    componentIcon: function (param1439) {
-      var local1440 = String(param1439.type || "").toLowerCase();
-      return local1440.indexOf("ci/") === 0 ? "code" : local1440.indexOf("modbus") >= 0 || local1440.indexOf("opcua") >= 0 ? "deployment-unit" : local1440.indexOf("serial") >= 0 ? "usb" : this.categoryIcon(this.componentCategory(param1439));
+    componentIcon: function (recordJ) {
+      var normalizedText7 = String(recordJ.type || "").toLowerCase();
+      return normalizedText7.indexOf("ci/") === 0 ? "code" : normalizedText7.indexOf("modbus") >= 0 || normalizedText7.indexOf("opcua") >= 0 ? "deployment-unit" : normalizedText7.indexOf("serial") >= 0 ? "usb" : this.categoryIcon(this.componentCategory(recordJ));
     },
-    fieldIsRequired: function (param1443) {
-      return Boolean(param1443 && (param1443.required || (param1443.rules || []).some(function (param1445) {
-        return param1445 && param1445.required;
+    fieldIsRequired: function (requiredValue) {
+      return Boolean(requiredValue && (requiredValue.required || (requiredValue.rules || []).some(function (item92) {
+        return item92 && item92.required;
       })));
     },
-    fieldRulesValid: function (param1447, param1448) {
-      return (param1447.rules || []).every(function (param1451) {
-        if (!param1451 || param1451.required) return true;
-        if ("number" === param1451.type) return Number.isFinite(Number(param1448));
-        if ("integer" === param1451.type) return Number.isInteger(Number(param1448));
-        if (param1451.pattern) try {
-          return new RegExp(param1451.pattern).test(String(param1448));
-        } catch (local1453) {
+    fieldRulesValid: function (rulesValue, valueBC) {
+      return (rulesValue.rules || []).every(function (item93) {
+        if (!item93 || item93.required) return true;
+        if ("number" === item93.type) return Number.isFinite(Number(valueBC));
+        if ("integer" === item93.type) return Number.isInteger(Number(valueBC));
+        if (item93.pattern) try {
+          return new RegExp(item93.pattern).test(String(valueBC));
+        } catch (localValue70) {
           return true;
         }
         return true;
       });
     },
-    validJson: function (param1455) {
-      if (param1455 && "object" === module_27.a(param1455)) return true;
+    validJson: function (valueBD) {
+      if (valueBD && "object" === typeofValue(valueBD)) return true;
       try {
-        return JSON.parse(String(param1455)), true;
-      } catch (local1457) {
+        return JSON.parse(String(valueBD)), true;
+      } catch (localValue71) {
         return false;
       }
     },
-    fieldValidationIssue: function (param1459, param1460) {
-      var local1461,
-        local1462 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : param1459,
-        local1463 = param1460 && "object" === module_27.a(param1460) ? param1460 : {},
-        local1464 = module_22.a(param1459 || []);
+    fieldValidationIssue: function (valueBE, valueBF) {
+      var localValue72,
+        selectedValue85 = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : valueBE,
+        selectedValue86 = valueBF && "object" === typeofValue(valueBF) ? valueBF : {},
+        computedValue8 = createForOfIteratorHelper(valueBE || []);
       try {
-        for (local1464.s(); !(local1461 = local1464.n()).done;) {
-          var local1465 = local1461.value;
-          if (local1465 && !local1465.hide && this.isFieldVisibleForConfiguration(local1465, local1463, local1462)) {
-            var local1466 = local1463[local1465.name],
-              local1467 = null == local1466 || "" === local1466 || Array.isArray(local1466) && !local1466.length;
-            if (this.fieldIsRequired(local1465) && local1467) return {
+        for (computedValue8.s(); !(localValue72 = computedValue8.n()).done;) {
+          var fieldValue2 = localValue72.value;
+          if (fieldValue2 && !fieldValue2.hide && this.isFieldVisibleForConfiguration(fieldValue2, selectedValue86, selectedValue85)) {
+            var memberValue3 = selectedValue86[fieldValue2.name],
+              selectedValue87 = null == memberValue3 || "" === memberValue3 || Array.isArray(memberValue3) && !memberValue3.length;
+            if (this.fieldIsRequired(fieldValue2) && selectedValue87) return {
               kind: "required",
-              field: local1465
+              field: fieldValue2
             };
-            if (!local1467 && !this.fieldRulesValid(local1465, local1466)) return {
+            if (!selectedValue87 && !this.fieldRulesValid(fieldValue2, memberValue3)) return {
               kind: "invalid",
-              field: local1465
+              field: fieldValue2
             };
-            if (!local1467) {
-              var local1468 = local1465.component && local1465.component.type,
-                local1469 = Array.isArray(local1465.fields) ? local1465.fields : [];
-              if (local1469.length && local1466 && "object" === module_27.a(local1466) && !Array.isArray(local1466)) {
-                var local1470 = this.fieldValidationIssue(local1469, local1466, local1462);
-                if (local1470) return local1470;
+            if (!selectedValue87) {
+              var selectedValue88 = fieldValue2.component && fieldValue2.component.type,
+                selectedValue89 = Array.isArray(fieldValue2.fields) ? fieldValue2.fields : [];
+              if (selectedValue89.length && memberValue3 && "object" === typeofValue(memberValue3) && !Array.isArray(memberValue3)) {
+                var fieldValidationIssueValue = this.fieldValidationIssue(selectedValue89, memberValue3, selectedValue85);
+                if (fieldValidationIssueValue) return fieldValidationIssueValue;
               }
-              var local1471 = "switchNode" === local1468 ? [{
+              var selectedValue90 = "switchNode" === selectedValue88 ? [{
                 name: "case",
                 label: "Case",
                 labelCn: "条件",
@@ -3622,143 +3615,143 @@ export default {
                 label: "Relation",
                 labelCn: "输出关系",
                 required: true
-              }] : "table" === local1468 ? Array.isArray(local1465.component.options) && local1465.component.options.length ? local1465.component.options : local1469 : [];
-              if (local1471.length && Array.isArray(local1466)) {
-                var local1472,
-                  local1473 = module_22.a(local1466);
+              }] : "table" === selectedValue88 ? Array.isArray(fieldValue2.component.options) && fieldValue2.component.options.length ? fieldValue2.component.options : selectedValue89 : [];
+              if (selectedValue90.length && Array.isArray(memberValue3)) {
+                var localValue73,
+                  computedValue9 = createForOfIteratorHelper(memberValue3);
                 try {
-                  for (local1473.s(); !(local1472 = local1473.n()).done;) {
-                    var local1474 = local1472.value,
-                      local1475 = this.fieldValidationIssue(local1471, local1474 || {}, local1462);
-                    if (local1475) return local1475;
+                  for (computedValue9.s(); !(localValue73 = computedValue9.n()).done;) {
+                    var fieldValue3 = localValue73.value,
+                      fieldValidationIssueValue2 = this.fieldValidationIssue(selectedValue90, fieldValue3 || {}, selectedValue85);
+                    if (fieldValidationIssueValue2) return fieldValidationIssueValue2;
                   }
-                } catch (local1493) {
-                  local1473.e(local1493);
+                } catch (localValue74) {
+                  computedValue9.e(localValue74);
                 } finally {
-                  local1473.f();
+                  computedValue9.f();
                 }
               }
             }
           }
         }
-      } catch (local1495) {
-        local1464.e(local1495);
+      } catch (localValue75) {
+        computedValue8.e(localValue75);
       } finally {
-        local1464.f();
+        computedValue8.f();
       }
       return null;
     },
-    toolValidationIssue: function (param1497, param1498) {
-      var vm1499 = this,
-        local1500 = (param1497.fields || []).find(function (param1515) {
-          return param1515 && param1515.component && ["tools", "subAgents"].includes(param1515.component.type);
+    toolValidationIssue: function (fieldsValue2, valueBG) {
+      var componentInstance54 = this,
+        findValue2 = (fieldsValue2.fields || []).find(function (item94) {
+          return item94 && item94.component && ["tools", "subAgents"].includes(item94.component.type);
         }),
-        local1501 = local1500 && param1498 && param1498[local1500.name];
-      if (!local1500 || !Array.isArray(local1501)) return null;
-      var local1502,
-        local1503 = module_22.a(local1501);
+        selectedValue91 = findValue2 && valueBG && valueBG[findValue2.name];
+      if (!findValue2 || !Array.isArray(selectedValue91)) return null;
+      var localValue76,
+        computedValue10 = createForOfIteratorHelper(selectedValue91);
       try {
-        var local1504,
-          handler1505 = function () {
-            var local1517 = local1502.value;
-            if (!local1517 || !String(local1517.name || "").trim()) return {
+        var localValue77,
+          handleAction3 = function () {
+            var fieldValue4 = localValue76.value;
+            if (!fieldValue4 || !String(fieldValue4.name || "").trim()) return {
               v: {
                 kind: "required",
-                field: local1500
+                field: findValue2
               }
             };
-            if ("rulechain" === local1517.type && !local1517.targetId) return {
+            if ("rulechain" === fieldValue4.type && !fieldValue4.targetId) return {
               v: {
                 kind: "required",
-                field: local1500
+                field: findValue2
               }
             };
-            if ("builtin" !== local1517.type && local1517.parameters) try {
-              JSON.parse(local1517.parameters);
-            } catch (local1523) {
+            if ("builtin" !== fieldValue4.type && fieldValue4.parameters) try {
+              JSON.parse(fieldValue4.parameters);
+            } catch (localValue78) {
               return {
                 v: {
                   kind: "invalid",
-                  field: local1500
+                  field: findValue2
                 }
               };
             }
-            if ("builtin" === local1517.type) {
-              var local1518 = (param1497.toolOptions || []).find(function (param1525) {
-                  return String(param1525.type || param1525.name || "") === String(local1517.name);
+            if ("builtin" === fieldValue4.type) {
+              var findValue3 = (fieldsValue2.toolOptions || []).find(function (item95) {
+                  return String(item95.type || item95.name || "") === String(fieldValue4.name);
                 }),
-                local1519 = local1518 && vm1499.fieldValidationIssue(local1518.fields || [], local1517.config || {}, local1518.fields || []);
-              if (local1519) return {
-                v: local1519
+                selectedValue92 = findValue3 && componentInstance54.fieldValidationIssue(findValue3.fields || [], fieldValue4.config || {}, findValue3.fields || []);
+              if (selectedValue92) return {
+                v: selectedValue92
               };
             }
           };
-        for (local1503.s(); !(local1502 = local1503.n()).done;) if (local1504 = handler1505()) return local1504.v;
-      } catch (local1527) {
-        local1503.e(local1527);
+        for (computedValue10.s(); !(localValue76 = computedValue10.n()).done;) if (localValue77 = handleAction3()) return localValue77.v;
+      } catch (localValue79) {
+        computedValue10.e(localValue79);
       } finally {
-        local1503.f();
+        computedValue10.f();
       }
       return null;
     },
-    isFieldVisible: function (param1529) {
-      return this.isFieldVisibleForConfiguration(param1529, this.nodeForm.configuration || {});
+    isFieldVisible: function (valueBH) {
+      return this.isFieldVisibleForConfiguration(valueBH, this.nodeForm.configuration || {});
     },
-    isFieldVisibleForConfiguration: function (param1531, param1532) {
-      var local1533 = ((arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : this.nodeForm.fields || []) || []).find(function (param1545) {
-          return param1545 && "primary" === param1545.ref;
+    isFieldVisibleForConfiguration: function (showWhenRefValue, valueBJ) {
+      var findValue4 = ((arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : this.nodeForm.fields || []) || []).find(function (item96) {
+          return item96 && "primary" === item96.ref;
         }),
-        local1534 = local1533 && (param1532 || {})[local1533.name],
-        local1535 = Boolean(local1533 && local1534 && String(local1534).startsWith("ref://"));
-      if (param1531 && param1531.showWhenRef && !local1535) return false;
-      if (local1535 && param1531 && ["primary", "shared"].includes(param1531.ref)) return false;
-      var local1536 = param1531 && param1531.dependsOn;
-      if (!local1536) return true;
-      var local1537 = (param1532 || {})[local1536.field];
-      return !(local1536.notEmpty && (null == local1537 || "" === local1537 || Array.isArray(local1537) && !local1537.length)) && !(local1536.empty && null != local1537 && "" !== local1537 && (!Array.isArray(local1537) || local1537.length)) && (!Object.prototype.hasOwnProperty.call(local1536, "eq") || local1537 === local1536.eq) && (!Object.prototype.hasOwnProperty.call(local1536, "ne") || local1537 !== local1536.ne);
+        selectedValue93 = findValue4 && (valueBJ || {})[findValue4.name],
+        booleanValue = Boolean(findValue4 && selectedValue93 && String(selectedValue93).startsWith("ref://"));
+      if (showWhenRefValue && showWhenRefValue.showWhenRef && !booleanValue) return false;
+      if (booleanValue && showWhenRefValue && ["primary", "shared"].includes(showWhenRefValue.ref)) return false;
+      var selectedValue94 = showWhenRefValue && showWhenRefValue.dependsOn;
+      if (!selectedValue94) return true;
+      var memberValue4 = (valueBJ || {})[selectedValue94.field];
+      return !(selectedValue94.notEmpty && (null == memberValue4 || "" === memberValue4 || Array.isArray(memberValue4) && !memberValue4.length)) && !(selectedValue94.empty && null != memberValue4 && "" !== memberValue4 && (!Array.isArray(memberValue4) || memberValue4.length)) && (!Object.prototype.hasOwnProperty.call(selectedValue94, "eq") || memberValue4 === selectedValue94.eq) && (!Object.prototype.hasOwnProperty.call(selectedValue94, "ne") || memberValue4 !== selectedValue94.ne);
     },
-    isPrimaryRefField: function (param1547) {
-      return Boolean(param1547 && this.nodePrimaryRefField && param1547.name === this.nodePrimaryRefField.name);
+    isPrimaryRefField: function (recordK) {
+      return Boolean(recordK && this.nodePrimaryRefField && recordK.name === this.nodePrimaryRefField.name);
     },
-    fieldText: function (param1549, param1550) {
-      var local1551 = "label" === param1550 ? param1549.labelCn : param1549.descCn;
-      if (local1551) {
-        var local1552 = ("label" === param1550 ? param1549.label : param1549.desc) || module_32.a("US", this.nodeForm.type, param1549, param1550);
-        return module_32.b(this.$i18n.locale, local1551, local1552);
+    fieldText: function (recordL, valueBK) {
+      var selectedValue95 = "label" === valueBK ? recordL.labelCn : recordL.descCn;
+      if (selectedValue95) {
+        var selectedValue96 = ("label" === valueBK ? recordL.label : recordL.desc) || endpointI18nMessages.localizeEndpointMessage("US", this.nodeForm.type, recordL, valueBK);
+        return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue95, selectedValue96);
       }
-      var local1553 = module_32.a(this.$i18n.locale, this.nodeForm.type, param1549, param1550);
-      if (local1553) return local1553;
-      var local1554 = "FlowManager.componentFields.".concat(String(this.nodeForm.type || "").replace(/\//g, "_"), ".").concat(param1549.name, ".").concat(param1550),
-        local1555 = this.$t(local1554);
-      if (local1555 !== local1554) return local1555;
-      var local1556 = "label" === param1550 ? param1549.label || param1549.name : param1549.desc || "",
-        local1557 = String(local1556).replace(/<[^>]+>/g, "").trim();
-      return "HK" === this.$i18n.locale ? module_32.b("HK", local1557, local1557) : local1557;
+      var localizeEndpointMessageValue = endpointI18nMessages.localizeEndpointMessage(this.$i18n.locale, this.nodeForm.type, recordL, valueBK);
+      if (localizeEndpointMessageValue) return localizeEndpointMessageValue;
+      var derivedList14 = "FlowManager.componentFields.".concat(String(this.nodeForm.type || "").replace(/\//g, "_"), ".").concat(recordL.name, ".").concat(valueBK),
+        $tValue3 = this.$t(derivedList14);
+      if ($tValue3 !== derivedList14) return $tValue3;
+      var selectedValue97 = "label" === valueBK ? recordL.label || recordL.name : recordL.desc || "",
+        normalizedText8 = String(selectedValue97).replace(/<[^>]+>/g, "").trim();
+      return "HK" === this.$i18n.locale ? endpointI18nMessages.localizeEndpointText("HK", normalizedText8, normalizedText8) : normalizedText8;
     },
-    fieldNodeOptions: function (param1567) {
-      var vm1568 = this,
-        local1569 = this.flowNodeOptions,
-        local1570 = local1569.filter(function (param1579) {
-          var local1580 = vm1568.graph && vm1568.graph.getCellById(param1579.value);
-          return local1580 && "ec" === (local1580.getData() || {}).componentKind;
+    fieldNodeOptions: function (refCanvasEndpointsValue) {
+      var componentInstance55 = this,
+        flowNodeOptionsValue = this.flowNodeOptions,
+        derivedList15 = flowNodeOptionsValue.filter(function (item97) {
+          var selectedValue99 = componentInstance55.graph && componentInstance55.graph.getCellById(item97.value);
+          return selectedValue99 && "ec" === (selectedValue99.getData() || {}).componentKind;
         }),
-        local1571 = param1567 && param1567.refCanvasEndpoints;
-      if (param1567 && "primary" === param1567.ref) {
-        if (Array.isArray(param1567.component && param1567.component.options) && param1567.component.options.length) return param1567.component.options;
-        if (!Array.isArray(local1571) || !local1571.length || !this.graph) return [];
+        selectedValue98 = refCanvasEndpointsValue && refCanvasEndpointsValue.refCanvasEndpoints;
+      if (refCanvasEndpointsValue && "primary" === refCanvasEndpointsValue.ref) {
+        if (Array.isArray(refCanvasEndpointsValue.component && refCanvasEndpointsValue.component.options) && refCanvasEndpointsValue.component.options.length) return refCanvasEndpointsValue.component.options;
+        if (!Array.isArray(selectedValue98) || !selectedValue98.length || !this.graph) return [];
       } else {
-        if (!Array.isArray(local1571) || !local1571.length || !this.graph) return local1569;
+        if (!Array.isArray(selectedValue98) || !selectedValue98.length || !this.graph) return flowNodeOptionsValue;
       }
-      var instance1572 = new Set(local1571);
-      return local1570.filter(function (param1583) {
-        var local1584 = vm1568.graph.getCellById(param1583.value);
-        return local1584 && instance1572.has((local1584.getData() || {}).type);
+      var valueSet4 = new Set(selectedValue98);
+      return derivedList15.filter(function (item98) {
+        var getCellByIdValue10 = componentInstance55.graph.getCellById(item98.value);
+        return getCellByIdValue10 && valueSet4.has((getCellByIdValue10.getData() || {}).type);
       });
     },
-    fieldOptionText: function (param1587, param1588) {
-      var local1589 = param1587 && null != param1587.value ? String(param1587.value) : "",
-        local1590 = param1587 && null != param1587.label ? String(param1587.label) : local1589,
-        record1591 = {
+    fieldOptionText: function (recordM, recordN) {
+      var selectedValue100 = recordM && null != recordM.value ? String(recordM.value) : "",
+        selectedValue101 = recordM && null != recordM.label ? String(recordM.label) : selectedValue100,
+        modeRecord = {
           mode: {
             sliding: ["滑动窗口", "Sliding"],
             tumbling: ["滚动窗口", "Tumbling"]
@@ -3769,10 +3762,10 @@ export default {
             unshield: ["取消屏蔽", "Unshield"]
           }
         },
-        local1592 = param1588 && record1591[param1588.name] && record1591[param1588.name][local1589];
-      if (local1592) return module_32.b(this.$i18n.locale, local1592[0], local1592[1]);
-      if ("US" === this.$i18n.locale && /[\u3400-\u9fff]/.test(local1590)) {
-        var record1593 = {
+        selectedValue102 = recordN && modeRecord[recordN.name] && modeRecord[recordN.name][selectedValue100];
+      if (selectedValue102) return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue102[0], selectedValue102[1]);
+      if ("US" === this.$i18n.locale && /[\u3400-\u9fff]/.test(selectedValue101)) {
+        var modeRecord2 = {
           mode: {
             0: "Synchronous (ignore result)",
             1: "Synchronous (merge result)",
@@ -3800,7 +3793,7 @@ export default {
             msg: "Message"
           }
         };
-        return param1588 && record1593[param1588.name] && record1593[param1588.name][local1589] || {
+        return recordN && modeRecord2[recordN.name] && modeRecord2[recordN.name][selectedValue100] || {
           chain: "Rule chain",
           global: "Global",
           user: "User",
@@ -3815,22 +3808,22 @@ export default {
           PUT: "PUT",
           DELETE: "DELETE",
           PATCH: "PATCH"
-        }[local1589] || local1589 || local1590;
+        }[selectedValue100] || selectedValue100 || selectedValue101;
       }
-      return "HK" === this.$i18n.locale ? module_32.b("HK", local1590, local1590) : local1590;
+      return "HK" === this.$i18n.locale ? endpointI18nMessages.localizeEndpointText("HK", selectedValue101, selectedValue101) : selectedValue101;
     },
-    relationText: function (param1601) {
-      var local1602 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
-        local1603 = local1602 ? this.graph && this.graph.getCellById(local1602) : this.selectedEdge && this.graph && this.graph.getCellById(this.selectedEdge.getSourceCellId()),
-        local1604 = local1603 && (local1603.getData() || {});
-      if (local1604 && "ec" === local1604.componentKind) {
-        var local1605 = (local1604.routers || []).find(function (param1615) {
-          return param1615 && param1615.id === param1601;
+    relationText: function (valueBL) {
+      var selectedValue103 = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
+        selectedValue104 = selectedValue103 ? this.graph && this.graph.getCellById(selectedValue103) : this.selectedEdge && this.graph && this.graph.getCellById(this.selectedEdge.getSourceCellId()),
+        selectedValue105 = selectedValue104 && (selectedValue104.getData() || {});
+      if (selectedValue105 && "ec" === selectedValue105.componentKind) {
+        var findValue5 = (selectedValue105.routers || []).find(function (item99) {
+          return item99 && item99.id === valueBL;
         });
-        return this.endpointRouterLabel(local1605, local1604.type);
+        return this.endpointRouterLabel(findValue5, selectedValue105.type);
       }
-      var local1606 = local1604 && local1604.relationTypeLabels,
-        local1607 = local1606 && local1606[param1601] ? local1606[param1601] : {
+      var selectedValue106 = selectedValue105 && selectedValue105.relationTypeLabels,
+        selectedValue107 = selectedValue106 && selectedValue106[valueBL] ? selectedValue106[valueBL] : {
           Success: "成功",
           Pending: "等待",
           Failure: "失败",
@@ -3857,55 +3850,55 @@ export default {
           Empty: "无数据",
           window_event: "窗口事件",
           stream_event: "流事件"
-        }[param1601] || param1601;
-      return module_32.b(this.$i18n.locale, local1607, param1601);
+        }[valueBL] || valueBL;
+      return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue107, valueBL);
     },
-    setNodeField: function (param1617, param1618) {
-      if (this.$set(this.nodeForm.configuration, param1617, param1618), "provider" === param1617 && param1618 && "custom" !== param1618) {
-        var local1619 = (("ai/localIntent" === this.nodeForm.type ? this.nodeForm.aiEmbeddingProviders : this.nodeForm.aiProviders) || []).find(function (param1625) {
-          return param1625.id === param1618;
+    setNodeField: function (valueBM, valueBN) {
+      if (this.$set(this.nodeForm.configuration, valueBM, valueBN), "provider" === valueBM && valueBN && "custom" !== valueBN) {
+        var findValue6 = (("ai/localIntent" === this.nodeForm.type ? this.nodeForm.aiEmbeddingProviders : this.nodeForm.aiProviders) || []).find(function (item100) {
+          return item100.id === valueBN;
         });
-        if (local1619) {
-          local1619.url && this.$set(this.nodeForm.configuration, "url", local1619.url);
-          var local1620 = (Array.isArray(local1619.models) ? local1619.models : []).map(function (param1627) {
-            return param1627 && null != param1627.value ? param1627.value : param1627;
+        if (findValue6) {
+          findValue6.url && this.$set(this.nodeForm.configuration, "url", findValue6.url);
+          var derivedList16 = (Array.isArray(findValue6.models) ? findValue6.models : []).map(function (item101) {
+            return item101 && null != item101.value ? item101.value : item101;
           }).filter(Boolean);
-          local1619.defaultModel ? this.$set(this.nodeForm.configuration, "model", local1619.defaultModel) : local1620.includes(this.nodeForm.configuration.model) || this.$set(this.nodeForm.configuration, "model", local1620[0] || "");
+          findValue6.defaultModel ? this.$set(this.nodeForm.configuration, "model", findValue6.defaultModel) : derivedList16.includes(this.nodeForm.configuration.model) || this.$set(this.nodeForm.configuration, "model", derivedList16[0] || "");
         }
       }
-      "provider" === param1617 && this.syncProviderModelOptions(param1618);
+      "provider" === valueBM && this.syncProviderModelOptions(valueBN);
       this.applyNodeForm();
     },
-    setNodeRefMode: function (param1629) {
-      var local1630 = this.nodePrimaryRefField;
-      local1630 && "custom" === param1629 && (this.$set(this.nodeForm.configuration, local1630.name, ""), this.applyNodeForm());
+    setNodeRefMode: function (valueBP) {
+      var nodePrimaryRefFieldValue4 = this.nodePrimaryRefField;
+      nodePrimaryRefFieldValue4 && "custom" === valueBP && (this.$set(this.nodeForm.configuration, nodePrimaryRefFieldValue4.name, ""), this.applyNodeForm());
     },
-    setSharedRef: function (param1633) {
-      var local1634 = this.nodePrimaryRefField;
-      local1634 && (this.$set(this.nodeForm.configuration, local1634.name, param1633 ? "ref://".concat(param1633) : ""), this.applyNodeForm());
+    setSharedRef: function (valueBQ) {
+      var nodePrimaryRefFieldValue5 = this.nodePrimaryRefField;
+      nodePrimaryRefFieldValue5 && (this.$set(this.nodeForm.configuration, nodePrimaryRefFieldValue5.name, valueBQ ? "ref://".concat(valueBQ) : ""), this.applyNodeForm());
     },
-    syncProviderModelOptions: function (param1637) {
-      if (param1637 && "custom" !== param1637) {
-        var local1638 = (("ai/localIntent" === this.nodeForm.type ? this.nodeForm.aiEmbeddingProviders : this.nodeForm.aiProviders) || []).find(function (param1645) {
-            return param1645.id === param1637;
+    syncProviderModelOptions: function (valueBR) {
+      if (valueBR && "custom" !== valueBR) {
+        var findValue7 = (("ai/localIntent" === this.nodeForm.type ? this.nodeForm.aiEmbeddingProviders : this.nodeForm.aiProviders) || []).find(function (item102) {
+            return item102.id === valueBR;
           }),
-          local1639 = (this.nodeForm.fields || []).findIndex(function (param1647) {
-            return "model" === param1647.name;
+          findIndexValue2 = (this.nodeForm.fields || []).findIndex(function (item103) {
+            return "model" === item103.name;
           });
-        if (local1638 && !(local1639 < 0)) {
-          var local1640 = this.nodeForm.fields[local1639];
-          this.$set(this.nodeForm.fields, local1639, module_23.a(module_23.a({}, local1640), {}, {
-            component: module_23.a(module_23.a({}, local1640.component || {}), {}, {
+        if (findValue7 && !(findIndexValue2 < 0)) {
+          var findIndexValue2Value = this.nodeForm.fields[findIndexValue2];
+          this.$set(this.nodeForm.fields, findIndexValue2, extendsHelper(extendsHelper({}, findIndexValue2Value), {}, {
+            component: extendsHelper(extendsHelper({}, findIndexValue2Value.component || {}), {}, {
               type: "select",
-              options: local1638.models || []
+              options: findValue7.models || []
             })
           }));
         }
       }
     },
-    setEndpointRouterField: function (param1649, param1650) {
-      var local1651 = Array.isArray(this.nodeForm.routers) ? JSON.parse(JSON.stringify(this.nodeForm.routers)) : [],
-        local1652 = local1651[0] || {
+    setEndpointRouterField: function (valueBS, valueBT) {
+      var selectedValue108 = Array.isArray(this.nodeForm.routers) ? JSON.parse(JSON.stringify(this.nodeForm.routers)) : [],
+        selectedValue109 = selectedValue108[0] || {
           id: "".concat(this.selectedNode && this.selectedNode.id, "-router"),
           params: [],
           from: {
@@ -3919,17 +3912,17 @@ export default {
             processors: []
           }
         };
-      "path" === param1649 ? (local1652.from = local1652.from || {
+      "path" === valueBS ? (selectedValue109.from = selectedValue109.from || {
         configuration: {},
         processors: []
-      }, local1652.from.path = param1650) : local1652[param1649] = param1650;
-      local1651[0] = local1652;
-      this.$set(this.nodeForm, "routers", local1651);
+      }, selectedValue109.from.path = valueBT) : selectedValue109[valueBS] = valueBT;
+      selectedValue108[0] = selectedValue109;
+      this.$set(this.nodeForm, "routers", selectedValue108);
       this.applyNodeForm();
     },
-    setEndpointRouteProperty: function (param1657, param1658) {
-      var local1659 = Array.isArray(this.nodeForm.routers) ? JSON.parse(JSON.stringify(this.nodeForm.routers)) : [],
-        local1660 = local1659[0] || {
+    setEndpointRouteProperty: function (valueBU, valueBV) {
+      var selectedValue110 = Array.isArray(this.nodeForm.routers) ? JSON.parse(JSON.stringify(this.nodeForm.routers)) : [],
+        selectedValue111 = selectedValue110[0] || {
           id: "".concat(this.selectedNode && this.selectedNode.id, "-router"),
           params: [],
           from: {
@@ -3943,39 +3936,39 @@ export default {
             processors: []
           }
         };
-      local1660.params = Array.isArray(local1660.params) ? local1660.params : [];
-      local1660.from = local1660.from || {
+      selectedValue111.params = Array.isArray(selectedValue111.params) ? selectedValue111.params : [];
+      selectedValue111.from = selectedValue111.from || {
         path: "",
         configuration: {},
         processors: []
       };
-      local1660.to = local1660.to || {
+      selectedValue111.to = selectedValue111.to || {
         path: "",
         configuration: {},
         processors: []
       };
-      local1660.from.configuration = local1660.from.configuration || {};
-      local1660.to.configuration = local1660.to.configuration || {};
-      "method" === param1657 ? local1660.params[0] = param1658 : "fromProcessors" === param1657 ? local1660.from.processors = Array.isArray(param1658) ? param1658 : [] : "toProcessors" === param1657 ? local1660.to.processors = Array.isArray(param1658) ? param1658 : [] : "wait" === param1657 ? local1660.to.wait = Boolean(param1658) : "scheduleMessage" === param1657 ? local1660.params[0] = param1658 : "scheduleType" === param1657 ? local1660.params[1] = param1658 : "mcpDescription" === param1657 ? local1660.params[0] = param1658 : "mcpInputSchema" === param1657 && (local1660.params[1] = param1658);
-      local1659[0] = local1660;
-      this.$set(this.nodeForm, "routers", local1659);
+      selectedValue111.from.configuration = selectedValue111.from.configuration || {};
+      selectedValue111.to.configuration = selectedValue111.to.configuration || {};
+      "method" === valueBU ? selectedValue111.params[0] = valueBV : "fromProcessors" === valueBU ? selectedValue111.from.processors = Array.isArray(valueBV) ? valueBV : [] : "toProcessors" === valueBU ? selectedValue111.to.processors = Array.isArray(valueBV) ? valueBV : [] : "wait" === valueBU ? selectedValue111.to.wait = Boolean(valueBV) : "scheduleMessage" === valueBU ? selectedValue111.params[0] = valueBV : "scheduleType" === valueBU ? selectedValue111.params[1] = valueBV : "mcpDescription" === valueBU ? selectedValue111.params[0] = valueBV : "mcpInputSchema" === valueBU && (selectedValue111.params[1] = valueBV);
+      selectedValue110[0] = selectedValue111;
+      this.$set(this.nodeForm, "routers", selectedValue110);
       this.applyNodeForm();
     },
-    endpointProcessorOptions: function (param1665) {
-      var local1666 = this.nodeForm.routerForm && this.nodeForm.routerForm.options && this.nodeForm.routerForm.options[param1665];
-      return Array.isArray(local1666) ? local1666 : [];
+    endpointProcessorOptions: function (valueBW) {
+      var selectedValue112 = this.nodeForm.routerForm && this.nodeForm.routerForm.options && this.nodeForm.routerForm.options[valueBW];
+      return Array.isArray(selectedValue112) ? selectedValue112 : [];
     },
-    endpointRouterShowProcessors: function (param1669) {
+    endpointRouterShowProcessors: function (valueBX) {
       if (!this.nodeForm.routerForm) return false;
-      var local1670 = this.nodeForm.routerForm["from" === param1669 ? "from" : "to"] && this.nodeForm.routerForm["from" === param1669 ? "from" : "to"].processors;
-      return !local1670 || true !== local1670.hide;
+      var selectedValue113 = this.nodeForm.routerForm["from" === valueBX ? "from" : "to"] && this.nodeForm.routerForm["from" === valueBX ? "from" : "to"].processors;
+      return !selectedValue113 || true !== selectedValue113.hide;
     },
     blankEndpointRouter: function () {
-      var local1673 = this.nodeForm.type,
-        local1674 = "endpoint/http" === local1673 ? ["POST"] : "endpoint/schedule" === local1673 ? ["", ""] : [],
-        record1675 = {
+      var typeValue2 = this.nodeForm.type,
+        selectedValue114 = "endpoint/http" === typeValue2 ? ["POST"] : "endpoint/schedule" === typeValue2 ? ["", ""] : [],
+        requestRecord = {
           id: "router-".concat(this.selectedNode && this.selectedNode.id, "-").concat(Date.now()),
-          params: local1674,
+          params: selectedValue114,
           from: {
             path: "",
             desc: "",
@@ -3990,7 +3983,7 @@ export default {
             wait: false
           }
         };
-      return this.nodeForm.routerForm && this.nodeForm.routerForm.hide && (record1675.from.path = "*"), record1675;
+      return this.nodeForm.routerForm && this.nodeForm.routerForm.hide && (requestRecord.from.path = "*"), requestRecord;
     },
     addEndpointRouter: function () {
       this.endpointRouterForm = this.blankEndpointRouter();
@@ -3998,163 +3991,163 @@ export default {
       this.endpointRouterIndex = -1;
       this.endpointRouterVisible = true;
     },
-    editEndpointRouter: function (param1679) {
-      if (this.endpointRouterForm = JSON.parse(JSON.stringify(param1679 || this.blankEndpointRouter())), this.endpointRouterForm.params = Array.isArray(this.endpointRouterForm.params) ? this.endpointRouterForm.params : [], "endpoint/mcpServer" === this.nodeForm.type) {
-        var local1680 = this.endpointRouterForm.from || {},
-          local1681 = local1680.configuration || {};
-        this.endpointRouterForm.params = [this.endpointRouterForm.params[0] || local1680.desc || local1681.description || "", this.endpointRouterForm.params[1] || local1680.inputSchema || ""];
-        delete local1680.desc;
-        delete local1680.inputSchema;
-        this.endpointRouterForm.from = local1680;
+    editEndpointRouter: function (recordP) {
+      if (this.endpointRouterForm = JSON.parse(JSON.stringify(recordP || this.blankEndpointRouter())), this.endpointRouterForm.params = Array.isArray(this.endpointRouterForm.params) ? this.endpointRouterForm.params : [], "endpoint/mcpServer" === this.nodeForm.type) {
+        var selectedValue115 = this.endpointRouterForm.from || {},
+          selectedValue116 = selectedValue115.configuration || {};
+        this.endpointRouterForm.params = [this.endpointRouterForm.params[0] || selectedValue115.desc || selectedValue116.description || "", this.endpointRouterForm.params[1] || selectedValue115.inputSchema || ""];
+        delete selectedValue115.desc;
+        delete selectedValue115.inputSchema;
+        this.endpointRouterForm.from = selectedValue115;
       }
-      this.endpointRouterForm.from = module_23.a(module_23.a({}, this.endpointRouterForm.from || {}), {}, {
+      this.endpointRouterForm.from = extendsHelper(extendsHelper({}, this.endpointRouterForm.from || {}), {}, {
         processors: Array.isArray(this.endpointRouterForm.from && this.endpointRouterForm.from.processors) ? this.endpointRouterForm.from.processors : []
       });
-      this.endpointRouterForm.to = module_23.a(module_23.a({}, this.endpointRouterForm.to || {}), {}, {
+      this.endpointRouterForm.to = extendsHelper(extendsHelper({}, this.endpointRouterForm.to || {}), {}, {
         processors: Array.isArray(this.endpointRouterForm.to && this.endpointRouterForm.to.processors) ? this.endpointRouterForm.to.processors : []
       });
-      this.endpointRouterIndex = (this.nodeForm.routers || []).findIndex(function (param1685) {
-        return param1685 && param1685.id === param1679.id;
+      this.endpointRouterIndex = (this.nodeForm.routers || []).findIndex(function (item104) {
+        return item104 && item104.id === recordP.id;
       });
       this.endpointRouterEditing = true;
       this.endpointRouterVisible = true;
     },
-    removeEndpointRouter: function (param1687) {
-      var vm1688 = this;
-      param1687 && this.selectedNode && this.graph && this.graph.getEdges().filter(function (param1693) {
-        return param1693.getSourceCellId() === vm1688.selectedNode.id && (param1693.getData() || {}).routerId === param1687.id;
-      }).forEach(function (param1695) {
-        return vm1688.graph.removeEdge(param1695);
+    removeEndpointRouter: function (recordQ) {
+      var componentInstance56 = this;
+      recordQ && this.selectedNode && this.graph && this.graph.getEdges().filter(function (item105) {
+        return item105.getSourceCellId() === componentInstance56.selectedNode.id && (item105.getData() || {}).routerId === recordQ.id;
+      }).forEach(function (item106) {
+        return componentInstance56.graph.removeEdge(item106);
       });
-      var local1689 = (this.nodeForm.routers || []).filter(function (param1697) {
-        return !param1687 || param1697.id !== param1687.id;
+      var derivedList17 = (this.nodeForm.routers || []).filter(function (item107) {
+        return !recordQ || item107.id !== recordQ.id;
       });
-      this.$set(this.nodeForm, "routers", local1689);
+      this.$set(this.nodeForm, "routers", derivedList17);
       this.applyNodeForm();
-      this.endpointRouterIndex >= local1689.length && (this.endpointRouterIndex = -1);
+      this.endpointRouterIndex >= derivedList17.length && (this.endpointRouterIndex = -1);
     },
     saveEndpointRouter: function () {
-      var local1699 = JSON.parse(JSON.stringify(this.endpointRouterForm || this.blankEndpointRouter()));
-      if (local1699.from = local1699.from || {
+      var parsedData2 = JSON.parse(JSON.stringify(this.endpointRouterForm || this.blankEndpointRouter()));
+      if (parsedData2.from = parsedData2.from || {
         path: "",
         configuration: {},
         processors: []
-      }, local1699.to = local1699.to || {
+      }, parsedData2.to = parsedData2.to || {
         path: "",
         configuration: {},
         processors: []
-      }, local1699.params = Array.isArray(local1699.params) ? local1699.params : [], delete local1699.from.desc, delete local1699.from.inputSchema, local1699.id || (local1699.id = "router-".concat(this.selectedNode && this.selectedNode.id, "-").concat(Date.now())), !(local1699.from.path || this.nodeForm.routerForm && this.nodeForm.routerForm.hide)) return this.$message.error(this.$t("FlowManager.requiredField", {
+      }, parsedData2.params = Array.isArray(parsedData2.params) ? parsedData2.params : [], delete parsedData2.from.desc, delete parsedData2.from.inputSchema, parsedData2.id || (parsedData2.id = "router-".concat(this.selectedNode && this.selectedNode.id, "-").concat(Date.now())), !(parsedData2.from.path || this.nodeForm.routerForm && this.nodeForm.routerForm.hide)) return this.$message.error(this.$t("FlowManager.requiredField", {
         node: this.nodeForm.name,
         field: this.endpointRoutePathLabel
       }));
-      if (["endpoint/schedule", "endpoint/mcpServer"].includes(this.nodeForm.type) && local1699.params.length < 2 && (local1699.params = [].concat(module_26.a(local1699.params), module_26.a(Array(2 - local1699.params.length).fill("")))), "endpoint/mcpServer" === this.nodeForm.type && !String(local1699.params[0] || "").trim()) return this.$message.error(this.$t("FlowManager.requiredField", {
+      if (["endpoint/schedule", "endpoint/mcpServer"].includes(this.nodeForm.type) && parsedData2.params.length < 2 && (parsedData2.params = [].concat(toConsumableArray(parsedData2.params), toConsumableArray(Array(2 - parsedData2.params.length).fill("")))), "endpoint/mcpServer" === this.nodeForm.type && !String(parsedData2.params[0] || "").trim()) return this.$message.error(this.$t("FlowManager.requiredField", {
         node: this.nodeForm.name,
         field: this.$t("FlowManager.endpointMcpDescription")
       }));
-      "endpoint/http" !== this.nodeForm.type || local1699.params.length || (local1699.params = ["POST"]);
-      var local1700 = (this.nodeForm.routers || []).map(function (param1705) {
-        return JSON.parse(JSON.stringify(param1705));
+      "endpoint/http" !== this.nodeForm.type || parsedData2.params.length || (parsedData2.params = ["POST"]);
+      var derivedList18 = (this.nodeForm.routers || []).map(function (item108) {
+        return JSON.parse(JSON.stringify(item108));
       });
-      if (this.endpointRouterEditing && this.endpointRouterIndex >= 0 ? local1700.splice(this.endpointRouterIndex, 1, local1699) : local1700.push(local1699), "endpoint/mcpServer" === this.nodeForm.type) {
-        var local1701 = local1700.map(function (param1707) {
-          return param1707 && param1707.from && param1707.from.path;
+      if (this.endpointRouterEditing && this.endpointRouterIndex >= 0 ? derivedList18.splice(this.endpointRouterIndex, 1, parsedData2) : derivedList18.push(parsedData2), "endpoint/mcpServer" === this.nodeForm.type) {
+        var derivedList19 = derivedList18.map(function (item109) {
+          return item109 && item109.from && item109.from.path;
         }).filter(Boolean);
-        if (new Set(local1701).size !== local1701.length) return this.$message.error(this.$t("FlowManager.duplicateRoute"));
+        if (new Set(derivedList19).size !== derivedList19.length) return this.$message.error(this.$t("FlowManager.duplicateRoute"));
       }
-      this.$set(this.nodeForm, "routers", local1700);
+      this.$set(this.nodeForm, "routers", derivedList18);
       this.applyNodeForm();
       this.endpointRouterVisible = false;
     },
     validateRequiredFields: function () {
-      var local1709,
-        vm1710 = this,
-        local1711 = this.graph ? this.graph.getNodes() : [],
-        local1712 = module_22.a(local1711);
+      var localValue80,
+        componentInstance57 = this,
+        selectedValue117 = this.graph ? this.graph.getNodes() : [],
+        computedValue11 = createForOfIteratorHelper(selectedValue117);
       try {
-        var local1713,
-          handler1714 = function () {
-            var local1721 = local1709.value,
-              local1722 = local1721.getData() || {},
-              local1723 = local1722.configuration || {},
-              local1724 = vm1710.isMultiDataPointType(local1722.type),
-              local1725 = "ism/deviceStatusInput" === local1722.type;
-            if ((local1724 || ["ism/deviceOutput", "ism/writeAndConfirm", "ism/derivedDataOutput", "ism/alarmAction"].includes(local1722.type)) && (!local1723.deviceUuid || (local1724 ? !(Array.isArray(local1723.dataUuids) && local1723.dataUuids.length) : !local1723.dataUuid)) || local1725 && !local1723.deviceUuid) return vm1710.selectNode(local1721), vm1710.$message.error(vm1710.$t(local1725 ? "FlowManager.nodeDeviceRequired" : "FlowManager.nodeDataPointRequired", {
-              node: local1722.name || local1722.type
-            })), vm1710.$nextTick(function () {
-              return vm1710.openDevicePointSelector();
+        var localValue81,
+          handleAction4 = function () {
+            var fieldValue5 = localValue80.value,
+              selectedValue118 = fieldValue5.getData() || {},
+              selectedValue119 = selectedValue118.configuration || {},
+              isMultiDataPointTypeValue = componentInstance57.isMultiDataPointType(selectedValue118.type),
+              computedValue12 = "ism/deviceStatusInput" === selectedValue118.type;
+            if ((isMultiDataPointTypeValue || ["ism/deviceOutput", "ism/writeAndConfirm", "ism/derivedDataOutput", "ism/alarmAction"].includes(selectedValue118.type)) && (!selectedValue119.deviceUuid || (isMultiDataPointTypeValue ? !(Array.isArray(selectedValue119.dataUuids) && selectedValue119.dataUuids.length) : !selectedValue119.dataUuid)) || computedValue12 && !selectedValue119.deviceUuid) return componentInstance57.selectNode(fieldValue5), componentInstance57.$message.error(componentInstance57.$t(computedValue12 ? "FlowManager.nodeDeviceRequired" : "FlowManager.nodeDataPointRequired", {
+              node: selectedValue118.name || selectedValue118.type
+            })), componentInstance57.$nextTick(function () {
+              return componentInstance57.openDevicePointSelector();
             }), {
               v: false
             };
-            if ("ec" === local1722.componentKind && local1722.routerForm && !local1722.routerForm.hide) {
-              var local1726 = Array.isArray(local1722.routers) ? local1722.routers : [],
-                local1727 = local1722.routerForm.from && local1722.routerForm.from.path,
-                local1728 = local1722.routerForm.params,
-                local1729 = local1722.routerForm.from && local1722.routerForm.from.desc,
-                local1730 = local1722.routerForm.from && local1722.routerForm.from.inputSchema,
-                local1731 = local1726.length ? null : local1727 || local1728 || {
+            if ("ec" === selectedValue118.componentKind && selectedValue118.routerForm && !selectedValue118.routerForm.hide) {
+              var selectedValue120 = Array.isArray(selectedValue118.routers) ? selectedValue118.routers : [],
+                selectedValue121 = selectedValue118.routerForm.from && selectedValue118.routerForm.from.path,
+                paramsValue = selectedValue118.routerForm.params,
+                selectedValue122 = selectedValue118.routerForm.from && selectedValue118.routerForm.from.desc,
+                selectedValue123 = selectedValue118.routerForm.from && selectedValue118.routerForm.from.inputSchema,
+                selectedValue124 = selectedValue120.length ? null : selectedValue121 || paramsValue || {
                   name: "path",
                   label: "Path",
                   required: true
                 };
-              if (local1726.some(function (param1747) {
-                var local1748 = param1747 && param1747.from && param1747.from.path;
-                return local1727 && vm1710.fieldIsRequired(local1727) && !local1748 ? (local1731 = local1727, true) : !local1728 || !vm1710.fieldIsRequired(local1728) || "endpoint/schedule" !== local1722.type || Array.isArray(param1747 && param1747.params) && param1747.params[0] ? !(!local1729 || !vm1710.fieldIsRequired(local1729) || "endpoint/mcpServer" !== local1722.type || param1747 && String(Array.isArray(param1747.params) && param1747.params[0] || param1747.from && param1747.from.desc || "").trim()) && (local1731 = module_23.a(module_23.a({}, local1729), {}, {
+              if (selectedValue120.some(function (item110) {
+                var selectedValue126 = item110 && item110.from && item110.from.path;
+                return selectedValue121 && componentInstance57.fieldIsRequired(selectedValue121) && !selectedValue126 ? (selectedValue124 = selectedValue121, true) : !paramsValue || !componentInstance57.fieldIsRequired(paramsValue) || "endpoint/schedule" !== selectedValue118.type || Array.isArray(item110 && item110.params) && item110.params[0] ? !(!selectedValue122 || !componentInstance57.fieldIsRequired(selectedValue122) || "endpoint/mcpServer" !== selectedValue118.type || item110 && String(Array.isArray(item110.params) && item110.params[0] || item110.from && item110.from.desc || "").trim()) && (selectedValue124 = extendsHelper(extendsHelper({}, selectedValue122), {}, {
                   name: "desc"
-                }), true) : (local1731 = local1728, true);
-              }), local1731) return vm1710.selectNode(local1721), vm1710.$message.error(vm1710.$t("FlowManager.requiredField", {
-                node: local1722.name || local1722.type,
-                field: vm1710.fieldText(local1731, "label")
+                }), true) : (selectedValue124 = paramsValue, true);
+              }), selectedValue124) return componentInstance57.selectNode(fieldValue5), componentInstance57.$message.error(componentInstance57.$t("FlowManager.requiredField", {
+                node: selectedValue118.name || selectedValue118.type,
+                field: componentInstance57.fieldText(selectedValue124, "label")
               })), {
                 v: false
               };
-              if ("endpoint/mcpServer" === local1722.type && local1730) {
-                if (local1726.find(function (param1751) {
-                  return param1751 && (Array.isArray(param1751.params) && param1751.params[1] || param1751.from && param1751.from.inputSchema) && !vm1710.validJson(Array.isArray(param1751.params) && param1751.params[1] || param1751.from && param1751.from.inputSchema);
-                })) return vm1710.selectNode(local1721), vm1710.$message.error(vm1710.$t("FlowManager.invalidField", {
-                  node: local1722.name || local1722.type,
-                  field: vm1710.fieldText(module_23.a(module_23.a({}, local1730), {}, {
+              if ("endpoint/mcpServer" === selectedValue118.type && selectedValue123) {
+                if (selectedValue120.find(function (item111) {
+                  return item111 && (Array.isArray(item111.params) && item111.params[1] || item111.from && item111.from.inputSchema) && !componentInstance57.validJson(Array.isArray(item111.params) && item111.params[1] || item111.from && item111.from.inputSchema);
+                })) return componentInstance57.selectNode(fieldValue5), componentInstance57.$message.error(componentInstance57.$t("FlowManager.invalidField", {
+                  node: selectedValue118.name || selectedValue118.type,
+                  field: componentInstance57.fieldText(extendsHelper(extendsHelper({}, selectedValue123), {}, {
                     name: "inputSchema"
                   }), "label")
                 })), {
                   v: false
                 };
               }
-              if (local1722.routerForm.from && local1722.routerForm.from.path && local1722.routerForm.from.path.unique) {
-                var local1732 = local1726.map(function (param1753) {
-                  return param1753 && param1753.from && param1753.from.path;
+              if (selectedValue118.routerForm.from && selectedValue118.routerForm.from.path && selectedValue118.routerForm.from.path.unique) {
+                var derivedList20 = selectedValue120.map(function (item112) {
+                  return item112 && item112.from && item112.from.path;
                 }).filter(Boolean);
-                if (new Set(local1732).size !== local1732.length) return vm1710.selectNode(local1721), vm1710.$message.error(vm1710.$t("FlowManager.duplicateRoute")), {
+                if (new Set(derivedList20).size !== derivedList20.length) return componentInstance57.selectNode(fieldValue5), componentInstance57.$message.error(componentInstance57.$t("FlowManager.duplicateRoute")), {
                   v: false
                 };
               }
             }
-            var local1733 = vm1710.fieldValidationIssue(local1722.fields || [], local1723) || vm1710.toolValidationIssue(local1722, local1723);
-            return local1733 && "required" === local1733.kind ? (vm1710.selectNode(local1721), vm1710.$message.error(vm1710.$t("FlowManager.requiredField", {
-              node: local1722.name || local1722.type,
-              field: vm1710.fieldText(local1733.field, "label")
+            var selectedValue125 = componentInstance57.fieldValidationIssue(selectedValue118.fields || [], selectedValue119) || componentInstance57.toolValidationIssue(selectedValue118, selectedValue119);
+            return selectedValue125 && "required" === selectedValue125.kind ? (componentInstance57.selectNode(fieldValue5), componentInstance57.$message.error(componentInstance57.$t("FlowManager.requiredField", {
+              node: selectedValue118.name || selectedValue118.type,
+              field: componentInstance57.fieldText(selectedValue125.field, "label")
             })), {
               v: false
-            }) : local1733 && "invalid" === local1733.kind ? (vm1710.selectNode(local1721), vm1710.$message.error(vm1710.$t("FlowManager.invalidField", {
-              node: local1722.name || local1722.type,
-              field: vm1710.fieldText(local1733.field, "label")
+            }) : selectedValue125 && "invalid" === selectedValue125.kind ? (componentInstance57.selectNode(fieldValue5), componentInstance57.$message.error(componentInstance57.$t("FlowManager.invalidField", {
+              node: selectedValue118.name || selectedValue118.type,
+              field: componentInstance57.fieldText(selectedValue125.field, "label")
             })), {
               v: false
             }) : void 0;
           };
-        for (local1712.s(); !(local1709 = local1712.n()).done;) if (local1713 = handler1714()) return local1713.v;
-      } catch (local1755) {
-        local1712.e(local1755);
+        for (computedValue11.s(); !(localValue80 = computedValue11.n()).done;) if (localValue81 = handleAction4()) return localValue81.v;
+      } catch (localValue82) {
+        computedValue11.e(localValue82);
       } finally {
-        local1712.f();
+        computedValue11.f();
       }
       return true;
     },
-    categoryLabel: function (param1757) {
-      var local1758 = "FlowManager.categories.".concat(param1757),
-        local1759 = this.$t(local1758);
-      return local1759 === local1758 ? param1757 : local1759;
+    categoryLabel: function (valueBY) {
+      var derivedList21 = "FlowManager.categories.".concat(valueBY),
+        $tValue4 = this.$t(derivedList21);
+      return $tValue4 === derivedList21 ? valueBY : $tValue4;
     },
-    categoryIcon: function (param1763) {
+    categoryIcon: function (valueBZ) {
       return {
         endpoint: "import",
         filter: "filter",
@@ -4171,22 +4164,22 @@ export default {
         flow: "branches",
         common: "branches",
         ism: "export"
-      }[param1763] || "appstore";
+      }[valueBZ] || "appstore";
     },
-    categoryClass: function (param1765) {
-      return "category-".concat(String(param1765 || "other").replace(/[^a-z0-9_-]/gi, "-"));
+    categoryClass: function (valueCA) {
+      return "category-".concat(String(valueCA || "other").replace(/[^a-z0-9_-]/gi, "-"));
     },
-    nodeColor: function (param1767, param1768) {
-      return ["ism/deviceInput", "ism/realtimeAlarm", "ism/deviceStatusInput", "ism/staleDetector"].includes(param1768) ? {
+    nodeColor: function (valueCB, valueCC) {
+      return ["ism/deviceInput", "ism/realtimeAlarm", "ism/deviceStatusInput", "ism/staleDetector"].includes(valueCC) ? {
         fill: "#eef8f7",
         stroke: "#0f9d8c"
-      } : ["ism/historyData", "ism/historyAlarm", "ism/historyStats", "ism/changeFilter", "ism/dataQuality"].includes(param1768) ? {
+      } : ["ism/historyData", "ism/historyAlarm", "ism/historyStats", "ism/changeFilter", "ism/dataQuality"].includes(valueCC) ? {
         fill: "#fff8e8",
         stroke: "#c58b18"
-      } : ["ism/dataAggregate", "ism/windowAggregate"].includes(param1768) ? {
+      } : ["ism/dataAggregate", "ism/windowAggregate"].includes(valueCC) ? {
         fill: "#eef7f3",
         stroke: "#3c8975"
-      } : ["ism/deviceOutput", "ism/deviceBatchOutput", "ism/derivedDataOutput", "ism/writeAndConfirm", "ism/alarmAction"].includes(param1768) ? {
+      } : ["ism/deviceOutput", "ism/deviceBatchOutput", "ism/derivedDataOutput", "ism/writeAndConfirm", "ism/alarmAction"].includes(valueCC) ? {
         fill: "#f1f8ee",
         stroke: "#559c3b"
       } : {
@@ -4218,59 +4211,59 @@ export default {
           fill: "#f3f0fa",
           stroke: "#7867a8"
         }
-      }[param1767] || {
+      }[valueCB] || {
         fill: "#f7f9fa",
         stroke: "#6f8190"
       };
     },
-    defaultFieldValue: function (param1771) {
-      return "bool" !== param1771.type && (this.isNumberField(param1771) ? 0 : this.isComplexField(param1771) ? param1771.type && param1771.type.startsWith("map") ? {} : [] : "");
+    defaultFieldValue: function (recordR) {
+      return "bool" !== recordR.type && (this.isNumberField(recordR) ? 0 : this.isComplexField(recordR) ? recordR.type && recordR.type.startsWith("map") ? {} : [] : "");
     },
-    hasOfficialDefault: function (param1773) {
-      return Boolean(param1773) || param1773 === 0;
+    hasOfficialDefault: function (valueCD) {
+      return Boolean(valueCD) || valueCD === 0;
     },
-    cloneFieldValue: function (param1775) {
-      if (null == param1775) return param1775;
-      if ("object" !== module_27.a(param1775)) return param1775;
+    cloneFieldValue: function (valueCE) {
+      if (null == valueCE) return valueCE;
+      if ("object" !== typeofValue(valueCE)) return valueCE;
       try {
-        return JSON.parse(JSON.stringify(param1775));
-      } catch (local1777) {
-        return param1775;
+        return JSON.parse(JSON.stringify(valueCE));
+      } catch (localValue83) {
+        return valueCE;
       }
     },
-    isNumberField: function (param1779) {
-      return /^(u?int|float)/.test(param1779.type || "");
+    isNumberField: function (recordS) {
+      return /^(u?int|float)/.test(recordS.type || "");
     },
-    isComplexField: function (param1781) {
-      return /^(\[|map|struct)/.test(param1781.type || "") || param1781.fields && param1781.fields.length;
+    isComplexField: function (recordT) {
+      return /^(\[|map|struct)/.test(recordT.type || "") || recordT.fields && recordT.fields.length;
     },
-    isCodeField: function (param1783) {
-      return param1783.component && "codeEditor" === param1783.component.type;
+    isCodeField: function (componentValue) {
+      return componentValue.component && "codeEditor" === componentValue.component.type;
     },
-    complexFieldValue: function (param1785) {
-      var local1786 = this.nodeForm.configuration[param1785.name];
+    complexFieldValue: function (recordU) {
+      var memberValue5 = this.nodeForm.configuration[recordU.name];
       try {
-        return JSON.stringify(local1786, null, 2);
-      } catch (local1789) {
-        return String(null == local1786 ? "" : local1786);
+        return JSON.stringify(memberValue5, null, 2);
+      } catch (localValue84) {
+        return String(null == memberValue5 ? "" : memberValue5);
       }
     },
-    setComplexField: function (param1791, param1792) {
+    setComplexField: function (recordV, valueCF) {
       try {
-        this.$set(this.nodeForm.configuration, param1791.name, JSON.parse(param1792));
+        this.$set(this.nodeForm.configuration, recordV.name, JSON.parse(valueCF));
         this.applyNodeForm();
-      } catch (local1795) {
+      } catch (localValue85) {
         return;
       }
     },
-    updateEdgeLabel: function (param1797, param1798) {
-      var local1799 = this.graph && this.graph.getCellById(param1797.getSourceCellId()),
-        local1800 = local1799 && (local1799.getData() || {}),
-        local1801 = local1800 && local1800.relationTypeLabels || {},
-        local1802 = local1800 && "ec" === local1800.componentKind && (local1800.routers || []).find(function (param1811) {
-          return param1811 && param1811.id === param1798;
+    updateEdgeLabel: function (getSourceCellIdValue, valueCG) {
+      var selectedValue127 = this.graph && this.graph.getCellById(getSourceCellIdValue.getSourceCellId()),
+        selectedValue128 = selectedValue127 && (selectedValue127.getData() || {}),
+        selectedValue129 = selectedValue128 && selectedValue128.relationTypeLabels || {},
+        selectedValue130 = selectedValue128 && "ec" === selectedValue128.componentKind && (selectedValue128.routers || []).find(function (item113) {
+          return item113 && item113.id === valueCG;
         }),
-        local1803 = local1802 ? this.endpointRouterLabel(local1802, local1800.type) : module_32.b(this.$i18n.locale, local1801[param1798] || {
+        selectedValue131 = selectedValue130 ? this.endpointRouterLabel(selectedValue130, selectedValue128.type) : endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue129[valueCG] || {
           Success: "成功",
           Pending: "等待",
           Failure: "失败",
@@ -4280,14 +4273,14 @@ export default {
           False: "假",
           window_event: "窗口事件",
           stream_event: "流事件"
-        }[param1798] || param1798, param1798);
-      param1797.setData(module_23.a(module_23.a({}, param1797.getData()), {}, {
-        relation: param1798
+        }[valueCG] || valueCG, valueCG);
+      getSourceCellIdValue.setData(extendsHelper(extendsHelper({}, getSourceCellIdValue.getData()), {}, {
+        relation: valueCG
       }));
-      param1797.setLabels([{
+      getSourceCellIdValue.setLabels([{
         attrs: {
           label: {
-            text: local1803,
+            text: selectedValue131,
             fill: "#425466",
             fontSize: 11,
             fontWeight: 600
@@ -4302,93 +4295,93 @@ export default {
         }
       }]);
     },
-    endpointRouterLabel: function (param1813, param1814) {
-      if (!param1813) return "";
-      if ("endpoint/mcpServer" === param1814) return param1813.from && param1813.from.path || param1813.id || "";
-      var local1815 = Array.isArray(param1813.params) ? param1813.params.join(" ") : "",
-        local1816 = param1813.from && param1813.from.path || "";
-      return "".concat(local1815).concat(local1815 && local1816 ? " " : "").concat(local1816).trim() || param1813.id || "";
+    endpointRouterLabel: function (recordW, valueCH) {
+      if (!recordW) return "";
+      if ("endpoint/mcpServer" === valueCH) return recordW.from && recordW.from.path || recordW.id || "";
+      var selectedValue132 = Array.isArray(recordW.params) ? recordW.params.join(" ") : "",
+        selectedValue133 = recordW.from && recordW.from.path || "";
+      return "".concat(selectedValue132).concat(selectedValue132 && selectedValue133 ? " " : "").concat(selectedValue133).trim() || recordW.id || "";
     },
-    ensureEndpointEdgeRouter: function (param1821) {
-      var vm1822 = this,
-        local1823 = this.graph && this.graph.getCellById(param1821.getSourceCellId());
-      if (local1823) {
-        var local1824 = local1823.getData() || {},
-          local1825 = Array.isArray(local1824.routers) ? JSON.parse(JSON.stringify(local1824.routers)) : [],
-          local1826 = param1821.getTargetCellId(),
-          local1827 = local1825.find(function (param1837) {
-            return param1837 && param1837.to && vm1822.endpointPathTargets(param1837.to.path, local1826);
+    ensureEndpointEdgeRouter: function (getSourceCellIdValue2) {
+      var componentInstance58 = this,
+        selectedValue134 = this.graph && this.graph.getCellById(getSourceCellIdValue2.getSourceCellId());
+      if (selectedValue134) {
+        var selectedValue135 = selectedValue134.getData() || {},
+          selectedValue136 = Array.isArray(selectedValue135.routers) ? JSON.parse(JSON.stringify(selectedValue135.routers)) : [],
+          getTargetCellIdValue = getSourceCellIdValue2.getTargetCellId(),
+          findValue8 = selectedValue136.find(function (item114) {
+            return item114 && item114.to && componentInstance58.endpointPathTargets(item114.to.path, getTargetCellIdValue);
           });
-        if (!local1827) {
-          var instance1828 = new Set(this.graph.getEdges().filter(function (param1839) {
-            return param1839 !== param1821 && param1839.getSourceCellId() === local1823.id;
-          }).map(function (param1841) {
-            return (param1841.getData() || {}).routerId;
+        if (!findValue8) {
+          var valueSet5 = new Set(this.graph.getEdges().filter(function (item115) {
+            return item115 !== getSourceCellIdValue2 && item115.getSourceCellId() === selectedValue134.id;
+          }).map(function (item116) {
+            return (item116.getData() || {}).routerId;
           }).filter(Boolean));
-          local1827 = local1825.find(function (param1843) {
-            return param1843 && param1843.id && !instance1828.has(param1843.id) && !(param1843.to && param1843.to.path);
+          findValue8 = selectedValue136.find(function (item117) {
+            return item117 && item117.id && !valueSet5.has(item117.id) && !(item117.to && item117.to.path);
           });
         }
-        if (!local1827) {
-          local1827 = {
-            id: "router-".concat(local1823.id, "-").concat(local1825.length + 1),
+        if (!findValue8) {
+          findValue8 = {
+            id: "router-".concat(selectedValue134.id, "-").concat(selectedValue136.length + 1),
             params: [],
             from: {
-              path: local1824.routerForm && local1824.routerForm.hide ? "*" : "",
+              path: selectedValue135.routerForm && selectedValue135.routerForm.hide ? "*" : "",
               configuration: {},
               processors: []
             },
             to: {
-              path: "node:".concat(local1826),
+              path: "node:".concat(getTargetCellIdValue),
               configuration: {},
               processors: []
             }
           };
-          local1825.push(local1827);
+          selectedValue136.push(findValue8);
         }
-        param1821.setData(module_23.a(module_23.a({}, param1821.getData() || {}), {}, {
-          relation: local1827.id,
-          routerId: local1827.id
+        getSourceCellIdValue2.setData(extendsHelper(extendsHelper({}, getSourceCellIdValue2.getData() || {}), {}, {
+          relation: findValue8.id,
+          routerId: findValue8.id
         }));
-        local1823.setData(module_23.a(module_23.a({}, local1824), {}, {
-          routers: local1825
+        selectedValue134.setData(extendsHelper(extendsHelper({}, selectedValue135), {}, {
+          routers: selectedValue136
         }));
-        this.selectedNode && this.selectedNode.id === local1823.id && this.$set(this.nodeForm, "routers", JSON.parse(JSON.stringify(local1825)));
-        this.updateEdgeLabel(param1821, local1827.id);
+        this.selectedNode && this.selectedNode.id === selectedValue134.id && this.$set(this.nodeForm, "routers", JSON.parse(JSON.stringify(selectedValue136)));
+        this.updateEdgeLabel(getSourceCellIdValue2, findValue8.id);
       }
     },
-    endpointPathTargets: function (param1845, param1846) {
-      var local1847 = String(param1845 || "");
-      return local1847 === "node:".concat(param1846) || local1847.endsWith(":".concat(param1846));
+    endpointPathTargets: function (valueCJ, valueCK) {
+      var stringValue2 = String(valueCJ || "");
+      return stringValue2 === "node:".concat(valueCK) || stringValue2.endsWith(":".concat(valueCK));
     },
-    setEdgeRelation: function (param1851) {
+    setEdgeRelation: function (valueCL) {
       if (this.selectedEdge) {
-        var local1852 = this.graph && this.graph.getCellById(this.selectedEdge.getSourceCellId()),
-          local1853 = local1852 && (local1852.getData() || {});
-        if (local1853 && "ec" === local1853.componentKind) {
-          (local1853.routers || []).find(function (param1857) {
-            return param1857 && param1857.id === param1851;
+        var selectedValue137 = this.graph && this.graph.getCellById(this.selectedEdge.getSourceCellId()),
+          selectedValue138 = selectedValue137 && (selectedValue137.getData() || {});
+        if (selectedValue138 && "ec" === selectedValue138.componentKind) {
+          (selectedValue138.routers || []).find(function (item118) {
+            return item118 && item118.id === valueCL;
           });
-          this.selectedEdge.setData(module_23.a(module_23.a({}, this.selectedEdge.getData()), {}, {
-            relation: param1851,
-            routerId: param1851
+          this.selectedEdge.setData(extendsHelper(extendsHelper({}, this.selectedEdge.getData()), {}, {
+            relation: valueCL,
+            routerId: valueCL
           }));
-          this.updateEdgeLabel(this.selectedEdge, param1851);
-        } else this.updateEdgeLabel(this.selectedEdge, param1851);
+          this.updateEdgeLabel(this.selectedEdge, valueCL);
+        } else this.updateEdgeLabel(this.selectedEdge, valueCL);
       }
     },
     deleteSelectedEdge: function () {
-      var local1859 = this.getGraphSelectedCell("edge") || this.selectedEdge;
-      local1859 && this.graph && this.graph.getCellById(local1859.id) && (this.graph.removeEdge(local1859), this.clearGraphSelection());
+      var selectedValue139 = this.getGraphSelectedCell("edge") || this.selectedEdge;
+      selectedValue139 && this.graph && this.graph.getCellById(selectedValue139.id) && (this.graph.removeEdge(selectedValue139), this.clearGraphSelection());
     },
-    formatDateTime: function (param1861) {
-      if (!param1861) return "-";
-      var instance1862 = new Date(param1861);
-      if (Number.isNaN(instance1862.getTime())) return String(param1861);
-      var handler1863 = function (param1867) {
-        return String(param1867).padStart(2, "0");
+    formatDateTime: function (valueCM) {
+      if (!valueCM) return "-";
+      var dateValue = new Date(valueCM);
+      if (Number.isNaN(dateValue.getTime())) return String(valueCM);
+      var handleAction5 = function (valueCN) {
+        return String(valueCN).padStart(2, "0");
       };
-      return "".concat(instance1862.getFullYear(), "-").concat(handler1863(instance1862.getMonth() + 1), "-").concat(handler1863(instance1862.getDate()), " ").concat(handler1863(instance1862.getHours()), ":").concat(handler1863(instance1862.getMinutes()), ":").concat(handler1863(instance1862.getSeconds()));
+      return "".concat(dateValue.getFullYear(), "-").concat(handleAction5(dateValue.getMonth() + 1), "-").concat(handleAction5(dateValue.getDate()), " ").concat(handleAction5(dateValue.getHours()), ":").concat(handleAction5(dateValue.getMinutes()), ":").concat(handleAction5(dateValue.getSeconds()));
     }
   }
 };</script>

@@ -30,13 +30,13 @@ type DatasetRegistry struct {
 }
 
 // provider 按名称返回 provider（不存在返回 nil）。
-func (r *DatasetRegistry) provider(name string) datasetProvider {
-	if r == nil {
+func (datasetRegistry *DatasetRegistry) provider(name string) datasetProvider {
+	if datasetRegistry == nil {
 		return nil
 	}
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-	it, ok := r.items[name]
+	datasetRegistry.mu.RLock()
+	defer datasetRegistry.mu.RUnlock()
+	it, ok := datasetRegistry.items[name]
 	if !ok {
 		return nil
 	}
@@ -44,22 +44,22 @@ func (r *DatasetRegistry) provider(name string) datasetProvider {
 }
 
 // Catalog 返回 (名称 → 描述) 目录。
-func (r *DatasetRegistry) Catalog() map[string]string {
-	if r == nil {
+func (datasetRegistry *DatasetRegistry) Catalog() map[string]string {
+	if datasetRegistry == nil {
 		return nil
 	}
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-	out := make(map[string]string, len(r.items))
-	for name, it := range r.items {
+	datasetRegistry.mu.RLock()
+	defer datasetRegistry.mu.RUnlock()
+	out := make(map[string]string, len(datasetRegistry.items))
+	for name, it := range datasetRegistry.items {
 		out[name] = it.desc
 	}
 	return out
 }
 
 // RegisterProvider 注册数据集 provider（RegisterDatasetProvider 的别名入口）。
-func (r *DatasetRegistry) RegisterProvider(name, desc string, p datasetProvider) {
-	r.RegisterDatasetProvider(name, desc, p)
+func (datasetRegistry *DatasetRegistry) RegisterProvider(name, desc string, datasetProvider2 datasetProvider) {
+	datasetRegistry.RegisterDatasetProvider(name, desc, datasetProvider2)
 }
 
 // sortStrings 升序排序（provider.go 已定义，此处不重复）。
@@ -71,4 +71,4 @@ func decodeSchemaJSON(raw []byte) map[string]any { return decodeSchema(raw) }
 func nowTime() time.Time { return time.Now() }
 
 // trimSpace 去空白。
-func trimSpace(s string) string { return strings.TrimSpace(s) }
+func trimSpace(text string) string { return strings.TrimSpace(text) }

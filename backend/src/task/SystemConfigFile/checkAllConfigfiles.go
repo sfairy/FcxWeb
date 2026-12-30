@@ -72,15 +72,15 @@ func checkAndCreateConfigFile(confDir, name, defaultContent string) error {
 		return fmt.Errorf("%s 是目录而非文件", path)
 	}
 	if strings.HasSuffix(strings.ToLower(name), ".json") {
-		b, err := os.ReadFile(path)
+		content, err := os.ReadFile(path)
 		if err != nil {
 			return err
 		}
-		if len(strings.TrimSpace(string(b))) == 0 {
+		if len(strings.TrimSpace(string(content))) == 0 {
 			return nil
 		}
-		var v interface{}
-		if err := json.Unmarshal(b, &v); err != nil {
+		var value interface{}
+		if err := json.Unmarshal(content, &value); err != nil {
 			return fmt.Errorf("JSON 语法错误: %w", err)
 		}
 	}
@@ -90,7 +90,7 @@ func checkAndCreateConfigFile(confDir, name, defaultContent string) error {
 // checkIntegrityManifest 校验 conf/integrity.json 存在且可解析（缺失时仅告警）。
 func checkIntegrityManifest(confDir string) {
 	path := filepath.Join(confDir, "integrity.json")
-	b, err := os.ReadFile(path)
+	content, err := os.ReadFile(path)
 	if os.IsNotExist(err) {
 		log.Printf("[SystemConfigFile] 未找到 integrity.json，跳过静态资源完整性清单校验")
 		return
@@ -103,15 +103,15 @@ func checkIntegrityManifest(confDir string) {
 		Version int               `json:"version"`
 		Files   map[string]string `json:"files"`
 	}
-	if err := json.Unmarshal(b, &manifest); err != nil {
+	if err := json.Unmarshal(content, &manifest); err != nil {
 		log.Printf("[SystemConfigFile] integrity.json 解析失败: %v", err)
 	}
 }
 
 // configDir 返回配置目录（测试可通过 ISM_CONF_DIR 覆盖）。
 func configDir() string {
-	if d := strings.TrimSpace(os.Getenv("ISM_CONF_DIR")); d != "" {
-		return d
+	if text := strings.TrimSpace(os.Getenv("ISM_CONF_DIR")); text != "" {
+		return text
 	}
 	return "conf"
 }

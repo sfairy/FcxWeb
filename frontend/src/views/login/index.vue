@@ -75,20 +75,17 @@
       </div>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_10 from "@/utils/modules/b85c.js";
-import * as module_11 from "@/constants/modules/5530.js";
-import * as module_12 from "@/constants/modules/93d6.js";
-import * as module_13 from "@/api/services/b775.js";
-import * as module_14 from "@/utils/modules/89a5.js";
-import * as module_15 from "@/constants/modules/2f62.js";
-import * as module_16 from "@/constants/modules/8237.js";
-import * as module_18 from "@/constants/modules/1d40.js";
-import * as module_20 from "@/utils/modules/2877.js";
-import * as __inline_d808 from "@/constants/modules/d808.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_b317 from "@/constants/modules/b317.js";
-const local17 = __interopDefault(module_16);
+<script>import { interopDefault } from "@/utils/runtime.js";
+import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as userAuthApi from "@/api/services/userAuthApi.js";
+import * as request from "@/api/services/request.js";
+import * as menuStorage from "@/utils/modules/menuStorage.js";
+import * as vuexHelpers from "@/constants/modules/vuexHelpers.js";
+import * as md5 from "@/constants/modules/md5.js";
+import * as systemApi from "@/api/services/systemApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(md5);
 export default {
   name: "Login",
   components: {},
@@ -99,7 +96,7 @@ export default {
       form: this.$form.createForm(this)
     };
   },
-  computed: module_11.a(module_11.a({}, module_15.e("setting", ["langList", "isMobile", "lang", "skeletonLoading"])), {}, {
+  computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["langList", "isMobile", "lang", "skeletonLoading"])), {}, {
     systemName: function () {
       return this.$store.state.setting.systemName;
     },
@@ -119,107 +116,107 @@ export default {
   created: function () {
     this.isMobile && this.$router.push("/loginPhone");
     this.GetSystemCas();
-    var local37 = localStorage.getItem("autologin"),
-      local38 = localStorage.getItem("User"),
-      local39 = localStorage.getItem("Password");
-    local37 && local38 && local39 && this.autoLogin(local38, local39);
+    var cachedValue = localStorage.getItem("autologin"),
+      cachedValue2 = localStorage.getItem("User"),
+      cachedValue3 = localStorage.getItem("Password");
+    cachedValue && cachedValue2 && cachedValue3 && this.autoLogin(cachedValue2, cachedValue3);
   },
-  methods: module_11.a(module_11.a(module_11.a({}, module_15.d("setting", ["setLang"])), module_15.d("account", ["setUser", "setPermissions", "setRoles", "setRoutesConfig"])), {}, {
-    autoLogin: function (param43, param44) {
-      var vm45 = this,
-        local46 = param43,
-        local47 = param44;
-      module_12.m(local46, local47).then(this.afterLogin).catch(function () {
-        vm45.logging = false;
-        vm45.$message.error(vm45.$t("loginPage.serverError"), 3);
+  methods: extendsHelper(extendsHelper(extendsHelper({}, vuexHelpers.mapActions("setting", ["setLang"])), vuexHelpers.mapActions("account", ["setUser", "setPermissions", "setRoles", "setRoutesConfig"])), {}, {
+    autoLogin: function (itemValue, currentValue) {
+      var componentInstance = this,
+        localValue = itemValue,
+        localValue2 = currentValue;
+      userAuthApi.login(localValue, localValue2).then(this.afterLogin).catch(function () {
+        componentInstance.logging = false;
+        componentInstance.$message.error(componentInstance.$t("loginPage.serverError"), 3);
       });
     },
-    onSubmit: function (param53) {
-      var vm54 = this;
-      param53.preventDefault();
-      this.form.validateFields(function (param57) {
-        if (!param57) {
-          vm54.logging = true;
-          var local58 = vm54,
-            local59 = vm54.form.getFieldValue("name"),
-            local60 = local17.a(vm54.form.getFieldValue("password")),
-            local61 = vm54.form.getFieldValue("autologin");
-          local61 && (localStorage.setItem("autologin", local61), localStorage.setItem("User", local59), localStorage.setItem("Password", local60));
-          module_12.m(local59, local60).then(vm54.afterLogin).catch(function () {
-            local58.logging = false;
-            local58.$message.error(local58.$t("loginPage.serverError"), 3);
+    onSubmit: function (event) {
+      var componentInstance2 = this;
+      event.preventDefault();
+      this.form.validateFields(function (entryValue) {
+        if (!entryValue) {
+          componentInstance2.logging = true;
+          var localValue3 = componentInstance2,
+            getFieldValueValue = componentInstance2.form.getFieldValue("name"),
+            resolvedValue = computedValue.a(componentInstance2.form.getFieldValue("password")),
+            getFieldValueValue2 = componentInstance2.form.getFieldValue("autologin");
+          getFieldValueValue2 && (localStorage.setItem("autologin", getFieldValueValue2), localStorage.setItem("User", getFieldValueValue), localStorage.setItem("Password", resolvedValue));
+          userAuthApi.login(getFieldValueValue, resolvedValue).then(componentInstance2.afterLogin).catch(function () {
+            localValue3.logging = false;
+            localValue3.$message.error(localValue3.$t("loginPage.serverError"), 3);
           });
         }
       });
     },
-    hasBackendMenu: function (param67) {
-      if (!Array.isArray(param67)) return false;
-      var handler68 = function (param71) {
-        return !!Array.isArray(param71) && param71.some(function (param73) {
-          return !(!param73 || !param73.router) && ("root" !== param73.router && "Application" !== param73.router || handler68(param73.children));
+    hasBackendMenu: function (optionValue) {
+      if (!Array.isArray(optionValue)) return false;
+      var handleAction = function (someValue) {
+        return !!Array.isArray(someValue) && someValue.some(function (item) {
+          return !(!item || !item.router) && ("root" !== item.router && "Application" !== item.router || handleAction(item.children));
         });
       };
-      return handler68(param67);
+      return handleAction(optionValue);
     },
-    getFirstMenuPath: function (param75) {
-      var handler76 = function (param79, param80) {
-        if (!Array.isArray(param79)) return "";
-        var local81,
-          local82 = module_10.a(param79);
+    getFirstMenuPath: function (inputValue) {
+      var handleAction2 = function (resultValue, cellValue) {
+        if (!Array.isArray(resultValue)) return "";
+        var localValue4,
+          computedValue2 = createForOfIteratorHelper(resultValue);
         try {
-          for (local82.s(); !(local81 = local82.n()).done;) {
-            var local83 = local81.value;
-            if (local83 && local83.router) {
-              var local84 = "root" === local83.router ? "" : "".concat(param80, "/").concat(local83.router);
-              if ("root" !== local83.router) return local84;
-              var local85 = handler76(local83.children, local84);
-              if (local85) return local85;
+          for (computedValue2.s(); !(localValue4 = computedValue2.n()).done;) {
+            var fieldValue = localValue4.value;
+            if (fieldValue && fieldValue.router) {
+              var selectedValue = "root" === fieldValue.router ? "" : "".concat(cellValue, "/").concat(fieldValue.router);
+              if ("root" !== fieldValue.router) return selectedValue;
+              var computedValue3 = handleAction2(fieldValue.children, selectedValue);
+              if (computedValue3) return computedValue3;
             }
           }
-        } catch (local93) {
-          local82.e(local93);
+        } catch (localValue5) {
+          computedValue2.e(localValue5);
         } finally {
-          local82.f();
+          computedValue2.f();
         }
         return "";
       };
-      return handler76(param75, "") || "/dashboard";
+      return handleAction2(inputValue, "") || "/dashboard";
     },
-    afterLogin: function (param95) {
+    afterLogin: function (response) {
       this.logging = false;
-      var local96 = param95.data;
-      if (local96.code == 1000) {
-        var local97 = local96.data,
-          local98 = local97.user,
-          local99 = local97.roles,
-          local100 = local97.permissions,
-          local101 = local99 && local99[0] ? local99[0].id : "",
-          local102 = this.hasBackendMenu(local98.Menu);
-        if (this.setUser(local98), this.setRoles(local99), this.setPermissions(local100 || []), this.setRoutesConfig(local98.Menu), localStorage.setItem("LoginFrom", "/login"), module_14.d(local98.Menu), module_13.h({
-          token: local96.data.token,
-          expireAt: local96.data.expireAt
-        }), "Admin" === local101) return module_13.f(module_13.a.AUTH1), this.$router.push("/project"), void this.$message.success(this.$t("loginPage.logonSuccess"), 3);
-        "Admin" !== local101 && local98.ProjectUUID && module_13.h({
-          token: local98.ProjectUUID
-        }, module_13.a.AUTH1);
-        local102 ? this.$router.push(this.getFirstMenuPath(local98.Menu)) : local98.ProjectUUID ? this.$router.push("/UserDisplayList/" + local98.Uuid) : "Operator" == local101 ? this.$router.push("/dashboard") : this.$router.push("/project");
+      var dataValue = response.data;
+      if (dataValue.code == 1000) {
+        var dataValue2 = dataValue.data,
+          userValue = dataValue2.user,
+          rolesValue = dataValue2.roles,
+          permissionsValue = dataValue2.permissions,
+          selectedValue2 = rolesValue && rolesValue[0] ? rolesValue[0].id : "",
+          hasBackendMenuValue = this.hasBackendMenu(userValue.Menu);
+        if (this.setUser(userValue), this.setRoles(rolesValue), this.setPermissions(permissionsValue || []), this.setRoutesConfig(userValue.Menu), localStorage.setItem("LoginFrom", "/login"), menuStorage.saveMenuStorage(userValue.Menu), request.setAuthToken({
+          token: dataValue.data.token,
+          expireAt: dataValue.data.expireAt
+        }), "Admin" === selectedValue2) return request.clearAuthTokens(request.authModes.AUTH1), this.$router.push("/project"), void this.$message.success(this.$t("loginPage.logonSuccess"), 3);
+        "Admin" !== selectedValue2 && userValue.ProjectUUID && request.setAuthToken({
+          token: userValue.ProjectUUID
+        }, request.authModes.AUTH1);
+        hasBackendMenuValue ? this.$router.push(this.getFirstMenuPath(userValue.Menu)) : userValue.ProjectUUID ? this.$router.push("/UserDisplayList/" + userValue.Uuid) : "Operator" == selectedValue2 ? this.$router.push("/dashboard") : this.$router.push("/project");
         this.$message.success(this.$t("loginPage.logonSuccess"), 3);
       } else this.$message.error(this.$t("loginPage.logonFailed"), 3);
     },
     GetSystemCas: function () {
-      var vm111 = this;
-      module_18.D().then(function (param113) {
-        if (module_13.c() && null != param113.data.list.UserData) {
-          var local114 = param113.data.list.UserData,
-            local115 = local114.user,
-            local116 = local114.roles,
-            local117 = local114.permissions;
-          if (vm111.setUser(local115), vm111.setRoles(local116), vm111.setPermissions(local117 || []), vm111.setRoutesConfig(local115.Menu), module_14.d(local115.Menu), "Admin" == local116[0].id) return module_13.f(module_13.a.AUTH1), void vm111.$router.push("/project");
-          "Admin" != local116[0].id && local115.ProjectUUID && module_13.h({
-            token: local115.ProjectUUID
-          }, module_13.a.AUTH1);
+      var componentInstance3 = this;
+      systemApi.getSystemParams().then(function (response2) {
+        if (request.hasAuthToken() && null != response2.data.list.UserData) {
+          var userDataValue = response2.data.list.UserData,
+            userValue2 = userDataValue.user,
+            rolesValue2 = userDataValue.roles,
+            permissionsValue2 = userDataValue.permissions;
+          if (componentInstance3.setUser(userValue2), componentInstance3.setRoles(rolesValue2), componentInstance3.setPermissions(permissionsValue2 || []), componentInstance3.setRoutesConfig(userValue2.Menu), menuStorage.saveMenuStorage(userValue2.Menu), "Admin" == rolesValue2[0].id) return request.clearAuthTokens(request.authModes.AUTH1), void componentInstance3.$router.push("/project");
+          "Admin" != rolesValue2[0].id && userValue2.ProjectUUID && request.setAuthToken({
+            token: userValue2.ProjectUUID
+          }, request.authModes.AUTH1);
         }
-      }).catch(function (param123) {});
+      }).catch(function (rowValue) {});
     }
   })
 };</script>

@@ -30,13 +30,13 @@ func main() {
 			return nil
 		}
 		files++
-		f, perr := parser.ParseFile(fset, path, nil, parser.ParseComments)
+		value, perr := parser.ParseFile(fset, path, nil, parser.ParseComments)
 		if perr != nil {
 			fmt.Fprintf(os.Stderr, "parse %s: %v\n", path, perr)
 			return nil
 		}
-		for _, d := range f.Decls {
-			fd, ok := d.(*ast.FuncDecl)
+		for _, value2 := range value.Decls {
+			fd, ok := value2.(*ast.FuncDecl)
 			if !ok || fd.Body == nil {
 				continue
 			}
@@ -63,18 +63,18 @@ func main() {
 		}
 		return nil
 	})
-	sort.Slice(empty, func(i, j int) bool {
-		if empty[i].file != empty[j].file {
-			return empty[i].file < empty[j].file
+	sort.Slice(empty, func(i, count int) bool {
+		if empty[i].file != empty[count].file {
+			return empty[i].file < empty[count].file
 		}
-		return empty[i].line < empty[j].line
+		return empty[i].line < empty[count].line
 	})
 	fmt.Printf("files=%d funcs=%d empty_bodies=%d single_call_stub=%d\n", files, funcs, len(empty), len(stub))
-	for _, r := range empty {
-		fmt.Printf("EMPTY %s:%d %s\n", r.file, r.line, r.name)
+	for _, value3 := range empty {
+		fmt.Printf("EMPTY %s:%d %s\n", value3.file, value3.line, value3.name)
 	}
-	for _, r := range stub {
-		fmt.Printf("STUB %s:%d %s\n", r.file, r.line, r.name)
+	for _, value4 := range stub {
+		fmt.Printf("STUB %s:%d %s\n", value4.file, value4.line, value4.name)
 	}
 }
 
@@ -85,12 +85,12 @@ func funcName(fd *ast.FuncDecl) string {
 	return fd.Name.Name
 }
 
-func exprString(e ast.Expr) string {
-	switch x := e.(type) {
+func exprString(expr ast.Expr) string {
+	switch value := expr.(type) {
 	case *ast.Ident:
-		return x.Name
+		return value.Name
 	case *ast.StarExpr:
-		return "*" + exprString(x.X)
+		return "*" + exprString(value.X)
 	default:
 		return "?"
 	}

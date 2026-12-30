@@ -13,19 +13,19 @@ type versionBarrier struct {
 }
 
 // Observe 记录订阅端已消费版本（取较大值）
-func (b *versionBarrier) Observe(version int64) {
-	if version > b.consumed {
-		b.consumed = version
+func (versionBarrier2 *versionBarrier) Observe(version int64) {
+	if version > versionBarrier2.consumed {
+		versionBarrier2.consumed = version
 	}
 }
 
 // Behind 返回落后版本数（>=0）
-func (b *versionBarrier) Behind() int64 {
-	d := CurrentRealDataVersion() - b.consumed
-	if d < 0 {
+func (versionBarrier2 *versionBarrier) Behind() int64 {
+	value := CurrentRealDataVersion() - versionBarrier2.consumed
+	if value < 0 {
 		return 0
 	}
-	return d
+	return value
 }
 
 // RealDataStaleFor 判断点在给定宽限时间内是否有更新（离线判定辅助）

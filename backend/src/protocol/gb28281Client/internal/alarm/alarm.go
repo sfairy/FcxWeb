@@ -47,21 +47,21 @@ func MakeAlarmNotify(args ...string) []byte {
 	if len(args) > 3 && strings.TrimSpace(args[3]) != "" {
 		method = strings.TrimSpace(args[3])
 	}
-	n := atomic.AddUint64(&alarmSN, 1)
+	value := atomic.AddUint64(&alarmSN, 1)
 	msg := &AlarmNotify{
 		CmdType:          "Alarm",
-		SN:               fmt.Sprintf("%d", n),
+		SN:               fmt.Sprintf("%d", value),
 		DeviceID:         deviceID,
 		AlarmPriority:    priority,
 		AlarmMethod:      method,
 		AlarmTime:        now.Format("2006-01-02T15:04:05"),
 		AlarmDescription: desc,
 	}
-	b, err := xml.Marshal(msg)
+	value2, err := xml.Marshal(msg)
 	if err != nil {
 		return nil
 	}
-	return append([]byte(xml.Header), b...)
+	return append([]byte(xml.Header), value2...)
 }
 
 // ParseAlarmNotify 解析告警通知 XML。

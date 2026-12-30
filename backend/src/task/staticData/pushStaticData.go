@@ -33,14 +33,14 @@ type staticDeviceSnapshot struct {
 
 // pushData 推送静态数据到实时缓存：
 // 以传入行集整体替换快照内容并递增版本号。
-func (s *staticDeviceSnapshot) pushData(rows []models.StaticData) {
-	if s == nil {
+func (staticDeviceSnapshot2 *staticDeviceSnapshot) pushData(rows []models.StaticData) {
+	if staticDeviceSnapshot2 == nil {
 		return
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.rows = rows
-	s.version++
+	staticDeviceSnapshot2.mu.Lock()
+	defer staticDeviceSnapshot2.mu.Unlock()
+	staticDeviceSnapshot2.rows = rows
+	staticDeviceSnapshot2.version++
 }
 
 // staticSnapshot 静态数据全局快照。

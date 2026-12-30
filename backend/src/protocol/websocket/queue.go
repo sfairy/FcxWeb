@@ -168,8 +168,8 @@ func DeleteStringElement(items []string, target string) []string {
 
 // getPushDeviceUuid 从消息负载中提取推送设备标识（首个逗号前缀）。
 func getPushDeviceUuid(payload []byte) string {
-	for i, b := range payload {
-		if b == ',' || b == ':' {
+	for i, value := range payload {
+		if value == ',' || value == ':' {
 			if i == 0 {
 				return ""
 			}

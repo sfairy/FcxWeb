@@ -20,25 +20,25 @@ func NewGormTemplateRepository(db *gorm.DB) *GormTemplateRepository {
 }
 
 // toApplicationTemplate 将 GORM 模板模型转换为应用层视图（返回副本避免污染实体）。
-func toApplicationTemplate(m *models.CustomReportTemplate) models.CustomReportTemplate {
-	if m == nil {
+func toApplicationTemplate(customReportTemplate *models.CustomReportTemplate) models.CustomReportTemplate {
+	if customReportTemplate == nil {
 		return models.CustomReportTemplate{}
 	}
-	return *m
+	return *customReportTemplate
 }
 
 // toApplicationVersion 将 GORM 版本模型转换为应用层视图（返回副本）。
-func toApplicationVersion(m *models.CustomReportTemplateVersion) models.CustomReportTemplateVersion {
-	if m == nil {
+func toApplicationVersion(customReportTemplateVersion *models.CustomReportTemplateVersion) models.CustomReportTemplateVersion {
+	if customReportTemplateVersion == nil {
 		return models.CustomReportTemplateVersion{}
 	}
-	return *m
+	return *customReportTemplateVersion
 }
 
 // db 返回可用 GORM 句柄：优先实例句柄，否则回退全局 models.DB。
-func (r *GormTemplateRepository) dbHandle() *gorm.DB {
-	if r != nil && r.db != nil {
-		return r.db
+func (gormTemplateRepository *GormTemplateRepository) dbHandle() *gorm.DB {
+	if gormTemplateRepository != nil && gormTemplateRepository.db != nil {
+		return gormTemplateRepository.db
 	}
 	return models.DB
 }
@@ -46,8 +46,8 @@ func (r *GormTemplateRepository) dbHandle() *gorm.DB {
 // GetPublishedVersion 取模板当前已发布版本：
 // 先读 custom_report_template.published_version，为 0 表示未发布返回 (nil, nil)；
 // 否则按 template_uuid + version 读 custom_report_template_version 记录。
-func (r *GormTemplateRepository) GetPublishedVersion(templateUUID string) (*models.CustomReportTemplateVersion, error) {
-	db := r.dbHandle()
+func (gormTemplateRepository *GormTemplateRepository) GetPublishedVersion(templateUUID string) (*models.CustomReportTemplateVersion, error) {
+	db := gormTemplateRepository.dbHandle()
 	if db == nil || templateUUID == "" {
 		return nil, errors.New("store: db not initialized")
 	}
@@ -73,8 +73,8 @@ func (r *GormTemplateRepository) GetPublishedVersion(templateUUID string) (*mode
 }
 
 // ListVersions 列模板的版本历史（按版本号升序）。
-func (r *GormTemplateRepository) ListVersions(templateUUID string) ([]models.CustomReportTemplateVersion, error) {
-	db := r.dbHandle()
+func (gormTemplateRepository *GormTemplateRepository) ListVersions(templateUUID string) ([]models.CustomReportTemplateVersion, error) {
+	db := gormTemplateRepository.dbHandle()
 	if db == nil || templateUUID == "" {
 		return nil, errors.New("store: db not initialized")
 	}

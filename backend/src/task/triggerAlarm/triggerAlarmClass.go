@@ -67,8 +67,8 @@ func compareTrigger(condition string, value, threshold float64) bool {
 	if op != "" {
 		expr := "value " + op + " threshold"
 		if out, err := native.EvalExpression(expr, map[string]interface{}{"value": value, "threshold": threshold}); err == nil {
-			if b, ok := out.(bool); ok {
-				return b
+			if ok2, ok := out.(bool); ok {
+				return ok2
 			}
 		}
 	}
@@ -125,7 +125,7 @@ func triggerKey(projectUUID, modelDataUUID string) string {
 }
 
 // InitTriggerAlarmInfo 初始化触发报警信息：加载全部触发器并按模型数据分组缓存。
-func (t *TriggerClass) InitTriggerAlarmInfo() error {
+func (triggerClass *TriggerClass) InitTriggerAlarmInfo() error {
 	db := models.DB
 	if db == nil {
 		return errNoDB
@@ -149,22 +149,22 @@ func (t *TriggerClass) InitTriggerAlarmInfo() error {
 
 // firstNonEmpty 返回首个非空字符串。
 func firstNonEmpty(values ...string) string {
-	for _, v := range values {
-		if strings.TrimSpace(v) != "" {
-			return v
+	for _, value := range values {
+		if strings.TrimSpace(value) != "" {
+			return value
 		}
 	}
 	return ""
 }
 
 // dealWithTriggerAndExit 执行一轮触发判定后退出（单次任务模式）。
-func (t *TriggerClass) dealWithTriggerAndExit(ctx context.Context) error {
+func (triggerClass *TriggerClass) dealWithTriggerAndExit(ctx context.Context) error {
 	defer AlarmTriggerCloseChan()
-	return t.evaluateOnce(ctx)
+	return triggerClass.evaluateOnce(ctx)
 }
 
 // evaluateOnce 执行一轮触发判定：对每个模型数据分组的实时值逐条判定越限。
-func (t *TriggerClass) evaluateOnce(ctx context.Context) error {
+func (triggerClass *TriggerClass) evaluateOnce(ctx context.Context) error {
 	db := models.DB
 	if db == nil {
 		return errNoDB
@@ -172,8 +172,8 @@ func (t *TriggerClass) evaluateOnce(ctx context.Context) error {
 	st := state()
 	st.mu.Lock()
 	groups := make(map[string][]*models.AlarmTrigger, len(st.triggers))
-	for k, v := range st.triggers {
-		groups[k] = v
+	for key2, value := range st.triggers {
+		groups[key2] = value
 	}
 	st.mu.Unlock()
 

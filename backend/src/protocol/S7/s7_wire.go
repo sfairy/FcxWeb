@@ -141,9 +141,9 @@ func buildCOTPCR(srcRef uint16, pduSize int) []byte {
 func buildCOTPCC(dstRef, srcRef uint16, pduSize int) []byte {
 	body := []byte{0x11, cotpCC, byte(dstRef >> 8), byte(dstRef), byte(srcRef >> 8), byte(srcRef)}
 	body = append(body, 0x00, 0xC0, 0x01, 0x0A, 0x11, 0x00, 0x01)
-	var p [2]byte
-	binary.BigEndian.PutUint16(p[:], uint16(pduSize))
-	body = append(body, p[:]...)
+	var items [2]byte
+	binary.BigEndian.PutUint16(items[:], uint16(pduSize))
+	body = append(body, items[:]...)
 	body = append(body, 0xC0, 0x01, 0x0A)
 	return encodeTPKT(body)
 }
@@ -170,69 +170,69 @@ func parseCOTP(body []byte) (code byte, payload []byte, err error) {
 
 // buildSetupCommunication 构造 S7 Setup Communication 请求。
 func buildSetupCommunication(function string, pdu, sourceRef int) []byte {
-	p := make([]byte, 0, 32)
-	p = append(p, 0x08, 0x00, 0x00) // S7 header: 协议 ID + 消息类型 + 保留
-	binary.BigEndian.PutUint16(p[1:], 0)
-	p = append(p, byte(s7FnSetupComm))
+	items := make([]byte, 0, 32)
+	items = append(items, 0x08, 0x00, 0x00) // S7 header: 协议 ID + 消息类型 + 保留
+	binary.BigEndian.PutUint16(items[1:], 0)
+	items = append(items, byte(s7FnSetupComm))
 	var reserved [2]byte
-	p = append(p, reserved[:]...)
-	binary.BigEndian.PutUint16(p[len(p):], 0)
-	p = append(p, 0x00, 0x08) // 参数长度
+	items = append(items, reserved[:]...)
+	binary.BigEndian.PutUint16(items[len(items):], 0)
+	items = append(items, 0x00, 0x08) // 参数长度
 	// 函数 + 保留 + PDU 长度 + 块长度
-	p = append(p, byte(s7FnSetupComm), 0x00)
+	items = append(items, byte(s7FnSetupComm), 0x00)
 	var pduB [2]byte
 	binary.BigEndian.PutUint16(pduB[:], uint16(pdu))
-	p = append(p, pduB[:]...)
-	binary.BigEndian.PutUint16(p[len(p):], 0)
-	p = append(p, 0x00, 0x00) // 目标地址（机架/槽位）
-	binary.BigEndian.PutUint16(p[len(p):], uint16(sourceRef))
-	p = append(p, 0x00) // 参数
+	items = append(items, pduB[:]...)
+	binary.BigEndian.PutUint16(items[len(items):], 0)
+	items = append(items, 0x00, 0x00) // 目标地址（机架/槽位）
+	binary.BigEndian.PutUint16(items[len(items):], uint16(sourceRef))
+	items = append(items, 0x00) // 参数
 	_ = function
-	return encodeTPKT(append([]byte{cotpDT, 0x80}, p...))
+	return encodeTPKT(append([]byte{cotpDT, 0x80}, items...))
 }
 
 // parseSetupCommunication 解析 Setup Communication 应答，取 PDU 长度。
 func parseSetupCommunication(body []byte) (int, error) {
 	// body: COTP DT 头 + S7 头
-	p := body
-	if len(p) < 2 {
+	value := body
+	if len(value) < 2 {
 		return 0, ErrS7Handshake
 	}
-	p = p[2:] // 跳过 COTP DT
-	if len(p) < 3 {
+	value = value[2:] // 跳过 COTP DT
+	if len(value) < 3 {
 		return 0, ErrS7Handshake
 	}
-	if p[0] != 0x32 && p[0] != 0x08 {
+	if value[0] != 0x32 && value[0] != 0x08 {
 		return 0, ErrS7Handshake
 	}
-	p = p[2:] // 跳过功能号与保留
-	if len(p) < 2 {
+	value = value[2:] // 跳过功能号与保留
+	if len(value) < 2 {
 		return 0, ErrS7Handshake
 	}
-	funcNo := p[0]
-	p = p[1:]
+	funcNo := value[0]
+	value = value[1:]
 	if funcNo != s7FnSetupComm {
 		return 0, fmt.Errorf("s7: unexpected setup response 0x%02x", funcNo)
 	}
-	if len(p) < 1 {
+	if len(value) < 1 {
 		return 0, ErrS7Handshake
 	}
-	errByte := p[0]
-	p = p[1:]
+	errByte := value[0]
+	value = value[1:]
 	if errByte != 0x00 {
 		return 0, fmt.Errorf("s7: setup rejected 0x%02x", errByte)
 	}
 	// 数据项 1：返回长度 + PDU 长度
-	if len(p) < 2 {
+	if len(value) < 2 {
 		return 0, ErrS7Handshake
 	}
-	if p[0] != 0x00 {
+	if value[0] != 0x00 {
 		return 0, ErrS7Handshake
 	}
-	if len(p) < 4 {
+	if len(value) < 4 {
 		return 0, ErrS7Handshake
 	}
-	pdu := int(binary.BigEndian.Uint16(p[2:4]))
+	pdu := int(binary.BigEndian.Uint16(value[2:4]))
 	if pdu < s7PduMin || pdu > s7LenMax {
 		return 0, fmt.Errorf("s7: bad pdu length %d", pdu)
 	}
@@ -316,11 +316,11 @@ func buildWriteRequest(items []s7ItemReq, data []byte, pduLen int) []byte {
 	body = append(body, 0x00, 0x00)
 	totalBits := 0
 	for _, i := range items {
-		n := i.Count
+		count := i.Count
 		if i.Size == 0 {
-			n = i.Count * i.BitNo
+			count = i.Count * i.BitNo
 		}
-		totalBits += n
+		totalBits += count
 	}
 	body = append(body, byte(totalBits>>8), byte(totalBits))
 	body = append(body, data...)
@@ -376,51 +376,51 @@ func parseReadResponse(body []byte) ([]s7ItemResp, error) {
 	if len(body) < 12 {
 		return nil, errors.New("s7: short read response")
 	}
-	p := body[2:]
-	funcNo := p[2]
+	items := body[2:]
+	funcNo := items[2]
 	if funcNo != s7FnReadVar {
 		return nil, fmt.Errorf("s7: unexpected function 0x%02x", funcNo)
 	}
-	errByte := p[3]
+	errByte := items[3]
 	if errByte != 0x00 {
 		return nil, fmt.Errorf("s7: read error 0x%02x", errByte)
 	}
 	// 参数长度（2 字节）+ 数据项个数（1 字节）
-	itemCount := int(p[7])
-	p = p[8:]
+	itemCount := int(items[7])
+	items = items[8:]
 	out := make([]s7ItemResp, 0, itemCount)
 	for i := 0; i < itemCount; i++ {
-		if len(p) < 4 {
+		if len(items) < 4 {
 			return out, errors.New("s7: truncated item header")
 		}
-		r := s7ItemResp{RetCode: p[0], Transport: p[1]}
-		if r.Transport == s7ItemBit {
-			r.Length = int(p[2])
-			p = p[3:]
-			if r.Length&0x07 != 0 {
-				r.Length--
+		s7ItemResp2 := s7ItemResp{RetCode: items[0], Transport: items[1]}
+		if s7ItemResp2.Transport == s7ItemBit {
+			s7ItemResp2.Length = int(items[2])
+			items = items[3:]
+			if s7ItemResp2.Length&0x07 != 0 {
+				s7ItemResp2.Length--
 			}
-			r.Length >>= 3
-			if r.RetCode == s7RetOK && len(p) > 0 {
-				r.Data = append(r.Data, p[0])
-				p = p[1:]
+			s7ItemResp2.Length >>= 3
+			if s7ItemResp2.RetCode == s7RetOK && len(items) > 0 {
+				s7ItemResp2.Data = append(s7ItemResp2.Data, items[0])
+				items = items[1:]
 			}
 		} else {
-			ln := int(binary.BigEndian.Uint16(p[2:4]))
-			p = p[4:]
-			r.Length = ln
-			if r.Transport == 0x04 && ln&0x01 != 0 {
+			ln := int(binary.BigEndian.Uint16(items[2:4]))
+			items = items[4:]
+			s7ItemResp2.Length = ln
+			if s7ItemResp2.Transport == 0x04 && ln&0x01 != 0 {
 				ln--
 			}
-			if r.Transport == 0x04 {
+			if s7ItemResp2.Transport == 0x04 {
 				ln >>= 3
 			}
-			if r.RetCode == s7RetOK && len(p) >= ln {
-				r.Data = append(r.Data, p[:ln]...)
-				p = p[ln:]
+			if s7ItemResp2.RetCode == s7RetOK && len(items) >= ln {
+				s7ItemResp2.Data = append(s7ItemResp2.Data, items[:ln]...)
+				items = items[ln:]
 			}
 		}
-		out = append(out, r)
+		out = append(out, s7ItemResp2)
 	}
 	return out, nil
 }
@@ -430,20 +430,20 @@ func parseWriteResponse(body []byte) ([]byte, error) {
 	if len(body) < 12 {
 		return nil, errors.New("s7: short write response")
 	}
-	p := body[2:]
-	funcNo := p[2]
+	items := body[2:]
+	funcNo := items[2]
 	if funcNo != s7FnWriteVar {
 		return nil, fmt.Errorf("s7: unexpected function 0x%02x", funcNo)
 	}
-	if p[3] != 0x00 {
-		return nil, fmt.Errorf("s7: write error 0x%02x", p[3])
+	if items[3] != 0x00 {
+		return nil, fmt.Errorf("s7: write error 0x%02x", items[3])
 	}
-	cnt := int(p[7])
-	p = p[8:]
+	cnt := int(items[7])
+	items = items[8:]
 	out := make([]byte, 0, cnt)
-	for i := 0; i < cnt && len(p) >= 1; i++ {
-		out = append(out, p[0])
-		p = p[1:]
+	for i := 0; i < cnt && len(items) >= 1; i++ {
+		out = append(out, items[0])
+		items = items[1:]
 	}
 	return out, nil
 }
@@ -476,31 +476,31 @@ func s7Dial(addr string, rack, slot, pdu int, timeout time.Duration) (*s7Conn, e
 }
 
 // handshake 执行 CR/CC + Setup Communication。
-func (c *s7Conn) handshake() error {
-	_ = c.nc.SetDeadline(time.Now().Add(5 * time.Second))
-	if _, err := c.nc.Write(encodeTPKT(buildCOTPCR(c.SourceRef, c.PDU))); err != nil {
+func (s7Conn2 *s7Conn) handshake() error {
+	_ = s7Conn2.nc.SetDeadline(time.Now().Add(5 * time.Second))
+	if _, err := s7Conn2.nc.Write(encodeTPKT(buildCOTPCR(s7Conn2.SourceRef, s7Conn2.PDU))); err != nil {
 		return err
 	}
 	buf := make([]byte, 4096)
-	n, err := c.nc.Read(buf)
+	value, err := s7Conn2.nc.Read(buf)
 	if err != nil {
 		return err
 	}
-	code, _, err := parseCOTP(buf[:n])
+	code, _, err := parseCOTP(buf[:value])
 	if err != nil {
 		return err
 	}
 	if code != cotpCC {
 		return ErrS7Handshake
 	}
-	if _, err := c.nc.Write(buildSetupCommunication("S7", c.PDU, int(c.SourceRef)+1)); err != nil {
+	if _, err := s7Conn2.nc.Write(buildSetupCommunication("S7", s7Conn2.PDU, int(s7Conn2.SourceRef)+1)); err != nil {
 		return err
 	}
-	n, err = c.nc.Read(buf)
+	value, err = s7Conn2.nc.Read(buf)
 	if err != nil {
 		return err
 	}
-	body, _, _, err := parseTPKT(buf[:n])
+	body, _, _, err := parseTPKT(buf[:value])
 	if err != nil {
 		return err
 	}
@@ -508,28 +508,28 @@ func (c *s7Conn) handshake() error {
 	if err != nil {
 		return err
 	}
-	if pdu < c.PDU {
-		c.PDU = pdu
+	if pdu < s7Conn2.PDU {
+		s7Conn2.PDU = pdu
 	}
-	_ = c.nc.SetDeadline(time.Time{})
-	c.LastAt = time.Now()
+	_ = s7Conn2.nc.SetDeadline(time.Time{})
+	s7Conn2.LastAt = time.Now()
 	return nil
 }
 
 // request 下发一个 S7 报文并等待应答。
-func (c *s7Conn) request(pkt []byte) ([]byte, error) {
-	c.LastAt = time.Now()
-	if _, err := c.nc.Write(pkt); err != nil {
+func (s7Conn2 *s7Conn) request(pkt []byte) ([]byte, error) {
+	s7Conn2.LastAt = time.Now()
+	if _, err := s7Conn2.nc.Write(pkt); err != nil {
 		return nil, err
 	}
-	_ = c.nc.SetDeadline(time.Now().Add(5 * time.Second))
-	defer c.nc.SetDeadline(time.Time{}) //nolint:errcheck
-	buf := make([]byte, c.PDU+512)
-	n, err := c.nc.Read(buf)
+	_ = s7Conn2.nc.SetDeadline(time.Now().Add(5 * time.Second))
+	defer s7Conn2.nc.SetDeadline(time.Time{}) //nolint:errcheck
+	buf := make([]byte, s7Conn2.PDU+512)
+	value, err := s7Conn2.nc.Read(buf)
 	if err != nil {
 		return nil, err
 	}
-	body, _, _, err := parseTPKT(buf[:n])
+	body, _, _, err := parseTPKT(buf[:value])
 	if err != nil {
 		return nil, err
 	}
@@ -537,11 +537,11 @@ func (c *s7Conn) request(pkt []byte) ([]byte, error) {
 }
 
 // close 关闭底层连接。
-func (c *s7Conn) close() {
-	if c.handler != nil {
-		_ = c.handler.Close()
+func (s7Conn2 *s7Conn) close() {
+	if s7Conn2.handler != nil {
+		_ = s7Conn2.handler.Close()
 	}
-	if c.nc != nil {
-		_ = c.nc.Close()
+	if s7Conn2.nc != nil {
+		_ = s7Conn2.nc.Close()
 	}
 }

@@ -49,13 +49,13 @@ func startEnabledFinsDevices() {
 	}
 	// 按设备分组拉起采集线程（无设备地址列时按 uuid 分组，走本机回环）。
 	groups := map[string][]finsPoint{}
-	for _, p := range points {
-		groups[p.Uuid] = append(groups[p.Uuid], finsPoint{
-			DeviceUUID: p.Uuid,
-			PointUUID:  p.Uuid,
+	for _, value := range points {
+		groups[value.Uuid] = append(groups[value.Uuid], finsPoint{
+			DeviceUUID: value.Uuid,
+			PointUUID:  value.Uuid,
 			Area:       finsAreaDM,
-			Offset:     p.Address,
-			Words:      maxInt(p.WordCount, 1),
+			Offset:     value.Address,
+			Words:      maxInt(value.WordCount, 1),
 		})
 	}
 	for key, pts := range groups {
@@ -71,9 +71,9 @@ func startEnabledFinsDevices() {
 }
 
 // maxInt 返回较大值。
-func maxInt(a, b int) int {
-	if a > b {
-		return a
+func maxInt(count, count2 int) int {
+	if count > count2 {
+		return count
 	}
-	return b
+	return count2
 }

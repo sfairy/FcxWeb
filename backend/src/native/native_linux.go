@@ -47,29 +47,29 @@ func PlugOpen(path, id, config string) (*PluginHost, error) {
 	defer C.free(unsafe.Pointer(cp))
 	defer C.free(unsafe.Pointer(ci))
 	defer C.free(unsafe.Pointer(cc))
-	h := C.plug_open(cp, ci, cc)
-	if h == nil {
+	value := C.plug_open(cp, ci, cc)
+	if value == nil {
 		return nil, errors.New("native: plug_open failed: " + path)
 	}
-	return &PluginHost{h: h}, nil
+	return &PluginHost{h: value}, nil
 }
 
-func (p *PluginHost) ID() string {
-	if p == nil || p.h == nil {
+func (pluginHost *PluginHost) ID() string {
+	if pluginHost == nil || pluginHost.h == nil {
 		return ""
 	}
-	return C.GoString(C.plug_id_host(p.h))
+	return C.GoString(C.plug_id_host(pluginHost.h))
 }
 
-func (p *PluginHost) Describe() string {
-	if p == nil || p.h == nil {
+func (pluginHost *PluginHost) Describe() string {
+	if pluginHost == nil || pluginHost.h == nil {
 		return ""
 	}
-	return C.GoString(C.plug_describe_host(p.h))
+	return C.GoString(C.plug_describe_host(pluginHost.h))
 }
 
-func (p *PluginHost) Init(config []byte) error {
-	if p == nil || p.h == nil {
+func (pluginHost *PluginHost) Init(config []byte) error {
+	if pluginHost == nil || pluginHost.h == nil {
 		return errors.New("native: plugin host closed")
 	}
 	var ptr *C.uint8_t
@@ -77,14 +77,14 @@ func (p *PluginHost) Init(config []byte) error {
 		ptr = (*C.uint8_t)(C.CBytes(config))
 		defer C.free(unsafe.Pointer(ptr))
 	}
-	if C.plug_init_host(p.h, ptr, C.int(len(config))) == nil {
+	if C.plug_init_host(pluginHost.h, ptr, C.int(len(config))) == nil {
 		return errors.New("native: plug_init failed")
 	}
 	return nil
 }
 
-func (p *PluginHost) Step(in []byte) ([]byte, error) {
-	if p == nil || p.h == nil {
+func (pluginHost *PluginHost) Step(in []byte) ([]byte, error) {
+	if pluginHost == nil || pluginHost.h == nil {
 		return nil, errors.New("native: plugin host closed")
 	}
 	capn := len(in) * 4
@@ -97,36 +97,36 @@ func (p *PluginHost) Step(in []byte) ([]byte, error) {
 		inPtr = (*C.uint8_t)(C.CBytes(in))
 		defer C.free(unsafe.Pointer(inPtr))
 	}
-	var n C.int
-	rc := C.plug_step_host(p.h, inPtr, C.int(len(in)), (*C.uint8_t)(unsafe.Pointer(&out[0])), C.int(capn), &n)
+	var count C.int
+	rc := C.plug_step_host(pluginHost.h, inPtr, C.int(len(in)), (*C.uint8_t)(unsafe.Pointer(&out[0])), C.int(capn), &count)
 	if rc != 0 {
 		return nil, errors.New("native: plug_step failed")
 	}
-	return out[:n], nil
+	return out[:count], nil
 }
 
-func (p *PluginHost) Notify(event, payload string) error {
-	if p == nil || p.h == nil {
+func (pluginHost *PluginHost) Notify(event, payload string) error {
+	if pluginHost == nil || pluginHost.h == nil {
 		return errors.New("native: plugin host closed")
 	}
 	ce := C.CString(event)
 	cp := C.CString(payload)
 	defer C.free(unsafe.Pointer(ce))
 	defer C.free(unsafe.Pointer(cp))
-	if C.plug_notify_host(p.h, ce, cp) != 0 {
+	if C.plug_notify_host(pluginHost.h, ce, cp) != 0 {
 		return errors.New("native: plug_notify failed")
 	}
 	return nil
 }
 
-func (p *PluginHost) Close() error {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	if p.h == nil {
+func (pluginHost *PluginHost) Close() error {
+	pluginHost.mu.Lock()
+	defer pluginHost.mu.Unlock()
+	if pluginHost.h == nil {
 		return nil
 	}
-	C.plug_close(p.h)
-	p.h = nil
+	C.plug_close(pluginHost.h)
+	pluginHost.h = nil
 	return nil
 }
 
@@ -137,17 +137,17 @@ type H264Transcoder struct {
 }
 
 func NewH264Transcoder(width, height, fps int) (*H264Transcoder, error) {
-	t := C.ism_h264_transcoder_new(C.int(width), C.int(height), C.int(fps))
-	if t == nil {
+	value := C.ism_h264_transcoder_new(C.int(width), C.int(height), C.int(fps))
+	if value == nil {
 		return nil, errors.New("native: invalid h264 transcoder parameters")
 	}
-	return &H264Transcoder{t: t}, nil
+	return &H264Transcoder{t: value}, nil
 }
 
-func (t *H264Transcoder) Transcode(in []byte) ([]byte, error) {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	if t.t == nil {
+func (h264Transcoder *H264Transcoder) Transcode(in []byte) ([]byte, error) {
+	h264Transcoder.mu.Lock()
+	defer h264Transcoder.mu.Unlock()
+	if h264Transcoder.t == nil {
 		return nil, errors.New("native: transcoder closed")
 	}
 	if len(in) == 0 {
@@ -158,7 +158,7 @@ func (t *H264Transcoder) Transcode(in []byte) ([]byte, error) {
 	defer C.free(unsafe.Pointer(inPtr))
 	var outPtr *C.uint8_t
 	var outLen C.int
-	if C.ism_h264_transcoder_transcode(t.t, inPtr, C.int(len(in)), &outPtr, &outLen) != 0 {
+	if C.ism_h264_transcoder_transcode(h264Transcoder.t, inPtr, C.int(len(in)), &outPtr, &outLen) != 0 {
 		return nil, errors.New("native: transcode failed")
 	}
 	if outPtr == nil || outLen <= 0 {
@@ -168,12 +168,12 @@ func (t *H264Transcoder) Transcode(in []byte) ([]byte, error) {
 	return C.GoBytes(unsafe.Pointer(outPtr), outLen), nil
 }
 
-func (t *H264Transcoder) Close() {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	if t.t != nil {
-		C.ism_h264_transcoder_free(t.t)
-		t.t = nil
+func (h264Transcoder *H264Transcoder) Close() {
+	h264Transcoder.mu.Lock()
+	defer h264Transcoder.mu.Unlock()
+	if h264Transcoder.t != nil {
+		C.ism_h264_transcoder_free(h264Transcoder.t)
+		h264Transcoder.t = nil
 	}
 }
 
@@ -184,17 +184,17 @@ type VP8Encoder struct {
 }
 
 func NewVP8Encoder(width, height, fps int) (*VP8Encoder, error) {
-	e := C.ism_vp8_encoder_new(C.int(width), C.int(height), C.int(fps))
-	if e == nil {
+	value := C.ism_vp8_encoder_new(C.int(width), C.int(height), C.int(fps))
+	if value == nil {
 		return nil, errors.New("native: invalid vp8 encoder parameters")
 	}
-	return &VP8Encoder{e: e}, nil
+	return &VP8Encoder{e: value}, nil
 }
 
-func (e *VP8Encoder) Encode(i420 []byte) ([]byte, error) {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	if e.e == nil {
+func (vP8Encoder *VP8Encoder) Encode(i420 []byte) ([]byte, error) {
+	vP8Encoder.mu.Lock()
+	defer vP8Encoder.mu.Unlock()
+	if vP8Encoder.e == nil {
 		return nil, errors.New("native: encoder closed")
 	}
 	if len(i420) == 0 {
@@ -204,7 +204,7 @@ func (e *VP8Encoder) Encode(i420 []byte) ([]byte, error) {
 	defer C.free(unsafe.Pointer(inPtr))
 	var outPtr *C.uint8_t
 	var outLen C.int
-	if C.ism_vp8_encoder_encode(e.e, inPtr, C.int(len(i420)), &outPtr, &outLen) != 0 {
+	if C.ism_vp8_encoder_encode(vP8Encoder.e, inPtr, C.int(len(i420)), &outPtr, &outLen) != 0 {
 		return nil, errors.New("native: vp8 encode failed")
 	}
 	if outPtr == nil || outLen <= 0 {
@@ -214,12 +214,12 @@ func (e *VP8Encoder) Encode(i420 []byte) ([]byte, error) {
 	return C.GoBytes(unsafe.Pointer(outPtr), outLen), nil
 }
 
-func (e *VP8Encoder) Close() {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	if e.e != nil {
-		C.ism_vp8_encoder_free(e.e)
-		e.e = nil
+func (vP8Encoder *VP8Encoder) Close() {
+	vP8Encoder.mu.Lock()
+	defer vP8Encoder.mu.Unlock()
+	if vP8Encoder.e != nil {
+		C.ism_vp8_encoder_free(vP8Encoder.e)
+		vP8Encoder.e = nil
 	}
 }
 

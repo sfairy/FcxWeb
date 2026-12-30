@@ -95,16 +95,16 @@ func ExecuteISMScript(projectUUID, script string, extra map[string]interface{}) 
 }
 
 // normalizeGeneratedScript 清理模型输出的 Markdown 代码围栏与首尾空白。
-func normalizeGeneratedScript(s string) string {
-	s = strings.TrimSpace(s)
-	if strings.HasPrefix(s, "```") {
-		if idx := strings.IndexByte(s, '\n'); idx >= 0 {
-			s = s[idx+1:]
+func normalizeGeneratedScript(text string) string {
+	text = strings.TrimSpace(text)
+	if strings.HasPrefix(text, "```") {
+		if idx := strings.IndexByte(text, '\n'); idx >= 0 {
+			text = text[idx+1:]
 		} else {
-			s = strings.TrimPrefix(s, "```")
+			text = strings.TrimPrefix(text, "```")
 		}
 	}
-	s = strings.TrimSpace(s)
-	s = strings.TrimSuffix(s, "```")
-	return strings.TrimSpace(s)
+	text = strings.TrimSpace(text)
+	text = strings.TrimSuffix(text, "```")
+	return strings.TrimSpace(text)
 }

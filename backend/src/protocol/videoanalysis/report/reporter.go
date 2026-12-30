@@ -46,22 +46,22 @@ func NewReporter(moduleName, deviceID, channelID string) *Reporter {
 }
 
 // PushDetections 推送一批检测结果：逐条写入 module/recordRoot 下的记录文件。
-func (r *Reporter) PushDetections(root string, items []json.RawMessage) error {
-	if r == nil || len(items) == 0 {
+func (reporter *Reporter) PushDetections(root string, items []json.RawMessage) error {
+	if reporter == nil || len(items) == 0 {
 		return nil
 	}
-	dir := filepath.Join(r.module(), r.recordRoot(root))
+	dir := filepath.Join(reporter.module(), reporter.recordRoot(root))
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
 	name := time.Now().Format("2006-01-02") + "-detections.json"
 	path := filepath.Join(dir, name)
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
 	if err != nil {
 		return err
 	}
-	defer f.Close()
-	enc := json.NewEncoder(f)
+	defer file.Close()
+	enc := json.NewEncoder(file)
 	for _, it := range items {
 		if err := enc.Encode(it); err != nil {
 			return err
@@ -71,43 +71,43 @@ func (r *Reporter) PushDetections(root string, items []json.RawMessage) error {
 }
 
 // PushEvent 推送一条告警事件（写入 module/recordRoot 下的事件记录目录）。
-func (r *Reporter) PushEvent(ev AlarmEventItem) error {
-	if r == nil {
+func (reporter *Reporter) PushEvent(ev AlarmEventItem) error {
+	if reporter == nil {
 		return nil
 	}
 	if ev.HappenTime == 0 {
 		ev.HappenTime = time.Now().Unix()
 	}
-	dir := filepath.Join(r.module(), r.recordRoot(""))
+	dir := filepath.Join(reporter.module(), reporter.recordRoot(""))
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
 	path := filepath.Join(dir, time.Now().Format("2006-01-02")+"-events.json")
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
 	if err != nil {
 		return err
 	}
-	defer f.Close()
-	return json.NewEncoder(f).Encode(ev)
+	defer file.Close()
+	return json.NewEncoder(file).Encode(ev)
 }
 
 // module 返回上报器的模块名（缺省 "video-analysis"）。
-func (r *Reporter) module() string {
-	if r.moduleName == "" {
+func (reporter *Reporter) module() string {
+	if reporter.moduleName == "" {
 		return "video-analysis"
 	}
-	return r.moduleName
+	return reporter.moduleName
 }
 
 // runtimeEvent 记录一条运行时事件（告警级别 + 消息），落地为事件记录。
-func (r *Reporter) runtimeEvent(level int, message string) error {
-	if r == nil {
+func (reporter *Reporter) runtimeEvent(level int, message string) error {
+	if reporter == nil {
 		return nil
 	}
-	return r.PushEvent(AlarmEventItem{
-		AlarmName:    r.moduleName,
-		DeviceUuid:   r.deviceID,
-		DataUuid:     r.channelID,
+	return reporter.PushEvent(AlarmEventItem{
+		AlarmName:    reporter.moduleName,
+		DeviceUuid:   reporter.deviceID,
+		DataUuid:     reporter.channelID,
 		AlarmLevel:   level,
 		AlarmMessage: message,
 		HappenTime:   time.Now().Unix(),
@@ -115,7 +115,7 @@ func (r *Reporter) runtimeEvent(level int, message string) error {
 }
 
 // recordRoot 返回记录根目录（缺省系统临时目录下的 ism-report）。
-func (r *Reporter) recordRoot(dir string) string {
+func (reporter *Reporter) recordRoot(dir string) string {
 	if dir != "" {
 		return dir
 	}
@@ -123,30 +123,30 @@ func (r *Reporter) recordRoot(dir string) string {
 }
 
 // AlarmModelID 返回上报器关联的模型标识（deviceID + channelID 归一化）。
-func (r *Reporter) AlarmModelID() string {
-	if r == nil {
+func (reporter *Reporter) AlarmModelID() string {
+	if reporter == nil {
 		return ""
 	}
-	id := r.deviceID
-	if r.channelID != "" {
+	id := reporter.deviceID
+	if reporter.channelID != "" {
 		if id != "" {
-			id += "/" + r.channelID
+			id += "/" + reporter.channelID
 		} else {
-			id = r.channelID
+			id = reporter.channelID
 		}
 	}
 	return id
 }
 
 // snapshotRoute 返回告警快照图片的保存相对目录（module/device/channel）。
-func (r *Reporter) snapshotRoute() string {
-	if r == nil {
+func (reporter *Reporter) snapshotRoute() string {
+	if reporter == nil {
 		return ""
 	}
 	parts := make([]string, 0, 3)
-	for _, p := range []string{r.module(), r.deviceID, r.channelID} {
-		if p != "" {
-			parts = append(parts, p)
+	for _, value := range []string{reporter.module(), reporter.deviceID, reporter.channelID} {
+		if value != "" {
+			parts = append(parts, value)
 		}
 	}
 	return filepath.Join(parts...)

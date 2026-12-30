@@ -19,12 +19,12 @@ func NewOnnxDetector(modelPath string, inputNames, outputNames []string, inputSh
 	return nil, ErrOnnxRuntimeUnavailable
 }
 
-func (d *OnnxDetector) InputShape() []int64 { return nil }
+func (onnxDetector *OnnxDetector) InputShape() []int64 { return nil }
 
-func (d *OnnxDetector) RunWithFloat32(input []float32) ([]float32, error) {
+func (onnxDetector *OnnxDetector) RunWithFloat32(input []float32) ([]float32, error) {
 	return nil, ErrOnnxRuntimeUnavailable
 }
 
-func (d *OnnxDetector) Run() error { return ErrOnnxRuntimeUnavailable }
+func (onnxDetector *OnnxDetector) Run() error { return ErrOnnxRuntimeUnavailable }
 
-func (d *OnnxDetector) Destroy() {}
+func (onnxDetector *OnnxDetector) Destroy() {}

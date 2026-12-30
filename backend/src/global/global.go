@@ -35,31 +35,31 @@ func GetLogger() *logrus.Logger {
 	if appLogger != nil {
 		return appLogger
 	}
-	l := logrus.New()
-	l.SetFormatter(&logrus.TextFormatter{
+	value := logrus.New()
+	value.SetFormatter(&logrus.TextFormatter{
 		FullTimestamp:   true,
 		TimestampFormat: "2006-01-02 15:04:05",
 	})
 	// 确保 logs 目录存在
 	if err := os.MkdirAll("logs", 0o755); err == nil {
-		if f, err := os.OpenFile(filepath.Join("logs", "ism.log"),
+		if file, err := os.OpenFile(filepath.Join("logs", "ism.log"),
 			os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644); err == nil {
-			l.SetOutput(f)
+			value.SetOutput(file)
 		}
 	}
-	l.SetLevel(logrus.InfoLevel)
-	appLogger = l
+	value.SetLevel(logrus.InfoLevel)
+	appLogger = value
 	return appLogger
 }
 
 // GetErrorHandler 返回错误级日志器（与主日志器同源，级别固定 Error 及以上）。
 func GetErrorHandler() *logrus.Logger {
-	l := GetLogger()
-	h := logrus.New()
-	h.SetFormatter(&logrus.TextFormatter{FullTimestamp: true, TimestampFormat: "2006-01-02 15:04:05"})
-	h.SetOutput(l.Out)
-	h.SetLevel(logrus.ErrorLevel)
-	return h
+	value := GetLogger()
+	value2 := logrus.New()
+	value2.SetFormatter(&logrus.TextFormatter{FullTimestamp: true, TimestampFormat: "2006-01-02 15:04:05"})
+	value2.SetOutput(value.Out)
+	value2.SetLevel(logrus.ErrorLevel)
+	return value2
 }
 
 // Info 输出 info 级日志。

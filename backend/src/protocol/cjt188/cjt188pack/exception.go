@@ -8,16 +8,18 @@ type Exception struct {
 }
 
 // Error 实现 error，便于上层直接返回异常。
-func (e *Exception) Error() string { return "cjt188: exception 0x" + hex2(e.Code) }
+func (exception *Exception) Error() string { return "cjt188: exception 0x" + hex2(exception.Code) }
 
 // GetLen 异常控制码固定 1 字节。
-func (e *Exception) GetLen() int { return 1 }
+func (exception *Exception) GetLen() int { return 1 }
 
 // Encode 编码异常控制码。
-func (e *Exception) Encode() []byte { return []byte{0x80 | cjt188CtrlException | e.Code} }
+func (exception *Exception) Encode() []byte {
+	return []byte{0x80 | cjt188CtrlException | exception.Code}
+}
 
 // hex2 输出两位十六进制。
-func hex2(v byte) string {
+func hex2(data byte) string {
 	const digits = "0123456789ABCDEF"
-	return string([]byte{digits[v>>4], digits[v&0xF]})
+	return string([]byte{digits[data>>4], digits[data&0xF]})
 }

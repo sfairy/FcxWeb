@@ -13,18 +13,18 @@
           <a-col md="8" sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DataList')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
               <a-select allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" v-model="SelectAlarmData" style="width: 100%" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
-                <template #dropdownRender="slotProps">
+                <template #dropdownRender="slotScope">
                   <div>
-                    <div class="data-query-scheme-bar" @mousedown="(event209) => { event209.stopPropagation(); }" @click="(event211) => { event211.stopPropagation(); }">
+                    <div class="data-query-scheme-bar" @mousedown="(mousedownEvent) => { mousedownEvent.stopPropagation(); }" @click="(clickEvent) => { clickEvent.stopPropagation(); }">
                       <span class="data-query-scheme-label">
                         {{ $t("dataHistoryReport.queryScheme") }}</span>
-                        <a-button size="small" type="default" icon="save" class="data-query-scheme-action" @click="(event213) => { event213.stopPropagation(); }">
+                        <a-button size="small" type="default" icon="save" class="data-query-scheme-action" @click="(clickEvent2) => { clickEvent2.stopPropagation(); }">
                         </a-button>
                         <a-dropdown>
-                          <a-button size="small" type="default" icon="more" class="data-query-scheme-more" @click="(event215) => { event215.stopPropagation(); }">
+                          <a-button size="small" type="default" icon="more" class="data-query-scheme-more" @click="(clickEvent3) => { clickEvent3.stopPropagation(); }">
                           </a-button>
                           <a-menu slot="overlay">
-                            <a-menu-item @click="(event217) => (openSaveQuerySchemeModal(true))">
+                            <a-menu-item @click="(clickEvent4) => (openSaveQuerySchemeModal(true))">
                               {{ $t("dataHistoryReport.saveAs") }}</a-menu-item>
                               <a-menu-item :disabled="!selectedQuerySchemeUuid" @click="deleteQueryScheme">
                                 {{ $t("dataHistoryReport.deleteScheme") }}</a-menu-item>
@@ -32,16 +32,16 @@
                             </a-dropdown>
                           </div>
                           <template v-if="querySchemes.length>0">
-                            <div class="data-query-scheme-list" @mousedown="(event219) => { event219.stopPropagation(); }" @click="(event221) => { event221.stopPropagation(); }">
+                            <div class="data-query-scheme-list" @mousedown="(mousedownEvent2) => { mousedownEvent2.stopPropagation(); }" @click="(clickEvent5) => { clickEvent5.stopPropagation(); }">
                             </div>
                           </template>
                           <template v-else>
-                            <div class="data-query-scheme-empty" @mousedown="(event229) => { event229.preventDefault(),event229.stopPropagation(); }">
+                            <div class="data-query-scheme-empty" @mousedown="(mousedownEvent3) => { mousedownEvent3.preventDefault(),mousedownEvent3.stopPropagation(); }">
                               {{ $t("dataHistoryReport.noQueryScheme") }}</div>
                             </template>
                             <a-divider class="data-query-scheme-divider">
                             </a-divider>
-                            <v-nodes :vnodes="slotProps">
+                            <v-nodes :vnodes="slotScope">
                             </v-nodes>
                           </div>
                         </template>
@@ -120,54 +120,54 @@
                         </div>
                         <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
                           <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="ID">
-                            <template v-for="(event255, event256) in columns">
+                            <template v-for="(vforEvent, vforEvent2) in columns">
                               <template>
-                                <span :key="event256">
-                                  {{ $t(event255.slotName) }}</span>
+                                <span :key="vforEvent2">
+                                  {{ $t(vforEvent.slotName) }}</span>
                                 </template>
                               </template>
-                              <template #AlarmName="slotProps">
+                              <template #AlarmName="slotScope">
                                 <span>
-                                  {{ " "+$t(slotProps)+" " }}</span>
+                                  {{ " "+$t(slotScope)+" " }}</span>
                                 </template>
-                                <template #HappenTime="slotProps">
+                                <template #HappenTime="slotScope">
                                   <span>
-                                    {{ " "+formatDate(slotProps)+" " }}</span>
+                                    {{ " "+formatDate(slotScope)+" " }}</span>
                                   </template>
-                                  <template #ClearTime="slotProps">
+                                  <template #ClearTime="slotScope">
                                     <span>
-                                      {{ " "+formatDate(slotProps)+" " }}</span>
+                                      {{ " "+formatDate(slotScope)+" " }}</span>
                                     </template>
-                                    <template #AlarmMessage="slotProps">
+                                    <template #AlarmMessage="slotScope">
                                       <span>
-                                        {{ " "+$t(slotProps)+" " }}</span>
+                                        {{ " "+$t(slotScope)+" " }}</span>
                                       </template>
-                                      <template #AlarmLevel="slotProps">
+                                      <template #AlarmLevel="slotScope">
                                         <span>
-                                          <template v-if="0==slotProps.text">
+                                          <template v-if="0==slotScope.text">
                                             <a-tag style="background-color: #0099FF">
                                               {{ " "+$t("dataModel.alarm.Tips")+" " }}</a-tag>
                                             </template>
                                             <template v-else>
                                             </template>
-                                            <template v-if="1==slotProps.text">
+                                            <template v-if="1==slotScope.text">
                                               <a-tag style="background-color: #0099FF">
                                                 {{ " "+$t("dataModel.alarm.Minor")+" " }}</a-tag>
                                               </template>
                                               <template v-else>
                                               </template>
-                                              <template v-if="2==slotProps.text">
+                                              <template v-if="2==slotScope.text">
                                                 <a-tag style="background-color: yellow">
                                                   {{ " "+$t("dataModel.alarm.Importance")+" " }}</a-tag>
                                                 </template>
                                                 <template v-else>
                                                 </template>
-                                                <template v-if="3==slotProps.text">
+                                                <template v-if="3==slotScope.text">
                                                   <a-tag style="background-color: orange">
                                                     {{ " "+$t("dataModel.alarm.Urgency")+" " }}</a-tag>
                                                   </template>
                                                   <template v-else>
-                                                    <template v-if="4==slotProps.text">
+                                                    <template v-if="4==slotScope.text">
                                                       <a-tag style="background-color: red">
                                                         {{ " "+$t("dataModel.alarm.Deadly")+" " }}</a-tag>
                                                       </template>
@@ -176,9 +176,9 @@
                                                     </template>
                                                   </span>
                                                 </template>
-                                                <template #WorkOrder="slotProps">
+                                                <template #WorkOrder="slotScope">
                                                   <span>
-                                                    {{ " "+(slotIndex.work_order_title||slotProps||"-")+" " }}</span>
+                                                    {{ " "+(slotData.work_order_title||slotScope||"-")+" " }}</span>
                                                   </template>
                                                 </a-table>
                                               </a-spin>
@@ -189,37 +189,33 @@
                                             </a-card>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_10 from "@/utils/runtime/c7eb.js";
-import * as module_11 from "@/utils/runtime/1da1.js";
-import * as module_12 from "@/constants/modules/600d.js";
-import * as module_13 from "@/api/services/c2ec.js";
-import * as module_14 from "@/constants/modules/c1df.js";
-import * as module_16 from "@/utils/modules/cadb.js";
-import * as module_17 from "@/utils/modules/7278.js";
-import * as module_18 from "@/utils/modules/cf45.js";
-import * as module_19 from "@/utils/modules/e39e.js";
-import * as module_20 from "@/constants/modules/89fe.js";
-import * as module_21 from "@/utils/modules/2877.js";
-import * as __inline_c2ec from "@/api/services/c2ec.js";
-import * as __inline_7278 from "@/utils/modules/7278.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_2d1f from "@/constants/modules/2d1f.js";
-const local15 = __interopDefault(module_14);
+<script>import { interopDefault } from "@/utils/runtime.js";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as monitorApi from "@/api/services/monitorApi.js";
+import * as dataHistoryApi from "@/api/services/dataHistoryApi.js";
+import * as moment2 from "@/constants/modules/moment.js";
+import * as dateTime from "@/utils/modules/dateTime.js";
+import * as dateRangeUtils from "@/utils/modules/dateRangeUtils.js";
+import * as dateFormat from "@/utils/modules/dateFormat.js";
+import * as excelExportUtils from "@/utils/modules/excelExportUtils.js";
+import * as i18n from "@/constants/modules/i18n.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(moment2);
 export default {
   name: "AlarmHistory",
   components: {
     VNodes: {
       functional: true,
-      render: function (param39, param40) {
-        return param40.props.vnodes;
+      render: function (itemValue, propsValue) {
+        return propsValue.props.vnodes;
       }
     }
   },
   data: function () {
-    var vm43 = this;
+    var componentInstance = this;
     return {
-      moment: local15.a,
+      moment: computedValue.a,
       dataZ: [],
       valueData: "",
       treePageSize: 100,
@@ -235,43 +231,43 @@ export default {
       json_fields_cn: {
         "名称": {
           field: "AlarmName",
-          callback: function (param45) {
-            return vm43.$t(param45);
+          callback: function (currentValue) {
+            return componentInstance.$t(currentValue);
           }
         },
         "设备": "DeviceName",
         "告警时间": {
           field: "HappenTime",
-          callback: function (param47) {
-            return module_18.a(param47, "yyyy-MM-dd hh:mm:ss");
+          callback: function (entryValue) {
+            return dateFormat.formatDateTimeValue(entryValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         "告警信息": {
           field: "AlarmMessage",
-          callback: function (param49) {
-            return vm43.$t(param49);
+          callback: function (dataValue) {
+            return componentInstance.$t(dataValue);
           }
         },
         "清除时间": {
           field: "ClearTime",
-          callback: function (param51) {
-            return module_18.a(param51, "yyyy-MM-dd hh:mm:ss");
+          callback: function (optionValue) {
+            return dateFormat.formatDateTimeValue(optionValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         "告警等级": {
           field: "alarmLevel",
-          callback: function (param53) {
-            switch (param53) {
+          callback: function (inputValue) {
+            switch (inputValue) {
               case 0:
-                return vm43.$t("dataModel.alarm.Tips");
+                return componentInstance.$t("dataModel.alarm.Tips");
               case 1:
-                return vm43.$t("dataModel.alarm.Minor");
+                return componentInstance.$t("dataModel.alarm.Minor");
               case 2:
-                return vm43.$t("dataModel.alarm.Importance");
+                return componentInstance.$t("dataModel.alarm.Importance");
               case 3:
-                return vm43.$t("dataModel.alarm.Urgency");
+                return componentInstance.$t("dataModel.alarm.Urgency");
               case 4:
-                return vm43.$t("dataModel.alarm.Deadly");
+                return componentInstance.$t("dataModel.alarm.Deadly");
             }
           }
         },
@@ -280,43 +276,43 @@ export default {
       json_fields_en: {
         AlarmName: {
           field: "AlarmName",
-          callback: function (param55) {
-            return vm43.$t(param55);
+          callback: function (resultValue) {
+            return componentInstance.$t(resultValue);
           }
         },
         DeviceName: "DeviceName",
         AlarmMessage: {
           field: "AlarmMessage",
-          callback: function (param57) {
-            return vm43.$t(param57);
+          callback: function (cellValue) {
+            return componentInstance.$t(cellValue);
           }
         },
         HappenTime: {
           field: "HappenTime",
-          callback: function (param59) {
-            return module_18.a(param59, "yyyy-MM-dd hh:mm:ss");
+          callback: function (rowValue) {
+            return dateFormat.formatDateTimeValue(rowValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         ClearTime: {
           field: "ClearTime",
-          callback: function (param61) {
-            return module_18.a(param61, "yyyy-MM-dd hh:mm:ss");
+          callback: function (payloadValue) {
+            return dateFormat.formatDateTimeValue(payloadValue, "yyyy-MM-dd hh:mm:ss");
           }
         },
         AlarmLevel: {
           field: "alarmLevel",
-          callback: function (param63) {
-            switch (param63) {
+          callback: function (valueA) {
+            switch (valueA) {
               case 0:
-                return vm43.$t("dataModel.alarm.Tips");
+                return componentInstance.$t("dataModel.alarm.Tips");
               case 1:
-                return vm43.$t("dataModel.alarm.Minor");
+                return componentInstance.$t("dataModel.alarm.Minor");
               case 2:
-                return vm43.$t("dataModel.alarm.Importance");
+                return componentInstance.$t("dataModel.alarm.Importance");
               case 3:
-                return vm43.$t("dataModel.alarm.Urgency");
+                return componentInstance.$t("dataModel.alarm.Urgency");
               case 4:
-                return vm43.$t("dataModel.alarm.Deadly");
+                return componentInstance.$t("dataModel.alarm.Deadly");
             }
           }
         },
@@ -329,8 +325,8 @@ export default {
       }]],
       SelectDateType: "Day",
       SelectDevice: [],
-      SelectDateRange: module_16.a(Date.now(), "YYYY-MM-DD"),
-      DiyDateValue: module_17.b(),
+      SelectDateRange: dateTime.formatDateTime(Date.now(), "YYYY-MM-DD"),
+      DiyDateValue: dateRangeUtils.getDayDateRange(),
       SelectAlarmData: [],
       selectedQuerySchemeUuid: void 0,
       querySchemes: [],
@@ -419,15 +415,15 @@ export default {
   },
   mounted: function () {
     "CN" == this.$i18n.locale ? this.json_fields = this.json_fields_cn : this.json_fields = this.json_fields_en;
-    this.exportName = this.$t("reporting.AlarmHistory.exportName") + "." + module_18.a(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
+    this.exportName = this.$t("reporting.AlarmHistory.exportName") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xls";
   },
   activated: function () {
     this._hasBeenActivated && this.getMonitorTree();
     this._hasBeenActivated = true;
   },
   filters: {
-    formatDate: function (param65) {
-      return module_18.a(param65, "yyyy-MM-dd hh:mm:ss");
+    formatDate: function (valueB) {
+      return dateFormat.formatDateTimeValue(valueB, "yyyy-MM-dd hh:mm:ss");
     }
   },
   created: function () {
@@ -436,230 +432,230 @@ export default {
     this.getQuerySchemeList();
   },
   methods: {
-    formatChartTime: module_16.a,
-    chargeDateType: function (param67) {
-      var local68 = param67.target.value;
-      if ("Day" == local68) this.SelectDateRange = module_16.a(Date.now(), "YYYY-MM-DD");else {
-        if ("Weekly" == local68) this.SelectDateRange = module_17.c();else {
-          if ("Month" == local68) this.SelectDateRange = module_16.a(Date.now(), "YYYY-MM");else {
-            var local69 = module_17.d();
-            this.SelectDateRange = [local69.clone().subtract(1, "day"), local69];
+    formatChartTime: dateTime.formatDateTime,
+    chargeDateType: function (event) {
+      var fieldValue = event.target.value;
+      if ("Day" == fieldValue) this.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM-DD");else {
+        if ("Weekly" == fieldValue) this.SelectDateRange = dateRangeUtils.getWeekDateRange();else {
+          if ("Month" == fieldValue) this.SelectDateRange = dateTime.formatDateTime(Date.now(), "YYYY-MM");else {
+            var getCurrentTimezoneMomentValue = dateRangeUtils.getCurrentTimezoneMoment();
+            this.SelectDateRange = [getCurrentTimezoneMomentValue.clone().subtract(1, "day"), getCurrentTimezoneMomentValue];
           }
         }
       }
     },
-    handleSearch: function (param73) {
-      var vm74 = this;
-      this.valueData = param73;
-      param73 ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function (param77) {
-        param77.name.indexOf(param73) >= 0 && vm74.frontDataZ.push(param77);
+    handleSearch: function (valueC) {
+      var componentInstance2 = this;
+      this.valueData = valueC;
+      valueC ? (this.frontDataZ = [], this.scrollPage = 1, this.dataZ.forEach(function (item) {
+        item.name.indexOf(valueC) >= 0 && componentInstance2.frontDataZ.push(item);
       }), this.allDataZ = this.frontDataZ, this.frontDataZ = this.frontDataZ.slice(0, 100)) : this.GetDeviceModelDataList();
     },
-    handlePopupScroll: function (param79) {
-      var local80 = param79.target,
-        local81 = local80.scrollHeight - local80.scrollTop,
-        local82 = local80.clientHeight;
-      if (local81 === 0 && local82 === 0) this.scrollPage = 1;else {
-        if (local81 < local82 + 5) {
+    handlePopupScroll: function (eventInfo) {
+      var targetValue = eventInfo.target,
+        computedValue2 = targetValue.scrollHeight - targetValue.scrollTop,
+        clientHeightValue = targetValue.clientHeight;
+      if (computedValue2 === 0 && clientHeightValue === 0) this.scrollPage = 1;else {
+        if (computedValue2 < clientHeightValue + 5) {
           this.scrollPage = this.scrollPage + 1;
-          var local83 = this.scrollPage,
-            local84 = this.treePageSize * (local83 || 1),
-            list85 = [],
-            local86 = "";
-          local86 = this.dataZ.length > local84 ? local84 : this.dataZ.length;
-          this.valueData ? this.allDataZ.forEach(function (param95, param96) {
-            param96 < local86 && list85.push(param95);
-          }) : this.dataZ.forEach(function (param99, param100) {
-            param100 < local86 && list85.push(param99);
+          var scrollPageValue = this.scrollPage,
+            computedValue3 = this.treePageSize * (scrollPageValue || 1),
+            itemList = [],
+            textValue = "";
+          textValue = this.dataZ.length > computedValue3 ? computedValue3 : this.dataZ.length;
+          this.valueData ? this.allDataZ.forEach(function (item2, itemIndex) {
+            itemIndex < textValue && itemList.push(item2);
+          }) : this.dataZ.forEach(function (item3, itemIndex2) {
+            itemIndex2 < textValue && itemList.push(item3);
           });
-          this.frontDataZ = list85;
+          this.frontDataZ = itemList;
         }
       }
     },
     handleExport: function () {
-      var vm103 = this;
-      return module_11.a(module_10.a().mark(function fn105() {
-        return module_10.a().wrap(function (param107) {
-          for (;;) switch (param107.prev = param107.next) {
+      var componentInstance3 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              return vm103.isLoadExecl = true, vm103.loadExecl = vm103.$message.loading(vm103.$t("reporting.DataHistory.LoadingExecl"), 0), param107.prev = 2, param107.next = 5, module_19.a(vm103.dataSource, vm103.json_fields, vm103.exportName.replace(".xls", ""));
+              return componentInstance3.isLoadExecl = true, componentInstance3.loadExecl = componentInstance3.$message.loading(componentInstance3.$t("reporting.DataHistory.LoadingExecl"), 0), prevValue.prev = 2, prevValue.next = 5, excelExportUtils.createExportDescriptor(componentInstance3.dataSource, componentInstance3.json_fields, componentInstance3.exportName.replace(".xls", ""));
             case 5:
-              return param107.prev = 5, vm103.$message.destroy(vm103.loadExecl), vm103.isLoadExecl = false, param107.finish(5);
+              return prevValue.prev = 5, componentInstance3.$message.destroy(componentInstance3.loadExecl), componentInstance3.isLoadExecl = false, prevValue.finish(5);
             case 9:
             case "end":
-              return param107.stop();
+              return prevValue.stop();
           }
-        }, fn105, null, [[2,, 5, 9]]);
+        }, resolveValue, null, [[2,, 5, 9]]);
       }))();
     },
-    filterOption: function (param109, param110) {
-      return param110.componentOptions.children[0].text.toLowerCase().indexOf(param109.toLowerCase()) >= 0;
+    filterOption: function (toLowerCaseValue, componentOptionsValue) {
+      return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue.toLowerCase()) >= 0;
     },
-    parseSchemeList: function (param113) {
-      if (Array.isArray(param113)) return param113;
-      if ("string" != typeof param113 || "" === param113) return [];
+    parseSchemeList: function (valueD) {
+      if (Array.isArray(valueD)) return valueD;
+      if ("string" != typeof valueD || "" === valueD) return [];
       try {
-        var local114 = JSON.parse(param113);
-        return Array.isArray(local114) ? local114 : [];
-      } catch (local117) {
+        var parsedData = JSON.parse(valueD);
+        return Array.isArray(parsedData) ? parsedData : [];
+      } catch (localValue) {
         return [];
       }
     },
     getQuerySchemeList: function () {
-      var vm119 = this;
-      module_13.o({
+      var componentInstance4 = this;
+      dataHistoryApi.getReportQuerySchemeList({
         reportType: "alarm_history"
-      }).then(function (param121) {
-        param121.data.code === 0 && (vm119.querySchemes = param121.data.list || []);
+      }).then(function (response) {
+        response.data.code === 0 && (componentInstance4.querySchemes = response.data.list || []);
       });
     },
     getSelectedQueryScheme: function () {
-      var vm123 = this;
-      return this.querySchemes.find(function (param125) {
-        return param125.uuid === vm123.selectedQuerySchemeUuid;
+      var componentInstance5 = this;
+      return this.querySchemes.find(function (item4) {
+        return item4.uuid === componentInstance5.selectedQuerySchemeUuid;
       });
     },
-    applyQueryScheme: function (param127) {
-      this.selectedQuerySchemeUuid = param127;
-      this.handleQuerySchemeChange(param127);
+    applyQueryScheme: function (valueE) {
+      this.selectedQuerySchemeUuid = valueE;
+      this.handleQuerySchemeChange(valueE);
     },
-    handleQuerySchemeChange: function (param129) {
-      var vm130 = this;
-      return module_11.a(module_10.a().mark(function fn133() {
-        var local134;
-        return module_10.a().wrap(function (param137) {
-          for (;;) switch (param137.prev = param137.next) {
+    handleQuerySchemeChange: function (valueF) {
+      var componentInstance6 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
+        var localValue2;
+        return regeneratorRuntime.a().wrap(function (prevValue2) {
+          for (;;) switch (prevValue2.prev = prevValue2.next) {
             case 0:
-              if (param129) {
-                param137.next = 2;
+              if (valueF) {
+                prevValue2.next = 2;
                 break;
               }
-              return param137.abrupt("return");
+              return prevValue2.abrupt("return");
             case 2:
-              if (local134 = vm130.getSelectedQueryScheme()) {
-                param137.next = 5;
+              if (localValue2 = componentInstance6.getSelectedQueryScheme()) {
+                prevValue2.next = 5;
                 break;
               }
-              return param137.abrupt("return");
+              return prevValue2.abrupt("return");
             case 5:
-              return vm130.SelectDevice = vm130.parseSchemeList(local134.deviceList), vm130.SelectDateType = local134.dateType || vm130.SelectDateType, param137.next = 9, vm130.GetDeviceModelDataList(true);
+              return componentInstance6.SelectDevice = componentInstance6.parseSchemeList(localValue2.deviceList), componentInstance6.SelectDateType = localValue2.dateType || componentInstance6.SelectDateType, prevValue2.next = 9, componentInstance6.GetDeviceModelDataList(true);
             case 9:
-              vm130.SelectAlarmData = vm130.parseSchemeList(local134.dataList);
+              componentInstance6.SelectAlarmData = componentInstance6.parseSchemeList(localValue2.dataList);
             case 10:
             case "end":
-              return param137.stop();
+              return prevValue2.stop();
           }
-        }, fn133);
+        }, resolveValue2);
       }))();
     },
     cleanSelectedAlarmData: function () {
       if (Array.isArray(this.SelectAlarmData) && this.SelectAlarmData.length !== 0) {
-        var instance139 = new Set(this.dataZ.map(function (param141) {
-          return param141.uuid;
+        var valueSet = new Set(this.dataZ.map(function (item5) {
+          return item5.uuid;
         }));
-        this.SelectAlarmData = this.SelectAlarmData.filter(function (param143) {
-          return instance139.has(param143);
+        this.SelectAlarmData = this.SelectAlarmData.filter(function (item6) {
+          return valueSet.has(item6);
         });
       }
     },
-    openSaveQuerySchemeModal: function (param145) {
+    openSaveQuerySchemeModal: function (valueG) {
       if (this.SelectAlarmData && this.SelectAlarmData.length !== 0) {
-        var local146 = param145 ? null : this.getSelectedQueryScheme();
-        this.querySchemeSaveAs = param145;
-        this.querySchemeName = local146 ? local146.name : "";
+        var selectedValue = valueG ? null : this.getSelectedQueryScheme();
+        this.querySchemeSaveAs = valueG;
+        this.querySchemeName = selectedValue ? selectedValue.name : "";
         this.querySchemeModalVisible = true;
       } else this.$message.error(this.$t("status.msgPleaseSelectData"));
     },
     saveQueryScheme: function () {
       if (this.querySchemeName && "" !== this.querySchemeName.trim()) {
-        var local149 = this.querySchemeSaveAs ? null : this.getSelectedQueryScheme(),
-          record150 = {
-            uuid: local149 ? local149.uuid : "",
+        var selectedValue2 = this.querySchemeSaveAs ? null : this.getSelectedQueryScheme(),
+          entityRecord = {
+            uuid: selectedValue2 ? selectedValue2.uuid : "",
             name: this.querySchemeName.trim(),
             reportType: "alarm_history",
             deviceList: this.SelectDevice,
             dataList: this.SelectAlarmData,
             dateType: this.SelectDateType
           },
-          vm151 = this;
+          componentInstance7 = this;
         this.querySchemeSaving = true;
-        module_13.r(record150).then(function (param155) {
-          param155.data.code === 0 ? (vm151.$message.success(vm151.$t("status.msgSaveSuccess")), vm151.querySchemeModalVisible = false, vm151.selectedQuerySchemeUuid = param155.data.data.uuid, vm151.getQuerySchemeList()) : vm151.$message.error(vm151.$t("status.msgSaveFailed"));
+        dataHistoryApi.saveReportQueryScheme(entityRecord).then(function (response2) {
+          response2.data.code === 0 ? (componentInstance7.$message.success(componentInstance7.$t("status.msgSaveSuccess")), componentInstance7.querySchemeModalVisible = false, componentInstance7.selectedQuerySchemeUuid = response2.data.data.uuid, componentInstance7.getQuerySchemeList()) : componentInstance7.$message.error(componentInstance7.$t("status.msgSaveFailed"));
         }).finally(function () {
-          vm151.querySchemeSaving = false;
+          componentInstance7.querySchemeSaving = false;
         });
       } else this.$message.error(this.$t("status.msgPleaseInputSchemeName"));
     },
     deleteQueryScheme: function () {
-      var local157 = this.getSelectedQueryScheme();
-      if (local157) {
-        var vm158 = this;
+      var getSelectedQuerySchemeValue = this.getSelectedQueryScheme();
+      if (getSelectedQuerySchemeValue) {
+        var componentInstance8 = this;
         this.$confirm({
-          title: vm158.$t("dataHistoryReport.confirmDeleteScheme"),
+          title: componentInstance8.$t("dataHistoryReport.confirmDeleteScheme"),
           onOk: function () {
-            return module_13.a({
-              uuid: local157.uuid
-            }).then(function (param161) {
-              param161.data.code === 0 ? (vm158.$message.success(vm158.$t("dataModel.deleteSuccess")), vm158.selectedQuerySchemeUuid = void 0, vm158.getQuerySchemeList()) : vm158.$message.error(vm158.$t("status.msgDeleteFailed"));
+            return dataHistoryApi.deleteReportQueryScheme({
+              uuid: getSelectedQuerySchemeValue.uuid
+            }).then(function (response3) {
+              response3.data.code === 0 ? (componentInstance8.$message.success(componentInstance8.$t("dataModel.deleteSuccess")), componentInstance8.selectedQuerySchemeUuid = void 0, componentInstance8.getQuerySchemeList()) : componentInstance8.$message.error(componentInstance8.$t("status.msgDeleteFailed"));
             });
           }
         });
       }
     },
-    SelectTreeDevice: function (param163, param164, param165) {
+    SelectTreeDevice: function (valueH, valueJ, valueK) {
       this.GetDeviceModelDataList();
     },
-    GetDeviceModelDataList: function (param169) {
-      var vm170 = this;
+    GetDeviceModelDataList: function (valueL) {
+      var componentInstance9 = this;
       this.AlarmDataTree = [];
-      vm170.dataZ = [];
-      vm170.frontDataZ = [];
-      var record171 = {
+      componentInstance9.dataZ = [];
+      componentInstance9.frontDataZ = [];
+      var selectDeviceRecord = {
         SelectDevice: this.SelectDevice,
         getType: 1
       };
-      return module_12.b(record171).then(function (param175) {
-        if (param175.data.code == 0) {
-          for (var local176 = 0; local176 < param175.data.list.length; local176++) if (void 0 !== param175.data.list[local176].DataList && null != param175.data.list[local176].DataList) {
-            for (var local177 = 0; local177 < param175.data.list[local176].DataList.length; local177++) {
-              vm170.dataZ.push(param175.data.list[local176].DataList[local177]);
-              vm170.AlarmDataTree.push(param175.data.list[local176].DataList[local177]);
+      return monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (response4) {
+        if (response4.data.code == 0) {
+          for (var numericValue = 0; numericValue < response4.data.list.length; numericValue++) if (void 0 !== response4.data.list[numericValue].DataList && null != response4.data.list[numericValue].DataList) {
+            for (var numericValue2 = 0; numericValue2 < response4.data.list[numericValue].DataList.length; numericValue2++) {
+              componentInstance9.dataZ.push(response4.data.list[numericValue].DataList[numericValue2]);
+              componentInstance9.AlarmDataTree.push(response4.data.list[numericValue].DataList[numericValue2]);
             }
           }
-          vm170.frontDataZ = vm170.dataZ.slice(0, 100);
-          param169 || vm170.cleanSelectedAlarmData();
+          componentInstance9.frontDataZ = componentInstance9.dataZ.slice(0, 100);
+          valueL || componentInstance9.cleanSelectedAlarmData();
         }
       });
     },
-    onDateChange: function (param181, param182) {
-      this.SelectDateRange = param182;
+    onDateChange: function (valueM, valueN) {
+      this.SelectDateRange = valueN;
     },
-    onCustomDateChange: function (param185) {
-      this.DiyDateValue = Array.isArray(param185) ? param185 : [];
-      this.SelectDateRange = module_17.a(this.DiyDateValue);
+    onCustomDateChange: function (valueP) {
+      this.DiyDateValue = Array.isArray(valueP) ? valueP : [];
+      this.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue);
     },
-    onWeeklyDateChange: function (param187, param188) {
-      this.SelectDateRange = param187 ? module_17.c(param187) : [];
+    onWeeklyDateChange: function (valueQ, valueR) {
+      this.SelectDateRange = valueQ ? dateRangeUtils.getWeekDateRange(valueQ) : [];
     },
     getMonitorTree: function () {
-      var vm191 = this;
+      var componentInstance10 = this;
       this.deviceTreeData = [];
-      module_12.j().then(function (param193) {
-        param193.data.code == 0 && (vm191.deviceTreeData = param193.data.list);
+      monitorApi.monitorTree().then(function (response5) {
+        response5.data.code == 0 && (componentInstance10.deviceTreeData = response5.data.list);
       });
     },
     QueryAlarmList: function () {
-      var vm195 = this;
-      vm195.dataSource = [];
-      var record196 = {
+      var componentInstance11 = this;
+      componentInstance11.dataSource = [];
+      var deviceListRecord = {
         deviceList: this.SelectDevice,
         dataList: this.SelectAlarmData,
         dateType: this.SelectDateType,
-        dateRange: "Diy" === this.SelectDateType ? module_17.a(this.DiyDateValue) : this.SelectDateRange
+        dateRange: "Diy" === this.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue) : this.SelectDateRange
       };
-      "" != record196.dateRange && "" != record196.dateRange[0] ? (this.messageShowLoad = true, module_13.b(record196).then(function (param199) {
-        param199.data.code == 0 && (vm195.dataSource = param199.data.list);
-        vm195.messageShowLoad = false;
+      "" != deviceListRecord.dateRange && "" != deviceListRecord.dateRange[0] ? (this.messageShowLoad = true, dataHistoryApi.getAlarmHistoryList(deviceListRecord).then(function (response6) {
+        response6.data.code == 0 && (componentInstance11.dataSource = response6.data.list);
+        componentInstance11.messageShowLoad = false;
       })) : this.$message.error(this.$t("reporting.AlarmHistory.SelectDateError"));
     }
   }

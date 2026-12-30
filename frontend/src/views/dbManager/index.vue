@@ -78,15 +78,15 @@
                         </a-upload>
                         <a-spin :tip="$t('DbBack.Restoring')" :spinning="messageShowLoad">
                           <a-table rowKey="FileName" :pagination="pagination" :columns="columns" :data-source="BackupList">
-                            <template v-for="(event193, event194) in columns">
+                            <template v-for="(vforEvent, vforEvent2) in columns">
                               <template>
-                                <span :key="event194">
-                                  {{ $t(event193.slotName) }}</span>
+                                <span :key="vforEvent2">
+                                  {{ $t(vforEvent.slotName) }}</span>
                                 </template>
                               </template>
-                              <template #Opt="slotProps">
+                              <template #Opt="slotScope">
                                 <div>
-                                  <a type="link" style="cursor: pointer; color: #13C2C2" @click="(event189) => (DbRestore(slotIndex.FilePath))">
+                                  <a type="link" style="cursor: pointer; color: #13C2C2" @click="(clickEvent) => (DbRestore(slotData.FilePath))">
                                     <a-icon type="reload">
                                     </a-icon>
                                     <span style="margin-left: 2px">
@@ -94,7 +94,7 @@
                                     </a>
                                     <a-divider type="vertical">
                                     </a-divider>
-                                    <a type="link" style="cursor: pointer; color: #13C2C2" @click="(event191) => (DbDown(slotIndex.FilePath))">
+                                    <a type="link" style="cursor: pointer; color: #13C2C2" @click="(clickEvent2) => (DbDown(slotData.FilePath))">
                                       <a-icon type="download">
                                       </a-icon>
                                       <span style="margin-left: 2px">
@@ -113,137 +113,135 @@
                     </div>
 </template>
 
-<script>import * as module_4 from "@/utils/runtime/c7eb.js";
-import * as module_5 from "@/utils/runtime/1da1.js";
-import * as module_6 from "@/constants/routes.js";
-import * as module_7 from "@/api/services/b775.js";
-import * as module_23 from "@/utils/modules/2877.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_a28a from "@/constants/modules/a28a.js";
-function fn8(param49) {
-  return fn9.apply(this, arguments);
+<script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as routes from "@/constants/routes.js";
+import * as request2 from "@/api/services/request.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+function resolveValue(value) {
+  return aResult.apply(this, arguments);
 }
-function fn9() {
-  return (fn9 = module_5.a(module_4.a().mark(function fn52(param51) {
-    return module_4.a().wrap(function (param55) {
-      for (;;) switch (param55.prev = param55.next) {
+function aResult() {
+  return (aResult = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue8(itemValue) {
+    return regeneratorRuntime.a().wrap(function (prevValue) {
+      for (;;) switch (prevValue.prev = prevValue.next) {
         case 0:
-          return param55.abrupt("return", module_7.g(module_6.DBBACKUP, module_7.b.POST, param51, {
+          return prevValue.abrupt("return", request2.request(routes.DBBACKUP, request2.httpMethods.POST, itemValue, {
             timeout: 600000
           }));
         case 1:
         case "end":
-          return param55.stop();
+          return prevValue.stop();
       }
-    }, fn52);
+    }, resolveValue8);
   }))).apply(this, arguments);
 }
-function fn10(param57) {
-  return fn11.apply(this, arguments);
+function resolveValue2(currentValue) {
+  return aResult2.apply(this, arguments);
 }
-function fn11() {
-  return (fn11 = module_5.a(module_4.a().mark(function fn60(param59) {
-    return module_4.a().wrap(function (param63) {
-      for (;;) switch (param63.prev = param63.next) {
+function aResult2() {
+  return (aResult2 = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue9(fieldValue) {
+    return regeneratorRuntime.a().wrap(function (prevValue2) {
+      for (;;) switch (prevValue2.prev = prevValue2.next) {
         case 0:
-          return param63.abrupt("return", module_7.g(module_6.GETTABLESLIST, module_7.b.POST, param59, {
+          return prevValue2.abrupt("return", request2.request(routes.GETTABLESLIST, request2.httpMethods.POST, fieldValue, {
             timeout: 600000
           }));
         case 1:
         case "end":
-          return param63.stop();
+          return prevValue2.stop();
       }
-    }, fn60);
+    }, resolveValue9);
   }))).apply(this, arguments);
 }
-function fn12(param65) {
-  return fn13.apply(this, arguments);
+function resolveValue3(entryValue) {
+  return aResult3.apply(this, arguments);
 }
-function fn13() {
-  return (fn13 = module_5.a(module_4.a().mark(function fn68(param67) {
-    return module_4.a().wrap(function (param71) {
-      for (;;) switch (param71.prev = param71.next) {
+function aResult3() {
+  return (aResult3 = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue10(dataValue) {
+    return regeneratorRuntime.a().wrap(function (prevValue3) {
+      for (;;) switch (prevValue3.prev = prevValue3.next) {
         case 0:
-          return param71.abrupt("return", module_7.g(module_6.GETBACKUPLIST, module_7.b.POST, param67, {
+          return prevValue3.abrupt("return", request2.request(routes.GETBACKUPLIST, request2.httpMethods.POST, dataValue, {
             timeout: 600000
           }));
         case 1:
         case "end":
-          return param71.stop();
+          return prevValue3.stop();
       }
-    }, fn68);
+    }, resolveValue10);
   }))).apply(this, arguments);
 }
-function fn14(param73) {
-  return fn15.apply(this, arguments);
+function resolveValue4(optionValue) {
+  return aResult4.apply(this, arguments);
 }
-function fn15() {
-  return (fn15 = module_5.a(module_4.a().mark(function fn76(param75) {
-    return module_4.a().wrap(function (param79) {
-      for (;;) switch (param79.prev = param79.next) {
+function aResult4() {
+  return (aResult4 = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue11(inputValue) {
+    return regeneratorRuntime.a().wrap(function (prevValue4) {
+      for (;;) switch (prevValue4.prev = prevValue4.next) {
         case 0:
-          return param79.abrupt("return", module_7.g(module_6.DBRESTORE, module_7.b.POST, param75, {
+          return prevValue4.abrupt("return", request2.request(routes.DBRESTORE, request2.httpMethods.POST, inputValue, {
             timeout: 3600000
           }));
         case 1:
         case "end":
-          return param79.stop();
+          return prevValue4.stop();
       }
-    }, fn76);
+    }, resolveValue11);
   }))).apply(this, arguments);
 }
-function fn16(param81) {
-  return fn17.apply(this, arguments);
+function resolveValue5(resultValue) {
+  return aResult5.apply(this, arguments);
 }
-function fn17() {
-  return (fn17 = module_5.a(module_4.a().mark(function fn84(param83) {
-    return module_4.a().wrap(function (param87) {
-      for (;;) switch (param87.prev = param87.next) {
+function aResult5() {
+  return (aResult5 = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue12(selectedValue) {
+    return regeneratorRuntime.a().wrap(function (prevValue5) {
+      for (;;) switch (prevValue5.prev = prevValue5.next) {
         case 0:
-          return param87.abrupt("return", module_7.g(module_6.DBDOWN, module_7.b.POST, param83, {
+          return prevValue5.abrupt("return", request2.request(routes.DBDOWN, request2.httpMethods.POST, selectedValue, {
             timeout: 3600000
           }));
         case 1:
         case "end":
-          return param87.stop();
+          return prevValue5.stop();
       }
-    }, fn84);
+    }, resolveValue12);
   }))).apply(this, arguments);
 }
-function fn18(param89) {
-  return fn19.apply(this, arguments);
+function resolveValue6(cellValue) {
+  return aResult6.apply(this, arguments);
 }
-function fn19() {
-  return (fn19 = module_5.a(module_4.a().mark(function fn92(param91) {
-    return module_4.a().wrap(function (param95) {
-      for (;;) switch (param95.prev = param95.next) {
+function aResult6() {
+  return (aResult6 = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue13(rowValue) {
+    return regeneratorRuntime.a().wrap(function (prevValue6) {
+      for (;;) switch (prevValue6.prev = prevValue6.next) {
         case 0:
-          return param95.abrupt("return", module_7.g(module_6.GETDBCONFIG, module_7.b.POST, param91, {
+          return prevValue6.abrupt("return", request2.request(routes.GETDBCONFIG, request2.httpMethods.POST, rowValue, {
             timeout: 600000
           }));
         case 1:
         case "end":
-          return param95.stop();
+          return prevValue6.stop();
       }
-    }, fn92);
+    }, resolveValue13);
   }))).apply(this, arguments);
 }
-function fn20(param97) {
-  return fn21.apply(this, arguments);
+function resolveValue7(payloadValue) {
+  return aResult7.apply(this, arguments);
 }
-function fn21() {
-  return (fn21 = module_5.a(module_4.a().mark(function fn100(param99) {
-    return module_4.a().wrap(function (param103) {
-      for (;;) switch (param103.prev = param103.next) {
+function aResult7() {
+  return (aResult7 = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue14(valueA) {
+    return regeneratorRuntime.a().wrap(function (prevValue7) {
+      for (;;) switch (prevValue7.prev = prevValue7.next) {
         case 0:
-          return param103.abrupt("return", module_7.g(module_6.SETDBCONFIG, module_7.b.POST, param99, {
+          return prevValue7.abrupt("return", request2.request(routes.SETDBCONFIG, request2.httpMethods.POST, valueA, {
             timeout: 600000
           }));
         case 1:
         case "end":
-          return param103.stop();
+          return prevValue7.stop();
       }
-    }, fn100);
+    }, resolveValue14);
   }))).apply(this, arguments);
 }
 export default {
@@ -255,7 +253,7 @@ export default {
       SystemTables: [],
       DbType: "1",
       DbConfig: {},
-      localUpgradeUrl: module_6.SQLUPLOAD,
+      localUpgradeUrl: routes.SQLUPLOAD,
       GetTables: [],
       Configuring: false,
       form: this.$form.createForm(this),
@@ -303,108 +301,108 @@ export default {
     this.GetDbConfig();
   },
   methods: {
-    chargeDb: function (param105) {
-      this.DbType = param105;
+    chargeDb: function (valueB) {
+      this.DbType = valueB;
     },
-    onCheckAllChange: function (param107) {
+    onCheckAllChange: function (event) {
       Object.assign(this, {
-        GetTables: param107.target.checked ? this.SystemTables : [],
+        GetTables: event.target.checked ? this.SystemTables : [],
         indeterminate: false,
-        checkAll: param107.target.checked
+        checkAll: event.target.checked
       });
     },
-    onChange: function (param109) {
-      this.indeterminate = !!param109.length && param109.length < this.SystemTables.length;
-      this.checkAll = param109.length === this.SystemTables.length;
+    onChange: function (lengthValue) {
+      this.indeterminate = !!lengthValue.length && lengthValue.length < this.SystemTables.length;
+      this.checkAll = lengthValue.length === this.SystemTables.length;
     },
     BackUp: function () {
-      var vm111 = this;
+      var componentInstance = this;
       if (this.GetTables.length != 0) {
-        var record112 = {
+        var tablesRecord = {
           tables: this.GetTables
         };
         this.messageShowLoad = true;
-        fn8(record112).then(function (param115) {
-          param115.data.code == 0 ? vm111.$message.success(vm111.$t("DbBack.BackupsSuccess")) : vm111.$message.error(vm111.$t("DbBack.BackupsFailed"));
-        }).finally(function (param117) {
-          vm111.messageShowLoad = false;
+        resolveValue(tablesRecord).then(function (response2) {
+          response2.data.code == 0 ? componentInstance.$message.success(componentInstance.$t("DbBack.BackupsSuccess")) : componentInstance.$message.error(componentInstance.$t("DbBack.BackupsFailed"));
+        }).finally(function (valueC) {
+          componentInstance.messageShowLoad = false;
         });
-      } else vm111.$message.error(vm111.$t("DbBack.BackupsTips"));
+      } else componentInstance.$message.error(componentInstance.$t("DbBack.BackupsTips"));
     },
     GetDbConfig: function () {
-      var vm119 = this;
+      var componentInstance2 = this;
       this.messageShowLoad = true;
-      fn18({}).then(function (param121) {
-        param121.data.code == 0 && (vm119.DbConfig = param121.data.config, vm119.DbType = vm119.DbConfig.DbType, vm119.form.setFieldsValue({
-          DbType: vm119.DbConfig.DbType.toString()
-        }), vm119.DbType == 0 || vm119.DbType == 3 ? setTimeout(function () {
-          vm119.form.setFieldsValue({
-            DbUserName: vm119.DbConfig.Mysqluser.toString(),
-            DbPassword: vm119.DbConfig.Mysqlpwd.toString(),
-            DbServer: vm119.DbConfig.Mysqlhost.toString(),
-            DbServerPort: vm119.DbConfig.Mysqlport.toString(),
-            DbName: vm119.DbConfig.Mysqldbname.toString()
+      resolveValue6({}).then(function (response3) {
+        response3.data.code == 0 && (componentInstance2.DbConfig = response3.data.config, componentInstance2.DbType = componentInstance2.DbConfig.DbType, componentInstance2.form.setFieldsValue({
+          DbType: componentInstance2.DbConfig.DbType.toString()
+        }), componentInstance2.DbType == 0 || componentInstance2.DbType == 3 ? setTimeout(function () {
+          componentInstance2.form.setFieldsValue({
+            DbUserName: componentInstance2.DbConfig.Mysqluser.toString(),
+            DbPassword: componentInstance2.DbConfig.Mysqlpwd.toString(),
+            DbServer: componentInstance2.DbConfig.Mysqlhost.toString(),
+            DbServerPort: componentInstance2.DbConfig.Mysqlport.toString(),
+            DbName: componentInstance2.DbConfig.Mysqldbname.toString()
           });
-          vm119.messageShowLoad = false;
-        }, 1000) : vm119.messageShowLoad = false);
-      }).catch(function (param123) {
-        vm119.messageShowLoad = false;
+          componentInstance2.messageShowLoad = false;
+        }, 1000) : componentInstance2.messageShowLoad = false);
+      }).catch(function (valueD) {
+        componentInstance2.messageShowLoad = false;
       });
     },
     SetDbConfig: function () {
-      var vm125 = this,
-        vm126 = this;
-      this.form.validateFields(function (param129) {
-        if (!param129) {
-          var record130 = {
-            DbType: parseInt(vm125.form.getFieldValue("DbType"))
+      var componentInstance3 = this,
+        componentInstance4 = this;
+      this.form.validateFields(function (valueE) {
+        if (!valueE) {
+          var dbTypeRecord = {
+            DbType: parseInt(componentInstance3.form.getFieldValue("DbType"))
           };
-          record130.DbType != 0 && record130.DbType != 3 || (record130.Mysqluser = vm125.form.getFieldValue("DbUserName"), record130.Mysqlpwd = vm125.form.getFieldValue("DbPassword"), record130.Mysqlhost = vm125.form.getFieldValue("DbServer"), record130.Mysqlport = vm125.form.getFieldValue("DbServerPort"), record130.Mysqldbname = vm125.form.getFieldValue("DbName"));
-          vm125.Configuring = true;
-          fn20(record130).then(function (param133) {
-            param133.data.code == 0 ? (vm126.$message.success(vm126.$t("DbBack.ConfigureSuccess")), vm126.$router.push("/login")) : -3 == param133.data.code ? vm126.$message.error(vm126.$t("DbBack.DbConnectError")) : vm126.$message.error(vm126.$t("DbBack.ConfigureFailed"));
-          }).finally(function (param135) {
-            vm126.Configuring = false;
+          dbTypeRecord.DbType != 0 && dbTypeRecord.DbType != 3 || (dbTypeRecord.Mysqluser = componentInstance3.form.getFieldValue("DbUserName"), dbTypeRecord.Mysqlpwd = componentInstance3.form.getFieldValue("DbPassword"), dbTypeRecord.Mysqlhost = componentInstance3.form.getFieldValue("DbServer"), dbTypeRecord.Mysqlport = componentInstance3.form.getFieldValue("DbServerPort"), dbTypeRecord.Mysqldbname = componentInstance3.form.getFieldValue("DbName"));
+          componentInstance3.Configuring = true;
+          resolveValue7(dbTypeRecord).then(function (response4) {
+            response4.data.code == 0 ? (componentInstance4.$message.success(componentInstance4.$t("DbBack.ConfigureSuccess")), componentInstance4.$router.push("/login")) : -3 == response4.data.code ? componentInstance4.$message.error(componentInstance4.$t("DbBack.DbConnectError")) : componentInstance4.$message.error(componentInstance4.$t("DbBack.ConfigureFailed"));
+          }).finally(function (valueF) {
+            componentInstance4.Configuring = false;
           });
         }
       });
     },
-    callback: function (param137) {
-      "2" == param137 ? this.GetBackUpList() : "1" == param137 ? this.GetTablesList() : "3" == param137 && this.GetDbConfig();
+    callback: function (valueG) {
+      "2" == valueG ? this.GetBackUpList() : "1" == valueG ? this.GetTablesList() : "3" == valueG && this.GetDbConfig();
     },
     GetTablesList: function () {
-      var vm139 = this;
+      var componentInstance5 = this;
       this.messageShowLoad = true;
-      vm139.SystemTables = [];
-      fn10().then(function (param141) {
-        if (null == param141.data.code) {
-          for (var local142 = 0; local142 < param141.data.list.length; local142++) "" != param141.data.list[local142] && vm139.SystemTables.push(param141.data.list[local142]);
-          vm139.GetTables = vm139.SystemTables;
-          vm139.checkAll = true;
+      componentInstance5.SystemTables = [];
+      resolveValue2().then(function (response5) {
+        if (null == response5.data.code) {
+          for (var numericValue = 0; numericValue < response5.data.list.length; numericValue++) "" != response5.data.list[numericValue] && componentInstance5.SystemTables.push(response5.data.list[numericValue]);
+          componentInstance5.GetTables = componentInstance5.SystemTables;
+          componentInstance5.checkAll = true;
         }
-      }).finally(function (param145) {
-        vm139.messageShowLoad = false;
+      }).finally(function (valueH) {
+        componentInstance5.messageShowLoad = false;
       });
     },
     GetBackUpList: function () {
-      var vm147 = this;
+      var componentInstance6 = this;
       this.messageShowLoad = true;
-      vm147.BackupList = [];
-      fn12().then(function (param149) {
-        param149.data.code == 0 && (vm147.BackupList = param149.data.list);
-      }).finally(function (param151) {
-        vm147.messageShowLoad = false;
+      componentInstance6.BackupList = [];
+      resolveValue3().then(function (response6) {
+        response6.data.code == 0 && (componentInstance6.BackupList = response6.data.list);
+      }).finally(function (valueJ) {
+        componentInstance6.messageShowLoad = false;
       });
     },
-    DbRestore: function (param153) {
-      var vm154 = this;
+    DbRestore: function (valueK) {
+      var componentInstance7 = this;
       this.messageShowLoad = true;
-      fn14({
-        DbFilePath: param153
-      }).then(function (param157) {
-        param157.data.code == 0 ? (vm154.$message.success(vm154.$t("DbBack.RestoreSuccess")), vm154.$router.push("/login")) : vm154.$message.error(vm154.$t("DbBack.RestoreFailed"));
-      }).finally(function (param159) {
-        vm154.messageShowLoad = false;
+      resolveValue4({
+        DbFilePath: valueK
+      }).then(function (response7) {
+        response7.data.code == 0 ? (componentInstance7.$message.success(componentInstance7.$t("DbBack.RestoreSuccess")), componentInstance7.$router.push("/login")) : componentInstance7.$message.error(componentInstance7.$t("DbBack.RestoreFailed"));
+      }).finally(function (valueL) {
+        componentInstance7.messageShowLoad = false;
       });
     },
     beforeUpload: function () {
@@ -413,34 +411,34 @@ export default {
         duration: 0
       });
     },
-    localUpgradeCharge: function (param161) {
+    localUpgradeCharge: function (fileValue) {
       this.dataSource = [];
-      if (this.messageShowLoad = true, "done" === param161.file.status) {
-        var local162 = param161.file.response;
+      if (this.messageShowLoad = true, "done" === fileValue.file.status) {
+        var responseValue = fileValue.file.response;
         this.$message.destroy();
-        local162.Code == 0 ? (this.$message.success("".concat(param161.file.name, " ") + this.$t("SystemUpgrade.AuthUploadLoading")), this.$store.state.setting.IsOEM = local162.Oem, window.location.reload()) : -2 == local162.Code ? this.$message.error("".concat(param161.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileError")) : this.$message.error("".concat(param161.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
+        responseValue.Code == 0 ? (this.$message.success("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.AuthUploadLoading")), this.$store.state.setting.IsOEM = responseValue.Oem, window.location.reload()) : -2 == responseValue.Code ? this.$message.error("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileError")) : this.$message.error("".concat(fileValue.file.name, " ") + this.$t("SystemUpgrade.UpgradeFileSaveError"));
       } else {
-        if ("uploading" === param161.file.status) ;else "error" === param161.file.status && (this.$message.loading(this.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
+        if ("uploading" === fileValue.file.status) ;else "error" === fileValue.file.status && (this.$message.loading(this.$t("SystemUpgrade.BeginUpgradeLoading"), 0), setTimeout(function () {
           location.reload();
         }, 10000));
       }
       this.messageShowLoad = false;
     },
-    DbDown: function (param165) {
-      var vm166 = this;
-      fn16({
-        DbFilePath: param165
-      }).then(function (param169) {
-        if (param169.data.code == 0) {
-          var local170 = document.createElement("a");
-          local170.href = param169.data.path;
-          local170.target = "_blank";
-          document.body.appendChild(local170);
-          local170.click();
-          document.body.removeChild(local170);
-        } else vm166.$message.error(vm166.$t("DbBack.RestoreFailed"));
-      }).finally(function (param173) {
-        vm166.messageShowLoad = false;
+    DbDown: function (valueM) {
+      var componentInstance8 = this;
+      resolveValue5({
+        DbFilePath: valueM
+      }).then(function (response8) {
+        if (response8.data.code == 0) {
+          var createElementValue = document.createElement("a");
+          createElementValue.href = response8.data.path;
+          createElementValue.target = "_blank";
+          document.body.appendChild(createElementValue);
+          createElementValue.click();
+          document.body.removeChild(createElementValue);
+        } else componentInstance8.$message.error(componentInstance8.$t("DbBack.RestoreFailed"));
+      }).finally(function (valueN) {
+        componentInstance8.messageShowLoad = false;
       });
     }
   },

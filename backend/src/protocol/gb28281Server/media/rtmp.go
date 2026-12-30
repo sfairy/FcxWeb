@@ -36,31 +36,31 @@ func NewRTMPServer(hub *Hub) *RTMPServer {
 }
 
 // Start 监听端口并接受推流连接（非阻塞）。
-func (r *RTMPServer) Start(addr string) error {
+func (rTMPServer *RTMPServer) Start(addr string) error {
 	ln, err := net.Listen("tcp", addr)
 	if err != nil {
 		return err
 	}
-	r.mu.Lock()
-	r.ln = ln
-	r.mu.Unlock()
-	r.wg.Add(1)
+	rTMPServer.mu.Lock()
+	rTMPServer.ln = ln
+	rTMPServer.mu.Unlock()
+	rTMPServer.wg.Add(1)
 	go func() {
-		defer r.wg.Done()
+		defer rTMPServer.wg.Done()
 		for {
-			c, err := ln.Accept()
+			value, err := ln.Accept()
 			if err != nil {
 				select {
-				case <-r.stopCh:
+				case <-rTMPServer.stopCh:
 					return
 				default:
 					return
 				}
 			}
-			r.wg.Add(1)
+			rTMPServer.wg.Add(1)
 			go func() {
-				defer r.wg.Done()
-				r.handleConn(c)
+				defer rTMPServer.wg.Done()
+				rTMPServer.handleConn(value)
 			}()
 		}
 	}()
@@ -68,23 +68,23 @@ func (r *RTMPServer) Start(addr string) error {
 }
 
 // Stop 停止监听。
-func (r *RTMPServer) Stop() {
-	r.once.Do(func() { close(r.stopCh) })
-	if r.ln != nil {
-		r.ln.Close()
+func (rTMPServer *RTMPServer) Stop() {
+	rTMPServer.once.Do(func() { close(rTMPServer.stopCh) })
+	if rTMPServer.ln != nil {
+		rTMPServer.ln.Close()
 	}
-	r.wg.Wait()
+	rTMPServer.wg.Wait()
 }
 
 // handleConn 处理一条推流连接：握手→connect→publish→收流。
-func (r *RTMPServer) handleConn(c net.Conn) {
-	defer c.Close()
-	c.SetDeadline(time.Now().Add(30 * time.Second))
-	if err := rtmpHandshake(c); err != nil {
+func (rTMPServer *RTMPServer) handleConn(conn net.Conn) {
+	defer conn.Close()
+	conn.SetDeadline(time.Now().Add(30 * time.Second))
+	if err := rtmpHandshake(conn); err != nil {
 		return
 	}
-	rd := newRTMPChunkReader(c)
-	wr := &rtmpChunkWriter{conn: c, cid: 0, out: 0}
+	rd := newRTMPChunkReader(conn)
+	wr := &rtmpChunkWriter{conn: conn, cid: 0, out: 0}
 	// 读取 connect 事务
 	streamName := ""
 	for {
@@ -112,16 +112,16 @@ func (r *RTMPServer) handleConn(c net.Conn) {
 					streamName = "live"
 				}
 				_ = wr.writeMessage(5, 1, amf0Null())
-				c.SetDeadline(time.Time{})
-				r.serveStream(rd, streamName)
+				conn.SetDeadline(time.Time{})
+				rTMPServer.serveStream(rd, streamName)
 				return
 			}
 		}
 	}
 }
 
-func (r *RTMPServer) serveStream(rd *rtmpChunkReader, streamName string) {
-	st := r.hub.GetOrCreate(streamName)
+func (rTMPServer *RTMPServer) serveStream(rd *rtmpChunkReader, streamName string) {
+	st := rTMPServer.hub.GetOrCreate(streamName)
 	for {
 		msg, err := rd.readMessage()
 		if err != nil {
@@ -140,26 +140,26 @@ func (r *RTMPServer) serveStream(rd *rtmpChunkReader, streamName string) {
 }
 
 // rtmpHandshake 执行 C0/C1/C2 + S0/S1/S2 简化握手。
-func rtmpHandshake(c net.Conn) error {
+func rtmpHandshake(conn net.Conn) error {
 	hdr := make([]byte, 1)
-	if _, err := io.ReadFull(c, hdr); err != nil { // C0
+	if _, err := io.ReadFull(conn, hdr); err != nil { // C0
 		return err
 	}
 	c1 := make([]byte, rtmpProtoSize)
-	if _, err := io.ReadFull(c, c1); err != nil { // C1
+	if _, err := io.ReadFull(conn, c1); err != nil { // C1
 		return err
 	}
 	s1 := make([]byte, rtmpProtoSize)
 	binary.BigEndian.PutUint32(s1[0:4], uint32(time.Now().Unix()))
 	copy(s1[4:8], []byte("ISMS"))
 	copy(s1[8:], c1[8:12])
-	if _, err := c.Write(s1); err != nil { // S1
+	if _, err := conn.Write(s1); err != nil { // S1
 		return err
 	}
 	s2 := make([]byte, rtmpProtoSize)
 	copy(s2[4:8], c1[4:8])
 	copy(s2[8:], c1[8:])
-	if _, err := c.Write(s2); err != nil { // S2
+	if _, err := conn.Write(s2); err != nil { // S2
 		return err
 	}
 	return nil
@@ -173,7 +173,7 @@ type rtmpChunkReader struct {
 	hasPrev  bool
 }
 
-func newRTMPChunkReader(c net.Conn) *rtmpChunkReader { return &rtmpChunkReader{conn: c} }
+func newRTMPChunkReader(conn net.Conn) *rtmpChunkReader { return &rtmpChunkReader{conn: conn} }
 
 // rtmpChunk 解析后的 chunk。
 type rtmpChunk struct {
@@ -191,16 +191,16 @@ type rtmpMessage struct {
 	payload   []byte
 }
 
-func (r *rtmpChunkReader) readChunk() (*rtmpChunk, error) {
+func (rtmpChunkReader2 *rtmpChunkReader) readChunk() (*rtmpChunk, error) {
 	hdr := make([]byte, 1)
-	if _, err := io.ReadFull(r.conn, hdr); err != nil {
+	if _, err := io.ReadFull(rtmpChunkReader2.conn, hdr); err != nil {
 		return nil, err
 	}
 	fmtByte := hdr[0]
 	typ := (fmtByte >> 6) & 0x03
 	csid := uint32(fmtByte & 0x3F)
 	head := make([]byte, 11)
-	if _, err := io.ReadFull(r.conn, head); err != nil {
+	if _, err := io.ReadFull(rtmpChunkReader2.conn, head); err != nil {
 		return nil, err
 	}
 	ch := &rtmpChunk{csid: csid, typ: typ}
@@ -216,25 +216,27 @@ func (r *rtmpChunkReader) readChunk() (*rtmpChunk, error) {
 		}
 	}
 	_ = ch.timestamp
-	_ = r.hasPrev
-	r.prevHdr = append(r.prevHdr[:0], hdr...)
-	r.prevHdr = append(r.prevHdr, head...)
-	r.hasPrev = true
+	_ = rtmpChunkReader2.hasPrev
+	rtmpChunkReader2.prevHdr = append(rtmpChunkReader2.prevHdr[:0], hdr...)
+	rtmpChunkReader2.prevHdr = append(rtmpChunkReader2.prevHdr, head...)
+	rtmpChunkReader2.hasPrev = true
 	if ch.length <= 0 || ch.length > 1<<24 {
 		return nil, errors.New("rtmp: bad chunk length")
 	}
 	ch.payload = make([]byte, ch.length)
-	if _, err := io.ReadFull(r.conn, ch.payload); err != nil {
+	if _, err := io.ReadFull(rtmpChunkReader2.conn, ch.payload); err != nil {
 		return nil, err
 	}
 	return ch, nil
 }
 
-func (r *rtmpChunkReader) readPacket() (*rtmpChunk, error) { return r.readChunk() }
+func (rtmpChunkReader2 *rtmpChunkReader) readPacket() (*rtmpChunk, error) {
+	return rtmpChunkReader2.readChunk()
+}
 
 // readMessage 组合 chunk 直至完整消息（简化：假设单 chunk 承载）。
-func (r *rtmpChunkReader) readMessage() (*rtmpMessage, error) {
-	ch, err := r.readChunk()
+func (rtmpChunkReader2 *rtmpChunkReader) readMessage() (*rtmpMessage, error) {
+	ch, err := rtmpChunkReader2.readChunk()
 	if err != nil {
 		return nil, err
 	}
@@ -254,37 +256,37 @@ type rtmpChunkWriter struct {
 	out  uint32
 }
 
-func (w *rtmpChunkWriter) writeMessage(typeID byte, ts uint32, payload []byte) error {
+func (rtmpChunkWriter2 *rtmpChunkWriter) writeMessage(typeID byte, ts uint32, payload []byte) error {
 	hdr := []byte{0x43, byte(ts), byte(ts >> 8), byte(ts >> 16),
 		byte(len(payload)), byte(len(payload) >> 8), byte(len(payload) >> 16), 0,
 		typeID}
 	hdr[1], hdr[2], hdr[3] = byte(ts), byte(ts>>8), byte(ts>>16)
 	hdr[4], hdr[5], hdr[6] = byte(len(payload)), byte(len(payload)>>8), byte(len(payload)>>16)
-	if _, err := w.conn.Write(hdr); err != nil {
+	if _, err := rtmpChunkWriter2.conn.Write(hdr); err != nil {
 		return err
 	}
-	_, err := w.conn.Write(payload)
+	_, err := rtmpChunkWriter2.conn.Write(payload)
 	return err
 }
 
-func (w *rtmpChunkWriter) writeCommand(cmd string, txnl float32, args ...any) error {
+func (rtmpChunkWriter2 *rtmpChunkWriter) writeCommand(cmd string, txnl float32, args ...any) error {
 	payload := make([]byte, 0, 64)
 	payload = writeAMF0String(payload, cmd)
 	payload = writeAMF0Number(payload, txnl)
-	for _, a := range args {
-		payload = writeAMF0Value(payload, a)
+	for _, value := range args {
+		payload = writeAMF0Value(payload, value)
 	}
-	return w.writeMessage(20, 0, payload)
+	return rtmpChunkWriter2.writeMessage(20, 0, payload)
 }
 
 func amf0ConnectResult() []byte { return amf0Object() }
 func amf0Null() []byte          { return []byte{0x05} }
 
-func amf0Number(v float32) []byte {
-	return writeAMF0Number(nil, v)
+func amf0Number(count float32) []byte {
+	return writeAMF0Number(nil, count)
 }
 
-func amf0String(s string) []byte { return writeAMF0String(nil, s) }
+func amf0String(text string) []byte { return writeAMF0String(nil, text) }
 
 func amf0Object() []byte {
 	out := []byte{0x03}
@@ -295,28 +297,28 @@ func amf0Object() []byte {
 	return out
 }
 
-func writeAMF0Value(out []byte, v any) []byte {
-	switch x := v.(type) {
+func writeAMF0Value(out []byte, value any) []byte {
+	switch value2 := value.(type) {
 	case string:
-		return writeAMF0String(out, x)
+		return writeAMF0String(out, value2)
 	case float32:
-		return writeAMF0Number(out, x)
+		return writeAMF0Number(out, value2)
 	case int:
-		return writeAMF0Number(out, float32(x))
+		return writeAMF0Number(out, float32(value2))
 	default:
 		return append(out, 0x05) // null
 	}
 }
 
-func writeAMF0String(out []byte, s string) []byte {
+func writeAMF0String(out []byte, text string) []byte {
 	out = append(out, 0x02)
-	out = binary.BigEndian.AppendUint16(out, uint16(len(s)))
-	return append(out, s...)
+	out = binary.BigEndian.AppendUint16(out, uint16(len(text)))
+	return append(out, text...)
 }
 
-func writeAMF0Number(out []byte, v float32) []byte {
+func writeAMF0Number(out []byte, count float32) []byte {
 	out = append(out, 0x00)
-	return binary.BigEndian.AppendUint32(out, math.Float32bits(v))
+	return binary.BigEndian.AppendUint32(out, math.Float32bits(count))
 }
 
 func writeAMF0Object(out []byte) []byte {
@@ -332,23 +334,23 @@ func parseAMF0Command(payload []byte) ([]any, string) {
 		if pos+2 > len(payload) || payload[pos] != 0x02 {
 			return "", false
 		}
-		n := int(binary.BigEndian.Uint16(payload[pos+1 : pos+3]))
+		value := int(binary.BigEndian.Uint16(payload[pos+1 : pos+3]))
 		pos += 3
-		if pos+n > len(payload) {
+		if pos+value > len(payload) {
 			return "", false
 		}
-		s := string(payload[pos : pos+n])
-		pos += n
-		return s, true
+		text := string(payload[pos : pos+value])
+		pos += value
+		return text, true
 	}
 	cmd, ok := readStr()
 	if !ok {
 		return args, ""
 	}
 	for pos < len(payload) {
-		t := payload[pos]
+		item := payload[pos]
 		pos++
-		switch t {
+		switch item {
 		case 0x00: // number
 			if pos+4 > len(payload) {
 				return args, cmd
@@ -356,11 +358,11 @@ func parseAMF0Command(payload []byte) ([]any, string) {
 			args = append(args, f32(binary.BigEndian.Uint32(payload[pos:pos+4])))
 			pos += 4
 		case 0x02: // string
-			s, ok := readStr()
+			value2, ok := readStr()
 			if !ok {
 				return args, cmd
 			}
-			args = append(args, s)
+			args = append(args, value2)
 		case 0x01: // boolean
 			if pos < len(payload) {
 				args = append(args, payload[pos] != 0)
@@ -375,7 +377,7 @@ func parseAMF0Command(payload []byte) ([]any, string) {
 	return args, cmd
 }
 
-func f32(u uint32) float32 { return math.Float32frombits(u) }
+func f32(count uint32) float32 { return math.Float32frombits(count) }
 
 // buildRTMPVideoTag 将 Annex-B H264 帧组装成 RTMP Video Tag body
 // （FLV.VC 格式：1 字节 tag type + AVC sequence/nalu 数据）。

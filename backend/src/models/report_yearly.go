@@ -3,16 +3,16 @@ package models
 import "time"
 
 // GetHistoryYearDifferenceSeries 年差分序列（按年分组，年内按月细分）
-func GetHistoryYearDifferenceSeries(q *historyQuery) (map[int]HistoryDifferenceResult, error) {
-	q = q.normalize()
-	rows, err := historyRowsOf(newHistoryStore(q.DataSource), q)
+func GetHistoryYearDifferenceSeries(historyQuery2 *historyQuery) (map[int]HistoryDifferenceResult, error) {
+	historyQuery2 = historyQuery2.normalize()
+	rows, err := historyRowsOf(newHistoryStore(historyQuery2.DataSource), historyQuery2)
 	if err != nil {
 		return nil, err
 	}
 	years := make([]int, 0, 1)
-	sy, ey := q.Start.In(historyLoc).Year(), q.End.In(historyLoc).Year()
-	for y := sy; y <= ey; y++ {
-		years = append(years, y)
+	sy, ey := historyQuery2.Start.In(historyLoc).Year(), historyQuery2.End.In(historyLoc).Year()
+	for value := sy; value <= ey; value++ {
+		years = append(years, value)
 	}
 	return buildYearlyDifferenceSeries(rows, years, ""), nil
 }
@@ -20,26 +20,26 @@ func GetHistoryYearDifferenceSeries(q *historyQuery) (map[int]HistoryDifferenceR
 // buildYearlyDifferenceSeries 年差分序列：每年一条，年内按月细分后取年首末作差
 func buildYearlyDifferenceSeries(rows []HistoryRow, years []int, unit string) map[int]HistoryDifferenceResult {
 	out := make(map[int]HistoryDifferenceResult, len(years))
-	for _, y := range years {
-		out[y] = HistoryDifferenceResult{Unit: unit}
+	for _, value := range years {
+		out[value] = HistoryDifferenceResult{Unit: unit}
 	}
 	byYear := make(map[int][]HistoryRow)
 	for i := range rows {
 		if _, ok := parseHistoryValue(rows[i].Value); !ok {
 			continue
 		}
-		y := rows[i].Timestamp.In(historyLoc).Year()
-		if _, ok := out[y]; !ok {
+		value2 := rows[i].Timestamp.In(historyLoc).Year()
+		if _, ok := out[value2]; !ok {
 			continue
 		}
-		byYear[y] = append(byYear[y], rows[i])
+		byYear[value2] = append(byYear[value2], rows[i])
 	}
-	for _, y := range years {
+	for _, value3 := range years {
 		months := make([]time.Time, 0, 12)
-		for _, m := range yearlyDifferenceMonths() {
-			months = append(months, time.Date(y, time.Month(m+1), 1, 0, 0, 0, 0, historyLoc))
+		for _, value4 := range yearlyDifferenceMonths() {
+			months = append(months, time.Date(value3, time.Month(value4+1), 1, 0, 0, 0, 0, historyLoc))
 		}
-		out[y] = buildHistoryDifferenceData(byYear[y], months, unit)
+		out[value3] = buildHistoryDifferenceData(byYear[value3], months, unit)
 	}
 	return out
 }
@@ -66,24 +66,24 @@ type yearlyDifferenceEndpoints struct {
 }
 
 // add 追加一个原始采样：保留首值并持续更新末值。
-func (e *yearlyDifferenceEndpoints) add(row HistoryRow) {
-	v, ok := parseHistoryValue(row.Value)
+func (yearlyDifferenceEndpoints2 *yearlyDifferenceEndpoints) add(row HistoryRow) {
+	value, ok := parseHistoryValue(row.Value)
 	if !ok {
 		return
 	}
 	ts := row.Timestamp.In(historyLoc)
-	if !e.hasFirst {
-		e.first = HourDataPair{Timestamp: ts, First: v, Last: v, HasFirst: true, HasLast: true}
-		e.hasFirst = true
+	if !yearlyDifferenceEndpoints2.hasFirst {
+		yearlyDifferenceEndpoints2.first = HourDataPair{Timestamp: ts, First: value, Last: value, HasFirst: true, HasLast: true}
+		yearlyDifferenceEndpoints2.hasFirst = true
 	}
-	e.last = HourDataPair{Timestamp: ts, First: e.first.First, Last: v, HasFirst: true, HasLast: true}
-	e.hasLast = true
+	yearlyDifferenceEndpoints2.last = HourDataPair{Timestamp: ts, First: yearlyDifferenceEndpoints2.first.First, Last: value, HasFirst: true, HasLast: true}
+	yearlyDifferenceEndpoints2.hasLast = true
 }
 
 // value 返回首末值差。
-func (e *yearlyDifferenceEndpoints) value() (float64, bool) {
-	if !e.hasFirst || !e.hasLast {
+func (yearlyDifferenceEndpoints2 *yearlyDifferenceEndpoints) value() (float64, bool) {
+	if !yearlyDifferenceEndpoints2.hasFirst || !yearlyDifferenceEndpoints2.hasLast {
 		return 0, false
 	}
-	return yearlyDifferenceValue(HourDataPair{First: e.first.First, Last: e.last.Last, HasFirst: true, HasLast: true})
+	return yearlyDifferenceValue(HourDataPair{First: yearlyDifferenceEndpoints2.first.First, Last: yearlyDifferenceEndpoints2.last.Last, HasFirst: true, HasLast: true})
 }

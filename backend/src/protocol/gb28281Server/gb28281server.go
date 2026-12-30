@@ -46,8 +46,8 @@ func UnregisterDevice(deviceID string) bool { return BridgeUnregisterDevice(devi
 // DeviceCatalog 返回按设备编号排序的已注册设备目录。
 func DeviceCatalog() []server.DeviceInfo {
 	devices := BridgeDevices()
-	sort.Slice(devices, func(i, j int) bool {
-		return devices[i].ID < devices[j].ID
+	sort.Slice(devices, func(i, count int) bool {
+		return devices[i].ID < devices[count].ID
 	})
 	return devices
 }
@@ -80,12 +80,12 @@ func ResolveChannelID(deviceID, channelID string) string {
 	if channelID != "" {
 		return channelID
 	}
-	for _, d := range BridgeDevices() {
-		if d.ID != deviceID {
+	for _, value := range BridgeDevices() {
+		if value.ID != deviceID {
 			continue
 		}
-		if len(d.Channels) == 1 {
-			for id := range d.Channels {
+		if len(value.Channels) == 1 {
+			for id := range value.Channels {
 				return id
 			}
 		}
@@ -100,24 +100,24 @@ func OutputProtocols() []string {
 
 // StreamURL 按输出格式返回指定会话 key 的播放地址。
 func StreamURL(format, key string) (string, error) {
-	s := instance()
-	if s == nil {
+	value := instance()
+	if value == nil {
 		return "", errors.New("GB28181 服务端未启动")
 	}
 	switch strings.ToLower(strings.TrimSpace(format)) {
 	case "hls", "m3u8":
-		return s.HLS(key)
+		return value.HLS(key)
 	case "webrtc", "whep":
-		return s.WebRTC(key)
+		return value.WebRTC(key)
 	case "rtmp":
-		return s.RTMP(key)
+		return value.RTMP(key)
 	case "flv", "":
-		if !s.HasSession(key) {
+		if !value.HasSession(key) {
 			return "", fmt.Errorf("session %s not found", key)
 		}
 		return "/gb28181/flv/" + key, nil
 	case "wsflv", "ws":
-		if !s.HasSession(key) {
+		if !value.HasSession(key) {
 			return "", fmt.Errorf("session %s not found", key)
 		}
 		return "/gb28181/wsflv/" + key, nil
@@ -162,8 +162,8 @@ func checkPlayToken(key, token string, exp int64) bool {
 
 // waitStream 等待会话就绪（最多 timeout）。
 func waitStream(key string, timeout time.Duration) (*server.LiveSession, error) {
-	s := instance()
-	if s == nil {
+	value := instance()
+	if value == nil {
 		return nil, errors.New("GB28181 服务端未启动")
 	}
 	if timeout <= 0 {
@@ -171,7 +171,7 @@ func waitStream(key string, timeout time.Duration) (*server.LiveSession, error) 
 	}
 	deadline := time.Now().Add(timeout)
 	for {
-		if ls, ok := s.Registry().Get(key); ok {
+		if ls, ok := value.Registry().Get(key); ok {
 			return ls, nil
 		}
 		if time.Now().After(deadline) {
@@ -182,21 +182,21 @@ func waitStream(key string, timeout time.Duration) (*server.LiveSession, error) 
 }
 
 // requestStreamKey 从请求路径或 query 提取流会话 key。
-func requestStreamKey(r *http.Request, prefixes ...string) string {
-	key := strings.TrimSpace(r.URL.Query().Get("key"))
+func requestStreamKey(request *http.Request, prefixes ...string) string {
+	key := strings.TrimSpace(request.URL.Query().Get("key"))
 	if key == "" {
-		key = strings.TrimSpace(r.URL.Query().Get("stream_key"))
+		key = strings.TrimSpace(request.URL.Query().Get("stream_key"))
 	}
 	if key != "" {
 		return key
 	}
-	p := r.URL.Path
+	path := request.URL.Path
 	for _, pre := range prefixes {
-		if strings.HasPrefix(p, pre) {
-			return strings.Trim(strings.TrimPrefix(p, pre), "/")
+		if strings.HasPrefix(path, pre) {
+			return strings.Trim(strings.TrimPrefix(path, pre), "/")
 		}
 	}
-	parts := strings.Split(strings.Trim(p, "/"), "/")
+	parts := strings.Split(strings.Trim(path, "/"), "/")
 	if len(parts) > 0 {
 		return parts[len(parts)-1]
 	}
@@ -204,136 +204,136 @@ func requestStreamKey(r *http.Request, prefixes ...string) string {
 }
 
 // cloneFLVRequest 构造 media.Hub 期望的 /flv/{id} 请求。
-func cloneFLVRequest(r *http.Request, key, prefix string) *http.Request {
-	req := r.Clone(r.Context())
+func cloneFLVRequest(request *http.Request, key, prefix string) *http.Request {
+	req := request.Clone(request.Context())
 	req.URL.Path = prefix + key
 	return req
 }
 
 // ServeFLV 输出 HTTP-FLV 直播流。
-func ServeFLV(w http.ResponseWriter, r *http.Request) {
-	key := requestStreamKey(r, "/gb28181/flv/", "/flv/")
+func ServeFLV(writer http.ResponseWriter, request *http.Request) {
+	key := requestStreamKey(request, "/gb28181/flv/", "/flv/")
 	if key == "" {
-		http.Error(w, "stream key required", http.StatusBadRequest)
+		http.Error(writer, "stream key required", http.StatusBadRequest)
 		return
 	}
-	if s := instance(); s != nil && !s.HasSession(key) {
-		if _, ok := s.Registry().Get(key); !ok && gbMediaHub.Get(key) == nil {
-			http.Error(w, "no such stream", http.StatusNotFound)
+	if value := instance(); value != nil && !value.HasSession(key) {
+		if _, ok := value.Registry().Get(key); !ok && gbMediaHub.Get(key) == nil {
+			http.Error(writer, "no such stream", http.StatusNotFound)
 			return
 		}
 	}
-	gbMediaHub.ServeFLV(w, cloneFLVRequest(r, key, "/flv/"))
+	gbMediaHub.ServeFLV(writer, cloneFLVRequest(request, key, "/flv/"))
 }
 
 // ServeWSFLV 输出 WebSocket-FLV 直播流。
-func ServeWSFLV(w http.ResponseWriter, r *http.Request) {
-	key := requestStreamKey(r, "/gb28181/wsflv/", "/wsflv/")
+func ServeWSFLV(writer http.ResponseWriter, request *http.Request) {
+	key := requestStreamKey(request, "/gb28181/wsflv/", "/wsflv/")
 	if key == "" {
-		http.Error(w, "stream key required", http.StatusBadRequest)
+		http.Error(writer, "stream key required", http.StatusBadRequest)
 		return
 	}
-	gbMediaHub.ServeWSFLV(w, cloneFLVRequest(r, key, "/wsflv/"))
+	gbMediaHub.ServeWSFLV(writer, cloneFLVRequest(request, key, "/wsflv/"))
 }
 
 // ServeHLS 输出 HLS m3u8 播放列表。
-func ServeHLS(w http.ResponseWriter, r *http.Request) {
-	key := requestStreamKey(r, "/gb28181/hls/", "/hls/")
-	s := instance()
-	if s == nil || !s.HasSession(key) {
-		http.Error(w, "no such stream", http.StatusNotFound)
+func ServeHLS(writer http.ResponseWriter, request *http.Request) {
+	key := requestStreamKey(request, "/gb28181/hls/", "/hls/")
+	value := instance()
+	if value == nil || !value.HasSession(key) {
+		http.Error(writer, "no such stream", http.StatusNotFound)
 		return
 	}
-	w.Header().Set("Content-Type", "application/vnd.apple.mpegurl")
-	w.Header().Set("Cache-Control", "no-cache")
-	_, _ = fmt.Fprintf(w, "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:2\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:2.0,\n%s-0.ts\n", key)
+	writer.Header().Set("Content-Type", "application/vnd.apple.mpegurl")
+	writer.Header().Set("Cache-Control", "no-cache")
+	_, _ = fmt.Fprintf(writer, "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:2\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:2.0,\n%s-0.ts\n", key)
 }
 
 // ServeWebRTC 输出 WHEP/WebRTC 播放地址描述。
-func ServeWebRTC(w http.ResponseWriter, r *http.Request) {
-	key := requestStreamKey(r, "/gb28181/whep/", "/gb28181/webrtc/", "/whep/")
-	s := instance()
-	if s == nil || !s.HasSession(key) {
-		http.Error(w, "no such stream", http.StatusNotFound)
+func ServeWebRTC(writer http.ResponseWriter, request *http.Request) {
+	key := requestStreamKey(request, "/gb28181/whep/", "/gb28181/webrtc/", "/whep/")
+	value := instance()
+	if value == nil || !value.HasSession(key) {
+		http.Error(writer, "no such stream", http.StatusNotFound)
 		return
 	}
-	url, err := s.WebRTC(key)
+	url, err := value.WebRTC(key)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusNotFound)
+		http.Error(writer, err.Error(), http.StatusNotFound)
 		return
 	}
-	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(map[string]string{"key": key, "url": url})
+	writer.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(writer).Encode(map[string]string{"key": key, "url": url})
 }
 
 // Playback 发起录像回放。
 func Playback(deviceID, channelID, start, end string) (*server.LiveSession, error) {
-	s := instance()
-	if s == nil {
+	value := instance()
+	if value == nil {
 		return nil, errors.New("GB28181 服务端未启动")
 	}
-	return s.Playback(deviceID, ResolveChannelID(deviceID, channelID), start, end)
+	return value.Playback(deviceID, ResolveChannelID(deviceID, channelID), start, end)
 }
 
 // ControlPlayback 控制回放（暂停/继续/拖拽/倍速）。
 func ControlPlayback(key, cmd string) error {
-	s := instance()
-	if s == nil {
+	value := instance()
+	if value == nil {
 		return errors.New("GB28181 服务端未启动")
 	}
-	return s.ControlPlayback(key, cmd)
+	return value.ControlPlayback(key, cmd)
 }
 
 // ServeRecordFLV 将录像回放会话以 FLV 输出。
-func ServeRecordFLV(w http.ResponseWriter, r *http.Request) {
-	key := requestStreamKey(r, "/gb28181/record/", "/record/")
-	s := instance()
-	if s == nil || !s.HasSession(key) {
-		http.Error(w, "no such record stream", http.StatusNotFound)
+func ServeRecordFLV(writer http.ResponseWriter, request *http.Request) {
+	key := requestStreamKey(request, "/gb28181/record/", "/record/")
+	value := instance()
+	if value == nil || !value.HasSession(key) {
+		http.Error(writer, "no such record stream", http.StatusNotFound)
 		return
 	}
-	ServeFLV(w, r)
+	ServeFLV(writer, request)
 }
 
 // PTZControl 云台方向控制。
 func PTZControl(deviceID, channelID, action string, speed uint8) error {
-	s := instance()
-	if s == nil {
+	value := instance()
+	if value == nil {
 		return errors.New("GB28181 服务端未启动")
 	}
-	return s.PTZControl(deviceID, ResolveChannelID(deviceID, channelID), action, speed)
+	return value.PTZControl(deviceID, ResolveChannelID(deviceID, channelID), action, speed)
 }
 
 // AdvancedControl 高级控制（预置位/巡航/守卫/拉框变倍等）。
 func AdvancedControl(deviceID, cmd string) error {
-	s := instance()
-	if s == nil {
+	value := instance()
+	if value == nil {
 		return errors.New("GB28181 服务端未启动")
 	}
-	return s.AdvancedControl(deviceID, cmd)
+	return value.AdvancedControl(deviceID, cmd)
 }
 
 // StartTalk 开始语音对讲并建立租约。
 func StartTalk(deviceID string) error {
-	s := instance()
-	if s == nil {
+	value := instance()
+	if value == nil {
 		return errors.New("GB28181 服务端未启动")
 	}
-	return s.StartTalk(deviceID)
+	return value.StartTalk(deviceID)
 }
 
 // StopTalk 停止语音对讲。
 func StopTalk(deviceID string) {
-	if s := instance(); s != nil {
-		s.StopTalk(deviceID)
+	if value := instance(); value != nil {
+		value.StopTalk(deviceID)
 	}
 }
 
 // PushTalkAudio 下发语音对讲 PCM 数据。
 func PushTalkAudio(deviceID string, pcm []byte) error {
-	s := instance()
-	if s == nil {
+	value := instance()
+	if value == nil {
 		return errors.New("GB28181 服务端未启动")
 	}
-	return s.PushTalkAudio(deviceID, pcm)
+	return value.PushTalkAudio(deviceID, pcm)
 }

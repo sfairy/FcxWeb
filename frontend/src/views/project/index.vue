@@ -65,7 +65,7 @@
                               <template>
                                 <a-button type="primary" @click="doAddProject">
                                   {{ " "+$t("displayModel.ModelSure")+" " }}</a-button>
-                                  <a-button @click="(event153) => { projectVisible=false; }">
+                                  <a-button @click="(clickEvent) => { projectVisible=false; }">
                                     {{ " "+$t("displayModel.ModelCancel")+" " }}</a-button>
                                   </template>
                                   <a-form :form="AddModelForm" :label-col="{span:5}" :wrapper-col="{span:16}">
@@ -74,7 +74,7 @@
                                       </a-input>
                                     </a-form-item>
                                     <a-form-item :label="$t('project.ProjectIndustry')">
-                                      <a-select :getPopupContainer="function(event155){return event155.parentNode||document.body;}" :allowClear="true" :dropdownStyle="{maxHeight:'500px',overflow:'auto'}" :dropdownMenuStyle="{height:'100%',maxHeight:'500px',overflow:'auto'}" v-decorator="['ProjectIndustry',{rules:[{required:true,message:$t('project.ProjectIndustry')}]}]" style="width: 100%; height: 100%">
+                                      <a-select :getPopupContainer="function(getPopupContainerEvent){return getPopupContainerEvent.parentNode||document.body;}" :allowClear="true" :dropdownStyle="{maxHeight:'500px',overflow:'auto'}" :dropdownMenuStyle="{height:'100%',maxHeight:'500px',overflow:'auto'}" v-decorator="['ProjectIndustry',{rules:[{required:true,message:$t('project.ProjectIndustry')}]}]" style="width: 100%; height: 100%">
                                       </a-select>
                                     </a-form-item>
                                     <a-form-item :label="$t('project.ProjectDescription')">
@@ -100,27 +100,23 @@
                                       </project-layout>
 </template>
 
-<script>import { interopDefault as __interopDefault } from "@/utils/runtime.js";
-import * as module_4 from "@/utils/runtime/c7eb.js";
-import * as module_5 from "@/utils/runtime/1da1.js";
-import * as module_6 from "@/constants/modules/comp_daf8.js";
-import * as module_7 from "@/api/services/b775.js";
-import * as module_8 from "@/constants/modules/comp_028b.js";
-import * as module_9 from "@/utils/modules/cf45.js";
-import * as module_10 from "@/constants/modules/8237.js";
-import * as module_12 from "@/utils/modules/a06e.js";
-import * as module_16 from "@/utils/modules/2877.js";
-import * as __inline_daf8 from "@/constants/modules/daf8.js";
-import * as __inline_028b from "@/constants/modules/028b.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_695d from "@/constants/modules/695d.js";
-const local11 = __interopDefault(module_10);
-var local13 = "updatable";
+<script>import { interopDefault } from "@/utils/runtime.js";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";
+import * as request from "@/api/services/request.js";
+import ProjectLayoutComponent from "@/components/common/ProjectLayout.vue";
+import * as dateFormat from "@/utils/modules/dateFormat.js";
+import * as md5 from "@/constants/modules/md5.js";
+import * as projectApi from "@/api/services/projectApi.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+const computedValue = interopDefault(md5);
+var textValue = "updatable";
 export default {
   name: "Project",
   components: {
-    ProjectLayout: module_8.a,
-    Mtextarea: module_6.a
+    ProjectLayout: ProjectLayoutComponent,
+    Mtextarea: TextareaWithCountComponent
   },
   data: function () {
     return {
@@ -171,8 +167,8 @@ export default {
     };
   },
   filters: {
-    formatDate: function (param35) {
-      return module_9.a(param35, "yyyy-MM-dd hh:mm:ss");
+    formatDate: function (itemValue) {
+      return dateFormat.formatDateTimeValue(itemValue, "yyyy-MM-dd hh:mm:ss");
     }
   },
   computed: {
@@ -184,68 +180,68 @@ export default {
     this.GetProjectList();
   },
   methods: {
-    getI18nUserName: function (param37) {
-      var record38 = {
+    getI18nUserName: function (currentValue) {
+      var itemRecord = {
         "超级管理员": "project.SuperAdmin",
         "超級管理員": "project.SuperAdmin",
         "Super Administrator": "project.SuperAdmin",
         "Super Admin": "project.SuperAdmin"
       };
-      return record38[param37] ? this.$t(record38[param37]) : param37;
+      return itemRecord[currentValue] ? this.$t(itemRecord[currentValue]) : currentValue;
     },
     openAddProject: function () {
-      var vm41 = this;
+      var componentInstance = this;
       this.projectVisible = true;
       this.isEditStatus = 0;
       this.editProjectUUid = "";
       this.textAreValue = "";
       this.$nextTick(function () {
-        vm41.AddModelForm.resetFields();
+        componentInstance.AddModelForm.resetFields();
       });
     },
     selectImportProject: function () {
       this.$refs.projectImportInput && (this.$refs.projectImportInput.value = "", this.$refs.projectImportInput.click());
     },
-    ImportProject: function (param43) {
-      var vm44 = this,
-        local45 = param43.target.files && param43.target.files[0];
-      if (local45) {
-        if (/\.proj$/i.test(local45.name)) {
-          var instance46 = new FormData();
-          instance46.append("file", local45);
+    ImportProject: function (event) {
+      var componentInstance2 = this,
+        selectedValue = event.target.files && event.target.files[0];
+      if (selectedValue) {
+        if (/\.proj$/i.test(selectedValue.name)) {
+          var formData = new FormData();
+          formData.append("file", selectedValue);
           this.importingProject = true;
-          module_12.b(instance46).then(function (param51) {
-            param51.data && param51.data.code === 0 ? (vm44.$message.success(vm44.$t("project.ImportProject") + " success", 3), vm44.GetProjectList()) : param51.data && param51.data.code === 4001 ? vm44.$message.warning("项目已存在，请不要重复导入", 3) : vm44.$message.error(vm44.$t("project.ImportProject") + " failed", 3);
+          projectApi.importProject(formData).then(function (response) {
+            response.data && response.data.code === 0 ? (componentInstance2.$message.success(componentInstance2.$t("project.ImportProject") + " success", 3), componentInstance2.GetProjectList()) : response.data && response.data.code === 4001 ? componentInstance2.$message.warning("项目已存在，请不要重复导入", 3) : componentInstance2.$message.error(componentInstance2.$t("project.ImportProject") + " failed", 3);
           }).catch(function () {
-            vm44.$message.error(vm44.$t("project.ImportProject") + " failed", 3);
+            componentInstance2.$message.error(componentInstance2.$t("project.ImportProject") + " failed", 3);
           }).finally(function () {
-            vm44.importingProject = false;
+            componentInstance2.importingProject = false;
           });
         } else this.$message.error(this.$t("project.ImportProject") + " failed");
       }
     },
-    GoProject: function (param53) {
-      module_7.h({
-        token: param53
-      }, module_7.a.AUTH1);
+    GoProject: function (fieldValue) {
+      request.setAuthToken({
+        token: fieldValue
+      }, request.authModes.AUTH1);
       this.$router.push("/dashboard");
     },
-    editProject: function (param55, param56) {
+    editProject: function (entryValue, record) {
       this.projectVisible = true;
       this.isEditStatus = 1;
-      var vm57 = this;
-      this.editProjectUUid = param56.uuid;
+      var componentInstance3 = this;
+      this.editProjectUUid = record.uuid;
       this.$nextTick(function () {
-        vm57.textAreValue = param56.description;
-        vm57.AddModelForm.setFieldsValue({
-          ProjectName: param56.name,
-          ProjectIndustry: param56.industry,
-          description: param56.description
+        componentInstance3.textAreValue = record.description;
+        componentInstance3.AddModelForm.setFieldsValue({
+          ProjectName: record.name,
+          ProjectIndustry: record.industry,
+          description: record.description
         });
       });
     },
-    openExportProject: function (param61, param62) {
-      this.exportProjectItem = param62;
+    openExportProject: function (dataValue, optionValue) {
+      this.exportProjectItem = optionValue;
       this.exportOptions = {
         password: "",
         includeHistory: true,
@@ -259,178 +255,178 @@ export default {
       this.exportProjectItem = null;
     },
     ExportProject: function () {
-      var local65 = this.exportProjectItem;
-      if (local65) {
+      var exportProjectItemValue = this.exportProjectItem;
+      if (exportProjectItemValue) {
         if (this.exportOptions.password) {
-          var vm66 = this,
-            record67 = {
-              uuid: local65.uuid,
-              password: local11.a(this.exportOptions.password),
+          var componentInstance4 = this,
+            uuidRecord = {
+              uuid: exportProjectItemValue.uuid,
+              password: computedValue.a(this.exportOptions.password),
               includeHistory: this.exportOptions.includeHistory,
               includeAlarms: this.exportOptions.includeAlarms,
               includeJournals: this.exportOptions.includeJournals
             };
           this.exportingProject = true;
-          vm66.$message.loading({
+          componentInstance4.$message.loading({
             content: "Loading...",
-            key: local13,
+            key: textValue,
             duration: 0
           });
-          module_12.a(record67).then(function () {
-            var local71 = module_5.a(module_4.a().mark(function fn74(param73) {
-              var local75, local76, local77, local78, local79;
-              return module_4.a().wrap(function (param87) {
-                for (;;) switch (param87.prev = param87.next) {
+          projectApi.exportProject(uuidRecord).then(function () {
+            var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue(response2) {
+              var localValue, localValue2, localValue3, localValue4, localValue5;
+              return regeneratorRuntime.a().wrap(function (prevValue) {
+                for (;;) switch (prevValue.prev = prevValue.next) {
                   case 0:
-                    if (!(param73.data && param73.data.type && param73.data.type.indexOf("application/json") > -1)) {
-                      param87.next = 8;
+                    if (!(response2.data && response2.data.type && response2.data.type.indexOf("application/json") > -1)) {
+                      prevValue.next = 8;
                       break;
                     }
-                    return param87.next = 3, param73.data.text();
+                    return prevValue.next = 3, response2.data.text();
                   case 3:
-                    local75 = param87.sent;
-                    local76 = {};
+                    localValue = prevValue.sent;
+                    localValue2 = {};
                     try {
-                      local76 = JSON.parse(local75);
-                    } catch (local89) {
-                      local76 = {};
+                      localValue2 = JSON.parse(localValue);
+                    } catch (localValue6) {
+                      localValue2 = {};
                     }
-                    return -10 === local76.code ? vm66.$message.error({
-                      content: vm66.$t("project.ExportPasswordError"),
-                      key: local13,
+                    return -10 === localValue2.code ? componentInstance4.$message.error({
+                      content: componentInstance4.$t("project.ExportPasswordError"),
+                      key: textValue,
                       duration: 3
-                    }) : vm66.$message.error({
-                      content: vm66.$t("project.ExportProject") + " failed",
-                      key: local13,
+                    }) : componentInstance4.$message.error({
+                      content: componentInstance4.$t("project.ExportProject") + " failed",
+                      key: textValue,
                       duration: 3
-                    }), param87.abrupt("return");
+                    }), prevValue.abrupt("return");
                   case 8:
-                    if ((local77 = new Blob([param73.data], {
+                    if ((localValue3 = new Blob([response2.data], {
                       type: "application/octet-stream"
                     })).size !== 0) {
-                      param87.next = 12;
+                      prevValue.next = 12;
                       break;
                     }
-                    return vm66.$message.error({
-                      content: vm66.$t("project.ExportProject") + " failed",
-                      key: local13,
+                    return componentInstance4.$message.error({
+                      content: componentInstance4.$t("project.ExportProject") + " failed",
+                      key: textValue,
                       duration: 3
-                    }), param87.abrupt("return");
+                    }), prevValue.abrupt("return");
                   case 12:
-                    local78 = window.URL.createObjectURL(local77);
-                    (local79 = document.createElement("a")).href = local78;
-                    local79.download = "".concat(local65.name || "project", ".proj");
-                    document.body.appendChild(local79);
-                    local79.click();
-                    document.body.removeChild(local79);
-                    window.URL.revokeObjectURL(local78);
-                    vm66.exportVisible = false;
-                    vm66.$message.success({
-                      content: vm66.$t("project.ExportProject") + " success",
-                      key: local13,
+                    localValue4 = window.URL.createObjectURL(localValue3);
+                    (localValue5 = document.createElement("a")).href = localValue4;
+                    localValue5.download = "".concat(exportProjectItemValue.name || "project", ".proj");
+                    document.body.appendChild(localValue5);
+                    localValue5.click();
+                    document.body.removeChild(localValue5);
+                    window.URL.revokeObjectURL(localValue4);
+                    componentInstance4.exportVisible = false;
+                    componentInstance4.$message.success({
+                      content: componentInstance4.$t("project.ExportProject") + " success",
+                      key: textValue,
                       duration: 3
                     });
                   case 22:
                   case "end":
-                    return param87.stop();
+                    return prevValue.stop();
                 }
-              }, fn74);
+              }, resolveValue);
             }));
-            return function (param91) {
-              return local71.apply(this, arguments);
+            return function (inputValue) {
+              return resolvedValue.apply(this, arguments);
             };
           }()).catch(function () {
-            vm66.$message.error({
-              content: vm66.$t("project.ExportProject") + " failed",
-              key: local13,
+            componentInstance4.$message.error({
+              content: componentInstance4.$t("project.ExportProject") + " failed",
+              key: textValue,
               duration: 3
             });
           }).finally(function () {
-            vm66.exportingProject = false;
+            componentInstance4.exportingProject = false;
           });
         } else this.$message.warning(this.$t("project.ExportPasswordRequired"), 3);
       }
     },
-    delProject: function (param93, param94) {
-      var vm95 = this;
+    delProject: function (resultValue, recordData) {
+      var componentInstance5 = this;
       this.$confirm({
-        title: param94.name,
-        content: vm95.$t("project.DelProjectTips"),
-        okText: vm95.$t("displayModel.ConfirmOk"),
+        title: recordData.name,
+        content: componentInstance5.$t("project.DelProjectTips"),
+        okText: componentInstance5.$t("displayModel.ConfirmOk"),
         onOk: function () {
-          vm95.$message.loading({
+          componentInstance5.$message.loading({
             content: "Loading...",
-            loadingKey: local13,
+            loadingKey: textValue,
             duration: 0
           });
-          var record99 = {
-            uuid: param94.uuid
+          var uuidRecord2 = {
+            uuid: recordData.uuid
           };
-          module_12.d(record99).then(function (param101) {
-            param101.data.code == 200 ? (vm95.GetProjectList(), vm95.$message.success(vm95.$t("project.ProjectDelSuccess"), 3), setTimeout(function () {
-              vm95.$message.destroy();
-            }, 300)) : (vm95.$message.error(vm95.$t("project.ProjectDelFailed"), 3), setTimeout(function () {
-              vm95.$message.destroy();
+          projectApi.deleteProject(uuidRecord2).then(function (response3) {
+            response3.data.code == 200 ? (componentInstance5.GetProjectList(), componentInstance5.$message.success(componentInstance5.$t("project.ProjectDelSuccess"), 3), setTimeout(function () {
+              componentInstance5.$message.destroy();
+            }, 300)) : (componentInstance5.$message.error(componentInstance5.$t("project.ProjectDelFailed"), 3), setTimeout(function () {
+              componentInstance5.$message.destroy();
             }, 300));
           });
         },
-        cancelText: vm95.$t("displayModel.ConfirmCancel"),
+        cancelText: componentInstance5.$t("displayModel.ConfirmCancel"),
         onCancel: function () {}
       });
     },
-    doAddProject: function (param103) {
-      this.isEditStatus == 0 ? this.addProjectModel(param103) : this.editProjectModel(param103);
+    doAddProject: function (cellValue) {
+      this.isEditStatus == 0 ? this.addProjectModel(cellValue) : this.editProjectModel(cellValue);
     },
-    editProjectModel: function (param105) {
-      var vm106 = this,
-        vm107 = this;
-      param105.preventDefault();
-      this.AddModelForm.validateFields(function (param111) {
-        if (!param111) {
-          vm107.OptLoading = true;
-          var record112 = {
-            uuid: vm107.editProjectUUid,
+    editProjectModel: function (eventInfo) {
+      var componentInstance6 = this,
+        componentInstance7 = this;
+      eventInfo.preventDefault();
+      this.AddModelForm.validateFields(function (rowValue) {
+        if (!rowValue) {
+          componentInstance7.OptLoading = true;
+          var uuidRecord3 = {
+            uuid: componentInstance7.editProjectUUid,
             data: {
-              name: vm106.AddModelForm.getFieldValue("ProjectName"),
-              industry: parseInt(vm106.AddModelForm.getFieldValue("ProjectIndustry")),
-              description: vm106.AddModelForm.getFieldValue("description")
+              name: componentInstance6.AddModelForm.getFieldValue("ProjectName"),
+              industry: parseInt(componentInstance6.AddModelForm.getFieldValue("ProjectIndustry")),
+              description: componentInstance6.AddModelForm.getFieldValue("description")
             }
           };
-          module_12.e(record112).then(function (param115) {
-            vm107.OptLoading = false;
-            param115.data.code == 200 ? (vm107.GetProjectList(), vm107.projectVisible = false, vm107.$message.success(vm107.$t("project.ProjectEditSuccess"), 3)) : vm107.$message.error(vm107.$t("project.ProjectEditFailed"), 3);
+          projectApi.editProject(uuidRecord3).then(function (response4) {
+            componentInstance7.OptLoading = false;
+            response4.data.code == 200 ? (componentInstance7.GetProjectList(), componentInstance7.projectVisible = false, componentInstance7.$message.success(componentInstance7.$t("project.ProjectEditSuccess"), 3)) : componentInstance7.$message.error(componentInstance7.$t("project.ProjectEditFailed"), 3);
           });
         }
       });
     },
-    addProjectModel: function (param117) {
-      var vm118 = this,
-        vm119 = this;
-      param117.preventDefault();
-      this.AddModelForm.validateFields(function (param123) {
-        if (!param123) {
-          vm119.OptLoading = true;
-          var record124 = {
-            name: vm118.AddModelForm.getFieldValue("ProjectName"),
-            industry: parseInt(vm118.AddModelForm.getFieldValue("ProjectIndustry")),
-            description: vm118.AddModelForm.getFieldValue("description")
+    addProjectModel: function (eventPayload) {
+      var componentInstance8 = this,
+        componentInstance9 = this;
+      eventPayload.preventDefault();
+      this.AddModelForm.validateFields(function (payloadValue) {
+        if (!payloadValue) {
+          componentInstance9.OptLoading = true;
+          var entityRecord = {
+            name: componentInstance8.AddModelForm.getFieldValue("ProjectName"),
+            industry: parseInt(componentInstance8.AddModelForm.getFieldValue("ProjectIndustry")),
+            description: componentInstance8.AddModelForm.getFieldValue("description")
           };
-          module_12.c(record124).then(function (param127) {
-            vm119.OptLoading = false;
-            param127.data.code == 4002 ? (vm119.GetProjectList(), vm119.projectVisible = false, vm119.$message.success(vm119.$t("project.ProjectAddSuccess"), 3)) : vm119.$message.error(vm119.$t("project.ProjectAddFailed"), 3);
+          projectApi.addProject(entityRecord).then(function (response5) {
+            componentInstance9.OptLoading = false;
+            response5.data.code == 4002 ? (componentInstance9.GetProjectList(), componentInstance9.projectVisible = false, componentInstance9.$message.success(componentInstance9.$t("project.ProjectAddSuccess"), 3)) : componentInstance9.$message.error(componentInstance9.$t("project.ProjectAddFailed"), 3);
           });
         }
       });
     },
     GetProjectList: function () {
-      var vm129 = this;
-      vm129.loading = true;
+      var componentInstance10 = this;
+      componentInstance10.loading = true;
       this.projects = [];
-      module_12.f().then(function (param131) {
-        vm129.loading = false;
-        param131.data.code == 0 && (null == param131.data.list ? vm129.projects = [] : vm129.projects = param131.data.list);
-      }).finally(function (param133) {
-        vm129.loading = false;
+      projectApi.getProjectList().then(function (response6) {
+        componentInstance10.loading = false;
+        response6.data.code == 0 && (null == response6.data.list ? componentInstance10.projects = [] : componentInstance10.projects = response6.data.list);
+      }).finally(function (valueA) {
+        componentInstance10.loading = false;
       });
     }
   }

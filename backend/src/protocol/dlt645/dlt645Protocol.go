@@ -75,42 +75,42 @@ const (
 var ErrDLT645NoDevice = errors.New("dlt645: device not found")
 
 // InitDeviceInfo 装载 DL/T645 设备与点表。
-func (c *DLT645Ctl) InitDeviceInfo() error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.Devices == nil {
-		c.Devices = map[string]*DLT645DeviceInfo{}
+func (dLT645Ctl *DLT645Ctl) InitDeviceInfo() error {
+	dLT645Ctl.mu.Lock()
+	defer dLT645Ctl.mu.Unlock()
+	if dLT645Ctl.Devices == nil {
+		dLT645Ctl.Devices = map[string]*DLT645DeviceInfo{}
 	}
-	if c.Groups == nil {
-		c.Groups = map[string]*dlt645GroupStatus{}
+	if dLT645Ctl.Groups == nil {
+		dLT645Ctl.Groups = map[string]*dlt645GroupStatus{}
 	}
-	if c.Clients == nil {
-		c.Clients = map[string]*dlt645Client{}
+	if dLT645Ctl.Clients == nil {
+		dLT645Ctl.Clients = map[string]*dlt645Client{}
 	}
 	return nil
 }
 
 // CleanupGlobalResources 释放控制器持有的全局资源（会话、缓存、分组状态）。
-func (c *DLT645Ctl) CleanupGlobalResources() {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.Clients = map[string]*dlt645Client{}
-	c.RealData = map[string]float64{}
-	for _, g := range c.Groups {
-		g.Online = false
-		g.Conn = ""
-		g.LastAt = time.Time{}
+func (dLT645Ctl *DLT645Ctl) CleanupGlobalResources() {
+	dLT645Ctl.mu.Lock()
+	defer dLT645Ctl.mu.Unlock()
+	dLT645Ctl.Clients = map[string]*dlt645Client{}
+	dLT645Ctl.RealData = map[string]float64{}
+	for _, value := range dLT645Ctl.Groups {
+		value.Online = false
+		value.Conn = ""
+		value.LastAt = time.Time{}
 	}
 	cleanupDlt645Global()
 }
 
 // DLT645TcpClientConnect 连接一台 DL/T645 设备（复用其所在分组的 TCP 链路）。
-func (c *DLT645Ctl) DLT645TcpClientConnect(name string) error {
-	c.mu.Lock()
-	dev, ok := c.Devices[name]
+func (dLT645Ctl *DLT645Ctl) DLT645TcpClientConnect(name string) error {
+	dLT645Ctl.mu.Lock()
+	dev, ok := dLT645Ctl.Devices[name]
 	var group string
-	client, has := c.Clients[name]
-	c.mu.Unlock()
+	client, has := dLT645Ctl.Clients[name]
+	dLT645Ctl.mu.Unlock()
 	if !ok {
 		return ErrDLT645NoDevice
 	}
@@ -120,68 +120,68 @@ func (c *DLT645Ctl) DLT645TcpClientConnect(name string) error {
 	group = dev.Group
 	if !has {
 		client = &dlt645Client{Addr: dev.Addr, Conn: group}
-		c.mu.Lock()
-		if c.Clients == nil {
-			c.Clients = map[string]*dlt645Client{}
+		dLT645Ctl.mu.Lock()
+		if dLT645Ctl.Clients == nil {
+			dLT645Ctl.Clients = map[string]*dlt645Client{}
 		}
-		c.Clients[name] = client
-		c.mu.Unlock()
+		dLT645Ctl.Clients[name] = client
+		dLT645Ctl.mu.Unlock()
 	}
 	if err := dlt645OpenConn(client); err != nil {
 		return err
 	}
-	c.mu.Lock()
+	dLT645Ctl.mu.Lock()
 	dev.Online = true
 	dev.LastAt = time.Now()
 	client.mu.Lock()
 	client.Fail = 0
 	client.LastAt = time.Now()
 	client.mu.Unlock()
-	c.mu.Unlock()
+	dLT645Ctl.mu.Unlock()
 	return nil
 }
 
 // FindGroupDeviceStatus 查询分组设备在线状态。
-func (c *DLT645Ctl) FindGroupDeviceStatus(group string) ([]string, bool) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	g, ok := c.Groups[group]
+func (dLT645Ctl *DLT645Ctl) FindGroupDeviceStatus(group string) ([]string, bool) {
+	dLT645Ctl.mu.Lock()
+	defer dLT645Ctl.mu.Unlock()
+	item, ok := dLT645Ctl.Groups[group]
 	if !ok {
 		return nil, false
 	}
-	return append([]string(nil), g.Devices...), g.Online
+	return append([]string(nil), item.Devices...), item.Online
 }
 
 // SetTcpClientGroupDeviceStatus 更新分组设备在线状态。
-func (c *DLT645Ctl) SetTcpClientGroupDeviceStatus(group, device string, online bool) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.Groups == nil {
-		c.Groups = map[string]*dlt645GroupStatus{}
+func (dLT645Ctl *DLT645Ctl) SetTcpClientGroupDeviceStatus(group, device string, online bool) {
+	dLT645Ctl.mu.Lock()
+	defer dLT645Ctl.mu.Unlock()
+	if dLT645Ctl.Groups == nil {
+		dLT645Ctl.Groups = map[string]*dlt645GroupStatus{}
 	}
-	g, ok := c.Groups[group]
+	item, ok := dLT645Ctl.Groups[group]
 	if !ok {
-		g = &dlt645GroupStatus{Name: group}
-		c.Groups[group] = g
+		item = &dlt645GroupStatus{Name: group}
+		dLT645Ctl.Groups[group] = item
 	}
-	g.Online = online
-	g.LastAt = time.Now()
+	item.Online = online
+	item.LastAt = time.Now()
 	if online {
-		g.Selected = device
+		item.Selected = device
 	}
 	if device != "" {
 		found := false
-		for _, d := range g.Devices {
-			if d == device {
+		for _, value := range item.Devices {
+			if value == device {
 				found = true
 				break
 			}
 		}
 		if !found {
-			g.Devices = append(g.Devices, device)
+			item.Devices = append(item.Devices, device)
 		}
 	}
-	if dev, ok := c.Devices[device]; ok && device != "" {
+	if dev, ok := dLT645Ctl.Devices[device]; ok && device != "" {
 		dev.Online = online
 		if online {
 			dev.LastAt = time.Now()
@@ -190,68 +190,68 @@ func (c *DLT645Ctl) SetTcpClientGroupDeviceStatus(group, device string, online b
 }
 
 // GatherDlt645DeviceData 采集一台设备的全部数据标识并刷新实时缓存。
-func (c *DLT645Ctl) GatherDlt645DeviceData(name string) error {
-	c.mu.Lock()
-	dev, ok := c.Devices[name]
-	client := c.Clients[name]
-	c.mu.Unlock()
+func (dLT645Ctl *DLT645Ctl) GatherDlt645DeviceData(name string) error {
+	dLT645Ctl.mu.Lock()
+	dev, ok := dLT645Ctl.Devices[name]
+	client := dLT645Ctl.Clients[name]
+	dLT645Ctl.mu.Unlock()
 	if !ok {
 		return ErrDLT645NoDevice
 	}
 	if client == nil || len(dev.Points) == 0 {
 		return nil
 	}
-	for _, p := range dev.Points {
-		v, err := dlt645ReadDI(client, p.DI)
+	for _, value := range dev.Points {
+		value2, err := dlt645ReadDI(client, value.DI)
 		if err != nil {
 			if isDlt645PacketError(err) {
 				continue
 			}
-			c.markOffline(name)
+			dLT645Ctl.markOffline(name)
 			return err
 		}
-		storeDlt645Real(name+"|"+p.Key, v*p.Scale)
+		storeDlt645Real(name+"|"+value.Key, value2*value.Scale)
 	}
-	c.mu.Lock()
+	dLT645Ctl.mu.Lock()
 	dev.Online = true
 	dev.LastAt = time.Now()
-	c.mu.Unlock()
+	dLT645Ctl.mu.Unlock()
 	return nil
 }
 
 // markOffline 标记设备离线并清理实时数据。
-func (c *DLT645Ctl) markOffline(name string) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if dev, ok := c.Devices[name]; ok {
+func (dLT645Ctl *DLT645Ctl) markOffline(name string) {
+	dLT645Ctl.mu.Lock()
+	defer dLT645Ctl.mu.Unlock()
+	if dev, ok := dLT645Ctl.Devices[name]; ok {
 		dev.Online = false
 	}
 	prefix := name + "|"
-	for k := range c.RealData {
-		if len(k) >= len(prefix) && k[:len(prefix)] == prefix {
-			delete(c.RealData, k)
+	for key := range dLT645Ctl.RealData {
+		if len(key) >= len(prefix) && key[:len(prefix)] == prefix {
+			delete(dLT645Ctl.RealData, key)
 		}
 	}
 }
 
 // DealWithOnOrOff 处理开关量（遥控/遥信）点位。
-func (c *DLT645Ctl) DealWithOnOrOff(name, key string, on bool) error {
-	c.mu.Lock()
-	dev, ok := c.Devices[name]
-	client := c.Clients[name]
-	c.mu.Unlock()
+func (dLT645Ctl *DLT645Ctl) DealWithOnOrOff(name, key string, on bool) error {
+	dLT645Ctl.mu.Lock()
+	dev, ok := dLT645Ctl.Devices[name]
+	client := dLT645Ctl.Clients[name]
+	dLT645Ctl.mu.Unlock()
 	if !ok {
 		return ErrDLT645NoDevice
 	}
-	v := 0.0
+	number := 0.0
 	if on {
-		v = 1
+		number = 1
 	}
-	storeDlt645Real(name+"|"+key, v)
+	storeDlt645Real(name+"|"+key, number)
 	if client != nil {
-		for _, p := range dev.Points {
-			if p.Key == key {
-				_ = dlt645WriteDI(client, p.DI, v)
+		for _, value := range dev.Points {
+			if value.Key == key {
+				_ = dlt645WriteDI(client, value.DI, number)
 				return nil
 			}
 		}
@@ -260,46 +260,46 @@ func (c *DLT645Ctl) DealWithOnOrOff(name, key string, on bool) error {
 }
 
 // DealWithDlt645AlarmData 处理设备报警数据，并异步落库/推送。
-func (c *DLT645Ctl) DealWithDlt645AlarmData(name, key string, active bool, value float64) error {
+func (dLT645Ctl *DLT645Ctl) DealWithDlt645AlarmData(name, key string, active bool, value float64) error {
 	if name == "" || key == "" {
 		return ErrDLT645NoDevice
 	}
 	// 报警变化沿产生事件，交给异步通道处理
 	for i := 0; i < 6; i++ {
-		go func(dev, k string, act bool, v float64) {
-			dlt645AlarmEvent(dev, k, act, v)
+		go func(dev, text string, act bool, count float64) {
+			dlt645AlarmEvent(dev, text, act, count)
 		}(name, key, active, value)
 	}
 	return nil
 }
 
 // DealWithDLT645HistoryData 处理一条历史数据。
-func (c *DLT645Ctl) DealWithDLT645HistoryData(name, key string, t time.Time, v float64) error {
+func (dLT645Ctl *DLT645Ctl) DealWithDLT645HistoryData(name, key string, timestamp time.Time, count float64) error {
 	if name == "" {
 		return ErrDLT645NoDevice
 	}
-	appendDlt645History(name, key, t, v)
+	appendDlt645History(name, key, timestamp, count)
 	return nil
 }
 
 // dealWithTimedDLT645HistoryData 按定时周期批量刷写历史数据。
-func (c *DLT645Ctl) dealWithTimedDLT645HistoryData(name string) error {
-	d := getDLT645TimedRecordDuration()
-	c.mu.Lock()
-	dev, ok := c.Devices[name]
-	c.mu.Unlock()
+func (dLT645Ctl *DLT645Ctl) dealWithTimedDLT645HistoryData(name string) error {
+	value := getDLT645TimedRecordDuration()
+	dLT645Ctl.mu.Lock()
+	dev, ok := dLT645Ctl.Devices[name]
+	dLT645Ctl.mu.Unlock()
 	if !ok {
 		return ErrDLT645NoDevice
 	}
-	deadline := time.Now().Add(d)
+	deadline := time.Now().Add(value)
 	for {
 		if time.Now().After(deadline) {
 			return nil
 		}
-		if !waitForGather(d) {
+		if !waitForGather(value) {
 			continue
 		}
-		if err := c.GatherDlt645DeviceData(name); err != nil {
+		if err := dLT645Ctl.GatherDlt645DeviceData(name); err != nil {
 			return err
 		}
 		_ = dev

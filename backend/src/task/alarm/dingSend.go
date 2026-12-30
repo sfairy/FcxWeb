@@ -20,31 +20,31 @@ const dingRobotEndpoint = "https://oapi.dingtalk.com/robot/send"
 
 // getURL 构造带签名的钉钉机器人请求地址。
 // secret 非空时附加 timestamp 与 sign 参数（加签模式）。
-func (d *DingTalk) getURL(secret string) (string, error) {
+func (dingTalk *DingTalk) getURL(secret string) (string, error) {
 	webhook := configString("alarm_dingtalk_webhook", "")
 	if strings.TrimSpace(webhook) == "" {
 		return "", errDingTalkNotConfigured
 	}
-	u, err := url.Parse(webhook)
+	value, err := url.Parse(webhook)
 	if err != nil {
 		return "", err
 	}
-	q := u.Query()
+	value2 := value.Query()
 	if strings.TrimSpace(secret) != "" {
 		timestamp := strconv.FormatInt(time.Now().UnixNano()/int64(time.Millisecond), 10)
 		stringToSign := timestamp + "\n" + secret
 		mac := hmac.New(sha256.New, []byte(secret))
 		mac.Write([]byte(stringToSign))
 		sign := base64.StdEncoding.EncodeToString(mac.Sum(nil))
-		q.Set("timestamp", timestamp)
-		q.Set("sign", sign)
+		value2.Set("timestamp", timestamp)
+		value2.Set("sign", sign)
 	}
-	u.RawQuery = q.Encode()
-	return u.String(), nil
+	value.RawQuery = value2.Encode()
+	return value.String(), nil
 }
 
 // hmacSha256 计算 HMAC-SHA256 摘要（返回原始字节）。
-func (d *DingTalk) hmacSha256(secret, payload string) []byte {
+func (dingTalk *DingTalk) hmacSha256(secret, payload string) []byte {
 	mac := hmac.New(sha256.New, []byte(secret))
 	mac.Write([]byte(payload))
 	return mac.Sum(nil)
@@ -52,9 +52,9 @@ func (d *DingTalk) hmacSha256(secret, payload string) []byte {
 
 // SendMessage 发送钉钉消息。atMobiles 为需 @ 的手机号列表。
 // 返回是否成功与响应体。
-func (d *DingTalk) SendMessage(title, content string, atMobiles []string) (bool, string) {
+func (dingTalk *DingTalk) SendMessage(title, content string, atMobiles []string) (bool, string) {
 	secret := configString("alarm_dingtalk_secret", "")
-	endpoint, err := d.getURL(secret)
+	endpoint, err := dingTalk.getURL(secret)
 	if err != nil {
 		return false, err.Error()
 	}

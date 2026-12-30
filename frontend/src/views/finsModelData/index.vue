@@ -15,18 +15,18 @@
               {{ $t("fins.back") }}</a-button>
             </a-space>
             <a-table rowKey="uuid" :loading="loading" :data-source="rows" :columns="columns" :pagination="pagination">
-              <template #address="slotProps">
-                {{ formatAddress(slotIndex) }}</template>
-                <template #type="slotProps">
-                  {{ types[slotProps]||slotProps }}</template>
-                  <template #auth="slotProps">
-                    {{ authName(slotProps) }}</template>
-                    <template #action="slotProps">
-                      <a v-auth="`edit`" @click="(event197) => (openEdit(slotIndex))">
+              <template #address="slotScope">
+                {{ formatAddress(slotData) }}</template>
+                <template #type="slotScope">
+                  {{ types[slotScope]||slotScope }}</template>
+                  <template #auth="slotScope">
+                    {{ authName(slotScope) }}</template>
+                    <template #action="slotScope">
+                      <a v-auth="`edit`" @click="(clickEvent) => (openEdit(slotData))">
                         {{ $t("fins.edit") }}</a>
                         <a-divider type="vertical">
                         </a-divider>
-                        <a-popconfirm :title="$t('fins.confirmPointDelete')" v-auth="`delete`" @confirm="(event199) => (remove(slotIndex.uuid))">
+                        <a-popconfirm :title="$t('fins.confirmPointDelete')" v-auth="`delete`" @confirm="(confirmEvent) => (remove(slotData.uuid))">
                           <a>
                             {{ $t("fins.delete") }}</a>
                           </a-popconfirm>
@@ -305,16 +305,14 @@
                                                                       </a-card>
 </template>
 
-<script>import * as module_16 from "@/utils/modules/2909.js";
-import * as module_17 from "@/utils/runtime/c7eb.js";
-import * as module_18 from "@/utils/runtime/1da1.js";
-import * as module_19 from "@/constants/modules/5530.js";
-import * as module_20 from "@/api/services/ea78.js";
-import * as module_21 from "@/utils/modules/e39e.js";
-import * as module_26 from "@/utils/modules/2877.js";
-import * as __inline_ea78 from "@/api/services/ea78.js";
-import * as __inline_6fba from "@/constants/modules/6fba.js";
-var record22 = {
+<script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import extendsHelper from "@babel/runtime/helpers/esm/extends";
+import * as finsApi from "@/api/services/finsApi.js";
+import * as excelExportUtils from "@/utils/modules/excelExportUtils.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+var entityRecord = {
     name: "",
     area: "DM",
     emBank: 0,
@@ -337,7 +335,7 @@ var record22 = {
     RecordDataCharge: "",
     Description: ""
   },
-  record23 = {
+  nameRecord = {
     Name: "name",
     "Memory Area": "area",
     "EM Bank": "emBank",
@@ -382,7 +380,7 @@ export default {
       editing: false,
       recordStatus: 0,
       alarmStatus: 0,
-      form: module_19.a({}, record22),
+      form: extendsHelper({}, entityRecord),
       errors: {},
       pagination: {
         pageSize: 15,
@@ -391,10 +389,10 @@ export default {
       areas: ["CIO", "DM", "WR", "HR", "AR", "EM"],
       emBanks: Array.from({
         length: 25
-      }, function (param43, param44) {
+      }, function (itemValue, itemIndex) {
         return {
-          value: param44,
-          label: "E".concat(param44.toString(16).toUpperCase())
+          value: itemIndex,
+          label: "E".concat(itemIndex.toString(16).toUpperCase())
         };
       }),
       stringTypes: ["16", "17"],
@@ -463,179 +461,179 @@ export default {
   },
   methods: {
     exportPoints: function () {
-      var vm47 = this;
-      return module_18.a(module_17.a().mark(function fn49() {
-        var local50;
-        return module_17.a().wrap(function (param53) {
-          for (;;) switch (param53.prev = param53.next) {
+      var componentInstance = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
+        var localValue;
+        return regeneratorRuntime.a().wrap(function (prevValue) {
+          for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
-              if (vm47.rows.length) {
-                param53.next = 3;
+              if (componentInstance.rows.length) {
+                prevValue.next = 3;
                 break;
               }
-              return vm47.$message.warning(vm47.$t("fins.exportEmpty")), param53.abrupt("return");
+              return componentInstance.$message.warning(componentInstance.$t("fins.exportEmpty")), prevValue.abrupt("return");
             case 3:
-              return local50 = vm47.rows.map(function (param55) {
-                var record56 = {};
-                return Object.keys(record23).forEach(function (param59) {
-                  var local60 = record23[param59];
-                  record56[param59] = "type" === local60 ? vm47.types[param55.type] || param55.type : param55[local60];
-                }), record56["Model Type (Do Not Modify)"] = 25, record56;
-              }), param53.next = 6, module_21.b(local50, record23, "Omron-FINS-Points", "", false);
+              return localValue = componentInstance.rows.map(function (item) {
+                var resultRecord = {};
+                return Object.keys(nameRecord).forEach(function (item2) {
+                  var item2Value = nameRecord[item2];
+                  resultRecord[item2] = "type" === item2Value ? componentInstance.types[item.type] || item.type : item[item2Value];
+                }), resultRecord["Model Type (Do Not Modify)"] = 25, resultRecord;
+              }), prevValue.next = 6, excelExportUtils.cloneExportDescriptor(localValue, nameRecord, "Omron-FINS-Points", "", false);
             case 6:
             case "end":
-              return param53.stop();
+              return prevValue.stop();
           }
-        }, fn49);
+        }, resolveValue);
       }))();
     },
-    importPoints: function (param63) {
-      var vm64 = this,
-        local65 = param63.file,
-        local66 = param63.onProgress,
-        local67 = param63.onSuccess,
-        local68 = param63.onError;
-      if (!local65 || !/\.xlsx$/i.test(local65.name || "") || local65.size <= 0 || local65.size > 10485760) {
-        var instance69 = new Error(this.$t("fins.invalidImportFile"));
-        return this.$message.error(instance69.message), void (local68 && local68(instance69));
+    importPoints: function (fileValue) {
+      var componentInstance2 = this,
+        fileValue2 = fileValue.file,
+        onProgressValue = fileValue.onProgress,
+        onSuccessValue = fileValue.onSuccess,
+        onErrorValue = fileValue.onError;
+      if (!fileValue2 || !/\.xlsx$/i.test(fileValue2.name || "") || fileValue2.size <= 0 || fileValue2.size > 10485760) {
+        var errorInstance = new Error(this.$t("fins.invalidImportFile"));
+        return this.$message.error(errorInstance.message), void (onErrorValue && onErrorValue(errorInstance));
       }
-      var instance70 = new FormData();
-      instance70.append("file", local65);
+      var formData = new FormData();
+      formData.append("file", fileValue2);
       this.importing = true;
-      module_20.d(this.$route.params.uid, instance70, {
-        onUploadProgress: function (param79) {
-          local66 && param79.total && local66({
-            percent: Math.round(100 * param79.loaded / param79.total)
-          }, local65);
+      finsApi.importFinsData(this.$route.params.uid, formData, {
+        onUploadProgress: function (pagination2) {
+          onProgressValue && pagination2.total && onProgressValue({
+            percent: Math.round(100 * pagination2.loaded / pagination2.total)
+          }, fileValue2);
         }
       }).then(function () {
-        var local81 = module_18.a(module_17.a().mark(function fn84(param83) {
-          return module_17.a().wrap(function (param87) {
-            for (;;) switch (param87.prev = param87.next) {
+        var resolvedValue = asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2(response) {
+          return regeneratorRuntime.a().wrap(function (prevValue2) {
+            for (;;) switch (prevValue2.prev = prevValue2.next) {
               case 0:
-                if (param83.data && param83.data.code === 0) {
-                  param87.next = 2;
+                if (response.data && response.data.code === 0) {
+                  prevValue2.next = 2;
                   break;
                 }
-                throw new Error(param83.data && param83.data.msg ? param83.data.msg : vm64.$t("fins.importFailed"));
+                throw new Error(response.data && response.data.msg ? response.data.msg : componentInstance2.$t("fins.importFailed"));
               case 2:
-                return local67 && local67(param83.data, local65), vm64.$message.success(vm64.$t("fins.importSuccess", {
-                  count: param83.data.count || 0
-                })), param87.next = 6, vm64.load();
+                return onSuccessValue && onSuccessValue(response.data, fileValue2), componentInstance2.$message.success(componentInstance2.$t("fins.importSuccess", {
+                  count: response.data.count || 0
+                })), prevValue2.next = 6, componentInstance2.load();
               case 6:
               case "end":
-                return param87.stop();
+                return prevValue2.stop();
             }
-          }, fn84);
+          }, resolveValue2);
         }));
-        return function (param89) {
-          return local81.apply(this, arguments);
+        return function (currentValue) {
+          return resolvedValue.apply(this, arguments);
         };
-      }()).catch(function (param91) {
-        vm64.$message.error(param91.message || vm64.$t("fins.importFailed"));
-        local68 && local68(param91);
+      }()).catch(function (messageValue) {
+        componentInstance2.$message.error(messageValue.message || componentInstance2.$t("fins.importFailed"));
+        onErrorValue && onErrorValue(messageValue);
       }).finally(function () {
-        vm64.importing = false;
+        componentInstance2.importing = false;
       });
     },
     openNew: function () {
       this.open();
     },
-    openEdit: function (param93) {
-      this.open(param93);
+    openEdit: function (fieldValue) {
+      this.open(fieldValue);
     },
-    integerOrDefault: function (param95, param96) {
-      if (null == param95 || "string" == typeof param95 && "" === param95.trim()) return param96;
-      var local97 = Number(param95);
-      return Number.isInteger(local97) ? local97 : param96;
+    integerOrDefault: function (trimValue, entryValue) {
+      if (null == trimValue || "string" == typeof trimValue && "" === trimValue.trim()) return entryValue;
+      var numericValue = Number(trimValue);
+      return Number.isInteger(numericValue) ? numericValue : entryValue;
     },
-    authName: function (param101) {
+    authName: function (dataValue) {
       return this.$t({
         ReadOnly: "fins.readOnly",
         ReadWrite: "fins.readWrite",
         WriteOnly: "fins.writeOnly"
-      }[param101] || param101);
+      }[dataValue] || dataValue);
     },
-    formatAddress: function (param103) {
-      var local104 = Number(param103.emBank) || 0,
-        local105 = "EM" === param103.area ? "E".concat(local104.toString(16).toUpperCase()) : param103.area,
-        local106 = "0" === param103.type ? ".".concat(param103.bit || 0) : "";
-      return "".concat(local105, ":").concat(param103.address).concat(local106);
+    formatAddress: function (recordData) {
+      var selectedValue = Number(recordData.emBank) || 0,
+        selectedValue2 = "EM" === recordData.area ? "E".concat(selectedValue.toString(16).toUpperCase()) : recordData.area,
+        selectedValue3 = "0" === recordData.type ? ".".concat(recordData.bit || 0) : "";
+      return "".concat(selectedValue2, ":").concat(recordData.address).concat(selectedValue3);
     },
     load: function () {
-      var vm111 = this;
-      return module_18.a(module_17.a().mark(function fn113() {
-        var local114;
-        return module_17.a().wrap(function (param117) {
-          for (;;) switch (param117.prev = param117.next) {
+      var componentInstance3 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue3() {
+        var localValue2;
+        return regeneratorRuntime.a().wrap(function (prevValue3) {
+          for (;;) switch (prevValue3.prev = prevValue3.next) {
             case 0:
-              return vm111.loading = true, param117.prev = 1, param117.next = 4, module_20.e({
-                muid: vm111.$route.params.uid
+              return componentInstance3.loading = true, prevValue3.prev = 1, prevValue3.next = 4, finsApi.getFinsDataList({
+                muid: componentInstance3.$route.params.uid
               });
             case 4:
-              if ((local114 = param117.sent).data && local114.data.code === 0 && Array.isArray(local114.data.list)) {
-                param117.next = 9;
+              if ((localValue2 = prevValue3.sent).data && localValue2.data.code === 0 && Array.isArray(localValue2.data.list)) {
+                prevValue3.next = 9;
                 break;
               }
-              return vm111.rows = [], vm111.$message.error(local114.data && local114.data.msg ? local114.data.msg : vm111.$t("fins.loadFailed")), param117.abrupt("return");
+              return componentInstance3.rows = [], componentInstance3.$message.error(localValue2.data && localValue2.data.msg ? localValue2.data.msg : componentInstance3.$t("fins.loadFailed")), prevValue3.abrupt("return");
             case 9:
-              vm111.rows = local114.data.list;
-              param117.next = 16;
+              componentInstance3.rows = localValue2.data.list;
+              prevValue3.next = 16;
               break;
             case 12:
-              param117.prev = 12;
-              param117.t0 = param117.catch(1);
-              vm111.rows = [];
-              vm111.$message.error(vm111.$t("fins.loadFailed"));
+              prevValue3.prev = 12;
+              prevValue3.t0 = prevValue3.catch(1);
+              componentInstance3.rows = [];
+              componentInstance3.$message.error(componentInstance3.$t("fins.loadFailed"));
             case 16:
-              return param117.prev = 16, vm111.loading = false, param117.finish(16);
+              return prevValue3.prev = 16, componentInstance3.loading = false, prevValue3.finish(16);
             case 19:
             case "end":
-              return param117.stop();
+              return prevValue3.stop();
           }
-        }, fn113, null, [[1, 12, 16, 19]]);
+        }, resolveValue3, null, [[1, 12, 16, 19]]);
       }))();
     },
-    open: function (param119) {
-      this.editing = Boolean(param119);
+    open: function (recordValue) {
+      this.editing = Boolean(recordValue);
       this.errors = {};
-      this.recordStatus = param119 && Number(param119.record) === 1 ? 1 : 0;
-      this.alarmStatus = param119 && Number(param119.alarm) === 1 ? 1 : 0;
-      var local120 = param119 || {};
-      this.form = module_19.a(module_19.a(module_19.a({}, record22), local120), {}, {
-        name: String(local120.name || ""),
-        area: String(local120.area || record22.area),
-        emBank: this.integerOrDefault(local120.emBank, record22.emBank),
-        address: this.integerOrDefault(local120.address, record22.address),
-        bit: this.integerOrDefault(local120.bit, record22.bit),
-        wordCount: this.integerOrDefault(local120.wordCount, record22.wordCount),
-        wordOrder: String(local120.wordOrder || record22.wordOrder),
-        bytePosition: String(local120.bytePosition || record22.bytePosition),
-        type: String(local120.type || record22.type),
-        auth: String(local120.auth || record22.auth),
-        stringMaxLength: this.integerOrDefault(local120.stringMaxLength, record22.stringMaxLength),
-        isHaveUnsigned: this.integerOrDefault(local120.isHaveUnsigned, record22.isHaveUnsigned),
-        unit: String(local120.unit || ""),
-        conversionExpression: String(local120.conversionExpression || ""),
-        alarmLevel: this.integerOrDefault(local120.alarmLevel, record22.alarmLevel),
-        AlarmMessage: String(local120.AlarmMessage || ""),
-        AlarmClearMessage: String(local120.AlarmClearMessage || ""),
-        RecordType: this.integerOrDefault(local120.RecordType, record22.RecordType),
-        recordInterval: this.integerOrDefault(local120.recordInterval, record22.recordInterval),
-        RecordDataCharge: String(local120.RecordDataCharge || ""),
-        Description: String(local120.Description || "")
+      this.recordStatus = recordValue && Number(recordValue.record) === 1 ? 1 : 0;
+      this.alarmStatus = recordValue && Number(recordValue.alarm) === 1 ? 1 : 0;
+      var selectedValue4 = recordValue || {};
+      this.form = extendsHelper(extendsHelper(extendsHelper({}, entityRecord), selectedValue4), {}, {
+        name: String(selectedValue4.name || ""),
+        area: String(selectedValue4.area || entityRecord.area),
+        emBank: this.integerOrDefault(selectedValue4.emBank, entityRecord.emBank),
+        address: this.integerOrDefault(selectedValue4.address, entityRecord.address),
+        bit: this.integerOrDefault(selectedValue4.bit, entityRecord.bit),
+        wordCount: this.integerOrDefault(selectedValue4.wordCount, entityRecord.wordCount),
+        wordOrder: String(selectedValue4.wordOrder || entityRecord.wordOrder),
+        bytePosition: String(selectedValue4.bytePosition || entityRecord.bytePosition),
+        type: String(selectedValue4.type || entityRecord.type),
+        auth: String(selectedValue4.auth || entityRecord.auth),
+        stringMaxLength: this.integerOrDefault(selectedValue4.stringMaxLength, entityRecord.stringMaxLength),
+        isHaveUnsigned: this.integerOrDefault(selectedValue4.isHaveUnsigned, entityRecord.isHaveUnsigned),
+        unit: String(selectedValue4.unit || ""),
+        conversionExpression: String(selectedValue4.conversionExpression || ""),
+        alarmLevel: this.integerOrDefault(selectedValue4.alarmLevel, entityRecord.alarmLevel),
+        AlarmMessage: String(selectedValue4.AlarmMessage || ""),
+        AlarmClearMessage: String(selectedValue4.AlarmClearMessage || ""),
+        RecordType: this.integerOrDefault(selectedValue4.RecordType, entityRecord.RecordType),
+        recordInterval: this.integerOrDefault(selectedValue4.recordInterval, entityRecord.recordInterval),
+        RecordDataCharge: String(selectedValue4.RecordDataCharge || ""),
+        Description: String(selectedValue4.Description || "")
       });
       this.visible = true;
     },
-    changeDataType: function (param123) {
-      if (this.numericTypes.includes(param123) || (this.$set(this.form, "conversionExpression", ""), this.$delete(this.errors, "conversionExpression")), this.stringTypes.includes(param123)) {
-        var local124 = Number(this.form.stringMaxLength);
-        (!Number.isInteger(local124) || local124 < 1 || local124 > 250) && (local124 = 16);
-        var local125 = "16" === param123 ? local124 : Math.ceil(local124 / 2),
-          local126 = Number(this.form.wordCount);
-        (!Number.isInteger(local126) || local126 < local125 || local126 > 65535) && (local126 = local125);
-        this.$set(this.form, "stringMaxLength", local124);
-        this.$set(this.form, "wordCount", local126);
+    changeDataType: function (optionValue) {
+      if (this.numericTypes.includes(optionValue) || (this.$set(this.form, "conversionExpression", ""), this.$delete(this.errors, "conversionExpression")), this.stringTypes.includes(optionValue)) {
+        var numericValue2 = Number(this.form.stringMaxLength);
+        (!Number.isInteger(numericValue2) || numericValue2 < 1 || numericValue2 > 250) && (numericValue2 = 16);
+        var selectedValue5 = "16" === optionValue ? numericValue2 : Math.ceil(numericValue2 / 2),
+          numericValue3 = Number(this.form.wordCount);
+        (!Number.isInteger(numericValue3) || numericValue3 < selectedValue5 || numericValue3 > 65535) && (numericValue3 = selectedValue5);
+        this.$set(this.form, "stringMaxLength", numericValue2);
+        this.$set(this.form, "wordCount", numericValue3);
         this.$delete(this.errors, "stringMaxLength");
         this.$delete(this.errors, "wordCount");
       }
@@ -643,8 +641,8 @@ export default {
     close: function () {
       this.submitting || (this.visible = false);
     },
-    pointWordCount: function (param131) {
-      var record132 = {
+    pointWordCount: function (recordItem) {
+      var resultRecord2 = {
         4: 2,
         7: 2,
         9: 2,
@@ -654,29 +652,29 @@ export default {
         18: 4,
         21: 4
       };
-      return record132[param131.type] ? record132[param131.type] : "16" === param131.type ? Math.max(param131.wordCount, param131.stringMaxLength) : "17" === param131.type ? Math.max(param131.wordCount, Math.ceil(param131.stringMaxLength / 2)) : 1;
+      return resultRecord2[recordItem.type] ? resultRecord2[recordItem.type] : "16" === recordItem.type ? Math.max(recordItem.wordCount, recordItem.stringMaxLength) : "17" === recordItem.type ? Math.max(recordItem.wordCount, Math.ceil(recordItem.stringMaxLength / 2)) : 1;
     },
-    requiredNumber: function (param135) {
-      return null == param135 || "string" == typeof param135 && "" === param135.trim() ? NaN : Number(param135);
+    requiredNumber: function (trimValue2) {
+      return null == trimValue2 || "string" == typeof trimValue2 && "" === trimValue2.trim() ? NaN : Number(trimValue2);
     },
-    validatePoint: function (param137) {
-      var record138 = {};
-      (param137.name ? module_16.a(param137.name).length > 250 && (record138.name = this.$t("fins.invalidPoint")) : record138.name = this.$t("fins.required"), module_16.a(String(param137.unit || "")).length > 250 && (record138.unit = this.$t("fins.invalidPoint")), module_16.a(String(param137.conversionExpression || "")).length > 250 && (record138.conversionExpression = this.$t("fins.invalidPoint")), module_16.a(String(param137.AlarmMessage || "")).length > 250 && (record138.AlarmMessage = this.$t("fins.invalidPoint")), module_16.a(String(param137.AlarmClearMessage || "")).length > 250 && (record138.AlarmClearMessage = this.$t("fins.invalidPoint")), module_16.a(String(param137.RecordDataCharge || "")).length > 250 && (record138.RecordDataCharge = this.$t("fins.invalidPoint")), module_16.a(String(param137.Description || "")).length > 250 && (record138.Description = this.$t("fins.invalidPoint")), this.areas.includes(param137.area) || (record138.area = this.$t("fins.invalidPoint")), (!Number.isInteger(param137.address) || param137.address < 0 || param137.address > 65535) && (record138.address = this.$t("fins.invalidPoint")), "EM" === param137.area && (!Number.isInteger(param137.emBank) || param137.emBank < 0 || param137.emBank > 24) && (record138.emBank = this.$t("fins.invalidPoint")), "0" === param137.type && (!Number.isInteger(param137.bit) || param137.bit < 0 || param137.bit > 15) && (record138.bit = this.$t("fins.invalidPoint")), Object.prototype.hasOwnProperty.call(this.types, param137.type) || (record138.type = this.$t("fins.invalidPoint")), ["ReadOnly", "ReadWrite", "WriteOnly"].includes(param137.auth) || (record138.auth = this.$t("fins.invalidPoint")), this.multiWordTypes.includes(param137.type) && !["low", "high"].includes(param137.wordOrder) && (record138.wordOrder = this.$t("fins.invalidPoint")), this.byteTypes.includes(param137.type) && !["low", "high"].includes(param137.bytePosition) && (record138.bytePosition = this.$t("fins.invalidPoint")), "1" !== param137.type || [0, 1].includes(param137.isHaveUnsigned) || (record138.isHaveUnsigned = this.$t("fins.invalidPoint")), this.stringTypes.includes(param137.type)) && ((!Number.isInteger(param137.wordCount) || param137.wordCount < 1 || param137.wordCount > 65535) && (record138.wordCount = this.$t("fins.invalidPoint")), (!Number.isInteger(param137.stringMaxLength) || param137.stringMaxLength < 1 || param137.stringMaxLength > 250) && (record138.stringMaxLength = this.$t("fins.invalidPoint")));
-      var local139 = param137.conversionExpression;
-      if (local139) {
-        var local140 = local139.match(/^([+*/-])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/i),
-          local141 = local140 ? Number(local140[2]) : NaN;
-        (!this.numericTypes.includes(param137.type) || !local140 || !Number.isFinite(local141) || "/" === local140[1] && local141 === 0 || "*" === local140[1] && local141 === 0 && "ReadOnly" !== param137.auth) && (record138.conversionExpression = this.$t("fins.invalidConversion"));
+    validatePoint: function (recordInfo) {
+      var resultRecord3 = {};
+      (recordInfo.name ? toConsumableArray(recordInfo.name).length > 250 && (resultRecord3.name = this.$t("fins.invalidPoint")) : resultRecord3.name = this.$t("fins.required"), toConsumableArray(String(recordInfo.unit || "")).length > 250 && (resultRecord3.unit = this.$t("fins.invalidPoint")), toConsumableArray(String(recordInfo.conversionExpression || "")).length > 250 && (resultRecord3.conversionExpression = this.$t("fins.invalidPoint")), toConsumableArray(String(recordInfo.AlarmMessage || "")).length > 250 && (resultRecord3.AlarmMessage = this.$t("fins.invalidPoint")), toConsumableArray(String(recordInfo.AlarmClearMessage || "")).length > 250 && (resultRecord3.AlarmClearMessage = this.$t("fins.invalidPoint")), toConsumableArray(String(recordInfo.RecordDataCharge || "")).length > 250 && (resultRecord3.RecordDataCharge = this.$t("fins.invalidPoint")), toConsumableArray(String(recordInfo.Description || "")).length > 250 && (resultRecord3.Description = this.$t("fins.invalidPoint")), this.areas.includes(recordInfo.area) || (resultRecord3.area = this.$t("fins.invalidPoint")), (!Number.isInteger(recordInfo.address) || recordInfo.address < 0 || recordInfo.address > 65535) && (resultRecord3.address = this.$t("fins.invalidPoint")), "EM" === recordInfo.area && (!Number.isInteger(recordInfo.emBank) || recordInfo.emBank < 0 || recordInfo.emBank > 24) && (resultRecord3.emBank = this.$t("fins.invalidPoint")), "0" === recordInfo.type && (!Number.isInteger(recordInfo.bit) || recordInfo.bit < 0 || recordInfo.bit > 15) && (resultRecord3.bit = this.$t("fins.invalidPoint")), Object.prototype.hasOwnProperty.call(this.types, recordInfo.type) || (resultRecord3.type = this.$t("fins.invalidPoint")), ["ReadOnly", "ReadWrite", "WriteOnly"].includes(recordInfo.auth) || (resultRecord3.auth = this.$t("fins.invalidPoint")), this.multiWordTypes.includes(recordInfo.type) && !["low", "high"].includes(recordInfo.wordOrder) && (resultRecord3.wordOrder = this.$t("fins.invalidPoint")), this.byteTypes.includes(recordInfo.type) && !["low", "high"].includes(recordInfo.bytePosition) && (resultRecord3.bytePosition = this.$t("fins.invalidPoint")), "1" !== recordInfo.type || [0, 1].includes(recordInfo.isHaveUnsigned) || (resultRecord3.isHaveUnsigned = this.$t("fins.invalidPoint")), this.stringTypes.includes(recordInfo.type)) && ((!Number.isInteger(recordInfo.wordCount) || recordInfo.wordCount < 1 || recordInfo.wordCount > 65535) && (resultRecord3.wordCount = this.$t("fins.invalidPoint")), (!Number.isInteger(recordInfo.stringMaxLength) || recordInfo.stringMaxLength < 1 || recordInfo.stringMaxLength > 250) && (resultRecord3.stringMaxLength = this.$t("fins.invalidPoint")));
+      var conversionExpressionValue = recordInfo.conversionExpression;
+      if (conversionExpressionValue) {
+        var matchValue = conversionExpressionValue.match(/^([+*/-])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/i),
+          selectedValue6 = matchValue ? Number(matchValue[2]) : NaN;
+        (!this.numericTypes.includes(recordInfo.type) || !matchValue || !Number.isFinite(selectedValue6) || "/" === matchValue[1] && selectedValue6 === 0 || "*" === matchValue[1] && selectedValue6 === 0 && "ReadOnly" !== recordInfo.auth) && (resultRecord3.conversionExpression = this.$t("fins.invalidConversion"));
       }
-      if (this.alarmStatus && (!Number.isInteger(param137.alarmLevel) || param137.alarmLevel < 0 || param137.alarmLevel > 4) && (record138.alarmLevel = this.$t("fins.invalidPoint")), this.alarmStatus && !String(param137.AlarmMessage || "").trim() && (record138.AlarmMessage = this.$t("fins.required")), this.recordStatus && ((!Number.isInteger(param137.RecordType) || param137.RecordType < 0 || param137.RecordType > 3) && (record138.RecordType = this.$t("fins.invalidPoint")), (!Number.isInteger(param137.recordInterval) || param137.recordInterval < 0 || param137.RecordType === 1 && param137.recordInterval < 1) && (record138.recordInterval = this.$t("fins.invalidPoint")), [0, 3].includes(param137.RecordType))) {
-        var local142 = Number(param137.RecordDataCharge);
-        ("" === String(param137.RecordDataCharge).trim() || !Number.isFinite(local142) || local142 < 0) && (record138.RecordDataCharge = this.$t("fins.invalidPoint"));
+      if (this.alarmStatus && (!Number.isInteger(recordInfo.alarmLevel) || recordInfo.alarmLevel < 0 || recordInfo.alarmLevel > 4) && (resultRecord3.alarmLevel = this.$t("fins.invalidPoint")), this.alarmStatus && !String(recordInfo.AlarmMessage || "").trim() && (resultRecord3.AlarmMessage = this.$t("fins.required")), this.recordStatus && ((!Number.isInteger(recordInfo.RecordType) || recordInfo.RecordType < 0 || recordInfo.RecordType > 3) && (resultRecord3.RecordType = this.$t("fins.invalidPoint")), (!Number.isInteger(recordInfo.recordInterval) || recordInfo.recordInterval < 0 || recordInfo.RecordType === 1 && recordInfo.recordInterval < 1) && (resultRecord3.recordInterval = this.$t("fins.invalidPoint")), [0, 3].includes(recordInfo.RecordType))) {
+        var numericValue4 = Number(recordInfo.RecordDataCharge);
+        ("" === String(recordInfo.RecordDataCharge).trim() || !Number.isFinite(numericValue4) || numericValue4 < 0) && (resultRecord3.RecordDataCharge = this.$t("fins.invalidPoint"));
       }
-      var local143 = this.pointWordCount(param137);
-      return Number.isInteger(param137.address) && (local143 < 1 || local143 > 65535 || param137.address + local143 > 65536) && (record138.address = this.$t("fins.invalidPoint")), this.errors = record138, Object.keys(record138).length === 0;
+      var pointWordCountValue = this.pointWordCount(recordInfo);
+      return Number.isInteger(recordInfo.address) && (pointWordCountValue < 1 || pointWordCountValue > 65535 || recordInfo.address + pointWordCountValue > 65536) && (resultRecord3.address = this.$t("fins.invalidPoint")), this.errors = resultRecord3, Object.keys(resultRecord3).length === 0;
     },
     buildPayload: function () {
-      var local151 = this.recordStatus ? this.requiredNumber(this.form.RecordType) : 0;
+      var selectedValue7 = this.recordStatus ? this.requiredNumber(this.form.RecordType) : 0;
       return {
         name: String(this.form.name || "").trim(),
         muid: this.$route.params.uid,
@@ -698,103 +696,103 @@ export default {
         AlarmMessage: this.alarmStatus ? String(this.form.AlarmMessage || "") : "",
         AlarmClearMessage: this.alarmStatus ? String(this.form.AlarmClearMessage || "") : "",
         record: this.recordStatus ? 1 : 0,
-        RecordType: local151,
-        recordInterval: this.recordStatus && local151 === 1 ? this.requiredNumber(this.form.recordInterval) : 0,
-        RecordDataCharge: this.recordStatus && [0, 3].includes(local151) ? String(this.form.RecordDataCharge || "") : "",
+        RecordType: selectedValue7,
+        recordInterval: this.recordStatus && selectedValue7 === 1 ? this.requiredNumber(this.form.recordInterval) : 0,
+        RecordDataCharge: this.recordStatus && [0, 3].includes(selectedValue7) ? String(this.form.RecordDataCharge || "") : "",
         Description: String(this.form.Description || "")
       };
     },
     save: function () {
-      var vm153 = this;
-      return module_18.a(module_17.a().mark(function fn155() {
-        var local156, local157, local158, local159;
-        return module_17.a().wrap(function (param165) {
-          for (;;) switch (param165.prev = param165.next) {
+      var componentInstance4 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue4() {
+        var localValue3, localValue4, localValue5, localValue6;
+        return regeneratorRuntime.a().wrap(function (prevValue4) {
+          for (;;) switch (prevValue4.prev = prevValue4.next) {
             case 0:
-              if (!vm153.submitting) {
-                param165.next = 2;
+              if (!componentInstance4.submitting) {
+                prevValue4.next = 2;
                 break;
               }
-              return param165.abrupt("return");
+              return prevValue4.abrupt("return");
             case 2:
-              if (local156 = vm153.buildPayload(), vm153.validatePoint(local156)) {
-                param165.next = 6;
+              if (localValue3 = componentInstance4.buildPayload(), componentInstance4.validatePoint(localValue3)) {
+                prevValue4.next = 6;
                 break;
               }
-              return vm153.$message.error(vm153.$t("fins.invalidPoint")), param165.abrupt("return");
+              return componentInstance4.$message.error(componentInstance4.$t("fins.invalidPoint")), prevValue4.abrupt("return");
             case 6:
-              return vm153.submitting = true, param165.prev = 7, local157 = vm153.editing ? module_20.c({
-                muid: vm153.$route.params.uid,
-                uuid: vm153.form.uuid,
-                data: local156
-              }) : module_20.a(local156), param165.next = 11, local157;
+              return componentInstance4.submitting = true, prevValue4.prev = 7, localValue4 = componentInstance4.editing ? finsApi.editFinsData({
+                muid: componentInstance4.$route.params.uid,
+                uuid: componentInstance4.form.uuid,
+                data: localValue3
+              }) : finsApi.addFinsData(localValue3), prevValue4.next = 11, localValue4;
             case 11:
-              if (local158 = param165.sent, local159 = vm153.editing ? 200 : 2002, local158.data && local158.data.code === local159) {
-                param165.next = 16;
+              if (localValue5 = prevValue4.sent, localValue6 = componentInstance4.editing ? 200 : 2002, localValue5.data && localValue5.data.code === localValue6) {
+                prevValue4.next = 16;
                 break;
               }
-              return vm153.$message.error(local158.data && local158.data.msg ? local158.data.msg : vm153.$t("fins.saveFailed")), param165.abrupt("return");
+              return componentInstance4.$message.error(localValue5.data && localValue5.data.msg ? localValue5.data.msg : componentInstance4.$t("fins.saveFailed")), prevValue4.abrupt("return");
             case 16:
-              return vm153.visible = false, vm153.$message.success(vm153.$t("fins.saveSuccess")), param165.next = 20, vm153.load();
+              return componentInstance4.visible = false, componentInstance4.$message.success(componentInstance4.$t("fins.saveSuccess")), prevValue4.next = 20, componentInstance4.load();
             case 20:
-              param165.next = 25;
+              prevValue4.next = 25;
               break;
             case 22:
-              param165.prev = 22;
-              param165.t0 = param165.catch(7);
-              vm153.$message.error(vm153.$t("fins.saveFailed"));
+              prevValue4.prev = 22;
+              prevValue4.t0 = prevValue4.catch(7);
+              componentInstance4.$message.error(componentInstance4.$t("fins.saveFailed"));
             case 25:
-              return param165.prev = 25, vm153.submitting = false, param165.finish(25);
+              return prevValue4.prev = 25, componentInstance4.submitting = false, prevValue4.finish(25);
             case 28:
             case "end":
-              return param165.stop();
+              return prevValue4.stop();
           }
-        }, fn155, null, [[7, 22, 25, 28]]);
+        }, resolveValue4, null, [[7, 22, 25, 28]]);
       }))();
     },
-    remove: function (param167) {
-      var vm168 = this;
-      return module_18.a(module_17.a().mark(function fn171() {
-        var local172;
-        return module_17.a().wrap(function (param175) {
-          for (;;) switch (param175.prev = param175.next) {
+    remove: function (inputValue) {
+      var componentInstance5 = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue5() {
+        var localValue7;
+        return regeneratorRuntime.a().wrap(function (prevValue5) {
+          for (;;) switch (prevValue5.prev = prevValue5.next) {
             case 0:
-              return param175.prev = 0, param175.next = 3, module_20.b({
-                uuid: param167
+              return prevValue5.prev = 0, prevValue5.next = 3, finsApi.delFinsData({
+                uuid: inputValue
               });
             case 3:
-              if ((local172 = param175.sent).data && local172.data.code === 200) {
-                param175.next = 7;
+              if ((localValue7 = prevValue5.sent).data && localValue7.data.code === 200) {
+                prevValue5.next = 7;
                 break;
               }
-              return vm168.$message.error(local172.data && local172.data.msg ? local172.data.msg : vm168.$t("fins.deleteFailed")), param175.abrupt("return");
+              return componentInstance5.$message.error(localValue7.data && localValue7.data.msg ? localValue7.data.msg : componentInstance5.$t("fins.deleteFailed")), prevValue5.abrupt("return");
             case 7:
-              return vm168.$message.success(vm168.$t("fins.deleteSuccess")), param175.next = 10, vm168.load();
+              return componentInstance5.$message.success(componentInstance5.$t("fins.deleteSuccess")), prevValue5.next = 10, componentInstance5.load();
             case 10:
-              param175.next = 15;
+              prevValue5.next = 15;
               break;
             case 12:
-              param175.prev = 12;
-              param175.t0 = param175.catch(0);
-              vm168.$message.error(vm168.$t("fins.deleteFailed"));
+              prevValue5.prev = 12;
+              prevValue5.t0 = prevValue5.catch(0);
+              componentInstance5.$message.error(componentInstance5.$t("fins.deleteFailed"));
             case 15:
             case "end":
-              return param175.stop();
+              return prevValue5.stop();
           }
-        }, fn171, null, [[0, 12]]);
+        }, resolveValue5, null, [[0, 12]]);
       }))();
     },
     back: function () {
       this.$router.push("/DeviceModel/FinsModel");
     },
-    alarmCharge: function (param177) {
-      this.alarmStatus = Number(param177) === 1 ? 1 : 0;
+    alarmCharge: function (resultValue) {
+      this.alarmStatus = Number(resultValue) === 1 ? 1 : 0;
       this.alarmStatus && (this.form.alarmLevel = 0);
       this.$delete(this.errors, "alarmLevel");
       this.$delete(this.errors, "AlarmMessage");
     },
-    recordCharge: function (param179) {
-      this.recordStatus = Number(param179) === 1 ? 1 : 0;
+    recordCharge: function (cellValue) {
+      this.recordStatus = Number(cellValue) === 1 ? 1 : 0;
       this.$delete(this.errors, "RecordType");
       this.$delete(this.errors, "recordInterval");
       this.$delete(this.errors, "RecordDataCharge");

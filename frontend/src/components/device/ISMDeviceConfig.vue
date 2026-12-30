@@ -14,10 +14,10 @@
             <a-col span="12">
               <a-form-item :label="$t('monitor.DeviceType')">
                 <a-select :disabled="edit" v-decorator="['DeviceType',{rules:[{required:true,message:$t('monitor.DeviceType')}]}]" @change="changeDeviceType">
-                  <template v-for="(event1155, event1156) in supportDeviceList">
-                    <template v-if="540!==event1155.type">
-                      <a-select-option :key="event1156" :value="event1155.type">
-                        {{ " "+$t(event1155.name)+" " }}</a-select-option>
+                  <template v-for="(vforEvent, vforEvent2) in supportDeviceList">
+                    <template v-if="540!==vforEvent.type">
+                      <a-select-option :key="vforEvent2" :value="vforEvent.type">
+                        {{ " "+$t(vforEvent.name)+" " }}</a-select-option>
                       </template>
                       <template v-else>
                       </template>
@@ -63,10 +63,10 @@
                     <a-form-item>
                       <span slot="label">
                         {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                        <span style="cursor: pointer" @click="(event1171) => (copyFn(RegisterPackByte))">
+                        <span style="cursor: pointer" @click="(clickEvent) => (copyFn(RegisterPackByte))">
                           {{ RegisterPackByte }}</span>
                         </span>
-                        <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(event1173) => (RegisterPack(event1173,0))">
+                        <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent) => (RegisterPack(changeEvent,0))">
                         </a-input-number>
                       </a-form-item>
                     </template>
@@ -165,7 +165,7 @@
                 <template v-if="25==DeviceType">
                   <a-col span="12">
                     <a-form-item :label="$t('fins.transport')">
-                      <a-select v-decorator="['FinsTransport',{initialValue:'udp'}]" @change="(event1175) => (changeFinsTransport(event1175,false))">
+                      <a-select v-decorator="['FinsTransport',{initialValue:'udp'}]" @change="(changeEvent2) => (changeFinsTransport(changeEvent2,false))">
                         <a-select-option value="udp">
                           UDP</a-select-option>
                           <a-select-option value="tcp">
@@ -205,7 +205,7 @@
                           </a-col>
                           <a-col span="12">
                             <a-form-item :label="$t('fins.plcSeries')">
-                              <a-select v-decorator="['FinsPLCSeries',{initialValue:'Other'}]" @change="(event1177) => (changeFinsPLCSeries(event1177,false))">
+                              <a-select v-decorator="['FinsPLCSeries',{initialValue:'Other'}]" @change="(changeEvent3) => (changeFinsPLCSeries(changeEvent3,false))">
                                 <a-select-option value="Other">
                                   {{ $t("fins.genericSeries") }}</a-select-option>
                                   <a-select-option value="CP1">
@@ -273,7 +273,7 @@
                         <template v-if="530==DeviceType">
                           <a-col span="12">
                             <a-form-item :label="$t('comli.transport')">
-                              <a-select v-decorator="['COMLITransport',{initialValue:'serial'}]" @change="(event1179) => { comliTransport=event1179; }">
+                              <a-select v-decorator="['COMLITransport',{initialValue:'serial'}]" @change="(changeEvent4) => { comliTransport=changeEvent4; }">
                                 <a-select-option value="serial">
                                   {{ $t("comli.serial") }}</a-select-option>
                                   <a-select-option value="tcp">
@@ -449,10 +449,10 @@
                                                     <a-form-item>
                                                       <span slot="label">
                                                         {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                                                        <span style="cursor: pointer" @click="(event1183) => (copyFn(RegisterPackByte))">
+                                                        <span style="cursor: pointer" @click="(clickEvent2) => (copyFn(RegisterPackByte))">
                                                           {{ RegisterPackByte }}</span>
                                                         </span>
-                                                        <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(event1185) => (RegisterPack(event1185,0))">
+                                                        <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent5) => (RegisterPack(changeEvent5,0))">
                                                         </a-input-number>
                                                       </a-form-item>
                                                     </a-col>
@@ -610,10 +610,10 @@
                                                           <a-form-item>
                                                             <span slot="label">
                                                               {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                                                              <span style="cursor: pointer" @click="(event1187) => (copyFn(RegisterPackByte))">
+                                                              <span style="cursor: pointer" @click="(clickEvent3) => (copyFn(RegisterPackByte))">
                                                                 {{ RegisterPackByte }}</span>
                                                               </span>
-                                                              <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(event1189) => (RegisterPack(event1189,0))">
+                                                              <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent6) => (RegisterPack(changeEvent6,0))">
                                                               </a-input-number>
                                                             </a-form-item>
                                                           </a-col>
@@ -686,13 +686,13 @@
                                                     </template>
                                                     <a-col span="12">
                                                       <a-form-item :label="$t('dataModel.longitude')">
-                                                        <a-input v-model="longitude" @dblclick="(event1191) => { mapVisible=true; }">
+                                                        <a-input v-model="longitude" @dblclick="(dblclickEvent) => { mapVisible=true; }">
                                                         </a-input>
                                                       </a-form-item>
                                                     </a-col>
                                                     <a-col span="12">
                                                       <a-form-item :label="$t('dataModel.latitude')">
-                                                        <a-input v-model="latitude" @dblclick="(event1195) => { mapVisible=true; }">
+                                                        <a-input v-model="latitude" @dblclick="(dblclickEvent2) => { mapVisible=true; }">
                                                         </a-input>
                                                       </a-form-item>
                                                     </a-col>
@@ -803,7 +803,7 @@
                                                         <template v-if="!isDevice||25!=DeviceType&&520!=DeviceType&&530!=DeviceType">
                                                         </template>
                                                         <template v-else>
-                                                          <a-button :style="{marginRight:'8px'}" icon="api" :loading="isTesting" v-auth="`add`" @click="(event1207) => (testProtocolConnection(false))">
+                                                          <a-button :style="{marginRight:'8px'}" icon="api" :loading="isTesting" v-auth="`add`" @click="(clickEvent4) => (testProtocolConnection(false))">
                                                             {{ " "+$t("device.TestConnect")+" " }}</a-button>
                                                           </template>
                                                           <a-button @click="onClose">
@@ -818,9 +818,9 @@
                                                           <a-layout-content style="margin: 0 5px">
                                                             <a-card style="padding: 0px">
                                                               <a-space class="operator">
-                                                                <a-button type="default" icon="plus" v-auth="`add`" @click="(event1209) => (showDrawer('zone'))">
+                                                                <a-button type="default" icon="plus" v-auth="`add`" @click="(clickEvent5) => (showDrawer('zone'))">
                                                                   {{ $t("monitor.newZone") }}</a-button>
-                                                                  <a-button type="primary" icon="plus" v-auth="`add`" @click="(event1211) => (showDrawer('device'))">
+                                                                  <a-button type="primary" icon="plus" v-auth="`add`" @click="(clickEvent6) => (showDrawer('device'))">
                                                                     {{ $t("monitor.newDevice") }}</a-button>
                                                                     <a-button type="danger" v-auth="`delete`" @click="deleteAllRecord">
                                                                       <a-icon type="delete">
@@ -897,10 +897,10 @@
                                                                                       <a-form-item>
                                                                                         <span slot="label">
                                                                                           {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                                                                                          <span style="cursor: pointer" @click="(event1231) => (copyFn(RegisterPackByte))">
+                                                                                          <span style="cursor: pointer" @click="(clickEvent7) => (copyFn(RegisterPackByte))">
                                                                                             {{ RegisterPackByte }}</span>
                                                                                           </span>
-                                                                                          <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(event1233) => (RegisterPack(event1233,1))">
+                                                                                          <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent7) => (RegisterPack(changeEvent7,1))">
                                                                                           </a-input-number>
                                                                                         </a-form-item>
                                                                                       </a-col>
@@ -992,7 +992,7 @@
                                                                                     <template v-if="25==DeviceType">
                                                                                       <a-col span="12">
                                                                                         <a-form-item :label="$t('fins.transport')">
-                                                                                          <a-select v-decorator="['FinsTransport',{initialValue:'udp'}]" @change="(event1235) => (changeFinsTransport(event1235,true))">
+                                                                                          <a-select v-decorator="['FinsTransport',{initialValue:'udp'}]" @change="(changeEvent8) => (changeFinsTransport(changeEvent8,true))">
                                                                                             <a-select-option value="udp">
                                                                                               UDP</a-select-option>
                                                                                               <a-select-option value="tcp">
@@ -1046,7 +1046,7 @@
                                                                                         <template v-if="25==DeviceType">
                                                                                           <a-col span="12">
                                                                                             <a-form-item :label="$t('fins.plcSeries')">
-                                                                                              <a-select v-decorator="['FinsPLCSeries',{initialValue:'Other'}]" @change="(event1237) => (changeFinsPLCSeries(event1237,true))">
+                                                                                              <a-select v-decorator="['FinsPLCSeries',{initialValue:'Other'}]" @change="(changeEvent9) => (changeFinsPLCSeries(changeEvent9,true))">
                                                                                                 <a-select-option value="Other">
                                                                                                   {{ $t("fins.genericSeries") }}</a-select-option>
                                                                                                   <a-select-option value="CP1">
@@ -1120,7 +1120,7 @@
                                                                                             <template v-if="530==DeviceType">
                                                                                               <a-col span="12">
                                                                                                 <a-form-item :label="$t('comli.transport')">
-                                                                                                  <a-select v-decorator="['COMLITransport',{initialValue:'serial'}]" @change="(event1239) => { editComliTransport=event1239; }">
+                                                                                                  <a-select v-decorator="['COMLITransport',{initialValue:'serial'}]" @change="(changeEvent10) => { editComliTransport=changeEvent10; }">
                                                                                                     <a-select-option value="serial">
                                                                                                       {{ $t("comli.serial") }}</a-select-option>
                                                                                                       <a-select-option value="tcp">
@@ -1296,10 +1296,10 @@
                                                                                                                         <a-form-item>
                                                                                                                           <span slot="label">
                                                                                                                             {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                                                                                                                            <span style="cursor: pointer" @click="(event1243) => (copyFn(RegisterPackByte))">
+                                                                                                                            <span style="cursor: pointer" @click="(clickEvent8) => (copyFn(RegisterPackByte))">
                                                                                                                               {{ RegisterPackByte }}</span>
                                                                                                                             </span>
-                                                                                                                            <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(event1245) => (RegisterPack(event1245,1))">
+                                                                                                                            <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent11) => (RegisterPack(changeEvent11,1))">
                                                                                                                             </a-input-number>
                                                                                                                           </a-form-item>
                                                                                                                         </a-col>
@@ -1457,10 +1457,10 @@
                                                                                                                               <a-form-item>
                                                                                                                                 <span slot="label">
                                                                                                                                   {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                                                                                                                                  <span style="cursor: pointer" @click="(event1247) => (copyFn(RegisterPackByte))">
+                                                                                                                                  <span style="cursor: pointer" @click="(clickEvent9) => (copyFn(RegisterPackByte))">
                                                                                                                                     {{ RegisterPackByte }}</span>
                                                                                                                                   </span>
-                                                                                                                                  <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(event1249) => (RegisterPack(event1249,1))">
+                                                                                                                                  <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent12) => (RegisterPack(changeEvent12,1))">
                                                                                                                                   </a-input-number>
                                                                                                                                 </a-form-item>
                                                                                                                               </a-col>
@@ -1581,13 +1581,13 @@
                                                                                                                             </a-col>
                                                                                                                             <a-col span="12">
                                                                                                                               <a-form-item :label="$t('dataModel.longitude')">
-                                                                                                                                <a-input v-model="longitude" @dblclick="(event1251) => { mapVisible=true; }">
+                                                                                                                                <a-input v-model="longitude" @dblclick="(dblclickEvent3) => { mapVisible=true; }">
                                                                                                                                 </a-input>
                                                                                                                               </a-form-item>
                                                                                                                             </a-col>
                                                                                                                             <a-col span="12">
                                                                                                                               <a-form-item :label="$t('dataModel.latitude')">
-                                                                                                                                <a-input v-model="latitude" @dblclick="(event1255) => { mapVisible=true; }">
+                                                                                                                                <a-input v-model="latitude" @dblclick="(dblclickEvent4) => { mapVisible=true; }">
                                                                                                                                 </a-input>
                                                                                                                               </a-form-item>
                                                                                                                             </a-col>
@@ -1636,14 +1636,14 @@
                                                                                                                           <template v-if="!editIsDevice||25!=DeviceType&&520!=DeviceType&&530!=DeviceType">
                                                                                                                           </template>
                                                                                                                           <template v-else>
-                                                                                                                            <a-button icon="api" :loading="isTesting" v-auth="`edit`" style="margin-left: 8px" @click="(event1267) => (testProtocolConnection(true))">
+                                                                                                                            <a-button icon="api" :loading="isTesting" v-auth="`edit`" style="margin-left: 8px" @click="(clickEvent10) => (testProtocolConnection(true))">
                                                                                                                               {{ " "+$t("device.TestConnect")+" " }}</a-button>
                                                                                                                             </template>
-                                                                                                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth="`delete`" @confirm="(event1269) => (deleteRecord(editUuid,1))">
+                                                                                                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth="`delete`" @confirm="(confirmEvent) => (deleteRecord(editUuid,1))">
                                                                                                                               <a-button type="danger" style="margin-left: 8px">
                                                                                                                                 {{ $t("dataModel.delete") }}</a-button>
                                                                                                                               </a-popconfirm>
-                                                                                                                              <a-button style="margin-left: 8px" @click="(event1271) => (backZoneList())">
+                                                                                                                              <a-button style="margin-left: 8px" @click="(clickEvent11) => (backZoneList())">
                                                                                                                                 {{ $t("dataModel.back") }}</a-button>
                                                                                                                               </a-form-item>
                                                                                                                             </a-form>
@@ -1654,20 +1654,20 @@
                                                                                                                       </template>
                                                                                                                       <template v-else>
                                                                                                                         <a-table :loading="false" rowKey="no" :row-selection="rowSelection" :pagination="pagination" :columns="columns" :data-source="tableDataSource">
-                                                                                                                          <template v-for="(event1299, event1300) in columns">
+                                                                                                                          <template v-for="(vforEvent3, vforEvent4) in columns">
                                                                                                                             <template>
-                                                                                                                              <span :key="event1300">
-                                                                                                                                {{ $t(event1299.slotName) }}</span>
+                                                                                                                              <span :key="vforEvent4">
+                                                                                                                                {{ $t(vforEvent3.slotName) }}</span>
                                                                                                                               </template>
                                                                                                                             </template>
-                                                                                                                            <template #nodeType="slotProps">
+                                                                                                                            <template #nodeType="slotScope">
                                                                                                                               <span>
-                                                                                                                                <template v-if="0==slotProps.text">
+                                                                                                                                <template v-if="0==slotScope.text">
                                                                                                                                   <div style="color: #FFCC00">
                                                                                                                                     {{ " "+$t("monitor.ZoneType")+" " }}</div>
                                                                                                                                   </template>
                                                                                                                                   <template v-else>
-                                                                                                                                    <template v-if="1==slotProps.text">
+                                                                                                                                    <template v-if="1==slotScope.text">
                                                                                                                                       <div style="color: #990000">
                                                                                                                                         {{ " "+$t("monitor.DeivceType")+" " }}</div>
                                                                                                                                       </template>
@@ -1676,9 +1676,9 @@
                                                                                                                                     </template>
                                                                                                                                   </span>
                                                                                                                                 </template>
-                                                                                                                                <template #deviceType="slotProps">
+                                                                                                                                <template #deviceType="slotScope">
                                                                                                                                   <span>
-                                                                                                                                    <template v-if="1==slotIndex.nodeType">
+                                                                                                                                    <template v-if="1==slotData.nodeType">
                                                                                                                                       <div>
                                                                                                                                       </div>
                                                                                                                                     </template>
@@ -1688,26 +1688,26 @@
                                                                                                                                       </template>
                                                                                                                                     </span>
                                                                                                                                   </template>
-                                                                                                                                  <template #Status="slotProps">
+                                                                                                                                  <template #Status="slotScope">
                                                                                                                                     <span>
-                                                                                                                                      <template v-if="1==slotIndex.nodeType">
+                                                                                                                                      <template v-if="1==slotData.nodeType">
                                                                                                                                         <div style="color: grey">
-                                                                                                                                          <template v-if="0==slotProps.text">
+                                                                                                                                          <template v-if="0==slotScope.text">
                                                                                                                                             <div style="color: grey">
                                                                                                                                               {{ " "+$t("monitor.Offline")+" " }}</div>
                                                                                                                                             </template>
                                                                                                                                             <template v-else>
-                                                                                                                                              <template v-if="1==slotProps.text">
+                                                                                                                                              <template v-if="1==slotScope.text">
                                                                                                                                                 <div style="color: green">
                                                                                                                                                   {{ " "+$t("monitor.Online")+" " }}</div>
                                                                                                                                                 </template>
                                                                                                                                                 <template v-else>
-                                                                                                                                                  <template v-if="2==slotProps.text">
+                                                                                                                                                  <template v-if="2==slotScope.text">
                                                                                                                                                     <div style="color: #e60927">
                                                                                                                                                       {{ " "+$t("monitor.NonActivated")+" " }}</div>
                                                                                                                                                     </template>
                                                                                                                                                     <template v-else>
-                                                                                                                                                      <template v-if="3==slotProps.text">
+                                                                                                                                                      <template v-if="3==slotScope.text">
                                                                                                                                                         <div style="color: #e60927">
                                                                                                                                                           {{ " "+$t("monitor.deviceStop")+" " }}</div>
                                                                                                                                                         </template>
@@ -1724,9 +1724,9 @@
                                                                                                                                                 </template>
                                                                                                                                               </span>
                                                                                                                                             </template>
-                                                                                                                                            <template #action="slotProps">
+                                                                                                                                            <template #action="slotScope">
                                                                                                                                               <div>
-                                                                                                                                                <a type="link" v-auth="`edit`" style="cursor: pointer; color: #13C2C2" @click="(event1289) => (goToEdit(slotIndex.extra))">
+                                                                                                                                                <a type="link" v-auth="`edit`" style="cursor: pointer; color: #13C2C2" @click="(clickEvent12) => (goToEdit(slotData.extra))">
                                                                                                                                                   <a-icon type="edit">
                                                                                                                                                   </a-icon>
                                                                                                                                                   <span style="margin-left: 2px">
@@ -1734,8 +1734,8 @@
                                                                                                                                                   </a>
                                                                                                                                                   <a-divider type="vertical">
                                                                                                                                                   </a-divider>
-                                                                                                                                                  <template v-if="1==slotIndex.nodeType">
-                                                                                                                                                    <a type="link" v-auth="`edit`" style="cursor: pointer; color: #13C2C2" @click="(event1291) => (goToCopy(slotIndex.extra))">
+                                                                                                                                                  <template v-if="1==slotData.nodeType">
+                                                                                                                                                    <a type="link" v-auth="`edit`" style="cursor: pointer; color: #13C2C2" @click="(clickEvent13) => (goToCopy(slotData.extra))">
                                                                                                                                                       <a-icon type="copy">
                                                                                                                                                       </a-icon>
                                                                                                                                                       <span style="margin-left: 2px">
@@ -1744,8 +1744,8 @@
                                                                                                                                                     </template>
                                                                                                                                                     <template v-else>
                                                                                                                                                     </template>
-                                                                                                                                                    <template v-if="1==slotIndex.nodeType||0!=slotIndex.extra.pid">
-                                                                                                                                                      <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth="`delete`" @confirm="(event1293) => (deleteRecord(slotIndex.key,slotIndex.nodeType))">
+                                                                                                                                                    <template v-if="1==slotData.nodeType||0!=slotData.extra.pid">
+                                                                                                                                                      <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth="`delete`" @confirm="(confirmEvent2) => (deleteRecord(slotData.key,slotData.nodeType))">
                                                                                                                                                         <a-divider type="vertical">
                                                                                                                                                         </a-divider>
                                                                                                                                                         <a-icon slot="icon" type="question-circle-o" style="color: red">
@@ -1760,8 +1760,8 @@
                                                                                                                                                       </template>
                                                                                                                                                       <template v-else>
                                                                                                                                                       </template>
-                                                                                                                                                      <template v-if="slotIndex.IsEnable&&1==slotIndex.nodeType&&480!=slotIndex.deviceType">
-                                                                                                                                                        <a-popconfirm :title="$t('monitor.StopDeviceTips')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" v-auth="`edit`" @confirm="(event1295) => (SetDeviceEnable(false,slotIndex.extra.uuid,slotIndex.deviceType,slotIndex.nodeName))">
+                                                                                                                                                      <template v-if="slotData.IsEnable&&1==slotData.nodeType&&480!=slotData.deviceType">
+                                                                                                                                                        <a-popconfirm :title="$t('monitor.StopDeviceTips')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" v-auth="`edit`" @confirm="(confirmEvent3) => (SetDeviceEnable(false,slotData.extra.uuid,slotData.deviceType,slotData.nodeName))">
                                                                                                                                                           <a type="link" style="cursor: pointer; color: #d73165">
                                                                                                                                                             <a-icon type="stop">
                                                                                                                                                             </a-icon>
@@ -1772,10 +1772,10 @@
                                                                                                                                                         </template>
                                                                                                                                                         <template v-else>
                                                                                                                                                         </template>
-                                                                                                                                                        <template v-if="slotIndex.IsEnable||1!=slotIndex.nodeType||480==slotIndex.deviceType">
+                                                                                                                                                        <template v-if="slotData.IsEnable||1!=slotData.nodeType||480==slotData.deviceType">
                                                                                                                                                         </template>
                                                                                                                                                         <template v-else>
-                                                                                                                                                          <a type="link" v-auth="`edit`" style="cursor: pointer; color: #F4A460" @click="(event1297) => (SetDeviceEnable(true,slotIndex.extra.uuid,slotIndex.deviceType,slotIndex.nodeName))">
+                                                                                                                                                          <a type="link" v-auth="`edit`" style="cursor: pointer; color: #F4A460" @click="(clickEvent14) => (SetDeviceEnable(true,slotData.extra.uuid,slotData.deviceType,slotData.nodeName))">
                                                                                                                                                             <a-icon type="caret-right">
                                                                                                                                                             </a-icon>
                                                                                                                                                             <span style="margin-left: 2px">
@@ -1818,7 +1818,7 @@
                                                                                                                                                     </bm-info-window>
                                                                                                                                                   </baidu-map>
                                                                                                                                                 </a-modal>
-                                                                                                                                                <a-modal :title="$t('monitor.nodeCopyTitle')" :visible="CopyVisible" @ok="CopyHandleOk" @cancel="(event1309) => { CopyVisible=false; }">
+                                                                                                                                                <a-modal :title="$t('monitor.nodeCopyTitle')" :visible="CopyVisible" @ok="CopyHandleOk" @cancel="(cancelEvent) => { CopyVisible=false; }">
                                                                                                                                                   <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:12}">
                                                                                                                                                     <a-form-item :label="$t('monitor.nodeCopyNumber')">
                                                                                                                                                       <a-input-number min="1" max="100" v-model="CopyNumber" style="width: 100%">
@@ -1833,84 +1833,74 @@
                                                                                                                                               </div>
 </template>
 
-<script>import * as module_600 from "@/utils/modules/53ca.js";
-import * as module_601 from "@/api/services/52ae.js";
-import * as module_602 from "@/api/services/ea78.js";
-import * as module_603 from "@/api/services/2751.js";
-import * as module_604 from "@/api/services/1f0c.js";
-import * as module_605 from "@/api/services/775d.js";
-import * as module_606 from "@/constants/modules/600d.js";
-import * as module_607 from "@/constants/modules/comp_32dc.js";
-import * as module_608 from "@/constants/modules/456a.js";
-import * as module_609 from "@/utils/modules/6e8c.js";
-import * as module_734 from "@/constants/modules/GBDeviceId.js";
-import * as module_735 from "@/constants/modules/GBChannelId.js";
-import * as module_613 from "@/utils/modules/2877.js";
-import * as __inline_52ae from "@/api/services/52ae.js";
-import * as __inline_ea78 from "@/api/services/ea78.js";
-import * as __inline_2751 from "@/api/services/2751.js";
-import * as __inline_1f0c from "@/api/services/1f0c.js";
-import * as __inline_775d from "@/api/services/775d.js";
-import * as __inline_32dc from "@/constants/modules/32dc.js";
-import * as __inline_63c5 from "@/api/services/63c5.js";
-import * as __inline_6e8c from "@/utils/modules/6e8c.js";
-import * as __inline_89fe from "@/constants/modules/89fe.js";
-import * as __inline_c56c3 from "@/constants/modules/c56c3.js";
-var record610 = {
+<script>import typeofValue from "@babel/runtime/helpers/esm/typeof";
+import * as snmpApi from "@/api/services/snmpApi.js";
+import * as finsApi from "@/api/services/finsApi.js";
+import * as ethernetIpApi from "@/api/services/ethernetIpApi.js";
+import * as comliApi from "@/api/services/comliApi.js";
+import * as sl651Api from "@/api/services/sl651Api.js";
+import * as monitorApi from "@/api/services/monitorApi.js";
+import DeviceTreeComponent from "@/components/device/deviceTree.vue";
+import * as displayModelApi from "@/api/services/displayModelApi.js";
+import * as deviceSecret from "@/utils/modules/deviceSecret.js";
+import * as gBDeviceId from "@/constants/modules/GBDeviceId.js";
+import * as gBChannelId from "@/constants/modules/GBChannelId.js";
+import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+var _auchCRCHiRecord = {
     _auchCRCHi: [0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64, 0, 193, 129, 64, 1, 192, 128, 65, 0, 193, 129, 64, 1, 192, 128, 65, 1, 192, 128, 65, 0, 193, 129, 64],
     _auchCRCLo: [0, 192, 193, 1, 195, 3, 2, 194, 198, 6, 7, 199, 5, 197, 196, 4, 204, 12, 13, 205, 15, 207, 206, 14, 10, 202, 203, 11, 201, 9, 8, 200, 216, 24, 25, 217, 27, 219, 218, 26, 30, 222, 223, 31, 221, 29, 28, 220, 20, 212, 213, 21, 215, 23, 22, 214, 210, 18, 19, 211, 17, 209, 208, 16, 240, 48, 49, 241, 51, 243, 242, 50, 54, 246, 247, 55, 245, 53, 52, 244, 60, 252, 253, 61, 255, 63, 62, 254, 250, 58, 59, 251, 57, 249, 248, 56, 40, 232, 233, 41, 235, 43, 42, 234, 238, 46, 47, 239, 45, 237, 236, 44, 228, 36, 37, 229, 39, 231, 230, 38, 34, 226, 227, 35, 225, 33, 32, 224, 160, 96, 97, 161, 99, 163, 162, 98, 102, 166, 167, 103, 165, 101, 100, 164, 108, 172, 173, 109, 175, 111, 110, 174, 170, 106, 107, 171, 105, 169, 168, 104, 120, 184, 185, 121, 187, 123, 122, 186, 190, 126, 127, 191, 125, 189, 188, 124, 180, 116, 117, 181, 119, 183, 182, 118, 114, 178, 179, 115, 177, 113, 112, 176, 80, 144, 145, 81, 147, 83, 82, 146, 150, 86, 87, 151, 85, 149, 148, 84, 156, 92, 93, 157, 95, 159, 158, 94, 90, 154, 155, 91, 153, 89, 88, 152, 136, 72, 73, 137, 75, 139, 138, 74, 78, 142, 143, 79, 141, 77, 76, 140, 68, 132, 133, 69, 135, 71, 70, 134, 130, 66, 67, 131, 65, 129, 128, 64],
-    CRC16: function (param633) {
-      for (var local634 = 255, local635 = 255, local636 = 0; local636 < param633.length; local636++) {
-        var local637 = local634 ^ param633[local636];
-        local634 = local635 ^ record610._auchCRCHi[local637];
-        local635 = record610._auchCRCLo[local637];
+    CRC16: function (lengthValue) {
+      for (var numericValue = 255, numericValue2 = 255, numericValue3 = 0; numericValue3 < lengthValue.length; numericValue3++) {
+        var computedValue = numericValue ^ lengthValue[numericValue3];
+        numericValue = numericValue2 ^ _auchCRCHiRecord._auchCRCHi[computedValue];
+        numericValue2 = _auchCRCHiRecord._auchCRCLo[computedValue];
       }
-      return record610.padLeft((local634 << 8 | local635).toString(16).toUpperCase(), 4, "0");
+      return _auchCRCHiRecord.padLeft((numericValue << 8 | numericValue2).toString(16).toUpperCase(), 4, "0");
     },
-    isArray: function (param643) {
-      return "[object Array]" === Object.prototype.toString.call(param643);
+    isArray: function (itemValue) {
+      return "[object Array]" === Object.prototype.toString.call(itemValue);
     },
-    ToCRC16: function (param645) {
-      return record610.CRC16(record610.isArray(param645) ? param645 : record610.strToByte(param645));
+    ToCRC16: function (entryValue) {
+      return _auchCRCHiRecord.CRC16(_auchCRCHiRecord.isArray(entryValue) ? entryValue : _auchCRCHiRecord.strToByte(entryValue));
     },
-    ToModbusCRC16: function (param647) {
-      return record610.CRC16(record610.isArray(param647) ? param647 : record610.strToHex(param647));
+    ToModbusCRC16: function (dataValue) {
+      return _auchCRCHiRecord.CRC16(_auchCRCHiRecord.isArray(dataValue) ? dataValue : _auchCRCHiRecord.strToHex(dataValue));
     },
-    strToByte: function (param649) {
-      for (var local650 = param649.split(""), list651 = [], local652 = 0, local653 = local650.length; local652 < local653; local652++) {
-        var local654 = encodeURI(local650[local652]);
-        if (local654.length == 1) list651.push(local654.charCodeAt());else {
-          for (var local655 = local654.split("%"), local656 = 1; local656 < local655.length; local656++) list651.push(parseInt("0x" + local655[local656]));
+    strToByte: function (splitValue) {
+      for (var derivedList = splitValue.split(""), itemList = [], numericValue4 = 0, itemCount = derivedList.length; numericValue4 < itemCount; numericValue4++) {
+        var computedValue2 = encodeURI(derivedList[numericValue4]);
+        if (computedValue2.length == 1) itemList.push(computedValue2.charCodeAt());else {
+          for (var derivedList2 = computedValue2.split("%"), numericValue5 = 1; numericValue5 < derivedList2.length; numericValue5++) itemList.push(parseInt("0x" + derivedList2[numericValue5]));
         }
       }
-      return list651;
+      return itemList;
     },
-    convertChinese: function (param665) {
-      for (var local666 = param665.split(""), list667 = [], local668 = 0, local669 = local666.length; local668 < local669; local668++) {
-        var local670 = local666[local668].charCodeAt();
-        local670 <= 0 || local670 >= 127 ? list667.push(local670.toString(16)) : list667.push(local666[local668]);
+    convertChinese: function (splitValue2) {
+      for (var derivedList3 = splitValue2.split(""), itemList2 = [], numericValue6 = 0, itemCount2 = derivedList3.length; numericValue6 < itemCount2; numericValue6++) {
+        var charCodeAtValue = derivedList3[numericValue6].charCodeAt();
+        charCodeAtValue <= 0 || charCodeAtValue >= 127 ? itemList2.push(charCodeAtValue.toString(16)) : itemList2.push(derivedList3[numericValue6]);
       }
-      return list667;
+      return itemList2;
     },
-    filterChinese: function (param677) {
-      for (var local678 = param677.split(""), list679 = [], local680 = 0, local681 = local678.length; local680 < local681; local680++) {
-        var local682 = local678[local680].charCodeAt();
-        local682 > 0 && local682 < 127 && list679.push(local678[local680]);
+    filterChinese: function (splitValue3) {
+      for (var derivedList4 = splitValue3.split(""), itemList3 = [], numericValue7 = 0, itemCount3 = derivedList4.length; numericValue7 < itemCount3; numericValue7++) {
+        var charCodeAtValue2 = derivedList4[numericValue7].charCodeAt();
+        charCodeAtValue2 > 0 && charCodeAtValue2 < 127 && itemList3.push(derivedList4[numericValue7]);
       }
-      return list679;
+      return itemList3;
     },
-    strToHex: function (param689, param690) {
-      param689 = (param689 = param690 ? record610.filterChinese(param689).join("") : record610.convertChinese(param689).join("")).replace(/\s/g, "");
-      for (var local691 = (param689 += param689.length % 2 != 0 ? " " : "").length / 2, list692 = [], local693 = 0; local693 < local691; local693++) list692.push(parseInt(param689.substr(2 * local693, 2), 16));
-      return list692;
+    strToHex: function (lengthValue2, optionValue) {
+      lengthValue2 = (lengthValue2 = optionValue ? _auchCRCHiRecord.filterChinese(lengthValue2).join("") : _auchCRCHiRecord.convertChinese(lengthValue2).join("")).replace(/\s/g, "");
+      for (var computedValue3 = (lengthValue2 += lengthValue2.length % 2 != 0 ? " " : "").length / 2, itemList4 = [], numericValue8 = 0; numericValue8 < computedValue3; numericValue8++) itemList4.push(parseInt(lengthValue2.substr(2 * numericValue8, 2), 16));
+      return itemList4;
     },
-    padLeft: function (param699, param700, param701) {
-      null == param701 && (param701 = "0");
-      for (var local702 = 0, local703 = param700 - param699.length; local702 < local703; local702++) param699 = param701 + param699;
-      return param699;
+    padLeft: function (lengthValue3, inputValue, resultValue) {
+      null == resultValue && (resultValue = "0");
+      for (var numericValue9 = 0, computedValue4 = inputValue - lengthValue3.length; numericValue9 < computedValue4; numericValue9++) lengthValue3 = resultValue + lengthValue3;
+      return lengthValue3;
     }
   },
-  local611 = "updatable";
+  textValue = "updatable";
 export default {
   name: "ISMDeviceConfig",
   authorize: {
@@ -1934,7 +1924,7 @@ export default {
       CopyType: 0,
       CopyUuid: "",
       CopyVisible: false,
-      baiduAk: module_609.a,
+      baiduAk: deviceSecret.DEFAULT_DEVICE_SECRET,
       searchJingwei: "",
       infoWindowShow: false,
       longitude: "",
@@ -2037,7 +2027,7 @@ export default {
     };
   },
   components: {
-    deviceTree: module_607.a
+    deviceTree: DeviceTreeComponent
   },
   mounted: function () {
     this.getSupportDevice();
@@ -2052,309 +2042,309 @@ export default {
   },
   methods: {
     tryOpenGB28181Edit: function () {
-      var vm709 = this,
-        local710 = this.$route,
-        local711 = local710 && local710.query && local710.query.gbEditUuid;
-      local711 && module_606.j().then(function (param715) {
-        if (param715 && param715.data && param715.data.code === 0) {
-          var local716 = vm709.findGB28181TreeNode(param715.data.list || [], local711);
-          if (local716) {
-            if (vm709.goToEdit(local716), Number(local716.deviceType) === 540) {
-              var record717 = {};
+      var componentInstance = this,
+        $routeValue = this.$route,
+        selectedValue = $routeValue && $routeValue.query && $routeValue.query.gbEditUuid;
+      selectedValue && monitorApi.monitorTree().then(function (response) {
+        if (response && response.data && response.data.code === 0) {
+          var findGB28181TreeNodeValue = componentInstance.findGB28181TreeNode(response.data.list || [], selectedValue);
+          if (findGB28181TreeNodeValue) {
+            if (componentInstance.goToEdit(findGB28181TreeNodeValue), Number(findGB28181TreeNodeValue.deviceType) === 540) {
+              var resultRecord = {};
               try {
-                record717 = JSON.parse(local716.extra || "{}").gb28181 || {};
-              } catch (local721) {
-                record717 = {};
+                resultRecord = JSON.parse(findGB28181TreeNodeValue.extra || "{}").gb28181 || {};
+              } catch (localValue) {
+                resultRecord = {};
               }
-              vm709.$nextTick(function () {
-                vm709.editForm.setFieldsValue({
-                  GBDeviceId: record717.deviceId || "",
-                  GBChannelId: record717.channelId || ""
+              componentInstance.$nextTick(function () {
+                componentInstance.editForm.setFieldsValue({
+                  GBDeviceId: resultRecord.deviceId || "",
+                  GBChannelId: resultRecord.channelId || ""
                 });
               });
             }
-            vm709.$router && vm709.$router.replace && vm709.$router.replace({
-              path: local710.path,
+            componentInstance.$router && componentInstance.$router.replace && componentInstance.$router.replace({
+              path: $routeValue.path,
               query: {}
             }).catch(function () {});
           }
         }
       }).catch(function () {});
     },
-    findGB28181TreeNode: function (param723, param724) {
-      for (var local725 = 0; local725 < param723.length; local725++) {
-        var local726 = param723[local725];
-        if (local726.value && local726.value.uuid === param724) return local726.value;
-        if (local726.children) {
-          var local727 = this.findGB28181TreeNode(local726.children, param724);
-          if (local727) return local727;
+    findGB28181TreeNode: function (lengthValue4, cellValue) {
+      for (var numericValue10 = 0; numericValue10 < lengthValue4.length; numericValue10++) {
+        var numericValue10Value = lengthValue4[numericValue10];
+        if (numericValue10Value.value && numericValue10Value.value.uuid === cellValue) return numericValue10Value.value;
+        if (numericValue10Value.children) {
+          var findGB28181TreeNodeValue2 = this.findGB28181TreeNode(numericValue10Value.children, cellValue);
+          if (findGB28181TreeNodeValue2) return findGB28181TreeNodeValue2;
         }
       }
       return null;
     },
-    buildGB28181Extra: function (param733) {
-      var local734 = String(param733("GBDeviceId") || "").trim(),
-        local735 = String(param733("GBChannelId") || "").trim();
+    buildGB28181Extra: function (rowValue) {
+      var normalizedText = String(rowValue("GBDeviceId") || "").trim(),
+        normalizedText2 = String(rowValue("GBChannelId") || "").trim();
       return JSON.stringify({
         gb28181: {
-          key: local734 + "/" + local735,
-          deviceId: local734,
-          channelId: local735,
-          name: String(param733("name") || "").trim()
+          key: normalizedText + "/" + normalizedText2,
+          deviceId: normalizedText,
+          channelId: normalizedText2,
+          name: String(rowValue("name") || "").trim()
         }
       });
     },
-    finsIntegerOrDefault: function (param739, param740, param741, param742) {
-      if (null == param739 || "string" == typeof param739 && "" === param739.trim()) return param740;
-      var local743 = Number(param739);
-      return Number.isInteger(local743) && local743 >= param741 && local743 <= param742 ? local743 : param740;
+    finsIntegerOrDefault: function (trimValue, payloadValue, valueA, valueB) {
+      if (null == trimValue || "string" == typeof trimValue && "" === trimValue.trim()) return payloadValue;
+      var numericValue11 = Number(trimValue);
+      return Number.isInteger(numericValue11) && numericValue11 >= valueA && numericValue11 <= valueB ? numericValue11 : payloadValue;
     },
-    isValidFinsAddress: function (param749) {
-      var local750 = String(param749 || "").trim();
-      if (!local750 || local750.length > 253) return false;
-      var local751 = local750.split(".");
-      return !(local751.length !== 4 || !local751.every(function (param755) {
-        return /^(0|[1-9]\d{0,2})$/.test(param755) && Number(param755) <= 255;
-      })) || !/^[0-9.]+$/.test(local750) && local751.every(function (param757) {
-        return param757.length > 0 && param757.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(param757);
+    isValidFinsAddress: function (valueC) {
+      var normalizedText3 = String(valueC || "").trim();
+      if (!normalizedText3 || normalizedText3.length > 253) return false;
+      var derivedList5 = normalizedText3.split(".");
+      return !(derivedList5.length !== 4 || !derivedList5.every(function (item) {
+        return /^(0|[1-9]\d{0,2})$/.test(item) && Number(item) <= 255;
+      })) || !/^[0-9.]+$/.test(normalizedText3) && derivedList5.every(function (item2) {
+        return item2.length > 0 && item2.length <= 63 && /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(item2);
       });
     },
-    validateFinsAddress: function (param759, param760, param761) {
-      this.isValidFinsAddress(param760) ? param761() : param761(new Error(this.$t("fins.invalidConfig")));
+    validateFinsAddress: function (valueD, valueE, valueF) {
+      this.isValidFinsAddress(valueE) ? valueF() : valueF(new Error(this.$t("fins.invalidConfig")));
     },
-    changeFinsTransport: function (param765, param766) {
-      param766 ? this.editFinsTransport = param765 : this.finsTransport = param765;
+    changeFinsTransport: function (valueG, valueH) {
+      valueH ? this.editFinsTransport = valueG : this.finsTransport = valueG;
     },
-    changeFinsPLCSeries: function (param769, param770) {
-      var local771 = param770 ? this.editForm : this.form;
-      param770 ? this.editFinsPLCSeries = param769 : this.finsPLCSeries = param769;
-      var local772 = local771.getFieldValue("FinsMaxReadWords"),
-        local773 = local771.getFieldValue("FinsMaxWriteWords"),
-        local774 = "CP1" === param769 ? 499 : 999,
-        local775 = "CP1" === param769 ? 496 : 996,
-        record776 = {};
-      (null == local772 || "" === local772 || Number(local772) > local774) && (record776.FinsMaxReadWords = local774);
-      (null == local773 || "" === local773 || Number(local773) > local775) && (record776.FinsMaxWriteWords = local775);
-      Object.keys(record776).length > 0 && local771.setFieldsValue(record776);
+    changeFinsPLCSeries: function (valueJ, valueK) {
+      var selectedValue2 = valueK ? this.editForm : this.form;
+      valueK ? this.editFinsPLCSeries = valueJ : this.finsPLCSeries = valueJ;
+      var getFieldValueValue = selectedValue2.getFieldValue("FinsMaxReadWords"),
+        getFieldValueValue2 = selectedValue2.getFieldValue("FinsMaxWriteWords"),
+        selectedValue3 = "CP1" === valueJ ? 499 : 999,
+        selectedValue4 = "CP1" === valueJ ? 496 : 996,
+        resultRecord2 = {};
+      (null == getFieldValueValue || "" === getFieldValueValue || Number(getFieldValueValue) > selectedValue3) && (resultRecord2.FinsMaxReadWords = selectedValue3);
+      (null == getFieldValueValue2 || "" === getFieldValueValue2 || Number(getFieldValueValue2) > selectedValue4) && (resultRecord2.FinsMaxWriteWords = selectedValue4);
+      Object.keys(resultRecord2).length > 0 && selectedValue2.setFieldsValue(resultRecord2);
       this.$nextTick(function () {
-        return local771.validateFields(["FinsMaxReadWords", "FinsMaxWriteWords"], {
+        return selectedValue2.validateFields(["FinsMaxReadWords", "FinsMaxWriteWords"], {
           force: true
         });
       });
     },
-    buildFinsConfig: function (param785) {
-      var local786 = String(param785.getFieldValue("FinsTransport") || "").toLowerCase(),
-        local787 = String(param785.getFieldValue("FinsPLCSeries") || ""),
-        local788 = String(param785.getFieldValue("FinsIP") || "").trim(),
-        handler789 = function (param809) {
-          var local810 = param785.getFieldValue(param809);
-          return null == local810 || "string" == typeof local810 && "" === local810.trim() ? NaN : Number(local810);
+    buildFinsConfig: function (getFieldValueValue3) {
+      var normalizedText4 = String(getFieldValueValue3.getFieldValue("FinsTransport") || "").toLowerCase(),
+        stringValue = String(getFieldValueValue3.getFieldValue("FinsPLCSeries") || ""),
+        normalizedText5 = String(getFieldValueValue3.getFieldValue("FinsIP") || "").trim(),
+        handleAction = function (valueL) {
+          var getFieldValueValue4 = getFieldValueValue3.getFieldValue(valueL);
+          return null == getFieldValueValue4 || "string" == typeof getFieldValueValue4 && "" === getFieldValueValue4.trim() ? NaN : Number(getFieldValueValue4);
         },
-        local790 = handler789("FinsPort"),
-        local791 = handler789("FinsTimeout"),
-        local792 = handler789("FinsRetry"),
-        local793 = handler789("FinsMaxReadWords"),
-        local794 = handler789("FinsMaxWriteWords"),
-        local795 = "CP1" === local787 ? 499 : 999,
-        local796 = "CP1" === local787 ? 496 : 996;
-      return !["udp", "tcp"].includes(local786) || !["CP1", "Other"].includes(local787) || !this.isValidFinsAddress(local788) || !Number.isInteger(local790) || local790 < 1 || local790 > 65535 || !Number.isInteger(local791) || local791 < 100 || local791 > 60000 || !Number.isInteger(local792) || local792 < 0 || local792 > 10 || !Number.isInteger(local793) || local793 < 1 || local793 > local795 || !Number.isInteger(local794) || local794 < 1 || local794 > local796 ? (this.$message.error(this.$t("fins.invalidConfig")), null) : {
+        computedValue5 = handleAction("FinsPort"),
+        computedValue6 = handleAction("FinsTimeout"),
+        computedValue7 = handleAction("FinsRetry"),
+        computedValue8 = handleAction("FinsMaxReadWords"),
+        computedValue9 = handleAction("FinsMaxWriteWords"),
+        selectedValue5 = "CP1" === stringValue ? 499 : 999,
+        selectedValue6 = "CP1" === stringValue ? 496 : 996;
+      return !["udp", "tcp"].includes(normalizedText4) || !["CP1", "Other"].includes(stringValue) || !this.isValidFinsAddress(normalizedText5) || !Number.isInteger(computedValue5) || computedValue5 < 1 || computedValue5 > 65535 || !Number.isInteger(computedValue6) || computedValue6 < 100 || computedValue6 > 60000 || !Number.isInteger(computedValue7) || computedValue7 < 0 || computedValue7 > 10 || !Number.isInteger(computedValue8) || computedValue8 < 1 || computedValue8 > selectedValue5 || !Number.isInteger(computedValue9) || computedValue9 < 1 || computedValue9 > selectedValue6 ? (this.$message.error(this.$t("fins.invalidConfig")), null) : {
         fins: {
-          transport: local786,
-          ip: local788,
-          port: local790,
+          transport: normalizedText4,
+          ip: normalizedText5,
+          port: computedValue5,
           localNetwork: 0,
           localNode: 0,
           localUnit: 0,
           remoteNetwork: 0,
           remoteNode: 0,
           remoteUnit: 0,
-          timeoutMs: local791,
-          retry: local792,
-          plcSeries: local787,
-          maxReadWords: local793,
-          maxWriteWords: local794
+          timeoutMs: computedValue6,
+          retry: computedValue7,
+          plcSeries: stringValue,
+          maxReadWords: computedValue8,
+          maxWriteWords: computedValue9
         }
       };
     },
-    buildEthernetIPConfig: function (param813) {
-      var local814 = String(param813.getFieldValue("EthernetIPIP") || "").trim(),
-        handler815 = function (param825) {
-          return Number(param813.getFieldValue(param825));
+    buildEthernetIPConfig: function (getFieldValueValue5) {
+      var normalizedText6 = String(getFieldValueValue5.getFieldValue("EthernetIPIP") || "").trim(),
+        handleAction2 = function (valueM) {
+          return Number(getFieldValueValue5.getFieldValue(valueM));
         },
-        local816 = handler815("EthernetIPPort"),
-        local817 = handler815("EthernetIPSlot"),
-        local818 = handler815("EthernetIPTimeout");
-      return !this.isValidFinsAddress(local814) || !Number.isInteger(local816) || local816 < 1 || local816 > 65535 || !Number.isInteger(local817) || local817 < 0 || local817 > 255 || !Number.isInteger(local818) || local818 < 100 || local818 > 60000 ? (this.$message.error(this.$t("ethernetip.invalidConfig")), null) : {
+        computedValue10 = handleAction2("EthernetIPPort"),
+        computedValue11 = handleAction2("EthernetIPSlot"),
+        computedValue12 = handleAction2("EthernetIPTimeout");
+      return !this.isValidFinsAddress(normalizedText6) || !Number.isInteger(computedValue10) || computedValue10 < 1 || computedValue10 > 65535 || !Number.isInteger(computedValue11) || computedValue11 < 0 || computedValue11 > 255 || !Number.isInteger(computedValue12) || computedValue12 < 100 || computedValue12 > 60000 ? (this.$message.error(this.$t("ethernetip.invalidConfig")), null) : {
         ethernetip: {
-          ip: local814,
-          port: local816,
-          slot: local817,
-          timeoutMs: local818
+          ip: normalizedText6,
+          port: computedValue10,
+          slot: computedValue11,
+          timeoutMs: computedValue12
         }
       };
     },
-    validateEthernetIPAddress: function (param827, param828, param829) {
-      this.isValidFinsAddress(param828) ? param829() : param829(new Error(this.$t("ethernetip.invalidConfig")));
+    validateEthernetIPAddress: function (valueN, valueP, valueQ) {
+      this.isValidFinsAddress(valueP) ? valueQ() : valueQ(new Error(this.$t("ethernetip.invalidConfig")));
     },
-    validateCOMLIAddress: function (param833, param834, param835) {
-      this.isValidFinsAddress(param834) ? param835() : param835(new Error(this.$t("comli.invalidConfig")));
+    validateCOMLIAddress: function (valueR, valueS, valueT) {
+      this.isValidFinsAddress(valueS) ? valueT() : valueT(new Error(this.$t("comli.invalidConfig")));
     },
-    buildCOMLIConfig: function (param839) {
-      var local840 = String(param839.getFieldValue("COMLITransport") || "").toLowerCase(),
-        handler841 = function (param861) {
-          return Number(param839.getFieldValue(param861));
+    buildCOMLIConfig: function (getFieldValueValue6) {
+      var normalizedText7 = String(getFieldValueValue6.getFieldValue("COMLITransport") || "").toLowerCase(),
+        handleAction3 = function (valueU) {
+          return Number(getFieldValueValue6.getFieldValue(valueU));
         },
-        local842 = handler841("COMLIStation"),
-        local843 = handler841("COMLITimeout"),
-        local844 = handler841("COMLIRetry"),
-        local845 = handler841("COMLICommandInterval"),
-        local846 = handler841("COMLIProbeArea"),
-        local847 = handler841("COMLIProbeAddress"),
-        record848 = {
-          transport: local840,
-          station: local842,
-          timeoutMs: local843,
-          retry: local844,
-          commandIntervalMs: local845,
-          probeArea: local846,
-          probeAddress: local847
+        computedValue13 = handleAction3("COMLIStation"),
+        computedValue14 = handleAction3("COMLITimeout"),
+        computedValue15 = handleAction3("COMLIRetry"),
+        computedValue16 = handleAction3("COMLICommandInterval"),
+        computedValue17 = handleAction3("COMLIProbeArea"),
+        computedValue18 = handleAction3("COMLIProbeAddress"),
+        transportRecord = {
+          transport: normalizedText7,
+          station: computedValue13,
+          timeoutMs: computedValue14,
+          retry: computedValue15,
+          commandIntervalMs: computedValue16,
+          probeArea: computedValue17,
+          probeAddress: computedValue18
         },
-        local849 = local846 === 0 ? 16383 : 3071;
-      if (!["serial", "tcp"].includes(local840) || !Number.isInteger(local842) || local842 < 1 || local842 > 247 || !Number.isInteger(local843) || local843 < 100 || local843 > 60000 || !Number.isInteger(local844) || local844 < 0 || local844 > 10 || !Number.isInteger(local845) || local845 < 0 || local845 > 60000 || ![0, 1].includes(local846) || !Number.isInteger(local847) || local847 < 0 || local847 > local849) return this.$message.error(this.$t("comli.invalidConfig")), null;
-      if ("tcp" === local840) {
-        if (record848.ip = String(param839.getFieldValue("COMLIIP") || "").trim(), record848.port = handler841("COMLIPort"), !this.isValidFinsAddress(record848.ip) || !Number.isInteger(record848.port) || record848.port < 1 || record848.port > 65535) return this.$message.error(this.$t("comli.invalidConfig")), null;
+        selectedValue7 = computedValue17 === 0 ? 16383 : 3071;
+      if (!["serial", "tcp"].includes(normalizedText7) || !Number.isInteger(computedValue13) || computedValue13 < 1 || computedValue13 > 247 || !Number.isInteger(computedValue14) || computedValue14 < 100 || computedValue14 > 60000 || !Number.isInteger(computedValue15) || computedValue15 < 0 || computedValue15 > 10 || !Number.isInteger(computedValue16) || computedValue16 < 0 || computedValue16 > 60000 || ![0, 1].includes(computedValue17) || !Number.isInteger(computedValue18) || computedValue18 < 0 || computedValue18 > selectedValue7) return this.$message.error(this.$t("comli.invalidConfig")), null;
+      if ("tcp" === normalizedText7) {
+        if (transportRecord.ip = String(getFieldValueValue6.getFieldValue("COMLIIP") || "").trim(), transportRecord.port = handleAction3("COMLIPort"), !this.isValidFinsAddress(transportRecord.ip) || !Number.isInteger(transportRecord.port) || transportRecord.port < 1 || transportRecord.port > 65535) return this.$message.error(this.$t("comli.invalidConfig")), null;
       } else {
-        if (record848.serialPort = String(param839.getFieldValue("COMLISerialPort") || "").trim(), record848.baudRate = handler841("COMLIBaudRate"), record848.dataBits = handler841("COMLIDataBits"), record848.parity = String(param839.getFieldValue("COMLIParity") || "").toLowerCase(), record848.stopBits = String(param839.getFieldValue("COMLIStopBits") || ""), !record848.serialPort || !Number.isInteger(record848.baudRate) || record848.baudRate < 300 || record848.dataBits !== 8 || !["none", "odd", "even"].includes(record848.parity) || !["1", "1.5", "2"].includes(record848.stopBits)) return this.$message.error(this.$t("comli.invalidConfig")), null;
+        if (transportRecord.serialPort = String(getFieldValueValue6.getFieldValue("COMLISerialPort") || "").trim(), transportRecord.baudRate = handleAction3("COMLIBaudRate"), transportRecord.dataBits = handleAction3("COMLIDataBits"), transportRecord.parity = String(getFieldValueValue6.getFieldValue("COMLIParity") || "").toLowerCase(), transportRecord.stopBits = String(getFieldValueValue6.getFieldValue("COMLIStopBits") || ""), !transportRecord.serialPort || !Number.isInteger(transportRecord.baudRate) || transportRecord.baudRate < 300 || transportRecord.dataBits !== 8 || !["none", "odd", "even"].includes(transportRecord.parity) || !["1", "1.5", "2"].includes(transportRecord.stopBits)) return this.$message.error(this.$t("comli.invalidConfig")), null;
       }
       return {
-        comli: record848
+        comli: transportRecord
       };
     },
-    testProtocolConnection: function (param863) {
-      this.DeviceType !== 530 ? this.DeviceType !== 520 ? param863 ? this.testEditFinsConnection() : this.testAddFinsConnection() : param863 ? this.testEditEthernetIPConnection() : this.testAddEthernetIPConnection() : this.TestConnect(param863 ? "edit" : "add");
+    testProtocolConnection: function (valueV) {
+      this.DeviceType !== 530 ? this.DeviceType !== 520 ? valueV ? this.testEditFinsConnection() : this.testAddFinsConnection() : valueV ? this.testEditEthernetIPConnection() : this.testAddEthernetIPConnection() : this.TestConnect(valueV ? "edit" : "add");
     },
     getMonitorTree: function () {
-      var vm865 = this;
+      var componentInstance2 = this;
       this.deviceTreeData = [];
-      module_606.j().then(function (param867) {
-        param867.data.code == 0 && (vm865.deviceTreeData = null == param867.data.list ? [] : param867.data.list);
+      monitorApi.monitorTree().then(function (response2) {
+        response2.data.code == 0 && (componentInstance2.deviceTreeData = null == response2.data.list ? [] : response2.data.list);
       });
     },
-    SelectDevice: function (param869, param870) {
-      var local871 = param870.$options.propsData.dataRef.value;
-      local871.type != 0 ? (this.$message.error(this.$t("dataModel.ZoneListError")), this.selectNodeSid = -6535) : this.selectNodeSid = local871.sid;
+    SelectDevice: function (valueW, $optionsValue) {
+      var fieldValue = $optionsValue.$options.propsData.dataRef.value;
+      fieldValue.type != 0 ? (this.$message.error(this.$t("dataModel.ZoneListError")), this.selectNodeSid = -6535) : this.selectNodeSid = fieldValue.sid;
     },
     deleteAllRecord: function () {
-      var vm875 = this;
+      var componentInstance3 = this;
       this.$confirm({
-        content: vm875.$t("dataModel.deleteConfirm"),
-        okText: vm875.$t("displayModel.ConfirmOk"),
+        content: componentInstance3.$t("dataModel.deleteConfirm"),
+        okText: componentInstance3.$t("displayModel.ConfirmOk"),
         onOk: function () {
-          if (vm875.selectDataTableUuid.length != 0) {
-            var record877 = {
-              uuid: vm875.selectDataTableUuid
+          if (componentInstance3.selectDataTableUuid.length != 0) {
+            var uuidRecord = {
+              uuid: componentInstance3.selectDataTableUuid
             };
-            vm875.$message.loading({
+            componentInstance3.$message.loading({
               content: "Waiting...",
-              loadingKey: local611,
+              loadingKey: textValue,
               duration: 0
             });
-            module_606.g(record877).then(function (param879) {
-              if (vm875.$message.destroy(), param879.data.code == 0) {
-                vm875.$message.success(vm875.$t("dataModel.deleteSuccess"));
-                for (var handler880 = function (param885) {
-                    vm875.tableDataSource = vm875.tableDataSource.filter(function (param887) {
-                      return param887.key !== vm875.selectDataTableUuid[param885];
+            monitorApi.monitorAllDel(uuidRecord).then(function (response3) {
+              if (componentInstance3.$message.destroy(), response3.data.code == 0) {
+                componentInstance3.$message.success(componentInstance3.$t("dataModel.deleteSuccess"));
+                for (var handleAction4 = function (valueX) {
+                    componentInstance3.tableDataSource = componentInstance3.tableDataSource.filter(function (item3) {
+                      return item3.key !== componentInstance3.selectDataTableUuid[valueX];
                     });
-                    vm875.selectedRows = vm875.selectedRows.filter(function (param889) {
-                      return param889.key !== vm875.selectDataTableUuid[param885];
+                    componentInstance3.selectedRows = componentInstance3.selectedRows.filter(function (item4) {
+                      return item4.key !== componentInstance3.selectDataTableUuid[valueX];
                     });
-                  }, local881 = 0; local881 < vm875.selectDataTableUuid.length; local881++) handler880(local881);
-                vm875.$refs.deviceTree.getMonitorTree();
-                vm875.selectDataTableUuid = [];
-              } else vm875.$message.error(vm875.$t("dataModel.deleteFailed"));
+                  }, numericValue12 = 0; numericValue12 < componentInstance3.selectDataTableUuid.length; numericValue12++) handleAction4(numericValue12);
+                componentInstance3.$refs.deviceTree.getMonitorTree();
+                componentInstance3.selectDataTableUuid = [];
+              } else componentInstance3.$message.error(componentInstance3.$t("dataModel.deleteFailed"));
             });
           }
         },
-        cancelText: vm875.$t("displayModel.ConfirmCancel"),
+        cancelText: componentInstance3.$t("displayModel.ConfirmCancel"),
         onCancel: function () {}
       });
     },
-    findDataTableSelectIndex: function (param891) {
-      for (var local892 = 0; local892 < this.selectDataTableUuid.length; local892++) if (this.selectDataTableUuid[local892] == param891) return local892;
+    findDataTableSelectIndex: function (valueY) {
+      for (var numericValue13 = 0; numericValue13 < this.selectDataTableUuid.length; numericValue13++) if (this.selectDataTableUuid[numericValue13] == valueY) return numericValue13;
       return -1;
     },
-    onDataTableSelect: function (param895, param896, param897) {
-      if (param895.nodeType != 0) {
-        if (param896) this.selectDataTableUuid.push(param895.key);else {
-          var local898 = this.findDataTableSelectIndex(param895.key);
-          -1 != local898 && this.selectDataTableUuid.splice(local898, 1);
+    onDataTableSelect: function (record, valueZ, valueAA) {
+      if (record.nodeType != 0) {
+        if (valueZ) this.selectDataTableUuid.push(record.key);else {
+          var findDataTableSelectIndexValue = this.findDataTableSelectIndex(record.key);
+          -1 != findDataTableSelectIndexValue && this.selectDataTableUuid.splice(findDataTableSelectIndexValue, 1);
         }
       }
     },
-    onDataTableSelectAll: function (param903, param904, param905) {
-      if (param903) for (var local906 = 0; local906 < param904.length; local906++) {
-        if (param904[local906].nodeType != 0) -1 == this.findDataTableSelectIndex(param904[local906].key) && this.selectDataTableUuid.push(param904[local906].key);
-      } else for (var local907 = 0; local907 < param905.length; local907++) {
-        var local908 = this.findDataTableSelectIndex(param905[local907].key);
-        -1 != local908 && this.selectDataTableUuid.splice(local908, 1);
+    onDataTableSelectAll: function (valueAB, lengthValue5, lengthValue6) {
+      if (valueAB) for (var numericValue14 = 0; numericValue14 < lengthValue5.length; numericValue14++) {
+        if (lengthValue5[numericValue14].nodeType != 0) -1 == this.findDataTableSelectIndex(lengthValue5[numericValue14].key) && this.selectDataTableUuid.push(lengthValue5[numericValue14].key);
+      } else for (var numericValue15 = 0; numericValue15 < lengthValue6.length; numericValue15++) {
+        var findDataTableSelectIndexValue2 = this.findDataTableSelectIndex(lengthValue6[numericValue15].key);
+        -1 != findDataTableSelectIndexValue2 && this.selectDataTableUuid.splice(findDataTableSelectIndexValue2, 1);
       }
     },
     CopyHandleOk: function () {
-      var vm915 = this,
-        local916 = Number(this.CopyNumber);
-      if (!Number.isInteger(local916) || local916 < 1 || local916 > 100) this.$message.error(this.$t("monitor.nodeCopyNumberRule"));else {
-        var record917 = {
+      var componentInstance4 = this,
+        numericValue16 = Number(this.CopyNumber);
+      if (!Number.isInteger(numericValue16) || numericValue16 < 1 || numericValue16 > 100) this.$message.error(this.$t("monitor.nodeCopyNumberRule"));else {
+        var copyTypeRecord = {
           CopyType: parseInt(this.CopyType),
           CopyUuid: this.CopyUuid,
           CopyDeviceType: parseInt(this.CopyDeviceType),
-          CopyCount: local916
+          CopyCount: numericValue16
         };
-        this.$refs.deviceTree.checkIsEmpty() || null == this.selectNode ? record917.pid = 0 : record917.pid = this.selectNode.value.sid;
+        this.$refs.deviceTree.checkIsEmpty() || null == this.selectNode ? copyTypeRecord.pid = 0 : copyTypeRecord.pid = this.selectNode.value.sid;
         this.$message.loading({
           content: "Waiting...",
-          loadingKey: local611,
+          loadingKey: textValue,
           duration: 0
         });
-        module_606.a(record917).then(function (param921) {
-          param921.data.code == 0 ? (vm915.$refs.deviceTree.getMonitorTree(), vm915.CopyVisible = false, vm915.$message.success(vm915.$t("device.DeviceAddSuccess"))) : param921.data.code == 3001 ? vm915.$message.error(vm915.$t("device.DeviceExist")) : param921.data.code == 3003 ? vm915.$message.error(vm915.$t("device.DeviceAddressExist")) : vm915.$message.error(vm915.$t("device.DeviceAddFailed"));
+        monitorApi.monitorCopy(copyTypeRecord).then(function (response4) {
+          response4.data.code == 0 ? (componentInstance4.$refs.deviceTree.getMonitorTree(), componentInstance4.CopyVisible = false, componentInstance4.$message.success(componentInstance4.$t("device.DeviceAddSuccess"))) : response4.data.code == 3001 ? componentInstance4.$message.error(componentInstance4.$t("device.DeviceExist")) : response4.data.code == 3003 ? componentInstance4.$message.error(componentInstance4.$t("device.DeviceAddressExist")) : componentInstance4.$message.error(componentInstance4.$t("device.DeviceAddFailed"));
           setTimeout(function () {
-            vm915.$message.destroy();
+            componentInstance4.$message.destroy();
           }, 500);
         }).catch(function () {
-          vm915.$message.error(vm915.$t("device.DeviceAddFailed"));
+          componentInstance4.$message.error(componentInstance4.$t("device.DeviceAddFailed"));
           setTimeout(function () {
-            vm915.$message.destroy();
+            componentInstance4.$message.destroy();
           }, 500);
         });
       }
     },
-    isSpec: function (param923) {
-      return /[~!@#$%^&*<>|'-]/gi.test(param923);
+    isSpec: function (valueAC) {
+      return /[~!@#$%^&*<>|'-]/gi.test(valueAC);
     },
-    isValidateTxtNonSpec: function (param925, param926, param927) {
-      if (null != param926 && "" !== param926) {
-        var local928 = param926.charAt(0);
-        this.isSpec(param926) || -1 !== param926.indexOf(" ") || !isNaN(parseFloat(local928)) && isFinite(local928) ? param927(new Error(this.$t("status.noSpecialCharOrSpace"))) : param927();
-      } else param927();
+    isValidateTxtNonSpec: function (valueAD, charAtValue, valueAE) {
+      if (null != charAtValue && "" !== charAtValue) {
+        var charAtValue2 = charAtValue.charAt(0);
+        this.isSpec(charAtValue) || -1 !== charAtValue.indexOf(" ") || !isNaN(parseFloat(charAtValue2)) && isFinite(charAtValue2) ? valueAE(new Error(this.$t("status.noSpecialCharOrSpace"))) : valueAE();
+      } else valueAE();
     },
-    mapReady: function (param933) {
-      var local934 = param933.BMap,
-        local935 = param933.map;
-      this.point = new local934.Point(113.27, 23.13);
-      local935.centerAndZoom(this.point, 12);
-      this.BMap = local934;
-      this.map = local935;
+    mapReady: function (bMapValue) {
+      var bMapValue2 = bMapValue.BMap,
+        mapValue = bMapValue.map;
+      this.point = new bMapValue2.Point(113.27, 23.13);
+      mapValue.centerAndZoom(this.point, 12);
+      this.BMap = bMapValue2;
+      this.map = mapValue;
     },
-    getLocation: function (param939) {
-      this.longitude = param939.point.lng;
-      this.latitude = param939.point.lat;
+    getLocation: function (pointValue) {
+      this.longitude = pointValue.point.lng;
+      this.latitude = pointValue.point.lat;
       this.infoWindowShow = true;
     },
     getBaiduMapPoint: function () {
-      var vm941 = this;
-      new this.BMap.Geocoder().getPoint(this.searchJingwei, function (param943) {
-        param943 && (vm941.map.centerAndZoom(param943, 15), vm941.latitude = param943.lat, vm941.longitude = param943.lng, vm941.infoWindowShow = true);
+      var componentInstance5 = this;
+      new this.BMap.Geocoder().getPoint(this.searchJingwei, function (latValue) {
+        latValue && (componentInstance5.map.centerAndZoom(latValue, 15), componentInstance5.latitude = latValue.lat, componentInstance5.longitude = latValue.lng, componentInstance5.infoWindowShow = true);
       });
     },
     infoWindowClose: function () {
@@ -2362,235 +2352,235 @@ export default {
       this.longitude = "";
       this.infoWindowShow = false;
     },
-    copyFn: function (param945) {
-      var local946 = document.createElement("input");
-      local946.setAttribute("value", param945);
-      document.body.appendChild(local946);
-      local946.select();
+    copyFn: function (valueAF) {
+      var createElementValue = document.createElement("input");
+      createElementValue.setAttribute("value", valueAF);
+      document.body.appendChild(createElementValue);
+      createElementValue.select();
       try {
-        document.execCommand("copy") && (document.body.removeChild(local946), this.$message.success(this.$t("device.CopySuccess")));
-      } catch (local949) {
+        document.execCommand("copy") && (document.body.removeChild(createElementValue), this.$message.success(this.$t("device.CopySuccess")));
+      } catch (localValue2) {
         this.$message.error(this.$t("device.CopyFailed"));
       }
     },
-    RegisterPack: function (param951, param952) {
+    RegisterPack: function (valueAG, valueAH) {
       this.$nextTick(function () {
-        var local955 = "";
-        local955 = param952 == 1 ? this.editForm.getFieldValue("RegisterPack") : this.form.getFieldValue("RegisterPack");
-        this.RegisterPackByte = this.Value2Bytes(local955);
+        var textValue2 = "";
+        textValue2 = valueAH == 1 ? this.editForm.getFieldValue("RegisterPack") : this.form.getFieldValue("RegisterPack");
+        this.RegisterPackByte = this.Value2Bytes(textValue2);
       });
     },
-    Value2Bytes: function (param957) {
-      for (var local958 = param957 = (param957 = parseInt(param957)).toString(16), local959 = (local958 + "").length; local959 < 8; local959 = local958.length) local958 = "0" + local958;
-      local958 = "FF" + local958;
-      local958 += record610.ToModbusCRC16(local958, true);
-      for (var local960 = ""; local958.length >= 2;) {
-        var local961 = local958.substring(0, 2);
-        local958 = local958.substring(2, local958.length);
-        local960 = local960 + local961 + " ";
+    Value2Bytes: function (valueAJ) {
+      for (var currentValue = valueAJ = (valueAJ = parseInt(valueAJ)).toString(16), itemCount4 = (currentValue + "").length; itemCount4 < 8; itemCount4 = currentValue.length) currentValue = "0" + currentValue;
+      currentValue = "FF" + currentValue;
+      currentValue += _auchCRCHiRecord.ToModbusCRC16(currentValue, true);
+      for (var textValue3 = ""; currentValue.length >= 2;) {
+        var substringValue = currentValue.substring(0, 2);
+        currentValue = currentValue.substring(2, currentValue.length);
+        textValue3 = textValue3 + substringValue + " ";
       }
-      return local960;
+      return textValue3;
     },
     getSupportDevice: function () {
-      var vm967 = this;
-      module_606.m().then(function (param969) {
-        vm967.supportDeviceList = param969.data.list;
+      var componentInstance6 = this;
+      monitorApi.supportDevice().then(function (response5) {
+        componentInstance6.supportDeviceList = response5.data.list;
       });
     },
     getConfigurationModel: function () {
       this.configurationModel = [];
-      var vm971 = this;
-      module_608.p({
+      var componentInstance7 = this;
+      displayModelApi.displayModelList({
         DisplayType: 1
-      }).then(function (param973) {
-        var record974 = {};
-        if (null != param973.data.list) {
-          for (var local975 = 0; local975 < param973.data.list.length; local975++) {
-            record974.name = param973.data.list[local975].name;
-            record974.description = param973.data.list[local975].description;
-            record974.uuid = param973.data.list[local975].displayUid;
-            vm971.configurationModel.push(record974);
-            record974 = {};
+      }).then(function (response6) {
+        var resultRecord3 = {};
+        if (null != response6.data.list) {
+          for (var numericValue17 = 0; numericValue17 < response6.data.list.length; numericValue17++) {
+            resultRecord3.name = response6.data.list[numericValue17].name;
+            resultRecord3.description = response6.data.list[numericValue17].description;
+            resultRecord3.uuid = response6.data.list[numericValue17].displayUid;
+            componentInstance7.configurationModel.push(resultRecord3);
+            resultRecord3 = {};
           }
         }
       });
     },
-    GetDisplayPage: function (param979) {
-      var record980 = {
-          muid: param979
+    GetDisplayPage: function (valueAK) {
+      var muidRecord = {
+          muid: valueAK
         },
-        vm981 = this;
-      module_608.q(record980).then(function (param985) {
-        if (vm981.displayPageList = [], param985.data.code == 0) {
-          var local986 = param985.data.layer;
-          if (local986.length > 0) for (var local987 = 0; local987 < local986.length; local987++) {
-            var record988 = {};
-            record988.label = local986[local987].PageName;
-            record988.value = local986[local987].PageId;
-            record988.pageType = local986[local987].PageType;
-            record988.pageModelUuid = local986[local987].modelId;
-            vm981.displayPageList.push(record988);
+        componentInstance8 = this;
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (response7) {
+        if (componentInstance8.displayPageList = [], response7.data.code == 0) {
+          var layerValue = response7.data.layer;
+          if (layerValue.length > 0) for (var numericValue18 = 0; numericValue18 < layerValue.length; numericValue18++) {
+            var resultRecord4 = {};
+            resultRecord4.label = layerValue[numericValue18].PageName;
+            resultRecord4.value = layerValue[numericValue18].PageId;
+            resultRecord4.pageType = layerValue[numericValue18].PageType;
+            resultRecord4.pageModelUuid = layerValue[numericValue18].modelId;
+            componentInstance8.displayPageList.push(resultRecord4);
           }
         }
       });
     },
-    afterVisibleChange: function (param993) {
-      param993 || (this.edit = false);
+    afterVisibleChange: function (valueAL) {
+      valueAL || (this.edit = false);
     },
-    validateIPAddress: function (param995, param996, param997) {
-      var local998 = /^((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})(\.((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})){3}$/,
-        local999 = param996.split(","),
-        local1000 = true;
-      if (local999.length) {
-        for (var local1001 = 0; local1001 < local999.length; local1001++) local998.test(local999[local1001]) == 0 && (local1000 = false);
+    validateIPAddress: function (valueAM, splitValue4, valueAN) {
+      var literalValue = /^((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})(\.((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})){3}$/,
+        derivedList6 = splitValue4.split(","),
+        flagValue = true;
+      if (derivedList6.length) {
+        for (var numericValue19 = 0; numericValue19 < derivedList6.length; numericValue19++) literalValue.test(derivedList6[numericValue19]) == 0 && (flagValue = false);
       }
-      if ("" == param996) return param997(new Error(this.$t("status.inputIpAddress")));
-      local1000 ? param997() : param997(new Error(this.$t("status.inputCorrectIpAddress")));
+      if ("" == splitValue4) return valueAN(new Error(this.$t("status.inputIpAddress")));
+      flagValue ? valueAN() : valueAN(new Error(this.$t("status.inputCorrectIpAddress")));
     },
-    showDrawer: function (param1009) {
+    showDrawer: function (valueAP) {
       this.form.resetFields();
       this.finsTransport = "udp";
       this.finsPLCSeries = "Other";
       this.comliTransport = "serial";
-      this.isDevice = "device" == param1009;
+      this.isDevice = "device" == valueAP;
       this.visible = true;
     },
     onClose: function () {
       this.visible = false;
     },
-    addDeviceOrZone: function (param1011) {
-      var vm1012 = this;
-      param1011.preventDefault();
-      var vm1013 = this;
-      this.form.validateFields(function (param1017) {
-        if (!param1017) {
-          if (null == vm1012.selectNode || vm1012.selectNode.value.type == 1) return void vm1012.$message.error(vm1012.$t("monitor.SelectZoneTips"));
-          var record1018 = {};
-          if (vm1012.isDevice) {
-            if ((record1018 = {
+    addDeviceOrZone: function (event) {
+      var componentInstance9 = this;
+      event.preventDefault();
+      var componentInstance10 = this;
+      this.form.validateFields(function (valueAQ) {
+        if (!valueAQ) {
+          if (null == componentInstance9.selectNode || componentInstance9.selectNode.value.type == 1) return void componentInstance9.$message.error(componentInstance9.$t("monitor.SelectZoneTips"));
+          var resultRecord5 = {};
+          if (componentInstance9.isDevice) {
+            if ((resultRecord5 = {
               type: 1,
-              name: vm1012.form.getFieldValue("name"),
-              longitude: vm1013.longitude.toString(),
-              latitude: vm1013.latitude.toString(),
-              timeout: parseInt(vm1012.form.getFieldValue("timeout")),
-              interval: parseInt(vm1012.form.getFieldValue("interval")),
-              failedTimes: parseInt(vm1012.form.getFieldValue("failedTimes")),
-              muid: vm1012.form.getFieldValue("model"),
-              configUid: vm1012.form.getFieldValue("configurationModel"),
-              PageUUID: vm1012.form.getFieldValue("configurationPageUUID"),
-              deviceType: parseInt(vm1012.form.getFieldValue("DeviceType")),
-              description: vm1012.form.getFieldValue("description"),
-              offlineClear: parseInt(vm1012.form.getFieldValue("offlineClear")),
-              offlineDefaultValue: vm1012.form.getFieldValue("offlineDefaultValue")
-            }).deviceType == 1) record1018.extra = JSON.stringify({
+              name: componentInstance9.form.getFieldValue("name"),
+              longitude: componentInstance10.longitude.toString(),
+              latitude: componentInstance10.latitude.toString(),
+              timeout: parseInt(componentInstance9.form.getFieldValue("timeout")),
+              interval: parseInt(componentInstance9.form.getFieldValue("interval")),
+              failedTimes: parseInt(componentInstance9.form.getFieldValue("failedTimes")),
+              muid: componentInstance9.form.getFieldValue("model"),
+              configUid: componentInstance9.form.getFieldValue("configurationModel"),
+              PageUUID: componentInstance9.form.getFieldValue("configurationPageUUID"),
+              deviceType: parseInt(componentInstance9.form.getFieldValue("DeviceType")),
+              description: componentInstance9.form.getFieldValue("description"),
+              offlineClear: parseInt(componentInstance9.form.getFieldValue("offlineClear")),
+              offlineDefaultValue: componentInstance9.form.getFieldValue("offlineDefaultValue")
+            }).deviceType == 1) resultRecord5.extra = JSON.stringify({
               snmp: {
-                ipaddress: vm1012.form.getFieldValue("agentIpaddress")
+                ipaddress: componentInstance9.form.getFieldValue("agentIpaddress")
               }
             });else {
-              if (record1018.deviceType == 2) {
-                if (void 0 !== vm1012.form.getFieldValue("RegisterPack") && (parseInt(vm1012.form.getFieldValue("RegisterPack")) <= 0 || parseInt(vm1012.form.getFieldValue("RegisterPack")) > 1000000)) return void vm1013.$message.error(vm1013.$t("device.DeviceAddIDError"));
-                record1018.extra = JSON.stringify({
+              if (resultRecord5.deviceType == 2) {
+                if (void 0 !== componentInstance9.form.getFieldValue("RegisterPack") && (parseInt(componentInstance9.form.getFieldValue("RegisterPack")) <= 0 || parseInt(componentInstance9.form.getFieldValue("RegisterPack")) > 1000000)) return void componentInstance10.$message.error(componentInstance10.$t("device.DeviceAddIDError"));
+                resultRecord5.extra = JSON.stringify({
                   modbus: {
-                    IPAddress: vm1012.form.getFieldValue("IPAddress") ? vm1012.form.getFieldValue("IPAddress") : null,
-                    Port: vm1012.form.getFieldValue("Port") ? vm1012.form.getFieldValue("Port") : null,
-                    address: vm1012.form.getFieldValue("DeviceAddress"),
-                    packTime: vm1012.form.getFieldValue("packTime") ? parseInt(vm1012.form.getFieldValue("packTime")) : 100,
-                    RegisterPack: vm1012.form.getFieldValue("RegisterPack") ? parseInt(vm1012.form.getFieldValue("RegisterPack")) : -1
+                    IPAddress: componentInstance9.form.getFieldValue("IPAddress") ? componentInstance9.form.getFieldValue("IPAddress") : null,
+                    Port: componentInstance9.form.getFieldValue("Port") ? componentInstance9.form.getFieldValue("Port") : null,
+                    address: componentInstance9.form.getFieldValue("DeviceAddress"),
+                    packTime: componentInstance9.form.getFieldValue("packTime") ? parseInt(componentInstance9.form.getFieldValue("packTime")) : 100,
+                    RegisterPack: componentInstance9.form.getFieldValue("RegisterPack") ? parseInt(componentInstance9.form.getFieldValue("RegisterPack")) : -1
                   }
                 });
               } else {
-                if (record1018.deviceType == 3) record1018.extra = JSON.stringify({
+                if (resultRecord5.deviceType == 3) resultRecord5.extra = JSON.stringify({
                   OpcuaExtraData: {
-                    endpoint: vm1012.form.getFieldValue("OPCUAEndPoint")
+                    endpoint: componentInstance9.form.getFieldValue("OPCUAEndPoint")
                   }
                 });else {
-                  if (record1018.deviceType == 15) record1018.extra = JSON.stringify({
+                  if (resultRecord5.deviceType == 15) resultRecord5.extra = JSON.stringify({
                     SimS7: {
-                      IpAddress: vm1012.form.getFieldValue("IPAddress"),
-                      Slot: vm1012.form.getFieldValue("Slot"),
-                      Rack: vm1012.form.getFieldValue("Rack"),
-                      packTime: vm1012.form.getFieldValue("packTime") ? parseInt(vm1012.form.getFieldValue("packTime")) : 100
+                      IpAddress: componentInstance9.form.getFieldValue("IPAddress"),
+                      Slot: componentInstance9.form.getFieldValue("Slot"),
+                      Rack: componentInstance9.form.getFieldValue("Rack"),
+                      packTime: componentInstance9.form.getFieldValue("packTime") ? parseInt(componentInstance9.form.getFieldValue("packTime")) : 100
                     }
                   });else {
-                    if (record1018.deviceType == 25) {
-                      var local1019 = vm1012.buildFinsConfig(vm1012.form);
-                      if (!local1019) return;
-                      record1018.timeout = local1019.fins.timeoutMs;
-                      record1018.extra = JSON.stringify(local1019);
+                    if (resultRecord5.deviceType == 25) {
+                      var buildFinsConfigValue = componentInstance9.buildFinsConfig(componentInstance9.form);
+                      if (!buildFinsConfigValue) return;
+                      resultRecord5.timeout = buildFinsConfigValue.fins.timeoutMs;
+                      resultRecord5.extra = JSON.stringify(buildFinsConfigValue);
                     } else {
-                      if (record1018.deviceType == 520) {
-                        var local1020 = vm1012.buildEthernetIPConfig(vm1012.form);
-                        if (!local1020) return;
-                        record1018.timeout = local1020.ethernetip.timeoutMs;
-                        record1018.extra = JSON.stringify(local1020);
+                      if (resultRecord5.deviceType == 520) {
+                        var buildEthernetIPConfigValue = componentInstance9.buildEthernetIPConfig(componentInstance9.form);
+                        if (!buildEthernetIPConfigValue) return;
+                        resultRecord5.timeout = buildEthernetIPConfigValue.ethernetip.timeoutMs;
+                        resultRecord5.extra = JSON.stringify(buildEthernetIPConfigValue);
                       } else {
-                        if (record1018.deviceType == 530) {
-                          var local1021 = vm1012.buildCOMLIConfig(vm1012.form);
-                          if (!local1021) return;
-                          record1018.timeout = local1021.comli.timeoutMs;
-                          record1018.extra = JSON.stringify(local1021);
+                        if (resultRecord5.deviceType == 530) {
+                          var buildCOMLIConfigValue = componentInstance9.buildCOMLIConfig(componentInstance9.form);
+                          if (!buildCOMLIConfigValue) return;
+                          resultRecord5.timeout = buildCOMLIConfigValue.comli.timeoutMs;
+                          resultRecord5.extra = JSON.stringify(buildCOMLIConfigValue);
                         } else {
-                          if (record1018.deviceType == 20) record1018.extra = JSON.stringify({
+                          if (resultRecord5.deviceType == 20) resultRecord5.extra = JSON.stringify({
                             Mqtt: {
-                              ClientID: vm1012.form.getFieldValue("ClientID")
+                              ClientID: componentInstance9.form.getFieldValue("ClientID")
                             }
                           });else {
-                            if (record1018.deviceType == 30) record1018.extra = JSON.stringify({
+                            if (resultRecord5.deviceType == 30) resultRecord5.extra = JSON.stringify({
                               DLT645: {
-                                IPAddress: vm1012.form.getFieldValue("IPAddress") ? vm1012.form.getFieldValue("IPAddress") : null,
-                                Port: vm1012.form.getFieldValue("Port") ? vm1012.form.getFieldValue("Port") : null,
-                                RegisterPack: vm1012.form.getFieldValue("RegisterPack") ? parseInt(vm1012.form.getFieldValue("RegisterPack")) : -1,
-                                ConnectAddress: vm1012.form.getFieldValue("ConnectAddress"),
-                                OperatorCode: vm1012.form.getFieldValue("OperatorCode"),
-                                Password: vm1012.form.getFieldValue("Password"),
-                                BeforeCode: vm1012.form.getFieldValue("BeforeCode"),
-                                packTime: vm1012.form.getFieldValue("packTime") ? parseInt(vm1012.form.getFieldValue("packTime")) : 100
+                                IPAddress: componentInstance9.form.getFieldValue("IPAddress") ? componentInstance9.form.getFieldValue("IPAddress") : null,
+                                Port: componentInstance9.form.getFieldValue("Port") ? componentInstance9.form.getFieldValue("Port") : null,
+                                RegisterPack: componentInstance9.form.getFieldValue("RegisterPack") ? parseInt(componentInstance9.form.getFieldValue("RegisterPack")) : -1,
+                                ConnectAddress: componentInstance9.form.getFieldValue("ConnectAddress"),
+                                OperatorCode: componentInstance9.form.getFieldValue("OperatorCode"),
+                                Password: componentInstance9.form.getFieldValue("Password"),
+                                BeforeCode: componentInstance9.form.getFieldValue("BeforeCode"),
+                                packTime: componentInstance9.form.getFieldValue("packTime") ? parseInt(componentInstance9.form.getFieldValue("packTime")) : 100
                               }
                             });else {
-                              if (record1018.deviceType == 40) record1018.extra = JSON.stringify({
+                              if (resultRecord5.deviceType == 40) resultRecord5.extra = JSON.stringify({
                                 IEC104: {
-                                  IPAddress: vm1012.form.getFieldValue("IPAddress") ? vm1012.form.getFieldValue("IPAddress") : "127.0.0.1",
-                                  Port: vm1012.form.getFieldValue("Port") ? vm1012.form.getFieldValue("Port") : 2404,
-                                  DeviceAddress: vm1012.form.getFieldValue("DeviceAddress") ? vm1012.form.getFieldValue("DeviceAddress") : 1
+                                  IPAddress: componentInstance9.form.getFieldValue("IPAddress") ? componentInstance9.form.getFieldValue("IPAddress") : "127.0.0.1",
+                                  Port: componentInstance9.form.getFieldValue("Port") ? componentInstance9.form.getFieldValue("Port") : 2404,
+                                  DeviceAddress: componentInstance9.form.getFieldValue("DeviceAddress") ? componentInstance9.form.getFieldValue("DeviceAddress") : 1
                                 }
                               });else {
-                                if (record1018.deviceType == 350) record1018.extra = JSON.stringify({
+                                if (resultRecord5.deviceType == 350) resultRecord5.extra = JSON.stringify({
                                   IEC61850: {
-                                    IPAddress: vm1012.form.getFieldValue("IEC61850EndPoint") ? vm1012.form.getFieldValue("IEC61850EndPoint") : "127.0.0.1",
-                                    Port: vm1012.form.getFieldValue("IEC61850Port") ? vm1012.form.getFieldValue("IEC61850Port") : 102
+                                    IPAddress: componentInstance9.form.getFieldValue("IEC61850EndPoint") ? componentInstance9.form.getFieldValue("IEC61850EndPoint") : "127.0.0.1",
+                                    Port: componentInstance9.form.getFieldValue("IEC61850Port") ? componentInstance9.form.getFieldValue("IEC61850Port") : 102
                                   }
                                 });else {
-                                  if (record1018.deviceType == 470) record1018.extra = JSON.stringify({
+                                  if (resultRecord5.deviceType == 470) resultRecord5.extra = JSON.stringify({
                                     HJ212: {
-                                      DeviceSN: vm1012.form.getFieldValue("HJ212DeviceSN") ? vm1012.form.getFieldValue("HJ212DeviceSN") : "",
-                                      PW: vm1012.form.getFieldValue("HJ212PW") ? vm1012.form.getFieldValue("HJ212PW") : ""
+                                      DeviceSN: componentInstance9.form.getFieldValue("HJ212DeviceSN") ? componentInstance9.form.getFieldValue("HJ212DeviceSN") : "",
+                                      PW: componentInstance9.form.getFieldValue("HJ212PW") ? componentInstance9.form.getFieldValue("HJ212PW") : ""
                                     }
                                   });else {
-                                    if (record1018.deviceType == 531) record1018.extra = JSON.stringify({
+                                    if (resultRecord5.deviceType == 531) resultRecord5.extra = JSON.stringify({
                                       SL651: {
-                                        StationCode: vm1012.form.getFieldValue("SL651StationCode") ? vm1012.form.getFieldValue("SL651StationCode") : "",
-                                        Password: vm1012.form.getFieldValue("SL651Password") ? vm1012.form.getFieldValue("SL651Password") : "",
-                                        CenterAddr: vm1012.form.getFieldValue("SL651CenterAddr") ? vm1012.form.getFieldValue("SL651CenterAddr") : 1
+                                        StationCode: componentInstance9.form.getFieldValue("SL651StationCode") ? componentInstance9.form.getFieldValue("SL651StationCode") : "",
+                                        Password: componentInstance9.form.getFieldValue("SL651Password") ? componentInstance9.form.getFieldValue("SL651Password") : "",
+                                        CenterAddr: componentInstance9.form.getFieldValue("SL651CenterAddr") ? componentInstance9.form.getFieldValue("SL651CenterAddr") : 1
                                       }
                                     });else {
-                                      if (record1018.deviceType == 490) record1018.extra = JSON.stringify({
+                                      if (resultRecord5.deviceType == 490) resultRecord5.extra = JSON.stringify({
                                         CJT188: {
-                                          IPAddress: vm1012.form.getFieldValue("IPAddress") ? vm1012.form.getFieldValue("IPAddress") : null,
-                                          Port: vm1012.form.getFieldValue("Port") ? vm1012.form.getFieldValue("Port") : null,
-                                          RegisterPack: vm1012.form.getFieldValue("RegisterPack") ? parseInt(vm1012.form.getFieldValue("RegisterPack")) : -1,
-                                          ConnectAddress: vm1012.form.getFieldValue("ConnectAddress")
+                                          IPAddress: componentInstance9.form.getFieldValue("IPAddress") ? componentInstance9.form.getFieldValue("IPAddress") : null,
+                                          Port: componentInstance9.form.getFieldValue("Port") ? componentInstance9.form.getFieldValue("Port") : null,
+                                          RegisterPack: componentInstance9.form.getFieldValue("RegisterPack") ? parseInt(componentInstance9.form.getFieldValue("RegisterPack")) : -1,
+                                          ConnectAddress: componentInstance9.form.getFieldValue("ConnectAddress")
                                         }
                                       });else {
-                                        if (record1018.deviceType == 500) record1018.extra = JSON.stringify({
+                                        if (resultRecord5.deviceType == 500) resultRecord5.extra = JSON.stringify({
                                           BACnet: {
-                                            IPAddress: vm1012.form.getFieldValue("BACnetIPAddress") ? vm1012.form.getFieldValue("BACnetIPAddress") : "127.0.0.1",
-                                            Port: vm1012.form.getFieldValue("BACnetPort") ? parseInt(vm1012.form.getFieldValue("BACnetPort")) : 48089
+                                            IPAddress: componentInstance9.form.getFieldValue("BACnetIPAddress") ? componentInstance9.form.getFieldValue("BACnetIPAddress") : "127.0.0.1",
+                                            Port: componentInstance9.form.getFieldValue("BACnetPort") ? parseInt(componentInstance9.form.getFieldValue("BACnetPort")) : 48089
                                           }
                                         });else {
-                                          if (record1018.deviceType == 540) {
-                                            if (!String(vm1012.form.getFieldValue("GBDeviceId") || "").trim()) return void vm1012.$message.error(vm1012.$t("SystemParams.GB28181Server.DeviceFromRegisterOnly"));
-                                            record1018.extra = vm1012.buildGB28181Extra(function (param1027) {
-                                              return vm1012.form.getFieldValue(param1027);
+                                          if (resultRecord5.deviceType == 540) {
+                                            if (!String(componentInstance9.form.getFieldValue("GBDeviceId") || "").trim()) return void componentInstance9.$message.error(componentInstance9.$t("SystemParams.GB28181Server.DeviceFromRegisterOnly"));
+                                            resultRecord5.extra = componentInstance9.buildGB28181Extra(function (valueAR) {
+                                              return componentInstance9.form.getFieldValue(valueAR);
                                             });
                                           }
                                         }
@@ -2608,28 +2598,28 @@ export default {
                 }
               }
             }
-          } else vm1012.isDevice == 0 && (record1018 = {
+          } else componentInstance9.isDevice == 0 && (resultRecord5 = {
             type: 0,
-            name: vm1012.form.getFieldValue("name"),
-            description: vm1012.form.getFieldValue("description"),
-            configUid: vm1012.form.getFieldValue("configurationModel"),
-            PageUUID: vm1012.form.getFieldValue("configurationPageUUID")
+            name: componentInstance9.form.getFieldValue("name"),
+            description: componentInstance9.form.getFieldValue("description"),
+            configUid: componentInstance9.form.getFieldValue("configurationModel"),
+            PageUUID: componentInstance9.form.getFieldValue("configurationPageUUID")
           });
-          vm1012.$refs.deviceTree.checkIsEmpty() || null == vm1012.selectNode ? record1018.pid = 0 : record1018.pid = vm1012.selectNode.value.sid;
-          vm1012.$message.loading({
+          componentInstance9.$refs.deviceTree.checkIsEmpty() || null == componentInstance9.selectNode ? resultRecord5.pid = 0 : resultRecord5.pid = componentInstance9.selectNode.value.sid;
+          componentInstance9.$message.loading({
             content: "Waiting...",
-            loadingKey: local611,
+            loadingKey: textValue,
             duration: 0
           });
-          module_606.f(record1018).then(function (param1029) {
-            param1029.data.code == 0 ? (vm1013.$refs.deviceTree.getMonitorTree(), vm1013.getMonitorTree(), vm1013.visible = false, vm1013.$message.success(vm1013.$t("device.DeviceAddSuccess"))) : param1029.data.code == 3001 ? vm1013.$message.error(vm1013.$t("device.DeviceExist")) : param1029.data.code == 3003 ? vm1013.$message.error(vm1013.$t("device.DeviceAddressExist")) : vm1013.$message.error(vm1013.$t("device.DeviceAddFailed"));
+          monitorApi.monitorAdd(resultRecord5).then(function (response8) {
+            response8.data.code == 0 ? (componentInstance10.$refs.deviceTree.getMonitorTree(), componentInstance10.getMonitorTree(), componentInstance10.visible = false, componentInstance10.$message.success(componentInstance10.$t("device.DeviceAddSuccess"))) : response8.data.code == 3001 ? componentInstance10.$message.error(componentInstance10.$t("device.DeviceExist")) : response8.data.code == 3003 ? componentInstance10.$message.error(componentInstance10.$t("device.DeviceAddressExist")) : componentInstance10.$message.error(componentInstance10.$t("device.DeviceAddFailed"));
             setTimeout(function () {
-              vm1013.$message.destroy();
+              componentInstance10.$message.destroy();
             }, 500);
           }).catch(function () {
-            vm1013.$message.error(vm1013.$t("device.DeviceAddFailed"));
+            componentInstance10.$message.error(componentInstance10.$t("device.DeviceAddFailed"));
             setTimeout(function () {
-              vm1013.$message.destroy();
+              componentInstance10.$message.destroy();
             }, 500);
           });
         }
@@ -2647,35 +2637,35 @@ export default {
     testEditEthernetIPConnection: function () {
       this.TestConnect("edit");
     },
-    TestConnect: function (param1031) {
+    TestConnect: function (valueAS) {
       if (!this.isTesting) {
-        var vm1032 = this,
-          record1033 = {
-            deviceType: "add" == param1031 ? parseInt(this.form.getFieldValue("DeviceType")) : parseInt(this.editForm.getFieldValue("DeviceType"))
+        var componentInstance11 = this,
+          deviceTypeRecord = {
+            deviceType: "add" == valueAS ? parseInt(this.form.getFieldValue("DeviceType")) : parseInt(this.editForm.getFieldValue("DeviceType"))
           };
-        if ("add" == param1031) {
-          if (record1033.deviceType == 1) record1033.IP = this.form.getFieldValue("agentIpaddress") ? this.form.getFieldValue("agentIpaddress") : null;else {
-            if (record1033.deviceType == 2) record1033.IP = this.form.getFieldValue("IPAddress") ? this.form.getFieldValue("IPAddress") : null;else {
-              if (record1033.deviceType == 3) record1033.IP = this.form.getFieldValue("OPCUAEndPoint") ? this.form.getFieldValue("OPCUAEndPoint") : null;else {
-                if (record1033.deviceType == 15) record1033.IP = this.form.getFieldValue("IPAddress") ? this.form.getFieldValue("IPAddress") : null;else {
-                  if (record1033.deviceType == 25) {
-                    var local1034 = this.buildFinsConfig(this.form);
-                    if (!local1034) return;
-                    record1033.IP = local1034.fins.ip;
-                    record1033.extra = JSON.stringify(local1034);
+        if ("add" == valueAS) {
+          if (deviceTypeRecord.deviceType == 1) deviceTypeRecord.IP = this.form.getFieldValue("agentIpaddress") ? this.form.getFieldValue("agentIpaddress") : null;else {
+            if (deviceTypeRecord.deviceType == 2) deviceTypeRecord.IP = this.form.getFieldValue("IPAddress") ? this.form.getFieldValue("IPAddress") : null;else {
+              if (deviceTypeRecord.deviceType == 3) deviceTypeRecord.IP = this.form.getFieldValue("OPCUAEndPoint") ? this.form.getFieldValue("OPCUAEndPoint") : null;else {
+                if (deviceTypeRecord.deviceType == 15) deviceTypeRecord.IP = this.form.getFieldValue("IPAddress") ? this.form.getFieldValue("IPAddress") : null;else {
+                  if (deviceTypeRecord.deviceType == 25) {
+                    var buildFinsConfigValue2 = this.buildFinsConfig(this.form);
+                    if (!buildFinsConfigValue2) return;
+                    deviceTypeRecord.IP = buildFinsConfigValue2.fins.ip;
+                    deviceTypeRecord.extra = JSON.stringify(buildFinsConfigValue2);
                   } else {
-                    if (record1033.deviceType == 520) {
-                      var local1035 = this.buildEthernetIPConfig(this.form);
-                      if (!local1035) return;
-                      record1033.IP = local1035.ethernetip.ip;
-                      record1033.extra = JSON.stringify(local1035);
+                    if (deviceTypeRecord.deviceType == 520) {
+                      var buildEthernetIPConfigValue2 = this.buildEthernetIPConfig(this.form);
+                      if (!buildEthernetIPConfigValue2) return;
+                      deviceTypeRecord.IP = buildEthernetIPConfigValue2.ethernetip.ip;
+                      deviceTypeRecord.extra = JSON.stringify(buildEthernetIPConfigValue2);
                     } else {
-                      if (record1033.deviceType == 530) {
-                        var local1036 = this.buildCOMLIConfig(this.form);
-                        if (!local1036) return;
-                        record1033.IP = "tcp" === local1036.comli.transport ? local1036.comli.ip : local1036.comli.serialPort;
-                        record1033.extra = JSON.stringify(local1036);
-                      } else record1033.deviceType == 30 || record1033.deviceType == 40 ? record1033.IP = this.form.getFieldValue("IPAddress") ? this.form.getFieldValue("IPAddress") : null : record1033.deviceType == 350 ? record1033.IP = this.form.getFieldValue("IEC61850EndPoint") ? this.form.getFieldValue("IEC61850EndPoint") : null : record1033.IP = null;
+                      if (deviceTypeRecord.deviceType == 530) {
+                        var buildCOMLIConfigValue2 = this.buildCOMLIConfig(this.form);
+                        if (!buildCOMLIConfigValue2) return;
+                        deviceTypeRecord.IP = "tcp" === buildCOMLIConfigValue2.comli.transport ? buildCOMLIConfigValue2.comli.ip : buildCOMLIConfigValue2.comli.serialPort;
+                        deviceTypeRecord.extra = JSON.stringify(buildCOMLIConfigValue2);
+                      } else deviceTypeRecord.deviceType == 30 || deviceTypeRecord.deviceType == 40 ? deviceTypeRecord.IP = this.form.getFieldValue("IPAddress") ? this.form.getFieldValue("IPAddress") : null : deviceTypeRecord.deviceType == 350 ? deviceTypeRecord.IP = this.form.getFieldValue("IEC61850EndPoint") ? this.form.getFieldValue("IEC61850EndPoint") : null : deviceTypeRecord.IP = null;
                     }
                   }
                 }
@@ -2683,28 +2673,28 @@ export default {
             }
           }
         } else {
-          if (record1033.deviceType == 1) record1033.IP = this.editForm.getFieldValue("agentIpaddress") ? this.editForm.getFieldValue("agentIpaddress") : null;else {
-            if (record1033.deviceType == 2) record1033.IP = this.editForm.getFieldValue("IPAddress") ? this.editForm.getFieldValue("IPAddress") : null;else {
-              if (record1033.deviceType == 3) record1033.IP = this.editForm.getFieldValue("OPCUAEndPoint") ? this.editForm.getFieldValue("OPCUAEndPoint") : null;else {
-                if (record1033.deviceType == 15) record1033.IP = this.editForm.getFieldValue("IPAddress") ? this.editForm.getFieldValue("IPAddress") : null;else {
-                  if (record1033.deviceType == 25) {
-                    var local1037 = this.buildFinsConfig(this.editForm);
-                    if (!local1037) return;
-                    record1033.IP = local1037.fins.ip;
-                    record1033.extra = JSON.stringify(local1037);
+          if (deviceTypeRecord.deviceType == 1) deviceTypeRecord.IP = this.editForm.getFieldValue("agentIpaddress") ? this.editForm.getFieldValue("agentIpaddress") : null;else {
+            if (deviceTypeRecord.deviceType == 2) deviceTypeRecord.IP = this.editForm.getFieldValue("IPAddress") ? this.editForm.getFieldValue("IPAddress") : null;else {
+              if (deviceTypeRecord.deviceType == 3) deviceTypeRecord.IP = this.editForm.getFieldValue("OPCUAEndPoint") ? this.editForm.getFieldValue("OPCUAEndPoint") : null;else {
+                if (deviceTypeRecord.deviceType == 15) deviceTypeRecord.IP = this.editForm.getFieldValue("IPAddress") ? this.editForm.getFieldValue("IPAddress") : null;else {
+                  if (deviceTypeRecord.deviceType == 25) {
+                    var buildFinsConfigValue3 = this.buildFinsConfig(this.editForm);
+                    if (!buildFinsConfigValue3) return;
+                    deviceTypeRecord.IP = buildFinsConfigValue3.fins.ip;
+                    deviceTypeRecord.extra = JSON.stringify(buildFinsConfigValue3);
                   } else {
-                    if (record1033.deviceType == 520) {
-                      var local1038 = this.buildEthernetIPConfig(this.editForm);
-                      if (!local1038) return;
-                      record1033.IP = local1038.ethernetip.ip;
-                      record1033.extra = JSON.stringify(local1038);
+                    if (deviceTypeRecord.deviceType == 520) {
+                      var buildEthernetIPConfigValue3 = this.buildEthernetIPConfig(this.editForm);
+                      if (!buildEthernetIPConfigValue3) return;
+                      deviceTypeRecord.IP = buildEthernetIPConfigValue3.ethernetip.ip;
+                      deviceTypeRecord.extra = JSON.stringify(buildEthernetIPConfigValue3);
                     } else {
-                      if (record1033.deviceType == 530) {
-                        var local1039 = this.buildCOMLIConfig(this.editForm);
-                        if (!local1039) return;
-                        record1033.IP = "tcp" === local1039.comli.transport ? local1039.comli.ip : local1039.comli.serialPort;
-                        record1033.extra = JSON.stringify(local1039);
-                      } else record1033.deviceType == 30 || record1033.deviceType == 40 ? record1033.IP = this.editForm.getFieldValue("IPAddress") ? this.editForm.getFieldValue("IPAddress") : null : record1033.deviceType == 350 ? record1033.IP = this.editForm.getFieldValue("IEC61850EndPoint") ? this.editForm.getFieldValue("IEC61850EndPoint") : null : record1033.IP = null;
+                      if (deviceTypeRecord.deviceType == 530) {
+                        var buildCOMLIConfigValue3 = this.buildCOMLIConfig(this.editForm);
+                        if (!buildCOMLIConfigValue3) return;
+                        deviceTypeRecord.IP = "tcp" === buildCOMLIConfigValue3.comli.transport ? buildCOMLIConfigValue3.comli.ip : buildCOMLIConfigValue3.comli.serialPort;
+                        deviceTypeRecord.extra = JSON.stringify(buildCOMLIConfigValue3);
+                      } else deviceTypeRecord.deviceType == 30 || deviceTypeRecord.deviceType == 40 ? deviceTypeRecord.IP = this.editForm.getFieldValue("IPAddress") ? this.editForm.getFieldValue("IPAddress") : null : deviceTypeRecord.deviceType == 350 ? deviceTypeRecord.IP = this.editForm.getFieldValue("IEC61850EndPoint") ? this.editForm.getFieldValue("IEC61850EndPoint") : null : deviceTypeRecord.IP = null;
                     }
                   }
                 }
@@ -2712,140 +2702,140 @@ export default {
             }
           }
         }
-        "" != record1033.IP && null != record1033.IP ? (this.isTesting = true, module_606.e(record1033).then(function (param1049) {
-          param1049.data.code == 0 ? vm1032.$message.success(vm1032.$t("device.DeviceOnline")) : vm1032.$message.error(vm1032.$t("device.DeviceOffline"));
-          vm1032.isTesting = false;
+        "" != deviceTypeRecord.IP && null != deviceTypeRecord.IP ? (this.isTesting = true, monitorApi.ping(deviceTypeRecord).then(function (response9) {
+          response9.data.code == 0 ? componentInstance11.$message.success(componentInstance11.$t("device.DeviceOnline")) : componentInstance11.$message.error(componentInstance11.$t("device.DeviceOffline"));
+          componentInstance11.isTesting = false;
         }).catch(function () {
-          vm1032.isTesting = false;
-          vm1032.$message.error(vm1032.$t("device.DeviceOffline"));
-        })) : vm1032.$message.error(vm1032.$t("device.DeviceNotIp"));
+          componentInstance11.isTesting = false;
+          componentInstance11.$message.error(componentInstance11.$t("device.DeviceOffline"));
+        })) : componentInstance11.$message.error(componentInstance11.$t("device.DeviceNotIp"));
       }
     },
-    editDeviceOrZone: function (param1051) {
-      var vm1052 = this;
-      param1051.preventDefault();
-      this.editForm.validateFields(function (param1055) {
-        if (!param1055) {
-          var record1056 = {},
-            local1057 = vm1052;
-          if (vm1052.isDevice) {
-            if ((record1056 = {
-              uuid: vm1052.editUuid,
+    editDeviceOrZone: function (eventInfo) {
+      var componentInstance12 = this;
+      eventInfo.preventDefault();
+      this.editForm.validateFields(function (valueAT) {
+        if (!valueAT) {
+          var resultRecord6 = {},
+            localValue3 = componentInstance12;
+          if (componentInstance12.isDevice) {
+            if ((resultRecord6 = {
+              uuid: componentInstance12.editUuid,
               editData: {
                 type: 1,
-                pid: vm1052.selectNodeSid,
-                longitude: local1057.longitude.toString(),
-                latitude: local1057.latitude.toString(),
-                name: vm1052.editForm.getFieldValue("name"),
-                muid: vm1052.editForm.getFieldValue("model"),
-                configUid: vm1052.editForm.getFieldValue("configurationModel") || null,
-                PageUUID: vm1052.editForm.getFieldValue("configurationPageUUID") || null,
-                timeout: parseInt(vm1052.editForm.getFieldValue("timeout")),
-                interval: parseInt(vm1052.editForm.getFieldValue("interval")),
-                failedTimes: parseInt(vm1052.editForm.getFieldValue("failedTimes")),
-                deviceType: parseInt(vm1052.editForm.getFieldValue("DeviceType")),
-                description: vm1052.editForm.getFieldValue("description"),
-                offlineClear: parseInt(vm1052.editForm.getFieldValue("offlineClear")),
-                offlineDefaultValue: vm1052.editForm.getFieldValue("offlineDefaultValue")
+                pid: componentInstance12.selectNodeSid,
+                longitude: localValue3.longitude.toString(),
+                latitude: localValue3.latitude.toString(),
+                name: componentInstance12.editForm.getFieldValue("name"),
+                muid: componentInstance12.editForm.getFieldValue("model"),
+                configUid: componentInstance12.editForm.getFieldValue("configurationModel") || null,
+                PageUUID: componentInstance12.editForm.getFieldValue("configurationPageUUID") || null,
+                timeout: parseInt(componentInstance12.editForm.getFieldValue("timeout")),
+                interval: parseInt(componentInstance12.editForm.getFieldValue("interval")),
+                failedTimes: parseInt(componentInstance12.editForm.getFieldValue("failedTimes")),
+                deviceType: parseInt(componentInstance12.editForm.getFieldValue("DeviceType")),
+                description: componentInstance12.editForm.getFieldValue("description"),
+                offlineClear: parseInt(componentInstance12.editForm.getFieldValue("offlineClear")),
+                offlineDefaultValue: componentInstance12.editForm.getFieldValue("offlineDefaultValue")
               }
-            }).editData.deviceType == 1) record1056.editData.extra = JSON.stringify({
+            }).editData.deviceType == 1) resultRecord6.editData.extra = JSON.stringify({
               snmp: {
-                ipaddress: vm1052.editForm.getFieldValue("agentIpaddress")
+                ipaddress: componentInstance12.editForm.getFieldValue("agentIpaddress")
               }
             });else {
-              if (record1056.editData.deviceType == 2) {
-                if (void 0 !== vm1052.editForm.getFieldValue("RegisterPack") && (parseInt(vm1052.editForm.getFieldValue("RegisterPack")) <= 0 || parseInt(vm1052.editForm.getFieldValue("RegisterPack")) > 1000000)) return void local1057.$message.error(local1057.$t("device.DeviceAddIDError"));
-                record1056.editData.extra = JSON.stringify({
+              if (resultRecord6.editData.deviceType == 2) {
+                if (void 0 !== componentInstance12.editForm.getFieldValue("RegisterPack") && (parseInt(componentInstance12.editForm.getFieldValue("RegisterPack")) <= 0 || parseInt(componentInstance12.editForm.getFieldValue("RegisterPack")) > 1000000)) return void localValue3.$message.error(localValue3.$t("device.DeviceAddIDError"));
+                resultRecord6.editData.extra = JSON.stringify({
                   modbus: {
-                    IPAddress: vm1052.editForm.getFieldValue("IPAddress") ? vm1052.editForm.getFieldValue("IPAddress") : null,
-                    Port: vm1052.editForm.getFieldValue("Port") ? vm1052.editForm.getFieldValue("Port") : null,
-                    address: vm1052.editForm.getFieldValue("DeviceAddress"),
-                    packTime: vm1052.editForm.getFieldValue("packTime") ? parseInt(vm1052.editForm.getFieldValue("packTime")) : 100,
-                    RegisterPack: vm1052.editForm.getFieldValue("RegisterPack") ? parseInt(vm1052.editForm.getFieldValue("RegisterPack")) : -1
+                    IPAddress: componentInstance12.editForm.getFieldValue("IPAddress") ? componentInstance12.editForm.getFieldValue("IPAddress") : null,
+                    Port: componentInstance12.editForm.getFieldValue("Port") ? componentInstance12.editForm.getFieldValue("Port") : null,
+                    address: componentInstance12.editForm.getFieldValue("DeviceAddress"),
+                    packTime: componentInstance12.editForm.getFieldValue("packTime") ? parseInt(componentInstance12.editForm.getFieldValue("packTime")) : 100,
+                    RegisterPack: componentInstance12.editForm.getFieldValue("RegisterPack") ? parseInt(componentInstance12.editForm.getFieldValue("RegisterPack")) : -1
                   }
                 });
               } else {
-                if (record1056.editData.deviceType == 3) record1056.editData.extra = JSON.stringify({
+                if (resultRecord6.editData.deviceType == 3) resultRecord6.editData.extra = JSON.stringify({
                   OpcuaExtraData: {
-                    endpoint: vm1052.editForm.getFieldValue("OPCUAEndPoint")
+                    endpoint: componentInstance12.editForm.getFieldValue("OPCUAEndPoint")
                   }
                 });else {
-                  if (record1056.editData.deviceType == 15) record1056.editData.extra = JSON.stringify({
+                  if (resultRecord6.editData.deviceType == 15) resultRecord6.editData.extra = JSON.stringify({
                     SimS7: {
-                      IpAddress: vm1052.editForm.getFieldValue("IPAddress"),
-                      Slot: vm1052.editForm.getFieldValue("Slot"),
-                      Rack: vm1052.editForm.getFieldValue("Rack"),
-                      packTime: vm1052.editForm.getFieldValue("packTime") ? parseInt(vm1052.editForm.getFieldValue("packTime")) : 100
+                      IpAddress: componentInstance12.editForm.getFieldValue("IPAddress"),
+                      Slot: componentInstance12.editForm.getFieldValue("Slot"),
+                      Rack: componentInstance12.editForm.getFieldValue("Rack"),
+                      packTime: componentInstance12.editForm.getFieldValue("packTime") ? parseInt(componentInstance12.editForm.getFieldValue("packTime")) : 100
                     }
                   });else {
-                    if (record1056.editData.deviceType == 25) {
-                      var local1058 = vm1052.buildFinsConfig(vm1052.editForm);
-                      if (!local1058) return;
-                      record1056.editData.timeout = local1058.fins.timeoutMs;
-                      record1056.editData.extra = JSON.stringify(local1058);
+                    if (resultRecord6.editData.deviceType == 25) {
+                      var buildFinsConfigValue4 = componentInstance12.buildFinsConfig(componentInstance12.editForm);
+                      if (!buildFinsConfigValue4) return;
+                      resultRecord6.editData.timeout = buildFinsConfigValue4.fins.timeoutMs;
+                      resultRecord6.editData.extra = JSON.stringify(buildFinsConfigValue4);
                     } else {
-                      if (record1056.editData.deviceType == 520) {
-                        var local1059 = vm1052.buildEthernetIPConfig(vm1052.editForm);
-                        if (!local1059) return;
-                        record1056.editData.timeout = local1059.ethernetip.timeoutMs;
-                        record1056.editData.extra = JSON.stringify(local1059);
+                      if (resultRecord6.editData.deviceType == 520) {
+                        var buildEthernetIPConfigValue4 = componentInstance12.buildEthernetIPConfig(componentInstance12.editForm);
+                        if (!buildEthernetIPConfigValue4) return;
+                        resultRecord6.editData.timeout = buildEthernetIPConfigValue4.ethernetip.timeoutMs;
+                        resultRecord6.editData.extra = JSON.stringify(buildEthernetIPConfigValue4);
                       } else {
-                        if (record1056.editData.deviceType == 530) {
-                          var local1060 = vm1052.buildCOMLIConfig(vm1052.editForm);
-                          if (!local1060) return;
-                          record1056.editData.timeout = local1060.comli.timeoutMs;
-                          record1056.editData.extra = JSON.stringify(local1060);
-                        } else record1056.editData.deviceType == 20 ? record1056.editData.extra = JSON.stringify({
+                        if (resultRecord6.editData.deviceType == 530) {
+                          var buildCOMLIConfigValue4 = componentInstance12.buildCOMLIConfig(componentInstance12.editForm);
+                          if (!buildCOMLIConfigValue4) return;
+                          resultRecord6.editData.timeout = buildCOMLIConfigValue4.comli.timeoutMs;
+                          resultRecord6.editData.extra = JSON.stringify(buildCOMLIConfigValue4);
+                        } else resultRecord6.editData.deviceType == 20 ? resultRecord6.editData.extra = JSON.stringify({
                           Mqtt: {
-                            ClientID: vm1052.editForm.getFieldValue("ClientID")
+                            ClientID: componentInstance12.editForm.getFieldValue("ClientID")
                           }
-                        }) : record1056.editData.deviceType == 30 ? record1056.editData.extra = JSON.stringify({
+                        }) : resultRecord6.editData.deviceType == 30 ? resultRecord6.editData.extra = JSON.stringify({
                           DLT645: {
-                            IPAddress: vm1052.editForm.getFieldValue("IPAddress") ? vm1052.editForm.getFieldValue("IPAddress") : null,
-                            Port: vm1052.editForm.getFieldValue("Port") ? vm1052.editForm.getFieldValue("Port") : null,
-                            RegisterPack: vm1052.editForm.getFieldValue("RegisterPack") ? parseInt(vm1052.editForm.getFieldValue("RegisterPack")) : -1,
-                            ConnectAddress: vm1052.editForm.getFieldValue("ConnectAddress"),
-                            OperatorCode: vm1052.editForm.getFieldValue("OperatorCode"),
-                            Password: vm1052.editForm.getFieldValue("Password"),
-                            BeforeCode: vm1052.editForm.getFieldValue("BeforeCode"),
-                            packTime: vm1052.editForm.getFieldValue("packTime") ? parseInt(vm1052.editForm.getFieldValue("packTime")) : 100
+                            IPAddress: componentInstance12.editForm.getFieldValue("IPAddress") ? componentInstance12.editForm.getFieldValue("IPAddress") : null,
+                            Port: componentInstance12.editForm.getFieldValue("Port") ? componentInstance12.editForm.getFieldValue("Port") : null,
+                            RegisterPack: componentInstance12.editForm.getFieldValue("RegisterPack") ? parseInt(componentInstance12.editForm.getFieldValue("RegisterPack")) : -1,
+                            ConnectAddress: componentInstance12.editForm.getFieldValue("ConnectAddress"),
+                            OperatorCode: componentInstance12.editForm.getFieldValue("OperatorCode"),
+                            Password: componentInstance12.editForm.getFieldValue("Password"),
+                            BeforeCode: componentInstance12.editForm.getFieldValue("BeforeCode"),
+                            packTime: componentInstance12.editForm.getFieldValue("packTime") ? parseInt(componentInstance12.editForm.getFieldValue("packTime")) : 100
                           }
-                        }) : record1056.editData.deviceType == 40 ? record1056.editData.extra = JSON.stringify({
+                        }) : resultRecord6.editData.deviceType == 40 ? resultRecord6.editData.extra = JSON.stringify({
                           IEC104: {
-                            IPAddress: vm1052.editForm.getFieldValue("IPAddress") ? vm1052.editForm.getFieldValue("IPAddress") : null,
-                            Port: vm1052.editForm.getFieldValue("Port") ? vm1052.editForm.getFieldValue("Port") : null,
-                            DeviceAddress: vm1052.editForm.getFieldValue("DeviceAddress") ? vm1052.editForm.getFieldValue("DeviceAddress") : 1
+                            IPAddress: componentInstance12.editForm.getFieldValue("IPAddress") ? componentInstance12.editForm.getFieldValue("IPAddress") : null,
+                            Port: componentInstance12.editForm.getFieldValue("Port") ? componentInstance12.editForm.getFieldValue("Port") : null,
+                            DeviceAddress: componentInstance12.editForm.getFieldValue("DeviceAddress") ? componentInstance12.editForm.getFieldValue("DeviceAddress") : 1
                           }
-                        }) : record1056.editData.deviceType == 350 ? record1056.editData.extra = JSON.stringify({
+                        }) : resultRecord6.editData.deviceType == 350 ? resultRecord6.editData.extra = JSON.stringify({
                           IEC61850: {
-                            IPAddress: vm1052.editForm.getFieldValue("IEC61850EndPoint") ? vm1052.editForm.getFieldValue("IEC61850EndPoint") : "127.0.0.1",
-                            Port: vm1052.editForm.getFieldValue("IEC61850Port") ? vm1052.editForm.getFieldValue("IEC61850Port") : 102
+                            IPAddress: componentInstance12.editForm.getFieldValue("IEC61850EndPoint") ? componentInstance12.editForm.getFieldValue("IEC61850EndPoint") : "127.0.0.1",
+                            Port: componentInstance12.editForm.getFieldValue("IEC61850Port") ? componentInstance12.editForm.getFieldValue("IEC61850Port") : 102
                           }
-                        }) : record1056.editData.deviceType == 470 ? record1056.editData.extra = JSON.stringify({
+                        }) : resultRecord6.editData.deviceType == 470 ? resultRecord6.editData.extra = JSON.stringify({
                           HJ212: {
-                            DeviceSN: vm1052.editForm.getFieldValue("HJ212DeviceSN") ? vm1052.editForm.getFieldValue("HJ212DeviceSN") : "",
-                            PW: vm1052.editForm.getFieldValue("HJ212PW") ? vm1052.editForm.getFieldValue("HJ212PW") : ""
+                            DeviceSN: componentInstance12.editForm.getFieldValue("HJ212DeviceSN") ? componentInstance12.editForm.getFieldValue("HJ212DeviceSN") : "",
+                            PW: componentInstance12.editForm.getFieldValue("HJ212PW") ? componentInstance12.editForm.getFieldValue("HJ212PW") : ""
                           }
-                        }) : record1056.editData.deviceType == 531 ? record1056.editData.extra = JSON.stringify({
+                        }) : resultRecord6.editData.deviceType == 531 ? resultRecord6.editData.extra = JSON.stringify({
                           SL651: {
-                            StationCode: vm1052.editForm.getFieldValue("SL651StationCode") ? vm1052.editForm.getFieldValue("SL651StationCode") : "",
-                            Password: vm1052.editForm.getFieldValue("SL651Password") ? vm1052.editForm.getFieldValue("SL651Password") : "",
-                            CenterAddr: vm1052.editForm.getFieldValue("SL651CenterAddr") ? vm1052.editForm.getFieldValue("SL651CenterAddr") : 1
+                            StationCode: componentInstance12.editForm.getFieldValue("SL651StationCode") ? componentInstance12.editForm.getFieldValue("SL651StationCode") : "",
+                            Password: componentInstance12.editForm.getFieldValue("SL651Password") ? componentInstance12.editForm.getFieldValue("SL651Password") : "",
+                            CenterAddr: componentInstance12.editForm.getFieldValue("SL651CenterAddr") ? componentInstance12.editForm.getFieldValue("SL651CenterAddr") : 1
                           }
-                        }) : record1056.editData.deviceType == 490 ? record1056.editData.extra = JSON.stringify({
+                        }) : resultRecord6.editData.deviceType == 490 ? resultRecord6.editData.extra = JSON.stringify({
                           CJT188: {
-                            IPAddress: vm1052.editForm.getFieldValue("IPAddress") ? vm1052.editForm.getFieldValue("IPAddress") : null,
-                            Port: vm1052.editForm.getFieldValue("Port") ? vm1052.editForm.getFieldValue("Port") : null,
-                            RegisterPack: vm1052.editForm.getFieldValue("RegisterPack") ? parseInt(vm1052.editForm.getFieldValue("RegisterPack")) : -1,
-                            ConnectAddress: vm1052.editForm.getFieldValue("ConnectAddress")
+                            IPAddress: componentInstance12.editForm.getFieldValue("IPAddress") ? componentInstance12.editForm.getFieldValue("IPAddress") : null,
+                            Port: componentInstance12.editForm.getFieldValue("Port") ? componentInstance12.editForm.getFieldValue("Port") : null,
+                            RegisterPack: componentInstance12.editForm.getFieldValue("RegisterPack") ? parseInt(componentInstance12.editForm.getFieldValue("RegisterPack")) : -1,
+                            ConnectAddress: componentInstance12.editForm.getFieldValue("ConnectAddress")
                           }
-                        }) : record1056.editData.deviceType == 500 ? record1056.editData.extra = JSON.stringify({
+                        }) : resultRecord6.editData.deviceType == 500 ? resultRecord6.editData.extra = JSON.stringify({
                           BACnet: {
-                            IPAddress: vm1052.editForm.getFieldValue("BACnetIPAddress") ? vm1052.editForm.getFieldValue("BACnetIPAddress") : "127.0.0.1",
-                            Port: vm1052.editForm.getFieldValue("BACnetPort") ? parseInt(vm1052.editForm.getFieldValue("BACnetPort")) : 48089
+                            IPAddress: componentInstance12.editForm.getFieldValue("BACnetIPAddress") ? componentInstance12.editForm.getFieldValue("BACnetIPAddress") : "127.0.0.1",
+                            Port: componentInstance12.editForm.getFieldValue("BACnetPort") ? parseInt(componentInstance12.editForm.getFieldValue("BACnetPort")) : 48089
                           }
-                        }) : record1056.editData.deviceType == 540 && (record1056.editData.extra = vm1052.buildGB28181Extra(function (param1067) {
-                          return vm1052.editForm.getFieldValue(param1067);
+                        }) : resultRecord6.editData.deviceType == 540 && (resultRecord6.editData.extra = componentInstance12.buildGB28181Extra(function (valueAU) {
+                          return componentInstance12.editForm.getFieldValue(valueAU);
                         }));
                       }
                     }
@@ -2853,240 +2843,240 @@ export default {
                 }
               }
             }
-          } else record1056 = {
-            uuid: vm1052.editUuid,
+          } else resultRecord6 = {
+            uuid: componentInstance12.editUuid,
             editData: {
               type: 0,
-              name: vm1052.editForm.getFieldValue("name"),
-              description: vm1052.editForm.getFieldValue("description"),
-              configUid: vm1052.editForm.getFieldValue("configurationModel") || null,
-              PageUUID: vm1052.editForm.getFieldValue("configurationPageUUID") || null
+              name: componentInstance12.editForm.getFieldValue("name"),
+              description: componentInstance12.editForm.getFieldValue("description"),
+              configUid: componentInstance12.editForm.getFieldValue("configurationModel") || null,
+              PageUUID: componentInstance12.editForm.getFieldValue("configurationPageUUID") || null
             }
           };
-          vm1052.$message.loading({
+          componentInstance12.$message.loading({
             content: "Waiting...",
-            loadingKey: local611,
+            loadingKey: textValue,
             duration: 0
           });
-          module_606.i(record1056).then(function (param1069) {
-            local1057.$message.destroy();
-            param1069.data.code == 0 ? (local1057.$refs.deviceTree.getMonitorTree(), local1057.getMonitorTree(), local1057.visible = false, local1057.$message.success(local1057.$t("monitor.EditSuccess"))) : local1057.$message.error(local1057.$t("monitor.EditFailed"));
+          monitorApi.monitorEdit(resultRecord6).then(function (response10) {
+            localValue3.$message.destroy();
+            response10.data.code == 0 ? (localValue3.$refs.deviceTree.getMonitorTree(), localValue3.getMonitorTree(), localValue3.visible = false, localValue3.$message.success(localValue3.$t("monitor.EditSuccess"))) : localValue3.$message.error(localValue3.$t("monitor.EditFailed"));
             setTimeout(function () {
-              local1057.$message.destroy();
+              localValue3.$message.destroy();
             }, 1000);
           });
         }
       });
     },
-    onSelect: function (param1071) {
-      var local1072 = param1071.info;
-      this.selectNode = local1072;
-      this.selectNode.value.type == 1 ? (this.isDevice = true, this.goToEdit(this.selectNode.value)) : (this.editIsDevice = false, this.isDevice = false, this.selectKey = param1071.key, this.tableDataSource = param1071.tableList);
+    onSelect: function (recordData) {
+      var infoValue = recordData.info;
+      this.selectNode = infoValue;
+      this.selectNode.value.type == 1 ? (this.isDevice = true, this.goToEdit(this.selectNode.value)) : (this.editIsDevice = false, this.isDevice = false, this.selectKey = recordData.key, this.tableDataSource = recordData.tableList);
     },
     getModelList: function () {
-      var vm1075 = this;
+      var componentInstance13 = this;
       this.modelList = [];
-      var local1076 = Number(this.DeviceType),
-        record1077 = {
-          type: local1076
+      var numericValue20 = Number(this.DeviceType),
+        entityRecord = {
+          type: numericValue20
         };
-      (local1076 === 25 ? module_602.i({}) : local1076 === 520 ? module_603.h({}) : local1076 === 530 ? module_604.h({}) : local1076 === 531 ? module_605.h({}) : module_601.j(record1077)).then(function (param1081) {
-        var record1082 = {};
-        if (null != param1081.data.list) {
-          for (var local1083 = 0; local1083 < param1081.data.list.length; local1083++) {
-            record1082.uuid = param1081.data.list[local1083].uuid;
-            record1082.modelName = param1081.data.list[local1083].name;
-            record1082.modbusConnectType = param1081.data.list[local1083].modbusConnectType;
-            record1082.DLT645ConnectType = param1081.data.list[local1083].DLT645ConnectType;
-            record1082.CJT188ConnectType = param1081.data.list[local1083].CJT188ConnectType;
-            vm1075.modelList.push(record1082);
-            record1082 = {};
+      (numericValue20 === 25 ? finsApi.getFinsModelList({}) : numericValue20 === 520 ? ethernetIpApi.getEthernetIPModelList({}) : numericValue20 === 530 ? comliApi.getCOMLIModelList({}) : numericValue20 === 531 ? sl651Api.getSL651ModelList({}) : snmpApi.snmpmodellist(entityRecord)).then(function (response11) {
+        var resultRecord7 = {};
+        if (null != response11.data.list) {
+          for (var numericValue21 = 0; numericValue21 < response11.data.list.length; numericValue21++) {
+            resultRecord7.uuid = response11.data.list[numericValue21].uuid;
+            resultRecord7.modelName = response11.data.list[numericValue21].name;
+            resultRecord7.modbusConnectType = response11.data.list[numericValue21].modbusConnectType;
+            resultRecord7.DLT645ConnectType = response11.data.list[numericValue21].DLT645ConnectType;
+            resultRecord7.CJT188ConnectType = response11.data.list[numericValue21].CJT188ConnectType;
+            componentInstance13.modelList.push(resultRecord7);
+            resultRecord7 = {};
           }
         }
       }).catch(function () {
-        vm1075.modelList = [];
+        componentInstance13.modelList = [];
       });
     },
-    goToEdit: function (param1087) {
-      if (this.editForm.resetFields(), this.editFinsTransport = "udp", this.editFinsPLCSeries = "Other", this.editComliTransport = "serial", this.editUuid = param1087.uuid, this.editType = param1087.type, this.editIsDevice = true, this.selectNodeKey = param1087.uuid, this.selectNodeSid = param1087.pid, "" != param1087.configUid && this.GetDisplayPage(param1087.configUid), param1087.type == 1) {
+    goToEdit: function (recordItem) {
+      if (this.editForm.resetFields(), this.editFinsTransport = "udp", this.editFinsPLCSeries = "Other", this.editComliTransport = "serial", this.editUuid = recordItem.uuid, this.editType = recordItem.type, this.editIsDevice = true, this.selectNodeKey = recordItem.uuid, this.selectNodeSid = recordItem.pid, "" != recordItem.configUid && this.GetDisplayPage(recordItem.configUid), recordItem.type == 1) {
         this.isDevice = true;
-        var vm1088 = this;
-        this.DeviceType = param1087.deviceType;
-        var record1089 = {};
+        var componentInstance14 = this;
+        this.DeviceType = recordItem.deviceType;
+        var resultRecord8 = {};
         try {
-          record1089 = JSON.parse(param1087.extra);
-        } catch (local1095) {
-          record1089 = {};
+          resultRecord8 = JSON.parse(recordItem.extra);
+        } catch (localValue4) {
+          resultRecord8 = {};
         }
-        record1089 && "object" === module_600.a(record1089) && !Array.isArray(record1089) || (record1089 = {});
-        vm1088.longitude = param1087.longitude;
-        vm1088.latitude = param1087.latitude;
+        resultRecord8 && "object" === typeofValue(resultRecord8) && !Array.isArray(resultRecord8) || (resultRecord8 = {});
+        componentInstance14.longitude = recordItem.longitude;
+        componentInstance14.latitude = recordItem.latitude;
         this.getModelList();
         this.$message.loading(this.$t("monitor.loading"), 0.5);
         setTimeout(function () {
-          if (vm1088.editForm.setFieldsValue({
-            name: param1087.name,
-            DeviceType: param1087.deviceType,
-            model: param1087.muid,
-            configurationModel: param1087.configUid,
-            configurationPageUUID: param1087.PageUUID,
-            description: param1087.description,
-            timeout: param1087.timeout.toString(),
-            interval: param1087.interval.toString(),
-            failedTimes: param1087.failedTimes.toString(),
-            offlineClear: param1087.offlineClear.toString(),
-            offlineDefaultValue: param1087.offlineDefaultValue
-          }), param1087.deviceType == 1) vm1088.editForm.setFieldsValue({
-            agentIpaddress: record1089.snmp.ipaddress
+          if (componentInstance14.editForm.setFieldsValue({
+            name: recordItem.name,
+            DeviceType: recordItem.deviceType,
+            model: recordItem.muid,
+            configurationModel: recordItem.configUid,
+            configurationPageUUID: recordItem.PageUUID,
+            description: recordItem.description,
+            timeout: recordItem.timeout.toString(),
+            interval: recordItem.interval.toString(),
+            failedTimes: recordItem.failedTimes.toString(),
+            offlineClear: recordItem.offlineClear.toString(),
+            offlineDefaultValue: recordItem.offlineDefaultValue
+          }), recordItem.deviceType == 1) componentInstance14.editForm.setFieldsValue({
+            agentIpaddress: resultRecord8.snmp.ipaddress
           });else {
-            if (param1087.deviceType == 2) {
-              vm1088.editForm.setFieldsValue({
-                DeviceAddress: record1089.modbus.address,
-                packTime: record1089.modbus.packTime ? record1089.modbus.packTime : 100
+            if (recordItem.deviceType == 2) {
+              componentInstance14.editForm.setFieldsValue({
+                DeviceAddress: resultRecord8.modbus.address,
+                packTime: resultRecord8.modbus.packTime ? resultRecord8.modbus.packTime : 100
               });
-              void 0 !== record1089.modbus.RegisterPack && -1 != record1089.modbus.RegisterPack ? (vm1088.modbusConnectType = "TCPServer", vm1088.$nextTick(function () {
-                vm1088.RegisterPackByte = vm1088.Value2Bytes(record1089.modbus.RegisterPack);
-                vm1088.editForm.setFieldsValue({
-                  RegisterPack: record1089.modbus.RegisterPack
+              void 0 !== resultRecord8.modbus.RegisterPack && -1 != resultRecord8.modbus.RegisterPack ? (componentInstance14.modbusConnectType = "TCPServer", componentInstance14.$nextTick(function () {
+                componentInstance14.RegisterPackByte = componentInstance14.Value2Bytes(resultRecord8.modbus.RegisterPack);
+                componentInstance14.editForm.setFieldsValue({
+                  RegisterPack: resultRecord8.modbus.RegisterPack
                 });
-              })) : null != record1089.modbus.IPAddress && null != record1089.modbus.Port ? (vm1088.modbusConnectType = "TCPClient", vm1088.$nextTick(function () {
-                vm1088.editForm.setFieldsValue({
-                  IPAddress: record1089.modbus.IPAddress,
-                  Port: record1089.modbus.Port
+              })) : null != resultRecord8.modbus.IPAddress && null != resultRecord8.modbus.Port ? (componentInstance14.modbusConnectType = "TCPClient", componentInstance14.$nextTick(function () {
+                componentInstance14.editForm.setFieldsValue({
+                  IPAddress: resultRecord8.modbus.IPAddress,
+                  Port: resultRecord8.modbus.Port
                 });
-              })) : vm1088.modbusConnectType = "";
+              })) : componentInstance14.modbusConnectType = "";
             } else {
-              if (param1087.deviceType == 3) vm1088.editForm.setFieldsValue({
-                OPCUAEndPoint: record1089.OpcuaExtraData.endpoint
+              if (recordItem.deviceType == 3) componentInstance14.editForm.setFieldsValue({
+                OPCUAEndPoint: resultRecord8.OpcuaExtraData.endpoint
               });else {
-                if (param1087.deviceType == 5) vm1088.editForm.setFieldsValue({
-                  DeviceFlag: param1087.uuid
+                if (recordItem.deviceType == 5) componentInstance14.editForm.setFieldsValue({
+                  DeviceFlag: recordItem.uuid
                 });else {
-                  if (param1087.deviceType == 15) vm1088.editForm.setFieldsValue({
-                    IPAddress: record1089.SimS7.IpAddress,
-                    Slot: record1089.SimS7.Slot,
-                    Rack: record1089.SimS7.Rack,
-                    packTime: record1089.SimS7.packTime ? record1089.SimS7.packTime : 100
+                  if (recordItem.deviceType == 15) componentInstance14.editForm.setFieldsValue({
+                    IPAddress: resultRecord8.SimS7.IpAddress,
+                    Slot: resultRecord8.SimS7.Slot,
+                    Rack: resultRecord8.SimS7.Rack,
+                    packTime: resultRecord8.SimS7.packTime ? resultRecord8.SimS7.packTime : 100
                   });else {
-                    if (param1087.deviceType == 25) {
-                      var local1097 = record1089.fins && "object" === module_600.a(record1089.fins) && !Array.isArray(record1089.fins) ? record1089.fins : {};
-                      vm1088.editFinsTransport = "tcp" === String(local1097.transport || "").trim().toLowerCase() ? "tcp" : "udp";
-                      vm1088.editFinsPLCSeries = "CP1" === String(local1097.plcSeries || "").trim().toUpperCase() ? "CP1" : "Other";
-                      var local1098 = "CP1" === vm1088.editFinsPLCSeries ? 499 : 999,
-                        local1099 = "CP1" === vm1088.editFinsPLCSeries ? 496 : 996,
-                        record1100 = {
-                          FinsTransport: vm1088.editFinsTransport,
-                          FinsIP: String(local1097.ip || "").trim(),
-                          FinsPort: vm1088.finsIntegerOrDefault(local1097.port, 9600, 1, 65535),
-                          FinsTimeout: vm1088.finsIntegerOrDefault(local1097.timeoutMs, 1000, 100, 60000),
-                          FinsRetry: vm1088.finsIntegerOrDefault(local1097.retry, 2, 0, 10),
-                          FinsPLCSeries: vm1088.editFinsPLCSeries,
-                          FinsMaxReadWords: vm1088.finsIntegerOrDefault(local1097.maxReadWords, local1098, 1, local1098),
-                          FinsMaxWriteWords: vm1088.finsIntegerOrDefault(local1097.maxWriteWords, local1099, 1, local1099)
+                    if (recordItem.deviceType == 25) {
+                      var selectedValue8 = resultRecord8.fins && "object" === typeofValue(resultRecord8.fins) && !Array.isArray(resultRecord8.fins) ? resultRecord8.fins : {};
+                      componentInstance14.editFinsTransport = "tcp" === String(selectedValue8.transport || "").trim().toLowerCase() ? "tcp" : "udp";
+                      componentInstance14.editFinsPLCSeries = "CP1" === String(selectedValue8.plcSeries || "").trim().toUpperCase() ? "CP1" : "Other";
+                      var selectedValue9 = "CP1" === componentInstance14.editFinsPLCSeries ? 499 : 999,
+                        selectedValue10 = "CP1" === componentInstance14.editFinsPLCSeries ? 496 : 996,
+                        finsTransportRecord = {
+                          FinsTransport: componentInstance14.editFinsTransport,
+                          FinsIP: String(selectedValue8.ip || "").trim(),
+                          FinsPort: componentInstance14.finsIntegerOrDefault(selectedValue8.port, 9600, 1, 65535),
+                          FinsTimeout: componentInstance14.finsIntegerOrDefault(selectedValue8.timeoutMs, 1000, 100, 60000),
+                          FinsRetry: componentInstance14.finsIntegerOrDefault(selectedValue8.retry, 2, 0, 10),
+                          FinsPLCSeries: componentInstance14.editFinsPLCSeries,
+                          FinsMaxReadWords: componentInstance14.finsIntegerOrDefault(selectedValue8.maxReadWords, selectedValue9, 1, selectedValue9),
+                          FinsMaxWriteWords: componentInstance14.finsIntegerOrDefault(selectedValue8.maxWriteWords, selectedValue10, 1, selectedValue10)
                         };
-                      vm1088.$nextTick(function () {
-                        return vm1088.editForm.setFieldsValue(record1100);
+                      componentInstance14.$nextTick(function () {
+                        return componentInstance14.editForm.setFieldsValue(finsTransportRecord);
                       });
                     } else {
-                      if (param1087.deviceType == 520) {
-                        var local1101 = record1089.ethernetip && "object" === module_600.a(record1089.ethernetip) ? record1089.ethernetip : {};
-                        vm1088.$nextTick(function () {
-                          return vm1088.editForm.setFieldsValue({
-                            EthernetIPIP: String(local1101.ip || "").trim(),
-                            EthernetIPPort: vm1088.finsIntegerOrDefault(local1101.port, 44818, 1, 65535),
-                            EthernetIPSlot: vm1088.finsIntegerOrDefault(local1101.slot, 0, 0, 255),
-                            EthernetIPTimeout: vm1088.finsIntegerOrDefault(local1101.timeoutMs, 1000, 100, 60000)
+                      if (recordItem.deviceType == 520) {
+                        var selectedValue11 = resultRecord8.ethernetip && "object" === typeofValue(resultRecord8.ethernetip) ? resultRecord8.ethernetip : {};
+                        componentInstance14.$nextTick(function () {
+                          return componentInstance14.editForm.setFieldsValue({
+                            EthernetIPIP: String(selectedValue11.ip || "").trim(),
+                            EthernetIPPort: componentInstance14.finsIntegerOrDefault(selectedValue11.port, 44818, 1, 65535),
+                            EthernetIPSlot: componentInstance14.finsIntegerOrDefault(selectedValue11.slot, 0, 0, 255),
+                            EthernetIPTimeout: componentInstance14.finsIntegerOrDefault(selectedValue11.timeoutMs, 1000, 100, 60000)
                           });
                         });
                       } else {
-                        if (param1087.deviceType == 530) {
-                          var local1102 = record1089.comli && "object" === module_600.a(record1089.comli) ? record1089.comli : {};
-                          vm1088.editComliTransport = "tcp" === String(local1102.transport || "").toLowerCase() ? "tcp" : "serial";
-                          vm1088.$nextTick(function () {
-                            return vm1088.editForm.setFieldsValue({
-                              COMLITransport: vm1088.editComliTransport,
-                              COMLIStation: vm1088.finsIntegerOrDefault(local1102.station, 1, 1, 247),
-                              COMLIIP: String(local1102.ip || "").trim(),
-                              COMLIPort: vm1088.finsIntegerOrDefault(local1102.port, 5000, 1, 65535),
-                              COMLISerialPort: String(local1102.serialPort || "").trim(),
-                              COMLIBaudRate: vm1088.finsIntegerOrDefault(local1102.baudRate, 9600, 300, 4000000),
+                        if (recordItem.deviceType == 530) {
+                          var selectedValue12 = resultRecord8.comli && "object" === typeofValue(resultRecord8.comli) ? resultRecord8.comli : {};
+                          componentInstance14.editComliTransport = "tcp" === String(selectedValue12.transport || "").toLowerCase() ? "tcp" : "serial";
+                          componentInstance14.$nextTick(function () {
+                            return componentInstance14.editForm.setFieldsValue({
+                              COMLITransport: componentInstance14.editComliTransport,
+                              COMLIStation: componentInstance14.finsIntegerOrDefault(selectedValue12.station, 1, 1, 247),
+                              COMLIIP: String(selectedValue12.ip || "").trim(),
+                              COMLIPort: componentInstance14.finsIntegerOrDefault(selectedValue12.port, 5000, 1, 65535),
+                              COMLISerialPort: String(selectedValue12.serialPort || "").trim(),
+                              COMLIBaudRate: componentInstance14.finsIntegerOrDefault(selectedValue12.baudRate, 9600, 300, 4000000),
                               COMLIDataBits: 8,
-                              COMLIParity: ["none", "odd", "even"].includes(local1102.parity) ? local1102.parity : "odd",
-                              COMLIStopBits: ["1", "1.5", "2"].includes(String(local1102.stopBits)) ? String(local1102.stopBits) : "1",
-                              COMLITimeout: vm1088.finsIntegerOrDefault(local1102.timeoutMs, 1000, 100, 60000),
-                              COMLIRetry: vm1088.finsIntegerOrDefault(local1102.retry, 2, 0, 10),
-                              COMLICommandInterval: vm1088.finsIntegerOrDefault(local1102.commandIntervalMs, 0, 0, 60000),
-                              COMLIProbeArea: vm1088.finsIntegerOrDefault(local1102.probeArea, 0, 0, 1),
-                              COMLIProbeAddress: vm1088.finsIntegerOrDefault(local1102.probeAddress, 0, 0, "1" === String(local1102.probeArea) ? 3071 : 16383)
+                              COMLIParity: ["none", "odd", "even"].includes(selectedValue12.parity) ? selectedValue12.parity : "odd",
+                              COMLIStopBits: ["1", "1.5", "2"].includes(String(selectedValue12.stopBits)) ? String(selectedValue12.stopBits) : "1",
+                              COMLITimeout: componentInstance14.finsIntegerOrDefault(selectedValue12.timeoutMs, 1000, 100, 60000),
+                              COMLIRetry: componentInstance14.finsIntegerOrDefault(selectedValue12.retry, 2, 0, 10),
+                              COMLICommandInterval: componentInstance14.finsIntegerOrDefault(selectedValue12.commandIntervalMs, 0, 0, 60000),
+                              COMLIProbeArea: componentInstance14.finsIntegerOrDefault(selectedValue12.probeArea, 0, 0, 1),
+                              COMLIProbeAddress: componentInstance14.finsIntegerOrDefault(selectedValue12.probeAddress, 0, 0, "1" === String(selectedValue12.probeArea) ? 3071 : 16383)
                             });
                           });
                         } else {
-                          if (param1087.deviceType == 20) vm1088.editForm.setFieldsValue({
-                            ClientID: record1089.Mqtt.ClientID
+                          if (recordItem.deviceType == 20) componentInstance14.editForm.setFieldsValue({
+                            ClientID: resultRecord8.Mqtt.ClientID
                           });else {
-                            if (param1087.deviceType == 30) {
-                              vm1088.editForm.setFieldsValue({
-                                ConnectAddress: record1089.DLT645.ConnectAddress,
-                                OperatorCode: record1089.DLT645.OperatorCode,
-                                Password: record1089.DLT645.Password,
-                                BeforeCode: record1089.DLT645.BeforeCode,
-                                packTime: record1089.DLT645.packTime ? record1089.DLT645.packTime : 100
+                            if (recordItem.deviceType == 30) {
+                              componentInstance14.editForm.setFieldsValue({
+                                ConnectAddress: resultRecord8.DLT645.ConnectAddress,
+                                OperatorCode: resultRecord8.DLT645.OperatorCode,
+                                Password: resultRecord8.DLT645.Password,
+                                BeforeCode: resultRecord8.DLT645.BeforeCode,
+                                packTime: resultRecord8.DLT645.packTime ? resultRecord8.DLT645.packTime : 100
                               });
-                              void 0 !== record1089.DLT645.RegisterPack && -1 != record1089.DLT645.RegisterPack ? (vm1088.DLT645ConnectType = "TCPServer", vm1088.$nextTick(function () {
-                                vm1088.RegisterPackByte = vm1088.Value2Bytes(record1089.DLT645.RegisterPack);
-                                vm1088.editForm.setFieldsValue({
-                                  RegisterPack: record1089.DLT645.RegisterPack
+                              void 0 !== resultRecord8.DLT645.RegisterPack && -1 != resultRecord8.DLT645.RegisterPack ? (componentInstance14.DLT645ConnectType = "TCPServer", componentInstance14.$nextTick(function () {
+                                componentInstance14.RegisterPackByte = componentInstance14.Value2Bytes(resultRecord8.DLT645.RegisterPack);
+                                componentInstance14.editForm.setFieldsValue({
+                                  RegisterPack: resultRecord8.DLT645.RegisterPack
                                 });
-                              })) : null != record1089.DLT645.IPAddress && null != record1089.DLT645.Port ? (vm1088.DLT645ConnectType = "TCPClient", vm1088.$nextTick(function () {
-                                vm1088.editForm.setFieldsValue({
-                                  IPAddress: record1089.DLT645.IPAddress,
-                                  Port: record1089.DLT645.Port
+                              })) : null != resultRecord8.DLT645.IPAddress && null != resultRecord8.DLT645.Port ? (componentInstance14.DLT645ConnectType = "TCPClient", componentInstance14.$nextTick(function () {
+                                componentInstance14.editForm.setFieldsValue({
+                                  IPAddress: resultRecord8.DLT645.IPAddress,
+                                  Port: resultRecord8.DLT645.Port
                                 });
-                              })) : vm1088.DLT645ConnectType = "";
+                              })) : componentInstance14.DLT645ConnectType = "";
                             } else {
-                              if (param1087.deviceType == 40) vm1088.editForm.setFieldsValue({
-                                IPAddress: record1089.IEC104.IPAddress,
-                                Port: record1089.IEC104.Port,
-                                DeviceAddress: record1089.IEC104.DeviceAddress
+                              if (recordItem.deviceType == 40) componentInstance14.editForm.setFieldsValue({
+                                IPAddress: resultRecord8.IEC104.IPAddress,
+                                Port: resultRecord8.IEC104.Port,
+                                DeviceAddress: resultRecord8.IEC104.DeviceAddress
                               });else {
-                                if (param1087.deviceType == 350) vm1088.editForm.setFieldsValue({
-                                  IEC61850EndPoint: record1089.IEC61850.IPAddress,
-                                  IEC61850Port: record1089.IEC61850.Port
+                                if (recordItem.deviceType == 350) componentInstance14.editForm.setFieldsValue({
+                                  IEC61850EndPoint: resultRecord8.IEC61850.IPAddress,
+                                  IEC61850Port: resultRecord8.IEC61850.Port
                                 });else {
-                                  if (param1087.deviceType == 470) vm1088.editForm.setFieldsValue({
-                                    HJ212DeviceSN: record1089.HJ212.DeviceSN,
-                                    HJ212PW: record1089.HJ212.PW
+                                  if (recordItem.deviceType == 470) componentInstance14.editForm.setFieldsValue({
+                                    HJ212DeviceSN: resultRecord8.HJ212.DeviceSN,
+                                    HJ212PW: resultRecord8.HJ212.PW
                                   });else {
-                                    if (param1087.deviceType == 531) vm1088.editForm.setFieldsValue({
-                                      SL651StationCode: record1089.SL651 ? record1089.SL651.StationCode : "",
-                                      SL651Password: record1089.SL651 ? record1089.SL651.Password : "",
-                                      SL651CenterAddr: record1089.SL651 && record1089.SL651.CenterAddr ? record1089.SL651.CenterAddr : 1
+                                    if (recordItem.deviceType == 531) componentInstance14.editForm.setFieldsValue({
+                                      SL651StationCode: resultRecord8.SL651 ? resultRecord8.SL651.StationCode : "",
+                                      SL651Password: resultRecord8.SL651 ? resultRecord8.SL651.Password : "",
+                                      SL651CenterAddr: resultRecord8.SL651 && resultRecord8.SL651.CenterAddr ? resultRecord8.SL651.CenterAddr : 1
                                     });else {
-                                      if (param1087.deviceType == 490) {
-                                        vm1088.editForm.setFieldsValue({
-                                          ConnectAddress: record1089.CJT188.ConnectAddress
+                                      if (recordItem.deviceType == 490) {
+                                        componentInstance14.editForm.setFieldsValue({
+                                          ConnectAddress: resultRecord8.CJT188.ConnectAddress
                                         });
-                                        void 0 !== record1089.CJT188.RegisterPack && -1 != record1089.CJT188.RegisterPack ? (vm1088.CJT188ConnectType = "TCPServer", vm1088.$nextTick(function () {
-                                          vm1088.RegisterPackByte = vm1088.Value2Bytes(record1089.CJT188.RegisterPack);
-                                          vm1088.editForm.setFieldsValue({
-                                            RegisterPack: record1089.CJT188.RegisterPack
+                                        void 0 !== resultRecord8.CJT188.RegisterPack && -1 != resultRecord8.CJT188.RegisterPack ? (componentInstance14.CJT188ConnectType = "TCPServer", componentInstance14.$nextTick(function () {
+                                          componentInstance14.RegisterPackByte = componentInstance14.Value2Bytes(resultRecord8.CJT188.RegisterPack);
+                                          componentInstance14.editForm.setFieldsValue({
+                                            RegisterPack: resultRecord8.CJT188.RegisterPack
                                           });
-                                        })) : null != record1089.CJT188.IPAddress && null != record1089.CJT188.Port ? (vm1088.CJT188ConnectType = "TCPClient", vm1088.$nextTick(function () {
-                                          vm1088.editForm.setFieldsValue({
-                                            IPAddress: record1089.CJT188.IPAddress,
-                                            Port: record1089.CJT188.Port
+                                        })) : null != resultRecord8.CJT188.IPAddress && null != resultRecord8.CJT188.Port ? (componentInstance14.CJT188ConnectType = "TCPClient", componentInstance14.$nextTick(function () {
+                                          componentInstance14.editForm.setFieldsValue({
+                                            IPAddress: resultRecord8.CJT188.IPAddress,
+                                            Port: resultRecord8.CJT188.Port
                                           });
-                                        })) : vm1088.CJT188ConnectType = "";
+                                        })) : componentInstance14.CJT188ConnectType = "";
                                       } else {
-                                        if (param1087.deviceType == 500) vm1088.editForm.setFieldsValue({
-                                          BACnetIPAddress: record1089.BACnet.IPAddress,
-                                          BACnetPort: record1089.BACnet.Port
+                                        if (recordItem.deviceType == 500) componentInstance14.editForm.setFieldsValue({
+                                          BACnetIPAddress: resultRecord8.BACnet.IPAddress,
+                                          BACnetPort: resultRecord8.BACnet.Port
                                         });else {
-                                          if (param1087.deviceType == 540) {
-                                            var local1103 = record1089.gb28181 || {};
-                                            vm1088.editForm.setFieldsValue({
-                                              GBDeviceId: local1103.deviceId || "",
-                                              GBChannelId: local1103.channelId || ""
+                                          if (recordItem.deviceType == 540) {
+                                            var selectedValue13 = resultRecord8.gb28181 || {};
+                                            componentInstance14.editForm.setFieldsValue({
+                                              GBDeviceId: selectedValue13.deviceId || "",
+                                              GBChannelId: selectedValue13.channelId || ""
                                             });
                                           }
                                         }
@@ -3108,29 +3098,29 @@ export default {
         }, 500);
       } else {
         this.isDevice = false;
-        var vm1090 = this;
+        var componentInstance15 = this;
         this.$message.loading(this.$t("monitor.loading"), 0.5);
         setTimeout(function () {
-          vm1090.editForm.setFieldsValue({
-            name: param1087.name,
-            configurationModel: param1087.configUid,
-            configurationPageUUID: param1087.PageUUID,
-            description: param1087.description
+          componentInstance15.editForm.setFieldsValue({
+            name: recordItem.name,
+            configurationModel: recordItem.configUid,
+            configurationPageUUID: recordItem.PageUUID,
+            description: recordItem.description
           });
         }, 500);
       }
     },
-    goToCopy: function (param1111) {
-      this.CopyUuid = param1111.uuid;
-      this.CopyType = param1111.type;
-      this.CopyDeviceType = param1111.deviceType;
+    goToCopy: function (recordInfo) {
+      this.CopyUuid = recordInfo.uuid;
+      this.CopyType = recordInfo.type;
+      this.CopyDeviceType = recordInfo.deviceType;
       this.CopyVisible = true;
     },
-    changeDeviceType: function (param1113) {
-      var vm1114 = this;
-      this.DeviceType = param1113;
-      param1113 == 25 && (this.finsTransport = "udp", this.finsPLCSeries = "Other", this.$nextTick(function () {
-        return vm1114.form.setFieldsValue({
+    changeDeviceType: function (valueAV) {
+      var componentInstance16 = this;
+      this.DeviceType = valueAV;
+      valueAV == 25 && (this.finsTransport = "udp", this.finsPLCSeries = "Other", this.$nextTick(function () {
+        return componentInstance16.form.setFieldsValue({
           FinsTransport: "udp",
           FinsIP: "",
           FinsPort: 9600,
@@ -3145,16 +3135,16 @@ export default {
           EthernetIPTimeout: 1000
         });
       }));
-      param1113 == 520 && this.$nextTick(function () {
-        return vm1114.form.setFieldsValue({
+      valueAV == 520 && this.$nextTick(function () {
+        return componentInstance16.form.setFieldsValue({
           EthernetIPIP: "",
           EthernetIPPort: 44818,
           EthernetIPSlot: 0,
           EthernetIPTimeout: 1000
         });
       });
-      param1113 == 530 && (this.comliTransport = "serial", this.$nextTick(function () {
-        return vm1114.form.setFieldsValue({
+      valueAV == 530 && (this.comliTransport = "serial", this.$nextTick(function () {
+        return componentInstance16.form.setFieldsValue({
           COMLITransport: "serial",
           COMLIStation: 1,
           COMLIIP: "",
@@ -3173,62 +3163,62 @@ export default {
       }));
       this.getModelList();
     },
-    changeModelType: function (param1117) {
-      for (var local1118 = 0; local1118 < this.modelList.length; local1118++) if (this.modelList[local1118].uuid == param1117) return this.modbusConnectType = this.modelList[local1118].modbusConnectType, this.DLT645ConnectType = this.modelList[local1118].DLT645ConnectType, void (this.CJT188ConnectType = this.modelList[local1118].CJT188ConnectType);
+    changeModelType: function (valueAW) {
+      for (var numericValue22 = 0; numericValue22 < this.modelList.length; numericValue22++) if (this.modelList[numericValue22].uuid == valueAW) return this.modbusConnectType = this.modelList[numericValue22].modbusConnectType, this.DLT645ConnectType = this.modelList[numericValue22].DLT645ConnectType, void (this.CJT188ConnectType = this.modelList[numericValue22].CJT188ConnectType);
       this.CJT188ConnectType = "";
       this.DLT645ConnectType = "";
       this.modbusConnectType = "";
     },
-    deleteRecord: function (param1121, param1122) {
-      if (param1122 != 1 && this.$refs.deviceTree.checkZoneHavedDevice(param1121)) return void this.$message.error(this.$t("monitor.ZoneHavedDevice"));
-      var record1123 = {
-          uuid: param1121
+    deleteRecord: function (valueAX, valueAY) {
+      if (valueAY != 1 && this.$refs.deviceTree.checkZoneHavedDevice(valueAX)) return void this.$message.error(this.$t("monitor.ZoneHavedDevice"));
+      var uuidRecord2 = {
+          uuid: valueAX
         },
-        vm1124 = this;
+        componentInstance17 = this;
       this.$message.loading({
         content: "Waiting...",
-        loadingKey: local611,
+        loadingKey: textValue,
         duration: 0
       });
-      module_606.h(record1123).then(function (param1129) {
-        vm1124.$message.destroy();
-        param1129.data.code == 0 ? (vm1124.$message.success(vm1124.$t("dataModel.deleteSuccess")), vm1124.tableDataSource = vm1124.tableDataSource.filter(function (param1131) {
-          return param1131.key !== param1121;
-        }), vm1124.selectedRows = vm1124.selectedRows.filter(function (param1133) {
-          return param1133.key !== param1121;
-        }), vm1124.$refs.deviceTree.getMonitorTree(), vm1124.editUuid === param1121 && vm1124.backZoneList()) : vm1124.$message.error(vm1124.$t("dataModel.deleteFailed"));
+      monitorApi.monitorDel(uuidRecord2).then(function (response12) {
+        componentInstance17.$message.destroy();
+        response12.data.code == 0 ? (componentInstance17.$message.success(componentInstance17.$t("dataModel.deleteSuccess")), componentInstance17.tableDataSource = componentInstance17.tableDataSource.filter(function (item5) {
+          return item5.key !== valueAX;
+        }), componentInstance17.selectedRows = componentInstance17.selectedRows.filter(function (item6) {
+          return item6.key !== valueAX;
+        }), componentInstance17.$refs.deviceTree.getMonitorTree(), componentInstance17.editUuid === valueAX && componentInstance17.backZoneList()) : componentInstance17.$message.error(componentInstance17.$t("dataModel.deleteFailed"));
       }).catch(function () {
-        vm1124.$message.destroy();
-        vm1124.$message.error(vm1124.$t("dataModel.deleteFailed"));
+        componentInstance17.$message.destroy();
+        componentInstance17.$message.error(componentInstance17.$t("dataModel.deleteFailed"));
       });
     },
     backZoneList: function () {
       this.editIsDevice = false;
       this.editUuid = "";
     },
-    updateTable: function (param1135) {
-      this.tableDataSource = param1135;
+    updateTable: function (valueAZ) {
+      this.tableDataSource = valueAZ;
     },
-    SetDeviceEnable: function (param1137, param1138, param1139, param1140) {
-      var vm1141 = this,
-        record1142 = {
-          uuid: param1138,
+    SetDeviceEnable: function (valueBA, valueBB, valueBC, valueBD) {
+      var componentInstance18 = this,
+        uuidRecord3 = {
+          uuid: valueBB,
           editData: {
-            IsEnable: param1137 ? 1 : 0,
-            name: param1140,
-            deviceType: param1139
+            IsEnable: valueBA ? 1 : 0,
+            name: valueBD,
+            deviceType: valueBC
           }
         };
       this.$message.loading({
         content: "Waiting...",
-        loadingKey: local611,
+        loadingKey: textValue,
         duration: 0
       });
-      module_606.d(record1142).then(function (param1149) {
-        vm1141.$message.destroy();
-        param1149.data.code == 0 ? (vm1141.$refs.deviceTree.getMonitorTree(), vm1141.visible = false, vm1141.$message.success(vm1141.$t("monitor.EditSuccess"))) : vm1141.$message.error(vm1141.$t("monitor.EditFailed"));
+      monitorApi.setDeviceStartOrStop(uuidRecord3).then(function (response13) {
+        componentInstance18.$message.destroy();
+        response13.data.code == 0 ? (componentInstance18.$refs.deviceTree.getMonitorTree(), componentInstance18.visible = false, componentInstance18.$message.success(componentInstance18.$t("monitor.EditSuccess"))) : componentInstance18.$message.error(componentInstance18.$t("monitor.EditFailed"));
         setTimeout(function () {
-          vm1141.$message.destroy();
+          componentInstance18.$message.destroy();
         }, 1000);
       });
     }

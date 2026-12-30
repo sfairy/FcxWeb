@@ -61,7 +61,7 @@ func stopRulegoFlow(flowUUID string) {
 }
 
 // rulegoPreprocess 通过 RuleGo 引擎预处理设备数据消息（实际业务路径调用）。
-func rulegoPreprocess(flowUUID string, d deviceData) {
+func rulegoPreprocess(flowUUID string, deviceData2 deviceData) {
 	rulegoMu.Lock()
 	eng := rulegoEngines[flowUUID]
 	rulegoMu.Unlock()
@@ -70,13 +70,13 @@ func rulegoPreprocess(flowUUID string, d deviceData) {
 	}
 	payload, _ := json.Marshal(map[string]interface{}{
 		"flow_uuid":  flowUUID,
-		"device_key": d.DeviceKey,
-		"point_key":  d.PointKey,
-		"value":      d.Value,
+		"device_key": deviceData2.DeviceKey,
+		"point_key":  deviceData2.PointKey,
+		"value":      deviceData2.Value,
 	})
 	meta := types.NewMetadata()
 	meta.PutValue("flow_uuid", flowUUID)
-	meta.PutValue("device_key", d.DeviceKey)
-	msg := types.NewMsg(d.At.UnixMilli(), flowUUID, types.JSON, meta, string(payload))
+	meta.PutValue("device_key", deviceData2.DeviceKey)
+	msg := types.NewMsg(deviceData2.At.UnixMilli(), flowUUID, types.JSON, meta, string(payload))
 	eng.OnMsg(msg)
 }
