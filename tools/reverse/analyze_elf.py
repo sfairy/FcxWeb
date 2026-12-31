@@ -17,8 +17,9 @@ import sys
 from collections import defaultdict, Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-ELF = os.path.join(ROOT, "原项目", "FcxServer")
-CACHE = os.path.join(ROOT, ".runtime", "cache")
+import current_baseline
+ELF = current_baseline.current_binary()
+CACHE = current_baseline.cache_dir(ELF)
 OUT = os.path.join(ROOT, "contracts")
 OBJDUMP_DIR = os.path.join(CACHE, "objdump")
 
@@ -165,7 +166,7 @@ def main():
     pkg_counts = Counter(r["pkg"] for r in records)
     with open(os.path.join(OUT, "elf_symbols.json"), "w") as f:
         json.dump({
-            "elf": "原项目/FcxServer",
+            "elf": os.path.relpath(ELF, ROOT),
             "total_own_symbols": len(records),
             "type_counts": dict(sorted(type_counts.items())),
             "package_count": len(pkg_counts),

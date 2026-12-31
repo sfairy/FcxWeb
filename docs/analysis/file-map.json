@@ -1,8 +1,12 @@
 {
  "source": "contracts/elf_files.json",
- "count": 399,
+ "count": 403,
  "present": 394,
- "missing": [],
+ "missing": [
+  "ISMServer/protocol/gb28281Server/media/transcode_h265.go",
+  "ISMServer/protocol/gb28281Server/server/record_pull.go",
+  "ISMServer/protocol/videoanalysis/i420.go"
+ ],
  "files": [
   {
    "original": "ISMServer/controllers/BacnetCtl.go",
@@ -414,10 +418,10 @@
   {
    "original": "ISMServer/controllers/deviceLibraryCtl.go",
    "implementation": "backend/src/controllers/deviceLibraryCtl.go",
-   "function_count": 39,
+   "function_count": 40,
    "line_range": [
-    53,
-    1025
+    54,
+    1063
    ],
    "status": "present",
    "verified": false
@@ -700,10 +704,10 @@
   {
    "original": "ISMServer/controllers/staticDataCtl.go",
    "implementation": "backend/src/controllers/staticDataCtl.go",
-   "function_count": 4,
+   "function_count": 5,
    "line_range": [
     27,
-    134
+    137
    ],
    "status": "present",
    "verified": false
@@ -757,8 +761,8 @@
    "implementation": "backend/src/controllers/videoAnalysisCtl.go",
    "function_count": 20,
    "line_range": [
-    49,
-    629
+    50,
+    630
    ],
    "status": "present",
    "verified": false
@@ -810,10 +814,10 @@
   {
    "original": "ISMServer/flow/manager/manager.go",
    "implementation": "backend/src/flow/manager/manager.go",
-   "function_count": 44,
+   "function_count": 48,
    "line_range": [
     31,
-    863
+    887
    ],
    "status": "present",
    "verified": false
@@ -1032,8 +1036,8 @@
    "implementation": "backend/src/models/StaticDataModel.go",
    "function_count": 4,
    "line_range": [
-    47,
-    218
+    48,
+    225
    ],
    "status": "present",
    "verified": false
@@ -1132,7 +1136,7 @@
    "function_count": 13,
    "line_range": [
     44,
-    586
+    595
    ],
    "status": "present",
    "verified": false
@@ -1143,7 +1147,7 @@
    "function_count": 26,
    "line_range": [
     235,
-    1817
+    1816
    ],
    "status": "present",
    "verified": false
@@ -1767,10 +1771,10 @@
   {
    "original": "ISMServer/protocol/HJ212/protocol/register.go",
    "implementation": "backend/src/protocol/HJ212/protocol/register.go",
-   "function_count": 2,
+   "function_count": 7,
    "line_range": [
-    21,
-    26
+    28,
+    44
    ],
    "status": "present",
    "verified": false
@@ -1866,10 +1870,10 @@
   {
    "original": "ISMServer/protocol/cjt188/cjt188Protocol.go",
    "implementation": "backend/src/protocol/cjt188/cjt188Protocol.go",
-   "function_count": 18,
+   "function_count": 20,
    "line_range": [
-    70,
-    310
+    93,
+    364
    ],
    "status": "present",
    "verified": false
@@ -1877,10 +1881,10 @@
   {
    "original": "ISMServer/protocol/cjt188/cjt188Pthread.go",
    "implementation": "backend/src/protocol/cjt188/cjt188Pthread.go",
-   "function_count": 17,
+   "function_count": 21,
    "line_range": [
     36,
-    751
+    788
    ],
    "status": "present",
    "verified": false
@@ -2155,7 +2159,7 @@
    "function_count": 63,
    "line_range": [
     53,
-    1362
+    1372
    ],
    "status": "present",
    "verified": false
@@ -2196,10 +2200,10 @@
   {
    "original": "ISMServer/protocol/common/realtime_version.go",
    "implementation": "backend/src/protocol/common/realtime_version.go",
-   "function_count": 75,
+   "function_count": 80,
    "line_range": [
     72,
-    542
+    654
    ],
    "status": "present",
    "verified": false
@@ -2218,10 +2222,10 @@
   {
    "original": "ISMServer/protocol/dlt645/dlt645Protocol.go",
    "implementation": "backend/src/protocol/dlt645/dlt645Protocol.go",
-   "function_count": 21,
+   "function_count": 23,
    "line_range": [
-    75,
-    347
+    98,
+    401
    ],
    "status": "present",
    "verified": false
@@ -2229,10 +2233,10 @@
   {
    "original": "ISMServer/protocol/dlt645/dlt645Pthread.go",
    "implementation": "backend/src/protocol/dlt645/dlt645Pthread.go",
-   "function_count": 21,
+   "function_count": 24,
    "line_range": [
     34,
-    953
+    1024
    ],
    "status": "present",
    "verified": false
@@ -2361,7 +2365,7 @@
   {
    "original": "ISMServer/protocol/fins/gather.go",
    "implementation": "backend/src/protocol/fins/gather.go",
-   "function_count": 32,
+   "function_count": 31,
    "line_range": [
     54,
     984
@@ -2460,7 +2464,7 @@
   {
    "original": "ISMServer/protocol/gb28281Client/internal/diag/file.go",
    "implementation": "backend/src/protocol/gb28281Client/internal/diag/file.go",
-   "function_count": 47,
+   "function_count": 48,
    "line_range": [
     24,
     447
@@ -2683,7 +2687,7 @@
    "function_count": 8,
    "line_range": [
     37,
-    283
+    288
    ],
    "status": "present",
    "verified": false
@@ -2691,10 +2695,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/device/registry.go",
    "implementation": "backend/src/protocol/gb28281Server/device/registry.go",
-   "function_count": 50,
+   "function_count": 53,
    "line_range": [
     30,
-    510
+    523
    ],
    "status": "present",
    "verified": false
@@ -2702,10 +2706,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/events.go",
    "implementation": "backend/src/protocol/gb28281Server/events.go",
-   "function_count": 31,
+   "function_count": 35,
    "line_range": [
-    40,
-    838
+    34,
+    873
    ],
    "status": "present",
    "verified": false
@@ -2716,7 +2720,7 @@
    "function_count": 33,
    "line_range": [
     34,
-    683
+    760
    ],
    "status": "present",
    "verified": false
@@ -2727,7 +2731,7 @@
    "function_count": 9,
    "line_range": [
     16,
-    598
+    607
    ],
    "status": "present",
    "verified": false
@@ -2735,10 +2739,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/media/flv.go",
    "implementation": "backend/src/protocol/gb28281Server/media/flv.go",
-   "function_count": 20,
+   "function_count": 23,
    "line_range": [
-    27,
-    283
+    41,
+    409
    ],
    "status": "present",
    "verified": false
@@ -2757,10 +2761,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/media/hub.go",
    "implementation": "backend/src/protocol/gb28281Server/media/hub.go",
-   "function_count": 20,
+   "function_count": 24,
    "line_range": [
-    40,
-    274
+    48,
+    342
    ],
    "status": "present",
    "verified": false
@@ -2768,7 +2772,7 @@
   {
    "original": "ISMServer/protocol/gb28281Server/media/jitter.go",
    "implementation": "backend/src/protocol/gb28281Server/media/jitter.go",
-   "function_count": 7,
+   "function_count": 6,
    "line_range": [
     23,
     99
@@ -2790,10 +2794,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/media/ps_demux.go",
    "implementation": "backend/src/protocol/gb28281Server/media/ps_demux.go",
-   "function_count": 8,
+   "function_count": 16,
    "line_range": [
-    40,
-    300
+    68,
+    710
    ],
    "status": "present",
    "verified": false
@@ -2812,10 +2816,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/media/receiver.go",
    "implementation": "backend/src/protocol/gb28281Server/media/receiver.go",
-   "function_count": 35,
+   "function_count": 41,
    "line_range": [
-    66,
-    464
+    119,
+    724
    ],
    "status": "present",
    "verified": false
@@ -2854,12 +2858,23 @@
    "verified": false
   },
   {
+   "original": "ISMServer/protocol/gb28281Server/media/transcode_h265.go",
+   "implementation": null,
+   "function_count": 21,
+   "line_range": [
+    39,
+    298
+   ],
+   "status": "missing",
+   "verified": false
+  },
+  {
    "original": "ISMServer/protocol/gb28281Server/record/store.go",
    "implementation": "backend/src/protocol/gb28281Server/record/store.go",
-   "function_count": 22,
+   "function_count": 40,
    "line_range": [
-    50,
-    305
+    104,
+    879
    ],
    "status": "present",
    "verified": false
@@ -2867,10 +2882,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/server/audio.go",
    "implementation": "backend/src/protocol/gb28281Server/server/audio.go",
-   "function_count": 17,
+   "function_count": 18,
    "line_range": [
-    57,
-    391
+    61,
+    477
    ],
    "status": "present",
    "verified": false
@@ -2887,6 +2902,17 @@
    "verified": false
   },
   {
+   "original": "ISMServer/protocol/gb28281Server/server/ffmpeg.go",
+   "implementation": "backend/src/native/ffmpeg.go",
+   "function_count": 2,
+   "line_range": [
+    19,
+    52
+   ],
+   "status": "relocated",
+   "verified": false
+  },
+  {
    "original": "ISMServer/protocol/gb28281Server/server/health.go",
    "implementation": "backend/src/protocol/gb28281Server/server/health.go",
    "function_count": 1,
@@ -2900,10 +2926,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/server/invite.go",
    "implementation": "backend/src/protocol/gb28281Client/internal/invite/invite.go",
-   "function_count": 29,
+   "function_count": 56,
    "line_range": [
-    26,
-    572
+    40,
+    1346
    ],
    "status": "relocated",
    "verified": false
@@ -2936,7 +2962,7 @@
    "function_count": 6,
    "line_range": [
     18,
-    111
+    114
    ],
    "status": "present",
    "verified": false
@@ -2944,21 +2970,32 @@
   {
    "original": "ISMServer/protocol/gb28281Server/server/ptz.go",
    "implementation": "backend/src/protocol/gb28281Server/server/ptz.go",
-   "function_count": 14,
+   "function_count": 15,
    "line_range": [
     35,
-    216
+    228
    ],
    "status": "present",
    "verified": false
   },
   {
+   "original": "ISMServer/protocol/gb28281Server/server/record_pull.go",
+   "implementation": null,
+   "function_count": 6,
+   "line_range": [
+    17,
+    154
+   ],
+   "status": "missing",
+   "verified": false
+  },
+  {
    "original": "ISMServer/protocol/gb28281Server/server/register.go",
    "implementation": "backend/src/protocol/gb28281Server/server/register.go",
-   "function_count": 14,
+   "function_count": 21,
    "line_range": [
-    23,
-    453
+    24,
+    588
    ],
    "status": "present",
    "verified": false
@@ -2968,8 +3005,8 @@
    "implementation": "backend/src/protocol/gb28281Client/internal/invite/sdp.go",
    "function_count": 12,
    "line_range": [
-    39,
-    254
+    41,
+    272
    ],
    "status": "relocated",
    "verified": false
@@ -2977,10 +3014,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/server/server.go",
    "implementation": "backend/src/protocol/gb28281Server/server/server.go",
-   "function_count": 100,
+   "function_count": 108,
    "line_range": [
-    99,
-    676
+    113,
+    868
    ],
    "status": "present",
    "verified": false
@@ -2988,10 +3025,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/server/trace.go",
    "implementation": "backend/src/protocol/gb28281Server/server/trace.go",
-   "function_count": 7,
+   "function_count": 12,
    "line_range": [
-    29,
-    106
+    36,
+    224
    ],
    "status": "present",
    "verified": false
@@ -3010,7 +3047,7 @@
   {
    "original": "ISMServer/protocol/gb28281Server/sip/msg.go",
    "implementation": "backend/src/protocol/gb28281Server/sip/msg.go",
-   "function_count": 45,
+   "function_count": 46,
    "line_range": [
     13,
     744
@@ -3021,10 +3058,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/sip/transaction.go",
    "implementation": "backend/src/protocol/gb28281Server/sip/transaction.go",
-   "function_count": 29,
+   "function_count": 30,
    "line_range": [
     64,
-    320
+    391
    ],
    "status": "present",
    "verified": false
@@ -3032,10 +3069,10 @@
   {
    "original": "ISMServer/protocol/gb28281Server/sip/transport.go",
    "implementation": "backend/src/protocol/gb28281Server/sip/transport.go",
-   "function_count": 34,
+   "function_count": 37,
    "line_range": [
     62,
-    473
+    511
    ],
    "status": "present",
    "verified": false
@@ -3120,7 +3157,7 @@
   {
    "original": "ISMServer/protocol/modbus/connection_guard.go",
    "implementation": "backend/src/protocol/modbus/connection_guard.go",
-   "function_count": 16,
+   "function_count": 17,
    "line_range": [
     25,
     124
@@ -3131,10 +3168,10 @@
   {
    "original": "ISMServer/protocol/modbus/modbusProtocol.go",
    "implementation": "backend/src/protocol/modbus/modbusProtocol.go",
-   "function_count": 31,
+   "function_count": 33,
    "line_range": [
     29,
-    635
+    701
    ],
    "status": "present",
    "verified": false
@@ -3142,10 +3179,10 @@
   {
    "original": "ISMServer/protocol/modbus/modbusPthread.go",
    "implementation": "backend/src/protocol/modbus/modbusPthread.go",
-   "function_count": 50,
+   "function_count": 63,
    "line_range": [
-    65,
-    3123
+    69,
+    3362
    ],
    "status": "present",
    "verified": false
@@ -3307,7 +3344,7 @@
   {
    "original": "ISMServer/protocol/plugs/gather.go",
    "implementation": "backend/src/protocol/plugs/gather.go",
-   "function_count": 9,
+   "function_count": 10,
    "line_range": [
     26,
     118
@@ -3373,7 +3410,7 @@
   {
    "original": "ISMServer/protocol/sl651/parser.go",
    "implementation": "backend/src/protocol/sl651/parser.go",
-   "function_count": 9,
+   "function_count": 10,
    "line_range": [
     40,
     680
@@ -3474,8 +3511,8 @@
    "implementation": "backend/src/protocol/videoServer/local_camera.go",
    "function_count": 6,
    "line_range": [
-    27,
-    206
+    28,
+    220
    ],
    "status": "present",
    "verified": false
@@ -3541,7 +3578,7 @@
    "function_count": 25,
    "line_range": [
     46,
-    691
+    698
    ],
    "status": "present",
    "verified": false
@@ -3560,10 +3597,10 @@
   {
    "original": "ISMServer/protocol/videoanalysis/analyzer.go",
    "implementation": "backend/src/protocol/videoanalysis/analyzer.go",
-   "function_count": 20,
+   "function_count": 23,
    "line_range": [
-    46,
-    361
+    47,
+    398
    ],
    "status": "present",
    "verified": false
@@ -3582,10 +3619,10 @@
   {
    "original": "ISMServer/protocol/videoanalysis/ffmpeg.go",
    "implementation": "backend/src/protocol/videoanalysis/ffmpeg.go",
-   "function_count": 11,
+   "function_count": 12,
    "line_range": [
     30,
-    192
+    196
    ],
    "status": "present",
    "verified": false
@@ -3593,21 +3630,32 @@
   {
    "original": "ISMServer/protocol/videoanalysis/framequeue.go",
    "implementation": "backend/src/protocol/videoanalysis/framequeue.go",
-   "function_count": 10,
+   "function_count": 14,
    "line_range": [
     29,
-    153
+    181
    ],
    "status": "present",
    "verified": false
   },
   {
+   "original": "ISMServer/protocol/videoanalysis/i420.go",
+   "implementation": null,
+   "function_count": 1,
+   "line_range": [
+    6,
+    43
+   ],
+   "status": "missing",
+   "verified": false
+  },
+  {
    "original": "ISMServer/protocol/videoanalysis/onnxruntime.go",
    "implementation": "backend/src/protocol/videoanalysis/onnxruntime.go",
-   "function_count": 20,
+   "function_count": 26,
    "line_range": [
-    38,
-    502
+    54,
+    778
    ],
    "status": "present",
    "verified": false
@@ -3615,10 +3663,10 @@
   {
    "original": "ISMServer/protocol/videoanalysis/preprocess.go",
    "implementation": "backend/src/protocol/videoanalysis/preprocess.go",
-   "function_count": 6,
+   "function_count": 8,
    "line_range": [
-    28,
-    178
+    34,
+    204
    ],
    "status": "present",
    "verified": false
@@ -3703,10 +3751,10 @@
   {
    "original": "ISMServer/protocol/websocket/websocket.go",
    "implementation": "backend/src/protocol/websocket/websocket.go",
-   "function_count": 57,
+   "function_count": 63,
    "line_range": [
     82,
-    853
+    960
    ],
    "status": "present",
    "verified": false
@@ -4077,10 +4125,10 @@
   {
    "original": "ISMServer/task/ISMScript/func/deviceData.go",
    "implementation": "backend/src/task/ISMScript/func/deviceData.go",
-   "function_count": 52,
+   "function_count": 54,
    "line_range": [
     57,
-    991
+    1030
    ],
    "status": "present",
    "verified": false
@@ -4101,8 +4149,8 @@
    "implementation": "backend/src/task/RealData/dealWithRealData.go",
    "function_count": 10,
    "line_range": [
-    38,
-    294
+    48,
+    368
    ],
    "status": "present",
    "verified": false
@@ -4143,10 +4191,10 @@
   {
    "original": "ISMServer/task/TaskPlan/taskJobPthread.go",
    "implementation": "backend/src/task/TaskPlan/taskJobPthread.go",
-   "function_count": 22,
+   "function_count": 23,
    "line_range": [
     52,
-    640
+    662
    ],
    "status": "present",
    "verified": false
@@ -4297,10 +4345,10 @@
   {
    "original": "ISMServer/task/staticData/pushStaticData.go",
    "implementation": "backend/src/task/staticData/pushStaticData.go",
-   "function_count": 10,
+   "function_count": 11,
    "line_range": [
-    33,
-    170
+    37,
+    234
    ],
    "status": "present",
    "verified": false
@@ -4330,10 +4378,10 @@
   {
    "original": "ISMServer/utils/SSE/sseConnManager.go",
    "implementation": "backend/src/utils/SSE/sseConnManager.go",
-   "function_count": 25,
+   "function_count": 29,
    "line_range": [
     23,
-    250
+    269
    ],
    "status": "present",
    "verified": false
@@ -4385,10 +4433,10 @@
   {
    "original": "ISMServer/utils/runtimeevent/runtimeevent.go",
    "implementation": "backend/src/utils/runtimeevent/runtimeevent.go",
-   "function_count": 35,
+   "function_count": 37,
    "line_range": [
     89,
-    487
+    535
    ],
    "status": "present",
    "verified": false

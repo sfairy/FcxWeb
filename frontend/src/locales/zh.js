@@ -535,6 +535,8 @@ export default {
       "ParentIPTip": "父级IP提示",
       "Password": "GB28181服务器密码",
       "PersistPath": "Persist路径",
+      "LogEnable": "启用日志",
+      "LogEnableTip": "启用日志输出",
       "PlayFailedTip": "播放失败提示",
       "PlayTokenSecret": "播放令牌密钥",
       "PlayTokenTTL": "播放令牌TTL",

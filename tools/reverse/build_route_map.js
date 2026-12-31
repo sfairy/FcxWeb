@@ -33,8 +33,8 @@ const readJson = (p) => JSON.parse(read(p));
 
 function canonicalViewOf(out) {
   const text = String(out || '');
-  let match = text.match(/[/\\]views[/\\]([^/\\]+)[/\\]index\.vue$/);
-  if (!match) match = text.match(/[/\\]views[/\\]([^/\\]+)\.vue$/);
+  let match = text.match(/[/\\]views[/\\](?:.+[/\\])?([^/\\]+)[/\\]index\.vue$/);
+  if (!match) match = text.match(/[/\\]views[/\\](?:.+[/\\])?([^/\\]+)\.vue$/);
   return match ? match[1] : null;
 }
 
@@ -85,9 +85,24 @@ function main() {
   }
 
   const aliasMap = {};
+  const componentWrapperMap = {};
   if (fs.existsSync(ALIASES)) {
-    for (const entry of readJson(ALIASES).aliases || []) aliasMap[entry.view] = entry.target;
+    const aliasLedger = readJson(ALIASES);
+    for (const entry of aliasLedger.aliases || []) aliasMap[entry.view] = entry.target;
+    for (const entry of aliasLedger.componentWrappers || []) componentWrapperMap[entry.view] = entry;
   }
+  const componentByFile = new Map();
+  for (const comp of recovered) {
+    const normalized = String(comp.out || '').replace(/\\/g, '/');
+    componentByFile.set(normalized, comp);
+  }
+  const findComponentByRelative = (rel) => {
+    const suffix = '/' + rel;
+    for (const [out, comp] of componentByFile.entries()) {
+      if (out.endsWith(suffix)) return comp;
+    }
+    return null;
+  };
 
   const routerText = read(ROUTER);
   const routerRe = /\{ path: "([^"]+)", name: "([^"]+)", component: \(\) => import\("@\/views\/([^"]+?)(?:\.vue)?"\), meta: (\{[^\n]*\}) \}/g;
@@ -101,13 +116,21 @@ function main() {
     try { meta = JSON.parse(metaRaw); } catch (_) { meta = null; }
     const isHidden = meta === null || meta.hidden === true;
     const rawView = view.split('/').pop();
+    const wrapper = componentWrapperMap[rawView];
     let targetView = aliasMap[rawView] || rawView;
-    const comp = canonical.get(targetView);
+    let comp = wrapper ? findComponentByRelative(wrapper.targetFile) : canonical.get(targetView);
     if (!comp) {
       console.error(`[route-map] no canonical recovered component for route ${routePath} view=${view}`);
       process.exit(1);
     }
-    const sfc = resolveViewFile(targetView) || '';
+    let componentRelFile = null;
+    let sfc = '';
+    if (wrapper) {
+      componentRelFile = 'frontend/src/' + wrapper.targetFile;
+      sfc = read(path.join(ROOT, componentRelFile));
+    } else {
+      sfc = resolveViewFile(targetView) || '';
+    }
     const cssChunks = inlineStyleChunks(sfc);
     const chunkFile = comp.file;
     const chunk = chunkFile.split('.')[0];
@@ -125,16 +148,18 @@ function main() {
       view: rawView,
       componentView: targetView,
       componentName: comp.name,
-      componentFile: actualComponentFile(comp.out, targetView),
+      componentFile: componentRelFile || actualComponentFile(comp.out, targetView),
       chunk,
       chunkFile,
       moduleId: comp.moduleId,
       css: cssChunks.length ? cssChunks[cssChunks.length - 1] + '.css' : null,
       parent: meta && meta.parent ? meta.parent : null,
       hidden: isHidden || Boolean(meta && meta.hidden),
-      evidence: aliasMap[rawView]
-        ? `route-view-aliases.json (${rawView}.vue reuses ${targetView}.vue) + recovered-components.json`
-        : 'recovered-components.json direct canonical output + inline CSS chunk',
+      evidence: wrapper
+        ? `route-view-aliases.json componentWrappers (${rawView}.vue wraps ${wrapper.targetFile}) + recovered-components.json`
+        : aliasMap[rawView]
+          ? `route-view-aliases.json (${rawView}.vue reuses ${targetView}.vue) + recovered-components.json`
+          : 'recovered-components.json direct canonical output + inline CSS chunk',
       confidence: 'A',
     });
   }
@@ -193,8 +218,8 @@ function main() {
   };
 
   if (CHECK) {
-    if (entries.length !== 165) {
-      console.error(`[route-map] expected 165 router entries, got ${entries.length}`);
+    if (entries.length !== 175) {
+      console.error(`[route-map] expected 175 router entries, got ${entries.length}`);
       process.exitCode = 1;
     }
     if (unresolved.length) {

@@ -11,4 +11,6 @@ type packetQueue struct {
 	depth  int
 	closed bool
 	codec  string
+	chanMu sync.Mutex
+	waitCh chan struct{}
 }

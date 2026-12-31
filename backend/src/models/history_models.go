@@ -200,13 +200,13 @@ type TrendChartPoint struct {
 }
 
 // HandExportModel 导出描述（CSV 行 + 可选表头）
-type HandExportModel struct {
+type HandExportRecord struct {
 	Columns []string
 	Rows    [][]string
 }
 
 // SQLCreateAndViewModel SQL 报表模板的创建/预览参数
-type SQLCreateAndViewModel struct {
+type SQLCreateAndViewRequest struct {
 	Uuid         string
 	Name         string
 	ProjectUuid  string
@@ -1255,7 +1255,7 @@ func parseDiyDifferenceValue(text string) (float64, bool) {
 }
 
 // GetDataHistoryReport 历史报表：按 dateType 铺桶取差分，返回可直接落 CSV 的报表
-func GetDataHistoryReport(historyQuery2 *historyQuery, dateType string) (*HandExportModel, HistoryDifferenceResult, error) {
+func GetDataHistoryReport(historyQuery2 *historyQuery, dateType string) (*HandExportRecord, HistoryDifferenceResult, error) {
 	historyQuery2 = historyQuery2.normalize()
 	start, end, value := getDifferenceQueryRange(dateType, time.Now())
 	historyQuery2.Start, historyQuery2.End, historyQuery2.Granularity = start, end, value
@@ -1267,7 +1267,7 @@ func GetDataHistoryReport(historyQuery2 *historyQuery, dateType string) (*HandEx
 	if err != nil {
 		return nil, HistoryDifferenceResult{}, err
 	}
-	handExportModel := &HandExportModel{Columns: []string{"周期", "差分", "样本数", "缺失"}}
+	handExportModel := &HandExportRecord{Columns: []string{"周期", "差分", "样本数", "缺失"}}
 	for _, value2 := range res.Buckets {
 		miss := ""
 		if value2.Missing {
@@ -1283,7 +1283,7 @@ func GetDataHistoryReport(historyQuery2 *historyQuery, dateType string) (*HandEx
 // ==================== CSV 导出 ====================
 
 // writeHandExportCSV 把导出模型写成 CSV（encoding/csv，UTF-8 BOM 便于 Excel 打开）
-func writeHandExportCSV(writer io.Writer, handExportModel *HandExportModel) error {
+func writeHandExportCSV(writer io.Writer, handExportModel *HandExportRecord) error {
 	cw := csv.NewWriter(writer)
 	if _, err := writer.Write([]byte{0xEF, 0xBB, 0xBF}); err != nil {
 		return err
@@ -1303,8 +1303,8 @@ func writeHandExportCSV(writer io.Writer, handExportModel *HandExportModel) erro
 }
 
 // handExportModelOf 把历史行转成导出模型（列：时间/设备/数据/值/单位）
-func handExportModelOf(rows []HistoryRow, layout string) *HandExportModel {
-	handExportModel := &HandExportModel{Columns: []string{"时间", "设备", "数据", "值", "单位"}}
+func handExportModelOf(rows []HistoryRow, layout string) *HandExportRecord {
+	handExportModel := &HandExportRecord{Columns: []string{"时间", "设备", "数据", "值", "单位"}}
 	if layout == "raw" {
 		handExportModel.Columns = nil
 	}
@@ -1371,7 +1371,7 @@ func SQLHandExportModel(sqlScript string, parameters []string) ([]byte, error) {
 	if err := tx.Scan(&rows).Error; err != nil {
 		return nil, err
 	}
-	handExportModel := &HandExportModel{}
+	handExportModel := &HandExportRecord{}
 	for _, value2 := range rows {
 		cols := make([]string, 0, len(value2))
 		vals := make([]string, 0, len(value2))
@@ -1389,7 +1389,7 @@ func SQLHandExportModel(sqlScript string, parameters []string) ([]byte, error) {
 }
 
 // convertExportMaps 把带表头的导出模型摊平为行
-func convertExportMaps(handExportModel *HandExportModel) []HistoryRow {
+func convertExportMaps(handExportModel *HandExportRecord) []HistoryRow {
 	rows := make([]HistoryRow, 0, len(handExportModel.Rows))
 	for _, value := range handExportModel.Rows {
 		if len(value) == 0 {
@@ -1405,7 +1405,7 @@ func convertExportMaps(handExportModel *HandExportModel) []HistoryRow {
 }
 
 // CreateAndViewModel 创建/预览 SQL 报表模板：落库模板并可预览前 N 行
-func CreateAndViewModel(sQLCreateAndViewModel *SQLCreateAndViewModel) (*SqlReportTemplete, []HistoryRow, error) {
+func CreateAndViewModel(sQLCreateAndViewModel *SQLCreateAndViewRequest) (*SqlReportTemplete, []HistoryRow, error) {
 	if sQLCreateAndViewModel == nil {
 		return nil, nil, errors.New("models: 参数为空")
 	}

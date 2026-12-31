@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"net/http"
 	"strings"
 
 	"ISMServer/models"
@@ -127,4 +128,14 @@ func maintenanceSyncRepairStatus(order *models.MaintenanceWorkOrder) {
 // writeMaintenanceJournal 写运维操作日志委托
 func writeMaintenanceJournal(operator, content string) {
 	service.WriteJournal(operator, content)
+}
+
+// deprecatedAlarmCreateOrder 旧版告警转工单接口（兼容保留）：返回弃用提示。
+func (maintenanceController *MaintenanceController) deprecatedAlarmCreateOrder() {
+	maintenanceController.Data["json"] = map[string]any{
+		"code": 410,
+		"msg":  "该接口已废弃，请使用维修工单创建接口",
+	}
+	_ = maintenanceController.ServeJSON()
+	maintenanceController.Ctx.Output.SetStatus(http.StatusGone)
 }

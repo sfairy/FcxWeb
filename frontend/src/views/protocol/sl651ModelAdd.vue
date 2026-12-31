@@ -100,14 +100,6 @@ export default {
   }
 };</script>
 <style>
-/* 反编译自原项目编译样式 chunk-2d9e4e94.css */
-.operator {
-  margin-bottom: 16px;
-}
+.secondary[data-v-2fcd39dc]{margin-left:8px}
 </style>
-<style>
-/* 反编译自原项目编译样式 chunk-07743724.css */
-.secondary {
-  margin-left: 8px;
-}
-</style>
+

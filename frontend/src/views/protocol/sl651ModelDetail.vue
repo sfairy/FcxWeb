@@ -151,8 +151,5 @@ export default {
   }
 };</script>
 <style>
-/* 反编译自原项目编译样式 chunk-1c60adb0.css */
-.secondary {
-  margin-left: 8px;
-}
+.secondary[data-v-7eb70ce9]{margin-left:8px}
 </style>

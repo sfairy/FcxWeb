@@ -6,7 +6,7 @@ type SDPInfo struct {
 	Port      int
 	SSRC      uint32
 	Transport string
-	Video     bool
+	HasVideo  bool
 	HasAudio  bool
 }
 

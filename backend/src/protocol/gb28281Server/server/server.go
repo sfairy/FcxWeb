@@ -34,8 +34,9 @@ type Server struct {
 	// cascade 级联上级客户端列表
 	cascade []*CascadeClient
 
-	outbox map[string]net.Addr // 设备信令地址表（响应回程）
-	tracer *TraceLogger
+	outbox     map[string]net.Addr // 设备信令地址表（响应回程）
+	audioSinks map[string]func([]byte)
+	tracer     *TraceLogger
 }
 
 // New 创建 GB28181 服务端实例。

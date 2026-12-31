@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Build docs/analysis/frontend-modules.json from deobf chunks and current sources.
 
-Every one of the 678 webpack module definitions across the 148 recovered chunks is
+Every active webpack module definition across the current 155 baseline chunks is
 recorded with moduleId, source chunk, classification, recovered path, import
-references and route references.  External shared modules reconstructed from
-bundle evidence are kept in `external_modules`.
+references and route references. Old-baseline entries are archived separately
+under docs/analysis/archive/. External shared modules reconstructed from bundle
+evidence are kept in `external_modules`.
 """
 from __future__ import annotations
 
@@ -15,7 +16,7 @@ import os
 import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-DEOBF = os.path.join(ROOT, "frontend", "analysis", "deobf")
+DEOBF = os.path.join(ROOT, "docs", "analysis", "chunks", "deobf")
 SRC = os.path.join(ROOT, "frontend", "src")
 OUT = os.path.join(ROOT, "docs", "analysis", "frontend-modules.json")
 

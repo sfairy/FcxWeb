@@ -50,7 +50,7 @@ type alarmDispatch struct {
 }
 
 // flowRuntimeEvent 流程运行时事件（对外可观测）。
-type flowRuntimeEvent struct {
+type runtimeFlowEvent struct {
 	// FlowUUID 流程
 	FlowUUID string `json:"flow_uuid"`
 	// NodeID 节点
@@ -337,21 +337,21 @@ func nodeStartIDFromEngine(flowUUID string, manager *Manager) []string {
 
 // TriggerDefinitionDebug 以草稿 JSON 单次触发流程，返回节点执行事件序列。
 // 用于前端流程编排调试，不改变已发布流程的运行状态。
-func (manager *Manager) TriggerDefinitionDebug(ctx context.Context, flowUUID, draftJSON string) ([]flowRuntimeEvent, error) {
+func (manager *Manager) TriggerDefinitionDebug(ctx context.Context, flowUUID, draftJSON string) ([]runtimeFlowEvent, error) {
 	return manager.triggerDefinitionDebug(ctx, flowUUID, draftJSON, true)
 }
 
 // TriggerDefinitionDebugBatch 批量调试触发：按设备数据集依次驱动草稿流程，
 // 汇总全部运行时事件。单个数据集失败不影响其余。
-func (manager *Manager) TriggerDefinitionDebugBatch(ctx context.Context, flowUUID, draftJSON string, samples []deviceData) (map[string][]flowRuntimeEvent, error) {
-	out := make(map[string][]flowRuntimeEvent, len(samples))
+func (manager *Manager) TriggerDefinitionDebugBatch(ctx context.Context, flowUUID, draftJSON string, samples []deviceData) (map[string][]runtimeFlowEvent, error) {
+	out := make(map[string][]runtimeFlowEvent, len(samples))
 	for _, value := range samples {
 		if ctx.Err() != nil {
 			return out, ctx.Err()
 		}
 		events, err := manager.triggerDefinitionDebug(ctx, flowUUID, draftJSON, true)
 		if err != nil {
-			out[sampleKey(value)] = []flowRuntimeEvent{{
+			out[sampleKey(value)] = []runtimeFlowEvent{{
 				FlowUUID: flowUUID, DataType: "error", Key: sampleKey(value), Value: err.Error(), At: time.Now(),
 			}}
 			continue
@@ -368,7 +368,7 @@ func sampleKey(deviceData2 deviceData) string {
 
 // triggerDefinitionDebug 以临时引擎执行一次草稿流程并采集运行时事件。
 // debug 为 true 时输出调试事件快照。
-func (manager *Manager) triggerDefinitionDebug(ctx context.Context, flowUUID, draftJSON string, debug bool) ([]flowRuntimeEvent, error) {
+func (manager *Manager) triggerDefinitionDebug(ctx context.Context, flowUUID, draftJSON string, debug bool) ([]runtimeFlowEvent, error) {
 	if strings.TrimSpace(draftJSON) == "" {
 		return nil, gorm.ErrRecordNotFound
 	}
@@ -396,12 +396,9 @@ func (manager *Manager) triggerDefinitionDebug(ctx context.Context, flowUUID, dr
 		return nil, nil
 	}
 	batch := engine.DrainDebugEventsWithGrace(200 * time.Millisecond)
-	events := make([]flowRuntimeEvent, 0, len(batch))
+	events := make([]runtimeFlowEvent, 0, len(batch))
 	for _, ev := range batch {
-		events = append(events, flowRuntimeEvent{
-			FlowUUID: ev.FlowUUID, NodeID: ev.NodeID, DataType: ev.Phase,
-			Key: ev.Message, Value: ev.Message, At: ev.At,
-		})
+		events = append(events, flowRuntimeEvent(ev))
 	}
 	return events, nil
 }

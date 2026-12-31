@@ -15,7 +15,8 @@ def dump(path, obj):
     print('wrote', path, os.path.getsize(path))
 
 # ---------------- 0. raw ELF source paths (462) ----------------
-elf = open('原项目/FcxServer', 'rb').read()
+import current_baseline
+elf = open(current_baseline.current_binary(), 'rb').read()
 raw_paths = sorted(set(m.decode() for m in re.findall(rb'ISMServer/[A-Za-z0-9_./\-]+\.go', elf)))
 files_contract = json.load(open(f'{C}/elf_files.json'))['files']
 raw_entries = []
@@ -48,7 +49,7 @@ if os.path.exists('docs/analysis/runtime-baseline/readonly_probe.json'):
 fe_api_evidence = collections.defaultdict(set)
 for f in glob.glob('docs/analysis/chunks/deobf/chunk-*.js'):
     s = open(f, errors='replace').read()
-    chunk = os.path.basename(f)
+    chunk = os.path.basename(f).split('.')[0]
     for m in re.findall(r'["\'](/[A-Za-z][A-Za-z0-9_/\-:.]*)["\']', s):
         fe_api_evidence[m].add(chunk)
 
@@ -216,8 +217,8 @@ chunk_meta = {}
 path_to_chunks = collections.defaultdict(list)
 api_to_chunks = collections.defaultdict(list)
 for f in sorted(glob.glob(f'{chunks_dir}/chunk-*.js')):
-    name = os.path.basename(f).replace('.js', '')
-    chunk_id = name.split('.')[0]
+    chunk_id = os.path.basename(f).split('.')[0]
+    name = chunk_id
     s = open(f, errors='replace').read()
     strings = set()
     for m in re.findall(r'"((?:[^"\\]|\\.)*)"', s):
@@ -247,7 +248,9 @@ baseline_pages = {}
 try:
     for bp in json.load(open('docs/analysis/page_baseline.json'))['pages']:
         if bp.get('matched') and bp.get('chunk'):
-            baseline_pages[bp['page']] = bp['chunk'].replace('.gz', '').replace('.js', '')
+            _bchunk = os.path.basename(bp['chunk']).split('.')[0]
+            if _bchunk in chunk_meta:
+                baseline_pages[bp['page']] = _bchunk
 except Exception:
     pass
 ui_pages = []
@@ -258,7 +261,7 @@ for m in menu_flat:
     cands = list(path_to_chunks.get(p, []))
     method = 'path-ref' if cands else None
     if not cands:
-        cands = [n for n, meta in chunk_meta.items() if n != 'chunk-4647540c.647dc0b1' and ('/' + name) in meta['route_refs'] and name.lower() != 'root']
+        cands = [n for n, meta in chunk_meta.items() if n != 'chunk-4647540c' and ('/' + name) in meta['route_refs'] and name.lower() != 'root']
         if cands: method = 'name-ref'
     if not cands and len(name) > 3:
         low = name.lower()
@@ -269,7 +272,7 @@ for m in menu_flat:
     if not cands and len(name) > 4:
         # last-resort: literal page name token inside decoded strings
         low = name.lower()
-        cands = [n for n, meta in chunk_meta.items() if n != 'chunk-4647540c.647dc0b1' and any(tok.lower() == low for tok in meta['i18n_keys'] + meta['route_refs'])]
+        cands = [n for n, meta in chunk_meta.items() if n != 'chunk-4647540c' and any(tok.lower() == low for tok in meta['i18n_keys'] + meta['route_refs'])]
         if cands: method = 'token'
     primary = None
     if cands:

@@ -12,10 +12,22 @@ import (
 	"ISMServer/models"
 )
 
-// finsImportColumns Fins 导入表头列定义（顺序与模板一致）
-var finsImportColumns = []string{
+// finsImportColumnNames Fins 导入表头列定义（顺序与模板一致）
+var finsImportColumnNames = []string{
 	"名称", "区域", "CIO", "地址", "位", "字数", "字序", "字节位置",
 	"数据类型", "单位", "转换表达式", "描述",
+}
+
+// finsImportColumns 按表头建立列名到列索引的映射（用于按列名读取单元格）。
+func finsImportColumns(header []string) map[string]int {
+	header = normalizeFinsImportHeader(header)
+	columns := make(map[string]int, len(header))
+	for index, name := range header {
+		if name != "" {
+			columns[name] = index
+		}
+	}
+	return columns
 }
 
 // normalizeFinsImportHeader 归一化表头：去 BOM/空白，未知列忽略
@@ -40,12 +52,20 @@ func finsImportRowHasData(row []string) bool {
 
 // finsImportCell 按列名取单元格值（越界返回空串）
 func finsImportCell(row []string, col string) string {
-	for i, value := range finsImportColumns {
-		if value == col && i < len(row) {
-			return strings.TrimSpace(row[i])
+	columns := finsImportColumns(row)
+	index, ok := columns[col]
+	if !ok {
+		for i, value := range finsImportColumnNames {
+			if value == col {
+				index, ok = i, i < len(row)
+				break
+			}
 		}
 	}
-	return ""
+	if !ok || index >= len(row) {
+		return ""
+	}
+	return strings.TrimSpace(row[index])
 }
 
 // finsImportInt 解析整型单元格（空/非法返回 0）

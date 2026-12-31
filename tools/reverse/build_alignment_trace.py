@@ -3,9 +3,9 @@
 
 四段清单，每项含 impl_file / impl_symbol / evidence_level / status：
   backend_routes   —— contracts/routes.json 的 545 条路由 → Go 控制器方法
-  backend_symbols  —— docs/analysis/parity/backend-symbol-gap.json 的符号族
+  backend_symbols  —— docs/analysis/current-baseline/backend-symbol-gap.json 的当前基线符号
   frontend_routes  —— frontend/src/router/index.js 的路由条目 → SFC 视图文件
-  frontend_modules —— docs/analysis/frontend-modules.json 的 678 个模块 → 恢复路径
+  frontend_modules —— docs/analysis/frontend-modules.json 的 651 个当前模块 → 恢复路径
 
 只读消费既有契约与台账，不修改任何源文件。
 用法: python3 tools/reverse/build_alignment_trace.py
@@ -117,38 +117,44 @@ def build_backend_routes(types):
 
 
 def build_backend_symbols():
-    gap = load_json("docs/analysis/parity/backend-symbol-gap.json", {})
+    gap = load_json("docs/analysis/current-baseline/backend-symbol-gap.json", {})
     rows = []
-    for s in gap.get("symbols", []):
+    for s in gap.get("matched", []):
         sym = s.get("symbol", "")
-        status = s.get("status")
-        files = [i.get("file") for i in s.get("implementations", []) if i.get("file")]
-        dangling = [f for f in files if not os.path.exists(os.path.join(ROOT, f))]
-        if files and not dangling:
-            trace = "resolved"
-        elif dangling:
-            trace = "dangling-implementation"
-        elif not files and sym.rsplit(".", 1)[-1] in BEEGO_EMBEDDED_METHODS:
-            trace = "provided-by-third-party"
-        elif status in ("framework_inherited", "compiler_artifact"):
-            trace = "out-of-scope-non-business"
-        elif status in ("type_misread", "truncated_name", "constant_misread"):
-            trace = "reverse-engineering-artifact"
-        elif status == "restored":
-            trace = "unresolved"
-        else:
-            trace = "unresolved"
+        decl = s.get("decl_file")
+        files = [decl] if decl else []
+        dangling = [f for f in files if not os.path.exists(os.path.join(ROOT, "backend/src", f))]
         rows.append({
             "symbol": sym,
-            "package": s.get("package", ""),
-            "ledger_status": status,
-            "original_file": s.get("originalFile"),
-            "impl_file": files,
+            "package": "",
+            "ledger_status": "matched",
+            "original_file": None,
+            "impl_file": ["backend/src/" + f for f in files if f],
             "impl_symbol": sym.rsplit("(", 1)[-1].rstrip(")") if "(" in sym else sym,
             "evidence_level": "A" if files and not dangling else "C",
-            "status": trace,
+            "status": "resolved" if files and not dangling else "unresolved",
         })
-    return rows, gap.get("summary", {})
+    for s in gap.get("missing", []):
+        sym = s.get("symbol", "")
+        rows.append({
+            "symbol": sym,
+            "package": s.get("pkg", ""),
+            "ledger_status": "missing",
+            "original_file": s.get("file"),
+            "impl_file": [],
+            "impl_symbol": sym.rsplit("(", 1)[-1].rstrip(")") if "(" in sym else sym,
+            "evidence_level": "C",
+            "status": "unresolved",
+        })
+    summary = {
+        "source": gap.get("source"),
+        "elf_function_count": gap.get("elf_function_count", 0),
+        "elf_artifact_count": gap.get("elf_artifact_count", 0),
+        "backend_decl_count": gap.get("backend_decl_count", 0),
+        "matched_count": gap.get("matched_count", 0),
+        "missing_count": gap.get("missing_count", 0),
+    }
+    return rows, summary
 
 
 VIEW_INDEX_CACHE = {}
@@ -287,7 +293,7 @@ def main():
         "generatedBy": "tools/reverse/build_alignment_trace.py",
         "sources": {
             "backend_routes": "contracts/routes.json",
-            "backend_symbols": "docs/analysis/parity/backend-symbol-gap.json",
+            "backend_symbols": "docs/analysis/current-baseline/backend-symbol-gap.json",
             "frontend_routes": "frontend/src/router/index.js + frontend/src/views/**",
             "frontend_modules": "docs/analysis/frontend-modules.json",
             "frontend_css": "docs/analysis/parity/style-rule-map.json",

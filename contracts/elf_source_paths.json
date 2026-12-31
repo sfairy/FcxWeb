@@ -1,7 +1,7 @@
 {
  "source": "ELF binary raw string scan + pclntab/DWARF",
- "raw_count": 462,
- "pclntab_files": 399,
+ "raw_count": 467,
+ "pclntab_files": 403,
  "anomalies": [
   {
    "raw_path": "ISMServer/license..go",
@@ -126,6 +126,12 @@
   {
    "raw_path": "ISMServer/protocol/gb28281Client/internal/useragent.NewService.go",
    "normalized_path": "ISMServer/protocol/gb28281Client/internal/useragent.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/media.NewH265Transcoder.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media.go",
    "anomaly": true,
    "in_pclntab_files": false
   },
@@ -1968,6 +1974,12 @@
    "in_pclntab_files": true
   },
   {
+   "raw_path": "ISMServer/protocol/gb28281Server/media.NewH265Transcoder.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media.go",
+   "anomaly": true,
+   "in_pclntab_files": false
+  },
+  {
    "raw_path": "ISMServer/protocol/gb28281Server/media.NewHLSManager.go",
    "normalized_path": "ISMServer/protocol/gb28281Server/media.go",
    "anomaly": true,
@@ -2040,6 +2052,12 @@
    "in_pclntab_files": true
   },
   {
+   "raw_path": "ISMServer/protocol/gb28281Server/media/transcode_h265.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/media/transcode_h265.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
    "raw_path": "ISMServer/protocol/gb28281Server/record/store.go",
    "normalized_path": "ISMServer/protocol/gb28281Server/record/store.go",
    "anomaly": false,
@@ -2054,6 +2072,12 @@
   {
    "raw_path": "ISMServer/protocol/gb28281Server/server/cascade.go",
    "normalized_path": "ISMServer/protocol/gb28281Server/server/cascade.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/ffmpeg.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/ffmpeg.go",
    "anomaly": false,
    "in_pclntab_files": true
   },
@@ -2090,6 +2114,12 @@
   {
    "raw_path": "ISMServer/protocol/gb28281Server/server/ptz.go",
    "normalized_path": "ISMServer/protocol/gb28281Server/server/ptz.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/gb28281Server/server/record_pull.go",
+   "normalized_path": "ISMServer/protocol/gb28281Server/server/record_pull.go",
    "anomaly": false,
    "in_pclntab_files": true
   },
@@ -2552,6 +2582,12 @@
   {
    "raw_path": "ISMServer/protocol/videoanalysis/framequeue.go",
    "normalized_path": "ISMServer/protocol/videoanalysis/framequeue.go",
+   "anomaly": false,
+   "in_pclntab_files": true
+  },
+  {
+   "raw_path": "ISMServer/protocol/videoanalysis/i420.go",
+   "normalized_path": "ISMServer/protocol/videoanalysis/i420.go",
    "anomaly": false,
    "in_pclntab_files": true
   },

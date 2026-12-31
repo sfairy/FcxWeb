@@ -1,1 +1,3044 @@
-[]
+[
+  {
+    "page": "/dashboard",
+    "router": "dashboard",
+    "chunk": "chunk-6b2ec940.b96cef59.js",
+    "api": "/GetCurrentAlarmList"
+  },
+  {
+    "page": "/dashboard",
+    "router": "dashboard",
+    "chunk": "chunk-6b2ec940.b96cef59.js",
+    "api": "/GetSystemAnalysis"
+  },
+  {
+    "page": "/dashboard",
+    "router": "dashboard",
+    "chunk": "chunk-6b2ec940.b96cef59.js",
+    "api": "/GetSystemParams"
+  },
+  {
+    "page": "/DeviceLibraryConfig",
+    "router": "DeviceLibraryConfig",
+    "chunk": "chunk-b7c20b10.5d2bd30e.js",
+    "api": "/GB28181ServerPushTalkAudio"
+  },
+  {
+    "page": "/DeviceLibraryConfig",
+    "router": "DeviceLibraryConfig",
+    "chunk": "chunk-b7c20b10.5d2bd30e.js",
+    "api": "/GB28181ServerStartTalk"
+  },
+  {
+    "page": "/DeviceLibraryConfig",
+    "router": "DeviceLibraryConfig",
+    "chunk": "chunk-b7c20b10.5d2bd30e.js",
+    "api": "/GB28181ServerStopTalk"
+  },
+  {
+    "page": "/VideoManager/videoList",
+    "router": "videoList",
+    "chunk": "chunk-4b676efd.5dab3c88.js",
+    "api": "/GetGB28181Data"
+  },
+  {
+    "page": "/VideoManager/videoList",
+    "router": "videoList",
+    "chunk": "chunk-4b676efd.5dab3c88.js",
+    "api": "/addLocalCamera"
+  },
+  {
+    "page": "/VideoManager/videoList",
+    "router": "videoList",
+    "chunk": "chunk-4b676efd.5dab3c88.js",
+    "api": "/addVideo"
+  },
+  {
+    "page": "/VideoManager/videoList",
+    "router": "videoList",
+    "chunk": "chunk-4b676efd.5dab3c88.js",
+    "api": "/delVideo"
+  },
+  {
+    "page": "/VideoManager/videoList",
+    "router": "videoList",
+    "chunk": "chunk-4b676efd.5dab3c88.js",
+    "api": "/editVideo"
+  },
+  {
+    "page": "/VideoManager/videoList",
+    "router": "videoList",
+    "chunk": "chunk-4b676efd.5dab3c88.js",
+    "api": "/getLocalCameras"
+  },
+  {
+    "page": "/VideoManager/videoList",
+    "router": "videoList",
+    "chunk": "chunk-4b676efd.5dab3c88.js",
+    "api": "/getVideoList"
+  },
+  {
+    "page": "/VideoManager/videoList",
+    "router": "videoList",
+    "chunk": "chunk-4b676efd.5dab3c88.js",
+    "api": "/setVideoRecord"
+  },
+  {
+    "page": "/VideoManager/videoList",
+    "router": "videoList",
+    "chunk": "chunk-4b676efd.5dab3c88.js",
+    "api": "/setVideoStopOrStart"
+  },
+  {
+    "page": "/VideoManager/videoList",
+    "router": "videoList",
+    "chunk": "chunk-4b676efd.5dab3c88.js",
+    "api": "/videoAnalysisChannelModels"
+  },
+  {
+    "page": "/VideoManager/videoList",
+    "router": "videoList",
+    "chunk": "chunk-4b676efd.5dab3c88.js",
+    "api": "/videoAnalysisModelList"
+  },
+  {
+    "page": "/VideoManager/videoAnalysis",
+    "router": "videoAnalysis",
+    "chunk": "chunk-59a81916.4ba275e5.js",
+    "api": "/videoAnalysisModelDelete"
+  },
+  {
+    "page": "/VideoManager/videoAnalysis",
+    "router": "videoAnalysis",
+    "chunk": "chunk-59a81916.4ba275e5.js",
+    "api": "/videoAnalysisModelEnable"
+  },
+  {
+    "page": "/VideoManager/videoAnalysis",
+    "router": "videoAnalysis",
+    "chunk": "chunk-59a81916.4ba275e5.js",
+    "api": "/videoAnalysisModelList"
+  },
+  {
+    "page": "/VideoManager/videoAnalysis",
+    "router": "videoAnalysis",
+    "chunk": "chunk-59a81916.4ba275e5.js",
+    "api": "/videoAnalysisModelSettings"
+  },
+  {
+    "page": "/VideoManager/videoAnalysis",
+    "router": "videoAnalysis",
+    "chunk": "chunk-59a81916.4ba275e5.js",
+    "api": "/videoAnalysisModelUpload"
+  },
+  {
+    "page": "/VideoManager/videoAlarms",
+    "router": "videoAlarms",
+    "chunk": "chunk-1a3d0350.7cc3c406.js",
+    "api": "/GetVideoAlarmHistoryList"
+  },
+  {
+    "page": "/VideoManager/videoAlarms",
+    "router": "videoAlarms",
+    "chunk": "chunk-1a3d0350.7cc3c406.js",
+    "api": "/getVideoList"
+  },
+  {
+    "page": "/VideoManager/GB28181Server",
+    "router": "GB28181Server",
+    "chunk": "chunk-50efc86c.835af754.js",
+    "api": "/GetGB28181ServerData"
+  },
+  {
+    "page": "/VideoManager/GB28181Server",
+    "router": "GB28181Server",
+    "chunk": "chunk-50efc86c.835af754.js",
+    "api": "/GetGB28181ServerHealth"
+  },
+  {
+    "page": "/VideoManager/GB28181Server",
+    "router": "GB28181Server",
+    "chunk": "chunk-50efc86c.835af754.js",
+    "api": "/GetGB28181ServerStatus"
+  },
+  {
+    "page": "/VideoManager/GB28181Server",
+    "router": "GB28181Server",
+    "chunk": "chunk-50efc86c.835af754.js",
+    "api": "/SaveGB28181ServerData"
+  },
+  {
+    "page": "/VideoManager/GB28181Device",
+    "router": "GB28181Device",
+    "chunk": "chunk-60b40c32.4023c176.js",
+    "api": "/GetGB28181ServerStatus"
+  },
+  {
+    "page": "/VideoManager/GB28181Device",
+    "router": "GB28181Device",
+    "chunk": "chunk-60b40c32.4023c176.js",
+    "api": "/GetGB28181VideoList"
+  },
+  {
+    "page": "/VideoManager/GB28181Device",
+    "router": "GB28181Device",
+    "chunk": "chunk-60b40c32.4023c176.js",
+    "api": "/addVideo"
+  },
+  {
+    "page": "/VideoManager/GB28181Device",
+    "router": "GB28181Device",
+    "chunk": "chunk-60b40c32.4023c176.js",
+    "api": "/delVideo"
+  },
+  {
+    "page": "/VideoManager/GB28181Device",
+    "router": "GB28181Device",
+    "chunk": "chunk-60b40c32.4023c176.js",
+    "api": "/getVideoList"
+  },
+  {
+    "page": "/VideoManager/GB28181Device",
+    "router": "GB28181Device",
+    "chunk": "chunk-60b40c32.4023c176.js",
+    "api": "/systemImageList"
+  },
+  {
+    "page": "/VideoManager/GB28181Device",
+    "router": "GB28181Device",
+    "chunk": "chunk-60b40c32.4023c176.js",
+    "api": "/systemImageUpload"
+  },
+  {
+    "page": "/DeviceModel/SnmpModel",
+    "router": "SnmpModel",
+    "chunk": "chunk-2f1178a7.4f9c2c64.js",
+    "api": "/snmpmodeldel"
+  },
+  {
+    "page": "/DeviceModel/SnmpModel",
+    "router": "SnmpModel",
+    "chunk": "chunk-2f1178a7.4f9c2c64.js",
+    "api": "/snmpmodellist"
+  },
+  {
+    "page": "/DeviceModel/SnmpAdd",
+    "router": "SnmpAdd",
+    "chunk": "chunk-5649a8d4.a7eb39b5.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/SnmpAdd",
+    "router": "SnmpAdd",
+    "chunk": "chunk-5649a8d4.a7eb39b5.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/SnmpAdd",
+    "router": "SnmpAdd",
+    "chunk": "chunk-5649a8d4.a7eb39b5.js",
+    "api": "/snmpmodeladd"
+  },
+  {
+    "page": "/DeviceModel/SnmpDetail",
+    "router": "SnmpDetail",
+    "chunk": null,
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/SnmpDetail",
+    "router": "SnmpDetail",
+    "chunk": null,
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/SnmpDetail",
+    "router": "SnmpDetail",
+    "chunk": null,
+    "api": "/modelDataEdit"
+  },
+  {
+    "page": "/DeviceModel/SnmpDetail",
+    "router": "SnmpDetail",
+    "chunk": null,
+    "api": "/snmpmodeldeletemibs"
+  },
+  {
+    "page": "/DeviceModel/SnmpDetail",
+    "router": "SnmpDetail",
+    "chunk": null,
+    "api": "/snmpmodeledit"
+  },
+  {
+    "page": "/DeviceModel/SnmpDetail",
+    "router": "SnmpDetail",
+    "chunk": null,
+    "api": "/snmpmodelget"
+  },
+  {
+    "page": "/DeviceModel/SnmpDetail",
+    "router": "SnmpDetail",
+    "chunk": null,
+    "api": "/snmpmodelgetmibs"
+  },
+  {
+    "page": "/DeviceModel/SnmpDetail",
+    "router": "SnmpDetail",
+    "chunk": null,
+    "api": "/snmpmodelimport"
+  },
+  {
+    "page": "/DeviceModel/SnmpDetail",
+    "router": "SnmpDetail",
+    "chunk": null,
+    "api": "/snmpmodelimportxml"
+  },
+  {
+    "page": "/DeviceModel/SnmpDetail",
+    "router": "SnmpDetail",
+    "chunk": null,
+    "api": "/snmpmodelsavemib"
+  },
+  {
+    "page": "/DeviceModel/ModbusModel",
+    "router": "ModbusModel",
+    "chunk": "chunk-ecd906dc.a2bed4e4.js",
+    "api": "/modbusModelDel"
+  },
+  {
+    "page": "/DeviceModel/ModbusModel",
+    "router": "ModbusModel",
+    "chunk": "chunk-ecd906dc.a2bed4e4.js",
+    "api": "/modbusModelList"
+  },
+  {
+    "page": "/DeviceModel/ModbusAdd",
+    "router": "ModbusAdd",
+    "chunk": "chunk-e7c80df0.8989436e.js",
+    "api": "/Comlist"
+  },
+  {
+    "page": "/DeviceModel/ModbusAdd",
+    "router": "ModbusAdd",
+    "chunk": "chunk-e7c80df0.8989436e.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/ModbusAdd",
+    "router": "ModbusAdd",
+    "chunk": "chunk-e7c80df0.8989436e.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/ModbusAdd",
+    "router": "ModbusAdd",
+    "chunk": "chunk-e7c80df0.8989436e.js",
+    "api": "/modbusModelAdd"
+  },
+  {
+    "page": "/DeviceModel/ModbusRegister",
+    "router": "ModbusRegister",
+    "chunk": "chunk-ecd906dc.js",
+    "api": "/modbusModelRegisterAdd"
+  },
+  {
+    "page": "/DeviceModel/ModbusRegister",
+    "router": "ModbusRegister",
+    "chunk": "chunk-ecd906dc.js",
+    "api": "/modbusModelRegisterDel"
+  },
+  {
+    "page": "/DeviceModel/ModbusRegister",
+    "router": "ModbusRegister",
+    "chunk": "chunk-ecd906dc.js",
+    "api": "/modbusModelRegisterEdit"
+  },
+  {
+    "page": "/DeviceModel/ModbusRegister",
+    "router": "ModbusRegister",
+    "chunk": "chunk-ecd906dc.js",
+    "api": "/modbusModelRegisterGroupAdd"
+  },
+  {
+    "page": "/DeviceModel/ModbusRegister",
+    "router": "ModbusRegister",
+    "chunk": "chunk-ecd906dc.js",
+    "api": "/modbusModelRegisterGroupDel"
+  },
+  {
+    "page": "/DeviceModel/ModbusRegister",
+    "router": "ModbusRegister",
+    "chunk": "chunk-ecd906dc.js",
+    "api": "/modbusModelRegisterGroupEdit"
+  },
+  {
+    "page": "/DeviceModel/ModbusRegister",
+    "router": "ModbusRegister",
+    "chunk": "chunk-ecd906dc.js",
+    "api": "/modbusModelRegisterGroupList"
+  },
+  {
+    "page": "/DeviceModel/ModbusRegister",
+    "router": "ModbusRegister",
+    "chunk": "chunk-ecd906dc.js",
+    "api": "/modbusModelRegisterList"
+  },
+  {
+    "page": "/DeviceModel/ModbusDetail",
+    "router": "ModbusDetail",
+    "chunk": null,
+    "api": "/Comlist"
+  },
+  {
+    "page": "/DeviceModel/ModbusDetail",
+    "router": "ModbusDetail",
+    "chunk": null,
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/ModbusDetail",
+    "router": "ModbusDetail",
+    "chunk": null,
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/ModbusDetail",
+    "router": "ModbusDetail",
+    "chunk": null,
+    "api": "/modbusModelEdit"
+  },
+  {
+    "page": "/DeviceModel/ModbusDetail",
+    "router": "ModbusDetail",
+    "chunk": null,
+    "api": "/snmpmodelget"
+  },
+  {
+    "page": "/DeviceModel/DLT645Model",
+    "router": "DLT645Model",
+    "chunk": "chunk-a077461a.dc8c7300.js",
+    "api": "/modbusModelDel"
+  },
+  {
+    "page": "/DeviceModel/DLT645Model",
+    "router": "DLT645Model",
+    "chunk": "chunk-a077461a.dc8c7300.js",
+    "api": "/modbusModelList"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelAdd",
+    "router": "DLT645ModelAdd",
+    "chunk": "chunk-39bd376d.287e684c.js",
+    "api": "/Comlist"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelAdd",
+    "router": "DLT645ModelAdd",
+    "chunk": "chunk-39bd376d.287e684c.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelAdd",
+    "router": "DLT645ModelAdd",
+    "chunk": "chunk-39bd376d.287e684c.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelAdd",
+    "router": "DLT645ModelAdd",
+    "chunk": "chunk-39bd376d.287e684c.js",
+    "api": "/modbusModelAdd"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelData",
+    "router": "DLT645ModelData",
+    "chunk": null,
+    "api": "/cjt188ModelNodeIDAdd"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelData",
+    "router": "DLT645ModelData",
+    "chunk": null,
+    "api": "/cjt188ModelNodeIDDel"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelData",
+    "router": "DLT645ModelData",
+    "chunk": null,
+    "api": "/cjt188ModelNodeIDEdit"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelData",
+    "router": "DLT645ModelData",
+    "chunk": null,
+    "api": "/cjt188ModelNodeIDList"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelDetail",
+    "router": "DLT645ModelDetail",
+    "chunk": null,
+    "api": "/Comlist"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelDetail",
+    "router": "DLT645ModelDetail",
+    "chunk": null,
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelDetail",
+    "router": "DLT645ModelDetail",
+    "chunk": null,
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelDetail",
+    "router": "DLT645ModelDetail",
+    "chunk": null,
+    "api": "/modbusModelEdit"
+  },
+  {
+    "page": "/DeviceModel/DLT645ModelDetail",
+    "router": "DLT645ModelDetail",
+    "chunk": null,
+    "api": "/snmpmodelget"
+  },
+  {
+    "page": "/DeviceModel/CJT188Model",
+    "router": "CJT188Model",
+    "chunk": "chunk-0fd68811.5200fca5.js",
+    "api": "/modbusModelDel"
+  },
+  {
+    "page": "/DeviceModel/CJT188Model",
+    "router": "CJT188Model",
+    "chunk": "chunk-0fd68811.5200fca5.js",
+    "api": "/modbusModelList"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelAdd",
+    "router": "CJT188ModelAdd",
+    "chunk": "chunk-147af5d8.07e84457.js",
+    "api": "/Comlist"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelAdd",
+    "router": "CJT188ModelAdd",
+    "chunk": "chunk-147af5d8.07e84457.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelAdd",
+    "router": "CJT188ModelAdd",
+    "chunk": "chunk-147af5d8.07e84457.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelAdd",
+    "router": "CJT188ModelAdd",
+    "chunk": "chunk-147af5d8.07e84457.js",
+    "api": "/modbusModelAdd"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelData",
+    "router": "CJT188ModelData",
+    "chunk": null,
+    "api": "/dlt64ModelNodeIDAdd"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelData",
+    "router": "CJT188ModelData",
+    "chunk": null,
+    "api": "/dlt64ModelNodeIDDel"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelData",
+    "router": "CJT188ModelData",
+    "chunk": null,
+    "api": "/dlt64ModelNodeIDEdit"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelData",
+    "router": "CJT188ModelData",
+    "chunk": null,
+    "api": "/dlt64ModelNodeIDList"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelDetail",
+    "router": "CJT188ModelDetail",
+    "chunk": null,
+    "api": "/Comlist"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelDetail",
+    "router": "CJT188ModelDetail",
+    "chunk": null,
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelDetail",
+    "router": "CJT188ModelDetail",
+    "chunk": null,
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelDetail",
+    "router": "CJT188ModelDetail",
+    "chunk": null,
+    "api": "/modbusModelEdit"
+  },
+  {
+    "page": "/DeviceModel/CJT188ModelDetail",
+    "router": "CJT188ModelDetail",
+    "chunk": null,
+    "api": "/snmpmodelget"
+  },
+  {
+    "page": "/DeviceModel/OPCUAModel",
+    "router": "OPCUAModel",
+    "chunk": "chunk-45eff2f4.8d41587b.js",
+    "api": "/opcuaModelDel"
+  },
+  {
+    "page": "/DeviceModel/OPCUAModel",
+    "router": "OPCUAModel",
+    "chunk": "chunk-45eff2f4.8d41587b.js",
+    "api": "/opcuaModelList"
+  },
+  {
+    "page": "/DeviceModel/OpcuaAdd",
+    "router": "OpcuaAdd",
+    "chunk": "chunk-0056d488.63ff9af5.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/OpcuaAdd",
+    "router": "OpcuaAdd",
+    "chunk": "chunk-0056d488.63ff9af5.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/OpcuaAdd",
+    "router": "OpcuaAdd",
+    "chunk": "chunk-0056d488.63ff9af5.js",
+    "api": "/opcuaModelAdd"
+  },
+  {
+    "page": "/DeviceModel/OpcuaNodeid",
+    "router": "OpcuaNodeid",
+    "chunk": null,
+    "api": "/OpcuaModelNodeIDAdd"
+  },
+  {
+    "page": "/DeviceModel/OpcuaNodeid",
+    "router": "OpcuaNodeid",
+    "chunk": null,
+    "api": "/OpcuaModelNodeIDDel"
+  },
+  {
+    "page": "/DeviceModel/OpcuaNodeid",
+    "router": "OpcuaNodeid",
+    "chunk": null,
+    "api": "/OpcuaModelNodeIDEdit"
+  },
+  {
+    "page": "/DeviceModel/OpcuaNodeid",
+    "router": "OpcuaNodeid",
+    "chunk": null,
+    "api": "/OpcuaModelNodeIDList"
+  },
+  {
+    "page": "/DeviceModel/OpcuaDetail",
+    "router": "OpcuaDetail",
+    "chunk": null,
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/OpcuaDetail",
+    "router": "OpcuaDetail",
+    "chunk": null,
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/OpcuaDetail",
+    "router": "OpcuaDetail",
+    "chunk": null,
+    "api": "/opcuaModelEdit"
+  },
+  {
+    "page": "/DeviceModel/OpcuaDetail",
+    "router": "OpcuaDetail",
+    "chunk": null,
+    "api": "/snmpmodelget"
+  },
+  {
+    "page": "/DeviceModel/MqttModel",
+    "router": "MqttModel",
+    "chunk": "chunk-680d6813.49ed6b78.js",
+    "api": "/mqttModelDel"
+  },
+  {
+    "page": "/DeviceModel/MqttModel",
+    "router": "MqttModel",
+    "chunk": "chunk-680d6813.49ed6b78.js",
+    "api": "/mqttModelList"
+  },
+  {
+    "page": "/DeviceModel/MqttAdd",
+    "router": "MqttAdd",
+    "chunk": "chunk-fbabfecc.b000e43a.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/MqttAdd",
+    "router": "MqttAdd",
+    "chunk": "chunk-fbabfecc.b000e43a.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/MqttAdd",
+    "router": "MqttAdd",
+    "chunk": "chunk-fbabfecc.b000e43a.js",
+    "api": "/mqttModelAdd"
+  },
+  {
+    "page": "/DeviceModel/MqttNodeid",
+    "router": "MqttNodeid",
+    "chunk": null,
+    "api": "/mqttModelNodeIDAdd"
+  },
+  {
+    "page": "/DeviceModel/MqttNodeid",
+    "router": "MqttNodeid",
+    "chunk": null,
+    "api": "/mqttModelNodeIDDel"
+  },
+  {
+    "page": "/DeviceModel/MqttNodeid",
+    "router": "MqttNodeid",
+    "chunk": null,
+    "api": "/mqttModelNodeIDEdit"
+  },
+  {
+    "page": "/DeviceModel/MqttNodeid",
+    "router": "MqttNodeid",
+    "chunk": null,
+    "api": "/mqttModelNodeIDList"
+  },
+  {
+    "page": "/DeviceModel/MqttDetail",
+    "router": "MqttDetail",
+    "chunk": null,
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/MqttDetail",
+    "router": "MqttDetail",
+    "chunk": null,
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/MqttDetail",
+    "router": "MqttDetail",
+    "chunk": null,
+    "api": "/mqttModelEdit"
+  },
+  {
+    "page": "/DeviceModel/MqttDetail",
+    "router": "MqttDetail",
+    "chunk": null,
+    "api": "/snmpmodelget"
+  },
+  {
+    "page": "/DeviceModel/SiemensS7Model",
+    "router": "SiemensS7Model",
+    "chunk": "chunk-6f18a6cb.8ff23daa.js",
+    "api": "/DelS7Model"
+  },
+  {
+    "page": "/DeviceModel/SiemensS7Model",
+    "router": "SiemensS7Model",
+    "chunk": "chunk-6f18a6cb.8ff23daa.js",
+    "api": "/GetS7ModelList"
+  },
+  {
+    "page": "/DeviceModel/SimS7Add",
+    "router": "SimS7Add",
+    "chunk": "chunk-50c1d684.d1975b34.js",
+    "api": "/AddS7Model"
+  },
+  {
+    "page": "/DeviceModel/SimS7Add",
+    "router": "SimS7Add",
+    "chunk": "chunk-50c1d684.d1975b34.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/SimS7Add",
+    "router": "SimS7Add",
+    "chunk": "chunk-50c1d684.d1975b34.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/S7DataList",
+    "router": "S7DataList",
+    "chunk": null,
+    "api": "/AddS7Data"
+  },
+  {
+    "page": "/DeviceModel/S7DataList",
+    "router": "S7DataList",
+    "chunk": null,
+    "api": "/DelS7Data"
+  },
+  {
+    "page": "/DeviceModel/S7DataList",
+    "router": "S7DataList",
+    "chunk": null,
+    "api": "/EditS7Data"
+  },
+  {
+    "page": "/DeviceModel/S7DataList",
+    "router": "S7DataList",
+    "chunk": null,
+    "api": "/GetS7DataList"
+  },
+  {
+    "page": "/DeviceModel/SimS7Detail",
+    "router": "SimS7Detail",
+    "chunk": null,
+    "api": "/EditS7Model"
+  },
+  {
+    "page": "/DeviceModel/SimS7Detail",
+    "router": "SimS7Detail",
+    "chunk": null,
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/SimS7Detail",
+    "router": "SimS7Detail",
+    "chunk": null,
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/SimS7Detail",
+    "router": "SimS7Detail",
+    "chunk": null,
+    "api": "/snmpmodelget"
+  },
+  {
+    "page": "/DeviceModel/FinsModel",
+    "router": "FinsModel",
+    "chunk": "chunk-d1f5f36c.9be18831.js",
+    "api": "/DelFinsModel"
+  },
+  {
+    "page": "/DeviceModel/FinsModel",
+    "router": "FinsModel",
+    "chunk": "chunk-d1f5f36c.9be18831.js",
+    "api": "/GetFinsModelList"
+  },
+  {
+    "page": "/DeviceModel/FinsModelAdd",
+    "router": "FinsModelAdd",
+    "chunk": "chunk-85a4d0fe.0205bb32.js",
+    "api": "/AddFinsModel"
+  },
+  {
+    "page": "/DeviceModel/FinsModelData",
+    "router": "FinsModelData",
+    "chunk": null,
+    "api": "/AddFinsData"
+  },
+  {
+    "page": "/DeviceModel/FinsModelData",
+    "router": "FinsModelData",
+    "chunk": null,
+    "api": "/DelFinsData"
+  },
+  {
+    "page": "/DeviceModel/FinsModelData",
+    "router": "FinsModelData",
+    "chunk": null,
+    "api": "/EditFinsData"
+  },
+  {
+    "page": "/DeviceModel/FinsModelData",
+    "router": "FinsModelData",
+    "chunk": null,
+    "api": "/GetFinsDataList"
+  },
+  {
+    "page": "/DeviceModel/FinsModelDetail",
+    "router": "FinsModelDetail",
+    "chunk": null,
+    "api": "/EditFinsModel"
+  },
+  {
+    "page": "/DeviceModel/FinsModelDetail",
+    "router": "FinsModelDetail",
+    "chunk": null,
+    "api": "/GetFinsModelList"
+  },
+  {
+    "page": "/DeviceModel/EthernetIPModel",
+    "router": "EthernetIPModel",
+    "chunk": "chunk-3d171b74.4ab46d4a.js",
+    "api": "/DelEthernetIPModel"
+  },
+  {
+    "page": "/DeviceModel/EthernetIPModel",
+    "router": "EthernetIPModel",
+    "chunk": "chunk-3d171b74.4ab46d4a.js",
+    "api": "/GetEthernetIPModelList"
+  },
+  {
+    "page": "/DeviceModel/EthernetIPModelAdd",
+    "router": "EthernetIPModelAdd",
+    "chunk": "chunk-7eb3b37b.b4f0eb1b.js",
+    "api": "/AddEthernetIPModel"
+  },
+  {
+    "page": "/DeviceModel/EthernetIPModelData",
+    "router": "EthernetIPModelData",
+    "chunk": null,
+    "api": "/AddEthernetIPData"
+  },
+  {
+    "page": "/DeviceModel/EthernetIPModelData",
+    "router": "EthernetIPModelData",
+    "chunk": null,
+    "api": "/DelEthernetIPData"
+  },
+  {
+    "page": "/DeviceModel/EthernetIPModelData",
+    "router": "EthernetIPModelData",
+    "chunk": null,
+    "api": "/EditEthernetIPData"
+  },
+  {
+    "page": "/DeviceModel/EthernetIPModelData",
+    "router": "EthernetIPModelData",
+    "chunk": null,
+    "api": "/GetEthernetIPDataList"
+  },
+  {
+    "page": "/DeviceModel/EthernetIPModelDetail",
+    "router": "EthernetIPModelDetail",
+    "chunk": null,
+    "api": "/EditEthernetIPModel"
+  },
+  {
+    "page": "/DeviceModel/EthernetIPModelDetail",
+    "router": "EthernetIPModelDetail",
+    "chunk": null,
+    "api": "/GetEthernetIPModelList"
+  },
+  {
+    "page": "/DeviceModel/COMLIModel",
+    "router": "COMLIModel",
+    "chunk": "chunk-aee4c028.4241c58a.js",
+    "api": "/DelCOMLIModel"
+  },
+  {
+    "page": "/DeviceModel/COMLIModel",
+    "router": "COMLIModel",
+    "chunk": "chunk-aee4c028.4241c58a.js",
+    "api": "/GetCOMLIModelList"
+  },
+  {
+    "page": "/DeviceModel/COMLIModelAdd",
+    "router": "COMLIModelAdd",
+    "chunk": "chunk-52d7c5de.cb8dc2a3.js",
+    "api": "/AddCOMLIModel"
+  },
+  {
+    "page": "/DeviceModel/COMLIModelData",
+    "router": "COMLIModelData",
+    "chunk": null,
+    "api": "/AddCOMLIData"
+  },
+  {
+    "page": "/DeviceModel/COMLIModelData",
+    "router": "COMLIModelData",
+    "chunk": null,
+    "api": "/DelCOMLIData"
+  },
+  {
+    "page": "/DeviceModel/COMLIModelData",
+    "router": "COMLIModelData",
+    "chunk": null,
+    "api": "/EditCOMLIData"
+  },
+  {
+    "page": "/DeviceModel/COMLIModelData",
+    "router": "COMLIModelData",
+    "chunk": null,
+    "api": "/GetCOMLIDataList"
+  },
+  {
+    "page": "/DeviceModel/COMLIModelDetail",
+    "router": "COMLIModelDetail",
+    "chunk": null,
+    "api": "/EditCOMLIModel"
+  },
+  {
+    "page": "/DeviceModel/COMLIModelDetail",
+    "router": "COMLIModelDetail",
+    "chunk": null,
+    "api": "/GetCOMLIModelList"
+  },
+  {
+    "page": "/DeviceModel/IEC104Model",
+    "router": "IEC104Model",
+    "chunk": "chunk-9688f356.cfbaa133.js",
+    "api": "/modbusModelDel"
+  },
+  {
+    "page": "/DeviceModel/IEC104Model",
+    "router": "IEC104Model",
+    "chunk": "chunk-9688f356.cfbaa133.js",
+    "api": "/modbusModelList"
+  },
+  {
+    "page": "/DeviceModel/IEC104ModelAdd",
+    "router": "IEC104ModelAdd",
+    "chunk": "chunk-1a261b2e.0d455174.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/IEC104ModelAdd",
+    "router": "IEC104ModelAdd",
+    "chunk": "chunk-1a261b2e.0d455174.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/IEC104ModelAdd",
+    "router": "IEC104ModelAdd",
+    "chunk": "chunk-1a261b2e.0d455174.js",
+    "api": "/modbusModelAdd"
+  },
+  {
+    "page": "/DeviceModel/IEC104ModelDetail",
+    "router": "IEC104ModelDetail",
+    "chunk": null,
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/IEC104ModelDetail",
+    "router": "IEC104ModelDetail",
+    "chunk": null,
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/IEC104ModelDetail",
+    "router": "IEC104ModelDetail",
+    "chunk": null,
+    "api": "/modbusModelEdit"
+  },
+  {
+    "page": "/DeviceModel/IEC104ModelDetail",
+    "router": "IEC104ModelDetail",
+    "chunk": null,
+    "api": "/snmpmodelget"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Model",
+    "router": "IEC61850Model",
+    "chunk": "chunk-564ed563.a879f6e8.js",
+    "api": "/IEC61850ModelDel"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Model",
+    "router": "IEC61850Model",
+    "chunk": "chunk-564ed563.a879f6e8.js",
+    "api": "/IEC61850ModelList"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Add",
+    "router": "IEC61850Add",
+    "chunk": "chunk-66e92962.0657ac08.js",
+    "api": "/IEC61850ModelAdd"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Add",
+    "router": "IEC61850Add",
+    "chunk": "chunk-66e92962.0657ac08.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Add",
+    "router": "IEC61850Add",
+    "chunk": "chunk-66e92962.0657ac08.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Nodeid",
+    "router": "IEC61850Nodeid",
+    "chunk": null,
+    "api": "/IEC61850ModelNodeIDAdd"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Nodeid",
+    "router": "IEC61850Nodeid",
+    "chunk": null,
+    "api": "/IEC61850ModelNodeIDDel"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Nodeid",
+    "router": "IEC61850Nodeid",
+    "chunk": null,
+    "api": "/IEC61850ModelNodeIDEdit"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Nodeid",
+    "router": "IEC61850Nodeid",
+    "chunk": null,
+    "api": "/IEC61850ModelNodeIDList"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Detail",
+    "router": "IEC61850Detail",
+    "chunk": null,
+    "api": "/IEC61850ModelEdit"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Detail",
+    "router": "IEC61850Detail",
+    "chunk": null,
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Detail",
+    "router": "IEC61850Detail",
+    "chunk": null,
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/IEC61850Detail",
+    "router": "IEC61850Detail",
+    "chunk": null,
+    "api": "/snmpmodelget"
+  },
+  {
+    "page": "/DeviceModel/BACnetModel",
+    "router": "BACnetModel",
+    "chunk": "chunk-bc524b0c.7af2a8c6.js",
+    "api": "/bacnetModelDel"
+  },
+  {
+    "page": "/DeviceModel/BACnetModel",
+    "router": "BACnetModel",
+    "chunk": "chunk-bc524b0c.7af2a8c6.js",
+    "api": "/bacnetModelList"
+  },
+  {
+    "page": "/DeviceModel/BACnetAdd",
+    "router": "BACnetAdd",
+    "chunk": "chunk-ea9124b2.6606c06a.js",
+    "api": "/bacnetModelAdd"
+  },
+  {
+    "page": "/DeviceModel/BACnetAdd",
+    "router": "BACnetAdd",
+    "chunk": "chunk-ea9124b2.6606c06a.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/BACnetAdd",
+    "router": "BACnetAdd",
+    "chunk": "chunk-ea9124b2.6606c06a.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/BACnetNodeid",
+    "router": "BACnetNodeid",
+    "chunk": null,
+    "api": "/bacnetModelNodeIDAdd"
+  },
+  {
+    "page": "/DeviceModel/BACnetNodeid",
+    "router": "BACnetNodeid",
+    "chunk": null,
+    "api": "/bacnetModelNodeIDDel"
+  },
+  {
+    "page": "/DeviceModel/BACnetNodeid",
+    "router": "BACnetNodeid",
+    "chunk": null,
+    "api": "/bacnetModelNodeIDEdit"
+  },
+  {
+    "page": "/DeviceModel/BACnetNodeid",
+    "router": "BACnetNodeid",
+    "chunk": null,
+    "api": "/bacnetModelNodeIDList"
+  },
+  {
+    "page": "/DeviceModel/BACnetDetail",
+    "router": "BACnetDetail",
+    "chunk": null,
+    "api": "/bacnetModelEdit"
+  },
+  {
+    "page": "/DeviceModel/BACnetDetail",
+    "router": "BACnetDetail",
+    "chunk": null,
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/BACnetDetail",
+    "router": "BACnetDetail",
+    "chunk": null,
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/BACnetDetail",
+    "router": "BACnetDetail",
+    "chunk": null,
+    "api": "/snmpmodelget"
+  },
+  {
+    "page": "/DeviceModel/RestFulModel",
+    "router": "RestFulModel",
+    "chunk": "chunk-5df0c647.e766bbc2.js",
+    "api": "/AddRESTFulModel"
+  },
+  {
+    "page": "/DeviceModel/RestFulModel",
+    "router": "RestFulModel",
+    "chunk": "chunk-5df0c647.e766bbc2.js",
+    "api": "/DelRESTFulModel"
+  },
+  {
+    "page": "/DeviceModel/RestFulModel",
+    "router": "RestFulModel",
+    "chunk": "chunk-5df0c647.e766bbc2.js",
+    "api": "/EditRESTFulModel"
+  },
+  {
+    "page": "/DeviceModel/RestFulModel",
+    "router": "RestFulModel",
+    "chunk": "chunk-5df0c647.e766bbc2.js",
+    "api": "/GetRESTFulModelList"
+  },
+  {
+    "page": "/DeviceModel/RestFulModel",
+    "router": "RestFulModel",
+    "chunk": "chunk-5df0c647.e766bbc2.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/RestFulModel",
+    "router": "RestFulModel",
+    "chunk": "chunk-5df0c647.e766bbc2.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/RestFulData",
+    "router": "RestFulData",
+    "chunk": "chunk-363712c6.js",
+    "api": "/AddRESTFulData"
+  },
+  {
+    "page": "/DeviceModel/RestFulData",
+    "router": "RestFulData",
+    "chunk": "chunk-363712c6.js",
+    "api": "/DelRESTFulData"
+  },
+  {
+    "page": "/DeviceModel/RestFulData",
+    "router": "RestFulData",
+    "chunk": "chunk-363712c6.js",
+    "api": "/EditRESTFulData"
+  },
+  {
+    "page": "/DeviceModel/RestFulData",
+    "router": "RestFulData",
+    "chunk": "chunk-363712c6.js",
+    "api": "/GetRESTFulDataList"
+  },
+  {
+    "page": "/DeviceModel/HJ212Model",
+    "router": "HJ212Model",
+    "chunk": "chunk-0282ea8e.a7c70a43.js",
+    "api": "/hj212ModelDel"
+  },
+  {
+    "page": "/DeviceModel/HJ212Model",
+    "router": "HJ212Model",
+    "chunk": "chunk-0282ea8e.a7c70a43.js",
+    "api": "/hj212ModelList"
+  },
+  {
+    "page": "/DeviceModel/HJ212Add",
+    "router": "HJ212Add",
+    "chunk": "chunk-4a15451e.f5c1c387.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/HJ212Add",
+    "router": "HJ212Add",
+    "chunk": "chunk-4a15451e.f5c1c387.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/HJ212Add",
+    "router": "HJ212Add",
+    "chunk": "chunk-4a15451e.f5c1c387.js",
+    "api": "/hj212ModelAdd"
+  },
+  {
+    "page": "/DeviceModel/HJ212Nodeid",
+    "router": "HJ212Nodeid",
+    "chunk": null,
+    "api": "/hj212ModelDataTemplete"
+  },
+  {
+    "page": "/DeviceModel/HJ212Nodeid",
+    "router": "HJ212Nodeid",
+    "chunk": null,
+    "api": "/hj212ModelNodeIDAdd"
+  },
+  {
+    "page": "/DeviceModel/HJ212Nodeid",
+    "router": "HJ212Nodeid",
+    "chunk": null,
+    "api": "/hj212ModelNodeIDDel"
+  },
+  {
+    "page": "/DeviceModel/HJ212Nodeid",
+    "router": "HJ212Nodeid",
+    "chunk": null,
+    "api": "/hj212ModelNodeIDEdit"
+  },
+  {
+    "page": "/DeviceModel/HJ212Nodeid",
+    "router": "HJ212Nodeid",
+    "chunk": null,
+    "api": "/hj212ModelNodeIDList"
+  },
+  {
+    "page": "/DeviceModel/HJ212Detail",
+    "router": "HJ212Detail",
+    "chunk": null,
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/HJ212Detail",
+    "router": "HJ212Detail",
+    "chunk": null,
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/HJ212Detail",
+    "router": "HJ212Detail",
+    "chunk": null,
+    "api": "/hj212ModelEdit"
+  },
+  {
+    "page": "/DeviceModel/HJ212Detail",
+    "router": "HJ212Detail",
+    "chunk": null,
+    "api": "/snmpmodelget"
+  },
+  {
+    "page": "/DeviceModel/SL651Model",
+    "router": "SL651Model",
+    "chunk": "chunk-2d9e4e94.51e7ffe0.js",
+    "api": "/DelSL651Model"
+  },
+  {
+    "page": "/DeviceModel/SL651Model",
+    "router": "SL651Model",
+    "chunk": "chunk-2d9e4e94.51e7ffe0.js",
+    "api": "/GetSL651ModelList"
+  },
+  {
+    "page": "/DeviceModel/SL651ModelAdd",
+    "router": "SL651ModelAdd",
+    "chunk": "chunk-07743724.63f1c9a8.js",
+    "api": "/AddSL651Model"
+  },
+  {
+    "page": "/DeviceModel/SL651ModelData",
+    "router": "SL651ModelData",
+    "chunk": null,
+    "api": "/AddSL651Data"
+  },
+  {
+    "page": "/DeviceModel/SL651ModelData",
+    "router": "SL651ModelData",
+    "chunk": null,
+    "api": "/DelSL651Data"
+  },
+  {
+    "page": "/DeviceModel/SL651ModelData",
+    "router": "SL651ModelData",
+    "chunk": null,
+    "api": "/EditSL651Data"
+  },
+  {
+    "page": "/DeviceModel/SL651ModelData",
+    "router": "SL651ModelData",
+    "chunk": null,
+    "api": "/GetSL651DataList"
+  },
+  {
+    "page": "/DeviceModel/SL651ModelDetail",
+    "router": "SL651ModelDetail",
+    "chunk": null,
+    "api": "/EditSL651Model"
+  },
+  {
+    "page": "/DeviceModel/SL651ModelDetail",
+    "router": "SL651ModelDetail",
+    "chunk": null,
+    "api": "/GetSL651ModelList"
+  },
+  {
+    "page": "/DeviceModel/VirtualDevice",
+    "router": "VirtualDevice",
+    "chunk": "chunk-363712c6.591d8756.js",
+    "api": "/AddVirtualDeviceModel"
+  },
+  {
+    "page": "/DeviceModel/VirtualDevice",
+    "router": "VirtualDevice",
+    "chunk": "chunk-363712c6.591d8756.js",
+    "api": "/DelVirtualDeviceModel"
+  },
+  {
+    "page": "/DeviceModel/VirtualDevice",
+    "router": "VirtualDevice",
+    "chunk": "chunk-363712c6.591d8756.js",
+    "api": "/EditVirtualDeviceModel"
+  },
+  {
+    "page": "/DeviceModel/VirtualDevice",
+    "router": "VirtualDevice",
+    "chunk": "chunk-363712c6.591d8756.js",
+    "api": "/GetVirtualDeviceModelList"
+  },
+  {
+    "page": "/DeviceModel/VirtualDevice",
+    "router": "VirtualDevice",
+    "chunk": "chunk-363712c6.591d8756.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/DeviceModel/VirtualDevice",
+    "router": "VirtualDevice",
+    "chunk": "chunk-363712c6.591d8756.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/DeviceModel/VirtualDeviceData",
+    "router": "VirtualDeviceData",
+    "chunk": null,
+    "api": "/AddVirtualDeviceData"
+  },
+  {
+    "page": "/DeviceModel/VirtualDeviceData",
+    "router": "VirtualDeviceData",
+    "chunk": null,
+    "api": "/DelVirtualDeviceData"
+  },
+  {
+    "page": "/DeviceModel/VirtualDeviceData",
+    "router": "VirtualDeviceData",
+    "chunk": null,
+    "api": "/EditVirtualDeviceData"
+  },
+  {
+    "page": "/DeviceModel/VirtualDeviceData",
+    "router": "VirtualDeviceData",
+    "chunk": null,
+    "api": "/GetVirtualDeviceDataList"
+  },
+  {
+    "page": "/DeviceModel/DeviceCustomData",
+    "router": "DeviceCustomData",
+    "chunk": "chunk-268c84ec.b7ae441f.js",
+    "api": "/AddCustomData"
+  },
+  {
+    "page": "/DeviceModel/DeviceCustomData",
+    "router": "DeviceCustomData",
+    "chunk": "chunk-268c84ec.b7ae441f.js",
+    "api": "/DelCustomData"
+  },
+  {
+    "page": "/DeviceModel/DeviceCustomData",
+    "router": "DeviceCustomData",
+    "chunk": "chunk-268c84ec.b7ae441f.js",
+    "api": "/EditCustomData"
+  },
+  {
+    "page": "/DeviceModel/DeviceCustomData",
+    "router": "DeviceCustomData",
+    "chunk": "chunk-268c84ec.b7ae441f.js",
+    "api": "/GetCustomDataList"
+  },
+  {
+    "page": "/DeviceModel/DeviceCustomData",
+    "router": "DeviceCustomData",
+    "chunk": "chunk-268c84ec.b7ae441f.js",
+    "api": "/supportDevice"
+  },
+  {
+    "page": "/DeviceModel/SystemData",
+    "router": "SystemData",
+    "chunk": "chunk-0f1374f1.cfdee4a4.js",
+    "api": "/AddStaticData"
+  },
+  {
+    "page": "/DeviceModel/SystemData",
+    "router": "SystemData",
+    "chunk": "chunk-0f1374f1.cfdee4a4.js",
+    "api": "/DelStaticData"
+  },
+  {
+    "page": "/DeviceModel/SystemData",
+    "router": "SystemData",
+    "chunk": "chunk-0f1374f1.cfdee4a4.js",
+    "api": "/EditStaticData"
+  },
+  {
+    "page": "/DeviceModel/SystemData",
+    "router": "SystemData",
+    "chunk": "chunk-0f1374f1.cfdee4a4.js",
+    "api": "/GetStaticDataList"
+  },
+  {
+    "page": "/DeviceModel/SystemData",
+    "router": "SystemData",
+    "chunk": "chunk-0f1374f1.cfdee4a4.js",
+    "api": "/supportDevice"
+  },
+  {
+    "page": "/DeviceModel/StaticDataAdd",
+    "router": "StaticDataAdd",
+    "chunk": "chunk-e8e26c4a.f89a316a.js",
+    "api": "/AddStaticData"
+  },
+  {
+    "page": "/DeviceModel/StaticDataAdd",
+    "router": "StaticDataAdd",
+    "chunk": "chunk-e8e26c4a.f89a316a.js",
+    "api": "/supportDevice"
+  },
+  {
+    "page": "/DeviceModel/StaticDataDetail",
+    "router": "StaticDataDetail",
+    "chunk": null,
+    "api": "/AddStaticData"
+  },
+  {
+    "page": "/DeviceModel/StaticDataDetail",
+    "router": "StaticDataDetail",
+    "chunk": null,
+    "api": "/supportDevice"
+  },
+  {
+    "page": "/DigitalTwin",
+    "router": "DigitalTwin",
+    "chunk": "chunk-529d74c6.a5d60f7f.js",
+    "api": "/GetModelUsers"
+  },
+  {
+    "page": "/DigitalTwin",
+    "router": "DigitalTwin",
+    "chunk": "chunk-529d74c6.a5d60f7f.js",
+    "api": "/ModelAddUser"
+  },
+  {
+    "page": "/DigitalTwin",
+    "router": "DigitalTwin",
+    "chunk": "chunk-529d74c6.a5d60f7f.js",
+    "api": "/ModelDelUser"
+  },
+  {
+    "page": "/DigitalTwin",
+    "router": "DigitalTwin",
+    "chunk": "chunk-529d74c6.a5d60f7f.js",
+    "api": "/SystemDisplayUserList"
+  },
+  {
+    "page": "/DigitalTwin",
+    "router": "DigitalTwin",
+    "chunk": "chunk-529d74c6.a5d60f7f.js",
+    "api": "/displayModelAdd"
+  },
+  {
+    "page": "/DigitalTwin",
+    "router": "DigitalTwin",
+    "chunk": "chunk-529d74c6.a5d60f7f.js",
+    "api": "/displayModelDel"
+  },
+  {
+    "page": "/DigitalTwin",
+    "router": "DigitalTwin",
+    "chunk": "chunk-529d74c6.a5d60f7f.js",
+    "api": "/displayModelEdit"
+  },
+  {
+    "page": "/DigitalTwin",
+    "router": "DigitalTwin",
+    "chunk": "chunk-529d74c6.a5d60f7f.js",
+    "api": "/displayModelList"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/AddScript"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/Ai2DGenerate"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/Ai3DGenerate"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/AiFlowGenerate"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/AiScriptDataSources"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/AiScriptGenerate"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/FlowComponents"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/FlowSave"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/GetDeviceModelDataList"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/GetTrendChartData"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/displayModelAdd"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/getDisplayModelLayerData"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/monitortree"
+  },
+  {
+    "page": "/AIGenerate",
+    "router": "AIGenerate",
+    "chunk": "chunk-21f27fea.8e9cadc4.js",
+    "api": "/saveDisplayModelLayerData"
+  },
+  {
+    "page": "/RealTimeAlarm",
+    "router": "RealTimeAlarm",
+    "chunk": "chunk-15063817.66073421.js",
+    "api": "/AlarmOpt"
+  },
+  {
+    "page": "/RealTimeAlarm",
+    "router": "RealTimeAlarm",
+    "chunk": "chunk-15063817.66073421.js",
+    "api": "/GetCurrentAlarmList"
+  },
+  {
+    "page": "/RealTimeAlarm",
+    "router": "RealTimeAlarm",
+    "chunk": "chunk-15063817.66073421.js",
+    "api": "/GetDeviceModelDataList"
+  },
+  {
+    "page": "/RealTimeAlarm",
+    "router": "RealTimeAlarm",
+    "chunk": "chunk-15063817.66073421.js",
+    "api": "/monitortree"
+  },
+  {
+    "page": "/AlarmStrategy",
+    "router": "AlarmStrategy",
+    "chunk": "chunk-6acfd16a.6c77d986.js",
+    "api": "/AlarmOpt"
+  },
+  {
+    "page": "/AlarmStrategy",
+    "router": "AlarmStrategy",
+    "chunk": "chunk-6acfd16a.6c77d986.js",
+    "api": "/AlarmShieldList"
+  },
+  {
+    "page": "/AlarmStrategy",
+    "router": "AlarmStrategy",
+    "chunk": "chunk-6acfd16a.6c77d986.js",
+    "api": "/GetDeviceModelDataList"
+  },
+  {
+    "page": "/AlarmStrategy",
+    "router": "AlarmStrategy",
+    "chunk": "chunk-6acfd16a.6c77d986.js",
+    "api": "/monitortree"
+  },
+  {
+    "page": "/AlarmStrategy/ModelTrigger",
+    "router": "ModelTrigger",
+    "chunk": "chunk-e95054a0.d1ad2a30.js",
+    "api": "/AlarmTriggerAdd"
+  },
+  {
+    "page": "/AlarmStrategy/ModelTrigger",
+    "router": "ModelTrigger",
+    "chunk": "chunk-e95054a0.d1ad2a30.js",
+    "api": "/AlarmTriggerDel"
+  },
+  {
+    "page": "/AlarmStrategy/ModelTrigger",
+    "router": "ModelTrigger",
+    "chunk": "chunk-e95054a0.d1ad2a30.js",
+    "api": "/AlarmTriggerEdit"
+  },
+  {
+    "page": "/AlarmStrategy/ModelTrigger",
+    "router": "ModelTrigger",
+    "chunk": "chunk-e95054a0.d1ad2a30.js",
+    "api": "/GetAlarmTriggerList"
+  },
+  {
+    "page": "/AlarmStrategy/ModelTrigger",
+    "router": "ModelTrigger",
+    "chunk": "chunk-e95054a0.d1ad2a30.js",
+    "api": "/snmpmodelgetmibs"
+  },
+  {
+    "page": "/AlarmStrategy/ModelTrigger",
+    "router": "ModelTrigger",
+    "chunk": "chunk-e95054a0.d1ad2a30.js",
+    "api": "/snmpmodellist"
+  },
+  {
+    "page": "/AlarmStrategy/ModelTrigger",
+    "router": "ModelTrigger",
+    "chunk": "chunk-e95054a0.d1ad2a30.js",
+    "api": "/supportDevice"
+  },
+  {
+    "page": "/TaskPlan",
+    "router": "TaskPlan",
+    "chunk": "chunk-ecf3f2d0.1610690d.js",
+    "api": "/AddTaskPlan"
+  },
+  {
+    "page": "/TaskPlan",
+    "router": "TaskPlan",
+    "chunk": "chunk-ecf3f2d0.1610690d.js",
+    "api": "/DelTaskPlan"
+  },
+  {
+    "page": "/TaskPlan",
+    "router": "TaskPlan",
+    "chunk": "chunk-ecf3f2d0.1610690d.js",
+    "api": "/EditTaskPlan"
+  },
+  {
+    "page": "/TaskPlan",
+    "router": "TaskPlan",
+    "chunk": "chunk-ecf3f2d0.1610690d.js",
+    "api": "/GetReportTemplete"
+  },
+  {
+    "page": "/TaskPlan",
+    "router": "TaskPlan",
+    "chunk": "chunk-ecf3f2d0.1610690d.js",
+    "api": "/GetSQLReportTemplete"
+  },
+  {
+    "page": "/TaskPlan",
+    "router": "TaskPlan",
+    "chunk": "chunk-ecf3f2d0.1610690d.js",
+    "api": "/GetScriptList"
+  },
+  {
+    "page": "/TaskPlan",
+    "router": "TaskPlan",
+    "chunk": "chunk-ecf3f2d0.1610690d.js",
+    "api": "/GetTaskPlanList"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Approvals"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Approve"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Create"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Delete"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Execute"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Executions"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Export"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/GetExecution"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Import"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/List"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Publish"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Rollback"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Save"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/ScheduleCreate"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/ScheduleDelete"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/ScheduleUpdate"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Schedules"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Template"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/VerifyChain"
+  },
+  {
+    "page": "/DataRecipe",
+    "router": "DataRecipe",
+    "chunk": "chunk-1ce8e6ca.b80e84b0.js",
+    "api": "/DataRecipe/Versions"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/FlowComponents"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/FlowDelete"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/FlowDisable"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/FlowGet"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/FlowList"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/FlowPublish"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/FlowSave"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/FlowTrigger"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/FlowValidate"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/GetCurrentAlarmList"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/getRealData"
+  },
+  {
+    "page": "/FlowManager",
+    "router": "FlowManager",
+    "chunk": "chunk-2efa0fff.ddf13326.js",
+    "api": "/monitortree"
+  },
+  {
+    "page": "/ISMScripts",
+    "router": "ISMScripts",
+    "chunk": "chunk-7a570b72.188b7aba.js",
+    "api": "/AddScript"
+  },
+  {
+    "page": "/ISMScripts",
+    "router": "ISMScripts",
+    "chunk": "chunk-7a570b72.188b7aba.js",
+    "api": "/CheckScript"
+  },
+  {
+    "page": "/ISMScripts",
+    "router": "ISMScripts",
+    "chunk": "chunk-7a570b72.188b7aba.js",
+    "api": "/DelScript"
+  },
+  {
+    "page": "/ISMScripts",
+    "router": "ISMScripts",
+    "chunk": "chunk-7a570b72.188b7aba.js",
+    "api": "/DisableScript"
+  },
+  {
+    "page": "/ISMScripts",
+    "router": "ISMScripts",
+    "chunk": "chunk-7a570b72.188b7aba.js",
+    "api": "/EditScript"
+  },
+  {
+    "page": "/ISMScripts",
+    "router": "ISMScripts",
+    "chunk": "chunk-7a570b72.188b7aba.js",
+    "api": "/ExecSysScript"
+  },
+  {
+    "page": "/ISMScripts",
+    "router": "ISMScripts",
+    "chunk": "chunk-7a570b72.188b7aba.js",
+    "api": "/GetScriptList"
+  },
+  {
+    "page": "/DataPush/DataTemplete",
+    "router": "DataTemplete",
+    "chunk": "chunk-19ce8902.68dbf104.js",
+    "api": "/AddSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/DataTemplete",
+    "router": "DataTemplete",
+    "chunk": "chunk-19ce8902.68dbf104.js",
+    "api": "/DelSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/DataTemplete",
+    "router": "DataTemplete",
+    "chunk": "chunk-19ce8902.68dbf104.js",
+    "api": "/EditSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/DataTemplete",
+    "router": "DataTemplete",
+    "chunk": "chunk-19ce8902.68dbf104.js",
+    "api": "/GetSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/IEC104DataTemplete",
+    "router": "IEC104DataTemplete",
+    "chunk": "chunk-939d2f42.7ef6e0a8.js",
+    "api": "/AddSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/IEC104DataTemplete",
+    "router": "IEC104DataTemplete",
+    "chunk": "chunk-939d2f42.7ef6e0a8.js",
+    "api": "/DelSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/IEC104DataTemplete",
+    "router": "IEC104DataTemplete",
+    "chunk": "chunk-939d2f42.7ef6e0a8.js",
+    "api": "/EditSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/IEC104DataTemplete",
+    "router": "IEC104DataTemplete",
+    "chunk": "chunk-939d2f42.7ef6e0a8.js",
+    "api": "/GetSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/IEC104TempleteData",
+    "router": "IEC104TempleteData",
+    "chunk": "chunk-10f08b93.8b966a45.js",
+    "api": "/IEC104PushDataAdd"
+  },
+  {
+    "page": "/DataPush/IEC104TempleteData",
+    "router": "IEC104TempleteData",
+    "chunk": "chunk-10f08b93.8b966a45.js",
+    "api": "/IEC104PushDataDel"
+  },
+  {
+    "page": "/DataPush/IEC104TempleteData",
+    "router": "IEC104TempleteData",
+    "chunk": "chunk-10f08b93.8b966a45.js",
+    "api": "/IEC104PushDataEdit"
+  },
+  {
+    "page": "/DataPush/IEC104TempleteData",
+    "router": "IEC104TempleteData",
+    "chunk": "chunk-10f08b93.8b966a45.js",
+    "api": "/IEC104PushDataList"
+  },
+  {
+    "page": "/DataPush/ModbusDataTemplete",
+    "router": "ModbusDataTemplete",
+    "chunk": "chunk-f5ca547c.535be5f7.js",
+    "api": "/AddSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/ModbusDataTemplete",
+    "router": "ModbusDataTemplete",
+    "chunk": "chunk-f5ca547c.535be5f7.js",
+    "api": "/DelSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/ModbusDataTemplete",
+    "router": "ModbusDataTemplete",
+    "chunk": "chunk-f5ca547c.535be5f7.js",
+    "api": "/EditSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/ModbusDataTemplete",
+    "router": "ModbusDataTemplete",
+    "chunk": "chunk-f5ca547c.535be5f7.js",
+    "api": "/GetSystemDataTemplete"
+  },
+  {
+    "page": "/DataPush/ModbusTempleteData",
+    "router": "ModbusTempleteData",
+    "chunk": "chunk-4b4cd997.4c6dfb9c.js",
+    "api": "/ModbusTcpPushDataAdd"
+  },
+  {
+    "page": "/DataPush/ModbusTempleteData",
+    "router": "ModbusTempleteData",
+    "chunk": "chunk-4b4cd997.4c6dfb9c.js",
+    "api": "/ModbusTcpPushDataDel"
+  },
+  {
+    "page": "/DataPush/ModbusTempleteData",
+    "router": "ModbusTempleteData",
+    "chunk": "chunk-4b4cd997.4c6dfb9c.js",
+    "api": "/ModbusTcpPushDataEdit"
+  },
+  {
+    "page": "/DataPush/ModbusTempleteData",
+    "router": "ModbusTempleteData",
+    "chunk": "chunk-4b4cd997.4c6dfb9c.js",
+    "api": "/ModbusTcpPushDataList"
+  },
+  {
+    "page": "/DataPush/DataInterface",
+    "router": "DataInterface",
+    "chunk": "chunk-bb19547e.c688ac62.js",
+    "api": "/AddSystemDataInterface"
+  },
+  {
+    "page": "/DataPush/DataInterface",
+    "router": "DataInterface",
+    "chunk": "chunk-bb19547e.c688ac62.js",
+    "api": "/Comlist"
+  },
+  {
+    "page": "/DataPush/DataInterface",
+    "router": "DataInterface",
+    "chunk": "chunk-bb19547e.c688ac62.js",
+    "api": "/DelSystemDataInterface"
+  },
+  {
+    "page": "/DataPush/DataInterface",
+    "router": "DataInterface",
+    "chunk": "chunk-bb19547e.c688ac62.js",
+    "api": "/EditSystemDataInterface"
+  },
+  {
+    "page": "/DataPush/DataInterface",
+    "router": "DataInterface",
+    "chunk": "chunk-bb19547e.c688ac62.js",
+    "api": "/GetSystemDataInterfaceList"
+  },
+  {
+    "page": "/DataPush/DataInterface",
+    "router": "DataInterface",
+    "chunk": "chunk-bb19547e.c688ac62.js",
+    "api": "/GetSystemDataTemplete"
+  },
+  {
+    "page": "/Reporting/AlarmHistory",
+    "router": "AlarmHistory",
+    "chunk": "chunk-61fd7dd5.20444466.js",
+    "api": "/DeleteReportQueryScheme"
+  },
+  {
+    "page": "/Reporting/AlarmHistory",
+    "router": "AlarmHistory",
+    "chunk": "chunk-61fd7dd5.20444466.js",
+    "api": "/GetAlarmHistoryList"
+  },
+  {
+    "page": "/Reporting/AlarmHistory",
+    "router": "AlarmHistory",
+    "chunk": "chunk-61fd7dd5.20444466.js",
+    "api": "/GetDeviceModelDataList"
+  },
+  {
+    "page": "/Reporting/AlarmHistory",
+    "router": "AlarmHistory",
+    "chunk": "chunk-61fd7dd5.20444466.js",
+    "api": "/GetReportQuerySchemeList"
+  },
+  {
+    "page": "/Reporting/AlarmHistory",
+    "router": "AlarmHistory",
+    "chunk": "chunk-61fd7dd5.20444466.js",
+    "api": "/SaveReportQueryScheme"
+  },
+  {
+    "page": "/Reporting/AlarmHistory",
+    "router": "AlarmHistory",
+    "chunk": "chunk-61fd7dd5.20444466.js",
+    "api": "/monitortree"
+  },
+  {
+    "page": "/Reporting/DataHistory",
+    "router": "DataHistory",
+    "chunk": "chunk-1149498d.a666db46.js",
+    "api": "/DeleteReportQueryScheme"
+  },
+  {
+    "page": "/Reporting/DataHistory",
+    "router": "DataHistory",
+    "chunk": "chunk-1149498d.a666db46.js",
+    "api": "/GetDataHistoryList"
+  },
+  {
+    "page": "/Reporting/DataHistory",
+    "router": "DataHistory",
+    "chunk": "chunk-1149498d.a666db46.js",
+    "api": "/GetDeviceModelDataList"
+  },
+  {
+    "page": "/Reporting/DataHistory",
+    "router": "DataHistory",
+    "chunk": "chunk-1149498d.a666db46.js",
+    "api": "/GetReportQuerySchemeList"
+  },
+  {
+    "page": "/Reporting/DataHistory",
+    "router": "DataHistory",
+    "chunk": "chunk-1149498d.a666db46.js",
+    "api": "/SaveReportQueryScheme"
+  },
+  {
+    "page": "/Reporting/DataHistory",
+    "router": "DataHistory",
+    "chunk": "chunk-1149498d.a666db46.js",
+    "api": "/monitortree"
+  },
+  {
+    "page": "/Reporting/DataHistoryReport",
+    "router": "DataHistoryReport",
+    "chunk": "chunk-3a5a3884.6c69e03b.js",
+    "api": "/GetDataHistoryReport"
+  },
+  {
+    "page": "/Reporting/DataHistoryReport",
+    "router": "DataHistoryReport",
+    "chunk": "chunk-3a5a3884.6c69e03b.js",
+    "api": "/GetDeviceModelDataList"
+  },
+  {
+    "page": "/Reporting/DataHistoryReport",
+    "router": "DataHistoryReport",
+    "chunk": "chunk-3a5a3884.6c69e03b.js",
+    "api": "/monitortree"
+  },
+  {
+    "page": "/Reporting/SqlReportTemplate",
+    "router": "SqlReportTemplate",
+    "chunk": "chunk-48dc2045.7323c40b.js",
+    "api": "/AddSQLReportTemplete"
+  },
+  {
+    "page": "/Reporting/SqlReportTemplate",
+    "router": "SqlReportTemplate",
+    "chunk": "chunk-48dc2045.7323c40b.js",
+    "api": "/DelSQLReportTemplete"
+  },
+  {
+    "page": "/Reporting/SqlReportTemplate",
+    "router": "SqlReportTemplate",
+    "chunk": "chunk-48dc2045.7323c40b.js",
+    "api": "/EditSQLReportTemplete"
+  },
+  {
+    "page": "/Reporting/SqlReportTemplate",
+    "router": "SqlReportTemplate",
+    "chunk": "chunk-48dc2045.7323c40b.js",
+    "api": "/ExportSQLTemplate"
+  },
+  {
+    "page": "/Reporting/SqlReportTemplate",
+    "router": "SqlReportTemplate",
+    "chunk": "chunk-48dc2045.7323c40b.js",
+    "api": "/GetSQLReportTemplete"
+  },
+  {
+    "page": "/Reporting/DiyReportTemplete",
+    "router": "DiyReportTemplete",
+    "chunk": "chunk-21c45e5a.e587acfc.js",
+    "api": "/AddReportTemplete"
+  },
+  {
+    "page": "/Reporting/DiyReportTemplete",
+    "router": "DiyReportTemplete",
+    "chunk": "chunk-21c45e5a.e587acfc.js",
+    "api": "/DelReportTemplete"
+  },
+  {
+    "page": "/Reporting/DiyReportTemplete",
+    "router": "DiyReportTemplete",
+    "chunk": "chunk-21c45e5a.e587acfc.js",
+    "api": "/EditReportTemplete"
+  },
+  {
+    "page": "/Reporting/DiyReportTemplete",
+    "router": "DiyReportTemplete",
+    "chunk": "chunk-21c45e5a.e587acfc.js",
+    "api": "/GetReportTemplete"
+  },
+  {
+    "page": "/Reporting/DiyReportTemplete",
+    "router": "DiyReportTemplete",
+    "chunk": "chunk-21c45e5a.e587acfc.js",
+    "api": "/HandExport"
+  },
+  {
+    "page": "/Reporting/DiyReportTemplete",
+    "router": "DiyReportTemplete",
+    "chunk": "chunk-21c45e5a.e587acfc.js",
+    "api": "/monitortree"
+  },
+  {
+    "page": "/Reporting/ReportTempleteContent",
+    "router": "ReportTempleteContent",
+    "chunk": "chunk-195292e5.b2076622.js",
+    "api": "/CustomReport/ArchiveDirs"
+  },
+  {
+    "page": "/Reporting/ReportTempleteContent",
+    "router": "ReportTempleteContent",
+    "chunk": "chunk-195292e5.b2076622.js",
+    "api": "/CustomReport/Event"
+  },
+  {
+    "page": "/Reporting/ReportTempleteContent",
+    "router": "ReportTempleteContent",
+    "chunk": "chunk-195292e5.b2076622.js",
+    "api": "/CustomReport/EventDelete"
+  },
+  {
+    "page": "/Reporting/ReportTempleteContent",
+    "router": "ReportTempleteContent",
+    "chunk": "chunk-195292e5.b2076622.js",
+    "api": "/CustomReport/Events"
+  },
+  {
+    "page": "/Reporting/ReportTempleteContent",
+    "router": "ReportTempleteContent",
+    "chunk": "chunk-195292e5.b2076622.js",
+    "api": "/CustomReport/Retention"
+  },
+  {
+    "page": "/Reporting/ReportTempleteContent",
+    "router": "ReportTempleteContent",
+    "chunk": "chunk-195292e5.b2076622.js",
+    "api": "/CustomReport/Runs"
+  },
+  {
+    "page": "/Reporting/ReportTempleteContent",
+    "router": "ReportTempleteContent",
+    "chunk": "chunk-195292e5.b2076622.js",
+    "api": "/CustomReport/Template"
+  },
+  {
+    "page": "/CustomReportDesigner",
+    "router": "CustomReportDesigner",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/AiReportGenerate"
+  },
+  {
+    "page": "/CustomReportDesigner",
+    "router": "CustomReportDesigner",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/CustomReport/Dataset/Fields"
+  },
+  {
+    "page": "/CustomReportDesigner",
+    "router": "CustomReportDesigner",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/CustomReport/Dataset/Preview"
+  },
+  {
+    "page": "/CustomReportDesigner",
+    "router": "CustomReportDesigner",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/CustomReport/Datasets"
+  },
+  {
+    "page": "/CustomReportDesigner",
+    "router": "CustomReportDesigner",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/CustomReport/Groups"
+  },
+  {
+    "page": "/CustomReportDesigner",
+    "router": "CustomReportDesigner",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/CustomReport/Scheme"
+  },
+  {
+    "page": "/CustomReportDesigner",
+    "router": "CustomReportDesigner",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/CustomReport/SchemeDelete"
+  },
+  {
+    "page": "/CustomReportDesigner",
+    "router": "CustomReportDesigner",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/CustomReport/Schemes"
+  },
+  {
+    "page": "/CustomReportDesigner",
+    "router": "CustomReportDesigner",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/CustomReport/Template"
+  },
+  {
+    "page": "/CustomReportPreview",
+    "router": "CustomReportPreview",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/CustomReport/Dataset/Fields"
+  },
+  {
+    "page": "/CustomReportPreview",
+    "router": "CustomReportPreview",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/CustomReport/Dataset/Preview"
+  },
+  {
+    "page": "/CustomReportPreview",
+    "router": "CustomReportPreview",
+    "chunk": "chunk-f30b4c2c.js",
+    "api": "/CustomReport/Template"
+  },
+  {
+    "page": "/Maintenance",
+    "router": "Maintenance",
+    "chunk": "chunk-0cf8d0db.e1725e31.js",
+    "api": "/monitortree"
+  },
+  {
+    "page": "/Network/SystemNetwork",
+    "router": "SystemNetwork",
+    "chunk": "chunk-29cd85f2.89531bfb.js",
+    "api": "/GetSystemNetworkInfo"
+  },
+  {
+    "page": "/Network/SystemNetwork",
+    "router": "SystemNetwork",
+    "chunk": "chunk-29cd85f2.89531bfb.js",
+    "api": "/RebootSystem"
+  },
+  {
+    "page": "/Network/SystemNetwork",
+    "router": "SystemNetwork",
+    "chunk": "chunk-29cd85f2.89531bfb.js",
+    "api": "/SaveSystemNetworkInfo"
+  },
+  {
+    "page": "/Network/ISMNetwork",
+    "router": "ISMNetwork",
+    "chunk": "chunk-20d25c45.0e6f7f35.js",
+    "api": "/AddOutConnect"
+  },
+  {
+    "page": "/Network/ISMNetwork",
+    "router": "ISMNetwork",
+    "chunk": "chunk-20d25c45.0e6f7f35.js",
+    "api": "/DelOutConnect"
+  },
+  {
+    "page": "/Network/ISMNetwork",
+    "router": "ISMNetwork",
+    "chunk": "chunk-20d25c45.0e6f7f35.js",
+    "api": "/EditOutConnect"
+  },
+  {
+    "page": "/Network/ISMNetwork",
+    "router": "ISMNetwork",
+    "chunk": "chunk-20d25c45.0e6f7f35.js",
+    "api": "/GetConnectOut"
+  },
+  {
+    "page": "/Network/ISMNetwork",
+    "router": "ISMNetwork",
+    "chunk": "chunk-20d25c45.0e6f7f35.js",
+    "api": "/GetInConnectList"
+  },
+  {
+    "page": "/Network/ISMNetwork",
+    "router": "ISMNetwork",
+    "chunk": "chunk-20d25c45.0e6f7f35.js",
+    "api": "/GetNodeConfig"
+  },
+  {
+    "page": "/Network/ISMNetwork",
+    "router": "ISMNetwork",
+    "chunk": "chunk-20d25c45.0e6f7f35.js",
+    "api": "/OptOutConnect"
+  },
+  {
+    "page": "/Network/ISMNetwork",
+    "router": "ISMNetwork",
+    "chunk": "chunk-20d25c45.0e6f7f35.js",
+    "api": "/SetNodeConfig"
+  },
+  {
+    "page": "/Network/Redundancy",
+    "router": "Redundancy",
+    "chunk": "chunk-5a871558.d84a266b.js",
+    "api": "/redundancy/config"
+  },
+  {
+    "page": "/Network/Redundancy",
+    "router": "Redundancy",
+    "chunk": "chunk-5a871558.d84a266b.js",
+    "api": "/redundancy/status"
+  },
+  {
+    "page": "/Network/Redundancy",
+    "router": "Redundancy",
+    "chunk": "chunk-5a871558.d84a266b.js",
+    "api": "/redundancy/switchover"
+  },
+  {
+    "page": "/DataBase",
+    "router": "DataBase",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/BackupUpload"
+  },
+  {
+    "page": "/DataBase",
+    "router": "DataBase",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/DbBackUp"
+  },
+  {
+    "page": "/DataBase",
+    "router": "DataBase",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/DbDown"
+  },
+  {
+    "page": "/DataBase",
+    "router": "DataBase",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/DbRestore"
+  },
+  {
+    "page": "/DataBase",
+    "router": "DataBase",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/GetBackUpList"
+  },
+  {
+    "page": "/DataBase",
+    "router": "DataBase",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/GetDbConfig"
+  },
+  {
+    "page": "/DataBase",
+    "router": "DataBase",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/GetTablesList"
+  },
+  {
+    "page": "/DataBase",
+    "router": "DataBase",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/SetDbConfig"
+  },
+  {
+    "page": "/DataBase/DbManager",
+    "router": "DbManager",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/BackupUpload"
+  },
+  {
+    "page": "/DataBase/DbManager",
+    "router": "DbManager",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/DbBackUp"
+  },
+  {
+    "page": "/DataBase/DbManager",
+    "router": "DbManager",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/DbDown"
+  },
+  {
+    "page": "/DataBase/DbManager",
+    "router": "DbManager",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/DbRestore"
+  },
+  {
+    "page": "/DataBase/DbManager",
+    "router": "DbManager",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/GetBackUpList"
+  },
+  {
+    "page": "/DataBase/DbManager",
+    "router": "DbManager",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/GetDbConfig"
+  },
+  {
+    "page": "/DataBase/DbManager",
+    "router": "DbManager",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/GetTablesList"
+  },
+  {
+    "page": "/DataBase/DbManager",
+    "router": "DbManager",
+    "chunk": "chunk-7ba2c7b0.3c4ef19b.js",
+    "api": "/SetDbConfig"
+  },
+  {
+    "page": "/DataBase/HistoryManager",
+    "router": "HistoryManager",
+    "chunk": "chunk-265e6bd4.8237599a.js",
+    "api": "/GetSystemHistoryConfig"
+  },
+  {
+    "page": "/DataBase/HistoryManager",
+    "router": "HistoryManager",
+    "chunk": "chunk-265e6bd4.8237599a.js",
+    "api": "/SaveSystemHistoryConfig"
+  },
+  {
+    "page": "/Setting/Account",
+    "router": "Account",
+    "chunk": "chunk-5f0fdb1b.ac8f1e89.js",
+    "api": "/GetUserInfo"
+  },
+  {
+    "page": "/Setting/Account",
+    "router": "Account",
+    "chunk": "chunk-5f0fdb1b.ac8f1e89.js",
+    "api": "/SetUserInfo"
+  },
+  {
+    "page": "/Setting/Account",
+    "router": "Account",
+    "chunk": "chunk-5f0fdb1b.ac8f1e89.js",
+    "api": "/SetUserPassword"
+  },
+  {
+    "page": "/Setting/Account",
+    "router": "Account",
+    "chunk": "chunk-5f0fdb1b.ac8f1e89.js",
+    "api": "/uploadUserAvatar"
+  },
+  {
+    "page": "/Setting/UserAdd",
+    "router": "UserAdd",
+    "chunk": "chunk-20ddf892.468894b1.js",
+    "api": "/SystemUserDel"
+  },
+  {
+    "page": "/Setting/UserAdd",
+    "router": "UserAdd",
+    "chunk": "chunk-20ddf892.468894b1.js",
+    "api": "/SystemUserDeviceBinding"
+  },
+  {
+    "page": "/Setting/UserAdd",
+    "router": "UserAdd",
+    "chunk": "chunk-20ddf892.468894b1.js",
+    "api": "/SystemUserList"
+  },
+  {
+    "page": "/Setting/UserManager",
+    "router": "UserManager",
+    "chunk": "chunk-4f8e5e61.7e1a503b.js",
+    "api": "/SystemRolesList"
+  },
+  {
+    "page": "/Setting/UserManager",
+    "router": "UserManager",
+    "chunk": "chunk-4f8e5e61.7e1a503b.js",
+    "api": "/SystemUserAdd"
+  },
+  {
+    "page": "/Setting/RoleManager",
+    "router": "RoleManager",
+    "chunk": "chunk-4647540c.7afe2d0d.js",
+    "api": "/ProjectMenuGetPool"
+  },
+  {
+    "page": "/Setting/RoleManager",
+    "router": "RoleManager",
+    "chunk": "chunk-4647540c.7afe2d0d.js",
+    "api": "/SystemRoleAdd"
+  },
+  {
+    "page": "/Setting/RoleManager",
+    "router": "RoleManager",
+    "chunk": "chunk-4647540c.7afe2d0d.js",
+    "api": "/SystemRoleDel"
+  },
+  {
+    "page": "/Setting/RoleManager",
+    "router": "RoleManager",
+    "chunk": "chunk-4647540c.7afe2d0d.js",
+    "api": "/SystemRoleEdit"
+  },
+  {
+    "page": "/Setting/RoleManager",
+    "router": "RoleManager",
+    "chunk": "chunk-4647540c.7afe2d0d.js",
+    "api": "/SystemRolePermissions"
+  },
+  {
+    "page": "/Setting/RoleManager",
+    "router": "RoleManager",
+    "chunk": "chunk-4647540c.7afe2d0d.js",
+    "api": "/SystemRoleUpdateDevicePermissions"
+  },
+  {
+    "page": "/Setting/RoleManager",
+    "router": "RoleManager",
+    "chunk": "chunk-4647540c.7afe2d0d.js",
+    "api": "/SystemRoleUpdatePermissions"
+  },
+  {
+    "page": "/Setting/RoleManager",
+    "router": "RoleManager",
+    "chunk": "chunk-4647540c.7afe2d0d.js",
+    "api": "/SystemRolesList"
+  },
+  {
+    "page": "/Setting/RoleManager",
+    "router": "RoleManager",
+    "chunk": "chunk-4647540c.7afe2d0d.js",
+    "api": "/monitortree"
+  },
+  {
+    "page": "/Setting/MenuManager",
+    "router": "MenuManager",
+    "chunk": "chunk-cc2f2818.1df1edfb.js",
+    "api": "/ProjectList"
+  },
+  {
+    "page": "/Setting/MenuManager",
+    "router": "MenuManager",
+    "chunk": "chunk-cc2f2818.1df1edfb.js",
+    "api": "/ProjectMenuGet"
+  },
+  {
+    "page": "/Setting/MenuManager",
+    "router": "MenuManager",
+    "chunk": "chunk-cc2f2818.1df1edfb.js",
+    "api": "/ProjectMenuSave"
+  },
+  {
+    "page": "/Setting/AlarmTipsSetting",
+    "router": "AlarmTipsSetting",
+    "chunk": "chunk-4d69e510.4f2a5d11.js",
+    "api": "/GetAlarmNotice"
+  },
+  {
+    "page": "/Setting/AlarmTipsSetting",
+    "router": "AlarmTipsSetting",
+    "chunk": "chunk-4d69e510.4f2a5d11.js",
+    "api": "/GetScriptList"
+  },
+  {
+    "page": "/Setting/AlarmTipsSetting",
+    "router": "AlarmTipsSetting",
+    "chunk": "chunk-4d69e510.4f2a5d11.js",
+    "api": "/TestSend"
+  },
+  {
+    "page": "/Setting/AlarmTipsSetting",
+    "router": "AlarmTipsSetting",
+    "chunk": "chunk-4d69e510.4f2a5d11.js",
+    "api": "/UpdateAlarmNotice"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/GetGB28181Data"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/GetGB28181Status"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/GetSystemModbusData"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/GetSystemMqttData"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/GetSystemWebData"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/RebootISMSystem"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/SaveGB28181Data"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/SaveSystemModbusData"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/SaveSystemMqttData"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/SaveSystemTimeConfig"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/SaveSystemWebData"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/TestNtpServer"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/opcuaServerConfig"
+  },
+  {
+    "page": "/Setting/SystemParams",
+    "router": "SystemParams",
+    "chunk": "chunk-aac288d0.007196e1.js",
+    "api": "/opcuaServerConfigSet"
+  },
+  {
+    "page": "/Setting/PluginManager",
+    "router": "PluginManager",
+    "chunk": "chunk-2d946314.6ccf4bf4.js",
+    "api": "/plugin/delete"
+  },
+  {
+    "page": "/Setting/PluginManager",
+    "router": "PluginManager",
+    "chunk": "chunk-2d946314.6ccf4bf4.js",
+    "api": "/plugin/disable"
+  },
+  {
+    "page": "/Setting/PluginManager",
+    "router": "PluginManager",
+    "chunk": "chunk-2d946314.6ccf4bf4.js",
+    "api": "/plugin/enable"
+  },
+  {
+    "page": "/Setting/PluginManager",
+    "router": "PluginManager",
+    "chunk": "chunk-2d946314.6ccf4bf4.js",
+    "api": "/plugin/list"
+  },
+  {
+    "page": "/Setting/PluginManager",
+    "router": "PluginManager",
+    "chunk": "chunk-2d946314.6ccf4bf4.js",
+    "api": "/plugin/upload"
+  },
+  {
+    "page": "/Setting/AIConfig",
+    "router": "AIConfig",
+    "chunk": "chunk-0c748950.a77b5cbb.js",
+    "api": "/GetAIConfig"
+  },
+  {
+    "page": "/Setting/AIConfig",
+    "router": "AIConfig",
+    "chunk": "chunk-0c748950.a77b5cbb.js",
+    "api": "/GetAIModels"
+  },
+  {
+    "page": "/Setting/AIConfig",
+    "router": "AIConfig",
+    "chunk": "chunk-0c748950.a77b5cbb.js",
+    "api": "/SaveAIConfig"
+  },
+  {
+    "page": "/Setting/AccessToken",
+    "router": "AccessToken",
+    "chunk": "chunk-459c19b3.45ee6cdd.js",
+    "api": "/CreateAccessToken"
+  },
+  {
+    "page": "/Setting/AccessToken",
+    "router": "AccessToken",
+    "chunk": "chunk-459c19b3.45ee6cdd.js",
+    "api": "/DelAccessToken"
+  },
+  {
+    "page": "/Setting/AccessToken",
+    "router": "AccessToken",
+    "chunk": "chunk-459c19b3.45ee6cdd.js",
+    "api": "/GetAccessTokenList"
+  },
+  {
+    "page": "/Journal/RuntimeJournal",
+    "router": "RuntimeJournal",
+    "chunk": "chunk-4c6e76a8.0029b7d9.js",
+    "api": "/GetRuntimeLog"
+  },
+  {
+    "page": "/Journal/RuntimeJournal",
+    "router": "RuntimeJournal",
+    "chunk": "chunk-4c6e76a8.0029b7d9.js",
+    "api": "/GetRuntimeLogConfig"
+  },
+  {
+    "page": "/Journal/RuntimeJournal",
+    "router": "RuntimeJournal",
+    "chunk": "chunk-4c6e76a8.0029b7d9.js",
+    "api": "/GetRuntimeLogModules"
+  },
+  {
+    "page": "/Journal/RuntimeJournal",
+    "router": "RuntimeJournal",
+    "chunk": "chunk-4c6e76a8.0029b7d9.js",
+    "api": "/SaveRuntimeLogConfig"
+  },
+  {
+    "page": "/Journal/RuntimeJournal",
+    "router": "RuntimeJournal",
+    "chunk": "chunk-4c6e76a8.0029b7d9.js",
+    "api": "/monitortree"
+  },
+  {
+    "page": "/Journal/OperationJournal",
+    "router": "OperationJournal",
+    "chunk": "chunk-405d520e.36e0145a.js",
+    "api": "/GetJournal"
+  },
+  {
+    "page": "/Help/AboutSystem",
+    "router": "AboutSystem",
+    "chunk": "chunk-4f23a5e4.40b6af9f.js",
+    "api": "/AuthUpload"
+  },
+  {
+    "page": "/Help/AboutSystem",
+    "router": "AboutSystem",
+    "chunk": "chunk-4f23a5e4.40b6af9f.js",
+    "api": "/BeginUpgrade"
+  },
+  {
+    "page": "/Help/AboutSystem",
+    "router": "AboutSystem",
+    "chunk": "chunk-4f23a5e4.40b6af9f.js",
+    "api": "/OnlineCheckUpgrade"
+  },
+  {
+    "page": "/Help/SystemAuth",
+    "router": "SystemAuth",
+    "chunk": "chunk-775e92b5.18626121.js",
+    "api": "/BeginUpgrade"
+  },
+  {
+    "page": "/Help/SystemAuth",
+    "router": "SystemAuth",
+    "chunk": "chunk-775e92b5.18626121.js",
+    "api": "/GetSystemParams"
+  },
+  {
+    "page": "/Help/SystemAuth",
+    "router": "SystemAuth",
+    "chunk": "chunk-775e92b5.18626121.js",
+    "api": "/LocalUpgrade"
+  },
+  {
+    "page": "/Help/SystemAuth",
+    "router": "SystemAuth",
+    "chunk": "chunk-775e92b5.18626121.js",
+    "api": "/OnlineCheckUpgrade"
+  }
+]

@@ -112,7 +112,7 @@ for (const f of vueFiles) {
 }
 stats.fallbacks = { emptyModules, emptyViews }
 
-// 4. Module ledger: all 678 webpack module definitions accounted for, recovered files exist.
+// 4. Module ledger: all current-baseline (651) webpack module definitions accounted for, recovered files exist.
 const modulesPath = path.join(ROOT, "../docs/analysis/frontend-modules.json")
 let moduleStats = {}
 if (!fs.existsSync(modulesPath)) {
@@ -138,8 +138,8 @@ if (!fs.existsSync(modulesPath)) {
     missingFiles: missingFiles.map((m) => m.moduleId).slice(0, 10),
     unresolvedExternal: unresolved.length
   }
-  if (manifest.definition_count !== 678 || manifest.modules.length !== 678)
-    fail(`frontend modules count expected 678, got listed=${manifest.modules.length} definition=${manifest.definition_count}`)
+  if (manifest.definition_count !== manifest.modules.length || manifest.modules.length !== 651)
+    fail(`frontend modules count expected 651 active entries, got listed=${manifest.modules.length} definition=${manifest.definition_count}`)
   if (unrecovered.length) fail(`unrecovered modules: ${unrecovered.length}`)
   if (missingFiles.length) fail(`module recoveredPath missing: ${missingFiles.slice(0, 5).map((m) => m.moduleId).join(", ")}`)
   if (unresolved.length) fail(`unresolved modules: ${unresolved.length}`)

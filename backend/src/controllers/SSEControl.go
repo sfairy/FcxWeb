@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/url"
 	"path/filepath"
@@ -88,4 +89,24 @@ func redirectToCasServer(writer http.ResponseWriter, request *http.Request, casS
 	value2.Set("service", service)
 	value.RawQuery = value2.Encode()
 	http.Redirect(writer, request, value.String(), http.StatusFound)
+}
+
+// sendEvent 向 SSE 连接写出一条事件并立即刷新（payload 以 JSON 序列化）。
+func (sSEController *SSEController) sendEvent(flusher http.Flusher, event string, payload any) error {
+	data, err := json.Marshal(payload)
+	if err != nil {
+		return err
+	}
+	if flusher == nil {
+		return fmt.Errorf("SSE: flusher unavailable")
+	}
+	writer, ok := flusher.(interface{ Write([]byte) (int, error) })
+	if !ok {
+		return fmt.Errorf("SSE: flusher does not support writing")
+	}
+	if _, err := fmt.Fprintf(writer, "event: %s\ndata: %s\n\n", event, data); err != nil {
+		return err
+	}
+	flusher.Flush()
+	return nil
 }

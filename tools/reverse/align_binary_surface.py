@@ -19,7 +19,8 @@ import re
 import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-ORIG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "原项目/FcxServer")
+import current_baseline
+ORIG = sys.argv[1] if len(sys.argv) > 1 else current_baseline.current_binary()
 OUT = os.path.join(ROOT, "docs/analysis/binary-surface-align.json")
 
 ROUTE_THRESHOLD = 100.0

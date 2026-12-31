@@ -209,8 +209,5 @@ export default {
   }
 };</script>
 <style>
-/* 反编译自原项目编译样式 chunk-775e92b5.css */
-.ant-form-item {
-  margin-bottom: 2px;
-}
+.ant-form-item[data-v-7beda9a1]{margin-bottom:2px}
 </style>

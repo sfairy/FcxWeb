@@ -9,10 +9,13 @@ import json
 import os
 import re
 import struct
+import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-ELF = os.path.join(ROOT, "原项目", "FcxServer")
-OBJDUMP = os.path.join(ROOT, ".runtime", "cache", "objdump", "ISMServer__routers.txt")
+import current_baseline
+ELF = current_baseline.current_binary()
+_CACHE = current_baseline.cache_dir(ELF)
+OBJDUMP = os.path.join(_CACHE, "ISMServer__routers.txt")
 OUT = os.path.join(ROOT, "contracts", "routes_elf.json")
 
 INSN_RE = re.compile(
@@ -64,6 +67,17 @@ def main():
         return None
 
     # Parse objdump of full routers package; select the init.0 TEXT block
+    if not os.path.exists(OBJDUMP) or os.path.getsize(OBJDUMP) == 0:
+        r = subprocess.run(["go", "tool", "objdump", "-s", "ISMServer/routers", ELF], capture_output=True, text=True)
+        if r.returncode != 0:
+            raise SystemExit(r.stderr[:2000])
+        open(OBJDUMP, "w").write(r.stdout)
+    nm_path = os.path.join(_CACHE, "nm.txt")
+    if not os.path.exists(nm_path) or os.path.getsize(nm_path) == 0:
+        r = subprocess.run(["go", "tool", "nm", ELF], capture_output=True, text=True)
+        if r.returncode != 0:
+            raise SystemExit(r.stderr[:2000])
+        open(nm_path, "w").write(r.stdout)
     lines = open(OBJDUMP, errors="replace").read().splitlines()
     insns = []
     in_init0 = False
@@ -89,7 +103,7 @@ def main():
 
     # Address -> exact symbol name (for itab/controller type pointers).
     nm_map = {}
-    nm_path = os.path.join(ROOT, ".runtime", "cache", "nm.txt")
+    nm_path = os.path.join(_CACHE, "nm.txt")
     if os.path.exists(nm_path):
         for line in open(nm_path, errors="replace"):
             parts = line.split()

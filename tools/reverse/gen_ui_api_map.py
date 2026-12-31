@@ -130,6 +130,9 @@ def view_apis_for(path):
             mod = resolve_module(tg)
             if not mod:
                 continue
+            if local in mod:
+                consts |= set(mod[local])
+                methods.add('helper-handler')
             for hn in set(rx.findall(text)):
                 if hn in mod:
                     consts |= set(mod[hn])
@@ -140,8 +143,8 @@ def view_apis_for(path):
     return {'consts': sorted(consts), 'literals': sorted(lits), 'methods': sorted(methods)}
 
 
-VIEW_FILES = sorted(glob.glob(os.path.join(FE, 'views/*/index.vue'))) + \
-             sorted(glob.glob(os.path.join(FE, 'components/*/*.vue')))
+VIEW_FILES = sorted(glob.glob(os.path.join(FE, 'views/**/*.vue'), recursive=True)) + \
+             sorted(glob.glob(os.path.join(FE, 'components/**/*.vue'), recursive=True))
 VIEW_APIS = {os.path.relpath(f, FE): view_apis_for(f) for f in VIEW_FILES}
 
 # ---------------------------------------------------------------- route consts + backend contract
@@ -184,16 +187,17 @@ router_src = open(os.path.join(FE, 'router/index.js'), errors='replace').read()
 router_pages = []
 for line in router_src.split('\n'):
     mp = re.search(r'path:\s*"([^"]+)"', line)
-    mv = re.search(r'import\("@/views/([^"]+)/index\.vue"\)', line)
+    mv = re.search(r'import\("@/views/([^"]+)\.vue"\)', line)
     if mp and mv:
-        router_pages.append({'path': mp.group(1), 'view': mv.group(1)})
+        view = mv.group(1)
+        router_pages.append({'path': mp.group(1), 'view': view, 'rel': 'views/' + view + '.vue'})
 
 router_by_path = {p['path']: p for p in router_pages}
 
 # ---------------------------------------------------------------- assemble page -> backend apis
 page_apis = {}
 for rp in router_pages:
-    rel = 'views/' + rp['view'] + '/index.vue'
+    rel = rp['rel']
     info = VIEW_APIS.get(rel, {'consts': [], 'literals': [], 'methods': []})
     be, unmatched = set(), []
     for cname in info['consts']:
@@ -268,7 +272,7 @@ ui_doc['source'] = list(dict.fromkeys(list(ui_doc.get('source', [])) + [
     'frontend/src/constants/routes.js',
     'frontend/src/constants/modules/*.js',
     'frontend/src/api/services/*.js',
-    'frontend/src/views/**/index.vue',
+    'frontend/src/views/**/*.vue',
 ]))
 
 # referenced route constants whose value has no counterpart in the 545-route backend table.

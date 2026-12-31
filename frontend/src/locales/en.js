@@ -535,6 +535,8 @@ export default {
       "ParentIPTip": "Parent IP Tip",
       "Password": "GB28181 Server Password",
       "PersistPath": "Persist Path",
+      "LogEnable": "Log Enable",
+      "LogEnableTip": "Log Enable Tip",
       "PlayFailedTip": "Play Failed Tip",
       "PlayTokenSecret": "Play Token Secret",
       "PlayTokenTTL": "Play Token TTL",

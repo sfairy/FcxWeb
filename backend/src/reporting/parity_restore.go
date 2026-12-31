@@ -47,3 +47,8 @@ func normalizeValue(value any) any {
 func providerKey(name string) string {
 	return strings.ToLower(strings.TrimSpace(name))
 }
+
+// Register 注册数据集 provider（无描述别名入口）。
+func (datasetRegistry *DatasetRegistry) Register(name string, datasetProvider2 datasetProvider) {
+	datasetRegistry.RegisterDatasetProvider(name, "", datasetProvider2)
+}

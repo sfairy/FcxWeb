@@ -48,6 +48,14 @@ const ALIASES = {
   maintenanceDeviceArchive: 'maintenance',
 };
 
+// route-path view wrappers that delegate to recovered common components (not views).
+const COMPONENT_WRAPPERS = {
+  authPage: { targetComponent: 'LoginPage', targetFile: 'components/common/LoginPage.vue' },
+  error500: { targetComponent: 'Exp500', targetFile: 'components/common/Exp500.vue' },
+  flowHelp: { targetComponent: 'FlowHelp', targetFile: 'components/common/FlowHelp.vue' },
+  amisEditor: { targetComponent: 'AmisEditor', targetFile: 'components/common/AmisEditor.vue' },
+};
+
 let VIEW_INDEX = null;
 function viewIndex() {
   if (!VIEW_INDEX) VIEW_INDEX = scanViewBasenames();
@@ -59,8 +67,8 @@ function canonicalViews() {
   const set = new Set();
   for (const comp of components) {
     const out = String(comp.out || '');
-    let match = out.match(/[/\\]views[/\\]([^/\\]+)[/\\]index\.vue$/);
-    if (!match) match = out.match(/[/\\]views[/\\]([^/\\]+)\.vue$/);
+    let match = out.match(/[/\\]views[/\\](?:.+[/\\])?([^/\\]+)[/\\]index\.vue$/);
+    if (!match) match = out.match(/[/\\]views[/\\](?:.+[/\\])?([^/\\]+)\.vue$/);
     if (match) set.add(match[1]);
   }
   return set;
@@ -117,7 +125,7 @@ function sha(text) {
 function main() {
   const canonical = canonicalViews();
   const existing = [...viewIndex().keys()];
-  const unknown = existing.filter((name) => !canonical.has(name) && !(name in ALIASES));
+  const unknown = existing.filter((name) => !canonical.has(name) && !(name in ALIASES) && !(name in COMPONENT_WRAPPERS));
   if (unknown.length) {
     console.error('[route-aliases] view files neither canonical nor declared alias: ' + unknown.join(', '));
     process.exit(1);
@@ -161,6 +169,30 @@ function main() {
     });
   }
 
+  const componentWrappers = [];
+  for (const [view, meta] of Object.entries(COMPONENT_WRAPPERS)) {
+    const file = viewIndex().get(view);
+    if (!file) {
+      console.error(`[route-aliases] component wrapper view ${view}.vue missing`);
+      process.exit(1);
+    }
+    const text = fs.readFileSync(file, 'utf8');
+    if (!text.includes(`@/${meta.targetFile}`)) {
+      console.error(`[route-aliases] component wrapper ${view}.vue does not import @/${meta.targetFile}`);
+      process.exit(1);
+    }
+    if (!fs.existsSync(path.join(ROOT, 'frontend/src', meta.targetFile))) {
+      console.error(`[route-aliases] wrapper target component missing: ${meta.targetFile}`);
+      process.exit(1);
+    }
+    componentWrappers.push({
+      view,
+      targetComponent: meta.targetComponent,
+      targetFile: meta.targetFile,
+      wrapperSha256: sha(text),
+    });
+  }
+
   // duplicate-body audit across all view SFCs
   const byHash = new Map();
   for (const name of existing) {
@@ -176,6 +208,7 @@ function main() {
       'frontend/src/router/index.js', 'frontend/src/views/*.vue'],
     rule: 'Route-path view files are canonical recovered SFCs or thin wrappers reusing them; no clones.',
     aliases: entries,
+    componentWrappers,
     duplicates,
   };
   fs.mkdirSync(path.dirname(LEDGER), { recursive: true });
@@ -187,9 +220,9 @@ function main() {
   }
   if (process.exitCode) process.exit(process.exitCode);
   if (CHECK) {
-    console.log(`[route-aliases] ok aliases=${entries.length} canonical=${canonical.size} duplicates=0`);
+    console.log(`[route-aliases] ok aliases=${entries.length} componentWrappers=${componentWrappers.length} canonical=${canonical.size} duplicates=0`);
   } else {
-    console.log(`[route-aliases] synced aliases=${entries.length} changed=${changed} canonical=${canonical.size} duplicates=0`);
+    console.log(`[route-aliases] synced aliases=${entries.length} componentWrappers=${componentWrappers.length} changed=${changed} canonical=${canonical.size} duplicates=0`);
   }
 }
 

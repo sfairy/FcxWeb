@@ -20,9 +20,10 @@
   "conf/ISMNodeConfig.conf",
   "conf/MenuConfig.json",
   "conf/MonibucaServer.yaml",
+  "conf/NetWorker.json",
+  "conf/Speeker.conf",
   "conf/ai.conf",
   "conf/app.conf",
-  "conf/gb28181Server.json",
   "conf/historyData.conf",
   "conf/integrity.json",
   "conf/mqtt.conf",
@@ -34,6 +35,7 @@
   "conf/opcuaserver.conf",
   "conf/router/OptMenuConfig.json",
   "conf/router/UserMenuConfig.json",
+  "conf/sim.conf",
   "conf/skill/AIHelpPrompt.md",
   "conf/skill/AiReportPrompt.md",
   "conf/skill/ai_2d_aesthetics_guide.md",
@@ -69,7 +71,6 @@
   "conf/x509/root.pem"
  ],
  "data_files": [
-  "data/admin_password_reset.lock",
   "data/auth/active.dat",
   "data/cert/1.crt",
   "data/cert/opcuapub_server.key",
@@ -239,22 +240,7 @@
   "data/mibs/smistrip",
   "data/mibs/test.mib",
   "data/mibs/usm.mib",
-  "data/sessionon/0/5/050b5bb6b8481f03edd732b856af2108",
-  "data/sessionon/3/6/36332fd97a9fef2e278ee55c92153b11",
-  "data/sessionon/3/7/37af02b469fd7348fe725f9bac440f9a",
-  "data/sessionon/3/e/3ec18f99495d3243a1f5f3ab1dcde544",
-  "data/sessionon/6/4/645ec63ad7a8ca65d3491b509da5f97d",
-  "data/sessionon/6/7/67313cd697a5940fd30f0f1596d401a6",
-  "data/sessionon/6/d/6da3cca55ed14362770a937f5e82ce0e",
-  "data/sessionon/7/d/7d9be7a8226eb635ca1bac3e01821c30",
-  "data/sessionon/8/2/82d17f1b6dfadd7985db6d0f09b7ec9c",
-  "data/sessionon/9/2/92d61ce830a50812e5f517528dbdfbee",
-  "data/sessionon/a/4/a4ce588b7ef2b056477b4745d4d773b3",
-  "data/sessionon/a/7/a7bb163fb7b4503bd06d067f4d76f021",
-  "data/sessionon/a/9/a9b8ce42f3cbdb6069300e12b3e92c34",
-  "data/sessionon/c/0/c05108ab319fc4395ba057c98f23f679",
-  "data/sessionon/c/1/c1a4f091150ef3252ee254c3348a961f",
-  "data/sessionon/f/7/f7b2b692957be846b695a47029f70c21",
+  "data/sessionon/e/4/e48a24170d685857528ce3911041bb16",
   "data/tpl/DingTalk.tpl",
   "data/tpl/alarm.tpl",
   "data/tpl/message.tpl"
@@ -289,7 +275,7 @@
    "count",
    "files"
   ],
-  "files_count": 8499
+  "files_count": 307
  },
  "inventory_file": "contracts/assets_inventory.json"
 }

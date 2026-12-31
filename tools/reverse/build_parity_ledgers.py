@@ -860,7 +860,9 @@ URLFor URLMapping XMLResp XSRFFormHTML XSRFToken YamlResp""".split())
             "statusCounts": dict(status_counts),
         },
     }
-    dump("backend-symbol-gap.json", out)
+    # Legacy flat-symbol ledger is archived; current acceptance ledger lives in
+    # docs/analysis/current-baseline/backend-symbol-gap.json.
+    dump("archive/legacy-backend-symbol-gap.json", out)
     return out
 
 

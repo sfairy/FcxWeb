@@ -86,10 +86,6 @@
                         <a-switch v-model="gb28181Server.recordEnable">
                         </a-switch>
                       </a-form-item>
-                      <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RecordPath')">
-                        <a-input v-model="gb28181Server.recordPath">
-                        </a-input>
-                      </a-form-item>
                     </a-form>
                   </a-tab-pane>
                   <a-tab-pane key="compat">
@@ -193,6 +189,12 @@
                                                   <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.TraceEnable')">
                                                     <a-switch v-model="gb28181Server.traceEnable">
                                                     </a-switch>
+                                                  </a-form-item>
+                                                  <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.LogEnable')">
+                                                    <a-switch v-model="gb28181Server.logEnable">
+                                                    </a-switch>
+                                                    <span style="margin-left: 8px; color: #999">
+                                                      {{ $t('SystemParams.GB28181Server.LogEnableTip') }}</span>
                                                   </a-form-item>
                                                   <a-form-item :label-col="labelCol" :wrapper-col="wrapperCol" :label="$t('SystemParams.GB28181Server.RecordPlan')">
                                                     <a-switch v-model="gb28181Server.recordPlan">
@@ -350,6 +352,7 @@ export default {
         playTokenSecret: "",
         persistPath: "./conf/gb28181Server.persist.json",
         traceEnable: false,
+        logEnable: false,
         recordPlan: false,
         recordRetainDay: 7,
         controlAckWait: 5,
@@ -473,6 +476,7 @@ export default {
           gb28181ServerValue.playTokenSecret = resultValue2.playTokenSecret || "";
           gb28181ServerValue.persistPath = resultValue2.persistPath || "./conf/gb28181Server.persist.json";
           gb28181ServerValue.traceEnable = true === resultValue2.traceEnable;
+          gb28181ServerValue.logEnable = true === resultValue2.logEnable;
           gb28181ServerValue.recordPlan = true === resultValue2.recordPlan;
           gb28181ServerValue.recordRetainDay = resultValue2.recordRetainDay || 7;
           gb28181ServerValue.controlAckWait = resultValue2.controlAckWait || 5;
@@ -539,6 +543,7 @@ export default {
         playTokenSecret: gb28181ServerValue2.playTokenSecret,
         persistPath: gb28181ServerValue2.persistPath,
         traceEnable: gb28181ServerValue2.traceEnable,
+        logEnable: gb28181ServerValue2.logEnable,
         recordPlan: gb28181ServerValue2.recordPlan,
         recordRetainDay: parseInt(gb28181ServerValue2.recordRetainDay) || 7,
         controlAckWait: parseInt(gb28181ServerValue2.controlAckWait) || 5,
@@ -573,12 +578,5 @@ export default {
   }
 };</script>
 <style>
-/* 反编译自原项目编译样式 chunk-61158677.css */
-.gb28181-form {
-  padding: 20px 24px 8px;
-  max-width: 920px;
-}
-.gb28181-form .ant-form-item {
-  margin-bottom: 18px;
-}
+.gb28181-form[data-v-88d6c7ca]{padding:20px 24px 8px;max-width:920px}.gb28181-form .ant-form-item[data-v-88d6c7ca]{margin-bottom:18px}
 </style>

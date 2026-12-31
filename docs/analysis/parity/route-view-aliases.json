@@ -176,5 +176,31 @@
       "wrapperSha256": "4cc6c5f9f100c929fec39707ad8ab7ea9ccbbd11ee120a443302beed2a3f4edb"
     }
   ],
+  "componentWrappers": [
+    {
+      "view": "authPage",
+      "targetComponent": "LoginPage",
+      "targetFile": "components/common/LoginPage.vue",
+      "wrapperSha256": "1388bf429e416cfb08a9fd8c8fcd3a34453c0a9560837f3f54860be302f41643"
+    },
+    {
+      "view": "error500",
+      "targetComponent": "Exp500",
+      "targetFile": "components/common/Exp500.vue",
+      "wrapperSha256": "c0c725e524248c2806561180fdfc8c55f339c1654274c289fb5e086b2b364225"
+    },
+    {
+      "view": "flowHelp",
+      "targetComponent": "FlowHelp",
+      "targetFile": "components/common/FlowHelp.vue",
+      "wrapperSha256": "258088f980dc2deb9d2ea998c01692b115af919b4b08ab93b5e453481f354c41"
+    },
+    {
+      "view": "amisEditor",
+      "targetComponent": "AmisEditor",
+      "targetFile": "components/common/AmisEditor.vue",
+      "wrapperSha256": "82c0d733de400f4cc17e901e186598a1df8c390b8517b4548d6e17ee9cc26c94"
+    }
+  ],
   "duplicates": []
 }

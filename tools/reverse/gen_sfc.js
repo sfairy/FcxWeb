@@ -845,6 +845,12 @@ function main() {
       modMeta[mid] = { cid, mod, exportsInfo, apiInfo, comp, wrapperNameMap };
     }
   }
+  if (process.env.GEN_ONLY_IDS) {
+    const wanted = new Set(process.env.GEN_ONLY_IDS.split(',').map(x => x.trim()).filter(Boolean));
+    const filtered = components.filter(c => wanted.has(c.name) || wanted.has(c.moduleId) || wanted.has(c.name + '@' + c.chunk) || wanted.has(c.chunk + ':' + c.moduleId));
+    components.length = 0;
+    for (const c of filtered) components.push(c);
+  }
   // assign unique output file base names
   const nameCount = {};
   for (const c of components) nameCount[c.name] = (nameCount[c.name] || 0) + 1;

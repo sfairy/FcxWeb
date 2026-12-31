@@ -9,12 +9,31 @@ import (
 	"ISMServer/models"
 )
 
-// projectHistoryTables 参与项目历史导出的关系表清单
-var projectHistoryTables = []string{
+// projectHistoryTableList 参与项目历史导出的关系表清单
+var projectHistoryTableList = []string{
 	"devices_model", "monitor_list", "flow_definition", "task_plan_list",
 	"report_templete", "sql_report_templete", "system_data_templete",
 	"system_data_interface", "data_recipe", "data_recipe_version",
 	"project_menu_config", "roles_list", "static_data", "custom_data",
+}
+
+// projectHistoryTables 返回当前数据库中实际存在的项目历史导出表清单。
+func projectHistoryTables() []string {
+	db := models.EnsureDB()
+	if db == nil {
+		return append([]string(nil), projectHistoryTableList...)
+	}
+	migrator := db.Migrator()
+	tables := make([]string, 0, len(projectHistoryTableList))
+	for _, table := range projectHistoryTableList {
+		if migrator.HasTable(table) {
+			tables = append(tables, table)
+		}
+	}
+	if len(tables) == 0 {
+		return append([]string(nil), projectHistoryTableList...)
+	}
+	return tables
 }
 
 // projectHistoryTableName 返回项目历史数据表名（按表名生成快照表名）
@@ -33,7 +52,7 @@ func appendProjectHistoryExportError(errs *[]string, table string, err error) {
 func collectProjectHistoryData(projectUuid string) ([]string, int) {
 	errs := make([]string, 0)
 	total := 0
-	for _, table := range projectHistoryTables {
+	for _, table := range projectHistoryTables() {
 		rows := loadProjectPackageRows(table, projectUuid)
 		if len(rows) == 0 {
 			continue
@@ -56,7 +75,7 @@ func collectProjectHistoryData(projectUuid string) ([]string, int) {
 func collectRelationalProjectHistory(projectUuid string) map[string]int {
 	stats := make(map[string]int)
 	db := models.EnsureDB()
-	for _, table := range projectHistoryTables {
+	for _, table := range projectHistoryTables() {
 		var count int64
 		db.Table(table).Where("project_uuid = ? AND deleted_at IS NULL", projectUuid).Count(&count)
 		if count > 0 {
@@ -83,7 +102,7 @@ func insertMainProjectHistory(projectUuid, operator string, tables int, rows int
 func restoreExternalProjectHistory(projectUuid string) ([]string, error) {
 	errs := make([]string, 0)
 	db := models.EnsureDB()
-	for _, table := range projectHistoryTables {
+	for _, table := range projectHistoryTables() {
 		snapshot := projectHistoryTableName(table)
 		var exists int64
 		db.Raw("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=?", snapshot).Scan(&exists)

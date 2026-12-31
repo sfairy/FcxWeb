@@ -1,7 +1,7 @@
 {
   "generated": "tools/reverse/align_binary_surface.py (B2 业务对齐度量)",
-  "orig_binary": "/Users/sfairy/项目/FcxWeb/原项目/FcxServer",
-  "orig_binary_bytes": 247101584,
+  "orig_binary": "/Users/sfairy/项目/FcxWeb/原项目/ISMServer",
+  "orig_binary_bytes": 247529320,
   "route_face": {
     "routes": 545,
     "missing_count": 0,
@@ -17,7 +17,7 @@
     "status": "pass"
   },
   "cn_const_face": {
-    "unique_cn_literals": 331,
+    "unique_cn_literals": 333,
     "found_in_orig_binary": 49,
     "missing_sample": [
       "\n\n可用字段清单:\n",
@@ -51,7 +51,7 @@
       "Fins: em_bank 不能为负",
       "Fins: muid 不能为空"
     ],
-    "coverage_pct": 14.8,
+    "coverage_pct": 14.71,
     "status": "pass"
   },
   "note": "原二进制为 stripped ELF：指令级 1:1 不可行（backend/analysis/EVIDENCE.md）；符号面缺口由 pclntab 工具链判定（backend/analysis/gap.json true_gap=37 已解决）；短 ASCII 常量因 Go 字符串表按包拼接存储无法逐条检索，故常量面以中文业务常量度量。",

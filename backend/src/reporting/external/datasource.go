@@ -3,6 +3,7 @@
 package external
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"net"
@@ -260,4 +261,103 @@ func Test(driver, addr string) error {
 		_ = conn.Close()
 		return nil
 	}
+}
+
+// DataSource 外部数据源连接描述（打开后可用于只读查询预览）。
+type DataSource struct {
+	Driver   string
+	Addr     string
+	User     string
+	Password string
+	Database string
+	client   *influxHTTPClient
+}
+
+// Open 校验配置并打开外部数据源（建立连接描述，不执行写操作）。
+func Open(driver, addr, user, password, database string) (*DataSource, error) {
+	if err := ValidateConfig(driver, addr); err != nil {
+		return nil, err
+	}
+	driver = strings.ToLower(strings.TrimSpace(driver))
+	ds := &DataSource{
+		Driver:   driver,
+		Addr:     strings.TrimSpace(addr),
+		User:     user,
+		Password: password,
+		Database: database,
+	}
+	if driver == DriverInfluxDB {
+		ds.client = &influxHTTPClient{Addr: influxURL(ds.Addr), Token: password, DB: database, Org: user}
+	}
+	return ds, nil
+}
+
+// Preview 执行只读查询预览：按驱动路由到 Flux 或 SQL 查询并限制返回条数。
+func Preview(driver, addr, user, password, database, query string, args map[string]any, limit int) ([]map[string]any, error) {
+	ds, err := Open(driver, addr, user, password, database)
+	if err != nil {
+		return nil, err
+	}
+	if limit <= 0 || limit > 1000 {
+		limit = 100
+	}
+	if ds.Driver == DriverInfluxDB {
+		rows, err := ds.client.queryV1(query)
+		if err != nil {
+			return nil, err
+		}
+		out := make([]map[string]any, 0, len(rows))
+		for _, row := range rows {
+			if len(out) >= limit {
+				break
+			}
+			item := make(map[string]any)
+			for index, value := range row {
+				item[fmt.Sprintf("col_%d", index)] = value
+			}
+			out = append(out, item)
+		}
+		return out, nil
+	}
+	if err := ValidateReadOnlySQL(query); err != nil {
+		return nil, err
+	}
+	bound := buildPreviewQuery(query, limit)
+	rows, err := RunSQL(bound, args)
+	if err != nil {
+		return nil, err
+	}
+	if len(rows) > limit {
+		rows = rows[:limit]
+	}
+	return rows, nil
+}
+
+// Query 在已打开数据源上执行只读查询（SQL/InfluxQL）。
+func (dataSource *DataSource) Query(ctx context.Context, query string, args map[string]any) ([][]any, error) {
+	if dataSource == nil {
+		return nil, errors.New("datasource: 未打开")
+	}
+	if ctx != nil && ctx.Err() != nil {
+		return nil, ctx.Err()
+	}
+	if dataSource.Driver == DriverInfluxDB && dataSource.client != nil {
+		return dataSource.client.queryV1(query)
+	}
+	if err := ValidateReadOnlySQL(query); err != nil {
+		return nil, err
+	}
+	rows, err := RunSQL(query, args)
+	if err != nil {
+		return nil, err
+	}
+	out := make([][]any, 0, len(rows))
+	for _, row := range rows {
+		line := make([]any, 0, len(row))
+		for _, value := range row {
+			line = append(line, value)
+		}
+		out = append(out, line)
+	}
+	return out, nil
 }

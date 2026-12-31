@@ -11,6 +11,29 @@
             {
                 "router": "DeviceLibraryConfig"
             },
+			{
+                "router": "VideoManager",
+                "children": [
+                    {
+                        "router": "videoScreen"
+                    },
+                    {
+                        "router": "videoList"
+                    },
+                    {
+                        "router": "videoAnalysis"
+                    },
+                    {
+                        "router": "videoAlarms"
+                    },
+                    {
+                        "router": "GB28181Server"
+                    },
+                    {
+                        "router": "GB28181Device"
+                    }
+                ]
+            },
             {
                 "router": "DeviceModel",
                 "children": [
@@ -225,29 +248,6 @@
             },
 			{
                 "router": "AIGenerate"
-            },
-            {
-                "router": "VideoManager",
-                "children": [
-                    {
-                        "router": "videoScreen"
-                    },
-                    {
-                        "router": "videoList"
-                    },
-                    {
-                        "router": "videoAnalysis"
-                    },
-                    {
-                        "router": "videoAlarms"
-                    },
-                    {
-                        "router": "GB28181Server"
-                    },
-                    {
-                        "router": "GB28181Device"
-                    }
-                ]
             },
             {
                 "router": "RealTimeAlarm"

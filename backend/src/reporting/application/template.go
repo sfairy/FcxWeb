@@ -2,16 +2,157 @@
 package application
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
+	"time"
+
+	"ISMServer/models"
+	"ISMServer/reporting/store"
 )
 
-type TemplateService struct{}
+// TemplateRepository 报表模板仓储接口（由 store.GormTemplateRepository 实现）。
+type TemplateRepository interface {
+	Create(ctx context.Context, template *models.CustomReportTemplate) (*models.CustomReportTemplate, error)
+	Update(ctx context.Context, template *models.CustomReportTemplate) (*models.CustomReportTemplate, error)
+	Delete(ctx context.Context, uuid string) error
+	Get(ctx context.Context, uuid string) (*models.CustomReportTemplate, error)
+	List(ctx context.Context, projectUUID string) ([]models.CustomReportTemplate, error)
+}
+
+type TemplateService struct {
+	repo TemplateRepository
+}
 
 // NewTemplateService 创建报表模板应用服务。
-func NewTemplateService() *TemplateService { return &TemplateService{} }
+func NewTemplateService() *TemplateService {
+	return &TemplateService{repo: store.NewGormTemplateRepository(nil)}
+}
+
+// NewTemplateServiceWithRepository 创建使用指定仓储的模板服务（便于测试注入）。
+func NewTemplateServiceWithRepository(repo TemplateRepository) *TemplateService {
+	return &TemplateService{repo: repo}
+}
+
+func (templateService *TemplateService) repository() (TemplateRepository, error) {
+	if templateService == nil || templateService.repo == nil {
+		if models.DB == nil {
+			return nil, errors.New("reporting: template repository not configured")
+		}
+		return store.NewGormTemplateRepository(nil), nil
+	}
+	return templateService.repo, nil
+}
+
+// Create 创建报表模板：校验名称与 schema 后写入仓储。
+func (templateService *TemplateService) Create(ctx context.Context, template *models.CustomReportTemplate) (*models.CustomReportTemplate, error) {
+	if template == nil {
+		return nil, errors.New("reporting: template is nil")
+	}
+	name := templateService.NormalizeTemplateName(template.Name)
+	if name == "" {
+		return nil, errors.New("reporting: template name required")
+	}
+	if err := templateService.validateSchema(template.Schema); err != nil {
+		return nil, err
+	}
+	template.Name = name
+	if strings.TrimSpace(template.Uuid) == "" {
+		template.Uuid = newTemplateUUID("tpl")
+	}
+	if strings.TrimSpace(template.Status) == "" {
+		template.Status = "draft"
+	}
+	if template.Version <= 0 {
+		template.Version = 1
+	}
+	repo, err := templateService.repository()
+	if err != nil {
+		return nil, err
+	}
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	return repo.Create(ctx, template)
+}
+
+// Update 更新报表模板：校验存在性、名称与 schema 后写入仓储。
+func (templateService *TemplateService) Update(ctx context.Context, template *models.CustomReportTemplate) (*models.CustomReportTemplate, error) {
+	if template == nil || strings.TrimSpace(template.Uuid) == "" {
+		return nil, errors.New("reporting: template uuid required")
+	}
+	name := templateService.NormalizeTemplateName(template.Name)
+	if name == "" {
+		return nil, errors.New("reporting: template name required")
+	}
+	if err := templateService.validateSchema(template.Schema); err != nil {
+		return nil, err
+	}
+	repo, err := templateService.repository()
+	if err != nil {
+		return nil, err
+	}
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	if _, err := repo.Get(ctx, template.Uuid); err != nil {
+		return nil, err
+	}
+	template.Name = name
+	return repo.Update(ctx, template)
+}
+
+// Delete 删除报表模板（软删除）。
+func (templateService *TemplateService) Delete(ctx context.Context, uuid string) error {
+	uuid = strings.TrimSpace(uuid)
+	if uuid == "" {
+		return errors.New("reporting: template uuid required")
+	}
+	repo, err := templateService.repository()
+	if err != nil {
+		return err
+	}
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	return repo.Delete(ctx, uuid)
+}
+
+// Get 按 uuid 读取报表模板。
+func (templateService *TemplateService) Get(ctx context.Context, uuid string) (*models.CustomReportTemplate, error) {
+	uuid = strings.TrimSpace(uuid)
+	if uuid == "" {
+		return nil, errors.New("reporting: template uuid required")
+	}
+	repo, err := templateService.repository()
+	if err != nil {
+		return nil, err
+	}
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	return repo.Get(ctx, uuid)
+}
+
+// List 按项目列出报表模板；projectUUID 为空时列出全部。
+func (templateService *TemplateService) List(ctx context.Context, projectUUID string) ([]models.CustomReportTemplate, error) {
+	repo, err := templateService.repository()
+	if err != nil {
+		return nil, err
+	}
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	return repo.List(ctx, strings.TrimSpace(projectUUID))
+}
+
+// newTemplateUUID 生成报表对象 uuid（时间戳 + 纳秒序列，避免额外依赖）。
+func newTemplateUUID(prefix string) string {
+	now := time.Now().UTC()
+	return fmt.Sprintf("%s-%d-%09d", prefix, now.Unix(), now.Nanosecond())
+}
 
 // NormalizeTemplateName 归一化模板名称（去首尾空白并压缩空白）。
 func (templateService *TemplateService) NormalizeTemplateName(name string) string {

@@ -53,3 +53,22 @@ func filterDeviceRealDataByPermission(rows []*models.DeviceRealData, devicePermi
 func restartDeviceProtocolGather(deviceUuid string) error {
 	return service.RestartDeviceProtocolGather(deviceUuid)
 }
+
+// localDeviceStatuses 汇总项目内本地设备在线状态（按设备 uuid 映射状态文本）。
+func localDeviceStatuses(projectUuid string, devices []*models.DevicesModel) map[string]string {
+	statuses := make(map[string]string, len(devices))
+	for _, device := range devices {
+		if device == nil {
+			continue
+		}
+		if projectUuid != "" && device.ProjectUuid != projectUuid {
+			continue
+		}
+		status := "offline"
+		if device.Type == 0 {
+			status = "online"
+		}
+		statuses[device.Uuid] = status
+	}
+	return statuses
+}

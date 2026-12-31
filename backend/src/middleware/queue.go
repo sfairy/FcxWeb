@@ -51,3 +51,13 @@ func (queue *Queue) QueuePull() interface{} {
 	queue.cond.Signal()
 	return item
 }
+
+// QueueLength 返回队列当前积压数量。
+func (queue *Queue) QueueLength() int {
+	if queue == nil {
+		return 0
+	}
+	queue.mu.Lock()
+	defer queue.mu.Unlock()
+	return len(queue.items)
+}

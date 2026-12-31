@@ -331,21 +331,5 @@ export default {
   }
 };</script>
 <style>
-/* 反编译自原项目编译样式 chunk-16a38ca8.css */
-.operator {
-  margin-bottom: 16px;
-}
-.full {
-  width: 100%;
-}
-.footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  padding: 12px 16px;
-  text-align: right;
-}
-.save {
-  margin-right: 8px;
-}
+.operator[data-v-5a29ff42]{margin-bottom:16px}.full[data-v-5a29ff42]{width:100%}.footer[data-v-5a29ff42]{position:absolute;bottom:0;width:100%;padding:12px 16px;text-align:right}.save[data-v-5a29ff42]{margin-right:8px}
 </style>

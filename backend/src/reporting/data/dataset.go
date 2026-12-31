@@ -11,6 +11,7 @@
 package data
 
 import (
+	"context"
 	"fmt"
 	"strings"
 	"time"
@@ -306,3 +307,126 @@ func placeholders(count int) string {
 
 // HistoryDataReady 历史缓冲是否有待落库记录（报表新鲜度提示）
 func HistoryDataReady() bool { return common.HistoryDataReady() }
+
+// datasetProvider 报表内置数据集 provider 的统一契约。
+type datasetProvider interface {
+	Name() string
+	Fields() []string
+	DatasetDescriptor() map[string]any
+	Preview(ctx context.Context, query map[string]any) (map[string]any, error)
+}
+
+// historyDatasetProvider 历史数据数据集（devices_history_data_list）。
+type historyDatasetProvider struct{}
+
+func (historyDatasetProvider) Name() string { return "history" }
+func (historyDatasetProvider) Fields() []string {
+	return []string{"device_uuid", "data_uuid", "data_name", "data_unit", "record_time", "data_value", "project_uuid"}
+}
+func (historyDatasetProvider) DatasetDescriptor() map[string]any {
+	return map[string]any{"name": "history", "title": "历史数据", "table": "devices_history_data_list", "fields": historyDatasetProvider{}.Fields()}
+}
+func (historyDatasetProvider) Preview(ctx context.Context, query map[string]any) (map[string]any, error) {
+	_ = ctx
+	rows, err := historyRows(queryToDataQuery(query))
+	if err != nil {
+		return nil, err
+	}
+	return previewResult("history", rows, query), nil
+}
+
+// alarmDatasetProvider 告警数据数据集（devices_alarm_list）。
+type alarmDatasetProvider struct{}
+
+func (alarmDatasetProvider) Name() string { return "alarm" }
+func (alarmDatasetProvider) Fields() []string {
+	return []string{"alarm_name", "device_name", "device_uuid", "data_uuid", "happen_time", "clear_time", "keep_time", "alarm_level", "alarm_message"}
+}
+func (alarmDatasetProvider) DatasetDescriptor() map[string]any {
+	return map[string]any{"name": "alarm", "title": "告警数据", "table": "devices_alarm_list", "fields": alarmDatasetProvider{}.Fields()}
+}
+func (alarmDatasetProvider) Preview(ctx context.Context, query map[string]any) (map[string]any, error) {
+	_ = ctx
+	rows, err := alarmRows(queryToDataQuery(query))
+	if err != nil {
+		return nil, err
+	}
+	return previewResult("alarm", rows, query), nil
+}
+
+// realtimeDatasetProvider 实时数据数据集（device_real_data）。
+type realtimeDatasetProvider struct{}
+
+func (realtimeDatasetProvider) Name() string { return "realtime" }
+func (realtimeDatasetProvider) Fields() []string {
+	return []string{"name", "device_name", "device_uuid", "data_uuid", "data_unit", "data_value", "project_uuid"}
+}
+func (realtimeDatasetProvider) DatasetDescriptor() map[string]any {
+	return map[string]any{"name": "realtime", "title": "实时数据", "table": "device_real_data", "fields": realtimeDatasetProvider{}.Fields()}
+}
+func (realtimeDatasetProvider) Preview(ctx context.Context, query map[string]any) (map[string]any, error) {
+	_ = ctx
+	rows, err := realtimeRows(queryToDataQuery(query))
+	if err != nil {
+		return nil, err
+	}
+	return previewResult("realtime", rows, query), nil
+}
+
+func queryToDataQuery(query map[string]any) dataQuery {
+	readString := func(key string) string {
+		if value, ok := query[key].(string); ok {
+			return strings.TrimSpace(value)
+		}
+		return ""
+	}
+	readInt := func(key string) int {
+		switch value := query[key].(type) {
+		case int:
+			return value
+		case int64:
+			return int(value)
+		case float64:
+			return int(value)
+		}
+		return 0
+	}
+	readTime := func(key string) time.Time {
+		switch value := query[key].(type) {
+		case time.Time:
+			return value
+		case string:
+			return parseFillTimeAt(value)
+		}
+		return time.Time{}
+	}
+	return dataQuery{
+		ProjectUUID: readString("project_uuid"),
+		DeviceUUID:  readString("device_uuid"),
+		DataUUID:    readString("data_uuid"),
+		Start:       readTime("start"),
+		End:         readTime("end"),
+		Limit:       readInt("limit"),
+		Page:        readInt("page"),
+		PageSize:    readInt("page_size"),
+	}
+}
+
+func previewResult(name string, rows []dataRow, query map[string]any) map[string]any {
+	limit := int(0)
+	if value, ok := query["limit"].(int); ok {
+		limit = value
+	}
+	if limit <= 0 || limit > 100 {
+		limit = 20
+	}
+	if len(rows) > limit {
+		rows = rows[:limit]
+	}
+	return map[string]any{
+		"dataset": name,
+		"rows":    rows,
+		"total":   len(rows),
+		"fields":  []string{},
+	}
+}

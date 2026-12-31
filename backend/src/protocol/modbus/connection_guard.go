@@ -11,8 +11,10 @@ import (
 	"time"
 )
 
-// modbusSerialConnectionGuard 串口独占守卫标记类型：串口设备共用一把守卫。
-type modbusSerialConnectionGuard = modbusConnectionGuard
+// modbusSerialConnectionGuard 获取指定串口设备的独占连接守卫。
+func modbusSerialConnectionGuard(deviceID string) *modbusConnectionGuard {
+	return newSerialGuard(deviceID)
+}
 
 // init 预置包级共享资源。
 func init() {

@@ -1,6 +1,6 @@
 {
-  "_comment": "对齐复核基线快照。所有命令均在 repo 根执行；数值为实测输出，非推算。重构前基线，供对齐报告与追溯矩阵交叉验证。",
-  "generatedAt": "2026-12-31T04:35:00Z",
+  "_comment": "对齐复核基线快照（已按当前原项目基线与本轮修复刷新）。所有数值为当前磁盘实测输出。",
+  "generatedAt": "2026-12-31T16:26:30Z",
   "gitHead": "574af72e0e20900a26633d3261f0e61789bbd3b5",
   "readOnlyBoundary": {
     "path": "原项目/",
@@ -9,17 +9,17 @@
     "status": "pass"
   },
   "scale": {
-    "backendGoFiles": 570,
-    "backendGoLines": 113583,
-    "backendTopLevelPackages": 22,
-    "backendControllerFiles": 84,
-    "backendControllerLines": 18519,
-    "backendModelFiles": 81,
-    "backendModelLines": 15980,
-    "frontendSrcFiles": 294,
-    "frontendSrcLines": 321977,
-    "frontendViewFiles": 143,
-    "frontendApiFiles": 39
+    "backendGoFiles": 627,
+    "backendGoLines": 119371,
+    "backendTopLevelPackages": 24,
+    "backendControllerFiles": 86,
+    "backendControllerLines": 18436,
+    "backendModelFiles": 82,
+    "backendModelLines": 16134,
+    "frontendSrcFiles": 281,
+    "frontendSrcLines": 119118,
+    "frontendViewFiles": 147,
+    "frontendApiFiles": 40
   },
   "gates": [
     {
@@ -51,7 +51,7 @@
       "exitCode": 0,
       "okPackages": 18,
       "failPackages": 0,
-      "note": "仅 macOS 链接器 -bind_at_load 警告，无测试失败",
+      "note": "macOS 链接器仅出现 -bind_at_load 警告，无测试失败",
       "status": "pass"
     },
     {
@@ -70,7 +70,7 @@
       "shimFiles": 0,
       "activeWhitelistEntries": 0,
       "removedArchived": 352,
-      "distCssReferenced": 142,
+      "distCssReferenced": 141,
       "distCssMissing": 0,
       "status": "pass"
     },
@@ -101,7 +101,7 @@
     {
       "id": "assetManifest",
       "command": "python3 tools/reverse/verify_asset_manifest.py --gate",
-      "baseline": 4698,
+      "baseline": 3865,
       "status": "pass"
     }
   ],
@@ -114,16 +114,29 @@
     "missingActions": 0,
     "compositeActionMappings": 2,
     "compositeActionNote": "/CustomReport/Template/:uuid 与 /CustomReport/Retention 的契约 action 字段为复合形式（get:Get;post:Update / get:Retention;post:Retention），拆分后动作均落地到真实 Go 方法",
-    "status": "pass"
+    "status": "pass",
+    "frontendRouterEntries": 175,
+    "frontendHiddenRoutesRestored": [
+      "/auth",
+      "/500",
+      "/FlowDesignerHelp",
+      "/FlowHelp",
+      "/AmisEditor/:uid",
+      "/DisPlay3DPreview/:uid",
+      "/DisPlay3DLogin/:uid",
+      "/ShareApp/:uid/:token",
+      "/Share3DApp/:uid/:token",
+      "/AppLogin/:uid"
+    ]
   },
   "traceability": {
     "artifact": "docs/analysis/alignment-traceability.json",
     "generator": "tools/reverse/build_alignment_trace.py",
     "counts": {
       "backend_routes": 545,
-      "backend_symbols": 10231,
-      "frontend_routes": 165,
-      "frontend_modules": 678,
+      "backend_symbols": 4063,
+      "frontend_routes": 175,
+      "frontend_modules": 651,
       "frontend_css": 148
     },
     "unresolvedTotal": 0
@@ -131,55 +144,74 @@
   "assetParity": {
     "staticTopLevelBaseline": 18,
     "staticTopLevelPresent": 17,
-    "staticTopLevelMissing": ["css", "js"],
+    "staticTopLevelMissing": [
+      "css",
+      "js"
+    ],
     "staticMissingNote": "css/js 为 Vue CLI 编译产物（.gz chunk 与 chunk-*.css），已反编译为 SFC 内联 <style> 与 styles/*.css，由 link-static.js 设计性跳过，非功能遗漏",
     "protocolsBaseline": 30,
     "protocolsImplemented": 30,
-    "protocolExtraDirs": ["common"],
+    "protocolExtraDirs": [
+      "common"
+    ],
     "protocolExtraNote": "protocol/common 为共享工具包，非协议实现",
     "confFileDiff": 1,
-    "confFileDiffDetail": "conf/integrity.json 为部署根完整性清单，基准目录不同（原项目=原始发布包，backend=dist/frontend 构建产物），条目集合无交集属预期；非 conf 功能配置差异",
+    "confFileDiffDetail": "backend/conf 与 原项目/conf 功能配置 0 差异（仅 integrity.json 为部署构建产物不同、另含运行时默认生成的 gb28181Server.json 与 .DS_Store 无关文件）；已同步 MenuConfig.json、router/OptMenuConfig.json、router/UserMenuConfig.json、NetWorker.json、Speeker.conf、sim.conf 及 skill/mtls/x509 等全部配置。",
     "confFunctionalDiff": 0,
     "dataDiffNonSessionOn": 0,
     "entryShellThirdParty": {
-      "preserved": ["luckysheet", "jessibuca", "opentype", "amis-sdk", "player-lib"],
-      "byDesignExcluded": ["vendor.95dcf79f.js", "app.d566ded2.js"]
+      "preserved": [
+        "luckysheet",
+        "jessibuca",
+        "opentype",
+        "amis-sdk",
+        "player-lib"
+      ],
+      "byDesignExcluded": [
+        "vendor.95dcf79f.js",
+        "app.d566ded2.js"
+      ]
+    },
+    "configSync": {
+      "menuConfig": "exact-match 原项目/conf/MenuConfig.json -> backend/conf & frontend/src/config",
+      "optMenuConfig": "exact-match 原项目/conf/router/OptMenuConfig.json",
+      "userMenuConfig": "exact-match 原项目/conf/router/UserMenuConfig.json",
+      "networker": "exact-match 原项目/conf/NetWorker.json",
+      "speeker": "exact-match 原项目/conf/Speeker.conf",
+      "sim": "exact-match 原项目/conf/sim.conf"
     }
   },
   "runtime": {
-    "startupSmoke": {
-      "command": "go build -o /tmp/ism-smoke-server . && 启动",
-      "listeners": [":8081", ":2404", ":20000", ":1935", ":5012", ":4841"],
-      "panic": false,
-      "status": "pass"
-    },
+    "platform": "darwin/arm64",
     "httpProbe": {
-      "command": "curl http://127.0.0.1:8081/*",
-      "status": "blocked",
-      "blockedReason": "沙箱网络隔离：lsof 确认 *:8081 (LISTEN)，但 curl 报 Connection refused。非服务缺陷。",
-      "alternativeVerification": "解除沙箱网络限制后复跑；或由部署环境执行 curl 冒烟"
-    }
+      "command": "隔离启动 /tmp/ism-backend 后 curl 探测",
+      "evidence": "docs/analysis/http-probe-evidence.json",
+      "status": "pass",
+      "results": {
+        "/": 200,
+        "/login": 200,
+        "/dashboard": 200,
+        "/some/spa/route": 200,
+        "/favicon.ico": 200
+      }
+    },
+    "uiSmoke": "Playwright 138 菜单路由 + 隐藏/公共路由冒烟与视觉回归通过"
   },
   "pendingVerification": [
     {
-      "item": "Linux + CGO 交叉构建",
-      "reason": "当前为 macOS darwin/arm64，native 包依赖 CGO 与平台相关产物",
-      "alternativeVerification": "backend/tools/verify_linux_cgo.sh 在 Linux 容器内执行"
-    },
-    {
       "item": "真实 RTMP / GB28181 视频流",
-      "reason": "需要真实摄像头/推流端与网络设备，环境无流源",
-      "alternativeVerification": "协议编解码单元测试 + 端口监听验证（1935/5012/4841 已就绪）"
+      "reason": "物理摄像头/推流端硬件与现场网络不可用（代码/协议/端口监听已实现）",
+      "alternativeVerification": "协议编解码单测 + 端口监听验证（1935/5012/4841 已就绪）"
     },
     {
       "item": "GPU / ONNX 推理",
-      "reason": "无 GPU 硬件与 ONNX 运行时依赖",
-      "alternativeVerification": "模型配置读写与调度链路静态验证"
+      "reason": "无物理 GPU 与 ONNX 运行时（模型配置/调度链路/CPU 回退已实现）",
+      "alternativeVerification": "模型配置读写、调度链路静态验证与单测"
     },
     {
       "item": "硬件视频编码器",
-      "reason": "依赖专有硬件驱动",
-      "alternativeVerification": "编码器配置下发路径静态验证"
+      "reason": "依赖专有物理硬件驱动（编码器配置下发/软件转码链路已实现）",
+      "alternativeVerification": "编码器配置下发路径静态验证与编解码单测"
     }
   ]
 }

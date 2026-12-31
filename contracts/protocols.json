@@ -15,7 +15,7 @@
     "conf/modbus"
    ],
    "note": "modbus RTU/TCP register read/write, float/int/bit",
-   "elf_function_symbols": 300,
+   "elf_function_symbols": 328,
    "elf_source_files": [
     "ISMServer/protocol/modbus/connection_guard.go",
     "ISMServer/protocol/modbus/modbusProtocol.go",
@@ -31,6 +31,7 @@
     "protocol/modbus/modbusPthread.go",
     "protocol/modbus/modbusTcpServer.go",
     "protocol/modbus/readback.go",
+    "protocol/modbus/upstream_gomodbus.go",
     "protocol/modbus/write_value.go"
    ],
    "evidence_level": "A",
@@ -55,6 +56,7 @@
     "protocol/opcua/opcuaPthread.go",
     "protocol/opcua/opcua_util.go",
     "protocol/opcua/opcua_wire.go",
+    "protocol/opcua/upstream_opcua.go",
     "protocol/opcua/write_ack.go"
    ],
    "evidence_level": "A",
@@ -73,6 +75,7 @@
     "ISMServer/protocol/opcuapub/server.go"
    ],
    "implementation_files": [
+    "protocol/opcuapub/pubserver.go",
     "protocol/opcuapub/server.go"
    ],
    "evidence_level": "A",
@@ -118,7 +121,9 @@
     "protocol/iec104/iec104Helper.go",
     "protocol/iec104/iec104Protocol.go",
     "protocol/iec104/iec104Pthread.go",
+    "protocol/iec104/iec104Server.go",
     "protocol/iec104/iec104Wire.go",
+    "protocol/iec104/upstream_iec104.go",
     "protocol/iec104/write_command.go"
    ],
    "evidence_level": "A",
@@ -139,6 +144,8 @@
    "implementation_files": [
     "protocol/iec61850/iec61850Protocol.go",
     "protocol/iec61850/iec61850Pthread.go",
+    "protocol/iec61850/upstream_iec61850_linux.go",
+    "protocol/iec61850/upstream_iec61850_other.go",
     "protocol/iec61850/write_feedback.go"
    ],
    "evidence_level": "A",
@@ -159,7 +166,8 @@
    "implementation_files": [
     "protocol/bacnet/bacnetProtocol.go",
     "protocol/bacnet/bacnetPthread.go",
-    "protocol/bacnet/present_value.go"
+    "protocol/bacnet/present_value.go",
+    "protocol/bacnet/upstream_bacnet.go"
    ],
    "evidence_level": "A",
    "verification": "compiled"
@@ -170,13 +178,14 @@
    "default_port": 0,
    "config_files": [],
    "note": "DL/T 645 frame codec",
-   "elf_function_symbols": 198,
+   "elf_function_symbols": 208,
    "elf_source_files": [
     "ISMServer/protocol/dlt645/dlt645Protocol.go",
     "ISMServer/protocol/dlt645/dlt645Pthread.go",
     "ISMServer/protocol/dlt645/dlt645TcpServer.go"
    ],
    "implementation_files": [
+    "protocol/dlt645/dlt645GatherRuntime.go",
     "protocol/dlt645/dlt645Protocol.go",
     "protocol/dlt645/dlt645Pthread.go",
     "protocol/dlt645/dlt645TcpServer.go",
@@ -192,7 +201,7 @@
    "default_port": 0,
    "config_files": [],
    "note": "CJ/T 188 water/gas/heat meter frames",
-   "elf_function_symbols": 536,
+   "elf_function_symbols": 548,
    "elf_source_files": [
     "ISMServer/protocol/cjt188/cjt188Protocol.go",
     "ISMServer/protocol/cjt188/cjt188Pthread.go",
@@ -242,7 +251,7 @@
    "default_port": 0,
    "config_files": [],
    "note": "HJ 212-2017 pollution monitoring protocol",
-   "elf_function_symbols": 128,
+   "elf_function_symbols": 138,
    "elf_source_files": [
     "ISMServer/protocol/HJ212/HJ212Protocol.go",
     "ISMServer/protocol/HJ212/HJ212Pthread.go",
@@ -294,6 +303,7 @@
     "protocol/sl651/codec.go",
     "protocol/sl651/elements.go",
     "protocol/sl651/gather.go",
+    "protocol/sl651/parity_restore.go",
     "protocol/sl651/parser.go",
     "protocol/sl651/server.go"
    ],
@@ -456,6 +466,7 @@
     "ISMServer/protocol/dnp3/dnp3Pthread.go"
    ],
    "implementation_files": [
+    "protocol/dnp3/dnp3Gather.go",
     "protocol/dnp3/dnp3Protocol.go",
     "protocol/dnp3/dnp3Pthread.go"
    ],
@@ -507,11 +518,15 @@
     "protocol/DataInterface/ModbusTcpInterface.go",
     "protocol/DataInterface/MqttPushInterface.go",
     "protocol/DataInterface/StartAllInterface.go",
+    "protocol/DataInterface/config.go",
+    "protocol/DataInterface/config_test.go",
     "protocol/DataInterface/iec104Ctl.go",
     "protocol/DataInterface/iec104Wire.go",
     "protocol/DataInterface/modbusMapping.go",
+    "protocol/DataInterface/modbusPoints.go",
     "protocol/DataInterface/modbusTcpPush.go",
     "protocol/DataInterface/mqttPushCtl.go",
+    "protocol/DataInterface/parity_restore.go",
     "protocol/DataInterface/urlInterface.go",
     "protocol/DataInterface/urlPushInterface.go"
    ],
@@ -619,7 +634,7 @@
    "default_port": 8081,
    "config_files": [],
    "note": "real-time WebSocket data push",
-   "elf_function_symbols": 112,
+   "elf_function_symbols": 124,
    "elf_source_files": [
     "ISMServer/protocol/websocket/websocket.go"
    ],
@@ -666,8 +681,10 @@
     "ISMServer/protocol/gb28281Client/manager.go"
    ],
    "implementation_files": [
+    "protocol/gb28281Client/client_test.go",
     "protocol/gb28281Client/gb28281client.go",
     "protocol/gb28281Client/internal/alarm/alarm.go",
+    "protocol/gb28281Client/internal/alarm/alarm_test.go",
     "protocol/gb28281Client/internal/catalog/catalog.go",
     "protocol/gb28281Client/internal/config/config.go",
     "protocol/gb28281Client/internal/diag/diag.go",
@@ -677,6 +694,7 @@
     "protocol/gb28281Client/internal/invite/sdp.go",
     "protocol/gb28281Client/internal/invite/track.go",
     "protocol/gb28281Client/internal/manscdp/xml.go",
+    "protocol/gb28281Client/internal/manscdp/xml_test.go",
     "protocol/gb28281Client/internal/record/record.go",
     "protocol/gb28281Client/internal/reg/auth.go",
     "protocol/gb28281Client/internal/reg/reg.go",
@@ -687,6 +705,8 @@
     "protocol/gb28281Client/internal/subscribe/notify.go",
     "protocol/gb28281Client/internal/subscribe/subscribe.go",
     "protocol/gb28281Client/internal/transport/transport.go",
+    "protocol/gb28281Client/internal/useragent/sigusr1_unix.go",
+    "protocol/gb28281Client/internal/useragent/sigusr1_windows.go",
     "protocol/gb28281Client/internal/useragent/ua.go",
     "protocol/gb28281Client/manager.go"
    ],
@@ -701,7 +721,7 @@
     "conf/gb28181Server.json"
    ],
    "note": "SIP server, RTMP/HLS/FLV/WebRTC media",
-   "elf_function_symbols": 1374,
+   "elf_function_symbols": 1620,
    "elf_source_files": [
     "ISMServer/protocol/gb28281Server/analysis/convert.go",
     "ISMServer/protocol/gb28281Server/analysis/manager.go",
@@ -723,15 +743,18 @@
     "ISMServer/protocol/gb28281Server/media/relay.go",
     "ISMServer/protocol/gb28281Server/media/rtmp.go",
     "ISMServer/protocol/gb28281Server/media/token.go",
+    "ISMServer/protocol/gb28281Server/media/transcode_h265.go",
     "ISMServer/protocol/gb28281Server/record/store.go",
     "ISMServer/protocol/gb28281Server/server/audio.go",
     "ISMServer/protocol/gb28281Server/server/cascade.go",
+    "ISMServer/protocol/gb28281Server/server/ffmpeg.go",
     "ISMServer/protocol/gb28281Server/server/health.go",
     "ISMServer/protocol/gb28281Server/server/invite.go",
     "ISMServer/protocol/gb28281Server/server/manscdp.go",
     "ISMServer/protocol/gb28281Server/server/persist.go",
     "ISMServer/protocol/gb28281Server/server/playback.go",
     "ISMServer/protocol/gb28281Server/server/ptz.go",
+    "ISMServer/protocol/gb28281Server/server/record_pull.go",
     "ISMServer/protocol/gb28281Server/server/register.go",
     "ISMServer/protocol/gb28281Server/server/sdp.go",
     "ISMServer/protocol/gb28281Server/server/server.go",
@@ -752,6 +775,7 @@
     "protocol/gb28281Server/config/config.go",
     "protocol/gb28281Server/device/registry.go",
     "protocol/gb28281Server/events.go",
+    "protocol/gb28281Server/gb28281_hooks.go",
     "protocol/gb28281Server/gb28281server.go",
     "protocol/gb28281Server/manscdp/xml.go",
     "protocol/gb28281Server/media/flv.go",
@@ -767,13 +791,16 @@
     "protocol/gb28281Server/media/token.go",
     "protocol/gb28281Server/media/webrtc.go",
     "protocol/gb28281Server/media/ws.go",
+    "protocol/gb28281Server/parity_restore.go",
     "protocol/gb28281Server/record/store.go",
     "protocol/gb28281Server/server/audio.go",
     "protocol/gb28281Server/server/bridge_export.go",
     "protocol/gb28281Server/server/cascade.go",
+    "protocol/gb28281Server/server/cascade_push.go",
     "protocol/gb28281Server/server/dispatch.go",
     "protocol/gb28281Server/server/health.go",
     "protocol/gb28281Server/server/manscdp.go",
+    "protocol/gb28281Server/server/parity_restore.go",
     "protocol/gb28281Server/server/persist.go",
     "protocol/gb28281Server/server/playback.go",
     "protocol/gb28281Server/server/ptz.go",
@@ -817,13 +844,18 @@
    ],
    "implementation_files": [
     "protocol/videoServer/config.go",
+    "protocol/videoServer/lifecycle_test.go",
     "protocol/videoServer/local_camera.go",
+    "protocol/videoServer/localcamera/platform.go",
     "protocol/videoServer/localcamera/selector.go",
     "protocol/videoServer/localcamera/source.go",
     "protocol/videoServer/localcamera/source_linux.go",
     "protocol/videoServer/localcamera/source_other.go",
     "protocol/videoServer/localcamera/v4l2_format_64.go",
     "protocol/videoServer/localcamera/vp8_encoder.go",
+    "protocol/videoServer/media_ops.go",
+    "protocol/videoServer/media_snapshot_test.go",
+    "protocol/videoServer/rtsp_source.go",
     "protocol/videoServer/videoServer.go",
     "protocol/videoServer/videoServerCtl.go"
    ],
@@ -839,12 +871,13 @@
     "vendorBin"
    ],
    "note": "RKNN upload/inference, ONNX runtime",
-   "elf_function_symbols": 254,
+   "elf_function_symbols": 282,
    "elf_source_files": [
     "ISMServer/protocol/videoanalysis/analyzer.go",
     "ISMServer/protocol/videoanalysis/factory.go",
     "ISMServer/protocol/videoanalysis/ffmpeg.go",
     "ISMServer/protocol/videoanalysis/framequeue.go",
+    "ISMServer/protocol/videoanalysis/i420.go",
     "ISMServer/protocol/videoanalysis/onnxruntime.go",
     "ISMServer/protocol/videoanalysis/preprocess.go",
     "ISMServer/protocol/videoanalysis/report/reporter.go",
@@ -861,6 +894,7 @@
     "protocol/videoanalysis/ffmpeg.go",
     "protocol/videoanalysis/framequeue.go",
     "protocol/videoanalysis/onnxruntime.go",
+    "protocol/videoanalysis/parity_config.go",
     "protocol/videoanalysis/preprocess.go",
     "protocol/videoanalysis/report/reporter.go",
     "protocol/videoanalysis/rknn_offline.go",

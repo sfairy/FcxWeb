@@ -67,6 +67,7 @@ type ClientTransaction struct {
 	doneOnce   sync.Once
 	retries    int
 	cancelled  bool
+	lastResp   *Message
 	cseq       int
 	callID     string
 	ctx        context.Context
@@ -164,6 +165,7 @@ func (ct *ClientTransaction) State() TxState {
 // HandleResponse 分发响应：推进状态机（100→Trying，180→Ringing，2xx→Confirmed）。
 func (ct *ClientTransaction) HandleResponse(resp *Message) {
 	ct.mu.Lock()
+	ct.lastResp = resp
 	switch {
 	case resp.StatusCode >= 100 && resp.StatusCode < 200:
 		if resp.StatusCode == 180 {
@@ -180,6 +182,9 @@ func (ct *ClientTransaction) HandleResponse(resp *Message) {
 	}
 	st := ct.state
 	ct.mu.Unlock()
+	if resp.StatusCode >= 300 {
+		_ = ct.sendNon2xxACK(resp)
+	}
 	ct.emit(TxEvent{State: st, Code: resp.StatusCode, Message: resp})
 }
 
