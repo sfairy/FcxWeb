@@ -6,13 +6,24 @@ const FORBIDDEN = [/<recovered-page/i, /recovered-page-placeholder/i, /\bfield_\
 // 路由名到语义化视图目录的解析：路由名保持不变，视图目录统一为 lowerCamelCase（去缩写大写/修正拼写）。
 const VIEW_ROOT = path.join(__dirname, "../src/views")
 const canonicalViewKey = (value) => String(value || "").replace(/Templete/g, "Template").toLowerCase()
+// 视图按业务域分子目录后仍靠 basename 归一化索引；返回相对 VIEW_ROOT 的路径。
+function walkViewFiles(dir) {
+  const out = []
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, entry.name)
+    if (entry.isDirectory()) out.push(...walkViewFiles(abs))
+    else if (entry.isFile() && entry.name.endsWith(".vue")) out.push(path.relative(VIEW_ROOT, abs))
+  }
+  return out
+}
 const viewFileByKey = new Map(
-  fs.readdirSync(VIEW_ROOT, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".vue"))
-    .map((entry) => [canonicalViewKey(entry.name.replace(/\.vue$/, "")), entry.name])
+  walkViewFiles(VIEW_ROOT)
+    .map((rel) => [canonicalViewKey(rel.replace(/\.vue$/, "").split("/").pop()), rel])
 )
 // Canonical route -> view aliases verified by the route/component ledger.
-viewFileByKey.set(canonicalViewKey("DbManager"), "database.vue")
+// 别名目标同样走 basename 索引，视图分子目录后仍可解析。
+const dbManagerTarget = viewFileByKey.get(canonicalViewKey("database"))
+if (dbManagerTarget) viewFileByKey.set(canonicalViewKey("DbManager"), dbManagerTarget)
 function resolveViewFile(router) {
   const file = viewFileByKey.get(canonicalViewKey(router))
   if (!file) throw new Error(`No semantic view file for route: ${router}`)

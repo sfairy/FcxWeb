@@ -19,6 +19,9 @@ func defaultAIHelpLimits() aiHelpLimits {
 	return aiHelpLimits{maxRows: 200, maxText: 200, maxContextTokens: 4000}
 }
 
+// （aiHelpLimits 的权威默认值已下沉 service.DefaultAILimits；
+//  此处保留控制器侧同名构造以维持 default.go 契约不变。）
+
 // defaultAi2DTemplateStyle 返回 Ai2D 模板单元格的默认样式
 // （模板 cells 未携带 style 时兜底，深色科技蓝主题）。
 func defaultAi2DTemplateStyle() map[string]interface{} {

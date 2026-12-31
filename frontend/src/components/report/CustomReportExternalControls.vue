@@ -124,9 +124,9 @@
 </template>
 
 <script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as customReportApi from "@/api/services/customReportApi.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";

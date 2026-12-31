@@ -1,7 +1,7 @@
 package controllers
 
 import (
-	"ISMServer/models"
+	"ISMServer/service"
 	"encoding/hex"
 	"fmt"
 	"strings"
@@ -143,19 +143,7 @@ func customReportUserNames(uuids []string) []string {
 	if len(uuids) == 0 {
 		return out
 	}
-	names := map[string]string{}
-	if db := models.EnsureDB(); db != nil {
-		var list []models.ProjectUser
-		if err := db.Where("uuid IN ?", uuids).Find(&list).Error; err == nil {
-			for _, value := range list {
-				name := value.Name
-				if name == "" {
-					name = value.Username
-				}
-				names[value.Uuid] = name
-			}
-		}
-	}
+	names := service.LoadProjectUsersByUuids(uuids)
 	for _, value2 := range uuids {
 		if item, ok := names[value2]; ok && item != "" {
 			out = append(out, item)

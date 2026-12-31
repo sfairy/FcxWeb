@@ -10,7 +10,8 @@
     "prepare:static": "node scripts/link-static.js",
     "check:pages": "node scripts/check-pages.js",
     "check:quality": "node scripts/check-quality.js",
-    "check": "node scripts/check-pages.js && node scripts/check-quality.js",
+    "check:api": "node scripts/check-api-layer.js",
+    "check": "node scripts/check-pages.js && node scripts/check-quality.js && node scripts/check-api-layer.js",
     "test:e2e": "playwright test"
   },
   "dependencies": {

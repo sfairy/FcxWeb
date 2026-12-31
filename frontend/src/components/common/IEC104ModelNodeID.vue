@@ -346,9 +346,9 @@
 </template>
 
 <script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import typeofValue from "@babel/runtime/helpers/esm/typeof";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
 import * as routes from "@/constants/routes.js";
 import * as request2 from "@/api/services/request.js";
 import * as excelExportUtils from "@/utils/modules/excelExportUtils.js";

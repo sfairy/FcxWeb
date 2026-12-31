@@ -119,9 +119,9 @@
 </template>
 
 <script>import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import moment from "moment";
 import * as monitorApi from "@/api/services/monitorApi.js";

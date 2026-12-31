@@ -4,12 +4,12 @@
   "docs/analysis/orig-sha256.txt",
   "docs/analysis/dependency-map.json"
  ],
- "total": 8614,
+ "total": 8613,
  "counts": {
-  "runtime-excluded": 85,
   "backend-binary-source": 1,
   "backend-config": 51,
   "backend-data": 173,
+  "runtime-excluded": 84,
   "business-static": 4698,
   "third-party-static-direct": 3219,
   "frontend-chunk-style-evidence": 148,
@@ -19,22 +19,13 @@
   "frontend-shell": 1
  },
  "status_counts": {
-  "excluded": 160,
   "restored-source": 1,
   "present": 8308,
+  "excluded": 159,
   "source-extracted": 145
  },
  "unexplained": 0,
  "files": [
-  {
-   "baselinePath": "原项目/.DS_Store",
-   "size": 8196,
-   "sha256": "05f3e68fec488c4af433ace802a0708199147ab3482ef356620ca944de86da62",
-   "kind": "runtime-excluded",
-   "target": null,
-   "evidence": "runtime logs/recordings/macos metadata",
-   "status": "excluded"
-  },
   {
    "baselinePath": "原项目/FcxServer",
    "size": 247101584,
@@ -74893,7 +74884,7 @@
    "size": 6623,
    "sha256": "df73230f022070452f40f099873b01aff61555309ff7c40408a9e6231d505837",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-0056d488.b2b5f629.js",
+   "target": "docs/analysis/chunks/deobf/chunk-0056d488.b2b5f629.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -74902,7 +74893,7 @@
    "size": 5286,
    "sha256": "fa07bc51ae35791e4654c44a44a3298e6c5310befb02995fb6d19a53653411fd",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-0282ea8e.02a54d2d.js",
+   "target": "docs/analysis/chunks/deobf/chunk-0282ea8e.02a54d2d.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -74911,7 +74902,7 @@
    "size": 6776,
    "sha256": "38475a8aa572c384de53bf7ff9f9fa65c3b09f00adf48ad9866709d5cd4c7d6c",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-034569a9.77f0fff0.js",
+   "target": "docs/analysis/chunks/deobf/chunk-034569a9.77f0fff0.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -74920,7 +74911,7 @@
    "size": 3732,
    "sha256": "e7299f409ee396daeaa8ffad4ef0fb1588185b09fbd562d5b82570ad91def79d",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-07743724.f754d7db.js",
+   "target": "docs/analysis/chunks/deobf/chunk-07743724.f754d7db.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -74929,7 +74920,7 @@
    "size": 4021,
    "sha256": "d1a3f7095ec736435b6fc80c7478398fea90aa4b488d2eedadc96e9b9eb38969",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-08048f9e.3750c601.js",
+   "target": "docs/analysis/chunks/deobf/chunk-08048f9e.3750c601.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -74938,7 +74929,7 @@
    "size": 10116,
    "sha256": "fc9dc74b4f0fb249c74347ce2b8e69c8f0cf7016a75077aaceb06928d2a582dd",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-08618c7d.7284c778.js",
+   "target": "docs/analysis/chunks/deobf/chunk-08618c7d.7284c778.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -74947,7 +74938,7 @@
    "size": 7652,
    "sha256": "969e177875f4ca853027a5ff81c27553a261c60d9784d460aa341e6cd440457a",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-08638ec8.bad5500b.js",
+   "target": "docs/analysis/chunks/deobf/chunk-08638ec8.bad5500b.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -74956,7 +74947,7 @@
    "size": 7121,
    "sha256": "766f9a40aaab76c91bfe7b368845ccab064a1430aee8034adc3d738946b81539",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-0c748950.e303a2db.js",
+   "target": "docs/analysis/chunks/deobf/chunk-0c748950.e303a2db.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -74965,7 +74956,7 @@
    "size": 15170,
    "sha256": "b0b60c0cf96eead15184b0b7ad73dca5aaff3ebdf7def28b6fc42a7a1dad3e37",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-0cd8bb5a.4ae172a2.js",
+   "target": "docs/analysis/chunks/deobf/chunk-0cd8bb5a.4ae172a2.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -74974,7 +74965,7 @@
    "size": 19159,
    "sha256": "52c71369e8f15e4d9ed1141bfbacefcaf0f82d9a0b3a067005a432c574f02c0c",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-0cf8d0db.37c18fa1.js",
+   "target": "docs/analysis/chunks/deobf/chunk-0cf8d0db.37c18fa1.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -74983,7 +74974,7 @@
    "size": 11818,
    "sha256": "d9935ab3eff9ebe942ccdebef6d4f131a37b4f8ffc25ce0a516d3649bceff75d",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-0f1374f1.7f442e1e.js",
+   "target": "docs/analysis/chunks/deobf/chunk-0f1374f1.7f442e1e.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -74992,7 +74983,7 @@
    "size": 5937,
    "sha256": "eecc9b1cfce38fb6141e069513159c5a8b1fe3e62b3a1c83be43aa7321d88738",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-0fd68811.377b11f3.js",
+   "target": "docs/analysis/chunks/deobf/chunk-0fd68811.377b11f3.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75001,7 +74992,7 @@
    "size": 10215,
    "sha256": "cf50321be8ce89ab69b1f8aca60f2ed828675c3529f76c3f3a5650884d05f5f6",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-10f08b93.730e4076.js",
+   "target": "docs/analysis/chunks/deobf/chunk-10f08b93.730e4076.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75010,7 +75001,7 @@
    "size": 56085,
    "sha256": "e28dd0dbe10c2931d9b81ce3277b82bccdef05e969fed22e4c1aa446f8b1b8f2",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-113db975.a129a1eb.js",
+   "target": "docs/analysis/chunks/deobf/chunk-113db975.a129a1eb.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75019,7 +75010,7 @@
    "size": 7934,
    "sha256": "3886e3d70013b2a9c8d7de3547e12bc98803c394d14d6050cefae2bcc7e03bb6",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-147af5d8.8122a87e.js",
+   "target": "docs/analysis/chunks/deobf/chunk-147af5d8.8122a87e.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75028,7 +75019,7 @@
    "size": 14318,
    "sha256": "116e2039459ab5b3f0ff94038acbf1ba558944daba79e1538e46bcc7b640390a",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-15063817.522ae05b.js",
+   "target": "docs/analysis/chunks/deobf/chunk-15063817.522ae05b.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75037,7 +75028,7 @@
    "size": 13897,
    "sha256": "8ef20dc0595614a8278af59004503f123275fa3a679174dd57c974c9c654ec8a",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-15da4430.7d660e1d.js",
+   "target": "docs/analysis/chunks/deobf/chunk-15da4430.7d660e1d.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75046,7 +75037,7 @@
    "size": 6361,
    "sha256": "ea14006799ea9d68b6ebbb4e2345b6f763df11c34733bee1b3d84d66c4a11933",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-16a38ca8.58092906.js",
+   "target": "docs/analysis/chunks/deobf/chunk-16a38ca8.58092906.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75055,7 +75046,7 @@
    "size": 10214,
    "sha256": "6d0b0bc268f5768696a5629053309f29f73bd8af387e6d51806d8c21a4b07a4f",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-16a6cfa0.2f9ddea1.js",
+   "target": "docs/analysis/chunks/deobf/chunk-16a6cfa0.2f9ddea1.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75064,7 +75055,7 @@
    "size": 30210,
    "sha256": "a43328482040f6975b499db51552a4f1883002b528210b2979f623d04a068d73",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-195292e5.673fff5b.js",
+   "target": "docs/analysis/chunks/deobf/chunk-195292e5.673fff5b.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75073,7 +75064,7 @@
    "size": 8672,
    "sha256": "ed4081ca972d4abf95c0a9524dbfe403361b7fd0642d28752bedccd6f46e61a6",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-19ce8902.d92643c1.js",
+   "target": "docs/analysis/chunks/deobf/chunk-19ce8902.d92643c1.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75082,7 +75073,7 @@
    "size": 6503,
    "sha256": "8a47fbd9204a21622bf679be8b803f15490afa545fa715f1527c57d022806e4c",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-1a261b2e.10411643.js",
+   "target": "docs/analysis/chunks/deobf/chunk-1a261b2e.10411643.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75091,7 +75082,7 @@
    "size": 11310,
    "sha256": "163564edf836ba87e095cca3e8ca2ac7e3f6c5d04b6971300b61a3c034ab6b25",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-1a3d0350.69afde04.js",
+   "target": "docs/analysis/chunks/deobf/chunk-1a3d0350.69afde04.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75100,7 +75091,7 @@
    "size": 4207,
    "sha256": "dfc75dc03b67e422654efd203b5ff2b1eddafe60e5ac461717c7a07ecf882141",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-1c60adb0.a17d197a.js",
+   "target": "docs/analysis/chunks/deobf/chunk-1c60adb0.a17d197a.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75109,7 +75100,7 @@
    "size": 34243,
    "sha256": "1209e6ce63b0da73a8abee68b1ffbe9719eaf4c06ad9d060c53bb9907f04b484",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-1ce8e6ca.9f800329.js",
+   "target": "docs/analysis/chunks/deobf/chunk-1ce8e6ca.9f800329.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75118,7 +75109,7 @@
    "size": 67198,
    "sha256": "a3d92dd2b4f7e9b696cc2f7f2c448acd49912ccc887b43a9ebd53b890e5fad5a",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-1d3a4fdc.721ce4f2.js",
+   "target": "docs/analysis/chunks/deobf/chunk-1d3a4fdc.721ce4f2.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75127,7 +75118,7 @@
    "size": 9540,
    "sha256": "65d11a823ea71aa1274d6cf07f763a099c86a305df8972fc3b52b77507408b70",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-20b54bf8.4f559d34.js",
+   "target": "docs/analysis/chunks/deobf/chunk-20b54bf8.4f559d34.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75136,7 +75127,7 @@
    "size": 9504,
    "sha256": "0d3adfbb7ddde92f25f5ab3609c698fec090cbc3be13737144859c59e41b6262",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-20d25c45.d9edd638.js",
+   "target": "docs/analysis/chunks/deobf/chunk-20d25c45.d9edd638.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75145,7 +75136,7 @@
    "size": 5781,
    "sha256": "88ebcd61d496bea5bad1908a010da34b56dee7838372c3889562bfa1e596fc16",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-20ddf892.468894b1.js",
+   "target": "docs/analysis/chunks/deobf/chunk-20ddf892.468894b1.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75154,7 +75145,7 @@
    "size": 10009,
    "sha256": "510e95c7e3ea57e3d24fdfb7c1eb84c4c8350ad2f00509f927c28657db668876",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-21af628d.48cf3029.js",
+   "target": "docs/analysis/chunks/deobf/chunk-21af628d.48cf3029.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75163,7 +75154,7 @@
    "size": 8468,
    "sha256": "1e08e03e616887fea8f7a14283421249319ba3eee7bc2d04c1ead19f550d215b",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-21c45e5a.5402c9d1.js",
+   "target": "docs/analysis/chunks/deobf/chunk-21c45e5a.5402c9d1.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75172,7 +75163,7 @@
    "size": 37301,
    "sha256": "592deb7a62323da05c72ddf45a44a1f38f74f815701b519520430800d6beea49",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-21f27fea.25a30cc9.js",
+   "target": "docs/analysis/chunks/deobf/chunk-21f27fea.25a30cc9.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75181,7 +75172,7 @@
    "size": 14304,
    "sha256": "69984dc5b105ee249260cdf092059556b89bc664e44a07615b08700caf5090fa",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-247518ea.360a4fc3.js",
+   "target": "docs/analysis/chunks/deobf/chunk-247518ea.360a4fc3.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75190,7 +75181,7 @@
    "size": 4294,
    "sha256": "d2f66cdcd2ce6cd59983aeb93f76da6bdd0f6558f5a7f0412a7430d567a3cbfb",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-25b22cee.8cbcfc44.js",
+   "target": "docs/analysis/chunks/deobf/chunk-25b22cee.8cbcfc44.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75199,7 +75190,7 @@
    "size": 5083,
    "sha256": "43d6b70246530b156ff642419f6951154c04d8b42e2f0ecda0506ddc791d4f9d",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-265e6bd4.8237599a.js",
+   "target": "docs/analysis/chunks/deobf/chunk-265e6bd4.8237599a.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75208,7 +75199,7 @@
    "size": 12495,
    "sha256": "dcdbe343ab28a67bd469b58654d96e3a03a6ae3590c17465ad491fdf8b5477a0",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-268c84ec.defad467.js",
+   "target": "docs/analysis/chunks/deobf/chunk-268c84ec.defad467.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75217,7 +75208,7 @@
    "size": 5483,
    "sha256": "c7cfa3e80f38555e0e1fd464b81d7e20080ebb2197205a1a457f1aa3e34e69ed",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-29cd85f2.89531bfb.js",
+   "target": "docs/analysis/chunks/deobf/chunk-29cd85f2.89531bfb.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75226,7 +75217,7 @@
    "size": 13912,
    "sha256": "e21b3414e6d523231400e30f11b3710a635dc581aa8db3848e92642373b7bab4",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2a594189.aaccbcfa.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2a594189.aaccbcfa.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75235,7 +75226,7 @@
    "size": 24299,
    "sha256": "a6ccff59705c54ec3778129c293db7ed0d636cd77160e4ae6a25816057563a82",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2c16622c.a9befed3.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2c16622c.a9befed3.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75244,7 +75235,7 @@
    "size": 2574,
    "sha256": "b210ffcdf633f43a5d40bc95f464bd9cbba36a882ac46cc64bae852b190159fb",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2c49214f.0b60e821.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2c49214f.0b60e821.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75253,7 +75244,7 @@
    "size": 20602,
    "sha256": "a6911f05748ba4007850839a3e58828c5a6f38ec49580809370e60a9fe8da46a",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2d0c0e80.6a949ccf.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2d0c0e80.6a949ccf.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75262,7 +75253,7 @@
    "size": 7051,
    "sha256": "ae604102d55f16cb771b88fb73bd39c231a4440dd8bb786c239a3f37aa962bf7",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2d0c8aa1.2337d9f5.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2d0c8aa1.2337d9f5.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75271,7 +75262,7 @@
    "size": 3172,
    "sha256": "ee726627b897032262ee95bf43fee281dbaa8a626306858d32a5d5e7e7b8b3f3",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2d0cebcd.4a5b5169.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2d0cebcd.4a5b5169.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75280,7 +75271,7 @@
    "size": 1349,
    "sha256": "70ebf6983dd37f503c225288bd2be7cc0dea0818f1508a44ecd3cc4b78fe53d5",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2d0dd61c.57dfcf4b.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2d0dd61c.57dfcf4b.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75289,7 +75280,7 @@
    "size": 13132,
    "sha256": "69bd94f927e36b14fda60b3ed950e4f56ded5bd27530994e125ae954153b20f9",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2d0e506d.25236dc8.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2d0e506d.25236dc8.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75298,7 +75289,7 @@
    "size": 1296,
    "sha256": "8a84109d9b907c29d04bea82799c133388a02890d9115dc396be18c7fde11611",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2d0f0f76.a8189566.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2d0f0f76.a8189566.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75307,7 +75298,7 @@
    "size": 86165,
    "sha256": "3ff83e26f366c76660ac364d16f909087121c27984a31862f59768b02b6db660",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2d2073e8.7316fe56.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2d2073e8.7316fe56.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75316,7 +75307,7 @@
    "size": 17144,
    "sha256": "5ffb49c6c40010a68fd2ab268ef3a778f8ad7b6ce6fa03e852e8646002ef2619",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2d20f38a.7d18fd0f.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2d20f38a.7d18fd0f.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75325,7 +75316,7 @@
    "size": 5749,
    "sha256": "a2e6728971fc795ed6567974cf45ed50d355b11681441501c507b8d7775d0e90",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2d2293e8.979f9c77.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2d2293e8.979f9c77.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75334,7 +75325,7 @@
    "size": 7882,
    "sha256": "c2ce0cc80affe9bf72390f8ec0852b4316d21d82e9e5b26672f492e90ba6aa19",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2d946314.91de2fa4.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2d946314.91de2fa4.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75343,7 +75334,7 @@
    "size": 3919,
    "sha256": "c942836a907445f277e4433c9b534d422cfb939d7a9dc278d3d53a9e228d22df",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2d9e4e94.410fbe37.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2d9e4e94.410fbe37.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75352,7 +75343,7 @@
    "size": 72704,
    "sha256": "aa0f10f345d18483d2b627f70223b7d45720e1ec9804e6d76352a6357595edea",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2efa0fff.12b79627.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2efa0fff.12b79627.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75361,7 +75352,7 @@
    "size": 6007,
    "sha256": "8475a93c118dca18e2d8bf9448420d8c8ed10b806378ef37380266ebb6ba616d",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2f1178a7.9c61160a.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2f1178a7.9c61160a.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75370,7 +75361,7 @@
    "size": 10915,
    "sha256": "9c35d366a9afc8f69b56360165f65f3c88f740a9c351022db845ad6b02a74043",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-2fae5662.a15450d3.js",
+   "target": "docs/analysis/chunks/deobf/chunk-2fae5662.a15450d3.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75379,7 +75370,7 @@
    "size": 14519,
    "sha256": "82a17cf89c71fe546df44cf3ad600727ec132d8a1f224dba0a8ad5aadbfb8e3b",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-33fdb863.fecdccc6.js",
+   "target": "docs/analysis/chunks/deobf/chunk-33fdb863.fecdccc6.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75388,7 +75379,7 @@
    "size": 8477,
    "sha256": "cf0fff654fe37395daf0b090e77139f5782e5986cfd2cf232f556461e69902e4",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-363712c6.450c1476.js",
+   "target": "docs/analysis/chunks/deobf/chunk-363712c6.450c1476.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75397,7 +75388,7 @@
    "size": 14411,
    "sha256": "6258c98a32fe5dbab7ca9c9edfb1dd0b2ef24edda20e5ced33fe9b6d180520ff",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-399678a0.e2f45f61.js",
+   "target": "docs/analysis/chunks/deobf/chunk-399678a0.e2f45f61.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75406,7 +75397,7 @@
    "size": 7922,
    "sha256": "28f3bd5e48df0f74fb86381bdec0ea3f05cae20ae061785d1b8fc76fc1d79965",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-39bd376d.c569ecfa.js",
+   "target": "docs/analysis/chunks/deobf/chunk-39bd376d.c569ecfa.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75415,7 +75406,7 @@
    "size": 9741,
    "sha256": "1b07fdb2d45ac7b3a31b4256fdb11d37b6ca5379a8ad0e9d47c77f2b7c9b57a9",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-3b168c95.d5397536.js",
+   "target": "docs/analysis/chunks/deobf/chunk-3b168c95.d5397536.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75424,7 +75415,7 @@
    "size": 4183,
    "sha256": "90a80de6e6511fed53897b61c0462b5b2b15c5b669d5ed49ca6130e6407dfd50",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-3d171b74.4de3a270.js",
+   "target": "docs/analysis/chunks/deobf/chunk-3d171b74.4de3a270.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75433,7 +75424,7 @@
    "size": 23802,
    "sha256": "202817e0e9afbc8d8e983f033c60b3e4ec155c40761a856ffec5b2379e830ac0",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-413b5da0.4bae442c.js",
+   "target": "docs/analysis/chunks/deobf/chunk-413b5da0.4bae442c.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75442,7 +75433,7 @@
    "size": 3282,
    "sha256": "36c46af7fe41db053d7ebc4b8ed25de972ac81e6431d00ffd76b0e8aba8a9029",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-459c19b3.45ee6cdd.js",
+   "target": "docs/analysis/chunks/deobf/chunk-459c19b3.45ee6cdd.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75451,7 +75442,7 @@
    "size": 5470,
    "sha256": "32c004fd900ad366ea8a629b8999c4387438b4005c6fe77eb121372e04a0e637",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-45eff2f4.157dfc22.js",
+   "target": "docs/analysis/chunks/deobf/chunk-45eff2f4.157dfc22.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75460,7 +75451,7 @@
    "size": 12054,
    "sha256": "dcbcd0fc15f93817f4ba4418880c0f48f00af66e4174310f2b37a3ad000a69b8",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-4647540c.647dc0b1.js",
+   "target": "docs/analysis/chunks/deobf/chunk-4647540c.647dc0b1.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75469,7 +75460,7 @@
    "size": 13578,
    "sha256": "63f301c8a71c9a5a55535c01262c59c0171f5356a691cd9b338bff13e84da0d6",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-46e92a8e.dfdd8123.js",
+   "target": "docs/analysis/chunks/deobf/chunk-46e92a8e.dfdd8123.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75478,7 +75469,7 @@
    "size": 9920,
    "sha256": "e513bb846a51fa342104b17caa18be8dd6ef7660e34d98b205065346866a8607",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-48dc2045.8da46ce6.js",
+   "target": "docs/analysis/chunks/deobf/chunk-48dc2045.8da46ce6.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75487,7 +75478,7 @@
    "size": 4501,
    "sha256": "e6135a3b2ef09b51ee92049caa2e33696ab9e854cf3f0d7a61dc98d2525310ff",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-49ddafdc.76618603.js",
+   "target": "docs/analysis/chunks/deobf/chunk-49ddafdc.76618603.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75496,7 +75487,7 @@
    "size": 7607,
    "sha256": "4e89f2ab8a9605ba7646c4f8f0d30f5a65b3a6dc4629cd1e7a9fd77b4aae7b35",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-49ea1512.3fb7cf06.js",
+   "target": "docs/analysis/chunks/deobf/chunk-49ea1512.3fb7cf06.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75505,7 +75496,7 @@
    "size": 14106,
    "sha256": "6208c4938e4b1860bb4fb749be04c62af1e2993a22e23e4c9383da69be7ebc3a",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-4a0d9eb2.41095f6a.js",
+   "target": "docs/analysis/chunks/deobf/chunk-4a0d9eb2.41095f6a.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75514,7 +75505,7 @@
    "size": 5707,
    "sha256": "2aa63abca9951a05ceb15aa8e49c15128774ae52575f5ef01aa1fe379c7ec841",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-4a15451e.4c6b31b0.js",
+   "target": "docs/analysis/chunks/deobf/chunk-4a15451e.4c6b31b0.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75523,7 +75514,7 @@
    "size": 27574,
    "sha256": "569dfe0979b590a8cd6a935b3ddc20a30543cc626c9b298dbe75a8299a717860",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-4b1a4b2e.5f01df5c.js",
+   "target": "docs/analysis/chunks/deobf/chunk-4b1a4b2e.5f01df5c.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75532,7 +75523,7 @@
    "size": 9387,
    "sha256": "e8c412e8239f7176d0ff7e9082e4c2d17f956bba31c4ac24771caaa998fed03b",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-4b40e5c7.4832a7b8.js",
+   "target": "docs/analysis/chunks/deobf/chunk-4b40e5c7.4832a7b8.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75541,7 +75532,7 @@
    "size": 9260,
    "sha256": "ea406d422c7f35edabc686a3523b4ec4ae5148e1002770e9bd2f01b913752740",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-4b4cd997.651d6f21.js",
+   "target": "docs/analysis/chunks/deobf/chunk-4b4cd997.651d6f21.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75550,7 +75541,7 @@
    "size": 18163,
    "sha256": "4f7a2c3d14307e9330f935959a0ebe4608318495760e51c257cdaee182085d02",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-4b676efd.6fc7a48c.js",
+   "target": "docs/analysis/chunks/deobf/chunk-4b676efd.6fc7a48c.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75559,7 +75550,7 @@
    "size": 13464,
    "sha256": "0af032c4432b978bb9e571e010c51399d8235f5110b6eca4c028e25f7d616700",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-4d69e510.08ed67da.js",
+   "target": "docs/analysis/chunks/deobf/chunk-4d69e510.08ed67da.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75568,7 +75559,7 @@
    "size": 3862,
    "sha256": "e65b51762adf4a493900b4795f6311500b394549e61693d3fe9b93af66fb6030",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-4f23a5e4.2c0b777a.js",
+   "target": "docs/analysis/chunks/deobf/chunk-4f23a5e4.2c0b777a.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75577,7 +75568,7 @@
    "size": 4966,
    "sha256": "918cfbce2aef9915baaf7a85365e6c38c2da0bfabc9e2179a00213161a4d7d9e",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-4f8e5e61.8545d7fa.js",
+   "target": "docs/analysis/chunks/deobf/chunk-4f8e5e61.8545d7fa.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75586,7 +75577,7 @@
    "size": 1978,
    "sha256": "b066ffdc4311922ad8b6674c743c97bdeeb0f850e698199148ef28ea43b7ea92",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-4ff7b317.e7260860.js",
+   "target": "docs/analysis/chunks/deobf/chunk-4ff7b317.e7260860.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75595,7 +75586,7 @@
    "size": 7655,
    "sha256": "710198e8e74dedf92b6d61ca3a3c4f0446442fb523719368981100086d04ed1b",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-50c1d684.5c3dbcbd.js",
+   "target": "docs/analysis/chunks/deobf/chunk-50c1d684.5c3dbcbd.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75604,7 +75595,7 @@
    "size": 2550,
    "sha256": "9fcf95ca3cb3d83b6b1ee81214641a18cbc85e1e92e045f57931de310678cadb",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-51b25308.8ff61c44.js",
+   "target": "docs/analysis/chunks/deobf/chunk-51b25308.8ff61c44.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75613,7 +75604,7 @@
    "size": 18165,
    "sha256": "eeb0ac6dbdb5103da791cf93ef06108f00208996788669d1158479b498a11979",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-526c571c.c1d8f9b4.js",
+   "target": "docs/analysis/chunks/deobf/chunk-526c571c.c1d8f9b4.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75622,7 +75613,7 @@
    "size": 5816,
    "sha256": "31fe59fba53bc53d0d4de1ab38117ff1b394ef1a8808d4bbf2e6a4e99e8ee7c4",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-527e4031.ff79f051.js",
+   "target": "docs/analysis/chunks/deobf/chunk-527e4031.ff79f051.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75631,7 +75622,7 @@
    "size": 8107,
    "sha256": "f0f495695a8588344c0d92fbe9bf7a59f0f8f87b92d8256b6118549d0e587afd",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-529d74c6.a5d60f7f.js",
+   "target": "docs/analysis/chunks/deobf/chunk-529d74c6.a5d60f7f.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75640,7 +75631,7 @@
    "size": 3556,
    "sha256": "47edcc867f7a0b245a21b2b39eb7a724393b4a3240d2e98ac666c83bf45c233c",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-52d7c5de.614a7538.js",
+   "target": "docs/analysis/chunks/deobf/chunk-52d7c5de.614a7538.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75649,7 +75640,7 @@
    "size": 11279,
    "sha256": "5fb508ba220084c51c605a0c4fb427a35472ed498cd02b757486275d7332a5cb",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-55eb2f5a.382e8f22.js",
+   "target": "docs/analysis/chunks/deobf/chunk-55eb2f5a.382e8f22.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75658,7 +75649,7 @@
    "size": 6932,
    "sha256": "340c02c6b948dc7370c4c9606113b3c99741d751eb3215d627ccd6b7f59ddaed",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-5649a8d4.5122a407.js",
+   "target": "docs/analysis/chunks/deobf/chunk-5649a8d4.5122a407.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75667,7 +75658,7 @@
    "size": 5092,
    "sha256": "50dd187bff15607f3ed3dcf9b8f443f61801a47adb21ec7b298bc503ea681283",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-564ed563.0837a4e0.js",
+   "target": "docs/analysis/chunks/deobf/chunk-564ed563.0837a4e0.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75676,7 +75667,7 @@
    "size": 6222,
    "sha256": "9ead49ea132e25f27c58cb155fb33c5c075d9a142d554e8cce19d957c043ec65",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-57afff20.6af264f3.js",
+   "target": "docs/analysis/chunks/deobf/chunk-57afff20.6af264f3.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75685,7 +75676,7 @@
    "size": 11561,
    "sha256": "71503dcb4a57865b6d5d9b1672738d123348aae4aa5fe89e61901d33355d46c3",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-59a81916.a791c9cf.js",
+   "target": "docs/analysis/chunks/deobf/chunk-59a81916.a791c9cf.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75694,7 +75685,7 @@
    "size": 2581,
    "sha256": "06b2986901b824d8dc51a038a6ff30904f988c12bc31db9eebfbf3441d1e23fd",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-59ad5f95.2537ab00.js",
+   "target": "docs/analysis/chunks/deobf/chunk-59ad5f95.2537ab00.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75703,7 +75694,7 @@
    "size": 6046,
    "sha256": "4549cf97ab8ed85d7953b3af5fc0eca2a0df7929daeb0daae80ea104b4b3495b",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-5a871558.f9e529fb.js",
+   "target": "docs/analysis/chunks/deobf/chunk-5a871558.f9e529fb.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75712,7 +75703,7 @@
    "size": 13521,
    "sha256": "c54c8723ec9c8fd0f7f32ee93546e6d9b47fe34ba6b3aba7cf59b58bca9af042",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-5b3be599.eac11bb6.js",
+   "target": "docs/analysis/chunks/deobf/chunk-5b3be599.eac11bb6.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75721,7 +75712,7 @@
    "size": 10367,
    "sha256": "6a1c63fa6ba6191b51036259534f1f70c9dc26ff0303f20de9cedcaf5d6b2e00",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-5df0c647.91a84855.js",
+   "target": "docs/analysis/chunks/deobf/chunk-5df0c647.91a84855.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75730,7 +75721,7 @@
    "size": 10314,
    "sha256": "f087cb04b60b9a997b92b28b1ff5eb09781db108260240646216e600bbd77d3a",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-5ec96e96.78c0312d.js",
+   "target": "docs/analysis/chunks/deobf/chunk-5ec96e96.78c0312d.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75739,7 +75730,7 @@
    "size": 11372,
    "sha256": "998b4f14ab213f4de9ebb30ad09d4807631c1e128d16454db908c4452e252ffd",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-5f0fdb1b.56b6dcc0.js",
+   "target": "docs/analysis/chunks/deobf/chunk-5f0fdb1b.56b6dcc0.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75748,7 +75739,7 @@
    "size": 10434,
    "sha256": "9602f57f8983542ce788ada77e67c5fd5dadf7ede625957973a18a4c0ad9ceb6",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-601ec172.53ea62f7.js",
+   "target": "docs/analysis/chunks/deobf/chunk-601ec172.53ea62f7.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75757,7 +75748,7 @@
    "size": 3064,
    "sha256": "ee325acdf1023a5c634828bd375f2d943f6f5a04084ab39e5bbe298cbd3a9b29",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-6072226e.3659f1bb.js",
+   "target": "docs/analysis/chunks/deobf/chunk-6072226e.3659f1bb.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75766,7 +75757,7 @@
    "size": 9945,
    "sha256": "58c703073ee29d413e867c0e2428046db9fa47462cfb21e063ee5c7ac4986587",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-61158677.cd375028.js",
+   "target": "docs/analysis/chunks/deobf/chunk-61158677.cd375028.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75775,7 +75766,7 @@
    "size": 5520,
    "sha256": "22111d1b4bea1bd91cbce0c857c3e3ce912ccc3a40071fba96c6929a61d0c618",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-66e92962.6927ac85.js",
+   "target": "docs/analysis/chunks/deobf/chunk-66e92962.6927ac85.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75784,7 +75775,7 @@
    "size": 5140,
    "sha256": "08c510fa7644649ddea42ed42ca5512751f701d56dde30f80e05496bb8081615",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-680d6813.25900459.js",
+   "target": "docs/analysis/chunks/deobf/chunk-680d6813.25900459.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75793,7 +75784,7 @@
    "size": 43155,
    "sha256": "ba64c75945fd5edd64f6e72d955b2744eb8264994e30d0c4b9b797704dd31475",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-6a3298eb.77f73175.js",
+   "target": "docs/analysis/chunks/deobf/chunk-6a3298eb.77f73175.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75802,7 +75793,7 @@
    "size": 5561,
    "sha256": "14e064077df3c27cec2127bc64f5284d490dd931444d7ab9f8a5997b16c2dea2",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-6acfd16a.6c77d986.js",
+   "target": "docs/analysis/chunks/deobf/chunk-6acfd16a.6c77d986.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75811,7 +75802,7 @@
    "size": 13628,
    "sha256": "889739852dc101581df9a0ffc491494deb5904e46a71c7270145974f86b95852",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-6b2ec940.c0fe0064.js",
+   "target": "docs/analysis/chunks/deobf/chunk-6b2ec940.c0fe0064.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75820,7 +75811,7 @@
    "size": 16791,
    "sha256": "a71db78aa96b157b1bc66b26db226801b239730a5b0e855fbb6a6b9d2016e93f",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-6cefdac7.c57cbe65.js",
+   "target": "docs/analysis/chunks/deobf/chunk-6cefdac7.c57cbe65.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75829,7 +75820,7 @@
    "size": 10400,
    "sha256": "f008bf5a7733cb4687f58d67550fa2c1d270eb1f1193ccedb57580ae78801d24",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-6d812022.039e8dcc.js",
+   "target": "docs/analysis/chunks/deobf/chunk-6d812022.039e8dcc.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75838,7 +75829,7 @@
    "size": 7192,
    "sha256": "c8685c7b135f1a33e4a63975b1ec7c8a8d1cc8c94f8c27c04ad54e422e815634",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-6f18a6cb.261347e2.js",
+   "target": "docs/analysis/chunks/deobf/chunk-6f18a6cb.261347e2.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75847,7 +75838,7 @@
    "size": 7503,
    "sha256": "95664b7e080759fcde896524ccd6adf2b267b315325faf637fa9b7c8c5e3ba02",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-711dd816.97dea31b.js",
+   "target": "docs/analysis/chunks/deobf/chunk-711dd816.97dea31b.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75856,7 +75847,7 @@
    "size": 12467,
    "sha256": "5c45cec089bbdf6db12b2a657f64124067f20a30403f486fca3b3658d3d377b3",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-76621bd9.2ab82f88.js",
+   "target": "docs/analysis/chunks/deobf/chunk-76621bd9.2ab82f88.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75865,7 +75856,7 @@
    "size": 5329,
    "sha256": "13714e7596d0d3a53f2c2883f2c245e632d729c4d91ef280a3aac3b9ea99aa84",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-775e92b5.6c8af5c1.js",
+   "target": "docs/analysis/chunks/deobf/chunk-775e92b5.6c8af5c1.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75874,7 +75865,7 @@
    "size": 8909,
    "sha256": "30f7d21a3480136ed10d16b084cc56891882c0caaec7b898a7b0e1a65acd922f",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-79d1e12c.692ade72.js",
+   "target": "docs/analysis/chunks/deobf/chunk-79d1e12c.692ade72.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75883,7 +75874,7 @@
    "size": 9952,
    "sha256": "3c5d60acd1470644260d5079420f383822fd7dae69f7a6c4641d83a410da4eb7",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-7a570b72.d5acda05.js",
+   "target": "docs/analysis/chunks/deobf/chunk-7a570b72.d5acda05.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75892,7 +75883,7 @@
    "size": 7713,
    "sha256": "74a7cd4dfd1602c37c46d08318b1246784f2869cd61390c29c25a8917719316a",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-7ba2c7b0.156df4b6.js",
+   "target": "docs/analysis/chunks/deobf/chunk-7ba2c7b0.156df4b6.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75901,7 +75892,7 @@
    "size": 3571,
    "sha256": "40fba62e11a02bd537b0cec8f1a462bc5e156c00c35f661d40f8ca7266730ce6",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-7eb3b37b.cf0d1830.js",
+   "target": "docs/analysis/chunks/deobf/chunk-7eb3b37b.cf0d1830.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75910,7 +75901,7 @@
    "size": 3838,
    "sha256": "b858eccf50439d2327d3c63faa63b8c801c6021811f6bf8d59d28e1b64ec770b",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-85a4d0fe.c7d3f55f.js",
+   "target": "docs/analysis/chunks/deobf/chunk-85a4d0fe.c7d3f55f.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75919,7 +75910,7 @@
    "size": 8475,
    "sha256": "9491ba3e921d29eced882437129e28c1ce6ec1ab334e0601f4a64485e48fe8f9",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-8d2a6c4c.8b965d73.js",
+   "target": "docs/analysis/chunks/deobf/chunk-8d2a6c4c.8b965d73.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75928,7 +75919,7 @@
    "size": 13780,
    "sha256": "0c96429d8a2cde205553e24438c39be7a8772e49c178b51e0440cd8493042d2b",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-90d7de00.7af6f184.js",
+   "target": "docs/analysis/chunks/deobf/chunk-90d7de00.7af6f184.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75937,7 +75928,7 @@
    "size": 5930,
    "sha256": "9503a13cdc937485a31d5659a1fe2738a66cf979b3daabb9cfdc9d182399d826",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-939d2f42.60d1b0c4.js",
+   "target": "docs/analysis/chunks/deobf/chunk-939d2f42.60d1b0c4.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75946,7 +75937,7 @@
    "size": 5789,
    "sha256": "d6b27c1ba4d0735094a4c89b9959c0a172129fd22baf3362afbb42ae885d3909",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-9688f356.82a70ad7.js",
+   "target": "docs/analysis/chunks/deobf/chunk-9688f356.82a70ad7.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75955,7 +75946,7 @@
    "size": 11917,
    "sha256": "864c5a03b683d3df3ea2836edf0ca3f63e019db70d9a8fe38c3ed7f81f4592a6",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-96e306ba.57dfbd69.js",
+   "target": "docs/analysis/chunks/deobf/chunk-96e306ba.57dfbd69.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75964,7 +75955,7 @@
    "size": 7542,
    "sha256": "e2674645dfd1d37e56cdd723ce4eebbb18a6db65ae6ded4b4eebbdedca84bf70",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-9d01ef58.8e598228.js",
+   "target": "docs/analysis/chunks/deobf/chunk-9d01ef58.8e598228.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75973,7 +75964,7 @@
    "size": 5917,
    "sha256": "c9c5f5e6ae93db8c606b1b94d59d131ca44418fd17ae200514c9ad08c8eedf6a",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-a077461a.e41b9cbe.js",
+   "target": "docs/analysis/chunks/deobf/chunk-a077461a.e41b9cbe.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75982,7 +75973,7 @@
    "size": 5128,
    "sha256": "413457c9a82a4fd9c249d6a29eccb7ad498692c9a44e22a158bbf1bc7d5f1d9c",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-a0afa286.efc6ae0a.js",
+   "target": "docs/analysis/chunks/deobf/chunk-a0afa286.efc6ae0a.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -75991,7 +75982,7 @@
    "size": 45329,
    "sha256": "5221e7be64718a1beba11dfde7563cf0b8797c0674d06e62790ae638a216d396",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-a708ab88.d54fa6c9.js",
+   "target": "docs/analysis/chunks/deobf/chunk-a708ab88.d54fa6c9.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76000,7 +75991,7 @@
    "size": 10039,
    "sha256": "5495ab4545548ffb7e0bc8a1419517fada7e392160bb22c7e1d517532fd1c734",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-a7235d20.9b4c5c02.js",
+   "target": "docs/analysis/chunks/deobf/chunk-a7235d20.9b4c5c02.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76009,7 +76000,7 @@
    "size": 14134,
    "sha256": "93930ac6b477096a5611deb06cf08af6e72ae1c23e701bf72ee6c8fc909dcde0",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-a981a9d4.968a099b.js",
+   "target": "docs/analysis/chunks/deobf/chunk-a981a9d4.968a099b.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76018,7 +76009,7 @@
    "size": 4243,
    "sha256": "cccaea5b37750982cf0820c80be320a4e7e6f96449b47b03fbfe3f4165148f9b",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-ae9c44ec.87150e40.js",
+   "target": "docs/analysis/chunks/deobf/chunk-ae9c44ec.87150e40.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76027,7 +76018,7 @@
    "size": 3861,
    "sha256": "82c2016f6c6b0d44353b595810878358cc2665c913a74b69aa326be6ee41c192",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-aee4c028.f16562d5.js",
+   "target": "docs/analysis/chunks/deobf/chunk-aee4c028.f16562d5.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76036,7 +76027,7 @@
    "size": 13337,
    "sha256": "134e8644596089f5111b5d049215ea1c763d7029eeae4dfd2ef81034c29fb679",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-aee62f38.742479d8.js",
+   "target": "docs/analysis/chunks/deobf/chunk-aee62f38.742479d8.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76045,7 +76036,7 @@
    "size": 11027,
    "sha256": "ad7a9d908ba37e74a76044bbad0841d3a797fda07a1cb0638bcc4a6328448a95",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-ba6231fc.6f65dc20.js",
+   "target": "docs/analysis/chunks/deobf/chunk-ba6231fc.6f65dc20.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76054,7 +76045,7 @@
    "size": 14687,
    "sha256": "d7b5e6153ae11cad3f2bd3b699130cf290d85aaf1ba2a6bfcc0ea698956e6504",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-bb19547e.1969bbf7.js",
+   "target": "docs/analysis/chunks/deobf/chunk-bb19547e.1969bbf7.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76063,7 +76054,7 @@
    "size": 5118,
    "sha256": "3243bb2a509016921b325abd4ced9b87eb29e52a02f775f4be89cf729d2f73c5",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-bc524b0c.c04927d6.js",
+   "target": "docs/analysis/chunks/deobf/chunk-bc524b0c.c04927d6.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76072,7 +76063,7 @@
    "size": 4359,
    "sha256": "269104d9e78cdb85d8f631ce68631a0476247db0c739f7c57be5be98e8a72c2d",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-c5df8dae.7ae79fa3.js",
+   "target": "docs/analysis/chunks/deobf/chunk-c5df8dae.7ae79fa3.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76081,7 +76072,7 @@
    "size": 14869,
    "sha256": "4e791a5ffed12f44310c61a1f537215db9115ebc1d35b35cd9f968aaf3603582",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-cbfe987c.22f0c119.js",
+   "target": "docs/analysis/chunks/deobf/chunk-cbfe987c.22f0c119.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76090,7 +76081,7 @@
    "size": 6598,
    "sha256": "80f70233fd2cec1667f8dee04335b7ff565cb7cf6be2ccf83e6e51c8ed19f8d0",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-cc2f2818.1df1edfb.js",
+   "target": "docs/analysis/chunks/deobf/chunk-cc2f2818.1df1edfb.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76099,7 +76090,7 @@
    "size": 4398,
    "sha256": "b2b8ffe5702a82996a6378a3b489c54f2357f7fff402cbf2deeb1a7dd69f1f45",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-d1f5f36c.ee5cc5d0.js",
+   "target": "docs/analysis/chunks/deobf/chunk-d1f5f36c.ee5cc5d0.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76108,7 +76099,7 @@
    "size": 10304,
    "sha256": "face89733538c76554b1789888f251e96b2a2137232c6e2f51d34d15820502e4",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-d230a7cc.6f4b9fe2.js",
+   "target": "docs/analysis/chunks/deobf/chunk-d230a7cc.6f4b9fe2.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76117,7 +76108,7 @@
    "size": 7613,
    "sha256": "cca55fc1b592eecb0dce1613d0c75c460c926088d29d28539477b8d622ff45c0",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-df2dd9fc.b4617fcd.js",
+   "target": "docs/analysis/chunks/deobf/chunk-df2dd9fc.b4617fcd.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76126,7 +76117,7 @@
    "size": 9514,
    "sha256": "d30e3797f649dad3b75c8f96a5316e36faedecdaf68abac6a97d24e76fba18cf",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-e30b6dbe.ba27795d.js",
+   "target": "docs/analysis/chunks/deobf/chunk-e30b6dbe.ba27795d.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76135,7 +76126,7 @@
    "size": 8118,
    "sha256": "02ef83e748f74528093ea7d5abae7f74dda1862dc3a98000196b83d8224dd26e",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-e7c80df0.c5bf4da2.js",
+   "target": "docs/analysis/chunks/deobf/chunk-e7c80df0.c5bf4da2.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76144,7 +76135,7 @@
    "size": 7376,
    "sha256": "ae819f6831e75202c6dab33a111f3f713717f5790a100945f8f2ec7aa434d3f0",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-e8e26c4a.85dd795d.js",
+   "target": "docs/analysis/chunks/deobf/chunk-e8e26c4a.85dd795d.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76153,7 +76144,7 @@
    "size": 11671,
    "sha256": "07b1d91f5bf084721fc77563066e4b6e942db8e1bbcaa7f9b38c3ec4881f7a9e",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-e95054a0.70b5435c.js",
+   "target": "docs/analysis/chunks/deobf/chunk-e95054a0.70b5435c.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76162,7 +76153,7 @@
    "size": 5550,
    "sha256": "65d17782b9d1f0121c77c9e66b619ee9a7f88a21882e72e0c5bb7268b24ba400",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-ea9124b2.ecfbe9d9.js",
+   "target": "docs/analysis/chunks/deobf/chunk-ea9124b2.ecfbe9d9.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76171,7 +76162,7 @@
    "size": 5826,
    "sha256": "793c4b860181c15853a3fb43ab36e06382259c702558c0dc3eac12b387cfe9e1",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-ecd906dc.e1270a42.js",
+   "target": "docs/analysis/chunks/deobf/chunk-ecd906dc.e1270a42.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76180,7 +76171,7 @@
    "size": 16402,
    "sha256": "c34397fe45451883c618d0d2df9c7a6070ad45030d6c544873f6b37e4ff74775",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-ecf3f2d0.782d4d63.js",
+   "target": "docs/analysis/chunks/deobf/chunk-ecf3f2d0.782d4d63.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76189,7 +76180,7 @@
    "size": 8263,
    "sha256": "6d6a2165f16fdba1a95f1a4c5750fb3b2f63b5d42cc7b941d7f37bda80677fe1",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-f30b4c2c.eb3c383f.js",
+   "target": "docs/analysis/chunks/deobf/chunk-f30b4c2c.eb3c383f.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76198,7 +76189,7 @@
    "size": 5911,
    "sha256": "43af23370879afb02764f1ab6cad971531842734549f4ffa95f5785a861852ec",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-f5ca547c.151d7d59.js",
+   "target": "docs/analysis/chunks/deobf/chunk-f5ca547c.151d7d59.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76207,7 +76198,7 @@
    "size": 5482,
    "sha256": "c93221d9e79f8de33ef2e933d4badaa9e6a6eb0b141496664794c007b49f1d48",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-fbabfecc.5202d425.js",
+   "target": "docs/analysis/chunks/deobf/chunk-fbabfecc.5202d425.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },
@@ -76216,7 +76207,7 @@
    "size": 13081,
    "sha256": "350e420388a8fb91de95cde2a6aabf9fe4175249236e0fb456baf04bbe87f848",
    "kind": "frontend-chunk-evidence",
-   "target": "frontend/analysis/deobf/chunk-fed404d8.107024d3.js",
+   "target": "docs/analysis/chunks/deobf/chunk-fed404d8.107024d3.js",
    "evidence": "original webpack chunk (decompressed analysis source)",
    "status": "present"
   },

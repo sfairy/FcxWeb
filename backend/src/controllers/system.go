@@ -12,6 +12,7 @@ import (
 
 	"ISMServer/middleware"
 	"ISMServer/models"
+	"ISMServer/service"
 )
 
 // WriteSystemJournal 写系统级日志（journal_type=1 系统）
@@ -226,8 +227,7 @@ func (ISMSystem *ISMSystem) OnlineCheckUpgrade() {
 // 未配置时回退全局菜单目录（conf/MenuConfig.json）。
 func (ISMSystem *ISMSystem) ProjectMenuGet() {
 	project := ISMSystem.Ctx.Input.Query("project_uuid")
-	var cfg models.ProjectMenuConfig
-	err := models.EnsureDB().Where("project_uuid = ?", project).First(&cfg).Error
+	cfg, err := service.LoadProjectMenuConfig(project)
 	if err == nil && strings.TrimSpace(cfg.Menus) != "" {
 		ISMSystem.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": json.RawMessage(cfg.Menus)}
 		ISMSystem.ServeJSON()
@@ -242,8 +242,7 @@ func (ISMSystem *ISMSystem) ProjectMenuGetPool() {
 	catalog := readMenuCatalog()
 	claims := middleware.GetClaims(ISMSystem.Ctx.Request)
 	if claims != nil && claims.Role != "" && claims.Role != "admin" {
-		var role models.RolesList
-		if err := models.EnsureDB().Where("role_name = ?", claims.Role).First(&role).Error; err == nil {
+		if role, err := service.LoadRoleByName(claims.Role); err == nil {
 			allowed := make(map[string]bool)
 			for _, value := range maintenanceJSONList(role.MenuPermission) {
 				allowed[value] = true
@@ -272,20 +271,16 @@ func (ISMSystem *ISMSystem) ProjectMenuSave() {
 		return
 	}
 	menusText := filterMenuByGlobalPool(string(params.Menus))
-	var cfg models.ProjectMenuConfig
-	err := models.EnsureDB().Where("project_uuid = ?", params.ProjectUuid).First(&cfg).Error
+	cfg, err := service.LoadProjectMenuConfig(params.ProjectUuid)
 	if err != nil {
 		cfg = models.ProjectMenuConfig{ProjectUuid: params.ProjectUuid, Enabled: true}
 	}
 	cfg.Menus = menusText
+	updateUser := ""
 	if claims := middleware.GetClaims(ISMSystem.Ctx.Request); claims != nil {
-		cfg.UpdateUser = claims.Username
+		updateUser = claims.Username
 	}
-	if cfg.ID == 0 {
-		err = models.EnsureDB().Create(&cfg).Error
-	} else {
-		err = models.EnsureDB().Save(&cfg).Error
-	}
+	err = service.SaveProjectMenuConfig(cfg, updateUser)
 	if err != nil {
 		ISMSystem.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		ISMSystem.ServeJSON()

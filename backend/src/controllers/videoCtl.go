@@ -4,10 +4,9 @@ import (
 	"ISMServer/models"
 	"ISMServer/protocol/videoServer"
 	"ISMServer/protocol/videoanalysis"
+	"ISMServer/service"
 	"ISMServer/utils/ismtime"
 	"errors"
-	"fmt"
-	"io"
 	"net/http"
 	"os"
 	"os/exec"
@@ -411,12 +410,7 @@ func (videoController *VideoController) SnapRTSPStreamToJpg() {
 		path, err = ctl.CaptureSnapshot(dir)
 	} else {
 		var streamURL string
-		if db := models.EnsureDB(); db != nil {
-			var projectVideoList models.ProjectVideoList
-			if qerr := db.Where("uuid = ?", uuid).First(&projectVideoList).Error; qerr == nil {
-				streamURL = projectVideoList.StreamUrl
-			}
-		}
+		streamURL = service.LookupStreamURLByUuid(uuid)
 		if strings.TrimSpace(streamURL) == "" {
 			err = videoanalysis.ErrNoFrame
 		} else {
@@ -458,16 +452,10 @@ func (videoController *VideoController) WSLivestream() {
 
 // readResponse 读取 HTTP 响应体并截断到 limit 字节。
 func readResponse(resp *http.Response, limit int64) ([]byte, error) {
-	if resp == nil || resp.Body == nil {
-		return nil, fmt.Errorf("空响应")
-	}
-	return io.ReadAll(io.LimitReader(resp.Body, limit))
+	return service.ReadResponse(resp, limit)
 }
 
 // ws 返回 WebSocket 服务地址提示（实时推送端口固定 10215）。
 func ws(addr string) string {
-	if addr == "" {
-		return "ws://127.0.0.1:10215/ws"
-	}
-	return "ws://" + addr + "/ws"
+	return service.WebSocketURL(addr)
 }

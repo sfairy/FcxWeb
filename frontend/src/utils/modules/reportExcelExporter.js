@@ -1,7 +1,7 @@
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper"; // Recovered webpack module 9374 from chunk-2d0e506d.
 // Extracted shared module 9374
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
 import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import typeofValue from "@babel/runtime/helpers/esm/typeof";
 import * as spreadsheetFormulaEngine from "@/utils/modules/spreadsheetFormulaEngine";

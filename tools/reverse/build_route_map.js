@@ -38,6 +38,12 @@ function canonicalViewOf(out) {
   return match ? match[1] : null;
 }
 
+// recovered-components.json 记录的是视图分域迁移前的扁平路径；返回当前实际文件相对路径。
+function actualComponentFile(out, viewName) {
+  const abs = viewAbsPath(viewName);
+  return abs ? path.relative(ROOT, abs) : path.relative(ROOT, String(out || ''));
+}
+
 function componentNameOf(sfcText) {
   const exportIndex = sfcText.search(/export\s+default\s*\{/);
   if (exportIndex < 0) return null;
@@ -48,6 +54,26 @@ function componentNameOf(sfcText) {
 
 function inlineStyleChunks(sfcText) {
   return [...sfcText.matchAll(/chunk-([0-9a-f]+)\.css/g)].map((m) => 'chunk-' + m[1]);
+}
+
+// 视图按业务域分子目录后按 basename 递归索引；返回绝对路径或 null。
+function viewAbsPath(view) {
+  const root = path.join(ROOT, 'frontend/src/views');
+  const stack = [root];
+  while (stack.length) {
+    const dir = stack.pop();
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, entry.name);
+      if (entry.isDirectory()) { stack.push(p); continue; }
+      if (entry.isFile() && entry.name === view + '.vue') return p;
+    }
+  }
+  return null;
+}
+
+function resolveViewFile(view) {
+  const abs = viewAbsPath(view);
+  return abs ? fs.readFileSync(abs, 'utf8') : null;
 }
 
 function main() {
@@ -64,7 +90,7 @@ function main() {
   }
 
   const routerText = read(ROUTER);
-  const routerRe = /\{ path: "([^"]+)", name: "([^"]+)", component: \(\) => import\("@\/views\/([^"]+)\.vue"\), meta: (\{[^\n]*\}) \}/g;
+  const routerRe = /\{ path: "([^"]+)", name: "([^"]+)", component: \(\) => import\("@\/views\/([^"]+?)(?:\.vue)?"\), meta: (\{[^\n]*\}) \}/g;
   const entries = [];
   let routerOut = routerText;
   let metaFixes = 0;
@@ -74,14 +100,14 @@ function main() {
     let meta = {};
     try { meta = JSON.parse(metaRaw); } catch (_) { meta = null; }
     const isHidden = meta === null || meta.hidden === true;
-    const targetView = aliasMap[view] || view;
+    const rawView = view.split('/').pop();
+    let targetView = aliasMap[rawView] || rawView;
     const comp = canonical.get(targetView);
     if (!comp) {
       console.error(`[route-map] no canonical recovered component for route ${routePath} view=${view}`);
       process.exit(1);
     }
-    const targetFile = path.join(ROOT, 'frontend/src/views', targetView + '.vue');
-    const sfc = fs.existsSync(targetFile) ? read(targetFile) : '';
+    const sfc = resolveViewFile(targetView) || '';
     const cssChunks = inlineStyleChunks(sfc);
     const chunkFile = comp.file;
     const chunk = chunkFile.split('.')[0];
@@ -96,18 +122,18 @@ function main() {
     entries.push({
       path: routePath,
       routerName,
-      view,
+      view: rawView,
       componentView: targetView,
       componentName: comp.name,
-      componentFile: path.relative(ROOT, comp.out),
+      componentFile: actualComponentFile(comp.out, targetView),
       chunk,
       chunkFile,
       moduleId: comp.moduleId,
       css: cssChunks.length ? cssChunks[cssChunks.length - 1] + '.css' : null,
       parent: meta && meta.parent ? meta.parent : null,
       hidden: isHidden || Boolean(meta && meta.hidden),
-      evidence: aliasMap[view]
-        ? `route-view-aliases.json (${view}.vue reuses ${targetView}.vue) + recovered-components.json`
+      evidence: aliasMap[rawView]
+        ? `route-view-aliases.json (${rawView}.vue reuses ${targetView}.vue) + recovered-components.json`
         : 'recovered-components.json direct canonical output + inline CSS chunk',
       confidence: 'A',
     });

@@ -8,7 +8,7 @@ const generate = require('../../frontend/node_modules/@babel/generator').default
 const t = require('../../frontend/node_modules/@babel/types');
 
 const ROOT = path.resolve(__dirname, '../..');
-const DEOBF = path.join(ROOT, 'frontend/analysis/deobf');
+const DEOBF = path.join(ROOT, 'docs/analysis/chunks/deobf');
 const OUT = path.join(ROOT, 'frontend/src/api/deobf');
 fs.mkdirSync(OUT, { recursive: true });
 

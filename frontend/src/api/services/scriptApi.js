@@ -1,7 +1,7 @@
 // Recovered webpack module d21d from chunk-ecf3f2d0.
 // Extracted shared module d21d
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as routes from "@/constants/routes";
 import * as request2 from "@/api/services/request";
 function addScript2(value) {

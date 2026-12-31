@@ -161,9 +161,9 @@
 </template>
 
 <script>import typeofValue from "@babel/runtime/helpers/esm/typeof";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
 import * as flowApi from "@/api/services/flowApi.js";
 import * as endpointLabels from "@/utils/modules/endpointLabels.js";
 import * as endpointI18nMessages from "@/utils/modules/endpointI18nMessages.js";

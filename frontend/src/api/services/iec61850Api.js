@@ -1,7 +1,7 @@
 // Recovered webpack module 95ad from chunk-9d01ef58.
 // Extracted shared module 95ad
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as routes from "@/constants/routes";
 import * as request2 from "@/api/services/request";
 function iec61850ModelAdd2(value) {

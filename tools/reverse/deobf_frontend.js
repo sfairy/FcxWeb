@@ -18,7 +18,7 @@ const generate = require(path.join(NM, '@babel/generator')).default;
 const t = require(path.join(NM, '@babel/types'));
 
 const IN_DIR = path.join(ROOT, '原项目/static/js');
-const OUT_DIR = path.join(ROOT, 'frontend/analysis/deobf');
+const OUT_DIR = path.join(ROOT, 'docs/analysis/chunks/deobf');
 
 function getSource(file) {
   const buf = fs.readFileSync(file);

@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "backend_routes": 545,
+    "backend_symbols": 10231,
+    "frontend_routes": 165,
+    "frontend_modules": 678,
+    "frontend_css": 148
+  },
+  "statusCounts": {
+    "backend_routes": {
+      "resolved": 545
+    },
+    "backend_symbols": {
+      "out-of-scope-non-business": 4751,
+      "resolved": 4645,
+      "provided-by-third-party": 832,
+      "reverse-engineering-artifact": 3
+    },
+    "frontend_routes": {
+      "resolved": 165
+    },
+    "frontend_modules": {
+      "removed-compatibility-shim": 352,
+      "resolved": 326
+    },
+    "frontend_css": {
+      "matched": 3,
+      "inline-source-extracted": 138,
+      "chunk-source-archived": 7
+    }
+  },
+  "unresolvedCounts": {
+    "backend_routes": 0,
+    "backend_symbols": 0,
+    "frontend_routes": 0,
+    "frontend_modules": 0,
+    "frontend_css": 0
+  }
+}

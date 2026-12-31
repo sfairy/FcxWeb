@@ -392,3 +392,6 @@ frontend/playwright-report/
 !/backend/vendorBin/.m7s
 !/backend/vendorBin/.m7s/.gitkeep
 /backend/yolomodels/*
+
+# macOS 目录元数据
+.DS_Store

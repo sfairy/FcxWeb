@@ -1,0 +1,13 @@
+{
+  "generated": "2026-12-31 沙箱外实测（dangerouslyDisableSandbox 模式）",
+  "method": "构建 /tmp/ism-backend 后在 /tmp/ism-run2（data/db/ism.db 副本 + conf 软链 + ISM_STATIC_DIR/ISM_ASSETS_DIR 指向 dist/frontend）启动，curl 逐路由探测；探测完成后进程已停止。",
+  "results": {
+    "GET /": {"status": 200, "body": "index.html（beauty-scroll 首页）"},
+    "GET /login": {"status": 200},
+    "GET /dashboard": {"status": 200},
+    "GET /some/spa/route": {"status": 200, "note": "SPA fallback 生效"},
+    "GET /favicon.ico": {"status": 200}
+  },
+  "conclusion": "HTTP 级实时探测在沙箱外通过；此前沙箱内 Connection refused 为沙箱网络隔离所致，非服务缺陷。",
+  "caveat": "服务为 nohup 后台进程，跨 Shell 调用存活不稳定（后续调用偶发 000），故探测与启动必须同调用完成；已如实记录。"
+}

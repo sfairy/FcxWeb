@@ -150,9 +150,26 @@ stats.modules = moduleStats
 const routerText = read(path.join(SRC, "router/index.js"))
 const routeLines = routerText.split("\n")
 const aliasLedgerPath = path.join(ROOT, "../docs/analysis/parity/route-view-aliases.json")
-const routeAliases = new Map()
+const aliasLedger = new Map()
 if (fs.existsSync(aliasLedgerPath)) {
-  for (const entry of JSON.parse(read(aliasLedgerPath)).aliases || []) routeAliases.set(entry.view, entry.target)
+  for (const entry of JSON.parse(read(aliasLedgerPath)).aliases || []) aliasLedger.set(entry.view, entry.target)
+}
+// 视图按业务域分子目录后按 basename 递归索引；返回相对 SRC/views 的路径。
+function findViewFile(viewRel) {
+  const direct = path.join(SRC, "views", viewRel + ".vue")
+  if (fs.existsSync(direct)) return direct
+  const root = path.join(SRC, "views")
+  const stack = [root]
+  const base = viewRel.split("/").pop()
+  while (stack.length) {
+    const dir = stack.pop()
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, entry.name)
+      if (entry.isDirectory()) stack.push(p)
+      else if (entry.isFile() && entry.name === base + ".vue") return p
+    }
+  }
+  return null
 }
 let routeCount = 0
 let styledRouteCount = 0
@@ -161,25 +178,25 @@ for (const line of routeLines) {
   if (!imp) continue
   routeCount++
   const viewRel = imp[1]
-  const viewFile = path.join(SRC, "views", viewRel + ".vue")
-  if (!fs.existsSync(viewFile)) {
+  const viewFile = findViewFile(viewRel)
+  if (!viewFile) {
     fail(`router view missing: ${viewRel}`)
     continue
   }
   const text = read(viewFile)
-  const aliasTarget = routeAliases.get(viewRel)
+  const aliasTarget = aliasLedger.get(viewRel.split("/").pop())
   if (aliasTarget) {
     // Route-path alias wrapper must reuse the canonical recovered view instead of cloning it.
-    if (!text.includes(`from "./${aliasTarget}.vue"`)) {
+    const aliasTargetFile = findViewFile(aliasTarget)
+    if (!new RegExp(`from "(\\.\\./)?[^"]*${aliasTarget}\\.vue"`).test(text)) {
       fail(`route view alias does not import ${aliasTarget}.vue: ${viewRel}`)
       continue
     }
-    const targetFile = path.join(SRC, "views", aliasTarget + ".vue")
-    if (!fs.existsSync(targetFile)) {
+    if (!aliasTargetFile) {
       fail(`route view alias target missing: ${viewRel} -> ${aliasTarget}`)
       continue
     }
-    const targetBlocks = [...read(targetFile).matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1].trim()).filter(Boolean)
+    const targetBlocks = [...read(aliasTargetFile).matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1].trim()).filter(Boolean)
     if (!targetBlocks.length) {
       fail(`route view alias target has no inline source style: ${aliasTarget}`)
       continue
@@ -355,8 +372,8 @@ stats.components = { total: compFiles.length, dead: deadComponents }
 // 9.3 Template-region `&quot;` residue (template = text before first `<script`), split dynamic/static.
 //     Dynamic-bound attrs must be 0; static-attr hits must be in the exact file:line whitelist below.
 const QUOT_ENTITY_WHITELIST = new Set([
-  "views/aiConfig.vue:94", // 4x static placeholder: literal text {&quot;key&quot;:&quot;value&quot;} decoded by compiler
-  "views/customReportPreview.vue:297" // script region: replace(/"/g, "&quot;") HTML-escape helper
+  "views/ai/aiConfig.vue:94", // 4x static placeholder: literal text {&quot;key&quot;:&quot;value&quot;} decoded by compiler
+  "views/reporting/customReportPreview.vue:297" // script region: replace(/"/g, "&quot;") HTML-escape helper
 ])
 let refEntityCount = 0
 let slotPropsIfCount = 0

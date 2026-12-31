@@ -19,6 +19,7 @@ import (
 
 	"ISMServer/config"
 	"ISMServer/models"
+	"ISMServer/service"
 )
 
 type DbOptController struct {
@@ -30,8 +31,7 @@ const dbBackUpDir = "data/db/backup"
 
 // dbBackupFile 生成备份文件名：ism_backup_yyyyMMddHHmmss.db
 func dbBackupFile() string {
-	return filepath.Join(dbBackUpDir,
-		fmt.Sprintf("ism_backup_%s.db", time.Now().Format("20060102150405")))
+	return service.BackupFileName()
 }
 
 // appFile 重新加载 app.conf（SetDbConfig 写回用）
@@ -377,31 +377,7 @@ func DbExport(writer *csv.Writer) error {
 
 // sqliteColumnNames 从建表 SQL 首行提取列名（`.db` CSV 表头行用）
 func sqliteColumnNames(createSQL string) []string {
-	open := strings.Index(createSQL, "(")
-	close := strings.LastIndex(createSQL, ")")
-	if open < 0 || close < open {
-		return nil
-	}
-	var cols []string
-	for _, seg := range strings.Split(createSQL[open+1:close], ",") {
-		seg = strings.TrimSpace(seg)
-		if seg == "" {
-			continue
-		}
-		// 跳过表级约束行
-		upper := strings.ToUpper(seg)
-		if strings.HasPrefix(upper, "CONSTRAINT") || strings.HasPrefix(upper, "PRIMARY") ||
-			strings.HasPrefix(upper, "UNIQUE") || strings.HasPrefix(upper, "CHECK") ||
-			strings.HasPrefix(upper, "FOREIGN") {
-			continue
-		}
-		fields := strings.Fields(seg)
-		if len(fields) == 0 {
-			continue
-		}
-		cols = append(cols, strings.Trim(fields[0], "`\"'"))
-	}
-	return cols
+	return service.SQLiteColumnNames(createSQL)
 }
 
 // dbValueToString 将查询结果值转为字符串

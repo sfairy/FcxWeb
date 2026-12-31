@@ -1,8 +1,8 @@
 // Recovered webpack module 447a from chunk-2d0c0e80.
 // Extracted shared module 447a
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import typeofValue from "@babel/runtime/helpers/esm/typeof";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
 import { createUniver } from "@univerjs/presets";

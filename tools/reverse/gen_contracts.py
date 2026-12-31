@@ -46,7 +46,7 @@ if os.path.exists('docs/analysis/runtime-baseline/readonly_probe.json'):
 
 # frontend API evidence from deobf files
 fe_api_evidence = collections.defaultdict(set)
-for f in glob.glob('frontend/analysis/deobf/chunk-*.js'):
+for f in glob.glob('docs/analysis/chunks/deobf/chunk-*.js'):
     s = open(f, errors='replace').read()
     chunk = os.path.basename(f)
     for m in re.findall(r'["\'](/[A-Za-z][A-Za-z0-9_/\-:.]*)["\']', s):
@@ -109,7 +109,7 @@ non_http = [
     {'service': 'Redundancy heartbeat', 'port': 8081, 'config': 'routes /redundancy/health /redundancy/status /redundancy/switchover', 'evidence': 'runtime log redundancy monitor started'},
 ]
 dump(f'{C}/routes.json', {
-    'source': {'elf_routes': routes_elf['source'], 'runtime_probe': 'docs/analysis/runtime-baseline/readonly_probe.json', 'frontend': 'frontend/analysis/deobf'},
+    'source': {'elf_routes': routes_elf['source'], 'runtime_probe': 'docs/analysis/runtime-baseline/readonly_probe.json', 'frontend': 'docs/analysis/chunks/deobf'},
     'count': len(routes_out),
     'controller_count': len(set(x['controller'] for x in routes_out)),
     'routes': routes_out,
@@ -210,7 +210,7 @@ def walk_menu(nodes, parent_path='', depth=0, parent_name=None):
 walk_menu(menu_raw)
 # root node itself maps to dashboard layout container
 # Extract chunk metadata from deobf JS
-chunks_dir = 'frontend/analysis/deobf'
+chunks_dir = 'docs/analysis/chunks/deobf'
 css_files = os.listdir('原项目/static/css')
 chunk_meta = {}
 path_to_chunks = collections.defaultdict(list)
@@ -245,7 +245,7 @@ for f in sorted(glob.glob(f'{chunks_dir}/chunk-*.js')):
 elf_route_paths = {r['pattern'].lower() for r in routes_elf['routes']}
 baseline_pages = {}
 try:
-    for bp in json.load(open('frontend/analysis/page_baseline.json'))['pages']:
+    for bp in json.load(open('docs/analysis/page_baseline.json'))['pages']:
         if bp.get('matched') and bp.get('chunk'):
             baseline_pages[bp['page']] = bp['chunk'].replace('.gz', '').replace('.js', '')
 except Exception:
@@ -317,7 +317,7 @@ for name, meta in sorted(chunk_meta.items()):
         'pages': [p['path'] for p in ui_pages if p['chunk'] == name + '.js'],
     })
 dump(f'{C}/ui_routes.json', {
-    'source': ['原项目/conf/MenuConfig.json', 'frontend/analysis/deobf/*.js', '原项目/static/css', 'frontend/analysis/page_baseline.json'],
+    'source': ['原项目/conf/MenuConfig.json', 'docs/analysis/chunks/deobf/*.js', '原项目/static/css', 'docs/analysis/page_baseline.json'],
     'menu_variants': {
         'MenuConfig': {'source': 'conf/MenuConfig.json + login response', 'route_count': len(menu_flat), 'captured_login_response': 'docs/analysis/runtime-baseline/login_ok.json'},
         'OptMenuConfig': {'source': 'embedded ELF login menu option variant; runtime login with feature toggles required', 'route_count': None},

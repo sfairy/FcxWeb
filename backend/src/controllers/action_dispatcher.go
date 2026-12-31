@@ -28,6 +28,7 @@ import (
 	"ISMServer/middleware"
 	"ISMServer/models"
 	"ISMServer/protocol/common"
+	"ISMServer/service"
 )
 
 // canonicalAction 将 ELF 原始路由动作名归一到分发器内部动作名。
@@ -305,16 +306,7 @@ func requestHasNoBusinessInput(controller *web.Controller) bool {
 }
 
 func lookupParam(mapping map[string]interface{}, key string) (interface{}, bool) {
-	if item, ok := mapping[key]; ok {
-		return item, true
-	}
-	lk := strings.ToLower(key)
-	for key2, value := range mapping {
-		if strings.ToLower(key2) == lk {
-			return value, true
-		}
-	}
-	return nil, false
+	return service.LookupParam(mapping, key)
 }
 
 func respondJSON(controller *web.Controller, status int, value interface{}) {
@@ -358,64 +350,24 @@ func respondErrCode(controller *web.Controller, code int, msg string) {
 
 // ---------- 表结构/通用 CRUD 辅助 ----------
 
-var columnCache = map[string]map[string]string{}
-
+// tableColumns 表结构列映射委托 service（Task 6 数据访问收口，语义一致）。
 func tableColumns(db *gorm.DB, table string) map[string]string {
-	if cols, ok := columnCache[table]; ok {
-		return cols
-	}
-	cols := map[string]string{}
 	if db == nil {
-		return cols
+		return map[string]string{}
 	}
-	rows, err := db.Raw("PRAGMA table_info(`" + table + "`)").Rows()
-	if err != nil {
-		return cols
-	}
-	defer rows.Close()
-	for rows.Next() {
-		var cid int
-		var name, ctype string
-		var notnull, pk int
-		var dflt interface{}
-		if err := rows.Scan(&cid, &name, &ctype, &notnull, &dflt, &pk); err == nil {
-			cols[strings.ToLower(name)] = name
-		}
-	}
-	columnCache[table] = cols
-	return cols
+	return service.TableColumns(table)
 }
 
 func hasColumn(db *gorm.DB, table, col string) bool {
-	_, ok := tableColumns(db, table)[strings.ToLower(col)]
-	return ok
+	return service.HasColumn(table, col)
 }
 
 func int64Of(value interface{}) int64 {
-	switch value2 := value.(type) {
-	case int:
-		return int64(value2)
-	case int64:
-		return value2
-	case float64:
-		return int64(value2)
-	case string:
-		number, _ := strconv.ParseInt(strings.TrimSpace(value2), 10, 64)
-		return number
-	}
-	return 0
+	return service.Int64(value)
 }
 
 func boolOf(value interface{}, _ bool) bool {
-	switch value2 := value.(type) {
-	case bool:
-		return value2
-	case string:
-		return value2 == "1" || strings.EqualFold(value2, "true") || strings.EqualFold(value2, "yes")
-	case float64:
-		return value2 != 0
-	}
-	return false
+	return service.Bool(value)
 }
 
 // listTable 通用分页列表：自动处理 project_uuid、搜索、排序与软删除。
@@ -821,9 +773,7 @@ func controllerTable(ctrl string) string {
 // ---------- User ----------
 
 func sanitizeUser(row map[string]interface{}) map[string]interface{} {
-	delete(row, "password")
-	delete(row, "Password")
-	return row
+	return service.SanitizeUser(row)
 }
 
 func handleUser(actionRequest2 *actionRequest) bool {
@@ -1290,49 +1240,7 @@ func handleDeviceLibrary(actionRequest2 *actionRequest) {
 }
 
 func buildMonitorTree(rows []map[string]interface{}) []map[string]interface{} {
-	byParent := map[string][]map[string]interface{}{}
-	ids := map[string]bool{}
-	for _, row := range rows {
-		id := ""
-		for _, value := range []string{"uuid", "id"} {
-			if item, ok := row[value]; ok && item != nil {
-				id = fmt.Sprint(item)
-				break
-			}
-		}
-		row["_id"] = id
-		ids[id] = true
-	}
-	for _, row := range rows {
-		parent := ""
-		for _, value2 := range []string{"parent_uuid", "parent_id", "puid", "zone_uuid"} {
-			if item2, ok := row[value2]; ok && item2 != nil {
-				parent = fmt.Sprint(item2)
-			}
-		}
-		if parent == "" || !ids[parent] {
-			parent = ""
-		}
-		byParent[parent] = append(byParent[parent], row)
-	}
-	var attach func(nodes []map[string]interface{}) []map[string]interface{}
-	attach = func(nodes []map[string]interface{}) []map[string]interface{} {
-		for _, value3 := range nodes {
-			id := fmt.Sprint(value3["_id"])
-			children := attach(byParent[id])
-			if len(children) > 0 {
-				value3["children"] = children
-			} else {
-				value3["children"] = []map[string]interface{}{}
-			}
-		}
-		return nodes
-	}
-	tree := attach(byParent[""])
-	if tree == nil {
-		return []map[string]interface{}{}
-	}
-	return tree
+	return service.BuildMonitorTree(rows)
 }
 
 // ---------- Alarm / AlarmNotice ----------
@@ -1552,13 +1460,7 @@ func importProtocolData(actionRequest2 *actionRequest, table string) {
 // fins_devices_data_model 表无 project_uuid 列，模型归属由所属项目的项目列表
 // （project_lists.source_uuid → uuid）间接约束。
 func finsModelBelongsToProject(muid, projectUUID string) bool {
-	db := models.EnsureDB()
-	if db == nil {
-		return false
-	}
-	var count int64
-	db.Table("fins_devices_data_model").Where("uuid = ?", muid).Count(&count)
-	return count > 0
+	return service.FinsModelExists(muid)
 }
 
 // finsImportPayload 从请求中提取 CSV 导入载荷：优先 multipart 上传的 file 字段，

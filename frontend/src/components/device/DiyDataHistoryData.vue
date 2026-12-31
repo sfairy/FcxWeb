@@ -28,8 +28,8 @@
 </template>
 
 <script>import { interopDefault } from "@/utils/runtime.js";
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as monitorApi from "@/api/services/monitorApi.js";
 import * as excelToLucky from "@/utils/modules/excelToLucky.js";
 import * as snmpApi from "@/api/services/snmpApi.js";

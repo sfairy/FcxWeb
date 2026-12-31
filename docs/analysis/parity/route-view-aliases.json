@@ -41,7 +41,7 @@
       "routePaths": [
         "/DeviceModel"
       ],
-      "wrapperSha256": "5b0befab746c077a0aaef22780ca2526c512bb10064b57beab4dcd969b60ed6c"
+      "wrapperSha256": "04088ec743c796c17e6810841f7ff72d545ae4640b3b78bbf89bc8a6401a3658"
     },
     {
       "view": "network",
@@ -123,7 +123,7 @@
       "routePaths": [
         "/DeviceModel/IEC104ModelData/:uid?"
       ],
-      "wrapperSha256": "195470e25b94157ea4dcb4dcedd82cee31f59271427837e6c339a199adc1cbf5"
+      "wrapperSha256": "af8a974e1e65a441646a08969617da2e78aa5c730efe2a76d74867745f6295f4"
     },
     {
       "view": "maintenancePlan",

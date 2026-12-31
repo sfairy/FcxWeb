@@ -1,0 +1,63 @@
+{
+  "_comment": "143 个视图的业务域归属表。域划分依据：contracts/ui_routes.json 的菜单层级 + 视图 basename 语义。Task 8 据此把 frontend/src/views/*.vue 迁移到 frontend/src/views/<domain>/。",
+  "domains": ["device", "protocol", "reporting", "video", "ai", "system", "ops", "auth"],
+  "viewCount": 143,
+  "map": {
+    "auth": [
+      "login", "loginPhone", "accessToken", "systemAuth"
+    ],
+    "device": [
+      "deviceLibraryConfig", "deviceModel", "deviceCustomData", "virtualDevice", "virtualDeviceData",
+      "displayModelList", "userDisplayModelList", "gb28181Device", "restfulData", "restfulModel",
+      "digitalTwin", "staticDataAdd", "staticDataDetail", "dataRecipe", "dataTemplate", "dataPush",
+      "modbusDataTemplate", "iec104DataTemplate", "iec104TemplateData", "modbusTemplateData", "modbusRegister"
+    ],
+    "protocol": [
+      "bacnetAdd", "bacnetDetail", "bacnetModel", "bacnetNodeid",
+      "cjt188Model", "cjt188ModelAdd", "cjt188ModelData", "cjt188ModelDetail",
+      "comliModel", "comliModelAdd", "comliModelData", "comliModelDetail",
+      "dlt645Model", "dlt645ModelAdd", "dlt645ModelData", "dlt645ModelDetail",
+      "ethernetIpModel", "ethernetIpModelAdd", "ethernetIpModelData", "ethernetIpModelDetail",
+      "finsModel", "finsModelAdd", "finsModelData", "finsModelDetail",
+      "hj212Add", "hj212Detail", "hj212Model", "hj212Nodeid",
+      "iec104Model", "iec104ModelAdd", "iec104ModelData", "iec104ModelDetail",
+      "iec61850Add", "iec61850Detail", "iec61850Model", "iec61850Nodeid",
+      "modbusAdd", "modbusDetail", "modbusModel",
+      "mqttAdd", "mqttDetail", "mqttModel", "mqttNodeid",
+      "opcuaAdd", "opcuaDetail", "opcuaModel", "opcuaNodeid",
+      "siemensS7Model", "simS7Add", "simS7Detail", "s7DataList",
+      "sl651Model", "sl651ModelAdd", "sl651ModelData", "sl651ModelDetail",
+      "snmpAdd", "snmpDetail", "snmpModel",
+      "dataInterface", "network", "ismNetwork", "gb28181Server"
+    ],
+    "reporting": [
+      "customReport", "customReportDesigner", "customReportPreview",
+      "diyReport", "diyReportTemplate",
+      "reporting", "reportTemplateContent",
+      "sqlReportTemplate", "dataHistory", "dataHistoryReport", "dataWarehouse",
+      "database"
+    ],
+    "video": [
+      "videoAlarms", "videoAnalysis", "videoList", "videoManager", "videoScreen"
+    ],
+    "ai": [
+      "aiConfig", "aiGenerate"
+    ],
+    "system": [
+      "account", "userManager", "userAdd", "roleManager", "menuManager",
+      "application", "setting", "systemParams", "systemData", "systemNetwork",
+      "project", "aboutSystem", "help"
+    ],
+    "ops": [
+      "dashboard", "realTimeAlarm", "alarmHistory", "alarmRestoreMask", "alarmStrategy",
+      "alarmTipsSetting", "modelTrigger", "flowManager", "taskPlan", "ismScripts",
+      "maintenance", "maintenanceDeviceArchive", "maintenanceMyWorkOrder", "maintenancePlan",
+      "maintenanceRepair", "maintenanceWorkOrder",
+      "historyManager", "journal", "operationJournal", "runtimeJournal",
+      "redundancy", "pluginManager", "error403", "error404"
+    ]
+  },
+  "counts": {
+    "auth": 4, "device": 21, "protocol": 64, "reporting": 12, "video": 5, "ai": 2, "system": 13, "ops": 24
+  }
+}

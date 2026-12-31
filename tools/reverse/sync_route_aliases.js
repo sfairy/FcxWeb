@@ -48,6 +48,12 @@ const ALIASES = {
   maintenanceDeviceArchive: 'maintenance',
 };
 
+let VIEW_INDEX = null;
+function viewIndex() {
+  if (!VIEW_INDEX) VIEW_INDEX = scanViewBasenames();
+  return VIEW_INDEX;
+}
+
 function canonicalViews() {
   const components = JSON.parse(fs.readFileSync(RECOVERED, 'utf8')).components || [];
   const set = new Set();
@@ -60,8 +66,24 @@ function canonicalViews() {
   return set;
 }
 
+// 视图按业务域分子目录后，仍按 basename 归一化索引；返回 basename -> 相对路径。
+function scanViewBasenames() {
+  const map = new Map();
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const abs = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(abs);
+      else if (entry.isFile() && entry.name.endsWith('.vue')) map.set(entry.name.replace(/\.vue$/, ''), abs);
+    }
+  };
+  walk(VIEWS);
+  return map;
+}
+
 function componentName(file) {
-  const text = fs.readFileSync(path.join(VIEWS, file + '.vue'), 'utf8');
+  const abs = viewIndex().get(file);
+  if (!abs) return null;
+  const text = fs.readFileSync(abs, 'utf8');
   const idx = text.search(/export\s+default\s*\{/);
   if (idx < 0) return null;
   const m = text.slice(idx).match(/name:\s*["']([^"']+)["']/);
@@ -73,11 +95,19 @@ function routeRouteName(alias) {
   return head + 'RouteView';
 }
 
+// 视图按业务域分子目录后，别名包装需按域拼出可用的相对路径。
+function relativeImport(alias, target) {
+  const aliasDomain = path.basename(path.dirname(viewIndex().get(alias)));
+  const targetDomain = path.basename(path.dirname(viewIndex().get(target)));
+  if (aliasDomain === targetDomain) return `./${target}.vue`;
+  return `../${targetDomain}/${target}.vue`;
+}
+
 function wrapperContent(alias, target) {
   const targetName = componentName(target) || target;
   return `<!-- 路由视图别名：/${alias} 复用 ${target}.vue（${targetName}）的还原组件，不克隆模板/逻辑。 -->\n` +
     `<template>\n  <SharedView />\n</template>\n\n` +
-    `<script>\nimport SharedView from "./${target}.vue"\n\nexport default {\n  name: "${routeRouteName(alias)}",\n  components: { SharedView }\n}\n</script>\n`;
+    `<script>\nimport SharedView from "${relativeImport(alias, target)}"\n\nexport default {\n  name: "${routeRouteName(alias)}",\n  components: { SharedView }\n}\n</script>\n`;
 }
 
 function sha(text) {
@@ -86,7 +116,7 @@ function sha(text) {
 
 function main() {
   const canonical = canonicalViews();
-  const existing = fs.readdirSync(VIEWS).filter((f) => f.endsWith('.vue')).map((f) => f.replace(/\.vue$/, ''));
+  const existing = [...viewIndex().keys()];
   const unknown = existing.filter((name) => !canonical.has(name) && !(name in ALIASES));
   if (unknown.length) {
     console.error('[route-aliases] view files neither canonical nor declared alias: ' + unknown.join(', '));
@@ -97,7 +127,7 @@ function main() {
       console.error(`[route-aliases] alias ${alias} shadows canonical recovered view`);
       process.exit(1);
     }
-    if (!fs.existsSync(path.join(VIEWS, target + '.vue'))) {
+    if (!viewIndex().has(target)) {
       console.error(`[route-aliases] target ${target}.vue for ${alias} missing`);
       process.exit(1);
     }
@@ -110,7 +140,7 @@ function main() {
   const entries = [];
   let changed = 0;
   for (const [alias, target] of Object.entries(ALIASES)) {
-    const file = path.join(VIEWS, alias + '.vue');
+    const file = viewIndex().get(alias) || path.join(VIEWS, alias + '.vue');
     const expected = wrapperContent(alias, target);
     const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
     if (before !== expected) {
@@ -134,7 +164,7 @@ function main() {
   // duplicate-body audit across all view SFCs
   const byHash = new Map();
   for (const name of existing) {
-    const text = fs.readFileSync(path.join(VIEWS, name + '.vue'), 'utf8');
+    const text = fs.readFileSync(viewIndex().get(name), 'utf8');
     const hash = sha(text);
     if (!byHash.has(hash)) byHash.set(hash, []);
     byHash.get(hash).push(name);

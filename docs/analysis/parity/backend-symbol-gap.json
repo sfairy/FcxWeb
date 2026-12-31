@@ -36001,7 +36001,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 25
+     "line": 24
     }
    ]
   },
@@ -36030,7 +36030,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 52
+     "line": 51
     }
    ]
   },
@@ -36099,7 +36099,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 71
+     "line": 70
     }
    ]
   },
@@ -36136,7 +36136,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 95
+     "line": 94
     }
    ]
   },
@@ -36173,7 +36173,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 109
+     "line": 108
     }
    ]
   },
@@ -36186,7 +36186,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 131
+     "line": 130
     }
    ]
   },
@@ -36215,7 +36215,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 151
+     "line": 150
     }
    ]
   },
@@ -36228,7 +36228,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 175
+     "line": 174
     }
    ]
   },
@@ -36257,7 +36257,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 194
+     "line": 193
     }
    ]
   },
@@ -36310,7 +36310,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 204
+     "line": 203
     }
    ]
   },
@@ -36363,7 +36363,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 220
+     "line": 219
     }
    ]
   },
@@ -36400,7 +36400,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 242
+     "line": 241
     }
    ]
   },
@@ -36421,7 +36421,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 247
+     "line": 246
     }
    ]
   },
@@ -36490,7 +36490,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 252
+     "line": 251
     }
    ]
   },
@@ -36568,7 +36568,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 275
+     "line": 274
     }
    ]
   },
@@ -36581,7 +36581,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 289
+     "line": 288
     }
    ]
   },
@@ -36650,7 +36650,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 304
+     "line": 303
     }
    ]
   },
@@ -36679,7 +36679,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 318
+     "line": 317
     }
    ]
   },
@@ -36857,7 +36857,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 342
+     "line": 341
     }
    ]
   },
@@ -36870,7 +36870,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 366
+     "line": 365
     }
    ]
   },
@@ -36883,7 +36883,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 401
+     "line": 400
     }
    ]
   },
@@ -36936,7 +36936,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 434
+     "line": 433
     }
    ]
   },
@@ -36965,7 +36965,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 450
+     "line": 449
     }
    ]
   },
@@ -38959,7 +38959,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/userCtl.go",
-     "line": 19
+     "line": 14
     }
    ]
   },
@@ -39392,7 +39392,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/alarmCtl.go",
-     "line": 10
+     "line": 11
     }
    ]
   },
@@ -40711,7 +40711,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/deviceLibraryCtl.go",
-     "line": 15
+     "line": 11
     }
    ]
   },
@@ -40724,7 +40724,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/deviceLibraryCtl.go",
-     "line": 29
+     "line": 16
     }
    ]
   },
@@ -40737,7 +40737,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/deviceLibraryCtl.go",
-     "line": 44
+     "line": 28
     }
    ]
   },
@@ -41029,7 +41029,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/alarmCtl.go",
-     "line": 28
+     "line": 20
     }
    ]
   },
@@ -41042,7 +41042,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/deviceLibraryCtl.go",
-     "line": 86
+     "line": 43
     }
    ]
   },
@@ -41055,7 +41055,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/deviceLibraryCtl.go",
-     "line": 74
+     "line": 38
     }
    ]
   },
@@ -41068,7 +41068,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/deviceLibraryCtl.go",
-     "line": 91
+     "line": 48
     }
    ]
   },
@@ -41120,7 +41120,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/alarmCtl.go",
-     "line": 39
+     "line": 25
     }
    ]
   },
@@ -41367,7 +41367,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/userCtl.go",
-     "line": 45
+     "line": 19
     }
    ]
   },
@@ -41622,7 +41622,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/userCtl.go",
-     "line": 58
+     "line": 32
     }
    ]
   },
@@ -41917,7 +41917,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 27
+     "line": 68
     }
    ]
   },
@@ -41930,7 +41930,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 38
+     "line": 73
     }
    ]
   },
@@ -41959,7 +41959,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 63
+     "line": 56
     }
    ]
   },
@@ -41972,7 +41972,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 73
+     "line": 51
     }
    ]
   },
@@ -42001,7 +42001,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 86
+     "line": 14
     }
    ]
   },
@@ -42014,7 +42014,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 99
+     "line": 78
     }
    ]
   },
@@ -42027,7 +42027,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 104
+     "line": 83
     }
    ]
   },
@@ -42040,7 +42040,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 166
+     "line": 88
     }
    ]
   },
@@ -42053,7 +42053,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 211
+     "line": 93
     }
    ]
   },
@@ -42066,7 +42066,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 231
+     "line": 19
     }
    ]
   },
@@ -42079,7 +42079,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 253
+     "line": 98
     }
    ]
   },
@@ -42092,7 +42092,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 270
+     "line": 103
     }
    ]
   },
@@ -42105,7 +42105,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 293
+     "line": 108
     }
    ]
   },
@@ -42118,7 +42118,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 307
+     "line": 46
     }
    ]
   },
@@ -42131,7 +42131,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 323
+     "line": 113
     }
    ]
   },
@@ -42144,7 +42144,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 337
+     "line": 61
     }
    ]
   },
@@ -42157,7 +42157,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 348
+     "line": 118
     }
    ]
   },
@@ -42170,7 +42170,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 361
+     "line": 123
     }
    ]
   },
@@ -42183,7 +42183,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 371
+     "line": 41
     }
    ]
   },
@@ -42744,7 +42744,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 460
+     "line": 459
     }
    ]
   },
@@ -42916,7 +42916,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/deviceLibraryCtl.go",
-     "line": 102
+     "line": 53
     }
    ]
   },
@@ -43544,7 +43544,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/maintenanceCtl.go",
-     "line": 384
+     "line": 128
     }
    ]
   },
@@ -43578,7 +43578,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/videoCtl.go",
-     "line": 468
+     "line": 464
     }
    ]
   },
@@ -106431,7 +106431,7 @@
    "implementations": [
     {
      "file": "backend/src/controllers/deviceLibraryCtl.go",
-     "line": 38
+     "line": 25
     }
    ]
   },
@@ -106628,6 +106628,10 @@
     {
      "file": "backend/src/models/videoModel.go",
      "line": 12
+    },
+    {
+     "file": "backend/src/repository/video_repository.go",
+     "line": 18
     },
     {
      "file": "backend/src/models/crud_extra.go",

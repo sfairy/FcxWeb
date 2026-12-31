@@ -139,8 +139,8 @@
 </template>
 
 <script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as customReportApi from "@/api/services/customReportApi.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 export default {

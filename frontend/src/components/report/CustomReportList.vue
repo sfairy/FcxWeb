@@ -124,13 +124,15 @@
                                   </div>
 </template>
 
-<script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator.js";
+<script>
+
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import CustomReportDataSourceManagerComponent from "@/components/report/CustomReportDataSourceManager.vue";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as customReportApi from "@/api/services/customReportApi.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
-import IndexComponent from "@/views/reporting.vue";
+import IndexComponent from "@/views/reporting/reporting.vue";
 import * as reportTemplateWorkbook from "@/utils/modules/reportTemplateWorkbook.js";
 function sortResult(forEachValue) {
   var resultRecord = {},

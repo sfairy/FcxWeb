@@ -9,6 +9,10 @@ import account from "./modules/account"
 
 Vue.use(Vuex)
 
+// 状态模块清单（显式导出，便于按域追踪与门禁校验）
+export const storeModules = { user, permission, project, setting, account }
+export const storeModuleNames = Object.keys(storeModules)
+
 export default new Vuex.Store({
-  modules: { user, permission, project, setting, account }
+  modules: storeModules
 })

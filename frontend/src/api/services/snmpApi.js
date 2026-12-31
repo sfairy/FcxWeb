@@ -1,7 +1,7 @@
 // Recovered webpack module 52ae from chunk-e95054a0.
 // Extracted shared module 52ae
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as routes from "@/constants/routes";
 import * as request2 from "@/api/services/request";
 function snmpmodeladd2(value) {

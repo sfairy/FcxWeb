@@ -1,9 +1,9 @@
 {
   "source": [
     "原项目/conf/MenuConfig.json",
-    "frontend/analysis/deobf/*.js",
+    "docs/analysis/chunks/deobf/*.js",
     "原项目/static/css",
-    "frontend/analysis/page_baseline.json",
+    "docs/analysis/page_baseline.json",
     "frontend/src/router/index.js",
     "frontend/src/constants/routes.js",
     "frontend/src/constants/modules/*.js",

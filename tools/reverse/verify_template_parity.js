@@ -22,8 +22,23 @@ const generate = require(path.join(NM, '@babel/generator')).default;
 const t = require(path.join(NM, '@babel/types'));
 const vtc = require(path.join(NM, 'vue-template-compiler'));
 
-const DEOBF = path.join(ROOT, 'frontend/analysis/deobf');
+const DEOBF = path.join(ROOT, 'docs/analysis/chunks/deobf');
 const HELPERS = new Set(['_c', '_v', '_s', '_e', '_l', '_t', '_u', '_b', '_m', '_k', '_f', '_g', '_o', '_d', '_p']);
+
+// 视图按业务域分子目录后按 basename 递归查找。
+function findViewByBasename(basename) {
+  const root = path.join(ROOT, 'frontend/src/views');
+  const stack = [root];
+  while (stack.length) {
+    const dir = stack.pop();
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, entry.name);
+      if (entry.isDirectory()) { stack.push(p); continue; }
+      if (entry.isFile() && entry.name === basename + '.vue') return p;
+    }
+  }
+  return null;
+}
 
 function parseFile(src) {
   return parser.parse(src, { sourceType: 'script', errorRecovery: true, plugins: [] });
@@ -890,10 +905,12 @@ function main() {
     if (filter && !String(c.name + ' ' + c.chunk + ' ' + c.moduleId).includes(filter)) continue;
     let resolvedOut = c.out;
     if (resolvedOut && !fs.existsSync(resolvedOut)) {
-      const vm = resolvedOut.match(/[/\\]views[/\\]([^/\\]+)[/\\]index\.vue$/);
+      // 视图已按业务域迁移到 frontend/src/views/<domain>/<name>.vue：
+      // 旧扁平路径 views/<name>.vue 与 views/<name>/index.vue 均按 basename 递归回退。
+      const vm = resolvedOut.match(/[/\\]views[/\\]([^/\\]+)(?:[/\\]index)?\.vue$/);
       if (vm) {
-        const flat = path.join(ROOT, 'frontend/src/views', vm[1] + '.vue');
-        if (fs.existsSync(flat)) resolvedOut = flat;
+        const nested = findViewByBasename(vm[1]);
+        if (nested) resolvedOut = nested;
       }
     }
     if (!resolvedOut || !fs.existsSync(resolvedOut)) { missing.push(`${c.name}@${c.chunk}/${c.moduleId} -> ${c.out}`); continue; }

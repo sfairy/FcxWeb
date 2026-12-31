@@ -171,7 +171,7 @@ def main() -> None:
 
     out = {
         "source": [
-            "frontend/analysis/deobf/*.js (148 chunks)",
+            "docs/analysis/chunks/deobf/*.js (148 chunks)",
             "frontend/src reconstructed sources",
             "contracts/ui_routes.json",
         ],

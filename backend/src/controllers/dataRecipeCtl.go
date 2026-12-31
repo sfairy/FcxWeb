@@ -4,6 +4,7 @@ package controllers
 
 import (
 	"ISMServer/models"
+	"ISMServer/service"
 )
 
 // dataRecipeService 返回配方相关 CRUD 服务的统一入口标识（供路由/日志用）
@@ -51,18 +52,5 @@ func fillDataRecipeVersionNames(items []*models.DataRecipeVersion) {
 
 // userNameMap 批量查询 uuid -> 用户姓名（全局用户与项目用户合并）
 func userNameMap(uuids []string) map[string]string {
-	out := make(map[string]string, len(uuids))
-	if len(uuids) == 0 {
-		return out
-	}
-	var users []*models.User
-	models.EnsureDB().Where("uuid IN ?", uuids).Find(&users)
-	for _, value := range users {
-		name := value.Name
-		if name == "" {
-			name = value.Username
-		}
-		out[value.Uuid] = name
-	}
-	return out
+	return service.LoadUsersByUuids(uuids)
 }

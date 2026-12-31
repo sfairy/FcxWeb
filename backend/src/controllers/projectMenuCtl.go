@@ -5,7 +5,7 @@ package controllers
 import (
 	"encoding/json"
 
-	"ISMServer/models"
+	"ISMServer/service"
 )
 
 // readMenuCatalog 读取全局菜单目录（conf/MenuConfig.json，节点结构同 roleMenuNode）
@@ -63,7 +63,5 @@ func filterMenuNodesByWhitelist(nodes []interface{}, allowed map[string]bool) []
 
 // projectMenuEnabled 判断项目菜单配置是否启用
 func projectMenuEnabled(projectUuid string) bool {
-	var cfg models.ProjectMenuConfig
-	err := models.EnsureDB().Where("project_uuid = ?", projectUuid).First(&cfg).Error
-	return err == nil && cfg.Enabled
+	return service.ProjectMenuEnabled(projectUuid)
 }

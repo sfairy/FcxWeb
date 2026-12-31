@@ -453,7 +453,7 @@ import * as systemApi from "@/api/services/systemApi.js";
 import * as easyPlayer from "@/components/video/EasyPlayer.js";
 import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
 import hls2 from "hls.js";
-import IndexComponent from "@/views/deviceLibraryConfig.vue";
+import IndexComponent from "@/views/device/deviceLibraryConfig.vue";
 const computedValue = interopDefault(easyPlayer);
 const computedValue2 = hls2;
 var componentOptions = componentNormalizer.normalizeComponent({}, function () {

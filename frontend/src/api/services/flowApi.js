@@ -1,9 +1,9 @@
 // Recovered webpack module a069 from chunk-2d2073e8.
 // Extracted shared module a069
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
 import * as routes from "@/constants/routes";
 import * as request2 from "@/api/services/request";
 import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";

@@ -1,7 +1,7 @@
 // Recovered webpack module 569c from chunk-2d0c8aa1.
 // Extracted shared module 569c
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import typeofValue from "@babel/runtime/helpers/esm/typeof";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";

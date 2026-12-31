@@ -147,9 +147,9 @@ def build_file_map():
                                status="present" if os.path.exists(os.path.join(ROOT, target)) else "sync-required")
             elif rel.startswith("static/js/chunk-") and rel.endswith(".js.gz"):
                 rec.update(kind="frontend-chunk-evidence",
-                           target="frontend/analysis/deobf/" + stat_rel[3:-3],
+                           target="docs/analysis/chunks/deobf/" + stat_rel[3:-3],
                            evidence="original webpack chunk (decompressed analysis source)",
-                           status="present" if os.path.exists(os.path.join(ROOT, "frontend/analysis/deobf/" + stat_rel[3:-3])) else "missing")
+                           status="present" if os.path.exists(os.path.join(ROOT, "docs/analysis/chunks/deobf/" + stat_rel[3:-3])) else "missing")
             elif rel.startswith("static/css/chunk-"):
                 rec.update(kind="frontend-chunk-style-evidence",
                            target="frontend/src/styles/pages/" + css_archive_filename(stat_rel[len("css/"):]) if stat_rel.startswith("css/") else "frontend/src/views/** (inline <style>)",
@@ -329,7 +329,7 @@ def parse_router():
     text = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
     routes = []
     for line in text.splitlines():
-        m = re.search(r'\{\s*path:\s*"([^"]+)",\s*name:\s*"([^"]+)",\s*component:\s*\(\)\s*=>\s*import\("@/views/([^"]+)\.vue"\),\s*meta:\s*(\{.*\})\s*\}', line)
+        m = re.search(r'\{\s*path:\s*"([^"]+)",\s*name:\s*"([^"]+)",\s*component:\s*\(\)\s*=>\s*import\("@/views/([^"]+?)(?:\.vue)?"\),\s*meta:\s*(\{.*\})\s*\}', line)
         if not m:
             continue
         path, name, view, meta_raw = m.groups()
@@ -342,7 +342,8 @@ def parse_router():
 
 
 def view_name(view):
-    p = os.path.join(ROOT, "frontend/src/views", view + ".vue")
+    base = view[:-4] if view.endswith(".vue") else view
+    p = os.path.join(ROOT, "frontend/src/views", base + ".vue")
     if not os.path.exists(p):
         return None, None
     text = open(p, encoding="utf-8").read()

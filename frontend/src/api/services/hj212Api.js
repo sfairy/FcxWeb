@@ -1,7 +1,7 @@
 // Recovered webpack module 0e1f from chunk-4a15451e.
 // Extracted shared module 0e1f
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as routes from "@/constants/routes";
 import * as request2 from "@/api/services/request";
 function hj212ModelAdd2(value) {

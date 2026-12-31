@@ -2,8 +2,8 @@
 package controllers
 
 import (
-	"ISMServer/models"
 	"ISMServer/protocol/common"
+	"ISMServer/service"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -152,12 +152,7 @@ func setScriptRealtimeValue(node, value string) error {
 	if node == "" {
 		return fmt.Errorf("缺少数据节点")
 	}
-	var row map[string]interface{}
-	models.EnsureDB().Table("device_real_data").Where("uuid = ? OR muid = ? OR oid = ?", node, node, node).Take(&row)
-	dev := fmt.Sprint(row["device_uuid"])
-	if dev == "" || dev == "<nil>" {
-		dev = node
-	}
+	dev := service.ResolveRealDeviceUUID(node)
 	num, _ := strconv.ParseFloat(value, 64)
 	common.SetRealPoint(dev, node, value, num, common.QualityGood, time.Now(), true, 0)
 	common.CommitVersionedRealData()

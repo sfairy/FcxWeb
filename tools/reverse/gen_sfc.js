@@ -14,7 +14,7 @@ const t = require(path.resolve(__dirname, '../../frontend/node_modules/@babel/ty
 const { createRenderConverter: createLosslessConverter } = require('./render_to_template');
 
 const ROOT = path.resolve(__dirname, '../..');
-const DEOBF = path.join(ROOT, 'frontend/analysis/deobf');
+const DEOBF = path.join(ROOT, 'docs/analysis/chunks/deobf');
 const OUT_COMP = process.env.GEN_OUT_COMP || path.join(ROOT, 'frontend/src/components/recovered');
 const OUT_API = process.env.GEN_OUT_API || path.join(ROOT, 'frontend/src/api/deobf');
 const MANIFEST = process.env.GEN_MANIFEST || path.join(ROOT, 'docs/analysis/recovered-components.json');

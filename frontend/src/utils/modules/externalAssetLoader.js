@@ -1,8 +1,8 @@
 // Recovered webpack module 7fce from chunk-ba6231fc.
 // Extracted shared module 7fce
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
 var combinedText = "/".replace(/\/$/, "") + "/static/",
   luckysheetRecord = {
     luckysheet: {

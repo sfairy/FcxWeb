@@ -1,7 +1,7 @@
 // Recovered webpack module c2ec from chunk-ba6231fc.
 // Extracted shared module c2ec
-import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime";
-import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
+import * as regeneratorRuntime from "regenerator-runtime/runtime";
+import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import * as routes from "@/constants/routes";
 import * as request2 from "@/api/services/request";
 function getAlarmHistoryList2(value) {

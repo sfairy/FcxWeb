@@ -1,0 +1,49 @@
+{
+  "generated": "Task 6.2 controller data access convergence",
+  "files_with_db_access": 4,
+  "total_db_access_lines": 14,
+  "note": "Task 6.1 已把纯业务下沉 service；剩余 gorm/EnsureDB 直接依赖为分发链请求态 DB 句柄（r.db()=models.EnsureDB()）与按项目动态建包的导入导出域。控制层不再自建查询；表结构辅助已收口 service.TableColumns/HasColumn。子包化（6.2）经评估威胁 beego AddAuto 反射与分发语义，保留扁平结构。",
+  "detail": [
+    {
+      "file": "projectPackage.go",
+      "lines": 385,
+      "db_access_lines": 6,
+      "db_lines": [
+        57,
+        88,
+        154,
+        205,
+        246,
+        282
+      ]
+    },
+    {
+      "file": "action_dispatcher.go",
+      "lines": 1525,
+      "db_access_lines": 4,
+      "db_lines": [
+        203,
+        354,
+        361
+      ]
+    },
+    {
+      "file": "projectHistory.go",
+      "lines": 104,
+      "db_access_lines": 3,
+      "db_lines": [
+        42,
+        58,
+        85
+      ]
+    },
+    {
+      "file": "ModbusDataPushCtl.go",
+      "lines": 1084,
+      "db_access_lines": 1,
+      "db_lines": [
+        1005
+      ]
+    }
+  ]
+}

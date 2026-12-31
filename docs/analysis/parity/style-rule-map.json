@@ -8,12 +8,12 @@
   },
   {
    "source": "原项目/static/css/chunk-0056d488.5d2345e9.css",
-   "target": "frontend/src/views/opcuaModel.vue",
+   "target": "frontend/src/views/protocol/opcuaModel.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-0282ea8e.b4f3de6e.css",
-   "target": "frontend/src/views/hj212Add.vue",
+   "target": "frontend/src/views/protocol/hj212Add.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -28,52 +28,52 @@
   },
   {
    "source": "原项目/static/css/chunk-07743724.47209b48.css",
-   "target": "frontend/src/views/sl651ModelAdd.vue",
+   "target": "frontend/src/views/protocol/sl651ModelAdd.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-08048f9e.f14a4f30.css",
-   "target": "frontend/src/views/comliModelDetail.vue",
+   "target": "frontend/src/views/protocol/comliModelDetail.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-08618c7d.abae661e.css",
-   "target": "frontend/src/views/siemensS7Model.vue",
+   "target": "frontend/src/views/protocol/siemensS7Model.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-08638ec8.94599438.css",
-   "target": "frontend/src/views/systemData.vue",
+   "target": "frontend/src/views/system/systemData.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-0c748950.0dc142ab.css",
-   "target": "frontend/src/views/aiConfig.vue",
+   "target": "frontend/src/views/ai/aiConfig.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-0cd8bb5a.cbad1f59.css",
-   "target": "frontend/src/views/systemParams.vue",
+   "target": "frontend/src/views/system/systemParams.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-0cf8d0db.8f4da256.css",
-   "target": "frontend/src/views/maintenance.vue",
+   "target": "frontend/src/views/ops/maintenance.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-0f1374f1.a2978797.css",
-   "target": "frontend/src/views/systemData.vue",
+   "target": "frontend/src/views/system/systemData.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-0fd68811.b4f3de6e.css",
-   "target": "frontend/src/views/cjt188Model.vue",
+   "target": "frontend/src/views/protocol/cjt188Model.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-10f08b93.a5983148.css",
-   "target": "frontend/src/views/iec104TemplateData.vue",
+   "target": "frontend/src/views/device/iec104TemplateData.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -83,27 +83,27 @@
   },
   {
    "source": "原项目/static/css/chunk-147af5d8.51e492f7.css",
-   "target": "frontend/src/views/cjt188Model.vue",
+   "target": "frontend/src/views/protocol/cjt188Model.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-15063817.f9fdcf5a.css",
-   "target": "frontend/src/views/dataHistory.vue",
+   "target": "frontend/src/views/reporting/dataHistory.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-15da4430.a5983148.css",
-   "target": "frontend/src/views/bacnetNodeid.vue",
+   "target": "frontend/src/views/protocol/bacnetNodeid.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-16a38ca8.0c236fed.css",
-   "target": "frontend/src/views/sl651ModelData.vue",
+   "target": "frontend/src/views/protocol/sl651ModelData.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-16a6cfa0.d6592376.css",
-   "target": "frontend/src/views/cjt188ModelDetail.vue",
+   "target": "frontend/src/views/protocol/cjt188ModelDetail.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -113,32 +113,32 @@
   },
   {
    "source": "原项目/static/css/chunk-19ce8902.815009eb.css",
-   "target": "frontend/src/views/dataTemplate.vue",
+   "target": "frontend/src/views/device/dataTemplate.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-1a261b2e.5103cea4.css",
-   "target": "frontend/src/views/iec104ModelAdd.vue",
+   "target": "frontend/src/views/protocol/iec104ModelAdd.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-1a3d0350.f3a79bc4.css",
-   "target": "frontend/src/views/videoAlarms.vue",
+   "target": "frontend/src/views/video/videoAlarms.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-1c60adb0.1c4e49f3.css",
-   "target": "frontend/src/views/sl651ModelDetail.vue",
+   "target": "frontend/src/views/protocol/sl651ModelDetail.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-1ce8e6ca.766e67c2.css",
-   "target": "frontend/src/views/dataRecipe.vue",
+   "target": "frontend/src/views/device/dataRecipe.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-1d3a4fdc.10b0a9e6.css",
-   "target": "frontend/src/views/customReportDesigner.vue",
+   "target": "frontend/src/views/reporting/customReportDesigner.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -148,27 +148,27 @@
   },
   {
    "source": "原项目/static/css/chunk-20d25c45.eb469e24.css",
-   "target": "frontend/src/views/ismNetwork.vue",
+   "target": "frontend/src/views/protocol/ismNetwork.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-20ddf892.cf6fd44c.css",
-   "target": "frontend/src/views/userAdd.vue",
+   "target": "frontend/src/views/system/userAdd.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-21af628d.77da36cf.css",
-   "target": "frontend/src/views/comliModelData.vue",
+   "target": "frontend/src/views/protocol/comliModelData.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-21c45e5a.42969813.css",
-   "target": "frontend/src/views/diyReportTemplate.vue",
+   "target": "frontend/src/views/reporting/diyReportTemplate.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-21f27fea.6ca948f7.css",
-   "target": "frontend/src/views/aiGenerate.vue",
+   "target": "frontend/src/views/ai/aiGenerate.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -178,7 +178,7 @@
   },
   {
    "source": "原项目/static/css/chunk-247518ea.a5983148.css",
-   "target": "frontend/src/views/hj212Model.vue",
+   "target": "frontend/src/views/protocol/hj212Model.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -188,27 +188,27 @@
   },
   {
    "source": "原项目/static/css/chunk-265e6bd4.e85603ff.css",
-   "target": "frontend/src/views/historyManager.vue",
+   "target": "frontend/src/views/ops/historyManager.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-268c84ec.86bedbc6.css",
-   "target": "frontend/src/views/deviceCustomData.vue",
+   "target": "frontend/src/views/device/deviceCustomData.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-29cd85f2.ecfac0eb.css",
-   "target": "frontend/src/views/systemNetwork.vue",
+   "target": "frontend/src/views/system/systemNetwork.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-2a594189.a5983148.css",
-   "target": "frontend/src/views/iec61850Nodeid.vue",
+   "target": "frontend/src/views/protocol/iec61850Nodeid.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-2c16622c.e1cd65f8.css",
-   "target": "frontend/src/views/customReportPreview.vue",
+   "target": "frontend/src/views/reporting/customReportPreview.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -218,27 +218,27 @@
   },
   {
    "source": "原项目/static/css/chunk-2d946314.92569571.css",
-   "target": "frontend/src/views/pluginManager.vue",
+   "target": "frontend/src/views/ops/pluginManager.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-2d9e4e94.75cd0ba2.css",
-   "target": "frontend/src/views/sl651ModelAdd.vue",
+   "target": "frontend/src/views/protocol/sl651ModelAdd.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-2efa0fff.7c37a9b7.css",
-   "target": "frontend/src/views/flowManager.vue",
+   "target": "frontend/src/views/ops/flowManager.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-2f1178a7.b4f3de6e.css",
-   "target": "frontend/src/views/snmpModel.vue",
+   "target": "frontend/src/views/protocol/snmpModel.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-2fae5662.a5983148.css",
-   "target": "frontend/src/views/dlt645ModelData.vue",
+   "target": "frontend/src/views/protocol/dlt645ModelData.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -248,32 +248,32 @@
   },
   {
    "source": "原项目/static/css/chunk-33fdb863.892f0fb4.css",
-   "target": "frontend/src/views/dataHistoryReport.vue",
+   "target": "frontend/src/views/reporting/dataHistoryReport.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-363712c6.ecbfb14e.css",
-   "target": "frontend/src/views/virtualDevice.vue",
+   "target": "frontend/src/views/device/virtualDevice.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-399678a0.ce0e418c.css",
-   "target": "frontend/src/views/gb28181Device.vue",
+   "target": "frontend/src/views/device/gb28181Device.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-39bd376d.ec9f9ffa.css",
-   "target": "frontend/src/views/dlt645Model.vue",
+   "target": "frontend/src/views/protocol/dlt645Model.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-3b168c95.cc64de27.css",
-   "target": "frontend/src/views/mqttDetail.vue",
+   "target": "frontend/src/views/protocol/mqttDetail.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-3d171b74.bef85442.css",
-   "target": "frontend/src/views/ethernetIpModelAdd.vue",
+   "target": "frontend/src/views/protocol/ethernetIpModelAdd.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -288,17 +288,17 @@
   },
   {
    "source": "原项目/static/css/chunk-459c19b3.32194cdb.css",
-   "target": "frontend/src/views/accessToken.vue",
+   "target": "frontend/src/views/auth/accessToken.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-45eff2f4.b4f3de6e.css",
-   "target": "frontend/src/views/opcuaModel.vue",
+   "target": "frontend/src/views/protocol/opcuaModel.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-4647540c.fc8ac6b9.css",
-   "target": "frontend/src/views/aiGenerate.vue",
+   "target": "frontend/src/views/reporting/database.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -308,12 +308,12 @@
   },
   {
    "source": "原项目/static/css/chunk-46e92a8e.4ccee160.css",
-   "target": "frontend/src/views/dataHistoryReport.vue",
+   "target": "frontend/src/views/reporting/dataHistoryReport.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-48dc2045.8216f395.css",
-   "target": "frontend/src/views/sqlReportTemplate.vue",
+   "target": "frontend/src/views/reporting/sqlReportTemplate.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -323,17 +323,17 @@
   },
   {
    "source": "原项目/static/css/chunk-49ea1512.43e6131b.css",
-   "target": "frontend/src/views/hj212Detail.vue",
+   "target": "frontend/src/views/protocol/hj212Detail.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-4a0d9eb2.34c9cd5f.css",
-   "target": "frontend/src/views/alarmHistory.vue",
+   "target": "frontend/src/views/ops/alarmHistory.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-4a15451e.8e24e5e9.css",
-   "target": "frontend/src/views/hj212Add.vue",
+   "target": "frontend/src/views/protocol/hj212Add.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -343,67 +343,67 @@
   },
   {
    "source": "原项目/static/css/chunk-4b40e5c7.ab0b75f5.css",
-   "target": "frontend/src/views/ethernetIpModelData.vue",
+   "target": "frontend/src/views/protocol/ethernetIpModelData.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-4b4cd997.a5983148.css",
-   "target": "frontend/src/views/modbusDataTemplate.vue",
+   "target": "frontend/src/views/device/modbusDataTemplate.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-4b676efd.d833b8d5.css",
-   "target": "frontend/src/views/videoList.vue",
+   "target": "frontend/src/views/video/videoList.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-4d69e510.782dfd05.css",
-   "target": "frontend/src/views/alarmTipsSetting.vue",
+   "target": "frontend/src/views/ops/alarmTipsSetting.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-4f23a5e4.da2f691e.css",
-   "target": "frontend/src/views/aboutSystem.vue",
+   "target": "frontend/src/views/system/aboutSystem.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-4f8e5e61.6e1b98f2.css",
-   "target": "frontend/src/views/userManager.vue",
+   "target": "frontend/src/views/system/userManager.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-4ff7b317.b6007842.css",
-   "target": "frontend/src/views/help.vue",
+   "target": "frontend/src/views/system/help.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-50c1d684.e18a6357.css",
-   "target": "frontend/src/views/simS7Add.vue",
+   "target": "frontend/src/views/protocol/simS7Add.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-51b25308.d2aa2830.css",
-   "target": "frontend/src/views/error403.vue",
+   "target": "frontend/src/views/ops/error403.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-526c571c.4215bbf3.css",
-   "target": "frontend/src/views/modbusModel.vue",
+   "target": "frontend/src/views/protocol/modbusModel.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-527e4031.0383116f.css",
-   "target": "frontend/src/views/videoScreen.vue",
+   "target": "frontend/src/views/video/videoScreen.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-529d74c6.1ed15d12.css",
-   "target": "frontend/src/views/digitalTwin.vue",
+   "target": "frontend/src/views/device/digitalTwin.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-52d7c5de.46b7ddcd.css",
-   "target": "frontend/src/views/comliModelAdd.vue",
+   "target": "frontend/src/views/protocol/comliModelAdd.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -413,17 +413,17 @@
   },
   {
    "source": "原项目/static/css/chunk-5649a8d4.4ba3eab7.css",
-   "target": "frontend/src/views/snmpModel.vue",
+   "target": "frontend/src/views/protocol/snmpModel.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-564ed563.b4f3de6e.css",
-   "target": "frontend/src/views/iec61850Add.vue",
+   "target": "frontend/src/views/protocol/iec61850Add.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-57afff20.1fedd773.css",
-   "target": "frontend/src/views/login.vue",
+   "target": "frontend/src/views/auth/login.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -433,7 +433,7 @@
   },
   {
    "source": "原项目/static/css/chunk-59a81916.99f0eb9d.css",
-   "target": "frontend/src/views/videoAnalysis.vue",
+   "target": "frontend/src/views/video/videoAnalysis.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -443,27 +443,27 @@
   },
   {
    "source": "原项目/static/css/chunk-5a871558.b87e11ba.css",
-   "target": "frontend/src/views/redundancy.vue",
+   "target": "frontend/src/views/ops/redundancy.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-5b3be599.a5983148.css",
-   "target": "frontend/src/views/virtualDevice.vue",
+   "target": "frontend/src/views/device/virtualDevice.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-5df0c647.ecbfb14e.css",
-   "target": "frontend/src/views/restfulModel.vue",
+   "target": "frontend/src/views/device/restfulModel.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-5ec96e96.a5983148.css",
-   "target": "frontend/src/views/restfulModel.vue",
+   "target": "frontend/src/views/device/restfulModel.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-5f0fdb1b.858b1459.css",
-   "target": "frontend/src/views/account.vue",
+   "target": "frontend/src/views/system/account.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -473,37 +473,37 @@
   },
   {
    "source": "原项目/static/css/chunk-6072226e.cdc75d4f.css",
-   "target": "frontend/src/views/userDisplayModelList.vue",
+   "target": "frontend/src/views/device/userDisplayModelList.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-61158677.c9d6cdbc.css",
-   "target": "frontend/src/views/gb28181Server.vue",
+   "target": "frontend/src/views/protocol/gb28181Server.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-66e92962.2407c32b.css",
-   "target": "frontend/src/views/iec61850Add.vue",
+   "target": "frontend/src/views/protocol/iec61850Add.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-680d6813.b4f3de6e.css",
-   "target": "frontend/src/views/mqttAdd.vue",
+   "target": "frontend/src/views/protocol/mqttAdd.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-6a3298eb.b230c2da.css",
-   "target": "frontend/src/views/runtimeJournal.vue",
+   "target": "frontend/src/views/ops/runtimeJournal.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-6acfd16a.4d5f7ef5.css",
-   "target": "frontend/src/views/alarmStrategy.vue",
+   "target": "frontend/src/views/ops/alarmStrategy.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-6b2ec940.cf866157.css",
-   "target": "frontend/src/views/dashboard.vue",
+   "target": "frontend/src/views/video/videoAnalysis.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -513,7 +513,7 @@
   },
   {
    "source": "原项目/static/css/chunk-6cefdac7.fcc7611c.css",
-   "target": "frontend/src/views/snmpDetail.vue",
+   "target": "frontend/src/views/protocol/snmpDetail.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -523,12 +523,12 @@
   },
   {
    "source": "原项目/static/css/chunk-6f18a6cb.b4f3de6e.css",
-   "target": "frontend/src/views/siemensS7Model.vue",
+   "target": "frontend/src/views/protocol/siemensS7Model.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-711dd816.f02d4771.css",
-   "target": "frontend/src/views/bacnetDetail.vue",
+   "target": "frontend/src/views/protocol/bacnetDetail.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -538,12 +538,12 @@
   },
   {
    "source": "原项目/static/css/chunk-775e92b5.8b75f69d.css",
-   "target": "frontend/src/views/systemAuth.vue",
+   "target": "frontend/src/views/auth/systemAuth.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-79d1e12c.9315fac3.css",
-   "target": "frontend/src/views/opcuaDetail.vue",
+   "target": "frontend/src/views/protocol/opcuaDetail.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -553,52 +553,52 @@
   },
   {
    "source": "原项目/static/css/chunk-7ba2c7b0.a0aba7a5.css",
-   "target": "frontend/src/views/database.vue",
+   "target": "frontend/src/views/reporting/database.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-7eb3b37b.e8bf6cdc.css",
-   "target": "frontend/src/views/ethernetIpModelAdd.vue",
+   "target": "frontend/src/views/protocol/ethernetIpModelAdd.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-85a4d0fe.c2d8771e.css",
-   "target": "frontend/src/views/finsModel.vue",
+   "target": "frontend/src/views/protocol/finsModel.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-8d2a6c4c.5034b6d6.css",
-   "target": "frontend/src/views/iec104ModelDetail.vue",
+   "target": "frontend/src/views/protocol/iec104ModelDetail.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-90d7de00.a5983148.css",
-   "target": "frontend/src/views/opcuaNodeid.vue",
+   "target": "frontend/src/views/protocol/opcuaNodeid.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-939d2f42.548c39e6.css",
-   "target": "frontend/src/views/iec104DataTemplate.vue",
+   "target": "frontend/src/views/device/iec104DataTemplate.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-9688f356.b4f3de6e.css",
-   "target": "frontend/src/views/iec104ModelAdd.vue",
+   "target": "frontend/src/views/protocol/iec104ModelAdd.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-96e306ba.a5983148.css",
-   "target": "frontend/src/views/cjt188ModelData.vue",
+   "target": "frontend/src/views/protocol/cjt188ModelData.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-9d01ef58.8aa15f67.css",
-   "target": "frontend/src/views/iec61850Detail.vue",
+   "target": "frontend/src/views/protocol/iec61850Detail.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-a077461a.b4f3de6e.css",
-   "target": "frontend/src/views/dlt645Model.vue",
+   "target": "frontend/src/views/protocol/dlt645Model.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -613,7 +613,7 @@
   },
   {
    "source": "原项目/static/css/chunk-a7235d20.d740ea3d.css",
-   "target": "frontend/src/views/dlt645ModelDetail.vue",
+   "target": "frontend/src/views/protocol/dlt645ModelDetail.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -623,67 +623,67 @@
   },
   {
    "source": "原项目/static/css/chunk-ae9c44ec.a292f10d.css",
-   "target": "frontend/src/views/ethernetIpModelDetail.vue",
+   "target": "frontend/src/views/protocol/ethernetIpModelDetail.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-aee4c028.69217ad3.css",
-   "target": "frontend/src/views/comliModelAdd.vue",
+   "target": "frontend/src/views/protocol/comliModelAdd.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-aee62f38.5eeea210.css",
-   "target": "frontend/src/views/finsModelData.vue",
+   "target": "frontend/src/views/protocol/finsModelData.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-bb19547e.8c5d149c.css",
-   "target": "frontend/src/views/dataInterface.vue",
+   "target": "frontend/src/views/protocol/dataInterface.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-bc524b0c.b4f3de6e.css",
-   "target": "frontend/src/views/bacnetAdd.vue",
+   "target": "frontend/src/views/protocol/bacnetAdd.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-c5df8dae.4f4e4888.css",
-   "target": "frontend/src/views/finsModelDetail.vue",
+   "target": "frontend/src/views/protocol/finsModelDetail.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-cbfe987c.a5983148.css",
-   "target": "frontend/src/views/s7DataList.vue",
+   "target": "frontend/src/views/protocol/s7DataList.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-cc2f2818.1142f52a.css",
-   "target": "frontend/src/views/menuManager.vue",
+   "target": "frontend/src/views/system/menuManager.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-d1f5f36c.4f036af4.css",
-   "target": "frontend/src/views/finsModel.vue",
+   "target": "frontend/src/views/protocol/finsModel.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-d230a7cc.f9ee0f68.css",
-   "target": "frontend/src/views/modbusDetail.vue",
+   "target": "frontend/src/views/protocol/modbusDetail.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-df2dd9fc.ac9deb9a.css",
-   "target": "frontend/src/views/operationJournal.vue",
+   "target": "frontend/src/views/ops/operationJournal.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-e30b6dbe.257bba4e.css",
-   "target": "frontend/src/views/project.vue",
+   "target": "frontend/src/views/system/project.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-e7c80df0.040c2b46.css",
-   "target": "frontend/src/views/modbusAdd.vue",
+   "target": "frontend/src/views/protocol/modbusAdd.vue",
    "status": "inline-source-extracted"
   },
   {
@@ -693,42 +693,42 @@
   },
   {
    "source": "原项目/static/css/chunk-e95054a0.82af8177.css",
-   "target": "frontend/src/views/modelTrigger.vue",
+   "target": "frontend/src/views/ops/modelTrigger.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-ea9124b2.14811766.css",
-   "target": "frontend/src/views/bacnetAdd.vue",
+   "target": "frontend/src/views/protocol/bacnetAdd.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-ecd906dc.b4f3de6e.css",
-   "target": "frontend/src/views/modbusModel.vue",
+   "target": "frontend/src/views/protocol/modbusModel.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-ecf3f2d0.c87b8115.css",
-   "target": "frontend/src/views/taskPlan.vue",
+   "target": "frontend/src/views/ops/taskPlan.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-f30b4c2c.ce760750.css",
-   "target": "frontend/src/views/customReportPreview.vue",
+   "target": "frontend/src/views/reporting/customReportPreview.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-f5ca547c.08681977.css",
-   "target": "frontend/src/views/modbusDataTemplate.vue",
+   "target": "frontend/src/views/device/modbusDataTemplate.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-fbabfecc.7bb7460a.css",
-   "target": "frontend/src/views/mqttAdd.vue",
+   "target": "frontend/src/views/protocol/mqttAdd.vue",
    "status": "inline-source-extracted"
   },
   {
    "source": "原项目/static/css/chunk-fed404d8.a5983148.css",
-   "target": "frontend/src/views/mqttNodeid.vue",
+   "target": "frontend/src/views/protocol/mqttNodeid.vue",
    "status": "inline-source-extracted"
   },
   {
