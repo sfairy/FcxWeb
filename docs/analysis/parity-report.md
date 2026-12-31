@@ -22,7 +22,7 @@
 
 - 入口壳 `frontend/src/main.js`、全局路由、165 条路由与权限守卫：`routes.spec` 契约对齐。
 - 163 个组件模板 AST 校验：`tools/reverse/verify_template_parity.js` 通过（163/163）。
-- 语义化样式：`frontend/src/styles/app.css`（29,068 行）、`vendor.css`（14,479 行）、`pages/` 148 个未压缩页面样式与 `chunks/` 语义化拆分；`verify_css_parity.py --gate` 148/148 文件 0 drift / 0 unmapped。
+- 语义化样式：`frontend/src/styles/app.css`、`vendor.css`、`pages/` 下 7 个未压缩孤立 chunk 样式归档（语义化命名）；148 个基线 CSS 文件规则级映射为 138 个已内联还原至对应 SFC `<style>` + 7 个归档至 `pages/` + 3 个全局（`app.css`/`vendor.css`/`theme-colors.css`）；`verify_css_parity.py --gate` 148/148 文件 0 drift / 0 unmapped。
 - 业务模块还原：
   - 流程、报表/Univer、视频、AI、权限、运维、配方、报警等 678 个业务模块注册定义（`node frontend/scripts/check-quality.js` 通过）。
   - `excelExportUtils.js` 使用 `xlsx` + `file-saver` 完成真实 Excel 导出。
@@ -75,3 +75,10 @@
   - `component-module-map.json`：`unresolvedModules = []`；原 7 个 external module 已记录处置（`@univerjs/presets`、`@univerjs/preset-sheets-core`、zh-CN locale、`vue`，以及无导出副作用的混淆占位/不可达 lazy chunk 直通模块），见 `externalResolutions`。
   - `component-module-map.json` / `route-component-map.json` / `template-parity.json` / `style-rule-map.json`：路由 165/165 无未解析项，模板 AST 163/163 通过，CSS 148/148 规则级 0 drift。
   - 后端 `backend-symbol-gap.json`：10,231 符号、132 个 gap 符号与 37 个真实缺口全部有实现位置；历史 `commentOnly` 项 31/31 已定位到当前 Go 声明并标记 `resolved`。
+
+## 7. 验收边界（如实口径）
+
+- 运行态对照的实际覆盖范围：511 条路径无 token 的 GET/POST（共 1,022 次）状态码 + `Content-Type` 扫描差异为 0；带 token 的 133 条路由状态重放差异为 0；带 token 的 207 条 GET 内容探针中 204 条字节一致、3 条仅 JSON key 顺序差异（解析后相等）。
+- 未逐字节对拍的部分：为避免修改隔离原程序实例数据，未对会写库的 POST/PUT 变更接口执行实时写操作对拍；登录成功路径因管理员明文密码未知未实时触发（静态契约字段已对齐）。
+- 环境限制项：Linux+CGO 生产构建校验依赖 `/tmp/golinux` 工具链与 Docker `debian:bookworm-slim`，未在本次 macOS 会话执行；真实摄像头 RTMP/GB28181 流、GPU/ONNX 推理与硬件编码器未联机跑通，仅完成编译/接线/单测级验证。
+- 本次最终复验：`npm run build` 通过（`dist/frontend` 已重新生成）；`backend/tools/verify_gates.sh` 7/7 通过。
