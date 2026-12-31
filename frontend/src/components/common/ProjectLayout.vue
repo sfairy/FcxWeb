@@ -18,15 +18,15 @@
 
 <script>import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as headerAvatar from "@/utils/modules/headerAvatar.js";
-import * as iMenu from "@/utils/modules/iMenu.js";
+import * as headerAvatar from "@/utils/modules/HeaderAvatar";
+import * as iMenu from "@/utils/modules/IMenu";
 import * as vuexHelpers from "vuex";
-import * as dateFormat from "@/utils/modules/dateFormat.js";
-import * as i18nMessageUtils from "@/utils/modules/i18nMessageUtils.js";
-import * as alarmCardAggregator from "@/utils/modules/alarmCardAggregator.js";
-import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
-import * as pageFooter from "@/utils/modules/pageFooter.js";
-import i18nModule from "@/locales";
+import * as dateFormat from "@/utils/modules/DateFormat";
+import * as i18nMessageUtils from "@/utils/modules/I18nMessageUtils";
+import * as alarmCardAggregator from "@/utils/modules/AlarmCardAggregator";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
+import * as pageFooter from "@/utils/modules/PageFooter";
+import i18nModule from "@/locales/Index";
 var componentOptions = {
     name: "ProjectHeader",
     components: {
@@ -43,60 +43,60 @@ var componentOptions = {
     created: function () {
       var componentInstance = this,
         $createElementValue = this.$createElement,
-        componentInstance2 = this;
+        componentInstanceSecondary = this;
       this._alarmCardAggregator = new alarmCardAggregator.AlarmCardAggregator(this.$notification);
       this.$EventBus.$off("RealAlarm");
       this.$EventBus.$on("RealAlarm", function (itemValue) {
         var localValue = itemValue,
           textValue = "",
-          textValue2 = "",
-          textValue3 = "",
-          textValue4 = "",
-          formatDateTimeValue2 = componentInstance2.formatDateTime(localValue.HappenTime);
+          textValueSecondary = "",
+          textValueTertiary = "",
+          textValueQuaternary = "",
+          formatDateTimeValue = componentInstanceSecondary.formatDateTime(localValue.HappenTime);
         if ("1" == localValue.Value) {
-          textValue = componentInstance2.$t("monitor.Notification.MessageAlarmTitle");
-          var formatLocalizedMessageValue = i18nMessageUtils.formatLocalizedMessage(localValue.AlarmMessage, componentInstance2.$i18n.locale);
-          textValue2 = formatLocalizedMessageValue === localValue.AlarmMessage ? componentInstance.$t(localValue.AlarmMessage) : formatLocalizedMessageValue;
-          textValue4 = componentInstance2.$t("alarm.Speech.tips");
+          textValue = componentInstanceSecondary.$t("monitor.Notification.MessageAlarmTitle");
+          var formatLocalizedMessageValue = i18nMessageUtils.formatLocalizedMessage(localValue.AlarmMessage, componentInstanceSecondary.$i18n.locale);
+          textValueSecondary = formatLocalizedMessageValue === localValue.AlarmMessage ? componentInstance.$t(localValue.AlarmMessage) : formatLocalizedMessageValue;
+          textValueQuaternary = componentInstanceSecondary.$t("alarm.Speech.tips");
         } else {
-          textValue = componentInstance2.$t("monitor.Notification.MessageClearAlarmTitle");
-          var formatLocalizedMessageValue2 = i18nMessageUtils.formatLocalizedMessage(localValue.AlarmClearMessage, componentInstance2.$i18n.locale);
-          textValue2 = formatLocalizedMessageValue2 === localValue.AlarmClearMessage ? componentInstance.$t(localValue.AlarmClearMessage) : formatLocalizedMessageValue2;
+          textValue = componentInstanceSecondary.$t("monitor.Notification.MessageClearAlarmTitle");
+          var formatLocalizedMessageValueSecondary = i18nMessageUtils.formatLocalizedMessage(localValue.AlarmClearMessage, componentInstanceSecondary.$i18n.locale);
+          textValueSecondary = formatLocalizedMessageValueSecondary === localValue.AlarmClearMessage ? componentInstance.$t(localValue.AlarmClearMessage) : formatLocalizedMessageValueSecondary;
         }
-        "videoConnectStatusAlarm" == localValue.DataUuid && (localValue.AlarmLevel = 3, localValue.DataName = componentInstance2.$t("monitor.Notification.public.videoDataName"), textValue2 = "1" == localValue.Value ? componentInstance2.$t("monitor.Notification.public.videoOffline") : componentInstance2.$t("monitor.Notification.public.videoOnline"));
-        var translateLocalizedMessageValue = i18nMessageUtils.translateLocalizedMessage(componentInstance2.$t(localValue.DataName), componentInstance2.$i18n.locale);
-        localValue.AlarmLevel == 0 ? textValue3 = componentInstance2.$t("dataModel.alarm.Tips") : localValue.AlarmLevel == 1 ? textValue3 = componentInstance2.$t("dataModel.alarm.Minor") : localValue.AlarmLevel == 2 ? textValue3 = componentInstance2.$t("dataModel.alarm.Importance") : localValue.AlarmLevel == 3 ? textValue3 = componentInstance2.$t("dataModel.alarm.Urgency") : localValue.AlarmLevel == 4 && (textValue3 = componentInstance2.$t("dataModel.alarm.Deadly"));
-        textValue4 += componentInstance2.$t("monitor.Notification.DeviceTitle");
-        textValue4 += componentInstance2.$t(localValue.DeviceName);
-        textValue4 += componentInstance2.$t("monitor.Notification.DataTitle");
-        textValue4 += translateLocalizedMessageValue;
-        textValue4 += componentInstance2.$t("dataModel.AlarmLevel");
-        textValue4 += textValue3;
-        textValue4 += componentInstance2.$t("monitor.Notification.HappenTime");
-        textValue4 += formatDateTimeValue2;
-        textValue4 += componentInstance2.$t("monitor.Notification.Message");
-        textValue4 += textValue2;
+        "videoConnectStatusAlarm" == localValue.DataUuid && (localValue.AlarmLevel = 3, localValue.DataName = componentInstanceSecondary.$t("monitor.Notification.public.videoDataName"), textValueSecondary = "1" == localValue.Value ? componentInstanceSecondary.$t("monitor.Notification.public.videoOffline") : componentInstanceSecondary.$t("monitor.Notification.public.videoOnline"));
+        var translateLocalizedMessageValue = i18nMessageUtils.translateLocalizedMessage(componentInstanceSecondary.$t(localValue.DataName), componentInstanceSecondary.$i18n.locale);
+        localValue.AlarmLevel == 0 ? textValueTertiary = componentInstanceSecondary.$t("dataModel.alarm.Tips") : localValue.AlarmLevel == 1 ? textValueTertiary = componentInstanceSecondary.$t("dataModel.alarm.Minor") : localValue.AlarmLevel == 2 ? textValueTertiary = componentInstanceSecondary.$t("dataModel.alarm.Importance") : localValue.AlarmLevel == 3 ? textValueTertiary = componentInstanceSecondary.$t("dataModel.alarm.Urgency") : localValue.AlarmLevel == 4 && (textValueTertiary = componentInstanceSecondary.$t("dataModel.alarm.Deadly"));
+        textValueQuaternary += componentInstanceSecondary.$t("monitor.Notification.DeviceTitle");
+        textValueQuaternary += componentInstanceSecondary.$t(localValue.DeviceName);
+        textValueQuaternary += componentInstanceSecondary.$t("monitor.Notification.DataTitle");
+        textValueQuaternary += translateLocalizedMessageValue;
+        textValueQuaternary += componentInstanceSecondary.$t("dataModel.AlarmLevel");
+        textValueQuaternary += textValueTertiary;
+        textValueQuaternary += componentInstanceSecondary.$t("monitor.Notification.HappenTime");
+        textValueQuaternary += formatDateTimeValue;
+        textValueQuaternary += componentInstanceSecondary.$t("monitor.Notification.Message");
+        textValueQuaternary += textValueSecondary;
         var cachedValue = localStorage.getItem("AlarmWindow");
         if ("null" == cachedValue || null == cachedValue || "" == cachedValue ? ((cachedValue = {}).enable = true, cachedValue.isClose = true) : cachedValue = JSON.parse(cachedValue), cachedValue.enable) {
           var flagValue = false;
-          void 0 !== cachedValue.Level ? (flagValue = cachedValue.Level.find(function (item) {
-            return item == localValue.AlarmLevel;
+          void 0 !== cachedValue.Level ? (flagValue = cachedValue.Level.find(function (entryItem) {
+            return entryItem == localValue.AlarmLevel;
           }), cachedValue.Level.length == 0 && (flagValue = true)) : flagValue = true;
-          flagValue && (componentInstance2._alarmCardAggregator.push({
-            groupKey: [textValue, translateLocalizedMessageValue, textValue3, textValue2].join("|"),
+          flagValue && (componentInstanceSecondary._alarmCardAggregator.push({
+            groupKey: [textValue, translateLocalizedMessageValue, textValueTertiary, textValueSecondary].join("|"),
             messageTitle: textValue,
             record: {
-              deviceName: componentInstance2.$t(localValue.DeviceName),
-              happenTime: formatDateTimeValue2
+              deviceName: componentInstanceSecondary.$t(localValue.DeviceName),
+              happenTime: formatDateTimeValue
             },
             resetMs: cachedValue.isClose ? 5000 : 0,
             labels: {
-              mergedPrefix: componentInstance2.$t("monitor.Notification.AggregateMerged"),
-              mergedSuffix: componentInstance2.$t("monitor.Notification.AggregateMergedSuffix"),
-              viewAll: componentInstance2.$t("monitor.Notification.AggregateViewAll")
+              mergedPrefix: componentInstanceSecondary.$t("monitor.Notification.AggregateMerged"),
+              mergedSuffix: componentInstanceSecondary.$t("monitor.Notification.AggregateMergedSuffix"),
+              viewAll: componentInstanceSecondary.$t("monitor.Notification.AggregateViewAll")
             },
             onOpenDetail: function () {
-              componentInstance2.$router.push({
+              componentInstanceSecondary.$router.push({
                 name: "实时告警"
               }).catch(function () {});
             },
@@ -104,15 +104,15 @@ var componentOptions = {
               message: $createElementValue("span", [textValue]),
               description: $createElementValue("div", [$createElementValue("span", {
                 style: "font-size: 14px;font-weight: bold;"
-              }, [componentInstance2.$t("monitor.Notification.DeviceTitle"), ":"]), $createElementValue("span", [componentInstance2.$t(localValue.DeviceName)]), $createElementValue("br"), $createElementValue("span", {
+              }, [componentInstanceSecondary.$t("monitor.Notification.DeviceTitle"), ":"]), $createElementValue("span", [componentInstanceSecondary.$t(localValue.DeviceName)]), $createElementValue("br"), $createElementValue("span", {
                 style: "font-size: 14px;font-weight: bold;"
-              }, [componentInstance2.$t("monitor.Notification.DataTitle"), ":"]), $createElementValue("span", [translateLocalizedMessageValue]), $createElementValue("br"), $createElementValue("span", {
+              }, [componentInstanceSecondary.$t("monitor.Notification.DataTitle"), ":"]), $createElementValue("span", [translateLocalizedMessageValue]), $createElementValue("br"), $createElementValue("span", {
                 style: "font-size: 14px;font-weight: bold;"
-              }, [componentInstance2.$t("dataModel.AlarmLevel"), ":"]), $createElementValue("span", [textValue3]), $createElementValue("br"), $createElementValue("span", {
+              }, [componentInstanceSecondary.$t("dataModel.AlarmLevel"), ":"]), $createElementValue("span", [textValueTertiary]), $createElementValue("br"), $createElementValue("span", {
                 style: "font-size: 14px;font-weight: bold;"
-              }, [componentInstance2.$t("monitor.Notification.HappenTime"), ":"]), $createElementValue("span", [formatDateTimeValue2]), $createElementValue("br"), $createElementValue("span", {
+              }, [componentInstanceSecondary.$t("monitor.Notification.HappenTime"), ":"]), $createElementValue("span", [formatDateTimeValue]), $createElementValue("br"), $createElementValue("span", {
                 style: "font-size: 14px;font-weight: bold;"
-              }, [componentInstance2.$t("monitor.Notification.Message"), ":"]), $createElementValue("span", [textValue2]), $createElementValue("br")]),
+              }, [componentInstanceSecondary.$t("monitor.Notification.Message"), ":"]), $createElementValue("span", [textValueSecondary]), $createElementValue("br")]),
               class: "fancy-notification",
               placement: "bottomRight",
               duration: cachedValue.isClose ? 5 : null,
@@ -133,21 +133,21 @@ var componentOptions = {
                 padding: "10px 5px"
               }
             }
-          }), componentInstance2.alarmSoundSpeech().start({
+          }), componentInstanceSecondary.alarmSoundSpeech().start({
             container: "#sppekContent",
-            Lang: componentInstance2.$i18n.locale,
+            Lang: componentInstanceSecondary.$i18n.locale,
             rate: 1
-          }, textValue4));
+          }, textValueQuaternary));
         }
       });
       this.$EventBus.$off("PlayVoice");
       this.$EventBus.$on("PlayVoice", function (currentValue) {
-        var localValue2 = currentValue;
-        componentInstance2.alarmSoundSpeech().start({
+        var currentValueSecondary = currentValue;
+        componentInstanceSecondary.alarmSoundSpeech().start({
           container: "#sppekContent",
-          Lang: componentInstance2.$i18n.locale,
+          Lang: componentInstanceSecondary.$i18n.locale,
           rate: 1
-        }, localValue2.VoiceString);
+        }, currentValueSecondary.VoiceString);
       });
     },
     computed: extendsHelper(extendsHelper({}, vuexHelpers.mapState("setting", ["langList", "theme", "isMobile", "layout", "systemName", "lang", "pageWidth"])), {}, {
@@ -158,9 +158,9 @@ var componentOptions = {
         return this.$store.state.setting.SystemLogo;
       },
       langAlias: function () {
-        var componentInstance3 = this;
-        return this.langList.find(function (item2) {
-          return item2.key == componentInstance3.lang;
+        var componentInstanceTertiary = this;
+        return this.langList.find(function (entryItemSecondary) {
+          return entryItemSecondary.key == componentInstanceTertiary.lang;
         }).alias;
       },
       menuWidth: function () {
@@ -186,45 +186,45 @@ var componentOptions = {
       this.$notification.destroy();
     }
   },
-  componentOptions2 = componentNormalizer.normalizeComponent(componentOptions, function () {
-    var componentInstance4 = this,
-      cValue = componentInstance4._self._c;
+  componentOptionsSecondary = componentNormalizer.normalizeComponent(componentOptions, function () {
+    var componentInstanceQuaternary = this,
+      cValue = componentInstanceQuaternary._self._c;
     return cValue("a-layout-header", {
-      class: [componentInstance4.headerTheme, "admin-header"]
+      class: [componentInstanceQuaternary.headerTheme, "admin-header"]
     }, [cValue("div", {
-      class: ["admin-header-wide", componentInstance4.layout, componentInstance4.pageWidth],
+      class: ["admin-header-wide", componentInstanceQuaternary.layout, componentInstanceQuaternary.pageWidth],
       staticStyle: {
         position: "relative"
       }
     }, [cValue("router-link", {
-      class: ["logo", componentInstance4.isMobile ? null : "pc", componentInstance4.headerTheme],
+      class: ["logo", componentInstanceQuaternary.isMobile ? null : "pc", componentInstanceQuaternary.headerTheme],
       attrs: {
         to: "/Project"
       }
     }, [cValue("img", {
       attrs: {
         width: "32",
-        src: componentInstance4.systemLogo
+        src: componentInstanceQuaternary.systemLogo
       }
-    }), cValue("h1", [componentInstance4._v(componentInstance4._s(componentInstance4.systemName))])]), componentInstance4.isMobile ? cValue("a-divider", {
+    }), cValue("h1", [componentInstanceQuaternary._v(componentInstanceQuaternary._s(componentInstanceQuaternary.systemName))])]), componentInstanceQuaternary.isMobile ? cValue("a-divider", {
       attrs: {
         type: "vertical"
       }
-    }) : componentInstance4._e(), "side" === componentInstance4.layout || componentInstance4.isMobile ? componentInstance4._e() : cValue("div", {
+    }) : componentInstanceQuaternary._e(), "side" === componentInstanceQuaternary.layout || componentInstanceQuaternary.isMobile ? componentInstanceQuaternary._e() : cValue("div", {
       staticClass: "admin-header-menu",
-      style: "width: ".concat(componentInstance4.menuWidth, ";")
+      style: "width: ".concat(componentInstanceQuaternary.menuWidth, ";")
     }, [cValue("i-menu", {
       staticClass: "head-menu",
       attrs: {
-        theme: componentInstance4.headerTheme,
+        theme: componentInstanceQuaternary.headerTheme,
         mode: "horizontal",
-        options: componentInstance4.menuData
+        options: componentInstanceQuaternary.menuData
       },
       on: {
-        select: componentInstance4.onSelect
+        select: componentInstanceQuaternary.onSelect
       }
     })], 1), cValue("div", {
-      class: ["admin-header-right", componentInstance4.headerTheme]
+      class: ["admin-header-right", componentInstanceQuaternary.headerTheme]
     }, [cValue("header-avatar", {
       staticClass: "header-item"
     }), cValue("a-dropdown", {
@@ -233,28 +233,28 @@ var componentOptions = {
       attrs: {
         type: "global"
       }
-    }), componentInstance4._v(" " + componentInstance4._s(componentInstance4.langAlias) + " ")], 1), cValue("a-menu", {
+    }), componentInstanceQuaternary._v(" " + componentInstanceQuaternary._s(componentInstanceQuaternary.langAlias) + " ")], 1), cValue("a-menu", {
       attrs: {
         slot: "overlay",
-        "selected-keys": [componentInstance4.lang]
+        "selected-keys": [componentInstanceQuaternary.lang]
       },
       on: {
         click: function (recordData) {
-          return componentInstance4.setLang(recordData.key);
+          return componentInstanceQuaternary.setLang(recordData.key);
         }
       },
       slot: "overlay"
-    }, componentInstance4._l(componentInstance4.langList, function (recordItem) {
+    }, componentInstanceQuaternary._l(componentInstanceQuaternary.langList, function (recordItem) {
       return cValue("a-menu-item", {
         key: recordItem.key
-      }, [componentInstance4._v(" " + componentInstance4._s(recordItem.name))]);
+      }, [componentInstanceQuaternary._v(" " + componentInstanceQuaternary._s(recordItem.name))]);
     }), 1)], 1)], 1)], 1)]);
   }, [], false, null, "302fd1a3", null).exports;
 export default {
   name: "ProjectLayout",
   components: {
     PageFooter: pageFooter.PageFooter,
-    ProjectHeader: componentOptions2
+    ProjectHeader: componentOptionsSecondary
   },
   data: function () {
     return {
@@ -285,21 +285,21 @@ export default {
       return this.collapsed ? "80px" : "256px";
     },
     headerStyle: function () {
-      var selectedValue2 = this.fixedHeader && "head" !== this.layout && !this.isMobile ? "calc(100% - ".concat(this.sideMenuWidth, ")") : "100%",
-        selectedValue3 = this.fixedHeader ? "fixed" : "static";
-      return "width: ".concat(selectedValue2, "; position: ").concat(selectedValue3, ";");
+      var selectedValueSecondary = this.fixedHeader && "head" !== this.layout && !this.isMobile ? "calc(100% - ".concat(this.sideMenuWidth, ")") : "100%",
+        selectedValueTertiary = this.fixedHeader ? "fixed" : "static";
+      return "width: ".concat(selectedValueSecondary, "; position: ").concat(selectedValueTertiary, ";");
     },
     headMenuData: function () {
-      var layoutValue2 = this.layout,
+      var layoutValueSecondary = this.layout,
         menuDataValue = this.menuData,
         firstMenuValue = this.firstMenu;
-      return "mix" === layoutValue2 ? firstMenuValue : menuDataValue;
+      return "mix" === layoutValueSecondary ? firstMenuValue : menuDataValue;
     },
     sideMenuData: function () {
-      var layoutValue3 = this.layout,
-        menuDataValue2 = this.menuData,
+      var layoutValueTertiary = this.layout,
+        menuDataValueSecondary = this.menuData,
         subMenuValue = this.subMenu;
-      return "mix" === layoutValue3 ? subMenuValue : menuDataValue2;
+      return "mix" === layoutValueTertiary ? subMenuValue : menuDataValueSecondary;
     }
   }),
   methods: extendsHelper(extendsHelper({}, vuexHelpers.mapActions("setting", ["correctPageMinHeight", "setActivatedFirst"])), {}, {
@@ -310,23 +310,23 @@ export default {
       this.toggleCollapse();
     },
     setActivated: function (matchedValue) {
-      var componentInstance5 = this;
+      var componentInstanceQuinary = this;
       if ("mix" === this.layout) {
-        var matchedValue2 = matchedValue.matched;
-        matchedValue2 = matchedValue2.slice(0, matchedValue2.length - 1);
-        var localValue3,
-          firstMenuValue2 = this.firstMenu,
-          computedValue = createForOfIteratorHelper(firstMenuValue2);
+        var matchedValueSecondary = matchedValue.matched;
+        matchedValueSecondary = matchedValueSecondary.slice(0, matchedValueSecondary.length - 1);
+        var currentValueTertiary,
+          firstMenuValueSecondary = this.firstMenu,
+          computedValue = createForOfIteratorHelper(firstMenuValueSecondary);
         try {
           var handleAction = function () {
-            var fieldValue = localValue3.value;
-            if (-1 !== matchedValue2.findIndex(function (item3) {
-              return item3.path === fieldValue.fullPath;
-            })) return componentInstance5.setActivatedFirst(fieldValue.fullPath), 1;
+            var fieldValue = currentValueTertiary.value;
+            if (-1 !== matchedValueSecondary.findIndex(function (entryItemTertiary) {
+              return entryItemTertiary.path === fieldValue.fullPath;
+            })) return componentInstanceQuinary.setActivatedFirst(fieldValue.fullPath), 1;
           };
-          for (computedValue.s(); !(localValue3 = computedValue.n()).done && !handleAction(););
-        } catch (localValue4) {
-          computedValue.e(localValue4);
+          for (computedValue.s(); !(currentValueTertiary = computedValue.n()).done && !handleAction(););
+        } catch (currentValueQuaternary) {
+          computedValue.e(currentValueQuaternary);
         } finally {
           computedValue.f();
         }

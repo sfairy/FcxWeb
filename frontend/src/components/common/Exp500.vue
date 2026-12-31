@@ -6,7 +6,7 @@
 <script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import ExceptionPageComponent from "@/components/common/ExceptionPage.vue";
 import * as vuexHelpers from "vuex";
-import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
 export default {
   name: "Exp500",
   components: {

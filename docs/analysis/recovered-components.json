@@ -6,7 +6,7 @@
    "chunk": "chunk-0056d488",
    "file": "chunk-0056d488.63ff9af5.js",
    "moduleId": "f6df",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/opcuaAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/OpcuaAdd.vue",
    "unresolved": []
   },
   {
@@ -15,7 +15,7 @@
    "chunk": "chunk-0282ea8e",
    "file": "chunk-0282ea8e.a7c70a43.js",
    "moduleId": "e249",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/hj212Model.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Hj212Model.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/hJ212Model/index.vue"
   },
@@ -34,7 +34,7 @@
    "chunk": "chunk-07743724",
    "file": "chunk-07743724.63f1c9a8.js",
    "moduleId": "0218",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/sl651ModelAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Sl651ModelAdd.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/sL651ModelAdd/index.vue"
   },
@@ -44,7 +44,7 @@
    "chunk": "chunk-08048f9e",
    "file": "chunk-08048f9e.9af2f93e.js",
    "moduleId": "45e2",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/comliModelDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ComliModelDetail.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/cOMLIModelDetail/index.vue"
   },
@@ -54,7 +54,7 @@
    "chunk": "chunk-08618c7d",
    "file": "chunk-08618c7d.ac078ea4.js",
    "moduleId": "a7ec",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/simS7Detail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/SimS7Detail.vue",
    "unresolved": []
   },
   {
@@ -63,7 +63,7 @@
    "chunk": "chunk-3057943c",
    "file": "chunk-3057943c.38e768d6.js",
    "moduleId": "3002",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/staticDataDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/StaticDataDetail.vue",
    "unresolved": []
   },
   {
@@ -82,7 +82,7 @@
    "chunk": "chunk-0c748950",
    "file": "chunk-0c748950.a77b5cbb.js",
    "moduleId": "c160",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ai/aiConfig.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ai/AiConfig.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/aIConfig/index.vue"
   },
@@ -92,7 +92,7 @@
    "chunk": "chunk-aac288d0",
    "file": "chunk-aac288d0.007196e1.js",
    "moduleId": "57b7",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/systemParams.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/SystemParams.vue",
    "unresolved": []
   },
   {
@@ -101,7 +101,7 @@
    "chunk": "chunk-0cf8d0db",
    "file": "chunk-0cf8d0db.e1725e31.js",
    "moduleId": "76bf",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/maintenance.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/Maintenance.vue",
    "unresolved": []
   },
   {
@@ -110,7 +110,7 @@
    "chunk": "chunk-0f1374f1",
    "file": "chunk-0f1374f1.cfdee4a4.js",
    "moduleId": "33c0",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/systemData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/SystemData.vue",
    "unresolved": []
   },
   {
@@ -129,7 +129,7 @@
    "chunk": "chunk-0fd68811",
    "file": "chunk-0fd68811.5200fca5.js",
    "moduleId": "441a",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/cjt188Model.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Cjt188Model.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/cJT188Model/index.vue"
   },
@@ -139,7 +139,7 @@
    "chunk": "chunk-10f08b93",
    "file": "chunk-10f08b93.8b966a45.js",
    "moduleId": "eece",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/iec104TemplateData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/Iec104TemplateData.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/iEC104TempleteData/index.vue"
   },
@@ -167,7 +167,7 @@
    "chunk": "chunk-147af5d8",
    "file": "chunk-147af5d8.07e84457.js",
    "moduleId": "e405",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/cjt188ModelAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Cjt188ModelAdd.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/cJT188ModelAdd/index.vue"
   },
@@ -177,7 +177,7 @@
    "chunk": "chunk-15063817",
    "file": "chunk-15063817.66073421.js",
    "moduleId": "bb397",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/realTimeAlarm.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/RealTimeAlarm.vue",
    "unresolved": []
   },
   {
@@ -186,7 +186,7 @@
    "chunk": "chunk-15da4430",
    "file": "chunk-15da4430.47320a08.js",
    "moduleId": "944a0",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/bacnetNodeid.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/BacnetNodeid.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/bACnetNodeid/index.vue"
   },
@@ -196,7 +196,7 @@
    "chunk": "chunk-16a38ca8",
    "file": "chunk-16a38ca8.5f00b875.js",
    "moduleId": "84b0",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/sl651ModelData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Sl651ModelData.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/sL651ModelData/index.vue"
   },
@@ -206,7 +206,7 @@
    "chunk": "chunk-16a6cfa0",
    "file": "chunk-16a6cfa0.3a3312d2.js",
    "moduleId": "577b",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/cjt188ModelDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Cjt188ModelDetail.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/cJT188ModelDetail/index.vue"
   },
@@ -216,7 +216,7 @@
    "chunk": "chunk-195292e5",
    "file": "chunk-195292e5.b2076622.js",
    "moduleId": "3bef",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/reportTemplateContent.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/ReportTemplateContent.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reportTempleteContent/index.vue"
   },
@@ -245,7 +245,7 @@
    "chunk": "chunk-19ce8902",
    "file": "chunk-19ce8902.68dbf104.js",
    "moduleId": "ffa1",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/dataTemplate.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/DataTemplate.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/dataTemplete/index.vue"
   },
@@ -255,7 +255,7 @@
    "chunk": "chunk-1a261b2e",
    "file": "chunk-1a261b2e.0d455174.js",
    "moduleId": "e38c",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/iec104ModelAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Iec104ModelAdd.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/iEC104ModelAdd/index.vue"
   },
@@ -265,7 +265,7 @@
    "chunk": "chunk-1a3d0350",
    "file": "chunk-1a3d0350.7cc3c406.js",
    "moduleId": "8baa7",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/video/videoAlarms.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/video/VideoAlarms.vue",
    "unresolved": []
   },
   {
@@ -274,7 +274,7 @@
    "chunk": "chunk-1c60adb0",
    "file": "chunk-1c60adb0.016bf948.js",
    "moduleId": "cad1",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/sl651ModelDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Sl651ModelDetail.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/sL651ModelDetail/index.vue"
   },
@@ -284,7 +284,7 @@
    "chunk": "chunk-1ce8e6ca",
    "file": "chunk-1ce8e6ca.b80e84b0.js",
    "moduleId": "d061",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/dataRecipe.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/DataRecipe.vue",
    "unresolved": []
   },
   {
@@ -293,7 +293,7 @@
    "chunk": "chunk-1d3a4fdc",
    "file": "chunk-1d3a4fdc.dc7b16e3.js",
    "moduleId": "a9c5",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/customReportDesigner.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/CustomReportDesigner.vue",
    "unresolved": []
   },
   {
@@ -312,7 +312,7 @@
    "chunk": "chunk-20d25c45",
    "file": "chunk-20d25c45.0e6f7f35.js",
    "moduleId": "f7a4",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ismNetwork.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/IsmNetwork.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/iSMNetwork/index.vue"
   },
@@ -322,7 +322,7 @@
    "chunk": "chunk-20ddf892",
    "file": "chunk-20ddf892.468894b1.js",
    "moduleId": "7852",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/userAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/UserAdd.vue",
    "unresolved": []
   },
   {
@@ -331,7 +331,7 @@
    "chunk": "chunk-21af628d",
    "file": "chunk-21af628d.351b50ff.js",
    "moduleId": "f606",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/comliModelData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ComliModelData.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/cOMLIModelData/index.vue"
   },
@@ -341,7 +341,7 @@
    "chunk": "chunk-21c45e5a",
    "file": "chunk-21c45e5a.e587acfc.js",
    "moduleId": "8f42",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/diyReportTemplate.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/DiyReportTemplate.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/diyReportTemplete/index.vue"
   },
@@ -361,7 +361,7 @@
    "chunk": "chunk-21f27fea",
    "file": "chunk-21f27fea.8e9cadc4.js",
    "moduleId": "6945",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ai/aiGenerate.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ai/AiGenerate.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/aIGenerate/index.vue"
   },
@@ -371,7 +371,7 @@
    "chunk": "chunk-247518ea",
    "file": "chunk-247518ea.db3fbb23.js",
    "moduleId": "7fba",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/hj212Nodeid.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Hj212Nodeid.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/hJ212Nodeid/index.vue"
   },
@@ -390,7 +390,7 @@
    "chunk": "chunk-265e6bd4",
    "file": "chunk-265e6bd4.8237599a.js",
    "moduleId": "e263b",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/historyManager.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/HistoryManager.vue",
    "unresolved": []
   },
   {
@@ -399,7 +399,7 @@
    "chunk": "chunk-268c84ec",
    "file": "chunk-268c84ec.b7ae441f.js",
    "moduleId": "ce7b",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/deviceCustomData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/DeviceCustomData.vue",
    "unresolved": []
   },
   {
@@ -418,7 +418,7 @@
    "chunk": "chunk-29cd85f2",
    "file": "chunk-29cd85f2.89531bfb.js",
    "moduleId": "b5f5",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/systemNetwork.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/SystemNetwork.vue",
    "unresolved": []
   },
   {
@@ -427,7 +427,7 @@
    "chunk": "chunk-2a594189",
    "file": "chunk-2a594189.b0ab92f4.js",
    "moduleId": "2ae2",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/iec61850Nodeid.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Iec61850Nodeid.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/iEC61850Nodeid/index.vue"
   },
@@ -437,7 +437,7 @@
    "chunk": "chunk-2c16622c",
    "file": "chunk-2c16622c.bcfb6484.js",
    "moduleId": "75d7",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/customReportPreview.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/CustomReportPreview.vue",
    "unresolved": []
   },
   {
@@ -474,7 +474,7 @@
    "chunk": "chunk-2d946314",
    "file": "chunk-2d946314.6ccf4bf4.js",
    "moduleId": "6c1e",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/pluginManager.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/PluginManager.vue",
    "unresolved": []
   },
   {
@@ -483,7 +483,7 @@
    "chunk": "chunk-2d9e4e94",
    "file": "chunk-2d9e4e94.51e7ffe0.js",
    "moduleId": "05c4",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/sl651Model.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Sl651Model.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/sL651Model/index.vue"
   },
@@ -493,7 +493,7 @@
    "chunk": "chunk-2efa0fff",
    "file": "chunk-2efa0fff.ddf13326.js",
    "moduleId": "639e",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/flowManager.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/FlowManager.vue",
    "unresolved": []
   },
   {
@@ -502,7 +502,7 @@
    "chunk": "chunk-2f1178a7",
    "file": "chunk-2f1178a7.4f9c2c64.js",
    "moduleId": "2874",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/snmpModel.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/SnmpModel.vue",
    "unresolved": []
   },
   {
@@ -511,7 +511,7 @@
    "chunk": "chunk-2fae5662",
    "file": "chunk-2fae5662.ddd0c16b.js",
    "moduleId": "0f3c",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/dlt645ModelData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Dlt645ModelData.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/dLT645ModelData/index.vue"
   },
@@ -521,7 +521,7 @@
    "chunk": "chunk-3a5a3884",
    "file": "chunk-3a5a3884.6c69e03b.js",
    "moduleId": "9f9d",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/dataHistoryReport.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/DataHistoryReport.vue",
    "unresolved": []
   },
   {
@@ -530,7 +530,7 @@
    "chunk": "chunk-363712c6",
    "file": "chunk-363712c6.591d8756.js",
    "moduleId": "6f97",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/virtualDevice.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/VirtualDevice.vue",
    "unresolved": []
   },
   {
@@ -549,7 +549,7 @@
    "chunk": "chunk-60b40c32",
    "file": "chunk-60b40c32.4023c176.js",
    "moduleId": "dc3d",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/gb28181Device.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/Gb28181Device.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/gB28181Device/index.vue"
   },
@@ -559,7 +559,7 @@
    "chunk": "chunk-39bd376d",
    "file": "chunk-39bd376d.287e684c.js",
    "moduleId": "32f1",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/dlt645ModelAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Dlt645ModelAdd.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/dLT645ModelAdd/index.vue"
   },
@@ -579,7 +579,7 @@
    "chunk": "chunk-3b168c95",
    "file": "chunk-3b168c95.303a24fd.js",
    "moduleId": "49e1",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/mqttDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/MqttDetail.vue",
    "unresolved": []
   },
   {
@@ -588,7 +588,7 @@
    "chunk": "chunk-3d171b74",
    "file": "chunk-3d171b74.4ab46d4a.js",
    "moduleId": "5a28",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ethernetIpModel.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/EthernetIpModel.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ethernetIPModel/index.vue"
   },
@@ -607,7 +607,7 @@
    "chunk": "chunk-459c19b3",
    "file": "chunk-459c19b3.45ee6cdd.js",
    "moduleId": "2eb4",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/auth/accessToken.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/auth/AccessToken.vue",
    "unresolved": []
   },
   {
@@ -616,7 +616,7 @@
    "chunk": "chunk-45eff2f4",
    "file": "chunk-45eff2f4.8d41587b.js",
    "moduleId": "a7a9",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/opcuaModel.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/OpcuaModel.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/oPCUAModel/index.vue"
   },
@@ -626,7 +626,7 @@
    "chunk": "chunk-4647540c",
    "file": "chunk-4647540c.7afe2d0d.js",
    "moduleId": "761d",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/roleManager.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/RoleManager.vue",
    "unresolved": []
   },
   {
@@ -635,7 +635,7 @@
    "chunk": "chunk-1149498d",
    "file": "chunk-1149498d.a666db46.js",
    "moduleId": "c71c",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/dataHistory.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/DataHistory.vue",
    "unresolved": []
   },
   {
@@ -654,7 +654,7 @@
    "chunk": "chunk-48dc2045",
    "file": "chunk-48dc2045.7323c40b.js",
    "moduleId": "ccb5",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/sqlReportTemplate.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/SqlReportTemplate.vue",
    "unresolved": []
   },
   {
@@ -693,7 +693,7 @@
    "chunk": "chunk-49ea1512",
    "file": "chunk-49ea1512.c0021e4f.js",
    "moduleId": "65c3",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/hj212Detail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Hj212Detail.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/hJ212Detail/index.vue"
   },
@@ -703,7 +703,7 @@
    "chunk": "chunk-61fd7dd5",
    "file": "chunk-61fd7dd5.20444466.js",
    "moduleId": "6f1b",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/alarmHistory.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/AlarmHistory.vue",
    "unresolved": []
   },
   {
@@ -712,7 +712,7 @@
    "chunk": "chunk-4a15451e",
    "file": "chunk-4a15451e.f5c1c387.js",
    "moduleId": "6e62",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/hj212Add.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Hj212Add.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/hJ212Add/index.vue"
   },
@@ -722,7 +722,7 @@
    "chunk": "chunk-b7c20b10",
    "file": "chunk-b7c20b10.5d2bd30e.js",
    "moduleId": "009f",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/components/video/GB28181DeviceManager.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/components/video/Gb28181DeviceManager.vue",
    "unresolved": []
   },
   {
@@ -731,7 +731,7 @@
    "chunk": "chunk-b7c20b10",
    "file": "chunk-b7c20b10.5d2bd30e.js",
    "moduleId": "e86c",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/deviceLibraryConfig.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/DeviceLibraryConfig.vue",
    "unresolved": []
   },
   {
@@ -740,7 +740,7 @@
    "chunk": "chunk-4b40e5c7",
    "file": "chunk-4b40e5c7.2660cfd2.js",
    "moduleId": "d0cd",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ethernetIpModelData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/EthernetIpModelData.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ethernetIPModelData/index.vue"
   },
@@ -750,7 +750,7 @@
    "chunk": "chunk-4b4cd997",
    "file": "chunk-4b4cd997.4c6dfb9c.js",
    "moduleId": "9524",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/modbusTemplateData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/ModbusTemplateData.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/modbusTempleteData/index.vue"
   },
@@ -760,7 +760,7 @@
    "chunk": "chunk-4b676efd",
    "file": "chunk-4b676efd.5dab3c88.js",
    "moduleId": "91b8",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/video/videoList.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/video/VideoList.vue",
    "unresolved": []
   },
   {
@@ -769,7 +769,7 @@
    "chunk": "chunk-4d69e510",
    "file": "chunk-4d69e510.4f2a5d11.js",
    "moduleId": "d62e",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/alarmTipsSetting.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/AlarmTipsSetting.vue",
    "unresolved": []
   },
   {
@@ -778,7 +778,7 @@
    "chunk": "chunk-4f23a5e4",
    "file": "chunk-4f23a5e4.40b6af9f.js",
    "moduleId": "d0e7",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/aboutSystem.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/AboutSystem.vue",
    "unresolved": []
   },
   {
@@ -787,7 +787,7 @@
    "chunk": "chunk-4f8e5e61",
    "file": "chunk-4f8e5e61.7e1a503b.js",
    "moduleId": "7aba",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/userManager.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/UserManager.vue",
    "unresolved": []
   },
   {
@@ -796,7 +796,7 @@
    "chunk": "chunk-4ff7b317",
    "file": "chunk-4ff7b317.e7260860.js",
    "moduleId": "7a3e",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/help.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/Help.vue",
    "unresolved": []
   },
   {
@@ -805,7 +805,7 @@
    "chunk": "chunk-50c1d684",
    "file": "chunk-50c1d684.d1975b34.js",
    "moduleId": "e0db",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/simS7Add.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/SimS7Add.vue",
    "unresolved": []
   },
   {
@@ -824,7 +824,7 @@
    "chunk": "chunk-51b25308",
    "file": "chunk-51b25308.4b7c272b.js",
    "moduleId": "3f9a",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/error403.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/Error403.vue",
    "unresolved": []
   },
   {
@@ -833,7 +833,7 @@
    "chunk": "chunk-526c571c",
    "file": "chunk-526c571c.223991cb.js",
    "moduleId": "13a8",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/modbusRegister.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/ModbusRegister.vue",
    "unresolved": []
   },
   {
@@ -842,7 +842,7 @@
    "chunk": "chunk-d765496e",
    "file": "chunk-d765496e.f9606cb6.js",
    "moduleId": "a03d",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/video/videoScreen.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/video/VideoScreen.vue",
    "unresolved": []
   },
   {
@@ -851,7 +851,7 @@
    "chunk": "chunk-529d74c6",
    "file": "chunk-529d74c6.a5d60f7f.js",
    "moduleId": "076f",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/digitalTwin.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/DigitalTwin.vue",
    "unresolved": []
   },
   {
@@ -870,7 +870,7 @@
    "chunk": "chunk-52d7c5de",
    "file": "chunk-52d7c5de.cb8dc2a3.js",
    "moduleId": "81cc",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/comliModelAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ComliModelAdd.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/cOMLIModelAdd/index.vue"
   },
@@ -889,7 +889,7 @@
    "chunk": "chunk-5649a8d4",
    "file": "chunk-5649a8d4.a7eb39b5.js",
    "moduleId": "b648",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/snmpAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/SnmpAdd.vue",
    "unresolved": []
   },
   {
@@ -898,7 +898,7 @@
    "chunk": "chunk-564ed563",
    "file": "chunk-564ed563.a879f6e8.js",
    "moduleId": "8baa",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/iec61850Model.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Iec61850Model.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/iEC61850Model/index.vue"
   },
@@ -908,7 +908,7 @@
    "chunk": "chunk-57afff20",
    "file": "chunk-57afff20.ac97292c.js",
    "moduleId": "4b3f",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/auth/login.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/auth/Login.vue",
    "unresolved": []
   },
   {
@@ -927,7 +927,7 @@
    "chunk": "chunk-59a81916",
    "file": "chunk-59a81916.4ba275e5.js",
    "moduleId": "99a5",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/video/videoAnalysis.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/video/VideoAnalysis.vue",
    "unresolved": []
   },
   {
@@ -946,7 +946,7 @@
    "chunk": "chunk-59ad5f95",
    "file": "chunk-59ad5f95.27cc35f8.js",
    "moduleId": "a42a",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/error404.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/Error404.vue",
    "unresolved": []
   },
   {
@@ -955,7 +955,7 @@
    "chunk": "chunk-5a871558",
    "file": "chunk-5a871558.d84a266b.js",
    "moduleId": "596c",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/redundancy.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/Redundancy.vue",
    "unresolved": []
   },
   {
@@ -964,7 +964,7 @@
    "chunk": "chunk-5b3be599",
    "file": "chunk-5b3be599.bde53c2b.js",
    "moduleId": "1447",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/virtualDeviceData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/VirtualDeviceData.vue",
    "unresolved": []
   },
   {
@@ -973,7 +973,7 @@
    "chunk": "chunk-5df0c647",
    "file": "chunk-5df0c647.e766bbc2.js",
    "moduleId": "08e3",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/restfulModel.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/RestfulModel.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/restFulModel/index.vue"
   },
@@ -993,7 +993,7 @@
    "chunk": "chunk-5ec96e96",
    "file": "chunk-5ec96e96.d2c7f4c4.js",
    "moduleId": "dec5",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/restfulData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/RestfulData.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/restFulData/index.vue"
   },
@@ -1003,7 +1003,7 @@
    "chunk": "chunk-5f0fdb1b",
    "file": "chunk-5f0fdb1b.ac8f1e89.js",
    "moduleId": "e2d1",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/account.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/Account.vue",
    "unresolved": []
   },
   {
@@ -1012,7 +1012,7 @@
    "chunk": "chunk-601ec172",
    "file": "chunk-601ec172.a6bc59f0.js",
    "moduleId": "a2db0",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/components/device/deviceDataModel.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/components/device/DeviceDataModel.vue",
    "unresolved": []
   },
   {
@@ -1021,7 +1021,7 @@
    "chunk": "chunk-6072226e",
    "file": "chunk-6072226e.e18ef353.js",
    "moduleId": "ef6a",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/userDisplayModelList.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/UserDisplayModelList.vue",
    "unresolved": []
   },
   {
@@ -1030,7 +1030,7 @@
    "chunk": "chunk-50efc86c",
    "file": "chunk-50efc86c.835af754.js",
    "moduleId": "4874",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/gb28181Server.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Gb28181Server.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/gB28181Server/index.vue"
   },
@@ -1040,7 +1040,7 @@
    "chunk": "chunk-66e92962",
    "file": "chunk-66e92962.0657ac08.js",
    "moduleId": "6417",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/iec61850Add.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Iec61850Add.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/iEC61850Add/index.vue"
   },
@@ -1050,7 +1050,7 @@
    "chunk": "chunk-680d6813",
    "file": "chunk-680d6813.49ed6b78.js",
    "moduleId": "fd63",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/mqttModel.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/MqttModel.vue",
    "unresolved": []
   },
   {
@@ -1059,7 +1059,7 @@
    "chunk": "chunk-4c6e76a8",
    "file": "chunk-4c6e76a8.0029b7d9.js",
    "moduleId": "1e06",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/runtimeJournal.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/RuntimeJournal.vue",
    "unresolved": []
   },
   {
@@ -1068,7 +1068,7 @@
    "chunk": "chunk-6acfd16a",
    "file": "chunk-6acfd16a.6c77d986.js",
    "moduleId": "380e",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/alarmStrategy.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/AlarmStrategy.vue",
    "unresolved": []
   },
   {
@@ -1077,7 +1077,7 @@
    "chunk": "chunk-6b2ec940",
    "file": "chunk-6b2ec940.b96cef59.js",
    "moduleId": "e913",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/dashboard.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/Dashboard.vue",
    "unresolved": []
   },
   {
@@ -1086,7 +1086,7 @@
    "chunk": "chunk-6cefdac7",
    "file": "chunk-6cefdac7.3bc845bc.js",
    "moduleId": "488e",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/snmpDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/SnmpDetail.vue",
    "unresolved": []
   },
   {
@@ -1095,7 +1095,7 @@
    "chunk": "chunk-6d812022",
    "file": "chunk-6d812022.039e8dcc.js",
    "moduleId": "9cf1",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/displayModelList.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/DisplayModelList.vue",
    "unresolved": []
   },
   {
@@ -1114,7 +1114,7 @@
    "chunk": "chunk-6f18a6cb",
    "file": "chunk-6f18a6cb.8ff23daa.js",
    "moduleId": "ee3b",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/siemensS7Model.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/SiemensS7Model.vue",
    "unresolved": []
   },
   {
@@ -1123,7 +1123,7 @@
    "chunk": "chunk-711dd816",
    "file": "chunk-711dd816.ed940b19.js",
    "moduleId": "89e0",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/bacnetDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/BacnetDetail.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/bACnetDetail/index.vue"
   },
@@ -1133,7 +1133,7 @@
    "chunk": "chunk-76621bd9",
    "file": "chunk-76621bd9.1d4e0053.js",
    "moduleId": "03a0",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/components/common/IEC104ModelNodeID.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/components/common/Iec104ModelNodeId.vue",
    "unresolved": []
   },
   {
@@ -1142,7 +1142,7 @@
    "chunk": "chunk-775e92b5",
    "file": "chunk-775e92b5.18626121.js",
    "moduleId": "b197",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/auth/systemAuth.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/auth/SystemAuth.vue",
    "unresolved": []
   },
   {
@@ -1151,7 +1151,7 @@
    "chunk": "chunk-79d1e12c",
    "file": "chunk-79d1e12c.f4481219.js",
    "moduleId": "9cdb",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/opcuaDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/OpcuaDetail.vue",
    "unresolved": []
   },
   {
@@ -1170,7 +1170,7 @@
    "chunk": "chunk-7a570b72",
    "file": "chunk-7a570b72.188b7aba.js",
    "moduleId": "33e8",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/ismScripts.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/IsmScripts.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/iSMScripts/index.vue"
   },
@@ -1180,7 +1180,7 @@
    "chunk": "chunk-7ba2c7b0",
    "file": "chunk-7ba2c7b0.3c4ef19b.js",
    "moduleId": "5092",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/database.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/reporting/Database.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/dataBase/index.vue"
   },
@@ -1190,7 +1190,7 @@
    "chunk": "chunk-7eb3b37b",
    "file": "chunk-7eb3b37b.b4f0eb1b.js",
    "moduleId": "b604",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ethernetIpModelAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/EthernetIpModelAdd.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ethernetIPModelAdd/index.vue"
   },
@@ -1200,7 +1200,7 @@
    "chunk": "chunk-85a4d0fe",
    "file": "chunk-85a4d0fe.0205bb32.js",
    "moduleId": "83c1",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/finsModelAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/FinsModelAdd.vue",
    "unresolved": []
   },
   {
@@ -1209,7 +1209,7 @@
    "chunk": "chunk-8d2a6c4c",
    "file": "chunk-8d2a6c4c.f5a4cf74.js",
    "moduleId": "9e5a",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/iec104ModelDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Iec104ModelDetail.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/iEC104ModelDetail/index.vue"
   },
@@ -1219,7 +1219,7 @@
    "chunk": "chunk-90d7de00",
    "file": "chunk-90d7de00.c621d64d.js",
    "moduleId": "8c65",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/opcuaNodeid.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/OpcuaNodeid.vue",
    "unresolved": []
   },
   {
@@ -1228,7 +1228,7 @@
    "chunk": "chunk-939d2f42",
    "file": "chunk-939d2f42.7ef6e0a8.js",
    "moduleId": "5beb",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/iec104DataTemplate.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/Iec104DataTemplate.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/iEC104DataTemplete/index.vue"
   },
@@ -1238,7 +1238,7 @@
    "chunk": "chunk-9688f356",
    "file": "chunk-9688f356.cfbaa133.js",
    "moduleId": "275a",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/iec104Model.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Iec104Model.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/iEC104Model/index.vue"
   },
@@ -1248,7 +1248,7 @@
    "chunk": "chunk-96e306ba",
    "file": "chunk-96e306ba.6f0e92ee.js",
    "moduleId": "86ba",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/cjt188ModelData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Cjt188ModelData.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/cJT188ModelData/index.vue"
   },
@@ -1258,7 +1258,7 @@
    "chunk": "chunk-9d01ef58",
    "file": "chunk-9d01ef58.4eb1a062.js",
    "moduleId": "91da",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/iec61850Detail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Iec61850Detail.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/iEC61850Detail/index.vue"
   },
@@ -1268,7 +1268,7 @@
    "chunk": "chunk-a077461a",
    "file": "chunk-a077461a.dc8c7300.js",
    "moduleId": "49e2",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/dlt645Model.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Dlt645Model.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/dLT645Model/index.vue"
   },
@@ -1278,7 +1278,7 @@
    "chunk": "chunk-a0afa286",
    "file": "chunk-a0afa286.2446ff77.js",
    "moduleId": "a351",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/auth/loginPhone.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/auth/LoginPhone.vue",
    "unresolved": []
   },
   {
@@ -1297,7 +1297,7 @@
    "chunk": "chunk-5a93b5c9",
    "file": "chunk-5a93b5c9.c767636c.js",
    "moduleId": "32dc",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/components/device/deviceTree.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/components/device/DeviceTree.vue",
    "unresolved": []
   },
   {
@@ -1306,7 +1306,7 @@
    "chunk": "chunk-5a93b5c9",
    "file": "chunk-5a93b5c9.c767636c.js",
    "moduleId": "9c6b",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/components/device/ISMDeviceConfig.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/components/device/IsmDeviceConfig.vue",
    "unresolved": []
   },
   {
@@ -1315,7 +1315,7 @@
    "chunk": "chunk-a7235d20",
    "file": "chunk-a7235d20.b72e7601.js",
    "moduleId": "3256",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/dlt645ModelDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/Dlt645ModelDetail.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/dLT645ModelDetail/index.vue"
   },
@@ -1335,7 +1335,7 @@
    "chunk": "chunk-ae9c44ec",
    "file": "chunk-ae9c44ec.13f02b46.js",
    "moduleId": "e352",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ethernetIpModelDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/EthernetIpModelDetail.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ethernetIPModelDetail/index.vue"
   },
@@ -1345,7 +1345,7 @@
    "chunk": "chunk-aee4c028",
    "file": "chunk-aee4c028.4241c58a.js",
    "moduleId": "0dbb",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/comliModel.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ComliModel.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/cOMLIModel/index.vue"
   },
@@ -1355,7 +1355,7 @@
    "chunk": "chunk-aee62f38",
    "file": "chunk-aee62f38.19193960.js",
    "moduleId": "9a0a",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/finsModelData.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/FinsModelData.vue",
    "unresolved": []
   },
   {
@@ -1364,7 +1364,7 @@
    "chunk": "chunk-bb19547e",
    "file": "chunk-bb19547e.c688ac62.js",
    "moduleId": "d667",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/dataInterface.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/DataInterface.vue",
    "unresolved": []
   },
   {
@@ -1373,7 +1373,7 @@
    "chunk": "chunk-bc524b0c",
    "file": "chunk-bc524b0c.7af2a8c6.js",
    "moduleId": "b188",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/bacnetModel.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/BacnetModel.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/bACnetModel/index.vue"
   },
@@ -1383,7 +1383,7 @@
    "chunk": "chunk-c5df8dae",
    "file": "chunk-c5df8dae.c6b02d15.js",
    "moduleId": "1023",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/finsModelDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/FinsModelDetail.vue",
    "unresolved": []
   },
   {
@@ -1392,7 +1392,7 @@
    "chunk": "chunk-cbfe987c",
    "file": "chunk-cbfe987c.464ec5d8.js",
    "moduleId": "1e7d",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/s7DataList.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/S7DataList.vue",
    "unresolved": []
   },
   {
@@ -1401,7 +1401,7 @@
    "chunk": "chunk-cc2f2818",
    "file": "chunk-cc2f2818.1df1edfb.js",
    "moduleId": "0ce3",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/menuManager.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/MenuManager.vue",
    "unresolved": []
   },
   {
@@ -1410,7 +1410,7 @@
    "chunk": "chunk-d1f5f36c",
    "file": "chunk-d1f5f36c.9be18831.js",
    "moduleId": "fcb3",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/finsModel.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/FinsModel.vue",
    "unresolved": []
   },
   {
@@ -1419,7 +1419,7 @@
    "chunk": "chunk-d230a7cc",
    "file": "chunk-d230a7cc.5c006372.js",
    "moduleId": "2744",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/modbusDetail.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ModbusDetail.vue",
    "unresolved": []
   },
   {
@@ -1428,7 +1428,7 @@
    "chunk": "chunk-405d520e",
    "file": "chunk-405d520e.36e0145a.js",
    "moduleId": "bba4",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/operationJournal.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/OperationJournal.vue",
    "unresolved": []
   },
   {
@@ -1437,7 +1437,7 @@
    "chunk": "chunk-e30b6dbe",
    "file": "chunk-e30b6dbe.34497cc3.js",
    "moduleId": "0fe5",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/project.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/system/Project.vue",
    "unresolved": []
   },
   {
@@ -1456,7 +1456,7 @@
    "chunk": "chunk-e7c80df0",
    "file": "chunk-e7c80df0.8989436e.js",
    "moduleId": "d997",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/modbusAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ModbusAdd.vue",
    "unresolved": []
   },
   {
@@ -1475,7 +1475,7 @@
    "chunk": "chunk-e8e26c4a",
    "file": "chunk-e8e26c4a.f89a316a.js",
    "moduleId": "e4df",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/staticDataAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/StaticDataAdd.vue",
    "unresolved": []
   },
   {
@@ -1484,7 +1484,7 @@
    "chunk": "chunk-e95054a0",
    "file": "chunk-e95054a0.d1ad2a30.js",
    "moduleId": "4512",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/modelTrigger.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/ModelTrigger.vue",
    "unresolved": []
   },
   {
@@ -1493,7 +1493,7 @@
    "chunk": "chunk-ea9124b2",
    "file": "chunk-ea9124b2.6606c06a.js",
    "moduleId": "91a1",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/bacnetAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/BacnetAdd.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/bACnetAdd/index.vue"
   },
@@ -1503,7 +1503,7 @@
    "chunk": "chunk-ecd906dc",
    "file": "chunk-ecd906dc.a2bed4e4.js",
    "moduleId": "95a0",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/modbusModel.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/ModbusModel.vue",
    "unresolved": []
   },
   {
@@ -1512,7 +1512,7 @@
    "chunk": "chunk-ecf3f2d0",
    "file": "chunk-ecf3f2d0.1610690d.js",
    "moduleId": "2ebb",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/taskPlan.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/ops/TaskPlan.vue",
    "unresolved": []
   },
   {
@@ -1521,7 +1521,7 @@
    "chunk": "chunk-f5ca547c",
    "file": "chunk-f5ca547c.535be5f7.js",
    "moduleId": "f7f9",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/modbusDataTemplate.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/device/ModbusDataTemplate.vue",
    "unresolved": [],
    "originalOut": "/Users/sfairy/项目/FcxWeb/frontend/src/views/modbusDataTemplete/index.vue"
   },
@@ -1531,7 +1531,7 @@
    "chunk": "chunk-fbabfecc",
    "file": "chunk-fbabfecc.b000e43a.js",
    "moduleId": "bf21",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/mqttAdd.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/MqttAdd.vue",
    "unresolved": []
   },
   {
@@ -1540,7 +1540,7 @@
    "chunk": "chunk-fed404d8",
    "file": "chunk-fed404d8.be278559.js",
    "moduleId": "f94a",
-   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/mqttNodeid.vue",
+   "out": "/Users/sfairy/项目/FcxWeb/frontend/src/views/protocol/MqttNodeid.vue",
    "unresolved": []
   }
  ],

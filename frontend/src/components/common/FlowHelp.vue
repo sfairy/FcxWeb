@@ -164,10 +164,10 @@
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as flowApi from "@/api/services/flowApi.js";
-import * as endpointLabels from "@/utils/modules/endpointLabels.js";
-import * as endpointI18nMessages from "@/utils/modules/endpointI18nMessages.js";
-import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+import * as flowApi from "@/api/services/FlowApi";
+import * as endpointLabels from "@/utils/modules/EndpointLabels";
+import * as endpointI18nMessages from "@/utils/modules/EndpointI18nMessages";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
 var delayRecord = {
     delay: ["延迟消息后再继续执行，适合等待设备响应或流程节流。", "设置延迟时间和最大等待消息数；延迟结束后从 Success 关系继续。", "延迟会占用待处理队列，不要设置过大的等待数量。"],
     exec: ["在服务器上执行受控命令。", "配置允许执行的命令及参数，仅用于可信的运维流程。", "高风险组件。命令权限和白名单必须由管理员严格限制。"],
@@ -273,7 +273,7 @@ var delayRecord = {
     US: "The input is not JSON, dataUuid/value is missing, or the point is not in the upstream selection.",
     HK: "輸入不是 JSON、缺少 dataUuid/value，或數據點不在上游選擇列表中。"
   }],
-  itemList2 = [{
+  itemListSecondary = [{
     name: "deviceUuid / deviceName",
     type: "string",
     CN: "当前设备的 UUID 和名称。",
@@ -437,33 +437,33 @@ export default {
       var componentInstance = this,
         normalizedText = this.keyword.trim().toLowerCase(),
         resultRecord = {};
-      return this.components.filter(function (item) {
-        return !normalizedText || "".concat(componentInstance.componentName(item), " ").concat(item.type, " ").concat(componentInstance.docFor(item).purpose).toLowerCase().includes(normalizedText);
-      }).forEach(function (item2) {
-        (resultRecord[item2.category] || (resultRecord[item2.category] = [])).push(item2);
-      }), Object.keys(resultRecord).map(function (item3) {
+      return this.components.filter(function (entryItem) {
+        return !normalizedText || "".concat(componentInstance.componentName(entryItem), " ").concat(entryItem.type, " ").concat(componentInstance.docFor(entryItem).purpose).toLowerCase().includes(normalizedText);
+      }).forEach(function (entryItemSecondary) {
+        (resultRecord[entryItemSecondary.category] || (resultRecord[entryItemSecondary.category] = [])).push(entryItemSecondary);
+      }), Object.keys(resultRecord).map(function (entryItemTertiary) {
         return {
-          category: item3,
-          components: resultRecord[item3]
+          category: entryItemTertiary,
+          components: resultRecord[entryItemTertiary]
         };
       });
     }
   },
   mounted: function () {
-    var componentInstance2 = this;
+    var componentInstanceSecondary = this;
     return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-      var localValue, localValue2;
+      var localValue, currentValueSecondary;
       return regeneratorRuntime.a().wrap(function (prevValue) {
         for (;;) switch (prevValue.prev = prevValue.next) {
           case 0:
             return prevValue.next = 2, flowApi.flowComponents();
           case 2:
             localValue = prevValue.sent;
-            componentInstance2.components = localValue.data && localValue.data.data || [];
-            localValue2 = componentInstance2.$route && componentInstance2.$route.query && componentInstance2.$route.query.component;
-            componentInstance2.selected = componentInstance2.components.find(function (item4) {
-              return item4.type === localValue2;
-            }) || componentInstance2.components[0] || null;
+            componentInstanceSecondary.components = localValue.data && localValue.data.data || [];
+            currentValueSecondary = componentInstanceSecondary.$route && componentInstanceSecondary.$route.query && componentInstanceSecondary.$route.query.component;
+            componentInstanceSecondary.selected = componentInstanceSecondary.components.find(function (entryItemQuaternary) {
+              return entryItemQuaternary.type === currentValueSecondary;
+            }) || componentInstanceSecondary.components[0] || null;
           case 6:
           case "end":
             return prevValue.stop();
@@ -477,13 +477,13 @@ export default {
         name: "FlowManager"
       }) : this.$router.back();
     },
-    componentName: function (record) {
-      var getEndpointLabelValue = endpointLabels.getEndpointLabel(this.$i18n.locale, record.type);
+    componentName: function (recordItemSecondary) {
+      var getEndpointLabelValue = endpointLabels.getEndpointLabel(this.$i18n.locale, recordItemSecondary.type);
       if (getEndpointLabelValue) return getEndpointLabelValue;
-      if (record.labelCn) return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, record.labelCn, record.label);
-      var derivedList = "FlowManager.components.".concat(record.type),
+      if (recordItemSecondary.labelCn) return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, recordItemSecondary.labelCn, recordItemSecondary.label);
+      var derivedList = "FlowManager.components.".concat(recordItemSecondary.type),
         $tValue = this.$t(derivedList);
-      return $tValue === derivedList ? record.label || record.type : $tValue;
+      return $tValue === derivedList ? recordItemSecondary.label || recordItemSecondary.type : $tValue;
     },
     componentDescription: function (descValue) {
       var docForValue = this.docFor(descValue);
@@ -500,9 +500,9 @@ export default {
       return "label" === itemValue ? recordData.label || recordData.name : this.plainHelpText(recordData.desc || "");
     },
     categoryName: function (currentValue) {
-      var derivedList2 = "FlowManager.categories.".concat(currentValue),
-        $tValue2 = this.$t(derivedList2);
-      return $tValue2 === derivedList2 ? currentValue : $tValue2;
+      var derivedListSecondary = "FlowManager.categories.".concat(currentValue),
+        $tValueSecondary = this.$t(derivedListSecondary);
+      return $tValueSecondary === derivedListSecondary ? currentValue : $tValueSecondary;
     },
     categoryColor: function (fieldValue) {
       return {
@@ -524,19 +524,19 @@ export default {
     },
     guideFor: function (recordItem) {
       if (!recordItem || "ism/dataAggregate" !== recordItem.type) return null;
-      var selectedValue2 = cNRecord[this.$i18n.locale] ? this.$i18n.locale : "US";
-      return extendsHelper(extendsHelper({}, cNRecord[selectedValue2]), {}, {
-        relations: itemList.map(function (item5) {
+      var selectedValueSecondary = cNRecord[this.$i18n.locale] ? this.$i18n.locale : "US";
+      return extendsHelper(extendsHelper({}, cNRecord[selectedValueSecondary]), {}, {
+        relations: itemList.map(function (entryItemQuinary) {
           return {
-            name: item5.name,
-            description: item5[selectedValue2]
+            name: entryItemQuinary.name,
+            description: entryItemQuinary[selectedValueSecondary]
           };
         }),
-        fields: itemList2.map(function (item6) {
+        fields: itemListSecondary.map(function (entryItemSenary) {
           return {
-            name: item6.name,
-            type: item6.type,
-            description: item6[selectedValue2]
+            name: entryItemSenary.name,
+            type: entryItemSenary.type,
+            description: entryItemSenary[selectedValueSecondary]
           };
         })
       });
@@ -548,23 +548,23 @@ export default {
         usage: guideForValue.usage,
         note: guideForValue.note
       };
-      var selectedValue3 = delayRecord[recordInfo.type] || ["处理流程消息。", "根据参数说明完成配置，并连接正确的输出关系。", "发布前使用测试数据校验组件行为。"];
+      var selectedValueTertiary = delayRecord[recordInfo.type] || ["处理流程消息。", "根据参数说明完成配置，并连接正确的输出关系。", "发布前使用测试数据校验组件行为。"];
       return "US" === this.$i18n.locale ? {
         purpose: this.plainHelpText(recordInfo.desc) || "Processes messages in the rule chain.",
         usage: "Configure the parameters below, then connect the output relation to the next node.",
         note: "Validate the flow with representative input before publishing it."
       } : {
-        purpose: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue3[0], selectedValue3[0]),
-        usage: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue3[1], selectedValue3[1]),
-        note: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue3[2], selectedValue3[2])
+        purpose: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValueTertiary[0], selectedValueTertiary[0]),
+        usage: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValueTertiary[1], selectedValueTertiary[1]),
+        note: endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValueTertiary[2], selectedValueTertiary[2])
       };
     },
     relations: function (relationTypesValue) {
       return relationTypesValue.relationTypes && relationTypesValue.relationTypes.length ? relationTypesValue.relationTypes : ["Success", "Failure"];
     },
     relationText: function (relationTypeLabelsValue, entryValue) {
-      var selectedValue4 = relationTypeLabelsValue && relationTypeLabelsValue.relationTypeLabels;
-      return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValue4 && selectedValue4[entryValue] || {
+      var selectedValueQuaternary = relationTypeLabelsValue && relationTypeLabelsValue.relationTypeLabels;
+      return endpointI18nMessages.localizeEndpointText(this.$i18n.locale, selectedValueQuaternary && selectedValueQuaternary[entryValue] || {
         Success: "成功",
         Pending: "等待",
         Failure: "失败",
@@ -595,28 +595,28 @@ export default {
     },
     exampleFor: function (recordEntry) {
       if ("ism/dataAggregate" === recordEntry.type) return this.aggregateDslExample();
-      var resultRecord2 = {};
-      (recordEntry.fields || []).forEach(function (item7) {
-        void 0 === item7.defaultValue || null === item7.defaultValue ? item7.required && ("deviceUuid" === item7.name ? resultRecord2[item7.name] = "device-uuid" : "dataUuid" === item7.name ? resultRecord2[item7.name] = "data-point-uuid" : "dataUuids" === item7.name ? resultRecord2[item7.name] = ["data-point-uuid-1", "data-point-uuid-2"] : "outputs" === item7.name ? resultRecord2[item7.name] = [{
+      var resultRecordSecondary = {};
+      (recordEntry.fields || []).forEach(function (entryItemSeptenary) {
+        void 0 === entryItemSeptenary.defaultValue || null === entryItemSeptenary.defaultValue ? entryItemSeptenary.required && ("deviceUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "device-uuid" : "dataUuid" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = "data-point-uuid" : "dataUuids" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = ["data-point-uuid-1", "data-point-uuid-2"] : "outputs" === entryItemSeptenary.name ? resultRecordSecondary[entryItemSeptenary.name] = [{
           deviceUuid: "device-uuid",
           dataUuid: "data-point-uuid",
           value: "${msg.value}"
-        }] : resultRecord2[item7.name] = "array" === item7.type || String(item7.type).startsWith("[]") ? [] : "required-value") : resultRecord2[item7.name] = item7.defaultValue;
+        }] : resultRecordSecondary[entryItemSeptenary.name] = "array" === entryItemSeptenary.type || String(entryItemSeptenary.type).startsWith("[]") ? [] : "required-value") : resultRecordSecondary[entryItemSeptenary.name] = entryItemSeptenary.defaultValue;
       });
-      var derivedList3 = "".concat(recordEntry.type.replace(/[^a-z0-9]/gi, "_"), "_1");
+      var derivedListTertiary = "".concat(recordEntry.type.replace(/[^a-z0-9]/gi, "_"), "_1");
       return JSON.stringify({
         ruleChain: {
-          id: "".concat(derivedList3, "_example"),
+          id: "".concat(derivedListTertiary, "_example"),
           name: "".concat(this.componentName(recordEntry), " Example"),
           root: true
         },
         metadata: {
           nodes: [{
-            id: derivedList3,
+            id: derivedListTertiary,
             type: recordEntry.type,
             name: this.componentName(recordEntry),
             debugMode: true,
-            configuration: resultRecord2,
+            configuration: resultRecordSecondary,
             x: 240,
             y: 180
           }],

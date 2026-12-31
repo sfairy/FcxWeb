@@ -137,16 +137,16 @@ func validateGB28181Params(channelId, deviceId string) error {
 }
 
 // writeGB28181ConfigAtomic 原子写国标配置文件（tmp + rename）
-func writeGB28181ConfigAtomic(path string, data []byte) error {
+func writeGB28181ConfigAtomic(path string, payloadBuffer []byte) error {
 	if path == "" {
 		return errors.New("配置路径为空")
 	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return err
 	}
-	tmp := path + ".tmp"
-	if err := os.WriteFile(tmp, data, 0o644); err != nil {
+	scratchValue := path + ".tmp"
+	if err := os.WriteFile(scratchValue, payloadBuffer, 0o644); err != nil {
 		return err
 	}
-	return os.Rename(tmp, path)
+	return os.Rename(scratchValue, path)
 }

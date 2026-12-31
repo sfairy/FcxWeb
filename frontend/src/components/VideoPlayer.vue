@@ -41,10 +41,10 @@ export default {
   computed: {
     resolvedMode() {
       if (this.type) return this.type;
-      const s = (this.src || "").toLowerCase();
-      if (s.startsWith("ws") || s.indexOf(".flv") >= 0 && s.startsWith("ws")) return "ws-flv";
-      if (s.indexOf(".m3u8") >= 0) return "hls";
-      if (s.indexOf(".flv") >= 0) return "flv";
+      const lowerSource = (this.src || "").toLowerCase();
+      if (lowerSource.startsWith("ws") || lowerSource.indexOf(".flv") >= 0 && lowerSource.startsWith("ws")) return "ws-flv";
+      if (lowerSource.indexOf(".m3u8") >= 0) return "hls";
+      if (lowerSource.indexOf(".flv") >= 0) return "flv";
       return "mp4";
     }
   },
@@ -70,7 +70,7 @@ export default {
       if (this.player) {
         try {
           this.player.destroy && this.player.destroy();
-        } catch (e) {/* ignore */}
+        } catch (caughtError) {/* ignore */}
         this.player = null;
       }
     },
@@ -96,9 +96,9 @@ export default {
       const video = this.$refs.video;
       if (!video) return;
       if (mode === "flv") {
-        import("flv.js").then(m => {
-          if (m.default && m.default.isSupported()) {
-            this.player = m.default.createPlayer({
+        import("flv.js").then(loadedModule => {
+          if (loadedModule.default && loadedModule.default.isSupported()) {
+            this.player = loadedModule.default.createPlayer({
               type: "flv",
               url: this.src,
               isLive: true
@@ -109,8 +109,8 @@ export default {
           }
         });
       } else if (mode === "hls") {
-        import("hls.js").then(m => {
-          const Hls = m.default;
+        import("hls.js").then(loadedModuleSecondary => {
+          const Hls = loadedModuleSecondary.default;
           if (Hls && Hls.isSupported()) {
             this.player = new Hls();
             this.player.loadSource(this.src);

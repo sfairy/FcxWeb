@@ -37,7 +37,7 @@ def classify(rel: str | None) -> str:
         return "component"
     if rel.startswith("api/services/"):
         return "api"
-    if rel.startswith("constants/modules/") or rel == "constants/routes.js":
+    if rel.startswith("constants/modules/") or rel == "constants/Routes.js":
         return "constants"
     if rel.startswith("utils/runtime/"):
         return "runtime"

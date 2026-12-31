@@ -22,28 +22,28 @@ var finsImportColumnNames = []string{
 func finsImportColumns(header []string) map[string]int {
 	header = normalizeFinsImportHeader(header)
 	columns := make(map[string]int, len(header))
-	for index, name := range header {
-		if name != "" {
-			columns[name] = index
+	for columnsIndex, columnsName := range header {
+		if columnsName != "" {
+			columns[columnsName] = columnsIndex
 		}
 	}
 	return columns
 }
 
 // normalizeFinsImportHeader 归一化表头：去 BOM/空白，未知列忽略
-func normalizeFinsImportHeader(row []string) []string {
-	out := make([]string, len(row))
-	for i, value := range row {
-		value = strings.TrimSpace(strings.TrimPrefix(value, "\ufeff"))
-		out[i] = value
+func normalizeFinsImportHeader(databaseRow []string) []string {
+	out := make([]string, len(databaseRow))
+	for i, headerValue := range databaseRow {
+		headerValue = strings.TrimSpace(strings.TrimPrefix(headerValue, "\ufeff"))
+		out[i] = headerValue
 	}
 	return out
 }
 
 // finsImportRowHasData 判断一行是否含有效数据（全空行跳过）
-func finsImportRowHasData(row []string) bool {
-	for _, value := range row {
-		if strings.TrimSpace(value) != "" {
+func finsImportRowHasData(databaseRow []string) bool {
+	for _, importValue := range databaseRow {
+		if strings.TrimSpace(importValue) != "" {
 			return true
 		}
 	}
@@ -51,32 +51,32 @@ func finsImportRowHasData(row []string) bool {
 }
 
 // finsImportCell 按列名取单元格值（越界返回空串）
-func finsImportCell(row []string, col string) string {
-	columns := finsImportColumns(row)
-	index, ok := columns[col]
+func finsImportCell(databaseRow []string, col string) string {
+	columns := finsImportColumns(databaseRow)
+	cellIndex, ok := columns[col]
 	if !ok {
-		for i, value := range finsImportColumnNames {
-			if value == col {
-				index, ok = i, i < len(row)
+		for i, cellValue := range finsImportColumnNames {
+			if cellValue == col {
+				cellIndex, ok = i, i < len(databaseRow)
 				break
 			}
 		}
 	}
-	if !ok || index >= len(row) {
+	if !ok || cellIndex >= len(databaseRow) {
 		return ""
 	}
-	return strings.TrimSpace(row[index])
+	return strings.TrimSpace(databaseRow[cellIndex])
 }
 
 // finsImportInt 解析整型单元格（空/非法返回 0）
-func finsImportInt(row []string, col string) int {
-	number, _ := strconv.Atoi(finsImportCell(row, col))
+func finsImportInt(databaseRow []string, col string) int {
+	number, _ := strconv.Atoi(finsImportCell(databaseRow, col))
 	return number
 }
 
 // finsImportDataType 归一化数据类型单元格为模型 Type 字段值
-func finsImportDataType(row []string) string {
-	text := strings.ToLower(finsImportCell(row, "数据类型"))
+func finsImportDataType(databaseRow []string) string {
+	text := strings.ToLower(finsImportCell(databaseRow, "数据类型"))
 	switch text {
 	case "bool", "位":
 		return "bool"
@@ -92,30 +92,30 @@ func finsImportDataType(row []string) string {
 }
 
 // parseFinsImportRow 将一行 CSV 解析为 Fins 点位模型（非法行返回错误）
-func parseFinsImportRow(row []string, auth, muid string) (*models.FinsDevicesDataModel, error) {
-	name := finsImportCell(row, "名称")
-	if name == "" {
+func parseFinsImportRow(databaseRow []string, auth, muid string) (*models.FinsDevicesDataModel, error) {
+	importName := finsImportCell(databaseRow, "名称")
+	if importName == "" {
 		return nil, errors.New("名称为空")
 	}
 	finsDevicesDataModel := &models.FinsDevicesDataModel{
-		Name:                 name,
-		Area:                 finsImportCell(row, "区域"),
-		EmBank:               finsImportInt(row, "CIO"),
-		Address:              finsImportInt(row, "地址"),
-		Bit:                  finsImportInt(row, "位"),
-		WordCount:            finsImportInt(row, "字数"),
+		Name:                 importName,
+		Area:                 finsImportCell(databaseRow, "区域"),
+		EmBank:               finsImportInt(databaseRow, "CIO"),
+		Address:              finsImportInt(databaseRow, "地址"),
+		Bit:                  finsImportInt(databaseRow, "位"),
+		WordCount:            finsImportInt(databaseRow, "字数"),
 		Uuid:                 models.RandString(16),
 		Auth:                 auth,
-		Type:                 finsImportDataType(row),
+		Type:                 finsImportDataType(databaseRow),
 		Muid:                 muid,
-		DataUnit:             finsImportCell(row, "单位"),
-		ConversionExpression: finsImportCell(row, "转换表达式"),
-		Description:          finsImportCell(row, "描述"),
+		DataUnit:             finsImportCell(databaseRow, "单位"),
+		ConversionExpression: finsImportCell(databaseRow, "转换表达式"),
+		Description:          finsImportCell(databaseRow, "描述"),
 	}
-	if wo := finsImportCell(row, "字序"); wo != "" {
+	if wo := finsImportCell(databaseRow, "字序"); wo != "" {
 		finsDevicesDataModel.WordOrder = wo
 	}
-	if bp := finsImportCell(row, "字节位置"); bp != "" {
+	if bp := finsImportCell(databaseRow, "字节位置"); bp != "" {
 		finsDevicesDataModel.BytePosition = bp
 	}
 	if finsDevicesDataModel.WordCount == 0 {
@@ -125,40 +125,40 @@ func parseFinsImportRow(row []string, auth, muid string) (*models.FinsDevicesDat
 }
 
 // readFinsImport 解析上传的 Fins 导入文件（CSV），返回点位模型列表
-func readFinsImport(data []byte, auth, muid string) ([]*models.FinsDevicesDataModel, []string) {
+func readFinsImport(payloadBuffer []byte, auth, muid string) ([]*models.FinsDevicesDataModel, []string) {
 	modelsList := make([]*models.FinsDevicesDataModel, 0)
 	warnings := make([]string, 0)
-	value := csv.NewReader(strings.NewReader(string(data)))
-	value.FieldsPerRecord = -1
-	records, err := value.ReadAll()
+	importValue := csv.NewReader(strings.NewReader(string(payloadBuffer)))
+	importValue.FieldsPerRecord = -1
+	importRecords, err := importValue.ReadAll()
 	if err != nil {
 		warnings = append(warnings, "CSV 解析失败: "+err.Error())
 		return modelsList, warnings
 	}
-	for idx, row := range records {
-		if idx == 0 {
+	for importIndex, importRow := range importRecords {
+		if importIndex == 0 {
 			continue // 表头
 		}
-		if !finsImportRowHasData(row) {
+		if !finsImportRowHasData(importRow) {
 			continue
 		}
-		value2, err := parseFinsImportRow(normalizeFinsImportHeader(row), auth, muid)
+		currentImportValue, err := parseFinsImportRow(normalizeFinsImportHeader(importRow), auth, muid)
 		if err != nil {
-			warnings = append(warnings, fmt.Sprintf("第 %d 行: %v", idx+1, err))
+			warnings = append(warnings, fmt.Sprintf("第 %d 行: %v", importIndex+1, err))
 			continue
 		}
-		modelsList = append(modelsList, value2)
+		modelsList = append(modelsList, currentImportValue)
 	}
 	return modelsList, warnings
 }
 
 // finsMessage 返回 Fins 协议导入结果消息
 func finsMessage(imported int, warnings []string) string {
-	msg := fmt.Sprintf("导入完成，成功 %d 条", imported)
+	currentFinsMessage := fmt.Sprintf("导入完成，成功 %d 条", imported)
 	if len(warnings) > 0 {
-		msg += fmt.Sprintf("，告警 %d 条", len(warnings))
+		currentFinsMessage += fmt.Sprintf("，告警 %d 条", len(warnings))
 	}
-	return msg
+	return currentFinsMessage
 }
 
 // finsPackageRealDataAuth 返回 Fins 实时数据校验所需的鉴权标识（项目内设备 auth 前缀）

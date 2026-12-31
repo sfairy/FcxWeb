@@ -43,19 +43,19 @@ func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataAdd() {
 
 // ModelDataDel 删除 ModbusTcp 数据上送点位
 func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataDel() {
-	id := modbusTcpDataPushController.GetString("id")
-	if id == "" {
+	modelID := modbusTcpDataPushController.GetString("id")
+	if modelID == "" {
 		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
 		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	value, err := models.FindModbusTcpDataPushModelByID(id)
+	delValue, err := models.FindModbusTcpDataPushModelByID(modelID)
 	if err != nil {
 		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	if err := value.Delete(); err != nil {
+	if err := delValue.Delete(); err != nil {
 		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusTcpDataPushController.ServeJSON()
 		return
@@ -93,35 +93,35 @@ func (modbusTcpDataPushController *ModbusTcpDataPushController) ModelDataList() 
 	page, _ := modbusTcpDataPushController.GetInt("page", 1)
 	size, _ := modbusTcpDataPushController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if value := modbusTcpDataPushController.GetString("name"); value != "" {
-		filters["name"] = "~" + value
+	if textValue := modbusTcpDataPushController.GetString("name"); textValue != "" {
+		filters["name"] = "~" + textValue
 	}
-	if value2 := modbusTcpDataPushController.GetString("uuid"); value2 != "" {
-		filters["uuid"] = value2
+	if currentTextValue := modbusTcpDataPushController.GetString("uuid"); currentTextValue != "" {
+		filters["uuid"] = currentTextValue
 	}
-	if value3 := modbusTcpDataPushController.GetString("muid"); value3 != "" {
-		filters["muid"] = value3
+	if previousTextValue := modbusTcpDataPushController.GetString("muid"); previousTextValue != "" {
+		filters["muid"] = previousTextValue
 	}
-	list, total, err := models.ListModbusTcpDataPushModel(page, size, filters)
+	modelList, total, err := models.ListModbusTcpDataPushModel(page, size, filters)
 	if err != nil {
 		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": modelList, "total": total}
 	modbusTcpDataPushController.ServeJSON()
 }
 
 // UpdateModbusTcpDataModel 更新 ModbusTcp 数据上送模型（批量全量替换）
 func (modbusTcpDataPushController *ModbusTcpDataPushController) UpdateModbusTcpDataModel() {
-	var list []*models.ModbusTcpDataPushModel
-	if err := json.Unmarshal(modbusTcpDataPushController.Ctx.Input.RequestBody, &list); err != nil {
+	var modbusTcpDataPushModelList []*models.ModbusTcpDataPushModel
+	if err := json.Unmarshal(modbusTcpDataPushController.Ctx.Input.RequestBody, &modbusTcpDataPushModelList); err != nil {
 		modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		modbusTcpDataPushController.ServeJSON()
 		return
 	}
-	for i := range list {
-		if err := list[i].Update(); err != nil {
+	for i := range modbusTcpDataPushModelList {
+		if err := modbusTcpDataPushModelList[i].Update(); err != nil {
 			modbusTcpDataPushController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 			modbusTcpDataPushController.ServeJSON()
 			return
@@ -928,7 +928,7 @@ func (UserController *UserController) GetUserInfo() {
 func (UserController *UserController) Login() {
 	// 原 ELF 登录体结构（运行时类型描述符 0x3517a40）：
 	// { Username string `json:"Username"`; Password string `json:"password"`; Appid string `json:"appid"` }
-	var params struct {
+	var loginParams struct {
 		Username string `json:"Username"`
 		Password string `json:"password"`
 		Appid    string `json:"appid"`
@@ -937,28 +937,28 @@ func (UserController *UserController) Login() {
 		Username string `json:"username"`
 		Password string `json:"password"`
 	}
-	if err := json.Unmarshal(UserController.Ctx.Input.RequestBody, &params); err != nil {
+	if err := json.Unmarshal(UserController.Ctx.Input.RequestBody, &loginParams); err != nil {
 		UserController.Data["json"] = map[string]interface{}{"code": -1, "msg": "请求参数解析失败"}
 		UserController.ServeJSON()
 		return
 	}
-	if params.Username == "" || params.Password == "" {
+	if loginParams.Username == "" || loginParams.Password == "" {
 		_ = json.Unmarshal(UserController.Ctx.Input.RequestBody, &lower)
-		if params.Username == "" {
-			params.Username = lower.Username
+		if loginParams.Username == "" {
+			loginParams.Username = lower.Username
 		}
-		if params.Password == "" {
-			params.Password = lower.Password
+		if loginParams.Password == "" {
+			loginParams.Password = lower.Password
 		}
 	}
-	value, err := models.CheckPassword(strings.TrimSpace(params.Username), params.Password)
+	loginValue, err := models.CheckPassword(strings.TrimSpace(loginParams.Username), loginParams.Password)
 	if err != nil {
 		UserController.Data["json"] = map[string]interface{}{"code": -1, "msg": "用户名或密码错误"}
 		UserController.ServeJSON()
 		return
 	}
-	admin := strings.EqualFold(value.Role, "Admin") || strings.EqualFold(value.Role, "admin")
-	token, err := middleware.SetToken(value.Username, value.Uuid, value.Role, "", admin)
+	admin := strings.EqualFold(loginValue.Role, "Admin") || strings.EqualFold(loginValue.Role, "admin")
+	token, err := middleware.SetToken(loginValue.Username, loginValue.Uuid, loginValue.Role, "", admin)
 	if err != nil {
 		UserController.Data["json"] = map[string]interface{}{"code": -1, "msg": "令牌签发失败"}
 		UserController.ServeJSON()
@@ -967,15 +967,15 @@ func (UserController *UserController) Login() {
 	menu := readMenuCatalog()
 	ops := []string{"add", "edit", "delete", "view"}
 	userObj := map[string]interface{}{
-		"Username":    value.Username,
-		"name":        value.Name,
-		"Job":         value.Job,
-		"avatar":      value.Avatar,
-		"Role":        value.Role,
+		"Username":    loginValue.Username,
+		"name":        loginValue.Name,
+		"Job":         loginValue.Job,
+		"avatar":      loginValue.Avatar,
+		"Role":        loginValue.Role,
 		"admin":       admin,
-		"adminUuid":   value.Uuid,
-		"uuid":        value.Uuid,
-		"Uuid":        value.Uuid,
+		"adminUuid":   loginValue.Uuid,
+		"uuid":        loginValue.Uuid,
+		"Uuid":        loginValue.Uuid,
 		"ProjectUUID": "",
 		"Menu":        menu,
 	}
@@ -987,7 +987,7 @@ func (UserController *UserController) Login() {
 			"user":              userObj,
 			"expireAt":          time.Now().Add(time.Duration(config.AppInt("tokenexpirestime", 720)) * time.Minute).Unix(),
 			"permissions":       []map[string]interface{}{{"id": "*", "operation": ops}},
-			"roles":             []map[string]interface{}{{"id": value.Role, "operation": ops}},
+			"roles":             []map[string]interface{}{{"id": loginValue.Role, "operation": ops}},
 			"devicePermissions": nil,
 			"Menu":              menu,
 		},
@@ -1004,8 +1004,8 @@ func (UserController *UserController) Routes() {
 			var role models.RolesList
 			if err := models.EnsureDB().Where("role_name = ?", claims.Role).First(&role).Error; err == nil {
 				allowed := make(map[string]bool)
-				for _, value := range maintenanceJSONList(role.MenuPermission) {
-					allowed[value] = true
+				for _, routesValue := range maintenanceJSONList(role.MenuPermission) {
+					allowed[routesValue] = true
 				}
 				catalog = filterRoleMenu(catalog, allowed)
 			}

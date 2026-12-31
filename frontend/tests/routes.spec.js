@@ -8,13 +8,13 @@ const { test, expect } = require("@playwright/test")
 const fs = require("fs")
 const path = require("path")
 
-const uiRoutes = require("../src/config/ui-routes.json")
+const uiRoutes = require("../src/config/UiRoutes.json")
 const menuPaths = uiRoutes.map((r) => r.path).filter(Boolean)
 const extraPaths = ["/login", "/license", "/403", "/404"]
 const allPaths = Array.from(new Set([...menuPaths, ...extraPaths]))
 
-const zhText = fs.readFileSync(path.join(__dirname, "../src/locales/zh.js"), "utf8")
-const enText = fs.readFileSync(path.join(__dirname, "../src/locales/en.js"), "utf8")
+const zhText = fs.readFileSync(path.join(__dirname, "../src/locales/Zh.js"), "utf8")
+const enText = fs.readFileSync(path.join(__dirname, "../src/locales/En.js"), "utf8")
 function topNamespaces(text) {
   const start = text.indexOf("{")
   const end = text.lastIndexOf("}")

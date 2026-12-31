@@ -25,9 +25,9 @@
             @click="collapsed = !collapsed"
           />
           <a-breadcrumb class="ism-breadcrumb">
-            <a-breadcrumb-item v-for="b in breadcrumbs" :key="b.path">
-              <router-link v-if="b.path && b.path !== $route.path" :to="b.path">{{ b.title }}</router-link>
-              <span v-else>{{ b.title }}</span>
+            <a-breadcrumb-item v-for="breadcrumbItem in breadcrumbs" :key="breadcrumbItem.path">
+              <router-link v-if="breadcrumbItem.path &amp;&amp; breadcrumbItem.path !== $route.path" :to="breadcrumbItem.path">{{ breadcrumbItem.title }}</router-link>
+              <span v-else>{{ breadcrumbItem.title }}</span>
             </a-breadcrumb-item>
           </a-breadcrumb>
         </div>
@@ -39,8 +39,8 @@
             size="small"
             @change="switchProject"
           >
-            <a-select-option v-for="p in projects" :key="p.uuid || p.UUID || p" :value="p.uuid || p.UUID || p">
-              {{ p.name || p.Name || p }}
+            <a-select-option v-for="projectOption in projects" :key="projectOption.uuid || projectOption.UUID || projectOption" :value="projectOption.uuid || projectOption.UUID || projectOption">
+              {{ projectOption.name || projectOption.Name || projectOption }}
             </a-select-option>
           </a-select>
           <a-tooltip title="全屏">
@@ -71,11 +71,11 @@
 
 <script>import MenuTree from "@/components/MenuTree.vue";
 import { mapState } from "vuex";
-import uiRoutes from "@/config/ui-routes.json";
-import menuTitles from "@/config/menu-titles.json";
+import uiRoutes from "@/config/UiRoutes.json";
+import menuTitles from "@/config/MenuTitles.json";
 const PATH_BY_NAME = {};
-uiRoutes.forEach(p => {
-  PATH_BY_NAME[p.router] = p.path;
+uiRoutes.forEach(menuPathEntry => {
+  PATH_BY_NAME[menuPathEntry.router] = menuPathEntry.path;
 });
 export default {
   name: "BasicLayout",
@@ -93,8 +93,8 @@ export default {
     ...mapState("user", ["info"]),
     ...mapState("permission", ["menus"]),
     ...mapState("project", {
-      projects: s => s.list || [],
-      currentProject: s => s.uuid || ""
+      projects: projectState => projectState.list || [],
+      currentProject: projectStateSecondary => projectStateSecondary.uuid || ""
     }),
     userName() {
       return this.info && (this.info.name || this.info.Username || this.info.username) || "admin";
@@ -113,11 +113,11 @@ export default {
       }];
       const segs = this.$route.path.split("/").filter(Boolean);
       let acc = "";
-      segs.forEach(s => {
-        acc += "/" + s;
-        const page = uiRoutes.find(p => p.path === acc);
+      segs.forEach(pathSegment => {
+        acc += "/" + pathSegment;
+        const page = uiRoutes.find(menuPathEntrySecondary => menuPathEntrySecondary.path === acc);
         out.push({
-          title: menuTitles[page ? page.router : s] || (page ? page.router : s),
+          title: menuTitles[page ? page.router : pathSegment] || (page ? page.router : pathSegment),
           path: acc
         });
       });
@@ -131,8 +131,8 @@ export default {
         const segs = path.split("/").filter(Boolean);
         const keys = [];
         let acc = "";
-        segs.forEach(s => {
-          acc += "/" + s;
+        segs.forEach(pathSegmentSecondary => {
+          acc += "/" + pathSegmentSecondary;
           keys.push(acc);
         });
         this.openKeys = Array.from(new Set([...this.openKeys, ...keys]));
@@ -149,9 +149,9 @@ export default {
       this.openKeys = keys;
     },
     onMenuClick({
-      key
+      key: entryKey
     }) {
-      if (key && key.startsWith("/")) this.$router.push(key).catch(() => {});
+      if (entryKey && entryKey.startsWith("/")) this.$router.push(entryKey).catch(() => {});
     },
     toggleFullscreen() {
       if (!document.fullscreenElement) {
@@ -164,14 +164,14 @@ export default {
       this.$store.dispatch("project/switchProject", uuid);
     },
     onUserMenu({
-      key
+      key: entryKeySecondary
     }) {
-      if (key === "logout") {
+      if (entryKeySecondary === "logout") {
         this.$store.dispatch("user/logout");
         this.$router.push("/login");
-      } else if (key === "profile") {
+      } else if (entryKeySecondary === "profile") {
         this.$router.push("/Account").catch(() => this.$router.push("/account"));
-      } else if (key === "password") {
+      } else if (entryKeySecondary === "password") {
         this.$router.push("/Setting").catch(() => this.$router.push("/dashboard"));
       }
     }

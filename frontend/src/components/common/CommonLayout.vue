@@ -9,9 +9,9 @@
 </template>
 
 <script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as pageFooter from "@/utils/modules/pageFooter.js";
+import * as pageFooter from "@/utils/modules/PageFooter";
 import * as vuexHelpers from "vuex";
-import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
 export default {
   name: "CommonLayout",
   components: {

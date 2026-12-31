@@ -265,20 +265,96 @@ function analyzeFile(file, errors) {
       if (VAGUE_NAMES.has(b.name)) record.naming.vagueDeclarations.push({ name: b.name, kind: b.kind, line: b.line });
     }
 
+    const optionKeyName = (node) => {
+      if (!node) return null;
+      if (node.type === 'Identifier') return node.name;
+      if (node.type === 'StringLiteral') return node.value;
+      return null;
+    };
+    const recordOptionKeys = (objectNode, optionName) => {
+      if (!objectNode || objectNode.type !== 'ObjectExpression') return;
+      for (const prop of objectNode.properties) {
+        if (prop.type !== 'ObjectProperty' && prop.type !== 'ObjectMethod') continue;
+        const name = optionKeyName(prop.key);
+        if (!name || !VAGUE_NAMES.has(name)) continue;
+        if (optionName === 'data') record.naming.vagueDataKeys.push(name);
+        if (optionName === 'methods') record.naming.vagueMethods.push(name);
+        if (optionName === 'props') record.naming.vagueProps.push(name);
+      }
+    };
+    const recordDataFromBody = (bodyNode) => {
+      if (!bodyNode) return;
+      if (bodyNode.type === 'ObjectExpression') {
+        recordOptionKeys(bodyNode, 'data');
+        return;
+      }
+      if (bodyNode.type !== 'BlockStatement') return;
+      const visitReturnObjects = (node) => {
+        if (!node || typeof node !== 'object') return;
+        if (node.type === 'ReturnStatement') {
+          if (node.argument && node.argument.type === 'ObjectExpression') {
+            recordOptionKeys(node.argument, 'data');
+          }
+          return;
+        }
+        if (node.type === 'FunctionExpression' || node.type === 'ArrowFunctionExpression' || node.type === 'FunctionDeclaration' || node.type === 'ObjectMethod') {
+          return;
+        }
+        for (const key of Object.keys(node)) {
+          if (key === 'loc' || key === 'start' || key === 'end' || key === 'extra' || key === 'leadingComments' || key === 'trailingComments' || key === 'innerComments') continue;
+          const child = node[key];
+          if (Array.isArray(child)) {
+            for (const item of child) visitReturnObjects(item);
+          } else if (child && typeof child === 'object' && child.type) {
+            visitReturnObjects(child);
+          }
+        }
+      };
+      visitReturnObjects(bodyNode);
+    };
+    const recordDataOption = (optionNode) => {
+      if (optionNode.type === 'ObjectMethod') {
+        recordDataFromBody(optionNode.body);
+        return;
+      }
+      const valueNode = optionNode.value;
+      if (!valueNode) return;
+      if (valueNode.type === 'ObjectExpression') {
+        recordOptionKeys(valueNode, 'data');
+      } else if (valueNode.type === 'FunctionExpression' || valueNode.type === 'ArrowFunctionExpression') {
+        recordDataFromBody(valueNode.body);
+      }
+    };
+    const recordComponentOptions = (objectNode) => {
+      if (!objectNode || objectNode.type !== 'ObjectExpression') return;
+      for (const prop of objectNode.properties) {
+        if (prop.type !== 'ObjectProperty' && prop.type !== 'ObjectMethod') continue;
+        const optionName = optionKeyName(prop.key);
+        if (optionName === 'data') recordDataOption(prop);
+        else if (optionName === 'methods') recordOptionKeys(prop.value, 'methods');
+        else if (optionName === 'props' && prop.value) {
+          if (prop.value.type === 'ObjectExpression') recordOptionKeys(prop.value, 'props');
+          else if (prop.value.type === 'ArrayExpression') {
+            for (const element of prop.value.elements) {
+              if (element && element.type === 'StringLiteral' && VAGUE_NAMES.has(element.value)) record.naming.vagueProps.push(element.value);
+            }
+          }
+        }
+      }
+    };
     traverse(ast, {
-      ObjectProperty(p) {
-        const keyNode = p.node.key;
-        const name = keyNode && (keyNode.type === 'Identifier' ? keyNode.name : keyNode.type === 'StringLiteral' ? keyNode.value : null);
-        if (!name) return;
-        const parent = p.parentPath && p.parentPath.isObjectExpression() ? p.parentPath.parentPath : null;
-        if (!parent) return;
-        let optionName = null;
-        if (parent.isObjectProperty() && parent.node.key && parent.node.key.name === 'data' && parent.node.value === p.parentPath.node) optionName = 'data';
-        if (parent.isObjectProperty() && parent.node.key && parent.node.key.name === 'methods' && parent.node.value === p.parentPath.node) optionName = 'methods';
-        if (parent.isObjectProperty() && parent.node.key && parent.node.key.name === 'props' && parent.node.value === p.parentPath.node) optionName = 'props';
-        if (optionName === 'data' && VAGUE_NAMES.has(name)) record.naming.vagueDataKeys.push(name);
-        if (optionName === 'methods' && VAGUE_NAMES.has(name)) record.naming.vagueMethods.push(name);
-        if (optionName === 'props' && VAGUE_NAMES.has(name)) record.naming.vagueProps.push(name);
+      ExportDefaultDeclaration(p) {
+        const declaration = p.node.declaration;
+        if (declaration.type === 'ObjectExpression') recordComponentOptions(declaration);
+        else if (declaration.type === 'CallExpression' && declaration.arguments[0] && declaration.arguments[0].type === 'ObjectExpression') {
+          recordComponentOptions(declaration.arguments[0]);
+        }
+      },
+      CallExpression(p) {
+        const callee = p.node.callee;
+        if (callee && callee.type === 'MemberExpression' && callee.property && optionKeyName(callee.property) === 'component' && p.node.arguments[1] && p.node.arguments[1].type === 'ObjectExpression') {
+          recordComponentOptions(p.node.arguments[1]);
+        }
       }
     });
 
@@ -328,6 +404,35 @@ function analyzeFile(file, errors) {
   return record;
 }
 
+const DOMAIN_REVIEW_LINES = [
+  '## 分域职责与数据流分析',
+  '',
+  '- **入口装配与路由**：`Main.js` 显式挂载 `App.vue`、Vuex `Store/Index.js`、Vue Router `Router/Index.js`、i18n 与权限/全屏指令；路由表由 `config/UiRoutes.json` 与 `Router/Index.js` 共同描述，按业务域懒加载 `views/<domain>/*.vue`，通过 `BasicLayout`/`BlankLayout` 承载。',
+  '- **认证与权限（views/auth、store/modules、api/User.js）**：登录页经 `api/services/AuthApi.js` 或 `api/User.js` 获取令牌，`Request.js` 统一写入 Cookie/Authorization，`authMode` 控制鉴权头；路由守卫与 `directives/Permission.js` 做菜单/按钮级权限校验。',
+  '- **设备域（views/device、components/device、api/services/CustomDataApi.js）**：`DataTemplate.vue` 作为自定义数据模板入口，`DataPush.vue`/`DeviceModel.vue`/`DeviceCustomData.vue` 等薄包装视图复用模板；`IsmDeviceConfig.vue`（3,064 行）承载设备配置树、点位映射与表单联动，是设备域最高复杂度节点；`Gb28181Device.vue` 负责国标设备管理入口。',
+  '- **协议域（views/protocol、api/services/*ProtocolApi.js）**：按协议族分为 Modbus、BACnet、MQTT、OPC UA、IEC104、IEC61850、HJ212、CJT188、DLT645、FINS、SL651、SNMP、S7/EthernetIP/DataInterface 等建模页，均复用“列表 Model → 新增/编辑 Add/Data → 详情 Detail → NodeId 点位”的分层交互；`Gb28181DeviceManager.vue` 处理国标设备/通道/录像控制；大量 140–200 行 CRUD 服务存在模式重复，后续可抽象协议公共表单策略。',
+  '- **运维域（views/ops、api/services/FlowApi.js、MaintenanceApi.js、RuntimeLogApi.js）**：`FlowManager.vue`（流程编排，原编号合成标识符 586 处）包含画布节点、属性面板、流程保存/调试状态机；`Maintenance*.vue` 由 `Maintenance.vue` 按路由模式复用（计划/报修/工单/档案）并以薄包装视图承接；`RuntimeJournal.vue`/`OperationJournal.vue` 负责运行日志与操作审计，`PluginManager.vue`/`TaskPlan.vue`/`IsmScripts.vue` 管理插件、任务计划与脚本。',
+  '- **报表域（views/reporting、utils/modules/UniverReportEditor.js、CustomReportApi.js）**：`CustomReportDesigner.vue`（3,539 行）与 `CustomReportPreview.vue` 组合电子表格设计器与预览渲染，依赖 `UniverReportEditor.js`（8k+ 行）、`SpreadsheetFormulaEngine.js`（9k+ 行）、`FormulaParser.js`（7k+ 行）完成公式解析/计算与导入导出；为全站行数与计算密度最高区域，重构时需避免重命名公共工作簿接口，关注主线程公式计算与大数据集渲染性能。',
+  '- **系统管理域（views/system、views/auth、api/services/SystemApi.js）**：用户、角色、项目、菜单、系统参数、系统数据与网络配置页面；`SystemParams.vue`/`RoleManager.vue`/`Project.vue` 以表单抽屉 + 表格 CRUD 为主，权限点与菜单配置联动。',
+  '- **视频与 AI 域（views/video、views/ai、components/video/EasyPlayer.js）**：视频列表/分析/告警/分屏与 `VideoScreen.vue` 播放承载；`EasyPlayer.js` 承接播放器生命周期；`AiGenerate.vue`/`AiHelp.vue` 聚合 AI 模型配置、流式会话与模板生成，依赖 `AiApi.js` 长超时请求。',
+  '- **共享层（components/common、layouts、directives、mixins、utils、store）**：`components/common/*` 提供通用编辑器/查询控件/图标/弹窗等基础件，`Registry.js` 统一注册；`layouts/*` 承担侧边菜单与面包屑；`utils/modules/*` 含日期/加密/公式/文件/导出等纯函数；`store/modules/*` 管理账号、权限、菜单与字典状态。',
+  '- **API 层（api/services/*、utils/Request.js）**：38 个服务模块按业务域划分，统一经 `Request.js` 的 axios 实例发送请求并处理响应结构/错误提示；`api/Index.js` 汇总导出。',
+  '',
+  '## 重点复杂文件人工复核',
+  '',
+  '| 文件 | 职责 | 关键依赖 | 命名与重构影响 |',
+  '| --- | --- | --- | --- |',
+  '| `views/ops/FlowManager.vue` | 可视化流程编排、节点属性与运行调试 | `flowApi`、`FlowComponentCatalog.js`、`FlowComponentMeta.js` | 原 586 处编号合成标识符，重构后节点/回调状态均语义化；保留流程 DTO 外部字段与节点类型字符串，需回归画布保存/调试 |',
+  '| `components/device/IsmDeviceConfig.vue` | 设备配置树、采集参数与点位绑定 | `customDataApi`/设备 API、树组件 | 3,064 行单文件，表单/树状态密集；重命名后统一局部语义名，保留后端字段与设备协议键 |',
+  '| `views/reporting/CustomReportDesigner.vue` | 自定义报表设计器、布局与数据集绑定 | `UniverReportEditor.js`、`customReportApi`、`SpreadsheetFormulaEngine.js` | 3,539 行、原 183 处编号名；保留报表模板 JSON 契约，按设计器/预览共享接口回归 |',
+  '| `utils/modules/UniverReportEditor.js` | Univer 工作簿封装、导入导出与事件桥接 | Univer/Luckysheet 第三方 API、`SpreadsheetFormulaEngine.js` | 8k+ 行；只重命名自有绑定，第三方 API/模板公式字段保持原样 |',
+  '| `utils/modules/FormulaParser.js` | 报表公式词法/语法解析与求值 | `SpreadsheetFormulaEngine.js` | 7k+ 行、原 220 处编号名；函数名/操作符表与外部公式语法保持兼容 |',
+  '| `utils/modules/SpreadsheetFormulaEngine.js` | 表格公式引擎、引用计算与缓存 | `FormulaParser.js`、`UniverReportEditor.js` | 9k+ 行；保留公式函数注册名与单元格引用格式，重命名内部状态/缓存辅助变量 |',
+  '| `components/video/Gb28181DeviceManager.vue` | GB28181 设备/通道/录像与推流控制 | `gb28181` 相关 API、视频播放组件 | 1,603 行；保留签约/推流协议字段与路由名，统一设备/通道语义变量 |',
+  '| `views/ai/AiGenerate.vue` | AI 生成会话、模型选择与流式结果展示 | `AiApi.js`、`aiStore`/本地状态 | 原 241 处编号名；保留模型/提示词接口字段，重构后按会话/消息/流式回调语义命名 |',
+  '',
+];
+
 function buildReport(files, summary, errors) {
   const lines = [];
   lines.push('# Frontend 全量代码级分析报告');
@@ -366,6 +471,7 @@ function buildReport(files, summary, errors) {
     lines.push(`| ${domain} | ${s.files} | ${s.lines} | ${s.nonPascalFile} | ${s.singleLetter} | ${s.numberedSynthetic} | ${s.vagueDeclarations} | ${s.minifiedDefaultExports} |`);
   }
   lines.push('');
+  for (const line of DOMAIN_REVIEW_LINES) lines.push(line);
   lines.push('## 逐文件清单（100% 覆盖）');
   lines.push('');
   lines.push('| 文件 | 行数 | 主要 Vue 选项 | 导入 | 命名问题 | 职责摘要 |');

@@ -3,9 +3,9 @@
 export const PageToggleTransition = {
   name: "PageToggleTransition",
   functional: true,
-  render(h, context) {
+  render(createElement, context) {
     const props = context.props || {};
-    const data = {
+    const payloadData = {
       props: {
         name: props.name || "page-toggle",
         mode: props.mode || "out-in",
@@ -13,7 +13,7 @@ export const PageToggleTransition = {
       },
       on: context.listeners
     };
-    return h("transition", data, context.children);
+    return createElement("transition", payloadData, context.children);
   }
 };
 export default PageToggleTransition;

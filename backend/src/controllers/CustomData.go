@@ -36,13 +36,13 @@ func (customDataController *CustomDataController) AddCustomData() {
 
 // DelCustomData 删除自定义数据
 func (customDataController *CustomDataController) DelCustomData() {
-	id, _ := customDataController.GetInt("id")
-	if id <= 0 {
+	recordID, _ := customDataController.GetInt("id")
+	if recordID <= 0 {
 		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id 不能为空"}
 		customDataController.ServeJSON()
 		return
 	}
-	if err := models.CustomDataDel(uint(id)); err != nil {
+	if err := models.CustomDataDel(uint(recordID)); err != nil {
 		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		customDataController.ServeJSON()
 		return
@@ -77,12 +77,12 @@ func (customDataController *CustomDataController) EditCustomData() {
 func (customDataController *CustomDataController) GetCustomDataList() {
 	page, _ := customDataController.GetInt("page", 1)
 	size, _ := customDataController.GetInt("size", 20)
-	list, total, err := models.CustomDataList(page, size, customDataController.GetString("project_uuid"))
+	customList, total, err := models.CustomDataList(page, size, customDataController.GetString("project_uuid"))
 	if err != nil {
 		customDataController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		customDataController.ServeJSON()
 		return
 	}
-	customDataController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	customDataController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": customList, "total": total}
 	customDataController.ServeJSON()
 }

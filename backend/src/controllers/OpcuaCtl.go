@@ -39,19 +39,19 @@ func (oPCUAController *OPCUAController) ModelDataAdd() {
 
 // ModelDataDel 删除 OPC UA 点位数据
 func (oPCUAController *OPCUAController) ModelDataDel() {
-	id := oPCUAController.GetString("id")
-	if id == "" {
+	modelID := oPCUAController.GetString("id")
+	if modelID == "" {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
 		oPCUAController.ServeJSON()
 		return
 	}
-	value, err := models.FindOpcuaDevicesDataModelByID(id)
+	delValue, err := models.FindOpcuaDevicesDataModelByID(modelID)
 	if err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
 	}
-	if err := value.Delete(); err != nil {
+	if err := delValue.Delete(); err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
@@ -89,41 +89,41 @@ func (oPCUAController *OPCUAController) ModelDataList() {
 	page, _ := oPCUAController.GetInt("page", 1)
 	size, _ := oPCUAController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if value := oPCUAController.GetString("name"); value != "" {
-		filters["name"] = "~" + value
+	if textValue := oPCUAController.GetString("name"); textValue != "" {
+		filters["name"] = "~" + textValue
 	}
-	if value2 := oPCUAController.GetString("uuid"); value2 != "" {
-		filters["uuid"] = value2
+	if currentTextValue := oPCUAController.GetString("uuid"); currentTextValue != "" {
+		filters["uuid"] = currentTextValue
 	}
-	if value3 := oPCUAController.GetString("muid"); value3 != "" {
-		filters["muid"] = value3
+	if previousTextValue := oPCUAController.GetString("muid"); previousTextValue != "" {
+		filters["muid"] = previousTextValue
 	}
-	list, total, err := models.ListOpcuaDevicesDataModel(page, size, filters)
+	modelList, total, err := models.ListOpcuaDevicesDataModel(page, size, filters)
 	if err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
 	}
-	oPCUAController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	oPCUAController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": modelList, "total": total}
 	oPCUAController.ServeJSON()
 }
 
 // NodeIDImport 导入 OPC UA NodeID 点位（批量）
 func (oPCUAController *OPCUAController) NodeIDImport() {
-	var items []models.OpcuaDevicesDataModel
-	if err := json.Unmarshal(oPCUAController.Ctx.Input.RequestBody, &items); err != nil {
+	var opcuaDevicesDataModelList []models.OpcuaDevicesDataModel
+	if err := json.Unmarshal(oPCUAController.Ctx.Input.RequestBody, &opcuaDevicesDataModelList); err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
 	}
 	fail := 0
-	for i := range items {
-		items[i].ID = 0
-		if err := items[i].Create(); err != nil {
+	for i := range opcuaDevicesDataModelList {
+		opcuaDevicesDataModelList[i].ID = 0
+		if err := opcuaDevicesDataModelList[i].Create(); err != nil {
 			fail++
 		}
 	}
-	oPCUAController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "total": len(items), "fail": fail}
+	oPCUAController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "total": len(opcuaDevicesDataModelList), "fail": fail}
 	oPCUAController.ServeJSON()
 }
 
@@ -135,35 +135,35 @@ func (oPCUAController *OPCUAController) SetOpcuaServerConfig() {
 		oPCUAController.ServeJSON()
 		return
 	}
-	value := ini.Empty()
-	value2, err := value.NewSection("")
+	configValue := ini.Empty()
+	currentConfigValue, err := configValue.NewSection("")
 	if err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return
 	}
-	for key, value3 := range body {
-		if !strings.HasPrefix(key, "opcua_publish_") {
+	for configKey, previousConfigValue := range body {
+		if !strings.HasPrefix(configKey, "opcua_publish_") {
 			continue
 		}
 		var sVal string
-		switch val := value3.(type) {
+		switch nextConfigValue := previousConfigValue.(type) {
 		case string:
-			sVal = val
+			sVal = nextConfigValue
 		case bool:
-			if val {
+			if nextConfigValue {
 				sVal = "true"
 			} else {
 				sVal = "false"
 			}
 		case float64:
-			sVal = strings.TrimRight(strings.TrimRight(strconv.FormatFloat(val, 'f', -1, 64), "0"), ".")
+			sVal = strings.TrimRight(strings.TrimRight(strconv.FormatFloat(nextConfigValue, 'f', -1, 64), "0"), ".")
 		default:
 			continue
 		}
-		_, _ = value2.NewKey(key, sVal)
+		_, _ = currentConfigValue.NewKey(configKey, sVal)
 	}
-	if err := value.SaveTo(filepath.Join("conf", "opcuaserver.conf")); err != nil {
+	if err := configValue.SaveTo(filepath.Join("conf", "opcuaserver.conf")); err != nil {
 		oPCUAController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		oPCUAController.ServeJSON()
 		return

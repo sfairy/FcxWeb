@@ -410,7 +410,7 @@ export default {
       }
     },
     goBack() {
-      this.$router.go(-1)
+      this.$Router.go(-1)
     }
   }
 }

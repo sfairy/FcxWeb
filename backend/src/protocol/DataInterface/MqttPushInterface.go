@@ -38,8 +38,8 @@ func MqttPushInterfaceStart() {
 			mqttIfMu.Unlock()
 		}
 
-		rows := loadInterfaceRows(3)
-		if len(rows) == 0 {
+		pushRows := loadInterfaceRows(3)
+		if len(pushRows) == 0 {
 			select {
 			case <-ch:
 				return
@@ -50,17 +50,17 @@ func MqttPushInterfaceStart() {
 
 		ctx, cancel := context.WithCancel(context.Background())
 		var wg sync.WaitGroup
-		for _, row := range rows {
+		for _, pushRow := range pushRows {
 			var conf mqttPushData
-			if err := parseFlexibleStringJSON(row.InterfaceContent, &conf); err != nil {
-				log.Printf("[MQTT] parse config failed: %s %v", row.InterfaceUuid, err)
+			if err := parseFlexibleStringJSON(pushRow.InterfaceContent, &conf); err != nil {
+				log.Printf("[MQTT] parse config failed: %s %v", pushRow.InterfaceUuid, err)
 				continue
 			}
-			conf.InterfaceUUID = row.InterfaceUuid
-			conf.InterfaceName = row.InterfaceName
-			conf.ProjectUUID = row.ProjectUuid
+			conf.InterfaceUUID = pushRow.InterfaceUuid
+			conf.InterfaceName = pushRow.InterfaceName
+			conf.ProjectUUID = pushRow.ProjectUuid
 			conf.Subjects = splitCSV(conf.Subject)
-			conf.Templates = loadTemplates(splitCSV(row.InterfaceDataUuid))
+			conf.Templates = loadTemplates(splitCSV(pushRow.InterfaceDataUuid))
 			ctl := &MqttPushCtl{
 				Host:          conf.Host,
 				Port:          conf.Port.String(),
@@ -70,10 +70,10 @@ func MqttPushInterfaceStart() {
 				Interval:      durationFromIntervalMs(int(conf.Interval)),
 				Subjects:      conf.Subjects,
 				Templates:     conf.Templates,
-				InterfaceUUID: row.InterfaceUuid,
-				InterfaceName: row.InterfaceName,
+				InterfaceUUID: pushRow.InterfaceUuid,
+				InterfaceName: pushRow.InterfaceName,
 			}
-			log.Printf("[MQTT] interface %s start broker=%s:%s topics=%d tpl=%d", row.InterfaceName, conf.Host, conf.Port, len(conf.Subjects), len(conf.Templates))
+			log.Printf("[MQTT] interface %s start broker=%s:%s topics=%d tpl=%d", pushRow.InterfaceName, conf.Host, conf.Port, len(conf.Subjects), len(conf.Templates))
 			wg.Add(1)
 			go func() {
 				defer wg.Done()

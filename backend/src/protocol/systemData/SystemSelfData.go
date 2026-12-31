@@ -15,10 +15,10 @@ func MakeSystemDataPthread() {
 	defer ticker.Stop()
 	for range ticker.C {
 		if db := models.DB; db != nil {
-			var rows []models.SystemDataModel
-			if err := db.Find(&rows).Error; err == nil {
-				for _, row := range rows {
-					common.SetRealPoint("system", row.Uuid, row.Value, parseFloatSafe(row.Value), common.QualityGood, time.Now(), true, time.Minute)
+			var pthreadRows []models.SystemDataModel
+			if err := db.Find(&pthreadRows).Error; err == nil {
+				for _, pthreadRow := range pthreadRows {
+					common.SetRealPoint("system", pthreadRow.Uuid, pthreadRow.Value, parseFloatSafe(pthreadRow.Value), common.QualityGood, time.Now(), true, time.Minute)
 				}
 			}
 		}

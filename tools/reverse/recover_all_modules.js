@@ -44,11 +44,11 @@ const oldDir = path.join(SRC, 'api/deobf');
 if (fs.existsSync(oldDir)) {
   for (const f of fs.readdirSync(oldDir).filter(f => f.endsWith('.js'))) {
     const mid = f.slice(0, -3);
-    if (mid === '_runtime') { destinations[mid] = 'frontend/src/utils/runtime.js'; destFor[mid] = '@/utils/runtime'; sourceMeta[mid] = { chunk: 'runtime', kind: 'utils/runtime' }; continue; }
+    if (mid === '_runtime') { destinations[mid] = 'frontend/src/utils/Runtime.js'; destFor[mid] = '@/utils/runtime'; sourceMeta[mid] = { chunk: 'runtime', kind: 'utils/runtime' }; continue; }
     if (destinations[mid]) continue;
     const content = fs.readFileSync(path.join(oldDir, f), 'utf8');
     let rel, alias;
-    if (mid === '7424') { rel = 'frontend/src/constants/routes.js'; alias = '@/constants/routes'; }
+    if (mid === '7424') { rel = 'frontend/src/constants/Routes.js'; alias = '@/constants/routes'; }
     else {
       const kind = classify(mid, content);
       rel = `frontend/src/${kind}/${mid}.js`; alias = `@/${kind}/${mid}`;
@@ -69,7 +69,7 @@ const unresolved = new Set();
 
 // Runtime helper
 fs.mkdirSync(path.join(SRC, 'utils'), { recursive: true });
-fs.writeFileSync(path.join(SRC, 'utils/runtime.js'), `// Webpack CommonJS interop helper recovered from the original runtime.
+fs.writeFileSync(path.join(SRC, 'utils/Runtime.js'), `// Webpack CommonJS interop helper recovered from the original runtime.
 export function interopDefault(mod) {
   if (mod && mod.__esModule) return mod;
   return mod && mod.default !== undefined ? mod.default : mod;

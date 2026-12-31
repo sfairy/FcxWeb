@@ -2,204 +2,204 @@
   "source": [
     "原项目/static/js/chunk-*.js.gz",
     "docs/analysis/recovered-components.json",
-    "frontend/src/router/index.js",
+    "frontend/src/router/Index.js",
     "frontend/src/views/*.vue"
   ],
   "rule": "Route-path view files are canonical recovered SFCs or thin wrappers reusing them; no clones.",
   "aliases": [
     {
-      "view": "application",
-      "target": "menuManager",
+      "view": "Application",
+      "target": "MenuManager",
       "targetComponent": "MenuManager",
       "routePaths": [
         "/Application"
       ],
-      "wrapperSha256": "a2823abcbe49abed5e2a2a4afc835c15864bebe6a2871bf04f51e6785ab4fb70"
+      "wrapperSha256": "56856629cb13d56de091224bc2f29232200bd2aaae2bf979fbaa0f223eb3189f"
     },
     {
-      "view": "dataPush",
-      "target": "dataTemplate",
+      "view": "DataPush",
+      "target": "DataTemplate",
       "targetComponent": "DataTemplete",
       "routePaths": [
         "/DataPush"
       ],
-      "wrapperSha256": "d207abc9ddb9b922d906645d9c1ba1598f5f20ab686ec3474f2c90e6938146c6"
+      "wrapperSha256": "159df60b1c70c7fbd328fe0639de92ba7860ab39320e5fa9d786334f9fb46dcc"
     },
     {
-      "view": "dataWarehouse",
-      "target": "dataHistory",
+      "view": "DataWarehouse",
+      "target": "DataHistory",
       "targetComponent": "DataHistory",
       "routePaths": [
         "/DataWarehouse"
       ],
-      "wrapperSha256": "553b37e3a2514a6f4a2ca9bbc91eb7a4b3b91e4d6f2c42d148cdb5274071fba5"
+      "wrapperSha256": "106db0932ab72a445f97fb4f917f6c5b953f8dbeb47252b0c1093a579b342d54"
     },
     {
-      "view": "deviceModel",
-      "target": "modbusModel",
+      "view": "DeviceModel",
+      "target": "ModbusModel",
       "targetComponent": "ModbusModelList",
       "routePaths": [
         "/DeviceModel"
       ],
-      "wrapperSha256": "04088ec743c796c17e6810841f7ff72d545ae4640b3b78bbf89bc8a6401a3658"
+      "wrapperSha256": "d6345751376c7e66a00311af7d76df14cb0b86c06dc626c0667cdf41309c623d"
     },
     {
-      "view": "network",
-      "target": "ismNetwork",
+      "view": "Network",
+      "target": "IsmNetwork",
       "targetComponent": "ISMNode",
       "routePaths": [
         "/Network"
       ],
-      "wrapperSha256": "ae4cd0efda16153860489cab77d5c6a378c75c6534a0027ba98319b4b6fd6775"
+      "wrapperSha256": "135a943931b37235979da7c5dcbd2b81eae3355689598677bbaa1bb67cf5977a"
     },
     {
-      "view": "videoManager",
-      "target": "videoList",
+      "view": "VideoManager",
+      "target": "VideoList",
       "targetComponent": "VideoManager",
       "routePaths": [
         "/VideoManager"
       ],
-      "wrapperSha256": "505c831735f1e5b869301b2a9eb96f524eb4ecfe0b78740c8100342046a1a3fd"
+      "wrapperSha256": "d4de0816e237e2f896267fc9d5ea39c11f953e49b74ed31106f9d707b3a6bfeb"
     },
     {
-      "view": "journal",
-      "target": "runtimeJournal",
+      "view": "Journal",
+      "target": "RuntimeJournal",
       "targetComponent": "RuntimeLog",
       "routePaths": [
         "/Journal"
       ],
-      "wrapperSha256": "0f3594a8df927901977846e90d64117415e6f903799ea27801ac1a4d96fe5339"
+      "wrapperSha256": "b939a690670b3a9720a8de723cca2dd70468bbb1caecda466067bbaab34dbc99"
     },
     {
-      "view": "diyReport",
-      "target": "diyReportTemplate",
+      "view": "DiyReport",
+      "target": "DiyReportTemplate",
       "targetComponent": "diyDataHistoryTemplete",
       "routePaths": [
         "/Reporting/DiyReport"
       ],
-      "wrapperSha256": "a1c8d5f24de19bf3e15211bbc328a983155ceff399db52527683cfff14e253c6"
+      "wrapperSha256": "1ba85a96adb728ee8bea55ea4d281c41d84761e8ad1e30f6b1f8d91105a8bb2c"
     },
     {
-      "view": "reporting",
-      "target": "reportTemplateContent",
+      "view": "Reporting",
+      "target": "ReportTemplateContent",
       "targetComponent": "CustomReportRuntimePanel",
       "routePaths": [
         "/Reporting",
         "/Download"
       ],
-      "wrapperSha256": "db34e60f91df08dada26a0213ffd3b711557cdf62418ccae4816ec2732cce923"
+      "wrapperSha256": "5fa5f71d73119dba5c29492c663e5031c586cea040240e799ada0841428e0206"
     },
     {
-      "view": "setting",
-      "target": "systemParams",
+      "view": "Setting",
+      "target": "SystemParams",
       "targetComponent": "SystemParams",
       "routePaths": [
         "/Setting"
       ],
-      "wrapperSha256": "f055a090122b7a966329181b77e7a8a6f68c8c688a57f2114d31fbe0f0005c89"
+      "wrapperSha256": "a347f97ffe66b9d8f039bc9aa8d5d35256a417572a96c16d8b716bb8f851c27b"
     },
     {
-      "view": "alarmRestoreMask",
-      "target": "alarmTipsSetting",
+      "view": "AlarmRestoreMask",
+      "target": "AlarmTipsSetting",
       "targetComponent": "AlarmTips",
       "routePaths": [
         "/AlarmStrategy/AlarmRestoreMask"
       ],
-      "wrapperSha256": "82b1e3fd9b557d668a31a3a7313ac9d4906b7106dee1fd809577eebc141fe052"
+      "wrapperSha256": "72fadb5e6e96ee7d3a5a1f439feb8bf00ce4a8d99cdfdd80c10bf2810b53fecf"
     },
     {
-      "view": "customReport",
-      "target": "customReportDesigner",
+      "view": "CustomReport",
+      "target": "CustomReportDesigner",
       "targetComponent": "CustomReportDesigner",
       "routePaths": [
         "/CustomReport"
       ],
-      "wrapperSha256": "8a0308449aae70f34e281116c6c674cfd3b3de2469b68d1e2595d112ca99fd89"
+      "wrapperSha256": "83fe5e609f40a7b80500b43223abebe41e333f86f5eed67afb65e851ed9b4c38"
     },
     {
-      "view": "iec104ModelData",
-      "target": "iec104TemplateData",
+      "view": "Iec104ModelData",
+      "target": "Iec104TemplateData",
       "targetComponent": "IEC104PushData",
       "routePaths": [
         "/DeviceModel/IEC104ModelData/:uid?"
       ],
-      "wrapperSha256": "af8a974e1e65a441646a08969617da2e78aa5c730efe2a76d74867745f6295f4"
+      "wrapperSha256": "183b9aeb1d4ab4d5d69cd86661a74d1491e414c41706ad1417780f2ff3ddab77"
     },
     {
-      "view": "maintenancePlan",
-      "target": "maintenance",
+      "view": "MaintenancePlan",
+      "target": "Maintenance",
       "targetComponent": "MaintenancePage",
       "routePaths": [
         "/Maintenance/MaintenancePlan",
         "/MaintenancePlan"
       ],
-      "wrapperSha256": "29c93112fa3ee5018e3e32315884e1f09739517d92528e6dc2ae2030b873a05d"
+      "wrapperSha256": "2db31fea4f69ae2ff666221310122bffdf28a30da656a92856cf6af9d2472706"
     },
     {
-      "view": "maintenanceRepair",
-      "target": "maintenance",
+      "view": "MaintenanceRepair",
+      "target": "Maintenance",
       "targetComponent": "MaintenancePage",
       "routePaths": [
         "/Maintenance/MaintenanceRepair",
         "/MaintenanceRepair"
       ],
-      "wrapperSha256": "0902dcf7c72cb6079e7aa7ebe108937cf11a56ea2c43992ec025f292c4ed9aff"
+      "wrapperSha256": "467be782b13427c1bd511719b116a1a3625755c4c222c05ce4aab8a9d0f795e7"
     },
     {
-      "view": "maintenanceWorkOrder",
-      "target": "maintenance",
+      "view": "MaintenanceWorkOrder",
+      "target": "Maintenance",
       "targetComponent": "MaintenancePage",
       "routePaths": [
         "/Maintenance/MaintenanceWorkOrder",
         "/MaintenanceWorkOrder"
       ],
-      "wrapperSha256": "af530feaa5472a33e840f0f976550a65bd46de1997443ea9619273fa595a78a0"
+      "wrapperSha256": "c7662acdc977469ccf4979fb3d6f3f693a95bf0abcc6310acb11e5cd9826fbe4"
     },
     {
-      "view": "maintenanceMyWorkOrder",
-      "target": "maintenance",
+      "view": "MaintenanceMyWorkOrder",
+      "target": "Maintenance",
       "targetComponent": "MaintenancePage",
       "routePaths": [
         "/Maintenance/MaintenanceMyWorkOrder",
         "/MaintenanceMyWorkOrder"
       ],
-      "wrapperSha256": "f3d8eb0ef101e0dde4e2dcabab4ebe59231bfe420aff2015c828149dd800a681"
+      "wrapperSha256": "659b83f9002cd329d33be2a71d957042517362bf2fbafb92fb7661c0702a1afa"
     },
     {
-      "view": "maintenanceDeviceArchive",
-      "target": "maintenance",
+      "view": "MaintenanceDeviceArchive",
+      "target": "Maintenance",
       "targetComponent": "MaintenancePage",
       "routePaths": [
         "/Maintenance/MaintenanceDeviceArchive",
         "/MaintenanceDeviceArchive"
       ],
-      "wrapperSha256": "4cc6c5f9f100c929fec39707ad8ab7ea9ccbbd11ee120a443302beed2a3f4edb"
+      "wrapperSha256": "61301d58a34fd2bc444c7704f0f50c88e0fa7892df42909f9171e895e543c627"
     }
   ],
   "componentWrappers": [
     {
-      "view": "authPage",
+      "view": "AuthPage",
       "targetComponent": "LoginPage",
       "targetFile": "components/common/LoginPage.vue",
-      "wrapperSha256": "1388bf429e416cfb08a9fd8c8fcd3a34453c0a9560837f3f54860be302f41643"
+      "wrapperSha256": "f9516586868e64f16f9b6d17b2476a985e4e1ded6e8c65c3f8d62cd9cb92792a"
     },
     {
-      "view": "error500",
+      "view": "Error500",
       "targetComponent": "Exp500",
       "targetFile": "components/common/Exp500.vue",
-      "wrapperSha256": "c0c725e524248c2806561180fdfc8c55f339c1654274c289fb5e086b2b364225"
+      "wrapperSha256": "2595b38d966d6fccd6fb411306fa7f0e83e05d73183d3c98d6522b54e50df8e7"
     },
     {
-      "view": "flowHelp",
+      "view": "FlowHelp",
       "targetComponent": "FlowHelp",
       "targetFile": "components/common/FlowHelp.vue",
-      "wrapperSha256": "258088f980dc2deb9d2ea998c01692b115af919b4b08ab93b5e453481f354c41"
+      "wrapperSha256": "fedb8bd1329ec74092c12a311232bfeb51af82793de31345fccfc5e1cf865dca"
     },
     {
-      "view": "amisEditor",
+      "view": "AmisEditor",
       "targetComponent": "AmisEditor",
       "targetFile": "components/common/AmisEditor.vue",
-      "wrapperSha256": "82c0d733de400f4cc17e901e186598a1df8c390b8517b4548d6e17ee9cc26c94"
+      "wrapperSha256": "f48caa5585315b2cc6aebf405e8fb7675d573553d4eea8eb3ff68ecacf169130"
     }
   ],
   "duplicates": []

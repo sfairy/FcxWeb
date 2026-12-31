@@ -1,16 +1,16 @@
 <template>
 <div className="common-editor">
-  <textarea v-model="value" ref="textarea">
+  <textarea v-model="editorValue" ref="textarea">
   </textarea>
 </div>
 </template>
 
 <script>import codemirror from "codemirror";
-import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
 export default {
   name: "CommonEditor",
   props: {
-    value: {
+    editorValue: {
       type: String,
       default: ""
     },
@@ -94,43 +94,43 @@ export default {
   },
   methods: {
     initialize: function () {
-      var componentInstance2 = this;
+      var componentInstanceSecondary = this;
       this.coder = codemirror.fromTextArea(this.$refs.textarea, this.coderOptions);
       this.coder.on("inputRead", function () {
-        componentInstance2.coder.showHint();
+        componentInstanceSecondary.coder.showHint();
       });
-      this.value || this.code ? this.setCodeContent(this.value || this.code) : this.coder.setValue("");
+      this.editorValue || this.code ? this.setCodeContent(this.editorValue || this.code) : this.coder.setValue("");
       this.coder.on("change", function (getValueValue) {
-        componentInstance2.code = getValueValue.getValue();
-        componentInstance2.$emit && componentInstance2.$emit("input", componentInstance2.code);
+        componentInstanceSecondary.code = getValueValue.getValue();
+        componentInstanceSecondary.$emit && componentInstanceSecondary.$emit("input", componentInstanceSecondary.code);
       });
     },
     setCodeContent: function (currentValue) {
-      var componentInstance3 = this;
+      var componentInstanceTertiary = this;
       setTimeout(function () {
-        currentValue ? componentInstance3.coder.setValue(currentValue) : componentInstance3.coder.setValue("");
+        currentValue ? componentInstanceTertiary.coder.setValue(currentValue) : componentInstanceTertiary.coder.setValue("");
       }, 300);
     },
     getCoder: function () {
-      var componentInstance4 = this;
+      var componentInstanceQuaternary = this;
       return new Promise(function (fieldValue) {
         !function resolveValue() {
-          componentInstance4.coder ? fieldValue(componentInstance4.coder) : setTimeout(resolveValue, 10);
+          componentInstanceQuaternary.coder ? fieldValue(componentInstanceQuaternary.coder) : setTimeout(resolveValue, 10);
         }();
       });
     },
     getLanguage: function (toLowerCaseValue) {
-      return this.modes.find(function (item) {
+      return this.modes.find(function (entryItem) {
         var normalizedText = toLowerCaseValue.toLowerCase(),
-          normalizedText2 = item.label.toLowerCase(),
-          normalizedText3 = item.value.toLowerCase();
-        return normalizedText2 === normalizedText || normalizedText3 === normalizedText;
+          normalizedTextSecondary = entryItem.label.toLowerCase(),
+          normalizedTextTertiary = entryItem.value.toLowerCase();
+        return normalizedTextSecondary === normalizedText || normalizedTextTertiary === normalizedText;
       });
     },
     changeMode: function (entryValue) {
       this.coder.setOption("mode", "text/".concat(entryValue));
-      var normalizedText4 = this.getLanguage(entryValue).label.toLowerCase();
-      this.$emit("language-change", normalizedText4);
+      var normalizedTextQuaternary = this.getLanguage(entryValue).label.toLowerCase();
+      this.$emit("language-change", normalizedTextQuaternary);
     }
   }
 };</script>

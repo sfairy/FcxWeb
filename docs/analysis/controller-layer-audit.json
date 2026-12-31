@@ -9,7 +9,7 @@
   "total_http_lines": 80,
   "detail": [
     {
-      "file": "projectPackage.go",
+      "file": "ProjectPackage.go",
       "lines": 385,
       "funcs": 20,
       "exported": 0,
@@ -24,7 +24,7 @@
       "http_lines": 0
     },
     {
-      "file": "action_dispatcher.go",
+      "file": "ActionDispatcher.go",
       "lines": 1525,
       "funcs": 46,
       "exported": 0,
@@ -131,7 +131,7 @@
       "http_lines": 9
     },
     {
-      "file": "projectHistory.go",
+      "file": "ProjectHistory.go",
       "lines": 104,
       "funcs": 6,
       "exported": 0,
@@ -166,7 +166,7 @@
       "http_lines": 1
     },
     {
-      "file": "COMLICtl.go",
+      "file": "ComliCtl.go",
       "lines": 45,
       "funcs": 2,
       "exported": 0,
@@ -196,7 +196,7 @@
       "http_lines": 0
     },
     {
-      "file": "EthernetIPCtl.go",
+      "file": "EthernetIpCtl.go",
       "lines": 39,
       "funcs": 2,
       "exported": 0,
@@ -233,7 +233,7 @@
       "http_lines": 0
     },
     {
-      "file": "HJ212Ctl.go",
+      "file": "Hj212Ctl.go",
       "lines": 118,
       "funcs": 5,
       "exported": 5,
@@ -243,7 +243,7 @@
       "http_lines": 1
     },
     {
-      "file": "IEC61850Ctl.go",
+      "file": "Iec61850Ctl.go",
       "lines": 123,
       "funcs": 5,
       "exported": 5,
@@ -253,7 +253,7 @@
       "http_lines": 1
     },
     {
-      "file": "ISMNetwork.go",
+      "file": "IsmNetwork.go",
       "lines": 191,
       "funcs": 8,
       "exported": 8,
@@ -263,7 +263,7 @@
       "http_lines": 1
     },
     {
-      "file": "ISMScripts.go",
+      "file": "IsmScripts.go",
       "lines": 110,
       "funcs": 3,
       "exported": 2,
@@ -303,7 +303,7 @@
       "http_lines": 1
     },
     {
-      "file": "SSEControl.go",
+      "file": "SseControl.go",
       "lines": 91,
       "funcs": 6,
       "exported": 0,
@@ -338,7 +338,7 @@
       "http_lines": 1
     },
     {
-      "file": "SystemDataTemplete.go",
+      "file": "SystemDataTemplate.go",
       "lines": 23,
       "funcs": 4,
       "exported": 4,
@@ -373,7 +373,7 @@
       "http_lines": 1
     },
     {
-      "file": "action_dispatcher_domains.go",
+      "file": "ActionDispatcherDomains.go",
       "lines": 2,
       "funcs": 0,
       "exported": 0,
@@ -383,7 +383,7 @@
       "http_lines": 0
     },
     {
-      "file": "action_dispatcher_domains_part1.go",
+      "file": "ActionDispatcherDisplayMedia.go",
       "lines": 833,
       "funcs": 11,
       "exported": 0,
@@ -434,7 +434,7 @@
       "http_lines": 0
     },
     {
-      "file": "action_dispatcher_domains_part2.go",
+      "file": "ActionDispatcherAutomation.go",
       "lines": 752,
       "funcs": 19,
       "exported": 0,
@@ -489,7 +489,7 @@
       "http_lines": 0
     },
     {
-      "file": "action_dispatcher_domains_part3.go",
+      "file": "ActionDispatcherSystem.go",
       "lines": 855,
       "funcs": 18,
       "exported": 0,
@@ -516,7 +516,7 @@
       "http_lines": 0
     },
     {
-      "file": "action_dispatcher_domains_part4.go",
+      "file": "ActionDispatcherRuntimeMenu.go",
       "lines": 373,
       "funcs": 8,
       "exported": 0,
@@ -551,7 +551,7 @@
       "http_lines": 0
     },
     {
-      "file": "action_dispatcher_parity_test.go",
+      "file": "ActionDispatcherParity_test.go",
       "lines": 609,
       "funcs": 17,
       "exported": 1,
@@ -561,7 +561,7 @@
       "http_lines": 0
     },
     {
-      "file": "action_fallbacks.go",
+      "file": "ActionFallbacks.go",
       "lines": 649,
       "funcs": 44,
       "exported": 42,
@@ -580,7 +580,7 @@
       "http_lines": 0
     },
     {
-      "file": "aiConfig.go",
+      "file": "AiConfig.go",
       "lines": 1229,
       "funcs": 87,
       "exported": 12,
@@ -647,7 +647,7 @@
       "http_lines": 0
     },
     {
-      "file": "aiGenCtl.go",
+      "file": "AiGenCtl.go",
       "lines": 90,
       "funcs": 3,
       "exported": 0,
@@ -666,7 +666,7 @@
       "http_lines": 0
     },
     {
-      "file": "aiHelpCtl.go",
+      "file": "AiHelpCtl.go",
       "lines": 105,
       "funcs": 4,
       "exported": 0,
@@ -685,7 +685,7 @@
       "http_lines": 0
     },
     {
-      "file": "aiModels.go",
+      "file": "AiModels.go",
       "lines": 639,
       "funcs": 47,
       "exported": 2,
@@ -736,7 +736,7 @@
       "http_lines": 0
     },
     {
-      "file": "aiQualityScorer.go",
+      "file": "AiQualityScorer.go",
       "lines": 487,
       "funcs": 22,
       "exported": 0,
@@ -759,7 +759,7 @@
       "http_lines": 0
     },
     {
-      "file": "aiReportCtl.go",
+      "file": "AiReportCtl.go",
       "lines": 138,
       "funcs": 11,
       "exported": 1,
@@ -774,7 +774,7 @@
       "http_lines": 0
     },
     {
-      "file": "aiTemplateLoader.go",
+      "file": "AiTemplateLoader.go",
       "lines": 318,
       "funcs": 14,
       "exported": 0,
@@ -833,7 +833,7 @@
       "http_lines": 0
     },
     {
-      "file": "aiTemplateMatcher.go",
+      "file": "AiTemplateMatcher.go",
       "lines": 165,
       "funcs": 7,
       "exported": 0,
@@ -856,7 +856,7 @@
       "http_lines": 0
     },
     {
-      "file": "aiTemplate_test.go",
+      "file": "AiTemplate_test.go",
       "lines": 107,
       "funcs": 9,
       "exported": 9,
@@ -866,7 +866,7 @@
       "http_lines": 0
     },
     {
-      "file": "alarmCtl.go",
+      "file": "AlarmCtl.go",
       "lines": 27,
       "funcs": 3,
       "exported": 0,
@@ -876,7 +876,7 @@
       "http_lines": 0
     },
     {
-      "file": "alarmNoticeCtl.go",
+      "file": "AlarmNoticeCtl.go",
       "lines": 57,
       "funcs": 8,
       "exported": 8,
@@ -886,7 +886,7 @@
       "http_lines": 1
     },
     {
-      "file": "authLicense.go",
+      "file": "AuthLicense.go",
       "lines": 75,
       "funcs": 2,
       "exported": 2,
@@ -896,7 +896,7 @@
       "http_lines": 1
     },
     {
-      "file": "cjt188DeviceCtl.go",
+      "file": "Cjt188DeviceCtl.go",
       "lines": 104,
       "funcs": 4,
       "exported": 4,
@@ -906,7 +906,7 @@
       "http_lines": 1
     },
     {
-      "file": "customReportCtl.go",
+      "file": "CustomReportCtl.go",
       "lines": 198,
       "funcs": 30,
       "exported": 21,
@@ -921,7 +921,7 @@
       "http_lines": 1
     },
     {
-      "file": "customReportRuntimeCtl.go",
+      "file": "CustomReportRuntimeCtl.go",
       "lines": 288,
       "funcs": 32,
       "exported": 17,
@@ -940,7 +940,7 @@
       "http_lines": 0
     },
     {
-      "file": "dataRecipeCtl.go",
+      "file": "DataRecipeCtl.go",
       "lines": 56,
       "funcs": 4,
       "exported": 0,
@@ -950,7 +950,7 @@
       "http_lines": 0
     },
     {
-      "file": "dbOpt.go",
+      "file": "DbOpt.go",
       "lines": 404,
       "funcs": 13,
       "exported": 8,
@@ -969,7 +969,7 @@
       "http_lines": 1
     },
     {
-      "file": "default.go",
+      "file": "Default.go",
       "lines": 54,
       "funcs": 3,
       "exported": 0,
@@ -984,7 +984,7 @@
       "http_lines": 0
     },
     {
-      "file": "deviceLibraryCtl.go",
+      "file": "DeviceLibraryCtl.go",
       "lines": 55,
       "funcs": 8,
       "exported": 0,
@@ -999,7 +999,7 @@
       "http_lines": 0
     },
     {
-      "file": "device_permission.go",
+      "file": "DevicePermission.go",
       "lines": 23,
       "funcs": 1,
       "exported": 0,
@@ -1009,7 +1009,7 @@
       "http_lines": 1
     },
     {
-      "file": "displayModelCtl.go",
+      "file": "DisplayModelCtl.go",
       "lines": 26,
       "funcs": 1,
       "exported": 0,
@@ -1019,7 +1019,7 @@
       "http_lines": 0
     },
     {
-      "file": "dlt645DeviceCtl.go",
+      "file": "Dlt645DeviceCtl.go",
       "lines": 104,
       "funcs": 4,
       "exported": 4,
@@ -1029,7 +1029,7 @@
       "http_lines": 1
     },
     {
-      "file": "flowCtl.go",
+      "file": "FlowCtl.go",
       "lines": 95,
       "funcs": 4,
       "exported": 1,
@@ -1039,7 +1039,7 @@
       "http_lines": 0
     },
     {
-      "file": "gb28181ChannelAnalysisCtl.go",
+      "file": "Gb28181ChannelAnalysisCtl.go",
       "lines": 23,
       "funcs": 2,
       "exported": 0,
@@ -1054,7 +1054,7 @@
       "http_lines": 0
     },
     {
-      "file": "gb28181ServerCtl.go",
+      "file": "Gb28181ServerCtl.go",
       "lines": 148,
       "funcs": 28,
       "exported": 25,
@@ -1064,7 +1064,7 @@
       "http_lines": 0
     },
     {
-      "file": "iec104Ctl.go",
+      "file": "Iec104Ctl.go",
       "lines": 112,
       "funcs": 4,
       "exported": 4,
@@ -1074,7 +1074,7 @@
       "http_lines": 2
     },
     {
-      "file": "iec104DataPushCtl.go",
+      "file": "Iec104DataPushCtl.go",
       "lines": 114,
       "funcs": 5,
       "exported": 5,
@@ -1084,7 +1084,7 @@
       "http_lines": 0
     },
     {
-      "file": "journalCtl.go",
+      "file": "JournalCtl.go",
       "lines": 23,
       "funcs": 1,
       "exported": 1,
@@ -1094,7 +1094,7 @@
       "http_lines": 0
     },
     {
-      "file": "maintenanceCtl.go",
+      "file": "MaintenanceCtl.go",
       "lines": 130,
       "funcs": 20,
       "exported": 0,
@@ -1117,7 +1117,7 @@
       "http_lines": 0
     },
     {
-      "file": "memdbCtl.go",
+      "file": "MemdbCtl.go",
       "lines": 73,
       "funcs": 2,
       "exported": 2,
@@ -1127,7 +1127,7 @@
       "http_lines": 1
     },
     {
-      "file": "modbusDeviceModelCtl.go",
+      "file": "ModbusDeviceModelCtl.go",
       "lines": 245,
       "funcs": 13,
       "exported": 13,
@@ -1137,7 +1137,7 @@
       "http_lines": 0
     },
     {
-      "file": "parity_helpers.go",
+      "file": "ControllerRequestHelpers.go",
       "lines": 180,
       "funcs": 28,
       "exported": 0,
@@ -1204,7 +1204,7 @@
       "http_lines": 2
     },
     {
-      "file": "pluginCtl.go",
+      "file": "PluginCtl.go",
       "lines": 12,
       "funcs": 1,
       "exported": 0,
@@ -1214,7 +1214,7 @@
       "http_lines": 0
     },
     {
-      "file": "projectCtl.go",
+      "file": "ProjectCtl.go",
       "lines": 113,
       "funcs": 7,
       "exported": 0,
@@ -1224,7 +1224,7 @@
       "http_lines": 1
     },
     {
-      "file": "projectMenuCtl.go",
+      "file": "ProjectMenuCtl.go",
       "lines": 67,
       "funcs": 4,
       "exported": 0,
@@ -1243,7 +1243,7 @@
       "http_lines": 0
     },
     {
-      "file": "projectRuntime.go",
+      "file": "ProjectRuntime.go",
       "lines": 33,
       "funcs": 1,
       "exported": 0,
@@ -1253,7 +1253,7 @@
       "http_lines": 0
     },
     {
-      "file": "redundancyCtl.go",
+      "file": "RedundancyCtl.go",
       "lines": 155,
       "funcs": 7,
       "exported": 5,
@@ -1268,7 +1268,7 @@
       "http_lines": 1
     },
     {
-      "file": "reportTempleteCtl.go",
+      "file": "ReportTemplateCtl.go",
       "lines": 31,
       "funcs": 6,
       "exported": 6,
@@ -1278,7 +1278,7 @@
       "http_lines": 1
     },
     {
-      "file": "reportingAlarm.go",
+      "file": "ReportingAlarm.go",
       "lines": 212,
       "funcs": 30,
       "exported": 29,
@@ -1288,7 +1288,7 @@
       "http_lines": 4
     },
     {
-      "file": "response_filter.go",
+      "file": "ResponseFilter.go",
       "lines": 82,
       "funcs": 1,
       "exported": 1,
@@ -1298,7 +1298,7 @@
       "http_lines": 10
     },
     {
-      "file": "response_templates.go",
+      "file": "ResponseTemplates.go",
       "lines": 182,
       "funcs": 0,
       "exported": 0,
@@ -1308,7 +1308,7 @@
       "http_lines": 0
     },
     {
-      "file": "role_menu_permission.go",
+      "file": "RoleMenuPermission.go",
       "lines": 125,
       "funcs": 8,
       "exported": 0,
@@ -1327,7 +1327,7 @@
       "http_lines": 0
     },
     {
-      "file": "sl651Ctl.go",
+      "file": "Sl651Ctl.go",
       "lines": 16,
       "funcs": 1,
       "exported": 0,
@@ -1337,7 +1337,7 @@
       "http_lines": 0
     },
     {
-      "file": "snmpDeviceModelCtl.go",
+      "file": "SnmpDeviceModelCtl.go",
       "lines": 181,
       "funcs": 7,
       "exported": 7,
@@ -1347,7 +1347,7 @@
       "http_lines": 1
     },
     {
-      "file": "sqlReportTempleteCtl.go",
+      "file": "SqlReportTemplateCtl.go",
       "lines": 172,
       "funcs": 11,
       "exported": 7,
@@ -1357,7 +1357,7 @@
       "http_lines": 0
     },
     {
-      "file": "staticDataCtl.go",
+      "file": "StaticDataCtl.go",
       "lines": 89,
       "funcs": 4,
       "exported": 4,
@@ -1367,7 +1367,7 @@
       "http_lines": 1
     },
     {
-      "file": "system.go",
+      "file": "System.go",
       "lines": 359,
       "funcs": 54,
       "exported": 48,
@@ -1390,7 +1390,7 @@
       "http_lines": 1
     },
     {
-      "file": "systemImageCtl.go",
+      "file": "SystemImageCtl.go",
       "lines": 42,
       "funcs": 4,
       "exported": 4,
@@ -1400,7 +1400,7 @@
       "http_lines": 1
     },
     {
-      "file": "taskPlanCtl.go",
+      "file": "TaskPlanCtl.go",
       "lines": 75,
       "funcs": 4,
       "exported": 0,
@@ -1410,7 +1410,7 @@
       "http_lines": 0
     },
     {
-      "file": "userCtl.go",
+      "file": "UserCtl.go",
       "lines": 34,
       "funcs": 3,
       "exported": 1,
@@ -1420,7 +1420,7 @@
       "http_lines": 1
     },
     {
-      "file": "videoAnalysisCtl.go",
+      "file": "VideoAnalysisCtl.go",
       "lines": 271,
       "funcs": 15,
       "exported": 6,
@@ -1467,7 +1467,7 @@
       "http_lines": 0
     },
     {
-      "file": "videoAnalysisRknn.go",
+      "file": "VideoAnalysisRknn.go",
       "lines": 172,
       "funcs": 6,
       "exported": 0,
@@ -1482,7 +1482,7 @@
       "http_lines": 0
     },
     {
-      "file": "videoCtl.go",
+      "file": "VideoCtl.go",
       "lines": 461,
       "funcs": 25,
       "exported": 23,
@@ -1501,7 +1501,7 @@
       "http_lines": 1
     },
     {
-      "file": "webComponentCtl.go",
+      "file": "WebComponentCtl.go",
       "lines": 88,
       "funcs": 6,
       "exported": 0,

@@ -16,11 +16,11 @@
   </span>
 </template>
 
-<script>import uiRoutes from "@/config/ui-routes.json";
-import menuTitles from "@/config/menu-titles.json";
+<script>import uiRoutes from "@/config/UiRoutes.json";
+import menuTitles from "@/config/MenuTitles.json";
 const PATH_BY_NAME = {};
-uiRoutes.forEach(p => {
-  PATH_BY_NAME[p.router] = p.path;
+uiRoutes.forEach(menuPathEntry => {
+  PATH_BY_NAME[menuPathEntry.router] = menuPathEntry.path;
 });
 export default {
   name: "MenuTree",
@@ -36,23 +36,23 @@ export default {
   },
   computed: {
     visibleNodes() {
-      return (this.nodes || []).map(n => this.normalize(n)).filter(n => n && n.title !== "root" && n.key !== "root");
+      return (this.nodes || []).map(menuNode => this.normalize(menuNode)).filter(menuNodeSecondary => menuNodeSecondary && menuNodeSecondary.title !== "root" && menuNodeSecondary.key !== "root");
     }
   },
   methods: {
-    normalize(n, parentPath) {
+    normalize(menuNodeTertiary, parentPath) {
       const base = parentPath || this.parentPath;
-      const name = n.router || n.key || n.name;
-      if (!name) return null;
-      const path = n.path || PATH_BY_NAME[name] || (base + "/" + name).replace(/\/+/g, "/");
-      const children = (n.children || []).map(c => this.normalize(c, path)).filter(Boolean);
+      const entityName = menuNodeTertiary.router || menuNodeTertiary.key || menuNodeTertiary.name;
+      if (!entityName) return null;
+      const path = menuNodeTertiary.path || PATH_BY_NAME[entityName] || (base + "/" + entityName).replace(/\/+/g, "/");
+      const children = (menuNodeTertiary.children || []).map(childNode => this.normalize(childNode, path)).filter(Boolean);
       // 只保留存在页面组件的路由项；目录项（如 root）递归其子项
-      if (!PATH_BY_NAME[name] && name !== "root" && children.length === 0) return null;
+      if (!PATH_BY_NAME[entityName] && entityName !== "root" && children.length === 0) return null;
       return {
-        key: name,
-        title: n.title || menuTitles[name] || name,
+        key: entityName,
+        title: menuNodeTertiary.title || menuTitles[entityName] || entityName,
         path,
-        icon: n.icon,
+        icon: menuNodeTertiary.icon,
         children
       };
     }

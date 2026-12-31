@@ -25,7 +25,7 @@
             <label>
               {{ $t('customReport.queryPeriod') }}</label>
               <div class="period-controls">
-                <a-select :value="value.periodType||'day'" @change="changePeriodType">
+                <a-select :value="reportQuery.periodType||'day'" @change="changePeriodType">
                   <a-select-option value="shift">
                     {{ $t('customReport.periodShift') }}</a-select-option>
                     <a-select-option value="day">
@@ -41,8 +41,8 @@
                               <a-select-option value="custom">
                                 {{ $t('customReport.periodCustom') }}</a-select-option>
                               </a-select>
-                              <template v-if="'shift'===value.periodType">
-                                <a-select :value="value.shiftName||'day'" @change="changeShift">
+                              <template v-if="'shift'===reportQuery.periodType">
+                                <a-select :value="reportQuery.shiftName||'day'" @change="changeShift">
                                   <a-select-option value="day">
                                     {{ $t('customReport.shiftDay') }}</a-select-option>
                                     <a-select-option value="night">
@@ -51,23 +51,23 @@
                                         {{ $t('customReport.shiftCustomLabel') }}</a-select-option>
                                       </a-select>
                                     </template>
-                                    <template v-if="'shift'!==value.periodType&amp;&amp;value.periodType&amp;&amp;'day'!==value.periodType">
-                                      <template v-if="'week'===value.periodType">
+                                    <template v-if="'shift'!==reportQuery.periodType&amp;&amp;reportQuery.periodType&amp;&amp;'day'!==reportQuery.periodType">
+                                      <template v-if="'week'===reportQuery.periodType">
                                         <a-week-picker :value="periodDateValue" :format="$t('customReport.dateFormatWeek')" @change="changePeriodDate">
                                         </a-week-picker>
                                       </template>
                                       <template v-else>
-                                        <template v-if="'month'===value.periodType||'quarter'===value.periodType">
-                                          <a-month-picker :value="periodDateValue" :format="'quarter'===value.periodType?$t('customReport.dateFormatQuarter'):'YYYY-MM'" @change="changePeriodDate">
+                                        <template v-if="'month'===reportQuery.periodType||'quarter'===reportQuery.periodType">
+                                          <a-month-picker :value="periodDateValue" :format="'quarter'===reportQuery.periodType?$t('customReport.dateFormatQuarter'):'YYYY-MM'" @change="changePeriodDate">
                                           </a-month-picker>
                                         </template>
                                         <template v-else>
-                                          <template v-if="'year'===value.periodType">
+                                          <template v-if="'year'===reportQuery.periodType">
                                             <a-date-picker :value="periodDateValue" :open="yearPickerOpen" mode="year" format="YYYY" @openChange="(event) => { yearPickerOpen=event; }" @panelChange="changeYear">
                                             </a-date-picker>
                                           </template>
                                           <template v-else>
-                                            <template v-if="'custom'===value.periodType">
+                                            <template v-if="'custom'===reportQuery.periodType">
                                               <a-range-picker :value="rangePickerValue" :show-time="{format:'HH:mm:ss'}" format="YYYY-MM-DD HH:mm:ss" @change="changeCustomRange">
                                               </a-range-picker>
                                             </template>
@@ -79,21 +79,21 @@
                                       <a-date-picker :value="periodDateValue" format="YYYY-MM-DD" @change="changePeriodDate">
                                       </a-date-picker>
                                     </template>
-                                    <template v-if="'shift'===value.periodType&amp;&amp;'custom'===value.shiftName">
+                                    <template v-if="'shift'===reportQuery.periodType&amp;&amp;'custom'===reportQuery.shiftName">
                                       <a-time-picker :value="shiftStartValue" format="HH:mm" @change="(event) => { return changeShiftTime('start',event); }">
                                       </a-time-picker>
                                       <a-time-picker :value="shiftEndValue" format="HH:mm" @change="(event) => { return changeShiftTime('end',event); }">
                                       </a-time-picker>
                                     </template>
-                                    <template v-if="'custom'!==value.periodType">
-                                      <a-select :value="Number(value.periodOffset)||0" :aria-label="$t('customReport.periodOffset')" @change="(event) => { return emitValue({periodOffset:event}); }">
+                                    <template v-if="'custom'!==reportQuery.periodType">
+                                      <a-select :value="Number(reportQuery.periodOffset)||0" :aria-label="$t('customReport.periodOffset')" @change="(event) => { return emitValue({periodOffset:event}); }">
                                         <a-select-option :value="0">
                                           {{ $t('customReport.periodCurrentPeriod') }}</a-select-option>
                                           <a-select-option :value="-1">
                                             {{ previousPeriodLabel }}</a-select-option>
-                                            <template v-if="!([0,-1].includes(Number(value.periodOffset)||0))">
-                                              <a-select-option :value="Number(value.periodOffset)">
-                                                {{ $t('customReport.periodOffsetBy',{n:value.periodOffset}) }}
+                                            <template v-if="!([0,-1].includes(Number(reportQuery.periodOffset)||0))">
+                                              <a-select-option :value="Number(reportQuery.periodOffset)">
+                                                {{ $t('customReport.periodOffsetBy',{n:reportQuery.periodOffset}) }}
                                               </a-select-option>
                                             </template>
                                           </a-select>
@@ -104,14 +104,14 @@
                                   <div class="query-control query-limit">
                                     <label>
                                       {{ $t('customReport.queryLimit') }}</label>
-                                      <a-input-number :value="Number(value.limit)||200" :disabled="Boolean(value.aggregate&amp;&amp;'none'!==value.aggregate)" :min="1" :max="1000" @change="changeLimit">
+                                      <a-input-number :value="Number(reportQuery.limit)||200" :disabled="Boolean(reportQuery.aggregate&amp;&amp;'none'!==reportQuery.aggregate)" :min="1" :max="1000" @change="changeLimit">
                                       </a-input-number>
                                     </div>
                                     <template v-if="'history'===dataset">
                                       <div class="query-control query-sampling">
                                         <label>
                                           {{ $t('customReport.propertySampleInterval') }}</label>
-                                          <a-input-number :value="Number(value.sampleIntervalSeconds)||0" :min="0" :max="86400" :disabled="Boolean(value.aggregate&amp;&amp;'none'!==value.aggregate)" @change="changeSampleInterval">
+                                          <a-input-number :value="Number(reportQuery.sampleIntervalSeconds)||0" :min="0" :max="86400" :disabled="Boolean(reportQuery.aggregate&amp;&amp;'none'!==reportQuery.aggregate)" @change="changeSampleInterval">
                                           </a-input-number>
                                         </div>
                                       </template>
@@ -124,32 +124,36 @@ import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import slicedToArray from "@babel/runtime/helpers/esm/slicedToArray";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import moment from "moment";
-import * as monitorApi from "@/api/services/monitorApi.js";
-import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+import * as monitorApi from "@/api/services/MonitorApi";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
 const computedValue = moment;
 function isArrayResult(filterValue) {
-  return Array.isArray(filterValue) ? filterValue.filter(Boolean) : String(filterValue || "").split(/[,\n]/).map(function (item) {
-    return item.trim();
+  return Array.isArray(filterValue) ? filterValue.filter(Boolean) : String(filterValue || "").split(/[,\n]/).map(function (entryItem) {
+    return entryItem.trim();
   }).filter(Boolean);
 }
 function extendsHelperResult(itemValue) {
-  return (Array.isArray(itemValue) ? itemValue : []).map(function (item2) {
-    var computedValue2 = extendsHelperResult(item2.children),
-      computedValue3 = Number(item2.value && item2.value.type) === 1;
-    return extendsHelper(extendsHelper({}, item2), {}, {
-      disabled: !computedValue3,
-      children: computedValue2
+  return (Array.isArray(itemValue) ? itemValue : []).map(function (entryItemSecondary) {
+    var computedValueSecondary = extendsHelperResult(entryItemSecondary.children),
+      computedValueTertiary = Number(entryItemSecondary.value && entryItemSecondary.value.type) === 1;
+    return extendsHelper(extendsHelper({}, entryItemSecondary), {}, {
+      disabled: !computedValueTertiary,
+      children: computedValueSecondary
     });
   });
 }
 export default {
+  model: {
+    prop: "reportQuery",
+    event: "input"
+  },
   name: "ReportQueryControls",
   props: {
     dataset: {
       type: String,
       default: "history"
     },
-    value: {
+    reportQuery: {
       type: Object,
       default: function () {
         return {};
@@ -175,38 +179,38 @@ export default {
         month: this.$t("customReport.periodPreviousMonth"),
         quarter: this.$t("customReport.periodPreviousQuarter"),
         year: this.$t("customReport.periodPreviousYear")
-      }[this.value.periodType || "day"];
+      }[this.reportQuery.periodType || "day"];
     },
     isExternal: function () {
       return String(this.dataset || "").startsWith("external:");
     },
     deviceUuids: function () {
-      return isArrayResult(this.value.deviceUuids || this.value.deviceUuidsText);
+      return isArrayResult(this.reportQuery.deviceUuids || this.reportQuery.deviceUuidsText);
     },
     dataUuids: function () {
-      return isArrayResult(this.value.dataUuids || this.value.dataUuidsText);
+      return isArrayResult(this.reportQuery.dataUuids || this.reportQuery.dataUuidsText);
     },
     rangePickerValue: function () {
-      var selectedValue = this.value.startTime ? computedValue.a(this.value.startTime) : null,
-        selectedValue2 = this.value.endTime ? computedValue.a(this.value.endTime) : null;
-      return selectedValue && selectedValue2 && selectedValue.isValid() && selectedValue2.isValid() ? [selectedValue, selectedValue2] : [];
+      var selectedValue = this.reportQuery.startTime ? computedValue.a(this.reportQuery.startTime) : null,
+        selectedValueSecondary = this.reportQuery.endTime ? computedValue.a(this.reportQuery.endTime) : null;
+      return selectedValue && selectedValueSecondary && selectedValue.isValid() && selectedValueSecondary.isValid() ? [selectedValue, selectedValueSecondary] : [];
     },
     periodDateValue: function () {
-      var selectedValue3 = this.value.periodDate ? computedValue.a(this.value.periodDate) : computedValue.a();
-      return selectedValue3.isValid() ? selectedValue3 : null;
+      var selectedValueTertiary = this.reportQuery.periodDate ? computedValue.a(this.reportQuery.periodDate) : computedValue.a();
+      return selectedValueTertiary.isValid() ? selectedValueTertiary : null;
     },
     shiftStartValue: function () {
-      return this.value.shift && this.value.shift.start ? computedValue.a(this.value.shift.start, "HH:mm") : null;
+      return this.reportQuery.shift && this.reportQuery.shift.start ? computedValue.a(this.reportQuery.shift.start, "HH:mm") : null;
     },
     shiftEndValue: function () {
-      return this.value.shift && this.value.shift.end ? computedValue.a(this.value.shift.end, "HH:mm") : null;
+      return this.reportQuery.shift && this.reportQuery.shift.end ? computedValue.a(this.reportQuery.shift.end, "HH:mm") : null;
     }
   },
   watch: {
     dataset: function () {
       this.loadDataPoints(this.deviceUuids, this.dataUuids);
     },
-    "value.deviceUuids": {
+    "reportQuery.deviceUuids": {
       deep: true,
       handler: function (currentValue, fieldValue) {
         JSON.stringify(currentValue || []) !== JSON.stringify(fieldValue || []) && this.loadDataPoints(isArrayResult(currentValue), this.dataUuids);
@@ -221,24 +225,24 @@ export default {
   },
   methods: {
     emitValue: function (entryValue) {
-      this.$emit("input", extendsHelper(extendsHelper({}, this.value), entryValue));
+      this.$emit("input", extendsHelper(extendsHelper({}, this.reportQuery), entryValue));
     },
     loadDevices: function () {
       var componentInstance = this;
       return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue, localValue2;
+        var localValue, currentValueSecondary;
         return regeneratorRuntime.a().wrap(function (prevValue) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
               return componentInstance.devicesLoading = true, prevValue.prev = 1, prevValue.next = 4, monitorApi.monitorTree();
             case 4:
-              if (localValue = prevValue.sent, (localValue2 = localValue && localValue.data) && Number(localValue2.code) === 0) {
+              if (localValue = prevValue.sent, (currentValueSecondary = localValue && localValue.data) && Number(currentValueSecondary.code) === 0) {
                 prevValue.next = 8;
                 break;
               }
               throw new Error(componentInstance.$t("customReport.operationFailed"));
             case 8:
-              return componentInstance.deviceTree = extendsHelperResult(localValue2.list), prevValue.next = 11, componentInstance.loadDataPoints(componentInstance.deviceUuids, componentInstance.dataUuids);
+              return componentInstance.deviceTree = extendsHelperResult(currentValueSecondary.list), prevValue.next = 11, componentInstance.loadDataPoints(componentInstance.deviceUuids, componentInstance.dataUuids);
             case 11:
               prevValue.next = 16;
               break;
@@ -256,78 +260,78 @@ export default {
       }))();
     },
     loadDataPoints: function (lengthValue) {
-      var localValue3 = arguments,
-        componentInstance2 = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
-        var localValue4, localValue5, localValue6, localValue7, localValue8, localValue9, localValue10;
-        return regeneratorRuntime.a().wrap(function (prevValue2) {
-          for (;;) switch (prevValue2.prev = prevValue2.next) {
+      var currentValueTertiary = arguments,
+        componentInstanceSecondary = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
+        var currentValueQuaternary, currentValueQuinary, currentValueSenary, currentValueSeptenary, currentValueOctonary, currentValueNonary, currentValueDenary;
+        return regeneratorRuntime.a().wrap(function (iteratorState) {
+          for (;;) switch (iteratorState.prev = iteratorState.next) {
             case 0:
-              if (localValue4 = localValue3.length > 1 && void 0 !== localValue3[1] ? localValue3[1] : [], (["history", "realtime"].includes(componentInstance2.dataset) || String(componentInstance2.dataset || "").startsWith("fill:")) && lengthValue.length) {
-                prevValue2.next = 6;
+              if (currentValueQuaternary = currentValueTertiary.length > 1 && void 0 !== currentValueTertiary[1] ? currentValueTertiary[1] : [], (["history", "realtime"].includes(componentInstanceSecondary.dataset) || String(componentInstanceSecondary.dataset || "").startsWith("fill:")) && lengthValue.length) {
+                iteratorState.next = 6;
                 break;
               }
-              return componentInstance2.requestGeneration += 1, componentInstance2.dataPoints = [], componentInstance2.pointsLoading = false, prevValue2.abrupt("return");
+              return componentInstanceSecondary.requestGeneration += 1, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = false, iteratorState.abrupt("return");
             case 6:
-              return localValue5 = ++componentInstance2.requestGeneration, componentInstance2.dataPoints = [], componentInstance2.pointsLoading = true, prevValue2.prev = 9, prevValue2.next = 12, monitorApi.getDeviceModelDataList({
+              return currentValueQuinary = ++componentInstanceSecondary.requestGeneration, componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.pointsLoading = true, iteratorState.prev = 9, iteratorState.next = 12, monitorApi.getDeviceModelDataList({
                 SelectDevice: lengthValue,
                 getType: 2
               });
             case 12:
-              if (localValue6 = prevValue2.sent, (localValue7 = localValue6 && localValue6.data) && Number(localValue7.code) === 0) {
-                prevValue2.next = 16;
+              if (currentValueSenary = iteratorState.sent, (currentValueSeptenary = currentValueSenary && currentValueSenary.data) && Number(currentValueSeptenary.code) === 0) {
+                iteratorState.next = 16;
                 break;
               }
-              throw new Error(componentInstance2.$t("customReport.operationFailed"));
+              throw new Error(componentInstanceSecondary.$t("customReport.operationFailed"));
             case 16:
-              if (localValue8 = [], (localValue7.list || []).forEach(function (item3) {
-                (item3.DataList || []).forEach(function (item4) {
-                  var selectedValue4 = item4.uuid || item4.Uuid;
-                  selectedValue4 && localValue8.push({
-                    uuid: selectedValue4,
-                    label: "".concat(item3.lable || item3.label || componentInstance2.$t("customReport.queryDevice"), " / ").concat(item4.name || item4.Name || componentInstance2.$t("customReport.unnamedDataPoint"))
+              if (currentValueOctonary = [], (currentValueSeptenary.list || []).forEach(function (entryItemTertiary) {
+                (entryItemTertiary.DataList || []).forEach(function (entryItemQuaternary) {
+                  var selectedValueQuaternary = entryItemQuaternary.uuid || entryItemQuaternary.Uuid;
+                  selectedValueQuaternary && currentValueOctonary.push({
+                    uuid: selectedValueQuaternary,
+                    label: "".concat(entryItemTertiary.lable || entryItemTertiary.label || componentInstanceSecondary.$t("customReport.queryDevice"), " / ").concat(entryItemQuaternary.name || entryItemQuaternary.Name || componentInstanceSecondary.$t("customReport.unnamedDataPoint"))
                   });
                 });
-              }), localValue5 === componentInstance2.requestGeneration) {
-                prevValue2.next = 21;
+              }), currentValueQuinary === componentInstanceSecondary.requestGeneration) {
+                iteratorState.next = 21;
                 break;
               }
-              return prevValue2.abrupt("return");
+              return iteratorState.abrupt("return");
             case 21:
-              localValue9 = new Set();
-              componentInstance2.dataPoints = localValue8.filter(function (item5) {
-                return !localValue9.has(item5.uuid) && (localValue9.add(item5.uuid), true);
+              currentValueNonary = new Set();
+              componentInstanceSecondary.dataPoints = currentValueOctonary.filter(function (entryItemQuinary) {
+                return !currentValueNonary.has(entryItemQuinary.uuid) && (currentValueNonary.add(entryItemQuinary.uuid), true);
               });
-              localValue10 = new Set(componentInstance2.dataPoints.map(function (item6) {
-                return item6.uuid;
+              currentValueDenary = new Set(componentInstanceSecondary.dataPoints.map(function (entryItemSenary) {
+                return entryItemSenary.uuid;
               }));
-              componentInstance2.emitValue({
-                dataUuids: localValue4.filter(function (item7) {
-                  return localValue10.has(item7);
+              componentInstanceSecondary.emitValue({
+                dataUuids: currentValueQuaternary.filter(function (entryItemSeptenary) {
+                  return currentValueDenary.has(entryItemSeptenary);
                 })
               });
-              prevValue2.next = 30;
+              iteratorState.next = 30;
               break;
             case 27:
-              prevValue2.prev = 27;
-              prevValue2.t0 = prevValue2.catch(9);
-              localValue5 === componentInstance2.requestGeneration && (componentInstance2.dataPoints = [], componentInstance2.$message.error(prevValue2.t0.message || componentInstance2.$t("customReport.operationFailed")));
+              iteratorState.prev = 27;
+              iteratorState.t0 = iteratorState.catch(9);
+              currentValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.dataPoints = [], componentInstanceSecondary.$message.error(iteratorState.t0.message || componentInstanceSecondary.$t("customReport.operationFailed")));
             case 30:
-              return prevValue2.prev = 30, localValue5 === componentInstance2.requestGeneration && (componentInstance2.pointsLoading = false), prevValue2.finish(30);
+              return iteratorState.prev = 30, currentValueQuinary === componentInstanceSecondary.requestGeneration && (componentInstanceSecondary.pointsLoading = false), iteratorState.finish(30);
             case 33:
             case "end":
-              return prevValue2.stop();
+              return iteratorState.stop();
           }
-        }, resolveValue2, null, [[9, 27, 30, 33]]);
+        }, resolveValueSecondary, null, [[9, 27, 30, 33]]);
       }))();
     },
     changeDevices: function (dataValue) {
-      var computedValue4 = isArrayResult(dataValue);
+      var computedValueQuaternary = isArrayResult(dataValue);
       this.emitValue({
-        deviceUuids: computedValue4,
+        deviceUuids: computedValueQuaternary,
         dataUuids: []
       });
-      this.loadDataPoints(computedValue4, []);
+      this.loadDataPoints(computedValueQuaternary, []);
     },
     changeDataPoints: function (optionValue) {
       this.emitValue({
@@ -335,10 +339,10 @@ export default {
       });
     },
     changeRange: function (inputValue) {
-      if ("custom" !== inputValue || this.value.startTime) this.emitValue({
+      if ("custom" !== inputValue || this.reportQuery.startTime) this.emitValue({
         range: inputValue,
-        startTime: "custom" === inputValue ? this.value.startTime : "",
-        endTime: "custom" === inputValue ? this.value.endTime : ""
+        startTime: "custom" === inputValue ? this.reportQuery.startTime : "",
+        endTime: "custom" === inputValue ? this.reportQuery.endTime : ""
       });else {
         var resolvedValue = computedValue.a();
         this.emitValue({
@@ -349,31 +353,31 @@ export default {
       }
     },
     changeCustomRange: function (resultValue) {
-      var selectedValue5 = resultValue || [],
-        computedValue5 = slicedToArray(selectedValue5, 2),
-        memberValue = computedValue5[0],
-        memberValue2 = computedValue5[1];
+      var selectedValueQuinary = resultValue || [],
+        computedValueQuinary = slicedToArray(selectedValueQuinary, 2),
+        memberValue = computedValueQuinary[0],
+        memberValueSecondary = computedValueQuinary[1];
       this.emitValue({
         periodType: "custom",
         range: "custom",
         startTime: memberValue ? memberValue.format("YYYY-MM-DD HH:mm:ss") : "",
-        endTime: memberValue2 ? memberValue2.format("YYYY-MM-DD HH:mm:ss") : ""
+        endTime: memberValueSecondary ? memberValueSecondary.format("YYYY-MM-DD HH:mm:ss") : ""
       });
     },
     changePeriodType: function (cellValue) {
-      var resolvedValue2 = computedValue.a();
-      "custom" !== cellValue || this.value.startTime ? this.emitValue({
+      var resolvedValueSecondary = computedValue.a();
+      "custom" !== cellValue || this.reportQuery.startTime ? this.emitValue({
         periodType: cellValue,
-        periodDate: this.value.periodDate || resolvedValue2.format("YYYY-MM-DD"),
-        shiftName: this.value.shiftName || "day",
-        shift: this.value.shift || {
+        periodDate: this.reportQuery.periodDate || resolvedValueSecondary.format("YYYY-MM-DD"),
+        shiftName: this.reportQuery.shiftName || "day",
+        shift: this.reportQuery.shift || {
           start: "08:00",
           end: "20:00"
         }
       }) : this.emitValue({
         periodType: cellValue,
-        startTime: resolvedValue2.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
-        endTime: resolvedValue2.format("YYYY-MM-DD HH:mm:ss")
+        startTime: resolvedValueSecondary.clone().subtract(24, "hours").format("YYYY-MM-DD HH:mm:ss"),
+        endTime: resolvedValueSecondary.format("YYYY-MM-DD HH:mm:ss")
       });
     },
     changePeriodDate: function (formatValue) {
@@ -388,7 +392,7 @@ export default {
     changeShift: function (payloadValue) {
       this.emitValue({
         shiftName: payloadValue,
-        shift: "custom" === payloadValue ? this.value.shift || {
+        shift: "custom" === payloadValue ? this.reportQuery.shift || {
           start: "08:00",
           end: "20:00"
         } : {
@@ -403,19 +407,19 @@ export default {
         }[payloadValue]
       });
     },
-    changeShiftTime: function (valueA, formatValue2) {
-      formatValue2 && this.emitValue({
-        shift: extendsHelper(extendsHelper({}, this.value.shift || {}), {}, objectSpread({}, valueA, formatValue2.format("HH:mm")))
+    changeShiftTime: function (fieldValueSecondary, formatValueSecondary) {
+      formatValueSecondary && this.emitValue({
+        shift: extendsHelper(extendsHelper({}, this.reportQuery.shift || {}), {}, objectSpread({}, fieldValueSecondary, formatValueSecondary.format("HH:mm")))
       });
     },
-    changeLimit: function (valueB) {
+    changeLimit: function (fieldValueTertiary) {
       this.emitValue({
-        limit: Number(valueB) || 200
+        limit: Number(fieldValueTertiary) || 200
       });
     },
-    changeSampleInterval: function (valueC) {
+    changeSampleInterval: function (fieldValueQuaternary) {
       this.emitValue({
-        sampleIntervalSeconds: Number(valueC) || 0
+        sampleIntervalSeconds: Number(fieldValueQuaternary) || 0
       });
     }
   }

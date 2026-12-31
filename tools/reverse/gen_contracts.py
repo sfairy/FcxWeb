@@ -600,7 +600,7 @@ dump('docs/analysis/coverage-ledger.json', {
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                              'enrich_coverage_ledger.py')], check=True)
-# routes_table.go：由 contracts/routes.json 生成（545 条，包含 / Main）
+# RoutesTable.go：由 contracts/routes.json 生成（545 条，包含 / Main）
 def go_quote(s):
     return json.dumps(s, ensure_ascii=False)
 
@@ -625,7 +625,7 @@ for r in routes_out:
     rt_lines.append('\t{Path: %s, Controller: %s, Mapping: %s},' % (go_quote(r['path']), go_quote(r['controller']), go_quote(mapping)))
 rt_lines.append('}')
 rt_lines.append('')
-with open('backend/src/routers/routes_table.go', 'w') as f:
+with open('backend/src/routers/RoutesTable.go', 'w') as f:
     f.write('\n'.join(rt_lines))
-print('wrote backend/src/routers/routes_table.go', len(routes_out))
+print('wrote backend/src/routers/RoutesTable.go', len(routes_out))
 print('DONE contracts')

@@ -120,7 +120,7 @@ for domain,base,chunk,mid in moved:
     imports.append(f'import {ident} from "@/components/{domain}/{base}.vue"')
     entries.append(f'  {json.dumps(base)}: {ident}')
 reg='// Shared recovered components registry: every recovered sub-component is globally registered and reachable.\n'+'\n'.join(imports)+'\n\nexport const registry = {\n'+',\n'.join(entries)+'\n}\nexport default registry\n'
-open(os.path.join(SRC,'components/registry.js'),'w',encoding='utf-8').write(reg)
+open(os.path.join(SRC,'components/Registry.js'),'w',encoding='utf-8').write(reg)
 
 # Rewrite remaining component references from old dirs (e.g. comp_*.js)
 for f in glob.glob(os.path.join(SRC,'**','*.*'),recursive=True):

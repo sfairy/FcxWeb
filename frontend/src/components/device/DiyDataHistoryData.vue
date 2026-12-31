@@ -27,21 +27,21 @@
         </a-card>
 </template>
 
-<script>import { interopDefault } from "@/utils/runtime.js";
+<script>import { interopDefault } from "@/utils/Runtime";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
-import * as monitorApi from "@/api/services/monitorApi.js";
-import * as excelToLucky from "@/utils/modules/excelToLucky.js";
-import * as snmpApi from "@/api/services/snmpApi.js";
-import * as systemApi from "@/api/services/systemApi.js";
-import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
-import * as dateFormat from "@/utils/modules/dateFormat.js";
-import * as externalAssetLoader from "@/utils/modules/externalAssetLoader.js";
-import * as excelWorkbookExporter from "@/utils/modules/excelWorkbookExporter.js";
-import * as reportTemplateApi from "@/api/services/reportTemplateApi.js";
-import i18nModule from "@/locales";
+import * as monitorApi from "@/api/services/MonitorApi";
+import * as excelToLucky from "@/utils/modules/ExcelToLucky";
+import * as snmpApi from "@/api/services/SnmpApi";
+import * as systemApi from "@/api/services/SystemApi";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
+import * as dateFormat from "@/utils/modules/DateFormat";
+import * as externalAssetLoader from "@/utils/modules/ExternalAssetLoader";
+import * as excelWorkbookExporter from "@/utils/modules/ExcelWorkbookExporter";
+import * as reportTemplateApi from "@/api/services/ReportTemplateApi";
+import i18nModule from "@/locales/Index";
 const computedValue = interopDefault(excelToLucky);
-var componentOptions2 = {
+var componentOptions = {
     name: "deviceHistoryDataModel",
     i18n: i18nModule,
     data: function () {
@@ -82,8 +82,8 @@ var componentOptions2 = {
             title: "readData.tableName"
           },
           dataIndex: "name",
-          onFilter: function (toLowerCaseValue, record) {
-            return record.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
+          onFilter: function (toLowerCaseValue, recordItemSecondary) {
+            return recordItemSecondary.name.toString().toLowerCase().includes(toLowerCaseValue.toLowerCase());
           },
           onFilterDropdownVisibleChange: function (itemValue) {
             itemValue && setTimeout(function () {
@@ -126,16 +126,16 @@ var componentOptions2 = {
         return this.selectedRowsIndex == fieldValue ? "clickRowStyle" : "";
       },
       rowClick: function (entryValue, dataValue) {
-        var componentInstance2 = this;
+        var componentInstanceSecondary = this;
         return {
           on: {
             click: function () {
-              componentInstance2.selectionDataInfo = entryValue;
-              componentInstance2.selectedRowsIndex = dataValue;
+              componentInstanceSecondary.selectionDataInfo = entryValue;
+              componentInstanceSecondary.selectedRowsIndex = dataValue;
             },
             dblclick: function () {
-              componentInstance2.selectionDataInfo = entryValue;
-              componentInstance2.selectedRowsIndex = dataValue;
+              componentInstanceSecondary.selectionDataInfo = entryValue;
+              componentInstanceSecondary.selectedRowsIndex = dataValue;
             }
           }
         };
@@ -150,171 +150,171 @@ var componentOptions2 = {
         this.searchText = "";
       },
       getRealData: function (cellValue) {
-        var componentInstance3 = this,
+        var componentInstanceTertiary = this,
           uuidRecord = {
             uuid: cellValue
           };
         this.dataSource = [];
         this.messageShowLoad = true;
         this.getReadDataResponse = false;
-        monitorApi.k(uuidRecord).then(function (response) {
-          if (componentInstance3.getReadDataResponse = true, componentInstance3.messageShowLoad = false, response.data.code == 0) for (var numericValue = 0; numericValue < response.data.realData.length; numericValue++) {
+        monitorApi.fetchMonitorRealData(uuidRecord).then(function (response) {
+          if (componentInstanceTertiary.getReadDataResponse = true, componentInstanceTertiary.messageShowLoad = false, response.data.code == 0) for (var numericValue = 0; numericValue < response.data.realData.length; numericValue++) {
             var resultRecord = {};
             resultRecord.id = numericValue.toString();
             resultRecord.name = response.data.realData[numericValue].name;
             resultRecord.uuid = response.data.realData[numericValue].mduid;
             resultRecord.unit = response.data.realData[numericValue].unit;
-            componentInstance3.dataSource.push(resultRecord);
+            componentInstanceTertiary.dataSource.push(resultRecord);
             resultRecord = {};
           }
         });
       },
       GetSystemData: function (rowValue) {
-        var componentInstance4 = this,
-          uuidRecord2 = {
+        var componentInstanceQuaternary = this,
+          uuidRecordSecondary = {
             uuid: rowValue
           };
         this.dataSource = [];
         this.messageShowLoad = true;
         this.getReadDataResponse = false;
-        systemApi.getSystemDataModel(uuidRecord2).then(function (response2) {
-          if (componentInstance4.getReadDataResponse = true, componentInstance4.messageShowLoad = false, response2.data.code == 0) for (var numericValue2 = 0; numericValue2 < response2.data.list.length; numericValue2++) {
-            var resultRecord2 = {};
-            resultRecord2.id = numericValue2.toString();
-            resultRecord2.name = response2.data.list[numericValue2].name;
-            resultRecord2.uuid = response2.data.list[numericValue2].uuid;
-            resultRecord2.unit = response2.data.list[numericValue2].unit;
-            componentInstance4.dataSource.push(resultRecord2);
-            resultRecord2 = {};
+        systemApi.getSystemDataModel(uuidRecordSecondary).then(function (responseSecondary) {
+          if (componentInstanceQuaternary.getReadDataResponse = true, componentInstanceQuaternary.messageShowLoad = false, responseSecondary.data.code == 0) for (var numericValueSecondary = 0; numericValueSecondary < responseSecondary.data.list.length; numericValueSecondary++) {
+            var resultRecordSecondary = {};
+            resultRecordSecondary.id = numericValueSecondary.toString();
+            resultRecordSecondary.name = responseSecondary.data.list[numericValueSecondary].name;
+            resultRecordSecondary.uuid = responseSecondary.data.list[numericValueSecondary].uuid;
+            resultRecordSecondary.unit = responseSecondary.data.list[numericValueSecondary].unit;
+            componentInstanceQuaternary.dataSource.push(resultRecordSecondary);
+            resultRecordSecondary = {};
           }
         });
       },
       GetDataModelData: function (payloadValue) {
-        var componentInstance5 = this,
+        var componentInstanceQuinary = this,
           entityRecord = {
             type: payloadValue
           };
         this.dataSource = [];
         this.messageShowLoad = true;
         this.getReadDataResponse = false;
-        systemApi.getDataModelData(entityRecord).then(function (response3) {
-          if (componentInstance5.getReadDataResponse = true, componentInstance5.messageShowLoad = false, response3.data.code == 0) for (var numericValue3 = 0; numericValue3 < response3.data.list.length; numericValue3++) {
-            var resultRecord3 = {};
-            resultRecord3.id = numericValue3.toString();
-            resultRecord3.name = response3.data.list[numericValue3].name;
-            resultRecord3.uuid = response3.data.list[numericValue3].uuid;
-            resultRecord3.unit = response3.data.list[numericValue3].unit;
-            componentInstance5.dataSource.push(resultRecord3);
-            resultRecord3 = {};
+        systemApi.getDataModelData(entityRecord).then(function (responseTertiary) {
+          if (componentInstanceQuinary.getReadDataResponse = true, componentInstanceQuinary.messageShowLoad = false, responseTertiary.data.code == 0) for (var numericValueTertiary = 0; numericValueTertiary < responseTertiary.data.list.length; numericValueTertiary++) {
+            var resultRecordTertiary = {};
+            resultRecordTertiary.id = numericValueTertiary.toString();
+            resultRecordTertiary.name = responseTertiary.data.list[numericValueTertiary].name;
+            resultRecordTertiary.uuid = responseTertiary.data.list[numericValueTertiary].uuid;
+            resultRecordTertiary.unit = responseTertiary.data.list[numericValueTertiary].unit;
+            componentInstanceQuinary.dataSource.push(resultRecordTertiary);
+            resultRecordTertiary = {};
           }
         });
       },
       getMonitorTree: function () {
-        var componentInstance6 = this;
+        var componentInstanceSenary = this;
         this.deviceTreeData = [];
-        monitorApi.monitorTree().then(function (response4) {
-          response4.data.code == 0 && (componentInstance6.deviceTreeData = null == response4.data.list ? [] : response4.data.list);
+        monitorApi.monitorTree().then(function (responseQuaternary) {
+          responseQuaternary.data.code == 0 && (componentInstanceSenary.deviceTreeData = null == responseQuaternary.data.list ? [] : responseQuaternary.data.list);
         });
       },
-      getDeviceDataModel: function (valueA) {
+      getDeviceDataModel: function (fieldValueSecondary) {
         var muidRecord = {
-          muid: valueA,
+          muid: fieldValueSecondary,
           type: this.DeviceType
         };
         this.dataSource = [];
-        var componentInstance7 = this;
+        var componentInstanceSeptenary = this;
         this.messageShowLoad = true;
-        snmpApi.snmpmodelgetmibs2(muidRecord).then(function (response5) {
-          if (componentInstance7.messageShowLoad = false, null != response5.data.mibs && response5.data.mibs.length > 0) {
-            for (var resultRecord4 = {}, numericValue4 = 0; numericValue4 < response5.data.mibs.length; numericValue4++) {
-              resultRecord4.id = numericValue4.toString();
-              resultRecord4.name = response5.data.mibs[numericValue4].name;
-              resultRecord4.uuid = response5.data.mibs[numericValue4].uuid;
-              resultRecord4.unit = response5.data.mibs[numericValue4].unit;
-              componentInstance7.dataSource.push(resultRecord4);
-              resultRecord4 = {};
+        snmpApi.snmpmodelgetmibsSecondary(muidRecord).then(function (responseQuinary) {
+          if (componentInstanceSeptenary.messageShowLoad = false, null != responseQuinary.data.mibs && responseQuinary.data.mibs.length > 0) {
+            for (var resultRecordQuaternary = {}, numericValueQuaternary = 0; numericValueQuaternary < responseQuinary.data.mibs.length; numericValueQuaternary++) {
+              resultRecordQuaternary.id = numericValueQuaternary.toString();
+              resultRecordQuaternary.name = responseQuinary.data.mibs[numericValueQuaternary].name;
+              resultRecordQuaternary.uuid = responseQuinary.data.mibs[numericValueQuaternary].uuid;
+              resultRecordQuaternary.unit = responseQuinary.data.mibs[numericValueQuaternary].unit;
+              componentInstanceSeptenary.dataSource.push(resultRecordQuaternary);
+              resultRecordQuaternary = {};
             }
           }
         });
       },
-      getDeviceHistoryDataModel: function (valueB) {
-        var muidRecord2 = {
-          muid: valueB,
+      getDeviceHistoryDataModel: function (fieldValueTertiary) {
+        var muidRecordSecondary = {
+          muid: fieldValueTertiary,
           type: this.DeviceType
         };
         this.dataSource = [];
-        var componentInstance8 = this;
+        var componentInstanceOctonary = this;
         this.messageShowLoad = true;
-        snmpApi.snmpmodelgethistorymibs(muidRecord2).then(function (response6) {
-          if (componentInstance8.messageShowLoad = false, null != response6.data.mibs && response6.data.mibs.length > 0) {
-            for (var resultRecord5 = {}, numericValue5 = 0; numericValue5 < response6.data.mibs.length; numericValue5++) {
-              resultRecord5.id = numericValue5.toString();
-              resultRecord5.name = response6.data.mibs[numericValue5].name;
-              resultRecord5.uuid = response6.data.mibs[numericValue5].uuid;
-              resultRecord5.unit = response6.data.mibs[numericValue5].unit;
-              componentInstance8.dataSource.push(resultRecord5);
-              resultRecord5 = {};
+        snmpApi.snmpmodelgethistorymibs(muidRecordSecondary).then(function (responseSenary) {
+          if (componentInstanceOctonary.messageShowLoad = false, null != responseSenary.data.mibs && responseSenary.data.mibs.length > 0) {
+            for (var resultRecordQuinary = {}, numericValueQuinary = 0; numericValueQuinary < responseSenary.data.mibs.length; numericValueQuinary++) {
+              resultRecordQuinary.id = numericValueQuinary.toString();
+              resultRecordQuinary.name = responseSenary.data.mibs[numericValueQuinary].name;
+              resultRecordQuinary.uuid = responseSenary.data.mibs[numericValueQuinary].uuid;
+              resultRecordQuinary.unit = responseSenary.data.mibs[numericValueQuinary].unit;
+              componentInstanceOctonary.dataSource.push(resultRecordQuinary);
+              resultRecordQuinary = {};
             }
           }
         });
       },
-      changeDataFromType: function (valueC) {
+      changeDataFromType: function (fieldValueQuaternary) {
         this.dataSource = [];
-        this.fromType = valueC;
-        valueC == 2 ? (this.IsDevice = true, this.getMonitorTree()) : valueC == 1 ? this.IsDevice = false : valueC == 3 && this.GetSystemData();
+        this.fromType = fieldValueQuaternary;
+        fieldValueQuaternary == 2 ? (this.IsDevice = true, this.getMonitorTree()) : fieldValueQuaternary == 1 ? this.IsDevice = false : fieldValueQuaternary == 3 && this.GetSystemData();
       },
-      changeDeviceType: function (valueD) {
+      changeDeviceType: function (fieldValueQuinary) {
         this.dataSource = [];
         this.IsDevice = false;
         this.DeviceSN = "";
-        this.DeviceType = valueD;
-        valueD != 6 && valueD != 7 ? this.getModelList() : this.GetDataModelData(valueD);
+        this.DeviceType = fieldValueQuinary;
+        fieldValueQuinary != 6 && fieldValueQuinary != 7 ? this.getModelList() : this.GetDataModelData(fieldValueQuinary);
       },
       getModelList: function () {
-        var componentInstance9 = this;
+        var componentInstanceNonary = this;
         this.modelList = [];
-        var entityRecord2 = {
+        var entityRecordSecondary = {
           type: this.DeviceType
         };
-        snmpApi.snmpmodellist(entityRecord2).then(function (response7) {
-          var resultRecord6 = {};
-          if (null != response7.data.list) {
-            for (var numericValue6 = 0; numericValue6 < response7.data.list.length; numericValue6++) {
-              resultRecord6.id = numericValue6;
-              resultRecord6.uuid = response7.data.list[numericValue6].uuid;
-              resultRecord6.text = response7.data.list[numericValue6].name;
-              componentInstance9.modelList.push(resultRecord6);
-              resultRecord6 = {};
+        snmpApi.snmpmodellist(entityRecordSecondary).then(function (responseSeptenary) {
+          var resultRecordSenary = {};
+          if (null != responseSeptenary.data.list) {
+            for (var numericValueSenary = 0; numericValueSenary < responseSeptenary.data.list.length; numericValueSenary++) {
+              resultRecordSenary.id = numericValueSenary;
+              resultRecordSenary.uuid = responseSeptenary.data.list[numericValueSenary].uuid;
+              resultRecordSenary.text = responseSeptenary.data.list[numericValueSenary].name;
+              componentInstanceNonary.modelList.push(resultRecordSenary);
+              resultRecordSenary = {};
             }
           }
         });
       },
       getSupportDevice: function () {
-        var componentInstance10 = this;
-        monitorApi.supportDevice().then(function (response8) {
-          componentInstance10.supportDeviceList = null == response8.data.list ? [] : response8.data.list;
-          componentInstance10.supportDeviceList.push({
+        var componentInstanceDenary = this;
+        monitorApi.supportDevice().then(function (responseOctonary) {
+          componentInstanceDenary.supportDeviceList = null == responseOctonary.data.list ? [] : responseOctonary.data.list;
+          componentInstanceDenary.supportDeviceList.push({
             name: "component.deviceDataModel.SystemVar",
             type: 6
           });
-          componentInstance10.supportDeviceList.push({
+          componentInstanceDenary.supportDeviceList.push({
             name: "device.CustomDevice",
             type: 7
           });
         });
       },
-      selectData: function (valueE) {},
-      SelectDevice: function (valueF, $optionsValue, valueG) {
+      selectData: function (fieldValueSenary) {},
+      SelectDevice: function (fieldValueSeptenary, $optionsValue, fieldValueOctonary) {
         this.deviceName = $optionsValue.$options.propsData.title;
         this.IsDevice = true;
         this.dataSource = [];
-        this.DeviceSN = valueF;
-        this.getRealData(valueF);
+        this.DeviceSN = fieldValueSeptenary;
+        this.getRealData(fieldValueSeptenary);
       },
-      changeDeviceModel: function (valueH) {
+      changeDeviceModel: function (fieldValueNonary) {
         this.dataSource = [];
-        this.selectDataModelUUid = valueH[0];
-        this.getDeviceDataModel(valueH[0]);
+        this.selectDataModelUUid = fieldValueNonary[0];
+        this.getDeviceDataModel(fieldValueNonary[0]);
       },
       handleCancel: function () {
         this.dataModelDialog = false;
@@ -334,15 +334,15 @@ var componentOptions2 = {
       }
     }
   },
-  normalizeComponentValue = componentNormalizer.normalizeComponent(componentOptions2, function () {
-    var componentInstance11 = this,
-      cValue = componentInstance11._self._c;
+  normalizeComponentValue = componentNormalizer.normalizeComponent(componentOptions, function () {
+    var componentInstanceAuxiliary = this,
+      cValue = componentInstanceAuxiliary._self._c;
     return cValue("div", {
       ref: "dataModel"
     }, [cValue("a-modal", {
       attrs: {
-        visible: componentInstance11.dataModelDialog,
-        title: componentInstance11.$t("component.deviceDataModel.title"),
+        visible: componentInstanceAuxiliary.dataModelDialog,
+        title: componentInstanceAuxiliary.$t("component.deviceDataModel.title"),
         width: "800px",
         bodyStyle: {
           "min-height": "500px"
@@ -354,8 +354,8 @@ var componentOptions2 = {
         modal: true
       },
       on: {
-        cancel: function (valueJ) {
-          componentInstance11.dataModelDialog = false;
+        cancel: function (fieldValueDenary) {
+          componentInstanceAuxiliary.dataModelDialog = false;
         }
       }
     }, [cValue("div", {
@@ -365,7 +365,7 @@ var componentOptions2 = {
     }, [cValue("a-card", {
       attrs: {
         size: "small",
-        title: componentInstance11.$t("component.deviceDataModel.DataFrom"),
+        title: componentInstanceAuxiliary.$t("component.deviceDataModel.DataFrom"),
         region: "north"
       }
     }, [cValue("a-form", {
@@ -380,7 +380,7 @@ var componentOptions2 = {
       }
     }, [cValue("a-form-item", {
       attrs: {
-        label: componentInstance11.$t("component.deviceDataModel.selectDeviceType")
+        label: componentInstanceAuxiliary.$t("component.deviceDataModel.selectDeviceType")
       }
     }, [cValue("a-select", {
       staticStyle: {
@@ -392,27 +392,27 @@ var componentOptions2 = {
         }
       },
       on: {
-        change: componentInstance11.changeDeviceType
+        change: componentInstanceAuxiliary.changeDeviceType
       }
-    }, componentInstance11._l(componentInstance11.supportDeviceList, function (recordData, itemIndex) {
+    }, componentInstanceAuxiliary._l(componentInstanceAuxiliary.supportDeviceList, function (recordData, itemIndex) {
       return cValue("a-select-option", {
         key: itemIndex,
         attrs: {
           value: recordData.type
         }
-      }, [componentInstance11._v(" " + componentInstance11._s(componentInstance11.$t(recordData.name)) + " ")]);
+      }, [componentInstanceAuxiliary._v(" " + componentInstanceAuxiliary._s(componentInstanceAuxiliary.$t(recordData.name)) + " ")]);
     }), 1)], 1)], 1)], 1)], 1), cValue("a-spin", {
       staticStyle: {
         "min-height": "300px"
       },
       attrs: {
-        spinning: componentInstance11.messageShowLoad
+        spinning: componentInstanceAuxiliary.messageShowLoad
       }
     }, [cValue("div", {
       staticStyle: {
         margin: "6px"
       }
-    }, [cValue("a-layout", [componentInstance11.fromType == 1 && componentInstance11.DeviceType != 6 && componentInstance11.DeviceType != 7 ? cValue("a-layout-sider", {
+    }, [cValue("a-layout", [componentInstanceAuxiliary.fromType == 1 && componentInstanceAuxiliary.DeviceType != 6 && componentInstanceAuxiliary.DeviceType != 7 ? cValue("a-layout-sider", {
       staticStyle: {
         background: "#fff"
       },
@@ -424,7 +424,7 @@ var componentOptions2 = {
           width: "200px",
           minWidth: "100px"
         },
-        title: componentInstance11.$t("component.deviceDataModel.DataModelList"),
+        title: componentInstanceAuxiliary.$t("component.deviceDataModel.DataModelList"),
         region: "west",
         split: false
       }
@@ -435,32 +435,32 @@ var componentOptions2 = {
       attrs: {
         size: "small",
         hoverable: true,
-        title: componentInstance11.$t("component.deviceDataModel.DataModelList")
+        title: componentInstanceAuxiliary.$t("component.deviceDataModel.DataModelList")
       }
     }, [cValue("a-directory-tree", {
       attrs: {
-        "tree-data": componentInstance11.modelList,
+        "tree-data": componentInstanceAuxiliary.modelList,
         "replace-fields": {
           key: "uuid",
           title: "text"
         }
       },
       on: {
-        select: componentInstance11.changeDeviceModel
+        select: componentInstanceAuxiliary.changeDeviceModel
       }
-    })], 1)], 1) : componentInstance11._e(), cValue("a-layout-content", {
+    })], 1)], 1) : componentInstanceAuxiliary._e(), cValue("a-layout-content", {
       staticStyle: {
         background: "#fff"
       },
       attrs: {
-        title: componentInstance11.$t("component.deviceDataModel.DataList"),
+        title: componentInstanceAuxiliary.$t("component.deviceDataModel.DataList"),
         split: false,
         bodyStyle: {
           padding: "2px",
           "min-height": "300px"
         },
         panelStyle: {
-          width: componentInstance11.fromType == 1 && componentInstance11.DeviceType != 6 && componentInstance11.DeviceType != 7 ? "500px" : "700px",
+          width: componentInstanceAuxiliary.fromType == 1 && componentInstanceAuxiliary.DeviceType != 6 && componentInstanceAuxiliary.DeviceType != 7 ? "500px" : "700px",
           height: "100%",
           minWidth: "100px"
         }
@@ -468,25 +468,25 @@ var componentOptions2 = {
     }, [cValue("a-table", {
       attrs: {
         "row-key": "uuid",
-        customRow: componentInstance11.rowClick,
-        columns: componentInstance11.columns,
+        customRow: componentInstanceAuxiliary.rowClick,
+        columns: componentInstanceAuxiliary.columns,
         size: "small",
-        rowClassName: componentInstance11.setRowClassName,
-        "data-source": componentInstance11.dataSource,
-        pagination: componentInstance11.pagination,
+        rowClassName: componentInstanceAuxiliary.setRowClassName,
+        "data-source": componentInstanceAuxiliary.dataSource,
+        pagination: componentInstanceAuxiliary.pagination,
         scroll: {
           y: 340
         }
       },
-      scopedSlots: componentInstance11._u([{
+      scopedSlots: componentInstanceAuxiliary._u([{
         key: "name",
-        fn: function (valueK) {
-          return [componentInstance11._v(" " + componentInstance11._s(componentInstance11.$t(valueK)) + " ")];
+        fn: function (fieldValueAuxiliary) {
+          return [componentInstanceAuxiliary._v(" " + componentInstanceAuxiliary._s(componentInstanceAuxiliary.$t(fieldValueAuxiliary)) + " ")];
         }
       }, {
         key: "filterDropdown",
         fn: function (setSelectedKeysValue) {
-          var setSelectedKeysValue2 = setSelectedKeysValue.setSelectedKeys,
+          var setSelectedKeysValueSecondary = setSelectedKeysValue.setSelectedKeys,
             selectedKeysValue = setSelectedKeysValue.selectedKeys,
             confirmValue = setSelectedKeysValue.confirm,
             clearFiltersValue = setSelectedKeysValue.clearFilters,
@@ -499,8 +499,8 @@ var componentOptions2 = {
             directives: [{
               name: "ant-ref",
               rawName: "v-ant-ref",
-              value: function (valueL) {
-                return componentInstance11.searchInput = valueL;
+              value: function (fieldValueAlternate) {
+                return componentInstanceAuxiliary.searchInput = fieldValueAlternate;
               },
               expression: "c => (searchInput = c)"
             }],
@@ -515,10 +515,10 @@ var componentOptions2 = {
             },
             on: {
               change: function (event) {
-                return setSelectedKeysValue2(event.target.value ? [event.target.value] : []);
+                return setSelectedKeysValueSecondary(event.target.value ? [event.target.value] : []);
               },
               pressEnter: function () {
-                return componentInstance11.handleSearch(selectedKeysValue, confirmValue, columnValue.dataIndex);
+                return componentInstanceAuxiliary.handleSearch(selectedKeysValue, confirmValue, columnValue.dataIndex);
               }
             }
           }), cValue("a-button", {
@@ -533,10 +533,10 @@ var componentOptions2 = {
             },
             on: {
               click: function () {
-                return componentInstance11.handleSearch(selectedKeysValue, confirmValue, columnValue.dataIndex);
+                return componentInstanceAuxiliary.handleSearch(selectedKeysValue, confirmValue, columnValue.dataIndex);
               }
             }
-          }, [componentInstance11._v(" " + componentInstance11._s(componentInstance11.$t("readData.Search")) + " ")]), cValue("a-button", {
+          }, [componentInstanceAuxiliary._v(" " + componentInstanceAuxiliary._s(componentInstanceAuxiliary.$t("readData.Search")) + " ")]), cValue("a-button", {
             staticStyle: {
               width: "90px"
             },
@@ -545,17 +545,17 @@ var componentOptions2 = {
             },
             on: {
               click: function () {
-                return componentInstance11.handleReset(clearFiltersValue);
+                return componentInstanceAuxiliary.handleReset(clearFiltersValue);
               }
             }
-          }, [componentInstance11._v(" " + componentInstance11._s(componentInstance11.$t("readData.Reset")) + " ")])], 1);
+          }, [componentInstanceAuxiliary._v(" " + componentInstanceAuxiliary._s(componentInstanceAuxiliary.$t("readData.Reset")) + " ")])], 1);
         }
       }, {
         key: "filterIcon",
-        fn: function (valueM) {
+        fn: function (fieldValueBackup) {
           return cValue("a-icon", {
             style: {
-              color: valueM ? "#108ee9" : void 0
+              color: fieldValueBackup ? "#108ee9" : void 0
             },
             attrs: {
               type: "search"
@@ -564,21 +564,21 @@ var componentOptions2 = {
         }
       }, {
         key: "customRender",
-        fn: function (valueN, valueP, valueQ, dataIndexValue) {
-          return [componentInstance11.searchText && componentInstance11.searchedColumn === dataIndexValue.dataIndex ? cValue("span", [componentInstance11._l(valueN.toString().split(new RegExp("(?<=".concat(componentInstance11.searchText, ")|(?=").concat(componentInstance11.searchText, ")"), "i")), function (toLowerCaseValue2, itemIndex2) {
-            return [toLowerCaseValue2.toLowerCase() === componentInstance11.searchText.toLowerCase() ? cValue("mark", {
-              key: itemIndex2,
+        fn: function (fieldValueCached, fieldValueCandidate, fieldValueCaptured, dataIndexValue) {
+          return [componentInstanceAuxiliary.searchText && componentInstanceAuxiliary.searchedColumn === dataIndexValue.dataIndex ? cValue("span", [componentInstanceAuxiliary._l(fieldValueCached.toString().split(new RegExp("(?<=".concat(componentInstanceAuxiliary.searchText, ")|(?=").concat(componentInstanceAuxiliary.searchText, ")"), "i")), function (toLowerCaseValueSecondary, itemIndexSecondary) {
+            return [toLowerCaseValueSecondary.toLowerCase() === componentInstanceAuxiliary.searchText.toLowerCase() ? cValue("mark", {
+              key: itemIndexSecondary,
               staticClass: "highlight"
-            }, [componentInstance11._v(componentInstance11._s(componentInstance11.$t(toLowerCaseValue2)))]) : [componentInstance11._v(componentInstance11._s(componentInstance11.$t(toLowerCaseValue2)))]];
-          })], 2) : [componentInstance11._v(" " + componentInstance11._s(componentInstance11.$t(valueN)) + " ")]];
+            }, [componentInstanceAuxiliary._v(componentInstanceAuxiliary._s(componentInstanceAuxiliary.$t(toLowerCaseValueSecondary)))]) : [componentInstanceAuxiliary._v(componentInstanceAuxiliary._s(componentInstanceAuxiliary.$t(toLowerCaseValueSecondary)))]];
+          })], 2) : [componentInstanceAuxiliary._v(" " + componentInstanceAuxiliary._s(componentInstanceAuxiliary.$t(fieldValueCached)) + " ")]];
         }
       }])
-    }, [componentInstance11._l(componentInstance11.columns, function (slotNameValue, itemIndex3) {
+    }, [componentInstanceAuxiliary._l(componentInstanceAuxiliary.columns, function (slotNameValue, itemIndexTertiary) {
       return cValue("template", {
         slot: slotNameValue.slotName
       }, [cValue("span", {
-        key: itemIndex3
-      }, [componentInstance11._v(componentInstance11._s(componentInstance11.$t(slotNameValue.slotName)))])]);
+        key: itemIndexTertiary
+      }, [componentInstanceAuxiliary._v(componentInstanceAuxiliary._s(componentInstanceAuxiliary.$t(slotNameValue.slotName)))])]);
     })], 2)], 1)], 1)], 1)]), cValue("a-divider"), cValue("div", {
       staticClass: "dialog-button"
     }, [cValue("a-button", {
@@ -587,23 +587,23 @@ var componentOptions2 = {
         type: "primary"
       },
       on: {
-        click: componentInstance11.onSelectData
+        click: componentInstanceAuxiliary.onSelectData
       }
-    }, [componentInstance11._v(" " + componentInstance11._s(componentInstance11.$t("component.deviceDataModel.submit")) + " ")]), cValue("a-button", {
+    }, [componentInstanceAuxiliary._v(" " + componentInstanceAuxiliary._s(componentInstanceAuxiliary.$t("component.deviceDataModel.submit")) + " ")]), cValue("a-button", {
       key: "back",
       staticStyle: {
         "margin-left": "10px"
       },
       on: {
-        click: componentInstance11.handleCancel
+        click: componentInstanceAuxiliary.handleCancel
       }
-    }, [componentInstance11._v(" " + componentInstance11._s(componentInstance11.$t("component.deviceDataModel.cancel")) + " ")])], 1)], 1)], 1);
+    }, [componentInstanceAuxiliary._v(" " + componentInstanceAuxiliary._s(componentInstanceAuxiliary.$t("component.deviceDataModel.cancel")) + " ")])], 1)], 1)], 1);
   }, [], false, null, "1ffe7e3e", null),
-  componentOptions3 = normalizeComponentValue.exports;
+  componentOptionsSecondary = normalizeComponentValue.exports;
 export default {
   name: "diyDataHistory",
   components: {
-    DeviceHistoryDataModel: componentOptions3
+    DeviceHistoryDataModel: componentOptionsSecondary
   },
   data: function () {
     return {
@@ -621,9 +621,9 @@ export default {
   },
   methods: {
     initLuckysheet: function () {
-      var componentInstance12 = this;
+      var componentInstanceAlternate = this;
       return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
-        var localValue, localValue2;
+        var localValue, currentValueSecondary;
         return regeneratorRuntime.a().wrap(function (prevValue) {
           for (;;) switch (prevValue.prev = prevValue.next) {
             case 0:
@@ -634,20 +634,20 @@ export default {
             case 5:
               return prevValue.prev = 5, prevValue.t0 = prevValue.catch(0), prevValue.abrupt("return");
             case 8:
-              if (!componentInstance12._isDestroyed && !componentInstance12._isBeingDestroyed) {
+              if (!componentInstanceAlternate._isDestroyed && !componentInstanceAlternate._isBeingDestroyed) {
                 prevValue.next = 10;
                 break;
               }
               return prevValue.abrupt("return");
             case 10:
-              localValue = (componentInstance12._sheetLoadRequestId || 0) + 1;
-              componentInstance12._sheetLoadRequestId = localValue;
-              localValue2 = componentInstance12;
-              componentInstance12.sheetOptions = {
+              localValue = (componentInstanceAlternate._sheetLoadRequestId || 0) + 1;
+              componentInstanceAlternate._sheetLoadRequestId = localValue;
+              currentValueSecondary = componentInstanceAlternate;
+              componentInstanceAlternate.sheetOptions = {
                 container: "luckysheetContent",
                 title: "luckysheetContent",
-                lang: "zh" === componentInstance12.$i18n.locale || "CN" === componentInstance12.$i18n.locale ? "zh" : "en",
-                gridKey: localValue2.$route.params.uuid,
+                lang: "zh" === componentInstanceAlternate.$i18n.locale || "CN" === componentInstanceAlternate.$i18n.locale ? "zh" : "en",
+                gridKey: currentValueSecondary.$route.params.uuid,
                 plugins: ["chart"],
                 loading: {
                   image: function () {
@@ -658,54 +658,54 @@ export default {
                 showinfobar: false,
                 cellRightClickConfig: {
                   customs: [{
-                    title: componentInstance12.$t("diyReport.SelectData"),
-                    onClick: function (valueR, valueS, valueT) {
-                      localValue2.InsertData(valueR, valueS, valueT);
+                    title: componentInstanceAlternate.$t("diyReport.SelectData"),
+                    onClick: function (fieldValueCombined, fieldValueCompact, fieldValueComputed) {
+                      currentValueSecondary.InsertData(fieldValueCombined, fieldValueCompact, fieldValueComputed);
                     }
                   }, {
-                    title: componentInstance12.$t("diyReport.SelectDataMax"),
-                    onClick: function (valueU, valueV, valueW) {
-                      localValue2.InsertVar(valueU, valueV, valueW, 4);
+                    title: componentInstanceAlternate.$t("diyReport.SelectDataMax"),
+                    onClick: function (fieldValueContextual, fieldValueCurrent, fieldValueDerived) {
+                      currentValueSecondary.InsertVar(fieldValueContextual, fieldValueCurrent, fieldValueDerived, 4);
                     }
                   }, {
-                    title: componentInstance12.$t("diyReport.SelectDataMin"),
-                    onClick: function (valueX, valueY, valueZ) {
-                      localValue2.InsertVar(valueX, valueY, valueZ, 5);
+                    title: componentInstanceAlternate.$t("diyReport.SelectDataMin"),
+                    onClick: function (fieldValueDetailed, fieldValueEffective, fieldValueExpanded) {
+                      currentValueSecondary.InsertVar(fieldValueDetailed, fieldValueEffective, fieldValueExpanded, 5);
                     }
                   }, {
-                    title: componentInstance12.$t("diyReport.SelectDataDifference"),
-                    onClick: function (valueAA, valueAB, valueAC) {
-                      localValue2.InsertVar(valueAA, valueAB, valueAC, 6);
+                    title: componentInstanceAlternate.$t("diyReport.SelectDataDifference"),
+                    onClick: function (fieldValueExtended, fieldValueFallback, fieldValueFiltered) {
+                      currentValueSecondary.InsertVar(fieldValueExtended, fieldValueFallback, fieldValueFiltered, 6);
                     }
                   }, {
-                    title: componentInstance12.$t("diyReport.SelectDataSum"),
-                    onClick: function (valueAD, valueAE, valueAF) {
-                      localValue2.InsertVar(valueAD, valueAE, valueAF, 7);
+                    title: componentInstanceAlternate.$t("diyReport.SelectDataSum"),
+                    onClick: function (fieldValueGrouped, fieldValueHandled, fieldValueIncoming) {
+                      currentValueSecondary.InsertVar(fieldValueGrouped, fieldValueHandled, fieldValueIncoming, 7);
                     }
                   }, {
-                    title: componentInstance12.$t("diyReport.SelectDataCount"),
-                    onClick: function (valueAG, valueAH, valueAJ) {
-                      localValue2.InsertVar(valueAG, valueAH, valueAJ, 8);
+                    title: componentInstanceAlternate.$t("diyReport.SelectDataCount"),
+                    onClick: function (fieldValueIndexed, fieldValueJoined, fieldValueKeyed) {
+                      currentValueSecondary.InsertVar(fieldValueIndexed, fieldValueJoined, fieldValueKeyed, 8);
                     }
                   }, {
-                    title: componentInstance12.$t("diyReport.SelectDataAverage"),
-                    onClick: function (valueAK, valueAL, valueAM) {
-                      localValue2.InsertVar(valueAK, valueAL, valueAM, 9);
+                    title: componentInstanceAlternate.$t("diyReport.SelectDataAverage"),
+                    onClick: function (fieldValueLinked, fieldValueLocal, fieldValueMapped) {
+                      currentValueSecondary.InsertVar(fieldValueLinked, fieldValueLocal, fieldValueMapped, 9);
                     }
                   }, {
-                    title: componentInstance12.$t("diyReport.SelectDate"),
-                    onClick: function (valueAN, valueAP, valueAQ) {
-                      localValue2.InsertVar(valueAN, valueAP, valueAQ, 1);
+                    title: componentInstanceAlternate.$t("diyReport.SelectDate"),
+                    onClick: function (fieldValueMerged, fieldValueNested, fieldValueNormalized) {
+                      currentValueSecondary.InsertVar(fieldValueMerged, fieldValueNested, fieldValueNormalized, 1);
                     }
                   }, {
-                    title: componentInstance12.$t("diyReport.SelectDevice"),
-                    onClick: function (valueAR, valueAS, valueAT) {
-                      localValue2.InsertVar(valueAR, valueAS, valueAT, 2);
+                    title: componentInstanceAlternate.$t("diyReport.SelectDevice"),
+                    onClick: function (fieldValueOrdered, fieldValueOutgoing, fieldValuePending) {
+                      currentValueSecondary.InsertVar(fieldValueOrdered, fieldValueOutgoing, fieldValuePending, 2);
                     }
                   }, {
-                    title: componentInstance12.$t("diyReport.SelectRange"),
-                    onClick: function (valueAU, valueAV, valueAW) {
-                      localValue2.InsertVar(valueAU, valueAV, valueAW, 3);
+                    title: componentInstanceAlternate.$t("diyReport.SelectRange"),
+                    onClick: function (fieldValuePreferred, fieldValuePrepared, fieldValuePrimary) {
+                      currentValueSecondary.InsertVar(fieldValuePreferred, fieldValuePrepared, fieldValuePrimary, 3);
                     }
                   }],
                   copy: true,
@@ -770,16 +770,16 @@ export default {
                   selectData: true
                 }
               };
-              "CN" == componentInstance12.$i18n.locale ? (componentInstance12.sheetOptions.lang = "zh", componentInstance12.json_fields = componentInstance12.json_fields_cn) : (componentInstance12.sheetOptions.lang = "en", componentInstance12.json_fields = componentInstance12.json_fields_en);
-              componentInstance12.exportName = componentInstance12.$t("reporting.DataHistory.exportName") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xlsx";
-              componentInstance12.$nextTick(function () {
-                if (componentInstance12._reportActive && componentInstance12._sheetLoadRequestId === localValue) {
+              "CN" == componentInstanceAlternate.$i18n.locale ? (componentInstanceAlternate.sheetOptions.lang = "zh", componentInstanceAlternate.json_fields = componentInstanceAlternate.json_fields_cn) : (componentInstanceAlternate.sheetOptions.lang = "en", componentInstanceAlternate.json_fields = componentInstanceAlternate.json_fields_en);
+              componentInstanceAlternate.exportName = componentInstanceAlternate.$t("reporting.DataHistory.exportName") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xlsx";
+              componentInstanceAlternate.$nextTick(function () {
+                if (componentInstanceAlternate._reportActive && componentInstanceAlternate._sheetLoadRequestId === localValue) {
                   var dateValue = new Date(),
-                    combinedText = "/static/reportTemplete/" + componentInstance12.$route.params.uuid + ".xlsx?" + dateValue.getMilliseconds(),
-                    uuidValue = componentInstance12.$route.params.uuid,
-                    localValue3 = componentInstance12;
-                  computedValue.a.transformExcelToLuckyByUrl(combinedText, uuidValue, function (sheetsValue, itemIndex4) {
-                    !localValue3._reportActive || localValue3._sheetLoadRequestId !== localValue || localValue3._isBeingDestroyed || localValue3._isDestroyed || null != sheetsValue.sheets && sheetsValue.sheets.length != 0 && (localValue3.sheetOptions.data = {}, localValue3.sheetOptions.data = sheetsValue.sheets, localValue3.sheetOptions.title = sheetsValue.info.name, localValue3.sheetOptions.userInfo = sheetsValue.info.name.creator, luckysheet.create(localValue3.sheetOptions));
+                    combinedText = "/static/reportTemplete/" + componentInstanceAlternate.$route.params.uuid + ".xlsx?" + dateValue.getMilliseconds(),
+                    uuidValue = componentInstanceAlternate.$route.params.uuid,
+                    currentValueTertiary = componentInstanceAlternate;
+                  computedValue.a.transformExcelToLuckyByUrl(combinedText, uuidValue, function (sheetsValue, itemIndexQuaternary) {
+                    !currentValueTertiary._reportActive || currentValueTertiary._sheetLoadRequestId !== localValue || currentValueTertiary._isBeingDestroyed || currentValueTertiary._isDestroyed || null != sheetsValue.sheets && sheetsValue.sheets.length != 0 && (currentValueTertiary.sheetOptions.data = {}, currentValueTertiary.sheetOptions.data = sheetsValue.sheets, currentValueTertiary.sheetOptions.title = sheetsValue.info.name, currentValueTertiary.sheetOptions.userInfo = sheetsValue.info.name.creator, luckysheet.create(currentValueTertiary.sheetOptions));
                   });
                 }
               });
@@ -798,19 +798,19 @@ export default {
     onSelectData: function (recordItem) {
       luckysheet.setCellValue(this.selectRow, this.selectCol, "{{DataModel." + recordItem.name + "}}");
     },
-    InsertVar: function (valueAX, valueAY, rowIndexValue, valueAZ) {
+    InsertVar: function (fieldValueQueued, fieldValueReceived, rowIndexValue, fieldValueResolved) {
       this.selectRow = rowIndexValue.rowIndex;
       this.selectCol = rowIndexValue.columnIndex;
       var getCellValueValue = luckysheet.getCellValue(this.selectRow, this.selectCol);
       if ("" != getCellValueValue && null != getCellValueValue) getCellValueValue = getCellValueValue.slice(0, getCellValueValue.length - 2);else {
-        if (valueAZ != 1 && valueAZ != 2 && valueAZ != 3) return;
+        if (fieldValueResolved != 1 && fieldValueResolved != 2 && fieldValueResolved != 3) return;
       }
-      valueAZ == 1 ? luckysheet.setCellValue(this.selectRow, this.selectCol, "{{DataModel.HistoryRecordDateTime}}") : valueAZ == 2 ? luckysheet.setCellValue(this.selectRow, this.selectCol, "{{DeviceName}}") : valueAZ == 3 ? luckysheet.setCellValue(this.selectRow, this.selectCol, "{{TimeRange}}") : valueAZ == 4 ? luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段最大值}}") : valueAZ == 5 ? luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段最小值}}") : valueAZ == 6 ? luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段差值}}") : valueAZ == 7 ? luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段和}}") : valueAZ == 8 ? luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段数量}}") : valueAZ == 9 && luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段平均值}}");
+      fieldValueResolved == 1 ? luckysheet.setCellValue(this.selectRow, this.selectCol, "{{DataModel.HistoryRecordDateTime}}") : fieldValueResolved == 2 ? luckysheet.setCellValue(this.selectRow, this.selectCol, "{{DeviceName}}") : fieldValueResolved == 3 ? luckysheet.setCellValue(this.selectRow, this.selectCol, "{{TimeRange}}") : fieldValueResolved == 4 ? luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段最大值}}") : fieldValueResolved == 5 ? luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段最小值}}") : fieldValueResolved == 6 ? luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段差值}}") : fieldValueResolved == 7 ? luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段和}}") : fieldValueResolved == 8 ? luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段数量}}") : fieldValueResolved == 9 && luckysheet.setCellValue(this.selectRow, this.selectCol, getCellValueValue + "的时间段平均值}}");
     },
-    InsertData: function (valueBA, valueBB, rowIndexValue2) {
+    InsertData: function (fieldValueSelected, fieldValueShared, rowIndexValueSecondary) {
       this.$refs.deviceHistoryDataModel.showDataModal();
-      this.selectRow = rowIndexValue2.rowIndex;
-      this.selectCol = rowIndexValue2.columnIndex;
+      this.selectRow = rowIndexValueSecondary.rowIndex;
+      this.selectCol = rowIndexValueSecondary.columnIndex;
     },
     startDownload: function () {
       this.isLoadExecl = true;
@@ -820,56 +820,56 @@ export default {
       this.$message.destroy(this.loadExecl);
       this.isLoadExecl = false;
     },
-    filterOption: function (toLowerCaseValue3, componentOptionsValue) {
-      return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValue3.toLowerCase()) >= 0;
+    filterOption: function (toLowerCaseValueTertiary, componentOptionsValue) {
+      return componentOptionsValue.componentOptions.children[0].text.toLowerCase().indexOf(toLowerCaseValueTertiary.toLowerCase()) >= 0;
     },
-    SelectTreeDevice: function (valueBC, valueBD, valueBE) {
+    SelectTreeDevice: function (fieldValueSource, fieldValueStaged, fieldValueTarget) {
       this.GetDeviceModelDataList();
     },
     GetDeviceModelDataList: function () {
-      var componentInstance13 = this;
+      var componentInstanceBackup = this;
       this.AlarmDataTree = [];
       var selectDeviceRecord = {
         SelectDevice: this.SelectDevice,
         getType: 2
       };
-      monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (response9) {
-        response9.data.code == 0 && (componentInstance13.AlarmDataTree = response9.data.list);
+      monitorApi.getDeviceModelDataList(selectDeviceRecord).then(function (responseNonary) {
+        responseNonary.data.code == 0 && (componentInstanceBackup.AlarmDataTree = responseNonary.data.list);
       });
     },
-    onDateChange: function (valueBF, valueBG) {
-      this.SelectDateRange = valueBG;
+    onDateChange: function (fieldValueTemporary, fieldValueUpdated) {
+      this.SelectDateRange = fieldValueUpdated;
     },
     LoadReportTemplete: function () {
-      var combinedText2 = (this._sheetLoadRequestId || 0) + 1;
-      this._sheetLoadRequestId = combinedText2;
-      var dateValue2 = new Date(),
-        combinedText3 = "/static/reportTemplete/" + this.$route.params.uuid + ".xlsx?" + dateValue2.getMilliseconds(),
-        componentInstance14 = this;
+      var combinedTextSecondary = (this._sheetLoadRequestId || 0) + 1;
+      this._sheetLoadRequestId = combinedTextSecondary;
+      var dateValueSecondary = new Date(),
+        combinedTextTertiary = "/static/reportTemplete/" + this.$route.params.uuid + ".xlsx?" + dateValueSecondary.getMilliseconds(),
+        componentInstanceCached = this;
       luckysheet.destroy();
-      computedValue.a.transformExcelToLuckyByUrl(combinedText3, "1111", function (sheetsValue2, itemIndex5) {
-        !componentInstance14._reportActive || componentInstance14._sheetLoadRequestId !== combinedText2 || componentInstance14._isBeingDestroyed || componentInstance14._isDestroyed || null != sheetsValue2.sheets && sheetsValue2.sheets.length != 0 && (componentInstance14.sheetOptions.data = sheetsValue2.sheets, componentInstance14.sheetOptions.title = sheetsValue2.info.name, componentInstance14.sheetOptions.userInfo = sheetsValue2.info.name.creator, luckysheet.create(componentInstance14.sheetOptions));
+      computedValue.a.transformExcelToLuckyByUrl(combinedTextTertiary, "1111", function (sheetsValueSecondary, itemIndexQuinary) {
+        !componentInstanceCached._reportActive || componentInstanceCached._sheetLoadRequestId !== combinedTextSecondary || componentInstanceCached._isBeingDestroyed || componentInstanceCached._isDestroyed || null != sheetsValueSecondary.sheets && sheetsValueSecondary.sheets.length != 0 && (componentInstanceCached.sheetOptions.data = sheetsValueSecondary.sheets, componentInstanceCached.sheetOptions.title = sheetsValueSecondary.info.name, componentInstanceCached.sheetOptions.userInfo = sheetsValueSecondary.info.name.creator, luckysheet.create(componentInstanceCached.sheetOptions));
       });
     },
     back: function () {
       this.$router.push("/Reporting/DiyReportTemplete");
     },
     SaveReportTemplete: function () {
-      var componentInstance15 = this;
-      excelWorkbookExporter.exportWorkbookToBuffer(luckysheet.getluckysheetfile(), function (valueBH) {
-        componentInstance15.dataSource = [];
-        var uuidRecord3 = {
-          Uuid: componentInstance15.$route.params.uuid,
-          sheetData: valueBH
+      var componentInstanceCandidate = this;
+      excelWorkbookExporter.exportWorkbookToBuffer(luckysheet.getluckysheetfile(), function (fieldValueValidated) {
+        componentInstanceCandidate.dataSource = [];
+        var uuidRecordTertiary = {
+          Uuid: componentInstanceCandidate.$route.params.uuid,
+          sheetData: fieldValueValidated
         };
-        componentInstance15.messageShowLoad = true;
-        reportTemplateApi.saveReportTemplete(uuidRecord3).then(function (response10) {
-          response10.data.code == 0 && componentInstance15.$message.success(componentInstance15.$t("diyReportTemplete.SaveSuccess"), 3);
-          componentInstance15.messageShowLoad = false;
+        componentInstanceCandidate.messageShowLoad = true;
+        reportTemplateApi.saveReportTemplete(uuidRecordTertiary).then(function (responseDenary) {
+          responseDenary.data.code == 0 && componentInstanceCandidate.$message.success(componentInstanceCandidate.$t("diyReportTemplete.SaveSuccess"), 3);
+          componentInstanceCandidate.messageShowLoad = false;
         }).catch(function () {
-          componentInstance15.messageShowLoad = false;
-          componentInstance15.$message.destroy();
-          componentInstance15.$message.error(componentInstance15.$t("loginPage.serverError"), 3);
+          componentInstanceCandidate.messageShowLoad = false;
+          componentInstanceCandidate.$message.destroy();
+          componentInstanceCandidate.$message.error(componentInstanceCandidate.$t("loginPage.serverError"), 3);
         });
       });
     }
@@ -892,8 +892,8 @@ export default {
     this.stopLuckysheet();
   },
   filters: {
-    formatDate: function (valueBJ) {
-      return dateFormat.formatDateTimeValue(valueBJ, "yyyy-MM-dd hh:mm:ss");
+    formatDate: function (fieldValueWorking) {
+      return dateFormat.formatDateTimeValue(fieldValueWorking, "yyyy-MM-dd hh:mm:ss");
     }
   }
 };</script>

@@ -15,7 +15,7 @@ C = os.path.join(ROOT, 'contracts')
 
 ROUTE_CONSTS = {m[0]: m[1] for m in re.findall(
     r'export const (\w+)\s*=\s*["\'`]([^"\'`]+)["\'`]',
-    open(os.path.join(FE, 'constants/routes.js'), errors='replace').read())}
+    open(os.path.join(FE, 'constants/Routes.js'), errors='replace').read())}
 
 # const names are not uniformly UPPER_CASE (RESTFulMODELADD, SimS7MODELADD, ...),
 # so reference matching is constrained to the declared name set, longest-first.
@@ -150,7 +150,7 @@ VIEW_APIS = {os.path.relpath(f, FE): view_apis_for(f) for f in VIEW_FILES}
 # ---------------------------------------------------------------- route consts + backend contract
 ROUTE_CONSTS = {m[0]: m[1] for m in re.findall(
     r'export const (\w+)\s*=\s*["\'`]([^"\'`]+)["\'`]',
-    open(os.path.join(FE, 'constants/routes.js'), errors='replace').read())}
+    open(os.path.join(FE, 'constants/Routes.js'), errors='replace').read())}
 
 # const names are not uniformly UPPER_CASE (RESTFulMODELADD, SimS7MODELADD, ...),
 # so reference matching is constrained to the declared name set instead of a case pattern.
@@ -183,7 +183,7 @@ def match_backend(url):
 const2be = {c: match_backend(v) for c, v in ROUTE_CONSTS.items()}
 
 # ---------------------------------------------------------------- page list from router
-router_src = open(os.path.join(FE, 'router/index.js'), errors='replace').read()
+router_src = open(os.path.join(FE, 'router/Index.js'), errors='replace').read()
 router_pages = []
 for line in router_src.split('\n'):
     mp = re.search(r'path:\s*"([^"]+)"', line)
@@ -268,8 +268,8 @@ for page in ui_doc['pages']:
     stats['matched'] += 1
 
 ui_doc['source'] = list(dict.fromkeys(list(ui_doc.get('source', [])) + [
-    'frontend/src/router/index.js',
-    'frontend/src/constants/routes.js',
+    'frontend/src/router/Index.js',
+    'frontend/src/constants/Routes.js',
     'frontend/src/constants/modules/*.js',
     'frontend/src/api/services/*.js',
     'frontend/src/views/**/*.vue',
@@ -282,7 +282,7 @@ ui_doc['unmatched_route_constants'] = sorted(
     f'{c}={ROUTE_CONSTS[c]}' for c in sorted(used_consts) if not const2be.get(c))
 ui_doc['api_mapping'] = {
     'method': 'const-routes',
-    'description': 'page -> constants/routes.js API constant -> contracts/routes.json pattern; '
+    'description': 'page -> constants/Routes.js API constant -> contracts/routes.json pattern; '
                    'resolved through constants/modules/*.js and api/services/*.js handler indirection',
     'route_constants': len(ROUTE_CONSTS),
     'consts_matched_to_backend': sum(1 for v in const2be.values() if v),
@@ -309,7 +309,7 @@ for r in routes_doc['routes']:
         fc_stats['empty'] += 1
 
 routes_doc['source'] = list(dict.fromkeys(list(routes_doc.get('source', [])) + [
-    'frontend/src/router/index.js + views/**/index.vue via constants/routes.js + constants/modules/*.js',
+    'frontend/src/router/Index.js + views/**/index.vue via constants/Routes.js + constants/modules/*.js',
 ]))
 
 if '--write' in sys.argv:

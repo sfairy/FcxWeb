@@ -37,6 +37,11 @@ const univerSubpathResolver = {
 }
 
 module.exports = {
+  pages: {
+    index: {
+      entry: "src/Main.js"
+    }
+  },
   publicPath: "/",
   outputDir: "../dist/frontend",
   assetsDir: "assets",

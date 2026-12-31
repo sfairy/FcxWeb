@@ -28,7 +28,7 @@ orig_txt = {c: dec(gzip.open('原项目/static/js/%s.gz' % c, 'rb').read().decod
 # =====================================================================
 # 1. routes —— verified 三态
 #    true  : 全部 545 条经 TestParityNoFakeSuccessResponses 静态可达性门禁
-#            （go/ast 解析 routers/routes_table.go + controllers，断言 0 假成功兜底）
+#            （go/ast 解析 routers/RoutesTable.go + controllers，断言 0 假成功兜底）
 #    static: 只读探测在非原程序上返回 200（证明契约路径正确，但未做行为对等）
 #    false : 未探测
 # =====================================================================
@@ -91,9 +91,9 @@ for t in L['db_tables']:
 unmatched = set(p['path'] for p in L['ui_pages'] if not p['chunk'])
 pages = {p['path']: p for p in UI['pages']}
 
-# 从 frontend/src/router/index.js 的 route meta 取「该路由真正的 chunk 归属」。
+# 从 frontend/src/router/Index.js 的 route meta 取「该路由真正的 chunk 归属」。
 # 这是权威证据：路由带参数（如 /SnmpDetail/:uid?/:tab?），按 name join 而非 path。
-router_src = open('frontend/src/router/index.js', errors='replace').read()
+router_src = open('frontend/src/router/Index.js', errors='replace').read()
 route_chunk_by_name = {}
 for m in re.finditer(r'\{ path: "((?:[^"\\]|\\.)*)", name: "((?:[^"\\]|\\.)*)", component:.*?"chunk": ("(?:[^"\\]|\\.)*"|null)',
                      router_src):
@@ -144,9 +144,9 @@ for p in L['ui_pages']:
         attribution = 'chunk_null_in_original_bundle'
         note = '原程序 bundle 的路由表中该路由 chunk 字段即为 null，chunk: null 是忠实还原，非还原缺失'
     else:
-        # router/index.js 有 chunk 但 ledger 为 null —— 契约归属表未记录
+        # router/Index.js 有 chunk 但 ledger 为 null —— 契约归属表未记录
         attribution = 'attributable_chunk_not_recorded'
-        note = 'router/index.js meta.chunk=%s，但 contracts/ui_routes.json 的 chunk 字段为 null' % real_chunk
+        note = 'router/Index.js meta.chunk=%s，但 contracts/ui_routes.json 的 chunk 字段为 null' % real_chunk
     vue = 'frontend/src/views/%s/index.vue' % view if view else None
     if view and vue and os.path.exists(vue):
         evidence = 'view_component_exists(%dB)' % os.path.getsize(vue)

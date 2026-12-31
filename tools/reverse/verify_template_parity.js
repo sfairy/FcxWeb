@@ -273,6 +273,9 @@ function normalizeExprAst(node, state, env = new Map()) {
       const target = env.get(x.name);
       return t.cloneNode(target, true);
     }
+    if (x.type === 'Identifier' && state.identAlias && state.identAlias.has(x.name) && !localShadow.has(x.name)) {
+      return t.identifier(state.identAlias.get(x.name));
+    }
     if (x.type === 'MemberExpression') {
       x.object = substitute(x.object, localShadow);
       if (x.computed) x.property = substitute(x.property, localShadow);
@@ -478,9 +481,27 @@ function resolveTag(tagNode, state, env) {
   return '#' + canonExpr(tagNode, state, env);
 }
 
-function makeNormalizer(renderData) {
+function makeNormalizer(renderData, opts = {}) {
   const state = discoverRenderState(renderData.isFunction ? renderData.renderExpr : null);
+  state.identAlias = opts.identAlias || null;
+  state.attrAlias = opts.attrAlias || null;
   const staticFns = renderData.staticRenderFns || [];
+
+  // Renamed Vue props (value -> editorValue etc.) are recorded in the naming ledger.
+  // Reverse-map canonical attribute object keys so parity stays anchored to the original contract.
+  function remapAttrObjectKeys(node) {
+    if (!node || node.type !== 'ObjectExpression' || !state.attrAlias) return node;
+    for (const p of node.properties) {
+      if (!p || p.type !== 'ObjectProperty' || p.computed) continue;
+      const keyName = p.key.type === 'Identifier' ? p.key.name : (p.key.type === 'StringLiteral' ? p.key.value : null);
+      if (keyName && state.attrAlias.has(keyName)) {
+        const mapped = state.attrAlias.get(keyName);
+        p.key = t.identifier(mapped);
+        if (p.shorthand) p.shorthand = false;
+      }
+    }
+    return node;
+  }
 
   function canonEventMap(node, env, ctx) {
     if (!node || node.type !== 'ObjectExpression') return null;
@@ -590,6 +611,7 @@ function makeNormalizer(renderData) {
           const key = p.computed ? '[' + canonExpr(p.key, state, env) + ']' : (p.key.type === 'Identifier' ? p.key.name : String(p.key.value));
           if (key === 'scopedSlots') out[key] = normScopedSlots(p.value, env, ctx);
           else if (key === 'on' || key === 'nativeOn') out[key] = canonEventMap(p.value, env, ctx);
+          else if (key === 'attrs') out[key] = cv(remapAttrObjectKeys(p.value));
           else out[key] = cv(p.value);
         }
         if (out.model && typeof out.model === 'object' && out.model.obj) delete out.model.obj.expression;
@@ -665,7 +687,7 @@ function makeNormalizer(renderData) {
       else if (args[0] && args[0].type === 'UnaryExpression' && args[0].operator === '-' && args[0].argument.type === 'NumericLiteral') idx = -args[0].argument.value;
       const fn = staticFns[idx];
       if (!fn) return { static: idx };
-      return makeNormalizer({ renderExpr: fn, isFunction: true, staticRenderFns: [] })();
+      return makeNormalizer({ renderExpr: fn, isFunction: true, staticRenderFns: [] }, { identAlias: state.identAlias, attrAlias: state.attrAlias })();
     }
     if (helper === '_l') {
       const list = canonExpr(args[0], state, env);
@@ -898,6 +920,13 @@ function main() {
   }
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const comps = manifest.components || [];
+  const ledgerPath = path.join(ROOT, 'docs/analysis/frontend-naming-ledger.json');
+  const ledger = fs.existsSync(ledgerPath) ? JSON.parse(fs.readFileSync(ledgerPath, 'utf8')) : { vueProps: [] };
+  const vuePropEntries = ledger.vueProps || [];
+  const vueDataKeyEntries = ledger.vueDataKeys || [];
+  const attrAlias = new Map();
+  for (const vp of vuePropEntries) attrAlias.set(vp.new, vp.old);
+  const srcRoot = path.join(ROOT, 'frontend/src');
   let checked = 0, passed = 0;
   const failures = [];
   const missing = [];
@@ -921,7 +950,11 @@ function main() {
       const compiled = compileTemplateToRender(template);
       const original = loadOriginalComponent(c.chunk, c.moduleId, c.name);
       const origTree = makeNormalizer(original)();
-      const restTree = makeNormalizer(compiled)();
+      const relOut = path.relative(srcRoot, resolvedOut).split(path.sep).join('/');
+      const identAlias = new Map();
+      for (const vp of vuePropEntries) if (vp.file === relOut) identAlias.set(vp.new, vp.old);
+      for (const vd of vueDataKeyEntries) if (vd.file === relOut) identAlias.set(vd.new, vd.old);
+      const restTree = makeNormalizer(compiled, { identAlias, attrAlias })();
       const diffs = diffTrees(restTree, origTree, '$');
       if (diffs.length) failures.push({ name: c.name, chunk: c.chunk, moduleId: c.moduleId, out: resolvedOut, diffs: diffs.slice(0, 12) });
       else passed++;

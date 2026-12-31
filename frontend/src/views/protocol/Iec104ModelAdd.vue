@@ -1,0 +1,149 @@
+<template>
+<a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+  <a-card :body-style="{padding:'24px 32px'}" :bordered="false">
+    <a-form :form="form" @submit="onSubmit">
+      <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
+      </a-alert>
+      <a-form-item :label="$t('dataModel.modelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,message:$t('dataModel.modelName'),whitespace:true}]}]">
+        </a-input>
+      </a-form-item>
+      <a-form-item :label="$t('dataModel.modelDec')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-textarea autocomplete="autocomplete" v-decorator="['dec',{rules:[{required:true,message:$t('dataModel.modelDec'),whitespace:true}]}]">
+        </a-textarea>
+      </a-form-item>
+      <a-form-item :label="$t('device.deviceConfigurationModelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <a-select v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
+          <template v-for="(item, index) in configurationModel">
+            <a-select-option :value="item.uuid" :key="index">
+              {{ item.name }}</a-select-option>
+            </template>
+          </a-select>
+        </a-form-item>
+        <a-form-item :label="$t('device.deviceConfigurationPageName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+          <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
+            <template v-for="(item, index) in displayPageList">
+              <a-select-option :value="item.value" :key="index">
+                {{ item.label }}</a-select-option>
+              </template>
+            </a-select>
+          </a-form-item>
+          <a-form-item style="margin-top: 24px" :wrapperCol="{span:10,offset:7}">
+            <a-button type="primary" htmlType="submit">
+              {{ $t('dataModel.add') }}</a-button>
+              <a-button style="margin-left: 8px" @click="onBlackCLK()">
+                {{ $t('dataModel.back') }}</a-button>
+              </a-form-item>
+            </a-form>
+          </a-card>
+        </a-spin>
+</template>
+
+<script>import * as modbusApi from "@/api/services/ModbusApi";
+import * as displayModelApi from "@/api/services/DisplayModelApi";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
+export default {
+  name: "ModbusModelAdd",
+  data: function () {
+    return {
+      error: "",
+      COMList: [],
+      configurationModel: [],
+      displayPageList: [],
+      BaudList: ["1200", "2400", "4800", "9600", "19200", "38400", "115200"],
+      SerialDataBitList: ["5", "6", "7", "8"],
+      SerialStopBitList: ["1", "2", "1.5"],
+      SerialFlowList: ["None", "XOn/XOff", "RTS/CTS"],
+      ModbusSerialMode: ["RTU", "ASCII"],
+      ModbusTCPMode: ["RTU", "ASCII", "TCP/IP"],
+      SerialVerifyList: ["None", "Even", "Odd"],
+      modbusConnectType: "Serial",
+      messageShowLoad: false,
+      form: this.$form.createForm(this),
+      version: 1,
+      fieldValue: 1
+    };
+  },
+  mounted: function () {
+    this.getConfigurationModel();
+  },
+  computed: {
+    desc: function () {
+      return this.$t("pageDesc");
+    }
+  },
+  methods: {
+    getConfigurationModel: function () {
+      this.configurationModel = [];
+      var componentInstance = this;
+      displayModelApi.displayModelList({
+        DisplayType: 1
+      }).then(function (response) {
+        var resultRecord = {};
+        if (null != response.data.list) {
+          for (var numericValue = 0; numericValue < response.data.list.length; numericValue++) {
+            resultRecord.name = response.data.list[numericValue].name;
+            resultRecord.description = response.data.list[numericValue].description;
+            resultRecord.uuid = response.data.list[numericValue].displayUid;
+            componentInstance.configurationModel.push(resultRecord);
+            resultRecord = {};
+          }
+        }
+      });
+    },
+    GetDisplayPage: function (itemValue) {
+      var muidRecord = {
+          muid: itemValue
+        },
+        componentInstanceSecondary = this;
+      displayModelApi.getDisplayModelLayerData(muidRecord).then(function (responseSecondary) {
+        if (componentInstanceSecondary.displayPageList = [], responseSecondary.data.code == 0) {
+          var layerValue = responseSecondary.data.layer;
+          if (layerValue.length > 0) for (var numericValueSecondary = 0; numericValueSecondary < layerValue.length; numericValueSecondary++) {
+            var resultRecordSecondary = {};
+            resultRecordSecondary.label = layerValue[numericValueSecondary].PageName;
+            resultRecordSecondary.value = layerValue[numericValueSecondary].PageId;
+            resultRecordSecondary.pageType = layerValue[numericValueSecondary].PageType;
+            resultRecordSecondary.pageModelUuid = layerValue[numericValueSecondary].modelId;
+            componentInstanceSecondary.displayPageList.push(resultRecordSecondary);
+          }
+        }
+      });
+    },
+    onSubmit: function (event) {
+      var componentInstanceTertiary = this;
+      event.preventDefault();
+      var componentInstanceQuaternary = this;
+      this.form.validateFields(function (currentValue) {
+        if (!currentValue) {
+          componentInstanceTertiary.messageShowLoad = true;
+          var entityRecord = {
+            name: componentInstanceTertiary.form.getFieldValue("name"),
+            dec: componentInstanceTertiary.form.getFieldValue("dec"),
+            type: 40,
+            gatherNumber: 0,
+            configUid: componentInstanceTertiary.form.getFieldValue("configurationModel"),
+            PageUUID: componentInstanceTertiary.form.getFieldValue("configurationPageUUID")
+          };
+          modbusApi.modbusModelAdd(entityRecord).then(function (responseTertiary) {
+            componentInstanceQuaternary.messageShowLoad = false;
+            responseTertiary.data.code == 2002 && (componentInstanceQuaternary.$message.success(componentInstanceQuaternary.$t("dataModel.modelAddSuccess"), 3), componentInstanceQuaternary.$router.push("/DeviceModel/IEC104Model"));
+          }).catch(function () {
+            componentInstanceQuaternary.messageShowLoad = false;
+            componentInstanceQuaternary.$message.error(componentInstanceQuaternary.$t("loginPage.serverError"), 3);
+          });
+        }
+      });
+    },
+    onBlackCLK: function () {
+      this.$router.push("/DeviceModel/IEC104Model");
+    },
+    handleSelectChange: function (fieldValue) {
+      this.modbusConnectType = fieldValue;
+    }
+  }
+};</script>
+<style>
+.ant-form-item[data-v-64c6771e]{margin-bottom:5px}
+</style>
+

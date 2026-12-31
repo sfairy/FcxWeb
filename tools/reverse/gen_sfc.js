@@ -19,7 +19,7 @@ const OUT_COMP = process.env.GEN_OUT_COMP || path.join(ROOT, 'frontend/src/compo
 const OUT_API = process.env.GEN_OUT_API || path.join(ROOT, 'frontend/src/api/deobf');
 const MANIFEST = process.env.GEN_MANIFEST || path.join(ROOT, 'docs/analysis/recovered-components.json');
 
-const routeText = fs.readFileSync(path.join(ROOT, 'backend/src/routers/routes_table.go'), 'utf8');
+const routeText = fs.readFileSync(path.join(ROOT, 'backend/src/routers/RoutesTable.go'), 'utf8');
 const ROUTES = {};
 for (const m of routeText.matchAll(/Path:\s*"([^"]+)",\s*Controller:\s*"([^"]+)",\s*Mapping:\s*"([^"]+)"/g)) {
   ROUTES[m[1].toLowerCase().replace(/^\//, '')] = { path: m[1], controller: m[2], mapping: m[3] };

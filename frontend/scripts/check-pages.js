@@ -1,7 +1,7 @@
 // 校验 ui_routes 契约中每个页面都有对应 Vue 组件，且页面不含空壳/占位标记。
 const fs = require("fs")
 const path = require("path")
-const routes = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/config/ui-routes.json"), "utf8"))
+const routes = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/config/UiRoutes.json"), "utf8"))
 const FORBIDDEN = [/<recovered-page/i, /recovered-page-placeholder/i, /\bfield_\d+\b/, /反混淆元数据重建/]
 // 路由名到语义化视图目录的解析：路由名保持不变，视图目录统一为 lowerCamelCase（去缩写大写/修正拼写）。
 const VIEW_ROOT = path.join(__dirname, "../src/views")

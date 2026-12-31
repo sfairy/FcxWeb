@@ -28,32 +28,32 @@ const CHECK = process.argv.includes('--check');
 
 // route-view basename -> canonical recovered view basename
 const ALIASES = {
-  application: 'menuManager',
-  dataPush: 'dataTemplate',
-  dataWarehouse: 'dataHistory',
-  deviceModel: 'modbusModel',
-  network: 'ismNetwork',
-  videoManager: 'videoList',
-  journal: 'runtimeJournal',
-  diyReport: 'diyReportTemplate',
-  reporting: 'reportTemplateContent',
-  setting: 'systemParams',
-  alarmRestoreMask: 'alarmTipsSetting',
-  customReport: 'customReportDesigner',
-  iec104ModelData: 'iec104TemplateData',
-  maintenancePlan: 'maintenance',
-  maintenanceRepair: 'maintenance',
-  maintenanceWorkOrder: 'maintenance',
-  maintenanceMyWorkOrder: 'maintenance',
-  maintenanceDeviceArchive: 'maintenance',
+  Application: 'MenuManager',
+  DataPush: 'DataTemplate',
+  DataWarehouse: 'DataHistory',
+  DeviceModel: 'ModbusModel',
+  Network: 'IsmNetwork',
+  VideoManager: 'VideoList',
+  Journal: 'RuntimeJournal',
+  DiyReport: 'DiyReportTemplate',
+  Reporting: 'ReportTemplateContent',
+  Setting: 'SystemParams',
+  AlarmRestoreMask: 'AlarmTipsSetting',
+  CustomReport: 'CustomReportDesigner',
+  Iec104ModelData: 'Iec104TemplateData',
+  MaintenancePlan: 'Maintenance',
+  MaintenanceRepair: 'Maintenance',
+  MaintenanceWorkOrder: 'Maintenance',
+  MaintenanceMyWorkOrder: 'Maintenance',
+  MaintenanceDeviceArchive: 'Maintenance',
 };
 
 // route-path view wrappers that delegate to recovered common components (not views).
 const COMPONENT_WRAPPERS = {
-  authPage: { targetComponent: 'LoginPage', targetFile: 'components/common/LoginPage.vue' },
-  error500: { targetComponent: 'Exp500', targetFile: 'components/common/Exp500.vue' },
-  flowHelp: { targetComponent: 'FlowHelp', targetFile: 'components/common/FlowHelp.vue' },
-  amisEditor: { targetComponent: 'AmisEditor', targetFile: 'components/common/AmisEditor.vue' },
+  AuthPage: { targetComponent: 'LoginPage', targetFile: 'components/common/LoginPage.vue' },
+  Error500: { targetComponent: 'Exp500', targetFile: 'components/common/Exp500.vue' },
+  FlowHelp: { targetComponent: 'FlowHelp', targetFile: 'components/common/FlowHelp.vue' },
+  AmisEditor: { targetComponent: 'AmisEditor', targetFile: 'components/common/AmisEditor.vue' },
 };
 
 let VIEW_INDEX = null;
@@ -99,8 +99,7 @@ function componentName(file) {
 }
 
 function routeRouteName(alias) {
-  const head = alias.charAt(0).toUpperCase() + alias.slice(1);
-  return head + 'RouteView';
+  return alias + 'RouteView';
 }
 
 // 视图按业务域分子目录后，别名包装需按域拼出可用的相对路径。
@@ -205,7 +204,7 @@ function main() {
 
   const ledger = {
     source: ['原项目/static/js/chunk-*.js.gz', 'docs/analysis/recovered-components.json',
-      'frontend/src/router/index.js', 'frontend/src/views/*.vue'],
+      'frontend/src/router/Index.js', 'frontend/src/views/*.vue'],
     rule: 'Route-path view files are canonical recovered SFCs or thin wrappers reusing them; no clones.',
     aliases: entries,
     componentWrappers,

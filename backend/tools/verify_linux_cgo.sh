@@ -45,9 +45,22 @@ docker run --rm --platform "linux/${GO_LINUX_ARCH}" --add-host=host.docker.inter
     if [ -n "${DEBIAN_MIRROR:-}" ]; then
       sed -i "s|http://deb.debian.org|${DEBIAN_MIRROR}|g; s|http://security.debian.org|${DEBIAN_MIRROR}|g" /etc/apt/sources.list.d/debian.sources
     fi
-    apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends gcc libc6-dev >/dev/null
+    if ! command -v gcc >/dev/null 2>&1 || [ ! -f /usr/include/stdio.h ]; then
+      apt-get update -qq >/dev/null && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends gcc libc6-dev >/dev/null
+    fi
+    # upstream go-libiec61850 linux64 static archive is non-PIC; Go external linking
+    # forces -Wl,-z,nocopyreloc, so strip that single hardened flag for the C linker.
+    cat >/usr/local/bin/gcc-nocopyreloc <<"WRAPPER"
+#!/bin/bash
+args=()
+for arg in "$@"; do
+  if [ "$arg" != "-Wl,-z,nocopyreloc" ]; then args+=("$arg"); fi
+done
+exec /usr/bin/gcc "${args[@]}"
+WRAPPER
+    chmod +x /usr/local/bin/gcc-nocopyreloc
     cd /src
-    export PATH=/usr/local/go/bin:$PATH
+    export PATH=/usr/local/go/bin:$PATH CC=/usr/local/bin/gcc-nocopyreloc
     go version
     go build ./...
     go test ./native ./protocol/transcode ./protocol/videoServer

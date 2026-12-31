@@ -124,43 +124,41 @@
                                   </div>
 </template>
 
-<script>
-
-import * as regeneratorRuntime from "regenerator-runtime/runtime";
+<script>import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
 import CustomReportDataSourceManagerComponent from "@/components/report/CustomReportDataSourceManager.vue";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
-import * as customReportApi from "@/api/services/customReportApi.js";
-import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
-import IndexComponent from "@/views/reporting/reporting.vue";
-import * as reportTemplateWorkbook from "@/utils/modules/reportTemplateWorkbook.js";
+import * as customReportApi from "@/api/services/CustomReportApi";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
+import IndexComponent from "@/views/reporting/Reporting.vue";
+import * as reportTemplateWorkbook from "@/utils/modules/ReportTemplateWorkbook";
 function sortResult(forEachValue) {
   var resultRecord = {},
     itemList = [];
-  forEachValue.forEach(function (item) {
-    resultRecord[item.uuid] = extendsHelper(extendsHelper({}, item), {}, {
+  forEachValue.forEach(function (entryItem) {
+    resultRecord[entryItem.uuid] = extendsHelper(extendsHelper({}, entryItem), {}, {
       children: []
     });
   });
-  forEachValue.forEach(function (item2) {
-    item2.parentUuid && resultRecord[item2.parentUuid] ? resultRecord[item2.parentUuid].children.push(resultRecord[item2.uuid]) : itemList.push(resultRecord[item2.uuid]);
+  forEachValue.forEach(function (entryItemSecondary) {
+    entryItemSecondary.parentUuid && resultRecord[entryItemSecondary.parentUuid] ? resultRecord[entryItemSecondary.parentUuid].children.push(resultRecord[entryItemSecondary.uuid]) : itemList.push(resultRecord[entryItemSecondary.uuid]);
   });
-  var itemList2 = [],
-    handleAction = function (record, itemValue) {
-      itemList2.push(extendsHelper(extendsHelper({}, record), {}, {
+  var itemListSecondary = [],
+    handleAction = function (recordItemSecondary, itemValue) {
+      itemListSecondary.push(extendsHelper(extendsHelper({}, recordItemSecondary), {}, {
         depth: itemValue
       }));
-      record.children.sort(function (leftItem, leftItem2) {
-        return (leftItem.sortOrder || 0) - (leftItem2.sortOrder || 0);
-      }).forEach(function (item3) {
-        return handleAction(item3, itemValue + 1);
+      recordItemSecondary.children.sort(function (leftItem, leftItemSecondary) {
+        return (leftItem.sortOrder || 0) - (leftItemSecondary.sortOrder || 0);
+      }).forEach(function (entryItemTertiary) {
+        return handleAction(entryItemTertiary, itemValue + 1);
       });
     };
-  return itemList.sort(function (leftItem3, leftItem4) {
-    return Number(leftItem4.isRoot) - Number(leftItem3.isRoot);
-  }).forEach(function (item4) {
-    return handleAction(item4, 0);
-  }), itemList2;
+  return itemList.sort(function (leftItemTertiary, leftItemQuaternary) {
+    return Number(leftItemQuaternary.isRoot) - Number(leftItemTertiary.isRoot);
+  }).forEach(function (entryItemQuaternary) {
+    return handleAction(entryItemQuaternary, 0);
+  }), itemListSecondary;
 }
 var componentOptions = {
     name: "CustomReportGroupManager",
@@ -213,37 +211,37 @@ var componentOptions = {
         }))();
       },
       load: function () {
-        var componentInstance2 = this;
-        return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue2() {
-          var localValue, localValue2;
-          return regeneratorRuntime.a().wrap(function (prevValue2) {
-            for (;;) switch (prevValue2.prev = prevValue2.next) {
+        var componentInstanceSecondary = this;
+        return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSecondary() {
+          var localValue, currentValueSecondary;
+          return regeneratorRuntime.a().wrap(function (iteratorState) {
+            for (;;) switch (iteratorState.prev = iteratorState.next) {
               case 0:
-                return prevValue2.prev = 0, prevValue2.next = 3, customReportApi.customReportGroups();
+                return iteratorState.prev = 0, iteratorState.next = 3, customReportApi.customReportGroups();
               case 3:
-                if (localValue = prevValue2.sent, (localValue2 = localValue && localValue.data) && Number(localValue2.code) === 0) {
-                  prevValue2.next = 7;
+                if (localValue = iteratorState.sent, (currentValueSecondary = localValue && localValue.data) && Number(currentValueSecondary.code) === 0) {
+                  iteratorState.next = 7;
                   break;
                 }
-                throw new Error(localValue2 && localValue2.error ? localValue2.error : componentInstance2.$t("customReport.operationFailed"));
+                throw new Error(currentValueSecondary && currentValueSecondary.error ? currentValueSecondary.error : componentInstanceSecondary.$t("customReport.operationFailed"));
               case 7:
-                componentInstance2.groups = sortResult(Array.isArray(localValue2.list) ? localValue2.list : []);
-                prevValue2.next = 13;
+                componentInstanceSecondary.groups = sortResult(Array.isArray(currentValueSecondary.list) ? currentValueSecondary.list : []);
+                iteratorState.next = 13;
                 break;
               case 10:
-                prevValue2.prev = 10;
-                prevValue2.t0 = prevValue2.catch(0);
-                componentInstance2.$message.error(prevValue2.t0.message || componentInstance2.$t("customReport.operationFailed"));
+                iteratorState.prev = 10;
+                iteratorState.t0 = iteratorState.catch(0);
+                componentInstanceSecondary.$message.error(iteratorState.t0.message || componentInstanceSecondary.$t("customReport.operationFailed"));
               case 13:
               case "end":
-                return prevValue2.stop();
+                return iteratorState.stop();
             }
-          }, resolveValue2, null, [[0, 10]]);
+          }, resolveValueSecondary, null, [[0, 10]]);
         }))();
       },
       openCreate: function () {
-        var findValue = this.groups.find(function (item5) {
-          return item5.isRoot;
+        var findValue = this.groups.find(function (entryItemQuinary) {
+          return entryItemQuinary.isRoot;
         });
         this.draft = {
           uuid: "",
@@ -263,155 +261,155 @@ var componentOptions = {
         this.formVisible = true;
       },
       save: function () {
-        var componentInstance3 = this;
-        return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue3() {
-          var localValue3, localValue4;
-          return regeneratorRuntime.a().wrap(function (prevValue3) {
-            for (;;) switch (prevValue3.prev = prevValue3.next) {
+        var componentInstanceTertiary = this;
+        return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueTertiary() {
+          var currentValueTertiary, currentValueQuaternary;
+          return regeneratorRuntime.a().wrap(function (iteratorStateSecondary) {
+            for (;;) switch (iteratorStateSecondary.prev = iteratorStateSecondary.next) {
               case 0:
-                if (componentInstance3.draft.name) {
-                  prevValue3.next = 3;
+                if (componentInstanceTertiary.draft.name) {
+                  iteratorStateSecondary.next = 3;
                   break;
                 }
-                return componentInstance3.$message.warning(componentInstance3.$t("customReport.groupNameRequired")), prevValue3.abrupt("return");
+                return componentInstanceTertiary.$message.warning(componentInstanceTertiary.$t("customReport.groupNameRequired")), iteratorStateSecondary.abrupt("return");
               case 3:
-                if (componentInstance3.saving = true, prevValue3.prev = 4, !componentInstance3.editing) {
-                  prevValue3.next = 11;
+                if (componentInstanceTertiary.saving = true, iteratorStateSecondary.prev = 4, !componentInstanceTertiary.editing) {
+                  iteratorStateSecondary.next = 11;
                   break;
                 }
-                return prevValue3.next = 8, customReportApi.customReportGroup2(componentInstance3.draft.uuid, componentInstance3.draft);
+                return iteratorStateSecondary.next = 8, customReportApi.customReportGroupSecondary(componentInstanceTertiary.draft.uuid, componentInstanceTertiary.draft);
               case 8:
-                prevValue3.t0 = prevValue3.sent;
-                prevValue3.next = 14;
+                iteratorStateSecondary.t0 = iteratorStateSecondary.sent;
+                iteratorStateSecondary.next = 14;
                 break;
               case 11:
-                return prevValue3.next = 13, customReportApi.customReportGroup(componentInstance3.draft);
+                return iteratorStateSecondary.next = 13, customReportApi.customReportGroup(componentInstanceTertiary.draft);
               case 13:
-                prevValue3.t0 = prevValue3.sent;
+                iteratorStateSecondary.t0 = iteratorStateSecondary.sent;
               case 14:
-                if (localValue3 = prevValue3.t0, (localValue4 = localValue3 && localValue3.data) && Number(localValue4.code) === 0) {
-                  prevValue3.next = 18;
+                if (currentValueTertiary = iteratorStateSecondary.t0, (currentValueQuaternary = currentValueTertiary && currentValueTertiary.data) && Number(currentValueQuaternary.code) === 0) {
+                  iteratorStateSecondary.next = 18;
                   break;
                 }
-                throw new Error(localValue4 && localValue4.error ? localValue4.error : componentInstance3.$t("customReport.operationFailed"));
+                throw new Error(currentValueQuaternary && currentValueQuaternary.error ? currentValueQuaternary.error : componentInstanceTertiary.$t("customReport.operationFailed"));
               case 18:
-                return componentInstance3.formVisible = false, prevValue3.next = 21, componentInstance3.load();
+                return componentInstanceTertiary.formVisible = false, iteratorStateSecondary.next = 21, componentInstanceTertiary.load();
               case 21:
-                componentInstance3.$emit("changed");
-                prevValue3.next = 27;
+                componentInstanceTertiary.$emit("changed");
+                iteratorStateSecondary.next = 27;
                 break;
               case 24:
-                prevValue3.prev = 24;
-                prevValue3.t1 = prevValue3.catch(4);
-                componentInstance3.$message.error(prevValue3.t1.message || componentInstance3.$t("customReport.operationFailed"));
+                iteratorStateSecondary.prev = 24;
+                iteratorStateSecondary.t1 = iteratorStateSecondary.catch(4);
+                componentInstanceTertiary.$message.error(iteratorStateSecondary.t1.message || componentInstanceTertiary.$t("customReport.operationFailed"));
               case 27:
-                return prevValue3.prev = 27, componentInstance3.saving = false, prevValue3.finish(27);
+                return iteratorStateSecondary.prev = 27, componentInstanceTertiary.saving = false, iteratorStateSecondary.finish(27);
               case 30:
               case "end":
-                return prevValue3.stop();
+                return iteratorStateSecondary.stop();
             }
-          }, resolveValue3, null, [[4, 24, 27, 30]]);
+          }, resolveValueTertiary, null, [[4, 24, 27, 30]]);
         }))();
       },
       remove: function (recordItem) {
-        var componentInstance4 = this;
-        return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue4() {
-          var localValue5, localValue6;
-          return regeneratorRuntime.a().wrap(function (prevValue4) {
-            for (;;) switch (prevValue4.prev = prevValue4.next) {
+        var componentInstanceQuaternary = this;
+        return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuaternary() {
+          var currentValueQuinary, currentValueSenary;
+          return regeneratorRuntime.a().wrap(function (iteratorStateTertiary) {
+            for (;;) switch (iteratorStateTertiary.prev = iteratorStateTertiary.next) {
               case 0:
-                return prevValue4.prev = 0, prevValue4.next = 3, customReportApi.customReportGroupDelete(recordItem.uuid);
+                return iteratorStateTertiary.prev = 0, iteratorStateTertiary.next = 3, customReportApi.customReportGroupDelete(recordItem.uuid);
               case 3:
-                if (localValue5 = prevValue4.sent, (localValue6 = localValue5 && localValue5.data) && Number(localValue6.code) === 0) {
-                  prevValue4.next = 7;
+                if (currentValueQuinary = iteratorStateTertiary.sent, (currentValueSenary = currentValueQuinary && currentValueQuinary.data) && Number(currentValueSenary.code) === 0) {
+                  iteratorStateTertiary.next = 7;
                   break;
                 }
-                throw new Error(localValue6 && localValue6.error ? localValue6.error : componentInstance4.$t("customReport.operationFailed"));
+                throw new Error(currentValueSenary && currentValueSenary.error ? currentValueSenary.error : componentInstanceQuaternary.$t("customReport.operationFailed"));
               case 7:
-                return prevValue4.next = 9, componentInstance4.load();
+                return iteratorStateTertiary.next = 9, componentInstanceQuaternary.load();
               case 9:
-                componentInstance4.$emit("changed");
-                prevValue4.next = 15;
+                componentInstanceQuaternary.$emit("changed");
+                iteratorStateTertiary.next = 15;
                 break;
               case 12:
-                prevValue4.prev = 12;
-                prevValue4.t0 = prevValue4.catch(0);
-                componentInstance4.$message.error(prevValue4.t0.message || componentInstance4.$t("customReport.operationFailed"));
+                iteratorStateTertiary.prev = 12;
+                iteratorStateTertiary.t0 = iteratorStateTertiary.catch(0);
+                componentInstanceQuaternary.$message.error(iteratorStateTertiary.t0.message || componentInstanceQuaternary.$t("customReport.operationFailed"));
               case 15:
               case "end":
-                return prevValue4.stop();
+                return iteratorStateTertiary.stop();
             }
-          }, resolveValue4, null, [[0, 12]]);
+          }, resolveValueQuaternary, null, [[0, 12]]);
         }))();
       }
     }
   },
-  componentOptions2 = componentNormalizer.normalizeComponent(componentOptions, function () {
-    var componentInstance5 = this,
-      cValue = componentInstance5._self._c;
+  componentOptionsSecondary = componentNormalizer.normalizeComponent(componentOptions, function () {
+    var componentInstanceQuinary = this,
+      cValue = componentInstanceQuinary._self._c;
     return cValue("a-modal", {
       attrs: {
-        title: componentInstance5.$t("customReport.groupManager"),
+        title: componentInstanceQuinary.$t("customReport.groupManager"),
         footer: null,
         width: "min(620px, calc(100vw - 32px))",
         "wrap-class-name": "custom-report-dialog"
       },
       model: {
-        value: componentInstance5.visible,
+        value: componentInstanceQuinary.visible,
         callback: function (currentValue) {
-          componentInstance5.visible = currentValue;
+          componentInstanceQuinary.visible = currentValue;
         },
         expression: "visible"
       }
     }, [cValue("div", {
       staticClass: "group-toolbar"
-    }, [cValue("span", [componentInstance5._v(componentInstance5._s(componentInstance5.$t("customReport.groupTooltip")))]), cValue("a-button", {
+    }, [cValue("span", [componentInstanceQuinary._v(componentInstanceQuinary._s(componentInstanceQuinary.$t("customReport.groupTooltip")))]), cValue("a-button", {
       attrs: {
         type: "primary",
         icon: "plus"
       },
       on: {
-        click: componentInstance5.openCreate
+        click: componentInstanceQuinary.openCreate
       }
-    }, [componentInstance5._v(componentInstance5._s(componentInstance5.$t("customReport.groupNew")))])], 1), cValue("a-table", {
+    }, [componentInstanceQuinary._v(componentInstanceQuinary._s(componentInstanceQuinary.$t("customReport.groupNew")))])], 1), cValue("a-table", {
       attrs: {
-        columns: componentInstance5.columns,
-        "data-source": componentInstance5.groups,
+        columns: componentInstanceQuinary.columns,
+        "data-source": componentInstanceQuinary.groups,
         "row-key": "uuid",
         size: "small",
         pagination: false
       },
-      scopedSlots: componentInstance5._u([{
+      scopedSlots: componentInstanceQuinary._u([{
         key: "name",
         fn: function (fieldValue, depthValue) {
           return [cValue("span", {
             style: {
               paddingLeft: "".concat(18 * depthValue.depth, "px")
             }
-          }, [componentInstance5._v(componentInstance5._s(depthValue.depth ? "└ " : "") + componentInstance5._s(fieldValue))])];
+          }, [componentInstanceQuinary._v(componentInstanceQuinary._s(depthValue.depth ? "└ " : "") + componentInstanceQuinary._s(fieldValue))])];
         }
       }, {
         key: "actions",
         fn: function (entryValue, recordInfo) {
-          return [recordInfo.isRoot ? componentInstance5._e() : cValue("a-button", {
+          return [recordInfo.isRoot ? componentInstanceQuinary._e() : cValue("a-button", {
             attrs: {
               type: "link",
               icon: "edit"
             },
             on: {
               click: function (dataValue) {
-                return componentInstance5.openEdit(recordInfo);
+                return componentInstanceQuinary.openEdit(recordInfo);
               }
             }
-          }, [componentInstance5._v(componentInstance5._s(componentInstance5.$t("customReport.edit")))]), recordInfo.isRoot ? componentInstance5._e() : cValue("a-popconfirm", {
+          }, [componentInstanceQuinary._v(componentInstanceQuinary._s(componentInstanceQuinary.$t("customReport.edit")))]), recordInfo.isRoot ? componentInstanceQuinary._e() : cValue("a-popconfirm", {
             attrs: {
-              title: componentInstance5.$t("customReport.groupDeleteConfirm", {
+              title: componentInstanceQuinary.$t("customReport.groupDeleteConfirm", {
                 name: recordInfo.name
               })
             },
             on: {
               confirm: function (optionValue) {
-                return componentInstance5.remove(recordInfo);
+                return componentInstanceQuinary.remove(recordInfo);
               }
             }
           }, [cValue("a-button", {
@@ -420,23 +418,23 @@ var componentOptions = {
               danger: "",
               icon: "delete"
             }
-          }, [componentInstance5._v(componentInstance5._s(componentInstance5.$t("customReport.delete")))])], 1)];
+          }, [componentInstanceQuinary._v(componentInstanceQuinary._s(componentInstanceQuinary.$t("customReport.delete")))])], 1)];
         }
       }])
     }), cValue("a-modal", {
       attrs: {
-        title: componentInstance5.editing ? componentInstance5.$t("customReport.groupEdit") : componentInstance5.$t("customReport.groupNew"),
-        "confirm-loading": componentInstance5.saving,
+        title: componentInstanceQuinary.editing ? componentInstanceQuinary.$t("customReport.groupEdit") : componentInstanceQuinary.$t("customReport.groupNew"),
+        "confirm-loading": componentInstanceQuinary.saving,
         width: "min(460px, calc(100vw - 32px))",
         "wrap-class-name": "custom-report-dialog"
       },
       on: {
-        ok: componentInstance5.save
+        ok: componentInstanceQuinary.save
       },
       model: {
-        value: componentInstance5.formVisible,
+        value: componentInstanceQuinary.formVisible,
         callback: function (inputValue) {
-          componentInstance5.formVisible = inputValue;
+          componentInstanceQuinary.formVisible = inputValue;
         },
         expression: "formVisible"
       }
@@ -446,45 +444,45 @@ var componentOptions = {
       }
     }, [cValue("a-form-item", {
       attrs: {
-        label: componentInstance5.$t("customReport.groupName"),
+        label: componentInstanceQuinary.$t("customReport.groupName"),
         required: ""
       }
     }, [cValue("a-input", {
       model: {
-        value: componentInstance5.draft.name,
+        value: componentInstanceQuinary.draft.name,
         callback: function (trimValue) {
-          componentInstance5.$set(componentInstance5.draft, "name", "string" == typeof trimValue ? trimValue.trim() : trimValue);
+          componentInstanceQuinary.$set(componentInstanceQuinary.draft, "name", "string" == typeof trimValue ? trimValue.trim() : trimValue);
         },
         expression: "draft.name"
       }
     })], 1), cValue("a-form-item", {
       attrs: {
-        label: componentInstance5.$t("customReport.groupParent")
+        label: componentInstanceQuinary.$t("customReport.groupParent")
       }
     }, [cValue("a-select", {
       model: {
-        value: componentInstance5.draft.parentUuid,
+        value: componentInstanceQuinary.draft.parentUuid,
         callback: function (resultValue) {
-          componentInstance5.$set(componentInstance5.draft, "parentUuid", resultValue);
+          componentInstanceQuinary.$set(componentInstanceQuinary.draft, "parentUuid", resultValue);
         },
         expression: "draft.parentUuid"
       }
-    }, componentInstance5._l(componentInstance5.groups.filter(function (item6) {
-      return item6.uuid !== componentInstance5.draft.uuid;
+    }, componentInstanceQuinary._l(componentInstanceQuinary.groups.filter(function (entryItemSenary) {
+      return entryItemSenary.uuid !== componentInstanceQuinary.draft.uuid;
     }), function (recordEntry) {
       return cValue("a-select-option", {
         key: recordEntry.uuid,
         attrs: {
           value: recordEntry.uuid
         }
-      }, [componentInstance5._v(" " + componentInstance5._s(recordEntry.name) + " ")]);
+      }, [componentInstanceQuinary._v(" " + componentInstanceQuinary._s(recordEntry.name) + " ")]);
     }), 1)], 1)], 1)], 1)], 1);
   }, [], false, null, "0192e6d0", null).exports;
 export default {
   name: "CustomReportList",
   components: {
     CustomReportDataSourceManager: CustomReportDataSourceManagerComponent,
-    CustomReportGroupManager: componentOptions2,
+    CustomReportGroupManager: componentOptionsSecondary,
     CustomReportRuntimePanel: IndexComponent
   },
   data: function () {
@@ -589,15 +587,15 @@ export default {
       }];
     },
     filteredReports: function () {
-      var componentInstance6 = this,
+      var componentInstanceSenary = this,
         normalizedText = this.search.trim().toLowerCase();
-      return this.reports.filter(function (item7) {
-        return (!normalizedText || "".concat(item7.name || "", " ").concat(item7.description || "").toLowerCase().includes(normalizedText)) && (!componentInstance6.groupUuid || item7.groupUuid === componentInstance6.groupUuid);
+      return this.reports.filter(function (entryItemSeptenary) {
+        return (!normalizedText || "".concat(entryItemSeptenary.name || "", " ").concat(entryItemSeptenary.description || "").toLowerCase().includes(normalizedText)) && (!componentInstanceSenary.groupUuid || entryItemSeptenary.groupUuid === componentInstanceSenary.groupUuid);
       });
     },
     publishedCount: function () {
-      return this.reports.filter(function (item8) {
-        return "published" === item8.status;
+      return this.reports.filter(function (entryItemOctonary) {
+        return "published" === entryItemOctonary.status;
       }).length;
     }
   },
@@ -609,102 +607,102 @@ export default {
   },
   methods: {
     load: function () {
-      var componentInstance7 = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue5() {
-        var localValue7, localValue8;
-        return regeneratorRuntime.a().wrap(function (prevValue5) {
-          for (;;) switch (prevValue5.prev = prevValue5.next) {
+      var componentInstanceSeptenary = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueQuinary() {
+        var currentValueSeptenary, currentValueOctonary;
+        return regeneratorRuntime.a().wrap(function (iteratorStateQuaternary) {
+          for (;;) switch (iteratorStateQuaternary.prev = iteratorStateQuaternary.next) {
             case 0:
-              return componentInstance7.loading = true, prevValue5.prev = 1, prevValue5.next = 4, customReportApi.customReportTemplates();
+              return componentInstanceSeptenary.loading = true, iteratorStateQuaternary.prev = 1, iteratorStateQuaternary.next = 4, customReportApi.customReportTemplates();
             case 4:
-              if ((localValue7 = prevValue5.sent).data && Number(localValue7.data.code) === 0) {
-                prevValue5.next = 7;
+              if ((currentValueSeptenary = iteratorStateQuaternary.sent).data && Number(currentValueSeptenary.data.code) === 0) {
+                iteratorStateQuaternary.next = 7;
                 break;
               }
-              throw new Error(componentInstance7.$t("customReport.loadFailed"));
+              throw new Error(componentInstanceSeptenary.$t("customReport.loadFailed"));
             case 7:
-              return componentInstance7.reports = Array.isArray(localValue7.data.list) ? localValue7.data.list : [], prevValue5.next = 10, customReportApi.customReportGroups();
+              return componentInstanceSeptenary.reports = Array.isArray(currentValueSeptenary.data.list) ? currentValueSeptenary.data.list : [], iteratorStateQuaternary.next = 10, customReportApi.customReportGroups();
             case 10:
-              localValue8 = prevValue5.sent;
-              componentInstance7.groups = localValue8.data && Array.isArray(localValue8.data.list) ? localValue8.data.list : [];
-              prevValue5.next = 17;
+              currentValueOctonary = iteratorStateQuaternary.sent;
+              componentInstanceSeptenary.groups = currentValueOctonary.data && Array.isArray(currentValueOctonary.data.list) ? currentValueOctonary.data.list : [];
+              iteratorStateQuaternary.next = 17;
               break;
             case 14:
-              prevValue5.prev = 14;
-              prevValue5.t0 = prevValue5.catch(1);
-              componentInstance7.$message.error(componentInstance7.$t("customReport.loadFailed"));
+              iteratorStateQuaternary.prev = 14;
+              iteratorStateQuaternary.t0 = iteratorStateQuaternary.catch(1);
+              componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("customReport.loadFailed"));
             case 17:
-              return prevValue5.prev = 17, componentInstance7.loading = false, prevValue5.finish(17);
+              return iteratorStateQuaternary.prev = 17, componentInstanceSeptenary.loading = false, iteratorStateQuaternary.finish(17);
             case 20:
             case "end":
-              return prevValue5.stop();
+              return iteratorStateQuaternary.stop();
           }
-        }, resolveValue5, null, [[1, 14, 17, 20]]);
+        }, resolveValueQuinary, null, [[1, 14, 17, 20]]);
       }))();
     },
     openCreate: function () {
-      var componentInstance8 = this;
+      var componentInstanceOctonary = this;
       this.draft = {
         name: "",
         description: ""
       };
       this.createVisible = true;
       this.$nextTick(function () {
-        return componentInstance8.$refs.nameInput && componentInstance8.$refs.nameInput.focus();
+        return componentInstanceOctonary.$refs.nameInput && componentInstanceOctonary.$refs.nameInput.focus();
       });
     },
     create: function () {
-      var componentInstance9 = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue6() {
-        var localValue9, localValue10, localValue11;
-        return regeneratorRuntime.a().wrap(function (prevValue6) {
-          for (;;) switch (prevValue6.prev = prevValue6.next) {
+      var componentInstanceNonary = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSenary() {
+        var currentValueNonary, currentValueDenary, currentValueAuxiliary;
+        return regeneratorRuntime.a().wrap(function (iteratorStateQuinary) {
+          for (;;) switch (iteratorStateQuinary.prev = iteratorStateQuinary.next) {
             case 0:
-              if (!componentInstance9.creating) {
-                prevValue6.next = 2;
+              if (!componentInstanceNonary.creating) {
+                iteratorStateQuinary.next = 2;
                 break;
               }
-              return prevValue6.abrupt("return");
+              return iteratorStateQuinary.abrupt("return");
             case 2:
-              if (componentInstance9.draft.name) {
-                prevValue6.next = 5;
+              if (componentInstanceNonary.draft.name) {
+                iteratorStateQuinary.next = 5;
                 break;
               }
-              return componentInstance9.$message.warning(componentInstance9.$t("customReport.inputNameRequired")), prevValue6.abrupt("return");
+              return componentInstanceNonary.$message.warning(componentInstanceNonary.$t("customReport.inputNameRequired")), iteratorStateQuinary.abrupt("return");
             case 5:
-              return componentInstance9.creating = true, (localValue9 = window.open("about:blank", "_blank")) && (localValue9.opener = null), prevValue6.prev = 8, prevValue6.next = 11, customReportApi.customReportTemplate({
-                name: componentInstance9.draft.name,
-                description: componentInstance9.draft.description,
-                groupUuid: componentInstance9.groupUuid || "",
+              return componentInstanceNonary.creating = true, (currentValueNonary = window.open("about:blank", "_blank")) && (currentValueNonary.opener = null), iteratorStateQuinary.prev = 8, iteratorStateQuinary.next = 11, customReportApi.customReportTemplate({
+                name: componentInstanceNonary.draft.name,
+                description: componentInstanceNonary.draft.description,
+                groupUuid: componentInstanceNonary.groupUuid || "",
                 schema: {}
               });
             case 11:
-              if ((localValue10 = prevValue6.sent).data && Number(localValue10.data.code) === 0 && localValue10.data.data) {
-                prevValue6.next = 14;
+              if ((currentValueDenary = iteratorStateQuinary.sent).data && Number(currentValueDenary.data.code) === 0 && currentValueDenary.data.data) {
+                iteratorStateQuinary.next = 14;
                 break;
               }
-              throw new Error(localValue10.data && (localValue10.data.error || localValue10.data.msg) || componentInstance9.$t("customReport.saveFailed"));
+              throw new Error(currentValueDenary.data && (currentValueDenary.data.error || currentValueDenary.data.msg) || componentInstanceNonary.$t("customReport.saveFailed"));
             case 14:
-              componentInstance9.createVisible = false;
-              localValue11 = {
-                path: "/CustomReportDesigner/".concat(localValue10.data.data.uuid)
+              componentInstanceNonary.createVisible = false;
+              currentValueAuxiliary = {
+                path: "/CustomReportDesigner/".concat(currentValueDenary.data.data.uuid)
               };
-              localValue9 && !localValue9.closed ? localValue9.location.replace(componentInstance9.$router.resolve(localValue11).href) : componentInstance9.$router.push(localValue11);
-              componentInstance9.load();
-              prevValue6.next = 24;
+              currentValueNonary && !currentValueNonary.closed ? currentValueNonary.location.replace(componentInstanceNonary.$router.resolve(currentValueAuxiliary).href) : componentInstanceNonary.$router.push(currentValueAuxiliary);
+              componentInstanceNonary.load();
+              iteratorStateQuinary.next = 24;
               break;
             case 20:
-              prevValue6.prev = 20;
-              prevValue6.t0 = prevValue6.catch(8);
-              localValue9 && !localValue9.closed && localValue9.close();
-              componentInstance9.$message.error(prevValue6.t0.message || componentInstance9.$t("customReport.saveFailed"));
+              iteratorStateQuinary.prev = 20;
+              iteratorStateQuinary.t0 = iteratorStateQuinary.catch(8);
+              currentValueNonary && !currentValueNonary.closed && currentValueNonary.close();
+              componentInstanceNonary.$message.error(iteratorStateQuinary.t0.message || componentInstanceNonary.$t("customReport.saveFailed"));
             case 24:
-              return prevValue6.prev = 24, componentInstance9.creating = false, prevValue6.finish(24);
+              return iteratorStateQuinary.prev = 24, componentInstanceNonary.creating = false, iteratorStateQuinary.finish(24);
             case 27:
             case "end":
-              return prevValue6.stop();
+              return iteratorStateQuinary.stop();
           }
-        }, resolveValue6, null, [[8, 20, 24, 27]]);
+        }, resolveValueSenary, null, [[8, 20, 24, 27]]);
       }))();
     },
     preview: function (entityRecord) {
@@ -729,117 +727,117 @@ export default {
       this.$refs.runtimePanel.open(currentRecord.uuid, currentRecord.name);
     },
     showVersions: function (selectedRecord) {
-      var componentInstance10 = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue7() {
-        var localValue12, localValue13;
-        return regeneratorRuntime.a().wrap(function (prevValue7) {
-          for (;;) switch (prevValue7.prev = prevValue7.next) {
+      var componentInstanceDenary = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueSeptenary() {
+        var currentValueAlternate, currentValueBackup;
+        return regeneratorRuntime.a().wrap(function (iteratorStateSenary) {
+          for (;;) switch (iteratorStateSenary.prev = iteratorStateSenary.next) {
             case 0:
-              return componentInstance10.selectedReport = selectedRecord, componentInstance10.versionsVisible = true, componentInstance10.versionsLoading = true, prevValue7.prev = 3, prevValue7.next = 6, customReportApi.customReportTemplate5(selectedRecord.uuid);
+              return componentInstanceDenary.selectedReport = selectedRecord, componentInstanceDenary.versionsVisible = true, componentInstanceDenary.versionsLoading = true, iteratorStateSenary.prev = 3, iteratorStateSenary.next = 6, customReportApi.customReportTemplateQuinary(selectedRecord.uuid);
             case 6:
-              if (localValue12 = prevValue7.sent, (localValue13 = localValue12 && localValue12.data) && Number(localValue13.code) === 0) {
-                prevValue7.next = 10;
+              if (currentValueAlternate = iteratorStateSenary.sent, (currentValueBackup = currentValueAlternate && currentValueAlternate.data) && Number(currentValueBackup.code) === 0) {
+                iteratorStateSenary.next = 10;
                 break;
               }
-              throw new Error(componentInstance10.$t("customReport.operationFailed"));
+              throw new Error(componentInstanceDenary.$t("customReport.operationFailed"));
             case 10:
-              componentInstance10.versions = Array.isArray(localValue13.list) ? localValue13.list : [];
-              prevValue7.next = 16;
+              componentInstanceDenary.versions = Array.isArray(currentValueBackup.list) ? currentValueBackup.list : [];
+              iteratorStateSenary.next = 16;
               break;
             case 13:
-              prevValue7.prev = 13;
-              prevValue7.t0 = prevValue7.catch(3);
-              componentInstance10.$message.error(prevValue7.t0.message || componentInstance10.$t("customReport.operationFailed"));
+              iteratorStateSenary.prev = 13;
+              iteratorStateSenary.t0 = iteratorStateSenary.catch(3);
+              componentInstanceDenary.$message.error(iteratorStateSenary.t0.message || componentInstanceDenary.$t("customReport.operationFailed"));
             case 16:
-              return prevValue7.prev = 16, componentInstance10.versionsLoading = false, prevValue7.finish(16);
+              return iteratorStateSenary.prev = 16, componentInstanceDenary.versionsLoading = false, iteratorStateSenary.finish(16);
             case 19:
             case "end":
-              return prevValue7.stop();
+              return iteratorStateSenary.stop();
           }
-        }, resolveValue7, null, [[3, 13, 16, 19]]);
+        }, resolveValueSeptenary, null, [[3, 13, 16, 19]]);
       }))();
     },
-    restoreVersion: function (recordA) {
-      var componentInstance11 = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue8() {
-        var localValue14, localValue15, localValue16, localValue17;
-        return regeneratorRuntime.a().wrap(function (prevValue8) {
-          for (;;) switch (prevValue8.prev = prevValue8.next) {
+    restoreVersion: function (recordItemTertiary) {
+      var componentInstanceAuxiliary = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueOctonary() {
+        var currentValueCached, currentValueCandidate, currentValueCaptured, currentValueCombined;
+        return regeneratorRuntime.a().wrap(function (iteratorStateSeptenary) {
+          for (;;) switch (iteratorStateSeptenary.prev = iteratorStateSeptenary.next) {
             case 0:
-              if (componentInstance11.selectedReport.uuid && !componentInstance11.restoringUuid) {
-                prevValue8.next = 2;
+              if (componentInstanceAuxiliary.selectedReport.uuid && !componentInstanceAuxiliary.restoringUuid) {
+                iteratorStateSeptenary.next = 2;
                 break;
               }
-              return prevValue8.abrupt("return");
+              return iteratorStateSeptenary.abrupt("return");
             case 2:
-              return componentInstance11.restoringUuid = recordA.uuid, prevValue8.prev = 3, prevValue8.next = 6, customReportApi.customReportTemplate6(componentInstance11.selectedReport.uuid, recordA.uuid);
+              return componentInstanceAuxiliary.restoringUuid = recordItemTertiary.uuid, iteratorStateSeptenary.prev = 3, iteratorStateSeptenary.next = 6, customReportApi.customReportTemplateSenary(componentInstanceAuxiliary.selectedReport.uuid, recordItemTertiary.uuid);
             case 6:
-              if (localValue14 = prevValue8.sent, (localValue15 = localValue14 && localValue14.data) && Number(localValue15.code) === 0 && localValue15.data) {
-                prevValue8.next = 10;
+              if (currentValueCached = iteratorStateSeptenary.sent, (currentValueCandidate = currentValueCached && currentValueCached.data) && Number(currentValueCandidate.code) === 0 && currentValueCandidate.data) {
+                iteratorStateSeptenary.next = 10;
                 break;
               }
-              throw new Error(localValue15 && localValue15.error || componentInstance11.$t("customReport.operationFailed"));
+              throw new Error(currentValueCandidate && currentValueCandidate.error || componentInstanceAuxiliary.$t("customReport.operationFailed"));
             case 10:
-              return localValue16 = "string" == typeof localValue15.data.schema ? JSON.parse(localValue15.data.schema) : localValue15.data.schema, reportTemplateWorkbook.normalizeReportTemplate(localValue16), reportTemplateWorkbook.validateReportTemplate(localValue16), prevValue8.next = 15, customReportApi.customReportTemplate3(componentInstance11.selectedReport.uuid, {
-                name: componentInstance11.selectedReport.name,
-                description: componentInstance11.selectedReport.description,
-                schema: localValue16
+              return currentValueCaptured = "string" == typeof currentValueCandidate.data.schema ? JSON.parse(currentValueCandidate.data.schema) : currentValueCandidate.data.schema, reportTemplateWorkbook.normalizeReportTemplate(currentValueCaptured), reportTemplateWorkbook.validateReportTemplate(currentValueCaptured), iteratorStateSeptenary.next = 15, customReportApi.customReportTemplateTertiary(componentInstanceAuxiliary.selectedReport.uuid, {
+                name: componentInstanceAuxiliary.selectedReport.name,
+                description: componentInstanceAuxiliary.selectedReport.description,
+                schema: currentValueCaptured
               });
             case 15:
-              if ((localValue17 = prevValue8.sent).data && Number(localValue17.data.code) === 0) {
-                prevValue8.next = 18;
+              if ((currentValueCombined = iteratorStateSeptenary.sent).data && Number(currentValueCombined.data.code) === 0) {
+                iteratorStateSeptenary.next = 18;
                 break;
               }
-              throw new Error(localValue17.data && (localValue17.data.error || localValue17.data.msg) || componentInstance11.$t("customReport.restoreFailed"));
+              throw new Error(currentValueCombined.data && (currentValueCombined.data.error || currentValueCombined.data.msg) || componentInstanceAuxiliary.$t("customReport.restoreFailed"));
             case 18:
-              return prevValue8.next = 20, Promise.all([componentInstance11.load(), componentInstance11.showVersions(componentInstance11.selectedReport)]);
+              return iteratorStateSeptenary.next = 20, Promise.all([componentInstanceAuxiliary.load(), componentInstanceAuxiliary.showVersions(componentInstanceAuxiliary.selectedReport)]);
             case 20:
-              componentInstance11.$message.success(componentInstance11.$t("customReport.restoreSuccess", {
-                version: recordA.version
+              componentInstanceAuxiliary.$message.success(componentInstanceAuxiliary.$t("customReport.restoreSuccess", {
+                version: recordItemTertiary.version
               }));
-              prevValue8.next = 26;
+              iteratorStateSeptenary.next = 26;
               break;
             case 23:
-              prevValue8.prev = 23;
-              prevValue8.t0 = prevValue8.catch(3);
-              componentInstance11.$message.error(prevValue8.t0.message || componentInstance11.$t("customReport.restoreFailed"));
+              iteratorStateSeptenary.prev = 23;
+              iteratorStateSeptenary.t0 = iteratorStateSeptenary.catch(3);
+              componentInstanceAuxiliary.$message.error(iteratorStateSeptenary.t0.message || componentInstanceAuxiliary.$t("customReport.restoreFailed"));
             case 26:
-              return prevValue8.prev = 26, componentInstance11.restoringUuid = "", prevValue8.finish(26);
+              return iteratorStateSeptenary.prev = 26, componentInstanceAuxiliary.restoringUuid = "", iteratorStateSeptenary.finish(26);
             case 29:
             case "end":
-              return prevValue8.stop();
+              return iteratorStateSeptenary.stop();
           }
-        }, resolveValue8, null, [[3, 23, 26, 29]]);
+        }, resolveValueOctonary, null, [[3, 23, 26, 29]]);
       }))();
     },
-    remove: function (recordB) {
-      var componentInstance12 = this;
-      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue9() {
-        var localValue18;
-        return regeneratorRuntime.a().wrap(function (prevValue9) {
-          for (;;) switch (prevValue9.prev = prevValue9.next) {
+    remove: function (recordItemQuaternary) {
+      var componentInstanceAlternate = this;
+      return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValueNonary() {
+        var currentValueCompact;
+        return regeneratorRuntime.a().wrap(function (iteratorStateOctonary) {
+          for (;;) switch (iteratorStateOctonary.prev = iteratorStateOctonary.next) {
             case 0:
-              return prevValue9.prev = 0, prevValue9.next = 3, customReportApi.customReportTemplateDelete(recordB.uuid);
+              return iteratorStateOctonary.prev = 0, iteratorStateOctonary.next = 3, customReportApi.customReportTemplateDelete(recordItemQuaternary.uuid);
             case 3:
-              if ((localValue18 = prevValue9.sent).data && Number(localValue18.data.code) === 0) {
-                prevValue9.next = 6;
+              if ((currentValueCompact = iteratorStateOctonary.sent).data && Number(currentValueCompact.data.code) === 0) {
+                iteratorStateOctonary.next = 6;
                 break;
               }
-              throw new Error(localValue18.data && localValue18.data.error || componentInstance12.$t("customReport.deleteFailed"));
+              throw new Error(currentValueCompact.data && currentValueCompact.data.error || componentInstanceAlternate.$t("customReport.deleteFailed"));
             case 6:
-              return prevValue9.next = 8, componentInstance12.load();
+              return iteratorStateOctonary.next = 8, componentInstanceAlternate.load();
             case 8:
-              prevValue9.next = 13;
+              iteratorStateOctonary.next = 13;
               break;
             case 10:
-              prevValue9.prev = 10;
-              prevValue9.t0 = prevValue9.catch(0);
-              componentInstance12.$message.error(prevValue9.t0.message || componentInstance12.$t("customReport.deleteFailed"));
+              iteratorStateOctonary.prev = 10;
+              iteratorStateOctonary.t0 = iteratorStateOctonary.catch(0);
+              componentInstanceAlternate.$message.error(iteratorStateOctonary.t0.message || componentInstanceAlternate.$t("customReport.deleteFailed"));
             case 13:
             case "end":
-              return prevValue9.stop();
+              return iteratorStateOctonary.stop();
           }
-        }, resolveValue9, null, [[0, 10]]);
+        }, resolveValueNonary, null, [[0, 10]]);
       }))();
     },
     formatDate: function (cellValue) {

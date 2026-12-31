@@ -4,7 +4,7 @@
 四段清单，每项含 impl_file / impl_symbol / evidence_level / status：
   backend_routes   —— contracts/routes.json 的 545 条路由 → Go 控制器方法
   backend_symbols  —— docs/analysis/current-baseline/backend-symbol-gap.json 的当前基线符号
-  frontend_routes  —— frontend/src/router/index.js 的路由条目 → SFC 视图文件
+  frontend_routes  —— frontend/src/router/Index.js 的路由条目 → SFC 视图文件
   frontend_modules —— docs/analysis/frontend-modules.json 的 651 个当前模块 → 恢复路径
 
 只读消费既有契约与台账，不修改任何源文件。
@@ -195,10 +195,10 @@ def view_index():
 
 
 def build_frontend_routes():
-    """解析 router/index.js 的全部路由条目（含嵌套 children）。"""
+    """解析 router/Index.js 的全部路由条目（含嵌套 children）。"""
     idx = view_index()["index"]
     canon = view_index()["canon"]
-    text = open(os.path.join(ROOT, "frontend/src/router/index.js"), encoding="utf-8").read()
+    text = open(os.path.join(ROOT, "frontend/src/router/Index.js"), encoding="utf-8").read()
     entry_re = re.compile(
         r'\{\s*path:\s*"([^"]+)",\s*name:\s*"([^"]+)",\s*component:\s*\(\)\s*=>\s*import\("@/views/([^"]+)"\)'
     )
@@ -294,7 +294,7 @@ def main():
         "sources": {
             "backend_routes": "contracts/routes.json",
             "backend_symbols": "docs/analysis/current-baseline/backend-symbol-gap.json",
-            "frontend_routes": "frontend/src/router/index.js + frontend/src/views/**",
+            "frontend_routes": "frontend/src/router/Index.js + frontend/src/views/**",
             "frontend_modules": "docs/analysis/frontend-modules.json",
             "frontend_css": "docs/analysis/parity/style-rule-map.json",
         },

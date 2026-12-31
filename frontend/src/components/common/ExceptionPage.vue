@@ -16,7 +16,7 @@
       </div>
 </template>
 
-<script>import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+<script>import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
 var resultRecord = {
   403: {
     img: "https://gw.alipayobjects.com/zos/rmsportal/wZcnGqRDyhPOEYFcZDnb.svg",

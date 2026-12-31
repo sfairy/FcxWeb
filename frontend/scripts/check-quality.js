@@ -36,8 +36,8 @@ function flatten(obj, prefix = "", out = new Set()) {
   }
   return out
 }
-const zh = parseLocale(path.join(SRC, "locales/zh.js"))
-const en = parseLocale(path.join(SRC, "locales/en.js"))
+const zh = parseLocale(path.join(SRC, "locales/Zh.js"))
+const en = parseLocale(path.join(SRC, "locales/En.js"))
 const zhKeys = flatten(zh)
 const enKeys = flatten(en)
 
@@ -147,7 +147,7 @@ if (!fs.existsSync(modulesPath)) {
 stats.modules = moduleStats
 
 // 5. Router pages and inline styles: every route view is a flat SFC file with decompiled inline <style> source.
-const routerText = read(path.join(SRC, "router/index.js"))
+const routerText = read(path.join(SRC, "router/Index.js"))
 const routeLines = routerText.split("\n")
 const aliasLedgerPath = path.join(ROOT, "../docs/analysis/parity/route-view-aliases.json")
 const aliasLedger = new Map()
@@ -259,7 +259,7 @@ for (const page of uiContracts.pages) {
 const routesWithChunks = contracts.routes.filter((r) => (r.frontend_chunks || []).length).length
 
 // 6.3 const parity: every referenced route constant must still resolve to a backend route.
-const routeConstDefs = [...read(path.join(SRC, "constants/routes.js"))
+const routeConstDefs = [...read(path.join(SRC, "constants/Routes.js"))
   .matchAll(/export const (\w+)\s*=\s*["'`]([^"'`]+)["'`]/g)].map((m) => ({ name: m[1], value: m[2] }))
 const matchRoute = (url) => {
   const cleanUrl = String(url).split("?")[0].split("#")[0]
@@ -271,7 +271,7 @@ const matchRoute = (url) => {
   })
 }
 const nonRouteCode = codeFiles
-  .filter((f) => !f.endsWith(`${path.sep}constants${path.sep}routes.js`) && !f.includes(`${path.sep}locales${path.sep}`))
+  .filter((f) => !f.endsWith(`${path.sep}constants${path.sep}Routes.js`) && !f.includes(`${path.sep}locales${path.sep}`))
   .map((f) => read(f))
   .join("\n")
 const referencedConstNames = new Set(
@@ -295,7 +295,7 @@ let literalApis = 0
 const unmatchedLiterals = []
 for (const f of codeFiles) {
   const rel = path.relative(SRC, f)
-  if (rel.startsWith("locales/") || rel === "constants/routes.js") continue
+  if (rel.startsWith("locales/") || rel === "constants/Routes.js") continue
   const text = read(f)
   const re = /url:\s*["']([^"']+)["']/g
   let m
@@ -372,8 +372,8 @@ stats.components = { total: compFiles.length, dead: deadComponents }
 // 9.3 Template-region `&quot;` residue (template = text before first `<script`), split dynamic/static.
 //     Dynamic-bound attrs must be 0; static-attr hits must be in the exact file:line whitelist below.
 const QUOT_ENTITY_WHITELIST = new Set([
-  "views/ai/aiConfig.vue:94", // 4x static placeholder: literal text {&quot;key&quot;:&quot;value&quot;} decoded by compiler
-  "views/reporting/customReportPreview.vue:297" // script region: replace(/"/g, "&quot;") HTML-escape helper
+  "views/ai/AiConfig.vue:94", // 4x static placeholder: literal text {&quot;key&quot;:&quot;value&quot;} decoded by compiler
+  "views/reporting/CustomReportPreview.vue:297" // script region: replace(/"/g, "&quot;") HTML-escape helper
 ])
 let refEntityCount = 0
 let slotPropsIfCount = 0

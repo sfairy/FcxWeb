@@ -3,7 +3,6 @@
 // (UMD export `window.LivePlayer`, component name `live-player`) and registers it as
 // `LivePlayer` in video views. We lazily inject that SDK and proxy props/listeners.
 let loadingPromise = null;
-
 function loadPlayerComponent() {
   if (typeof window === "undefined") return Promise.resolve(null);
   const resolveComponent = () => {
@@ -17,46 +16,54 @@ function loadPlayerComponent() {
       const done = () => resolve(resolveComponent());
       if (existing) {
         if (existing.dataset.loaded === "1") return done();
-        existing.addEventListener("load", () => { existing.dataset.loaded = "1"; done(); });
+        existing.addEventListener("load", () => {
+          existing.dataset.loaded = "1";
+          done();
+        });
         existing.addEventListener("error", () => reject(new Error("Failed to load LivePlayer SDK")));
         return;
       }
       const script = document.createElement("script");
       script.src = "/static/player/player-component.min.js";
       script.async = false;
-      script.onload = () => { script.dataset.loaded = "1"; done(); };
-      script.onerror = () => { loadingPromise = null; reject(new Error("Failed to load LivePlayer SDK")); };
+      script.onload = () => {
+        script.dataset.loaded = "1";
+        done();
+      };
+      script.onerror = () => {
+        loadingPromise = null;
+        reject(new Error("Failed to load LivePlayer SDK"));
+      };
       document.head.appendChild(script);
     });
   }
   return loadingPromise;
 }
-
 export const EasyPlayer = {
   name: "LivePlayer",
   inheritAttrs: false,
   data() {
-    return { resolved: null };
+    return {
+      resolved: null
+    };
   },
   created() {
-    loadPlayerComponent()
-      .then((component) => {
-        if (component) this.resolved = component;
-      })
-      .catch(() => {});
+    loadPlayerComponent().then(component => {
+      if (component) this.resolved = component;
+    }).catch(() => {});
   },
-  render(h) {
+  render(createElement) {
     if (this.resolved) {
-      return h(this.resolved, {
+      return createElement(this.resolved, {
         ref: "player",
         attrs: this.$attrs,
         on: this.$listeners
       });
     }
-    return h("div", { staticClass: "live-player live-player--loading" });
+    return createElement("div", {
+      staticClass: "live-player live-player--loading"
+    });
   }
 };
-
 export const LivePlayer = EasyPlayer;
-export const a = EasyPlayer;
 export default EasyPlayer;

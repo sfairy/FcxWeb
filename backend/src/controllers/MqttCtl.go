@@ -34,19 +34,19 @@ func (mqttController *MqttController) ModelDataAdd() {
 
 // ModelDataDel 删除 Mqtt 点位数据
 func (mqttController *MqttController) ModelDataDel() {
-	id := mqttController.GetString("id")
-	if id == "" {
+	modelID := mqttController.GetString("id")
+	if modelID == "" {
 		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
 		mqttController.ServeJSON()
 		return
 	}
-	value, err := models.FindMqttDevicesDataModelByID(id)
+	delValue, err := models.FindMqttDevicesDataModelByID(modelID)
 	if err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		mqttController.ServeJSON()
 		return
 	}
-	if err := value.Delete(); err != nil {
+	if err := delValue.Delete(); err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		mqttController.ServeJSON()
 		return
@@ -84,21 +84,21 @@ func (mqttController *MqttController) ModelDataList() {
 	page, _ := mqttController.GetInt("page", 1)
 	size, _ := mqttController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if value := mqttController.GetString("name"); value != "" {
-		filters["name"] = "~" + value
+	if textValue := mqttController.GetString("name"); textValue != "" {
+		filters["name"] = "~" + textValue
 	}
-	if value2 := mqttController.GetString("uuid"); value2 != "" {
-		filters["uuid"] = value2
+	if currentTextValue := mqttController.GetString("uuid"); currentTextValue != "" {
+		filters["uuid"] = currentTextValue
 	}
-	if value3 := mqttController.GetString("muid"); value3 != "" {
-		filters["muid"] = value3
+	if previousTextValue := mqttController.GetString("muid"); previousTextValue != "" {
+		filters["muid"] = previousTextValue
 	}
-	list, total, err := models.ListMqttDevicesDataModel(page, size, filters)
+	modelList, total, err := models.ListMqttDevicesDataModel(page, size, filters)
 	if err != nil {
 		mqttController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		mqttController.ServeJSON()
 		return
 	}
-	mqttController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	mqttController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": modelList, "total": total}
 	mqttController.ServeJSON()
 }

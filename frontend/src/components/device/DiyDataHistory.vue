@@ -99,23 +99,23 @@
                 </a-card>
 </template>
 
-<script>import { interopDefault } from "@/utils/runtime.js";
+<script>import { interopDefault } from "@/utils/Runtime";
 import * as regeneratorRuntime from "regenerator-runtime/runtime";
 import * as asyncToGenerator from "@babel/runtime/helpers/asyncToGenerator";
-import * as monitorApi from "@/api/services/monitorApi.js";
-import * as dataHistoryApi from "@/api/services/dataHistoryApi.js";
-import moment2 from "moment";
-import * as dateTime from "@/utils/modules/dateTime.js";
-import * as dateRangeUtils from "@/utils/modules/dateRangeUtils.js";
-import * as excelToLucky from "@/utils/modules/excelToLucky.js";
-import * as dateFormat from "@/utils/modules/dateFormat.js";
-import * as excelWorkbookExporter from "@/utils/modules/excelWorkbookExporter.js";
-import * as externalAssetLoader from "@/utils/modules/externalAssetLoader.js";
-import * as reportTemplateApi from "@/api/services/reportTemplateApi.js";
-import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
-import i18nModule from "@/locales";
-const computedValue = moment2;
-const computedValue2 = interopDefault(excelToLucky);
+import * as monitorApi from "@/api/services/MonitorApi";
+import * as dataHistoryApi from "@/api/services/DataHistoryApi";
+import moment from "moment";
+import * as dateTime from "@/utils/modules/DateTime";
+import * as dateRangeUtils from "@/utils/modules/DateRangeUtils";
+import * as excelToLucky from "@/utils/modules/ExcelToLucky";
+import * as dateFormat from "@/utils/modules/DateFormat";
+import * as excelWorkbookExporter from "@/utils/modules/ExcelWorkbookExporter";
+import * as externalAssetLoader from "@/utils/modules/ExternalAssetLoader";
+import * as reportTemplateApi from "@/api/services/ReportTemplateApi";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
+import i18nModule from "@/locales/Index";
+const computedValue = moment;
+const computedValueSecondary = interopDefault(excelToLucky);
 var componentOptions = {
     name: "deviceDataModel",
     i18n: i18nModule,
@@ -185,9 +185,9 @@ var componentOptions = {
       }
     }
   },
-  componentOptions2 = componentNormalizer.normalizeComponent(componentOptions, function () {
-    var componentInstance2 = this,
-      cValue = componentInstance2._self._c;
+  componentOptionsSecondary = componentNormalizer.normalizeComponent(componentOptions, function () {
+    var componentInstanceSecondary = this,
+      cValue = componentInstanceSecondary._self._c;
     return cValue("a-card", [cValue("a-modal", {
       directives: [{
         name: "drag-modal",
@@ -196,39 +196,39 @@ var componentOptions = {
       attrs: {
         width: "800px",
         footer: null,
-        title: componentInstance2.$t("diyReportTemplete.TempleteList")
+        title: componentInstanceSecondary.$t("diyReportTemplete.TempleteList")
       },
       model: {
-        value: componentInstance2.addVisible,
+        value: componentInstanceSecondary.addVisible,
         callback: function (entryValue) {
-          componentInstance2.addVisible = entryValue;
+          componentInstanceSecondary.addVisible = entryValue;
         },
         expression: "addVisible"
       }
     }, [cValue("a-spin", {
       attrs: {
         tip: "Loading...",
-        spinning: componentInstance2.loading
+        spinning: componentInstanceSecondary.loading
       }
     }, [cValue("a-table", {
       attrs: {
         rowKey: "Name",
-        pagination: componentInstance2.pagination,
-        columns: componentInstance2.columns,
-        "data-source": componentInstance2.dataSource
+        pagination: componentInstanceSecondary.pagination,
+        columns: componentInstanceSecondary.columns,
+        "data-source": componentInstanceSecondary.dataSource
       },
-      scopedSlots: componentInstance2._u([{
+      scopedSlots: componentInstanceSecondary._u([{
         key: "Status",
         fn: function (dataValue) {
           return cValue("span", {}, [dataValue == 1 ? cValue("div", {
             staticStyle: {
               color: "#74f808"
             }
-          }, [componentInstance2._v(" " + componentInstance2._s(componentInstance2.$t("configComponent.video.VideoOnline")) + " ")]) : dataValue == 0 ? cValue("div", {
+          }, [componentInstanceSecondary._v(" " + componentInstanceSecondary._s(componentInstanceSecondary.$t("configComponent.video.VideoOnline")) + " ")]) : dataValue == 0 ? cValue("div", {
             staticStyle: {
               color: "#ea1111"
             }
-          }, [componentInstance2._v(" " + componentInstance2._s(componentInstance2.$t("configComponent.video.VideoOffline")) + " ")]) : componentInstance2._e()]);
+          }, [componentInstanceSecondary._v(" " + componentInstanceSecondary._s(componentInstanceSecondary.$t("configComponent.video.VideoOffline")) + " ")]) : componentInstanceSecondary._e()]);
         }
       }, {
         key: "Opt",
@@ -243,7 +243,7 @@ var componentOptions = {
             },
             on: {
               click: function (resultValue) {
-                return componentInstance2.SelectTemplete(inputValue);
+                return componentInstanceSecondary.SelectTemplete(inputValue);
               }
             }
           }, [cValue("a-icon", {
@@ -254,21 +254,21 @@ var componentOptions = {
             staticStyle: {
               "margin-left": "2px"
             }
-          }, [componentInstance2._v(componentInstance2._s(componentInstance2.$t("diyReportTemplete.Load")))])], 1)]);
+          }, [componentInstanceSecondary._v(componentInstanceSecondary._s(componentInstanceSecondary.$t("diyReportTemplete.Load")))])], 1)]);
         }
       }])
-    }, [componentInstance2._l(componentInstance2.columns, function (slotNameValue, itemIndex) {
+    }, [componentInstanceSecondary._l(componentInstanceSecondary.columns, function (slotNameValue, itemIndex) {
       return cValue("template", {
         slot: slotNameValue.slotName
       }, [cValue("span", {
         key: itemIndex
-      }, [componentInstance2._v(componentInstance2._s(componentInstance2.$t(slotNameValue.slotName)))])]);
+      }, [componentInstanceSecondary._v(componentInstanceSecondary._s(componentInstanceSecondary.$t(slotNameValue.slotName)))])]);
     })], 2)], 1)], 1)], 1);
   }, [], false, null, "58ee8aec", null).exports;
 export default {
   name: "diyDataHistory",
   components: {
-    reportTempleteModel: componentOptions2
+    reportTempleteModel: componentOptionsSecondary
   },
   data: function () {
     return {
@@ -425,7 +425,7 @@ export default {
   methods: {
     formatChartTime: dateTime.formatDateTime,
     initLuckysheet: function () {
-      var componentInstance3 = this;
+      var componentInstanceTertiary = this;
       return asyncToGenerator.a(regeneratorRuntime.a().mark(function resolveValue() {
         var localValue;
         return regeneratorRuntime.a().wrap(function (prevValue) {
@@ -438,15 +438,15 @@ export default {
             case 5:
               return prevValue.prev = 5, prevValue.t0 = prevValue.catch(0), prevValue.abrupt("return");
             case 8:
-              if (!componentInstance3._isDestroyed && !componentInstance3._isBeingDestroyed) {
+              if (!componentInstanceTertiary._isDestroyed && !componentInstanceTertiary._isBeingDestroyed) {
                 prevValue.next = 10;
                 break;
               }
               return prevValue.abrupt("return");
             case 10:
-              localValue = (componentInstance3._sheetLoadRequestId || 0) + 1;
-              componentInstance3._sheetLoadRequestId = localValue;
-              componentInstance3.sheetOptions = {
+              localValue = (componentInstanceTertiary._sheetLoadRequestId || 0) + 1;
+              componentInstanceTertiary._sheetLoadRequestId = localValue;
+              componentInstanceTertiary.sheetOptions = {
                 container: "luckysheetQuery",
                 lang: "zh",
                 plugins: ["chart"],
@@ -454,11 +454,11 @@ export default {
                 showinfobar: false,
                 showtoolbar: false
               };
-              "CN" == componentInstance3.$i18n.locale ? (componentInstance3.sheetOptions.lang = "zh", componentInstance3.json_fields = componentInstance3.json_fields_cn) : (componentInstance3.sheetOptions.lang = "en", componentInstance3.json_fields = componentInstance3.json_fields_en);
-              componentInstance3.exportName = componentInstance3.$t("reporting.DataHistory.exportName") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xlsx";
+              "CN" == componentInstanceTertiary.$i18n.locale ? (componentInstanceTertiary.sheetOptions.lang = "zh", componentInstanceTertiary.json_fields = componentInstanceTertiary.json_fields_cn) : (componentInstanceTertiary.sheetOptions.lang = "en", componentInstanceTertiary.json_fields = componentInstanceTertiary.json_fields_en);
+              componentInstanceTertiary.exportName = componentInstanceTertiary.$t("reporting.DataHistory.exportName") + "." + dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss") + ".xlsx";
               luckysheet.destroy();
-              componentInstance3.$nextTick(function () {
-                !componentInstance3._reportActive || componentInstance3._sheetLoadRequestId !== localValue || componentInstance3._isBeingDestroyed || componentInstance3._isDestroyed || (componentInstance3.luckysheetOpt = luckysheet.create(componentInstance3.sheetOptions));
+              componentInstanceTertiary.$nextTick(function () {
+                !componentInstanceTertiary._reportActive || componentInstanceTertiary._sheetLoadRequestId !== localValue || componentInstanceTertiary._isBeingDestroyed || componentInstanceTertiary._isDestroyed || (componentInstanceTertiary.luckysheetOpt = luckysheet.create(componentInstanceTertiary.sheetOptions));
               });
             case 17:
             case "end":
@@ -491,68 +491,68 @@ export default {
       this.templeteUuid = nameValue.Uuid;
       this.LoadReportTemplete(nameValue.Uuid);
     },
-    onDateChange: function (payloadValue, valueA) {
-      this.SelectDateRange = valueA;
+    onDateChange: function (payloadValue, fieldValueSecondary) {
+      this.SelectDateRange = fieldValueSecondary;
     },
-    onCustomDateChange: function (valueB) {
-      this.DiyDateValue = Array.isArray(valueB) ? valueB : [];
+    onCustomDateChange: function (fieldValueTertiary) {
+      this.DiyDateValue = Array.isArray(fieldValueTertiary) ? fieldValueTertiary : [];
       this.SelectDateRange = dateRangeUtils.formatDateRangeWithTimezone(this.DiyDateValue);
     },
-    onWeeklyDateChange: function (valueC, valueD) {
-      this.SelectDateRange = valueC ? dateRangeUtils.getWeekDateRange(valueC) : [];
+    onWeeklyDateChange: function (fieldValueQuaternary, fieldValueQuinary) {
+      this.SelectDateRange = fieldValueQuaternary ? dateRangeUtils.getWeekDateRange(fieldValueQuaternary) : [];
     },
     getMonitorTree: function () {
-      var componentInstance4 = this;
+      var componentInstanceQuaternary = this;
       this.deviceTreeData = [];
-      monitorApi.monitorTree().then(function (response2) {
-        response2.data.code == 0 && (componentInstance4.deviceTreeData = response2.data.list);
+      monitorApi.monitorTree().then(function (responseSecondary) {
+        responseSecondary.data.code == 0 && (componentInstanceQuaternary.deviceTreeData = responseSecondary.data.list);
       });
     },
     exportExcelBtn: function () {
       excelWorkbookExporter.saveWorkbookAsExcel(luckysheet.getluckysheetfile(), this.exportName);
     },
-    LoadReportTemplete: function (valueE) {
+    LoadReportTemplete: function (fieldValueSenary) {
       var combinedText = (this._sheetLoadRequestId || 0) + 1;
       this._sheetLoadRequestId = combinedText;
-      var combinedText2 = "/static/reportTemplete/" + valueE + ".xlsx?" + new Date().getMilliseconds(),
-        localValue2 = valueE,
-        componentInstance5 = this;
-      computedValue2.a.transformExcelToLuckyByUrl(combinedText2, localValue2, function (sheetsValue, itemIndex2) {
-        !componentInstance5._reportActive || componentInstance5._sheetLoadRequestId !== combinedText || componentInstance5._isBeingDestroyed || componentInstance5._isDestroyed || null != sheetsValue.sheets && sheetsValue.sheets.length != 0 && (luckysheet.destroy(), componentInstance5.sheetOptions.data = sheetsValue.sheets, componentInstance5.sheetOptions.title = sheetsValue.info.name, componentInstance5.sheetOptions.userInfo = sheetsValue.info.name.creator, luckysheet.create(componentInstance5.sheetOptions));
+      var combinedTextSecondary = "/static/reportTemplete/" + fieldValueSenary + ".xlsx?" + new Date().getMilliseconds(),
+        currentValueSecondary = fieldValueSenary,
+        componentInstanceQuinary = this;
+      computedValueSecondary.a.transformExcelToLuckyByUrl(combinedTextSecondary, currentValueSecondary, function (sheetsValue, itemIndexSecondary) {
+        !componentInstanceQuinary._reportActive || componentInstanceQuinary._sheetLoadRequestId !== combinedText || componentInstanceQuinary._isBeingDestroyed || componentInstanceQuinary._isDestroyed || null != sheetsValue.sheets && sheetsValue.sheets.length != 0 && (luckysheet.destroy(), componentInstanceQuinary.sheetOptions.data = sheetsValue.sheets, componentInstanceQuinary.sheetOptions.title = sheetsValue.info.name, componentInstanceQuinary.sheetOptions.userInfo = sheetsValue.info.name.creator, luckysheet.create(componentInstanceQuinary.sheetOptions));
       });
     },
-    LoadRemoteReport: function (valueF) {
-      var combinedText3 = (this._sheetLoadRequestId || 0) + 1;
-      this._sheetLoadRequestId = combinedText3;
-      var combinedText4 = "/" + valueF + "?" + new Date().getMilliseconds(),
+    LoadRemoteReport: function (fieldValueSeptenary) {
+      var combinedTextTertiary = (this._sheetLoadRequestId || 0) + 1;
+      this._sheetLoadRequestId = combinedTextTertiary;
+      var combinedTextQuaternary = "/" + fieldValueSeptenary + "?" + new Date().getMilliseconds(),
         formatDateTimeValueValue = dateFormat.formatDateTimeValue(new Date(), "yyyy-MM-dd hh:mm:ss"),
-        componentInstance6 = this;
-      computedValue2.a.transformExcelToLuckyByUrl(combinedText4, formatDateTimeValueValue, function (sheetsValue2, itemIndex3) {
-        !componentInstance6._reportActive || componentInstance6._sheetLoadRequestId !== combinedText3 || componentInstance6._isBeingDestroyed || componentInstance6._isDestroyed || null != sheetsValue2.sheets && sheetsValue2.sheets.length != 0 && (luckysheet.destroy(), componentInstance6.sheetOptions.data = sheetsValue2.sheets, componentInstance6.sheetOptions.title = sheetsValue2.info.name, componentInstance6.sheetOptions.userInfo = sheetsValue2.info.name.creator, luckysheet.create(componentInstance6.sheetOptions));
+        componentInstanceSenary = this;
+      computedValueSecondary.a.transformExcelToLuckyByUrl(combinedTextQuaternary, formatDateTimeValueValue, function (sheetsValueSecondary, itemIndexTertiary) {
+        !componentInstanceSenary._reportActive || componentInstanceSenary._sheetLoadRequestId !== combinedTextTertiary || componentInstanceSenary._isBeingDestroyed || componentInstanceSenary._isDestroyed || null != sheetsValueSecondary.sheets && sheetsValueSecondary.sheets.length != 0 && (luckysheet.destroy(), componentInstanceSenary.sheetOptions.data = sheetsValueSecondary.sheets, componentInstanceSenary.sheetOptions.title = sheetsValueSecondary.info.name, componentInstanceSenary.sheetOptions.userInfo = sheetsValueSecondary.info.name.creator, luckysheet.create(componentInstanceSenary.sheetOptions));
       });
     },
     QueryHistoryDataList: function () {
-      var componentInstance7 = this;
-      "" != componentInstance7.templeteUuid ? excelWorkbookExporter.exportWorkbookToBuffer(luckysheet.getluckysheetfile(), function (valueG) {
-        componentInstance7.dataSource = [];
+      var componentInstanceSeptenary = this;
+      "" != componentInstanceSeptenary.templeteUuid ? excelWorkbookExporter.exportWorkbookToBuffer(luckysheet.getluckysheetfile(), function (fieldValueOctonary) {
+        componentInstanceSeptenary.dataSource = [];
         var deviceListRecord = {
-          deviceList: componentInstance7.SelectDevice,
-          dataList: componentInstance7.SelectAlarmData,
-          dateRange: "Diy" === componentInstance7.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(componentInstance7.DiyDateValue) : componentInstance7.SelectDateRange,
-          dateType: componentInstance7.SelectDateType,
-          timeIn: componentInstance7.SelectAlarmData,
-          tUuid: componentInstance7.templeteUuid
+          deviceList: componentInstanceSeptenary.SelectDevice,
+          dataList: componentInstanceSeptenary.SelectAlarmData,
+          dateRange: "Diy" === componentInstanceSeptenary.SelectDateType ? dateRangeUtils.formatDateRangeWithTimezone(componentInstanceSeptenary.DiyDateValue) : componentInstanceSeptenary.SelectDateRange,
+          dateType: componentInstanceSeptenary.SelectDateType,
+          timeIn: componentInstanceSeptenary.SelectAlarmData,
+          tUuid: componentInstanceSeptenary.templeteUuid
         };
-        "" != deviceListRecord.dateRange && "" != deviceListRecord.dateRange[0] ? "" != deviceListRecord.deviceList ? deviceListRecord.timeIn != 0 ? (componentInstance7.$message.loading({
-          content: componentInstance7.$t("diyReport.QueryLoading"),
+        "" != deviceListRecord.dateRange && "" != deviceListRecord.dateRange[0] ? "" != deviceListRecord.deviceList ? deviceListRecord.timeIn != 0 ? (componentInstanceSeptenary.$message.loading({
+          content: componentInstanceSeptenary.$t("diyReport.QueryLoading"),
           duration: 0
-        }), componentInstance7.messageShowLoad = true, dataHistoryApi.getDiyDataHistoryList(deviceListRecord).then(function (response3) {
-          if (response3.data.code == 0) {
-            componentInstance7.$message.destroy();
-            componentInstance7.LoadRemoteReport(response3.data.path);
+        }), componentInstanceSeptenary.messageShowLoad = true, dataHistoryApi.getDiyDataHistoryList(deviceListRecord).then(function (responseTertiary) {
+          if (responseTertiary.data.code == 0) {
+            componentInstanceSeptenary.$message.destroy();
+            componentInstanceSeptenary.LoadRemoteReport(responseTertiary.data.path);
             var createElementValue = document.createElement("a");
-            createElementValue.href = response3.data.path;
-            createElementValue.setAttribute("download", componentInstance7.exportName);
+            createElementValue.href = responseTertiary.data.path;
+            createElementValue.setAttribute("download", componentInstanceSeptenary.exportName);
             createElementValue.style.display = "none";
             document.body.appendChild(createElementValue);
             setTimeout(function () {
@@ -560,13 +560,13 @@ export default {
               document.body.removeChild(createElementValue);
             }, 66);
           }
-          componentInstance7.messageShowLoad = false;
+          componentInstanceSeptenary.messageShowLoad = false;
         }).catch(function () {
-          componentInstance7.messageShowLoad = false;
-          componentInstance7.$message.destroy();
-          componentInstance7.$message.error(componentInstance7.$t("loginPage.serverError"), 3);
-        })) : componentInstance7.$message.error(componentInstance7.$t("diyReport.SelectInTips")) : componentInstance7.$message.error(componentInstance7.$t("diyReport.SelectDeviceTips")) : componentInstance7.$message.error(componentInstance7.$t("reporting.DataHistory.SelectDateError"));
-      }) : componentInstance7.$message.error(componentInstance7.$t("diyReportTemplete.TempleteEmpty"));
+          componentInstanceSeptenary.messageShowLoad = false;
+          componentInstanceSeptenary.$message.destroy();
+          componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("loginPage.serverError"), 3);
+        })) : componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("diyReport.SelectInTips")) : componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("diyReport.SelectDeviceTips")) : componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("reporting.DataHistory.SelectDateError"));
+      }) : componentInstanceSeptenary.$message.error(componentInstanceSeptenary.$t("diyReportTemplete.TempleteEmpty"));
     }
   }
 };</script>

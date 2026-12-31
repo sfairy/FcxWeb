@@ -14,8 +14,8 @@
 
 <script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as vuexHelpers from "vuex";
-import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
-import * as menuStorage from "@/utils/modules/menuStorage.js";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
+import * as menuStorage from "@/utils/modules/MenuStorage";
 import * as pageToggleTransitionModule from "@/components/common/PageToggleTransition.js";
 var componentOptions = {
     name: "PageHeader",
@@ -40,7 +40,7 @@ var componentOptions = {
     computed: extendsHelper({}, vuexHelpers.mapState("setting", ["layout", "showPageTitle", "pageWidth"])),
     mounted: function () {}
   },
-  componentOptions2 = componentNormalizer.normalizeComponent(componentOptions, function () {
+  componentOptionsSecondary = componentNormalizer.normalizeComponent(componentOptions, function () {
     var componentInstance = this,
       cValue = componentInstance._self._c;
     return cValue("div", {
@@ -49,10 +49,10 @@ var componentOptions = {
       staticClass: "page-header-wide"
     }, [cValue("div", {
       staticClass: "breadcrumb"
-    }, [cValue("a-breadcrumb", componentInstance._l(componentInstance.breadcrumb, function (value, itemIndex) {
+    }, [cValue("a-breadcrumb", componentInstance._l(componentInstance.breadcrumb, function (fieldValue, itemIndex) {
       return cValue("a-breadcrumb-item", {
         key: itemIndex
-      }, [cValue("span", [componentInstance._v(componentInstance._s(value))])]);
+      }, [cValue("span", [componentInstance._v(componentInstance._s(fieldValue))])]);
     }), 1)], 1), cValue("div", {
       staticClass: "detail"
     }, [cValue("div", {
@@ -78,10 +78,10 @@ var componentOptions = {
       staticClass: "extra"
     }, [componentInstance._t("extra")], 2) : componentInstance._e()])])])])]);
   }, [], false, null, "1f76a225", null).exports,
-  componentOptions3 = {
+  componentOptionsTertiary = {
     name: "PageLayout",
     components: {
-      PageHeader: componentOptions2
+      PageHeader: componentOptionsSecondary
     },
     props: ["desc", "logo", "title", "avatar", "linkList", "extraImage"],
     data: function () {
@@ -123,13 +123,13 @@ var componentOptions = {
         return this.$t(menuStorage.loadMenuStorage($routeValue.matched[$routeValue.matched.length - 1].path));
       },
       breadcrumb: function () {
-        var componentInstance2 = this,
+        var componentInstanceSecondary = this,
           pageValue = this.page,
-          selectedValue2 = pageValue && pageValue.breadcrumb;
-        if (selectedValue2) {
+          selectedValueSecondary = pageValue && pageValue.breadcrumb;
+        if (selectedValueSecondary) {
           var itemList = [];
-          return selectedValue2.forEach(function (item) {
-            itemList.push(componentInstance2.$t(item));
+          return selectedValueSecondary.forEach(function (entryItem) {
+            itemList.push(componentInstanceSecondary.$t(entryItem));
           }), itemList;
         }
         return this.getRouteBreadcrumb();
@@ -140,32 +140,32 @@ var componentOptions = {
     }),
     methods: extendsHelper(extendsHelper({}, vuexHelpers.mapActions("setting", ["correctPageMinHeight"])), {}, {
       getRouteBreadcrumb: function () {
-        var componentInstance3 = this,
+        var componentInstanceTertiary = this,
           matchedValue = this.$route.matched,
           pathValue = this.$route.path,
-          itemList2 = [];
-        matchedValue.filter(function (item2) {
-          return pathValue.includes(item2.path);
-        }).forEach(function (item3) {
-          var selectedValue4 = item3.path.length === 0 ? "/home" : item3.path;
-          itemList2.push(componentInstance3.$t(menuStorage.loadMenuStorage(selectedValue4)));
+          itemListSecondary = [];
+        matchedValue.filter(function (entryItemSecondary) {
+          return pathValue.includes(entryItemSecondary.path);
+        }).forEach(function (entryItemTertiary) {
+          var selectedValueQuaternary = entryItemTertiary.path.length === 0 ? "/home" : entryItemTertiary.path;
+          itemListSecondary.push(componentInstanceTertiary.$t(menuStorage.loadMenuStorage(selectedValueQuaternary)));
         });
-        var selectedValue3 = this.page && this.page.title;
-        return (this.customTitle || selectedValue3) && (itemList2[itemList2.length - 1] = this.customTitle || selectedValue3), itemList2;
+        var selectedValueTertiary = this.page && this.page.title;
+        return (this.customTitle || selectedValueTertiary) && (itemListSecondary[itemListSecondary.length - 1] = this.customTitle || selectedValueTertiary), itemListSecondary;
       },
       updatePageHeight: function () {
-        var selectedValue5 = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : this.$refs.pageHeader.$el.offsetHeight + this.marginCorrect;
-        this.correctPageMinHeight(this.pageHeaderHeight - selectedValue5);
-        this.pageHeaderHeight = selectedValue5;
+        var selectedValueQuinary = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : this.$refs.pageHeader.$el.offsetHeight + this.marginCorrect;
+        this.correctPageMinHeight(this.pageHeaderHeight - selectedValueQuinary);
+        this.pageHeaderHeight = selectedValueQuinary;
       }
     })
   },
-  localValue = componentOptions3;
+  localValue = componentOptionsTertiary;
 export default {
   name: "PageView",
   components: {
     PageToggleTransition: pageToggleTransitionModule.PageToggleTransition,
-    PageLayout: componentOptions3
+    PageLayout: componentOptionsTertiary
   },
   data: function () {
     return {

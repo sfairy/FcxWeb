@@ -37,8 +37,8 @@ func ModbusTcpInterfaceStart() {
 			modbusTcpIfMu.Unlock()
 		}
 
-		rows := loadInterfaceRows(5)
-		if len(rows) == 0 {
+		tcpRows := loadInterfaceRows(5)
+		if len(tcpRows) == 0 {
 			select {
 			case <-ch:
 				return
@@ -49,22 +49,22 @@ func ModbusTcpInterfaceStart() {
 
 		ctx, cancel := context.WithCancel(context.Background())
 		var wg sync.WaitGroup
-		for _, row := range rows {
+		for _, tcpRow := range tcpRows {
 			var conf modbustcpData
-			if err := parseFlexibleStringJSON(row.InterfaceContent, &conf); err != nil {
-				log.Printf("[ModbusTCP] parse config failed: %s %v", row.InterfaceUuid, err)
+			if err := parseFlexibleStringJSON(tcpRow.InterfaceContent, &conf); err != nil {
+				log.Printf("[ModbusTCP] parse config failed: %s %v", tcpRow.InterfaceUuid, err)
 				continue
 			}
 			ctl := &ModbusTcpPushDataCtl{
 				Port:          int(conf.Port),
 				SlaveAddr:     int(conf.Addr),
 				UnitID:        uint8(conf.Addr),
-				InterfaceUUID: row.InterfaceUuid,
-				InterfaceName: row.InterfaceName,
-				ProjectUUID:   row.ProjectUuid,
-				Points:        loadModbusTcpPoints(splitCSV(row.InterfaceDataUuid)),
+				InterfaceUUID: tcpRow.InterfaceUuid,
+				InterfaceName: tcpRow.InterfaceName,
+				ProjectUUID:   tcpRow.ProjectUuid,
+				Points:        loadModbusTcpPoints(splitCSV(tcpRow.InterfaceDataUuid)),
 			}
-			log.Printf("[ModbusTCP] interface %s start port=%d addr=%d points=%d", row.InterfaceName, ctl.Port, ctl.SlaveAddr, len(ctl.Points))
+			log.Printf("[ModbusTCP] interface %s start port=%d addr=%d points=%d", tcpRow.InterfaceName, ctl.Port, ctl.SlaveAddr, len(ctl.Points))
 			wg.Add(1)
 			go func() {
 				defer wg.Done()

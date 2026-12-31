@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * API 层聚合入口生成器：把 frontend/src/api/services/*.js 的具名导出聚合到
- * frontend/src/api/index.js，使调用方只需 `import { x } from "@/api"`。
+ * frontend/src/api/Index.js，使调用方只需 `import { x } from "@/api"`。
  *
  * 说明：
  *  - request.js 是 HTTP 出口（axios 唯一落点之一），flowComponentCatalog/Meta 是纯数据模块，
@@ -16,7 +16,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '../..');
 const SERVICES = path.join(ROOT, 'frontend/src/api/services');
-const OUT = path.join(ROOT, 'frontend/src/api/index.js');
+const OUT = path.join(ROOT, 'frontend/src/api/Index.js');
 const EXCLUDED = new Set(['request.js', 'flowComponentCatalog.js', 'flowComponentMeta.js']);
 const CHECK = process.argv.includes('--check');
 
@@ -67,7 +67,7 @@ function main() {
   if (CHECK) {
     const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
     if (current !== text) {
-      console.error('[api-index] frontend/src/api/index.js out of sync; run node tools/reverse/build_api_index.js');
+      console.error('[api-index] frontend/src/api/Index.js out of sync; run node tools/reverse/build_api_index.js');
       process.exit(1);
     }
     console.log(`[api-index] ok services=${files.length} symbols=${allNames.size}`);

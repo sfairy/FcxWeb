@@ -13,9 +13,9 @@
       "used_by": [
         "backend/src/protocol/modbus"
       ],
-      "adapter": "backend/src/protocol/modbus/upstream_gomodbus.go + write_value.go (TCP/RTU client, register read/write)",
+      "adapter": "backend/src/protocol/modbus/UpstreamGomodbus.go + write_value.go (TCP/RTU client, register read/write)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/modbus/upstream_gomodbus.go + write_value.go (TCP/RTU client, register read/write)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/modbus/UpstreamGomodbus.go + write_value.go (TCP/RTU client, register read/write)"
     },
     {
       "module": "github.com/gopcua/opcua",
@@ -25,9 +25,9 @@
         "backend/src/protocol/opcua",
         "backend/src/protocol/opcuapub"
       ],
-      "adapter": "backend/src/protocol/opcua/upstream_opcua.go + opcuaPthread.go (session/read/write)",
+      "adapter": "backend/src/protocol/opcua/UpstreamOpcua.go + opcuaPthread.go (session/read/write)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/opcua/upstream_opcua.go + opcuaPthread.go (session/read/write)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/opcua/UpstreamOpcua.go + opcuaPthread.go (session/read/write)"
     },
     {
       "module": "github.com/awcullen/opcua",
@@ -36,9 +36,9 @@
       "used_by": [
         "backend/src/protocol/opcua"
       ],
-      "adapter": "backend/src/protocol/opcua/upstream_opcua.go (ua.ParseNodeID)",
+      "adapter": "backend/src/protocol/opcua/UpstreamOpcua.go (ua.ParseNodeID)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/opcua/upstream_opcua.go (ua.ParseNodeID)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/opcua/UpstreamOpcua.go (ua.ParseNodeID)"
     },
     {
       "module": "github.com/robinson/gos7",
@@ -47,9 +47,9 @@
       "used_by": [
         "backend/src/protocol/S7"
       ],
-      "adapter": "backend/src/protocol/S7/s7_wire.go + s7_batch.go (gos7 client, AGRead*)",
+      "adapter": "backend/src/protocol/S7/S7Wire.go + s7_batch.go (gos7 client, AGRead*)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/S7/s7_wire.go + s7_batch.go (gos7 client, AGRead*)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/S7/S7Wire.go + s7_batch.go (gos7 client, AGRead*)"
     },
     {
       "module": "github.com/jifanchn/go-libiec61850",
@@ -58,9 +58,9 @@
       "used_by": [
         "backend/src/protocol/iec61850"
       ],
-      "adapter": "backend/src/protocol/iec61850/upstream_iec61850_linux.go (IedClient)",
+      "adapter": "backend/src/protocol/iec61850/UpstreamIec61850_linux.go (IedClient)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/iec61850/upstream_iec61850_linux.go (IedClient)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/iec61850/UpstreamIec61850_linux.go (IedClient)"
     },
     {
       "module": "github.com/wendy512/iec104",
@@ -69,9 +69,9 @@
       "used_by": [
         "backend/src/protocol/iec104"
       ],
-      "adapter": "backend/src/protocol/iec104/upstream_iec104.go (client settings/defaults)",
+      "adapter": "backend/src/protocol/iec104/UpstreamIec104.go (client settings/defaults)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/iec104/upstream_iec104.go (client settings/defaults)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/iec104/UpstreamIec104.go (client settings/defaults)"
     },
     {
       "module": "github.com/yobol/go-iec104",
@@ -80,9 +80,9 @@
       "used_by": [
         "backend/src/protocol/iec104"
       ],
-      "adapter": "backend/src/protocol/iec104/upstream_iec104.go (APDU parse)",
+      "adapter": "backend/src/protocol/iec104/UpstreamIec104.go (APDU parse)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/iec104/upstream_iec104.go (APDU parse)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/iec104/UpstreamIec104.go (APDU parse)"
     },
     {
       "module": "github.com/zcx1218029121/go645",
@@ -91,9 +91,9 @@
       "used_by": [
         "backend/src/protocol/dlt645"
       ],
-      "adapter": "backend/src/protocol/dlt645/dlt645pack.go (ReadRequest/Decode)",
+      "adapter": "backend/src/protocol/dlt645/Dlt645pack.go (ReadRequest/Decode)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/dlt645/dlt645pack.go (ReadRequest/Decode)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/dlt645/Dlt645pack.go (ReadRequest/Decode)"
     },
     {
       "module": "github.com/chen-Leo/bacnet",
@@ -102,20 +102,20 @@
       "used_by": [
         "backend/src/protocol/bacnet"
       ],
-      "adapter": "backend/src/protocol/bacnet/upstream_bacnet.go + bacnetPthread.go (bacip Read/WriteProperty)",
+      "adapter": "backend/src/protocol/bacnet/UpstreamBacnet.go + bacnetPthread.go (bacip Read/WriteProperty)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/bacnet/upstream_bacnet.go + bacnetPthread.go (bacip Read/WriteProperty)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/bacnet/UpstreamBacnet.go + bacnetPthread.go (bacip Read/WriteProperty)"
     },
     {
       "module": "go.bug.st/serial",
       "version": "v1.6.4",
       "upstream": "go.bug.st/serial",
       "used_by": [
-        "backend/src/native/upstream.go"
+        "backend/src/native/Upstream.go"
       ],
-      "adapter": "backend/src/protocol/comli/transport_serial.go + cjt188/cjt188pack/serial.go (serial.Open)",
+      "adapter": "backend/src/protocol/comli/TransportSerial.go + cjt188/cjt188pack/serial.go (serial.Open)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/comli/transport_serial.go + cjt188/cjt188pack/serial.go (serial.Open)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/comli/TransportSerial.go + cjt188/cjt188pack/serial.go (serial.Open)"
     },
     {
       "module": "github.com/tarm/serial",
@@ -124,9 +124,9 @@
       "used_by": [
         "backend/src/protocol"
       ],
-      "adapter": "backend/src/protocol/comli/transport_serial.go + cjt188/cjt188pack/serial.go (OpenPort fallback)",
+      "adapter": "backend/src/protocol/comli/TransportSerial.go + cjt188/cjt188pack/serial.go (OpenPort fallback)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/comli/transport_serial.go + cjt188/cjt188pack/serial.go (OpenPort fallback)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/comli/TransportSerial.go + cjt188/cjt188pack/serial.go (OpenPort fallback)"
     },
     {
       "module": "github.com/goburrow/serial",
@@ -135,9 +135,9 @@
       "used_by": [
         "backend/src/protocol"
       ],
-      "adapter": "backend/src/protocol/modbus/upstream_gomodbus.go + comli + cjt188 (serial.Open fallback)",
+      "adapter": "backend/src/protocol/modbus/UpstreamGomodbus.go + comli + cjt188 (serial.Open fallback)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/modbus/upstream_gomodbus.go + comli + cjt188 (serial.Open fallback)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/modbus/UpstreamGomodbus.go + comli + cjt188 (serial.Open fallback)"
     },
     {
       "module": "github.com/deepch/vdk",
@@ -146,9 +146,9 @@
       "used_by": [
         "backend/src/protocol/videoServer"
       ],
-      "adapter": "backend/src/protocol/videoServer/rtsp_source.go (rtsp.DialTimeout/ReadPacket)",
+      "adapter": "backend/src/protocol/videoServer/RtspSource.go (rtsp.DialTimeout/ReadPacket)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/videoServer/rtsp_source.go (rtsp.DialTimeout/ReadPacket)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/videoServer/RtspSource.go (rtsp.DialTimeout/ReadPacket)"
     },
     {
       "module": "github.com/yalue/onnxruntime_go",
@@ -157,9 +157,9 @@
       "used_by": [
         "backend/src/protocol/videoanalysis"
       ],
-      "adapter": "backend/src/native/onnx_runtime.go (NewDynamicLibrary/session inference)",
+      "adapter": "backend/src/native/OnnxRuntime.go (NewDynamicLibrary/session inference)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/native/onnx_runtime.go (NewDynamicLibrary/session inference)"
+      "evidence": "backend/src/go.mod + backend/src/native/OnnxRuntime.go (NewDynamicLibrary/session inference)"
     },
     {
       "module": "github.com/jakecoffman/cron",
@@ -168,9 +168,9 @@
       "used_by": [
         "backend/src/task"
       ],
-      "adapter": "backend/src/task/CustomReport/scheduler.go (cron.New/AddFunc/Start)",
+      "adapter": "backend/src/task/CustomReport/Scheduler.go (cron.New/AddFunc/Start)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/task/CustomReport/scheduler.go (cron.New/AddFunc/Start)"
+      "evidence": "backend/src/go.mod + backend/src/task/CustomReport/Scheduler.go (cron.New/AddFunc/Start)"
     },
     {
       "module": "github.com/mattn/anko",
@@ -179,9 +179,9 @@
       "used_by": [
         "backend/src/task/ISMScript"
       ],
-      "adapter": "backend/src/task/ISMScript/execScript.go (env/vm.ExecuteContext)",
+      "adapter": "backend/src/task/ISMScript/ExecScript.go (env/vm.ExecuteContext)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/task/ISMScript/execScript.go (env/vm.ExecuteContext)"
+      "evidence": "backend/src/go.mod + backend/src/task/ISMScript/ExecScript.go (env/vm.ExecuteContext)"
     },
     {
       "module": "github.com/Knetic/govaluate",
@@ -191,9 +191,9 @@
         "backend/src/reporting",
         "backend/src/task/ISMScript"
       ],
-      "adapter": "backend/src/native/upstream.go EvalExpression -> triggerAlarm/DealWithCustomData/reporting(runtime)",
+      "adapter": "backend/src/native/Upstream.go EvalExpression -> triggerAlarm/DealWithCustomData/reporting(runtime)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/native/upstream.go EvalExpression -> triggerAlarm/DealWithCustomData/reporting(runtime)"
+      "evidence": "backend/src/go.mod + backend/src/native/Upstream.go EvalExpression -> triggerAlarm/DealWithCustomData/reporting(runtime)"
     },
     {
       "module": "github.com/ivahaev/go-xlsx-templater",
@@ -203,9 +203,9 @@
         "backend/src/reporting",
         "backend/src/task/CustomReport"
       ],
-      "adapter": "backend/src/recipe/excel.go (NewFromBinary/Render/Write)",
+      "adapter": "backend/src/recipe/Excel.go (NewFromBinary/Render/Write)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/recipe/excel.go (NewFromBinary/Render/Write)"
+      "evidence": "backend/src/go.mod + backend/src/recipe/Excel.go (NewFromBinary/Render/Write)"
     },
     {
       "module": "github.com/ClickHouse/clickhouse-go/v2",
@@ -214,9 +214,9 @@
       "used_by": [
         "backend/src/task/historydata"
       ],
-      "adapter": "backend/src/task/historydata/dealWithHistoryData.go (clickhouse.Open/PrepareBatch)",
+      "adapter": "backend/src/task/historydata/DealWithHistoryData.go (clickhouse.Open/PrepareBatch)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/task/historydata/dealWithHistoryData.go (clickhouse.Open/PrepareBatch)"
+      "evidence": "backend/src/go.mod + backend/src/task/historydata/DealWithHistoryData.go (clickhouse.Open/PrepareBatch)"
     },
     {
       "module": "github.com/taosdata/driver-go/v3",
@@ -225,9 +225,9 @@
       "used_by": [
         "backend/src/task/historydata"
       ],
-      "adapter": "backend/src/task/historydata/dealWithHistoryData.go (taosRestful sql.Open/Exec)",
+      "adapter": "backend/src/task/historydata/DealWithHistoryData.go (taosRestful sql.Open/Exec)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/task/historydata/dealWithHistoryData.go (taosRestful sql.Open/Exec)"
+      "evidence": "backend/src/go.mod + backend/src/task/historydata/DealWithHistoryData.go (taosRestful sql.Open/Exec)"
     },
     {
       "module": "github.com/influxdata/influxdb-client-go/v2",
@@ -236,9 +236,9 @@
       "used_by": [
         "backend/src/task/historydata"
       ],
-      "adapter": "backend/src/protocol/common/influx_history.go (NewClient/WriteAPIBlocking.WritePoint)",
+      "adapter": "backend/src/protocol/common/InfluxHistory.go (NewClient/WriteAPIBlocking.WritePoint)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/protocol/common/influx_history.go (NewClient/WriteAPIBlocking.WritePoint)"
+      "evidence": "backend/src/go.mod + backend/src/protocol/common/InfluxHistory.go (NewClient/WriteAPIBlocking.WritePoint)"
     },
     {
       "module": "github.com/shirou/gopsutil/v3",
@@ -247,9 +247,9 @@
       "used_by": [
         "backend/src/controllers"
       ],
-      "adapter": "backend/src/native/upstream.go CollectSystemStats -> controllers/aiConfig.go host/cpu/mem info",
+      "adapter": "backend/src/native/Upstream.go CollectSystemStats -> controllers/AiConfig.go host/cpu/mem info",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/native/upstream.go CollectSystemStats -> controllers/aiConfig.go host/cpu/mem info"
+      "evidence": "backend/src/go.mod + backend/src/native/Upstream.go CollectSystemStats -> controllers/AiConfig.go host/cpu/mem info"
     },
     {
       "module": "github.com/rulego/rulego",
@@ -258,9 +258,9 @@
       "used_by": [
         "backend/src/flow"
       ],
-      "adapter": "backend/src/flow/manager/rulego_bridge.go (rulego.New/OnMsg)",
+      "adapter": "backend/src/flow/manager/RulegoBridge.go (rulego.New/OnMsg)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/flow/manager/rulego_bridge.go (rulego.New/OnMsg)"
+      "evidence": "backend/src/go.mod + backend/src/flow/manager/RulegoBridge.go (rulego.New/OnMsg)"
     },
     {
       "module": "github.com/xormplus/xorm",
@@ -269,9 +269,9 @@
       "used_by": [
         "backend/src/models"
       ],
-      "adapter": "backend/src/models/db.go OpenXorm (xorm.NewEngine sqlite3)",
+      "adapter": "backend/src/models/Db.go OpenXorm (xorm.NewEngine sqlite3)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/models/db.go OpenXorm (xorm.NewEngine sqlite3)"
+      "evidence": "backend/src/go.mod + backend/src/models/Db.go OpenXorm (xorm.NewEngine sqlite3)"
     },
     {
       "module": "github.com/bytedance/sonic",
@@ -280,9 +280,9 @@
       "used_by": [
         "backend/src/controllers"
       ],
-      "adapter": "backend/src/native/upstream.go SonicMarshal/Unmarshal -> controllers CustomData/writeJSONFile",
+      "adapter": "backend/src/native/Upstream.go SonicMarshal/Unmarshal -> controllers CustomData/writeJSONFile",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/native/upstream.go SonicMarshal/Unmarshal -> controllers CustomData/writeJSONFile"
+      "evidence": "backend/src/go.mod + backend/src/native/Upstream.go SonicMarshal/Unmarshal -> controllers CustomData/writeJSONFile"
     },
     {
       "module": "github.com/fsnotify/fsnotify",
@@ -292,9 +292,9 @@
         "backend/src/config",
         "backend/src/task"
       ],
-      "adapter": "backend/src/config/reload.go WatchConfig (fsnotify.NewWatcher/Add)",
+      "adapter": "backend/src/config/Reload.go WatchConfig (fsnotify.NewWatcher/Add)",
       "status": "imported",
-      "evidence": "backend/src/go.mod + backend/src/config/reload.go WatchConfig (fsnotify.NewWatcher/Add)"
+      "evidence": "backend/src/go.mod + backend/src/config/Reload.go WatchConfig (fsnotify.NewWatcher/Add)"
     }
   ],
   "native_bridges": {
@@ -309,7 +309,7 @@
         "plug_close"
       ],
       "source": "backend/src/native/csrc/plugin_bridge.c",
-      "go_wrapper": "backend/src/native/native_linux.go"
+      "go_wrapper": "backend/src/native/Native_linux.go"
     },
     "h264_transcoder.c": {
       "symbols": [
@@ -318,7 +318,7 @@
         "ism_h264_transcoder_free"
       ],
       "source": "backend/src/native/csrc/h264_transcoder.c",
-      "go_wrapper": "backend/src/native/native_linux.go",
+      "go_wrapper": "backend/src/native/Native_linux.go",
       "libs": [
         "x264",
         "libvpx"
@@ -331,7 +331,7 @@
         "ism_vp8_encoder_free"
       ],
       "source": "backend/src/native/csrc/vp8_encoder.c",
-      "go_wrapper": "backend/src/native/native_linux.go",
+      "go_wrapper": "backend/src/native/Native_linux.go",
       "libs": [
         "libvpx"
       ]
@@ -343,21 +343,21 @@
         "ism_v4l2_close"
       ],
       "source": "backend/src/native/csrc/v4l2_source.c",
-      "go_wrapper": "backend/src/native/v4l2_linux.go"
+      "go_wrapper": "backend/src/native/V4l2_linux.go"
     },
     "onnxruntime": {
       "lib": "原项目/vendorBin/libonnxruntime.so.1.30.0|libonnxruntime_aarch64.so.1.30.0|onnxruntime.dll",
       "model": "原项目/yolomodels/yolov8n-face.onnx",
-      "go_wrapper": "backend/src/native/onnx_runtime.go"
+      "go_wrapper": "backend/src/native/OnnxRuntime.go"
     },
     "ffmpeg": {
       "bin": "原项目/vendorBin/ffmpeg(.exe)",
-      "go_wrapper": "backend/src/native/ffmpeg.go"
+      "go_wrapper": "backend/src/native/Ffmpeg.go"
     },
     "monibuca": {
       "bin": "原项目/vendorBin/MonibucaServer(.exe)",
       "config": "conf/MonibucaServer.yaml",
-      "go_wrapper": "backend/src/native/monibuca.go"
+      "go_wrapper": "backend/src/native/Monibuca.go"
     }
   },
   "frontend": {

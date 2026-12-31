@@ -1,0 +1,1285 @@
+{
+  "convention": "PascalCase files under frontend/src; directories unchanged",
+  "entries": [
+    {
+      "oldPath": "api/index.js",
+      "newPath": "api/Index.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/aiApi.js",
+      "newPath": "api/services/AiApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/alarmApi.js",
+      "newPath": "api/services/AlarmApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/bacnetApi.js",
+      "newPath": "api/services/BacnetApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/comliApi.js",
+      "newPath": "api/services/ComliApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/customDataApi.js",
+      "newPath": "api/services/CustomDataApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/customReportApi.js",
+      "newPath": "api/services/CustomReportApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/dataHistoryApi.js",
+      "newPath": "api/services/DataHistoryApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/dataRecipeApi.js",
+      "newPath": "api/services/DataRecipeApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/dataTemplateApi.js",
+      "newPath": "api/services/DataTemplateApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/displayModelApi.js",
+      "newPath": "api/services/DisplayModelApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/ethernetIpApi.js",
+      "newPath": "api/services/EthernetIpApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/finsApi.js",
+      "newPath": "api/services/FinsApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/flowApi.js",
+      "newPath": "api/services/FlowApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/flowComponentCatalog.js",
+      "newPath": "api/services/FlowComponentCatalog.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/flowComponentMeta.js",
+      "newPath": "api/services/FlowComponentMeta.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/hj212Api.js",
+      "newPath": "api/services/Hj212Api.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/iec61850Api.js",
+      "newPath": "api/services/Iec61850Api.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/maintenanceApi.js",
+      "newPath": "api/services/MaintenanceApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/modbusApi.js",
+      "newPath": "api/services/ModbusApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/monitorApi.js",
+      "newPath": "api/services/MonitorApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/mqttApi.js",
+      "newPath": "api/services/MqttApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/opcuaApi.js",
+      "newPath": "api/services/OpcuaApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/projectApi.js",
+      "newPath": "api/services/ProjectApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/reportTemplateApi.js",
+      "newPath": "api/services/ReportTemplateApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/request.js",
+      "newPath": "api/services/Request.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/restfulApi.js",
+      "newPath": "api/services/RestfulApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/runtimeLogApi.js",
+      "newPath": "api/services/RuntimeLogApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/s7Api.js",
+      "newPath": "api/services/S7Api.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/scriptApi.js",
+      "newPath": "api/services/ScriptApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/sl651Api.js",
+      "newPath": "api/services/Sl651Api.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/snmpApi.js",
+      "newPath": "api/services/SnmpApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/sqlReportApi.js",
+      "newPath": "api/services/SqlReportApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/staticDataApi.js",
+      "newPath": "api/services/StaticDataApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/systemApi.js",
+      "newPath": "api/services/SystemApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/systemImageApi.js",
+      "newPath": "api/services/SystemImageApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/userAuthApi.js",
+      "newPath": "api/services/UserAuthApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/videoApi.js",
+      "newPath": "api/services/VideoApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/services/virtualDeviceApi.js",
+      "newPath": "api/services/VirtualDeviceApi.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "api/user.js",
+      "newPath": "api/User.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "components/common/IEC104ModelNodeID.vue",
+      "newPath": "components/common/Iec104ModelNodeId.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "components/device/ISMDeviceConfig.vue",
+      "newPath": "components/device/IsmDeviceConfig.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "components/device/deviceDataModel.vue",
+      "newPath": "components/device/DeviceDataModel.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "components/device/deviceTree.vue",
+      "newPath": "components/device/DeviceTree.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "components/registry.js",
+      "newPath": "components/Registry.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "components/video/GB28181DeviceManager.vue",
+      "newPath": "components/video/Gb28181DeviceManager.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "config/menu-titles.json",
+      "newPath": "config/MenuTitles.json",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "config/ui-routes.json",
+      "newPath": "config/UiRoutes.json",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "constants/routes.js",
+      "newPath": "constants/Routes.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "directives/dragModal.js",
+      "newPath": "directives/DragModal.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "directives/fullscreen.js",
+      "newPath": "directives/Fullscreen.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "directives/permission.js",
+      "newPath": "directives/Permission.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "locales/cronEditorI18n.js",
+      "newPath": "locales/CronEditorI18n.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "locales/en.js",
+      "newPath": "locales/En.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "locales/index.js",
+      "newPath": "locales/Index.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "locales/localizationMessages.js",
+      "newPath": "locales/LocalizationMessages.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "locales/recipeI18n.js",
+      "newPath": "locales/RecipeI18n.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "locales/zh.js",
+      "newPath": "locales/Zh.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "main.js",
+      "newPath": "Main.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "mixins/index.js",
+      "newPath": "mixins/Index.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "mixins/popupContainer.js",
+      "newPath": "mixins/PopupContainer.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "mixins/vueCropper.js",
+      "newPath": "mixins/VueCropper.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "router/index.js",
+      "newPath": "router/Index.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "store/index.js",
+      "newPath": "store/Index.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "store/modules/account.js",
+      "newPath": "store/modules/Account.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "store/modules/permission.js",
+      "newPath": "store/modules/Permission.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "store/modules/project.js",
+      "newPath": "store/modules/Project.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "store/modules/setting.js",
+      "newPath": "store/modules/Setting.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "store/modules/user.js",
+      "newPath": "store/modules/User.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/alarmCardAggregator.js",
+      "newPath": "utils/modules/AlarmCardAggregator.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/bindingExpressionResolver.js",
+      "newPath": "utils/modules/BindingExpressionResolver.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/chartRangeOptions.js",
+      "newPath": "utils/modules/ChartRangeOptions.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/chartRenderer.js",
+      "newPath": "utils/modules/ChartRenderer.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/componentNormalizer.js",
+      "newPath": "utils/modules/ComponentNormalizer.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/dateFormat.js",
+      "newPath": "utils/modules/DateFormat.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/dateRangeUtils.js",
+      "newPath": "utils/modules/DateRangeUtils.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/dateTime.js",
+      "newPath": "utils/modules/DateTime.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/deviceSecret.js",
+      "newPath": "utils/modules/DeviceSecret.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/endpointI18nMessages.js",
+      "newPath": "utils/modules/EndpointI18nMessages.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/endpointLabels.js",
+      "newPath": "utils/modules/EndpointLabels.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/excelExportUtils.js",
+      "newPath": "utils/modules/ExcelExportUtils.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/excelTemplateImporter.js",
+      "newPath": "utils/modules/ExcelTemplateImporter.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/excelToLucky.js",
+      "newPath": "utils/modules/ExcelToLucky.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/excelWorkbookExporter.js",
+      "newPath": "utils/modules/ExcelWorkbookExporter.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/externalAssetLoader.js",
+      "newPath": "utils/modules/ExternalAssetLoader.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/filePathUtils.js",
+      "newPath": "utils/modules/FilePathUtils.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/formulaParser.js",
+      "newPath": "utils/modules/FormulaParser.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/headerAvatar.js",
+      "newPath": "utils/modules/HeaderAvatar.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/historyDataSeries.js",
+      "newPath": "utils/modules/HistoryDataSeries.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/i18nMessageUtils.js",
+      "newPath": "utils/modules/I18nMessageUtils.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/iMenu.js",
+      "newPath": "utils/modules/IMenu.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/menuStorage.js",
+      "newPath": "utils/modules/MenuStorage.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/pageFooter.js",
+      "newPath": "utils/modules/PageFooter.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/passwordPolicy.js",
+      "newPath": "utils/modules/PasswordPolicy.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/reportBindingUtils.js",
+      "newPath": "utils/modules/ReportBindingUtils.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/reportExcelExporter.js",
+      "newPath": "utils/modules/ReportExcelExporter.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/reportTemplateWorkbook.js",
+      "newPath": "utils/modules/ReportTemplateWorkbook.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/sceneDefaults.js",
+      "newPath": "utils/modules/SceneDefaults.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/sceneEnvironmentPresets.js",
+      "newPath": "utils/modules/SceneEnvironmentPresets.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/screenSizeUtils.js",
+      "newPath": "utils/modules/ScreenSizeUtils.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/sm4Crypto.js",
+      "newPath": "utils/modules/Sm4Crypto.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/spreadsheetFormulaEngine.js",
+      "newPath": "utils/modules/SpreadsheetFormulaEngine.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/spreadsheetFormulaFunctions.js",
+      "newPath": "utils/modules/SpreadsheetFormulaFunctions.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/univerReportEditor.js",
+      "newPath": "utils/modules/UniverReportEditor.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/upgradeAlert.js",
+      "newPath": "utils/modules/UpgradeAlert.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/uuidGenerator.js",
+      "newPath": "utils/modules/UuidGenerator.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/modules/webrtcStreamUtils.js",
+      "newPath": "utils/modules/WebrtcStreamUtils.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/request.js",
+      "newPath": "utils/Request.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "utils/runtime.js",
+      "newPath": "utils/Runtime.js",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ai/aiConfig.vue",
+      "newPath": "views/ai/AiConfig.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ai/aiGenerate.vue",
+      "newPath": "views/ai/AiGenerate.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/auth/accessToken.vue",
+      "newPath": "views/auth/AccessToken.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/auth/authPage.vue",
+      "newPath": "views/auth/AuthPage.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/auth/login.vue",
+      "newPath": "views/auth/Login.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/auth/loginPhone.vue",
+      "newPath": "views/auth/LoginPhone.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/auth/systemAuth.vue",
+      "newPath": "views/auth/SystemAuth.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/amisEditor.vue",
+      "newPath": "views/device/AmisEditor.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/dataPush.vue",
+      "newPath": "views/device/DataPush.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/dataRecipe.vue",
+      "newPath": "views/device/DataRecipe.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/dataTemplate.vue",
+      "newPath": "views/device/DataTemplate.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/deviceCustomData.vue",
+      "newPath": "views/device/DeviceCustomData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/deviceLibraryConfig.vue",
+      "newPath": "views/device/DeviceLibraryConfig.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/deviceModel.vue",
+      "newPath": "views/device/DeviceModel.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/digitalTwin.vue",
+      "newPath": "views/device/DigitalTwin.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/displayModelList.vue",
+      "newPath": "views/device/DisplayModelList.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/gb28181Device.vue",
+      "newPath": "views/device/Gb28181Device.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/iec104DataTemplate.vue",
+      "newPath": "views/device/Iec104DataTemplate.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/iec104TemplateData.vue",
+      "newPath": "views/device/Iec104TemplateData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/modbusDataTemplate.vue",
+      "newPath": "views/device/ModbusDataTemplate.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/modbusRegister.vue",
+      "newPath": "views/device/ModbusRegister.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/modbusTemplateData.vue",
+      "newPath": "views/device/ModbusTemplateData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/restfulData.vue",
+      "newPath": "views/device/RestfulData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/restfulModel.vue",
+      "newPath": "views/device/RestfulModel.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/staticDataAdd.vue",
+      "newPath": "views/device/StaticDataAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/staticDataDetail.vue",
+      "newPath": "views/device/StaticDataDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/userDisplayModelList.vue",
+      "newPath": "views/device/UserDisplayModelList.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/virtualDevice.vue",
+      "newPath": "views/device/VirtualDevice.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/device/virtualDeviceData.vue",
+      "newPath": "views/device/VirtualDeviceData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/alarmHistory.vue",
+      "newPath": "views/ops/AlarmHistory.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/alarmRestoreMask.vue",
+      "newPath": "views/ops/AlarmRestoreMask.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/alarmStrategy.vue",
+      "newPath": "views/ops/AlarmStrategy.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/alarmTipsSetting.vue",
+      "newPath": "views/ops/AlarmTipsSetting.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/dashboard.vue",
+      "newPath": "views/ops/Dashboard.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/error403.vue",
+      "newPath": "views/ops/Error403.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/error404.vue",
+      "newPath": "views/ops/Error404.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/error500.vue",
+      "newPath": "views/ops/Error500.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/flowHelp.vue",
+      "newPath": "views/ops/FlowHelp.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/flowManager.vue",
+      "newPath": "views/ops/FlowManager.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/historyManager.vue",
+      "newPath": "views/ops/HistoryManager.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/ismScripts.vue",
+      "newPath": "views/ops/IsmScripts.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/journal.vue",
+      "newPath": "views/ops/Journal.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/maintenance.vue",
+      "newPath": "views/ops/Maintenance.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/maintenanceDeviceArchive.vue",
+      "newPath": "views/ops/MaintenanceDeviceArchive.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/maintenanceMyWorkOrder.vue",
+      "newPath": "views/ops/MaintenanceMyWorkOrder.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/maintenancePlan.vue",
+      "newPath": "views/ops/MaintenancePlan.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/maintenanceRepair.vue",
+      "newPath": "views/ops/MaintenanceRepair.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/maintenanceWorkOrder.vue",
+      "newPath": "views/ops/MaintenanceWorkOrder.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/modelTrigger.vue",
+      "newPath": "views/ops/ModelTrigger.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/operationJournal.vue",
+      "newPath": "views/ops/OperationJournal.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/pluginManager.vue",
+      "newPath": "views/ops/PluginManager.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/realTimeAlarm.vue",
+      "newPath": "views/ops/RealTimeAlarm.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/redundancy.vue",
+      "newPath": "views/ops/Redundancy.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/runtimeJournal.vue",
+      "newPath": "views/ops/RuntimeJournal.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/ops/taskPlan.vue",
+      "newPath": "views/ops/TaskPlan.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/bacnetAdd.vue",
+      "newPath": "views/protocol/BacnetAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/bacnetDetail.vue",
+      "newPath": "views/protocol/BacnetDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/bacnetModel.vue",
+      "newPath": "views/protocol/BacnetModel.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/bacnetNodeid.vue",
+      "newPath": "views/protocol/BacnetNodeid.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/cjt188Model.vue",
+      "newPath": "views/protocol/Cjt188Model.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/cjt188ModelAdd.vue",
+      "newPath": "views/protocol/Cjt188ModelAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/cjt188ModelData.vue",
+      "newPath": "views/protocol/Cjt188ModelData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/cjt188ModelDetail.vue",
+      "newPath": "views/protocol/Cjt188ModelDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/comliModel.vue",
+      "newPath": "views/protocol/ComliModel.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/comliModelAdd.vue",
+      "newPath": "views/protocol/ComliModelAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/comliModelData.vue",
+      "newPath": "views/protocol/ComliModelData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/comliModelDetail.vue",
+      "newPath": "views/protocol/ComliModelDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/dataInterface.vue",
+      "newPath": "views/protocol/DataInterface.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/dlt645Model.vue",
+      "newPath": "views/protocol/Dlt645Model.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/dlt645ModelAdd.vue",
+      "newPath": "views/protocol/Dlt645ModelAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/dlt645ModelData.vue",
+      "newPath": "views/protocol/Dlt645ModelData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/dlt645ModelDetail.vue",
+      "newPath": "views/protocol/Dlt645ModelDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/ethernetIpModel.vue",
+      "newPath": "views/protocol/EthernetIpModel.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/ethernetIpModelAdd.vue",
+      "newPath": "views/protocol/EthernetIpModelAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/ethernetIpModelData.vue",
+      "newPath": "views/protocol/EthernetIpModelData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/ethernetIpModelDetail.vue",
+      "newPath": "views/protocol/EthernetIpModelDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/finsModel.vue",
+      "newPath": "views/protocol/FinsModel.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/finsModelAdd.vue",
+      "newPath": "views/protocol/FinsModelAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/finsModelData.vue",
+      "newPath": "views/protocol/FinsModelData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/finsModelDetail.vue",
+      "newPath": "views/protocol/FinsModelDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/gb28181Server.vue",
+      "newPath": "views/protocol/Gb28181Server.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/hj212Add.vue",
+      "newPath": "views/protocol/Hj212Add.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/hj212Detail.vue",
+      "newPath": "views/protocol/Hj212Detail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/hj212Model.vue",
+      "newPath": "views/protocol/Hj212Model.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/hj212Nodeid.vue",
+      "newPath": "views/protocol/Hj212Nodeid.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/iec104Model.vue",
+      "newPath": "views/protocol/Iec104Model.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/iec104ModelAdd.vue",
+      "newPath": "views/protocol/Iec104ModelAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/iec104ModelData.vue",
+      "newPath": "views/protocol/Iec104ModelData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/iec104ModelDetail.vue",
+      "newPath": "views/protocol/Iec104ModelDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/iec61850Add.vue",
+      "newPath": "views/protocol/Iec61850Add.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/iec61850Detail.vue",
+      "newPath": "views/protocol/Iec61850Detail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/iec61850Model.vue",
+      "newPath": "views/protocol/Iec61850Model.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/iec61850Nodeid.vue",
+      "newPath": "views/protocol/Iec61850Nodeid.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/ismNetwork.vue",
+      "newPath": "views/protocol/IsmNetwork.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/modbusAdd.vue",
+      "newPath": "views/protocol/ModbusAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/modbusDetail.vue",
+      "newPath": "views/protocol/ModbusDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/modbusModel.vue",
+      "newPath": "views/protocol/ModbusModel.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/mqttAdd.vue",
+      "newPath": "views/protocol/MqttAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/mqttDetail.vue",
+      "newPath": "views/protocol/MqttDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/mqttModel.vue",
+      "newPath": "views/protocol/MqttModel.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/mqttNodeid.vue",
+      "newPath": "views/protocol/MqttNodeid.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/network.vue",
+      "newPath": "views/protocol/Network.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/opcuaAdd.vue",
+      "newPath": "views/protocol/OpcuaAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/opcuaDetail.vue",
+      "newPath": "views/protocol/OpcuaDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/opcuaModel.vue",
+      "newPath": "views/protocol/OpcuaModel.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/opcuaNodeid.vue",
+      "newPath": "views/protocol/OpcuaNodeid.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/s7DataList.vue",
+      "newPath": "views/protocol/S7DataList.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/siemensS7Model.vue",
+      "newPath": "views/protocol/SiemensS7Model.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/simS7Add.vue",
+      "newPath": "views/protocol/SimS7Add.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/simS7Detail.vue",
+      "newPath": "views/protocol/SimS7Detail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/sl651Model.vue",
+      "newPath": "views/protocol/Sl651Model.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/sl651ModelAdd.vue",
+      "newPath": "views/protocol/Sl651ModelAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/sl651ModelData.vue",
+      "newPath": "views/protocol/Sl651ModelData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/sl651ModelDetail.vue",
+      "newPath": "views/protocol/Sl651ModelDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/snmpAdd.vue",
+      "newPath": "views/protocol/SnmpAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/snmpDetail.vue",
+      "newPath": "views/protocol/SnmpDetail.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/protocol/snmpModel.vue",
+      "newPath": "views/protocol/SnmpModel.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/customReport.vue",
+      "newPath": "views/reporting/CustomReport.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/customReportDesigner.vue",
+      "newPath": "views/reporting/CustomReportDesigner.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/customReportPreview.vue",
+      "newPath": "views/reporting/CustomReportPreview.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/dataHistory.vue",
+      "newPath": "views/reporting/DataHistory.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/dataHistoryReport.vue",
+      "newPath": "views/reporting/DataHistoryReport.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/dataWarehouse.vue",
+      "newPath": "views/reporting/DataWarehouse.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/database.vue",
+      "newPath": "views/reporting/Database.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/diyReport.vue",
+      "newPath": "views/reporting/DiyReport.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/diyReportTemplate.vue",
+      "newPath": "views/reporting/DiyReportTemplate.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/reportTemplateContent.vue",
+      "newPath": "views/reporting/ReportTemplateContent.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/reporting.vue",
+      "newPath": "views/reporting/Reporting.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/reporting/sqlReportTemplate.vue",
+      "newPath": "views/reporting/SqlReportTemplate.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/aboutSystem.vue",
+      "newPath": "views/system/AboutSystem.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/account.vue",
+      "newPath": "views/system/Account.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/application.vue",
+      "newPath": "views/system/Application.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/help.vue",
+      "newPath": "views/system/Help.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/menuManager.vue",
+      "newPath": "views/system/MenuManager.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/project.vue",
+      "newPath": "views/system/Project.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/roleManager.vue",
+      "newPath": "views/system/RoleManager.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/setting.vue",
+      "newPath": "views/system/Setting.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/systemData.vue",
+      "newPath": "views/system/SystemData.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/systemNetwork.vue",
+      "newPath": "views/system/SystemNetwork.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/systemParams.vue",
+      "newPath": "views/system/SystemParams.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/userAdd.vue",
+      "newPath": "views/system/UserAdd.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/system/userManager.vue",
+      "newPath": "views/system/UserManager.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/video/videoAlarms.vue",
+      "newPath": "views/video/VideoAlarms.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/video/videoAnalysis.vue",
+      "newPath": "views/video/VideoAnalysis.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/video/videoList.vue",
+      "newPath": "views/video/VideoList.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/video/videoManager.vue",
+      "newPath": "views/video/VideoManager.vue",
+      "reason": "PascalCase code filename"
+    },
+    {
+      "oldPath": "views/video/videoScreen.vue",
+      "newPath": "views/video/VideoScreen.vue",
+      "reason": "PascalCase code filename"
+    }
+  ]
+}

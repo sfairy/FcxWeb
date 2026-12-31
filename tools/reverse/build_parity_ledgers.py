@@ -325,7 +325,7 @@ def build_component_module_map():
 
 
 def parse_router():
-    p = os.path.join(ROOT, "frontend/src/router/index.js")
+    p = os.path.join(ROOT, "frontend/src/router/Index.js")
     text = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
     routes = []
     for line in text.splitlines():
@@ -362,7 +362,7 @@ def build_route_component_map():
 def build_api_contract():
     routes = load_json("contracts/routes.json", {})
     ui = load_json("contracts/ui_routes.json", {})
-    constants_file = os.path.join(ROOT, "frontend/src/constants/routes.js")
+    constants_file = os.path.join(ROOT, "frontend/src/constants/Routes.js")
     consts = open(constants_file, encoding="utf-8").read() if os.path.exists(constants_file) else ""
     const_defs = [{"name": m.group(1), "url": m.group(2)} for m in
                   re.finditer(r'export const (\w+)\s*=\s*["\'`]([^"\'`]+)["\'`]', consts)]
@@ -382,7 +382,7 @@ def build_api_contract():
             if not fn.endswith((".js", ".vue")):
                 continue
             p = os.path.join(r, fn)
-            if os.path.relpath(p, ROOT).replace(os.sep, "/") == "frontend/src/constants/routes.js":
+            if os.path.relpath(p, ROOT).replace(os.sep, "/") == "frontend/src/constants/Routes.js":
                 continue
             txt = open(p, encoding="utf-8", errors="ignore").read()
             used_identifiers.update(re.findall(r"[A-Za-z_$][A-Za-z0-9_$]*", txt))
@@ -430,7 +430,7 @@ def build_api_contract():
         frontend_endpoints.append(entry)
     out = {
         "source": ["contracts/routes.json", "contracts/ui_routes.json",
-                   "frontend/src/constants/routes.js", "frontend/src/api/services/**"],
+                   "frontend/src/constants/Routes.js", "frontend/src/api/services/**"],
         "backendRouteCount": len(route_list),
         "backendControllerCount": routes.get("controller_count"),
         "frontendRouteConstantCount": len(const_defs),
@@ -578,11 +578,11 @@ URLFor URLMapping XMLResp XSRFFormHTML XSRFToken YamlResp""".split())
     # Main-package symbols were absent from symbol-map.json because the binary
     # entry package is non-importable; map them explicitly to the restored files.
     main_impl = {
-        "main.Open": ("backend/src/internal/app/app.go", 358),
-        "main.SoftAuthIsExpired": ("backend/src/internal/app/app.go", 54),
-        "main.configureDeviceCertificateTLS": ("backend/src/internal/app/app.go", 112),
-        "main.debugServer": ("backend/src/internal/app/app.go", 132),
-        "main.main": ("backend/src/main.go", 10),
+        "main.Open": ("backend/src/internal/app/App.go", 358),
+        "main.SoftAuthIsExpired": ("backend/src/internal/app/App.go", 54),
+        "main.configureDeviceCertificateTLS": ("backend/src/internal/app/App.go", 112),
+        "main.debugServer": ("backend/src/internal/app/App.go", 132),
+        "main.main": ("backend/src/Main.go", 10),
     }
 
     def resolve(symbol, pkg, recv, name, orig_file, depth=0):
@@ -732,7 +732,7 @@ URLFor URLMapping XMLResp XSRFFormHTML XSRFToken YamlResp""".split())
                 short = base.rsplit(".", 1)[-1]
             if short.startswith("_Cfunc_"):
                 gap_entries.append({"package": pkg, "symbol": n, "evidence": "compiler-artifact",
-                                    "implementations": [{"file": "backend/src/main.go", "line": 1}]})
+                                    "implementations": [{"file": "backend/src/Main.go", "line": 1}]})
                 continue
             impl = []
             evidence = "function"
@@ -770,7 +770,7 @@ URLFor URLMapping XMLResp XSRFFormHTML XSRFToken YamlResp""".split())
                 short = base.rsplit(".", 1)[-1]
             if short.startswith("_Cfunc_"):
                 gap37.append({"package": pkg, "symbol": fn, "evidence": "compiler-artifact",
-                              "implementations": [{"file": "backend/src/main.go", "line": 1}]})
+                              "implementations": [{"file": "backend/src/Main.go", "line": 1}]})
                 continue
             impl = []
             evidence = "function"

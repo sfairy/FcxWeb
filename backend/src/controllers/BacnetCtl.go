@@ -34,19 +34,19 @@ func (bacnetController *BacnetController) ModelDataAdd() {
 
 // ModelDataDel 删除 Bacnet 点位数据
 func (bacnetController *BacnetController) ModelDataDel() {
-	id := bacnetController.GetString("id")
-	if id == "" {
+	modelID := bacnetController.GetString("id")
+	if modelID == "" {
 		bacnetController.Data["json"] = map[string]interface{}{"code": 1, "msg": "id required"}
 		bacnetController.ServeJSON()
 		return
 	}
-	value, err := models.FindBacnetDevicesDataModelByID(id)
+	delValue, err := models.FindBacnetDevicesDataModelByID(modelID)
 	if err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		bacnetController.ServeJSON()
 		return
 	}
-	if err := value.Delete(); err != nil {
+	if err := delValue.Delete(); err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		bacnetController.ServeJSON()
 		return
@@ -84,21 +84,21 @@ func (bacnetController *BacnetController) ModelDataList() {
 	page, _ := bacnetController.GetInt("page", 1)
 	size, _ := bacnetController.GetInt("size", 20)
 	filters := map[string]interface{}{}
-	if value := bacnetController.GetString("name"); value != "" {
-		filters["name"] = "~" + value
+	if textValue := bacnetController.GetString("name"); textValue != "" {
+		filters["name"] = "~" + textValue
 	}
-	if value2 := bacnetController.GetString("uuid"); value2 != "" {
-		filters["uuid"] = value2
+	if currentTextValue := bacnetController.GetString("uuid"); currentTextValue != "" {
+		filters["uuid"] = currentTextValue
 	}
-	if value3 := bacnetController.GetString("muid"); value3 != "" {
-		filters["muid"] = value3
+	if previousTextValue := bacnetController.GetString("muid"); previousTextValue != "" {
+		filters["muid"] = previousTextValue
 	}
-	list, total, err := models.ListBacnetDevicesDataModel(page, size, filters)
+	modelList, total, err := models.ListBacnetDevicesDataModel(page, size, filters)
 	if err != nil {
 		bacnetController.Data["json"] = map[string]interface{}{"code": 1, "msg": err.Error()}
 		bacnetController.ServeJSON()
 		return
 	}
-	bacnetController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": list, "total": total}
+	bacnetController.Data["json"] = map[string]interface{}{"code": 0, "msg": "ok", "data": modelList, "total": total}
 	bacnetController.ServeJSON()
 }

@@ -65,8 +65,8 @@
 
 <script>import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import * as vuexHelpers from "vuex";
-import * as systemApi from "@/api/services/systemApi.js";
-import * as componentNormalizer from "@/utils/modules/componentNormalizer.js";
+import * as systemApi from "@/api/services/SystemApi";
+import * as componentNormalizer from "@/utils/modules/ComponentNormalizer";
 export default {
   name: "Login",
   components: {},
@@ -102,8 +102,8 @@ export default {
     onSubmit: function (event) {
       var componentInstance = this;
       event.preventDefault();
-      this.form.validateFields(function (value) {
-        if (!value) {
+      this.form.validateFields(function (fieldValue) {
+        if (!fieldValue) {
           componentInstance.logging = true;
           var localValue = componentInstance,
             authCodeRecord = {

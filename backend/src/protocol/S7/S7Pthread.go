@@ -1,4 +1,4 @@
-// Package S7 —— ISMServer 逆向还原（S7Pthread.go）。
+// Package S7 —— ISMServer 逆向还原（S7PthRead.go）。
 //
 // 依据 analysis/symbols.json：SimS7Ctl 提供设备信息初始化、连接、点表采集与
 // 报警/历史数据处理；s7ConnectionGuard 串行化写操作；s7WriteClient 提供
@@ -103,9 +103,9 @@ func (simS7Ctl *SimS7Ctl) ClearRealData() {
 }
 
 // SimS7DeviceConnect 连接一台 S7 设备（COTP+S7 握手由底层完成）。
-func (simS7Ctl *SimS7Ctl) SimS7DeviceConnect(name string) error {
+func (simS7Ctl *SimS7Ctl) SimS7DeviceConnect(itemName string) error {
 	simS7Ctl.mu.Lock()
-	dev, ok := simS7Ctl.Devices[name]
+	dev, ok := simS7Ctl.Devices[itemName]
 	simS7Ctl.mu.Unlock()
 	if !ok {
 		return ErrS7NoDevice
@@ -117,9 +117,9 @@ func (simS7Ctl *SimS7Ctl) SimS7DeviceConnect(name string) error {
 }
 
 // GatherSimS7DeviceData 采集一台设备的全部点位并刷新实时缓存。
-func (simS7Ctl *SimS7Ctl) GatherSimS7DeviceData(name string) error {
+func (simS7Ctl *SimS7Ctl) GatherSimS7DeviceData(itemName string) error {
 	simS7Ctl.mu.Lock()
-	dev, ok := simS7Ctl.Devices[name]
+	dev, ok := simS7Ctl.Devices[itemName]
 	simS7Ctl.mu.Unlock()
 	if !ok {
 		return ErrS7NoDevice
@@ -129,16 +129,16 @@ func (simS7Ctl *SimS7Ctl) GatherSimS7DeviceData(name string) error {
 }
 
 // SimS7DeviceSetDataContextWithTypedReadback 设置设备上下文并按指定类型回读校验。
-func (simS7Ctl *SimS7Ctl) SimS7DeviceSetDataContextWithTypedReadback(name, key string, count float64) error {
+func (simS7Ctl *SimS7Ctl) SimS7DeviceSetDataContextWithTypedReadback(itemName, lookupKey string, count float64) error {
 	simS7Ctl.mu.Lock()
-	dev, ok := simS7Ctl.Devices[name]
+	dev, ok := simS7Ctl.Devices[itemName]
 	simS7Ctl.mu.Unlock()
 	if !ok {
 		return ErrS7NoDevice
 	}
-	for _, value := range dev.Points {
-		if value.Key == key {
-			return writeS7Typed(simS7Ctl, value, count)
+	for _, readbackValue := range dev.Points {
+		if readbackValue.Key == lookupKey {
+			return writeS7Typed(simS7Ctl, readbackValue, count)
 		}
 	}
 	return ErrS7NoDevice
@@ -180,23 +180,23 @@ func writeS7Typed(simS7Ctl *SimS7Ctl, s7Point2 s7Point, count float64) error {
 func float32bits(count float32) uint32 { return math.Float32bits(count) }
 
 // DealWithDeviceOff 处理设备离线。
-func (simS7Ctl *SimS7Ctl) DealWithDeviceOff(name string) {
+func (simS7Ctl *SimS7Ctl) DealWithDeviceOff(itemName string) {
 	simS7Ctl.mu.Lock()
 	defer simS7Ctl.mu.Unlock()
-	if dev, ok := simS7Ctl.Devices[name]; ok {
+	if dev, ok := simS7Ctl.Devices[itemName]; ok {
 		dev.Online = false
 	}
-	prefix := name + "|"
-	for key := range simS7Ctl.RealData {
-		if len(key) >= len(prefix) && key[:len(prefix)] == prefix {
-			delete(simS7Ctl.RealData, key)
+	prefix := itemName + "|"
+	for offKey := range simS7Ctl.RealData {
+		if len(offKey) >= len(prefix) && offKey[:len(prefix)] == prefix {
+			delete(simS7Ctl.RealData, offKey)
 		}
 	}
 }
 
 // DealWithPLCS7AlarmData 处理 S7 报警数据。
-func (simS7Ctl *SimS7Ctl) DealWithPLCS7AlarmData(name, key string, alarm bool) error {
-	if name == "" {
+func (simS7Ctl *SimS7Ctl) DealWithPLCS7AlarmData(itemName, lookupKey string, alarm bool) error {
+	if itemName == "" {
 		return ErrS7NoDevice
 	}
 	_ = alarm
@@ -204,8 +204,8 @@ func (simS7Ctl *SimS7Ctl) DealWithPLCS7AlarmData(name, key string, alarm bool) e
 }
 
 // DealWithPLCS7HistoryData 处理 S7 历史数据。
-func (simS7Ctl *SimS7Ctl) DealWithPLCS7HistoryData(name, key string, count float64) error {
-	if name == "" {
+func (simS7Ctl *SimS7Ctl) DealWithPLCS7HistoryData(itemName, lookupKey string, count float64) error {
+	if itemName == "" {
 		return ErrS7NoDevice
 	}
 	_ = count

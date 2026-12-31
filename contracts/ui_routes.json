@@ -2973,7 +2973,7 @@
       "cjk_texts": [],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (dataWarehouse.vue reuses dataHistory.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (DataWarehouse.vue reuses DataHistory.vue) + recovered-components.json)",
       "apis_legacy": [
         "/AIGenerate",
         "/AlarmStrategy",
@@ -3343,7 +3343,7 @@
       "cjk_texts": [],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (videoManager.vue reuses videoList.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (VideoManager.vue reuses VideoList.vue) + recovered-components.json)",
       "apis_legacy": [
         "/AIGenerate",
         "/AlarmStrategy",
@@ -4770,7 +4770,7 @@
       ],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (deviceModel.vue reuses modbusModel.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (DeviceModel.vue reuses ModbusModel.vue) + recovered-components.json)",
       "apis_legacy": [
         "/AppRun/",
         "/Project",
@@ -9861,7 +9861,7 @@
       "cjk_texts": [],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (application.vue reuses menuManager.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (Application.vue reuses MenuManager.vue) + recovered-components.json)",
       "apis_legacy": [
         "/AIGenerate",
         "/AlarmStrategy",
@@ -11502,7 +11502,7 @@
       "cjk_texts": [],
       "match_method": null,
       "evidence_level": "C",
-      "verification": "route-component-map (route-view-aliases.json (alarmRestoreMask.vue reuses alarmTipsSetting.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (AlarmRestoreMask.vue reuses AlarmTipsSetting.vue) + recovered-components.json)",
       "apis_legacy": [],
       "matched_elf_routes_legacy": [],
       "api_match": {
@@ -12583,7 +12583,7 @@
       "cjk_texts": [],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (dataPush.vue reuses dataTemplate.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (DataPush.vue reuses DataTemplate.vue) + recovered-components.json)",
       "apis_legacy": [
         "/AIGenerate",
         "/AlarmStrategy",
@@ -13331,7 +13331,7 @@
       ],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (reporting.vue reuses reportTemplateContent.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (Reporting.vue reuses ReportTemplateContent.vue) + recovered-components.json)",
       "apis_legacy": [
         "/MaintenanceMyWorkOrder",
         "/Project",
@@ -13842,7 +13842,7 @@
       ],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (diyReport.vue reuses diyReportTemplate.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (DiyReport.vue reuses DiyReportTemplate.vue) + recovered-components.json)",
       "apis_legacy": [
         "/Reporting/DiyReportTemplete"
       ],
@@ -14221,7 +14221,7 @@
       ],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (customReport.vue reuses customReportDesigner.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (CustomReport.vue reuses CustomReportDesigner.vue) + recovered-components.json)",
       "apis_legacy": [
         "/CustomReport",
         "/CustomReportDesigner/"
@@ -14651,7 +14651,7 @@
       ],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (maintenancePlan.vue reuses maintenance.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (MaintenancePlan.vue reuses Maintenance.vue) + recovered-components.json)",
       "apis_legacy": [
         "/MaintenanceDeviceArchive",
         "/MaintenanceMyWorkOrder",
@@ -14740,7 +14740,7 @@
       ],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (maintenanceRepair.vue reuses maintenance.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (MaintenanceRepair.vue reuses Maintenance.vue) + recovered-components.json)",
       "apis_legacy": [
         "/Maintenance/MaintenanceRepair"
       ],
@@ -14856,7 +14856,7 @@
       ],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (maintenanceWorkOrder.vue reuses maintenance.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (MaintenanceWorkOrder.vue reuses Maintenance.vue) + recovered-components.json)",
       "apis_legacy": [
         "/MaintenanceDeviceArchive",
         "/MaintenanceMyWorkOrder",
@@ -14953,7 +14953,7 @@
       ],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (maintenanceMyWorkOrder.vue reuses maintenance.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (MaintenanceMyWorkOrder.vue reuses Maintenance.vue) + recovered-components.json)",
       "apis_legacy": [
         "/MaintenanceMyWorkOrder",
         "/Project",
@@ -15073,7 +15073,7 @@
       ],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (maintenanceDeviceArchive.vue reuses maintenance.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (MaintenanceDeviceArchive.vue reuses Maintenance.vue) + recovered-components.json)",
       "apis_legacy": [
         "/MaintenanceDeviceArchive",
         "/MaintenanceMyWorkOrder",
@@ -15297,7 +15297,7 @@
       "cjk_texts": [],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (network.vue reuses ismNetwork.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (Network.vue reuses IsmNetwork.vue) + recovered-components.json)",
       "apis_legacy": [
         "/AIGenerate",
         "/AlarmStrategy",
@@ -16315,7 +16315,7 @@
       "cjk_texts": [],
       "match_method": null,
       "evidence_level": "C",
-      "verification": "route-component-map (route-view-aliases.json (setting.vue reuses systemParams.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (Setting.vue reuses SystemParams.vue) + recovered-components.json)",
       "apis_legacy": [],
       "matched_elf_routes_legacy": [],
       "api_match": {
@@ -17998,7 +17998,7 @@
       ],
       "match_method": null,
       "evidence_level": "A/B",
-      "verification": "route-component-map (route-view-aliases.json (journal.vue reuses runtimeJournal.vue) + recovered-components.json)",
+      "verification": "route-component-map (route-view-aliases.json (Journal.vue reuses RuntimeJournal.vue) + recovered-components.json)",
       "apis_legacy": [],
       "match_method_legacy": "i18n-segment",
       "matched_elf_routes_legacy": [],

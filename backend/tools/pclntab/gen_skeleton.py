@@ -4,7 +4,7 @@
 绑定策略（文件名约定驱动）:
   - 方法：按 receiver 类型名词干匹配文件；无匹配落到「类型名后缀对应的文件」。
   - 包级函数：按函数名词干匹配文件；无匹配按语义关键词（Alarm/Modbus/Report...）
-    映射到领域文件；仍无匹配则落到包内 index.go（自动生成）。
+    映射到领域文件；仍无匹配则落到包内 Index.go（自动生成）。
   - 每个文件只写属于它自己的声明。
 
 函数体标注 TODO 与符号出处，不伪造实现。
@@ -153,7 +153,7 @@ def main() -> int:
             rt = s["recv"].strip("*")
             target = resolve(pkgpath, stems(rt)) or domain_file(pkgpath, rt)
             if target is None:
-                # 无文件可归属：方法并入包内「同名控制器文件」或 index.go
+                # 无文件可归属：方法并入包内「同名控制器文件」或 Index.go
                 target = bases[0]
             fd = file_decls[(pkgpath, target)]
             fd["types"].add(rt)

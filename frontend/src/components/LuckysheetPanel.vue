@@ -8,7 +8,7 @@
 export default {
   name: "LuckysheetPanel",
   props: {
-    data: {
+    sheetData: {
       type: Array,
       default: () => []
     },
@@ -29,7 +29,7 @@ export default {
     this.render();
   },
   watch: {
-    data: {
+    sheetData: {
       deep: true,
       handler() {
         this.render();
@@ -40,15 +40,15 @@ export default {
     if (window.luckysheet && window.luckysheet.destroy) {
       try {
         window.luckysheet.destroy();
-      } catch (e) {/* ignore */}
+      } catch (caughtError) {/* ignore */}
     }
   },
   methods: {
     render() {
       if (!window.luckysheet || !window.luckysheet.create) return;
-      const el = this.$refs.sheet;
-      if (el && el.id !== this.containerId) el.id = this.containerId;
-      const sheets = this.data && this.data.length ? this.data : [{
+      const elementNode = this.$refs.sheet;
+      if (elementNode && elementNode.id !== this.containerId) elementNode.id = this.containerId;
+      const sheets = this.sheetData && this.sheetData.length ? this.sheetData : [{
         name: this.title,
         celldata: [{
           r: 0,

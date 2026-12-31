@@ -1,8 +1,8 @@
 // Package SyncData —— 设备数据同步到内存（SyncDataToMem.go）。
 //
 // 逆向还原依据：analysis/symbols.json 的 task/SyncData.SyncDevicesDataToMemory；
-// models/deviceLibraryModel.go DevicesModel（devices_model 表）、
-// models/systemDataModel.go DeviceRealData（device_real_data 表）。
+// models/DeviceLibraryModel.go DevicesModel（devices_model 表）、
+// models/SystemDataModel.go DeviceRealData（device_real_data 表）。
 //
 // 语义：从数据库加载全部设备与实时点模型进内存缓存，
 // 供采集线程按设备 uuid 快速查询，避免每轮采集查库。
@@ -57,12 +57,12 @@ func SyncDevicesDataToMemory() {
 	}
 	cache.mu.Lock()
 	devMap := make(map[string]*models.DevicesModel, len(devices))
-	for _, value := range devices {
-		devMap[value.Uuid] = value
+	for _, memoryValue := range devices {
+		devMap[memoryValue.Uuid] = memoryValue
 	}
 	pointMap := make(map[string]*models.DeviceRealData, len(points))
-	for _, value2 := range points {
-		pointMap[value2.Uuid] = value2
+	for _, currentMemoryValue := range points {
+		pointMap[currentMemoryValue.Uuid] = currentMemoryValue
 	}
 	cache.devices = devMap
 	cache.points = pointMap
@@ -75,8 +75,8 @@ func CachedDevices() map[string]*models.DevicesModel {
 	cache.mu.RLock()
 	defer cache.mu.RUnlock()
 	out := make(map[string]*models.DevicesModel, len(cache.devices))
-	for key, value := range cache.devices {
-		out[key] = value
+	for devicesKey, devicesValue := range cache.devices {
+		out[devicesKey] = devicesValue
 	}
 	return out
 }
@@ -86,8 +86,8 @@ func CachedPoints() map[string]*models.DeviceRealData {
 	cache.mu.RLock()
 	defer cache.mu.RUnlock()
 	out := make(map[string]*models.DeviceRealData, len(cache.points))
-	for key, value := range cache.points {
-		out[key] = value
+	for pointsKey, pointsValue := range cache.points {
+		out[pointsKey] = pointsValue
 	}
 	return out
 }

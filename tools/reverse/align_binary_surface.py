@@ -47,7 +47,7 @@ def main():
     route_pct = round(100.0 * (len(route_paths) - len(route_missing)) / max(len(route_paths), 1), 2)
 
     # ---- 2. 动作面 ----
-    dispatcher = open(os.path.join(ROOT, "backend/src/controllers/action_dispatcher.go"),
+    dispatcher = open(os.path.join(ROOT, "backend/src/controllers/ActionDispatcher.go"),
                       encoding="utf-8").read()
     actions = sorted(set(re.findall(r'case "([^"]+)":', dispatcher)))
     action_missing = [a for a in actions if a.encode("utf-8") not in orig_blob]
