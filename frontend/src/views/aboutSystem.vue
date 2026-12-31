@@ -5,7 +5,7 @@
       <a-list-item-meta :description="currentVersionDes">
         <a slot="title">
           {{ systemName }}</a>
-          <a-avatar slot="avatar" :src="systemLogo">
+          <a-avatar :src="systemLogo" slot="avatar">
           </a-avatar>
         </a-list-item-meta>
       </a-list-item>
@@ -17,7 +17,7 @@
             <a-button type="default">
               <a-icon type="upload">
               </a-icon>
-              {{ " "+$t("SystemUpgrade.AuthUpload")+" " }}</a-button>
+              {{ $t('SystemUpgrade.AuthUpload') }}</a-button>
             </a-upload>
           </p>
         </a-card>

@@ -1,24 +1,24 @@
 <template>
 <a-card :title="$t('ethernetip.modelList')">
   <a-space class="operator">
-    <a-button type="primary" icon="plus" v-auth="`add`" @click="addModel">
-      {{ " "+$t("ethernetip.addModel")+" " }}</a-button>
+    <a-button type="primary" icon="plus" v-auth:role="'add'" @click="addModel">
+      {{ $t('ethernetip.addModel') }}</a-button>
       <a-button icon="sync" :loading="loading" @click="load">
-        {{ $t("ethernetip.refresh") }}</a-button>
+        {{ $t('ethernetip.refresh') }}</a-button>
       </a-space>
       <a-table rowKey="uuid" :loading="loading" :data-source="rows" :columns="columns" :pagination="pagination">
-        <template #action="slotScope">
-          <router-link :to="'/DeviceModel/EthernetIPModelDetail/'.concat(slotData.uuid)" v-auth="`edit`">
-            {{ " "+$t("ethernetip.edit")+" " }}</router-link>
+        <template #action="slotScope, slotData">
+          <router-link :to="'/DeviceModel/EthernetIPModelDetail/'.concat(slotData.uuid)" v-auth:role="'edit'">
+            {{ $t('ethernetip.edit') }}</router-link>
             <a-divider type="vertical">
             </a-divider>
             <router-link :to="'/DeviceModel/EthernetIPModelData/'.concat(slotData.uuid)">
-              {{ " "+$t("ethernetip.points")+" " }}</router-link>
+              {{ $t('ethernetip.points') }}</router-link>
               <a-divider type="vertical">
               </a-divider>
-              <a-popconfirm :title="$t('ethernetip.confirmModelDelete')" v-auth="`delete`" @confirm="(confirmEvent) => (remove(slotData.uuid))">
+              <a-popconfirm :title="$t('ethernetip.confirmModelDelete')" v-auth:role="'delete'" @confirm="remove(slotData.uuid)">
                 <a>
-                  {{ $t("ethernetip.delete") }}</a>
+                  {{ $t('ethernetip.delete') }}</a>
                 </a-popconfirm>
               </template>
             </a-table>

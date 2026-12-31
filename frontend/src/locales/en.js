@@ -85,7 +85,12 @@ export default {
     "dingTalk": {
       "New": "New",
       "ParamError": "Param Error",
-      "title": "DingTalk Talk Title"
+      "title": "DingTalk Talk Title",
+      "DingTalkEnable": "DingTalk Enable",
+      "Webhook": "Webhook",
+      "Secret": "Secret",
+      "DeleteTips": "Are you sure you want to delete?",
+      "Delete": "Delete"
     }
   },
   "DbBack": {
@@ -166,6 +171,10 @@ export default {
     "usage": "Usage"
   },
   "FlowManager": {
+    "unsafeComponent": "Unsafe Component",
+    "nodeInput": "Input",
+    "nodeOutput": "Output",
+    "nodeMetadata": "Metadata",
     "alarmReadFailed": "Alarm Read Failed",
     "componentsFailed": "Components Failed",
     "conditionName": "Condition Name",
@@ -392,7 +401,10 @@ export default {
   "NetWork": {
     "NodeWork": {
       "Disable": "Disable"
-    },
+,
+      "ConnFailed": "Connection Failed",
+      "ConnSuccess": "Connection Succeeded",
+      "ConnIng": "Connecting"    },
     "SystemNetwork": {
       "Add": "Add",
       "Del": "Delete",
@@ -453,6 +465,7 @@ export default {
       "title": "GB28181 Title"
     },
     "GB28181Server": {
+      "ChannelAnalysisModelDisabled": "Channel analysis model disabled",
       "Action": "GB28181 Server Action",
       "ActiveSessions": "Active Sessions",
       "AlarmDescription": "Alarm Description",
@@ -1314,6 +1327,31 @@ export default {
     "weekly": "Weekly"
   },
   "customReport": {
+    "designerParamsName": "Parameter Name",
+    "designerParamsLabel": "Parameter Label",
+    "designerParamsType": "Parameter Type",
+    "designerConditionContains": "Contains",
+    "designerConditionNe": "Not Equal",
+    "designerCondBold": "Bold",
+    "designerConditionEmpty": "Is Empty",
+    "designerParamsDefault": "Default Value",
+    "designerParamsOptions": "Options",
+    "designerParamsRequired": "Required",
+    "designerConditionsField": "Condition Field",
+    "designerConditionEq": "Equals",
+    "designerConditionGt": "Greater Than",
+    "designerConditionGte": "Greater Than or Equal",
+    "designerConditionLt": "Less Than",
+    "designerConditionLte": "Less Than or Equal",
+    "designerConditionNotEmpty": "Is Not Empty",
+    "designerConditionsValue": "Condition Value",
+    "designerCondFontColor": "Font Color",
+    "designerCondFont": "Font",
+    "designerCondBgColor": "Background Color",
+    "designerCondBg": "Background",
+    "designerCondItalic": "Italic",
+    "designerCondHideRow": "Hide Row",
+    "designerCondStopIfTrue": "Stop If True",
     "action": "Action",
     "aggregateAvg": "Aggregate Avg",
     "aggregateCount": "Aggregate Count",
@@ -2754,6 +2792,12 @@ export default {
     "trial": "Trial"
   },
   "project": {
+    "ProjectDeviceCount": "Device Count",
+    "ProjectAppCount": "Application Count",
+    "ProjectDeviceOfflineCount": "Offline Device Count",
+    "ProjectCreateTime": "Create Time",
+    "ProjectCreator": "Creator",
+    "DelProject": "Delete Project",
     "AddProject": "Add Project",
     "DelProjectTips": "Delete Project Tips",
     "EditProject": "Edit Project",

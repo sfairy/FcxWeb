@@ -2,13 +2,13 @@
 <div class="page-header-index-wide">
   <a-card :style="{height:'100%'}" :bordered="false" :bodyStyle="{padding:'16px',height:'100%'}">
     <a-tabs default-active-key="3">
-      <a-tab-pane key="1" :tab="$t('DbBack.DbConfig')">
+      <a-tab-pane :tab="$t('DbBack.DbConfig')" key="1">
         <a-spin :tip="$t('DbBack.Loading')" :spinning="messageShowLoad">
           <a-form :label-col="{span:5}" :wrapper-col="{span:12}">
             <a-form-item :label="$t('DbBack.DbType')">
               <a-select v-model="DbType" @select="chargeDb">
                 <a-select-option value="1">
-                  {{ " "+$t("DbBack.BuiltIn")+" " }}</a-select-option>
+                  {{ $t('DbBack.BuiltIn') }}</a-select-option>
                   <a-select-option value="2">
                     TDengine</a-select-option>
                     <a-select-option value="3">
@@ -38,8 +38,6 @@
                             </a-input>
                           </a-form-item>
                         </div>
-                      </template>
-                      <template v-else>
                       </template>
                       <template v-if="3==DbType">
                         <div>
@@ -73,8 +71,6 @@
                           </a-form-item>
                         </div>
                       </template>
-                      <template v-else>
-                      </template>
                       <template v-if="4==DbType">
                         <div>
                           <a-form-item label="InfluxDB Version">
@@ -99,15 +95,11 @@
                                   </a-input>
                                 </a-form-item>
                               </template>
-                              <template v-else>
-                              </template>
                               <a-form-item :label="3==Influxdb.InfluxdbVersion?'InfluxDB Database':$t('DbBack.InfluxdbBucket')">
                                 <a-input v-model="Influxdb.InfluxdbBucket">
                                 </a-input>
                               </a-form-item>
                             </div>
-                          </template>
-                          <template v-else>
                           </template>
                           <template v-if="5==DbType">
                             <div>
@@ -133,16 +125,14 @@
                               </a-form-item>
                             </div>
                           </template>
-                          <template v-else>
-                          </template>
                           <a-form-item :wrapper-col="{span:12,offset:5}">
                             <a-button type="primary" html-type="submit" @click="SetDbConfig">
-                              {{ " "+$t("DbBack.Sure")+" " }}</a-button>
+                              {{ $t('DbBack.Sure') }}</a-button>
                             </a-form-item>
                           </a-form>
                         </a-spin>
                       </a-tab-pane>
-                      <a-tab-pane key="2" :tab="$t('DbBack.Partition')">
+                      <a-tab-pane :tab="$t('DbBack.Partition')" key="2">
                         <a-spin :tip="$t('DbBack.Loading')" :spinning="messageShowLoad">
                           <a-form :label-col="{span:5}" :wrapper-col="{span:12}">
                             <a-form-item :label="$t('DbBack.OneWriteNumbers')">
@@ -153,23 +143,21 @@
                               <a-form-item :label="$t('DbBack.PartitionType')">
                                 <a-select v-model="PartitionType">
                                   <a-select-option value="0">
-                                    {{ " "+$t("DbBack.PartitionNo")+" " }}</a-select-option>
+                                    {{ $t('DbBack.PartitionNo') }}</a-select-option>
                                     <a-select-option value="1">
-                                      {{ " "+$t("DbBack.PartitionYear")+" " }}</a-select-option>
+                                      {{ $t('DbBack.PartitionYear') }}</a-select-option>
                                       <a-select-option value="2">
-                                        {{ " "+$t("DbBack.PartitionMonth")+" " }}</a-select-option>
+                                        {{ $t('DbBack.PartitionMonth') }}</a-select-option>
                                         <a-select-option value="3">
-                                          {{ " "+$t("DbBack.PartitionDay")+" " }}</a-select-option>
+                                          {{ $t('DbBack.PartitionDay') }}</a-select-option>
                                           <a-select-option value="4">
-                                            {{ " "+$t("DbBack.PartitionHour")+" " }}</a-select-option>
+                                            {{ $t('DbBack.PartitionHour') }}</a-select-option>
                                           </a-select>
                                         </a-form-item>
                                       </template>
-                                      <template v-else>
-                                      </template>
                                       <a-form-item :wrapper-col="{span:12,offset:5}">
                                         <a-button type="primary" html-type="submit" @click="SetDbConfig">
-                                          {{ " "+$t("DbBack.Sure")+" " }}</a-button>
+                                          {{ $t('DbBack.Sure') }}</a-button>
                                         </a-form-item>
                                       </a-form>
                                     </a-spin>

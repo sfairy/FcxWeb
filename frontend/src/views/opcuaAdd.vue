@@ -1,8 +1,8 @@
 <template>
-<a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
+<a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
   <a-card :body-style="{padding:'24px 32px'}" :bordered="false">
     <a-form :form="form" @submit="onSubmit">
-      <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
+      <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
       </a-alert>
       <a-form-item :label="$t('dataModel.modelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
         <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,message:$t('dataModel.modelName'),whitespace:true}]}]">
@@ -14,100 +14,106 @@
       </a-form-item>
       <a-form-item :label="$t('device.deviceConfigurationModelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
         <a-select v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
-        </a-select>
-      </a-form-item>
-      <a-form-item :label="$t('device.deviceConfigurationPageName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
-        </a-select>
-      </a-form-item>
-      <a-form-item :label="$t('dataModel.gatherNumber')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-input autocomplete="autocomplete" v-decorator="['gatherNumber',{rules:[{required:true,message:$t('dataModel.gatherNumber'),whitespace:true}]}]">
-        </a-input>
-      </a-form-item>
-      <a-form-item :label="$t('dataModel.opcuaModel.connection')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-select autocomplete="autocomplete" v-decorator="['opcuaConnectType',{rules:[{required:true,message:$t('dataModel.opcuaModel.connection'),whitespace:true}]}]" @change="handleConnectionSelectChange">
-          <a-select-option value="1">
-            {{ $t("dataModel.opcuaModel.connectionTcp") }}</a-select-option>
-            <a-select-option value="2">
-              {{ $t("dataModel.opcuaModel.connectionHttps") }}</a-select-option>
+          <template v-for="(item, index) in configurationModel">
+            <a-select-option :value="item.uuid" :key="index">
+              {{ item.name }}</a-select-option>
+            </template>
+          </a-select>
+        </a-form-item>
+        <a-form-item :label="$t('device.deviceConfigurationPageName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+          <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
+            <template v-for="(item, index) in displayPageList">
+              <a-select-option :value="item.value" :key="index">
+                {{ item.label }}</a-select-option>
+              </template>
             </a-select>
           </a-form-item>
-          <a-form-item :label="$t('dataModel.opcuaModel.SecurityPolicy')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-            <a-select autocomplete="autocomplete" v-decorator="['SecurityPolicy',{rules:[{required:true,message:$t('dataModel.opcuaModel.SecurityPolicy'),whitespace:true}]}]" @change="handleSecurityPolicyChange">
+          <a-form-item :label="$t('dataModel.gatherNumber')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+            <a-input autocomplete="autocomplete" v-decorator="['gatherNumber',{rules:[{required:true,message:$t('dataModel.gatherNumber'),whitespace:true}]}]">
+            </a-input>
+          </a-form-item>
+          <a-form-item :label="$t('dataModel.opcuaModel.connection')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+            <a-select autocomplete="autocomplete" v-decorator="['opcuaConnectType',{rules:[{required:true,message:$t('dataModel.opcuaModel.connection'),whitespace:true}]}]" @change="handleConnectionSelectChange">
               <a-select-option value="1">
-                {{ $t("dataModel.opcuaModel.SecurityPolicyNone") }}</a-select-option>
+                {{ $t('dataModel.opcuaModel.connectionTcp') }}</a-select-option>
                 <a-select-option value="2">
-                  {{ $t("dataModel.opcuaModel.SecurityPolicyBasic128Rsa15") }}</a-select-option>
-                  <a-select-option value="3">
-                    {{ $t("dataModel.opcuaModel.SecurityPolicyBasic256") }}</a-select-option>
-                    <a-select-option value="4">
-                      {{ $t("dataModel.opcuaModel.SecurityPolicyBasic256Sha256") }}
-                    </a-select-option>
-                    <a-select-option value="5">
-                      {{ $t("dataModel.opcuaModel.SecurityPolicyAes128Sha256Rsa0aep") }}
-                    </a-select-option>
-                    <a-select-option value="6">
-                      {{ $t("dataModel.opcuaModel.SecurityPolicyAes256Sha256RsaPss") }}
-                    </a-select-option>
-                  </a-select>
-                </a-form-item>
-                <a-form-item :label="$t('dataModel.opcuaModel.SecurityModes')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                  <a-select autocomplete="autocomplete" v-decorator="['SecurityModes',{rules:[{required:true,message:$t('dataModel.opcuaModel.SecurityModes'),whitespace:true}]}]" @change="handleSecurityModesChange">
-                    <a-select-option value="1">
-                      {{ $t("dataModel.opcuaModel.SecurityModesNone") }}</a-select-option>
-                      <a-select-option value="2">
-                        {{ $t("dataModel.opcuaModel.SecurityModesSign") }}</a-select-option>
-                        <a-select-option value="3">
-                          {{ $t("dataModel.opcuaModel.SecurityModesSignAndEncrypt") }}</a-select-option>
-                        </a-select>
-                      </a-form-item>
-                      <a-form-item :label="$t('dataModel.opcuaModel.Authentication')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                        <a-select autocomplete="autocomplete" v-decorator="['Authentication',{rules:[{required:true,message:$t('dataModel.opcuaModel.Authentication'),whitespace:true}]}]" @change="handleAuthenticationChange">
-                          <a-select-option value="1">
-                            {{ $t("dataModel.opcuaModel.AuthenticationAnonymous") }}</a-select-option>
-                            <a-select-option value="2">
-                              {{ $t("dataModel.opcuaModel.AuthenticationUserPassword") }}</a-select-option>
-                              <a-select-option value="3">
-                                {{ $t("dataModel.opcuaModel.AuthenticationCertificate") }}</a-select-option>
-                              </a-select>
-                            </a-form-item>
-                            <template v-if="2==Authentication">
-                              <div>
-                                <a-form-item :label="$t('dataModel.opcuaModel.AuthenticationUser')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                                  <a-input v-decorator="['AuthenticationUser',{rules:[{required:true,message:$t('dataModel.opcuaModel.AuthenticationUser'),whitespace:true}]}]">
-                                  </a-input>
+                  {{ $t('dataModel.opcuaModel.connectionHttps') }}</a-select-option>
+                </a-select>
+              </a-form-item>
+              <a-form-item :label="$t('dataModel.opcuaModel.SecurityPolicy')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                <a-select autocomplete="autocomplete" v-decorator="['SecurityPolicy',{rules:[{required:true,message:$t('dataModel.opcuaModel.SecurityPolicy'),whitespace:true}]}]" @change="handleSecurityPolicyChange">
+                  <a-select-option value="1">
+                    {{ $t('dataModel.opcuaModel.SecurityPolicyNone') }}</a-select-option>
+                    <a-select-option value="2">
+                      {{ $t('dataModel.opcuaModel.SecurityPolicyBasic128Rsa15') }}</a-select-option>
+                      <a-select-option value="3">
+                        {{ $t('dataModel.opcuaModel.SecurityPolicyBasic256') }}</a-select-option>
+                        <a-select-option value="4">
+                          {{ $t('dataModel.opcuaModel.SecurityPolicyBasic256Sha256') }}
+                        </a-select-option>
+                        <a-select-option value="5">
+                          {{ $t('dataModel.opcuaModel.SecurityPolicyAes128Sha256Rsa0aep') }}
+                        </a-select-option>
+                        <a-select-option value="6">
+                          {{ $t('dataModel.opcuaModel.SecurityPolicyAes256Sha256RsaPss') }}
+                        </a-select-option>
+                      </a-select>
+                    </a-form-item>
+                    <a-form-item :label="$t('dataModel.opcuaModel.SecurityModes')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                      <a-select autocomplete="autocomplete" v-decorator="['SecurityModes',{rules:[{required:true,message:$t('dataModel.opcuaModel.SecurityModes'),whitespace:true}]}]" @change="handleSecurityModesChange">
+                        <a-select-option value="1">
+                          {{ $t('dataModel.opcuaModel.SecurityModesNone') }}</a-select-option>
+                          <a-select-option value="2">
+                            {{ $t('dataModel.opcuaModel.SecurityModesSign') }}</a-select-option>
+                            <a-select-option value="3">
+                              {{ $t('dataModel.opcuaModel.SecurityModesSignAndEncrypt') }}</a-select-option>
+                            </a-select>
+                          </a-form-item>
+                          <a-form-item :label="$t('dataModel.opcuaModel.Authentication')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                            <a-select autocomplete="autocomplete" v-decorator="['Authentication',{rules:[{required:true,message:$t('dataModel.opcuaModel.Authentication'),whitespace:true}]}]" @change="handleAuthenticationChange">
+                              <a-select-option value="1">
+                                {{ $t('dataModel.opcuaModel.AuthenticationAnonymous') }}</a-select-option>
+                                <a-select-option value="2">
+                                  {{ $t('dataModel.opcuaModel.AuthenticationUserPassword') }}</a-select-option>
+                                  <a-select-option value="3">
+                                    {{ $t('dataModel.opcuaModel.AuthenticationCertificate') }}</a-select-option>
+                                  </a-select>
                                 </a-form-item>
-                                <a-form-item :label="$t('dataModel.opcuaModel.AuthenticationPassword')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                                  <a-input v-decorator="['AuthenticationPassword',{rules:[{required:true,message:$t('dataModel.opcuaModel.AuthenticationPassword'),whitespace:true}]}]">
-                                  </a-input>
-                                </a-form-item>
-                              </div>
-                            </template>
-                            <template v-else>
-                              <template v-if="3==Authentication">
-                                <div>
-                                  <a-form-item :label="$t('dataModel.opcuaModel.CertificatePath')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                                    <a-input v-model="CertificatePath" v-decorator="['CertificatePath',{rules:[{required:true,message:$t('dataModel.opcuaModel.CertificatePath'),whitespace:true}]}]">
-                                    </a-input>
-                                  </a-form-item>
-                                  <a-form-item :label="$t('dataModel.opcuaModel.CertificatePrivateKey')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                                    <a-input v-model="CertificatePrivateKey" v-decorator="['CertificatePrivateKey',{rules:[{required:true,message:$t('dataModel.opcuaModel.CertificatePrivateKey'),whitespace:true}]}]">
-                                    </a-input>
-                                  </a-form-item>
-                                </div>
-                              </template>
-                              <template v-else>
-                              </template>
-                            </template>
-                            <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
-                              <a-button type="primary" htmlType="submit">
-                                {{ $t("dataModel.add") }}</a-button>
-                                <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
-                                  {{ $t("dataModel.back") }}</a-button>
-                                </a-form-item>
-                              </a-form>
-                            </a-card>
-                          </a-spin>
+                                <template v-if="2==Authentication">
+                                  <div>
+                                    <a-form-item :label="$t('dataModel.opcuaModel.AuthenticationUser')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                      <a-input v-decorator="['AuthenticationUser',{rules:[{required:true,message:$t('dataModel.opcuaModel.AuthenticationUser'),whitespace:true}]}]">
+                                      </a-input>
+                                    </a-form-item>
+                                    <a-form-item :label="$t('dataModel.opcuaModel.AuthenticationPassword')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                      <a-input v-decorator="['AuthenticationPassword',{rules:[{required:true,message:$t('dataModel.opcuaModel.AuthenticationPassword'),whitespace:true}]}]">
+                                      </a-input>
+                                    </a-form-item>
+                                  </div>
+                                </template>
+                                <template v-else>
+                                  <template v-if="3==Authentication">
+                                    <div>
+                                      <a-form-item :label="$t('dataModel.opcuaModel.CertificatePath')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                        <a-input v-decorator="['CertificatePath',{rules:[{required:true,message:$t('dataModel.opcuaModel.CertificatePath'),whitespace:true}]}]" v-model="CertificatePath">
+                                        </a-input>
+                                      </a-form-item>
+                                      <a-form-item :label="$t('dataModel.opcuaModel.CertificatePrivateKey')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                        <a-input v-decorator="['CertificatePrivateKey',{rules:[{required:true,message:$t('dataModel.opcuaModel.CertificatePrivateKey'),whitespace:true}]}]" v-model="CertificatePrivateKey">
+                                        </a-input>
+                                      </a-form-item>
+                                    </div>
+                                  </template>
+                                </template>
+                                <a-form-item style="margin-top: 24px" :wrapperCol="{span:10,offset:7}">
+                                  <a-button type="primary" htmlType="submit">
+                                    {{ $t('dataModel.add') }}</a-button>
+                                    <a-button style="margin-left: 8px" @click="onBlackCLK()">
+                                      {{ $t('dataModel.back') }}</a-button>
+                                    </a-form-item>
+                                  </a-form>
+                                </a-card>
+                              </a-spin>
 </template>
 
 <script>import * as opcuaApi from "@/api/services/opcuaApi.js";

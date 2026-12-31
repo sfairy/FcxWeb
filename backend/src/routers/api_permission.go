@@ -67,6 +67,11 @@ func apiPermission(ctx *bctx.Context) {
 	if path == "/" {
 		return
 	}
+	// 路径命中路由但 HTTP 方法不匹配：原程序直接由路由层返回 404，
+	// 不进入会话重定向（例如 GET POST-only 的 /CustomReport/DataSource）。
+	if routeMethodStatus(path, ctx.Input.Method()) != routeMatched {
+		return
+	}
 	// WebSocket 升级路由（/ws/livestream/）由原程序的升级器直接把关，且不受会话
 	// 白名单豁免：未认证请求走 302 重定向，已认证但缺少握手头返回 400。
 	claims := claimsOf(ctx)
@@ -434,8 +439,7 @@ func requireWebSocketUpgrade(ctx *bctx.Context) bool {
 // writeNotWebSocketProtocol 写出原程序 WebSocket 升级器拒绝非 WS 请求的响应：
 // 400 + 纯文本 "not websocket protocol"，不带 Content-Type。
 func writeNotWebSocketProtocol(ctx *bctx.Context) {
-	defer func() { ctx.ResponseWriter.Header().Del("Content-Type") }()
-	ctx.Output.SetStatus(http.StatusBadRequest)
+	ctx.ResponseWriter.Header()["Content-Type"] = nil
 	ctx.ResponseWriter.WriteHeader(http.StatusBadRequest)
 	_, _ = ctx.ResponseWriter.Write([]byte("not websocket protocol"))
 }
@@ -465,10 +469,17 @@ func rejectNoRight(ctx *bctx.Context, msg string) {
 	_ = ctx.Output.JSON(map[string]interface{}{"status": 403, "msg": msg}, false, false)
 }
 
-// isPublicAPI 白名单路径。
+// isPublicAPI 白名单路径：以 '/' 结尾的条目按前缀匹配，其余按精确路径匹配
+// （避免 /live 误放行 /livestream，/codec 误放行 /codecXxx）。
 func isPublicAPI(path string) bool {
 	for _, value := range publicAPIs {
-		if strings.HasPrefix(path, value) {
+		if strings.HasSuffix(value, "/") {
+			if strings.HasPrefix(path, value) {
+				return true
+			}
+			continue
+		}
+		if path == value {
 			return true
 		}
 	}
@@ -479,8 +490,6 @@ func isPublicAPI(path string) bool {
 var publicAPIs = []string{
 	"/login",
 	"/User/Login",
-	"/User/Routes",
-	"/routes",
 	"/live",
 	"/ready",
 	"/redundancy/health",
@@ -491,8 +500,6 @@ var publicAPIs = []string{
 	"/gb28181/",
 	"/PlayVideo/",
 	"/codec/",
-	"/v1/user/login",
-	"/v1/user/routes",
 	"/static/",
 	"/favicon.ico",
 	"/health",
@@ -527,7 +534,6 @@ var anonAPIs = []string{
 	"/BackupUpload",
 	"/DiyUpload",
 	"/systemImageUpload",
-	"/WebComponents/upload",
 	"/TestChartData",
 	"/GetSystemWebData",
 }
@@ -535,9 +541,7 @@ var anonAPIs = []string{
 // anonAPIsAnyMethod 免会话但与 HTTP 方法无关的路径（原程序这些入口对任意方法均放行，
 // 方法不匹配时由路由层返回 404 而非 302）。
 var anonAPIsAnyMethod = []string{
-	"/DataRecipe/",
 	"/SSEPushData",
-	"/redundancy/",
 }
 
 // isAnonymousAPI 判定路径在当前方法下是否属于免会话白名单。

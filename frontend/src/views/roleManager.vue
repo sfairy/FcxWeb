@@ -2,16 +2,16 @@
 <a-card>
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="showAddModal">
-      {{ $t("account.settings.roleManager.addRole") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent) => (refresh())">
-        {{ $t("dataModel.refModel") }}</a-button>
+      {{ $t('account.settings.roleManager.addRole') }}</a-button>
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
+        {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')" style="padding: 1px">
+      <a-spin style="padding: 1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
         <a-table rowKey="RoleId" :pagination="pagination" :columns="columns" :data-source="roleList">
-          <template v-for="(vforEvent, vforEvent2) in columns">
-            <template>
-              <span :key="vforEvent2">
-                {{ $t(vforEvent.slotName) }}</span>
+          <template v-for="(item, index) in columns">
+            <template :slot="item.slotName">
+              <span :key="index">
+                {{ $t(item.slotName) }}</span>
               </template>
             </template>
             <template #RoleId="slotScope">
@@ -20,39 +20,39 @@
                   {{ slotScope }}</a-tag>
                 </div>
               </template>
-              <template #action="slotScope">
+              <template #action="slotScope, slotData">
                 <div>
-                  <a @click="(clickEvent2) => (showPermissionModal(slotData))">
+                  <a @click="showPermissionModal(slotData)">
                     <a-icon type="safety">
                     </a-icon>
-                    {{ $t("account.settings.roleManager.permission") }}</a>
+                    {{ $t('account.settings.roleManager.permission') }}</a>
                     <a-divider type="vertical">
                     </a-divider>
-                    <a @click="(clickEvent3) => (showDevicePermissionModal(slotData))">
+                    <a @click="showDevicePermissionModal(slotData)">
                       <a-icon type="cluster">
                       </a-icon>
-                      {{ $t("account.settings.roleManager.devicePermission") }}</a>
+                      {{ $t('account.settings.roleManager.devicePermission') }}</a>
                       <a-divider type="vertical">
                       </a-divider>
-                      <a @click="(clickEvent4) => (showEditModal(slotData))">
+                      <a @click="showEditModal(slotData)">
                         <a-icon type="edit">
                         </a-icon>
-                        {{ $t("account.settings.roleManager.edit") }}</a>
+                        {{ $t('account.settings.roleManager.edit') }}</a>
                         <a-divider type="vertical">
                         </a-divider>
-                        <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (RoleDel(slotData))">
-                          <a-icon slot="icon" type="question-circle-o" style="color: red">
+                        <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="RoleDel(slotData)">
+                          <a-icon style="color: red" type="question-circle-o" slot="icon">
                           </a-icon>
                           <a style="color: #eb2f96">
                             <a-icon type="delete">
                             </a-icon>
-                            {{ $t("dataModel.delete") }}</a>
+                            {{ $t('dataModel.delete') }}</a>
                           </a-popconfirm>
                         </div>
                       </template>
                     </a-table>
                   </a-spin>
-                  <a-modal :title="isEdit?$t('account.settings.roleManager.editRole'):$t('account.settings.roleManager.addRole')" :visible="roleModalVisible" :confirm-loading="submitLoading" @ok="handleRoleSubmit" @cancel="(cancelEvent) => { roleModalVisible=false; }">
+                  <a-modal :title="isEdit?$t('account.settings.roleManager.editRole'):$t('account.settings.roleManager.addRole')" :visible="roleModalVisible" :confirm-loading="submitLoading" @ok="handleRoleSubmit" @cancel="(event) => { roleModalVisible=false; }">
                     <a-form :form="roleForm" layout="vertical">
                       <a-form-item :label="$t('account.settings.roleManager.roleId')">
                         <a-input :disabled="isEdit" :placeholder="$t('account.settings.roleManager.roleIdPlaceholder')" v-decorator="['RoleId',{rules:[{required:true,message:$t('account.settings.roleManager.roleIdRequired')}]}]">
@@ -68,11 +68,11 @@
                       </a-form-item>
                     </a-form>
                   </a-modal>
-                  <a-modal :title="$t('account.settings.roleManager.permissionConfig')+' - '+currentRole.RoleName" :visible="permissionModalVisible" width="760px" :bodyStyle="{height:'620px',overflow:'hidden'}" :confirm-loading="submitLoading" @ok="handlePermissionSubmit" @cancel="(cancelEvent2) => { permissionModalVisible=false; }">
+                  <a-modal :title="$t('account.settings.roleManager.permissionConfig')+' - '+currentRole.RoleName" :visible="permissionModalVisible" width="760px" :bodyStyle="{height:'620px',overflow:'hidden'}" :confirm-loading="submitLoading" @ok="handlePermissionSubmit" @cancel="(event) => { permissionModalVisible=false; }">
                     <a-spin :spinning="permissionLoading">
                       <div class="permission-block">
                         <div class="permission-title">
-                          {{ $t("account.settings.roleManager.menuPermission") }}</div>
+                          {{ $t('account.settings.roleManager.menuPermission') }}</div>
                           <div class="menu-permission-panel">
                             <div class="menu-tree-pane">
                               <a-tree :selectedKeys="selectedMenuKey?[selectedMenuKey]:[]" checkable="" :tree-data="permissionTree" :replaceFields="{title:'displayLabel',key:'value',children:'children'}" v-model="checkedKeys" @select="handleMenuSelect" @check="handleMenuCheck">
@@ -80,13 +80,13 @@
                             </div>
                             <div class="menu-operation-pane">
                               <div class="menu-operation-title">
-                                {{ $t("account.settings.roleManager.operationPermission") }}</div>
+                                {{ $t('account.settings.roleManager.operationPermission') }}</div>
                                 <template v-if="selectedMenuKey">
                                   <div class="menu-operation-list">
                                     <div class="menu-operation-row">
-                                      <div :title="getMenuLabel(selectedMenuKey)" class="menu-operation-name">
+                                      <div class="menu-operation-name" :title="getMenuLabel(selectedMenuKey)">
                                         {{ getMenuLabel(selectedMenuKey) }}</div>
-                                        <a-checkbox-group :value="getMenuOperations(selectedMenuKey)" :options="getOperationOptions(selectedMenuKey)" class="menu-operation-group" @change="(changeEvent) => (updateMenuOperations(selectedMenuKey,changeEvent))">
+                                        <a-checkbox-group class="menu-operation-group" :value="getMenuOperations(selectedMenuKey)" :options="getOperationOptions(selectedMenuKey)" @change="(event) => { return updateMenuOperations(selectedMenuKey,event); }">
                                         </a-checkbox-group>
                                       </div>
                                     </div>
@@ -100,13 +100,13 @@
                             </div>
                           </a-spin>
                         </a-modal>
-                        <a-modal :title="$t('account.settings.roleManager.devicePermissionConfig')+' - '+currentRole.RoleName" :visible="devicePermissionModalVisible" width="680px" :bodyStyle="{height:'520px',overflow:'hidden'}" :confirm-loading="devicePermissionSubmitLoading" @ok="handleDevicePermissionSubmit" @cancel="(cancelEvent3) => { devicePermissionModalVisible=false; }">
+                        <a-modal :title="$t('account.settings.roleManager.devicePermissionConfig')+' - '+currentRole.RoleName" :visible="devicePermissionModalVisible" width="680px" :bodyStyle="{height:'520px',overflow:'hidden'}" :confirm-loading="devicePermissionSubmitLoading" @ok="handleDevicePermissionSubmit" @cancel="(event) => { devicePermissionModalVisible=false; }">
                           <a-spin :spinning="devicePermissionLoading">
                             <div class="permission-block device-permission-block">
                               <div class="permission-title">
-                                {{ $t("account.settings.roleManager.devicePermission") }}</div>
+                                {{ $t('account.settings.roleManager.devicePermission') }}</div>
                                 <div class="device-permission-tip">
-                                  {{ $t("account.settings.roleManager.devicePermissionTip") }}</div>
+                                  {{ $t('account.settings.roleManager.devicePermissionTip') }}</div>
                                   <div class="device-tree-pane">
                                     <a-tree checkable="" :tree-data="devicePermissionTree" :replaceFields="{title:'text',key:'key',children:'children'}" :selectable="false" v-model="checkedDeviceKeys" @check="handleDeviceCheck">
                                     </a-tree>

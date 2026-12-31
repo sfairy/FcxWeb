@@ -1,70 +1,68 @@
 <template>
 <div class="plugin-manager">
   <a-card>
-    <div slot="title" style="font-size: 16px; font-weight: 600">
+    <div style="font-size: 16px; font-weight: 600" slot="title">
       插件管理
       <span style="font-size: 12px; font-weight: 400; color: #999; margin-left: 12px">
         启用状态下上传新版本会自动热加载（插件动态库常驻，不卸载）</span>
       </div>
       <a-row style="margin-bottom: 12px">
-        <a-col span="24">
+        <a-col :span="24">
           <a-button icon="reload" :loading="loading" @click="loadList">
             刷新</a-button>
-            <a-button type="primary" icon="upload" style="margin-left: 8px" @click="openUpload">
+            <a-button style="margin-left: 8px" type="primary" icon="upload" @click="openUpload">
               上传插件</a-button>
-              <a-button :loading="loading" style="margin-left: 8px" @click="loadList">
+              <a-button style="margin-left: 8px" :loading="loading" @click="loadList">
                 查询状态</a-button>
               </a-col>
             </a-row>
-            <template v-if="0!==list.length||loading">
-            </template>
-            <template v-else>
-              <a-alert message="暂无插件，点击“上传插件”添加动态库" type="info" show-icon="" style="margin-bottom: 12px">
+            <template v-if="!(0!==list.length||loading)">
+              <a-alert style="margin-bottom: 12px" message="暂无插件，点击“上传插件”添加动态库" type="info" show-icon="">
               </a-alert>
             </template>
             <a-table :columns="columns" :dataSource="list" rowKey="id" :pagination="false" :loading="loading" size="middle" :scroll="{x:1180}">
-              <template #status="slotScope">
+              <template #status="slotScope, slotData">
                 <a-tag :color="statusColor(slotData)">
                   {{ statusText(slotData) }}</a-tag>
                 </template>
-                <template #activeFile="slotScope">
+                <template #activeFile="slotScope, slotData">
                   <span :title="slotData.activeFile">
                     {{ baseName(slotData.activeFile) }}</span>
                   </template>
-                  <template #versions="slotScope">
-                    <a-button type="link" size="small" @click="(clickEvent) => (openVersions(slotData))">
-                      {{ " "+(slotData.versions||[]).length+" 个版本 " }}</a-button>
+                  <template #versions="slotScope, slotData">
+                    <a-button type="link" size="small" @click="openVersions(slotData)">
+                      {{ (slotData.versions||[]).length }} 个版本</a-button>
                     </template>
-                    <template #describe="slotScope">
+                    <template #describe="slotScope, slotData">
                       <span :title="slotData.describe">
-                        {{ slotData.describe||"-" }}</span>
+                        {{ slotData.describe||'-' }}</span>
                       </template>
-                      <template #lastError="slotScope">
-                        <span :title="slotData.lastError" style="color: #f5222d">
-                          {{ slotData.lastError||"-" }}</span>
+                      <template #lastError="slotScope, slotData">
+                        <span style="color: #f5222d" :title="slotData.lastError">
+                          {{ slotData.lastError||'-' }}</span>
                         </template>
-                        <template #action="slotScope">
+                        <template #action="slotScope, slotData">
                           <template v-if="slotData.enabled">
-                            <a-popconfirm title="确认停用该插件？停用后不再接收控制通知和周期调用。" okText="确认" cancelText="取消" @confirm="(confirmEvent) => (handleDisable(slotData))">
+                            <a-popconfirm title="确认停用该插件？停用后不再接收控制通知和周期调用。" okText="确认" cancelText="取消" @confirm="handleDisable(slotData)">
                               <a-button type="link" size="small">
                                 停用</a-button>
                               </a-popconfirm>
                             </template>
                             <template v-else>
-                              <a-button type="link" size="small" @click="(clickEvent2) => (handleEnable(slotData))">
+                              <a-button type="link" size="small" @click="handleEnable(slotData)">
                                 启用</a-button>
                               </template>
                               <a-divider type="vertical">
                               </a-divider>
-                              <a-popconfirm title="确认删除该插件？注册表记录将被移除（已加载模块常驻直到进程重启）。" okText="确认" cancelText="取消" @confirm="(confirmEvent2) => (handleDelete(slotData))">
+                              <a-popconfirm title="确认删除该插件？注册表记录将被移除（已加载模块常驻直到进程重启）。" okText="确认" cancelText="取消" @confirm="handleDelete(slotData)">
                                 <a-button type="link" size="small">
                                   删除</a-button>
                                 </a-popconfirm>
                               </template>
                             </a-table>
                           </a-card>
-                          <a-modal :visible="uploadVisible" title="上传插件" width="640" :confirmLoading="uploading" okText="上传" cancelText="取消" @cancel="(cancelEvent) => { uploadVisible=false; }" @ok="submitUpload">
-                            <a-alert message="插件 ID 只允许字母、数字、下划线、连字符（1-64 字符）。可直接上传 .dll / .so，也可上传包含动态库的 .zip 完整包。ISM 不接收运行配置，点名和算法全部写在动态库里；已启用插件上传新版本会立即热加载。" type="info" show-icon="" style="margin-bottom: 12px">
+                          <a-modal :visible="uploadVisible" title="上传插件" :width="640" :confirmLoading="uploading" okText="上传" cancelText="取消" @cancel="(event) => { uploadVisible=false; }" @ok="submitUpload">
+                            <a-alert style="margin-bottom: 12px" message="插件 ID 只允许字母、数字、下划线、连字符（1-64 字符）。可直接上传 .dll / .so，也可上传包含动态库的 .zip 完整包。ISM 不接收运行配置，点名和算法全部写在动态库里；已启用插件上传新版本会立即热加载。" type="info" show-icon="">
                             </a-alert>
                             <a-form :label-col="{span:4}" :wrapper-col="{span:19}">
                               <a-form-item label="插件 ID" required="">
@@ -85,17 +83,17 @@
                                 </a-form-item>
                               </a-form>
                             </a-modal>
-                            <a-modal :visible="versionVisible" title="插件版本" width="780" footer="" @cancel="(cancelEvent2) => { versionVisible=false; }">
+                            <a-modal :visible="versionVisible" title="插件版本" :width="780" :footer="null" @cancel="(event) => { versionVisible=false; }">
                               <a-table :columns="versionColumns" :dataSource="versionRows" rowKey="file" :pagination="false" size="small">
-                                <template #size="slotScope">
-                                  {{ " "+formatSize(slotData.size)+" " }}</template>
-                                  <template #active="slotScope">
+                                <template #size="slotScope, slotData">
+                                  {{ formatSize(slotData.size) }}</template>
+                                  <template #active="slotScope, slotData">
                                     <a-tag :color="slotData.file===activeVersionRecord.activeFile?'green':'default'">
-                                      {{ " "+(slotData.file===activeVersionRecord.activeFile?"当前活动":"历史")+" " }}
+                                      {{ slotData.file===activeVersionRecord.activeFile?'当前活动':'历史' }}
                                     </a-tag>
                                   </template>
-                                  <template #op="slotScope">
-                                    <a-button type="link" size="small" :disabled="slotData.file===activeVersionRecord.activeFile" @click="(clickEvent3) => (enableVersion(slotData))">
+                                  <template #op="slotScope, slotData">
+                                    <a-button type="link" size="small" :disabled="slotData.file===activeVersionRecord.activeFile" @click="enableVersion(slotData)">
                                       启用此版本</a-button>
                                     </template>
                                   </a-table>

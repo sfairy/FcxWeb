@@ -11,6 +11,7 @@ const parser = require(path.resolve(__dirname, '../../frontend/node_modules/@bab
 const traverse = require(path.resolve(__dirname, '../../frontend/node_modules/@babel/traverse')).default;
 const generate = require(path.resolve(__dirname, '../../frontend/node_modules/@babel/generator')).default;
 const t = require(path.resolve(__dirname, '../../frontend/node_modules/@babel/types'));
+const { createRenderConverter: createLosslessConverter } = require('./render_to_template');
 
 const ROOT = path.resolve(__dirname, '../..');
 const DEOBF = path.join(ROOT, 'frontend/analysis/deobf');
@@ -733,7 +734,7 @@ function main() {
         }
       }
       let optionsVar = null, optionsNode = null, renderFn = null, compName = null;
-      let chosenWrapperVar = null, chosenExportKey = null, wrapperNameMap = {};
+      let chosenWrapperVar = null, chosenExportKey = null, wrapperNameMap = {}, staticFnsByVar = {};
       if (Object.keys(optionsByVar).length) {
         // resolve alias chain
         const aliasTarget = (name) => { let cur = name, seen = new Set(); while (aliasOf[cur] && !seen.has(cur)) { seen.add(cur); cur = aliasOf[cur]; } return cur; };
@@ -752,7 +753,12 @@ function main() {
               const renderCode = generate(expr.arguments[1], { comments: false }).code;
               const looksLikeRender = /\b_c\b|\$createElement|\._c\b|\._v\b/.test(renderCode);
               if (optionsByVar[target] && looksLikeRender) {
-                wrapperByVar[d.id.name] = { target, renderFn: expr.arguments[1], argVar: expr.arguments[0].name, varName: d.id.name };
+                const staticArg = expr.arguments[2];
+                const staticRenderFns = staticArg && staticArg.type === 'ArrayExpression'
+                  ? staticArg.elements.filter((e) => e && e.type === 'FunctionExpression')
+                  : [];
+                wrapperByVar[d.id.name] = { target, renderFn: expr.arguments[1], staticRenderFns, argVar: expr.arguments[0].name, varName: d.id.name };
+                staticFnsByVar[d.id.name] = staticRenderFns;
                 wrapperNameMap[d.id.name] = optionsByVar[target].name || ('Module_' + mid);
               }
             }
@@ -833,7 +839,7 @@ function main() {
         }
       }
       if (optionsVar && renderFn) {
-        comp = { chunk: cid, file: chunk.file, moduleId: mid, module: mod, optionsVar, optionsNode, renderFn, name: compName, wrapperVar: chosenWrapperVar, defaultExportKey: chosenExportKey };
+        comp = { chunk: cid, file: chunk.file, moduleId: mid, module: mod, optionsVar, optionsNode, renderFn, staticRenderFns: (chosenWrapperVar && staticFnsByVar[chosenWrapperVar]) || [], name: compName, wrapperVar: chosenWrapperVar, defaultExportKey: chosenExportKey };
         components.push(comp);
       }
       modMeta[mid] = { cid, mod, exportsInfo, apiInfo, comp, wrapperNameMap };
@@ -908,8 +914,6 @@ function main() {
   const failed = [];
   for (const c of components) {
     try {
-      const conv = createRenderConverter(c.renderFn);
-      let template = conv.convertRoot();
       // local component tag placeholders: if template tag uses v_123 identifier, map to component name from moduleVars
       const moduleVars = collectModuleVars(c.module.node);
       const interopVars = collectInteropVars(c.module.node);
@@ -929,7 +933,15 @@ function main() {
       for (const [wn, nm] of Object.entries(selfWrapperNames)) {
         if (!localCompMap[wn]) localCompMap[wn] = nm;
       }
-      for (const [v, nm] of Object.entries(localCompMap)) template = template.replace(new RegExp('<' + v + '(?=[\\s/>])', 'g'), '<' + nm);
+      const conv = createLosslessConverter(c.renderFn, {
+        staticRenderFns: c.staticRenderFns || [],
+        tagResolver: (name) => {
+          if (localCompMap[name]) return localCompMap[name];
+          if (/^v_\d+$/.test(name)) return name;
+          return name;
+        },
+      });
+      let template = conv.convertRoot();
       template = template.replace(new RegExp('</' + Object.keys(localCompMap).join('>|</') + '>', 'g'), (m) => m); // noop
 
       // build script

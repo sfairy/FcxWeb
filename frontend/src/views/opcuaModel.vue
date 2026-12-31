@@ -1,84 +1,78 @@
 <template>
 <a-card>
   <a-space class="operator">
-    <a-button type="primary" icon="plus" @click="(clickEvent) => (opcuaAdd())">
-      {{ $t("dataModel.newModel") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent2) => (refresh())">
-        {{ $t("dataModel.refModel") }}</a-button>
+    <a-button type="primary" icon="plus" @click="opcuaAdd()">
+      {{ $t('dataModel.newModel') }}</a-button>
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
+        {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
+      <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="modelName" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(vforEvent, vforEvent2) in columns">
-            <template>
-              <span :key="vforEvent2">
-                {{ $t(vforEvent.slotName) }}</span>
+          <template v-for="(item, index) in columns">
+            <template :slot="item.slotName">
+              <span :key="index">
+                {{ $t(item.slotName) }}</span>
               </template>
             </template>
             <template #OPCUAConnectType="slotScope">
               <div>
-                <template v-if="1==slotScope.text">
+                <template v-if="1==slotScope">
                   <span>
-                    {{ " "+$t("dataModel.opcuaModel.connectionTcp") }}</span>
+                    {{ $t('dataModel.opcuaModel.connectionTcp') }}</span>
                   </template>
                   <template v-else>
-                    <template v-if="2==slotScope.text">
+                    <template v-if="2==slotScope">
                       <span>
-                        {{ " "+$t("dataModel.opcuaModel.connectionHttps") }}</span>
-                      </template>
-                      <template v-else>
+                        {{ $t('dataModel.opcuaModel.connectionHttps') }}</span>
                       </template>
                     </template>
                   </div>
                 </template>
                 <template #OPCUAAuthModes="slotScope">
                   <div>
-                    <template v-if="1==slotScope.text">
+                    <template v-if="1==slotScope">
                       <span>
-                        {{ " "+$t("dataModel.opcuaModel.AuthenticationAnonymous") }}</span>
+                        {{ $t('dataModel.opcuaModel.AuthenticationAnonymous') }}</span>
                       </template>
                       <template v-else>
-                        <template v-if="2==slotScope.text">
+                        <template v-if="2==slotScope">
                           <span>
-                            {{ " "+$t("dataModel.opcuaModel.AuthenticationUserPassword") }}
-                          </span>
-                        </template>
-                        <template v-else>
-                          <template v-if="3==slotScope.text">
-                            <span>
-                              {{ " "+$t("dataModel.opcuaModel.AuthenticationCertificate") }}
-                            </span>
+                            {{ $t('dataModel.opcuaModel.AuthenticationUserPassword') }}</span>
                           </template>
                           <template v-else>
+                            <template v-if="3==slotScope">
+                              <span>
+                                {{ $t('dataModel.opcuaModel.AuthenticationCertificate') }}</span>
+                              </template>
+                            </template>
                           </template>
-                        </template>
+                        </div>
                       </template>
-                    </div>
-                  </template>
-                  <template #action="slotScope">
-                    <div>
-                      <router-link :to="'/DeviceModel/OpcuaDetail/'.concat(slotData.key)" style="color: #13C2C2">
-                        <a-icon type="edit">
-                        </a-icon>
-                        {{ $t("dataModel.modelDetail") }}</router-link>
-                        |
-                        <router-link :to="'/DeviceModel/OpcuaNodeid/'.concat(slotData.key)" style="color: darkorange">
-                          <a-icon type="unordered-list">
-                          </a-icon>
-                          {{ $t("dataModel.opcuaModel.NodeIDConfig") }}</router-link>
-                          |
-                          <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData.key))">
-                            <a-icon slot="icon" type="question-circle-o" style="color: red">
+                      <template #action="slotScope, slotData">
+                        <div>
+                          <router-link style="color: #13C2C2" :to="'/DeviceModel/OpcuaDetail/'.concat(slotData.key)">
+                            <a-icon type="edit">
                             </a-icon>
-                            <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
-                            </a-icon>
-                            <a style="color: #eb2f96">
-                              {{ $t("dataModel.delete") }}</a>
-                            </a-popconfirm>
-                          </div>
-                        </template>
-                      </a-table>
-                    </a-spin>
-                  </a-card>
+                            {{ $t('dataModel.modelDetail') }}</router-link>
+                            |
+                            <router-link style="color: darkorange" :to="'/DeviceModel/OpcuaNodeid/'.concat(slotData.key)">
+                              <a-icon type="unordered-list">
+                              </a-icon>
+                              {{ $t('dataModel.opcuaModel.NodeIDConfig') }}</router-link>
+                              |
+                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.key)">
+                                <a-icon style="color: red" type="question-circle-o" slot="icon">
+                                </a-icon>
+                                <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
+                                </a-icon>
+                                <a style="color: #eb2f96">
+                                  {{ $t('dataModel.delete') }}</a>
+                                </a-popconfirm>
+                              </div>
+                            </template>
+                          </a-table>
+                        </a-spin>
+                      </a-card>
 </template>
 
 <script>import * as opcuaApi from "@/api/services/opcuaApi.js";

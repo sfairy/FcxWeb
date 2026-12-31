@@ -1,66 +1,66 @@
 <template>
 <div :id="id" ref="videoDiv">
   <a-layout>
-    <template v-if="fullScreen">
-    </template>
-    <template v-else>
+    <template v-if="!(fullScreen)">
       <a-card>
         <a-radio-group default-value="horizontal" @change="chargeVideoShow">
           <a-radio-button value="single">
-            {{ " "+$t("VideoManager.single")+" " }}</a-radio-button>
+            {{ $t('VideoManager.single') }}</a-radio-button>
             <a-radio-button value="four">
-              {{ " "+$t("VideoManager.four")+" " }}</a-radio-button>
+              {{ $t('VideoManager.four') }}</a-radio-button>
               <a-radio-button value="nine">
-                {{ " "+$t("VideoManager.nine")+" " }}</a-radio-button>
+                {{ $t('VideoManager.nine') }}</a-radio-button>
                 <a-radio-button value="sixth">
-                  {{ " "+$t("VideoManager.sixth")+" " }}</a-radio-button>
+                  {{ $t('VideoManager.sixth') }}</a-radio-button>
                   <a-radio-button value="full" @click="toggleScreen">
-                    <a-icon :type="fullScreen?'fullscreen-exit':'fullscreen'" class="action">
+                    <a-icon class="action" :type="fullScreen?'fullscreen-exit':'fullscreen'">
                     </a-icon>
                     <template v-if="fullScreen">
                       <span>
-                        {{ $t("VideoManager.ExitFull") }}</span>
+                        {{ $t('VideoManager.ExitFull') }}</span>
                       </template>
-                      <template v-else>
-                      </template>
-                      <template v-if="fullScreen">
-                      </template>
-                      <template v-else>
+                      <template v-if="!(fullScreen)">
                         <span>
-                          {{ $t("VideoManager.full") }}</span>
+                          {{ $t('VideoManager.full') }}</span>
                         </template>
                       </a-radio-button>
                     </a-radio-group>
                   </a-card>
                 </template>
                 <a-layout-content style="margin: 0 0px">
-                  <a-card id="viewCard" style="padding: 0px">
+                  <a-card style="padding: 0px" id="viewCard">
                     <a-list :grid="gridShow" :data-source="videoPlayerList">
-                      <template #renderItem="slotScope">
+                      <template #renderItem="slotScope, slotData">
                         <a-list-item>
-                          <a-card :style="videoStyle" class="video-cell-card">
-                            <LivePlayer :key="slotData+'-'+(slotScope.url||'empty')" :custom-buttons="$t('VideoManager.Intercom')" :video-url="slotScope.url" :video-title="slotScope.Name" :alt="VideoTitle+$t('configComponent.video.VideoOfflineTips')" aspect="fullscreen" fluent="" autoplay="" live="" stretch="">
-                              <template v-if="slotScope.uuid&&slotScope.analysisWidth&&slotScope.analysisHeight">
-                                <svg :viewBox="'0 0 '+slotScope.analysisWidth+' '+slotScope.analysisHeight" preserveAspectRatio="none" aria-hidden="true" class="detection-overlay">
-                                </svg>
-                              </template>
-                              <template v-else>
-                              </template>
-                            </LivePlayer>
-                            <div class="video-close" style="display: none">
-                              {{ $t("VideoManager.Close") }}</div>
-                              <div class="video-close channel-selector" @click="(clickEvent) => (showSystemVideoModel(slotData))">
-                                {{ $t("VideoManager.SelectChannel") }}</div>
-                              </a-card>
-                            </a-list-item>
-                          </template>
-                        </a-list>
-                      </a-card>
-                    </a-layout-content>
-                    <system-video-model :networkVideo="videoComponentData" ref="systemVideoModel" @onSelectVideo="onSelectVideo">
-                    </system-video-model>
-                  </a-layout>
-                </div>
+                          <a-card class="video-cell-card" :style="videoStyle">
+                            <LivePlayer :custom-buttons="$t('VideoManager.Intercom')" :video-url="slotScope.url" :video-title="slotScope.Name" :alt="VideoTitle+$t('configComponent.video.VideoOfflineTips')" aspect="fullscreen" fluent="" autoplay="" live="" stretch="" :key="slotData+'-'+(slotScope.url||'empty')">
+                              <template v-if="slotScope.uuid&amp;&amp;slotScope.analysisWidth&amp;&amp;slotScope.analysisHeight">
+                                <svg class="detection-overlay" :viewBox="'0 0 '+slotScope.analysisWidth+' '+slotScope.analysisHeight" preserveAspectRatio="none" aria-hidden="true">
+                                  <template v-for="(item, index) in slotScope.detections">
+                                    <g :key="item.modelName+'-'+item.classId+'-'+index">
+                                      <rect class="detection-box" :x="item.x1" :y="item.y1" :width="Math.max(0,item.x2-item.x1)" :height="Math.max(0,item.y2-item.y1)">
+                                      </rect>
+                                      <text class="detection-label" :x="item.x1" :y="Math.max(14,item.y1-4)">
+                                        {{ detectionLabel(item) }}</text>
+                                      </g>
+                                    </template>
+                                  </svg>
+                                </template>
+                              </LivePlayer>
+                              <div class="video-close" style="display: none">
+                                {{ $t('VideoManager.Close') }}</div>
+                                <div class="video-close channel-selector" @click="showSystemVideoModel(slotData)">
+                                  {{ $t('VideoManager.SelectChannel') }}</div>
+                                </a-card>
+                              </a-list-item>
+                            </template>
+                          </a-list>
+                        </a-card>
+                      </a-layout-content>
+                      <system-video-model :networkVideo="videoComponentData" ref="systemVideoModel" @onSelectVideo="onSelectVideo">
+                      </system-video-model>
+                    </a-layout>
+                  </div>
 </template>
 
 <script>import { interopDefault } from "@/utils/runtime.js";

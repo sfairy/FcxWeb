@@ -1,21 +1,21 @@
 <template>
 <div class="display-model-page">
-  <a-card :loading="loading" :bordered="false" :title="$t('displayModel.DisplayList')" class="project-list display-model-list-card">
+  <a-card class="project-list display-model-list-card" :loading="loading" :bordered="false" :title="$t('displayModel.DisplayList')">
     <a slot="extra">
-      <a-button type="primary" icon="plus" v-auth="`add`" @click="(clickEvent) => { visible=true,isEditStatus=0; }">
-        {{ " "+$t("displayModel.AddModel")+" " }}</a-button>
+      <a-button type="primary" icon="plus" v-auth:role="'add'" @click="(event) => { visible=true,isEditStatus=0; }">
+        {{ $t('displayModel.AddModel') }}</a-button>
       </a>
       <a-list :grid="{gutter:16,column:3}" :dataSource="modelList" :pagination="pagination">
-        <template #renderItem="slotScope">
+        <template #renderItem="slotScope, slotData">
           <a-list-item>
-            <a-card id="displayCard" hoverable="" class="display-model-card">
+            <a-card class="display-model-card" id="displayCard" hoverable="">
               <a-card-meta :title="slotScope.name" :description="slotScope.description">
               </a-card-meta>
               <template #cover>
                 <vue-hover-mask>
-                  <img :src="''==slotScope.DisplayImage?'/static/images/appDefaultCover.svg':slotScope.DisplayImage" class="display-model-cover"/>
+                  <img class="display-model-cover" :src="''==slotScope.DisplayImage?'/static/images/appDefaultCover.svg':slotScope.DisplayImage"/>
                   <template #action>
-                    <div class="display-model-upload-mask" @click="(clickEvent2) => (updateImageIndex(slotData))">
+                    <div class="display-model-upload-mask" @click="updateImageIndex(slotData)">
                       <a-upload progress="line" name="file" :multiple="true" :action="uploadDisPlayUrl+'/'+slotScope.uuid" :showUploadList="false" :beforeUpload="beforeUpload" @change="afterUpload">
                         <a-row>
                           <span class="display-model-upload-icon">
@@ -25,7 +25,7 @@
                         </a-row>
                         <a-row>
                           <span class="display-model-upload-text">
-                            {{ $t("displayModel.UploadImage") }}</span>
+                            {{ $t('displayModel.UploadImage') }}</span>
                           </a-row>
                         </a-upload>
                       </div>
@@ -33,51 +33,51 @@
                   </vue-hover-mask>
                 </template>
                 <template #actions>
-                  <router-link :to="'/DisPlayEditor/'.concat(slotScope.uuid)" target="_blank" v-auth="`edit`" class="display-model-action">
+                  <router-link class="display-model-action" :to="'/DisPlayEditor/'.concat(slotScope.uuid)" target="_blank" v-auth:role="'edit'">
                     <a-icon type="form">
                     </a-icon>
-                    {{ " "+$t("displayModel.ModelDesign") }}</router-link>
-                    <router-link :to="'/AppRun/'.concat(slotScope.uuid)" target="_blank" class="display-model-action">
+                    {{ $t('displayModel.ModelDesign') }}</router-link>
+                    <router-link class="display-model-action" :to="'/AppRun/'.concat(slotScope.uuid)" target="_blank">
                       <a-icon type="play-circle">
                       </a-icon>
-                      {{ " "+$t("displayModel.modelRun") }}</router-link>
+                      {{ $t('displayModel.modelRun') }}</router-link>
                       <a-dropdown>
-                        <a class="ant-dropdown-link display-model-action display-model-action-muted" @click="(clickEvent3) => { clickEvent3.preventDefault(); }">
-                          {{ " "+$t("displayModel.More")+" " }}
+                        <a class="ant-dropdown-link display-model-action display-model-action-muted" @click="(event) => { event.preventDefault(); }">
+                          {{ $t('displayModel.More') }}
                           <a-icon type="down">
                           </a-icon>
                         </a>
                         <template #overlay>
                           <a-menu>
                             <a-menu-item>
-                              <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(clickEvent4) => (ShowModelUser(slotScope.uuid))">
-                                <icon-font type="icon-authority" style="color: #565c64; font-size: 15px">
+                              <a style="color: #565c64; font-size: 13px" v-auth:role="'edit'" @click="ShowModelUser(slotScope.uuid)">
+                                <icon-font style="color: #565c64; font-size: 15px" type="icon-authority">
                                 </icon-font>
-                                {{ " "+$t("displayModel.Auth") }}</a>
+                                {{ $t('displayModel.Auth') }}</a>
                               </a-menu-item>
                               <a-menu-item>
-                                <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(clickEvent5) => (copyFn('/#/AppRun/'.concat(slotScope.uuid)))">
+                                <a style="color: #565c64; font-size: 13px" v-auth:role="'edit'" @click="copyFn('/#/AppRun/'.concat(slotScope.uuid))">
                                   <a-icon type="share-alt">
                                   </a-icon>
-                                  {{ " "+$t("displayModel.ModelShare") }}</a>
+                                  {{ $t('displayModel.ModelShare') }}</a>
                                 </a-menu-item>
                                 <a-menu-item>
-                                  <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(clickEvent6) => (openRuntimeDownloadModal(slotScope))">
+                                  <a style="color: #565c64; font-size: 13px" v-auth:role="'edit'" @click="openRuntimeDownloadModal(slotScope)">
                                     <a-icon type="download">
                                     </a-icon>
                                     下载</a>
                                   </a-menu-item>
                                   <a-menu-item>
-                                    <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(clickEvent7) => (showEditModel(slotScope,slotData))">
+                                    <a style="color: #565c64; font-size: 13px" v-auth:role="'edit'" @click="showEditModel(slotScope,slotData)">
                                       <a-icon type="edit">
                                       </a-icon>
-                                      {{ " "+$t("displayModel.ModelEdit") }}</a>
+                                      {{ $t('displayModel.ModelEdit') }}</a>
                                     </a-menu-item>
                                     <a-menu-item>
-                                      <a v-auth="`delete`" style="color: #565c64; font-size: 13px" @click="(clickEvent8) => (delModel(slotScope.uuid,slotData))">
+                                      <a style="color: #565c64; font-size: 13px" v-auth:role="'delete'" @click="delModel(slotScope.uuid,slotData)">
                                         <a-icon type="delete">
                                         </a-icon>
-                                        {{ " "+$t("displayModel.ModelDelete") }}</a>
+                                        {{ $t('displayModel.ModelDelete') }}</a>
                                       </a-menu-item>
                                     </a-menu>
                                   </template>
@@ -89,11 +89,11 @@
                       </a-list>
                     </a-card>
                     <a-modal :title="$t('displayModel.AddModel')" v-model="visible">
-                      <template>
-                        <a-button type="primary" v-auth="0===isEditStatus?'add':'edit'" @click="doWhat">
-                          {{ " "+$t("displayModel.ModelSure")+" " }}</a-button>
+                      <template slot="footer">
+                        <a-button type="primary" v-auth:role="0===isEditStatus?'add':'edit'" @click="doWhat">
+                          {{ $t('displayModel.ModelSure') }}</a-button>
                           <a-button @click="handleCancel">
-                            {{ " "+$t("displayModel.ModelCancel")+" " }}</a-button>
+                            {{ $t('displayModel.ModelCancel') }}</a-button>
                           </template>
                           <a-form :form="AddModelForm" :label-col="{span:3}" :wrapper-col="{span:18}">
                             <a-form-item :label="$t('displayModel.ModelName')">
@@ -104,14 +104,14 @@
                               <a-textarea v-decorator="['description',{rules:[{required:true,message:$t('displayModel.ModelDescription')}]}]">
                               </a-textarea>
                             </a-form-item>
-                            <a-form-item :label="$t('displayModel.ModelDescription')" style="display: none">
+                            <a-form-item style="display: none" :label="$t('displayModel.ModelDescription')">
                               <a-input v-decorator="['uuid',{rules:[{required:false}]}]">
                               </a-input>
                             </a-form-item>
                           </a-form>
                         </a-modal>
-                        <a-modal footer="" width="620" wrapClassName="display-auth-transfer-modal" :title="$t('displayModel.AuthManage')" :bodyStyle="{height:'450px'}" v-model="addAuthVisible">
-                          <a-transfer :listStyle="{height:'400px',width:'220px'}" :titles="[$t('displayModel.UserList'),$t('displayModel.AuthUserList')]" :data-source="UserList" show-search="" :filter-option="filterOption" :target-keys="targetKeys" :render="function(renderEvent){return renderEvent.title;}" @change="handleChange" @search="handleSearch">
+                        <a-modal :footer="null" :width="620" wrapClassName="display-auth-transfer-modal" :title="$t('displayModel.AuthManage')" :bodyStyle="{height:'450px'}" v-model="addAuthVisible">
+                          <a-transfer :listStyle="{height:'400px',width:'220px'}" :titles="[$t('displayModel.UserList'),$t('displayModel.AuthUserList')]" :data-source="UserList" show-search="" :filter-option="filterOption" :target-keys="targetKeys" :render="function(value){return value.title;}" @change="handleChange" @search="handleSearch">
                           </a-transfer>
                         </a-modal>
                         <a-modal title="下载到LVGL运行时" :confirm-loading="runtimeDownloading" ok-text="下载/升级" cancel-text="取消" width="720px" v-model="runtimeDownloadVisible" @ok="downloadRuntimeApp">

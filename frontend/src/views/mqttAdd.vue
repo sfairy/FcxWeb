@@ -1,8 +1,8 @@
 <template>
-<a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
+<a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
   <a-card :body-style="{padding:'24px 32px'}" :bordered="false">
     <a-form :form="form" @submit="onSubmit">
-      <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
+      <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
       </a-alert>
       <a-form-item :label="$t('dataModel.modelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
         <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,message:$t('dataModel.modelName'),whitespace:true}]}]">
@@ -14,21 +14,29 @@
       </a-form-item>
       <a-form-item :label="$t('device.deviceConfigurationModelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
         <a-select v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
-        </a-select>
-      </a-form-item>
-      <a-form-item :label="$t('device.deviceConfigurationPageName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
-        </a-select>
-      </a-form-item>
-      <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
-        <a-button type="primary" htmlType="submit">
-          {{ $t("dataModel.add") }}</a-button>
-          <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
-            {{ $t("dataModel.back") }}</a-button>
+          <template v-for="(item, index) in configurationModel">
+            <a-select-option :value="item.uuid" :key="index">
+              {{ item.name }}</a-select-option>
+            </template>
+          </a-select>
+        </a-form-item>
+        <a-form-item :label="$t('device.deviceConfigurationPageName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+          <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
+            <template v-for="(item, index) in displayPageList">
+              <a-select-option :value="item.value" :key="index">
+                {{ item.label }}</a-select-option>
+              </template>
+            </a-select>
           </a-form-item>
-        </a-form>
-      </a-card>
-    </a-spin>
+          <a-form-item style="margin-top: 24px" :wrapperCol="{span:10,offset:7}">
+            <a-button type="primary" htmlType="submit">
+              {{ $t('dataModel.add') }}</a-button>
+              <a-button style="margin-left: 8px" @click="onBlackCLK()">
+                {{ $t('dataModel.back') }}</a-button>
+              </a-form-item>
+            </a-form>
+          </a-card>
+        </a-spin>
 </template>
 
 <script>import * as mqttApi from "@/api/services/mqttApi.js";

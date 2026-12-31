@@ -2,31 +2,31 @@
 <a-card>
   <a-space class="operator">
     <a-button type="primary" icon="safety" @click="TokenAdd">
-      {{ $t("dataModel.newModel") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent) => (refresh())">
-        {{ $t("dataModel.refModel") }}</a-button>
+      {{ $t('dataModel.newModel') }}</a-button>
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
+        {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')" style="padding: 1px">
+      <a-spin style="padding: 1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
         <a-table rowKey="ID" :pagination="pagination" :columns="columns" :data-source="TokenList">
-          <template v-for="(vforEvent, vforEvent2) in columns">
-            <template>
-              <span :key="vforEvent2">
-                {{ $t(vforEvent.slotName) }}</span>
+          <template v-for="(item, index) in columns">
+            <template :slot="item.slotName">
+              <span :key="index">
+                {{ $t(item.slotName) }}</span>
               </template>
             </template>
             <template #CreatedAt="slotScope">
               <div>
-                {{ " "+formatDate(slotScope)+" " }}</div>
+                {{ slotScope | formatDate }}</div>
               </template>
-              <template #action="slotScope">
+              <template #action="slotScope, slotData">
                 <div>
-                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (TokenDel(slotData))">
-                    <a-icon slot="icon" type="question-circle-o" style="color: red">
+                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="TokenDel(slotData)">
+                    <a-icon style="color: red" type="question-circle-o" slot="icon">
                     </a-icon>
                     <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
                     </a-icon>
                     <a style="color: #eb2f96">
-                      {{ $t("dataModel.delete") }}</a>
+                      {{ $t('dataModel.delete') }}</a>
                     </a-popconfirm>
                   </div>
                 </template>

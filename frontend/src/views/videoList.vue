@@ -1,55 +1,51 @@
 <template>
 <a-card class="video-manager-card">
   <div class="video-toolbar">
-    <a-button type="primary" icon="plus" @click="(clickEvent) => { addVisible=true; }">
-      {{ " "+$t("configComponent.video.AddVideo")+" " }}</a-button>
-      <a-button type="default" icon="video-camera" @click="(clickEvent2) => (openLocalCameraModal())">
-        {{ " "+$t("configComponent.video.AddLocalCamera")+" " }}</a-button>
-        <a-button :disabled="messageShowLoad" type="default" icon="reload" @click="(clickEvent3) => (getSystemVideoList())">
-          {{ " "+$t("configComponent.video.VideoRefresh")+" " }}</a-button>
+    <a-button type="primary" icon="plus" @click="(event) => { addVisible=true; }">
+      {{ $t('configComponent.video.AddVideo') }}</a-button>
+      <a-button type="default" icon="video-camera" @click="openLocalCameraModal()">
+        {{ $t('configComponent.video.AddLocalCamera') }}</a-button>
+        <a-button :disabled="messageShowLoad" type="default" icon="reload" @click="getSystemVideoList()">
+          {{ $t('configComponent.video.VideoRefresh') }}</a-button>
         </div>
         <div class="video-table-wrap">
-          <a-table rowKey="Name" :pagination="pagination" :columns="columns" :data-source="videoList" class="video-table">
-            <template v-for="(vforEvent, vforEvent2) in columns">
-              <template>
-                <span :key="vforEvent2">
-                  {{ $t(vforEvent.slotName) }}</span>
+          <a-table class="video-table" rowKey="Name" :pagination="pagination" :columns="columns" :data-source="videoList">
+            <template v-for="(item, index) in columns">
+              <template :slot="item.slotName">
+                <span :key="index">
+                  {{ $t(item.slotName) }}</span>
                 </template>
               </template>
-              <template #Name="slotScope">
+              <template #Name="slotScope, slotData">
                 <span>
                   <span>
                     {{ slotData.Name }}</span>
                     <template v-if="slotData.isLocalCamera">
-                      <a-tag color="blue" style="margin-left: 4px">
-                        {{ " "+$t("configComponent.video.LocalCameraTag")+" " }}</a-tag>
-                      </template>
-                      <template v-else>
+                      <a-tag style="margin-left: 4px" color="blue">
+                        {{ $t('configComponent.video.LocalCameraTag') }}</a-tag>
                       </template>
                     </span>
                   </template>
                   <template #Status="slotScope">
                     <span>
-                      <template v-if="1==slotScope.text">
+                      <template v-if="1==slotScope">
                         <a-tag color="green">
-                          {{ $t("configComponent.video.VideoOnline") }}</a-tag>
+                          {{ $t('configComponent.video.VideoOnline') }}</a-tag>
                         </template>
                         <template v-else>
                           <a-tag color="red">
-                            {{ $t("configComponent.video.VideoOffline") }}</a-tag>
+                            {{ $t('configComponent.video.VideoOffline') }}</a-tag>
                           </template>
                         </span>
                       </template>
-                      <template #GBCode="slotScope">
+                      <template #GBCode="slotScope, slotData">
                         <span>
                           <template v-if="slotData.GBCode">
                             <span>
                               {{ slotData.GBCode }}</span>
                               <template v-if="1===slotData.GBEnable">
-                                <a-tag color="blue" style="margin-left: 4px">
-                                  {{ slotData.GBCodec||"h264" }}</a-tag>
-                                </template>
-                                <template v-else>
+                                <a-tag style="margin-left: 4px" color="blue">
+                                  {{ slotData.GBCodec||'h264' }}</a-tag>
                                 </template>
                               </template>
                               <template v-else>
@@ -58,263 +54,271 @@
                                 </template>
                               </span>
                             </template>
-                            <template #Models="slotScope">
+                            <template #Models="slotScope, slotData">
                               <div class="channel-model-cell">
-                                <template v-if="slotData.AnalysisModels&&slotData.AnalysisModels.length">
+                                <template v-if="slotData.AnalysisModels&amp;&amp;slotData.AnalysisModels.length">
                                   <div class="model-display">
                                     <div class="model-display-list">
+                                      <template v-for="item in slotData.AnalysisModels">
+                                        <a-tag color="cyan" :key="item">
+                                          {{ item }}</a-tag>
+                                        </template>
+                                      </div>
                                     </div>
+                                  </template>
+                                  <template v-else>
+                                    <span class="model-display-empty">
+                                      {{ $t('VideoAI.emptySelection') }}</span>
+                                    </template>
                                   </div>
                                 </template>
-                                <template v-else>
-                                  <span class="model-display-empty">
-                                    {{ $t("VideoAI.emptySelection") }}</span>
-                                  </template>
-                                </div>
-                              </template>
-                              <template #Opt="slotScope">
-                                <div class="video-actions">
-                                  <a-button type="link" size="small" icon="edit" @click="(clickEvent4) => (goToEdit(slotData))">
-                                    {{ " "+$t("monitor.nodeEdit")+" " }}</a-button>
-                                    <template v-if="slotData.IsRecord">
-                                      <a-popconfirm :title="$t('configComponent.video.StopRecordConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(confirmEvent) => (setVideoRecord(slotData,2))">
-                                        <a-icon slot="icon" type="question-circle-o" style="color: red">
-                                        </a-icon>
-                                        <a-button type="link" size="small" icon="pause" class="warning-action">
-                                          {{ " "+$t("configComponent.video.StopRecord")+" " }}</a-button>
-                                        </a-popconfirm>
-                                      </template>
-                                      <template v-else>
-                                        <a-button type="link" size="small" icon="video-camera" class="success-action" @click="(clickEvent5) => (setVideoRecord(slotData,1))">
-                                          {{ " "+$t("configComponent.video.StartRecord")+" " }}</a-button>
-                                        </template>
-                                        <a-popconfirm :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(confirmEvent2) => (delVideo(slotData.uuid))">
-                                          <a-icon slot="icon" type="question-circle-o" style="color: red">
+                                <template #Opt="slotScope, slotData">
+                                  <div class="video-actions">
+                                    <a-button type="link" size="small" icon="edit" @click="goToEdit(slotData)">
+                                      {{ $t('monitor.nodeEdit') }}</a-button>
+                                      <template v-if="slotData.IsRecord">
+                                        <a-popconfirm :title="$t('configComponent.video.StopRecordConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="setVideoRecord(slotData,2)">
+                                          <a-icon style="color: red" type="question-circle-o" slot="icon">
                                           </a-icon>
-                                          <a-button type="link" size="small" icon="delete" class="danger-action">
-                                            {{ " "+$t("configComponent.video.DelVideo")+" " }}</a-button>
+                                          <a-button class="warning-action" type="link" size="small" icon="pause">
+                                            {{ $t('configComponent.video.StopRecord') }}</a-button>
                                           </a-popconfirm>
-                                          <template v-if="slotData.isUsed">
+                                        </template>
+                                        <template v-else>
+                                          <a-button class="success-action" type="link" size="small" icon="video-camera" @click="setVideoRecord(slotData,1)">
+                                            {{ $t('configComponent.video.StartRecord') }}</a-button>
                                           </template>
-                                          <template v-else>
-                                            <a-popconfirm :title="$t('monitor.NotUseTips')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(confirmEvent3) => (StopOrStartVideo(1,slotData.uuid))">
-                                              <a-button type="link" size="small" icon="stop" class="warning-action">
-                                                {{ " "+$t("monitor.NotUse")+" " }}</a-button>
-                                              </a-popconfirm>
+                                          <a-popconfirm :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="delVideo(slotData.uuid)">
+                                            <a-icon style="color: red" type="question-circle-o" slot="icon">
+                                            </a-icon>
+                                            <a-button class="danger-action" type="link" size="small" icon="delete">
+                                              {{ $t('configComponent.video.DelVideo') }}</a-button>
+                                            </a-popconfirm>
+                                            <template v-if="!(slotData.isUsed)">
+                                              <a-popconfirm :title="$t('monitor.NotUseTips')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="StopOrStartVideo(1,slotData.uuid)">
+                                                <a-button class="warning-action" type="link" size="small" icon="stop">
+                                                  {{ $t('monitor.NotUse') }}</a-button>
+                                                </a-popconfirm>
+                                              </template>
+                                              <template v-if="slotData.isUsed">
+                                                <a-button class="success-action" type="link" size="small" icon="play-circle" @click="StopOrStartVideo(0,slotData.uuid)">
+                                                  {{ $t('monitor.HadUse') }}</a-button>
+                                                </template>
+                                              </div>
                                             </template>
-                                            <template v-if="slotData.isUsed">
-                                              <a-button type="link" size="small" icon="play-circle" class="success-action" @click="(clickEvent6) => (StopOrStartVideo(0,slotData.uuid))">
-                                                {{ " "+$t("monitor.HadUse")+" " }}</a-button>
-                                              </template>
-                                              <template v-else>
-                                              </template>
-                                            </div>
-                                          </template>
-                                        </a-table>
-                                      </div>
-                                      <a-modal :title="$t('configComponent.video.AddVideo')" v-model="addVisible" @ok="AddVideoAction">
-                                        <a-form :form="AddForm" :label-col="{span:7}" :wrapper-col="{span:12}">
-                                          <a-form-item :label="$t('configComponent.video.TableVideoName')">
-                                            <a-input v-decorator="['name',{rules:[{required:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                          <a-form-item :label="$t('configComponent.video.TableVideoIP')">
-                                            <a-input v-decorator="['ip',{rules:[{required:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                          <a-form-item :label="$t('configComponent.video.TableVideoPort')">
-                                            <a-input v-decorator="['port',{rules:[{required:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                          <a-form-item :label="$t('configComponent.video.RtspUrl')">
-                                            <a-input v-decorator="['RtspUrl',{rules:[{required:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                          <a-form-item :label="$t('configComponent.video.TableVideoUser')">
-                                            <a-input v-decorator="['user',{rules:[{required:false}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                          <a-form-item :label="$t('configComponent.video.TableVideoPassword')">
-                                            <a-input type="password" v-decorator="['password',{rules:[{required:false}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                          <a-form-item :label="$t('configComponent.video.IsRecord')">
-                                            <a-checkbox v-decorator="['IsRecord',{rules:[{required:false}]}]">
-                                            </a-checkbox>
-                                          </a-form-item>
-                                          <a-form-item :label="$t('configComponent.video.RecordInter')">
-                                            <a-input v-decorator="['RecordInter',{rules:[{required:false}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                          <a-form-item :label="$t('configComponent.video.GBEnable')">
-                                            <a-checkbox v-decorator="['GBEnable',{valuePropName:'checked',rules:[{required:false}]}]" @change="(changeEvent) => (onGBEnableChange(changeEvent,'add'))">
-                                            </a-checkbox>
-                                          </a-form-item>
-                                          <a-form-item :label="$t('configComponent.video.GBCode')">
-                                            <a-input placeholder="20位国标通道编码" v-decorator="['GBCode',{rules:[{required:false,max:20,message:'国标编码最多20位'}]}]">
-                                              <a-button slot="addonAfter" type="link" icon="reload" @click="(clickEvent7) => (genGBCode('add'))">
-                                                {{ $t("configComponent.video.GBGen") }}</a-button>
+                                          </a-table>
+                                        </div>
+                                        <a-modal :title="$t('configComponent.video.AddVideo')" v-model="addVisible" @ok="AddVideoAction">
+                                          <a-form :form="AddForm" :label-col="{span:7}" :wrapper-col="{span:12}">
+                                            <a-form-item :label="$t('configComponent.video.TableVideoName')">
+                                              <a-input v-decorator="['name',{rules:[{required:true}]}]">
                                               </a-input>
                                             </a-form-item>
-                                            <a-form-item :label="$t('configComponent.video.GBCodec')">
-                                              <a-select v-decorator="['GBCodec',{initialValue:'h264',rules:[{required:false}]}]" style="width: 100%">
-                                                <a-select-option value="h264">
-                                                  H264</a-select-option>
-                                                  <a-select-option value="h265">
-                                                    H265</a-select-option>
-                                                  </a-select>
-                                                </a-form-item>
-                                              </a-form>
-                                            </a-modal>
-                                            <a-modal :title="$t('configComponent.video.AddVideo')" width="680" :confirm-loading="savingEditVideo" v-model="editVisible" @ok="editVideoAction">
-                                              <a-form :form="EditForm" :label-col="{span:7}" :wrapper-col="{span:12}">
-                                                <a-form-item :label="$t('configComponent.video.TableVideoName')">
-                                                  <a-input v-decorator="['name',{rules:[{required:true}]}]">
-                                                  </a-input>
-                                                </a-form-item>
-                                                <a-form-item :label="$t('configComponent.video.TableVideoIP')">
-                                                  <a-input v-decorator="['ip',{rules:[{validator:validateEditIp}]}]">
-                                                  </a-input>
-                                                </a-form-item>
-                                                <a-form-item :label="$t('configComponent.video.TableVideoPort')">
-                                                  <a-input v-decorator="['port',{rules:[{validator:validateEditPort}]}]">
-                                                  </a-input>
-                                                </a-form-item>
-                                                <a-form-item :label="$t('configComponent.video.RtspUrl')">
-                                                  <a-input v-decorator="['RtspUrl',{rules:[{required:true}]}]">
-                                                  </a-input>
-                                                </a-form-item>
-                                                <a-form-item :label="$t('configComponent.video.TableVideoUser')">
-                                                  <a-input v-decorator="['user',{rules:[{required:false}]}]">
-                                                  </a-input>
-                                                </a-form-item>
-                                                <a-form-item :label="$t('configComponent.video.TableVideoPassword')">
-                                                  <a-input type="password" v-decorator="['password',{rules:[{required:false}]}]">
-                                                  </a-input>
-                                                </a-form-item>
-                                                <a-form-item :label="$t('configComponent.video.IsRecord')">
-                                                  <a-checkbox v-model="IsRecord" v-decorator="['IsRecord',{rules:[{required:false}]}]">
-                                                  </a-checkbox>
-                                                </a-form-item>
-                                                <a-form-item :label="$t('configComponent.video.RecordInter')">
-                                                  <a-input v-decorator="['RecordInter',{rules:[{required:false}]}]">
-                                                  </a-input>
-                                                </a-form-item>
-                                                <a-form-item :label="$t('configComponent.video.GBEnable')">
-                                                  <a-checkbox v-decorator="['GBEnable',{valuePropName:'checked',rules:[{required:false}]}]" @change="(changeEvent2) => (onGBEnableChange(changeEvent2,'edit'))">
-                                                  </a-checkbox>
-                                                </a-form-item>
-                                                <a-form-item :label="$t('configComponent.video.GBCode')">
-                                                  <a-input placeholder="20位国标通道编码" v-decorator="['GBCode',{rules:[{required:false,max:20,message:'国标编码最多20位'}]}]">
-                                                    <a-button slot="addonAfter" type="link" icon="reload" @click="(clickEvent8) => (genGBCode('edit'))">
-                                                      {{ $t("configComponent.video.GBGen") }}</a-button>
+                                            <a-form-item :label="$t('configComponent.video.TableVideoIP')">
+                                              <a-input v-decorator="['ip',{rules:[{required:true}]}]">
+                                              </a-input>
+                                            </a-form-item>
+                                            <a-form-item :label="$t('configComponent.video.TableVideoPort')">
+                                              <a-input v-decorator="['port',{rules:[{required:true}]}]">
+                                              </a-input>
+                                            </a-form-item>
+                                            <a-form-item :label="$t('configComponent.video.RtspUrl')">
+                                              <a-input v-decorator="['RtspUrl',{rules:[{required:true}]}]">
+                                              </a-input>
+                                            </a-form-item>
+                                            <a-form-item :label="$t('configComponent.video.TableVideoUser')">
+                                              <a-input v-decorator="['user',{rules:[{required:false}]}]">
+                                              </a-input>
+                                            </a-form-item>
+                                            <a-form-item :label="$t('configComponent.video.TableVideoPassword')">
+                                              <a-input type="password" v-decorator="['password',{rules:[{required:false}]}]">
+                                              </a-input>
+                                            </a-form-item>
+                                            <a-form-item :label="$t('configComponent.video.IsRecord')">
+                                              <a-checkbox v-decorator="['IsRecord',{rules:[{required:false}]}]">
+                                              </a-checkbox>
+                                            </a-form-item>
+                                            <a-form-item :label="$t('configComponent.video.RecordInter')">
+                                              <a-input v-decorator="['RecordInter',{rules:[{required:false}]}]">
+                                              </a-input>
+                                            </a-form-item>
+                                            <a-form-item :label="$t('configComponent.video.GBEnable')">
+                                              <a-checkbox v-decorator="['GBEnable',{valuePropName:'checked',rules:[{required:false}]}]" @change="(event) => { return onGBEnableChange(event,'add'); }">
+                                              </a-checkbox>
+                                            </a-form-item>
+                                            <a-form-item :label="$t('configComponent.video.GBCode')">
+                                              <a-input placeholder="20位国标通道编码" v-decorator="['GBCode',{rules:[{required:false,max:20,message:'国标编码最多20位'}]}]">
+                                                <a-button type="link" icon="reload" slot="addonAfter" @click="genGBCode('add')">
+                                                  {{ $t('configComponent.video.GBGen') }}</a-button>
+                                                </a-input>
+                                              </a-form-item>
+                                              <a-form-item :label="$t('configComponent.video.GBCodec')">
+                                                <a-select style="width: 100%" v-decorator="['GBCodec',{initialValue:'h264',rules:[{required:false}]}]">
+                                                  <a-select-option value="h264">
+                                                    H264</a-select-option>
+                                                    <a-select-option value="h265">
+                                                      H265</a-select-option>
+                                                    </a-select>
+                                                  </a-form-item>
+                                                </a-form>
+                                              </a-modal>
+                                              <a-modal :title="$t('configComponent.video.AddVideo')" :width="680" :confirm-loading="savingEditVideo" v-model="editVisible" @ok="editVideoAction">
+                                                <a-form :form="EditForm" :label-col="{span:7}" :wrapper-col="{span:12}">
+                                                  <a-form-item :label="$t('configComponent.video.TableVideoName')">
+                                                    <a-input v-decorator="['name',{rules:[{required:true}]}]">
                                                     </a-input>
                                                   </a-form-item>
-                                                  <a-form-item :label="$t('configComponent.video.GBCodec')">
-                                                    <a-select v-decorator="['GBCodec',{initialValue:'h264',rules:[{required:false}]}]" style="width: 100%">
-                                                      <a-select-option value="h264">
-                                                        H264</a-select-option>
-                                                        <a-select-option value="h265">
-                                                          H265</a-select-option>
-                                                        </a-select>
-                                                      </a-form-item>
-                                                      <a-form-item :label="$t('VideoAI.channelModels')">
-                                                        <template v-if="analysisModelList.length">
-                                                          <div class="edit-model-selection">
-                                                            <a-checkbox-group :disabled="loadingAnalysisModels" v-model="editAnalysisModels">
-                                                            </a-checkbox-group>
-                                                            <div class="edit-model-hint">
-                                                              {{ $t("VideoAI.emptySelection") }}</div>
-                                                            </div>
-                                                          </template>
-                                                          <template v-else>
-                                                            <a-empty :description="$t('VideoAI.noModels')">
-                                                            </a-empty>
-                                                          </template>
+                                                  <a-form-item :label="$t('configComponent.video.TableVideoIP')">
+                                                    <a-input v-decorator="['ip',{rules:[{validator:validateEditIp}]}]">
+                                                    </a-input>
+                                                  </a-form-item>
+                                                  <a-form-item :label="$t('configComponent.video.TableVideoPort')">
+                                                    <a-input v-decorator="['port',{rules:[{validator:validateEditPort}]}]">
+                                                    </a-input>
+                                                  </a-form-item>
+                                                  <a-form-item :label="$t('configComponent.video.RtspUrl')">
+                                                    <a-input v-decorator="['RtspUrl',{rules:[{required:true}]}]">
+                                                    </a-input>
+                                                  </a-form-item>
+                                                  <a-form-item :label="$t('configComponent.video.TableVideoUser')">
+                                                    <a-input v-decorator="['user',{rules:[{required:false}]}]">
+                                                    </a-input>
+                                                  </a-form-item>
+                                                  <a-form-item :label="$t('configComponent.video.TableVideoPassword')">
+                                                    <a-input type="password" v-decorator="['password',{rules:[{required:false}]}]">
+                                                    </a-input>
+                                                  </a-form-item>
+                                                  <a-form-item :label="$t('configComponent.video.IsRecord')">
+                                                    <a-checkbox v-decorator="['IsRecord',{rules:[{required:false}]}]" v-model="IsRecord">
+                                                    </a-checkbox>
+                                                  </a-form-item>
+                                                  <a-form-item :label="$t('configComponent.video.RecordInter')">
+                                                    <a-input v-decorator="['RecordInter',{rules:[{required:false}]}]">
+                                                    </a-input>
+                                                  </a-form-item>
+                                                  <a-form-item :label="$t('configComponent.video.GBEnable')">
+                                                    <a-checkbox v-decorator="['GBEnable',{valuePropName:'checked',rules:[{required:false}]}]" @change="(event) => { return onGBEnableChange(event,'edit'); }">
+                                                    </a-checkbox>
+                                                  </a-form-item>
+                                                  <a-form-item :label="$t('configComponent.video.GBCode')">
+                                                    <a-input placeholder="20位国标通道编码" v-decorator="['GBCode',{rules:[{required:false,max:20,message:'国标编码最多20位'}]}]">
+                                                      <a-button type="link" icon="reload" slot="addonAfter" @click="genGBCode('edit')">
+                                                        {{ $t('configComponent.video.GBGen') }}</a-button>
+                                                      </a-input>
+                                                    </a-form-item>
+                                                    <a-form-item :label="$t('configComponent.video.GBCodec')">
+                                                      <a-select style="width: 100%" v-decorator="['GBCodec',{initialValue:'h264',rules:[{required:false}]}]">
+                                                        <a-select-option value="h264">
+                                                          H264</a-select-option>
+                                                          <a-select-option value="h265">
+                                                            H265</a-select-option>
+                                                          </a-select>
                                                         </a-form-item>
-                                                      </a-form>
-                                                    </a-modal>
-                                                    <a-modal :title="$t('configComponent.video.AddLocalCamera')" width="640" :confirm-loading="addingLocalCamera" v-model="localCameraVisible" @ok="addLocalCameraAction">
-                                                      <div class="local-camera-body">
-                                                        <div class="local-camera-toolbar">
-                                                          <span class="local-camera-title">
-                                                            {{ $t("configComponent.video.LocalCameraDevices") }}</span>
-                                                            <a-button size="small" icon="reload" :loading="loadingLocalCameras" @click="loadLocalCameras">
-                                                              {{ " "+$t("configComponent.video.LocalCameraRefresh")+" " }}</a-button>
-                                                            </div>
-                                                            <a-table rowKey="id" size="small" :pagination="false" :columns="localCameraColumns" :data-source="localCameraList" :loading="loadingLocalCameras" :customRow="selectLocalCameraRow" :rowClassName="localCameraRowClassName" class="local-camera-table">
-                                                              <template v-for="(vforEvent3, vforEvent4) in localCameraColumns">
-                                                                <template>
-                                                                  <span :key="vforEvent4">
-                                                                    {{ $t(vforEvent3.scopedSlots.title) }}</span>
-                                                                  </template>
+                                                        <a-form-item :label="$t('VideoAI.channelModels')">
+                                                          <template v-if="analysisModelList.length">
+                                                            <div class="edit-model-selection">
+                                                              <a-checkbox-group :disabled="loadingAnalysisModels" v-model="editAnalysisModels">
+                                                                <template v-for="item in analysisModelList">
+                                                                  <a-checkbox :value="item.name" :disabled="!item.enabled&amp;&amp;!editAnalysisModels.includes(item.name)" :key="item.name">
+                                                                    <span>
+                                                                      {{ item.name }}</span>
+                                                                      <template v-if="!(item.enabled)">
+                                                                        <span class="edit-model-disabled">
+                                                                          {{ $t('VideoAI.disabled') }}</span>
+                                                                        </template>
+                                                                      </a-checkbox>
+                                                                    </template>
+                                                                  </a-checkbox-group>
+                                                                  <div class="edit-model-hint">
+                                                                    {{ $t('VideoAI.emptySelection') }}</div>
+                                                                  </div>
                                                                 </template>
-                                                                <template #deviceName="slotScope">
-                                                                  <span :title="slotData.name||slotData.id" class="local-camera-path">
-                                                                    <template v-if="selectedLocalDevice&&selectedLocalDevice.id===slotData.id">
-                                                                      <a-icon type="check-circle" theme="filled" class="local-camera-check">
-                                                                      </a-icon>
-                                                                    </template>
-                                                                    <template v-else>
-                                                                    </template>
-                                                                    {{ (slotData.name||slotData.id)+" " }}</span>
-                                                                  </template>
-                                                                  <template #devicePath="slotScope">
-                                                                    <span :title="slotData.path||slotData.id" class="local-camera-path">
-                                                                      {{ slotData.label||slotData.path||slotData.id }}</span>
-                                                                    </template>
-                                                                  </a-table>
-                                                                  <template v-if="loadingLocalCameras||0!==localCameraList.length">
-                                                                  </template>
-                                                                  <template v-else>
-                                                                    <a-empty :description="$t('configComponent.video.LocalCameraNoDevices')">
-                                                                    </a-empty>
-                                                                  </template>
-                                                                  <a-form :form="localCameraForm" :label-col="{span:7}" :wrapper-col="{span:14}" class="local-camera-form">
-                                                                    <a-form-item :label="$t('configComponent.video.TableVideoName')">
-                                                                      <a-input v-decorator="['name',{rules:[{required:true,message:$t('configComponent.video.LocalCameraNameRequired')}]}]" @change="onLocalCameraNameChange">
-                                                                      </a-input>
-                                                                    </a-form-item>
-                                                                    <a-form-item :label="$t('configComponent.video.LocalCameraResolution')">
-                                                                      <a-select v-decorator="['resolution',{initialValue:'640x480'}]">
-                                                                      </a-select>
-                                                                    </a-form-item>
-                                                                    <a-form-item :label="$t('configComponent.video.LocalCameraFPS')">
-                                                                      <a-select v-decorator="['fps',{initialValue:25}]">
-                                                                        <a-select-option value="10">
-                                                                          10</a-select-option>
-                                                                          <a-select-option value="15">
-                                                                            15</a-select-option>
-                                                                            <a-select-option value="20">
-                                                                              20</a-select-option>
-                                                                              <a-select-option value="25">
-                                                                                25</a-select-option>
-                                                                                <a-select-option value="30">
-                                                                                  30</a-select-option>
-                                                                                </a-select>
-                                                                              </a-form-item>
-                                                                              <a-form-item :label="$t('configComponent.video.LocalCameraKbps')">
-                                                                                <a-input-number min="0" max="10000" step="100" v-decorator="['kbps',{initialValue:0}]">
-                                                                                </a-input-number>
-                                                                              </a-form-item>
-                                                                              <a-form-item :label="$t('configComponent.video.IsRecord')">
-                                                                                <a-checkbox v-decorator="['IsRecord',{valuePropName:'checked',initialValue:false}]" @change="(changeEvent3) => (localRecordEnabled=changeEvent3.target.checked)">
-                                                                                </a-checkbox>
-                                                                              </a-form-item>
-                                                                              <template v-if="localRecordEnabled">
-                                                                                <a-form-item :label="$t('configComponent.video.RecordInter')">
-                                                                                  <a-input-number min="10" max="3600" v-decorator="['RecordInter',{initialValue:60}]">
-                                                                                  </a-input-number>
-                                                                                  <span class="local-camera-unit">
-                                                                                    {{ $t("configComponent.video.LocalCameraUnitSeconds") }}</span>
-                                                                                  </a-form-item>
+                                                                <template v-else>
+                                                                  <a-empty :description="$t('VideoAI.noModels')">
+                                                                  </a-empty>
+                                                                </template>
+                                                              </a-form-item>
+                                                            </a-form>
+                                                          </a-modal>
+                                                          <a-modal :title="$t('configComponent.video.AddLocalCamera')" :width="640" :confirm-loading="addingLocalCamera" v-model="localCameraVisible" @ok="addLocalCameraAction">
+                                                            <div class="local-camera-body">
+                                                              <div class="local-camera-toolbar">
+                                                                <span class="local-camera-title">
+                                                                  {{ $t('configComponent.video.LocalCameraDevices') }}</span>
+                                                                  <a-button size="small" icon="reload" :loading="loadingLocalCameras" @click="loadLocalCameras">
+                                                                    {{ $t('configComponent.video.LocalCameraRefresh') }}</a-button>
+                                                                  </div>
+                                                                  <a-table class="local-camera-table" rowKey="id" size="small" :pagination="false" :columns="localCameraColumns" :data-source="localCameraList" :loading="loadingLocalCameras" :customRow="selectLocalCameraRow" :rowClassName="localCameraRowClassName">
+                                                                    <template v-for="(item, index) in localCameraColumns">
+                                                                      <template :slot="item.scopedSlots.title">
+                                                                        <span :key="index">
+                                                                          {{ $t(item.scopedSlots.title) }}</span>
+                                                                        </template>
+                                                                      </template>
+                                                                      <template #deviceName="slotScope, slotData">
+                                                                        <span class="local-camera-path" :title="slotData.name||slotData.id">
+                                                                          <template v-if="selectedLocalDevice&amp;&amp;selectedLocalDevice.id===slotData.id">
+                                                                            <a-icon class="local-camera-check" type="check-circle" theme="filled">
+                                                                            </a-icon>
+                                                                          </template>
+                                                                          {{ slotData.name||slotData.id }}</span>
+                                                                        </template>
+                                                                        <template #devicePath="slotScope, slotData">
+                                                                          <span class="local-camera-path" :title="slotData.path||slotData.id">
+                                                                            {{ slotData.label||slotData.path||slotData.id }}</span>
+                                                                          </template>
+                                                                        </a-table>
+                                                                        <template v-if="!(loadingLocalCameras||0!==localCameraList.length)">
+                                                                          <a-empty :description="$t('configComponent.video.LocalCameraNoDevices')">
+                                                                          </a-empty>
+                                                                        </template>
+                                                                        <a-form class="local-camera-form" :form="localCameraForm" :label-col="{span:7}" :wrapper-col="{span:14}">
+                                                                          <a-form-item :label="$t('configComponent.video.TableVideoName')">
+                                                                            <a-input v-decorator="['name',{rules:[{required:true,message:$t('configComponent.video.LocalCameraNameRequired')}]}]" @change="onLocalCameraNameChange">
+                                                                            </a-input>
+                                                                          </a-form-item>
+                                                                          <a-form-item :label="$t('configComponent.video.LocalCameraResolution')">
+                                                                            <a-select v-decorator="['resolution',{initialValue:'640x480'}]">
+                                                                              <template v-for="item in localResolutionOptions">
+                                                                                <a-select-option :value="item" :key="item">
+                                                                                  {{ item }}</a-select-option>
                                                                                 </template>
-                                                                                <template v-else>
-                                                                                </template>
-                                                                              </a-form>
-                                                                            </div>
-                                                                          </a-modal>
-                                                                        </a-card>
+                                                                              </a-select>
+                                                                            </a-form-item>
+                                                                            <a-form-item :label="$t('configComponent.video.LocalCameraFPS')">
+                                                                              <a-select v-decorator="['fps',{initialValue:25}]">
+                                                                                <a-select-option :value="10">
+                                                                                  10</a-select-option>
+                                                                                  <a-select-option :value="15">
+                                                                                    15</a-select-option>
+                                                                                    <a-select-option :value="20">
+                                                                                      20</a-select-option>
+                                                                                      <a-select-option :value="25">
+                                                                                        25</a-select-option>
+                                                                                        <a-select-option :value="30">
+                                                                                          30</a-select-option>
+                                                                                        </a-select>
+                                                                                      </a-form-item>
+                                                                                      <a-form-item :label="$t('configComponent.video.LocalCameraKbps')">
+                                                                                        <a-input-number :min="0" :max="10000" :step="100" v-decorator="['kbps',{initialValue:0}]">
+                                                                                        </a-input-number>
+                                                                                      </a-form-item>
+                                                                                      <a-form-item :label="$t('configComponent.video.IsRecord')">
+                                                                                        <a-checkbox v-decorator="['IsRecord',{valuePropName:'checked',initialValue:false}]" @change="(event) => { return localRecordEnabled=event.target.checked; }">
+                                                                                        </a-checkbox>
+                                                                                      </a-form-item>
+                                                                                      <template v-if="localRecordEnabled">
+                                                                                        <a-form-item :label="$t('configComponent.video.RecordInter')">
+                                                                                          <a-input-number :min="10" :max="3600" v-decorator="['RecordInter',{initialValue:60}]">
+                                                                                          </a-input-number>
+                                                                                          <span class="local-camera-unit">
+                                                                                            {{ $t('configComponent.video.LocalCameraUnitSeconds') }}</span>
+                                                                                          </a-form-item>
+                                                                                        </template>
+                                                                                      </a-form>
+                                                                                    </div>
+                                                                                  </a-modal>
+                                                                                </a-card>
 </template>
 
 <script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";

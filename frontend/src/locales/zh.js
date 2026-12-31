@@ -85,7 +85,12 @@ export default {
     "dingTalk": {
       "New": "新建",
       "ParamError": "参数错误",
-      "title": "钉钉对讲标题"
+      "title": "钉钉对讲标题",
+      "DingTalkEnable": "钉钉启用",
+      "Webhook": "Webhook",
+      "Secret": "密钥",
+      "DeleteTips": "确定删除吗？",
+      "Delete": "删除"
     }
   },
   "DbBack": {
@@ -166,6 +171,10 @@ export default {
     "usage": "usage"
   },
   "FlowManager": {
+    "unsafeComponent": "不安全组件",
+    "nodeInput": "输入",
+    "nodeOutput": "输出",
+    "nodeMetadata": "元数据",
     "alarmReadFailed": "报警读取失败",
     "componentsFailed": "组件失败",
     "conditionName": "条件名称",
@@ -392,7 +401,10 @@ export default {
   "NetWork": {
     "NodeWork": {
       "Disable": "禁用"
-    },
+,
+      "ConnFailed": "连接失败",
+      "ConnSuccess": "连接成功",
+      "ConnIng": "连接中"    },
     "SystemNetwork": {
       "Add": "新增",
       "Del": "删除",
@@ -453,6 +465,7 @@ export default {
       "title": "GB28181 标题"
     },
     "GB28181Server": {
+      "ChannelAnalysisModelDisabled": "通道分析模型已禁用",
       "Action": "GB28181服务器操作",
       "ActiveSessions": "活跃会话",
       "AlarmDescription": "报警描述",
@@ -1314,6 +1327,31 @@ export default {
     "weekly": "每周"
   },
   "customReport": {
+    "designerParamsName": "参数名称",
+    "designerParamsLabel": "参数标签",
+    "designerParamsType": "参数类型",
+    "designerConditionContains": "包含",
+    "designerConditionNe": "不等于",
+    "designerCondBold": "加粗",
+    "designerConditionEmpty": "为空",
+    "designerParamsDefault": "默认值",
+    "designerParamsOptions": "选项",
+    "designerParamsRequired": "必填",
+    "designerConditionsField": "条件字段",
+    "designerConditionEq": "等于",
+    "designerConditionGt": "大于",
+    "designerConditionGte": "大于等于",
+    "designerConditionLt": "小于",
+    "designerConditionLte": "小于等于",
+    "designerConditionNotEmpty": "不为空",
+    "designerConditionsValue": "条件值",
+    "designerCondFontColor": "字体颜色",
+    "designerCondFont": "字体",
+    "designerCondBgColor": "背景颜色",
+    "designerCondBg": "背景",
+    "designerCondItalic": "斜体",
+    "designerCondHideRow": "隐藏行",
+    "designerCondStopIfTrue": "满足时停止",
     "action": "操作",
     "aggregateAvg": "聚合平均",
     "aggregateCount": "聚合计数",
@@ -2754,6 +2792,12 @@ export default {
     "trial": "试用"
   },
   "project": {
+    "ProjectDeviceCount": "设备数量",
+    "ProjectAppCount": "应用数量",
+    "ProjectDeviceOfflineCount": "离线设备数量",
+    "ProjectCreateTime": "创建时间",
+    "ProjectCreator": "创建人",
+    "DelProject": "删除项目",
     "AddProject": "新增项目",
     "DelProjectTips": "删除项目提示",
     "EditProject": "编辑项目",

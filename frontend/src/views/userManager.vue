@@ -1,8 +1,8 @@
 <template>
-<a-spin :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')" style="padding: 1px">
+<a-spin style="padding: 1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
   <div class="account-settings-info-view">
-    <a-row gutter="16" type="flex" justify="center">
-      <a-col :order="isMobile?2:1" md="24" lg="16">
+    <a-row :gutter="16" type="flex" justify="center">
+      <a-col :order="isMobile?2:1" :md="24" :lg="16">
         <a-card>
           <a-form :form="EditForm" layout="vertical">
             <a-form-item :label="$t('account.settings.basic.UserName')">
@@ -11,48 +11,64 @@
             </a-form-item>
             <a-form-item :label="$t('account.settings.basic.Role')">
               <a-select v-decorator="['Role',{rules:[{required:true,message:$t('account.settings.basic.Role'),whitespace:true}]}]">
-              </a-select>
-            </a-form-item>
-            <a-form-item :label="$t('account.settings.security.NewPassword')">
-              <a-input-password :placeholder="$t('account.settings.security.NewPassword')" v-decorator="['NewPassword',{rules:[{required:true,message:$t('account.settings.security.NewPassword')},{validator:validatePasswordComplexityRule},{validator:validateToNextPassword}]}]">
-              </a-input-password>
-            </a-form-item>
-            <a-form-item :label="$t('account.settings.security.ConfirmNewPassword')">
-              <a-input-password type="password" :placeholder="$t('account.settings.security.ConfirmNewPassword')" v-decorator="['ConfirmPassword',{rules:[{required:true,message:$t('account.settings.security.ConfirmNewPassword-description')},{validator:compareToFirstPassword}]}]" @blur="handleConfirmBlur">
-              </a-input-password>
-            </a-form-item>
-            <a-form-item :label="$t('account.settings.basic.name')">
-              <a-input :placeholder="$t('account.settings.basic.name-message')" v-decorator="['name',{rules:[{required:true,message:$t('account.settings.basic.name-message')}]}]">
-              </a-input>
-            </a-form-item>
-            <a-form-item :label="$t('account.settings.basic.position')">
-              <a-input :placeholder="$t('account.settings.basic.position-message')" v-decorator="['job',{rules:[{required:true,message:$t('account.settings.basic.position-message')}]}]">
-              </a-input>
-            </a-form-item>
-            <a-form-item :label="$t('account.settings.basic.phone')">
-              <a-input :placeholder="$t('account.settings.basic.phone-message')" v-decorator="['phone',{rules:[{required:true,message:$t('account.settings.basic.phone-message')}]}]">
-              </a-input>
-            </a-form-item>
-            <a-form-item :label="$t('account.settings.basic.email')">
-              <a-input :placeholder="$t('account.settings.basic.email-placeholder')" v-decorator="['email',{rules:[{required:true,message:$t('account.settings.basic.email-message')},{type:'email',message:$t('account.settings.basic.email-invalid')}]}]">
-              </a-input>
-            </a-form-item>
-            <a-form-item :label="$t('account.settings.basic.profile')">
-              <a-textarea rows="4" :placeholder="$t('account.settings.basic.profile-message')" v-decorator="['profile',{rules:[{required:true,message:$t('account.settings.basic.profile-message')}]}]">
-              </a-textarea>
-            </a-form-item>
-            <a-form-item>
-              <a-button type="primary" @click="AddUser">
-                {{ $t("account.settings.UserAdd.AddBtn") }}</a-button>
-                <a-button type="default" style="margin-left: 10px" @click="Back">
-                  {{ $t("dataModel.back") }}</a-button>
-                </a-form-item>
-              </a-form>
-            </a-card>
-          </a-col>
-        </a-row>
-      </div>
-    </a-spin>
+                <template v-for="item in RoleList">
+                  <a-select-option :value="item.RoleId" :key="item.RoleId">
+                    <template v-if="'Operator'==item.RoleId">
+                      <span>
+                        {{ $t('account.settings.UserList.RoleOperator') }}</span>
+                      </template>
+                      <template v-if="'User'==item.RoleId">
+                        <span>
+                          {{ $t('account.settings.UserList.RoleUser') }}</span>
+                        </template>
+                        <template v-if="'Operator'!=item.RoleId&amp;&amp;'User'!=item.RoleId">
+                          <span>
+                            {{ item.RoleName||item.RoleId }}</span>
+                          </template>
+                        </a-select-option>
+                      </template>
+                    </a-select>
+                  </a-form-item>
+                  <a-form-item :label="$t('account.settings.security.NewPassword')">
+                    <a-input-password :placeholder="$t('account.settings.security.NewPassword')" v-decorator="['NewPassword',{rules:[{required:true,message:$t('account.settings.security.NewPassword')},{validator:validatePasswordComplexityRule},{validator:validateToNextPassword}]}]">
+                    </a-input-password>
+                  </a-form-item>
+                  <a-form-item :label="$t('account.settings.security.ConfirmNewPassword')">
+                    <a-input-password type="password" :placeholder="$t('account.settings.security.ConfirmNewPassword')" v-decorator="['ConfirmPassword',{rules:[{required:true,message:$t('account.settings.security.ConfirmNewPassword-description')},{validator:compareToFirstPassword}]}]" @blur="handleConfirmBlur">
+                    </a-input-password>
+                  </a-form-item>
+                  <a-form-item :label="$t('account.settings.basic.name')">
+                    <a-input :placeholder="$t('account.settings.basic.name-message')" v-decorator="['name',{rules:[{required:true,message:$t('account.settings.basic.name-message')}]}]">
+                    </a-input>
+                  </a-form-item>
+                  <a-form-item :label="$t('account.settings.basic.position')">
+                    <a-input :placeholder="$t('account.settings.basic.position-message')" v-decorator="['job',{rules:[{required:true,message:$t('account.settings.basic.position-message')}]}]">
+                    </a-input>
+                  </a-form-item>
+                  <a-form-item :label="$t('account.settings.basic.phone')">
+                    <a-input :placeholder="$t('account.settings.basic.phone-message')" v-decorator="['phone',{rules:[{required:true,message:$t('account.settings.basic.phone-message')}]}]">
+                    </a-input>
+                  </a-form-item>
+                  <a-form-item :label="$t('account.settings.basic.email')">
+                    <a-input :placeholder="$t('account.settings.basic.email-placeholder')" v-decorator="['email',{rules:[{required:true,message:$t('account.settings.basic.email-message')},{type:'email',message:$t('account.settings.basic.email-invalid')}]}]">
+                    </a-input>
+                  </a-form-item>
+                  <a-form-item :label="$t('account.settings.basic.profile')">
+                    <a-textarea rows="4" :placeholder="$t('account.settings.basic.profile-message')" v-decorator="['profile',{rules:[{required:true,message:$t('account.settings.basic.profile-message')}]}]">
+                    </a-textarea>
+                  </a-form-item>
+                  <a-form-item>
+                    <a-button type="primary" @click="AddUser">
+                      {{ $t('account.settings.UserAdd.AddBtn') }}</a-button>
+                      <a-button style="margin-left: 10px" type="default" @click="Back">
+                        {{ $t('dataModel.back') }}</a-button>
+                      </a-form-item>
+                    </a-form>
+                  </a-card>
+                </a-col>
+              </a-row>
+            </div>
+          </a-spin>
 </template>
 
 <script>import extendsHelper from "@babel/runtime/helpers/esm/extends";

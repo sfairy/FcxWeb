@@ -1,4 +1,4 @@
-// Date/time formatting and timezone helper facade.
+// 日期时间与时区格式化工具（基于 moment-timezone 的真实实现，按当前/指定时区格式化）。
 import moment from "moment-timezone";
 function getCurrentTimezone() {
   try {

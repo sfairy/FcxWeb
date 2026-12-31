@@ -1,100 +1,102 @@
 <template>
 <div ref="dataModel">
-  <a-modal :visible="dataModelDialog" :zIndex="modalZIndex||void 0" width="800px" :bodyStyle="{'min-height':'500px'}" footer="" :title="$t('component.deviceDataModel.title')" v-drag-modal="" @cancel="(cancelEvent) => { dataModelDialog=false; }">
+  <a-modal :visible="dataModelDialog" :zIndex="modalZIndex||void 0" width="800px" :bodyStyle="{'min-height':'500px'}" :footer="null" :title="$t('component.deviceDataModel.title')" v-drag-modal @cancel="(event) => { dataModelDialog=false; }">
     <div style="margin: 6px">
       <a-card size="small" :title="$t('component.deviceDataModel.DataFrom')">
         <a-form layout="inline" :label-col="{span:8}" :wrapper-col="{span:16}">
           <a-form-item :label="$t('component.deviceDataModel.DataFrom')">
-            <a-select :dropdownStyle="{'z-index':9999999}" style="width: 200px" @change="changeDataFromType">
-            </a-select>
-          </a-form-item>
-          <template v-if="2==fromType">
-            <a-form-item :label="$t('displayConfig.Properties.ComponentBandDevice')">
-              <a-tree-select show-search="" tree-node-filter-prop="title" :dropdown-style="{'z-index':9999999,maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" placeholder="Please select" tree-default-expand-all="" style="width: 200px" @select="SelectDevice">
-              </a-tree-select>
-            </a-form-item>
-          </template>
-          <template v-else>
-          </template>
-          <template v-if="1==fromType">
-            <a-form-item :label="$t('component.deviceDataModel.selectDeviceType')">
-              <a-select :dropdownStyle="{'z-index':9999999}" style="width: 230px" @change="changeDeviceType">
+            <a-select style="width: 200px" :dropdownStyle="{'z-index':9999999}" @change="changeDataFromType">
+              <template v-for="(item, index) in FromList">
+                <a-select-option :value="item.value" :key="index">
+                  {{ $t(item.title) }}</a-select-option>
+                </template>
               </a-select>
             </a-form-item>
-          </template>
-          <template v-else>
-          </template>
-        </a-form>
-      </a-card>
-    </div>
-    <a-spin :spinning="messageShowLoad" style="min-height: 300px">
-      <div style="margin: 6px; z-index: 9001">
-        <a-layout>
-          <template v-if="1==fromType&&6!=DeviceType&&7!=DeviceType">
-            <a-layout-sider :bodyStyle="{padding:'2px'}" :panelStyle="{width:'200px',minWidth:'100px'}" style="background: #fff">
-              <a-card size="small" :hoverable="true" :title="$t('component.deviceDataModel.DataModelList')" style="max-height: 400px">
-                <a-directory-tree :treeData="modelList" :replace-fields="{key:'uuid',title:'text'}" style="max-height: 340px; overflow-y: auto" @select="changeDeviceModel">
-                </a-directory-tree>
-              </a-card>
-            </a-layout-sider>
-          </template>
-          <template v-else>
-          </template>
-          <a-layout-content :bodyStyle="{padding:'2px','min-height':'300px'}" :panelStyle="{width:1==fromType&&6!=DeviceType&&7!=DeviceType?'500px':'700px',height:'100%',minWidth:'100px'}" style="background: #fff">
-            <a-table row-key="uuid" :customRow="rowClick" :columns="columns" size="small" :rowClassName="setRowClassName" :data-source="dataSource" :pagination="pagination" :scroll="{y:340,x:0}">
-              <template v-for="(vforEvent, vforEvent2) in columns">
-                <template>
-                  <span :key="vforEvent2">
-                    {{ $t(vforEvent.slotName) }}</span>
-                  </template>
-                </template>
-                <template #name="slotScope">
-                  {{ " "+$t(slotScope)+" " }}</template>
-                  <template #filterDropdown="slotScope">
-                    <div style="padding: 8px">
-                      <a-input :placeholder="'Search '.concat(slotScope.column.dataIndex)" :value="(slotScope.selectedKeys || [])[0]" v-ant-ref="function(vantrefEvent){return searchInput=vantrefEvent;}" style="width: 188px; margin-bottom: 8px; display: block" @change="(changeEvent) => (slotScope.setSelectedKeys([changeEvent.target.value]))" @pressEnter="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
-                      </a-input>
-                      <a-button type="primary" icon="search" size="small" style="width: 90px; margin-right: 8px" @click="() => (handleSearch(slotScope.selectedKeys, slotScope.confirm, slotScope.column.dataIndex))">
-                        {{ " "+$t("readData.Search")+" " }}</a-button>
-                        <a-button size="small" style="width: 90px" @click="() => (handleReset(slotScope.clearFilters))">
-                          {{ " "+$t("readData.Reset")+" " }}</a-button>
-                        </div>
+            <template v-if="2==fromType">
+              <a-form-item :label="$t('displayConfig.Properties.ComponentBandDevice')">
+                <a-tree-select style="width: 200px" show-search="" tree-node-filter-prop="title" :dropdown-style="{'z-index':9999999,maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" placeholder="Please select" tree-default-expand-all="" @select="SelectDevice">
+                </a-tree-select>
+              </a-form-item>
+            </template>
+            <template v-if="1==fromType">
+              <a-form-item :label="$t('component.deviceDataModel.selectDeviceType')">
+                <a-select style="width: 230px" :dropdownStyle="{'z-index':9999999}" @change="changeDeviceType">
+                  <template v-for="(item, index) in supportDeviceList">
+                    <a-select-option :value="item.type" :key="index">
+                      {{ $t(item.name) }}</a-select-option>
+                    </template>
+                  </a-select>
+                </a-form-item>
+              </template>
+            </a-form>
+          </a-card>
+        </div>
+        <a-spin style="min-height: 300px" :spinning="messageShowLoad">
+          <div style="margin: 6px; z-index: 9001">
+            <a-layout>
+              <template v-if="1==fromType&amp;&amp;6!=DeviceType&amp;&amp;7!=DeviceType">
+                <a-layout-sider style="background: #fff" :bodyStyle="{padding:'2px'}" :panelStyle="{width:'200px',minWidth:'100px'}">
+                  <a-card style="max-height: 400px" size="small" :hoverable="true" :title="$t('component.deviceDataModel.DataModelList')">
+                    <a-directory-tree style="max-height: 340px; overflow-y: auto" :treeData="modelList" :replace-fields="{key:'uuid',title:'text'}" @select="changeDeviceModel">
+                    </a-directory-tree>
+                  </a-card>
+                </a-layout-sider>
+              </template>
+              <a-layout-content style="background: #fff" :bodyStyle="{padding:'2px','min-height':'300px'}" :panelStyle="{width:1==fromType&amp;&amp;6!=DeviceType&amp;&amp;7!=DeviceType?'500px':'700px',height:'100%',minWidth:'100px'}">
+                <a-table row-key="uuid" :customRow="rowClick" :columns="columns" size="small" :rowClassName="setRowClassName" :data-source="dataSource" :pagination="pagination" :scroll="{y:340,x:0}">
+                  <template v-for="(item, index) in columns">
+                    <template :slot="item.slotName">
+                      <span :key="index">
+                        {{ $t(item.slotName) }}</span>
                       </template>
-                      <template #filterIcon="slotScope">
-                        <a-icon :style="{color:slotScope?'#108ee9':void 0}" type="search">
-                        </a-icon>
-                      </template>
-                      <template #customRender="slotScope">
-                        <template v-if="searchText&&searchedColumn==='name'">
-                          <span>
-                            <template v-for="(vforEvent3, vforEvent4) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
-                              <template v-if="vforEvent3.toLowerCase()===searchText.toLowerCase()">
-                                <mark :key="vforEvent4" class="highlight">
-                                  {{ $t(vforEvent3) }}</mark>
+                    </template>
+                    <template #name="slotScope">
+                      {{ $t(slotScope) }}</template>
+                      <template #filterDropdown="{ setSelectedKeys, selectedKeys, confirm, clearFilters, column }">
+                        <div style="padding: 8px">
+                          <a-input style="width: 188px; margin-bottom: 8px; display: block" :placeholder="'Search '.concat(column.dataIndex)" :value="selectedKeys[0]" v-ant-ref="function(value){return searchInput=value;}" @change="(event) => { return setSelectedKeys(event.target.value?[event.target.value]:[]); }" @pressEnter="handleSearch(selectedKeys,confirm,column.dataIndex)">
+                          </a-input>
+                          <a-button style="width: 90px; margin-right: 8px" type="primary" icon="search" size="small" @click="handleSearch(selectedKeys,confirm,column.dataIndex)">
+                            {{ $t('readData.Search') }}</a-button>
+                            <a-button style="width: 90px" size="small" @click="handleReset(clearFilters)">
+                              {{ $t('readData.Reset') }}</a-button>
+                            </div>
+                          </template>
+                          <template #filterIcon="slotScope">
+                            <a-icon :style="{color:slotScope?'#108ee9':void 0}" type="search">
+                            </a-icon>
+                          </template>
+                          <template #customRender="slotScope, slotData, slotPosition, slotMeta">
+                            <template v-if="searchText&amp;&amp;searchedColumn===slotMeta.dataIndex">
+                              <span>
+                                <template v-for="(item, index) in slotScope.toString().split(new RegExp('(?<='.concat(searchText,')|(?=').concat(searchText,')'),'i'))">
+                                  <template v-if="item.toLowerCase()===searchText.toLowerCase()">
+                                    <mark class="highlight" :key="index">
+                                      {{ $t(item) }}</mark>
+                                    </template>
+                                    <template v-else>
+                                      {{ $t(item) }}</template>
+                                    </template>
+                                  </span>
                                 </template>
                                 <template v-else>
-                                  {{ $t(vforEvent3) }}</template>
+                                  {{ $t(slotScope) }}</template>
                                 </template>
-                              </span>
-                            </template>
-                            <template v-else>
-                              {{ " "+$t(slotScope)+" " }}</template>
-                            </template>
-                          </a-table>
-                        </a-layout-content>
-                      </a-layout>
-                    </div>
-                  </a-spin>
-                  <a-divider>
-                  </a-divider>
-                  <div class="dialog-button">
-                    <a-button key="submit" type="primary" @click="onSelectData">
-                      {{ " "+$t("component.deviceDataModel.submit")+" " }}</a-button>
-                      <a-button key="back" style="margin-left: 10px" @click="handleCancel">
-                        {{ " "+$t("component.deviceDataModel.cancel")+" " }}</a-button>
+                              </a-table>
+                            </a-layout-content>
+                          </a-layout>
+                        </div>
+                      </a-spin>
+                      <a-divider>
+                      </a-divider>
+                      <div class="dialog-button">
+                        <a-button type="primary" key="submit" @click="onSelectData">
+                          {{ $t('component.deviceDataModel.submit') }}</a-button>
+                          <a-button style="margin-left: 10px" key="back" @click="handleCancel">
+                            {{ $t('component.deviceDataModel.cancel') }}</a-button>
+                          </div>
+                        </a-modal>
                       </div>
-                    </a-modal>
-                  </div>
 </template>
 
 <script>import * as monitorApi from "@/api/services/monitorApi.js";

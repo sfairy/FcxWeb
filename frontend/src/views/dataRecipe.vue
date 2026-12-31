@@ -1,83 +1,79 @@
 <template>
 <div class="recipe-page">
   <a-card class="recipe-list-card">
-    <span slot="title" class="card-title">
+    <span class="card-title" slot="title">
       <a-icon type="appstore">
       </a-icon>
-      {{ $t("recipe.pageTitle") }}</span>
+      {{ $t('recipe.pageTitle') }}</span>
       <div class="recipe-toolbar">
         <a-button type="primary" icon="plus" @click="openCreate">
-          {{ $t("recipe.newRecipe") }}</a-button>
+          {{ $t('recipe.newRecipe') }}</a-button>
           <span class="toolbar-divider">
           </span>
           <a-button icon="upload" @click="openImport">
-            {{ $t("recipe.import") }}</a-button>
+            {{ $t('recipe.import') }}</a-button>
             <a-button icon="download" @click="downloadTemplate">
-              {{ $t("recipe.template") }}</a-button>
+              {{ $t('recipe.template') }}</a-button>
               <span class="toolbar-divider">
               </span>
               <a-button icon="safety-certificate" @click="showChainReport">
-                {{ $t("recipe.verifyChain") }}</a-button>
+                {{ $t('recipe.verifyChain') }}</a-button>
                 <a-button icon="reload" :loading="loading" @click="loadRecipes">
-                  {{ $t("recipe.refresh") }}</a-button>
+                  {{ $t('recipe.refresh') }}</a-button>
                 </div>
-                <input type="file" accept=".xlsx" ref="excelInput" style="display: none" @change="onImportFile"/>
+                <input style="display: none" type="file" accept=".xlsx" ref="excelInput" @change="onImportFile"/>
                 <a-table row-key="uuid" :columns="recipeColumns" :data-source="recipes" :loading="loading" :pagination="{pageSize:10,showSizeChanger:true}" bordered="">
                   <template #status="slotScope">
                     <a-tag :color="statusColor(slotScope)">
                       {{ statusText(slotScope) }}</a-tag>
                     </template>
-                    <template #parameterCount="slotScope">
+                    <template #parameterCount="slotScope, slotData">
                       {{ slotData.draft.items.length }}</template>
                       <template #updatedAt="slotScope">
                         {{ formatDate(slotScope) }}</template>
-                        <template #recipeActions="slotScope">
+                        <template #recipeActions="slotScope, slotData">
                           <span class="recipe-actions">
-                            <a-button type="link" icon="edit" @click="(clickEvent) => (openEdit(slotData))">
-                              {{ $t("recipe.edit") }}</a-button>
+                            <a-button type="link" icon="edit" @click="openEdit(slotData)">
+                              {{ $t('recipe.edit') }}</a-button>
                               <template v-if="0===slotData.status">
-                                <a-button type="link" icon="upload" @click="(clickEvent2) => (publish(slotData))">
-                                  {{ $t("recipe.publish") }}</a-button>
+                                <a-button type="link" icon="upload" @click="publish(slotData)">
+                                  {{ $t('recipe.publish') }}</a-button>
                                 </template>
-                                <template v-else>
-                                </template>
-                                <a-button type="link" icon="download" @click="(clickEvent3) => (download(slotData))">
-                                  {{ $t("recipe.download") }}</a-button>
+                                <a-button type="link" icon="download" @click="download(slotData)">
+                                  {{ $t('recipe.download') }}</a-button>
                                   <a-dropdown>
                                     <a-button type="link" icon="ellipsis">
-                                      {{ $t("recipe.more") }}</a-button>
+                                      {{ $t('recipe.more') }}</a-button>
                                       <a-menu slot="overlay">
-                                        <a-menu-item key="records" @click="(clickEvent4) => (showExecutions(slotData))">
+                                        <a-menu-item key="records" @click="showExecutions(slotData)">
                                           <a-icon type="history">
                                           </a-icon>
-                                          {{ $t("recipe.records") }}</a-menu-item>
-                                          <a-menu-item key="versions" @click="(clickEvent5) => (showVersions(slotData))">
+                                          {{ $t('recipe.records') }}</a-menu-item>
+                                          <a-menu-item key="versions" @click="showVersions(slotData)">
                                             <a-icon type="branches">
                                             </a-icon>
-                                            {{ $t("recipe.versions") }}</a-menu-item>
-                                            <a-menu-item key="export" @click="(clickEvent6) => (exportRecipe(slotData))">
+                                            {{ $t('recipe.versions') }}</a-menu-item>
+                                            <a-menu-item key="export" @click="exportRecipe(slotData)">
                                               <a-icon type="export">
                                               </a-icon>
-                                              {{ $t("recipe.export") }}</a-menu-item>
+                                              {{ $t('recipe.export') }}</a-menu-item>
                                               <template v-if="slotData.requireApproval">
-                                                <a-menu-item key="approvals" @click="(clickEvent7) => (showApprovals(slotData))">
+                                                <a-menu-item key="approvals" @click="showApprovals(slotData)">
                                                   <a-icon type="audit">
                                                   </a-icon>
-                                                  {{ $t("recipe.approvals") }}</a-menu-item>
+                                                  {{ $t('recipe.approvals') }}</a-menu-item>
                                                 </template>
-                                                <template v-else>
-                                                </template>
-                                                <a-menu-item key="schedules" @click="(clickEvent8) => (showSchedules(slotData))">
+                                                <a-menu-item key="schedules" @click="showSchedules(slotData)">
                                                   <a-icon type="clock-circle">
                                                   </a-icon>
-                                                  {{ $t("recipe.schedules") }}</a-menu-item>
+                                                  {{ $t('recipe.schedules') }}</a-menu-item>
                                                   <a-menu-divider>
                                                   </a-menu-divider>
-                                                  <a-menu-item key="delete" @click="(clickEvent9) => (confirmRemove(slotData))">
+                                                  <a-menu-item key="delete" @click="confirmRemove(slotData)">
                                                     <a-icon type="delete">
                                                     </a-icon>
                                                     <span class="danger-text">
-                                                      {{ $t("recipe.delete") }}</span>
+                                                      {{ $t('recipe.delete') }}</span>
                                                     </a-menu-item>
                                                   </a-menu>
                                                 </a-dropdown>
@@ -85,40 +81,40 @@
                                             </template>
                                           </a-table>
                                         </a-card>
-                                        <a-modal :visible="editorVisible" width="1080" :confirm-loading="saving" :ok-text="editing?$t('recipe.save'):$t('recipe.create')" class="recipe-editor-modal" @ok="saveRecipe" @cancel="closeEditor">
-                                          <span slot="title" class="modal-title">
+                                        <a-modal class="recipe-editor-modal" :visible="editorVisible" :width="1080" :confirm-loading="saving" :ok-text="editing?$t('recipe.save'):$t('recipe.create')" @ok="saveRecipe" @cancel="closeEditor">
+                                          <span class="modal-title" slot="title">
                                             <a-icon :type="editing?'edit':'plus-circle'">
                                             </a-icon>
-                                            {{ editing?$t("recipe.editTitle"):$t("recipe.createTitle") }}
+                                            {{ editing?$t('recipe.editTitle'):$t('recipe.createTitle') }}
                                           </span>
-                                          <a-form layout="vertical" class="recipe-editor-form">
+                                          <a-form class="recipe-editor-form" layout="vertical">
                                             <div class="form-section">
                                               <div class="form-section-title">
                                                 <span class="section-index">
                                                   01</span>
-                                                  {{ $t("recipe.sectionBasic") }}</div>
-                                                  <a-row gutter="20">
-                                                    <a-col span="8">
+                                                  {{ $t('recipe.sectionBasic') }}</div>
+                                                  <a-row :gutter="20">
+                                                    <a-col :span="8">
                                                       <a-form-item :label="$t('recipe.name')" required="">
-                                                        <a-input :disabled="saving" :placeholder="$t('recipe.namePlaceholder')" v-model="draft.name">
+                                                        <a-input :disabled="saving" :placeholder="$t('recipe.namePlaceholder')" v-model.trim="draft.name">
                                                         </a-input>
                                                       </a-form-item>
                                                     </a-col>
-                                                    <a-col span="8">
+                                                    <a-col :span="8">
                                                       <a-form-item :label="$t('recipe.recipeNo')">
-                                                        <a-input :disabled="saving" :placeholder="$t('recipe.recipeNoPlaceholder')" v-model="draft.recipeNo">
+                                                        <a-input :disabled="saving" :placeholder="$t('recipe.recipeNoPlaceholder')" v-model.trim="draft.recipeNo">
                                                         </a-input>
                                                       </a-form-item>
                                                     </a-col>
-                                                    <a-col span="8">
+                                                    <a-col :span="8">
                                                       <a-form-item :label="$t('recipe.version')" required="">
-                                                        <a-input :disabled="saving" :placeholder="$t('recipe.versionPlaceholder')" v-model="draft.version">
+                                                        <a-input :disabled="saving" :placeholder="$t('recipe.versionPlaceholder')" v-model.trim="draft.version">
                                                         </a-input>
                                                       </a-form-item>
                                                     </a-col>
-                                                    <a-col span="24" class="section-tail">
+                                                    <a-col class="section-tail" :span="24">
                                                       <a-form-item :label="$t('recipe.description')">
-                                                        <a-input :disabled="saving" :placeholder="$t('recipe.optional')" v-model="draft.description">
+                                                        <a-input :disabled="saving" :placeholder="$t('recipe.optional')" v-model.trim="draft.description">
                                                         </a-input>
                                                       </a-form-item>
                                                     </a-col>
@@ -128,21 +124,21 @@
                                                   <div class="form-section-title">
                                                     <span class="section-index">
                                                       02</span>
-                                                      {{ $t("recipe.sectionExecute") }}</div>
-                                                      <a-row gutter="20" class="section-tail">
-                                                        <a-col span="12">
+                                                      {{ $t('recipe.sectionExecute') }}</div>
+                                                      <a-row class="section-tail" :gutter="20">
+                                                        <a-col :span="12">
                                                           <a-form-item :label="$t('recipe.batchNo')">
-                                                            <a-input :disabled="saving" :placeholder="$t('recipe.batchNoPlaceholder')" v-model="draft.batchNo">
+                                                            <a-input :disabled="saving" :placeholder="$t('recipe.batchNoPlaceholder')" v-model.trim="draft.batchNo">
                                                             </a-input>
                                                           </a-form-item>
                                                         </a-col>
-                                                        <a-col span="12">
+                                                        <a-col :span="12">
                                                           <a-form-item :label="$t('recipe.stopOnError')">
                                                             <div class="switch-field">
                                                               <a-switch :disabled="saving" v-model="draft.stopOnError">
                                                               </a-switch>
                                                               <span class="switch-label">
-                                                                {{ draft.stopOnError?$t("recipe.stopOnErrorOn"):$t("recipe.stopOnErrorOff") }}
+                                                                {{ draft.stopOnError?$t('recipe.stopOnErrorOn'):$t('recipe.stopOnErrorOff') }}
                                                               </span>
                                                             </div>
                                                           </a-form-item>
@@ -153,13 +149,13 @@
                                                       <div class="form-section-title">
                                                         <span class="section-index">
                                                           03</span>
-                                                          {{ $t("recipe.sectionApproval") }}</div>
+                                                          {{ $t('recipe.sectionApproval') }}</div>
                                                           <a-form-item class="section-tail">
                                                             <div class="switch-field">
                                                               <a-switch :disabled="saving||editing" v-model="draft.requireApproval">
                                                               </a-switch>
                                                               <span class="switch-label">
-                                                                {{ $t("recipe.requireApprovalHint") }}</span>
+                                                                {{ $t('recipe.requireApprovalHint') }}</span>
                                                               </div>
                                                             </a-form-item>
                                                           </div>
@@ -167,93 +163,91 @@
                                                             <div class="form-section-title">
                                                               <span class="section-index">
                                                                 04</span>
-                                                                {{ $t("recipe.parameters")+" " }}
+                                                                {{ $t('recipe.parameters') }}
                                                                 <span class="parameter-count">
                                                                   {{ draft.items.length }}</span>
                                                                 </div>
                                                                 <div class="parameter-toolbar">
                                                                   <span class="parameter-toolbar-hint">
-                                                                    {{ $t("recipe.parameterHint") }}</span>
-                                                                    <a-button type="primary" icon="plus" :disabled="saving" class="add-parameter-button" @click="openPointPicker">
-                                                                      {{ " "+$t("recipe.addParameter")+" " }}</a-button>
+                                                                    {{ $t('recipe.parameterHint') }}</span>
+                                                                    <a-button class="add-parameter-button" type="primary" icon="plus" :disabled="saving" @click="openPointPicker">
+                                                                      {{ $t('recipe.addParameter') }}</a-button>
                                                                     </div>
                                                                     <a-table row-key="_key" size="middle" :columns="parameterColumns" :data-source="draft.items" :pagination="false" :locale="{emptyText:$t('recipe.emptyParameters')}" bordered="" :scroll="{x:1530}">
-                                                                      <template #parameterName="slotScope">
-                                                                        <a-input :disabled="saving" :placeholder="$t('recipe.parameterName')" v-model="record.parameterName">
+                                                                      <template #parameterName="slotScope, slotData">
+                                                                        <a-input :disabled="saving" :placeholder="$t('recipe.parameterName')" v-model.trim="slotData.parameterName">
                                                                         </a-input>
                                                                       </template>
-                                                                      <template #deviceName="slotScope">
+                                                                      <template #deviceName="slotScope, slotData">
                                                                         <span>
                                                                           {{ slotData.deviceName||slotData.deviceKey }}</span>
                                                                         </template>
-                                                                        <template #dataName="slotScope">
+                                                                        <template #dataName="slotScope, slotData">
                                                                           <span>
                                                                             {{ slotData.dataName||slotData.pointKey }}</span>
                                                                           </template>
-                                                                          <template #setpoint="slotScope">
-                                                                            <a-input :disabled="saving" :placeholder="$t('recipe.setpoint')" v-model="record.value">
+                                                                          <template #setpoint="slotScope, slotData">
+                                                                            <a-input :disabled="saving" :placeholder="$t('recipe.setpoint')" v-model.trim="slotData.value">
                                                                             </a-input>
                                                                           </template>
-                                                                          <template #unit="slotScope">
-                                                                            <a-input :disabled="saving" :placeholder="$t('recipe.unit')" v-model="record.unit">
+                                                                          <template #unit="slotScope, slotData">
+                                                                            <a-input :disabled="saving" :placeholder="$t('recipe.unit')" v-model.trim="slotData.unit">
                                                                             </a-input>
                                                                           </template>
-                                                                          <template #minimumValue="slotScope">
-                                                                            <a-input :disabled="saving" :placeholder="$t('recipe.optional')" v-model="record.minimumValue">
+                                                                          <template #minimumValue="slotScope, slotData">
+                                                                            <a-input :disabled="saving" :placeholder="$t('recipe.optional')" v-model.trim="slotData.minimumValue">
                                                                             </a-input>
                                                                           </template>
-                                                                          <template #maximumValue="slotScope">
-                                                                            <a-input :disabled="saving" :placeholder="$t('recipe.optional')" v-model="record.maximumValue">
+                                                                          <template #maximumValue="slotScope, slotData">
+                                                                            <a-input :disabled="saving" :placeholder="$t('recipe.optional')" v-model.trim="slotData.maximumValue">
                                                                             </a-input>
                                                                           </template>
-                                                                          <template #verify="slotScope">
-                                                                            <a-switch :disabled="saving" size="small" v-model="record.verify">
+                                                                          <template #verify="slotScope, slotData">
+                                                                            <a-switch :disabled="saving" size="small" v-model="slotData.verify">
                                                                             </a-switch>
                                                                           </template>
-                                                                          <template #feedbackPointKey="slotScope">
+                                                                          <template #feedbackPointKey="slotScope, slotData">
                                                                             <div class="feedback-cell">
-                                                                              <a-button type="link" size="small" icon="plus" :disabled="saving" @click="(clickEvent10) => (pickFeedbackPoint(slotData))">
-                                                                                {{ slotData.feedbackPointKey?slotData.feedbackName||slotData.feedbackPointKey:$t("recipe.pickFeedbackPoint") }}
+                                                                              <a-button type="link" size="small" icon="plus" :disabled="saving" @click="pickFeedbackPoint(slotData)">
+                                                                                {{ slotData.feedbackPointKey?slotData.feedbackName||slotData.feedbackPointKey:$t('recipe.pickFeedbackPoint') }}
                                                                               </a-button>
                                                                               <template v-if="slotData.feedbackPointKey">
-                                                                                <a-icon type="close-circle" :title="$t('recipe.clearFeedback')" class="feedback-clear" @click="(clickEvent11) => (clearFeedbackPoint(slotData))">
+                                                                                <a-icon class="feedback-clear" type="close-circle" :title="$t('recipe.clearFeedback')" @click="clearFeedbackPoint(slotData)">
                                                                                 </a-icon>
-                                                                              </template>
-                                                                              <template v-else>
                                                                               </template>
                                                                             </div>
                                                                           </template>
-                                                                          <template #tolerance="slotScope">
-                                                                            <a-input :disabled="saving" :placeholder="$t('recipe.optional')" v-model="record.tolerance">
+                                                                          <template #tolerance="slotScope, slotData">
+                                                                            <a-input :disabled="saving" :placeholder="$t('recipe.optional')" v-model.trim="slotData.tolerance">
                                                                             </a-input>
                                                                           </template>
-                                                                          <template #verifyDelayMs="slotScope">
-                                                                            <a-input-number min="0" max="5000" precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model="record.verifyDelayMs" style="width: 100%">
+                                                                          <template #verifyDelayMs="slotScope, slotData">
+                                                                            <a-input-number style="width: 100%" :min="0" :max="5000" :precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model="slotData.verifyDelayMs">
                                                                             </a-input-number>
                                                                           </template>
-                                                                          <template #timeoutMs="slotScope">
-                                                                            <a-input-number min="0" max="30000" precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model="record.timeoutMs" style="width: 100%">
+                                                                          <template #timeoutMs="slotScope, slotData">
+                                                                            <a-input-number style="width: 100%" :min="0" :max="30000" :precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model="slotData.timeoutMs">
                                                                             </a-input-number>
                                                                           </template>
-                                                                          <template #retryCount="slotScope">
-                                                                            <a-input-number min="0" max="5" precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model="record.retryCount" style="width: 100%">
+                                                                          <template #retryCount="slotScope, slotData">
+                                                                            <a-input-number style="width: 100%" :min="0" :max="5" :precision="0" :disabled="saving" :placeholder="$t('recipe.optional')" v-model="slotData.retryCount">
                                                                             </a-input-number>
                                                                           </template>
-                                                                          <template #parameterActions="slotScope">
-                                                                            <a-popconfirm :title="$t('recipe.confirmRemoveParameter')" @confirm="(confirmEvent) => (removeParameter(slotData))">
-                                                                              <a-button type="link" icon="delete" class="danger-link">
-                                                                                {{ $t("recipe.remove") }}</a-button>
+                                                                          <template #parameterActions="slotScope, slotData">
+                                                                            <a-popconfirm :title="$t('recipe.confirmRemoveParameter')" @confirm="removeParameter(slotData)">
+                                                                              <a-button class="danger-link" type="link" icon="delete">
+                                                                                {{ $t('recipe.remove') }}</a-button>
                                                                               </a-popconfirm>
                                                                             </template>
                                                                           </a-table>
                                                                           <div class="recipe-note">
                                                                             <a-icon type="info-circle">
                                                                             </a-icon>
-                                                                            {{ $t("recipe.note") }}</div>
+                                                                            {{ $t('recipe.note') }}</div>
                                                                           </div>
                                                                         </a-form>
                                                                       </a-modal>
-                                                                      <a-modal :title="$t('recipe.records')" footer="" width="900px" v-model="executionVisible">
+                                                                      <a-modal :title="$t('recipe.records')" :footer="null" width="900px" v-model="executionVisible">
                                                                         <a-table size="small" row-key="uuid" :columns="executionColumns" :data-source="executions" :loading="executionLoading" :pagination="{pageSize:8}">
                                                                           <template #executionStatus="slotScope">
                                                                             <a-tag :color="3===slotScope?'green':2===slotScope?'red':'blue'">
@@ -261,86 +255,86 @@
                                                                             </template>
                                                                             <template #executionBatchNo="slotScope">
                                                                               <span>
-                                                                                {{ slotScope||"-" }}</span>
+                                                                                {{ slotScope||'-' }}</span>
                                                                               </template>
                                                                               <template #startedAt="slotScope">
                                                                                 {{ formatDate(slotScope) }}</template>
                                                                                 <template #finishedAt="slotScope">
                                                                                   {{ formatDate(slotScope) }}</template>
-                                                                                  <template #executionActions="slotScope">
-                                                                                    <a-button type="link" icon="eye" @click="(clickEvent12) => (showExecutionDetail(slotData))">
-                                                                                      {{ $t("recipe.executionDetail") }}</a-button>
+                                                                                  <template #executionActions="slotScope, slotData">
+                                                                                    <a-button type="link" icon="eye" @click="showExecutionDetail(slotData)">
+                                                                                      {{ $t('recipe.executionDetail') }}</a-button>
                                                                                     </template>
                                                                                   </a-table>
                                                                                 </a-modal>
-                                                                                <a-modal :title="$t('recipe.versions')" footer="" width="720px" v-model="versionVisible">
+                                                                                <a-modal :title="$t('recipe.versions')" :footer="null" width="720px" v-model="versionVisible">
                                                                                   <a-table size="small" row-key="uuid" :columns="versionColumns" :data-source="versions" :loading="versionLoading" :pagination="false" :locale="{emptyText:$t('recipe.noVersions')}">
                                                                                     <template #versionPublishedAt="slotScope">
                                                                                       {{ formatDate(slotScope) }}</template>
-                                                                                      <template #versionPublisher="slotScope">
-                                                                                        <span :title="slotScope&&slotData.publishedBy?slotData.publishedBy:''">
-                                                                                          {{ slotScope||slotData.publishedBy||"-" }}</span>
+                                                                                      <template #versionPublisher="slotScope, slotData">
+                                                                                        <span :title="slotScope&amp;&amp;slotData.publishedBy?slotData.publishedBy:''">
+                                                                                          {{ slotScope||slotData.publishedBy||'-' }}</span>
                                                                                         </template>
-                                                                                        <template #versionActions="slotScope">
-                                                                                          <a-popconfirm :title="$t('recipe.confirmRollback')" @confirm="(confirmEvent2) => (rollback(slotData))">
+                                                                                        <template #versionActions="slotScope, slotData">
+                                                                                          <a-popconfirm :title="$t('recipe.confirmRollback')" @confirm="rollback(slotData)">
                                                                                             <a-button type="link" icon="rollback">
-                                                                                              {{ $t("recipe.rollback") }}</a-button>
+                                                                                              {{ $t('recipe.rollback') }}</a-button>
                                                                                             </a-popconfirm>
                                                                                           </template>
                                                                                         </a-table>
                                                                                       </a-modal>
-                                                                                      <a-modal :title="$t('recipe.executionDetail')" footer="" width="900px" v-model="detailVisible">
+                                                                                      <a-modal :title="$t('recipe.executionDetail')" :footer="null" width="900px" v-model="detailVisible">
                                                                                         <a-table size="small" row-key="index" :columns="detailColumns" :data-source="details" :loading="detailLoading" :pagination="false" bordered="">
-                                                                                          <template #detailDevice="slotScope">
+                                                                                          <template #detailDevice="slotScope, slotData">
                                                                                             <span>
                                                                                               {{ slotData.deviceName||slotData.deviceKey }}</span>
                                                                                             </template>
-                                                                                            <template #detailPoint="slotScope">
+                                                                                            <template #detailPoint="slotScope, slotData">
                                                                                               <span>
                                                                                                 {{ slotData.dataName||slotData.pointKey }}</span>
                                                                                               </template>
-                                                                                              <template #verifiedRender="slotScope">
+                                                                                              <template #verifiedRender="slotScope, slotData">
                                                                                                 {{ recipeVerifyLabel(slotData) }}</template>
                                                                                                 <template #itemSuccessRender="slotScope">
                                                                                                   <a-tag :color="slotScope?'green':'red'">
-                                                                                                    {{ slotScope?$t("recipe.success"):$t("recipe.failed") }}</a-tag>
+                                                                                                    {{ slotScope?$t('recipe.success'):$t('recipe.failed') }}</a-tag>
                                                                                                   </template>
                                                                                                   <template #attemptsRender="slotScope">
-                                                                                                    {{ slotScope>1?slotScope:"-" }}</template>
+                                                                                                    {{ slotScope>1?slotScope:'-' }}</template>
                                                                                                   </a-table>
                                                                                                 </a-modal>
                                                                                                 <a-modal :title="$t('recipe.download')" :ok-text="$t('recipe.download')" :cancel-text="$t('recipe.close')" v-model="batchVisible" @ok="confirmDownload">
                                                                                                   <a-form layout="vertical">
                                                                                                     <a-form-item :label="$t('recipe.batchNo')">
-                                                                                                      <a-input :placeholder="$t('recipe.batchNoPlaceholder')" v-model="downloadBatchNo">
+                                                                                                      <a-input :placeholder="$t('recipe.batchNoPlaceholder')" v-model.trim="downloadBatchNo">
                                                                                                       </a-input>
                                                                                                     </a-form-item>
                                                                                                   </a-form>
                                                                                                 </a-modal>
-                                                                                                <a-modal :title="$t('recipe.approvals')" footer="" width="820px" v-model="approvalVisible">
+                                                                                                <a-modal :title="$t('recipe.approvals')" :footer="null" width="820px" v-model="approvalVisible">
                                                                                                   <a-table size="small" row-key="uuid" :columns="approvalColumns" :data-source="approvals" :loading="approvalLoading" :pagination="false" :locale="{emptyText:$t('recipe.noApprovals')}" bordered="">
-                                                                                                    <template #approvalVersion="slotScope">
+                                                                                                    <template #approvalVersion="slotScope, slotData">
                                                                                                       {{ slotData.version||slotData.versionUuid }}</template>
                                                                                                       <template #decisionRender="slotScope">
                                                                                                         <a-tag :color="2===slotScope?'green':1===slotScope?'orange':'red'">
-                                                                                                          {{ 2===slotScope?$t("recipe.approveYes"):1===slotScope?$t("recipe.approvePending"):$t("recipe.approveNo") }}
+                                                                                                          {{ 2===slotScope?$t('recipe.approveYes'):1===slotScope?$t('recipe.approvePending'):$t('recipe.approveNo') }}
                                                                                                         </a-tag>
                                                                                                       </template>
-                                                                                                      <template #approvalApprover="slotScope">
-                                                                                                        <span :title="slotScope&&slotData.approvedBy?slotData.approvedBy:''">
-                                                                                                          {{ slotScope||slotData.approvedBy||"-" }}</span>
+                                                                                                      <template #approvalApprover="slotScope, slotData">
+                                                                                                        <span :title="slotScope&amp;&amp;slotData.approvedBy?slotData.approvedBy:''">
+                                                                                                          {{ slotScope||slotData.approvedBy||'-' }}</span>
                                                                                                         </template>
                                                                                                         <template #decidedAtRender="slotScope">
                                                                                                           {{ formatDate(slotScope) }}</template>
-                                                                                                          <template #approvalActions="slotScope">
+                                                                                                          <template #approvalActions="slotScope, slotData">
                                                                                                             <template v-if="slotData.pending||1===slotData.decision">
-                                                                                                              <a-popconfirm :title="$t('recipe.confirmApprove')" @confirm="(confirmEvent3) => (decideApproval(slotData,2))">
+                                                                                                              <a-popconfirm :title="$t('recipe.confirmApprove')" @confirm="decideApproval(slotData,2)">
                                                                                                                 <a-button type="link">
-                                                                                                                  {{ $t("recipe.approveYes") }}</a-button>
+                                                                                                                  {{ $t('recipe.approveYes') }}</a-button>
                                                                                                                 </a-popconfirm>
-                                                                                                                <a-popconfirm :title="$t('recipe.confirmReject')" @confirm="(confirmEvent4) => (decideApproval(slotData,3))">
-                                                                                                                  <a-button type="link" class="danger-link">
-                                                                                                                    {{ $t("recipe.approveNo") }}</a-button>
+                                                                                                                <a-popconfirm :title="$t('recipe.confirmReject')" @confirm="decideApproval(slotData,3)">
+                                                                                                                  <a-button class="danger-link" type="link">
+                                                                                                                    {{ $t('recipe.approveNo') }}</a-button>
                                                                                                                   </a-popconfirm>
                                                                                                                 </template>
                                                                                                                 <template v-else>
@@ -350,46 +344,46 @@
                                                                                                                 </template>
                                                                                                               </a-table>
                                                                                                               <div class="recipe-note">
-                                                                                                                {{ $t("recipe.approvalNote") }}</div>
+                                                                                                                {{ $t('recipe.approvalNote') }}</div>
                                                                                                               </a-modal>
-                                                                                                              <a-modal :title="$t('recipe.schedules')" footer="" width="860px" v-model="scheduleVisible">
+                                                                                                              <a-modal :title="$t('recipe.schedules')" :footer="null" width="860px" v-model="scheduleVisible">
                                                                                                                 <div class="parameter-toolbar">
                                                                                                                   <strong>
-                                                                                                                    {{ $t("recipe.schedules") }}</strong>
+                                                                                                                    {{ $t('recipe.schedules') }}</strong>
                                                                                                                     <a-button type="primary" icon="plus" @click="openScheduleCreate">
-                                                                                                                      {{ $t("recipe.addSchedule") }}</a-button>
+                                                                                                                      {{ $t('recipe.addSchedule') }}</a-button>
                                                                                                                     </div>
                                                                                                                     <a-table size="small" row-key="uuid" :columns="scheduleColumns" :data-source="schedules" :loading="scheduleLoading" :pagination="false" :locale="{emptyText:$t('recipe.noSchedules')}" bordered="">
-                                                                                                                      <template #enabledRender="slotScope">
-                                                                                                                        <a-switch :checked="!!slotScope" @change="(changeEvent) => (toggleSchedule(slotData,changeEvent))">
+                                                                                                                      <template #enabledRender="slotScope, slotData">
+                                                                                                                        <a-switch :checked="!!slotScope" @change="(event) => { return toggleSchedule(slotData,event); }">
                                                                                                                         </a-switch>
                                                                                                                       </template>
                                                                                                                       <template #lastRunRender="slotScope">
                                                                                                                         {{ formatDate(slotScope) }}</template>
-                                                                                                                        <template #scheduleActions="slotScope">
-                                                                                                                          <a-popconfirm :title="$t('recipe.confirmDeleteSchedule')" @confirm="(confirmEvent5) => (removeSchedule(slotData))">
-                                                                                                                            <a-button type="link" icon="delete" class="danger-link">
-                                                                                                                              {{ $t("recipe.delete") }}</a-button>
+                                                                                                                        <template #scheduleActions="slotScope, slotData">
+                                                                                                                          <a-popconfirm :title="$t('recipe.confirmDeleteSchedule')" @confirm="removeSchedule(slotData)">
+                                                                                                                            <a-button class="danger-link" type="link" icon="delete">
+                                                                                                                              {{ $t('recipe.delete') }}</a-button>
                                                                                                                             </a-popconfirm>
                                                                                                                           </template>
                                                                                                                         </a-table>
                                                                                                                       </a-modal>
                                                                                                                       <a-modal :title="$t('recipe.addSchedule')" :confirm-loading="scheduleSaving" v-model="scheduleEditorVisible" @ok="saveSchedule">
-                                                                                                                        <a-form layout="vertical" class="recipe-editor-form">
+                                                                                                                        <a-form class="recipe-editor-form" layout="vertical">
                                                                                                                           <a-form-item :label="$t('recipe.scheduleName')" required="">
-                                                                                                                            <a-input v-model="scheduleDraft.name">
+                                                                                                                            <a-input v-model.trim="scheduleDraft.name">
                                                                                                                             </a-input>
                                                                                                                           </a-form-item>
                                                                                                                           <cron-editor v-model="scheduleDraft.cronExpression">
                                                                                                                           </cron-editor>
                                                                                                                           <a-form-item :label="$t('recipe.batchNo')">
-                                                                                                                            <a-input :placeholder="$t('recipe.optional')" v-model="scheduleDraft.batchNo">
+                                                                                                                            <a-input :placeholder="$t('recipe.optional')" v-model.trim="scheduleDraft.batchNo">
                                                                                                                             </a-input>
                                                                                                                           </a-form-item>
                                                                                                                         </a-form>
                                                                                                                       </a-modal>
-                                                                                                                      <a-modal :title="$t('recipe.verifyChain')" footer="" width="720px" v-model="chainVisible">
-                                                                                                                        <a-descriptions column="1" bordered="" size="small">
+                                                                                                                      <a-modal :title="$t('recipe.verifyChain')" :footer="null" width="720px" v-model="chainVisible">
+                                                                                                                        <a-descriptions :column="1" bordered="" size="small">
                                                                                                                           <a-descriptions-item :label="$t('recipe.chainTotal')">
                                                                                                                             {{ chainReport.total }}</a-descriptions-item>
                                                                                                                             <a-descriptions-item :label="$t('recipe.chainValid')">
@@ -397,11 +391,9 @@
                                                                                                                               <a-descriptions-item :label="$t('recipe.chainIssues')">
                                                                                                                                 {{ chainReport.issues?chainReport.issues.length:0 }}</a-descriptions-item>
                                                                                                                               </a-descriptions>
-                                                                                                                              <template v-if="chainReport.issues&&chainReport.issues.length">
-                                                                                                                                <a-table size="small" row-key="executionUuid" :columns="chainColumns" :data-source="chainReport.issues" :pagination="false" style="margin-top: 12px">
+                                                                                                                              <template v-if="chainReport.issues&amp;&amp;chainReport.issues.length">
+                                                                                                                                <a-table style="margin-top: 12px" size="small" row-key="executionUuid" :columns="chainColumns" :data-source="chainReport.issues" :pagination="false">
                                                                                                                                 </a-table>
-                                                                                                                              </template>
-                                                                                                                              <template v-else>
                                                                                                                               </template>
                                                                                                                             </a-modal>
                                                                                                                             <device-data-model ref="deviceDataModel" @onSelectDataModel="onPointSelected">

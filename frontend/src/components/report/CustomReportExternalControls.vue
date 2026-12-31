@@ -1,53 +1,55 @@
 <template>
-<div class="recovered-conditional-root">
-  <template v-if="isExternal">
-    <section class="external-controls">
-      <div class="external-mode-row">
-        <a-radio-group :value="sqlMode?'sql':'table'" size="small" @change="changeMode">
-          <a-radio-button value="table">
-            {{ $t("customReport.externalDataTable") }}</a-radio-button>
-            <a-radio-button value="sql">
-              {{ $t("customReport.externalSqlQuery") }}</a-radio-button>
-            </a-radio-group>
-            <template v-if="sqlMode">
-              <span class="sql-hint">
-                {{ $t("customReport.externalSqlHint") }}</span>
-              </template>
-              <template v-else>
-              </template>
+<section v-if="isExternal" class="external-controls">
+  <div class="external-mode-row">
+    <a-radio-group :value="sqlMode?'sql':'table'" size="small" @change="changeMode">
+      <a-radio-button value="table">
+        {{ $t('customReport.externalDataTable') }}</a-radio-button>
+        <a-radio-button value="sql">
+          {{ $t('customReport.externalSqlQuery') }}</a-radio-button>
+        </a-radio-group>
+        <template v-if="sqlMode">
+          <span class="sql-hint">
+            {{ $t('customReport.externalSqlHint') }}</span>
+          </template>
+        </div>
+        <template v-if="sqlMode">
+          <div class="external-control">
+            <label>
+              {{ $t('customReport.externalSqlLabel') }}</label>
+              <a-textarea :value="value.externalSql" :rows="7" :placeholder="$t('customReport.externalSqlPlaceholder')" @input="changeSQL">
+              </a-textarea>
             </div>
-            <template v-if="sqlMode">
-              <div class="external-control">
-                <label>
-                  {{ $t("customReport.externalSqlLabel") }}</label>
-                  <a-textarea :value="value.externalSql" rows="7" :placeholder="$t('customReport.externalSqlPlaceholder')" @input="changeSQL">
-                  </a-textarea>
+            <div class="sql-toolbar">
+              <a-button size="small" icon="search" :loading="sqlPreviewLoading" @click="runSQLPreview">
+                {{ $t('customReport.externalParseFields') }}</a-button>
+                <span class="sql-hint">
+                  {{ $t('customReport.externalParseFieldsHint') }}</span>
                 </div>
-                <div class="sql-toolbar">
-                  <a-button size="small" icon="search" :loading="sqlPreviewLoading" @click="runSQLPreview">
-                    {{ $t("customReport.externalParseFields") }}</a-button>
-                    <span class="sql-hint">
-                      {{ $t("customReport.externalParseFieldsHint") }}</span>
-                    </div>
-                    <template v-if="sqlMessage">
-                      <div :class="'success'===sqlState?'sql-success':'sql-error'">
-                        {{ sqlMessage }}</div>
-                      </template>
-                      <template v-else>
-                      </template>
-                    </template>
-                    <template v-else>
-                      <div class="external-control-row">
-                        <div class="external-control">
+                <template v-if="sqlMessage">
+                  <div :class="'success'===sqlState?'sql-success':'sql-error'">
+                    {{ sqlMessage }}</div>
+                  </template>
+                </template>
+                <template v-else>
+                  <div class="external-control-row">
+                    <div class="external-control">
+                      <label>
+                        {{ $t('customReport.externalDataTable') }}</label>
+                        <a-select :value="value.externalTable||void 0" :loading="tablesLoading" show-search="" option-filter-prop="children" :placeholder="$t('customReport.externalSelectTable')" @change="changeTable">
+                          <template v-for="item in tables">
+                            <a-select-option :value="item.name" :key="item.name">
+                              {{ item.label||item.name }}</a-select-option>
+                            </template>
+                          </a-select>
+                        </div>
+                        <div class="external-control external-columns">
                           <label>
-                            {{ $t("customReport.externalDataTable") }}</label>
-                            <a-select :value="value.externalTable||void 0" :loading="tablesLoading" show-search="" option-filter-prop="children" :placeholder="$t('customReport.externalSelectTable')" @change="changeTable">
-                            </a-select>
-                          </div>
-                          <div class="external-control external-columns">
-                            <label>
-                              {{ $t("customReport.externalReportFields") }}</label>
-                              <a-select :value="value.externalColumns||[]" mode="multiple" :loading="columnsLoading" show-search="" option-filter-prop="children" max-tag-count="3" :placeholder="$t('customReport.externalSelectColumns')" @change="changeColumns">
+                            {{ $t('customReport.externalReportFields') }}</label>
+                            <a-select :value="value.externalColumns||[]" mode="multiple" :loading="columnsLoading" show-search="" option-filter-prop="children" :max-tag-count="3" :placeholder="$t('customReport.externalSelectColumns')" @change="changeColumns">
+                              <template v-for="item in outputFields">
+                                <a-select-option :value="item.name" :key="item.name">
+                                  {{ item.label||item.name }}</a-select-option>
+                                </template>
                               </a-select>
                             </div>
                           </div>
@@ -55,64 +57,70 @@
                             <div class="external-control-row mappings-row">
                               <div class="external-control">
                                 <label>
-                                  {{ $t("customReport.externalTimeColumn") }}</label>
-                                  <a-select :value="value.externalTimeColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoTimeFilter')" @change="(changeEvent) => (changeMapping('externalTimeColumn',changeEvent))">
-                                  </a-select>
-                                </div>
-                                <div class="external-control">
-                                  <label>
-                                    {{ $t("customReport.externalDeviceColumn") }}</label>
-                                    <a-select :value="value.externalDeviceColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoDeviceFilter')" @change="(changeEvent2) => (changeMapping('externalDeviceColumn',changeEvent2))">
+                                  {{ $t('customReport.externalTimeColumn') }}</label>
+                                  <a-select :value="value.externalTimeColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoTimeFilter')" @change="(event) => { return changeMapping('externalTimeColumn',event); }">
+                                    <template v-for="item in fields">
+                                      <a-select-option :value="item.name" :key="'time-'.concat(item.name)">
+                                        {{ item.label||item.name }}</a-select-option>
+                                      </template>
                                     </a-select>
                                   </div>
                                   <div class="external-control">
                                     <label>
-                                      {{ $t("customReport.externalDataColumn") }}</label>
-                                      <a-select :value="value.externalDataColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoDataFilter')" @change="(changeEvent3) => (changeMapping('externalDataColumn',changeEvent3))">
-                                      </a-select>
-                                    </div>
-                                  </div>
-                                </template>
-                                <template v-else>
-                                </template>
-                                <template v-if="value.externalDeviceColumn||value.externalDataColumn">
-                                  <div class="external-control-row values-row">
-                                    <template v-if="value.externalDeviceColumn">
+                                      {{ $t('customReport.externalDeviceColumn') }}</label>
+                                      <a-select :value="value.externalDeviceColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoDeviceFilter')" @change="(event) => { return changeMapping('externalDeviceColumn',event); }">
+                                        <template v-for="item in fields">
+                                          <a-select-option :value="item.name" :key="'device-'.concat(item.name)">
+                                            {{ item.label||item.name }}</a-select-option>
+                                          </template>
+                                        </a-select>
+                                      </div>
                                       <div class="external-control">
                                         <label>
-                                          {{ $t("customReport.externalDeviceFilterValue") }}</label>
-                                          <a-select :value="value.deviceUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="deviceValuesLoading" max-tag-count="2" :placeholder="$t('customReport.externalAllDevices')" @change="(changeEvent4) => (changeValues('deviceUuids',changeEvent4))">
-                                          </a-select>
-                                        </div>
-                                      </template>
-                                      <template v-else>
-                                      </template>
-                                      <template v-if="value.externalDataColumn">
-                                        <div class="external-control">
-                                          <label>
-                                            {{ $t("customReport.externalDataFilterValue") }}</label>
-                                            <a-select :value="value.dataUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="dataValuesLoading" max-tag-count="2" :placeholder="$t('customReport.externalAllDataPoints')" @change="(changeEvent5) => (changeValues('dataUuids',changeEvent5))">
+                                          {{ $t('customReport.externalDataColumn') }}</label>
+                                          <a-select :value="value.externalDataColumn||void 0" allow-clear="" :placeholder="$t('customReport.externalNoDataFilter')" @change="(event) => { return changeMapping('externalDataColumn',event); }">
+                                            <template v-for="item in fields">
+                                              <a-select-option :value="item.name" :key="'data-'.concat(item.name)">
+                                                {{ item.label||item.name }}</a-select-option>
+                                              </template>
                                             </a-select>
                                           </div>
-                                        </template>
-                                        <template v-else>
-                                        </template>
-                                      </div>
-                                    </template>
-                                    <template v-else>
-                                    </template>
-                                    <template v-if="!tables.length||fields.length||columnsLoading">
-                                    </template>
-                                    <template v-else>
-                                      <div class="external-empty">
-                                        {{ " "+$t("customReport.externalNoAvailableColumns")+" " }}</div>
+                                        </div>
                                       </template>
-                                    </template>
-                                  </section>
-                                </template>
-                                <template v-else>
-                                </template>
-                              </div>
+                                      <template v-if="value.externalDeviceColumn||value.externalDataColumn">
+                                        <div class="external-control-row values-row">
+                                          <template v-if="value.externalDeviceColumn">
+                                            <div class="external-control">
+                                              <label>
+                                                {{ $t('customReport.externalDeviceFilterValue') }}</label>
+                                                <a-select :value="value.deviceUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="deviceValuesLoading" :max-tag-count="2" :placeholder="$t('customReport.externalAllDevices')" @change="(event) => { return changeValues('deviceUuids',event); }">
+                                                  <template v-for="item in deviceValues">
+                                                    <a-select-option :value="item" :key="item">
+                                                      {{ item }}</a-select-option>
+                                                    </template>
+                                                  </a-select>
+                                                </div>
+                                              </template>
+                                              <template v-if="value.externalDataColumn">
+                                                <div class="external-control">
+                                                  <label>
+                                                    {{ $t('customReport.externalDataFilterValue') }}</label>
+                                                    <a-select :value="value.dataUuids||[]" mode="multiple" show-search="" option-filter-prop="children" :loading="dataValuesLoading" :max-tag-count="2" :placeholder="$t('customReport.externalAllDataPoints')" @change="(event) => { return changeValues('dataUuids',event); }">
+                                                      <template v-for="item in dataValues">
+                                                        <a-select-option :value="item" :key="item">
+                                                          {{ item }}</a-select-option>
+                                                        </template>
+                                                      </a-select>
+                                                    </div>
+                                                  </template>
+                                                </div>
+                                              </template>
+                                              <template v-if="!(!tables.length||fields.length||columnsLoading)">
+                                                <div class="external-empty">
+                                                  {{ $t('customReport.externalNoAvailableColumns') }}</div>
+                                                </template>
+                                              </template>
+                                            </section>
 </template>
 
 <script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";

@@ -1,303 +1,380 @@
 <template>
-<div class="ai-generate-page" @keydown="(keydownEvent) => (!keydownEvent.type.indexOf('key')&&_k(keydownEvent.keyCode,'enter',13,keydownEvent.key,'Enter')?null:keydownEvent.ctrlKey?onPrimaryAction.apply(null,arguments):null)">
-  <div class="ag-body">
-    <section class="ag-panel ag-left">
-      <header class="ag-panel-head">
-        <span class="ag-panel-title">
-          {{ isAnalysis?"分析配置":"生成配置" }}</span>
-          <span class="ag-panel-hint">
-            步骤 1 / 2</span>
-          </header>
-          <div role="tablist" class="ag-tabs">
+<div class="ai-generate-page" @keydown.enter.ctrl="onPrimaryAction">
+  <div class="ag-head">
+    <div class="ag-head-main">
+      <h1 class="ag-title">
+        智创中心</h1>
+        <p class="ag-subtitle">
+          用自然语言描述需求，AI 生成可直接使用的 2D 画面、3D 场景、脚本、流程编排与数据分析</p>
+        </div>
+        <div class="ag-head-side">
+          <span class="ag-status">
+            <i class="ag-dot">
+            </i>
+            支持 2D / 3D / 脚本 / 流程编排 / 数据分析</span>
           </div>
-          <div class="ag-field">
-            <div class="ag-field-head">
-              <label>
-                {{ isAnalysis?"分析需求":"需求描述" }}</label>
-                <span :class="{'is-warn':charCount>500}" class="ag-count">
-                  {{ charCount+" / 500" }}</span>
-                </div>
-                <a-textarea :rows="isAnalysis?3:7" maxlength="500" :placeholder="placeholder" v-model="prompt" class="ag-textarea">
-                </a-textarea>
-              </div>
-              <template v-if="'flow'===kind">
-                <a-alert type="info" show-icon="" message="流程提示词写清触发方式、设备/点位、条件、处理、输出动作、异常分支、延迟/重试和告警恢复。未明确的设备与点位会使用待替换 UUID。" class="ag-alert flow-prompt-hint">
-                </a-alert>
-              </template>
-              <template v-else>
-              </template>
-              <template v-if="isAnalysis">
-                <div class="ag-field">
-                  <div class="ag-field-head">
-                    <label>
-                      分析设备</label>
-                      <span class="ag-count">
-                        {{ selectedDevices.length+" 台" }}</span>
+        </div>
+        <div class="ag-body">
+          <section class="ag-panel ag-left">
+            <header class="ag-panel-head">
+              <span class="ag-panel-title">
+                {{ isAnalysis?'分析配置':'生成配置' }}</span>
+                <span class="ag-panel-hint">
+                  步骤 1 / 2</span>
+                </header>
+                <div class="ag-tabs" role="tablist">
+                  <template v-for="item in kindOptions">
+                    <button class="ag-tab" :class="{'is-active':kind===item.value}" type="button" role="tab" :aria-selected="kind===item.value" :key="item.value" @click="(event) => { kind=item.value; }">
+                      {{ item.label }}</button>
+                    </template>
+                  </div>
+                  <div class="ag-field">
+                    <div class="ag-field-head">
+                      <label>
+                        {{ isAnalysis?'分析需求':'需求描述' }}</label>
+                        <span class="ag-count" :class="{'is-warn':charCount>500}">
+                          {{ charCount }} / 500</span>
+                        </div>
+                        <a-textarea class="ag-textarea" :rows="isAnalysis?3:7" :maxlength="500" :placeholder="placeholder" v-model="prompt">
+                        </a-textarea>
                       </div>
-                      <a-select mode="multiple" :value="selectedDevices" :loading="devicesLoading" max-tag-count="1" allow-clear="" placeholder="选择设备" :not-found-content="devicesLoading?'加载中…':'暂无设备'" class="ag-select" @change="onDevicesChange">
-                      </a-select>
-                    </div>
-                    <div class="ag-field">
-                      <div class="ag-field-head">
-                        <label>
-                          数据点</label>
-                          <span class="ag-count">
-                            {{ selectedPoints.length+" 个" }}</span>
-                          </div>
-                          <a-select mode="multiple" :value="selectedPoints" :loading="pointsLoading" :disabled="!selectedDevices.length" max-tag-count="1" allow-clear="" :placeholder="selectedDevices.length?'仅列出已开启记录的数据点':'请先选择设备'" :not-found-content="pointsLoading?'加载中…':'该设备没有开启记录的数据点'" class="ag-select" @change="onPointsChange">
-                          </a-select>
-                        </div>
+                      <template v-if="'flow'===kind">
+                        <a-alert class="ag-alert flow-prompt-hint" type="info" show-icon="" message="流程提示词写清触发方式、设备/点位、条件、处理、输出动作、异常分支、延迟/重试和告警恢复。未明确的设备与点位会使用待替换 UUID。">
+                        </a-alert>
+                      </template>
+                      <template v-if="isAnalysis">
                         <div class="ag-field">
-                          <div class="ag-ranges">
-                          </div>
-                        </div>
-                        <div class="ag-tips">
-                          <div class="ag-tips-head">
-                            <a-icon type="info-circle" theme="filled">
-                            </a-icon>
-                            <span>
-                              分析说明</span>
-                            </div>
-                          </div>
-                          <div class="ag-examples">
-                            <span class="ag-examples-label">
-                              试试这些</span>
-                              <template v-for="(vforEvent, vforEvent2) in examples">
-                                <button :key="vforEvent2" type="button" class="ag-chip" @click="(clickEvent) => (useExample(vforEvent))">
-                                  {{ " "+vforEvent+" " }}</button>
-                                </template>
+                          <div class="ag-field-head">
+                            <label>
+                              分析设备</label>
+                              <span class="ag-count">
+                                {{ selectedDevices.length }} 台</span>
                               </div>
-                            </template>
-                            <template v-else>
-                              <div class="ag-examples">
-                                <span class="ag-examples-label">
-                                  试试这些</span>
-                                  <template v-for="(vforEvent3, vforEvent4) in examples">
-                                    <button :key="vforEvent4" type="button" class="ag-chip" @click="(clickEvent2) => (useExample(vforEvent3))">
-                                      {{ " "+vforEvent3+" " }}</button>
-                                    </template>
-                                  </div>
-                                </template>
-                                <div class="ag-actions">
-                                  <a-button type="primary" :loading="isAnalysis?analysisLoading:loading" class="ag-generate" @click="onPrimaryAction">
-                                    {{ " "+primaryActionText+" " }}</a-button>
-                                    <span class="ag-actions-tip">
-                                      Ctrl + Enter</span>
+                              <a-select class="ag-select" mode="multiple" :value="selectedDevices" :loading="devicesLoading" :max-tag-count="1" allow-clear="" placeholder="选择设备" :not-found-content="devicesLoading?'加载中…':'暂无设备'" @change="onDevicesChange">
+                                <template v-for="item in devices">
+                                  <a-select-option :value="item.value" :key="item.value">
+                                    {{ item.label }}</a-select-option>
+                                  </template>
+                                </a-select>
+                              </div>
+                              <div class="ag-field">
+                                <div class="ag-field-head">
+                                  <label>
+                                    数据点</label>
+                                    <span class="ag-count">
+                                      {{ selectedPoints.length }} 个</span>
                                     </div>
-                                  </section>
-                                  <section class="ag-panel ag-right">
-                                    <header class="ag-panel-head">
-                                      <div class="ag-panel-head-main">
-                                        <span class="ag-panel-title">
-                                          {{ isAnalysis?"分析结果":"生成结果" }}</span>
-                                          <template v-if="isAnalysis">
-                                            <template v-if="analysisResult">
-                                              <span class="ag-tag">
-                                                数据分析</span>
-                                              </template>
-                                              <template v-else>
-                                              </template>
-                                              <template v-if="analysisResult">
-                                                <span class="ag-panel-hint">
-                                                  {{ analysisResult.summary }}</span>
-                                                </template>
-                                                <template v-else>
-                                                </template>
-                                              </template>
-                                              <template v-else>
-                                                <template v-if="displayResult&&!loading">
-                                                  <span class="ag-tag">
-                                                    {{ kindLabel }}</span>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                  <template v-if="displayResult&&!loading">
-                                                    <span class="ag-panel-hint">
-                                                      {{ resultMeta }}</span>
-                                                    </template>
-                                                    <template v-else>
-                                                    </template>
-                                                  </template>
+                                    <a-select class="ag-select" mode="multiple" :value="selectedPoints" :loading="pointsLoading" :disabled="!selectedDevices.length" :max-tag-count="1" allow-clear="" :placeholder="selectedDevices.length?'仅列出已开启记录的数据点':'请先选择设备'" :not-found-content="pointsLoading?'加载中…':'该设备没有开启记录的数据点'" @change="onPointsChange">
+                                      <template v-for="item in pointOptions">
+                                        <a-select-option :value="item.value" :key="item.value">
+                                          {{ item.label }}</a-select-option>
+                                        </template>
+                                      </a-select>
+                                    </div>
+                                    <div class="ag-field">
+                                      <div class="ag-field-head">
+                                        <label>
+                                          时间范围</label>
+                                        </div>
+                                        <div class="ag-ranges">
+                                          <template v-for="item in rangeOptions">
+                                            <button class="ag-range" :class="{'is-active':rangeKey===item.key}" type="button" :key="item.key" @click="(event) => { rangeKey=item.key; }">
+                                              {{ item.label }}</button>
+                                            </template>
+                                          </div>
+                                        </div>
+                                        <div class="ag-tips">
+                                          <div class="ag-tips-head">
+                                            <a-icon type="info-circle" theme="filled">
+                                            </a-icon>
+                                            <span>
+                                              分析说明</span>
+                                            </div>
+                                            <ul>
+                                              <li>
+                                                仅统计已开启「记录」的数据点</li>
+                                                <li>
+                                                  曲线按所选范围自动聚合，不会过密</li>
+                                                  <li>
+                                                    结论依据平均值、极值与波动幅度生成</li>
+                                                  </ul>
                                                 </div>
-                                                <template v-if="isAnalysis">
-                                                  <template v-if="analysisResult">
-                                                    <div class="ag-head-tools">
-                                                      <a-button size="small" @click="rerunAnalysis">
-                                                        刷新数据</a-button>
-                                                      </div>
-                                                    </template>
-                                                    <template v-else>
-                                                    </template>
+                                                <div class="ag-examples">
+                                                  <span class="ag-examples-label">
+                                                    试试这些</span>
+                                                    <template v-for="(item, index) in examples">
+                                                      <button class="ag-chip" type="button" :key="index" @click="useExample(item)">
+                                                        {{ item }}</button>
+                                                      </template>
+                                                    </div>
                                                   </template>
                                                   <template v-else>
-                                                    <div class="ag-head-tools">
-                                                      <a-button size="small" @click="choiceImportFile">
-                                                        导入应用模版</a-button>
-                                                        <a-button size="small" :disabled="!displayResult||loading" @click="copyResult">
-                                                          复制</a-button>
+                                                    <div class="ag-examples">
+                                                      <span class="ag-examples-label">
+                                                        试试这些</span>
+                                                        <template v-for="(item, index) in examples">
+                                                          <button class="ag-chip" type="button" :key="index" @click="useExample(item)">
+                                                            {{ item }}</button>
+                                                          </template>
                                                         </div>
                                                       </template>
-                                                    </header>
-                                                    <template v-if="isAnalysis">
-                                                      <div class="ag-right-body">
-                                                        <template v-if="analysisError&&!analysisLoading">
-                                                          <a-alert type="error" show-icon="" :message="analysisError" class="ag-alert">
-                                                          </a-alert>
-                                                        </template>
-                                                        <template v-else>
-                                                        </template>
-                                                        <template v-if="analysisLoading">
-                                                          <div class="ag-loading">
-                                                            <a-spin size="large">
-                                                            </a-spin>
-                                                            <p class="ag-loading-title">
-                                                              正在拉取历史数据…</p>
-                                                              <span class="ag-loading-desc">
-                                                                {{ rangeText+" · "+selectedPoints.length+" 个数据点" }}</span>
-                                                              </div>
-                                                            </template>
-                                                            <template v-else>
-                                                              <template v-if="analysisResult">
-                                                                <div class="ag-kpis">
-                                                                </div>
-                                                                <div class="ag-chart-card">
-                                                                  <div class="ag-chart-head">
-                                                                    <span class="ag-chart-title">
-                                                                      趋势曲线</span>
+                                                      <div class="ag-actions">
+                                                        <a-button class="ag-generate" type="primary" :loading="isAnalysis?analysisLoading:loading" @click="onPrimaryAction">
+                                                          {{ primaryActionText }}</a-button>
+                                                          <span class="ag-actions-tip">
+                                                            Ctrl + Enter</span>
+                                                          </div>
+                                                        </section>
+                                                        <section class="ag-panel ag-right">
+                                                          <header class="ag-panel-head">
+                                                            <div class="ag-panel-head-main">
+                                                              <span class="ag-panel-title">
+                                                                {{ isAnalysis?'分析结果':'生成结果' }}</span>
+                                                                <template v-if="isAnalysis">
+                                                                  <template v-if="analysisResult">
+                                                                    <span class="ag-tag">
+                                                                      数据分析</span>
+                                                                    </template>
+                                                                    <template v-if="analysisResult">
                                                                       <span class="ag-panel-hint">
-                                                                        {{ rangeText+" · 共 "+analysisResult.sampleCount+" 个采样点" }}</span>
+                                                                        {{ analysisResult.summary }}</span>
+                                                                      </template>
+                                                                    </template>
+                                                                    <template v-else>
+                                                                      <template v-if="displayResult&amp;&amp;!loading">
+                                                                        <span class="ag-tag">
+                                                                          {{ kindLabel }}</span>
+                                                                        </template>
+                                                                        <template v-if="displayResult&amp;&amp;!loading">
+                                                                          <span class="ag-panel-hint">
+                                                                            {{ resultMeta }}</span>
+                                                                          </template>
+                                                                        </template>
                                                                       </div>
-                                                                      <analysis-trend-chart :series="analysisResult.series" :unit="analysisResult.unit" class="ag-chart">
-                                                                      </analysis-trend-chart>
-                                                                    </div>
-                                                                    <div class="ag-table">
-                                                                      <template v-for="table2 in analysisResult.table">
-                                                                        <div :key="table2.key" class="ag-table-row">
-                                                                          <span :title="table2.name" class="ag-col-name">
-                                                                            {{ table2.name }}</span>
-                                                                            <span>
-                                                                              {{ table2.avg }}</span>
-                                                                              <span>
-                                                                                {{ table2.max }}</span>
-                                                                                <span>
-                                                                                  {{ table2.min }}</span>
-                                                                                  <span>
-                                                                                    {{ table2.count }}</span>
-                                                                                  </div>
-                                                                                </template>
-                                                                              </div>
-                                                                              <div class="ag-insights">
-                                                                                <ul>
-                                                                                </ul>
-                                                                              </div>
-                                                                            </template>
-                                                                            <template v-else>
-                                                                              <div class="ag-empty">
-                                                                                <div class="ag-empty-icon">
-                                                                                  <a-icon type="bar-chart">
-                                                                                  </a-icon>
-                                                                                </div>
-                                                                                <p class="ag-empty-title">
-                                                                                  还没有分析结果</p>
-                                                                                  <p class="ag-empty-desc">
-                                                                                    选择设备和数据点、设定时间范围后开始分析，结果会以指标卡、趋势曲线和结论的形式呈现在这里。</p>
-                                                                                  </div>
-                                                                                </template>
-                                                                              </template>
+                                                                      <template v-if="isAnalysis">
+                                                                        <template v-if="analysisResult">
+                                                                          <div class="ag-head-tools">
+                                                                            <a-button size="small" @click="rerunAnalysis">
+                                                                              刷新数据</a-button>
                                                                             </div>
                                                                           </template>
-                                                                          <template v-else>
+                                                                        </template>
+                                                                        <template v-else>
+                                                                          <div class="ag-head-tools">
+                                                                            <a-button size="small" @click="choiceImportFile">
+                                                                              导入应用模版</a-button>
+                                                                              <a-button size="small" :disabled="!displayResult||loading" @click="copyResult">
+                                                                                复制</a-button>
+                                                                              </div>
+                                                                            </template>
+                                                                          </header>
+                                                                          <template v-if="isAnalysis">
                                                                             <div class="ag-right-body">
-                                                                              <template v-if="errorMsg&&!loading">
-                                                                                <a-alert type="error" show-icon="" :message="errorMsg" class="ag-alert">
+                                                                              <template v-if="analysisError&amp;&amp;!analysisLoading">
+                                                                                <a-alert class="ag-alert" type="error" show-icon="" :message="analysisError">
                                                                                 </a-alert>
                                                                               </template>
-                                                                              <template v-else>
-                                                                              </template>
-                                                                              <template v-if="clampedCount||droppedCount">
-                                                                                <a-alert type="warning" show-icon="" :message="'已自动修正 '+clampedCount+' 个越界组件'+(droppedCount?'，忽略 '+droppedCount+' 个无效组件':'')" class="ag-alert">
-                                                                                </a-alert>
-                                                                              </template>
-                                                                              <template v-else>
-                                                                              </template>
-                                                                              <template v-if="'flow'===kind&&parsedFlow">
-                                                                                <a-alert :type="flowWarnings.length?'warning':'success'" show-icon="" :message="flowSummaryMessage" :description="flowWarnings.length?flowWarnings.join('；'):'流程结构、节点引用和连线引用已通过检查，可保存为草稿。'" class="ag-alert">
-                                                                                </a-alert>
-                                                                              </template>
-                                                                              <template v-else>
-                                                                              </template>
-                                                                              <template v-if="loading">
+                                                                              <template v-if="analysisLoading">
                                                                                 <div class="ag-loading">
                                                                                   <a-spin size="large">
                                                                                   </a-spin>
                                                                                   <p class="ag-loading-title">
-                                                                                    {{ "AI 正在生成"+kindLabel+"…" }}</p>
+                                                                                    正在拉取历史数据…</p>
                                                                                     <span class="ag-loading-desc">
-                                                                                      通常需要 10 ~ 40 秒，请稍候</span>
+                                                                                      {{ rangeText }} · {{ selectedPoints.length }} 个数据点</span>
                                                                                     </div>
                                                                                   </template>
                                                                                   <template v-else>
-                                                                                    <template v-if="displayResult">
-                                                                                      <div class="ag-result-actions">
-                                                                                        <template v-if="'2d'===kind">
-                                                                                          <a-button type="primary" @click="apply2D">
-                                                                                            新建并打开 2D 组态</a-button>
-                                                                                          </template>
-                                                                                          <template v-else>
-                                                                                          </template>
-                                                                                          <template v-if="'2d'===kind&&canExport2D">
-                                                                                            <a-button @click="export2DJson">
-                                                                                              导出加密 JSON</a-button>
-                                                                                            </template>
-                                                                                            <template v-else>
-                                                                                            </template>
-                                                                                            <template v-if="'3d'===kind">
-                                                                                              <a-button type="primary" @click="apply3D">
-                                                                                                新建并打开 3D 组态</a-button>
+                                                                                    <template v-if="analysisResult">
+                                                                                      <div class="ag-kpis">
+                                                                                        <template v-for="item in analysisResult.kpis">
+                                                                                          <div class="ag-kpi" :key="item.label">
+                                                                                            <span class="ag-kpi-label">
+                                                                                              {{ item.label }}</span>
+                                                                                              <span class="ag-kpi-value" :class="item.tone">
+                                                                                                {{ item.value }}
+                                                                                                <template v-if="item.unit">
+                                                                                                  <i>
+                                                                                                    {{ item.unit }}</i>
+                                                                                                  </template>
+                                                                                                </span>
+                                                                                                <span class="ag-kpi-sub">
+                                                                                                  {{ item.sub }}</span>
+                                                                                                </div>
                                                                                               </template>
-                                                                                              <template v-else>
-                                                                                              </template>
-                                                                                              <template v-if="'script'===kind">
-                                                                                                <a-button type="primary" @click="saveScript">
-                                                                                                  保存到脚本库</a-button>
-                                                                                                </template>
-                                                                                                <template v-else>
-                                                                                                </template>
-                                                                                                <template v-if="'flow'===kind">
-                                                                                                  <a-button type="primary" :disabled="!parsedFlow" :loading="applyingFlow" @click="applyFlow">
-                                                                                                    保存流程草稿并打开设计器</a-button>
-                                                                                                  </template>
-                                                                                                  <template v-else>
-                                                                                                  </template>
-                                                                                                  <template v-if="'flow'===kind">
-                                                                                                    <a-button @click="(clickEvent3) => ($router.push('/FlowManager'))">
-                                                                                                      打开流程列表</a-button>
-                                                                                                    </template>
-                                                                                                    <template v-else>
-                                                                                                    </template>
-                                                                                                  </div>
-                                                                                                  <pre class="result-pre">
-                                                                                                    {{ displayResult }}</pre>
-                                                                                                  </template>
-                                                                                                  <template v-else>
-                                                                                                    <div class="ag-empty">
-                                                                                                      <div class="ag-empty-icon">
-                                                                                                        <a-icon type="thunderbolt">
-                                                                                                        </a-icon>
-                                                                                                      </div>
-                                                                                                      <p class="ag-empty-title">
-                                                                                                        还没有生成结果</p>
-                                                                                                        <p class="ag-empty-desc">
-                                                                                                          在左侧描述你的需求，生成的内容会出现在这里，可一键新建为组态或导出加密 JSON。</p>
-                                                                                                        </div>
-                                                                                                      </template>
-                                                                                                    </template>
-                                                                                                  </div>
-                                                                                                </template>
-                                                                                                <input type="file" accept=".json" ref="importFileElem" style="display: none" @change="import2DJson"/>
-                                                                                              </section>
                                                                                             </div>
-                                                                                          </div>
+                                                                                            <div class="ag-chart-card">
+                                                                                              <div class="ag-chart-head">
+                                                                                                <span class="ag-chart-title">
+                                                                                                  趋势曲线</span>
+                                                                                                  <span class="ag-panel-hint">
+                                                                                                    {{ rangeText }} · 共 {{ analysisResult.sampleCount }} 个采样点</span>
+                                                                                                  </div>
+                                                                                                  <analysis-trend-chart class="ag-chart" :series="analysisResult.series" :unit="analysisResult.unit">
+                                                                                                  </analysis-trend-chart>
+                                                                                                </div>
+                                                                                                <div class="ag-table">
+                                                                                                  <div class="ag-table-row ag-table-head">
+                                                                                                    <span class="ag-col-name">
+                                                                                                      数据点</span>
+                                                                                                      <span>
+                                                                                                        平均</span>
+                                                                                                        <span>
+                                                                                                          最高</span>
+                                                                                                          <span>
+                                                                                                            最低</span>
+                                                                                                            <span>
+                                                                                                              样本</span>
+                                                                                                            </div>
+                                                                                                            <template v-for="item in analysisResult.table">
+                                                                                                              <div class="ag-table-row" :key="item.key">
+                                                                                                                <span class="ag-col-name" :title="item.name">
+                                                                                                                  {{ item.name }}</span>
+                                                                                                                  <span>
+                                                                                                                    {{ item.avg }}</span>
+                                                                                                                    <span>
+                                                                                                                      {{ item.max }}</span>
+                                                                                                                      <span>
+                                                                                                                        {{ item.min }}</span>
+                                                                                                                        <span>
+                                                                                                                          {{ item.count }}</span>
+                                                                                                                        </div>
+                                                                                                                      </template>
+                                                                                                                    </div>
+                                                                                                                    <div class="ag-insights">
+                                                                                                                      <div class="ag-insights-head">
+                                                                                                                        <i class="ag-insights-dot">
+                                                                                                                        </i>
+                                                                                                                        分析结论</div>
+                                                                                                                        <ul>
+                                                                                                                          <template v-for="(item, index) in analysisResult.insights">
+                                                                                                                            <li :key="index">
+                                                                                                                              {{ item }}</li>
+                                                                                                                            </template>
+                                                                                                                          </ul>
+                                                                                                                        </div>
+                                                                                                                      </template>
+                                                                                                                      <template v-else>
+                                                                                                                        <div class="ag-empty">
+                                                                                                                          <div class="ag-empty-icon">
+                                                                                                                            <a-icon type="bar-chart">
+                                                                                                                            </a-icon>
+                                                                                                                          </div>
+                                                                                                                          <p class="ag-empty-title">
+                                                                                                                            还没有分析结果</p>
+                                                                                                                            <p class="ag-empty-desc">
+                                                                                                                              选择设备和数据点、设定时间范围后开始分析，结果会以指标卡、趋势曲线和结论的形式呈现在这里。</p>
+                                                                                                                              <ul class="ag-empty-list">
+                                                                                                                                <li>
+                                                                                                                                  <b>
+                                                                                                                                    数据来源</b>
+                                                                                                                                    平台历史库中该数据点已记录的采样值</li>
+                                                                                                                                    <li>
+                                                                                                                                      <b>
+                                                                                                                                        指标口径</b>
+                                                                                                                                        平均值、极值、波动幅度与趋势变化</li>
+                                                                                                                                        <li>
+                                                                                                                                          <b>
+                                                                                                                                            提示</b>
+                                                                                                                                            数据点需在设备里勾选「记录」，否则没有历史数据</li>
+                                                                                                                                          </ul>
+                                                                                                                                        </div>
+                                                                                                                                      </template>
+                                                                                                                                    </template>
+                                                                                                                                  </div>
+                                                                                                                                </template>
+                                                                                                                                <template v-else>
+                                                                                                                                  <div class="ag-right-body">
+                                                                                                                                    <template v-if="errorMsg&amp;&amp;!loading">
+                                                                                                                                      <a-alert class="ag-alert" type="error" show-icon="" :message="errorMsg">
+                                                                                                                                      </a-alert>
+                                                                                                                                    </template>
+                                                                                                                                    <template v-if="clampedCount||droppedCount">
+                                                                                                                                      <a-alert class="ag-alert" type="warning" show-icon="" :message="'已自动修正 '+clampedCount+' 个越界组件'+(droppedCount?'，忽略 '+droppedCount+' 个无效组件':'')">
+                                                                                                                                      </a-alert>
+                                                                                                                                    </template>
+                                                                                                                                    <template v-if="'flow'===kind&amp;&amp;parsedFlow">
+                                                                                                                                      <a-alert class="ag-alert" :type="flowWarnings.length?'warning':'success'" show-icon="" :message="flowSummaryMessage" :description="flowWarnings.length?flowWarnings.join('；'):'流程结构、节点引用和连线引用已通过检查，可保存为草稿。'">
+                                                                                                                                      </a-alert>
+                                                                                                                                    </template>
+                                                                                                                                    <template v-if="loading">
+                                                                                                                                      <div class="ag-loading">
+                                                                                                                                        <a-spin size="large">
+                                                                                                                                        </a-spin>
+                                                                                                                                        <p class="ag-loading-title">
+                                                                                                                                          AI 正在生成{{ kindLabel }}…</p>
+                                                                                                                                          <span class="ag-loading-desc">
+                                                                                                                                            通常需要 10 ~ 40 秒，请稍候</span>
+                                                                                                                                          </div>
+                                                                                                                                        </template>
+                                                                                                                                        <template v-else>
+                                                                                                                                          <template v-if="displayResult">
+                                                                                                                                            <div class="ag-result-actions">
+                                                                                                                                              <template v-if="'2d'===kind">
+                                                                                                                                                <a-button type="primary" @click="apply2D">
+                                                                                                                                                  新建并打开 2D 组态</a-button>
+                                                                                                                                                </template>
+                                                                                                                                                <template v-if="'2d'===kind&amp;&amp;canExport2D">
+                                                                                                                                                  <a-button @click="export2DJson">
+                                                                                                                                                    导出加密 JSON</a-button>
+                                                                                                                                                  </template>
+                                                                                                                                                  <template v-if="'3d'===kind">
+                                                                                                                                                    <a-button type="primary" @click="apply3D">
+                                                                                                                                                      新建并打开 3D 组态</a-button>
+                                                                                                                                                    </template>
+                                                                                                                                                    <template v-if="'script'===kind">
+                                                                                                                                                      <a-button type="primary" @click="saveScript">
+                                                                                                                                                        保存到脚本库</a-button>
+                                                                                                                                                      </template>
+                                                                                                                                                      <template v-if="'flow'===kind">
+                                                                                                                                                        <a-button type="primary" :disabled="!parsedFlow" :loading="applyingFlow" @click="applyFlow">
+                                                                                                                                                          保存流程草稿并打开设计器</a-button>
+                                                                                                                                                        </template>
+                                                                                                                                                        <template v-if="'flow'===kind">
+                                                                                                                                                          <a-button @click="$router.push('/FlowManager')">
+                                                                                                                                                            打开流程列表</a-button>
+                                                                                                                                                          </template>
+                                                                                                                                                        </div>
+                                                                                                                                                        <pre class="result-pre">
+                                                                                                                                                          {{ displayResult }}</pre>
+                                                                                                                                                        </template>
+                                                                                                                                                        <template v-else>
+                                                                                                                                                          <div class="ag-empty">
+                                                                                                                                                            <div class="ag-empty-icon">
+                                                                                                                                                              <a-icon type="thunderbolt">
+                                                                                                                                                              </a-icon>
+                                                                                                                                                            </div>
+                                                                                                                                                            <p class="ag-empty-title">
+                                                                                                                                                              还没有生成结果</p>
+                                                                                                                                                              <p class="ag-empty-desc">
+                                                                                                                                                                在左侧描述你的需求，生成的内容会出现在这里，可一键新建为组态或导出加密 JSON。</p>
+                                                                                                                                                                <ul class="ag-empty-list">
+                                                                                                                                                                  <li>
+                                                                                                                                                                    <b>
+                                                                                                                                                                      2D 监控画面</b>
+                                                                                                                                                                      设备卡片 / 实时数据表 / 趋势面板</li>
+                                                                                                                                                                      <li>
+                                                                                                                                                                        <b>
+                                                                                                                                                                          3D 数字孪生</b>
+                                                                                                                                                                          设备模型、材质与场景布局</li>
+                                                                                                                                                                          <li>
+                                                                                                                                                                            <b>
+                                                                                                                                                                              脚本</b>
+                                                                                                                                                                              数据点读写与逻辑判断</li>
+                                                                                                                                                                              <li>
+                                                                                                                                                                                <b>
+                                                                                                                                                                                  流程编排</b>
+                                                                                                                                                                                  触发、条件、处理、动作与异常分支</li>
+                                                                                                                                                                                </ul>
+                                                                                                                                                                              </div>
+                                                                                                                                                                            </template>
+                                                                                                                                                                          </template>
+                                                                                                                                                                        </div>
+                                                                                                                                                                      </template>
+                                                                                                                                                                      <input style="display: none" type="file" accept=".json" ref="importFileElem" @change="(event) => { return import2DJson(event); }"/>
+                                                                                                                                                                    </section>
+                                                                                                                                                                  </div>
+                                                                                                                                                                </div>
 </template>
 
 <script>import typeofValue from "@babel/runtime/helpers/esm/typeof";

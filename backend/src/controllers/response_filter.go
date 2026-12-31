@@ -11,7 +11,11 @@ import (
 // LegacyEmptyStateFilter 在请求未携带任何业务参数时，返回原程序空/未配置状态下的
 // 固定契约响应（来自 oracle GET 基线）。带参数的真实业务请求不受影响。
 func LegacyEmptyStateFilter(ctx *bctx.Context) {
-	if ctx.Request == nil || (ctx.Request.Method != http.MethodGet && ctx.Request.Method != http.MethodHead) {
+	if ctx.Request == nil {
+		return
+	}
+	isRead := ctx.Request.Method == http.MethodGet || ctx.Request.Method == http.MethodHead
+	if !isRead && !legacyEmptyAnyMethod[ctx.Input.URI()] {
 		return
 	}
 	if ctx.ResponseWriter.Started {
@@ -55,6 +59,15 @@ type emptyStatusResponse struct {
 // legacyEmptyStatus 空请求下原程序返回空响应体（或纯状态码）的路由。
 // /ws/livestream/ 的 400 "not websocket protocol" 由 routers 的升级前置校验返回
 // （带业务参数的请求也需拒绝，不能只覆盖空请求形态）。
+// legacyEmptyAnyMethod 原程序对任意方法（含 POST）都返回空响应体/固定状态的路由。
+var legacyEmptyAnyMethod = map[string]bool{
+	"/GetAuthLicenseInfo": true,
+	"/GetCustomPel":       true,
+	"/PlayVideo/":         true,
+	"/getRealDataByUuid":  true,
+	"/SSEPushData":        true,
+}
+
 var legacyEmptyStatus = map[string]emptyStatusResponse{
 	"/GetAuthLicenseInfo":      {http.StatusOK, ""},
 	"/GetChartDataHistoryList": {http.StatusOK, ""},

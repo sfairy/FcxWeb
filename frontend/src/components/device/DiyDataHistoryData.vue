@@ -1,15 +1,15 @@
 <template>
 <a-card>
   <a-row>
-    <a-col span="8">
-      <a-button icon="save" type="primary" style="margin-left: 10px; margin-top: 10px; margin-bottom: 10px" @click="SaveReportTemplete">
-        {{ $t("diyReportTemplete.Save") }}</a-button>
-        <a-button icon="reload" type="default" style="margin-left: 10px; margin-top: 10px; margin-bottom: 10px" @click="LoadReportTemplete">
-          {{ $t("diyReportTemplete.Reload") }}</a-button>
-          <a-button icon="backward" type="default" style="margin-left: 10px; margin-top: 10px; margin-bottom: 10px" @click="back">
-            {{ $t("dataModel.modbusModel.Back") }}</a-button>
+    <a-col :span="8">
+      <a-button style="margin-left: 10px; margin-top: 10px; margin-bottom: 10px" icon="save" type="primary" @click="SaveReportTemplete">
+        {{ $t('diyReportTemplete.Save') }}</a-button>
+        <a-button style="margin-left: 10px; margin-top: 10px; margin-bottom: 10px" icon="reload" type="default" @click="LoadReportTemplete">
+          {{ $t('diyReportTemplete.Reload') }}</a-button>
+          <a-button style="margin-left: 10px; margin-top: 10px; margin-bottom: 10px" icon="backward" type="default" @click="back">
+            {{ $t('dataModel.modbusModel.Back') }}</a-button>
           </a-col>
-          <a-col span="12">
+          <a-col :span="12">
             <div style="margin-left: 10px; margin-top: 10px; margin-bottom: 10px; margin-right: 10px">
               <a-alert :message="$t('diyReportTemplete.TempleteTips')" type="info" show-icon="">
               </a-alert>
@@ -17,9 +17,9 @@
           </a-col>
         </a-row>
         <div class="hello">
-          <div id="luckysheetContent" style="margin: 0px; padding: 0px; height: 600px; top: 5px; z-index: -1">
+          <div style="margin: 0px; padding: 0px; height: 600px; top: 5px; z-index: -1" id="luckysheetContent">
           </div>
-          <div v-show="isMaskShow" style="position: absolute; z-index: 1000000; left: 0px; top: 0px; bottom: 0px; right: 0px; background: rgba(255, 255, 255, 0.8); text-align: center; font-size: 40px; align-items: center; justify-content: center; display: flex">
+          <div style="position: absolute; z-index: 1000000; left: 0px; top: 0px; bottom: 0px; right: 0px; background: rgba(255, 255, 255, 0.8); text-align: center; font-size: 40px; align-items: center; justify-content: center; display: flex" v-show="isMaskShow">
             Downloading</div>
             <device-history-data-model ref="deviceHistoryDataModel" @onSelectDataModel="onSelectData">
             </device-history-data-model>

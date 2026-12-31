@@ -4,95 +4,91 @@
     <a-form layout="horizontal">
       <div :class="advanced?null:'fold'">
         <a-row>
-          <a-col md="8" sm="24">
+          <a-col :md="8" :sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-              <a-tree-select show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice" style="width: 100%" @change="SelectTreeDevice">
+              <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice" @change="SelectTreeDevice">
               </a-tree-select>
             </a-form-item>
           </a-col>
-          <a-col md="8" sm="24">
+          <a-col :md="8" :sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DataList')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-              <a-select allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" v-model="SelectAlarmData" style="width: 100%" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
-              </a-select>
-            </a-form-item>
-          </a-col>
-          <a-col md="2" sm="24">
-            <span style="float: right; margin-top: 3px">
-              <a-button :disabled="messageShowLoad" type="primary" @click="QueryAlarmList">
-                {{ $t("reporting.AlarmHistory.Query") }}</a-button>
-              </span>
+              <a-select style="width: 100%" allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" v-model="SelectAlarmData" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
+                <template v-for="(item, index) in frontDataZ">
+                  <a-select-option :value="item.uuid" :key="index">
+                    {{ $t(item.name) }}</a-select-option>
+                  </template>
+                </a-select>
+              </a-form-item>
             </a-col>
-          </a-row>
-          <a-row>
-          </a-row>
-        </div>
-      </a-form>
-    </div>
-    <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
-      <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="ID">
-        <template v-for="(vforEvent, vforEvent2) in columns">
-          <template>
-            <span :key="vforEvent2">
-              {{ $t(vforEvent.slotName) }}</span>
-            </template>
-          </template>
-          <template #UpdatedAt="slotScope">
-            <span>
-              {{ " "+formatDate(slotScope)+" " }}</span>
-            </template>
-            <template #name="slotScope">
-              <span>
-                {{ " "+$t(slotScope)+" " }}</span>
+            <a-col :md="2" :sm="24">
+              <span style="float: right; margin-top: 3px">
+                <a-button :disabled="messageShowLoad" type="primary" @click="QueryAlarmList">
+                  {{ $t('reporting.AlarmHistory.Query') }}</a-button>
+                </span>
+              </a-col>
+            </a-row>
+            <a-row>
+            </a-row>
+          </div>
+        </a-form>
+      </div>
+      <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+        <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="ID">
+          <template v-for="(item, index) in columns">
+            <template :slot="item.slotName">
+              <span :key="index">
+                {{ $t(item.slotName) }}</span>
               </template>
-              <template #AlarmLevel="slotScope">
+            </template>
+            <template #UpdatedAt="slotScope">
+              <span>
+                {{ slotScope | formatDate }}</span>
+              </template>
+              <template #name="slotScope">
                 <span>
-                  <template v-if="0==slotScope.text">
-                    <a-tag style="background-color: #0099FF">
-                      {{ " "+$t("dataModel.alarm.Tips")+" " }}</a-tag>
-                    </template>
-                    <template v-else>
-                    </template>
-                    <template v-if="1==slotScope.text">
+                  {{ $t(slotScope) }}</span>
+                </template>
+                <template #AlarmLevel="slotScope">
+                  <span>
+                    <template v-if="0==slotScope">
                       <a-tag style="background-color: #0099FF">
-                        {{ " "+$t("dataModel.alarm.Minor")+" " }}</a-tag>
+                        {{ $t('dataModel.alarm.Tips') }}</a-tag>
                       </template>
-                      <template v-else>
-                      </template>
-                      <template v-if="2==slotScope.text">
-                        <a-tag style="background-color: yellow">
-                          {{ " "+$t("dataModel.alarm.Importance")+" " }}</a-tag>
+                      <template v-if="1==slotScope">
+                        <a-tag style="background-color: #0099FF">
+                          {{ $t('dataModel.alarm.Minor') }}</a-tag>
                         </template>
-                        <template v-else>
-                        </template>
-                        <template v-if="3==slotScope.text">
-                          <a-tag style="background-color: orange">
-                            {{ " "+$t("dataModel.alarm.Urgency")+" " }}</a-tag>
+                        <template v-if="2==slotScope">
+                          <a-tag style="background-color: yellow">
+                            {{ $t('dataModel.alarm.Importance') }}</a-tag>
                           </template>
-                          <template v-else>
-                            <template v-if="4==slotScope.text">
-                              <a-tag style="background-color: red">
-                                {{ " "+$t("dataModel.alarm.Deadly")+" " }}</a-tag>
-                              </template>
-                              <template v-else>
-                              </template>
+                          <template v-if="3==slotScope">
+                            <a-tag style="background-color: orange">
+                              {{ $t('dataModel.alarm.Urgency') }}</a-tag>
                             </template>
-                          </span>
-                        </template>
-                        <template #action="slotScope">
-                          <div>
-                            <a-popconfirm :title="$t('alarm.current.RestoreTips')" @confirm="(confirmEvent) => (ShieldAlarm(slotData,0))">
-                              <a-icon slot="icon" type="question-circle-o" style="color: red">
-                              </a-icon>
-                              <a>
-                                <a-icon type="alert">
-                                </a-icon>
-                                {{ $t("alarm.current.Restore") }}</a>
-                              </a-popconfirm>
-                            </div>
+                            <template v-else>
+                              <template v-if="4==slotScope">
+                                <a-tag style="background-color: red">
+                                  {{ $t('dataModel.alarm.Deadly') }}</a-tag>
+                                </template>
+                              </template>
+                            </span>
                           </template>
-                        </a-table>
-                      </a-spin>
-                    </a-card>
+                          <template #action="slotScope, slotData">
+                            <div>
+                              <a-popconfirm :title="$t('alarm.current.RestoreTips')" @confirm="ShieldAlarm(slotData,0)">
+                                <a-icon style="color: red" type="question-circle-o" slot="icon">
+                                </a-icon>
+                                <a>
+                                  <a-icon type="alert">
+                                  </a-icon>
+                                  {{ $t('alarm.current.Restore') }}</a>
+                                </a-popconfirm>
+                              </div>
+                            </template>
+                          </a-table>
+                        </a-spin>
+                      </a-card>
 </template>
 
 <script>import * as monitorApi from "@/api/services/monitorApi.js";

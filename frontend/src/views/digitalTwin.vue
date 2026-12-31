@@ -1,21 +1,21 @@
 <template>
 <div class="digital-twin-page">
-  <a-card :loading="loading" :bordered="false" :title="$t('displayModel3D.DisplayList')" class="project-list digital-twin-list-card">
+  <a-card class="project-list digital-twin-list-card" :loading="loading" :bordered="false" :title="$t('displayModel3D.DisplayList')">
     <a slot="extra">
-      <a-button type="primary" icon="plus" v-auth="`add`" @click="(clickEvent) => { visible=true,isEditStatus=0; }">
-        {{ " "+$t("displayModel3D.AddModel")+" " }}</a-button>
+      <a-button type="primary" icon="plus" v-auth:role="'add'" @click="(event) => { visible=true,isEditStatus=0; }">
+        {{ $t('displayModel3D.AddModel') }}</a-button>
       </a>
       <a-list :grid="{gutter:16,column:3}" :dataSource="modelList" :pagination="pagination">
-        <template #renderItem="slotScope">
+        <template #renderItem="slotScope, slotData">
           <a-list-item>
-            <a-card id="display3dCard" hoverable="" class="digital-twin-card">
+            <a-card class="digital-twin-card" id="display3dCard" hoverable="">
               <a-card-meta :title="slotScope.name" :description="slotScope.description">
               </a-card-meta>
               <template #cover>
                 <vue-hover-mask>
-                  <img :src="''==slotScope.DisplayImage?'/static/images/appDefaultCover.svg':slotScope.DisplayImage" class="digital-twin-cover"/>
+                  <img class="digital-twin-cover" :src="''==slotScope.DisplayImage?'/static/images/appDefaultCover.svg':slotScope.DisplayImage"/>
                   <template #action>
-                    <div class="digital-twin-upload-mask" @click="(clickEvent2) => (updateImageIndex(slotData))">
+                    <div class="digital-twin-upload-mask" @click="updateImageIndex(slotData)">
                       <a-upload progress="line" name="file" :multiple="true" :action="uploadDisPlayUrl+'/'+slotScope.uuid" :showUploadList="false" :beforeUpload="beforeUpload" @change="afterUpload">
                         <a-row>
                           <span class="digital-twin-upload-icon">
@@ -25,7 +25,7 @@
                         </a-row>
                         <a-row>
                           <span class="digital-twin-upload-text">
-                            {{ $t("displayModel3D.UploadImage") }}</span>
+                            {{ $t('displayModel3D.UploadImage') }}</span>
                           </a-row>
                         </a-upload>
                       </div>
@@ -33,45 +33,45 @@
                   </vue-hover-mask>
                 </template>
                 <template #actions>
-                  <router-link :to="'/DisPlay3DEditor/'.concat(slotScope.uuid)" target="_blank" v-auth="`edit`" class="digital-twin-action">
+                  <router-link class="digital-twin-action" :to="'/DisPlay3DEditor/'.concat(slotScope.uuid)" target="_blank" v-auth:role="'edit'">
                     <a-icon type="form">
                     </a-icon>
-                    {{ " "+$t("displayModel3D.ModelDesign") }}</router-link>
-                    <router-link :to="'/DisPlay3DRunApp/'.concat(slotScope.uuid)" target="_blank" class="digital-twin-action">
+                    {{ $t('displayModel3D.ModelDesign') }}</router-link>
+                    <router-link class="digital-twin-action" :to="'/DisPlay3DRunApp/'.concat(slotScope.uuid)" target="_blank">
                       <a-icon type="play-circle">
                       </a-icon>
-                      {{ " "+$t("displayModel3D.modelRun") }}</router-link>
+                      {{ $t('displayModel3D.modelRun') }}</router-link>
                       <a-dropdown>
-                        <a class="ant-dropdown-link digital-twin-action digital-twin-action-muted" @click="(clickEvent3) => { clickEvent3.preventDefault(); }">
-                          {{ " "+$t("displayModel3D.More")+" " }}
+                        <a class="ant-dropdown-link digital-twin-action digital-twin-action-muted" @click="(event) => { event.preventDefault(); }">
+                          {{ $t('displayModel3D.More') }}
                           <a-icon type="down">
                           </a-icon>
                         </a>
                         <template #overlay>
                           <a-menu>
                             <a-menu-item>
-                              <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(clickEvent4) => (ShowModelUser(slotScope.uuid))">
-                                <icon-font type="icon-authority" style="color: #565c64; font-size: 15px">
+                              <a style="color: #565c64; font-size: 13px" v-auth:role="'edit'" @click="ShowModelUser(slotScope.uuid)">
+                                <icon-font style="color: #565c64; font-size: 15px" type="icon-authority">
                                 </icon-font>
-                                {{ " "+$t("displayModel3D.Auth") }}</a>
+                                {{ $t('displayModel3D.Auth') }}</a>
                               </a-menu-item>
                               <a-menu-item>
-                                <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(clickEvent5) => (copyFn('/#/DisPlay3DRunApp/'.concat(slotScope.uuid)))">
+                                <a style="color: #565c64; font-size: 13px" v-auth:role="'edit'" @click="copyFn('/#/DisPlay3DRunApp/'.concat(slotScope.uuid))">
                                   <a-icon type="share-alt">
                                   </a-icon>
-                                  {{ " "+$t("displayModel3D.ModelShare") }}</a>
+                                  {{ $t('displayModel3D.ModelShare') }}</a>
                                 </a-menu-item>
                                 <a-menu-item>
-                                  <a v-auth="`edit`" style="color: #565c64; font-size: 13px" @click="(clickEvent6) => (showEditModel(slotScope,slotData))">
+                                  <a style="color: #565c64; font-size: 13px" v-auth:role="'edit'" @click="showEditModel(slotScope,slotData)">
                                     <a-icon type="edit">
                                     </a-icon>
-                                    {{ " "+$t("displayModel3D.ModelEdit") }}</a>
+                                    {{ $t('displayModel3D.ModelEdit') }}</a>
                                   </a-menu-item>
                                   <a-menu-item>
-                                    <a v-auth="`delete`" style="color: #565c64; font-size: 13px" @click="(clickEvent7) => (delModel(slotScope.uuid,slotData))">
+                                    <a style="color: #565c64; font-size: 13px" v-auth:role="'delete'" @click="delModel(slotScope.uuid,slotData)">
                                       <a-icon type="delete">
                                       </a-icon>
-                                      {{ " "+$t("displayModel3D.ModelDelete") }}</a>
+                                      {{ $t('displayModel3D.ModelDelete') }}</a>
                                     </a-menu-item>
                                   </a-menu>
                                 </template>
@@ -83,11 +83,11 @@
                     </a-list>
                   </a-card>
                   <a-modal :title="0===isEditStatus?$t('displayModel3D.AddModel'):$t('displayModel3D.EditModelTitle')" v-model="visible">
-                    <template>
-                      <a-button type="primary" v-auth="0===isEditStatus?'add':'edit'" @click="doWhat">
-                        {{ " "+$t("displayModel3D.ModelSure")+" " }}</a-button>
+                    <template slot="footer">
+                      <a-button type="primary" v-auth:role="0===isEditStatus?'add':'edit'" @click="doWhat">
+                        {{ $t('displayModel3D.ModelSure') }}</a-button>
                         <a-button @click="handleCancel">
-                          {{ " "+$t("displayModel3D.ModelCancel")+" " }}</a-button>
+                          {{ $t('displayModel3D.ModelCancel') }}</a-button>
                         </template>
                         <a-form :form="AddModelForm" :label-col="{span:3}" :wrapper-col="{span:18}">
                           <a-form-item :label="$t('displayModel3D.ModelName')">
@@ -98,14 +98,14 @@
                             <a-textarea v-decorator="['description',{rules:[{required:true,message:$t('displayModel3D.ModelDescription')}]}]">
                             </a-textarea>
                           </a-form-item>
-                          <a-form-item :label="$t('displayModel3D.ModelDescription')" style="display: none">
+                          <a-form-item style="display: none" :label="$t('displayModel3D.ModelDescription')">
                             <a-input v-decorator="['uuid',{rules:[{required:false}]}]">
                             </a-input>
                           </a-form-item>
                         </a-form>
                       </a-modal>
-                      <a-modal footer="" width="620" wrapClassName="display-auth-transfer-modal" :title="$t('displayModel3D.AuthManage')" :bodyStyle="{height:'450px'}" v-model="addAuthVisible">
-                        <a-transfer :listStyle="{height:'400px',width:'220px'}" :titles="[$t('displayModel3D.UserList'),$t('displayModel3D.AuthUserList')]" :data-source="UserList" show-search="" :filter-option="filterOption" :target-keys="targetKeys" :render="function(renderEvent){return renderEvent.title;}" @change="handleChange" @search="handleSearch">
+                      <a-modal :footer="null" :width="620" wrapClassName="display-auth-transfer-modal" :title="$t('displayModel3D.AuthManage')" :bodyStyle="{height:'450px'}" v-model="addAuthVisible">
+                        <a-transfer :listStyle="{height:'400px',width:'220px'}" :titles="[$t('displayModel3D.UserList'),$t('displayModel3D.AuthUserList')]" :data-source="UserList" show-search="" :filter-option="filterOption" :target-keys="targetKeys" :render="function(value){return value.title;}" @change="handleChange" @search="handleSearch">
                         </a-transfer>
                       </a-modal>
                     </div>

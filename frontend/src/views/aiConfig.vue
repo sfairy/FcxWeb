@@ -1,28 +1,28 @@
 <template>
 <div class="ai-config-page">
   <a-card title="AI 服务配置">
-    <a-alert type="info" show-icon="" message="配置大模型服务后，「智创中心」才能生成 2D/3D 画面与脚本。API Key 保存后不会明文回显，只显示后 4 位。" class="page-alert">
+    <a-alert class="page-alert" type="info" show-icon="" message="配置大模型服务后，「智创中心」才能生成 2D/3D 画面与脚本。API Key 保存后不会明文回显，只显示后 4 位。">
     </a-alert>
     <a-spin :spinning="loading">
-      <a-form :label-col="{span:5}" :wrapper-col="{span:19}" class="ai-config-form">
-        <a-divider orientation="left" class="section-divider">
+      <a-form class="ai-config-form" :label-col="{span:5}" :wrapper-col="{span:19}">
+        <a-divider class="section-divider" orientation="left">
           基础配置</a-divider>
-          <a-row gutter="16" class="basic-config-row">
-            <a-col xs="24" sm="24" md="12" lg="8" xl="7">
+          <a-row class="basic-config-row" :gutter="16">
+            <a-col :xs="24" :sm="24" :md="12" :lg="8" :xl="7">
               <a-form-item label="启用 AI 服务" :label-col="{span:9}" :wrapper-col="{span:15}">
                 <a-switch checked-children="开" un-checked-children="关" v-model="form.enabled">
                 </a-switch>
               </a-form-item>
             </a-col>
-            <a-col xs="24" sm="24" md="12" lg="8" xl="8">
+            <a-col :xs="24" :sm="24" :md="12" :lg="8" :xl="8">
               <a-form-item label="超时（秒）" :label-col="{span:9}" :wrapper-col="{span:15}">
-                <a-input-number min="10" max="600" v-model="form.timeoutSeconds" class="timeout-input">
+                <a-input-number class="timeout-input" :min="10" :max="600" v-model="form.timeoutSeconds">
                 </a-input-number>
               </a-form-item>
             </a-col>
-            <a-col xs="24" sm="24" md="24" lg="8" xl="9">
+            <a-col :xs="24" :sm="24" :md="24" :lg="8" :xl="9">
               <a-form-item label="提示词预算" :label-col="{span:8}" :wrapper-col="{span:16}">
-                <a-input-number min="0" max="200000" step="1000" v-model="form.helpPromptBudget" class="timeout-input">
+                <a-input-number class="timeout-input" :min="0" :max="200000" :step="1000" v-model="form.helpPromptBudget">
                 </a-input-number>
               </a-form-item>
             </a-col>
@@ -47,7 +47,7 @@
                   </a-input>
                   <template v-if="apiKeyConfigured">
                     <div class="hint">
-                      {{ "已配置，当前显示为掩码："+form.apiKey }}</div>
+                      已配置，当前显示为掩码：{{ form.apiKey }}</div>
                     </template>
                     <template v-else>
                       <div class="hint warn">
@@ -57,57 +57,57 @@
                     <a-form-item label="模型 Model">
                       <div class="model-selector">
                         <a-select show-search="" option-filter-prop="children" :placeholder="modelOptions.length?'请选择模型':'请先获取模型列表'" :not-found-content="modelLoading?'正在获取模型列表…':'没有匹配的模型'" v-model="form.model">
-                        </a-select>
-                        <a-button :loading="modelLoading" :disabled="!form.baseUrl||!form.apiKey" @click="fetchModels">
-                          获取模型列表</a-button>
+                          <template v-for="item in modelOptions">
+                            <a-select-option :value="item.id" :key="item.id">
+                              {{ item.label||item.name||item.id }}</a-select-option>
+                            </template>
+                          </a-select>
+                          <a-button :loading="modelLoading" :disabled="!form.baseUrl||!form.apiKey" @click="fetchModels">
+                            获取模型列表</a-button>
+                          </div>
+                          <div class="hint">
+                            默认提供智谱免费模型；也可通过服务商 API 获取完整模型列表，地址或 API Key 修改后请重新获取。</div>
+                            <template v-if="modelError">
+                              <a-alert style="margin-top: 6px" type="error" :message="modelError" show-icon="">
+                              </a-alert>
+                            </template>
+                          </a-form-item>
+                          <a-divider class="section-divider" orientation="left">
+                            MCP 上下文（可选）</a-divider>
+                            <a-form-item label="启用 MCP">
+                              <a-switch checked-children="开" un-checked-children="关" v-model="form.mcpEnabled">
+                              </a-switch>
+                            </a-form-item>
+                            <a-form-item label="MCP 工具名">
+                              <a-input v-model="form.mcpToolName">
+                              </a-input>
+                            </a-form-item>
+                            <a-form-item label="MCP 地址">
+                              <a-input placeholder="https://your-mcp-server" v-model="form.mcpUrl">
+                              </a-input>
+                            </a-form-item>
+                            <a-form-item label="MCP API Key">
+                              <a-input type="password" placeholder="留空或保持掩码表示不修改" v-model="form.mcpApiKey">
+                              </a-input>
+                            </a-form-item>
+                            <a-form-item label="MCP 工具参数">
+                              <a-textarea :rows="3" placeholder="必须是合法 JSON，例如 {&quot;key&quot;:&quot;value&quot;}" v-model="form.mcpToolArgs">
+                              </a-textarea>
+                            </a-form-item>
+                            <a-form-item class="actions" :wrapper-col="{span:19,offset:5}">
+                              <a-button type="primary" :loading="saving" @click="save">
+                                保存配置</a-button>
+                                <a-button style="margin-left: 8px" @click="load">
+                                  重新加载</a-button>
+                                </a-form-item>
+                              </a-form>
+                            </a-spin>
+                            <template v-if="errorMsg">
+                              <a-alert style="margin-top: 12px" type="error" :message="errorMsg" show-icon="">
+                              </a-alert>
+                            </template>
+                          </a-card>
                         </div>
-                        <div class="hint">
-                          默认提供智谱免费模型；也可通过服务商 API 获取完整模型列表，地址或 API Key 修改后请重新获取。</div>
-                          <template v-if="modelError">
-                            <a-alert type="error" :message="modelError" show-icon="" style="margin-top: 6px">
-                            </a-alert>
-                          </template>
-                          <template v-else>
-                          </template>
-                        </a-form-item>
-                        <a-divider orientation="left" class="section-divider">
-                          MCP 上下文（可选）</a-divider>
-                          <a-form-item label="启用 MCP">
-                            <a-switch checked-children="开" un-checked-children="关" v-model="form.mcpEnabled">
-                            </a-switch>
-                          </a-form-item>
-                          <a-form-item label="MCP 工具名">
-                            <a-input v-model="form.mcpToolName">
-                            </a-input>
-                          </a-form-item>
-                          <a-form-item label="MCP 地址">
-                            <a-input placeholder="https://your-mcp-server" v-model="form.mcpUrl">
-                            </a-input>
-                          </a-form-item>
-                          <a-form-item label="MCP API Key">
-                            <a-input type="password" placeholder="留空或保持掩码表示不修改" v-model="form.mcpApiKey">
-                            </a-input>
-                          </a-form-item>
-                          <a-form-item label="MCP 工具参数">
-                            <a-textarea rows="3" placeholder="必须是合法 JSON，例如 {&quot;key&quot;:&quot;value&quot;}" v-model="form.mcpToolArgs">
-                            </a-textarea>
-                          </a-form-item>
-                          <a-form-item :wrapper-col="{span:19,offset:5}" class="actions">
-                            <a-button type="primary" :loading="saving" @click="save">
-                              保存配置</a-button>
-                              <a-button style="margin-left: 8px" @click="load">
-                                重新加载</a-button>
-                              </a-form-item>
-                            </a-form>
-                          </a-spin>
-                          <template v-if="errorMsg">
-                            <a-alert type="error" :message="errorMsg" show-icon="" style="margin-top: 12px">
-                            </a-alert>
-                          </template>
-                          <template v-else>
-                          </template>
-                        </a-card>
-                      </div>
 </template>
 
 <script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";

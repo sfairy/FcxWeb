@@ -1,8 +1,8 @@
 <template>
-<a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
+<a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
   <a-card :body-style="{padding:'24px 32px'}" :bordered="false">
     <a-form :form="form" @submit="onSubmit">
-      <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
+      <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
       </a-alert>
       <a-form-item :label="$t('dataModel.modelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
         <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,message:$t('dataModel.modelName'),whitespace:true}]}]">
@@ -14,80 +14,110 @@
       </a-form-item>
       <a-form-item :label="$t('device.deviceConfigurationModelName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
         <a-select v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
-        </a-select>
-      </a-form-item>
-      <a-form-item :label="$t('device.deviceConfigurationPageName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
-        </a-select>
-      </a-form-item>
-      <a-form-item :label="$t('dataModel.modbusModel.connection')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-        <a-select autocomplete="autocomplete" v-decorator="['modbusConnectType',{rules:[{required:true,message:$t('dataModel.modbusModel.connection'),whitespace:true}]}]" @change="handleSelectChange">
-          <a-select-option value="Serial">
-            {{ $t("dataModel.modbusModel.SerialConnection") }}</a-select-option>
-            <a-select-option value="TCPClient">
-              {{ $t("dataModel.modbusModel.TCPClientConnection") }}</a-select-option>
-              <a-select-option value="TCPServer">
-                {{ $t("dataModel.modbusModel.TCPServerConnection") }}</a-select-option>
-              </a-select>
-            </a-form-item>
-            <a-form-item :label="$t('dataModel.TimeOut')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-              <a-input v-decorator="['timeout',{rules:[{required:true,message:$t('dataModel.TimeOut'),whitespace:true,initialValue:'1000'}]}]">
-              </a-input>
-            </a-form-item>
-            <a-form-item :labelCol="{span:7}" :wrapperCol="{span:10}">
-              <span slot="label">
-                {{ " "+$t("dataModel.DataFormat")+"\xA0 " }}
-                <a-tooltip :title="$t('dataModel.DataFormatTips')">
-                  <a-icon type="question-circle-o">
-                  </a-icon>
-                </a-tooltip>
-              </span>
-              <a-select autocomplete="autocomplete" v-decorator="['DataFormat',{rules:[{required:true,message:$t('dataModel.DataFormat'),whitespace:true}]}]">
-                <a-select-option value="BigEndian">
-                  {{ $t("dataModel.DataFormatBigEndian") }}</a-select-option>
-                  <a-select-option value="LittleEndian">
-                    {{ $t("dataModel.DataFormatLittleEndian") }}</a-select-option>
+          <template v-for="(item, index) in configurationModel">
+            <a-select-option :value="item.uuid" :key="index">
+              {{ item.name }}</a-select-option>
+            </template>
+          </a-select>
+        </a-form-item>
+        <a-form-item :label="$t('device.deviceConfigurationPageName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+          <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
+            <template v-for="(item, index) in displayPageList">
+              <a-select-option :value="item.value" :key="index">
+                {{ item.label }}</a-select-option>
+              </template>
+            </a-select>
+          </a-form-item>
+          <a-form-item :label="$t('dataModel.modbusModel.connection')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+            <a-select autocomplete="autocomplete" v-decorator="['modbusConnectType',{rules:[{required:true,message:$t('dataModel.modbusModel.connection'),whitespace:true}]}]" @change="handleSelectChange">
+              <a-select-option value="Serial">
+                {{ $t('dataModel.modbusModel.SerialConnection') }}</a-select-option>
+                <a-select-option value="TCPClient">
+                  {{ $t('dataModel.modbusModel.TCPClientConnection') }}</a-select-option>
+                  <a-select-option value="TCPServer">
+                    {{ $t('dataModel.modbusModel.TCPServerConnection') }}</a-select-option>
                   </a-select>
                 </a-form-item>
-                <template v-if="'Serial'==modbusConnectType">
-                  <div>
-                    <a-form-item :label="$t('dataModel.modbusModel.SerialConnection')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                      <a-select v-decorator="['SerialPort',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialConnection'),whitespace:true}]}]">
+                <a-form-item :label="$t('dataModel.TimeOut')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                  <a-input v-decorator="['timeout',{rules:[{required:true,message:$t('dataModel.TimeOut'),whitespace:true,initialValue:'1000'}]}]">
+                  </a-input>
+                </a-form-item>
+                <a-form-item :labelCol="{span:7}" :wrapperCol="{span:10}">
+                  <span slot="label">
+                    {{ $t('dataModel.DataFormat') }}
+                    <a-tooltip :title="$t('dataModel.DataFormatTips')">
+                      <a-icon type="question-circle-o">
+                      </a-icon>
+                    </a-tooltip>
+                  </span>
+                  <a-select autocomplete="autocomplete" v-decorator="['DataFormat',{rules:[{required:true,message:$t('dataModel.DataFormat'),whitespace:true}]}]">
+                    <a-select-option value="BigEndian">
+                      {{ $t('dataModel.DataFormatBigEndian') }}</a-select-option>
+                      <a-select-option value="LittleEndian">
+                        {{ $t('dataModel.DataFormatLittleEndian') }}</a-select-option>
                       </a-select>
                     </a-form-item>
-                    <a-form-item :label="$t('dataModel.modbusModel.SerialBaud')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                      <a-select v-decorator="['SerialPortBaud',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialBaud'),whitespace:true}]}]">
-                      </a-select>
-                    </a-form-item>
-                    <a-form-item :label="$t('dataModel.modbusModel.SerialPortDataBit')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                      <a-select v-decorator="['SerialPortDataBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortDataBit'),whitespace:true}]}]">
-                      </a-select>
-                    </a-form-item>
-                    <a-form-item :label="$t('dataModel.modbusModel.SerialPortVerifyBit')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                      <a-select v-decorator="['SerialPortVerifyBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortVerifyBit'),whitespace:true}]}]">
-                      </a-select>
-                    </a-form-item>
-                    <a-form-item :label="$t('dataModel.modbusModel.SerialPortStopBit')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                      <a-select v-decorator="['SerialPortStopBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortStopBit'),whitespace:true}]}]">
-                      </a-select>
-                    </a-form-item>
-                    <a-form-item :label="$t('dataModel.modbusModel.SerialPortFlow')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-                      <a-select v-decorator="['SerialPortFlow',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortFlow'),whitespace:true}]}]">
-                      </a-select>
-                    </a-form-item>
-                  </div>
-                </template>
-                <template v-else>
-                </template>
-                <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
-                  <a-button type="primary" htmlType="submit">
-                    {{ $t("dataModel.add") }}</a-button>
-                    <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
-                      {{ $t("dataModel.back") }}</a-button>
-                    </a-form-item>
-                  </a-form>
-                </a-card>
-              </a-spin>
+                    <template v-if="'Serial'==modbusConnectType">
+                      <div>
+                        <a-form-item :label="$t('dataModel.modbusModel.SerialConnection')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                          <a-select v-decorator="['SerialPort',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialConnection'),whitespace:true}]}]">
+                            <template v-for="item in COMList">
+                              <a-select-option :value="item" :key="item">
+                                {{ item }}</a-select-option>
+                              </template>
+                            </a-select>
+                          </a-form-item>
+                          <a-form-item :label="$t('dataModel.modbusModel.SerialBaud')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                            <a-select v-decorator="['SerialPortBaud',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialBaud'),whitespace:true}]}]">
+                              <template v-for="item in BaudList">
+                                <a-select-option :value="item" :key="item">
+                                  {{ item }}</a-select-option>
+                                </template>
+                              </a-select>
+                            </a-form-item>
+                            <a-form-item :label="$t('dataModel.modbusModel.SerialPortDataBit')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                              <a-select v-decorator="['SerialPortDataBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortDataBit'),whitespace:true}]}]">
+                                <template v-for="item in SerialDataBitList">
+                                  <a-select-option :value="item" :key="item">
+                                    {{ item }}</a-select-option>
+                                  </template>
+                                </a-select>
+                              </a-form-item>
+                              <a-form-item :label="$t('dataModel.modbusModel.SerialPortVerifyBit')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                <a-select v-decorator="['SerialPortVerifyBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortVerifyBit'),whitespace:true}]}]">
+                                  <template v-for="item in SerialVerifyList">
+                                    <a-select-option :value="item" :key="item">
+                                      {{ item }}</a-select-option>
+                                    </template>
+                                  </a-select>
+                                </a-form-item>
+                                <a-form-item :label="$t('dataModel.modbusModel.SerialPortStopBit')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                  <a-select v-decorator="['SerialPortStopBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortStopBit'),whitespace:true}]}]">
+                                    <template v-for="item in SerialStopBitList">
+                                      <a-select-option :value="item" :key="item">
+                                        {{ item }}</a-select-option>
+                                      </template>
+                                    </a-select>
+                                  </a-form-item>
+                                  <a-form-item :label="$t('dataModel.modbusModel.SerialPortFlow')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+                                    <a-select v-decorator="['SerialPortFlow',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortFlow'),whitespace:true}]}]">
+                                      <template v-for="item in SerialFlowList">
+                                        <a-select-option :value="item" :key="item">
+                                          {{ item }}</a-select-option>
+                                        </template>
+                                      </a-select>
+                                    </a-form-item>
+                                  </div>
+                                </template>
+                                <a-form-item style="margin-top: 24px" :wrapperCol="{span:10,offset:7}">
+                                  <a-button type="primary" htmlType="submit">
+                                    {{ $t('dataModel.add') }}</a-button>
+                                    <a-button style="margin-left: 8px" @click="onBlackCLK()">
+                                      {{ $t('dataModel.back') }}</a-button>
+                                    </a-form-item>
+                                  </a-form>
+                                </a-card>
+                              </a-spin>
 </template>
 
 <script>import * as modbusApi from "@/api/services/modbusApi.js";

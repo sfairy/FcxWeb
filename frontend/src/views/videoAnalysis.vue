@@ -3,121 +3,117 @@
   <div class="model-page-header">
     <div class="model-page-title">
       <h2>
-        {{ $t("VideoAI.modelManagement") }}</h2>
+        {{ $t('VideoAI.modelManagement') }}</h2>
         <span class="model-count">
           {{ uploadedModels.length }}</span>
         </div>
         <a-button :loading="loadingModels" type="primary" icon="reload" @click="loadAIModels">
-          {{ " "+$t("configComponent.video.VideoRefresh")+" " }}</a-button>
+          {{ $t('configComponent.video.VideoRefresh') }}</a-button>
         </div>
         <div class="model-upload-bar">
           <a-upload accept=".onnx,.zip,.rknn" :show-upload-list="false" :before-upload="selectModelFile" :disabled="uploadingModel">
             <a-button icon="upload" :loading="uploadingModel">
-              {{ $t("VideoAI.selectModelFile") }}</a-button>
+              {{ $t('VideoAI.selectModelFile') }}</a-button>
             </a-upload>
             <span class="upload-hint">
-              {{ $t("VideoAI.rknnPackageHint") }}</span>
+              {{ $t('VideoAI.rknnPackageHint') }}</span>
             </div>
             <template v-if="lastAnalyzedModel">
               <section class="analysis-result">
                 <h3>
-                  {{ $t("VideoAI.modelDetails") }}</h3>
-                  <a-descriptions size="small" column="2">
+                  {{ $t('VideoAI.modelDetails') }}</h3>
+                  <a-descriptions size="small" :column="2">
                     <a-descriptions-item :label="$t('VideoAI.modelName')">
                       {{ lastAnalyzedModel.name }}</a-descriptions-item>
                       <a-descriptions-item :label="$t('VideoAI.fileName')">
                         {{ lastAnalyzedModel.fileName }}</a-descriptions-item>
                         <a-descriptions-item :label="$t('VideoAI.outputFormat')">
-                          {{ lastAnalyzedModel.outputFormat||"-" }}</a-descriptions-item>
+                          {{ lastAnalyzedModel.outputFormat||'-' }}</a-descriptions-item>
                           <a-descriptions-item :label="$t('VideoAI.engine')">
                             {{ formatEngine(lastAnalyzedModel) }}</a-descriptions-item>
                             <a-descriptions-item :label="$t('VideoAI.chip')">
-                              {{ lastAnalyzedModel.chip||"-" }}</a-descriptions-item>
+                              {{ lastAnalyzedModel.chip||'-' }}</a-descriptions-item>
                               <a-descriptions-item :label="$t('VideoAI.classCount')">
                                 {{ lastAnalyzedModel.classCount||0 }}</a-descriptions-item>
                                 <a-descriptions-item :label="$t('VideoAI.confidence')">
                                   {{ lastAnalyzedModel.confidence }}</a-descriptions-item>
                                   <a-descriptions-item :label="$t('VideoAI.alarmPush')">
-                                    {{ $t(lastAnalyzedModel.allowAlerts?"VideoAI.pushAlarm":"VideoAI.noPushAlarm") }}
+                                    {{ $t(lastAnalyzedModel.allowAlerts?'VideoAI.pushAlarm':'VideoAI.noPushAlarm') }}
                                   </a-descriptions-item>
                                   <a-descriptions-item :label="$t('VideoAI.inputName')">
-                                    {{ lastAnalyzedModel.inputName||"-" }}</a-descriptions-item>
+                                    {{ lastAnalyzedModel.inputName||'-' }}</a-descriptions-item>
                                     <a-descriptions-item :label="$t('VideoAI.inputShape')">
                                       {{ formatShape(lastAnalyzedModel.inputShape) }}</a-descriptions-item>
                                       <a-descriptions-item :label="$t('VideoAI.outputName')">
-                                        {{ lastAnalyzedModel.outputName||"-" }}</a-descriptions-item>
+                                        {{ lastAnalyzedModel.outputName||'-' }}</a-descriptions-item>
                                         <a-descriptions-item :label="$t('VideoAI.outputShape')">
                                           {{ formatShape(lastAnalyzedModel.outputShape) }}</a-descriptions-item>
-                                          <a-descriptions-item :label="$t('VideoAI.classNames')" span="2">
-                                            {{ " "+((lastAnalyzedModel.classNames||[]).join(", ")||"-")+" " }}
-                                          </a-descriptions-item>
-                                        </a-descriptions>
-                                        <template v-if="hasMetadata(lastAnalyzedModel.metadata)">
-                                          <pre class="model-metadata">
-                                            {{ formatMetadata(lastAnalyzedModel.metadata) }}</pre>
-                                          </template>
-                                          <template v-else>
-                                          </template>
-                                        </section>
-                                      </template>
-                                      <template v-else>
-                                      </template>
-                                      <a-table row-key="name" :columns="modelColumns" :data-source="uploadedModels" :loading="loadingModels" :pagination="{pageSize:10,showSizeChanger:true}" :locale="{emptyText:$t('VideoAI.noUploadedModels')}" class="model-table">
-                                        <template v-for="(vforEvent, vforEvent2) in modelColumns">
-                                          <template>
-                                            <span :key="vforEvent2">
-                                              {{ $t(vforEvent.slotName) }}</span>
+                                          <a-descriptions-item :label="$t('VideoAI.classNames')" :span="2">
+                                            {{ (lastAnalyzedModel.classNames||[]).join(', ')||'-' }}</a-descriptions-item>
+                                          </a-descriptions>
+                                          <template v-if="hasMetadata(lastAnalyzedModel.metadata)">
+                                            <pre class="model-metadata">
+                                              {{ formatMetadata(lastAnalyzedModel.metadata) }}</pre>
                                             </template>
-                                          </template>
-                                          <template #inputShape="slotScope">
-                                            {{ formatShape(slotScope) }}</template>
-                                            <template #engine="slotScope">
-                                              {{ formatEngine(slotData) }}</template>
-                                              <template #outputShape="slotScope">
-                                                {{ formatShape(slotScope) }}</template>
-                                                <template #classNames="slotScope">
-                                                  <a-tooltip :title="(slotScope||[]).join(', ')||'-'">
-                                                    <span class="model-class-names">
-                                                      {{ (slotScope||[]).join(", ")||"-" }}</span>
-                                                    </a-tooltip>
-                                                  </template>
-                                                  <template #confidence="slotScope">
-                                                    <a-input-number :value="slotScope" min="0.01" max="0.99" step="0.05" precision="2" :disabled="slotData.savingSettings" class="confidence-input" @change="(changeEvent) => (setModelConfidence(slotData,changeEvent))">
-                                                    </a-input-number>
-                                                  </template>
-                                                  <template #allowAlerts="slotScope">
-                                                    <a-switch :checked="slotScope" :disabled="slotData.savingSettings" @change="(changeEvent2) => (setModelAllowAlerts(slotData,changeEvent2))">
-                                                    </a-switch>
-                                                    <span class="model-status">
-                                                      {{ $t(slotScope?"VideoAI.pushAlarm":"VideoAI.noPushAlarm") }}</span>
+                                          </section>
+                                        </template>
+                                        <a-table class="model-table" row-key="name" :columns="modelColumns" :data-source="uploadedModels" :loading="loadingModels" :pagination="{pageSize:10,showSizeChanger:true}" :locale="{emptyText:$t('VideoAI.noUploadedModels')}">
+                                          <template v-for="(item, index) in modelColumns">
+                                            <template :slot="item.slotName">
+                                              <span :key="index">
+                                                {{ $t(item.slotName) }}</span>
+                                              </template>
+                                            </template>
+                                            <template #inputShape="slotScope">
+                                              {{ formatShape(slotScope) }}</template>
+                                              <template #engine="slotScope, slotData">
+                                                {{ formatEngine(slotData) }}</template>
+                                                <template #outputShape="slotScope">
+                                                  {{ formatShape(slotScope) }}</template>
+                                                  <template #classNames="slotScope">
+                                                    <a-tooltip :title="(slotScope||[]).join(', ')||'-'">
+                                                      <span class="model-class-names">
+                                                        {{ (slotScope||[]).join(', ')||'-' }}</span>
+                                                      </a-tooltip>
                                                     </template>
-                                                    <template #enabled="slotScope">
-                                                      <a-switch :checked="slotScope" :loading="slotData.toggling" @change="(changeEvent3) => (toggleAIModel(slotData,changeEvent3))">
+                                                    <template #confidence="slotScope, slotData">
+                                                      <a-input-number class="confidence-input" :value="slotScope" :min="0.01" :max="0.99" :step="0.05" :precision="2" :disabled="slotData.savingSettings" @change="(event) => { return setModelConfidence(slotData,event); }">
+                                                      </a-input-number>
+                                                    </template>
+                                                    <template #allowAlerts="slotScope, slotData">
+                                                      <a-switch :checked="slotScope" :disabled="slotData.savingSettings" @change="(event) => { return setModelAllowAlerts(slotData,event); }">
                                                       </a-switch>
                                                       <span class="model-status">
-                                                        {{ $t(slotScope?"VideoAI.enabled":"VideoAI.disabled") }}</span>
+                                                        {{ $t(slotScope?'VideoAI.pushAlarm':'VideoAI.noPushAlarm') }}
+                                                      </span>
+                                                    </template>
+                                                    <template #enabled="slotScope, slotData">
+                                                      <a-switch :checked="slotScope" :loading="slotData.toggling" @change="(event) => { return toggleAIModel(slotData,event); }">
+                                                      </a-switch>
+                                                      <span class="model-status">
+                                                        {{ $t(slotScope?'VideoAI.enabled':'VideoAI.disabled') }}</span>
                                                       </template>
-                                                      <template #settings="slotScope">
+                                                      <template #settings="slotScope, slotData">
                                                         <div class="model-actions">
-                                                          <a-button type="primary" size="small" icon="save" :loading="slotData.savingSettings" @click="(clickEvent) => (saveAIModelSettings(slotData))">
-                                                            {{ $t("VideoAI.saveSettings") }}</a-button>
-                                                            <a-popconfirm :title="$t('VideoAI.deleteConfirm')" @confirm="(confirmEvent) => (deleteAIModel(slotData))">
-                                                              <a-button type="danger" size="small" icon="delete" :loading="slotData.deleting" :disabled="slotData.deleting||slotData.savingSettings" v-auth="`delete`">
-                                                                {{ $t("VideoAI.delete") }}</a-button>
+                                                          <a-button type="primary" size="small" icon="save" :loading="slotData.savingSettings" @click="saveAIModelSettings(slotData)">
+                                                            {{ $t('VideoAI.saveSettings') }}</a-button>
+                                                            <a-popconfirm :title="$t('VideoAI.deleteConfirm')" @confirm="deleteAIModel(slotData)">
+                                                              <a-button type="danger" size="small" icon="delete" :loading="slotData.deleting" :disabled="slotData.deleting||slotData.savingSettings" v-auth:role="'delete'">
+                                                                {{ $t('VideoAI.delete') }}</a-button>
                                                               </a-popconfirm>
                                                             </div>
                                                           </template>
                                                         </a-table>
                                                         <a-modal :visible="rknnModalVisible" :title="$t('VideoAI.rknnRawTitle')" :confirm-loading="uploadingModel" :mask-closable="false" @ok="confirmRKNNUpload" @cancel="cancelRKNNUpload">
                                                           <p class="rknn-file-name">
-                                                            {{ rknnPendingFile?rknnPendingFile.name:"" }}</p>
+                                                            {{ rknnPendingFile?rknnPendingFile.name:'' }}</p>
                                                             <a-form layout="vertical">
                                                               <a-form-item :label="$t('VideoAI.modelName')">
                                                                 <a-input v-model="rknnForm.name">
                                                                 </a-input>
                                                               </a-form-item>
                                                               <a-form-item :label="$t('VideoAI.rknnClassNames')">
-                                                                <a-textarea rows="3" :placeholder="$t('VideoAI.rknnClassNamesPlaceholder')" v-model="rknnForm.classNames">
+                                                                <a-textarea :rows="3" :placeholder="$t('VideoAI.rknnClassNamesPlaceholder')" v-model="rknnForm.classNames">
                                                                 </a-textarea>
                                                               </a-form-item>
                                                               <a-form-item :label="$t('VideoAI.rknnChip')">

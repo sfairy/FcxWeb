@@ -8,7 +8,8 @@
 //     runstate（主备状态机）、security/devicecert（设备证书 TLS）、license（授权校验）；
 //   - task.RegisterAll（调度注册）、protocol.DataInterface.StartAllInterface（协议采集）。
 //
-// 说明：二进制已 stripped，无法还原指令级细节；本文件为按符号语义的等价装配实现。
+// 说明：启动装配顺序、配置键、路由过滤器、静态托管与 SPA 兜底行为与原服务对齐，
+// 并由 gates 下的运行时/语义门禁与 Playwright 全路由冒烟验证。
 package app
 
 import (
@@ -203,12 +204,13 @@ func setupBeego() {
 	web.BConfig.WebConfig.Session.SessionGCMaxLifetime = int64(app.SessionGcMaxLifetime)
 	web.BConfig.WebConfig.Session.SessionProviderConfig = app.SessionProviderConfig
 
-	// 前后端分离：后端默认只提供 API，不内置任何前端源码/构建产物。
-	// 如需与前端构建产物同进程托管（单机一体化部署），显式设置：
-	//   ISM_STATIC_DIR  = 前端 dist/static 目录（对外映射为 /static/**）
-	//   ISM_ASSETS_DIR  = 可选，默认取 dist/static 同级的 dist/assets（映射 /assets/**）
-	//   ISM_FRONTEND_INDEX = 前端 dist/index.html（SPA history 兜底）
-	// 或写入 conf/app.conf 的 staticdir / assetsdir / frontendindex。
+	// 默认与前端构建产物/基线资源同进程托管（一体化部署，对齐原项目行为）：
+	//   ISM_STATIC_DIR  = 前端 static 目录（对外映射为 /static/**）；未设置时
+	//                     依次探测 dist/frontend/static、frontend/static、static 等
+	//   ISM_ASSETS_DIR  = 可选，默认取 static 同级的 assets（映射 /assets/**）
+	//   ISM_FRONTEND_INDEX = 前端入口 HTML（SPA history 兜底）；未设置时按
+	//                     static 同级 index.html、views/index.html、index.html 探测
+	// 亦可通过 conf/app.conf 的 staticdir / assetsdir / frontendindex 显式覆盖。
 	staticDir := resolveStaticDir()
 	if staticDir != "" {
 		web.SetStaticPath("/static", staticDir)
@@ -254,42 +256,83 @@ func resolveAssetsDir(staticDir string) string {
 	return dir
 }
 
-// resolveStaticDir 返回可选的静态资源目录（默认空，保持前后端部署分离）。
+// resolveStaticDir 解析静态资源目录：优先环境变量/conf/app.conf，其次按部署布局
+// 自动探测（dist/frontend/static、frontend/static、static 以及可执行文件同级的
+// ../frontend/static、../dist/frontend/static）。找不到任何有效目录时返回空。
 func resolveStaticDir() string {
 	dir := strings.TrimSpace(os.Getenv("ISM_STATIC_DIR"))
 	if dir == "" {
 		dir = config.AppString("staticdir", "")
 	}
-	if dir == "" {
-		return ""
+	if dir != "" {
+		if st, err := os.Stat(dir); err != nil || !st.IsDir() {
+			log.Printf("[static] 静态目录不存在，跳过挂载: %s", dir)
+			return ""
+		}
+		return dir
 	}
-	if st, err := os.Stat(dir); err != nil || !st.IsDir() {
-		log.Printf("[static] 静态目录不存在，跳过挂载: %s", dir)
-		return ""
+	candidates := []string{
+		filepath.Join("dist", "frontend", "static"),
+		filepath.Join("frontend", "public", "static"),
+		filepath.Join("frontend", "static"),
+		"static",
+		filepath.Join("..", "frontend", "static"),
+		filepath.Join("..", "dist", "frontend", "static"),
 	}
-	return dir
+	if exe, err := os.Executable(); err == nil {
+		exeDir := filepath.Dir(exe)
+		candidates = append(candidates,
+			filepath.Join(exeDir, "..", "frontend", "static"),
+			filepath.Join(exeDir, "..", "dist", "frontend", "static"),
+			filepath.Join(exeDir, "static"),
+		)
+	}
+	for _, candidate := range candidates {
+		if st, err := os.Stat(candidate); err == nil && st.IsDir() {
+			return candidate
+		}
+	}
+	return ""
 }
 
-// resolveFrontendIndex 返回可选的 SPA 入口 HTML（默认空，由独立前端服务器托管）。
+// resolveFrontendIndex 返回 SPA 入口 HTML：优先环境变量/conf/app.conf，其次由
+// 静态目录反推同级 index.html，再探测 views/index.html 与 index.html。
 func resolveFrontendIndex(staticDir string) string {
 	index := strings.TrimSpace(os.Getenv("ISM_FRONTEND_INDEX"))
 	if index == "" {
 		index = config.AppString("frontendindex", "")
 	}
-	if index == "" && staticDir != "" {
-		candidate := filepath.Join(filepath.Dir(filepath.Clean(staticDir)), "index.html")
-		if _, err := os.Stat(candidate); err == nil {
-			index = candidate
+	candidates := []string{}
+	if index != "" {
+		candidates = append(candidates, index)
+	}
+	if staticDir != "" {
+		candidates = append(candidates, filepath.Join(filepath.Dir(filepath.Clean(staticDir)), "index.html"))
+	}
+	candidates = append(candidates,
+		filepath.Join("views", "index.html"),
+		"index.html",
+		filepath.Join("frontend", "public", "index.html"),
+		filepath.Join("dist", "frontend", "index.html"),
+		filepath.Join("..", "frontend", "public", "index.html"),
+		filepath.Join("..", "dist", "frontend", "index.html"),
+	)
+	if staticDir != "" {
+		// dist/frontend/static -> dist/frontend/index.html
+		parent := filepath.Dir(filepath.Clean(staticDir))
+		if filepath.Base(parent) == "dist" || filepath.Base(parent) == "frontend" {
+			candidates = append(candidates, filepath.Join(parent, "index.html"))
 		}
 	}
-	if index == "" {
-		return ""
+	for _, candidate := range candidates {
+		if candidate == "" {
+			continue
+		}
+		if st, err := os.Stat(candidate); err == nil && !st.IsDir() {
+			return candidate
+		}
 	}
-	if _, err := os.Stat(index); err != nil {
-		log.Printf("[static] 前端入口不存在，跳过 SPA 兜底: %s", index)
-		return ""
-	}
-	return index
+	return ""
 }
 
 // spaFallback SPA 单页应用路由兜底：仅对 GET 且非 API/静态/健康/指标路径生效，

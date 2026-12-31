@@ -1,63 +1,57 @@
 <template>
-<a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
+<a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
   <a-card>
     <a-space class="operator">
-      <a-button type="primary" icon="plus" @click="(clickEvent) => (snmpAdd())">
-        {{ $t("dataModel.newModel") }}</a-button>
-        <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent2) => (refresh())">
-          {{ $t("dataModel.refModel") }}</a-button>
+      <a-button type="primary" icon="plus" @click="snmpAdd()">
+        {{ $t('dataModel.newModel') }}</a-button>
+        <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
+          {{ $t('dataModel.refModel') }}</a-button>
         </a-space>
-        <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
+        <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
           <a-table rowKey="modelName" :pagination="pagination" :columns="columns" :data-source="dataSource">
-            <template v-for="(vforEvent, vforEvent2) in columns">
-              <template>
-                <span :key="vforEvent2">
-                  {{ $t(vforEvent.slotName) }}</span>
+            <template v-for="(item, index) in columns">
+              <template :slot="item.slotName">
+                <span :key="index">
+                  {{ $t(item.slotName) }}</span>
                 </template>
               </template>
-              <template #serial="slotScope">
-                {{ " "+(slotScope.index+1)+" " }}</template>
+              <template #serial="slotScope, slotData, slotPosition">
+                {{ slotPosition+1 }}</template>
                 <template #snmpVersion="slotScope">
                   <div style="margin-left: 10px">
-                    <template v-if="3==slotScope.text">
+                    <template v-if="3==slotScope">
                       <span>
                         V3</span>
                       </template>
-                      <template v-else>
-                      </template>
-                      <template v-if="2==slotScope.text">
+                      <template v-if="2==slotScope">
                         <span>
                           V2</span>
                         </template>
-                        <template v-else>
-                        </template>
-                        <template v-if="1==slotScope.text">
+                        <template v-if="1==slotScope">
                           <span>
                             V1</span>
                           </template>
-                          <template v-else>
-                          </template>
                         </div>
                       </template>
-                      <template #action="slotScope">
+                      <template #action="slotScope, slotData">
                         <div>
-                          <router-link :to="'/DeviceModel/SnmpDetail/'.concat(slotData.key,'/1')" style="color: #13C2C2">
+                          <router-link style="color: #13C2C2" :to="'/DeviceModel/SnmpDetail/'.concat(slotData.key,'/1')">
                             <a-icon type="edit">
                             </a-icon>
-                            {{ $t("dataModel.modelDetail") }}</router-link>
+                            {{ $t('dataModel.modelDetail') }}</router-link>
                             |
-                            <router-link :to="'/DeviceModel/SnmpDetail/'.concat(slotData.key,'/2')" style="color: darkorange">
+                            <router-link style="color: darkorange" :to="'/DeviceModel/SnmpDetail/'.concat(slotData.key,'/2')">
                               <a-icon type="import">
                               </a-icon>
-                              {{ $t("dataModel.MibManger") }}</router-link>
+                              {{ $t('dataModel.MibManger') }}</router-link>
                               |
-                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData.key))">
-                                <a-icon slot="icon" type="question-circle-o" style="color: red">
+                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.key)">
+                                <a-icon style="color: red" type="question-circle-o" slot="icon">
                                 </a-icon>
                                 <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
                                 </a-icon>
                                 <a style="color: #eb2f96">
-                                  {{ $t("dataModel.delete") }}</a>
+                                  {{ $t('dataModel.delete') }}</a>
                                 </a-popconfirm>
                               </div>
                             </template>

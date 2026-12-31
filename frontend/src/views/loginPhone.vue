@@ -2,40 +2,46 @@
 <common-layout>
   <div class="top">
     <div class="header">
-      <img alt="logo" :src="systemLogo" class="logo"/>
+      <img class="logo" alt="logo" :src="systemLogo"/>
     </div>
   </div>
   <div class="login">
     <a-form :form="form" @submit="onSubmit">
-      <a-tabs size="large" :tabBarStyle="{textAlign:'center'}" style="padding: 0 2px">
-        <a-tab-pane key="1" :tab="$t('loginPage.loginTab')">
-          <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
+      <a-tabs style="padding: 0 2px" size="large" :tabBarStyle="{textAlign:'center'}">
+        <a-tab-pane :tab="$t('loginPage.loginTab')" key="1">
+          <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
           </a-alert>
           <a-form-item>
-            <a-input autocomplete="autocomplete" size="large" v-decorator="['name',{rules:[{required:true,message:$t('loginPage.logonUserTips'),whitespace:true}]}]" class="form-control">
-              <a-icon slot="prefix" type="user" style="position: absolute; right: -15px; color: #13c2c2; font-size: 20px">
+            <a-input class="form-control" autocomplete="autocomplete" size="large" v-decorator="['name',{rules:[{required:true,message:$t('loginPage.logonUserTips'),whitespace:true}]}]">
+              <a-icon style="position: absolute; right: -15px; color: #13c2c2; font-size: 20px" type="user" slot="prefix">
               </a-icon>
             </a-input>
           </a-form-item>
           <a-form-item>
-            <a-input size="large" autocomplete="autocomplete" type="password" v-decorator="['password',{rules:[{required:true,message:$t('loginPage.logonPasswordTips'),whitespace:true}]}]" class="form-control">
-              <a-icon slot="prefix" type="lock" size="large" style="position: absolute; right: -15px; color: #13c2c2; font-size: 20px">
+            <a-input class="form-control" size="large" autocomplete="autocomplete" type="password" v-decorator="['password',{rules:[{required:true,message:$t('loginPage.logonPasswordTips'),whitespace:true}]}]">
+              <a-icon style="position: absolute; right: -15px; color: #13c2c2; font-size: 20px" type="lock" size="large" slot="prefix">
               </a-icon>
             </a-input>
           </a-form-item>
         </a-tab-pane>
       </a-tabs>
       <a-form-item>
-        <a-button :loading="logging" size="large" htmlType="submit" type="primary" class="login" style="width: 100%; margin-top: 2px">
-          {{ $t("loginPage.logonBtn") }}</a-button>
+        <a-button class="login" style="width: 100%; margin-top: 2px" :loading="logging" size="large" htmlType="submit" type="primary">
+          {{ $t('loginPage.logonBtn') }}</a-button>
         </a-form-item>
       </a-form>
       <div>
         <a-breadcrumb>
-        </a-breadcrumb>
+          <template v-for="item in langList">
+            <a-breadcrumb-item :key="item.key">
+              <a @click="setLang(item.key)">
+                {{ item.name }}</a>
+              </a-breadcrumb-item>
+            </template>
+          </a-breadcrumb>
+        </div>
       </div>
-    </div>
-  </common-layout>
+    </common-layout>
 </template>
 
 <script>import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper";

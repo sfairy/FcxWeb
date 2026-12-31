@@ -1,48 +1,50 @@
 <template>
 <a-card class="video-alarm-page">
   <div class="video-alarm-filters">
-    <a-select show-search="" allow-clear="" mode="multiple" option-filter-prop="children" :placeholder="$t('VideoAlarm.deviceList')" v-model="deviceList" class="video-alarm-device-select">
-    </a-select>
-    <a-range-picker show-time="" format="YYYY-MM-DD HH:mm:ss" :placeholder="[$t('VideoAlarm.startTime'),$t('VideoAlarm.endTime')]" v-model="dateRange" class="video-alarm-date-range">
-    </a-range-picker>
-    <a-button type="primary" icon="search" :loading="loading" @click="queryAlarms">
-      {{ " "+$t("VideoAlarm.query")+" " }}</a-button>
-      <a-button icon="reload" :disabled="loading" @click="resetQuery">
-        {{ " "+$t("VideoAlarm.reset")+" " }}</a-button>
-      </div>
-      <a-table row-key="ID" :columns="columns" :data-source="dataSource" :loading="loading" :pagination="pagination" :scroll="{x:980}">
-        <template #AlarmName="slotScope">
-          {{ " "+translateClass(slotScope)+" " }}</template>
-          <template #AlarmMessage="slotScope">
-            {{ " "+translateMessage(slotScope)+" " }}</template>
-            <template #AlarmLevel="slotScope">
-              <a-tag :color="alarmLevelColor(slotScope)">
-                {{ " "+alarmLevelText(slotScope)+" " }}</a-tag>
-              </template>
-              <template #HappenTime="slotScope">
-                {{ " "+formatTime(slotScope)+" " }}</template>
-                <template #ImagePath="slotScope">
-                  <template v-if="slotScope">
-                    <button type="button" :title="$t('VideoAlarm.preview')" class="video-alarm-thumbnail-button" @click="(clickEvent) => (openPreview(slotScope,slotData))">
-                      <img :src="resolveImageUrl(slotScope)" :alt="slotData.DeviceName||''" class="video-alarm-thumbnail"/>
-                      <a-icon type="zoom-in" class="video-alarm-thumbnail-icon">
-                      </a-icon>
-                    </button>
-                  </template>
-                  <template v-else>
-                    <span class="video-alarm-no-image">
-                      -</span>
+    <a-select class="video-alarm-device-select" show-search="" allow-clear="" mode="multiple" option-filter-prop="children" :placeholder="$t('VideoAlarm.deviceList')" v-model="deviceList">
+      <template v-for="item in videoDevices">
+        <a-select-option :value="getVideoUuid(item)" :key="getVideoUuid(item)">
+          {{ getVideoName(item) }}</a-select-option>
+        </template>
+      </a-select>
+      <a-range-picker class="video-alarm-date-range" show-time="" format="YYYY-MM-DD HH:mm:ss" :placeholder="[$t('VideoAlarm.startTime'),$t('VideoAlarm.endTime')]" v-model="dateRange">
+      </a-range-picker>
+      <a-button type="primary" icon="search" :loading="loading" @click="queryAlarms">
+        {{ $t('VideoAlarm.query') }}</a-button>
+        <a-button icon="reload" :disabled="loading" @click="resetQuery">
+          {{ $t('VideoAlarm.reset') }}</a-button>
+        </div>
+        <a-table row-key="ID" :columns="columns" :data-source="dataSource" :loading="loading" :pagination="pagination" :scroll="{x:980}">
+          <template #AlarmName="slotScope">
+            {{ translateClass(slotScope) }}</template>
+            <template #AlarmMessage="slotScope">
+              {{ translateMessage(slotScope) }}</template>
+              <template #AlarmLevel="slotScope">
+                <a-tag :color="alarmLevelColor(slotScope)">
+                  {{ alarmLevelText(slotScope) }}</a-tag>
+                </template>
+                <template #HappenTime="slotScope">
+                  {{ formatTime(slotScope) }}</template>
+                  <template #ImagePath="slotScope, slotData">
+                    <template v-if="slotScope">
+                      <button class="video-alarm-thumbnail-button" type="button" :title="$t('VideoAlarm.preview')" @click="openPreview(slotScope,slotData)">
+                        <img class="video-alarm-thumbnail" :src="resolveImageUrl(slotScope)" :alt="slotData.DeviceName||''"/>
+                        <a-icon class="video-alarm-thumbnail-icon" type="zoom-in">
+                        </a-icon>
+                      </button>
                     </template>
-                  </template>
-                </a-table>
-                <a-modal :title="previewTitle" footer="" v-model="previewVisible" class="video-alarm-preview-modal" @cancel="closePreview">
-                  <template v-if="previewUrl">
-                    <img :src="previewUrl" :alt="previewTitle" class="video-alarm-preview-image"/>
-                  </template>
-                  <template v-else>
-                  </template>
-                </a-modal>
-              </a-card>
+                    <template v-else>
+                      <span class="video-alarm-no-image">
+                        -</span>
+                      </template>
+                    </template>
+                  </a-table>
+                  <a-modal class="video-alarm-preview-modal" :title="previewTitle" :footer="null" v-model="previewVisible" @cancel="closePreview">
+                    <template v-if="previewUrl">
+                      <img class="video-alarm-preview-image" :src="previewUrl" :alt="previewTitle"/>
+                    </template>
+                  </a-modal>
+                </a-card>
 </template>
 
 <script>import extendsHelper from "@babel/runtime/helpers/esm/extends";

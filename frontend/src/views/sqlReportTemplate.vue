@@ -1,42 +1,40 @@
 <template>
 <a-card>
-  <a-button type="primary" @click="(clickEvent) => { addVisible=true,textAreValue='',SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
-    {{ " "+$t("configComponent.video.AddVideo")+" " }}</a-button>
+  <a-button type="primary" @click="(event) => { addVisible=true,textAreValue='',SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
+    {{ $t('configComponent.video.AddVideo') }}</a-button>
     <a-divider type="vertical">
     </a-divider>
-    <a-button :disabled="messageShowLoad" type="default" @click="(clickEvent2) => (GetSQLReportTemplates())">
-      {{ " "+$t("configComponent.video.VideoRefresh")+" " }}</a-button>
+    <a-button :disabled="messageShowLoad" type="default" @click="GetSQLReportTemplates()">
+      {{ $t('configComponent.video.VideoRefresh') }}</a-button>
       <div style="margin-top: 5px">
         <a-table rowKey="Name" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(vforEvent, vforEvent2) in columns">
-            <template>
-              <span :key="vforEvent2">
-                {{ $t(vforEvent.slotName) }}</span>
+          <template v-for="(item, index) in columns">
+            <template :slot="item.slotName">
+              <span :key="index">
+                {{ $t(item.slotName) }}</span>
               </template>
             </template>
             <template #Status="slotScope">
               <span>
-                <template v-if="1==slotScope.text">
+                <template v-if="1==slotScope">
                   <div style="color: #74f808">
-                    {{ " "+$t("configComponent.video.VideoOnline")+" " }}</div>
+                    {{ $t('configComponent.video.VideoOnline') }}</div>
                   </template>
                   <template v-else>
-                    <template v-if="0==slotScope.text">
+                    <template v-if="0==slotScope">
                       <div style="color: #ea1111">
-                        {{ " "+$t("configComponent.video.VideoOffline")+" " }}</div>
-                      </template>
-                      <template v-else>
+                        {{ $t('configComponent.video.VideoOffline') }}</div>
                       </template>
                     </template>
                   </span>
                 </template>
-                <template #Opt="slotScope">
+                <template #Opt="slotScope, slotData">
                   <div>
-                    <a-button type="link" :disabled="IsExport" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(clickEvent3) => (goToEdit(slotData))">
+                    <a-button style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" type="link" :disabled="IsExport" @click="goToEdit(slotData)">
                       <a-icon type="edit">
                       </a-icon>
                       <span style="margin-left: 2px">
-                        {{ $t("monitor.nodeEdit") }}</span>
+                        {{ $t('monitor.nodeEdit') }}</span>
                       </a-button>
                       <a-divider type="vertical">
                       </a-divider>
@@ -44,33 +42,33 @@
                         <a-button type="link">
                           <icon-font type="icon-SQLjiaoben">
                           </icon-font>
-                          {{ " "+$t("diyReportTemplete.SQLImportTemplate")+" " }}</a-button>
+                          {{ $t('diyReportTemplete.SQLImportTemplate') }}</a-button>
                         </a-upload>
                         <a-divider type="vertical">
                         </a-divider>
-                        <a-button type="link" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(clickEvent4) => (goToEditSql(slotData))">
+                        <a-button style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" type="link" @click="goToEditSql(slotData)">
                           <a-icon type="export">
                           </a-icon>
                           <span style="margin-left: 2px">
-                            {{ $t("diyReportTemplete.SQLQuery") }}</span>
+                            {{ $t('diyReportTemplete.SQLQuery') }}</span>
                           </a-button>
                           <a-divider type="vertical">
                           </a-divider>
-                          <a-button type="link" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(clickEvent5) => (ExportReport(slotData))">
+                          <a-button style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" type="link" @click="ExportReport(slotData)">
                             <a-icon type="export">
                             </a-icon>
                             <span style="margin-left: 2px">
-                              {{ $t("diyReportTemplete.ExportReport") }}</span>
+                              {{ $t('diyReportTemplete.ExportReport') }}</span>
                             </a-button>
                             <a-divider type="vertical">
                             </a-divider>
-                            <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(confirmEvent) => (DelSQLTemplateAction(slotData.Uuid))">
-                              <a-icon slot="icon" type="question-circle-o" style="color: red">
+                            <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="DelSQLTemplateAction(slotData.Uuid)">
+                              <a-icon style="color: red" type="question-circle-o" slot="icon">
                               </a-icon>
                               <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
                               </a-icon>
                               <a style="color: #eb2f96">
-                                {{ $t("configComponent.video.DelVideo") }}</a>
+                                {{ $t('configComponent.video.DelVideo') }}</a>
                               </a-popconfirm>
                             </div>
                           </template>
@@ -83,7 +81,7 @@
                             </a-input>
                           </a-form-item>
                           <a-form-item :label="$t('diyReportTemplete.Describe')">
-                            <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]">
+                            <Mtextarea rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]" v-model="textAreValue">
                             </Mtextarea>
                           </a-form-item>
                         </a-form>
@@ -95,18 +93,16 @@
                             </a-input>
                           </a-form-item>
                           <a-form-item :label="$t('diyReportTemplete.Describe')">
-                            <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]">
+                            <Mtextarea rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]" v-model="textAreValue">
                             </Mtextarea>
                           </a-form-item>
                         </a-form>
                       </a-modal>
-                      <a-modal :visible="sqlVisible" :title="$t('displayConfig.Properties.CodeEditDig')" width="600" height="800" :destroyOnClose="true" :maskClosable="false" :maskStyle="{}" :mask="false" @cancel="(cancelEvent) => { sqlVisible=false; }" @ok="EditSQLTemplateQuery">
+                      <a-modal :visible="sqlVisible" :title="$t('displayConfig.Properties.CodeEditDig')" :width="600" :height="800" :destroyOnClose="true" :maskClosable="false" :maskStyle="{}" :mask="false" @cancel="(event) => { sqlVisible=false; }" @ok="EditSQLTemplateQuery">
                         <div>
                           <template v-if="sqlVisible">
-                            <code-editor :value="codePopUpValue" language="javascript" @input="changeCodeTextarea">
+                            <code-editor :value="codePopUpValue" language="javascript" @input="(event) => { return changeCodeTextarea(event); }">
                             </code-editor>
-                          </template>
-                          <template v-else>
                           </template>
                         </div>
                       </a-modal>

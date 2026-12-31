@@ -2,11 +2,11 @@
 <a-card :title="$t('sl651.addModel')">
   <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:14}" @submit="submit">
     <a-form-item :label="$t('sl651.name')">
-      <a-input maxlength="250" v-decorator="['name',{rules:[{required:true,whitespace:true,message:$t('sl651.required')},{max:250}]}]">
+      <a-input :maxlength="250" v-decorator="['name',{rules:[{required:true,whitespace:true,message:$t('sl651.required')},{max:250}]}]">
       </a-input>
     </a-form-item>
     <a-form-item :label="$t('sl651.description')">
-      <a-textarea rows="4" maxlength="250" v-decorator="['dec',{rules:[{required:true,whitespace:true,message:$t('sl651.required')},{max:250}]}]">
+      <a-textarea :rows="4" :maxlength="250" v-decorator="['dec',{rules:[{required:true,whitespace:true,message:$t('sl651.required')},{max:250}]}]">
       </a-textarea>
     </a-form-item>
     <a-form-item :label="$t('sl651.mode')">
@@ -22,10 +22,10 @@
               </a-select>
             </a-form-item>
             <a-form-item :wrapper-col="{span:14,offset:5}">
-              <a-button type="primary" html-type="submit" :loading="submitting" v-auth="`add`">
-                {{ $t("sl651.save") }}</a-button>
+              <a-button type="primary" html-type="submit" :loading="submitting" v-auth:role="'add'">
+                {{ $t('sl651.save') }}</a-button>
                 <a-button class="secondary" @click="back">
-                  {{ $t("sl651.cancel") }}</a-button>
+                  {{ $t('sl651.cancel') }}</a-button>
                 </a-form-item>
               </a-form>
             </a-card>

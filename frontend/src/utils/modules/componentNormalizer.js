@@ -1,4 +1,4 @@
-// Vue 2 component options normalizer (semantic replacement for webpack module 2877).
+// Vue 2 component options normalizer recovered from original webpack module 2877.
 export function normalizeComponent(componentOptions, render, staticRenderFns, functionalTemplate, injectStyles, scopeId) {
   const options = componentOptions || {};
   if (render) options.render = render;
@@ -14,4 +14,6 @@ export function normalizeComponent(componentOptions, render, staticRenderFns, fu
   }
   return options;
 }
+
+export const a = normalizeComponent;
 export default normalizeComponent;

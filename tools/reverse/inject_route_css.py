@@ -35,7 +35,7 @@ def main() -> None:
         if not os.path.exists(vf):
             continue
         text = open(vf, encoding="utf-8").read()
-        existing = set(re.findall(r"styles/chunks/(chunk-[0-9a-f]+)\.css", text))
+        existing = set(re.findall(r"styles/pages/(chunk-[0-9a-f]+)\.css", text))
         missing = []
         for cid in sorted(chunks):
             css = os.path.join(CSS_DIR, cid + ".css")
@@ -43,7 +43,7 @@ def main() -> None:
                 missing.append(cid)
         if not missing:
             continue
-        tags = "\n".join(f'<style src="@/styles/chunks/{cid}.css"></style>' for cid in missing)
+        tags = "\n".join(f'<style src="@/styles/pages/{cid}.css"></style>' for cid in missing)
         # Insert before the first existing style tag so route CSS precedes component CSS.
         idx = text.find("<style")
         if idx == -1:

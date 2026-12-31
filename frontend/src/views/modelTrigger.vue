@@ -1,274 +1,282 @@
 <template>
 <a-card>
-  <a-spin size="large" :spinning="ShowRegisterLoading" tip="Loading..." style="z-index: 9999; margin-right: -300px">
-    <a-drawer :title="$t('alarm.trigger.addTriggerTitle')" width="720" :visible="visible" :body-style="{paddingBottom:'80px'}" :after-visible-change="afterVisibleChange" @close="onClose">
+  <a-spin style="z-index: 9999; margin-right: -300px" size="large" :spinning="ShowRegisterLoading" tip="Loading...">
+    <a-drawer :title="$t('alarm.trigger.addTriggerTitle')" :width="720" :visible="visible" :body-style="{paddingBottom:'80px'}" :after-visible-change="afterVisibleChange" @close="onClose">
       <a-form :form="form" layout="vertical">
-        <a-row gutter="16">
-          <a-col span="24">
-            <a-form-item :label="$t('alarm.trigger.TriggerAddName')" style="margin-bottom: 5px">
+        <a-row :gutter="16">
+          <a-col :span="24">
+            <a-form-item style="margin-bottom: 5px" :label="$t('alarm.trigger.TriggerAddName')">
               <a-input autocomplete="autocomplete" v-decorator="['TriggerAddName',{rules:[{required:true,message:$t('alarm.trigger.TriggerAddName'),whitespace:true}]}]">
               </a-input>
             </a-form-item>
           </a-col>
         </a-row>
-        <a-row gutter="16">
-          <a-col span="8">
-            <a-form-item :label="$t('alarm.trigger.DeviceType')" style="margin-bottom: 5px">
+        <a-row :gutter="16">
+          <a-col :span="8">
+            <a-form-item style="margin-bottom: 5px" :label="$t('alarm.trigger.DeviceType')">
               <a-select :disabled="isEdit" v-decorator="['DeviceType',{rules:[{required:true,message:$t('alarm.trigger.DeviceType')}]}]" @change="changeDeviceType">
-              </a-select>
-            </a-form-item>
-          </a-col>
-          <a-col span="8">
-            <a-form-item :label="$t('alarm.trigger.DeviceModel')" style="margin-bottom: 5px">
-              <a-select allowClear="" :disabled="isEdit" v-decorator="['DeviceModel',{rules:[{required:true,message:$t('alarm.trigger.DeviceModel')}]}]" @change="changeDeviceModel">
-              </a-select>
-            </a-form-item>
-          </a-col>
-          <a-col span="8">
-            <a-form-item :label="$t('alarm.trigger.DeviceModelData')" style="margin-bottom: 5px">
-              <a-select show-search="" option-filter-prop="children" :filter-option="filterOption" v-decorator="['DeviceModelData',{rules:[{required:true,message:$t('alarm.trigger.DeviceModel')}]}]">
-              </a-select>
-            </a-form-item>
-          </a-col>
-        </a-row>
-        <a-row gutter="16">
-          <a-col span="8">
-            <a-form-item :label="$t('alarm.trigger.TriggerCondition')" style="margin-bottom: 5px">
-              <a-select show-search="" option-filter-prop="children" v-decorator="['TriggerCondition',{rules:[{required:true,message:$t('alarm.trigger.TriggerCondition')}]}]" @change="changeCondition">
-                <a-select-option value=">">
-                  {{ " "+$t("alarm.trigger.TriggerConditionGreater")+" " }}</a-select-option>
-                  <a-select-option value=">=">
-                    {{ " "+$t("alarm.trigger.TriggerConditionGreaterEq")+" " }}</a-select-option>
-                    <a-select-option value="<">
-                      {{ " "+$t("alarm.trigger.TriggerConditionLess")+" " }}</a-select-option>
-                      <a-select-option value="<=">
-                        {{ " "+$t("alarm.trigger.TriggerConditionLessEq")+" " }}</a-select-option>
-                        <a-select-option value="=">
-                          {{ " "+$t("alarm.trigger.TriggerConditionEqual")+" " }}</a-select-option>
-                          <a-select-option value="!=">
-                            {{ " "+$t("alarm.trigger.TriggerConditionNot")+" " }}</a-select-option>
-                            <a-select-option value="&&">
-                              {{ " "+$t("alarm.trigger.TriggerConditionRange")+" " }}</a-select-option>
-                              <a-select-option value="||">
-                                {{ " "+$t("alarm.trigger.TriggerConditionOutRange")+" " }}</a-select-option>
-                              </a-select>
-                            </a-form-item>
-                          </a-col>
-                          <a-col span="8">
-                            <a-form-item :label="$t('alarm.trigger.TriggerConditionXValue')" style="margin-bottom: 5px">
-                              <a-input autocomplete="autocomplete" v-decorator="['XValue',{rules:[{required:true,message:$t('alarm.trigger.TriggerConditionXValue'),whitespace:true}]}]">
-                              </a-input>
-                            </a-form-item>
-                          </a-col>
-                          <template v-if="'&&'==conditionExpress||'||'==conditionExpress">
-                            <a-col span="8">
-                              <a-form-item :label="$t('alarm.trigger.TriggerConditionYValue')" style="margin-bottom: 5px">
-                                <a-input autocomplete="autocomplete" v-decorator="['YValue',{rules:[{required:true,message:$t('alarm.trigger.TriggerConditionYValue'),whitespace:true}]}]">
-                                </a-input>
-                              </a-form-item>
-                            </a-col>
-                          </template>
-                          <template v-else>
-                          </template>
-                        </a-row>
-                        <a-row gutter="16">
-                          <a-col span="24">
-                            <a-form-item style="margin-bottom: 5px">
-                              <span slot="label">
-                                {{ " "+$t("alarm.trigger.TriggerKeepTime")+" " }}
-                                <a-tooltip :title="$t('alarm.trigger.TriggerKeepTimeTips')">
-                                  <a-icon type="question-circle-o">
-                                  </a-icon>
-                                </a-tooltip>
-                              </span>
-                              <a-input-number min="500" v-decorator="['TriggerKeepTime',{rules:[{required:true,message:$t('alarm.trigger.TriggerKeepTime')}]}]" style="width: 100%">
-                              </a-input-number>
-                            </a-form-item>
-                          </a-col>
-                        </a-row>
-                        <a-row gutter="16">
-                          <a-col span="12">
-                            <a-form-item :label="$t('alarm.trigger.TriggerAlarmSwitch')" style="margin-bottom: 20px">
-                              <a-switch v-decorator="['TriggerAlarmSwitch',{rules:[{required:true,message:$t('alarm.trigger.TriggerAlarmSwitch')}],initialValue:false,valuePropName:'checked'}]" @change="onTriggerAlarmSwitchChange">
-                                <a-icon slot="checkedChildren" type="check">
-                                </a-icon>
-                                <a-icon slot="unCheckedChildren" type="close">
-                                </a-icon>
-                              </a-switch>
-                            </a-form-item>
-                          </a-col>
-                        </a-row>
-                        <transition name="plus-icon">
-                          <template v-if="TriggerAlarmSwitchStatus">
-                            <a-row gutter="16">
-                              <section class="code-box">
-                                <section class="code-box-meta markdown">
-                                  <h4>
-                                    {{ $t("alarm.trigger.TriggerAlarmSwitch") }}</h4>
-                                    <div class="code-box-actions">
-                                      <a-col span="24">
-                                        <a-form-item :label="$t('dataModel.AlarmLevel')">
-                                          <a-select autocomplete="autocomplete" v-decorator="['AlarmLevel',{rules:[{required:true,message:$t('dataModel.AlarmLevel')}]}]">
-                                            <a-select-option value="0">
-                                              {{ $t("dataModel.alarm.Tips") }}</a-select-option>
-                                              <a-select-option value="1">
-                                                {{ $t("dataModel.alarm.Minor") }}</a-select-option>
-                                                <a-select-option value="2">
-                                                  {{ $t("dataModel.alarm.Importance") }}</a-select-option>
-                                                  <a-select-option value="3">
-                                                    {{ $t("dataModel.alarm.Urgency") }}</a-select-option>
-                                                    <a-select-option value="4">
-                                                      {{ $t("dataModel.alarm.Deadly") }}</a-select-option>
-                                                    </a-select>
-                                                  </a-form-item>
-                                                </a-col>
-                                                <a-col span="12">
-                                                  <a-form-item :label="$t('alarm.trigger.TriggerAlarmShowText')" style="margin-bottom: 0px">
-                                                    <a-textarea rows="4" v-decorator="['TriggerAlarmShowText',{rules:[{required:true,message:$t('alarm.trigger.TriggerAlarmShowText')}]}]">
-                                                    </a-textarea>
-                                                  </a-form-item>
-                                                </a-col>
-                                                <a-col span="12">
-                                                  <a-form-item :label="$t('alarm.trigger.TriggerAlarmHideText')" style="margin-bottom: 0px">
-                                                    <a-textarea rows="4" v-decorator="['TriggerAlarmHideText',{rules:[{required:false,message:$t('alarm.trigger.TriggerAlarmHideText')}]}]">
-                                                    </a-textarea>
-                                                  </a-form-item>
-                                                </a-col>
-                                              </div>
-                                            </section>
-                                          </section>
-                                        </a-row>
-                                      </template>
-                                      <template v-else>
-                                      </template>
-                                    </transition>
-                                    <a-row gutter="16">
-                                      <a-col span="12">
-                                        <a-form-item :label="$t('alarm.trigger.TriggerLinkageSwitch')" style="margin-bottom: 20px">
-                                          <a-switch v-decorator="['TriggerLinkageSwitch',{rules:[{required:true,message:$t('alarm.trigger.TriggerLinkageSwitch')}],initialValue:false,valuePropName:'checked'}]" @change="onTriggerLinkageSwitch">
-                                            <a-icon slot="checkedChildren" type="check">
-                                            </a-icon>
-                                            <a-icon slot="unCheckedChildren" type="close">
-                                            </a-icon>
-                                          </a-switch>
-                                        </a-form-item>
-                                      </a-col>
-                                    </a-row>
-                                    <transition name="plus-icon">
-                                      <template v-if="TriggerLinkageSwitchStatus">
-                                        <a-row gutter="16">
-                                          <section class="code-box">
-                                            <section class="code-box-meta markdown">
-                                              <h4>
-                                                {{ $t("alarm.trigger.TriggerLinkageSwitch") }}</h4>
-                                                <div class="code-box-actions">
-                                                  <a-col span="24">
-                                                    <a-form-item :label="$t('alarm.trigger.DeviceLinkModelData')" style="margin-bottom: 0px">
-                                                      <a-select show-search="" option-filter-prop="children" :filter-option="filterOption" v-decorator="['DeviceLinkModelData',{rules:[{required:true,message:$t('alarm.trigger.DeviceLinkModelData')}]}]">
-                                                      </a-select>
-                                                    </a-form-item>
-                                                  </a-col>
-                                                  <a-col span="24">
-                                                    <a-form-item :label="$t('alarm.trigger.TriggerLinkageAlarmValue')" style="margin-bottom: 0px">
-                                                      <a-input v-decorator="['TriggerLinkageAlarmValue',{rules:[{required:true,message:$t('alarm.trigger.TriggerLinkageAlarmValue')}]}]">
-                                                      </a-input>
-                                                    </a-form-item>
-                                                  </a-col>
-                                                  <a-col span="24">
-                                                    <a-form-item :label="$t('alarm.trigger.TriggerLinkageAlarmClearValue')" style="margin-bottom: 0px">
-                                                      <a-input v-decorator="['TriggerLinkageAlarmClearValue',{rules:[{required:false,message:$t('alarm.trigger.TriggerLinkageAlarmClearValue')}]}]">
-                                                      </a-input>
-                                                    </a-form-item>
-                                                  </a-col>
-                                                </div>
-                                              </section>
-                                            </section>
+                <template v-for="(item, index) in supportDeviceList">
+                  <a-select-option :value="item.type" :key="index">
+                    {{ $t(item.name) }}</a-select-option>
+                  </template>
+                </a-select>
+              </a-form-item>
+            </a-col>
+            <a-col :span="8">
+              <a-form-item style="margin-bottom: 5px" :label="$t('alarm.trigger.DeviceModel')">
+                <a-select allowClear="" :disabled="isEdit" v-decorator="['DeviceModel',{rules:[{required:true,message:$t('alarm.trigger.DeviceModel')}]}]" @change="changeDeviceModel">
+                  <template v-for="(item, index) in supportDeviceModelList">
+                    <a-select-option :value="item.uuid" :key="index">
+                      {{ item.modelName }}</a-select-option>
+                    </template>
+                  </a-select>
+                </a-form-item>
+              </a-col>
+              <a-col :span="8">
+                <a-form-item style="margin-bottom: 5px" :label="$t('alarm.trigger.DeviceModelData')">
+                  <a-select show-search="" option-filter-prop="children" :filter-option="filterOption" v-decorator="['DeviceModelData',{rules:[{required:true,message:$t('alarm.trigger.DeviceModel')}]}]">
+                    <template v-for="(item, index) in dataModelList">
+                      <a-select-option :value="item.uuid" :key="index">
+                        {{ item.name }}</a-select-option>
+                      </template>
+                    </a-select>
+                  </a-form-item>
+                </a-col>
+              </a-row>
+              <a-row :gutter="16">
+                <a-col :span="8">
+                  <a-form-item style="margin-bottom: 5px" :label="$t('alarm.trigger.TriggerCondition')">
+                    <a-select show-search="" option-filter-prop="children" v-decorator="['TriggerCondition',{rules:[{required:true,message:$t('alarm.trigger.TriggerCondition')}]}]" @change="changeCondition">
+                      <a-select-option value=">">
+                        {{ $t('alarm.trigger.TriggerConditionGreater') }}</a-select-option>
+                        <a-select-option value=">=">
+                          {{ $t('alarm.trigger.TriggerConditionGreaterEq') }}</a-select-option>
+                          <a-select-option value="<">
+                            {{ $t('alarm.trigger.TriggerConditionLess') }}</a-select-option>
+                            <a-select-option value="<=">
+                              {{ $t('alarm.trigger.TriggerConditionLessEq') }}</a-select-option>
+                              <a-select-option value="=">
+                                {{ $t('alarm.trigger.TriggerConditionEqual') }}</a-select-option>
+                                <a-select-option value="!=">
+                                  {{ $t('alarm.trigger.TriggerConditionNot') }}</a-select-option>
+                                  <a-select-option value="&amp;&amp;">
+                                    {{ $t('alarm.trigger.TriggerConditionRange') }}</a-select-option>
+                                    <a-select-option value="||">
+                                      {{ $t('alarm.trigger.TriggerConditionOutRange') }}</a-select-option>
+                                    </a-select>
+                                  </a-form-item>
+                                </a-col>
+                                <a-col :span="8">
+                                  <a-form-item style="margin-bottom: 5px" :label="$t('alarm.trigger.TriggerConditionXValue')">
+                                    <a-input autocomplete="autocomplete" v-decorator="['XValue',{rules:[{required:true,message:$t('alarm.trigger.TriggerConditionXValue'),whitespace:true}]}]">
+                                    </a-input>
+                                  </a-form-item>
+                                </a-col>
+                                <template v-if="'&amp;&amp;'==conditionExpress||'||'==conditionExpress">
+                                  <a-col :span="8">
+                                    <a-form-item style="margin-bottom: 5px" :label="$t('alarm.trigger.TriggerConditionYValue')">
+                                      <a-input autocomplete="autocomplete" v-decorator="['YValue',{rules:[{required:true,message:$t('alarm.trigger.TriggerConditionYValue'),whitespace:true}]}]">
+                                      </a-input>
+                                    </a-form-item>
+                                  </a-col>
+                                </template>
+                              </a-row>
+                              <a-row :gutter="16">
+                                <a-col :span="24">
+                                  <a-form-item style="margin-bottom: 5px">
+                                    <span slot="label">
+                                      {{ $t('alarm.trigger.TriggerKeepTime') }}
+                                      <a-tooltip :title="$t('alarm.trigger.TriggerKeepTimeTips')">
+                                        <a-icon type="question-circle-o">
+                                        </a-icon>
+                                      </a-tooltip>
+                                    </span>
+                                    <a-input-number style="width: 100%" :min="500" v-decorator="['TriggerKeepTime',{rules:[{required:true,message:$t('alarm.trigger.TriggerKeepTime')}]}]">
+                                    </a-input-number>
+                                  </a-form-item>
+                                </a-col>
+                              </a-row>
+                              <a-row :gutter="16">
+                                <a-col :span="12">
+                                  <a-form-item style="margin-bottom: 20px" :label="$t('alarm.trigger.TriggerAlarmSwitch')">
+                                    <a-switch v-decorator="['TriggerAlarmSwitch',{rules:[{required:true,message:$t('alarm.trigger.TriggerAlarmSwitch')}],initialValue:false,valuePropName:'checked'}]" @change="onTriggerAlarmSwitchChange">
+                                      <a-icon type="check" slot="checkedChildren">
+                                      </a-icon>
+                                      <a-icon type="close" slot="unCheckedChildren">
+                                      </a-icon>
+                                    </a-switch>
+                                  </a-form-item>
+                                </a-col>
+                              </a-row>
+                              <transition name="plus-icon">
+                                <template v-if="TriggerAlarmSwitchStatus">
+                                  <a-row :gutter="16">
+                                    <section class="code-box">
+                                      <section class="code-box-meta markdown">
+                                        <h4>
+                                          {{ $t('alarm.trigger.TriggerAlarmSwitch') }}</h4>
+                                          <div class="code-box-actions">
+                                            <a-col :span="24">
+                                              <a-form-item :label="$t('dataModel.AlarmLevel')">
+                                                <a-select autocomplete="autocomplete" v-decorator="['AlarmLevel',{rules:[{required:true,message:$t('dataModel.AlarmLevel')}]}]">
+                                                  <a-select-option value="0">
+                                                    {{ $t('dataModel.alarm.Tips') }}</a-select-option>
+                                                    <a-select-option value="1">
+                                                      {{ $t('dataModel.alarm.Minor') }}</a-select-option>
+                                                      <a-select-option value="2">
+                                                        {{ $t('dataModel.alarm.Importance') }}</a-select-option>
+                                                        <a-select-option value="3">
+                                                          {{ $t('dataModel.alarm.Urgency') }}</a-select-option>
+                                                          <a-select-option value="4">
+                                                            {{ $t('dataModel.alarm.Deadly') }}</a-select-option>
+                                                          </a-select>
+                                                        </a-form-item>
+                                                      </a-col>
+                                                      <a-col :span="12">
+                                                        <a-form-item style="margin-bottom: 0px" :label="$t('alarm.trigger.TriggerAlarmShowText')">
+                                                          <a-textarea :rows="4" v-decorator="['TriggerAlarmShowText',{rules:[{required:true,message:$t('alarm.trigger.TriggerAlarmShowText')}]}]">
+                                                          </a-textarea>
+                                                        </a-form-item>
+                                                      </a-col>
+                                                      <a-col :span="12">
+                                                        <a-form-item style="margin-bottom: 0px" :label="$t('alarm.trigger.TriggerAlarmHideText')">
+                                                          <a-textarea :rows="4" v-decorator="['TriggerAlarmHideText',{rules:[{required:false,message:$t('alarm.trigger.TriggerAlarmHideText')}]}]">
+                                                          </a-textarea>
+                                                        </a-form-item>
+                                                      </a-col>
+                                                    </div>
+                                                  </section>
+                                                </section>
+                                              </a-row>
+                                            </template>
+                                          </transition>
+                                          <a-row :gutter="16">
+                                            <a-col :span="12">
+                                              <a-form-item style="margin-bottom: 20px" :label="$t('alarm.trigger.TriggerLinkageSwitch')">
+                                                <a-switch v-decorator="['TriggerLinkageSwitch',{rules:[{required:true,message:$t('alarm.trigger.TriggerLinkageSwitch')}],initialValue:false,valuePropName:'checked'}]" @change="onTriggerLinkageSwitch">
+                                                  <a-icon type="check" slot="checkedChildren">
+                                                  </a-icon>
+                                                  <a-icon type="close" slot="unCheckedChildren">
+                                                  </a-icon>
+                                                </a-switch>
+                                              </a-form-item>
+                                            </a-col>
                                           </a-row>
-                                        </template>
-                                        <template v-else>
-                                        </template>
-                                      </transition>
-                                    </a-form>
-                                    <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
-                                      <template v-if="isEdit">
-                                        <a-button :style="{marginRight:'8px'}" type="primary" @click="EditTriggerBtn">
-                                          {{ " "+$t("alarm.trigger.EditTriggerBtn")+" " }}</a-button>
-                                        </template>
-                                        <template v-else>
-                                          <a-button :style="{marginRight:'8px'}" type="primary" @click="AddTriggerBtn">
-                                            {{ " "+$t("alarm.trigger.AddTriggerBtn")+" " }}</a-button>
-                                          </template>
-                                          <a-button @click="onClose">
-                                            {{ " "+$t("device.CancelButton")+" " }}</a-button>
-                                          </div>
-                                        </a-drawer>
-                                      </a-spin>
-                                      <a-space class="operator">
-                                        <a-button type="primary" icon="plus" @click="(clickEvent) => (ShowAddTrigger('add'))">
-                                          {{ $t("dataModel.newModel") }}</a-button>
-                                          <a-button type="default" icon="sync" :loading="messageShowLoad" @click="GetTriggerList">
-                                            {{ $t("dataModel.refModel") }}</a-button>
-                                          </a-space>
-                                          <div>
-                                            <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
-                                              <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="TriggerName">
-                                                <template v-for="(vforEvent, vforEvent2) in columns">
-                                                  <template>
-                                                    <span :key="vforEvent2">
-                                                      {{ $t(vforEvent.slotName) }}</span>
-                                                    </template>
+                                          <transition name="plus-icon">
+                                            <template v-if="TriggerLinkageSwitchStatus">
+                                              <a-row :gutter="16">
+                                                <section class="code-box">
+                                                  <section class="code-box-meta markdown">
+                                                    <h4>
+                                                      {{ $t('alarm.trigger.TriggerLinkageSwitch') }}</h4>
+                                                      <div class="code-box-actions">
+                                                        <a-col :span="24">
+                                                          <a-form-item style="margin-bottom: 0px" :label="$t('alarm.trigger.DeviceLinkModelData')">
+                                                            <a-select show-search="" option-filter-prop="children" :filter-option="filterOption" v-decorator="['DeviceLinkModelData',{rules:[{required:true,message:$t('alarm.trigger.DeviceLinkModelData')}]}]">
+                                                              <template v-for="(item, index) in dataModelList">
+                                                                <a-select-option :value="item.uuid" :key="index">
+                                                                  {{ item.name }}</a-select-option>
+                                                                </template>
+                                                              </a-select>
+                                                            </a-form-item>
+                                                          </a-col>
+                                                          <a-col :span="24">
+                                                            <a-form-item style="margin-bottom: 0px" :label="$t('alarm.trigger.TriggerLinkageAlarmValue')">
+                                                              <a-input v-decorator="['TriggerLinkageAlarmValue',{rules:[{required:true,message:$t('alarm.trigger.TriggerLinkageAlarmValue')}]}]">
+                                                              </a-input>
+                                                            </a-form-item>
+                                                          </a-col>
+                                                          <a-col :span="24">
+                                                            <a-form-item style="margin-bottom: 0px" :label="$t('alarm.trigger.TriggerLinkageAlarmClearValue')">
+                                                              <a-input v-decorator="['TriggerLinkageAlarmClearValue',{rules:[{required:false,message:$t('alarm.trigger.TriggerLinkageAlarmClearValue')}]}]">
+                                                              </a-input>
+                                                            </a-form-item>
+                                                          </a-col>
+                                                        </div>
+                                                      </section>
+                                                    </section>
+                                                  </a-row>
+                                                </template>
+                                              </transition>
+                                            </a-form>
+                                            <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
+                                              <template v-if="isEdit">
+                                                <a-button :style="{marginRight:'8px'}" type="primary" @click="EditTriggerBtn">
+                                                  {{ $t('alarm.trigger.EditTriggerBtn') }}</a-button>
+                                                </template>
+                                                <template v-else>
+                                                  <a-button :style="{marginRight:'8px'}" type="primary" @click="AddTriggerBtn">
+                                                    {{ $t('alarm.trigger.AddTriggerBtn') }}</a-button>
                                                   </template>
-                                                  <template #TriggerType="slotScope">
-                                                    <div>
-                                                      <template v-if="1==slotScope.text">
-                                                        <span>
-                                                          {{ " "+$t("alarm.trigger.TriggerLinkType")+" " }}</span>
-                                                        </template>
-                                                        <template v-else>
-                                                          <template v-if="2==slotScope.text">
-                                                            <span>
-                                                              {{ " "+$t("alarm.trigger.TriggerAlarmType")+" " }}</span>
+                                                  <a-button @click="onClose">
+                                                    {{ $t('device.CancelButton') }}</a-button>
+                                                  </div>
+                                                </a-drawer>
+                                              </a-spin>
+                                              <a-space class="operator">
+                                                <a-button type="primary" icon="plus" @click="ShowAddTrigger('add')">
+                                                  {{ $t('dataModel.newModel') }}</a-button>
+                                                  <a-button type="default" icon="sync" :loading="messageShowLoad" @click="GetTriggerList">
+                                                    {{ $t('dataModel.refModel') }}</a-button>
+                                                  </a-space>
+                                                  <div>
+                                                    <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+                                                      <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="TriggerName">
+                                                        <template v-for="(item, index) in columns">
+                                                          <template :slot="item.slotName">
+                                                            <span :key="index">
+                                                              {{ $t(item.slotName) }}</span>
                                                             </template>
-                                                            <template v-else>
-                                                              <template v-if="3==slotScope.text">
+                                                          </template>
+                                                          <template #TriggerType="slotScope">
+                                                            <div>
+                                                              <template v-if="1==slotScope">
                                                                 <span>
-                                                                  {{ " "+$t("alarm.trigger.TriggerLinkAndAlarmType")+" " }}</span>
+                                                                  {{ $t('alarm.trigger.TriggerLinkType') }}</span>
                                                                 </template>
                                                                 <template v-else>
+                                                                  <template v-if="2==slotScope">
+                                                                    <span>
+                                                                      {{ $t('alarm.trigger.TriggerAlarmType') }}</span>
+                                                                    </template>
+                                                                    <template v-else>
+                                                                      <template v-if="3==slotScope">
+                                                                        <span>
+                                                                          {{ $t('alarm.trigger.TriggerLinkAndAlarmType') }}</span>
+                                                                        </template>
+                                                                      </template>
+                                                                    </template>
+                                                                  </div>
                                                                 </template>
-                                                              </template>
-                                                            </template>
-                                                          </div>
-                                                        </template>
-                                                        <template #UpdatedAt="slotScope">
-                                                          <div>
-                                                            <span>
-                                                              {{ " "+formatDate(slotScope)+" " }}</span>
-                                                            </div>
-                                                          </template>
-                                                          <template #action="slotScope">
-                                                            <div>
-                                                              <a type="link" style="cursor: pointer; color: #13C2C2" @click="(clickEvent2) => (gotoEditTrigger(slotData))">
-                                                                <a-icon type="edit">
-                                                                </a-icon>
-                                                                <span style="margin-left: 2px">
-                                                                  {{ $t("alarm.trigger.Detail") }}</span>
-                                                                </a>
-                                                                |
-                                                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData))">
-                                                                  <a-icon slot="icon" type="question-circle-o" style="color: red">
-                                                                  </a-icon>
-                                                                  <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
-                                                                  </a-icon>
-                                                                  <a style="color: #eb2f96">
-                                                                    {{ $t("dataModel.delete") }}</a>
-                                                                  </a-popconfirm>
+                                                                <template #UpdatedAt="slotScope">
+                                                                  <div>
+                                                                    <span>
+                                                                      {{ slotScope | formatDate }}</span>
+                                                                    </div>
+                                                                  </template>
+                                                                  <template #action="slotScope, slotData">
+                                                                    <div>
+                                                                      <a style="cursor: pointer; color: #13C2C2" type="link" @click="gotoEditTrigger(slotData)">
+                                                                        <a-icon type="edit">
+                                                                        </a-icon>
+                                                                        <span style="margin-left: 2px">
+                                                                          {{ $t('alarm.trigger.Detail') }}</span>
+                                                                        </a>
+                                                                        |
+                                                                        <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData)">
+                                                                          <a-icon style="color: red" type="question-circle-o" slot="icon">
+                                                                          </a-icon>
+                                                                          <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
+                                                                          </a-icon>
+                                                                          <a style="color: #eb2f96">
+                                                                            {{ $t('dataModel.delete') }}</a>
+                                                                          </a-popconfirm>
+                                                                        </div>
+                                                                      </template>
+                                                                    </a-table>
+                                                                  </a-spin>
                                                                 </div>
-                                                              </template>
-                                                            </a-table>
-                                                          </a-spin>
-                                                        </div>
-                                                      </a-card>
+                                                              </a-card>
 </template>
 
 <script>import * as monitorApi from "@/api/services/monitorApi.js";

@@ -1,103 +1,183 @@
 <template>
 <project-layout>
   <a-row>
-    <a-col xl="24" lg="24" md="24" sm="24" xs="24" style="padding: 0px">
-      <a-card :loading="loading" :bordered="false" :title="$t('project.MyProject')" class="project-list" style="padding: 0px; min-height: 400px">
+    <a-col style="padding: 0px" :xl="24" :lg="24" :md="24" :sm="24" :xs="24">
+      <a-card class="project-list" style="padding: 0px; min-height: 400px" :loading="loading" :bordered="false" :title="$t('project.MyProject')">
         <a slot="extra">
-          <a-button type="primary" style="width: 132px; height: 30px; font-size: 15px; font-weight: 500" @click="openAddProject">
-            {{ " "+$t("project.AddProject")+" " }}</a-button>
-            <a-button type="primary" :loading="importingProject" style="width: 132px; height: 30px; font-size: 15px; margin-left: 20px; font-weight: 500" @click="selectImportProject">
-              {{ " "+$t("project.ImportProject")+" " }}</a-button>
-              <input type="file" accept=".proj" ref="projectImportInput" style="display: none" @change="ImportProject"/>
+          <a-button style="width: 132px; height: 30px; font-size: 15px; font-weight: 500" type="primary" @click="openAddProject">
+            {{ $t('project.AddProject') }}</a-button>
+            <a-button style="width: 132px; height: 30px; font-size: 15px; margin-left: 20px; font-weight: 500" type="primary" :loading="importingProject" @click="selectImportProject">
+              {{ $t('project.ImportProject') }}</a-button>
+              <input style="display: none" type="file" accept=".proj" ref="projectImportInput" @change="ImportProject"/>
             </a>
             <a-row>
               <template v-if="projects.length>0">
                 <div>
-                </div>
-              </template>
-              <template v-else>
-                <div>
-                  <a-empty>
-                    <span slot="description">
-                      {{ " "+$t("project.ProjectEmpty") }}</span>
-                    </a-empty>
-                  </div>
-                </template>
-              </a-row>
-            </a-card>
-            <a-card :bordered="true" :title="$t('project.ProjectHelp')" style="margin-top: 20px">
-              <a-steps type="navigation" current="4" direction="horizontal">
-                <a-step status="finish">
-                  <template>
-                    {{ " "+$t("project.ProjectHelpStep1")+" " }}</template>
-                    <span slot="description">
-                      {{ $t("project.ProjectHelpStep1Description") }}</span>
-                    </a-step>
-                    <a-step>
-                      <template>
-                        {{ " "+$t("project.ProjectHelpStep2")+" " }}</template>
-                        <span slot="description">
-                          {{ $t("project.ProjectHelpStep2Description") }}</span>
-                        </a-step>
-                        <a-step>
-                          <template>
-                            {{ " "+$t("project.ProjectHelpStep3")+" " }}</template>
-                            <span slot="description">
-                              {{ $t("project.ProjectHelpStep3Description") }}</span>
-                            </a-step>
-                            <a-step>
-                              <template>
-                                {{ " "+$t("project.ProjectHelpStep4")+" " }}</template>
-                                <span slot="description">
-                                  {{ $t("project.ProjectHelpStep4Description") }}</span>
-                                </a-step>
-                                <a-step status="finish">
-                                  <template>
-                                    {{ " "+$t("project.ProjectHelpStep5")+" " }}</template>
-                                    <span slot="description">
-                                      {{ $t("project.ProjectHelpStep5Description") }}</span>
-                                    </a-step>
-                                  </a-steps>
-                                </a-card>
-                              </a-col>
-                            </a-row>
-                            <a-modal lg="" :title="isEditStatus?$t('project.EditProject'):$t('project.AddProject')" v-model="projectVisible">
-                              <template>
-                                <a-button type="primary" @click="doAddProject">
-                                  {{ " "+$t("displayModel.ModelSure")+" " }}</a-button>
-                                  <a-button @click="(clickEvent) => { projectVisible=false; }">
-                                    {{ " "+$t("displayModel.ModelCancel")+" " }}</a-button>
-                                  </template>
-                                  <a-form :form="AddModelForm" :label-col="{span:5}" :wrapper-col="{span:16}">
-                                    <a-form-item :label="$t('project.ProjectName')">
-                                      <a-input v-decorator="['ProjectName',{rules:[{required:true,message:$t('project.ProjectName')}]}]">
-                                      </a-input>
-                                    </a-form-item>
-                                    <a-form-item :label="$t('project.ProjectIndustry')">
-                                      <a-select :getPopupContainer="function(getPopupContainerEvent){return getPopupContainerEvent.parentNode||document.body;}" :allowClear="true" :dropdownStyle="{maxHeight:'500px',overflow:'auto'}" :dropdownMenuStyle="{height:'100%',maxHeight:'500px',overflow:'auto'}" v-decorator="['ProjectIndustry',{rules:[{required:true,message:$t('project.ProjectIndustry')}]}]" style="width: 100%; height: 100%">
-                                      </a-select>
-                                    </a-form-item>
-                                    <a-form-item :label="$t('project.ProjectDescription')">
-                                      <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['description',{rules:[{required:true,message:$t('project.ProjectDescription')}]}]">
-                                      </Mtextarea>
-                                    </a-form-item>
-                                  </a-form>
-                                </a-modal>
-                                <a-modal :title="$t('project.ExportProjectTitle')" :confirmLoading="exportingProject" v-model="exportVisible" @ok="ExportProject" @cancel="closeExportProject">
-                                  <div class="export-password-row">
-                                    <span class="export-password-label">
-                                      {{ $t("project.ExportPassword") }}</span>
-                                      <a-input-password :placeholder="$t('project.ExportPasswordPlaceholder')" v-model="exportOptions.password" class="export-password-input">
-                                      </a-input-password>
-                                    </div>
-                                    <a-checkbox v-model="exportOptions.includeHistory">
-                                      {{ $t("project.ExportIncludeHistory") }}</a-checkbox>
-                                      <a-checkbox v-model="exportOptions.includeAlarms" style="display: block; margin-top: 12px; margin-left: 0">
-                                        {{ $t("project.ExportIncludeAlarms") }}</a-checkbox>
-                                        <a-checkbox v-model="exportOptions.includeJournals" style="display: block; margin-top: 12px; margin-left: 0">
-                                          {{ $t("project.ExportIncludeJournals") }}</a-checkbox>
-                                        </a-modal>
-                                      </project-layout>
+                  <template v-for="(item, index) in projects">
+                    <a-col style="padding-left: 10px; padding-right: 10px" :xl="12" :key="index">
+                      <a-card class="project-card" :hoverable="true" :bordered="true" @click="GoProject(item.ProjectInfo.uuid)">
+                        <a-card-meta>
+                          <div class="projectTitle" slot="title">
+                            <p>
+                              {{ item.ProjectInfo.name }}</p>
+                            </div>
+                            <div class="description" slot="description">
+                              <p>
+                                {{ item.ProjectInfo.description }}</p>
+                              </div>
+                            </a-card-meta>
+                            <div class="nav-box">
+                              <div class="nav-item">
+                                <div class="top">
+                                  {{ $t('project.ProjectDeviceCount') }}</div>
+                                  <div class="bottom">
+                                    {{ item.DeviceCount }}</div>
+                                  </div>
+                                  <div class="nav-item">
+                                    <div class="top">
+                                      {{ $t('project.ProjectAppCount') }}</div>
+                                      <div class="bottom">
+                                        {{ item.AppCount }}</div>
+                                      </div>
+                                      <div class="nav-item">
+                                        <div class="top">
+                                          {{ $t('project.ProjectDeviceOfflineCount') }}</div>
+                                          <div class="bottom">
+                                            {{ item.DeviceOffCount }}</div>
+                                          </div>
+                                        </div>
+                                        <div class="operate-box">
+                                          <div class="create-time">
+                                            <label for="create-time-label">
+                                              {{ $t('project.ProjectCreateTime') }}:</label>
+                                              <span id="create-time-label">
+                                                {{ item.ProjectInfo.CreatedAt | formatDate }}</span>
+                                              </div>
+                                              <div class="create-time">
+                                                <label for="create-time-label">
+                                                  {{ $t('project.ProjectCreator') }}:</label>
+                                                  <span id="creator-label">
+                                                    {{ getI18nUserName(item.ProjectInfo.creator) }}</span>
+                                                  </div>
+                                                  <div class="operate-btn">
+                                                    <a-tooltip>
+                                                      <template slot="title">
+                                                        {{ $t('project.ExportProject') }}</template>
+                                                        <button type="default" @click.stop="openExportProject($event,item.ProjectInfo)">
+                                                          <a-icon type="export">
+                                                          </a-icon>
+                                                        </button>
+                                                      </a-tooltip>
+                                                      <a-tooltip>
+                                                        <template slot="title">
+                                                          {{ $t('project.EditProject') }}</template>
+                                                          <button type="primary" @click.stop="editProject($event,item.ProjectInfo)">
+                                                            <a-icon type="edit">
+                                                            </a-icon>
+                                                          </button>
+                                                        </a-tooltip>
+                                                        <a-tooltip>
+                                                          <template slot="title">
+                                                            {{ $t('project.DelProject') }}</template>
+                                                            <button type="danger" @click.stop="delProject($event,item.ProjectInfo)">
+                                                              <a-icon style="color: #ff4d4f" type="delete">
+                                                              </a-icon>
+                                                            </button>
+                                                          </a-tooltip>
+                                                        </div>
+                                                      </div>
+                                                    </a-card>
+                                                  </a-col>
+                                                </template>
+                                              </div>
+                                            </template>
+                                            <template v-else>
+                                              <div>
+                                                <a-empty>
+                                                  <span slot="description">
+                                                    {{ $t('project.ProjectEmpty') }}</span>
+                                                  </a-empty>
+                                                </div>
+                                              </template>
+                                            </a-row>
+                                          </a-card>
+                                          <a-card style="margin-top: 20px" :bordered="true" :title="$t('project.ProjectHelp')">
+                                            <a-steps type="navigation" :current="4" direction="horizontal">
+                                              <a-step status="finish">
+                                                <template slot="title">
+                                                  {{ $t('project.ProjectHelpStep1') }}</template>
+                                                  <span slot="description">
+                                                    {{ $t('project.ProjectHelpStep1Description') }}</span>
+                                                  </a-step>
+                                                  <a-step>
+                                                    <template slot="title">
+                                                      {{ $t('project.ProjectHelpStep2') }}</template>
+                                                      <span slot="description">
+                                                        {{ $t('project.ProjectHelpStep2Description') }}</span>
+                                                      </a-step>
+                                                      <a-step>
+                                                        <template slot="title">
+                                                          {{ $t('project.ProjectHelpStep3') }}</template>
+                                                          <span slot="description">
+                                                            {{ $t('project.ProjectHelpStep3Description') }}</span>
+                                                          </a-step>
+                                                          <a-step>
+                                                            <template slot="title">
+                                                              {{ $t('project.ProjectHelpStep4') }}</template>
+                                                              <span slot="description">
+                                                                {{ $t('project.ProjectHelpStep4Description') }}</span>
+                                                              </a-step>
+                                                              <a-step status="finish">
+                                                                <template slot="title">
+                                                                  {{ $t('project.ProjectHelpStep5') }}</template>
+                                                                  <span slot="description">
+                                                                    {{ $t('project.ProjectHelpStep5Description') }}</span>
+                                                                  </a-step>
+                                                                </a-steps>
+                                                              </a-card>
+                                                            </a-col>
+                                                          </a-row>
+                                                          <a-modal lg="" :title="isEditStatus?$t('project.EditProject'):$t('project.AddProject')" v-model="projectVisible">
+                                                            <template slot="footer">
+                                                              <a-button type="primary" @click="doAddProject">
+                                                                {{ $t('displayModel.ModelSure') }}</a-button>
+                                                                <a-button @click="(event) => { projectVisible=false; }">
+                                                                  {{ $t('displayModel.ModelCancel') }}</a-button>
+                                                                </template>
+                                                                <a-form :form="AddModelForm" :label-col="{span:5}" :wrapper-col="{span:16}">
+                                                                  <a-form-item :label="$t('project.ProjectName')">
+                                                                    <a-input v-decorator="['ProjectName',{rules:[{required:true,message:$t('project.ProjectName')}]}]">
+                                                                    </a-input>
+                                                                  </a-form-item>
+                                                                  <a-form-item :label="$t('project.ProjectIndustry')">
+                                                                    <a-select style="width: 100%; height: 100%" :getPopupContainer="function(value){return value.parentNode||document.body;}" :allowClear="true" :dropdownStyle="{maxHeight:'500px',overflow:'auto'}" :dropdownMenuStyle="{height:'100%',maxHeight:'500px',overflow:'auto'}" v-decorator="['ProjectIndustry',{rules:[{required:true,message:$t('project.ProjectIndustry')}]}]">
+                                                                      <template v-for="item in Industry">
+                                                                        <a-select-option :value="item.value" :key="item.value">
+                                                                          {{ $t(item.label) }}</a-select-option>
+                                                                        </template>
+                                                                      </a-select>
+                                                                    </a-form-item>
+                                                                    <a-form-item :label="$t('project.ProjectDescription')">
+                                                                      <Mtextarea rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false" v-decorator="['description',{rules:[{required:true,message:$t('project.ProjectDescription')}]}]" v-model="textAreValue">
+                                                                      </Mtextarea>
+                                                                    </a-form-item>
+                                                                  </a-form>
+                                                                </a-modal>
+                                                                <a-modal :title="$t('project.ExportProjectTitle')" :confirmLoading="exportingProject" v-model="exportVisible" @ok="ExportProject" @cancel="closeExportProject">
+                                                                  <div class="export-password-row">
+                                                                    <span class="export-password-label">
+                                                                      {{ $t('project.ExportPassword') }}</span>
+                                                                      <a-input-password class="export-password-input" :placeholder="$t('project.ExportPasswordPlaceholder')" v-model="exportOptions.password">
+                                                                      </a-input-password>
+                                                                    </div>
+                                                                    <a-checkbox v-model="exportOptions.includeHistory">
+                                                                      {{ $t('project.ExportIncludeHistory') }}</a-checkbox>
+                                                                      <a-checkbox style="display: block; margin-top: 12px; margin-left: 0" v-model="exportOptions.includeAlarms">
+                                                                        {{ $t('project.ExportIncludeAlarms') }}</a-checkbox>
+                                                                        <a-checkbox style="display: block; margin-top: 12px; margin-left: 0" v-model="exportOptions.includeJournals">
+                                                                          {{ $t('project.ExportIncludeJournals') }}</a-checkbox>
+                                                                        </a-modal>
+                                                                      </project-layout>
 </template>
 
 <script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";

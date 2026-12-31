@@ -5,7 +5,7 @@
       <a-list-item-meta :description="currentVersionDes">
         <a slot="title">
           {{ systemName }}</a>
-          <a-avatar slot="avatar" :src="systemLogo">
+          <a-avatar :src="systemLogo" slot="avatar">
           </a-avatar>
         </a-list-item-meta>
       </a-list-item>
@@ -13,81 +13,75 @@
     <template v-if="IsAuthTimeLimit">
       <div style="margin: 16px 0; padding: 20px; background: #fff5f5; border-radius: 8px; border: 1px solid #ffccc7">
         <div style="display: flex; align-items: center">
-          <a-icon type="exclamation-circle" style="color: #ff4d4f; font-size: 20px; margin-right: 10px">
+          <a-icon style="color: #ff4d4f; font-size: 20px; margin-right: 10px" type="exclamation-circle">
           </a-icon>
           <div>
             <h4 style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #2d3748">
-              {{ " "+$t("SystemUpgrade.AuthExpiredTitle")+" " }}</h4>
+              {{ $t('SystemUpgrade.AuthExpiredTitle') }}</h4>
               <p style="margin: 0; font-size: 14px; color: #e53e3e">
-                {{ " "+$t("SystemUpgrade.AuthExpiredDesc")+" " }}</p>
+                {{ $t('SystemUpgrade.AuthExpiredDesc') }}</p>
               </div>
             </div>
           </div>
         </template>
-        <template v-else>
-        </template>
-        <template v-if="IsAuthLimit&&!IsAuthTimeLimit">
+        <template v-if="IsAuthLimit&amp;&amp;!IsAuthTimeLimit">
           <div style="margin: 16px 0; padding: 20px; background: #f0f7ff; border-radius: 8px; border: 1px solid #dee2e6">
             <div style="display: flex; align-items: center; margin-bottom: 16px">
-              <a-icon type="clock-circle" style="color: #40a9ff; font-size: 20px; margin-right: 10px">
+              <a-icon style="color: #40a9ff; font-size: 20px; margin-right: 10px" type="clock-circle">
               </a-icon>
               <h4 style="margin: 0; font-size: 15px; font-weight: 600; color: #2d3748">
-                {{ " "+$t("SystemUpgrade.RemainingLicenseTime")+" " }}</h4>
+                {{ $t('SystemUpgrade.RemainingLicenseTime') }}</h4>
               </div>
               <div style="display: flex; gap: 30px; align-items: center">
                 <div style="text-align: center">
                   <p style="margin: 0; font-size: 32px; font-weight: 700; color: #1890ff">
-                    {{ " "+licenseRemainDays+" " }}</p>
+                    {{ licenseRemainDays }}</p>
                     <p style="margin: 0; font-size: 14px; color: #718096">
-                      {{ " "+$t("SystemUpgrade.Days")+" " }}</p>
+                      {{ $t('SystemUpgrade.Days') }}</p>
                     </div>
                     <span style="font-size: 24px; color: #cbd5e0">
                       :</span>
                       <div style="text-align: center">
                         <p style="margin: 0; font-size: 32px; font-weight: 700; color: #1890ff">
-                          {{ " "+licenseRemainHours+" " }}</p>
+                          {{ licenseRemainHours }}</p>
                           <p style="margin: 0; font-size: 14px; color: #718096">
-                            {{ " "+$t("SystemUpgrade.Hours")+" " }}</p>
+                            {{ $t('SystemUpgrade.Hours') }}</p>
                           </div>
                           <span style="font-size: 24px; color: #cbd5e0">
                             :</span>
                             <div style="text-align: center">
                               <p style="margin: 0; font-size: 32px; font-weight: 700; color: #1890ff">
-                                {{ " "+licenseRemainMinutes+" " }}</p>
+                                {{ licenseRemainMinutes }}</p>
                                 <p style="margin: 0; font-size: 14px; color: #718096">
-                                  {{ " "+$t("SystemUpgrade.Minutes")+" " }}</p>
+                                  {{ $t('SystemUpgrade.Minutes') }}</p>
                                 </div>
                               </div>
                             </div>
-                          </template>
-                          <template v-else>
                           </template>
                           <a-spin :spinning="messageShowLoad">
                             <a-card>
                               <template v-if="remoteVersion==systemVersion">
                                 <p style="font-size: 14px; line-height: 20px; font-weight: 600">
-                                  {{ $t("SystemUpgrade.LastVersion") }}</p>
+                                  {{ $t('SystemUpgrade.LastVersion') }}</p>
                                 </template>
                                 <template v-else>
                                   <p>
                                     <a-button type="dashed" @click="BeginUpgrade">
-                                      {{ " "+RemoteVersionDes }}</a-button>
+                                      {{ RemoteVersionDes }}</a-button>
                                     </p>
                                   </template>
                                   <template v-if="remoteVersion!=systemVersion">
                                     <div style="white-space: pre-wrap">
-                                      {{ " "+remoteVersionLog+" " }}</div>
-                                    </template>
-                                    <template v-else>
+                                      {{ remoteVersionLog }}</div>
                                     </template>
                                     <p style="margin-top: 20px">
-                                      <a-button type="primary" icon="check" style="margin-right: 10px" @click="OnlineUpgrade">
-                                        {{ " "+$t("SystemUpgrade.OnlineCheck")+" " }}</a-button>
+                                      <a-button style="margin-right: 10px" type="primary" icon="check" @click="OnlineUpgrade">
+                                        {{ $t('SystemUpgrade.OnlineCheck') }}</a-button>
                                         <a-upload name="file" :multiple="false" :action="localUpgradeUrl" :showUploadList="false" :beforeUpload="beforeUpload" @change="localUpgradeCharge">
                                           <a-button type="default">
                                             <a-icon type="upload">
                                             </a-icon>
-                                            {{ " "+$t("SystemUpgrade.localUpgrade")+" " }}</a-button>
+                                            {{ $t('SystemUpgrade.localUpgrade') }}</a-button>
                                           </a-upload>
                                         </p>
                                       </a-card>

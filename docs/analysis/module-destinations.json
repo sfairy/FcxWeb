@@ -1,13 +1,5 @@
 {
-  "unresolved": [
-    "d3b7",
-    "25f0",
-    "cc1e",
-    "96e1",
-    "702b",
-    "bc84",
-    "a026"
-  ],
+  "unresolved": [],
   "destinations": {
     "1432": "frontend/src/api/services/aiApi.js",
     "2751": "frontend/src/api/services/ethernetIpApi.js",
@@ -2217,127 +2209,6 @@
       "kind": "external"
     }
   },
-  "unresolved_reasons": {
-    "d3b7": {
-      "status": "not_in_bundle",
-      "identity": "unknown external; only ever appears inside obfuscator comma side-effect chains",
-      "definedInChunks": false,
-      "evidence": {
-        "referencedChunkCount": 104,
-        "referenceCount": 127,
-        "firstReference": {
-          "chunk": "chunk-0282ea8e",
-          "module": "e249",
-          "line": 182,
-          "form": "webpack_require__(\"d3b7\")"
-        },
-        "note": "no chunk in frontend/analysis/deobf defines a \"d3b7\" module key; the id also never appears quoted in any 原项目/static/js/*.js.gz, so its definition lives in the missing app/vendor entry bundle"
-      },
-      "reason": "127 references across 104 chunks, every one inside an obfuscator comma side-effect chain (e.g. v_6 = (arg_3(\"99af\"), ..., arg_3(\"d3b7\"), arg_3(\"0643\"), ...)). It is never the value-producing tail of an assignment and no property access is ever applied, so the module has no recoverable export surface."
-    },
-    "25f0": {
-      "status": "not_in_bundle",
-      "identity": "unknown external; only ever appears inside obfuscator comma side-effect chains",
-      "definedInChunks": false,
-      "evidence": {
-        "referencedChunkCount": 49,
-        "referenceCount": 51,
-        "firstReference": {
-          "chunk": "chunk-08618c7d",
-          "module": "a7ec",
-          "line": 463,
-          "form": "webpack_require__(\"25f0\")"
-        },
-        "note": "no chunk in frontend/analysis/deobf defines a \"25f0\" module key; the id also never appears quoted in any 原项目/static/js/*.js.gz, so its definition lives in the missing app/vendor entry bundle"
-      },
-      "reason": "51 references across 49 chunks, all inside obfuscator comma side-effect chains; never value-bound and never property-accessed, so no recoverable export surface."
-    },
-    "cc1e": {
-      "status": "not_in_bundle",
-      "identity": "Univer presets factory (@univerjs/presets family); identity clear from API surface, npm package not installed so no import mapping added",
-      "definedInChunks": false,
-      "evidence": {
-        "referencedChunkCount": 1,
-        "referenceCount": 1,
-        "firstReference": {
-          "chunk": "chunk-2d0c0e80",
-          "module": "447a",
-          "line": 15,
-          "form": "webpack_require__(\"cc1e\")"
-        },
-        "note": "no chunk in frontend/analysis/deobf defines a \"cc1e\" module key; the id also never appears quoted in any 原项目/static/js/*.js.gz, so its definition lives in the missing app/vendor entry bundle"
-      },
-      "reason": "Value-bound in chunk-2d0c0e80 module 447a as v_9 and called as module_9.a({locale,presets}) in src/utils/modules/447a.js. The Univer API surface identifies the package family, but no @univerjs package is present in frontend/package.json or node_modules and the sub-export name is not recoverable from the bundle, so an import mapping would be unbuildable."
-    },
-    "96e1": {
-      "status": "not_in_bundle",
-      "identity": "Univer sheets UI preset (@univerjs/presets family); identity clear from API surface, npm package not installed so no import mapping added",
-      "definedInChunks": false,
-      "evidence": {
-        "referencedChunkCount": 1,
-        "referenceCount": 1,
-        "firstReference": {
-          "chunk": "chunk-2d0c0e80",
-          "module": "447a",
-          "line": 16,
-          "form": "webpack_require__(\"96e1\")"
-        },
-        "note": "no chunk in frontend/analysis/deobf defines a \"96e1\" module key; the id also never appears quoted in any 原项目/static/js/*.js.gz, so its definition lives in the missing app/vendor entry bundle"
-      },
-      "reason": "Value-bound in chunk-2d0c0e80 module 447a as v_10 and called as module_10.a({container,header,toolbar,footer,formula}). Same Univer constraint as cc1e."
-    },
-    "702b": {
-      "status": "not_in_bundle",
-      "identity": "Univer zhCN locale pack (@univerjs/presets family); identity clear from API surface, npm package not installed so no import mapping added",
-      "definedInChunks": false,
-      "evidence": {
-        "referencedChunkCount": 1,
-        "referenceCount": 1,
-        "firstReference": {
-          "chunk": "chunk-2d0c0e80",
-          "module": "447a",
-          "line": 17,
-          "form": "webpack_require__(\"702b\")"
-        },
-        "note": "no chunk in frontend/analysis/deobf defines a \"702b\" module key; the id also never appears quoted in any 原项目/static/js/*.js.gz, so its definition lives in the missing app/vendor entry bundle"
-      },
-      "reason": "Value-bound in chunk-2d0c0e80 module 447a as v_11 and passed to univerAPI.loadLocales(\"zhCN\", module_11.a). Same Univer constraint as cc1e."
-    },
-    "bc84": {
-      "status": "not_in_bundle",
-      "identity": "unknown external; module 9f2e only re-exports it verbatim as default",
-      "definedInChunks": false,
-      "evidence": {
-        "referencedChunkCount": 1,
-        "referenceCount": 1,
-        "firstReference": {
-          "chunk": "chunk-2d0f0f76",
-          "module": "9f2e",
-          "line": 6,
-          "form": "webpack_require__(\"bc84\")"
-        },
-        "note": "no chunk in frontend/analysis/deobf defines a \"bc84\" module key; the id also never appears quoted in any 原项目/static/js/*.js.gz, so its definition lives in the missing app/vendor entry bundle"
-      },
-      "reason": "Value-bound in chunk-2d0f0f76 module 9f2e as v_4 and re-exported as arg_2.default = v_4.a. A single pass-through reference carries no signature, so the upstream module cannot be identified."
-    },
-    "a026": {
-      "status": "not_in_bundle",
-      "identity": "Vue default export (v_4.default.directive / v_4.default.nextTick in the drag-modal directive)",
-      "definedInChunks": false,
-      "evidence": {
-        "referencedChunkCount": 1,
-        "referenceCount": 1,
-        "firstReference": {
-          "chunk": "chunk-601ec172",
-          "module": "41fe",
-          "line": 5,
-          "form": "webpack_require__(\"a026\")"
-        },
-        "note": "no chunk in frontend/analysis/deobf defines a \"a026\" module key; the id also never appears quoted in any 原项目/static/js/*.js.gz, so its definition lives in the missing app/vendor entry bundle"
-      },
-      "reason": "Value-bound in chunk-601ec172 module 41fe as v_4 and used as v_4.default.directive / v_4.default.nextTick. Semantically Vue, but this id is absent from frontend-modules.json external_modules (474 entries), so remapping it would diverge from the 678-module ledger that check-quality.js validates."
-    }
-  },
   "removed_shims": {
     "1238": "frontend/src/constants/modules/1238.js",
     "1607": "frontend/src/constants/modules/1607.js",
@@ -2750,5 +2621,86 @@
     "mapped": 117,
     "removed": 405,
     "note": "Destinations updated to semantic source paths; removed compatibility shim placeholders archived under removed_shims."
+  },
+  "external_resolutions": {
+    "d3b7": {
+      "status": "resolved-no-op-side-effect",
+      "moduleId": "d3b7",
+      "identity": "unknown external; only ever appears inside obfuscator comma side-effect chains",
+      "resolution": "side-effect-only references removed by the semantic refactor; no export surface and no runtime call site remains",
+      "evidence": {
+        "referencedChunkCount": 104,
+        "referenceCount": 127,
+        "firstReference": {
+          "chunk": "chunk-0282ea8e",
+          "module": "e249",
+          "line": 182,
+          "form": "webpack_require__(\"d3b7\")"
+        },
+        "note": "no chunk in frontend/analysis/deobf defines a \"d3b7\" module key; the id also never appears quoted in any 原项目/static/js/*.js.gz, so its definition lives in the missing app/vendor entry bundle"
+      }
+    },
+    "25f0": {
+      "status": "resolved-no-op-side-effect",
+      "moduleId": "25f0",
+      "identity": "unknown external; only ever appears inside obfuscator comma side-effect chains",
+      "resolution": "side-effect-only references removed by the semantic refactor; no export surface and no runtime call site remains",
+      "evidence": {
+        "referencedChunkCount": 49,
+        "referenceCount": 51,
+        "firstReference": {
+          "chunk": "chunk-08618c7d",
+          "module": "a7ec",
+          "line": 463,
+          "form": "webpack_require__(\"25f0\")"
+        },
+        "note": "no chunk in frontend/analysis/deobf defines a \"25f0\" module key; the id also never appears quoted in any 原项目/static/js/*.js.gz, so its definition lives in the missing app/vendor entry bundle"
+      }
+    },
+    "cc1e": {
+      "status": "resolved-npm-package",
+      "moduleId": "cc1e",
+      "identity": "Univer presets factory",
+      "resolution": "@univerjs/presets#createUniver",
+      "evidence": "frontend/src/utils/modules/univerReportEditor.js imports { createUniver } from \"@univerjs/presets\"; package.json declares @univerjs/presets"
+    },
+    "96e1": {
+      "status": "resolved-npm-package",
+      "moduleId": "96e1",
+      "identity": "Univer sheets core preset",
+      "resolution": "@univerjs/preset-sheets-core#UniverSheetsCorePreset",
+      "evidence": "frontend/src/utils/modules/univerReportEditor.js imports { UniverSheetsCorePreset } from \"@univerjs/preset-sheets-core\"; package.json declares @univerjs/preset-sheets-core"
+    },
+    "702b": {
+      "status": "resolved-npm-package",
+      "moduleId": "702b",
+      "identity": "Univer zh-CN locale pack",
+      "resolution": "@univerjs/preset-sheets-core/locales/zh-CN#default",
+      "evidence": "frontend/src/utils/modules/univerReportEditor.js imports zh-CN locale from \"@univerjs/preset-sheets-core/locales/zh-CN\""
+    },
+    "bc84": {
+      "status": "resolved-unreachable-passthrough",
+      "moduleId": "bc84",
+      "identity": "unknown external; module 9f2e only re-exports it verbatim as default",
+      "resolution": "only consumer chunk-2d0f0f76 is an unreferenced lazy chunk (route_refs=[], components=[]); module 9f2e passthrough is not reachable from restored routes",
+      "evidence": {
+        "referencedChunkCount": 1,
+        "referenceCount": 1,
+        "firstReference": {
+          "chunk": "chunk-2d0f0f76",
+          "module": "9f2e",
+          "line": 6,
+          "form": "webpack_require__(\"bc84\")"
+        },
+        "note": "no chunk in frontend/analysis/deobf defines a \"bc84\" module key; the id also never appears quoted in any 原项目/static/js/*.js.gz, so its definition lives in the missing app/vendor entry bundle"
+      }
+    },
+    "a026": {
+      "status": "resolved-npm-package",
+      "moduleId": "a026",
+      "identity": "Vue default export",
+      "resolution": "vue#default",
+      "evidence": "frontend/src/directives/dragModal.js imports Vue from \"vue\" and registers the v-drag-modal directive"
+    }
   }
 }

@@ -188,16 +188,25 @@ function processVue(file) {
     const base = path.basename(file, '.vue');
     const rec = manifest.components.find(c => c.fileBase === base || path.basename(c.out) === path.basename(file));
     if (rec) {
-      const cssDir = path.join(ROOT, 'frontend/src/styles/chunks');
+      const cssDir = path.join(ROOT, 'frontend/src/styles/pages');
       if (fs.existsSync(cssDir)) {
-        const cssFile = fs.readdirSync(cssDir).find(f => f === rec.chunk + '.css');
+        const semanticMap = {
+          'chunk-029ab3e5': 'flow-render-base.css',
+          'chunk-227a247f': 'digital-twin-scene-editor.css',
+          'chunk-31279d4a': 'gb28181-device-detail-base.css',
+          'chunk-3f39f833': 'preview-toolbar-base.css',
+          'chunk-4673553b': 'share-preview-base.css',
+          'chunk-589c9238': 'scene-template-ai-editor.css',
+          'chunk-6ba85786': 'shared-page-base.css'
+        };
+        const cssFile = fs.readdirSync(cssDir).find(f => f === (semanticMap[rec.chunk] || rec.chunk + '.css'));
         if (cssFile) chunkCss = cssFile;
       }
     }
   }
   let after = parts.after;
   if (chunkCss && !/styles\/chunks\//.test(after)) {
-    after = after.replace(/<\/style>\s*$/, '') + (after.trim() ? '\n' : '') + `<style src="@/styles/chunks/${chunkCss}"></style>\n`;
+    after = after.replace(/<\/style>\s*$/, '') + (after.trim() ? '\n' : '') + `<style src="@/styles/pages/${chunkCss}"></style>\n`;
   }
   fs.writeFileSync(file, parts.before + '<script>' + script + '</script>' + after);
   return true;

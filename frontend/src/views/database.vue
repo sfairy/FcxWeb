@@ -2,7 +2,7 @@
 <div class="page-header-index-wide">
   <a-card :style="{height:'100%'}" :bordered="false" :bodyStyle="{padding:'16px',height:'100%'}">
     <a-tabs default-active-key="3" @change="callback">
-      <a-tab-pane key="3" :tab="$t('DbBack.DbConfig')">
+      <a-tab-pane :tab="$t('DbBack.DbConfig')" key="3">
         <a-spin :tip="$t('DbBack.Loading')" :spinning="messageShowLoad">
           <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:12}">
             <a-form-item :label="$t('DbBack.DbType')">
@@ -12,7 +12,7 @@
                   <a-select-option value="0">
                     Mysql</a-select-option>
                     <a-select-option value="3">
-                      {{ " "+$t("DbBack.DamengDatabase")+" " }}</a-select-option>
+                      {{ $t('DbBack.DamengDatabase') }}</a-select-option>
                     </a-select>
                   </a-form-item>
                   <template v-if="0==DbType||3==DbType">
@@ -31,8 +31,6 @@
                           </a-input>
                         </a-form-item>
                       </template>
-                      <template v-else>
-                      </template>
                       <a-form-item :label="$t('DbBack.DbUserName')">
                         <a-input v-decorator="['DbUserName',{rules:[{required:true,message:$t('DbBack.DbUserName')}]}]">
                         </a-input>
@@ -43,74 +41,76 @@
                       </a-form-item>
                     </div>
                   </template>
-                  <template v-else>
-                  </template>
                   <a-form-item :wrapper-col="{span:12,offset:5}">
                     <a-button type="primary" html-type="submit" :loading="Configuring" @click="SetDbConfig">
-                      {{ " "+$t("DbBack.Sure")+" " }}</a-button>
+                      {{ $t('DbBack.Sure') }}</a-button>
                     </a-form-item>
                   </a-form>
                 </a-spin>
               </a-tab-pane>
               <template v-if="3!=DbType">
-                <a-tab-pane key="1" :tab="$t('DbBack.Backups')">
+                <a-tab-pane :tab="$t('DbBack.Backups')" key="1">
                   <a-spin :tip="$t('DbBack.BackingUp')" :spinning="messageShowLoad">
-                    <a-checkbox-group v-model="GetTables" style="margin-bottom: 10px" @change="onChange">
+                    <a-checkbox-group style="margin-bottom: 10px" v-model="GetTables" @change="onChange">
                       <a-row>
-                      </a-row>
-                    </a-checkbox-group>
-                    <a-button type="default" :loading="messageShowLoad" @click="BackUp">
-                      {{ " "+$t("DbBack.Backups")+" " }}</a-button>
-                      <a-checkbox :indeterminate="indeterminate" :checked="checkAll" style="margin-left: 20px" @change="onCheckAllChange">
-                        {{ " "+$t("DbBack.CheckAll")+" " }}</a-checkbox>
-                      </a-spin>
-                    </a-tab-pane>
-                  </template>
-                  <template v-else>
-                  </template>
-                  <template v-if="3!=DbType">
-                    <a-tab-pane key="2" :tab="$t('DbBack.Restore')">
-                      <a-upload name="file" :multiple="false" :action="localUpgradeUrl" :showUploadList="false" :beforeUpload="beforeUpload" @change="localUpgradeCharge">
-                        <a-button type="default">
-                          <a-icon type="upload">
-                          </a-icon>
-                          {{ " "+$t("DbBack.BackupUpload")+" " }}</a-button>
-                        </a-upload>
-                        <a-spin :tip="$t('DbBack.Restoring')" :spinning="messageShowLoad">
-                          <a-table rowKey="FileName" :pagination="pagination" :columns="columns" :data-source="BackupList">
-                            <template v-for="(vforEvent, vforEvent2) in columns">
-                              <template>
-                                <span :key="vforEvent2">
-                                  {{ $t(vforEvent.slotName) }}</span>
+                        <template v-for="(item, index) in SystemTables">
+                          <a-col :span="8" :key="index">
+                            <a-checkbox :value="item">
+                              <span style="font-size: 20px; font-weight: 400">
+                                {{ item }}</span>
+                              </a-checkbox>
+                            </a-col>
+                          </template>
+                        </a-row>
+                      </a-checkbox-group>
+                      <a-button type="default" :loading="messageShowLoad" @click="BackUp">
+                        {{ $t('DbBack.Backups') }}</a-button>
+                        <a-checkbox style="margin-left: 20px" :indeterminate="indeterminate" :checked="checkAll" @change="onCheckAllChange">
+                          {{ $t('DbBack.CheckAll') }}</a-checkbox>
+                        </a-spin>
+                      </a-tab-pane>
+                    </template>
+                    <template v-if="3!=DbType">
+                      <a-tab-pane :tab="$t('DbBack.Restore')" key="2">
+                        <a-upload name="file" :multiple="false" :action="localUpgradeUrl" :showUploadList="false" :beforeUpload="beforeUpload" @change="localUpgradeCharge">
+                          <a-button type="default">
+                            <a-icon type="upload">
+                            </a-icon>
+                            {{ $t('DbBack.BackupUpload') }}</a-button>
+                          </a-upload>
+                          <a-spin :tip="$t('DbBack.Restoring')" :spinning="messageShowLoad">
+                            <a-table rowKey="FileName" :pagination="pagination" :columns="columns" :data-source="BackupList">
+                              <template v-for="(item, index) in columns">
+                                <template :slot="item.slotName">
+                                  <span :key="index">
+                                    {{ $t(item.slotName) }}</span>
+                                  </template>
                                 </template>
-                              </template>
-                              <template #Opt="slotScope">
-                                <div>
-                                  <a type="link" style="cursor: pointer; color: #13C2C2" @click="(clickEvent) => (DbRestore(slotData.FilePath))">
-                                    <a-icon type="reload">
-                                    </a-icon>
-                                    <span style="margin-left: 2px">
-                                      {{ $t("DbBack.Restore") }}</span>
-                                    </a>
-                                    <a-divider type="vertical">
-                                    </a-divider>
-                                    <a type="link" style="cursor: pointer; color: #13C2C2" @click="(clickEvent2) => (DbDown(slotData.FilePath))">
-                                      <a-icon type="download">
+                                <template #Opt="slotScope, slotData">
+                                  <div>
+                                    <a style="cursor: pointer; color: #13C2C2" type="link" @click="DbRestore(slotData.FilePath)">
+                                      <a-icon type="reload">
                                       </a-icon>
                                       <span style="margin-left: 2px">
-                                        {{ $t("DbBack.download") }}</span>
+                                        {{ $t('DbBack.Restore') }}</span>
                                       </a>
-                                    </div>
-                                  </template>
-                                </a-table>
-                              </a-spin>
-                            </a-tab-pane>
-                          </template>
-                          <template v-else>
-                          </template>
-                        </a-tabs>
-                      </a-card>
-                    </div>
+                                      <a-divider type="vertical">
+                                      </a-divider>
+                                      <a style="cursor: pointer; color: #13C2C2" type="link" @click="DbDown(slotData.FilePath)">
+                                        <a-icon type="download">
+                                        </a-icon>
+                                        <span style="margin-left: 2px">
+                                          {{ $t('DbBack.download') }}</span>
+                                        </a>
+                                      </div>
+                                    </template>
+                                  </a-table>
+                                </a-spin>
+                              </a-tab-pane>
+                            </template>
+                          </a-tabs>
+                        </a-card>
+                      </div>
 </template>
 
 <script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";

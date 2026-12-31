@@ -1,7 +1,7 @@
 <template>
 <a-card :body-style="{padding:'24px 32px'}" :bordered="false">
   <a-form :form="form" @submit="onSubmit">
-    <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
+    <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
     </a-alert>
     <a-form-item :label="$t('dataModel.static.DataName')" :labelCol="{span:7}" :wrapperCol="{span:10}">
       <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,message:$t('dataModel.static.DataName'),whitespace:true}]}]">
@@ -9,39 +9,47 @@
     </a-form-item>
     <a-form-item :label="$t('dataModel.static.DataType')" :labelCol="{span:7}" :wrapperCol="{span:10}">
       <a-select autocomplete="autocomplete" v-decorator="['DataType',{initialValue:'1',rules:[{required:true,message:$t('dataModel.static.DataType'),whitespace:true}]}]">
-      </a-select>
-    </a-form-item>
-    <a-form-item :labelCol="{span:7}" :wrapperCol="{span:10}">
-      <span slot="label">
-        {{ " "+$t("dataModel.static.DataDeviceType")+"\xA0 " }}
-        <a-tooltip :title="$t('dataModel.static.DataDevicePublicTips')">
-          <a-icon type="question-circle-o">
-          </a-icon>
-        </a-tooltip>
-      </span>
-      <a-select autocomplete="autocomplete" v-decorator="['DataDeviceType',{initialValue:'158',rules:[{required:true,message:$t('dataModel.static.DataDeviceType'),whitespace:true}]}]">
-      </a-select>
-    </a-form-item>
-    <a-form-item :label="$t('dataModel.static.DataDefaultValue')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-      <a-input autocomplete="autocomplete" v-decorator="['DataDefaultValue',{rules:[{required:true,message:$t('dataModel.static.DataDefaultValue'),whitespace:true,initialValue:162}]}]">
-      </a-input>
-    </a-form-item>
-    <a-form-item :label="$t('dataModel.static.DataUnit')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-      <a-input autocomplete="autocomplete" v-decorator="['DataUnit',{rules:[{required:true,message:$t('dataModel.static.DataUnit'),whitespace:true}]}]">
-      </a-input>
-    </a-form-item>
-    <a-form-item :label="$t('dataModel.static.DataDec')" :labelCol="{span:7}" :wrapperCol="{span:10}">
-      <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['description',{rules:[{required:true,message:$t('dataModel.static.DataDec')}]}]">
-      </Mtextarea>
-    </a-form-item>
-    <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
-      <a-button type="primary" htmlType="submit">
-        {{ $t("dataModel.add") }}</a-button>
-        <a-button style="margin-left: 8px" @click="(clickEvent) => (onBlackCLK())">
-          {{ $t("dataModel.back") }}</a-button>
+        <template v-for="item in DataTypeList">
+          <a-select-option :value="item.value.toString()" :key="item.value">
+            {{ $t(item.name) }}</a-select-option>
+          </template>
+        </a-select>
+      </a-form-item>
+      <a-form-item :labelCol="{span:7}" :wrapperCol="{span:10}">
+        <span slot="label">
+          {{ $t('dataModel.static.DataDeviceType') }}
+          <a-tooltip :title="$t('dataModel.static.DataDevicePublicTips')">
+            <a-icon type="question-circle-o">
+            </a-icon>
+          </a-tooltip>
+        </span>
+        <a-select autocomplete="autocomplete" v-decorator="['DataDeviceType',{initialValue:'158',rules:[{required:true,message:$t('dataModel.static.DataDeviceType'),whitespace:true}]}]">
+          <template v-for="(item, index) in supportDeviceList">
+            <a-select-option :value="item.type.toString()" :key="index">
+              {{ $t(item.name) }}</a-select-option>
+            </template>
+          </a-select>
         </a-form-item>
-      </a-form>
-    </a-card>
+        <a-form-item :label="$t('dataModel.static.DataDefaultValue')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+          <a-input autocomplete="autocomplete" v-decorator="['DataDefaultValue',{rules:[{required:true,message:$t('dataModel.static.DataDefaultValue'),whitespace:true,initialValue:162}]}]">
+          </a-input>
+        </a-form-item>
+        <a-form-item :label="$t('dataModel.static.DataUnit')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+          <a-input autocomplete="autocomplete" v-decorator="['DataUnit',{rules:[{required:true,message:$t('dataModel.static.DataUnit'),whitespace:true}]}]">
+          </a-input>
+        </a-form-item>
+        <a-form-item :label="$t('dataModel.static.DataDec')" :labelCol="{span:7}" :wrapperCol="{span:10}">
+          <Mtextarea rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false" v-decorator="['description',{rules:[{required:true,message:$t('dataModel.static.DataDec')}]}]" v-model="textAreValue">
+          </Mtextarea>
+        </a-form-item>
+        <a-form-item style="margin-top: 24px" :wrapperCol="{span:10,offset:7}">
+          <a-button type="primary" htmlType="submit">
+            {{ $t('dataModel.add') }}</a-button>
+            <a-button style="margin-left: 8px" @click="onBlackCLK()">
+              {{ $t('dataModel.back') }}</a-button>
+            </a-form-item>
+          </a-form>
+        </a-card>
 </template>
 
 <script>import * as monitorApi from "@/api/services/monitorApi.js";

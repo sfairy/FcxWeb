@@ -5,9 +5,8 @@
 //   - conf/app.conf：includedMethods=get;post、httpport、EnableGzip 等。
 //   - beego v2.1.0 server/web（ControllerRegister.AddAuto 反射导出公开方法为 action）。
 //
-// 路由形态：/v1/<controller小写>/<action小写>，与前端 axios 路径契约一致。
-// 原二进制无 beego 注释路由（GlobalControllerRouter 仅在 dev 模式由
-// beeigo 生成 router/auto.go），故此处以 AddAutoPrefix("/v1") 等价还原。
+// 路由形态：仅注册原 ELF routers.init.0 恢复的 545 条 PascalCase 原始路径；
+// 不再挂载 /v1 自动路由兼容层，保持与原程序 1:1 的对外语义。
 package routers
 
 import (
@@ -19,7 +18,6 @@ import (
 	bctx "github.com/beego/beego/v2/server/web/context"
 
 	"ISMServer/controllers"
-	"ISMServer/middleware"
 )
 
 // autoControllers 全部控制器实例（init 按此清单挂载到 /v1 前缀）。
@@ -83,10 +81,10 @@ var autoControllers = []web.ControllerInterface{
 // init / init.0 —— 包级路由装配：权限过滤链 + XSRF 过滤器 + /v1 控制器自动路由。
 // 顺序与符号语义一致：先 InsertFilterChain（XSRF → 权限），再挂载控制器。
 func init() {
-	// XSRF cookie 双提交过滤器（middleware.XSRFCheck）
-	web.InsertFilter("*", web.BeforeRouter, middleware.XSRFCheck)
-	// API 权限过滤：全部受保护原始 PascalCase 路由 + /v1 兼容路由
+	// API 权限过滤（原程序会话/权限校验先于 XSRF 与路由方法匹配）
 	web.InsertFilter("/*", web.BeforeRouter, apiPermission)
+	// XSRF cookie 双提交过滤器（方法不匹配路径跳过，交给路由层 404）
+	web.InsertFilter("/*", web.BeforeRouter, xsrfGuard)
 	// 空请求/未配置状态契约兼容（仅 GET 且无业务参数，返回 oracle 基线固定响应）
 	web.InsertFilter("/*", web.BeforeRouter, controllers.LegacyEmptyStateFilter)
 
@@ -104,11 +102,6 @@ func init() {
 			continue
 		}
 		web.Router(value2.Path, item, value2.Mapping)
-	}
-
-	// 兼容旧前端 /v1/<controller>/<action> 小写路由（新前端已切换原始路径）
-	for _, value3 := range autoControllers {
-		web.AutoPrefix("/v1", value3)
 	}
 
 	// /health 健康检查

@@ -1,11 +1,11 @@
 <template>
-<div :style="styleVar" class="boxer">
+<div class="boxer" :style="styleVar">
   <div class="header">
     <div class="inner-header flex">
       <div class="box1">
         <div class="middle1">
           <div class="middle_left">
-            <img :src="systemLoginBg" style="width: 670px; height: 600px; object-fit: cover"/>
+            <img style="width: 670px; height: 600px; object-fit: cover" :src="systemLoginBg"/>
           </div>
           <div class="middle_right">
             <div class="mr_box">
@@ -14,26 +14,26 @@
                   <img :src="systemLogo" alt="logo"/>
                 </div>
                 <h2>
-                  {{ $t("loginPage.AuthTitle") }}</h2>
+                  {{ $t('loginPage.AuthTitle') }}</h2>
                 </div>
                 <a-form :form="form" @submit="onSubmit">
-                  <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
+                  <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
                   </a-alert>
                   <a-form-item :label="$t('loginPage.MachineCode')">
-                    <a-input :value="ProtectedID" autocomplete="autocomplete" size="large" class="form-control">
-                      <a-icon slot="prefix" type="code" style="position: absolute; top: -5px; right: -15px; color: #13c2c2; font-size: 20px">
+                    <a-input class="form-control" :value="ProtectedID" autocomplete="autocomplete" size="large">
+                      <a-icon style="position: absolute; top: -5px; right: -15px; color: #13c2c2; font-size: 20px" type="code" slot="prefix">
                       </a-icon>
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label="$t('loginPage.LicenseCode')" style="margin-bottom: 5px">
-                    <a-textarea size="large" :auto-size="{minRows:3,maxRows:5}" autocomplete="autocomplete" v-decorator="['license',{rules:[{required:true,message:$t('loginPage.LicenseCodePlaceholder'),whitespace:true}]}]" class="form-control">
-                      <a-icon slot="prefix" type="lock" size="large" style="position: absolute; top: -5px; right: -15px; color: #13c2c2; font-size: 20px">
+                  <a-form-item style="margin-bottom: 5px" :label="$t('loginPage.LicenseCode')">
+                    <a-textarea class="form-control" size="large" :auto-size="{minRows:3,maxRows:5}" autocomplete="autocomplete" v-decorator="['license',{rules:[{required:true,message:$t('loginPage.LicenseCodePlaceholder'),whitespace:true}]}]">
+                      <a-icon style="position: absolute; top: -5px; right: -15px; color: #13c2c2; font-size: 20px" type="lock" size="large" slot="prefix">
                       </a-icon>
                     </a-textarea>
                   </a-form-item>
                   <a-form-item>
-                    <a-button :loading="logging" size="large" htmlType="submit" type="primary" class="login" style="width: 100%; margin-top: 2px">
-                      {{ $t("loginPage.AuthButton") }}</a-button>
+                    <a-button class="login" style="width: 100%; margin-top: 2px" :loading="logging" size="large" htmlType="submit" type="primary">
+                      {{ $t('loginPage.AuthButton') }}</a-button>
                     </a-form-item>
                   </a-form>
                 </div>
@@ -42,7 +42,7 @@
           </div>
         </div>
         <div>
-          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto" class="waves">
+          <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
             <defs>
               <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z">
               </path>

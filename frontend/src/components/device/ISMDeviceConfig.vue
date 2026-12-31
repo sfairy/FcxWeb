@@ -1,1836 +1,1672 @@
 <template>
 <div>
-  <a-layout id="components-layout-demo-side" style="height: 100%">
-    <a-drawer :title="isDevice?$t('monitor.AddDevice'):$t('monitor.AddZone')" width="720" :visible="visible" :body-style="{paddingBottom:'80px'}" :after-visible-change="afterVisibleChange" @close="onClose">
+  <a-layout style="height: 100%" id="components-layout-demo-side">
+    <a-drawer :title="isDevice?$t('monitor.AddDevice'):$t('monitor.AddZone')" :width="720" :visible="visible" :body-style="{paddingBottom:'80px'}" :after-visible-change="afterVisibleChange" @close="onClose">
       <template v-if="isDevice">
         <a-form :form="form" layout="vertical">
-          <a-row gutter="16">
-            <a-col span="12">
+          <a-row :gutter="16">
+            <a-col :span="12">
               <a-form-item :label="$t('device.deviceName')">
                 <a-input v-decorator="['name',{rules:[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal')}]}]">
                 </a-input>
               </a-form-item>
             </a-col>
-            <a-col span="12">
+            <a-col :span="12">
               <a-form-item :label="$t('monitor.DeviceType')">
                 <a-select :disabled="edit" v-decorator="['DeviceType',{rules:[{required:true,message:$t('monitor.DeviceType')}]}]" @change="changeDeviceType">
-                  <template v-for="(vforEvent, vforEvent2) in supportDeviceList">
-                    <template v-if="540!==vforEvent.type">
-                      <a-select-option :key="vforEvent2" :value="vforEvent.type">
-                        {{ " "+$t(vforEvent.name)+" " }}</a-select-option>
-                      </template>
-                      <template v-else>
+                  <template v-for="(item, index) in supportDeviceList">
+                    <template v-if="540!==item.type">
+                      <a-select-option :value="item.type" :key="index">
+                        {{ $t(item.name) }}</a-select-option>
                       </template>
                     </template>
                   </a-select>
                 </a-form-item>
               </a-col>
             </a-row>
-            <a-row gutter="16">
-              <a-col span="12">
+            <a-row :gutter="16">
+              <a-col :span="12">
                 <a-form-item :label="$t('device.deviceModelName')">
                   <a-select :disabled="edit||540==DeviceType" v-decorator="['model',{rules:[{required:540!=DeviceType,message:$t('device.deviceModelName')}]}]" @select="changeModelType">
-                  </a-select>
-                </a-form-item>
-              </a-col>
-              <a-col span="12" style="display: none">
-                <a-form-item :label="$t('device.deviceConfigurationModelName')">
-                  <a-select :disabled="edit" v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
-                  </a-select>
-                </a-form-item>
-              </a-col>
-              <a-col span="12" style="display: none">
-                <a-form-item :label="$t('device.deviceConfigurationPageName')">
-                  <a-select :disabled="edit" v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
-                  </a-select>
-                </a-form-item>
-              </a-col>
-              <template v-if="1==DeviceType">
-                <div>
-                  <a-col span="12">
-                    <a-form-item :label="$t('device.deviceAgent')">
-                      <a-input v-decorator="['agentIpaddress',{rules:[{required:true,message:$t('device.deviceAgentEnd')}]}]" style="width: 100%">
-                      </a-input>
+                    <template v-for="(item, index) in modelList">
+                      <a-select-option :value="item.uuid" :key="index">
+                        {{ item.modelName }}</a-select-option>
+                      </template>
+                    </a-select>
+                  </a-form-item>
+                </a-col>
+                <a-col style="display: none" :span="12">
+                  <a-form-item :label="$t('device.deviceConfigurationModelName')">
+                    <a-select :disabled="edit" v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
+                      <template v-for="(item, index) in configurationModel">
+                        <a-select-option :value="item.uuid" :key="index">
+                          {{ item.name }}</a-select-option>
+                        </template>
+                      </a-select>
                     </a-form-item>
                   </a-col>
-                </div>
-              </template>
-              <template v-else>
-              </template>
-              <template v-if="2==DeviceType">
-                <a-col span="12">
-                  <template v-if="'TCPServer'==modbusConnectType">
-                    <a-form-item>
-                      <span slot="label">
-                        {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                        <span style="cursor: pointer" @click="(clickEvent) => (copyFn(RegisterPackByte))">
-                          {{ RegisterPackByte }}</span>
-                        </span>
-                        <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent) => (RegisterPack(changeEvent,0))">
-                        </a-input-number>
+                  <a-col style="display: none" :span="12">
+                    <a-form-item :label="$t('device.deviceConfigurationPageName')">
+                      <a-select :disabled="edit" v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
+                        <template v-for="(item, index) in displayPageList">
+                          <a-select-option :value="item.value" :key="index">
+                            {{ item.label }}</a-select-option>
+                          </template>
+                        </a-select>
                       </a-form-item>
-                    </template>
-                    <template v-else>
-                    </template>
-                  </a-col>
-                </template>
-                <template v-else>
-                </template>
-                <template v-if="'TCPClient'==modbusConnectType">
-                  <div>
-                    <template v-if="2==DeviceType">
-                      <a-col span="12">
-                        <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
-                          <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
-                          </a-input>
-                        </a-form-item>
-                      </a-col>
-                    </template>
-                    <template v-else>
+                    </a-col>
+                    <template v-if="1==DeviceType">
+                      <div>
+                        <a-col :span="12">
+                          <a-form-item :label="$t('device.deviceAgent')">
+                            <a-input style="width: 100%" v-decorator="['agentIpaddress',{rules:[{required:true,message:$t('device.deviceAgentEnd')}]}]">
+                            </a-input>
+                          </a-form-item>
+                        </a-col>
+                      </div>
                     </template>
                     <template v-if="2==DeviceType">
-                      <a-col span="12">
-                        <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                          <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                          </a-input>
-                        </a-form-item>
-                      </a-col>
-                    </template>
-                    <template v-else>
-                    </template>
-                  </div>
-                </template>
-                <template v-else>
-                </template>
-                <template v-if="2==DeviceType">
-                  <a-col span="12">
-                    <a-form-item :label="$t('device.DeviceAddress')">
-                      <a-input v-decorator="['DeviceAddress',{rules:[{required:true,message:$t('device.DeviceAddress')}]}]" style="width: 100%">
-                      </a-input>
-                    </a-form-item>
-                  </a-col>
-                </template>
-                <template v-else>
-                </template>
-                <template v-if="2==DeviceType">
-                  <a-col span="12">
-                    <a-form-item :label="$t('device.packTime')">
-                      <a-input v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]" style="width: 100%">
-                      </a-input>
-                    </a-form-item>
-                  </a-col>
-                </template>
-                <template v-else>
-                </template>
-                <template v-if="3==DeviceType">
-                  <a-col span="12">
-                    <a-form-item :label="$t('device.OPCUAEndPoint')">
-                      <a-input v-decorator="['OPCUAEndPoint',{rules:[{required:true,message:$t('device.OPCUAEndPoint'),whitespace:true}]}]">
-                      </a-input>
-                    </a-form-item>
-                  </a-col>
-                </template>
-                <template v-else>
-                </template>
-                <template v-if="15==DeviceType">
-                  <div>
-                    <a-col span="12">
-                      <a-form-item :label="$t('dataModel.SimS7Model.IPAddress')">
-                        <a-input v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.SimS7Model.Slot'),whitespace:true}]}]">
-                        </a-input>
-                      </a-form-item>
-                    </a-col>
-                    <a-col span="12">
-                      <a-form-item :label="$t('dataModel.SimS7Model.Slot')">
-                        <a-input type="number" min="0" v-decorator="['Slot',{rules:[{required:true,message:$t('dataModel.SimS7Model.Slot'),whitespace:true}]}]">
-                        </a-input>
-                      </a-form-item>
-                    </a-col>
-                    <a-col span="12">
-                      <a-form-item :label="$t('dataModel.SimS7Model.Rack')">
-                        <a-input type="number" min="0" v-decorator="['Rack',{rules:[{required:true,message:$t('dataModel.SimS7Model.Rack'),whitespace:true}]}]">
-                        </a-input>
-                      </a-form-item>
-                    </a-col>
-                    <a-col span="12">
-                      <a-form-item :label="$t('device.packTime')">
-                        <a-input v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]" style="width: 100%">
-                        </a-input>
-                      </a-form-item>
-                    </a-col>
-                  </div>
-                </template>
-                <template v-else>
-                </template>
-                <template v-if="25==DeviceType">
-                  <a-col span="12">
-                    <a-form-item :label="$t('fins.transport')">
-                      <a-select v-decorator="['FinsTransport',{initialValue:'udp'}]" @change="(changeEvent2) => (changeFinsTransport(changeEvent2,false))">
-                        <a-select-option value="udp">
-                          UDP</a-select-option>
-                          <a-select-option value="tcp">
-                            TCP</a-select-option>
-                          </a-select>
-                        </a-form-item>
-                      </a-col>
-                    </template>
-                    <template v-else>
-                    </template>
-                    <template v-if="25==DeviceType">
-                      <a-col span="24">
-                        <a-row gutter="16">
-                          <a-col span="8">
-                            <a-form-item :label="$t('fins.ip')">
-                              <a-input v-decorator="['FinsIP',{rules:[{required:true,whitespace:true,message:$t('fins.required')},{validator:validateFinsAddress}]}]">
+                      <a-col :span="12">
+                        <template v-if="'TCPServer'==modbusConnectType">
+                          <a-form-item>
+                            <span slot="label">
+                              {{ $t('device.RegisterPack') }}  {{ $t('device.RegisterPackByte') }}
+                              <span style="cursor: pointer" @click="copyFn(RegisterPackByte)">
+                                {{ RegisterPackByte }}</span>
+                              </span>
+                              <a-input-number style="width: 100%" v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" @change="(event) => { return RegisterPack(event,0); }">
+                              </a-input-number>
+                            </a-form-item>
+                          </template>
+                        </a-col>
+                      </template>
+                      <template v-if="'TCPClient'==modbusConnectType">
+                        <div>
+                          <template v-if="2==DeviceType">
+                            <a-col :span="12">
+                              <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
+                                <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
+                                </a-input>
+                              </a-form-item>
+                            </a-col>
+                          </template>
+                          <template v-if="2==DeviceType">
+                            <a-col :span="12">
+                              <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                </a-input>
+                              </a-form-item>
+                            </a-col>
+                          </template>
+                        </div>
+                      </template>
+                      <template v-if="2==DeviceType">
+                        <a-col :span="12">
+                          <a-form-item :label="$t('device.DeviceAddress')">
+                            <a-input style="width: 100%" v-decorator="['DeviceAddress',{rules:[{required:true,message:$t('device.DeviceAddress')}]}]">
+                            </a-input>
+                          </a-form-item>
+                        </a-col>
+                      </template>
+                      <template v-if="2==DeviceType">
+                        <a-col :span="12">
+                          <a-form-item :label="$t('device.packTime')">
+                            <a-input style="width: 100%" v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]">
+                            </a-input>
+                          </a-form-item>
+                        </a-col>
+                      </template>
+                      <template v-if="3==DeviceType">
+                        <a-col :span="12">
+                          <a-form-item :label="$t('device.OPCUAEndPoint')">
+                            <a-input v-decorator="['OPCUAEndPoint',{rules:[{required:true,message:$t('device.OPCUAEndPoint'),whitespace:true}]}]">
+                            </a-input>
+                          </a-form-item>
+                        </a-col>
+                      </template>
+                      <template v-if="15==DeviceType">
+                        <div>
+                          <a-col :span="12">
+                            <a-form-item :label="$t('dataModel.SimS7Model.IPAddress')">
+                              <a-input v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.SimS7Model.Slot'),whitespace:true}]}]">
                               </a-input>
                             </a-form-item>
                           </a-col>
-                          <a-col span="8">
-                            <a-form-item :label="$t('fins.port')">
-                              <a-input-number min="1" max="65535" v-decorator="['FinsPort',{initialValue:9600,rules:[{required:true,message:$t('fins.required')}]}]" style="width: 100%">
-                              </a-input-number>
-                            </a-form-item>
-                          </a-col>
-                          <a-col span="8">
-                            <a-form-item :label="$t('fins.timeout')">
-                              <a-input-number min="100" max="60000" v-decorator="['FinsTimeout',{initialValue:1000,rules:[{required:true}]}]" style="width: 100%">
-                              </a-input-number>
-                            </a-form-item>
-                          </a-col>
-                          <a-col span="12">
-                            <a-form-item :label="$t('fins.retry')">
-                              <a-input-number min="0" max="10" v-decorator="['FinsRetry',{initialValue:2,rules:[{required:true}]}]" style="width: 100%">
-                              </a-input-number>
-                            </a-form-item>
-                          </a-col>
-                          <a-col span="12">
-                            <a-form-item :label="$t('fins.plcSeries')">
-                              <a-select v-decorator="['FinsPLCSeries',{initialValue:'Other'}]" @change="(changeEvent3) => (changeFinsPLCSeries(changeEvent3,false))">
-                                <a-select-option value="Other">
-                                  {{ $t("fins.genericSeries") }}</a-select-option>
-                                  <a-select-option value="CP1">
-                                    CP1</a-select-option>
-                                  </a-select>
-                                </a-form-item>
-                              </a-col>
-                              <a-col span="12">
-                                <a-form-item :label="$t('fins.maxReadWords')">
-                                  <a-input-number min="1" :max="'CP1'===finsPLCSeries?499:999" v-decorator="['FinsMaxReadWords',{initialValue:999,rules:[{required:true}]}]" style="width: 100%">
-                                  </a-input-number>
-                                </a-form-item>
-                              </a-col>
-                              <a-col span="12">
-                                <a-form-item :label="$t('fins.maxWriteWords')">
-                                  <a-input-number min="1" :max="'CP1'===finsPLCSeries?496:996" v-decorator="['FinsMaxWriteWords',{initialValue:996,rules:[{required:true}]}]" style="width: 100%">
-                                  </a-input-number>
-                                </a-form-item>
-                              </a-col>
-                            </a-row>
-                          </a-col>
-                        </template>
-                        <template v-else>
-                        </template>
-                        <template v-if="520==DeviceType">
-                          <a-col span="12">
-                            <a-form-item :label="$t('ethernetip.ip')">
-                              <a-input v-decorator="['EthernetIPIP',{rules:[{required:true,whitespace:true,message:$t('ethernetip.required')},{validator:validateEthernetIPAddress}]}]">
+                          <a-col :span="12">
+                            <a-form-item :label="$t('dataModel.SimS7Model.Slot')">
+                              <a-input type="number" min="0" v-decorator="['Slot',{rules:[{required:true,message:$t('dataModel.SimS7Model.Slot'),whitespace:true}]}]">
                               </a-input>
                             </a-form-item>
                           </a-col>
-                        </template>
-                        <template v-else>
-                        </template>
-                        <template v-if="520==DeviceType">
-                          <a-col span="12">
-                            <a-form-item :label="$t('ethernetip.port')">
-                              <a-input-number min="1" max="65535" v-decorator="['EthernetIPPort',{initialValue:44818,rules:[{required:true}]}]" style="width: 100%">
-                              </a-input-number>
+                          <a-col :span="12">
+                            <a-form-item :label="$t('dataModel.SimS7Model.Rack')">
+                              <a-input type="number" min="0" v-decorator="['Rack',{rules:[{required:true,message:$t('dataModel.SimS7Model.Rack'),whitespace:true}]}]">
+                              </a-input>
                             </a-form-item>
                           </a-col>
-                        </template>
-                        <template v-else>
-                        </template>
-                        <template v-if="520==DeviceType">
-                          <a-col span="12">
-                            <a-form-item :label="$t('ethernetip.slot')">
-                              <a-input-number min="0" max="255" v-decorator="['EthernetIPSlot',{initialValue:0,rules:[{required:true}]}]" style="width: 100%">
-                              </a-input-number>
+                          <a-col :span="12">
+                            <a-form-item :label="$t('device.packTime')">
+                              <a-input style="width: 100%" v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]">
+                              </a-input>
                             </a-form-item>
                           </a-col>
-                        </template>
-                        <template v-else>
-                        </template>
-                        <template v-if="520==DeviceType">
-                          <a-col span="12">
-                            <a-form-item :label="$t('ethernetip.timeout')">
-                              <a-input-number min="100" max="60000" v-decorator="['EthernetIPTimeout',{initialValue:1000,rules:[{required:true}]}]" style="width: 100%">
-                              </a-input-number>
-                            </a-form-item>
-                          </a-col>
-                        </template>
-                        <template v-else>
-                        </template>
-                        <template v-if="530==DeviceType">
-                          <a-col span="12">
-                            <a-form-item :label="$t('comli.transport')">
-                              <a-select v-decorator="['COMLITransport',{initialValue:'serial'}]" @change="(changeEvent4) => { comliTransport=changeEvent4; }">
-                                <a-select-option value="serial">
-                                  {{ $t("comli.serial") }}</a-select-option>
-                                  <a-select-option value="tcp">
-                                    TCP</a-select-option>
-                                  </a-select>
-                                </a-form-item>
-                              </a-col>
-                            </template>
-                            <template v-else>
-                            </template>
-                            <template v-if="530==DeviceType">
-                              <a-col span="12">
-                                <a-form-item :label="$t('comli.station')">
-                                  <a-input-number min="1" max="247" v-decorator="['COMLIStation',{initialValue:1,rules:[{required:true}]}]" style="width: 100%">
-                                  </a-input-number>
-                                </a-form-item>
-                              </a-col>
-                            </template>
-                            <template v-else>
-                            </template>
-                            <template v-if="530==DeviceType">
-                              <a-col span="12">
-                                <a-form-item :label="$t('comli.probeArea')">
-                                  <a-select v-decorator="['COMLIProbeArea',{initialValue:0,rules:[{required:true}]}]">
-                                    <a-select-option value="0">
-                                      {{ $t("comli.area0") }}</a-select-option>
-                                      <a-select-option value="1">
-                                        {{ $t("comli.area1") }}</a-select-option>
-                                      </a-select>
-                                    </a-form-item>
-                                  </a-col>
-                                </template>
-                                <template v-else>
-                                </template>
-                                <template v-if="530==DeviceType">
-                                  <a-col span="12">
-                                    <a-form-item :label="$t('comli.probeAddress')">
-                                      <a-input-number min="0" :max="1===form.getFieldValue('COMLIProbeArea')?3071:16383" v-decorator="['COMLIProbeAddress',{initialValue:0,rules:[{required:true}]}]" style="width: 100%">
-                                      </a-input-number>
-                                    </a-form-item>
-                                  </a-col>
-                                </template>
-                                <template v-else>
-                                </template>
-                                <template v-if="530==DeviceType&&'tcp'===comliTransport">
-                                  <a-col span="12">
-                                    <a-form-item :label="$t('comli.ip')">
-                                      <a-input v-decorator="['COMLIIP',{rules:[{required:true,whitespace:true},{validator:validateCOMLIAddress}]}]">
-                                      </a-input>
-                                    </a-form-item>
-                                  </a-col>
-                                </template>
-                                <template v-else>
-                                </template>
-                                <template v-if="530==DeviceType&&'tcp'===comliTransport">
-                                  <a-col span="12">
-                                    <a-form-item :label="$t('comli.port')">
-                                      <a-input-number min="1" max="65535" v-decorator="['COMLIPort',{initialValue:5000,rules:[{required:true}]}]" style="width: 100%">
-                                      </a-input-number>
-                                    </a-form-item>
-                                  </a-col>
-                                </template>
-                                <template v-else>
-                                </template>
-                                <template v-if="530==DeviceType&&'serial'===comliTransport">
-                                  <a-col span="12">
-                                    <a-form-item :label="$t('comli.serialPort')">
-                                      <a-input placeholder="COM1 / /dev/ttyUSB0" v-decorator="['COMLISerialPort',{rules:[{required:true,whitespace:true}]}]">
-                                      </a-input>
-                                    </a-form-item>
-                                  </a-col>
-                                </template>
-                                <template v-else>
-                                </template>
-                                <template v-if="530==DeviceType&&'serial'===comliTransport">
-                                  <a-col span="12">
-                                    <a-form-item :label="$t('comli.baudRate')">
-                                      <a-select v-decorator="['COMLIBaudRate',{initialValue:9600}]">
-                                      </a-select>
-                                    </a-form-item>
-                                  </a-col>
-                                </template>
-                                <template v-else>
-                                </template>
-                                <template v-if="530==DeviceType&&'serial'===comliTransport">
-                                  <a-col span="8">
-                                    <a-form-item :label="$t('comli.dataBits')">
-                                      <a-input-number min="8" max="8" disabled="" v-decorator="['COMLIDataBits',{initialValue:8}]" style="width: 100%">
-                                      </a-input-number>
-                                    </a-form-item>
-                                  </a-col>
-                                </template>
-                                <template v-else>
-                                </template>
-                                <template v-if="530==DeviceType&&'serial'===comliTransport">
-                                  <a-col span="8">
-                                    <a-form-item :label="$t('comli.parity')">
-                                      <a-select v-decorator="['COMLIParity',{initialValue:'odd'}]">
-                                        <a-select-option value="none">
-                                          None</a-select-option>
-                                          <a-select-option value="odd">
-                                            Odd</a-select-option>
-                                            <a-select-option value="even">
-                                              Even</a-select-option>
+                        </div>
+                      </template>
+                      <template v-if="25==DeviceType">
+                        <a-col :span="12">
+                          <a-form-item :label="$t('fins.transport')">
+                            <a-select v-decorator="['FinsTransport',{initialValue:'udp'}]" @change="(event) => { return changeFinsTransport(event,false); }">
+                              <a-select-option value="udp">
+                                UDP</a-select-option>
+                                <a-select-option value="tcp">
+                                  TCP</a-select-option>
+                                </a-select>
+                              </a-form-item>
+                            </a-col>
+                          </template>
+                          <template v-if="25==DeviceType">
+                            <a-col :span="24">
+                              <a-row :gutter="16">
+                                <a-col :span="8">
+                                  <a-form-item :label="$t('fins.ip')">
+                                    <a-input v-decorator="['FinsIP',{rules:[{required:true,whitespace:true,message:$t('fins.required')},{validator:validateFinsAddress}]}]">
+                                    </a-input>
+                                  </a-form-item>
+                                </a-col>
+                                <a-col :span="8">
+                                  <a-form-item :label="$t('fins.port')">
+                                    <a-input-number style="width: 100%" :min="1" :max="65535" v-decorator="['FinsPort',{initialValue:9600,rules:[{required:true,message:$t('fins.required')}]}]">
+                                    </a-input-number>
+                                  </a-form-item>
+                                </a-col>
+                                <a-col :span="8">
+                                  <a-form-item :label="$t('fins.timeout')">
+                                    <a-input-number style="width: 100%" :min="100" :max="60000" v-decorator="['FinsTimeout',{initialValue:1000,rules:[{required:true}]}]">
+                                    </a-input-number>
+                                  </a-form-item>
+                                </a-col>
+                                <a-col :span="12">
+                                  <a-form-item :label="$t('fins.retry')">
+                                    <a-input-number style="width: 100%" :min="0" :max="10" v-decorator="['FinsRetry',{initialValue:2,rules:[{required:true}]}]">
+                                    </a-input-number>
+                                  </a-form-item>
+                                </a-col>
+                                <a-col :span="12">
+                                  <a-form-item :label="$t('fins.plcSeries')">
+                                    <a-select v-decorator="['FinsPLCSeries',{initialValue:'Other'}]" @change="(event) => { return changeFinsPLCSeries(event,false); }">
+                                      <a-select-option value="Other">
+                                        {{ $t('fins.genericSeries') }}</a-select-option>
+                                        <a-select-option value="CP1">
+                                          CP1</a-select-option>
+                                        </a-select>
+                                      </a-form-item>
+                                    </a-col>
+                                    <a-col :span="12">
+                                      <a-form-item :label="$t('fins.maxReadWords')">
+                                        <a-input-number style="width: 100%" :min="1" :max="'CP1'===finsPLCSeries?499:999" v-decorator="['FinsMaxReadWords',{initialValue:999,rules:[{required:true}]}]">
+                                        </a-input-number>
+                                      </a-form-item>
+                                    </a-col>
+                                    <a-col :span="12">
+                                      <a-form-item :label="$t('fins.maxWriteWords')">
+                                        <a-input-number style="width: 100%" :min="1" :max="'CP1'===finsPLCSeries?496:996" v-decorator="['FinsMaxWriteWords',{initialValue:996,rules:[{required:true}]}]">
+                                        </a-input-number>
+                                      </a-form-item>
+                                    </a-col>
+                                  </a-row>
+                                </a-col>
+                              </template>
+                              <template v-if="520==DeviceType">
+                                <a-col :span="12">
+                                  <a-form-item :label="$t('ethernetip.ip')">
+                                    <a-input v-decorator="['EthernetIPIP',{rules:[{required:true,whitespace:true,message:$t('ethernetip.required')},{validator:validateEthernetIPAddress}]}]">
+                                    </a-input>
+                                  </a-form-item>
+                                </a-col>
+                              </template>
+                              <template v-if="520==DeviceType">
+                                <a-col :span="12">
+                                  <a-form-item :label="$t('ethernetip.port')">
+                                    <a-input-number style="width: 100%" :min="1" :max="65535" v-decorator="['EthernetIPPort',{initialValue:44818,rules:[{required:true}]}]">
+                                    </a-input-number>
+                                  </a-form-item>
+                                </a-col>
+                              </template>
+                              <template v-if="520==DeviceType">
+                                <a-col :span="12">
+                                  <a-form-item :label="$t('ethernetip.slot')">
+                                    <a-input-number style="width: 100%" :min="0" :max="255" v-decorator="['EthernetIPSlot',{initialValue:0,rules:[{required:true}]}]">
+                                    </a-input-number>
+                                  </a-form-item>
+                                </a-col>
+                              </template>
+                              <template v-if="520==DeviceType">
+                                <a-col :span="12">
+                                  <a-form-item :label="$t('ethernetip.timeout')">
+                                    <a-input-number style="width: 100%" :min="100" :max="60000" v-decorator="['EthernetIPTimeout',{initialValue:1000,rules:[{required:true}]}]">
+                                    </a-input-number>
+                                  </a-form-item>
+                                </a-col>
+                              </template>
+                              <template v-if="530==DeviceType">
+                                <a-col :span="12">
+                                  <a-form-item :label="$t('comli.transport')">
+                                    <a-select v-decorator="['COMLITransport',{initialValue:'serial'}]" @change="(event) => { comliTransport=event; }">
+                                      <a-select-option value="serial">
+                                        {{ $t('comli.serial') }}</a-select-option>
+                                        <a-select-option value="tcp">
+                                          TCP</a-select-option>
+                                        </a-select>
+                                      </a-form-item>
+                                    </a-col>
+                                  </template>
+                                  <template v-if="530==DeviceType">
+                                    <a-col :span="12">
+                                      <a-form-item :label="$t('comli.station')">
+                                        <a-input-number style="width: 100%" :min="1" :max="247" v-decorator="['COMLIStation',{initialValue:1,rules:[{required:true}]}]">
+                                        </a-input-number>
+                                      </a-form-item>
+                                    </a-col>
+                                  </template>
+                                  <template v-if="530==DeviceType">
+                                    <a-col :span="12">
+                                      <a-form-item :label="$t('comli.probeArea')">
+                                        <a-select v-decorator="['COMLIProbeArea',{initialValue:0,rules:[{required:true}]}]">
+                                          <a-select-option :value="0">
+                                            {{ $t('comli.area0') }}</a-select-option>
+                                            <a-select-option :value="1">
+                                              {{ $t('comli.area1') }}</a-select-option>
                                             </a-select>
                                           </a-form-item>
                                         </a-col>
                                       </template>
-                                      <template v-else>
+                                      <template v-if="530==DeviceType">
+                                        <a-col :span="12">
+                                          <a-form-item :label="$t('comli.probeAddress')">
+                                            <a-input-number style="width: 100%" :min="0" :max="1===form.getFieldValue('COMLIProbeArea')?3071:16383" v-decorator="['COMLIProbeAddress',{initialValue:0,rules:[{required:true}]}]">
+                                            </a-input-number>
+                                          </a-form-item>
+                                        </a-col>
                                       </template>
-                                      <template v-if="530==DeviceType&&'serial'===comliTransport">
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('comli.stopBits')">
-                                            <a-select v-decorator="['COMLIStopBits',{initialValue:'1'}]">
-                                              <a-select-option value="1">
-                                                1</a-select-option>
-                                                <a-select-option value="1.5">
-                                                  1.5</a-select-option>
-                                                  <a-select-option value="2">
-                                                    2</a-select-option>
-                                                  </a-select>
-                                                </a-form-item>
-                                              </a-col>
-                                            </template>
-                                            <template v-else>
-                                            </template>
-                                            <template v-if="530==DeviceType">
-                                              <a-col span="12">
-                                                <a-form-item :label="$t('comli.timeout')">
-                                                  <a-input-number min="100" max="60000" v-decorator="['COMLITimeout',{initialValue:1000,rules:[{required:true}]}]" style="width: 100%">
-                                                  </a-input-number>
-                                                </a-form-item>
-                                              </a-col>
-                                            </template>
-                                            <template v-else>
-                                            </template>
-                                            <template v-if="530==DeviceType">
-                                              <a-col span="12">
-                                                <a-form-item :label="$t('comli.retry')">
-                                                  <a-input-number min="0" max="10" v-decorator="['COMLIRetry',{initialValue:2,rules:[{required:true}]}]" style="width: 100%">
-                                                  </a-input-number>
-                                                </a-form-item>
-                                              </a-col>
-                                            </template>
-                                            <template v-else>
-                                            </template>
-                                            <template v-if="530==DeviceType">
-                                              <a-col span="12">
-                                                <a-form-item :label="$t('comli.commandInterval')">
-                                                  <a-input-number min="0" max="60000" v-decorator="['COMLICommandInterval',{initialValue:0,rules:[{required:true}]}]" style="width: 100%">
-                                                  </a-input-number>
-                                                </a-form-item>
-                                              </a-col>
-                                            </template>
-                                            <template v-else>
-                                            </template>
-                                            <template v-if="20==DeviceType">
-                                              <div>
-                                                <a-col span="12">
-                                                  <a-form-item :label="$t('dataModel.SimS7Model.ClientID')">
-                                                    <a-input v-decorator="['ClientID',{rules:[{required:true,message:$t('dataModel.SimS7Model.ClientID'),whitespace:true}]}]">
-                                                    </a-input>
+                                      <template v-if="530==DeviceType&amp;&amp;'tcp'===comliTransport">
+                                        <a-col :span="12">
+                                          <a-form-item :label="$t('comli.ip')">
+                                            <a-input v-decorator="['COMLIIP',{rules:[{required:true,whitespace:true},{validator:validateCOMLIAddress}]}]">
+                                            </a-input>
+                                          </a-form-item>
+                                        </a-col>
+                                      </template>
+                                      <template v-if="530==DeviceType&amp;&amp;'tcp'===comliTransport">
+                                        <a-col :span="12">
+                                          <a-form-item :label="$t('comli.port')">
+                                            <a-input-number style="width: 100%" :min="1" :max="65535" v-decorator="['COMLIPort',{initialValue:5000,rules:[{required:true}]}]">
+                                            </a-input-number>
+                                          </a-form-item>
+                                        </a-col>
+                                      </template>
+                                      <template v-if="530==DeviceType&amp;&amp;'serial'===comliTransport">
+                                        <a-col :span="12">
+                                          <a-form-item :label="$t('comli.serialPort')">
+                                            <a-input placeholder="COM1 / /dev/ttyUSB0" v-decorator="['COMLISerialPort',{rules:[{required:true,whitespace:true}]}]">
+                                            </a-input>
+                                          </a-form-item>
+                                        </a-col>
+                                      </template>
+                                      <template v-if="530==DeviceType&amp;&amp;'serial'===comliTransport">
+                                        <a-col :span="12">
+                                          <a-form-item :label="$t('comli.baudRate')">
+                                            <a-select v-decorator="['COMLIBaudRate',{initialValue:9600}]">
+                                              <template v-for="item in [1200,2400,4800,9600,19200,38400,57600,115200]">
+                                                <a-select-option :value="item" :key="item">
+                                                  {{ item }}</a-select-option>
+                                                </template>
+                                              </a-select>
+                                            </a-form-item>
+                                          </a-col>
+                                        </template>
+                                        <template v-if="530==DeviceType&amp;&amp;'serial'===comliTransport">
+                                          <a-col :span="8">
+                                            <a-form-item :label="$t('comli.dataBits')">
+                                              <a-input-number style="width: 100%" :min="8" :max="8" disabled="" v-decorator="['COMLIDataBits',{initialValue:8}]">
+                                              </a-input-number>
+                                            </a-form-item>
+                                          </a-col>
+                                        </template>
+                                        <template v-if="530==DeviceType&amp;&amp;'serial'===comliTransport">
+                                          <a-col :span="8">
+                                            <a-form-item :label="$t('comli.parity')">
+                                              <a-select v-decorator="['COMLIParity',{initialValue:'odd'}]">
+                                                <a-select-option value="none">
+                                                  None</a-select-option>
+                                                  <a-select-option value="odd">
+                                                    Odd</a-select-option>
+                                                    <a-select-option value="even">
+                                                      Even</a-select-option>
+                                                    </a-select>
                                                   </a-form-item>
                                                 </a-col>
-                                              </div>
-                                            </template>
-                                            <template v-else>
-                                            </template>
-                                            <template v-if="30==DeviceType">
-                                              <div>
-                                                <template v-if="'TCPServer'==DLT645ConnectType">
-                                                  <a-col span="12">
-                                                    <a-form-item>
-                                                      <span slot="label">
-                                                        {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                                                        <span style="cursor: pointer" @click="(clickEvent2) => (copyFn(RegisterPackByte))">
-                                                          {{ RegisterPackByte }}</span>
-                                                        </span>
-                                                        <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent5) => (RegisterPack(changeEvent5,0))">
-                                                        </a-input-number>
-                                                      </a-form-item>
-                                                    </a-col>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                  <template v-if="'TCPClient'==DLT645ConnectType">
-                                                    <div>
-                                                      <a-col span="12">
-                                                        <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
-                                                          <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
-                                                          </a-input>
-                                                        </a-form-item>
-                                                      </a-col>
-                                                      <a-col span="12">
-                                                        <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                                                          <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                                                          </a-input>
-                                                        </a-form-item>
-                                                      </a-col>
-                                                    </div>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                  <a-col span="12">
-                                                    <a-form-item :label="$t('device.packTime')">
-                                                      <a-input v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]" style="width: 100%">
-                                                      </a-input>
-                                                    </a-form-item>
-                                                  </a-col>
-                                                  <a-col span="12">
-                                                    <a-form-item :label="$t('dataModel.DLT645Model.ConnectAddress')">
-                                                      <a-input v-decorator="['ConnectAddress',{rules:[{required:true,message:$t('dataModel.DLT645Model.ConnectAddress'),whitespace:true}]}]">
-                                                      </a-input>
-                                                    </a-form-item>
-                                                  </a-col>
-                                                  <a-col span="12">
-                                                    <a-form-item :label="$t('dataModel.DLT645Model.OperatorCode')">
-                                                      <a-input v-decorator="['OperatorCode',{rules:[{required:true,message:$t('dataModel.DLT645Model.OperatorCode'),whitespace:true}]}]">
-                                                      </a-input>
-                                                    </a-form-item>
-                                                  </a-col>
-                                                  <a-col span="12">
-                                                    <a-form-item :label="$t('dataModel.DLT645Model.Password')">
-                                                      <a-input v-decorator="['Password',{rules:[{required:true,message:$t('dataModel.DLT645Model.Password'),whitespace:true}]}]">
-                                                      </a-input>
-                                                    </a-form-item>
-                                                  </a-col>
-                                                  <a-col span="12">
-                                                    <a-form-item :label="$t('dataModel.DLT645Model.BeforeCode')">
-                                                      <a-select v-decorator="['BeforeCode',{rules:[{required:true,message:$t('dataModel.DLT645Model.BeforeCode'),whitespace:true}]}]">
-                                                        <a-select-option value="1">
-                                                          {{ $t("dataModel.DLT645Model.Enable") }}</a-select-option>
-                                                          <a-select-option value="0">
-                                                            {{ $t("dataModel.DLT645Model.Disable") }}</a-select-option>
+                                              </template>
+                                              <template v-if="530==DeviceType&amp;&amp;'serial'===comliTransport">
+                                                <a-col :span="8">
+                                                  <a-form-item :label="$t('comli.stopBits')">
+                                                    <a-select v-decorator="['COMLIStopBits',{initialValue:'1'}]">
+                                                      <a-select-option value="1">
+                                                        1</a-select-option>
+                                                        <a-select-option value="1.5">
+                                                          1.5</a-select-option>
+                                                          <a-select-option value="2">
+                                                            2</a-select-option>
                                                           </a-select>
                                                         </a-form-item>
                                                       </a-col>
-                                                    </div>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                  <template v-if="40==DeviceType">
-                                                    <div>
-                                                      <a-col span="12">
-                                                        <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
-                                                          <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
-                                                          </a-input>
-                                                        </a-form-item>
-                                                      </a-col>
-                                                      <a-col span="12">
-                                                        <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                                                          <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                                                          </a-input>
-                                                        </a-form-item>
-                                                      </a-col>
-                                                      <a-col span="12">
-                                                        <a-form-item :label="$t('dataModel.IEC104Model.DeviceAddress')">
-                                                          <a-input autocomplete="autocomplete" v-decorator="['DeviceAddress',{rules:[{required:true,message:$t('dataModel.IEC104Model.DeviceAddress'),whitespace:true}]}]">
-                                                          </a-input>
-                                                        </a-form-item>
-                                                      </a-col>
-                                                    </div>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                  <template v-if="350==DeviceType">
-                                                    <a-col span="12">
-                                                      <a-form-item :label="$t('device.IEC61850EndPoint')">
-                                                        <a-input v-decorator="['IEC61850EndPoint',{rules:[{required:true,message:$t('device.IEC61850EndPoint'),whitespace:true}]}]">
-                                                        </a-input>
-                                                      </a-form-item>
-                                                    </a-col>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                  <template v-if="350==DeviceType">
-                                                    <a-col span="12">
-                                                      <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                                                        <a-input autocomplete="autocomplete" v-decorator="['IEC61850Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                                                        </a-input>
-                                                      </a-form-item>
-                                                    </a-col>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                  <template v-if="470==DeviceType">
-                                                    <a-col span="12">
-                                                      <a-form-item :label="$t('device.HJ212DeviceSN')">
-                                                        <a-input v-decorator="['HJ212DeviceSN',{rules:[{required:true,message:$t('device.HJ212DeviceSN'),whitespace:true}]}]">
-                                                        </a-input>
-                                                      </a-form-item>
-                                                    </a-col>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                  <template v-if="470==DeviceType">
-                                                    <a-col span="12">
-                                                      <a-form-item :label="$t('device.HJ212PW')">
-                                                        <a-input autocomplete="autocomplete" v-decorator="['HJ212PW',{rules:[{required:false,message:$t('device.HJ212PW'),whitespace:true}]}]">
-                                                        </a-input>
-                                                      </a-form-item>
-                                                    </a-col>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                  <template v-if="531==DeviceType">
-                                                    <div>
-                                                      <a-col span="12">
-                                                        <a-form-item :label="$t('device.SL651StationCode')">
-                                                          <a-input placeholder="10位遥测站地址，留空则接收所有站码" v-decorator="['SL651StationCode',{initialValue:'0010100001',rules:[{required:false,message:$t('device.SL651StationCode'),whitespace:true}]}]">
-                                                          </a-input>
-                                                        </a-form-item>
-                                                      </a-col>
-                                                      <a-col span="12">
-                                                        <a-form-item :label="$t('device.SL651Password')">
-                                                          <a-input placeholder="4位HEX，留空则不校验" v-decorator="['SL651Password',{initialValue:'',rules:[{required:false,whitespace:true}]}]">
-                                                          </a-input>
-                                                        </a-form-item>
-                                                      </a-col>
-                                                      <a-col span="12">
-                                                        <a-form-item :label="$t('device.SL651CenterAddr')">
-                                                          <a-input-number min="1" max="255" placeholder="默认1" v-decorator="['SL651CenterAddr',{initialValue:1}]" style="width: 100%">
+                                                    </template>
+                                                    <template v-if="530==DeviceType">
+                                                      <a-col :span="12">
+                                                        <a-form-item :label="$t('comli.timeout')">
+                                                          <a-input-number style="width: 100%" :min="100" :max="60000" v-decorator="['COMLITimeout',{initialValue:1000,rules:[{required:true}]}]">
                                                           </a-input-number>
                                                         </a-form-item>
                                                       </a-col>
-                                                    </div>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                  <template v-if="490==DeviceType">
-                                                    <div>
-                                                      <template v-if="'TCPServer'==CJT188ConnectType">
-                                                        <a-col span="12">
-                                                          <a-form-item>
-                                                            <span slot="label">
-                                                              {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                                                              <span style="cursor: pointer" @click="(clickEvent3) => (copyFn(RegisterPackByte))">
-                                                                {{ RegisterPackByte }}</span>
-                                                              </span>
-                                                              <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent6) => (RegisterPack(changeEvent6,0))">
-                                                              </a-input-number>
-                                                            </a-form-item>
-                                                          </a-col>
-                                                        </template>
-                                                        <template v-else>
-                                                        </template>
-                                                        <template v-if="'TCPClient'==CJT188ConnectType">
-                                                          <div>
-                                                            <a-col span="12">
-                                                              <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
-                                                                <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
-                                                                </a-input>
+                                                    </template>
+                                                    <template v-if="530==DeviceType">
+                                                      <a-col :span="12">
+                                                        <a-form-item :label="$t('comli.retry')">
+                                                          <a-input-number style="width: 100%" :min="0" :max="10" v-decorator="['COMLIRetry',{initialValue:2,rules:[{required:true}]}]">
+                                                          </a-input-number>
+                                                        </a-form-item>
+                                                      </a-col>
+                                                    </template>
+                                                    <template v-if="530==DeviceType">
+                                                      <a-col :span="12">
+                                                        <a-form-item :label="$t('comli.commandInterval')">
+                                                          <a-input-number style="width: 100%" :min="0" :max="60000" v-decorator="['COMLICommandInterval',{initialValue:0,rules:[{required:true}]}]">
+                                                          </a-input-number>
+                                                        </a-form-item>
+                                                      </a-col>
+                                                    </template>
+                                                    <template v-if="20==DeviceType">
+                                                      <div>
+                                                        <a-col :span="12">
+                                                          <a-form-item :label="$t('dataModel.SimS7Model.ClientID')">
+                                                            <a-input v-decorator="['ClientID',{rules:[{required:true,message:$t('dataModel.SimS7Model.ClientID'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                        </a-col>
+                                                      </div>
+                                                    </template>
+                                                    <template v-if="30==DeviceType">
+                                                      <div>
+                                                        <template v-if="'TCPServer'==DLT645ConnectType">
+                                                          <a-col :span="12">
+                                                            <a-form-item>
+                                                              <span slot="label">
+                                                                {{ $t('device.RegisterPack') }}  {{ $t('device.RegisterPackByte') }}
+                                                                <span style="cursor: pointer" @click="copyFn(RegisterPackByte)">
+                                                                  {{ RegisterPackByte }}</span>
+                                                                </span>
+                                                                <a-input-number style="width: 100%" v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" @change="(event) => { return RegisterPack(event,0); }">
+                                                                </a-input-number>
                                                               </a-form-item>
                                                             </a-col>
-                                                            <a-col span="12">
-                                                              <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                                                                <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                                                                </a-input>
-                                                              </a-form-item>
-                                                            </a-col>
-                                                          </div>
-                                                        </template>
-                                                        <template v-else>
-                                                        </template>
-                                                        <a-col span="12">
-                                                          <a-form-item :label="$t('dataModel.DLT645Model.ConnectAddress')">
-                                                            <a-input v-decorator="['ConnectAddress',{rules:[{required:true,message:$t('dataModel.DLT645Model.ConnectAddress'),whitespace:true}]}]">
-                                                            </a-input>
-                                                          </a-form-item>
-                                                        </a-col>
-                                                      </div>
-                                                    </template>
-                                                    <template v-else>
-                                                    </template>
-                                                    <template v-if="500==DeviceType">
-                                                      <div>
-                                                        <a-col span="12">
-                                                          <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
-                                                            <a-input autocomplete="autocomplete" v-decorator="['BACnetIPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
-                                                            </a-input>
-                                                          </a-form-item>
-                                                        </a-col>
-                                                        <a-col span="12">
-                                                          <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                                                            <a-input autocomplete="autocomplete" v-decorator="['BACnetPort',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                                                            </a-input>
-                                                          </a-form-item>
-                                                        </a-col>
-                                                      </div>
-                                                    </template>
-                                                    <template v-else>
-                                                    </template>
-                                                    <template v-if="540==DeviceType">
-                                                      <div>
-                                                        <a-col span="12">
-                                                          <a-form-item :label="$t('SystemParams.GB28181Server.DeviceID')">
-                                                            <a-input disabled="" v-decorator="['GBDeviceId']">
-                                                            </a-input>
-                                                          </a-form-item>
-                                                        </a-col>
-                                                        <a-col span="12">
-                                                          <a-form-item :label="$t('SystemParams.GB28181Server.ChannelStream')">
-                                                            <a-input disabled="" v-decorator="['GBChannelId']">
-                                                            </a-input>
-                                                          </a-form-item>
-                                                        </a-col>
-                                                      </div>
-                                                    </template>
-                                                    <template v-else>
-                                                    </template>
-                                                    <a-col span="12">
-                                                      <a-form-item :label="$t('dataModel.longitude')">
-                                                        <a-input v-model="longitude" @dblclick="(dblclickEvent) => { mapVisible=true; }">
-                                                        </a-input>
-                                                      </a-form-item>
-                                                    </a-col>
-                                                    <a-col span="12">
-                                                      <a-form-item :label="$t('dataModel.latitude')">
-                                                        <a-input v-model="latitude" @dblclick="(dblclickEvent2) => { mapVisible=true; }">
-                                                        </a-input>
-                                                      </a-form-item>
-                                                    </a-col>
-                                                    <template v-if="20!=DeviceType">
-                                                      <div>
-                                                        <template v-if="25!=DeviceType">
-                                                          <a-col span="12">
-                                                            <a-form-item :label="$t('dataModel.TimeOut')">
-                                                              <a-input type="number" v-decorator="['timeout',{initialValue:'1000',rules:[{required:true,message:$t('dataModel.TimeOut'),whitespace:true}]}]">
-                                                              </a-input>
-                                                            </a-form-item>
-                                                          </a-col>
-                                                        </template>
-                                                        <template v-else>
-                                                        </template>
-                                                        <a-col span="12">
-                                                          <a-form-item :label="$t('dataModel.FailedTimes')">
-                                                            <a-input type="number" v-decorator="['failedTimes',{initialValue:'5',rules:[{required:true,message:$t('dataModel.FailedTimes'),whitespace:true}]}]">
-                                                            </a-input>
-                                                          </a-form-item>
-                                                        </a-col>
-                                                        <template v-if="5!=DeviceType">
-                                                          <a-col span="12">
-                                                            <a-form-item :label="$t('dataModel.Interval')">
-                                                              <a-input type="number" v-decorator="['interval',{initialValue:'1000',rules:[{required:true,message:$t('dataModel.Interval'),whitespace:true}]}]">
-                                                              </a-input>
-                                                            </a-form-item>
-                                                          </a-col>
-                                                        </template>
-                                                        <template v-else>
-                                                        </template>
-                                                      </div>
-                                                    </template>
-                                                    <template v-else>
-                                                    </template>
-                                                    <a-col span="12">
-                                                      <a-form-item :label="$t('dataModel.offlineClear')">
-                                                        <a-select v-decorator="['offlineClear',{rules:[{required:true,message:$t('dataModel.offlineClear')}],initialValue:'2'}]">
-                                                          <a-select-option value="1">
-                                                            {{ " "+$t("dataModel.offlineClearIs")+" " }}</a-select-option>
-                                                            <a-select-option value="2">
-                                                              {{ " "+$t("dataModel.offlineClearNo")+" " }}</a-select-option>
-                                                            </a-select>
-                                                          </a-form-item>
-                                                        </a-col>
-                                                        <a-col span="12">
-                                                          <a-form-item :label="$t('dataModel.offlineClearDefault')">
-                                                            <a-input v-decorator="['offlineDefaultValue',{initialValue:'0',rules:[{required:true,message:$t('dataModel.offlineClearDefault'),whitespace:true}]}]">
-                                                            </a-input>
-                                                          </a-form-item>
-                                                        </a-col>
-                                                      </a-row>
-                                                      <a-row gutter="16">
-                                                        <a-col span="24">
-                                                          <a-form-item :label="$t('device.deviceDec')">
-                                                            <a-textarea rows="4" v-decorator="['description',{rules:[{required:false,message:$t('device.deviceDec')}]}]">
-                                                            </a-textarea>
-                                                          </a-form-item>
-                                                        </a-col>
-                                                      </a-row>
-                                                    </a-form>
-                                                  </template>
-                                                  <template v-else>
-                                                    <template v-if="isDevice">
-                                                    </template>
-                                                    <template v-else>
-                                                      <a-form :form="form" layout="vertical">
-                                                        <a-row gutter="16">
-                                                          <a-col span="12">
-                                                            <a-form-item :label="$t('monitor.ZoneName')">
-                                                              <a-input v-decorator="['name',{rules:[{required:true,message:$t('device.ZoneName')}]}]">
-                                                              </a-input>
-                                                            </a-form-item>
-                                                          </a-col>
-                                                          <a-col span="12">
-                                                            <a-form-item :label="$t('device.deviceConfigurationModelName')">
-                                                              <a-select :disabled="edit" allowClear="" v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]">
-                                                              </a-select>
-                                                            </a-form-item>
-                                                          </a-col>
-                                                          <a-col span="12">
-                                                            <a-form-item :label="$t('device.deviceConfigurationPageName')">
-                                                              <a-select :disabled="edit" allowClear="" v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
-                                                              </a-select>
-                                                            </a-form-item>
-                                                          </a-col>
-                                                        </a-row>
-                                                        <a-row gutter="16">
-                                                          <a-col span="24">
-                                                            <a-form-item :label="$t('monitor.ZoneDes')">
-                                                              <a-textarea rows="4" v-decorator="['description',{rules:[{required:false,message:$t('device.deviceDec')}]}]">
-                                                              </a-textarea>
-                                                            </a-form-item>
-                                                          </a-col>
-                                                        </a-row>
-                                                      </a-form>
-                                                    </template>
-                                                  </template>
-                                                  <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
-                                                    <template v-if="edit">
-                                                      <a-button :style="{marginRight:'8px'}" type="primary" @click="editDeviceOrZone">
-                                                        {{ " "+$t("device.EditButton")+" " }}</a-button>
-                                                      </template>
-                                                      <template v-else>
-                                                        <a-button :style="{marginRight:'8px'}" type="primary" @click="addDeviceOrZone">
-                                                          {{ " "+$t("device.AddButton")+" " }}</a-button>
-                                                        </template>
-                                                        <template v-if="!isDevice||25!=DeviceType&&520!=DeviceType&&530!=DeviceType">
-                                                        </template>
-                                                        <template v-else>
-                                                          <a-button :style="{marginRight:'8px'}" icon="api" :loading="isTesting" v-auth="`add`" @click="(clickEvent4) => (testProtocolConnection(false))">
-                                                            {{ " "+$t("device.TestConnect")+" " }}</a-button>
                                                           </template>
-                                                          <a-button @click="onClose">
-                                                            {{ " "+$t("device.CancelButton")+" " }}</a-button>
-                                                          </div>
-                                                        </a-drawer>
-                                                        <a-layout-sider collapsedWidth="20" style="background: #fff; min-width: 300px">
-                                                          <device-tree ref="deviceTree" style="min-height: 95vh" @onSelect="onSelect" @updateTree="updateTable">
-                                                          </device-tree>
-                                                        </a-layout-sider>
-                                                        <a-layout>
-                                                          <a-layout-content style="margin: 0 5px">
-                                                            <a-card style="padding: 0px">
-                                                              <a-space class="operator">
-                                                                <a-button type="default" icon="plus" v-auth="`add`" @click="(clickEvent5) => (showDrawer('zone'))">
-                                                                  {{ $t("monitor.newZone") }}</a-button>
-                                                                  <a-button type="primary" icon="plus" v-auth="`add`" @click="(clickEvent6) => (showDrawer('device'))">
-                                                                    {{ $t("monitor.newDevice") }}</a-button>
-                                                                    <a-button type="danger" v-auth="`delete`" @click="deleteAllRecord">
-                                                                      <a-icon type="delete">
-                                                                      </a-icon>
-                                                                      {{ $t("monitor.DelAllDevice") }}</a-button>
-                                                                    </a-space>
-                                                                    <template v-if="editIsDevice">
-                                                                      <template v-if="editIsDevice">
-                                                                        <div>
-                                                                          <a-form :form="editForm" layout="vertical">
-                                                                            <template v-if="1==editType">
-                                                                              <div>
-                                                                                <a-row gutter="16" v-auth="`edit`">
-                                                                                  <a-col span="12">
-                                                                                    <a-form-item :label="$t('device.deviceName')">
-                                                                                      <a-input v-decorator="['name',{rules:[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal')}]}]">
-                                                                                      </a-input>
-                                                                                    </a-form-item>
-                                                                                  </a-col>
-                                                                                  <a-col span="12">
-                                                                                    <a-form-item :label="$t('dataModel.ZoneList')">
-                                                                                      <a-tree-select show-search="" tree-node-filter-prop="title" :dropdown-style="{'z-index':9999999,maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" placeholder="Please select" tree-default-expand-all="" v-model="selectNodeKey" @select="SelectDevice">
-                                                                                      </a-tree-select>
-                                                                                    </a-form-item>
-                                                                                  </a-col>
-                                                                                  <a-col span="12">
-                                                                                    <a-form-item :label="$t('monitor.DeviceType')">
-                                                                                      <a-select :disabled="true" v-decorator="['DeviceType',{rules:[{required:true,message:$t('monitor.DeviceType')}]}]" @change="changeDeviceType">
-                                                                                      </a-select>
-                                                                                    </a-form-item>
-                                                                                  </a-col>
-                                                                                  <template v-if="5==DeviceType">
-                                                                                    <a-col span="12">
-                                                                                      <a-form-item :label="$t('monitor.DeviceFlag')">
-                                                                                        <a-input v-decorator="['DeviceFlag',{rules:[{required:false,message:$t('monitor.DeviceFlag')}]}]">
-                                                                                        </a-input>
-                                                                                      </a-form-item>
-                                                                                    </a-col>
-                                                                                  </template>
-                                                                                  <template v-else>
-                                                                                  </template>
-                                                                                  <a-col span="12">
-                                                                                    <a-form-item :label="$t('device.deviceModelName')">
-                                                                                      <a-select :disabled="true" v-decorator="['model',{rules:[{required:540!=DeviceType,message:$t('device.deviceModelName')}]}]">
-                                                                                      </a-select>
-                                                                                    </a-form-item>
-                                                                                  </a-col>
-                                                                                  <a-col span="12" style="display: none">
-                                                                                    <a-form-item :label="$t('device.deviceConfigurationModelName')">
-                                                                                      <a-select :disabled="edit" v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
-                                                                                      </a-select>
-                                                                                    </a-form-item>
-                                                                                  </a-col>
-                                                                                  <a-col span="12" style="display: none">
-                                                                                    <a-form-item :label="$t('device.deviceConfigurationPageName')">
-                                                                                      <a-select :disabled="edit" v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
-                                                                                      </a-select>
-                                                                                    </a-form-item>
-                                                                                  </a-col>
-                                                                                  <template v-if="1==DeviceType">
+                                                          <template v-if="'TCPClient'==DLT645ConnectType">
+                                                            <div>
+                                                              <a-col :span="12">
+                                                                <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
+                                                                  <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
+                                                                  </a-input>
+                                                                </a-form-item>
+                                                              </a-col>
+                                                              <a-col :span="12">
+                                                                <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                                                  <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                                                  </a-input>
+                                                                </a-form-item>
+                                                              </a-col>
+                                                            </div>
+                                                          </template>
+                                                          <a-col :span="12">
+                                                            <a-form-item :label="$t('device.packTime')">
+                                                              <a-input style="width: 100%" v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]">
+                                                              </a-input>
+                                                            </a-form-item>
+                                                          </a-col>
+                                                          <a-col :span="12">
+                                                            <a-form-item :label="$t('dataModel.DLT645Model.ConnectAddress')">
+                                                              <a-input v-decorator="['ConnectAddress',{rules:[{required:true,message:$t('dataModel.DLT645Model.ConnectAddress'),whitespace:true}]}]">
+                                                              </a-input>
+                                                            </a-form-item>
+                                                          </a-col>
+                                                          <a-col :span="12">
+                                                            <a-form-item :label="$t('dataModel.DLT645Model.OperatorCode')">
+                                                              <a-input v-decorator="['OperatorCode',{rules:[{required:true,message:$t('dataModel.DLT645Model.OperatorCode'),whitespace:true}]}]">
+                                                              </a-input>
+                                                            </a-form-item>
+                                                          </a-col>
+                                                          <a-col :span="12">
+                                                            <a-form-item :label="$t('dataModel.DLT645Model.Password')">
+                                                              <a-input v-decorator="['Password',{rules:[{required:true,message:$t('dataModel.DLT645Model.Password'),whitespace:true}]}]">
+                                                              </a-input>
+                                                            </a-form-item>
+                                                          </a-col>
+                                                          <a-col :span="12">
+                                                            <a-form-item :label="$t('dataModel.DLT645Model.BeforeCode')">
+                                                              <a-select v-decorator="['BeforeCode',{rules:[{required:true,message:$t('dataModel.DLT645Model.BeforeCode'),whitespace:true}]}]">
+                                                                <a-select-option value="1">
+                                                                  {{ $t('dataModel.DLT645Model.Enable') }}</a-select-option>
+                                                                  <a-select-option value="0">
+                                                                    {{ $t('dataModel.DLT645Model.Disable') }}</a-select-option>
+                                                                  </a-select>
+                                                                </a-form-item>
+                                                              </a-col>
+                                                            </div>
+                                                          </template>
+                                                          <template v-if="40==DeviceType">
+                                                            <div>
+                                                              <a-col :span="12">
+                                                                <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
+                                                                  <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
+                                                                  </a-input>
+                                                                </a-form-item>
+                                                              </a-col>
+                                                              <a-col :span="12">
+                                                                <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                                                  <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                                                  </a-input>
+                                                                </a-form-item>
+                                                              </a-col>
+                                                              <a-col :span="12">
+                                                                <a-form-item :label="$t('dataModel.IEC104Model.DeviceAddress')">
+                                                                  <a-input autocomplete="autocomplete" v-decorator="['DeviceAddress',{rules:[{required:true,message:$t('dataModel.IEC104Model.DeviceAddress'),whitespace:true}]}]">
+                                                                  </a-input>
+                                                                </a-form-item>
+                                                              </a-col>
+                                                            </div>
+                                                          </template>
+                                                          <template v-if="350==DeviceType">
+                                                            <a-col :span="12">
+                                                              <a-form-item :label="$t('device.IEC61850EndPoint')">
+                                                                <a-input v-decorator="['IEC61850EndPoint',{rules:[{required:true,message:$t('device.IEC61850EndPoint'),whitespace:true}]}]">
+                                                                </a-input>
+                                                              </a-form-item>
+                                                            </a-col>
+                                                          </template>
+                                                          <template v-if="350==DeviceType">
+                                                            <a-col :span="12">
+                                                              <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                                                <a-input autocomplete="autocomplete" v-decorator="['IEC61850Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                                                </a-input>
+                                                              </a-form-item>
+                                                            </a-col>
+                                                          </template>
+                                                          <template v-if="470==DeviceType">
+                                                            <a-col :span="12">
+                                                              <a-form-item :label="$t('device.HJ212DeviceSN')">
+                                                                <a-input v-decorator="['HJ212DeviceSN',{rules:[{required:true,message:$t('device.HJ212DeviceSN'),whitespace:true}]}]">
+                                                                </a-input>
+                                                              </a-form-item>
+                                                            </a-col>
+                                                          </template>
+                                                          <template v-if="470==DeviceType">
+                                                            <a-col :span="12">
+                                                              <a-form-item :label="$t('device.HJ212PW')">
+                                                                <a-input autocomplete="autocomplete" v-decorator="['HJ212PW',{rules:[{required:false,message:$t('device.HJ212PW'),whitespace:true}]}]">
+                                                                </a-input>
+                                                              </a-form-item>
+                                                            </a-col>
+                                                          </template>
+                                                          <template v-if="531==DeviceType">
+                                                            <div>
+                                                              <a-col :span="12">
+                                                                <a-form-item :label="$t('device.SL651StationCode')">
+                                                                  <a-input placeholder="10位遥测站地址，留空则接收所有站码" v-decorator="['SL651StationCode',{initialValue:'0010100001',rules:[{required:false,message:$t('device.SL651StationCode'),whitespace:true}]}]">
+                                                                  </a-input>
+                                                                </a-form-item>
+                                                              </a-col>
+                                                              <a-col :span="12">
+                                                                <a-form-item :label="$t('device.SL651Password')">
+                                                                  <a-input placeholder="4位HEX，留空则不校验" v-decorator="['SL651Password',{initialValue:'',rules:[{required:false,whitespace:true}]}]">
+                                                                  </a-input>
+                                                                </a-form-item>
+                                                              </a-col>
+                                                              <a-col :span="12">
+                                                                <a-form-item :label="$t('device.SL651CenterAddr')">
+                                                                  <a-input-number style="width: 100%" :min="1" :max="255" placeholder="默认1" v-decorator="['SL651CenterAddr',{initialValue:1}]">
+                                                                  </a-input-number>
+                                                                </a-form-item>
+                                                              </a-col>
+                                                            </div>
+                                                          </template>
+                                                          <template v-if="490==DeviceType">
+                                                            <div>
+                                                              <template v-if="'TCPServer'==CJT188ConnectType">
+                                                                <a-col :span="12">
+                                                                  <a-form-item>
+                                                                    <span slot="label">
+                                                                      {{ $t('device.RegisterPack') }}  {{ $t('device.RegisterPackByte') }}
+                                                                      <span style="cursor: pointer" @click="copyFn(RegisterPackByte)">
+                                                                        {{ RegisterPackByte }}</span>
+                                                                      </span>
+                                                                      <a-input-number style="width: 100%" v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" @change="(event) => { return RegisterPack(event,0); }">
+                                                                      </a-input-number>
+                                                                    </a-form-item>
+                                                                  </a-col>
+                                                                </template>
+                                                                <template v-if="'TCPClient'==CJT188ConnectType">
+                                                                  <div>
+                                                                    <a-col :span="12">
+                                                                      <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
+                                                                        <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
+                                                                        </a-input>
+                                                                      </a-form-item>
+                                                                    </a-col>
+                                                                    <a-col :span="12">
+                                                                      <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                                                        <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                                                        </a-input>
+                                                                      </a-form-item>
+                                                                    </a-col>
+                                                                  </div>
+                                                                </template>
+                                                                <a-col :span="12">
+                                                                  <a-form-item :label="$t('dataModel.DLT645Model.ConnectAddress')">
+                                                                    <a-input v-decorator="['ConnectAddress',{rules:[{required:true,message:$t('dataModel.DLT645Model.ConnectAddress'),whitespace:true}]}]">
+                                                                    </a-input>
+                                                                  </a-form-item>
+                                                                </a-col>
+                                                              </div>
+                                                            </template>
+                                                            <template v-if="500==DeviceType">
+                                                              <div>
+                                                                <a-col :span="12">
+                                                                  <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
+                                                                    <a-input autocomplete="autocomplete" v-decorator="['BACnetIPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
+                                                                    </a-input>
+                                                                  </a-form-item>
+                                                                </a-col>
+                                                                <a-col :span="12">
+                                                                  <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                                                    <a-input autocomplete="autocomplete" v-decorator="['BACnetPort',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                                                    </a-input>
+                                                                  </a-form-item>
+                                                                </a-col>
+                                                              </div>
+                                                            </template>
+                                                            <template v-if="540==DeviceType">
+                                                              <div>
+                                                                <a-col :span="12">
+                                                                  <a-form-item :label="$t('SystemParams.GB28181Server.DeviceID')">
+                                                                    <a-input disabled="" v-decorator="['GBDeviceId']">
+                                                                    </a-input>
+                                                                  </a-form-item>
+                                                                </a-col>
+                                                                <a-col :span="12">
+                                                                  <a-form-item :label="$t('SystemParams.GB28181Server.ChannelStream')">
+                                                                    <a-input disabled="" v-decorator="['GBChannelId']">
+                                                                    </a-input>
+                                                                  </a-form-item>
+                                                                </a-col>
+                                                              </div>
+                                                            </template>
+                                                            <a-col :span="12">
+                                                              <a-form-item :label="$t('dataModel.longitude')">
+                                                                <a-input v-model="longitude" @dblclick="(event) => { mapVisible=true; }">
+                                                                </a-input>
+                                                              </a-form-item>
+                                                            </a-col>
+                                                            <a-col :span="12">
+                                                              <a-form-item :label="$t('dataModel.latitude')">
+                                                                <a-input v-model="latitude" @dblclick="(event) => { mapVisible=true; }">
+                                                                </a-input>
+                                                              </a-form-item>
+                                                            </a-col>
+                                                            <template v-if="20!=DeviceType">
+                                                              <div>
+                                                                <template v-if="25!=DeviceType">
+                                                                  <a-col :span="12">
+                                                                    <a-form-item :label="$t('dataModel.TimeOut')">
+                                                                      <a-input type="number" v-decorator="['timeout',{initialValue:'1000',rules:[{required:true,message:$t('dataModel.TimeOut'),whitespace:true}]}]">
+                                                                      </a-input>
+                                                                    </a-form-item>
+                                                                  </a-col>
+                                                                </template>
+                                                                <a-col :span="12">
+                                                                  <a-form-item :label="$t('dataModel.FailedTimes')">
+                                                                    <a-input type="number" v-decorator="['failedTimes',{initialValue:'5',rules:[{required:true,message:$t('dataModel.FailedTimes'),whitespace:true}]}]">
+                                                                    </a-input>
+                                                                  </a-form-item>
+                                                                </a-col>
+                                                                <template v-if="5!=DeviceType">
+                                                                  <a-col :span="12">
+                                                                    <a-form-item :label="$t('dataModel.Interval')">
+                                                                      <a-input type="number" v-decorator="['interval',{initialValue:'1000',rules:[{required:true,message:$t('dataModel.Interval'),whitespace:true}]}]">
+                                                                      </a-input>
+                                                                    </a-form-item>
+                                                                  </a-col>
+                                                                </template>
+                                                              </div>
+                                                            </template>
+                                                            <a-col :span="12">
+                                                              <a-form-item :label="$t('dataModel.offlineClear')">
+                                                                <a-select v-decorator="['offlineClear',{rules:[{required:true,message:$t('dataModel.offlineClear')}],initialValue:'2'}]">
+                                                                  <a-select-option value="1">
+                                                                    {{ $t('dataModel.offlineClearIs') }}</a-select-option>
+                                                                    <a-select-option value="2">
+                                                                      {{ $t('dataModel.offlineClearNo') }}</a-select-option>
+                                                                    </a-select>
+                                                                  </a-form-item>
+                                                                </a-col>
+                                                                <a-col :span="12">
+                                                                  <a-form-item :label="$t('dataModel.offlineClearDefault')">
+                                                                    <a-input v-decorator="['offlineDefaultValue',{initialValue:'0',rules:[{required:true,message:$t('dataModel.offlineClearDefault'),whitespace:true}]}]">
+                                                                    </a-input>
+                                                                  </a-form-item>
+                                                                </a-col>
+                                                              </a-row>
+                                                              <a-row :gutter="16">
+                                                                <a-col :span="24">
+                                                                  <a-form-item :label="$t('device.deviceDec')">
+                                                                    <a-textarea :rows="4" v-decorator="['description',{rules:[{required:false,message:$t('device.deviceDec')}]}]">
+                                                                    </a-textarea>
+                                                                  </a-form-item>
+                                                                </a-col>
+                                                              </a-row>
+                                                            </a-form>
+                                                          </template>
+                                                          <template v-else>
+                                                            <template v-if="!(isDevice)">
+                                                              <a-form :form="form" layout="vertical">
+                                                                <a-row :gutter="16">
+                                                                  <a-col :span="12">
+                                                                    <a-form-item :label="$t('monitor.ZoneName')">
+                                                                      <a-input v-decorator="['name',{rules:[{required:true,message:$t('device.ZoneName')}]}]">
+                                                                      </a-input>
+                                                                    </a-form-item>
+                                                                  </a-col>
+                                                                  <a-col :span="12">
+                                                                    <a-form-item :label="$t('device.deviceConfigurationModelName')">
+                                                                      <a-select :disabled="edit" allowClear="" v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]">
+                                                                        <template v-for="(item, index) in configurationModel">
+                                                                          <a-select-option :value="item.uuid" :key="index">
+                                                                            {{ item.name }}</a-select-option>
+                                                                          </template>
+                                                                        </a-select>
+                                                                      </a-form-item>
+                                                                    </a-col>
+                                                                    <a-col :span="12">
+                                                                      <a-form-item :label="$t('device.deviceConfigurationPageName')">
+                                                                        <a-select :disabled="edit" allowClear="" v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
+                                                                          <template v-for="(item, index) in displayPageList">
+                                                                            <a-select-option :value="item.value" :key="index">
+                                                                              {{ item.label }}</a-select-option>
+                                                                            </template>
+                                                                          </a-select>
+                                                                        </a-form-item>
+                                                                      </a-col>
+                                                                    </a-row>
+                                                                    <a-row :gutter="16">
+                                                                      <a-col :span="24">
+                                                                        <a-form-item :label="$t('monitor.ZoneDes')">
+                                                                          <a-textarea :rows="4" v-decorator="['description',{rules:[{required:false,message:$t('device.deviceDec')}]}]">
+                                                                          </a-textarea>
+                                                                        </a-form-item>
+                                                                      </a-col>
+                                                                    </a-row>
+                                                                  </a-form>
+                                                                </template>
+                                                              </template>
+                                                              <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
+                                                                <template v-if="edit">
+                                                                  <a-button :style="{marginRight:'8px'}" type="primary" @click="editDeviceOrZone">
+                                                                    {{ $t('device.EditButton') }}</a-button>
+                                                                  </template>
+                                                                  <template v-else>
+                                                                    <a-button :style="{marginRight:'8px'}" type="primary" @click="addDeviceOrZone">
+                                                                      {{ $t('device.AddButton') }}</a-button>
+                                                                    </template>
+                                                                    <template v-if="!(!isDevice||25!=DeviceType&amp;&amp;520!=DeviceType&amp;&amp;530!=DeviceType)">
+                                                                      <a-button :style="{marginRight:'8px'}" icon="api" :loading="isTesting" v-auth:role="'add'" @click="testProtocolConnection(false)">
+                                                                        {{ $t('device.TestConnect') }}</a-button>
+                                                                      </template>
+                                                                      <a-button @click="onClose">
+                                                                        {{ $t('device.CancelButton') }}</a-button>
+                                                                      </div>
+                                                                    </a-drawer>
+                                                                    <a-layout-sider style="background: #fff; min-width: 300px" collapsedWidth="20">
+                                                                      <device-tree style="min-height: 95vh" ref="deviceTree" @onSelect="onSelect" @updateTree="updateTable">
+                                                                      </device-tree>
+                                                                    </a-layout-sider>
+                                                                    <a-layout>
+                                                                      <a-layout-content style="margin: 0 5px">
+                                                                        <a-card style="padding: 0px">
+                                                                          <a-space class="operator">
+                                                                            <a-button type="default" icon="plus" v-auth:role="'add'" @click="showDrawer('zone')">
+                                                                              {{ $t('monitor.newZone') }}</a-button>
+                                                                              <a-button type="primary" icon="plus" v-auth:role="'add'" @click="showDrawer('device')">
+                                                                                {{ $t('monitor.newDevice') }}</a-button>
+                                                                                <a-button type="danger" v-auth:role="'delete'" @click="deleteAllRecord">
+                                                                                  <a-icon type="delete">
+                                                                                  </a-icon>
+                                                                                  {{ $t('monitor.DelAllDevice') }}</a-button>
+                                                                                </a-space>
+                                                                                <template v-if="editIsDevice">
+                                                                                  <template v-if="editIsDevice">
                                                                                     <div>
-                                                                                      <a-col span="12">
-                                                                                        <a-form-item :label="$t('device.deviceAgent')">
-                                                                                          <a-input v-decorator="['agentIpaddress',{rules:[{required:true,message:$t('device.deviceAgentEnd')}]}]" style="width: 100%">
-                                                                                          </a-input>
-                                                                                        </a-form-item>
-                                                                                      </a-col>
-                                                                                    </div>
-                                                                                  </template>
-                                                                                  <template v-else>
-                                                                                  </template>
-                                                                                  <template v-if="2==DeviceType&'TCPServer'==modbusConnectType">
-                                                                                    <a-col span="12">
-                                                                                      <a-form-item>
-                                                                                        <span slot="label">
-                                                                                          {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                                                                                          <span style="cursor: pointer" @click="(clickEvent7) => (copyFn(RegisterPackByte))">
-                                                                                            {{ RegisterPackByte }}</span>
-                                                                                          </span>
-                                                                                          <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent7) => (RegisterPack(changeEvent7,1))">
-                                                                                          </a-input-number>
-                                                                                        </a-form-item>
-                                                                                      </a-col>
-                                                                                    </template>
-                                                                                    <template v-else>
-                                                                                    </template>
-                                                                                    <template v-if="2==DeviceType&'TCPClient'==modbusConnectType">
-                                                                                      <div>
-                                                                                        <a-col span="12">
-                                                                                          <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
-                                                                                            <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
-                                                                                            </a-input>
-                                                                                          </a-form-item>
-                                                                                        </a-col>
-                                                                                        <template v-if="2==DeviceType">
-                                                                                          <a-col span="12">
-                                                                                            <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                                                                                              <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                                                                                              </a-input>
-                                                                                            </a-form-item>
-                                                                                          </a-col>
-                                                                                        </template>
-                                                                                        <template v-else>
-                                                                                        </template>
-                                                                                      </div>
-                                                                                    </template>
-                                                                                    <template v-else>
-                                                                                    </template>
-                                                                                    <template v-if="2==DeviceType">
-                                                                                      <a-col span="12">
-                                                                                        <a-form-item :label="$t('device.DeviceAddress')">
-                                                                                          <a-input v-decorator="['DeviceAddress',{rules:[{required:true,message:$t('device.DeviceAddress')}]}]" style="width: 100%">
-                                                                                          </a-input>
-                                                                                        </a-form-item>
-                                                                                      </a-col>
-                                                                                    </template>
-                                                                                    <template v-else>
-                                                                                    </template>
-                                                                                    <template v-if="2==DeviceType">
-                                                                                      <a-col span="12">
-                                                                                        <a-form-item :label="$t('device.packTime')">
-                                                                                          <a-input v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]" style="width: 100%">
-                                                                                          </a-input>
-                                                                                        </a-form-item>
-                                                                                      </a-col>
-                                                                                    </template>
-                                                                                    <template v-else>
-                                                                                    </template>
-                                                                                    <template v-if="3==DeviceType">
-                                                                                      <a-col span="12">
-                                                                                        <a-form-item :label="$t('device.OPCUAEndPoint')">
-                                                                                          <a-input v-decorator="['OPCUAEndPoint',{rules:[{required:true,message:$t('device.OPCUAEndPoint'),whitespace:true}]}]">
-                                                                                          </a-input>
-                                                                                        </a-form-item>
-                                                                                      </a-col>
-                                                                                    </template>
-                                                                                    <template v-else>
-                                                                                    </template>
-                                                                                    <template v-if="15==DeviceType">
-                                                                                      <div>
-                                                                                        <a-col span="12">
-                                                                                          <a-form-item :label="$t('dataModel.SimS7Model.IPAddress')">
-                                                                                            <a-input v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.SimS7Model.Slot'),whitespace:true}]}]">
-                                                                                            </a-input>
-                                                                                          </a-form-item>
-                                                                                        </a-col>
-                                                                                        <a-col span="12">
-                                                                                          <a-form-item :label="$t('dataModel.SimS7Model.Slot')">
-                                                                                            <a-input type="number" v-decorator="['Slot',{rules:[{required:true,message:$t('dataModel.SimS7Model.Slot'),whitespace:true}]}]">
-                                                                                            </a-input>
-                                                                                          </a-form-item>
-                                                                                        </a-col>
-                                                                                        <a-col span="12">
-                                                                                          <a-form-item :label="$t('dataModel.SimS7Model.Rack')">
-                                                                                            <a-input type="number" v-decorator="['Rack',{rules:[{required:true,message:$t('dataModel.SimS7Model.Rack'),whitespace:true}]}]">
-                                                                                            </a-input>
-                                                                                          </a-form-item>
-                                                                                        </a-col>
-                                                                                        <a-col span="12">
-                                                                                          <a-form-item :label="$t('device.packTime')">
-                                                                                            <a-input v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]" style="width: 100%">
-                                                                                            </a-input>
-                                                                                          </a-form-item>
-                                                                                        </a-col>
-                                                                                      </div>
-                                                                                    </template>
-                                                                                    <template v-else>
-                                                                                    </template>
-                                                                                    <template v-if="25==DeviceType">
-                                                                                      <a-col span="12">
-                                                                                        <a-form-item :label="$t('fins.transport')">
-                                                                                          <a-select v-decorator="['FinsTransport',{initialValue:'udp'}]" @change="(changeEvent8) => (changeFinsTransport(changeEvent8,true))">
-                                                                                            <a-select-option value="udp">
-                                                                                              UDP</a-select-option>
-                                                                                              <a-select-option value="tcp">
-                                                                                                TCP</a-select-option>
-                                                                                              </a-select>
-                                                                                            </a-form-item>
-                                                                                          </a-col>
-                                                                                        </template>
-                                                                                        <template v-else>
-                                                                                        </template>
-                                                                                        <template v-if="25==DeviceType">
-                                                                                          <a-col span="12">
-                                                                                            <a-form-item :label="$t('fins.ip')">
-                                                                                              <a-input v-decorator="['FinsIP',{rules:[{required:true,whitespace:true,message:$t('fins.required')},{validator:validateFinsAddress}]}]">
-                                                                                              </a-input>
-                                                                                            </a-form-item>
-                                                                                          </a-col>
-                                                                                        </template>
-                                                                                        <template v-else>
-                                                                                        </template>
-                                                                                        <template v-if="25==DeviceType">
-                                                                                          <a-col span="12">
-                                                                                            <a-form-item :label="$t('fins.port')">
-                                                                                              <a-input-number min="1" max="65535" v-decorator="['FinsPort',{initialValue:9600,rules:[{required:true}]}]" style="width: 100%">
-                                                                                              </a-input-number>
-                                                                                            </a-form-item>
-                                                                                          </a-col>
-                                                                                        </template>
-                                                                                        <template v-else>
-                                                                                        </template>
-                                                                                        <template v-if="25==DeviceType">
-                                                                                          <a-col span="12">
-                                                                                            <a-form-item :label="$t('fins.timeout')">
-                                                                                              <a-input-number min="100" max="60000" v-decorator="['FinsTimeout',{initialValue:1000,rules:[{required:true}]}]" style="width: 100%">
-                                                                                              </a-input-number>
-                                                                                            </a-form-item>
-                                                                                          </a-col>
-                                                                                        </template>
-                                                                                        <template v-else>
-                                                                                        </template>
-                                                                                        <template v-if="25==DeviceType">
-                                                                                          <a-col span="12">
-                                                                                            <a-form-item :label="$t('fins.retry')">
-                                                                                              <a-input-number min="0" max="10" v-decorator="['FinsRetry',{initialValue:2,rules:[{required:true}]}]" style="width: 100%">
-                                                                                              </a-input-number>
-                                                                                            </a-form-item>
-                                                                                          </a-col>
-                                                                                        </template>
-                                                                                        <template v-else>
-                                                                                        </template>
-                                                                                        <template v-if="25==DeviceType">
-                                                                                          <a-col span="12">
-                                                                                            <a-form-item :label="$t('fins.plcSeries')">
-                                                                                              <a-select v-decorator="['FinsPLCSeries',{initialValue:'Other'}]" @change="(changeEvent9) => (changeFinsPLCSeries(changeEvent9,true))">
-                                                                                                <a-select-option value="Other">
-                                                                                                  {{ $t("fins.genericSeries") }}</a-select-option>
-                                                                                                  <a-select-option value="CP1">
-                                                                                                    CP1</a-select-option>
-                                                                                                  </a-select>
-                                                                                                </a-form-item>
-                                                                                              </a-col>
-                                                                                            </template>
-                                                                                            <template v-else>
-                                                                                            </template>
-                                                                                            <template v-if="25==DeviceType">
-                                                                                              <a-col span="12">
-                                                                                                <a-form-item :label="$t('fins.maxReadWords')">
-                                                                                                  <a-input-number min="1" :max="'CP1'===editFinsPLCSeries?499:999" v-decorator="['FinsMaxReadWords',{initialValue:999,rules:[{required:true}]}]" style="width: 100%">
-                                                                                                  </a-input-number>
-                                                                                                </a-form-item>
-                                                                                              </a-col>
-                                                                                            </template>
-                                                                                            <template v-else>
-                                                                                            </template>
-                                                                                            <template v-if="25==DeviceType">
-                                                                                              <a-col span="12">
-                                                                                                <a-form-item :label="$t('fins.maxWriteWords')">
-                                                                                                  <a-input-number min="1" :max="'CP1'===editFinsPLCSeries?496:996" v-decorator="['FinsMaxWriteWords',{initialValue:996,rules:[{required:true}]}]" style="width: 100%">
-                                                                                                  </a-input-number>
-                                                                                                </a-form-item>
-                                                                                              </a-col>
-                                                                                            </template>
-                                                                                            <template v-else>
-                                                                                            </template>
-                                                                                            <template v-if="520==DeviceType">
-                                                                                              <a-col span="12">
-                                                                                                <a-form-item :label="$t('ethernetip.ip')">
-                                                                                                  <a-input v-decorator="['EthernetIPIP',{rules:[{required:true,whitespace:true,message:$t('ethernetip.required')},{validator:validateEthernetIPAddress}]}]">
+                                                                                      <a-form :form="editForm" layout="vertical">
+                                                                                        <template v-if="1==editType">
+                                                                                          <div>
+                                                                                            <a-row :gutter="16" v-auth:role="'edit'">
+                                                                                              <a-col :span="12">
+                                                                                                <a-form-item :label="$t('device.deviceName')">
+                                                                                                  <a-input v-decorator="['name',{rules:[{required:true,validator:isValidateTxtNonSpec,message:$t('device.deviceNameVal')}]}]">
                                                                                                   </a-input>
                                                                                                 </a-form-item>
                                                                                               </a-col>
-                                                                                            </template>
-                                                                                            <template v-else>
-                                                                                            </template>
-                                                                                            <template v-if="520==DeviceType">
-                                                                                              <a-col span="12">
-                                                                                                <a-form-item :label="$t('ethernetip.port')">
-                                                                                                  <a-input-number min="1" max="65535" v-decorator="['EthernetIPPort',{initialValue:44818,rules:[{required:true}]}]" style="width: 100%">
-                                                                                                  </a-input-number>
+                                                                                              <a-col :span="12">
+                                                                                                <a-form-item :label="$t('dataModel.ZoneList')">
+                                                                                                  <a-tree-select show-search="" tree-node-filter-prop="title" :dropdown-style="{'z-index':9999999,maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" placeholder="Please select" tree-default-expand-all="" v-model="selectNodeKey" @select="SelectDevice">
+                                                                                                  </a-tree-select>
                                                                                                 </a-form-item>
                                                                                               </a-col>
-                                                                                            </template>
-                                                                                            <template v-else>
-                                                                                            </template>
-                                                                                            <template v-if="520==DeviceType">
-                                                                                              <a-col span="12">
-                                                                                                <a-form-item :label="$t('ethernetip.slot')">
-                                                                                                  <a-input-number min="0" max="255" v-decorator="['EthernetIPSlot',{initialValue:0,rules:[{required:true}]}]" style="width: 100%">
-                                                                                                  </a-input-number>
-                                                                                                </a-form-item>
-                                                                                              </a-col>
-                                                                                            </template>
-                                                                                            <template v-else>
-                                                                                            </template>
-                                                                                            <template v-if="520==DeviceType">
-                                                                                              <a-col span="12">
-                                                                                                <a-form-item :label="$t('ethernetip.timeout')">
-                                                                                                  <a-input-number min="100" max="60000" v-decorator="['EthernetIPTimeout',{initialValue:1000,rules:[{required:true}]}]" style="width: 100%">
-                                                                                                  </a-input-number>
-                                                                                                </a-form-item>
-                                                                                              </a-col>
-                                                                                            </template>
-                                                                                            <template v-else>
-                                                                                            </template>
-                                                                                            <template v-if="530==DeviceType">
-                                                                                              <a-col span="12">
-                                                                                                <a-form-item :label="$t('comli.transport')">
-                                                                                                  <a-select v-decorator="['COMLITransport',{initialValue:'serial'}]" @change="(changeEvent10) => { editComliTransport=changeEvent10; }">
-                                                                                                    <a-select-option value="serial">
-                                                                                                      {{ $t("comli.serial") }}</a-select-option>
-                                                                                                      <a-select-option value="tcp">
-                                                                                                        TCP</a-select-option>
+                                                                                              <a-col :span="12">
+                                                                                                <a-form-item :label="$t('monitor.DeviceType')">
+                                                                                                  <a-select :disabled="true" v-decorator="['DeviceType',{rules:[{required:true,message:$t('monitor.DeviceType')}]}]" @change="changeDeviceType">
+                                                                                                    <template v-for="(item, index) in supportDeviceList">
+                                                                                                      <a-select-option :value="item.type" :key="index">
+                                                                                                        {{ $t(item.name) }}</a-select-option>
+                                                                                                      </template>
+                                                                                                    </a-select>
+                                                                                                  </a-form-item>
+                                                                                                </a-col>
+                                                                                                <template v-if="5==DeviceType">
+                                                                                                  <a-col :span="12">
+                                                                                                    <a-form-item :label="$t('monitor.DeviceFlag')">
+                                                                                                      <a-input v-decorator="['DeviceFlag',{rules:[{required:false,message:$t('monitor.DeviceFlag')}]}]">
+                                                                                                      </a-input>
+                                                                                                    </a-form-item>
+                                                                                                  </a-col>
+                                                                                                </template>
+                                                                                                <a-col :span="12">
+                                                                                                  <a-form-item :label="$t('device.deviceModelName')">
+                                                                                                    <a-select :disabled="true" v-decorator="['model',{rules:[{required:540!=DeviceType,message:$t('device.deviceModelName')}]}]">
+                                                                                                      <template v-for="(item, index) in modelList">
+                                                                                                        <a-select-option :value="item.uuid" :key="index">
+                                                                                                          {{ item.modelName }}</a-select-option>
+                                                                                                        </template>
                                                                                                       </a-select>
                                                                                                     </a-form-item>
                                                                                                   </a-col>
-                                                                                                </template>
-                                                                                                <template v-else>
-                                                                                                </template>
-                                                                                                <template v-if="530==DeviceType">
-                                                                                                  <a-col span="12">
-                                                                                                    <a-form-item :label="$t('comli.station')">
-                                                                                                      <a-input-number min="1" max="247" v-decorator="['COMLIStation',{initialValue:1,rules:[{required:true}]}]" style="width: 100%">
-                                                                                                      </a-input-number>
-                                                                                                    </a-form-item>
-                                                                                                  </a-col>
-                                                                                                </template>
-                                                                                                <template v-else>
-                                                                                                </template>
-                                                                                                <template v-if="530==DeviceType">
-                                                                                                  <a-col span="12">
-                                                                                                    <a-form-item :label="$t('comli.probeArea')">
-                                                                                                      <a-select v-decorator="['COMLIProbeArea',{initialValue:0,rules:[{required:true}]}]">
-                                                                                                        <a-select-option value="0">
-                                                                                                          {{ $t("comli.area0") }}</a-select-option>
-                                                                                                          <a-select-option value="1">
-                                                                                                            {{ $t("comli.area1") }}</a-select-option>
+                                                                                                  <a-col style="display: none" :span="12">
+                                                                                                    <a-form-item :label="$t('device.deviceConfigurationModelName')">
+                                                                                                      <a-select :disabled="edit" v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
+                                                                                                        <template v-for="(item, index) in configurationModel">
+                                                                                                          <a-select-option :value="item.uuid" :key="index">
+                                                                                                            {{ item.name }}</a-select-option>
+                                                                                                          </template>
+                                                                                                        </a-select>
+                                                                                                      </a-form-item>
+                                                                                                    </a-col>
+                                                                                                    <a-col style="display: none" :span="12">
+                                                                                                      <a-form-item :label="$t('device.deviceConfigurationPageName')">
+                                                                                                        <a-select :disabled="edit" v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
+                                                                                                          <template v-for="(item, index) in displayPageList">
+                                                                                                            <a-select-option :value="item.value" :key="index">
+                                                                                                              {{ item.label }}</a-select-option>
+                                                                                                            </template>
                                                                                                           </a-select>
                                                                                                         </a-form-item>
                                                                                                       </a-col>
-                                                                                                    </template>
-                                                                                                    <template v-else>
-                                                                                                    </template>
-                                                                                                    <template v-if="530==DeviceType">
-                                                                                                      <a-col span="12">
-                                                                                                        <a-form-item :label="$t('comli.probeAddress')">
-                                                                                                          <a-input-number min="0" :max="1===editForm.getFieldValue('COMLIProbeArea')?3071:16383" v-decorator="['COMLIProbeAddress',{initialValue:0,rules:[{required:true}]}]" style="width: 100%">
-                                                                                                          </a-input-number>
-                                                                                                        </a-form-item>
-                                                                                                      </a-col>
-                                                                                                    </template>
-                                                                                                    <template v-else>
-                                                                                                    </template>
-                                                                                                    <template v-if="530==DeviceType&&'tcp'===editComliTransport">
-                                                                                                      <a-col span="12">
-                                                                                                        <a-form-item :label="$t('comli.ip')">
-                                                                                                          <a-input v-decorator="['COMLIIP',{rules:[{required:true,whitespace:true},{validator:validateCOMLIAddress}]}]">
-                                                                                                          </a-input>
-                                                                                                        </a-form-item>
-                                                                                                      </a-col>
-                                                                                                    </template>
-                                                                                                    <template v-else>
-                                                                                                    </template>
-                                                                                                    <template v-if="530==DeviceType&&'tcp'===editComliTransport">
-                                                                                                      <a-col span="12">
-                                                                                                        <a-form-item :label="$t('comli.port')">
-                                                                                                          <a-input-number min="1" max="65535" v-decorator="['COMLIPort',{initialValue:5000,rules:[{required:true}]}]" style="width: 100%">
-                                                                                                          </a-input-number>
-                                                                                                        </a-form-item>
-                                                                                                      </a-col>
-                                                                                                    </template>
-                                                                                                    <template v-else>
-                                                                                                    </template>
-                                                                                                    <template v-if="530==DeviceType&&'serial'===editComliTransport">
-                                                                                                      <a-col span="12">
-                                                                                                        <a-form-item :label="$t('comli.serialPort')">
-                                                                                                          <a-input v-decorator="['COMLISerialPort',{rules:[{required:true,whitespace:true}]}]">
-                                                                                                          </a-input>
-                                                                                                        </a-form-item>
-                                                                                                      </a-col>
-                                                                                                    </template>
-                                                                                                    <template v-else>
-                                                                                                    </template>
-                                                                                                    <template v-if="530==DeviceType&&'serial'===editComliTransport">
-                                                                                                      <a-col span="12">
-                                                                                                        <a-form-item :label="$t('comli.baudRate')">
-                                                                                                          <a-select v-decorator="['COMLIBaudRate',{initialValue:9600}]">
-                                                                                                          </a-select>
-                                                                                                        </a-form-item>
-                                                                                                      </a-col>
-                                                                                                    </template>
-                                                                                                    <template v-else>
-                                                                                                    </template>
-                                                                                                    <template v-if="530==DeviceType&&'serial'===editComliTransport">
-                                                                                                      <a-col span="8">
-                                                                                                        <a-form-item :label="$t('comli.dataBits')">
-                                                                                                          <a-input-number min="8" max="8" disabled="" v-decorator="['COMLIDataBits',{initialValue:8}]" style="width: 100%">
-                                                                                                          </a-input-number>
-                                                                                                        </a-form-item>
-                                                                                                      </a-col>
-                                                                                                    </template>
-                                                                                                    <template v-else>
-                                                                                                    </template>
-                                                                                                    <template v-if="530==DeviceType&&'serial'===editComliTransport">
-                                                                                                      <a-col span="8">
-                                                                                                        <a-form-item :label="$t('comli.parity')">
-                                                                                                          <a-select v-decorator="['COMLIParity',{initialValue:'odd'}]">
-                                                                                                            <a-select-option value="none">
-                                                                                                              None</a-select-option>
-                                                                                                              <a-select-option value="odd">
-                                                                                                                Odd</a-select-option>
-                                                                                                                <a-select-option value="even">
-                                                                                                                  Even</a-select-option>
-                                                                                                                </a-select>
+                                                                                                      <template v-if="1==DeviceType">
+                                                                                                        <div>
+                                                                                                          <a-col :span="12">
+                                                                                                            <a-form-item :label="$t('device.deviceAgent')">
+                                                                                                              <a-input style="width: 100%" v-decorator="['agentIpaddress',{rules:[{required:true,message:$t('device.deviceAgentEnd')}]}]">
+                                                                                                              </a-input>
+                                                                                                            </a-form-item>
+                                                                                                          </a-col>
+                                                                                                        </div>
+                                                                                                      </template>
+                                                                                                      <template v-if="2==DeviceType&amp;'TCPServer'==modbusConnectType">
+                                                                                                        <a-col :span="12">
+                                                                                                          <a-form-item>
+                                                                                                            <span slot="label">
+                                                                                                              {{ $t('device.RegisterPack') }}  {{ $t('device.RegisterPackByte') }}
+                                                                                                              <span style="cursor: pointer" @click="copyFn(RegisterPackByte)">
+                                                                                                                {{ RegisterPackByte }}</span>
+                                                                                                              </span>
+                                                                                                              <a-input-number style="width: 100%" v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" @change="(event) => { return RegisterPack(event,1); }">
+                                                                                                              </a-input-number>
+                                                                                                            </a-form-item>
+                                                                                                          </a-col>
+                                                                                                        </template>
+                                                                                                        <template v-if="2==DeviceType&amp;'TCPClient'==modbusConnectType">
+                                                                                                          <div>
+                                                                                                            <a-col :span="12">
+                                                                                                              <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
+                                                                                                                <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
+                                                                                                                </a-input>
                                                                                                               </a-form-item>
                                                                                                             </a-col>
-                                                                                                          </template>
-                                                                                                          <template v-else>
-                                                                                                          </template>
-                                                                                                          <template v-if="530==DeviceType&&'serial'===editComliTransport">
-                                                                                                            <a-col span="8">
-                                                                                                              <a-form-item :label="$t('comli.stopBits')">
-                                                                                                                <a-select v-decorator="['COMLIStopBits',{initialValue:'1'}]">
-                                                                                                                  <a-select-option value="1">
-                                                                                                                    1</a-select-option>
-                                                                                                                    <a-select-option value="1.5">
-                                                                                                                      1.5</a-select-option>
-                                                                                                                      <a-select-option value="2">
-                                                                                                                        2</a-select-option>
+                                                                                                            <template v-if="2==DeviceType">
+                                                                                                              <a-col :span="12">
+                                                                                                                <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                                                                                                  <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                                                                                                  </a-input>
+                                                                                                                </a-form-item>
+                                                                                                              </a-col>
+                                                                                                            </template>
+                                                                                                          </div>
+                                                                                                        </template>
+                                                                                                        <template v-if="2==DeviceType">
+                                                                                                          <a-col :span="12">
+                                                                                                            <a-form-item :label="$t('device.DeviceAddress')">
+                                                                                                              <a-input style="width: 100%" v-decorator="['DeviceAddress',{rules:[{required:true,message:$t('device.DeviceAddress')}]}]">
+                                                                                                              </a-input>
+                                                                                                            </a-form-item>
+                                                                                                          </a-col>
+                                                                                                        </template>
+                                                                                                        <template v-if="2==DeviceType">
+                                                                                                          <a-col :span="12">
+                                                                                                            <a-form-item :label="$t('device.packTime')">
+                                                                                                              <a-input style="width: 100%" v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]">
+                                                                                                              </a-input>
+                                                                                                            </a-form-item>
+                                                                                                          </a-col>
+                                                                                                        </template>
+                                                                                                        <template v-if="3==DeviceType">
+                                                                                                          <a-col :span="12">
+                                                                                                            <a-form-item :label="$t('device.OPCUAEndPoint')">
+                                                                                                              <a-input v-decorator="['OPCUAEndPoint',{rules:[{required:true,message:$t('device.OPCUAEndPoint'),whitespace:true}]}]">
+                                                                                                              </a-input>
+                                                                                                            </a-form-item>
+                                                                                                          </a-col>
+                                                                                                        </template>
+                                                                                                        <template v-if="15==DeviceType">
+                                                                                                          <div>
+                                                                                                            <a-col :span="12">
+                                                                                                              <a-form-item :label="$t('dataModel.SimS7Model.IPAddress')">
+                                                                                                                <a-input v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.SimS7Model.Slot'),whitespace:true}]}]">
+                                                                                                                </a-input>
+                                                                                                              </a-form-item>
+                                                                                                            </a-col>
+                                                                                                            <a-col :span="12">
+                                                                                                              <a-form-item :label="$t('dataModel.SimS7Model.Slot')">
+                                                                                                                <a-input type="number" v-decorator="['Slot',{rules:[{required:true,message:$t('dataModel.SimS7Model.Slot'),whitespace:true}]}]">
+                                                                                                                </a-input>
+                                                                                                              </a-form-item>
+                                                                                                            </a-col>
+                                                                                                            <a-col :span="12">
+                                                                                                              <a-form-item :label="$t('dataModel.SimS7Model.Rack')">
+                                                                                                                <a-input type="number" v-decorator="['Rack',{rules:[{required:true,message:$t('dataModel.SimS7Model.Rack'),whitespace:true}]}]">
+                                                                                                                </a-input>
+                                                                                                              </a-form-item>
+                                                                                                            </a-col>
+                                                                                                            <a-col :span="12">
+                                                                                                              <a-form-item :label="$t('device.packTime')">
+                                                                                                                <a-input style="width: 100%" v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]">
+                                                                                                                </a-input>
+                                                                                                              </a-form-item>
+                                                                                                            </a-col>
+                                                                                                          </div>
+                                                                                                        </template>
+                                                                                                        <template v-if="25==DeviceType">
+                                                                                                          <a-col :span="12">
+                                                                                                            <a-form-item :label="$t('fins.transport')">
+                                                                                                              <a-select v-decorator="['FinsTransport',{initialValue:'udp'}]" @change="(event) => { return changeFinsTransport(event,true); }">
+                                                                                                                <a-select-option value="udp">
+                                                                                                                  UDP</a-select-option>
+                                                                                                                  <a-select-option value="tcp">
+                                                                                                                    TCP</a-select-option>
+                                                                                                                  </a-select>
+                                                                                                                </a-form-item>
+                                                                                                              </a-col>
+                                                                                                            </template>
+                                                                                                            <template v-if="25==DeviceType">
+                                                                                                              <a-col :span="12">
+                                                                                                                <a-form-item :label="$t('fins.ip')">
+                                                                                                                  <a-input v-decorator="['FinsIP',{rules:[{required:true,whitespace:true,message:$t('fins.required')},{validator:validateFinsAddress}]}]">
+                                                                                                                  </a-input>
+                                                                                                                </a-form-item>
+                                                                                                              </a-col>
+                                                                                                            </template>
+                                                                                                            <template v-if="25==DeviceType">
+                                                                                                              <a-col :span="12">
+                                                                                                                <a-form-item :label="$t('fins.port')">
+                                                                                                                  <a-input-number style="width: 100%" :min="1" :max="65535" v-decorator="['FinsPort',{initialValue:9600,rules:[{required:true}]}]">
+                                                                                                                  </a-input-number>
+                                                                                                                </a-form-item>
+                                                                                                              </a-col>
+                                                                                                            </template>
+                                                                                                            <template v-if="25==DeviceType">
+                                                                                                              <a-col :span="12">
+                                                                                                                <a-form-item :label="$t('fins.timeout')">
+                                                                                                                  <a-input-number style="width: 100%" :min="100" :max="60000" v-decorator="['FinsTimeout',{initialValue:1000,rules:[{required:true}]}]">
+                                                                                                                  </a-input-number>
+                                                                                                                </a-form-item>
+                                                                                                              </a-col>
+                                                                                                            </template>
+                                                                                                            <template v-if="25==DeviceType">
+                                                                                                              <a-col :span="12">
+                                                                                                                <a-form-item :label="$t('fins.retry')">
+                                                                                                                  <a-input-number style="width: 100%" :min="0" :max="10" v-decorator="['FinsRetry',{initialValue:2,rules:[{required:true}]}]">
+                                                                                                                  </a-input-number>
+                                                                                                                </a-form-item>
+                                                                                                              </a-col>
+                                                                                                            </template>
+                                                                                                            <template v-if="25==DeviceType">
+                                                                                                              <a-col :span="12">
+                                                                                                                <a-form-item :label="$t('fins.plcSeries')">
+                                                                                                                  <a-select v-decorator="['FinsPLCSeries',{initialValue:'Other'}]" @change="(event) => { return changeFinsPLCSeries(event,true); }">
+                                                                                                                    <a-select-option value="Other">
+                                                                                                                      {{ $t('fins.genericSeries') }}</a-select-option>
+                                                                                                                      <a-select-option value="CP1">
+                                                                                                                        CP1</a-select-option>
                                                                                                                       </a-select>
                                                                                                                     </a-form-item>
                                                                                                                   </a-col>
                                                                                                                 </template>
-                                                                                                                <template v-else>
-                                                                                                                </template>
-                                                                                                                <template v-if="530==DeviceType">
-                                                                                                                  <a-col span="12">
-                                                                                                                    <a-form-item :label="$t('comli.timeout')">
-                                                                                                                      <a-input-number min="100" max="60000" v-decorator="['COMLITimeout',{initialValue:1000,rules:[{required:true}]}]" style="width: 100%">
+                                                                                                                <template v-if="25==DeviceType">
+                                                                                                                  <a-col :span="12">
+                                                                                                                    <a-form-item :label="$t('fins.maxReadWords')">
+                                                                                                                      <a-input-number style="width: 100%" :min="1" :max="'CP1'===editFinsPLCSeries?499:999" v-decorator="['FinsMaxReadWords',{initialValue:999,rules:[{required:true}]}]">
                                                                                                                       </a-input-number>
                                                                                                                     </a-form-item>
                                                                                                                   </a-col>
                                                                                                                 </template>
-                                                                                                                <template v-else>
-                                                                                                                </template>
-                                                                                                                <template v-if="530==DeviceType">
-                                                                                                                  <a-col span="12">
-                                                                                                                    <a-form-item :label="$t('comli.retry')">
-                                                                                                                      <a-input-number min="0" max="10" v-decorator="['COMLIRetry',{initialValue:2,rules:[{required:true}]}]" style="width: 100%">
+                                                                                                                <template v-if="25==DeviceType">
+                                                                                                                  <a-col :span="12">
+                                                                                                                    <a-form-item :label="$t('fins.maxWriteWords')">
+                                                                                                                      <a-input-number style="width: 100%" :min="1" :max="'CP1'===editFinsPLCSeries?496:996" v-decorator="['FinsMaxWriteWords',{initialValue:996,rules:[{required:true}]}]">
                                                                                                                       </a-input-number>
                                                                                                                     </a-form-item>
                                                                                                                   </a-col>
                                                                                                                 </template>
-                                                                                                                <template v-else>
+                                                                                                                <template v-if="520==DeviceType">
+                                                                                                                  <a-col :span="12">
+                                                                                                                    <a-form-item :label="$t('ethernetip.ip')">
+                                                                                                                      <a-input v-decorator="['EthernetIPIP',{rules:[{required:true,whitespace:true,message:$t('ethernetip.required')},{validator:validateEthernetIPAddress}]}]">
+                                                                                                                      </a-input>
+                                                                                                                    </a-form-item>
+                                                                                                                  </a-col>
                                                                                                                 </template>
-                                                                                                                <template v-if="530==DeviceType">
-                                                                                                                  <a-col span="12">
-                                                                                                                    <a-form-item :label="$t('comli.commandInterval')">
-                                                                                                                      <a-input-number min="0" max="60000" v-decorator="['COMLICommandInterval',{initialValue:0,rules:[{required:true}]}]" style="width: 100%">
+                                                                                                                <template v-if="520==DeviceType">
+                                                                                                                  <a-col :span="12">
+                                                                                                                    <a-form-item :label="$t('ethernetip.port')">
+                                                                                                                      <a-input-number style="width: 100%" :min="1" :max="65535" v-decorator="['EthernetIPPort',{initialValue:44818,rules:[{required:true}]}]">
                                                                                                                       </a-input-number>
                                                                                                                     </a-form-item>
                                                                                                                   </a-col>
                                                                                                                 </template>
-                                                                                                                <template v-else>
+                                                                                                                <template v-if="520==DeviceType">
+                                                                                                                  <a-col :span="12">
+                                                                                                                    <a-form-item :label="$t('ethernetip.slot')">
+                                                                                                                      <a-input-number style="width: 100%" :min="0" :max="255" v-decorator="['EthernetIPSlot',{initialValue:0,rules:[{required:true}]}]">
+                                                                                                                      </a-input-number>
+                                                                                                                    </a-form-item>
+                                                                                                                  </a-col>
                                                                                                                 </template>
-                                                                                                                <template v-if="20==DeviceType">
-                                                                                                                  <div>
-                                                                                                                    <a-col span="12">
-                                                                                                                      <a-form-item :label="$t('dataModel.SimS7Model.ClientID')">
-                                                                                                                        <a-input v-decorator="['ClientID',{rules:[{required:true,message:$t('dataModel.SimS7Model.ClientID'),whitespace:true}]}]">
-                                                                                                                        </a-input>
-                                                                                                                      </a-form-item>
-                                                                                                                    </a-col>
-                                                                                                                  </div>
+                                                                                                                <template v-if="520==DeviceType">
+                                                                                                                  <a-col :span="12">
+                                                                                                                    <a-form-item :label="$t('ethernetip.timeout')">
+                                                                                                                      <a-input-number style="width: 100%" :min="100" :max="60000" v-decorator="['EthernetIPTimeout',{initialValue:1000,rules:[{required:true}]}]">
+                                                                                                                      </a-input-number>
+                                                                                                                    </a-form-item>
+                                                                                                                  </a-col>
                                                                                                                 </template>
-                                                                                                                <template v-else>
-                                                                                                                </template>
-                                                                                                                <template v-if="30==DeviceType">
-                                                                                                                  <div>
-                                                                                                                    <template v-if="'TCPServer'==DLT645ConnectType">
-                                                                                                                      <a-col span="12">
-                                                                                                                        <a-form-item>
-                                                                                                                          <span slot="label">
-                                                                                                                            {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                                                                                                                            <span style="cursor: pointer" @click="(clickEvent8) => (copyFn(RegisterPackByte))">
-                                                                                                                              {{ RegisterPackByte }}</span>
-                                                                                                                            </span>
-                                                                                                                            <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent11) => (RegisterPack(changeEvent11,1))">
-                                                                                                                            </a-input-number>
-                                                                                                                          </a-form-item>
-                                                                                                                        </a-col>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                      <template v-if="'TCPClient'==DLT645ConnectType">
-                                                                                                                        <div>
-                                                                                                                          <a-col span="12">
-                                                                                                                            <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
-                                                                                                                              <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
-                                                                                                                              </a-input>
-                                                                                                                            </a-form-item>
-                                                                                                                          </a-col>
-                                                                                                                          <a-col span="12">
-                                                                                                                            <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                                                                                                                              <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                                                                                                                              </a-input>
-                                                                                                                            </a-form-item>
-                                                                                                                          </a-col>
-                                                                                                                        </div>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                      <a-col span="12">
-                                                                                                                        <a-form-item :label="$t('device.packTime')">
-                                                                                                                          <a-input v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]" style="width: 100%">
-                                                                                                                          </a-input>
+                                                                                                                <template v-if="530==DeviceType">
+                                                                                                                  <a-col :span="12">
+                                                                                                                    <a-form-item :label="$t('comli.transport')">
+                                                                                                                      <a-select v-decorator="['COMLITransport',{initialValue:'serial'}]" @change="(event) => { editComliTransport=event; }">
+                                                                                                                        <a-select-option value="serial">
+                                                                                                                          {{ $t('comli.serial') }}</a-select-option>
+                                                                                                                          <a-select-option value="tcp">
+                                                                                                                            TCP</a-select-option>
+                                                                                                                          </a-select>
                                                                                                                         </a-form-item>
                                                                                                                       </a-col>
-                                                                                                                      <a-col span="12">
-                                                                                                                        <a-form-item :label="$t('dataModel.DLT645Model.ConnectAddress')">
-                                                                                                                          <a-input v-decorator="['ConnectAddress',{rules:[{required:true,message:$t('dataModel.DLT645Model.ConnectAddress'),whitespace:true}]}]">
-                                                                                                                          </a-input>
+                                                                                                                    </template>
+                                                                                                                    <template v-if="530==DeviceType">
+                                                                                                                      <a-col :span="12">
+                                                                                                                        <a-form-item :label="$t('comli.station')">
+                                                                                                                          <a-input-number style="width: 100%" :min="1" :max="247" v-decorator="['COMLIStation',{initialValue:1,rules:[{required:true}]}]">
+                                                                                                                          </a-input-number>
                                                                                                                         </a-form-item>
                                                                                                                       </a-col>
-                                                                                                                      <a-col span="12">
-                                                                                                                        <a-form-item :label="$t('dataModel.DLT645Model.OperatorCode')">
-                                                                                                                          <a-input v-decorator="['OperatorCode',{rules:[{required:true,message:$t('dataModel.DLT645Model.OperatorCode'),whitespace:true}]}]">
-                                                                                                                          </a-input>
-                                                                                                                        </a-form-item>
-                                                                                                                      </a-col>
-                                                                                                                      <a-col span="12">
-                                                                                                                        <a-form-item :label="$t('dataModel.DLT645Model.Password')">
-                                                                                                                          <a-input v-decorator="['Password',{rules:[{required:true,message:$t('dataModel.DLT645Model.Password'),whitespace:true}]}]">
-                                                                                                                          </a-input>
-                                                                                                                        </a-form-item>
-                                                                                                                      </a-col>
-                                                                                                                      <a-col span="12">
-                                                                                                                        <a-form-item :label="$t('dataModel.DLT645Model.BeforeCode')">
-                                                                                                                          <a-select v-decorator="['BeforeCode',{rules:[{required:true,message:$t('dataModel.DLT645Model.BeforeCode'),whitespace:true}]}]">
-                                                                                                                            <a-select-option value="1">
-                                                                                                                              {{ $t("dataModel.DLT645Model.Enable") }}</a-select-option>
-                                                                                                                              <a-select-option value="0">
-                                                                                                                                {{ $t("dataModel.DLT645Model.Disable") }}</a-select-option>
+                                                                                                                    </template>
+                                                                                                                    <template v-if="530==DeviceType">
+                                                                                                                      <a-col :span="12">
+                                                                                                                        <a-form-item :label="$t('comli.probeArea')">
+                                                                                                                          <a-select v-decorator="['COMLIProbeArea',{initialValue:0,rules:[{required:true}]}]">
+                                                                                                                            <a-select-option :value="0">
+                                                                                                                              {{ $t('comli.area0') }}</a-select-option>
+                                                                                                                              <a-select-option :value="1">
+                                                                                                                                {{ $t('comli.area1') }}</a-select-option>
                                                                                                                               </a-select>
                                                                                                                             </a-form-item>
                                                                                                                           </a-col>
-                                                                                                                        </div>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                      <template v-if="40==DeviceType">
-                                                                                                                        <div>
-                                                                                                                          <a-col span="12">
-                                                                                                                            <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
-                                                                                                                              <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
-                                                                                                                              </a-input>
-                                                                                                                            </a-form-item>
-                                                                                                                          </a-col>
-                                                                                                                          <a-col span="12">
-                                                                                                                            <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                                                                                                                              <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                                                                                                                              </a-input>
-                                                                                                                            </a-form-item>
-                                                                                                                          </a-col>
-                                                                                                                          <a-col span="12">
-                                                                                                                            <a-form-item :label="$t('dataModel.IEC104Model.DeviceAddress')">
-                                                                                                                              <a-input autocomplete="autocomplete" v-decorator="['DeviceAddress',{rules:[{required:true,message:$t('dataModel.IEC104Model.DeviceAddress'),whitespace:true}]}]">
-                                                                                                                              </a-input>
-                                                                                                                            </a-form-item>
-                                                                                                                          </a-col>
-                                                                                                                        </div>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                      <template v-if="350==DeviceType">
-                                                                                                                        <a-col span="12">
-                                                                                                                          <a-form-item :label="$t('device.IEC61850EndPoint')">
-                                                                                                                            <a-input v-decorator="['IEC61850EndPoint',{rules:[{required:true,message:$t('device.IEC61850EndPoint'),whitespace:true}]}]">
-                                                                                                                            </a-input>
-                                                                                                                          </a-form-item>
-                                                                                                                        </a-col>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                      <template v-if="350==DeviceType">
-                                                                                                                        <a-col span="12">
-                                                                                                                          <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                                                                                                                            <a-input autocomplete="autocomplete" v-decorator="['IEC61850Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                                                                                                                            </a-input>
-                                                                                                                          </a-form-item>
-                                                                                                                        </a-col>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                      <template v-if="470==DeviceType">
-                                                                                                                        <a-col span="12">
-                                                                                                                          <a-form-item :label="$t('device.HJ212DeviceSN')">
-                                                                                                                            <a-input v-decorator="['HJ212DeviceSN',{rules:[{required:true,message:$t('device.HJ212DeviceSN'),whitespace:true}]}]">
-                                                                                                                            </a-input>
-                                                                                                                          </a-form-item>
-                                                                                                                        </a-col>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                      <template v-if="470==DeviceType">
-                                                                                                                        <a-col span="12">
-                                                                                                                          <a-form-item :label="$t('device.HJ212PW')">
-                                                                                                                            <a-input autocomplete="autocomplete" v-decorator="['HJ212PW',{rules:[{required:true,message:$t('device.HJ212PW'),whitespace:true}]}]">
-                                                                                                                            </a-input>
-                                                                                                                          </a-form-item>
-                                                                                                                        </a-col>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                      <template v-if="531==DeviceType">
-                                                                                                                        <div>
-                                                                                                                          <a-col span="12">
-                                                                                                                            <a-form-item :label="$t('device.SL651StationCode')">
-                                                                                                                              <a-input placeholder="10位遥测站地址，留空则接收所有站码" v-decorator="['SL651StationCode',{initialValue:'0010100001',rules:[{required:false,message:$t('device.SL651StationCode'),whitespace:true}]}]">
-                                                                                                                              </a-input>
-                                                                                                                            </a-form-item>
-                                                                                                                          </a-col>
-                                                                                                                          <a-col span="12">
-                                                                                                                            <a-form-item :label="$t('device.SL651Password')">
-                                                                                                                              <a-input placeholder="4位HEX，留空则不校验" v-decorator="['SL651Password',{initialValue:'',rules:[{required:false,whitespace:true}]}]">
-                                                                                                                              </a-input>
-                                                                                                                            </a-form-item>
-                                                                                                                          </a-col>
-                                                                                                                          <a-col span="12">
-                                                                                                                            <a-form-item :label="$t('device.SL651CenterAddr')">
-                                                                                                                              <a-input-number min="1" max="255" placeholder="默认1" v-decorator="['SL651CenterAddr',{initialValue:1}]" style="width: 100%">
+                                                                                                                        </template>
+                                                                                                                        <template v-if="530==DeviceType">
+                                                                                                                          <a-col :span="12">
+                                                                                                                            <a-form-item :label="$t('comli.probeAddress')">
+                                                                                                                              <a-input-number style="width: 100%" :min="0" :max="1===editForm.getFieldValue('COMLIProbeArea')?3071:16383" v-decorator="['COMLIProbeAddress',{initialValue:0,rules:[{required:true}]}]">
                                                                                                                               </a-input-number>
                                                                                                                             </a-form-item>
                                                                                                                           </a-col>
-                                                                                                                        </div>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                      <template v-if="490==DeviceType">
-                                                                                                                        <div>
-                                                                                                                          <template v-if="'TCPServer'==CJT188ConnectType">
-                                                                                                                            <a-col span="12">
-                                                                                                                              <a-form-item>
-                                                                                                                                <span slot="label">
-                                                                                                                                  {{ " "+$t("device.RegisterPack")+"\xA0 "+$t("device.RegisterPackByte")+"\xA0 " }}
-                                                                                                                                  <span style="cursor: pointer" @click="(clickEvent9) => (copyFn(RegisterPackByte))">
-                                                                                                                                    {{ RegisterPackByte }}</span>
-                                                                                                                                  </span>
-                                                                                                                                  <a-input-number v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" style="width: 100%" @change="(changeEvent12) => (RegisterPack(changeEvent12,1))">
-                                                                                                                                  </a-input-number>
-                                                                                                                                </a-form-item>
-                                                                                                                              </a-col>
-                                                                                                                            </template>
-                                                                                                                            <template v-else>
-                                                                                                                            </template>
-                                                                                                                            <template v-if="'TCPClient'==CJT188ConnectType">
-                                                                                                                              <div>
-                                                                                                                                <a-col span="12">
-                                                                                                                                  <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
-                                                                                                                                    <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
-                                                                                                                                    </a-input>
-                                                                                                                                  </a-form-item>
-                                                                                                                                </a-col>
-                                                                                                                                <a-col span="12">
-                                                                                                                                  <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                                                                                                                                    <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                                                                                                                                    </a-input>
-                                                                                                                                  </a-form-item>
-                                                                                                                                </a-col>
-                                                                                                                              </div>
-                                                                                                                            </template>
-                                                                                                                            <template v-else>
-                                                                                                                            </template>
-                                                                                                                            <a-col span="12">
-                                                                                                                              <a-form-item :label="$t('dataModel.DLT645Model.ConnectAddress')">
-                                                                                                                                <a-input v-decorator="['ConnectAddress',{rules:[{required:true,message:$t('dataModel.DLT645Model.ConnectAddress'),whitespace:true}]}]">
-                                                                                                                                </a-input>
-                                                                                                                              </a-form-item>
-                                                                                                                            </a-col>
-                                                                                                                          </div>
                                                                                                                         </template>
-                                                                                                                        <template v-else>
+                                                                                                                        <template v-if="530==DeviceType&amp;&amp;'tcp'===editComliTransport">
+                                                                                                                          <a-col :span="12">
+                                                                                                                            <a-form-item :label="$t('comli.ip')">
+                                                                                                                              <a-input v-decorator="['COMLIIP',{rules:[{required:true,whitespace:true},{validator:validateCOMLIAddress}]}]">
+                                                                                                                              </a-input>
+                                                                                                                            </a-form-item>
+                                                                                                                          </a-col>
                                                                                                                         </template>
-                                                                                                                        <template v-if="500==DeviceType">
-                                                                                                                          <div>
-                                                                                                                            <a-col span="12">
-                                                                                                                              <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
-                                                                                                                                <a-input autocomplete="autocomplete" v-decorator="['BACnetIPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
-                                                                                                                                </a-input>
-                                                                                                                              </a-form-item>
-                                                                                                                            </a-col>
-                                                                                                                            <a-col span="12">
-                                                                                                                              <a-form-item :label="$t('dataModel.modbusModel.Port')">
-                                                                                                                                <a-input autocomplete="autocomplete" v-decorator="['BACnetPort',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
-                                                                                                                                </a-input>
-                                                                                                                              </a-form-item>
-                                                                                                                            </a-col>
-                                                                                                                          </div>
+                                                                                                                        <template v-if="530==DeviceType&amp;&amp;'tcp'===editComliTransport">
+                                                                                                                          <a-col :span="12">
+                                                                                                                            <a-form-item :label="$t('comli.port')">
+                                                                                                                              <a-input-number style="width: 100%" :min="1" :max="65535" v-decorator="['COMLIPort',{initialValue:5000,rules:[{required:true}]}]">
+                                                                                                                              </a-input-number>
+                                                                                                                            </a-form-item>
+                                                                                                                          </a-col>
                                                                                                                         </template>
-                                                                                                                        <template v-else>
+                                                                                                                        <template v-if="530==DeviceType&amp;&amp;'serial'===editComliTransport">
+                                                                                                                          <a-col :span="12">
+                                                                                                                            <a-form-item :label="$t('comli.serialPort')">
+                                                                                                                              <a-input v-decorator="['COMLISerialPort',{rules:[{required:true,whitespace:true}]}]">
+                                                                                                                              </a-input>
+                                                                                                                            </a-form-item>
+                                                                                                                          </a-col>
                                                                                                                         </template>
-                                                                                                                        <template v-if="540==DeviceType">
-                                                                                                                          <div>
-                                                                                                                            <a-col span="12">
-                                                                                                                              <a-form-item :label="$t('SystemParams.GB28181Server.DeviceID')">
-                                                                                                                                <a-input disabled="" v-decorator="['GBDeviceId']">
-                                                                                                                                </a-input>
-                                                                                                                              </a-form-item>
-                                                                                                                            </a-col>
-                                                                                                                            <a-col span="12">
-                                                                                                                              <a-form-item :label="$t('SystemParams.GB28181Server.ChannelStream')">
-                                                                                                                                <a-input disabled="" v-decorator="['GBChannelId']">
-                                                                                                                                </a-input>
-                                                                                                                              </a-form-item>
-                                                                                                                            </a-col>
-                                                                                                                          </div>
-                                                                                                                        </template>
-                                                                                                                        <template v-else>
-                                                                                                                        </template>
-                                                                                                                        <template v-if="20!=DeviceType">
-                                                                                                                          <div>
-                                                                                                                            <template v-if="25!=DeviceType">
-                                                                                                                              <a-col span="12">
-                                                                                                                                <a-form-item :label="$t('dataModel.TimeOut')">
-                                                                                                                                  <a-input v-decorator="['timeout',{rules:[{required:true,message:$t('dataModel.TimeOut'),whitespace:true}]}]">
-                                                                                                                                  </a-input>
-                                                                                                                                </a-form-item>
-                                                                                                                              </a-col>
-                                                                                                                            </template>
-                                                                                                                            <template v-else>
-                                                                                                                            </template>
-                                                                                                                            <a-col span="12">
-                                                                                                                              <a-form-item :label="$t('dataModel.FailedTimes')">
-                                                                                                                                <a-input v-decorator="['failedTimes',{rules:[{required:true,message:$t('dataModel.FailedTimes'),whitespace:true}]}]">
-                                                                                                                                </a-input>
-                                                                                                                              </a-form-item>
-                                                                                                                            </a-col>
-                                                                                                                            <a-col span="12">
-                                                                                                                              <template v-if="5!=DeviceType">
-                                                                                                                                <a-form-item :label="$t('dataModel.Interval')">
-                                                                                                                                  <a-input v-decorator="['interval',{rules:[{required:true,message:$t('dataModel.Interval'),whitespace:true}]}]">
-                                                                                                                                  </a-input>
-                                                                                                                                </a-form-item>
-                                                                                                                              </template>
-                                                                                                                              <template v-else>
-                                                                                                                              </template>
-                                                                                                                            </a-col>
-                                                                                                                          </div>
-                                                                                                                        </template>
-                                                                                                                        <template v-else>
-                                                                                                                        </template>
-                                                                                                                        <a-col span="12">
-                                                                                                                          <a-form-item :label="$t('dataModel.offlineClear')">
-                                                                                                                            <a-select v-decorator="['offlineClear',{rules:[{required:true,message:$t('dataModel.offlineClear')}],initialValue:'2'}]">
-                                                                                                                              <a-select-option value="1">
-                                                                                                                                {{ " "+$t("dataModel.offlineClearIs")+" " }}</a-select-option>
-                                                                                                                                <a-select-option value="2">
-                                                                                                                                  {{ " "+$t("dataModel.offlineClearNo")+" " }}</a-select-option>
+                                                                                                                        <template v-if="530==DeviceType&amp;&amp;'serial'===editComliTransport">
+                                                                                                                          <a-col :span="12">
+                                                                                                                            <a-form-item :label="$t('comli.baudRate')">
+                                                                                                                              <a-select v-decorator="['COMLIBaudRate',{initialValue:9600}]">
+                                                                                                                                <template v-for="item in [1200,2400,4800,9600,19200,38400,57600,115200]">
+                                                                                                                                  <a-select-option :value="item" :key="item">
+                                                                                                                                    {{ item }}</a-select-option>
+                                                                                                                                  </template>
                                                                                                                                 </a-select>
                                                                                                                               </a-form-item>
                                                                                                                             </a-col>
-                                                                                                                            <a-col span="12">
-                                                                                                                              <a-form-item :label="$t('dataModel.offlineClearDefault')">
-                                                                                                                                <a-input v-decorator="['offlineDefaultValue',{initialValue:'0',rules:[{required:true,message:$t('dataModel.offlineClearDefault'),whitespace:true}]}]">
-                                                                                                                                </a-input>
-                                                                                                                              </a-form-item>
-                                                                                                                            </a-col>
-                                                                                                                            <a-col span="12">
-                                                                                                                              <a-form-item :label="$t('dataModel.longitude')">
-                                                                                                                                <a-input v-model="longitude" @dblclick="(dblclickEvent3) => { mapVisible=true; }">
-                                                                                                                                </a-input>
-                                                                                                                              </a-form-item>
-                                                                                                                            </a-col>
-                                                                                                                            <a-col span="12">
-                                                                                                                              <a-form-item :label="$t('dataModel.latitude')">
-                                                                                                                                <a-input v-model="latitude" @dblclick="(dblclickEvent4) => { mapVisible=true; }">
-                                                                                                                                </a-input>
-                                                                                                                              </a-form-item>
-                                                                                                                            </a-col>
-                                                                                                                          </a-row>
-                                                                                                                        </div>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                        <template v-if="0==editType">
-                                                                                                                          <div v-auth="`edit`">
-                                                                                                                            <a-row gutter="16">
-                                                                                                                              <a-col span="12">
-                                                                                                                                <a-form-item :label="$t('monitor.ZoneName')">
-                                                                                                                                  <a-input v-decorator="['name',{rules:[{required:true,message:$t('monitor.ZoneName')}]}]">
-                                                                                                                                  </a-input>
-                                                                                                                                </a-form-item>
-                                                                                                                              </a-col>
-                                                                                                                              <a-col span="12">
-                                                                                                                                <a-form-item :label="$t('device.deviceConfigurationModelName')">
-                                                                                                                                  <a-select :disabled="edit" allowClear="" v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]">
-                                                                                                                                  </a-select>
-                                                                                                                                </a-form-item>
-                                                                                                                              </a-col>
-                                                                                                                              <a-col span="12">
-                                                                                                                                <a-form-item :label="$t('device.deviceConfigurationPageName')">
-                                                                                                                                  <a-select :disabled="edit" allowClear="" v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
-                                                                                                                                  </a-select>
-                                                                                                                                </a-form-item>
-                                                                                                                              </a-col>
-                                                                                                                            </a-row>
-                                                                                                                          </div>
-                                                                                                                        </template>
-                                                                                                                        <template v-else>
-                                                                                                                        </template>
-                                                                                                                      </template>
-                                                                                                                      <a-row gutter="16" v-auth="`edit`">
-                                                                                                                        <a-col span="24">
-                                                                                                                          <a-form-item :label="$t('device.deviceDec')">
-                                                                                                                            <a-textarea rows="4" v-decorator="['description',{rules:[{required:false,message:$t('device.deviceDec')}]}]">
-                                                                                                                            </a-textarea>
-                                                                                                                          </a-form-item>
-                                                                                                                        </a-col>
-                                                                                                                      </a-row>
-                                                                                                                      <a-form-item :wrapperCol="{span:10,offset:7}" style="margin-top: 24px">
-                                                                                                                        <a-button type="primary" htmlType="submit" v-auth="`edit`" @click="editDeviceOrZone">
-                                                                                                                          {{ $t("dataModel.edit") }}</a-button>
-                                                                                                                          <template v-if="!editIsDevice||25!=DeviceType&&520!=DeviceType&&530!=DeviceType">
                                                                                                                           </template>
-                                                                                                                          <template v-else>
-                                                                                                                            <a-button icon="api" :loading="isTesting" v-auth="`edit`" style="margin-left: 8px" @click="(clickEvent10) => (testProtocolConnection(true))">
-                                                                                                                              {{ " "+$t("device.TestConnect")+" " }}</a-button>
-                                                                                                                            </template>
-                                                                                                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth="`delete`" @confirm="(confirmEvent) => (deleteRecord(editUuid,1))">
-                                                                                                                              <a-button type="danger" style="margin-left: 8px">
-                                                                                                                                {{ $t("dataModel.delete") }}</a-button>
-                                                                                                                              </a-popconfirm>
-                                                                                                                              <a-button style="margin-left: 8px" @click="(clickEvent11) => (backZoneList())">
-                                                                                                                                {{ $t("dataModel.back") }}</a-button>
+                                                                                                                          <template v-if="530==DeviceType&amp;&amp;'serial'===editComliTransport">
+                                                                                                                            <a-col :span="8">
+                                                                                                                              <a-form-item :label="$t('comli.dataBits')">
+                                                                                                                                <a-input-number style="width: 100%" :min="8" :max="8" disabled="" v-decorator="['COMLIDataBits',{initialValue:8}]">
+                                                                                                                                </a-input-number>
                                                                                                                               </a-form-item>
-                                                                                                                            </a-form>
-                                                                                                                          </div>
-                                                                                                                        </template>
-                                                                                                                        <template v-else>
-                                                                                                                        </template>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                        <a-table :loading="false" rowKey="no" :row-selection="rowSelection" :pagination="pagination" :columns="columns" :data-source="tableDataSource">
-                                                                                                                          <template v-for="(vforEvent3, vforEvent4) in columns">
-                                                                                                                            <template>
-                                                                                                                              <span :key="vforEvent4">
-                                                                                                                                {{ $t(vforEvent3.slotName) }}</span>
-                                                                                                                              </template>
-                                                                                                                            </template>
-                                                                                                                            <template #nodeType="slotScope">
-                                                                                                                              <span>
-                                                                                                                                <template v-if="0==slotScope.text">
-                                                                                                                                  <div style="color: #FFCC00">
-                                                                                                                                    {{ " "+$t("monitor.ZoneType")+" " }}</div>
-                                                                                                                                  </template>
-                                                                                                                                  <template v-else>
-                                                                                                                                    <template v-if="1==slotScope.text">
-                                                                                                                                      <div style="color: #990000">
-                                                                                                                                        {{ " "+$t("monitor.DeivceType")+" " }}</div>
-                                                                                                                                      </template>
-                                                                                                                                      <template v-else>
-                                                                                                                                      </template>
-                                                                                                                                    </template>
-                                                                                                                                  </span>
+                                                                                                                            </a-col>
+                                                                                                                          </template>
+                                                                                                                          <template v-if="530==DeviceType&amp;&amp;'serial'===editComliTransport">
+                                                                                                                            <a-col :span="8">
+                                                                                                                              <a-form-item :label="$t('comli.parity')">
+                                                                                                                                <a-select v-decorator="['COMLIParity',{initialValue:'odd'}]">
+                                                                                                                                  <a-select-option value="none">
+                                                                                                                                    None</a-select-option>
+                                                                                                                                    <a-select-option value="odd">
+                                                                                                                                      Odd</a-select-option>
+                                                                                                                                      <a-select-option value="even">
+                                                                                                                                        Even</a-select-option>
+                                                                                                                                      </a-select>
+                                                                                                                                    </a-form-item>
+                                                                                                                                  </a-col>
                                                                                                                                 </template>
-                                                                                                                                <template #deviceType="slotScope">
-                                                                                                                                  <span>
-                                                                                                                                    <template v-if="1==slotData.nodeType">
-                                                                                                                                      <div>
-                                                                                                                                      </div>
-                                                                                                                                    </template>
-                                                                                                                                    <template v-else>
-                                                                                                                                      <div>
-                                                                                                                                        -</div>
+                                                                                                                                <template v-if="530==DeviceType&amp;&amp;'serial'===editComliTransport">
+                                                                                                                                  <a-col :span="8">
+                                                                                                                                    <a-form-item :label="$t('comli.stopBits')">
+                                                                                                                                      <a-select v-decorator="['COMLIStopBits',{initialValue:'1'}]">
+                                                                                                                                        <a-select-option value="1">
+                                                                                                                                          1</a-select-option>
+                                                                                                                                          <a-select-option value="1.5">
+                                                                                                                                            1.5</a-select-option>
+                                                                                                                                            <a-select-option value="2">
+                                                                                                                                              2</a-select-option>
+                                                                                                                                            </a-select>
+                                                                                                                                          </a-form-item>
+                                                                                                                                        </a-col>
                                                                                                                                       </template>
-                                                                                                                                    </span>
-                                                                                                                                  </template>
-                                                                                                                                  <template #Status="slotScope">
-                                                                                                                                    <span>
-                                                                                                                                      <template v-if="1==slotData.nodeType">
-                                                                                                                                        <div style="color: grey">
-                                                                                                                                          <template v-if="0==slotScope.text">
-                                                                                                                                            <div style="color: grey">
-                                                                                                                                              {{ " "+$t("monitor.Offline")+" " }}</div>
+                                                                                                                                      <template v-if="530==DeviceType">
+                                                                                                                                        <a-col :span="12">
+                                                                                                                                          <a-form-item :label="$t('comli.timeout')">
+                                                                                                                                            <a-input-number style="width: 100%" :min="100" :max="60000" v-decorator="['COMLITimeout',{initialValue:1000,rules:[{required:true}]}]">
+                                                                                                                                            </a-input-number>
+                                                                                                                                          </a-form-item>
+                                                                                                                                        </a-col>
+                                                                                                                                      </template>
+                                                                                                                                      <template v-if="530==DeviceType">
+                                                                                                                                        <a-col :span="12">
+                                                                                                                                          <a-form-item :label="$t('comli.retry')">
+                                                                                                                                            <a-input-number style="width: 100%" :min="0" :max="10" v-decorator="['COMLIRetry',{initialValue:2,rules:[{required:true}]}]">
+                                                                                                                                            </a-input-number>
+                                                                                                                                          </a-form-item>
+                                                                                                                                        </a-col>
+                                                                                                                                      </template>
+                                                                                                                                      <template v-if="530==DeviceType">
+                                                                                                                                        <a-col :span="12">
+                                                                                                                                          <a-form-item :label="$t('comli.commandInterval')">
+                                                                                                                                            <a-input-number style="width: 100%" :min="0" :max="60000" v-decorator="['COMLICommandInterval',{initialValue:0,rules:[{required:true}]}]">
+                                                                                                                                            </a-input-number>
+                                                                                                                                          </a-form-item>
+                                                                                                                                        </a-col>
+                                                                                                                                      </template>
+                                                                                                                                      <template v-if="20==DeviceType">
+                                                                                                                                        <div>
+                                                                                                                                          <a-col :span="12">
+                                                                                                                                            <a-form-item :label="$t('dataModel.SimS7Model.ClientID')">
+                                                                                                                                              <a-input v-decorator="['ClientID',{rules:[{required:true,message:$t('dataModel.SimS7Model.ClientID'),whitespace:true}]}]">
+                                                                                                                                              </a-input>
+                                                                                                                                            </a-form-item>
+                                                                                                                                          </a-col>
+                                                                                                                                        </div>
+                                                                                                                                      </template>
+                                                                                                                                      <template v-if="30==DeviceType">
+                                                                                                                                        <div>
+                                                                                                                                          <template v-if="'TCPServer'==DLT645ConnectType">
+                                                                                                                                            <a-col :span="12">
+                                                                                                                                              <a-form-item>
+                                                                                                                                                <span slot="label">
+                                                                                                                                                  {{ $t('device.RegisterPack') }}  {{ $t('device.RegisterPackByte') }}
+                                                                                                                                                  <span style="cursor: pointer" @click="copyFn(RegisterPackByte)">
+                                                                                                                                                    {{ RegisterPackByte }}</span>
+                                                                                                                                                  </span>
+                                                                                                                                                  <a-input-number style="width: 100%" v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" @change="(event) => { return RegisterPack(event,1); }">
+                                                                                                                                                  </a-input-number>
+                                                                                                                                                </a-form-item>
+                                                                                                                                              </a-col>
                                                                                                                                             </template>
-                                                                                                                                            <template v-else>
-                                                                                                                                              <template v-if="1==slotScope.text">
-                                                                                                                                                <div style="color: green">
-                                                                                                                                                  {{ " "+$t("monitor.Online")+" " }}</div>
-                                                                                                                                                </template>
-                                                                                                                                                <template v-else>
-                                                                                                                                                  <template v-if="2==slotScope.text">
-                                                                                                                                                    <div style="color: #e60927">
-                                                                                                                                                      {{ " "+$t("monitor.NonActivated")+" " }}</div>
-                                                                                                                                                    </template>
-                                                                                                                                                    <template v-else>
-                                                                                                                                                      <template v-if="3==slotScope.text">
-                                                                                                                                                        <div style="color: #e60927">
-                                                                                                                                                          {{ " "+$t("monitor.deviceStop")+" " }}</div>
-                                                                                                                                                        </template>
-                                                                                                                                                        <template v-else>
-                                                                                                                                                        </template>
-                                                                                                                                                      </template>
-                                                                                                                                                    </template>
+                                                                                                                                            <template v-if="'TCPClient'==DLT645ConnectType">
+                                                                                                                                              <div>
+                                                                                                                                                <a-col :span="12">
+                                                                                                                                                  <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
+                                                                                                                                                    <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
+                                                                                                                                                    </a-input>
+                                                                                                                                                  </a-form-item>
+                                                                                                                                                </a-col>
+                                                                                                                                                <a-col :span="12">
+                                                                                                                                                  <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                                                                                                                                    <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                                                                                                                                    </a-input>
+                                                                                                                                                  </a-form-item>
+                                                                                                                                                </a-col>
+                                                                                                                                              </div>
+                                                                                                                                            </template>
+                                                                                                                                            <a-col :span="12">
+                                                                                                                                              <a-form-item :label="$t('device.packTime')">
+                                                                                                                                                <a-input style="width: 100%" v-decorator="['packTime',{rules:[{required:true,message:$t('device.packTime')}]}]">
+                                                                                                                                                </a-input>
+                                                                                                                                              </a-form-item>
+                                                                                                                                            </a-col>
+                                                                                                                                            <a-col :span="12">
+                                                                                                                                              <a-form-item :label="$t('dataModel.DLT645Model.ConnectAddress')">
+                                                                                                                                                <a-input v-decorator="['ConnectAddress',{rules:[{required:true,message:$t('dataModel.DLT645Model.ConnectAddress'),whitespace:true}]}]">
+                                                                                                                                                </a-input>
+                                                                                                                                              </a-form-item>
+                                                                                                                                            </a-col>
+                                                                                                                                            <a-col :span="12">
+                                                                                                                                              <a-form-item :label="$t('dataModel.DLT645Model.OperatorCode')">
+                                                                                                                                                <a-input v-decorator="['OperatorCode',{rules:[{required:true,message:$t('dataModel.DLT645Model.OperatorCode'),whitespace:true}]}]">
+                                                                                                                                                </a-input>
+                                                                                                                                              </a-form-item>
+                                                                                                                                            </a-col>
+                                                                                                                                            <a-col :span="12">
+                                                                                                                                              <a-form-item :label="$t('dataModel.DLT645Model.Password')">
+                                                                                                                                                <a-input v-decorator="['Password',{rules:[{required:true,message:$t('dataModel.DLT645Model.Password'),whitespace:true}]}]">
+                                                                                                                                                </a-input>
+                                                                                                                                              </a-form-item>
+                                                                                                                                            </a-col>
+                                                                                                                                            <a-col :span="12">
+                                                                                                                                              <a-form-item :label="$t('dataModel.DLT645Model.BeforeCode')">
+                                                                                                                                                <a-select v-decorator="['BeforeCode',{rules:[{required:true,message:$t('dataModel.DLT645Model.BeforeCode'),whitespace:true}]}]">
+                                                                                                                                                  <a-select-option value="1">
+                                                                                                                                                    {{ $t('dataModel.DLT645Model.Enable') }}</a-select-option>
+                                                                                                                                                    <a-select-option value="0">
+                                                                                                                                                      {{ $t('dataModel.DLT645Model.Disable') }}</a-select-option>
+                                                                                                                                                    </a-select>
+                                                                                                                                                  </a-form-item>
+                                                                                                                                                </a-col>
+                                                                                                                                              </div>
+                                                                                                                                            </template>
+                                                                                                                                            <template v-if="40==DeviceType">
+                                                                                                                                              <div>
+                                                                                                                                                <a-col :span="12">
+                                                                                                                                                  <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
+                                                                                                                                                    <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
+                                                                                                                                                    </a-input>
+                                                                                                                                                  </a-form-item>
+                                                                                                                                                </a-col>
+                                                                                                                                                <a-col :span="12">
+                                                                                                                                                  <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                                                                                                                                    <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                                                                                                                                    </a-input>
+                                                                                                                                                  </a-form-item>
+                                                                                                                                                </a-col>
+                                                                                                                                                <a-col :span="12">
+                                                                                                                                                  <a-form-item :label="$t('dataModel.IEC104Model.DeviceAddress')">
+                                                                                                                                                    <a-input autocomplete="autocomplete" v-decorator="['DeviceAddress',{rules:[{required:true,message:$t('dataModel.IEC104Model.DeviceAddress'),whitespace:true}]}]">
+                                                                                                                                                    </a-input>
+                                                                                                                                                  </a-form-item>
+                                                                                                                                                </a-col>
+                                                                                                                                              </div>
+                                                                                                                                            </template>
+                                                                                                                                            <template v-if="350==DeviceType">
+                                                                                                                                              <a-col :span="12">
+                                                                                                                                                <a-form-item :label="$t('device.IEC61850EndPoint')">
+                                                                                                                                                  <a-input v-decorator="['IEC61850EndPoint',{rules:[{required:true,message:$t('device.IEC61850EndPoint'),whitespace:true}]}]">
+                                                                                                                                                  </a-input>
+                                                                                                                                                </a-form-item>
+                                                                                                                                              </a-col>
+                                                                                                                                            </template>
+                                                                                                                                            <template v-if="350==DeviceType">
+                                                                                                                                              <a-col :span="12">
+                                                                                                                                                <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                                                                                                                                  <a-input autocomplete="autocomplete" v-decorator="['IEC61850Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                                                                                                                                  </a-input>
+                                                                                                                                                </a-form-item>
+                                                                                                                                              </a-col>
+                                                                                                                                            </template>
+                                                                                                                                            <template v-if="470==DeviceType">
+                                                                                                                                              <a-col :span="12">
+                                                                                                                                                <a-form-item :label="$t('device.HJ212DeviceSN')">
+                                                                                                                                                  <a-input v-decorator="['HJ212DeviceSN',{rules:[{required:true,message:$t('device.HJ212DeviceSN'),whitespace:true}]}]">
+                                                                                                                                                  </a-input>
+                                                                                                                                                </a-form-item>
+                                                                                                                                              </a-col>
+                                                                                                                                            </template>
+                                                                                                                                            <template v-if="470==DeviceType">
+                                                                                                                                              <a-col :span="12">
+                                                                                                                                                <a-form-item :label="$t('device.HJ212PW')">
+                                                                                                                                                  <a-input autocomplete="autocomplete" v-decorator="['HJ212PW',{rules:[{required:true,message:$t('device.HJ212PW'),whitespace:true}]}]">
+                                                                                                                                                  </a-input>
+                                                                                                                                                </a-form-item>
+                                                                                                                                              </a-col>
+                                                                                                                                            </template>
+                                                                                                                                            <template v-if="531==DeviceType">
+                                                                                                                                              <div>
+                                                                                                                                                <a-col :span="12">
+                                                                                                                                                  <a-form-item :label="$t('device.SL651StationCode')">
+                                                                                                                                                    <a-input placeholder="10位遥测站地址，留空则接收所有站码" v-decorator="['SL651StationCode',{initialValue:'0010100001',rules:[{required:false,message:$t('device.SL651StationCode'),whitespace:true}]}]">
+                                                                                                                                                    </a-input>
+                                                                                                                                                  </a-form-item>
+                                                                                                                                                </a-col>
+                                                                                                                                                <a-col :span="12">
+                                                                                                                                                  <a-form-item :label="$t('device.SL651Password')">
+                                                                                                                                                    <a-input placeholder="4位HEX，留空则不校验" v-decorator="['SL651Password',{initialValue:'',rules:[{required:false,whitespace:true}]}]">
+                                                                                                                                                    </a-input>
+                                                                                                                                                  </a-form-item>
+                                                                                                                                                </a-col>
+                                                                                                                                                <a-col :span="12">
+                                                                                                                                                  <a-form-item :label="$t('device.SL651CenterAddr')">
+                                                                                                                                                    <a-input-number style="width: 100%" :min="1" :max="255" placeholder="默认1" v-decorator="['SL651CenterAddr',{initialValue:1}]">
+                                                                                                                                                    </a-input-number>
+                                                                                                                                                  </a-form-item>
+                                                                                                                                                </a-col>
+                                                                                                                                              </div>
+                                                                                                                                            </template>
+                                                                                                                                            <template v-if="490==DeviceType">
+                                                                                                                                              <div>
+                                                                                                                                                <template v-if="'TCPServer'==CJT188ConnectType">
+                                                                                                                                                  <a-col :span="12">
+                                                                                                                                                    <a-form-item>
+                                                                                                                                                      <span slot="label">
+                                                                                                                                                        {{ $t('device.RegisterPack') }}  {{ $t('device.RegisterPackByte') }}
+                                                                                                                                                        <span style="cursor: pointer" @click="copyFn(RegisterPackByte)">
+                                                                                                                                                          {{ RegisterPackByte }}</span>
+                                                                                                                                                        </span>
+                                                                                                                                                        <a-input-number style="width: 100%" v-decorator="['RegisterPack',{rules:[{required:true,message:$t('device.RegisterPack')}]}]" @change="(event) => { return RegisterPack(event,1); }">
+                                                                                                                                                        </a-input-number>
+                                                                                                                                                      </a-form-item>
+                                                                                                                                                    </a-col>
                                                                                                                                                   </template>
+                                                                                                                                                  <template v-if="'TCPClient'==CJT188ConnectType">
+                                                                                                                                                    <div>
+                                                                                                                                                      <a-col :span="12">
+                                                                                                                                                        <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
+                                                                                                                                                          <a-input autocomplete="autocomplete" v-decorator="['IPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
+                                                                                                                                                          </a-input>
+                                                                                                                                                        </a-form-item>
+                                                                                                                                                      </a-col>
+                                                                                                                                                      <a-col :span="12">
+                                                                                                                                                        <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                                                                                                                                          <a-input autocomplete="autocomplete" v-decorator="['Port',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                                                                                                                                          </a-input>
+                                                                                                                                                        </a-form-item>
+                                                                                                                                                      </a-col>
+                                                                                                                                                    </div>
+                                                                                                                                                  </template>
+                                                                                                                                                  <a-col :span="12">
+                                                                                                                                                    <a-form-item :label="$t('dataModel.DLT645Model.ConnectAddress')">
+                                                                                                                                                      <a-input v-decorator="['ConnectAddress',{rules:[{required:true,message:$t('dataModel.DLT645Model.ConnectAddress'),whitespace:true}]}]">
+                                                                                                                                                      </a-input>
+                                                                                                                                                    </a-form-item>
+                                                                                                                                                  </a-col>
                                                                                                                                                 </div>
                                                                                                                                               </template>
-                                                                                                                                              <template v-else>
+                                                                                                                                              <template v-if="500==DeviceType">
                                                                                                                                                 <div>
-                                                                                                                                                  -</div>
-                                                                                                                                                </template>
-                                                                                                                                              </span>
-                                                                                                                                            </template>
-                                                                                                                                            <template #action="slotScope">
-                                                                                                                                              <div>
-                                                                                                                                                <a type="link" v-auth="`edit`" style="cursor: pointer; color: #13C2C2" @click="(clickEvent12) => (goToEdit(slotData.extra))">
-                                                                                                                                                  <a-icon type="edit">
-                                                                                                                                                  </a-icon>
-                                                                                                                                                  <span style="margin-left: 2px">
-                                                                                                                                                    {{ $t("monitor.nodeEdit") }}</span>
-                                                                                                                                                  </a>
-                                                                                                                                                  <a-divider type="vertical">
-                                                                                                                                                  </a-divider>
-                                                                                                                                                  <template v-if="1==slotData.nodeType">
-                                                                                                                                                    <a type="link" v-auth="`edit`" style="cursor: pointer; color: #13C2C2" @click="(clickEvent13) => (goToCopy(slotData.extra))">
-                                                                                                                                                      <a-icon type="copy">
-                                                                                                                                                      </a-icon>
-                                                                                                                                                      <span style="margin-left: 2px">
-                                                                                                                                                        {{ $t("monitor.nodeCopy")+" " }}</span>
-                                                                                                                                                      </a>
-                                                                                                                                                    </template>
-                                                                                                                                                    <template v-else>
-                                                                                                                                                    </template>
-                                                                                                                                                    <template v-if="1==slotData.nodeType||0!=slotData.extra.pid">
-                                                                                                                                                      <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth="`delete`" @confirm="(confirmEvent2) => (deleteRecord(slotData.key,slotData.nodeType))">
-                                                                                                                                                        <a-divider type="vertical">
-                                                                                                                                                        </a-divider>
-                                                                                                                                                        <a-icon slot="icon" type="question-circle-o" style="color: red">
-                                                                                                                                                        </a-icon>
-                                                                                                                                                        <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
-                                                                                                                                                        </a-icon>
-                                                                                                                                                        <a style="color: #eb2f96">
-                                                                                                                                                          {{ $t("dataModel.delete") }}</a>
-                                                                                                                                                          <a-divider type="vertical">
-                                                                                                                                                          </a-divider>
-                                                                                                                                                        </a-popconfirm>
-                                                                                                                                                      </template>
-                                                                                                                                                      <template v-else>
-                                                                                                                                                      </template>
-                                                                                                                                                      <template v-if="slotData.IsEnable&&1==slotData.nodeType&&480!=slotData.deviceType">
-                                                                                                                                                        <a-popconfirm :title="$t('monitor.StopDeviceTips')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" v-auth="`edit`" @confirm="(confirmEvent3) => (SetDeviceEnable(false,slotData.extra.uuid,slotData.deviceType,slotData.nodeName))">
-                                                                                                                                                          <a type="link" style="cursor: pointer; color: #d73165">
-                                                                                                                                                            <a-icon type="stop">
-                                                                                                                                                            </a-icon>
-                                                                                                                                                            <span style="margin-left: 2px">
-                                                                                                                                                              {{ $t("monitor.NodeStop") }}</span>
-                                                                                                                                                            </a>
-                                                                                                                                                          </a-popconfirm>
-                                                                                                                                                        </template>
-                                                                                                                                                        <template v-else>
-                                                                                                                                                        </template>
-                                                                                                                                                        <template v-if="slotData.IsEnable||1!=slotData.nodeType||480==slotData.deviceType">
-                                                                                                                                                        </template>
-                                                                                                                                                        <template v-else>
-                                                                                                                                                          <a type="link" v-auth="`edit`" style="cursor: pointer; color: #F4A460" @click="(clickEvent14) => (SetDeviceEnable(true,slotData.extra.uuid,slotData.deviceType,slotData.nodeName))">
-                                                                                                                                                            <a-icon type="caret-right">
-                                                                                                                                                            </a-icon>
-                                                                                                                                                            <span style="margin-left: 2px">
-                                                                                                                                                              {{ $t("monitor.NodeStart") }}</span>
-                                                                                                                                                            </a>
-                                                                                                                                                          </template>
-                                                                                                                                                        </div>
-                                                                                                                                                      </template>
-                                                                                                                                                    </a-table>
-                                                                                                                                                  </template>
-                                                                                                                                                </a-card>
-                                                                                                                                              </a-layout-content>
-                                                                                                                                            </a-layout>
-                                                                                                                                          </a-layout>
-                                                                                                                                          <a-modal :title="$t('status.tooltipPickCoordinates')" footer="" zIndex="999999" v-model="mapVisible" v-drag-modal="">
-                                                                                                                                            <baidu-map id="allmap" :ak="baiduAk" :scroll-wheel-zoom="true" style="display: flex; flex-direction: column-reverse" @ready="mapReady" @click="getLocation">
-                                                                                                                                              <div style="display: flex; justify-content: center; margin: 15px">
-                                                                                                                                                <bm-auto-complete :sugStyle="{zIndex:999999}" v-model="searchJingwei">
-                                                                                                                                                  <a-input :placeholder="$t('status.placeholderInputAddress')" v-model="searchJingwei" style="width: 300px; margin-right: 15px">
-                                                                                                                                                  </a-input>
-                                                                                                                                                </bm-auto-complete>
-                                                                                                                                                <a-button type="primary" @click="getBaiduMapPoint">
-                                                                                                                                                  {{ $t("status.search") }}</a-button>
-                                                                                                                                                </div>
-                                                                                                                                                <bm-map-type :map-types="['BMAP_NORMAL_MAP','BMAP_HYBRID_MAP']" anchor="BMAP_ANCHOR_TOP_LEFT">
-                                                                                                                                                </bm-map-type>
-                                                                                                                                                <template v-if="infoWindowShow">
-                                                                                                                                                  <bm-marker :position="{lng:longitude,lat:latitude}">
-                                                                                                                                                    <bm-label content="" :labelStyle="{color:'red',fontSize:'24px'}" :offset="{width:-35,height:30}">
-                                                                                                                                                    </bm-label>
-                                                                                                                                                  </bm-marker>
-                                                                                                                                                </template>
-                                                                                                                                                <template v-else>
-                                                                                                                                                </template>
-                                                                                                                                                <bm-info-window :position="{lng:longitude,lat:latitude}" :show="infoWindowShow" @clickclose="infoWindowClose">
-                                                                                                                                                  <p>
-                                                                                                                                                    {{ $t("dataModel.latitude")+":"+latitude }}</p>
-                                                                                                                                                    <p>
-                                                                                                                                                      {{ $t("dataModel.longitude")+":"+longitude }}</p>
-                                                                                                                                                    </bm-info-window>
-                                                                                                                                                  </baidu-map>
-                                                                                                                                                </a-modal>
-                                                                                                                                                <a-modal :title="$t('monitor.nodeCopyTitle')" :visible="CopyVisible" @ok="CopyHandleOk" @cancel="(cancelEvent) => { CopyVisible=false; }">
-                                                                                                                                                  <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:12}">
-                                                                                                                                                    <a-form-item :label="$t('monitor.nodeCopyNumber')">
-                                                                                                                                                      <a-input-number min="1" max="100" v-model="CopyNumber" style="width: 100%">
-                                                                                                                                                      </a-input-number>
+                                                                                                                                                  <a-col :span="12">
+                                                                                                                                                    <a-form-item :label="$t('dataModel.modbusModel.IpAddress')">
+                                                                                                                                                      <a-input autocomplete="autocomplete" v-decorator="['BACnetIPAddress',{rules:[{required:true,message:$t('dataModel.modbusModel.IpAddress'),whitespace:true}]}]">
+                                                                                                                                                      </a-input>
                                                                                                                                                     </a-form-item>
-                                                                                                                                                    <a-form-item :label="$t('monitor.nodeCopyType')">
-                                                                                                                                                      <a-select :disabled="true" v-model="CopyDeviceType">
+                                                                                                                                                  </a-col>
+                                                                                                                                                  <a-col :span="12">
+                                                                                                                                                    <a-form-item :label="$t('dataModel.modbusModel.Port')">
+                                                                                                                                                      <a-input autocomplete="autocomplete" v-decorator="['BACnetPort',{rules:[{required:true,message:$t('dataModel.modbusModel.Port'),whitespace:true}]}]">
+                                                                                                                                                      </a-input>
+                                                                                                                                                    </a-form-item>
+                                                                                                                                                  </a-col>
+                                                                                                                                                </div>
+                                                                                                                                              </template>
+                                                                                                                                              <template v-if="540==DeviceType">
+                                                                                                                                                <div>
+                                                                                                                                                  <a-col :span="12">
+                                                                                                                                                    <a-form-item :label="$t('SystemParams.GB28181Server.DeviceID')">
+                                                                                                                                                      <a-input disabled="" v-decorator="['GBDeviceId']">
+                                                                                                                                                      </a-input>
+                                                                                                                                                    </a-form-item>
+                                                                                                                                                  </a-col>
+                                                                                                                                                  <a-col :span="12">
+                                                                                                                                                    <a-form-item :label="$t('SystemParams.GB28181Server.ChannelStream')">
+                                                                                                                                                      <a-input disabled="" v-decorator="['GBChannelId']">
+                                                                                                                                                      </a-input>
+                                                                                                                                                    </a-form-item>
+                                                                                                                                                  </a-col>
+                                                                                                                                                </div>
+                                                                                                                                              </template>
+                                                                                                                                              <template v-if="20!=DeviceType">
+                                                                                                                                                <div>
+                                                                                                                                                  <template v-if="25!=DeviceType">
+                                                                                                                                                    <a-col :span="12">
+                                                                                                                                                      <a-form-item :label="$t('dataModel.TimeOut')">
+                                                                                                                                                        <a-input v-decorator="['timeout',{rules:[{required:true,message:$t('dataModel.TimeOut'),whitespace:true}]}]">
+                                                                                                                                                        </a-input>
+                                                                                                                                                      </a-form-item>
+                                                                                                                                                    </a-col>
+                                                                                                                                                  </template>
+                                                                                                                                                  <a-col :span="12">
+                                                                                                                                                    <a-form-item :label="$t('dataModel.FailedTimes')">
+                                                                                                                                                      <a-input v-decorator="['failedTimes',{rules:[{required:true,message:$t('dataModel.FailedTimes'),whitespace:true}]}]">
+                                                                                                                                                      </a-input>
+                                                                                                                                                    </a-form-item>
+                                                                                                                                                  </a-col>
+                                                                                                                                                  <a-col :span="12">
+                                                                                                                                                    <template v-if="5!=DeviceType">
+                                                                                                                                                      <a-form-item :label="$t('dataModel.Interval')">
+                                                                                                                                                        <a-input v-decorator="['interval',{rules:[{required:true,message:$t('dataModel.Interval'),whitespace:true}]}]">
+                                                                                                                                                        </a-input>
+                                                                                                                                                      </a-form-item>
+                                                                                                                                                    </template>
+                                                                                                                                                  </a-col>
+                                                                                                                                                </div>
+                                                                                                                                              </template>
+                                                                                                                                              <a-col :span="12">
+                                                                                                                                                <a-form-item :label="$t('dataModel.offlineClear')">
+                                                                                                                                                  <a-select v-decorator="['offlineClear',{rules:[{required:true,message:$t('dataModel.offlineClear')}],initialValue:'2'}]">
+                                                                                                                                                    <a-select-option value="1">
+                                                                                                                                                      {{ $t('dataModel.offlineClearIs') }}</a-select-option>
+                                                                                                                                                      <a-select-option value="2">
+                                                                                                                                                        {{ $t('dataModel.offlineClearNo') }}</a-select-option>
                                                                                                                                                       </a-select>
                                                                                                                                                     </a-form-item>
-                                                                                                                                                  </a-form>
-                                                                                                                                                </a-modal>
+                                                                                                                                                  </a-col>
+                                                                                                                                                  <a-col :span="12">
+                                                                                                                                                    <a-form-item :label="$t('dataModel.offlineClearDefault')">
+                                                                                                                                                      <a-input v-decorator="['offlineDefaultValue',{initialValue:'0',rules:[{required:true,message:$t('dataModel.offlineClearDefault'),whitespace:true}]}]">
+                                                                                                                                                      </a-input>
+                                                                                                                                                    </a-form-item>
+                                                                                                                                                  </a-col>
+                                                                                                                                                  <a-col :span="12">
+                                                                                                                                                    <a-form-item :label="$t('dataModel.longitude')">
+                                                                                                                                                      <a-input v-model="longitude" @dblclick="(event) => { mapVisible=true; }">
+                                                                                                                                                      </a-input>
+                                                                                                                                                    </a-form-item>
+                                                                                                                                                  </a-col>
+                                                                                                                                                  <a-col :span="12">
+                                                                                                                                                    <a-form-item :label="$t('dataModel.latitude')">
+                                                                                                                                                      <a-input v-model="latitude" @dblclick="(event) => { mapVisible=true; }">
+                                                                                                                                                      </a-input>
+                                                                                                                                                    </a-form-item>
+                                                                                                                                                  </a-col>
+                                                                                                                                                </a-row>
                                                                                                                                               </div>
+                                                                                                                                            </template>
+                                                                                                                                            <template v-else>
+                                                                                                                                              <template v-if="0==editType">
+                                                                                                                                                <div v-auth:role="'edit'">
+                                                                                                                                                  <a-row :gutter="16">
+                                                                                                                                                    <a-col :span="12">
+                                                                                                                                                      <a-form-item :label="$t('monitor.ZoneName')">
+                                                                                                                                                        <a-input v-decorator="['name',{rules:[{required:true,message:$t('monitor.ZoneName')}]}]">
+                                                                                                                                                        </a-input>
+                                                                                                                                                      </a-form-item>
+                                                                                                                                                    </a-col>
+                                                                                                                                                    <a-col :span="12">
+                                                                                                                                                      <a-form-item :label="$t('device.deviceConfigurationModelName')">
+                                                                                                                                                        <a-select :disabled="edit" allowClear="" v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]">
+                                                                                                                                                          <template v-for="(item, index) in configurationModel">
+                                                                                                                                                            <a-select-option :value="item.uuid" :key="index">
+                                                                                                                                                              {{ item.name }}</a-select-option>
+                                                                                                                                                            </template>
+                                                                                                                                                          </a-select>
+                                                                                                                                                        </a-form-item>
+                                                                                                                                                      </a-col>
+                                                                                                                                                      <a-col :span="12">
+                                                                                                                                                        <a-form-item :label="$t('device.deviceConfigurationPageName')">
+                                                                                                                                                          <a-select :disabled="edit" allowClear="" v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
+                                                                                                                                                            <template v-for="(item, index) in displayPageList">
+                                                                                                                                                              <a-select-option :value="item.value" :key="index">
+                                                                                                                                                                {{ item.label }}</a-select-option>
+                                                                                                                                                              </template>
+                                                                                                                                                            </a-select>
+                                                                                                                                                          </a-form-item>
+                                                                                                                                                        </a-col>
+                                                                                                                                                      </a-row>
+                                                                                                                                                    </div>
+                                                                                                                                                  </template>
+                                                                                                                                                </template>
+                                                                                                                                                <a-row :gutter="16" v-auth:role="'edit'">
+                                                                                                                                                  <a-col :span="24">
+                                                                                                                                                    <a-form-item :label="$t('device.deviceDec')">
+                                                                                                                                                      <a-textarea :rows="4" v-decorator="['description',{rules:[{required:false,message:$t('device.deviceDec')}]}]">
+                                                                                                                                                      </a-textarea>
+                                                                                                                                                    </a-form-item>
+                                                                                                                                                  </a-col>
+                                                                                                                                                </a-row>
+                                                                                                                                                <a-form-item style="margin-top: 24px" :wrapperCol="{span:10,offset:7}">
+                                                                                                                                                  <a-button type="primary" htmlType="submit" v-auth:role="'edit'" @click="editDeviceOrZone">
+                                                                                                                                                    {{ $t('dataModel.edit') }}</a-button>
+                                                                                                                                                    <template v-if="!(!editIsDevice||25!=DeviceType&amp;&amp;520!=DeviceType&amp;&amp;530!=DeviceType)">
+                                                                                                                                                      <a-button style="margin-left: 8px" icon="api" :loading="isTesting" v-auth:role="'edit'" @click="testProtocolConnection(true)">
+                                                                                                                                                        {{ $t('device.TestConnect') }}</a-button>
+                                                                                                                                                      </template>
+                                                                                                                                                      <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth:role="'delete'" @confirm="deleteRecord(editUuid,1)">
+                                                                                                                                                        <a-button style="margin-left: 8px" type="danger">
+                                                                                                                                                          {{ $t('dataModel.delete') }}</a-button>
+                                                                                                                                                        </a-popconfirm>
+                                                                                                                                                        <a-button style="margin-left: 8px" @click="backZoneList()">
+                                                                                                                                                          {{ $t('dataModel.back') }}</a-button>
+                                                                                                                                                        </a-form-item>
+                                                                                                                                                      </a-form>
+                                                                                                                                                    </div>
+                                                                                                                                                  </template>
+                                                                                                                                                </template>
+                                                                                                                                                <template v-else>
+                                                                                                                                                  <a-table :loading="false" rowKey="no" :row-selection="rowSelection" :pagination="pagination" :columns="columns" :data-source="tableDataSource">
+                                                                                                                                                    <template v-for="(item, index) in columns">
+                                                                                                                                                      <template :slot="item.slotName">
+                                                                                                                                                        <span :key="index">
+                                                                                                                                                          {{ $t(item.slotName) }}</span>
+                                                                                                                                                        </template>
+                                                                                                                                                      </template>
+                                                                                                                                                      <template #nodeType="slotScope">
+                                                                                                                                                        <span>
+                                                                                                                                                          <template v-if="0==slotScope">
+                                                                                                                                                            <div style="color: #FFCC00">
+                                                                                                                                                              {{ $t('monitor.ZoneType') }}</div>
+                                                                                                                                                            </template>
+                                                                                                                                                            <template v-else>
+                                                                                                                                                              <template v-if="1==slotScope">
+                                                                                                                                                                <div style="color: #990000">
+                                                                                                                                                                  {{ $t('monitor.DeivceType') }}</div>
+                                                                                                                                                                </template>
+                                                                                                                                                              </template>
+                                                                                                                                                            </span>
+                                                                                                                                                          </template>
+                                                                                                                                                          <template #deviceType="slotScope, slotData">
+                                                                                                                                                            <span>
+                                                                                                                                                              <template v-if="1==slotData.nodeType">
+                                                                                                                                                                <div>
+                                                                                                                                                                  <template v-for="item in supportDeviceList">
+                                                                                                                                                                    <div :key="item.type">
+                                                                                                                                                                      <template v-if="item.type==slotScope">
+                                                                                                                                                                        <div>
+                                                                                                                                                                          {{ $t(item.name) }}</div>
+                                                                                                                                                                        </template>
+                                                                                                                                                                      </div>
+                                                                                                                                                                    </template>
+                                                                                                                                                                  </div>
+                                                                                                                                                                </template>
+                                                                                                                                                                <template v-else>
+                                                                                                                                                                  <div>
+                                                                                                                                                                    -</div>
+                                                                                                                                                                  </template>
+                                                                                                                                                                </span>
+                                                                                                                                                              </template>
+                                                                                                                                                              <template #Status="slotScope, slotData">
+                                                                                                                                                                <span>
+                                                                                                                                                                  <template v-if="1==slotData.nodeType">
+                                                                                                                                                                    <div style="color: grey">
+                                                                                                                                                                      <template v-if="0==slotScope">
+                                                                                                                                                                        <div style="color: grey">
+                                                                                                                                                                          {{ $t('monitor.Offline') }}</div>
+                                                                                                                                                                        </template>
+                                                                                                                                                                        <template v-else>
+                                                                                                                                                                          <template v-if="1==slotScope">
+                                                                                                                                                                            <div style="color: green">
+                                                                                                                                                                              {{ $t('monitor.Online') }}</div>
+                                                                                                                                                                            </template>
+                                                                                                                                                                            <template v-else>
+                                                                                                                                                                              <template v-if="2==slotScope">
+                                                                                                                                                                                <div style="color: #e60927">
+                                                                                                                                                                                  {{ $t('monitor.NonActivated') }}</div>
+                                                                                                                                                                                </template>
+                                                                                                                                                                                <template v-else>
+                                                                                                                                                                                  <template v-if="3==slotScope">
+                                                                                                                                                                                    <div style="color: #e60927">
+                                                                                                                                                                                      {{ $t('monitor.deviceStop') }}</div>
+                                                                                                                                                                                    </template>
+                                                                                                                                                                                  </template>
+                                                                                                                                                                                </template>
+                                                                                                                                                                              </template>
+                                                                                                                                                                            </div>
+                                                                                                                                                                          </template>
+                                                                                                                                                                          <template v-else>
+                                                                                                                                                                            <div>
+                                                                                                                                                                              -</div>
+                                                                                                                                                                            </template>
+                                                                                                                                                                          </span>
+                                                                                                                                                                        </template>
+                                                                                                                                                                        <template #action="slotScope, slotData">
+                                                                                                                                                                          <div>
+                                                                                                                                                                            <a style="cursor: pointer; color: #13C2C2" type="link" v-auth:role="'edit'" @click="goToEdit(slotData.extra)">
+                                                                                                                                                                              <a-icon type="edit">
+                                                                                                                                                                              </a-icon>
+                                                                                                                                                                              <span style="margin-left: 2px">
+                                                                                                                                                                                {{ $t('monitor.nodeEdit') }}</span>
+                                                                                                                                                                              </a>
+                                                                                                                                                                              <a-divider type="vertical">
+                                                                                                                                                                              </a-divider>
+                                                                                                                                                                              <template v-if="1==slotData.nodeType">
+                                                                                                                                                                                <a style="cursor: pointer; color: #13C2C2" type="link" v-auth:role="'edit'" @click="goToCopy(slotData.extra)">
+                                                                                                                                                                                  <a-icon type="copy">
+                                                                                                                                                                                  </a-icon>
+                                                                                                                                                                                  <span style="margin-left: 2px">
+                                                                                                                                                                                    {{ $t('monitor.nodeCopy') }}</span>
+                                                                                                                                                                                  </a>
+                                                                                                                                                                                </template>
+                                                                                                                                                                                <template v-if="1==slotData.nodeType||0!=slotData.extra.pid">
+                                                                                                                                                                                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth:role="'delete'" @confirm="deleteRecord(slotData.key,slotData.nodeType)">
+                                                                                                                                                                                    <a-divider type="vertical">
+                                                                                                                                                                                    </a-divider>
+                                                                                                                                                                                    <a-icon style="color: red" type="question-circle-o" slot="icon">
+                                                                                                                                                                                    </a-icon>
+                                                                                                                                                                                    <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
+                                                                                                                                                                                    </a-icon>
+                                                                                                                                                                                    <a style="color: #eb2f96">
+                                                                                                                                                                                      {{ $t('dataModel.delete') }}</a>
+                                                                                                                                                                                      <a-divider type="vertical">
+                                                                                                                                                                                      </a-divider>
+                                                                                                                                                                                    </a-popconfirm>
+                                                                                                                                                                                  </template>
+                                                                                                                                                                                  <template v-if="slotData.IsEnable&amp;&amp;1==slotData.nodeType&amp;&amp;480!=slotData.deviceType">
+                                                                                                                                                                                    <a-popconfirm :title="$t('monitor.StopDeviceTips')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" v-auth:role="'edit'" @confirm="SetDeviceEnable(false,slotData.extra.uuid,slotData.deviceType,slotData.nodeName)">
+                                                                                                                                                                                      <a style="cursor: pointer; color: #d73165" type="link">
+                                                                                                                                                                                        <a-icon type="stop">
+                                                                                                                                                                                        </a-icon>
+                                                                                                                                                                                        <span style="margin-left: 2px">
+                                                                                                                                                                                          {{ $t('monitor.NodeStop') }}</span>
+                                                                                                                                                                                        </a>
+                                                                                                                                                                                      </a-popconfirm>
+                                                                                                                                                                                    </template>
+                                                                                                                                                                                    <template v-if="!(slotData.IsEnable||1!=slotData.nodeType||480==slotData.deviceType)">
+                                                                                                                                                                                      <a style="cursor: pointer; color: #F4A460" type="link" v-auth:role="'edit'" @click="SetDeviceEnable(true,slotData.extra.uuid,slotData.deviceType,slotData.nodeName)">
+                                                                                                                                                                                        <a-icon type="caret-right">
+                                                                                                                                                                                        </a-icon>
+                                                                                                                                                                                        <span style="margin-left: 2px">
+                                                                                                                                                                                          {{ $t('monitor.NodeStart') }}</span>
+                                                                                                                                                                                        </a>
+                                                                                                                                                                                      </template>
+                                                                                                                                                                                    </div>
+                                                                                                                                                                                  </template>
+                                                                                                                                                                                </a-table>
+                                                                                                                                                                              </template>
+                                                                                                                                                                            </a-card>
+                                                                                                                                                                          </a-layout-content>
+                                                                                                                                                                        </a-layout>
+                                                                                                                                                                      </a-layout>
+                                                                                                                                                                      <a-modal :title="$t('status.tooltipPickCoordinates')" :footer="null" :zIndex="999999" v-drag-modal v-model="mapVisible">
+                                                                                                                                                                        <baidu-map style="display: flex; flex-direction: column-reverse" id="allmap" :ak="baiduAk" :scroll-wheel-zoom="true" @ready="mapReady" @click="getLocation">
+                                                                                                                                                                          <div style="display: flex; justify-content: center; margin: 15px">
+                                                                                                                                                                            <bm-auto-complete :sugStyle="{zIndex:999999}" v-model="searchJingwei">
+                                                                                                                                                                              <a-input style="width: 300px; margin-right: 15px" :placeholder="$t('status.placeholderInputAddress')" v-model="searchJingwei">
+                                                                                                                                                                              </a-input>
+                                                                                                                                                                            </bm-auto-complete>
+                                                                                                                                                                            <a-button type="primary" @click="getBaiduMapPoint">
+                                                                                                                                                                              {{ $t('status.search') }}</a-button>
+                                                                                                                                                                            </div>
+                                                                                                                                                                            <bm-map-type :map-types="['BMAP_NORMAL_MAP','BMAP_HYBRID_MAP']" anchor="BMAP_ANCHOR_TOP_LEFT">
+                                                                                                                                                                            </bm-map-type>
+                                                                                                                                                                            <template v-if="infoWindowShow">
+                                                                                                                                                                              <bm-marker :position="{lng:longitude,lat:latitude}">
+                                                                                                                                                                                <bm-label content="" :labelStyle="{color:'red',fontSize:'24px'}" :offset="{width:-35,height:30}">
+                                                                                                                                                                                </bm-label>
+                                                                                                                                                                              </bm-marker>
+                                                                                                                                                                            </template>
+                                                                                                                                                                            <bm-info-window :position="{lng:longitude,lat:latitude}" :show="infoWindowShow" @clickclose="infoWindowClose">
+                                                                                                                                                                              <p>
+                                                                                                                                                                                {{ $t('dataModel.latitude') }}:{{ latitude }}</p>
+                                                                                                                                                                                <p>
+                                                                                                                                                                                  {{ $t('dataModel.longitude') }}:{{ longitude }}</p>
+                                                                                                                                                                                </bm-info-window>
+                                                                                                                                                                              </baidu-map>
+                                                                                                                                                                            </a-modal>
+                                                                                                                                                                            <a-modal :title="$t('monitor.nodeCopyTitle')" :visible="CopyVisible" @ok="CopyHandleOk" @cancel="(event) => { CopyVisible=false; }">
+                                                                                                                                                                              <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:12}">
+                                                                                                                                                                                <a-form-item :label="$t('monitor.nodeCopyNumber')">
+                                                                                                                                                                                  <a-input-number style="width: 100%" :min="1" :max="100" v-model="CopyNumber">
+                                                                                                                                                                                  </a-input-number>
+                                                                                                                                                                                </a-form-item>
+                                                                                                                                                                                <a-form-item :label="$t('monitor.nodeCopyType')">
+                                                                                                                                                                                  <a-select :disabled="true" v-model="CopyDeviceType">
+                                                                                                                                                                                    <template v-for="(item, index) in supportDeviceList">
+                                                                                                                                                                                      <a-select-option :value="item.type" :key="index">
+                                                                                                                                                                                        {{ $t(item.name) }}</a-select-option>
+                                                                                                                                                                                      </template>
+                                                                                                                                                                                    </a-select>
+                                                                                                                                                                                  </a-form-item>
+                                                                                                                                                                                </a-form>
+                                                                                                                                                                              </a-modal>
+                                                                                                                                                                            </div>
 </template>
 
 <script>import typeofValue from "@babel/runtime/helpers/esm/typeof";

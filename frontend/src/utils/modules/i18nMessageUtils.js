@@ -1,4 +1,4 @@
-// i18n message value formatter (semantic replacement for webpack module 3266).
+// i18n 多语言消息格式化（还原 webpack 模块 3266）：按当前 locale 取对应文案。
 export function formatLocalizedMessage(message, locale) {
   if (!message) return "";
   if (typeof message === "string") return message;

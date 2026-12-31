@@ -2,107 +2,109 @@
 <a-card>
   <a-space class="operator">
     <a-button type="primary" icon="plus" @click="addModel">
-      {{ $t("dataModel.RESTFulData.AddModel") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent) => (refresh())">
-        {{ $t("dataModel.refModel") }}</a-button>
+      {{ $t('dataModel.RESTFulData.AddModel') }}</a-button>
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
+        {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
+      <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="key" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(vforEvent, vforEvent2) in columns">
-            <template>
-              <span :key="vforEvent2">
-                {{ $t(vforEvent.slotName) }}</span>
+          <template v-for="(item, index) in columns">
+            <template :slot="item.slotName">
+              <span :key="index">
+                {{ $t(item.slotName) }}</span>
               </template>
             </template>
-            <template #no="slotScope">
-              {{ " "+(slotScope.index+1)+" " }}</template>
+            <template #no="slotScope, slotData, slotPosition">
+              {{ slotPosition+1 }}</template>
               <template #OPCUAConnectType="slotScope">
                 <div>
-                  <template v-if="1==slotScope.text">
+                  <template v-if="1==slotScope">
                     <span>
-                      {{ " "+$t("dataModel.opcuaModel.connectionTcp") }}</span>
+                      {{ $t('dataModel.opcuaModel.connectionTcp') }}</span>
                     </template>
                     <template v-else>
-                      <template v-if="2==slotScope.text">
+                      <template v-if="2==slotScope">
                         <span>
-                          {{ " "+$t("dataModel.opcuaModel.connectionHttps") }}</span>
-                        </template>
-                        <template v-else>
+                          {{ $t('dataModel.opcuaModel.connectionHttps') }}</span>
                         </template>
                       </template>
                     </div>
                   </template>
                   <template #OPCUAAuthModes="slotScope">
                     <div>
-                      <template v-if="1==slotScope.text">
+                      <template v-if="1==slotScope">
                         <span>
-                          {{ " "+$t("dataModel.opcuaModel.AuthenticationAnonymous") }}</span>
+                          {{ $t('dataModel.opcuaModel.AuthenticationAnonymous') }}</span>
                         </template>
                         <template v-else>
-                          <template v-if="2==slotScope.text">
+                          <template v-if="2==slotScope">
                             <span>
-                              {{ " "+$t("dataModel.opcuaModel.AuthenticationUserPassword") }}
-                            </span>
-                          </template>
-                          <template v-else>
-                            <template v-if="3==slotScope.text">
-                              <span>
-                                {{ " "+$t("dataModel.opcuaModel.AuthenticationCertificate") }}
-                              </span>
+                              {{ $t('dataModel.opcuaModel.AuthenticationUserPassword') }}</span>
                             </template>
                             <template v-else>
+                              <template v-if="3==slotScope">
+                                <span>
+                                  {{ $t('dataModel.opcuaModel.AuthenticationCertificate') }}</span>
+                                </template>
+                              </template>
                             </template>
-                          </template>
+                          </div>
                         </template>
-                      </div>
-                    </template>
-                    <template #action="slotScope">
-                      <div>
-                        <router-link to="" style="color: #13C2C2" @click.native="(clickEvent2) => (GoToEdit(slotData))">
-                          <a-icon type="edit">
-                          </a-icon>
-                          {{ $t("dataModel.modelDetail") }}</router-link>
-                          |
-                          <router-link :to="'/DeviceModel/RestFulData/'.concat(slotData.key)" style="color: darkorange">
-                            <a-icon type="unordered-list">
-                            </a-icon>
-                            {{ $t("dataModel.opcuaModel.NodeIDConfig") }}</router-link>
-                            |
-                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData.key))">
-                              <a-icon slot="icon" type="question-circle-o" style="color: red">
+                        <template #action="slotScope, slotData">
+                          <div>
+                            <router-link style="color: #13C2C2" to="" @click.native="GoToEdit(slotData)">
+                              <a-icon type="edit">
                               </a-icon>
-                              <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
-                              </a-icon>
-                              <a style="color: #eb2f96">
-                                {{ $t("dataModel.delete") }}</a>
-                              </a-popconfirm>
-                            </div>
-                          </template>
-                        </a-table>
-                      </a-spin>
-                      <a-modal :title="IsEdit?$t('dataModel.RESTFulData.EditModel'):$t('dataModel.RESTFulData.AddModel')" v-model="AddVisible" @ok="onAddSubmit">
-                        <a-form :form="RESTFulForm" :label-col="{span:6}" :wrapper-col="{span:15}">
-                          <a-alert type="error" :closable="true" :message="error" showIcon="" v-show="error" style="margin-bottom: 24px">
-                          </a-alert>
-                          <a-form-item :label="$t('dataModel.RESTFulData.ModelName')">
-                            <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,message:$t('dataModel.static.DataName'),whitespace:true}]}]">
-                            </a-input>
-                          </a-form-item>
-                          <a-form-item :label="$t('device.deviceConfigurationModelName')">
-                            <a-select v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
-                            </a-select>
-                          </a-form-item>
-                          <a-form-item :label="$t('device.deviceConfigurationPageName')">
-                            <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
-                            </a-select>
-                          </a-form-item>
-                          <a-form-item :label="$t('dataModel.static.DataDec')">
-                            <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['description',{rules:[{required:true,message:$t('dataModel.static.DataDec')}]}]">
-                            </Mtextarea>
-                          </a-form-item>
-                        </a-form>
-                      </a-modal>
-                    </a-card>
+                              {{ $t('dataModel.modelDetail') }}</router-link>
+                              |
+                              <router-link style="color: darkorange" :to="'/DeviceModel/RestFulData/'.concat(slotData.key)">
+                                <a-icon type="unordered-list">
+                                </a-icon>
+                                {{ $t('dataModel.opcuaModel.NodeIDConfig') }}</router-link>
+                                |
+                                <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.key)">
+                                  <a-icon style="color: red" type="question-circle-o" slot="icon">
+                                  </a-icon>
+                                  <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
+                                  </a-icon>
+                                  <a style="color: #eb2f96">
+                                    {{ $t('dataModel.delete') }}</a>
+                                  </a-popconfirm>
+                                </div>
+                              </template>
+                            </a-table>
+                          </a-spin>
+                          <a-modal :title="IsEdit?$t('dataModel.RESTFulData.EditModel'):$t('dataModel.RESTFulData.AddModel')" v-model="AddVisible" @ok="onAddSubmit">
+                            <a-form :form="RESTFulForm" :label-col="{span:6}" :wrapper-col="{span:15}">
+                              <a-alert style="margin-bottom: 24px" type="error" :closable="true" :message="error" showIcon="" v-show="error">
+                              </a-alert>
+                              <a-form-item :label="$t('dataModel.RESTFulData.ModelName')">
+                                <a-input autocomplete="autocomplete" v-decorator="['name',{rules:[{required:true,message:$t('dataModel.static.DataName'),whitespace:true}]}]">
+                                </a-input>
+                              </a-form-item>
+                              <a-form-item :label="$t('device.deviceConfigurationModelName')">
+                                <a-select v-decorator="['configurationModel',{rules:[{required:false,message:$t('device.deviceConfigurationModelName')}]}]" @select="GetDisplayPage">
+                                  <template v-for="(item, index) in configurationModel">
+                                    <a-select-option :value="item.uuid" :key="index">
+                                      {{ item.name }}</a-select-option>
+                                    </template>
+                                  </a-select>
+                                </a-form-item>
+                                <a-form-item :label="$t('device.deviceConfigurationPageName')">
+                                  <a-select v-decorator="['configurationPageUUID',{rules:[{required:false,message:$t('device.deviceConfigurationPageName')}]}]">
+                                    <template v-for="(item, index) in displayPageList">
+                                      <a-select-option :value="item.value" :key="index">
+                                        {{ item.label }}</a-select-option>
+                                      </template>
+                                    </a-select>
+                                  </a-form-item>
+                                  <a-form-item :label="$t('dataModel.static.DataDec')">
+                                    <Mtextarea rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false" v-decorator="['description',{rules:[{required:true,message:$t('dataModel.static.DataDec')}]}]" v-model="textAreValue">
+                                    </Mtextarea>
+                                  </a-form-item>
+                                </a-form>
+                              </a-modal>
+                            </a-card>
 </template>
 
 <script>import TextareaWithCountComponent from "@/components/common/TextareaWithCount.vue";

@@ -11,6 +11,8 @@ const viewFileByKey = new Map(
     .filter((entry) => entry.isFile() && entry.name.endsWith(".vue"))
     .map((entry) => [canonicalViewKey(entry.name.replace(/\.vue$/, "")), entry.name])
 )
+// Canonical route -> view aliases verified by the route/component ledger.
+viewFileByKey.set(canonicalViewKey("DbManager"), "database.vue")
 function resolveViewFile(router) {
   const file = viewFileByKey.get(canonicalViewKey(router))
   if (!file) throw new Error(`No semantic view file for route: ${router}`)

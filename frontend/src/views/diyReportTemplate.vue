@@ -1,63 +1,61 @@
 <template>
 <a-card>
-  <a-button type="primary" @click="(clickEvent) => { addVisible=true,textAreValue='',SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
-    {{ " "+$t("configComponent.video.AddVideo")+" " }}</a-button>
+  <a-button type="primary" @click="(event) => { addVisible=true,textAreValue='',SelectDevice=[],SelectAlarmData=7,SelectPeriod=3; }">
+    {{ $t('configComponent.video.AddVideo') }}</a-button>
     <a-divider type="vertical">
     </a-divider>
-    <a-button :disabled="messageShowLoad" type="default" @click="(clickEvent2) => (GetReportTempletes())">
-      {{ " "+$t("configComponent.video.VideoRefresh")+" " }}</a-button>
+    <a-button :disabled="messageShowLoad" type="default" @click="GetReportTempletes()">
+      {{ $t('configComponent.video.VideoRefresh') }}</a-button>
       <div style="margin-top: 5px">
         <a-table rowKey="Name" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(vforEvent, vforEvent2) in columns">
-            <template>
-              <span :key="vforEvent2">
-                {{ $t(vforEvent.slotName) }}</span>
+          <template v-for="(item, index) in columns">
+            <template :slot="item.slotName">
+              <span :key="index">
+                {{ $t(item.slotName) }}</span>
               </template>
             </template>
             <template #Status="slotScope">
               <span>
-                <template v-if="1==slotScope.text">
+                <template v-if="1==slotScope">
                   <div style="color: #74f808">
-                    {{ " "+$t("configComponent.video.VideoOnline")+" " }}</div>
+                    {{ $t('configComponent.video.VideoOnline') }}</div>
                   </template>
                   <template v-else>
-                    <template v-if="0==slotScope.text">
+                    <template v-if="0==slotScope">
                       <div style="color: #ea1111">
-                        {{ " "+$t("configComponent.video.VideoOffline")+" " }}</div>
-                      </template>
-                      <template v-else>
+                        {{ $t('configComponent.video.VideoOffline') }}</div>
                       </template>
                     </template>
                   </span>
                 </template>
-                <template #Opt="slotScope">
+                <template #Opt="slotScope, slotData">
                   <div>
-                    <a-button type="link" :disabled="IsExport" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(clickEvent3) => (goToEdit(slotData))">
+                    <a-button style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" type="link" :disabled="IsExport" @click="goToEdit(slotData)">
                       <a-icon type="edit">
                       </a-icon>
                       <span style="margin-left: 2px">
-                        {{ $t("monitor.nodeEdit") }}</span>
+                        {{ $t('monitor.nodeEdit') }}</span>
                       </a-button>
                       |
-                      <a-button type="link" :disabled="IsExport" style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" @click="(clickEvent4) => (HandExport(slotData))">
+                      <a-button style="margin-right: 2px; padding: 0; cursor: pointer; color: #13C2C2" type="link" :disabled="IsExport" @click="HandExport(slotData)">
                         <a-icon type="export">
                         </a-icon>
                         <span style="margin-left: 2px">
-                          {{ $t("diyReportTemplete.HandExport") }}</span>
+                          {{ $t('diyReportTemplete.HandExport') }}</span>
                         </a-button>
                         |
-                        <router-link :disabled="IsExport" :to="'/Reporting/ReportTempleteContent/'.concat(slotData.Uuid)" style="color: darkorange">
+                        <router-link style="color: darkorange" :disabled="IsExport" :to="'/Reporting/ReportTempleteContent/'.concat(slotData.Uuid)">
                           <a-icon type="file-excel">
                           </a-icon>
-                          {{ $t("diyReportTemplete.TempleteContent") }}</router-link>
+                          {{ $t('diyReportTemplete.TempleteContent') }}</router-link>
                           |
-                          <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="(confirmEvent) => (DelTemplateAction(slotData.Uuid))">
-                            <a-icon slot="icon" type="question-circle-o" style="color: red">
+                          <a-popconfirm :disabled="IsExport" :title="$t('configComponent.video.DelVideoConfirm')" :ok-text="$t('component.systemImageModel.delImageYes')" :cancel-text="$t('component.systemImageModel.delImageNo')" @confirm="DelTemplateAction(slotData.Uuid)">
+                            <a-icon style="color: red" type="question-circle-o" slot="icon">
                             </a-icon>
                             <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
                             </a-icon>
                             <a style="color: #eb2f96">
-                              {{ $t("configComponent.video.DelVideo") }}</a>
+                              {{ $t('configComponent.video.DelVideo') }}</a>
                             </a-popconfirm>
                           </div>
                         </template>
@@ -70,48 +68,64 @@
                           </a-input>
                         </a-form-item>
                         <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')">
-                          <a-tree-select show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice" style="width: 100%">
+                          <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice">
                           </a-tree-select>
                         </a-form-item>
                         <a-form-item :label="$t('diyReport.TimeGe')">
-                          <a-select v-model="SelectAlarmData" style="width: 100%">
-                          </a-select>
-                        </a-form-item>
-                        <a-form-item :label="$t('diyReportTemplete.Period')">
-                          <a-select v-model="SelectPeriod" style="width: 100%">
-                          </a-select>
-                        </a-form-item>
-                        <a-form-item :label="$t('diyReportTemplete.Describe')">
-                          <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]">
-                          </Mtextarea>
-                        </a-form-item>
-                      </a-form>
-                    </a-modal>
-                    <a-modal :title="$t('configComponent.video.AddVideo')" v-model="editVisible" @ok="EditTempleteAction">
-                      <a-form :form="EditForm" :label-col="{span:4}" :wrapper-col="{span:19}">
-                        <a-form-item :label="$t('diyReportTemplete.Name')">
-                          <a-input v-decorator="['Name',{rules:[{required:true}]}]">
-                          </a-input>
-                        </a-form-item>
-                        <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')">
-                          <a-tree-select show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice" style="width: 100%">
-                          </a-tree-select>
-                        </a-form-item>
-                        <a-form-item :label="$t('diyReport.TimeGe')">
-                          <a-select v-model="SelectAlarmData" style="width: 100%">
-                          </a-select>
-                        </a-form-item>
-                        <a-form-item :label="$t('diyReportTemplete.Period')">
-                          <a-select v-model="SelectPeriod" style="width: 100%">
-                          </a-select>
-                        </a-form-item>
-                        <a-form-item :label="$t('diyReportTemplete.Describe')">
-                          <Mtextarea rows="4" :showWordLimit="true" maxLength="100" :autoSize="false" v-model="textAreValue" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]">
-                          </Mtextarea>
-                        </a-form-item>
-                      </a-form>
-                    </a-modal>
-                  </a-card>
+                          <a-select style="width: 100%" v-model="SelectAlarmData">
+                            <template v-for="(item, index) in TimeGeList">
+                              <a-select-option :value="item.value" :key="index">
+                                {{ $t(item.name) }}</a-select-option>
+                              </template>
+                            </a-select>
+                          </a-form-item>
+                          <a-form-item :label="$t('diyReportTemplete.Period')">
+                            <a-select style="width: 100%" v-model="SelectPeriod">
+                              <template v-for="(item, index) in Period">
+                                <a-select-option :value="item.value" :key="index">
+                                  {{ $t(item.name) }}</a-select-option>
+                                </template>
+                              </a-select>
+                            </a-form-item>
+                            <a-form-item :label="$t('diyReportTemplete.Describe')">
+                              <Mtextarea rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]" v-model="textAreValue">
+                              </Mtextarea>
+                            </a-form-item>
+                          </a-form>
+                        </a-modal>
+                        <a-modal :title="$t('configComponent.video.AddVideo')" v-model="editVisible" @ok="EditTempleteAction">
+                          <a-form :form="EditForm" :label-col="{span:4}" :wrapper-col="{span:19}">
+                            <a-form-item :label="$t('diyReportTemplete.Name')">
+                              <a-input v-decorator="['Name',{rules:[{required:true}]}]">
+                              </a-input>
+                            </a-form-item>
+                            <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')">
+                              <a-tree-select style="width: 100%" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice">
+                              </a-tree-select>
+                            </a-form-item>
+                            <a-form-item :label="$t('diyReport.TimeGe')">
+                              <a-select style="width: 100%" v-model="SelectAlarmData">
+                                <template v-for="(item, index) in TimeGeList">
+                                  <a-select-option :value="item.value" :key="index">
+                                    {{ $t(item.name) }}</a-select-option>
+                                  </template>
+                                </a-select>
+                              </a-form-item>
+                              <a-form-item :label="$t('diyReportTemplete.Period')">
+                                <a-select style="width: 100%" v-model="SelectPeriod">
+                                  <template v-for="(item, index) in Period">
+                                    <a-select-option :value="item.value" :key="index">
+                                      {{ $t(item.name) }}</a-select-option>
+                                    </template>
+                                  </a-select>
+                                </a-form-item>
+                                <a-form-item :label="$t('diyReportTemplete.Describe')">
+                                  <Mtextarea rows="4" :showWordLimit="true" :maxLength="100" :autoSize="false" v-decorator="['Describe',{rules:[{required:true,message:$t('diyReportTemplete.Describe')}]}]" v-model="textAreValue">
+                                  </Mtextarea>
+                                </a-form-item>
+                              </a-form>
+                            </a-modal>
+                          </a-card>
 </template>
 
 <script>import * as dateFormat from "@/utils/modules/dateFormat.js";

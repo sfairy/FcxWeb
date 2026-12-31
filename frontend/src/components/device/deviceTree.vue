@@ -1,21 +1,21 @@
 <template>
 <div class="TreeBox" style="padding: 5px; height: 85vh; overflow-y: auto">
-  <a-input-search placeholder="Search" style="margin-bottom: 8px" @change="onTreeChange">
+  <a-input-search style="margin-bottom: 8px" placeholder="Search" @change="onTreeChange">
   </a-input-search>
   <a-directory-tree :tree-data="treeData" :expanded-keys="expandedKeys" :auto-expand-parent="autoExpandParent" :replace-fields="{value:'key',title:'text'}" @expand="onExpand" @select="onSelect">
-    <template #title="slotScope">
-      {{ " "+slotScope+" " }}
-      <template v-if="slotScope.indexOf(searchValue)>-1">
+    <template #title="{ title }">
+      {{ title }}
+      <template v-if="title.indexOf(searchValue)>-1">
         <span>
-          {{ " "+slotScope.substr(0,slotScope.indexOf(searchValue))+" " }}
+          {{ title.substr(0,title.indexOf(searchValue)) }}
           <span style="color: #f50">
             {{ searchValue }}</span>
-            {{ " "+slotScope.substr(slotScope.indexOf(searchValue)+searchValue.length)+" " }}
+            {{ title.substr(title.indexOf(searchValue)+searchValue.length) }}
           </span>
         </template>
         <template v-else>
           <span>
-            {{ slotScope }}</span>
+            {{ title }}</span>
           </template>
         </template>
       </a-directory-tree>

@@ -42,7 +42,12 @@ else
   echo "manifest missing: run backend/tools/sync_native_assets.sh (or set ISM_VENDOR_BIN at runtime)"
 fi
 
-echo "==> [6/7] frontend quality gate"
+echo "==> [6/7] reverse tooling parity gates (route map / template AST / CSS diff / asset manifest) + frontend quality gate"
+node "$ROOT/tools/reverse/sync_route_aliases.js" --check
+node "$ROOT/tools/reverse/build_route_map.js" --check
+node "$ROOT/tools/reverse/verify_template_parity.js"
+python3 "$ROOT/tools/reverse/verify_css_parity.py" --gate
+python3 "$ROOT/tools/reverse/verify_asset_manifest.py" --gate
 (cd "$ROOT/frontend" && npm run check)
 
 if [ "$WITH_UI" = "1" ]; then

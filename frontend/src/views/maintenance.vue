@@ -2,346 +2,360 @@
 <a-card :title="title" :bordered="false">
   <div class="maintenance-toolbar">
     <template v-if="'plan'===mode">
-      <a-select :value="organization.uuid" disabled="" :placeholder="$t('maintenance.plan.selectOrganization')" style="width: 180px">
+      <a-select style="width: 180px" :value="organization.uuid" disabled="" :placeholder="$t('maintenance.plan.selectOrganization')">
         <template v-if="organization.uuid">
           <a-select-option :value="organization.uuid">
-            {{ " "+organization.name+" " }}</a-select-option>
-          </template>
-          <template v-else>
+            {{ organization.name }}</a-select-option>
           </template>
         </a-select>
       </template>
-      <template v-else>
-      </template>
       <template v-if="'plan'===mode">
-        <a-select allow-clear="" :placeholder="$t('maintenance.plan.allTypes')" v-model="planTargetType" style="width: 160px" @change="load">
+        <a-select style="width: 160px" allow-clear="" :placeholder="$t('maintenance.plan.allTypes')" v-model="planTargetType" @change="load">
           <a-select-option value="device_list">
-            {{ $t("maintenance.plan.deviceList") }}</a-select-option>
+            {{ $t('maintenance.plan.deviceList') }}</a-select-option>
             <a-select-option value="device_archive">
-              {{ $t("maintenance.plan.deviceArchive") }}</a-select-option>
+              {{ $t('maintenance.plan.deviceArchive') }}</a-select-option>
             </a-select>
           </template>
-          <template v-else>
-          </template>
-          <a-input-search :placeholder="$t('maintenance.searchPlaceholder')" v-model="keyword" style="width: 260px" @search="load">
+          <a-input-search style="width: 260px" :placeholder="$t('maintenance.searchPlaceholder')" v-model="keyword" @search="load">
           </a-input-search>
-          <a-select allow-clear="" :placeholder="$t('maintenance.statusPlaceholder')" v-model="status" style="width: 150px" @change="load">
-          </a-select>
-          <template v-if="canCreate">
-            <a-button type="primary" icon="plus" @click="openCreate">
-              {{ createText }}</a-button>
-            </template>
-            <template v-else>
-            </template>
-            <a-button icon="reload" @click="load">
-              {{ $t("maintenance.refresh") }}</a-button>
-            </div>
-            <div class="maintenance-summary">
-            </div>
-            <a-table :loading="loading" :columns="columns" :data-source="list" :row-key="function(rowkeyEvent){return rowkeyEvent.uuid;}" :pagination="{pageSize:10}" size="middle">
-              <template #status="slotScope">
-                <a-tag :color="statusColor(slotScope)">
-                  {{ statusLabel(slotScope) }}</a-tag>
-                </template>
-                <template #priority="slotScope">
-                  <a-tag :color="priorityColor(slotScope)">
-                    {{ priorityLabel(slotScope) }}</a-tag>
-                  </template>
-                  <template #maintenanceTitle="slotScope">
-                    {{ " "+translateMaintenanceText(slotScope)+" " }}</template>
-                    <template #planCycle="slotScope">
-                      {{ " "+planCycleLabel(slotData)+" " }}</template>
-                      <template #alarms="slotScope">
-                        <template v-if="slotData.alarm_count">
-                          <a-tooltip :title="alarmSummary(slotData)">
-                            <span class="maintenance-alarm-count">
-                              {{ slotData.alarm_count }}</span>
-                            </a-tooltip>
-                          </template>
-                          <template v-else>
-                            <span>
-                              -</span>
-                            </template>
-                          </template>
-                          <template #dispatcher="slotScope">
-                            {{ " "+dispatcherLabel(slotScope)+" " }}</template>
-                            <template #actions="slotScope">
-                              <template v-if="canEdit">
-                                <a-button type="link" size="small" @click="(clickEvent) => (openEdit(slotScope))">
-                                  {{ " "+$t("maintenance.edit")+" " }}</a-button>
+          <a-select style="width: 150px" allow-clear="" :placeholder="$t('maintenance.statusPlaceholder')" v-model="status" @change="load">
+            <template v-for="item in statusOptions">
+              <a-select-option :value="item.value" :key="item.value">
+                {{ item.label }}</a-select-option>
+              </template>
+            </a-select>
+            <template v-if="canCreate">
+              <a-button type="primary" icon="plus" @click="openCreate">
+                {{ createText }}</a-button>
+              </template>
+              <a-button icon="reload" @click="load">
+                {{ $t('maintenance.refresh') }}</a-button>
+              </div>
+              <div class="maintenance-summary">
+                <template v-for="item in summaryItems">
+                  <div class="maintenance-summary-item" :key="item.key">
+                    <div class="maintenance-summary-label">
+                      {{ item.label }}</div>
+                      <div class="maintenance-summary-value" :class="'is-'.concat(item.key)">
+                        {{ stats[item.key]||0 }}</div>
+                      </div>
+                    </template>
+                  </div>
+                  <a-table :loading="loading" :columns="columns" :data-source="list" :row-key="function(value){return value.uuid;}" :pagination="{pageSize:10}" size="middle">
+                    <template #status="slotScope">
+                      <a-tag :color="statusColor(slotScope)">
+                        {{ statusLabel(slotScope) }}</a-tag>
+                      </template>
+                      <template #priority="slotScope">
+                        <a-tag :color="priorityColor(slotScope)">
+                          {{ priorityLabel(slotScope) }}</a-tag>
+                        </template>
+                        <template #maintenanceTitle="slotScope">
+                          {{ translateMaintenanceText(slotScope) }}</template>
+                          <template #planCycle="slotScope, slotData">
+                            {{ planCycleLabel(slotData) }}</template>
+                            <template #alarms="slotScope, slotData">
+                              <template v-if="slotData.alarm_count">
+                                <a-tooltip :title="alarmSummary(slotData)">
+                                  <span class="maintenance-alarm-count">
+                                    {{ slotData.alarm_count }}</span>
+                                  </a-tooltip>
                                 </template>
                                 <template v-else>
-                                </template>
-                                <template v-if="'repair'===mode&&canCreateOrder&&!slotScope.work_order_uuid">
-                                  <a-button type="link" size="small" @click="(clickEvent2) => (createOrder(slotScope))">
-                                    {{ " "+$t("maintenance.createOrder")+" " }}</a-button>
+                                  <span>
+                                    -</span>
                                   </template>
-                                  <template v-else>
-                                    <template v-if="'repair'===mode&&slotScope.work_order_uuid">
-                                      <span class="maintenance-order-created">
-                                        {{ " "+$t("maintenance.orderCreated")+" " }}</span>
+                                </template>
+                                <template #dispatcher="slotScope">
+                                  {{ dispatcherLabel(slotScope) }}</template>
+                                  <template #actions="slotScope">
+                                    <template v-if="canEdit">
+                                      <a-button type="link" size="small" @click="openEdit(slotScope)">
+                                        {{ $t('maintenance.edit') }}</a-button>
                                       </template>
-                                      <template v-else>
-                                      </template>
-                                    </template>
-                                    <template v-if="canDeleteRecord(slotScope)">
-                                      <a-popconfirm :title="$t('maintenance.deleteConfirm')" @confirm="(confirmEvent) => (remove(slotScope))">
-                                        <a-button type="link" size="small" class="danger-link">
-                                          {{ $t("maintenance.delete") }}</a-button>
-                                        </a-popconfirm>
-                                      </template>
-                                      <template v-else>
-                                      </template>
-                                    </template>
-                                  </a-table>
-                                  <template v-if="'plan'===mode">
-                                    <a-drawer :title="editing?$t('maintenance.edit'):$t('maintenance.plan.create')" :visible="visible" width="560" :mask-closable="false" @close="(closeEvent) => { visible=false; }">
-                                      <a-form-model :model="form" :label-col="{span:7}" :wrapper-col="{span:16}">
-                                        <a-form-model-item :label="$t('maintenance.plan.planName')" required="">
-                                          <a-input v-model="form.title">
-                                          </a-input>
-                                        </a-form-model-item>
-                                        <a-form-model-item :label="$t('maintenance.plan.target')" required="">
-                                          <a-radio-group v-model="form.target_type" @change="onPlanTargetTypeChange">
-                                            <a-radio value="device_list">
-                                              {{ $t("maintenance.plan.deviceList") }}</a-radio>
-                                              <a-radio value="device_archive">
-                                                {{ $t("maintenance.plan.deviceArchive") }}</a-radio>
-                                              </a-radio-group>
-                                            </a-form-model-item>
-                                            <template v-if="'device_list'===form.target_type">
-                                              <a-form-model-item :label="$t('maintenance.plan.deviceName')" required="">
-                                                <a-tree-select show-search="" tree-checkable="" allow-clear="" :placeholder="$t('maintenance.plan.selectDevice')" :tree-data="deviceTree" :replace-fields="{value:'key',title:'text',children:'children'}" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" tree-default-expand-all="" tree-node-filter-prop="title" v-model="planTreeKeys" style="width: 100%" @change="syncPlanTargets">
-                                                </a-tree-select>
-                                              </a-form-model-item>
+                                      <template v-if="'repair'===mode&amp;&amp;canCreateOrder&amp;&amp;!slotScope.work_order_uuid">
+                                        <a-button type="link" size="small" @click="createOrder(slotScope)">
+                                          {{ $t('maintenance.createOrder') }}</a-button>
+                                        </template>
+                                        <template v-else>
+                                          <template v-if="'repair'===mode&amp;&amp;slotScope.work_order_uuid">
+                                            <span class="maintenance-order-created">
+                                              {{ $t('maintenance.orderCreated') }}</span>
                                             </template>
-                                            <template v-else>
-                                              <a-form-model-item :label="$t('maintenance.plan.deviceArchive')" required="">
-                                                <a-select show-search="" allow-clear="" :placeholder="$t('maintenance.plan.selectArchive')" v-model="form.target_uuid" style="width: 100%" @change="syncPlanTarget">
-                                                </a-select>
-                                              </a-form-model-item>
+                                          </template>
+                                          <template v-if="canDeleteRecord(slotScope)">
+                                            <a-popconfirm :title="$t('maintenance.deleteConfirm')" @confirm="remove(slotScope)">
+                                              <a-button class="danger-link" type="link" size="small">
+                                                {{ $t('maintenance.delete') }}</a-button>
+                                              </a-popconfirm>
                                             </template>
-                                            <a-form-model-item :label="$t('maintenance.plan.warrantyTime')" required="">
-                                              <div class="maintenance-unit-control">
-                                                <a-input-number min="0" v-model="form.warranty_value">
-                                                </a-input-number>
-                                                <a-select v-model="form.warranty_unit">
-                                                </a-select>
-                                              </div>
-                                            </a-form-model-item>
-                                            <a-form-model-item :label="$t('maintenance.plan.cycle')" required="">
-                                              <div class="maintenance-unit-control">
-                                                <a-input-number min="1" v-model="form.cycle_value">
-                                                </a-input-number>
-                                                <a-select v-model="form.cycle_unit">
-                                                </a-select>
-                                              </div>
-                                            </a-form-model-item>
-                                            <a-form-model-item :label="$t('maintenance.plan.startDate')" required="">
-                                              <a-date-picker :value="datePickerValue(form.start_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(changeEvent) => (onDateChange('start_date',changeEvent))">
-                                              </a-date-picker>
-                                            </a-form-model-item>
-                                            <a-form-model-item :wrapper-col="{span:16,offset:7}">
-                                              <a-checkbox v-model="form.stop_on_expire">
-                                                {{ " "+$t("maintenance.plan.stopOnExpire")+" " }}</a-checkbox>
+                                          </template>
+                                        </a-table>
+                                        <template v-if="'plan'===mode">
+                                          <a-drawer :title="editing?$t('maintenance.edit'):$t('maintenance.plan.create')" :visible="visible" width="560" :mask-closable="false" @close="(event) => { visible=false; }">
+                                            <a-form-model :model="form" :label-col="{span:7}" :wrapper-col="{span:16}">
+                                              <a-form-model-item :label="$t('maintenance.plan.planName')" required="">
+                                                <a-input v-model="form.title">
+                                                </a-input>
                                               </a-form-model-item>
-                                              <a-form-model-item :label="$t('maintenance.plan.dispatchAdvance')" required="">
-                                                <div class="maintenance-unit-control">
-                                                  <a-input-number min="0" v-model="form.dispatch_advance_value">
-                                                  </a-input-number>
-                                                  <a-select v-model="form.dispatch_advance_unit">
-                                                  </a-select>
-                                                </div>
-                                              </a-form-model-item>
-                                              <a-form-model-item :label="$t('maintenance.fields.status')">
-                                                <a-select v-model="form.status" style="width: 100%">
-                                                </a-select>
-                                              </a-form-model-item>
-                                              <a-form-model-item :label="$t('maintenance.fields.remark')">
-                                                <a-textarea rows="3" v-model="form.remark">
-                                                </a-textarea>
-                                              </a-form-model-item>
-                                            </a-form-model>
-                                            <div class="maintenance-drawer-footer">
-                                              <a-button @click="(clickEvent3) => { visible=false; }">
-                                                {{ $t("maintenance.plan.cancel") }}</a-button>
-                                                <a-button type="primary" :loading="saving" @click="save">
-                                                  {{ $t("maintenance.plan.save") }}</a-button>
-                                                </div>
-                                              </a-drawer>
-                                            </template>
-                                            <template v-else>
-                                              <template v-if="'repair'===mode">
-                                                <a-drawer :title="$t('maintenance.repair.create')" :visible="visible" width="960" :mask-closable="false" :body-style="{paddingBottom:'72px'}" @close="(closeEvent2) => { visible=false; }">
-                                                  <a-form-model :model="form" :label-col="{span:6}" :wrapper-col="{span:17}">
-                                                    <a-form-model-item :label="$t('maintenance.repair.target')" required="">
-                                                      <a-radio-group v-model="form.target_type" @change="onRepairTargetTypeChange">
-                                                        <a-radio value="device_list">
-                                                          {{ $t("maintenance.repair.deviceList") }}</a-radio>
-                                                          <a-radio value="device_archive">
-                                                            {{ $t("maintenance.repair.deviceArchive") }}</a-radio>
-                                                          </a-radio-group>
-                                                        </a-form-model-item>
-                                                        <template v-if="'device_list'===form.target_type">
-                                                          <a-form-model-item :label="$t('maintenance.repair.deviceName')" required="">
-                                                            <a-tree-select show-search="" tree-checkable="" allow-clear="" :placeholder="$t('maintenance.repair.selectDevice')" :tree-data="deviceTree" :replace-fields="{value:'key',title:'text',children:'children'}" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" tree-default-expand-all="" tree-node-filter-prop="title" v-model="repairTreeKeys" style="width: 100%" @change="syncRepairTargets">
-                                                            </a-tree-select>
-                                                          </a-form-model-item>
-                                                        </template>
-                                                        <template v-else>
-                                                          <a-form-model-item :label="$t('maintenance.repair.deviceArchive')" required="">
-                                                            <a-select show-search="" allow-clear="" :placeholder="$t('maintenance.repair.selectArchive')" v-model="form.target_uuid" style="width: 100%" @change="syncRepairArchive">
-                                                            </a-select>
-                                                          </a-form-model-item>
-                                                        </template>
-                                                        <a-form-model-item :label="$t('maintenance.fields.title')" required="">
-                                                          <a-input max-length="250" v-model="form.title">
-                                                          </a-input>
-                                                        </a-form-model-item>
-                                                        <a-form-model-item :label="$t('maintenance.repair.description')" required="">
-                                                          <a-textarea rows="5" max-length="240" :placeholder="$t('maintenance.repair.descriptionPlaceholder')" v-model="form.description">
-                                                          </a-textarea>
-                                                          <div class="repair-description-counter">
-                                                            {{ (form.description||"").length+" / 240" }}</div>
-                                                          </a-form-model-item>
-                                                          <a-form-model-item :label="$t('maintenance.repair.uploadImages')">
-                                                            <div class="repair-upload-list">
-                                                              <template v-for="(vforEvent, vforEvent2) in form.images">
-                                                                <div :key="''.concat(vforEvent.name,'-').concat(vforEvent2)" class="repair-image-item">
-                                                                  <img :src="vforEvent.url" :alt="vforEvent.name"/>
-                                                                  <a-button type="link" icon="close-circle" class="repair-image-remove" @click="(clickEvent4) => (removeRepairImage(vforEvent2))">
-                                                                  </a-button>
-                                                                </div>
-                                                              </template>
-                                                              <template v-if="form.images.length<5">
-                                                                <a-upload accept=".jpg,.jpeg,.png,image/jpeg,image/png" :multiple="true" :show-upload-list="false" :before-upload="beforeRepairUpload">
-                                                                  <div class="repair-upload-entry">
-                                                                    <a-icon type="plus">
-                                                                    </a-icon>
-                                                                  </div>
-                                                                </a-upload>
-                                                              </template>
-                                                              <template v-else>
-                                                              </template>
-                                                            </div>
-                                                            <div class="repair-upload-tip">
-                                                              {{ $t("maintenance.repair.uploadTip") }}</div>
-                                                            </a-form-model-item>
-                                                            <a-form-model-item :label="$t('maintenance.repair.reporter')" required="">
-                                                              <a-input :placeholder="$t('maintenance.repair.reporterPlaceholder')" v-model="form.reporter_name">
-                                                              </a-input>
-                                                            </a-form-model-item>
-                                                          </a-form-model>
-                                                          <div class="maintenance-drawer-footer">
-                                                            <a-button @click="(clickEvent5) => { visible=false; }">
-                                                              {{ $t("maintenance.repair.cancel") }}</a-button>
-                                                              <a-button type="primary" :loading="saving" @click="save">
-                                                                {{ $t("maintenance.repair.save") }}</a-button>
-                                                              </div>
-                                                            </a-drawer>
+                                              <a-form-model-item :label="$t('maintenance.plan.target')" required="">
+                                                <a-radio-group v-model="form.target_type" @change="onPlanTargetTypeChange">
+                                                  <a-radio value="device_list">
+                                                    {{ $t('maintenance.plan.deviceList') }}</a-radio>
+                                                    <a-radio value="device_archive">
+                                                      {{ $t('maintenance.plan.deviceArchive') }}</a-radio>
+                                                    </a-radio-group>
+                                                  </a-form-model-item>
+                                                  <template v-if="'device_list'===form.target_type">
+                                                    <a-form-model-item :label="$t('maintenance.plan.deviceName')" required="">
+                                                      <a-tree-select style="width: 100%" show-search="" tree-checkable="" allow-clear="" :placeholder="$t('maintenance.plan.selectDevice')" :tree-data="deviceTree" :replace-fields="{value:'key',title:'text',children:'children'}" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" tree-default-expand-all="" tree-node-filter-prop="title" v-model="planTreeKeys" @change="syncPlanTargets">
+                                                      </a-tree-select>
+                                                    </a-form-model-item>
+                                                  </template>
+                                                  <template v-else>
+                                                    <a-form-model-item :label="$t('maintenance.plan.deviceArchive')" required="">
+                                                      <a-select style="width: 100%" show-search="" allow-clear="" :placeholder="$t('maintenance.plan.selectArchive')" v-model="form.target_uuid" @change="syncPlanTarget">
+                                                        <template v-for="item in archives">
+                                                          <a-select-option :value="item.uuid" :key="item.uuid">
+                                                            {{ item.device_name }}</a-select-option>
                                                           </template>
-                                                          <template v-else>
-                                                            <a-modal :title="editing?$t('maintenance.edit'):createText" :visible="visible" :confirm-loading="saving" @ok="save" @cancel="(cancelEvent) => { visible=false; }">
-                                                              <a-form-model :model="form" :label-col="{span:6}" :wrapper-col="{span:17}">
-                                                                <template v-if="needsDevice&&'plan'!==mode">
-                                                                  <a-form-model-item :label="$t('maintenance.fields.device')">
-                                                                    <a-select show-search="" allow-clear="" v-model="form.device_uuid" style="width: 100%" @change="syncDevice">
-                                                                    </a-select>
-                                                                  </a-form-model-item>
-                                                                </template>
-                                                                <template v-else>
-                                                                </template>
-                                                                <template v-if="needsTitle">
-                                                                  <a-form-model-item :label="$t('maintenance.fields.title')">
-                                                                    <a-input v-model="form.title">
-                                                                    </a-input>
-                                                                  </a-form-model-item>
-                                                                </template>
-                                                                <template v-else>
-                                                                </template>
-                                                                <template v-if="needsDescription">
-                                                                  <a-form-model-item :label="$t('maintenance.fields.description')">
-                                                                    <a-textarea rows="3" v-model="form.description">
-                                                                    </a-textarea>
-                                                                  </a-form-model-item>
-                                                                </template>
-                                                                <template v-else>
-                                                                </template>
-                                                                <template v-if="'repair'===mode">
-                                                                  <a-form-model-item :label="$t('maintenance.fields.priority')">
-                                                                    <a-select v-model="form.priority" style="width: 100%">
-                                                                      <a-select-option value="low">
-                                                                        {{ $t("maintenance.priority.low") }}</a-select-option>
-                                                                        <a-select-option value="medium">
-                                                                          {{ $t("maintenance.priority.medium") }}</a-select-option>
-                                                                          <a-select-option value="high">
-                                                                            {{ $t("maintenance.priority.high") }}</a-select-option>
-                                                                          </a-select>
-                                                                        </a-form-model-item>
-                                                                      </template>
-                                                                      <template v-else>
-                                                                      </template>
-                                                                      <template v-if="'workOrder'===mode">
-                                                                        <a-form-model-item :label="$t('maintenance.fields.assignee')">
-                                                                          <a-select allow-clear="" v-model="form.assignee_uuid" style="width: 100%" @change="syncAssignee">
-                                                                          </a-select>
-                                                                        </a-form-model-item>
-                                                                      </template>
-                                                                      <template v-else>
-                                                                      </template>
-                                                                      <template v-if="'workOrder'===mode">
-                                                                        <a-form-model-item :label="$t('maintenance.fields.nextDate')">
-                                                                          <a-date-picker :value="datePickerValue(form.scheduled_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(changeEvent2) => (onDateChange('scheduled_date',changeEvent2))">
-                                                                          </a-date-picker>
-                                                                        </a-form-model-item>
-                                                                      </template>
-                                                                      <template v-else>
-                                                                      </template>
-                                                                      <template v-if="showStatusField">
-                                                                        <a-form-model-item :label="$t('maintenance.fields.status')">
-                                                                          <a-select v-model="form.status" style="width: 100%">
-                                                                          </a-select>
-                                                                        </a-form-model-item>
-                                                                      </template>
-                                                                      <template v-else>
-                                                                      </template>
-                                                                      <template v-if="'archive'===mode">
-                                                                        <a-form-model-item :label="$t('maintenance.fields.manufacturer')">
-                                                                          <a-input v-model="form.manufacturer">
-                                                                          </a-input>
-                                                                        </a-form-model-item>
-                                                                        <a-form-model-item :label="$t('maintenance.fields.model')">
-                                                                          <a-input v-model="form.model">
-                                                                          </a-input>
-                                                                        </a-form-model-item>
-                                                                        <a-form-model-item :label="$t('maintenance.fields.serialNumber')">
-                                                                          <a-input v-model="form.serial_number">
-                                                                          </a-input>
-                                                                        </a-form-model-item>
-                                                                        <a-form-model-item :label="$t('maintenance.fields.installDate')">
-                                                                          <a-date-picker :value="datePickerValue(form.install_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(changeEvent3) => (onDateChange('install_date',changeEvent3))">
-                                                                          </a-date-picker>
-                                                                        </a-form-model-item>
-                                                                        <a-form-model-item :label="$t('maintenance.fields.expireDate')">
-                                                                          <a-date-picker :value="datePickerValue(form.expire_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" style="width: 100%" @change="(changeEvent4) => (onDateChange('expire_date',changeEvent4))">
-                                                                          </a-date-picker>
-                                                                        </a-form-model-item>
-                                                                      </template>
-                                                                      <template v-else>
-                                                                      </template>
-                                                                      <template v-if="needsRemark">
-                                                                        <a-form-model-item :label="$t('maintenance.fields.remark')">
-                                                                          <a-textarea rows="3" v-model="form.remark">
-                                                                          </a-textarea>
-                                                                        </a-form-model-item>
-                                                                      </template>
-                                                                      <template v-else>
-                                                                      </template>
-                                                                    </a-form-model>
-                                                                  </a-modal>
-                                                                </template>
+                                                        </a-select>
+                                                      </a-form-model-item>
+                                                    </template>
+                                                    <a-form-model-item :label="$t('maintenance.plan.warrantyTime')" required="">
+                                                      <div class="maintenance-unit-control">
+                                                        <a-input-number :min="0" v-model="form.warranty_value">
+                                                        </a-input-number>
+                                                        <a-select v-model="form.warranty_unit">
+                                                          <template v-for="item in maintenanceUnits">
+                                                            <a-select-option :value="item.value" :key="item.value">
+                                                              {{ item.label }}</a-select-option>
+                                                            </template>
+                                                          </a-select>
+                                                        </div>
+                                                      </a-form-model-item>
+                                                      <a-form-model-item :label="$t('maintenance.plan.cycle')" required="">
+                                                        <div class="maintenance-unit-control">
+                                                          <a-input-number :min="1" v-model="form.cycle_value">
+                                                          </a-input-number>
+                                                          <a-select v-model="form.cycle_unit">
+                                                            <template v-for="item in maintenanceUnits">
+                                                              <a-select-option :value="item.value" :key="item.value">
+                                                                {{ item.label }}</a-select-option>
                                                               </template>
-                                                            </a-card>
+                                                            </a-select>
+                                                          </div>
+                                                        </a-form-model-item>
+                                                        <a-form-model-item :label="$t('maintenance.plan.startDate')" required="">
+                                                          <a-date-picker style="width: 100%" :value="datePickerValue(form.start_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" @change="(event) => { return onDateChange('start_date',event); }">
+                                                          </a-date-picker>
+                                                        </a-form-model-item>
+                                                        <a-form-model-item :wrapper-col="{span:16,offset:7}">
+                                                          <a-checkbox v-model="form.stop_on_expire">
+                                                            {{ $t('maintenance.plan.stopOnExpire') }}</a-checkbox>
+                                                          </a-form-model-item>
+                                                          <a-form-model-item :label="$t('maintenance.plan.dispatchAdvance')" required="">
+                                                            <div class="maintenance-unit-control">
+                                                              <a-input-number :min="0" v-model="form.dispatch_advance_value">
+                                                              </a-input-number>
+                                                              <a-select v-model="form.dispatch_advance_unit">
+                                                                <template v-for="item in maintenanceUnits">
+                                                                  <a-select-option :value="item.value" :key="item.value">
+                                                                    {{ item.label }}</a-select-option>
+                                                                  </template>
+                                                                </a-select>
+                                                              </div>
+                                                            </a-form-model-item>
+                                                            <a-form-model-item :label="$t('maintenance.fields.status')">
+                                                              <a-select style="width: 100%" v-model="form.status">
+                                                                <template v-for="item in statusOptions">
+                                                                  <a-select-option :value="item.value" :key="item.value">
+                                                                    {{ item.label }}</a-select-option>
+                                                                  </template>
+                                                                </a-select>
+                                                              </a-form-model-item>
+                                                              <a-form-model-item :label="$t('maintenance.fields.remark')">
+                                                                <a-textarea :rows="3" v-model="form.remark">
+                                                                </a-textarea>
+                                                              </a-form-model-item>
+                                                            </a-form-model>
+                                                            <div class="maintenance-drawer-footer">
+                                                              <a-button @click="(event) => { visible=false; }">
+                                                                {{ $t('maintenance.plan.cancel') }}</a-button>
+                                                                <a-button type="primary" :loading="saving" @click="save">
+                                                                  {{ $t('maintenance.plan.save') }}</a-button>
+                                                                </div>
+                                                              </a-drawer>
+                                                            </template>
+                                                            <template v-else>
+                                                              <template v-if="'repair'===mode">
+                                                                <a-drawer :title="$t('maintenance.repair.create')" :visible="visible" width="960" :mask-closable="false" :body-style="{paddingBottom:'72px'}" @close="(event) => { visible=false; }">
+                                                                  <a-form-model :model="form" :label-col="{span:6}" :wrapper-col="{span:17}">
+                                                                    <a-form-model-item :label="$t('maintenance.repair.target')" required="">
+                                                                      <a-radio-group v-model="form.target_type" @change="onRepairTargetTypeChange">
+                                                                        <a-radio value="device_list">
+                                                                          {{ $t('maintenance.repair.deviceList') }}</a-radio>
+                                                                          <a-radio value="device_archive">
+                                                                            {{ $t('maintenance.repair.deviceArchive') }}</a-radio>
+                                                                          </a-radio-group>
+                                                                        </a-form-model-item>
+                                                                        <template v-if="'device_list'===form.target_type">
+                                                                          <a-form-model-item :label="$t('maintenance.repair.deviceName')" required="">
+                                                                            <a-tree-select style="width: 100%" show-search="" tree-checkable="" allow-clear="" :placeholder="$t('maintenance.repair.selectDevice')" :tree-data="deviceTree" :replace-fields="{value:'key',title:'text',children:'children'}" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" tree-default-expand-all="" tree-node-filter-prop="title" v-model="repairTreeKeys" @change="syncRepairTargets">
+                                                                            </a-tree-select>
+                                                                          </a-form-model-item>
+                                                                        </template>
+                                                                        <template v-else>
+                                                                          <a-form-model-item :label="$t('maintenance.repair.deviceArchive')" required="">
+                                                                            <a-select style="width: 100%" show-search="" allow-clear="" :placeholder="$t('maintenance.repair.selectArchive')" v-model="form.target_uuid" @change="syncRepairArchive">
+                                                                              <template v-for="item in archives">
+                                                                                <a-select-option :value="item.uuid" :key="item.uuid">
+                                                                                  {{ item.device_name }}</a-select-option>
+                                                                                </template>
+                                                                              </a-select>
+                                                                            </a-form-model-item>
+                                                                          </template>
+                                                                          <a-form-model-item :label="$t('maintenance.fields.title')" required="">
+                                                                            <a-input :max-length="250" v-model="form.title">
+                                                                            </a-input>
+                                                                          </a-form-model-item>
+                                                                          <a-form-model-item :label="$t('maintenance.repair.description')" required="">
+                                                                            <a-textarea :rows="5" :max-length="240" :placeholder="$t('maintenance.repair.descriptionPlaceholder')" v-model="form.description">
+                                                                            </a-textarea>
+                                                                            <div class="repair-description-counter">
+                                                                              {{ (form.description||'').length }} / 240</div>
+                                                                            </a-form-model-item>
+                                                                            <a-form-model-item :label="$t('maintenance.repair.uploadImages')">
+                                                                              <div class="repair-upload-list">
+                                                                                <template v-for="(item, index) in form.images">
+                                                                                  <div class="repair-image-item" :key="''.concat(item.name,'-').concat(index)">
+                                                                                    <img :src="item.url" :alt="item.name"/>
+                                                                                    <a-button class="repair-image-remove" type="link" icon="close-circle" @click="removeRepairImage(index)">
+                                                                                    </a-button>
+                                                                                  </div>
+                                                                                </template>
+                                                                                <template v-if="form.images.length<5">
+                                                                                  <a-upload accept=".jpg,.jpeg,.png,image/jpeg,image/png" :multiple="true" :show-upload-list="false" :before-upload="beforeRepairUpload">
+                                                                                    <div class="repair-upload-entry">
+                                                                                      <a-icon type="plus">
+                                                                                      </a-icon>
+                                                                                    </div>
+                                                                                  </a-upload>
+                                                                                </template>
+                                                                              </div>
+                                                                              <div class="repair-upload-tip">
+                                                                                {{ $t('maintenance.repair.uploadTip') }}</div>
+                                                                              </a-form-model-item>
+                                                                              <a-form-model-item :label="$t('maintenance.repair.reporter')" required="">
+                                                                                <a-input :placeholder="$t('maintenance.repair.reporterPlaceholder')" v-model="form.reporter_name">
+                                                                                </a-input>
+                                                                              </a-form-model-item>
+                                                                            </a-form-model>
+                                                                            <div class="maintenance-drawer-footer">
+                                                                              <a-button @click="(event) => { visible=false; }">
+                                                                                {{ $t('maintenance.repair.cancel') }}</a-button>
+                                                                                <a-button type="primary" :loading="saving" @click="save">
+                                                                                  {{ $t('maintenance.repair.save') }}</a-button>
+                                                                                </div>
+                                                                              </a-drawer>
+                                                                            </template>
+                                                                            <template v-else>
+                                                                              <a-modal :title="editing?$t('maintenance.edit'):createText" :visible="visible" :confirm-loading="saving" @ok="save" @cancel="(event) => { visible=false; }">
+                                                                                <a-form-model :model="form" :label-col="{span:6}" :wrapper-col="{span:17}">
+                                                                                  <template v-if="needsDevice&amp;&amp;'plan'!==mode">
+                                                                                    <a-form-model-item :label="$t('maintenance.fields.device')">
+                                                                                      <a-select style="width: 100%" show-search="" allow-clear="" v-model="form.device_uuid" @change="syncDevice">
+                                                                                        <template v-for="item in devices">
+                                                                                          <a-select-option :value="item.uuid" :key="item.uuid">
+                                                                                            {{ item.name }}</a-select-option>
+                                                                                          </template>
+                                                                                        </a-select>
+                                                                                      </a-form-model-item>
+                                                                                    </template>
+                                                                                    <template v-if="needsTitle">
+                                                                                      <a-form-model-item :label="$t('maintenance.fields.title')">
+                                                                                        <a-input v-model="form.title">
+                                                                                        </a-input>
+                                                                                      </a-form-model-item>
+                                                                                    </template>
+                                                                                    <template v-if="needsDescription">
+                                                                                      <a-form-model-item :label="$t('maintenance.fields.description')">
+                                                                                        <a-textarea :rows="3" v-model="form.description">
+                                                                                        </a-textarea>
+                                                                                      </a-form-model-item>
+                                                                                    </template>
+                                                                                    <template v-if="'repair'===mode">
+                                                                                      <a-form-model-item :label="$t('maintenance.fields.priority')">
+                                                                                        <a-select style="width: 100%" v-model="form.priority">
+                                                                                          <a-select-option value="low">
+                                                                                            {{ $t('maintenance.priority.low') }}</a-select-option>
+                                                                                            <a-select-option value="medium">
+                                                                                              {{ $t('maintenance.priority.medium') }}</a-select-option>
+                                                                                              <a-select-option value="high">
+                                                                                                {{ $t('maintenance.priority.high') }}</a-select-option>
+                                                                                              </a-select>
+                                                                                            </a-form-model-item>
+                                                                                          </template>
+                                                                                          <template v-if="'workOrder'===mode">
+                                                                                            <a-form-model-item :label="$t('maintenance.fields.assignee')">
+                                                                                              <a-select style="width: 100%" allow-clear="" v-model="form.assignee_uuid" @change="syncAssignee">
+                                                                                                <template v-for="item in users">
+                                                                                                  <a-select-option :value="item.uuid" :key="item.uuid">
+                                                                                                    {{ item.name||item.username }}</a-select-option>
+                                                                                                  </template>
+                                                                                                </a-select>
+                                                                                              </a-form-model-item>
+                                                                                            </template>
+                                                                                            <template v-if="'workOrder'===mode">
+                                                                                              <a-form-model-item :label="$t('maintenance.fields.nextDate')">
+                                                                                                <a-date-picker style="width: 100%" :value="datePickerValue(form.scheduled_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" @change="(event) => { return onDateChange('scheduled_date',event); }">
+                                                                                                </a-date-picker>
+                                                                                              </a-form-model-item>
+                                                                                            </template>
+                                                                                            <template v-if="showStatusField">
+                                                                                              <a-form-model-item :label="$t('maintenance.fields.status')">
+                                                                                                <a-select style="width: 100%" v-model="form.status">
+                                                                                                  <template v-for="item in statusOptions">
+                                                                                                    <a-select-option :value="item.value" :key="item.value">
+                                                                                                      {{ item.label }}</a-select-option>
+                                                                                                    </template>
+                                                                                                  </a-select>
+                                                                                                </a-form-model-item>
+                                                                                              </template>
+                                                                                              <template v-if="'archive'===mode">
+                                                                                                <a-form-model-item :label="$t('maintenance.fields.manufacturer')">
+                                                                                                  <a-input v-model="form.manufacturer">
+                                                                                                  </a-input>
+                                                                                                </a-form-model-item>
+                                                                                                <a-form-model-item :label="$t('maintenance.fields.model')">
+                                                                                                  <a-input v-model="form.model">
+                                                                                                  </a-input>
+                                                                                                </a-form-model-item>
+                                                                                                <a-form-model-item :label="$t('maintenance.fields.serialNumber')">
+                                                                                                  <a-input v-model="form.serial_number">
+                                                                                                  </a-input>
+                                                                                                </a-form-model-item>
+                                                                                                <a-form-model-item :label="$t('maintenance.fields.installDate')">
+                                                                                                  <a-date-picker style="width: 100%" :value="datePickerValue(form.install_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" @change="(event) => { return onDateChange('install_date',event); }">
+                                                                                                  </a-date-picker>
+                                                                                                </a-form-model-item>
+                                                                                                <a-form-model-item :label="$t('maintenance.fields.expireDate')">
+                                                                                                  <a-date-picker style="width: 100%" :value="datePickerValue(form.expire_date)" format="YYYY-MM-DD" :placeholder="$t('maintenance.selectDate')" @change="(event) => { return onDateChange('expire_date',event); }">
+                                                                                                  </a-date-picker>
+                                                                                                </a-form-model-item>
+                                                                                              </template>
+                                                                                              <template v-if="needsRemark">
+                                                                                                <a-form-model-item :label="$t('maintenance.fields.remark')">
+                                                                                                  <a-textarea :rows="3" v-model="form.remark">
+                                                                                                  </a-textarea>
+                                                                                                </a-form-model-item>
+                                                                                              </template>
+                                                                                            </a-form-model>
+                                                                                          </a-modal>
+                                                                                        </template>
+                                                                                      </template>
+                                                                                    </a-card>
 </template>
 
 <script>import typeofValue from "@babel/runtime/helpers/esm/typeof";

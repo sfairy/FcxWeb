@@ -1,5 +1,5 @@
 <template>
-<div id="WaterMarkShow" class="ds-page">
+<div class="ds-page" id="WaterMarkShow">
   <a-spin :tip="$t('dashBoard.loading')" size="large" :spinning="OptLoading">
     <div class="ds-inner">
       <header class="ds-head">
@@ -18,248 +18,322 @@
                 <span class="ds-status">
                   <i class="ds-dot">
                   </i>
-                  {{ $t("dashBoard.live") }}</span>
+                  {{ $t('dashBoard.live') }}</span>
                 </div>
               </header>
               <section class="ds-kpis">
-              </section>
-              <section class="ds-grid">
-                <div class="ds-card">
-                  <div class="ds-card-h">
-                    <b>
-                      {{ L.deviceStatus }}</b>
-                      <span>
-                        {{ $t("dashBoard.updated")+" "+lastUpdatedLabel }}</span>
+                <template v-for="(item, index) in kpiList">
+                  <div class="ds-kpi" :class="'kpi-'+index" :key="index">
+                    <div class="ds-kpi-h">
+                      <span class="ds-kpi-l">
+                        {{ item.label }}</span>
+                        <span class="ds-kpi-ic">
+                          <a-icon :type="item.icon">
+                          </a-icon>
+                        </span>
                       </div>
-                      <div class="ds-card-b">
-                        <div class="ds-donut-wrap">
-                          <div ref="onlineDonut" class="ds-donut">
+                      <div class="ds-kpi-v">
+                        {{ item.value }}
+                        <small>
+                          {{ item.unit }}</small>
+                        </div>
+                        <div class="ds-kpi-f">
+                          <span :class="'ft-'+item.footTone">
+                            {{ item.footNum }}</span>
+                            {{ item.footText }}</div>
                           </div>
-                          <div class="ds-donut-c">
+                        </template>
+                      </section>
+                      <section class="ds-grid">
+                        <div class="ds-card">
+                          <div class="ds-card-h">
                             <b>
-                              {{ onlineRatePct+"%" }}</b>
+                              {{ L.deviceStatus }}</b>
                               <span>
-                                {{ L.onlineRate }}</span>
+                                {{ $t('dashBoard.updated') }} {{ lastUpdatedLabel }}</span>
                               </div>
-                            </div>
-                            <div class="ds-dev-lg">
-                              <div>
-                                <i class="lg-dot on">
-                                </i>
-                                {{ L.online+" " }}
-                                <b>
-                                  {{ onlineCount }}</b>
-                                </div>
-                                <div>
-                                  <i class="lg-dot off">
-                                  </i>
-                                  {{ L.offline+" " }}
-                                  <b>
-                                    {{ offlineCount }}</b>
+                              <div class="ds-card-b">
+                                <div class="ds-donut-wrap">
+                                  <div class="ds-donut" ref="onlineDonut">
                                   </div>
-                                </div>
-                                <div class="ds-mini-hr">
-                                </div>
-                                <div class="ds-res">
-                                  <div class="ds-res-row">
-                                    <span>
-                                      CPU</span>
-                                      <div class="ds-res-bar">
-                                        <i :style="{width:cpuPercent+'%'}">
+                                  <div class="ds-donut-c">
+                                    <b>
+                                      {{ onlineRatePct }}%</b>
+                                      <span>
+                                        {{ L.onlineRate }}</span>
+                                      </div>
+                                    </div>
+                                    <div class="ds-dev-lg">
+                                      <div>
+                                        <i class="lg-dot on">
                                         </i>
-                                      </div>
-                                      <b>
-                                        {{ cpuPercent+"%" }}</b>
-                                      </div>
-                                      <div class="ds-res-row">
-                                        <span>
-                                          {{ $t("dashBoard.MemoryShort") }}</span>
-                                          <div class="ds-res-bar">
-                                            <i :style="{width:memPercent+'%'}" class="g">
-                                            </i>
-                                          </div>
+                                        {{ L.online }}
+                                        <b>
+                                          {{ onlineCount }}</b>
+                                        </div>
+                                        <div>
+                                          <i class="lg-dot off">
+                                          </i>
+                                          {{ L.offline }}
                                           <b>
-                                            {{ memPercent+"%" }}</b>
+                                            {{ offlineCount }}</b>
                                           </div>
+                                        </div>
+                                        <div class="ds-mini-hr">
+                                        </div>
+                                        <div class="ds-res">
                                           <div class="ds-res-row">
                                             <span>
-                                              {{ $t("dashBoard.Disk") }}</span>
+                                              CPU</span>
                                               <div class="ds-res-bar">
-                                                <i :style="{width:diskPercent+'%'}" class="o">
+                                                <i :style="{width:cpuPercent+'%'}">
                                                 </i>
                                               </div>
                                               <b>
-                                                {{ diskPercent+"%" }}</b>
+                                                {{ cpuPercent }}%</b>
                                               </div>
-                                            </div>
-                                          </div>
-                                        </div>
-                                        <div class="ds-card">
-                                          <div class="ds-card-h">
-                                            <b>
-                                              {{ L.throughput }}</b>
-                                              <span>
-                                                {{ L.sampleHint }}</span>
-                                              </div>
-                                              <div class="ds-card-b ds-chart-wrap">
-                                                <div ref="trendChart" class="ds-trend">
-                                                </div>
-                                                <div class="ds-lg2">
-                                                  <span>
-                                                    <i class="lg-dot on">
+                                              <div class="ds-res-row">
+                                                <span>
+                                                  {{ $t('dashBoard.MemoryShort') }}</span>
+                                                  <div class="ds-res-bar">
+                                                    <i class="g" :style="{width:memPercent+'%'}">
                                                     </i>
-                                                    {{ $t("dashBoard.CPU") }}</span>
+                                                  </div>
+                                                  <b>
+                                                    {{ memPercent }}%</b>
+                                                  </div>
+                                                  <div class="ds-res-row">
                                                     <span>
-                                                      <i class="lg-dot cyan">
-                                                      </i>
-                                                      {{ $t("dashBoard.MemoryShort") }}</span>
+                                                      {{ $t('dashBoard.Disk') }}</span>
+                                                      <div class="ds-res-bar">
+                                                        <i class="o" :style="{width:diskPercent+'%'}">
+                                                        </i>
+                                                      </div>
+                                                      <b>
+                                                        {{ diskPercent }}%</b>
+                                                      </div>
                                                     </div>
                                                   </div>
                                                 </div>
                                                 <div class="ds-card">
                                                   <div class="ds-card-h">
                                                     <b>
-                                                      {{ L.todoOrders }}</b>
-                                                      <a class="ds-link" @click="goMyOrder">
-                                                        {{ L.viewAll+" →" }}</a>
+                                                      {{ L.throughput }}</b>
+                                                      <span>
+                                                        {{ L.sampleHint }}</span>
                                                       </div>
-                                                      <div class="ds-card-b">
-                                                        <template v-if="todoOrders.length">
-                                                          <div class="ds-plist">
-                                                          </div>
-                                                        </template>
-                                                        <template v-else>
-                                                          <div class="ds-empty">
-                                                            {{ L.noOrder }}</div>
-                                                          </template>
+                                                      <div class="ds-card-b ds-chart-wrap">
+                                                        <div class="ds-trend" ref="trendChart">
                                                         </div>
-                                                      </div>
-                                                    </section>
-                                                    <section class="ds-grid2">
-                                                      <div class="ds-card">
-                                                        <div class="ds-card-h">
-                                                          <b>
-                                                            {{ L.realtimeAlarm }}</b>
-                                                            <a class="ds-link" @click="goAlarm">
-                                                              {{ L.viewAll+" →" }}</a>
+                                                        <div class="ds-lg2">
+                                                          <span>
+                                                            <i class="lg-dot on">
+                                                            </i>
+                                                            {{ $t('dashBoard.CPU') }}</span>
+                                                            <span>
+                                                              <i class="lg-dot cyan">
+                                                              </i>
+                                                              {{ $t('dashBoard.MemoryShort') }}</span>
                                                             </div>
-                                                            <template v-if="alarms.length">
-                                                              <div class="ds-alist">
+                                                          </div>
+                                                        </div>
+                                                        <div class="ds-card">
+                                                          <div class="ds-card-h">
+                                                            <b>
+                                                              {{ L.todoOrders }}</b>
+                                                              <a class="ds-link" @click="goMyOrder">
+                                                                {{ L.viewAll }} →</a>
                                                               </div>
-                                                            </template>
-                                                            <template v-else>
-                                                              <div class="ds-empty">
-                                                                {{ L.noAlarm }}</div>
-                                                              </template>
-                                                            </div>
-                                                            <div class="ds-card">
-                                                              <div class="ds-card-h">
-                                                                <b>
-                                                                  {{ L.quickEntry }}</b>
-                                                                  <span>
-                                                                    {{ L.commonUse }}</span>
-                                                                  </div>
-                                                                  <div class="ds-quick">
-                                                                  </div>
-                                                                </div>
-                                                              </section>
-                                                              <section class="ds-runtime-sec">
-                                                                <div class="ds-collapse-bar" @click="(clickEvent) => { runtimeOpen=!runtimeOpen; }">
-                                                                  <b>
-                                                                    {{ $t("dashBoard.RuntimeInfo") }}</b>
-                                                                    <span>
-                                                                      {{ (runtimeOpen?L.collapse:L.expand)+" " }}
-                                                                      <a-icon :type="runtimeOpen?'up':'down'">
-                                                                      </a-icon>
-                                                                    </span>
-                                                                  </div>
-                                                                  <div v-show="runtimeOpen" class="ds-card ds-runtime">
-                                                                    <div class="ds-runtime-grid">
-                                                                      <div class="ds-runtime-col">
-                                                                        <div class="ds-meta-row">
-                                                                          <span>
-                                                                            {{ $t("dashBoard.system") }}</span>
-                                                                            <b>
-                                                                              {{ SystemInfo.HostInfo.platform }}</b>
-                                                                            </div>
-                                                                            <div class="ds-meta-row">
-                                                                              <span>
-                                                                                {{ $t("dashBoard.BootTime") }}</span>
-                                                                                <b>
-                                                                                  {{ SystemInfo.HostInfo.bootTime }}</b>
+                                                              <div class="ds-card-b">
+                                                                <template v-if="todoOrders.length">
+                                                                  <div class="ds-plist">
+                                                                    <template v-for="(item, index) in todoOrders">
+                                                                      <div class="ds-pi" :key="index" @click="goMyOrder">
+                                                                        <div class="ds-pi-ic" :class="'pi-'+index">
+                                                                          <a-icon :type="['tool','alert','clock-circle','schedule'][index%4]">
+                                                                          </a-icon>
+                                                                        </div>
+                                                                        <div class="ds-pi-main">
+                                                                          <div class="ds-pi-t">
+                                                                            <b :title="item.title">
+                                                                              {{ item.title }}</b>
+                                                                              <span :class="'st-'+item.status">
+                                                                                {{ item.statusText }}</span>
+                                                                              </div>
+                                                                              <div class="ds-pi-sub">
+                                                                                {{ item.device }}
+                                                                                <template v-if="item.priorityText">
+                                                                                  <em>
+                                                                                    · {{ item.priorityText }}</em>
+                                                                                  </template>
                                                                                 </div>
-                                                                                <div class="ds-meta-row">
-                                                                                  <span>
-                                                                                    {{ $t("dashBoard.RunTime") }}</span>
-                                                                                    <b>
-                                                                                      {{ SystemInfo.HostInfo.uptime+" "+$t("dashBoard.HourUnit") }}
-                                                                                    </b>
-                                                                                  </div>
-                                                                                  <div class="ds-meta-row">
-                                                                                    <span>
-                                                                                      {{ $t("dashBoard.TimeZone") }}</span>
+                                                                              </div>
+                                                                            </div>
+                                                                          </template>
+                                                                        </div>
+                                                                      </template>
+                                                                      <template v-else>
+                                                                        <div class="ds-empty">
+                                                                          {{ L.noOrder }}</div>
+                                                                        </template>
+                                                                      </div>
+                                                                    </div>
+                                                                  </section>
+                                                                  <section class="ds-grid2">
+                                                                    <div class="ds-card">
+                                                                      <div class="ds-card-h">
+                                                                        <b>
+                                                                          {{ L.realtimeAlarm }}</b>
+                                                                          <a class="ds-link" @click="goAlarm">
+                                                                            {{ L.viewAll }} →</a>
+                                                                          </div>
+                                                                          <template v-if="alarms.length">
+                                                                            <div class="ds-alist">
+                                                                              <template v-for="(item, index) in alarms">
+                                                                                <div class="ds-arow" :key="index" @click="goAlarm">
+                                                                                  <span class="ds-lv" :class="'lv'+item.level">
+                                                                                    {{ item.levelText }}</span>
+                                                                                    <div class="ds-a-main">
                                                                                       <b>
-                                                                                        {{ formatSiteTimeZone(SystemInfo.TimeZone) }}</b>
-                                                                                      </div>
-                                                                                    </div>
-                                                                                    <div class="ds-runtime-col">
-                                                                                      <div class="ds-meta-row">
-                                                                                        <span>
-                                                                                          {{ $t("dashBoard.systemType") }}</span>
-                                                                                          <b>
-                                                                                            {{ SystemInfo.HostInfo.kernelArch }}</b>
+                                                                                        {{ $t(item.name) }}</b>
+                                                                                        <template v-if="item.value">
+                                                                                          <span>
+                                                                                            · {{ $t(item.value) }}</span>
+                                                                                          </template>
+                                                                                          <div class="ds-a-dev">
+                                                                                            {{ item.device }}</div>
                                                                                           </div>
-                                                                                          <div class="ds-meta-row">
-                                                                                            <span>
-                                                                                              {{ $t("dashBoard.ProCount") }}</span>
-                                                                                              <b>
-                                                                                                {{ SystemInfo.HostInfo.procs }}</b>
-                                                                                              </div>
-                                                                                              <div class="ds-meta-row">
-                                                                                                <span>
-                                                                                                  {{ $t("dashBoard.MacID") }}</span>
-                                                                                                  <b>
-                                                                                                    {{ ProtectedID }}</b>
+                                                                                          <div class="ds-a-time">
+                                                                                            {{ item.time }}</div>
+                                                                                          </div>
+                                                                                        </template>
+                                                                                      </div>
+                                                                                    </template>
+                                                                                    <template v-else>
+                                                                                      <div class="ds-empty">
+                                                                                        {{ L.noAlarm }}</div>
+                                                                                      </template>
+                                                                                    </div>
+                                                                                    <div class="ds-card">
+                                                                                      <div class="ds-card-h">
+                                                                                        <b>
+                                                                                          {{ L.quickEntry }}</b>
+                                                                                          <span>
+                                                                                            {{ L.commonUse }}</span>
+                                                                                          </div>
+                                                                                          <div class="ds-quick">
+                                                                                            <template v-for="(item, index) in quickList">
+                                                                                              <div class="ds-qi" :key="index" @click="goQuick(item)">
+                                                                                                <div class="ds-qi-ic" :class="'qi-'+index">
+                                                                                                  <a-icon :type="item.icon">
+                                                                                                  </a-icon>
+                                                                                                </div>
+                                                                                                <b>
+                                                                                                  {{ item.name }}</b>
+                                                                                                  <span>
+                                                                                                    {{ item.desc }}</span>
                                                                                                   </div>
-                                                                                                  <div class="ds-meta-row">
-                                                                                                    <span>
-                                                                                                      {{ $t("SystemUpgrade.Version") }}</span>
-                                                                                                      <b>
-                                                                                                        {{ systemVersion }}</b>
-                                                                                                      </div>
-                                                                                                    </div>
-                                                                                                    <div class="ds-runtime-col">
-                                                                                                      <div class="ds-meta-row">
-                                                                                                        <span>
-                                                                                                          {{ $t("dashBoard.Goroutine") }}</span>
-                                                                                                          <b>
-                                                                                                            {{ SystemInfo.Goroutine }}</b>
-                                                                                                          </div>
-                                                                                                          <div class="ds-meta-row">
-                                                                                                            <span>
-                                                                                                              {{ $t("dashBoard.netRecvied") }}</span>
-                                                                                                              <b>
-                                                                                                                {{ SystemInfo.NetWork.Receive+" MB" }}</b>
+                                                                                                </template>
+                                                                                              </div>
+                                                                                            </div>
+                                                                                          </section>
+                                                                                          <section class="ds-runtime-sec">
+                                                                                            <div class="ds-collapse-bar" @click="(event) => { runtimeOpen=!runtimeOpen; }">
+                                                                                              <b>
+                                                                                                {{ $t('dashBoard.RuntimeInfo') }}</b>
+                                                                                                <span>
+                                                                                                  {{ runtimeOpen?L.collapse:L.expand }}
+                                                                                                  <a-icon :type="runtimeOpen?'up':'down'">
+                                                                                                  </a-icon>
+                                                                                                </span>
+                                                                                              </div>
+                                                                                              <div class="ds-card ds-runtime" v-show="runtimeOpen">
+                                                                                                <div class="ds-runtime-grid">
+                                                                                                  <div class="ds-runtime-col">
+                                                                                                    <div class="ds-meta-row">
+                                                                                                      <span>
+                                                                                                        {{ $t('dashBoard.system') }}</span>
+                                                                                                        <b>
+                                                                                                          {{ SystemInfo.HostInfo.platform }}</b>
+                                                                                                        </div>
+                                                                                                        <div class="ds-meta-row">
+                                                                                                          <span>
+                                                                                                            {{ $t('dashBoard.BootTime') }}</span>
+                                                                                                            <b>
+                                                                                                              {{ SystemInfo.HostInfo.bootTime }}</b>
+                                                                                                            </div>
+                                                                                                            <div class="ds-meta-row">
+                                                                                                              <span>
+                                                                                                                {{ $t('dashBoard.RunTime') }}</span>
+                                                                                                                <b>
+                                                                                                                  {{ SystemInfo.HostInfo.uptime }} {{ $t('dashBoard.HourUnit') }}
+                                                                                                                </b>
                                                                                                               </div>
                                                                                                               <div class="ds-meta-row">
                                                                                                                 <span>
-                                                                                                                  {{ $t("dashBoard.netSend") }}</span>
+                                                                                                                  {{ $t('dashBoard.TimeZone') }}</span>
                                                                                                                   <b>
-                                                                                                                    {{ SystemInfo.NetWork.Sent+" MB" }}</b>
-                                                                                                                  </div>
-                                                                                                                  <div class="ds-meta-row">
-                                                                                                                    <span>
-                                                                                                                      {{ $t("dashBoard.ProgramUsed") }}</span>
-                                                                                                                      <b>
-                                                                                                                        {{ SystemInfo.MemInfo.goUsed+" MB" }}</b>
-                                                                                                                      </div>
-                                                                                                                    </div>
+                                                                                                                    {{ formatSiteTimeZone(SystemInfo.TimeZone) }}</b>
                                                                                                                   </div>
                                                                                                                 </div>
-                                                                                                              </section>
-                                                                                                            </div>
-                                                                                                          </a-spin>
-                                                                                                        </div>
+                                                                                                                <div class="ds-runtime-col">
+                                                                                                                  <div class="ds-meta-row">
+                                                                                                                    <span>
+                                                                                                                      {{ $t('dashBoard.systemType') }}</span>
+                                                                                                                      <b>
+                                                                                                                        {{ SystemInfo.HostInfo.kernelArch }}</b>
+                                                                                                                      </div>
+                                                                                                                      <div class="ds-meta-row">
+                                                                                                                        <span>
+                                                                                                                          {{ $t('dashBoard.ProCount') }}</span>
+                                                                                                                          <b>
+                                                                                                                            {{ SystemInfo.HostInfo.procs }}</b>
+                                                                                                                          </div>
+                                                                                                                          <div class="ds-meta-row">
+                                                                                                                            <span>
+                                                                                                                              {{ $t('dashBoard.MacID') }}</span>
+                                                                                                                              <b>
+                                                                                                                                {{ ProtectedID }}</b>
+                                                                                                                              </div>
+                                                                                                                              <div class="ds-meta-row">
+                                                                                                                                <span>
+                                                                                                                                  {{ $t('SystemUpgrade.Version') }}</span>
+                                                                                                                                  <b>
+                                                                                                                                    {{ systemVersion }}</b>
+                                                                                                                                  </div>
+                                                                                                                                </div>
+                                                                                                                                <div class="ds-runtime-col">
+                                                                                                                                  <div class="ds-meta-row">
+                                                                                                                                    <span>
+                                                                                                                                      {{ $t('dashBoard.Goroutine') }}</span>
+                                                                                                                                      <b>
+                                                                                                                                        {{ SystemInfo.Goroutine }}</b>
+                                                                                                                                      </div>
+                                                                                                                                      <div class="ds-meta-row">
+                                                                                                                                        <span>
+                                                                                                                                          {{ $t('dashBoard.netRecvied') }}</span>
+                                                                                                                                          <b>
+                                                                                                                                            {{ SystemInfo.NetWork.Receive }} MB</b>
+                                                                                                                                          </div>
+                                                                                                                                          <div class="ds-meta-row">
+                                                                                                                                            <span>
+                                                                                                                                              {{ $t('dashBoard.netSend') }}</span>
+                                                                                                                                              <b>
+                                                                                                                                                {{ SystemInfo.NetWork.Sent }} MB</b>
+                                                                                                                                              </div>
+                                                                                                                                              <div class="ds-meta-row">
+                                                                                                                                                <span>
+                                                                                                                                                  {{ $t('dashBoard.ProgramUsed') }}</span>
+                                                                                                                                                  <b>
+                                                                                                                                                    {{ SystemInfo.MemInfo.goUsed }} MB</b>
+                                                                                                                                                  </div>
+                                                                                                                                                </div>
+                                                                                                                                              </div>
+                                                                                                                                            </div>
+                                                                                                                                          </section>
+                                                                                                                                        </div>
+                                                                                                                                      </a-spin>
+                                                                                                                                    </div>
 </template>
 
 <script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";

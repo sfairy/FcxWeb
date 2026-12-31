@@ -38,9 +38,9 @@ fi
 (
   cd "$DEST"
   if command -v sha256sum >/dev/null 2>&1; then
-    find vendorBin yolomodels -type f ! -name manifest.sha256 -print0 | sort -z | xargs -0 sha256sum > vendorBin/manifest.sha256
+    find vendorBin yolomodels -type f ! -name manifest.sha256 -print0 | sort -z | while IFS= read -r -d '' f; do sha256sum "$f"; done > vendorBin/manifest.sha256
   else
-    find vendorBin yolomodels -type f ! -name manifest.sha256 -print0 | sort -z | xargs -0 shasum -a 256 > vendorBin/manifest.sha256
+    find vendorBin yolomodels -type f ! -name manifest.sha256 -print0 | sort -z | while IFS= read -r -d '' f; do shasum -a 256 "$f"; done > vendorBin/manifest.sha256
   fi
 )
 echo "native assets synced to $DEST (manifest: $DEST/vendorBin/manifest.sha256)"

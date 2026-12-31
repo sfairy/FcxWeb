@@ -1,51 +1,49 @@
 <template>
 <a-card>
   <a-space class="operator">
-    <a-button type="primary" icon="plus" @click="(clickEvent) => { addVisible=true,isEdit=false; }">
-      {{ $t("dataModel.newModel") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent2) => (refresh())">
-        {{ $t("dataModel.refModel") }}</a-button>
+    <a-button type="primary" icon="plus" @click="(event) => { addVisible=true,isEdit=false; }">
+      {{ $t('dataModel.newModel') }}</a-button>
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
+        {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
+      <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="InterfaceName" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(vforEvent, vforEvent2) in columns">
-            <template>
-              <span :key="vforEvent2">
-                {{ $t(vforEvent.slotName) }}</span>
+          <template v-for="(item, index) in columns">
+            <template :slot="item.slotName">
+              <span :key="index">
+                {{ $t(item.slotName) }}</span>
               </template>
             </template>
             <template #InterfaceType="slotScope">
               <div>
-                <template v-if="1==slotScope.text">
+                <template v-if="1==slotScope">
                   <span>
-                    {{ $t("ISMDataInterface.InterfaceUrl") }}</span>
+                    {{ $t('ISMDataInterface.InterfaceUrl') }}</span>
                   </template>
                   <template v-else>
-                    <template v-if="2==slotScope.text">
+                    <template v-if="2==slotScope">
                       <span>
-                        {{ $t("ISMDataInterface.InterfaceUrlPush") }}</span>
+                        {{ $t('ISMDataInterface.InterfaceUrlPush') }}</span>
                       </template>
                       <template v-else>
-                        <template v-if="3==slotScope.text">
+                        <template v-if="3==slotScope">
                           <span>
-                            {{ $t("ISMDataInterface.InterfaceMqttPush") }}</span>
+                            {{ $t('ISMDataInterface.InterfaceMqttPush') }}</span>
                           </template>
                           <template v-else>
-                            <template v-if="4==slotScope.text">
+                            <template v-if="4==slotScope">
                               <span>
-                                {{ $t("ISMDataInterface.InterfaceIEC104") }}</span>
+                                {{ $t('ISMDataInterface.InterfaceIEC104') }}</span>
                               </template>
                               <template v-else>
-                                <template v-if="5==slotScope.text">
+                                <template v-if="5==slotScope">
                                   <span>
-                                    {{ $t("ISMDataInterface.InterfaceModbusTcp") }}</span>
+                                    {{ $t('ISMDataInterface.InterfaceModbusTcp') }}</span>
                                   </template>
                                   <template v-else>
-                                    <template v-if="6==slotScope.text">
+                                    <template v-if="6==slotScope">
                                       <span>
-                                        {{ $t("ISMDataInterface.InterfaceModbusRTU") }}</span>
-                                      </template>
-                                      <template v-else>
+                                        {{ $t('ISMDataInterface.InterfaceModbusRTU') }}</span>
                                       </template>
                                     </template>
                                   </template>
@@ -54,345 +52,367 @@
                             </template>
                           </div>
                         </template>
-                        <template #InterfaceStatus="slotScope">
+                        <template #InterfaceStatus="slotScope, slotData">
                           <div>
-                            <a-switch :checked="0!=slotScope" @change="(changeEvent) => (onChangeStatus(changeEvent,slotData))">
-                              <a-icon slot="checkedChildren" type="check">
+                            <a-switch :checked="0!=slotScope" @change="(event) => { return onChangeStatus(event,slotData); }">
+                              <a-icon type="check" slot="checkedChildren">
                               </a-icon>
-                              <a-icon slot="unCheckedChildren" type="close">
+                              <a-icon type="close" slot="unCheckedChildren">
                               </a-icon>
                             </a-switch>
                           </div>
                         </template>
-                        <template #action="slotScope">
+                        <template #action="slotScope, slotData">
                           <div>
-                            <a style="color: #13C2C2" @click="(clickEvent3) => (GoToEdit(slotData))">
+                            <a style="color: #13C2C2" @click="GoToEdit(slotData)">
                               <a-icon type="edit">
                               </a-icon>
-                              {{ $t("dataModel.modelDetail") }}</a>
+                              {{ $t('dataModel.modelDetail') }}</a>
                               |
-                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData.InterfaceUuid,slotData.InterfaceType))">
-                                <a-icon slot="icon" type="question-circle-o" style="color: red">
+                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.InterfaceUuid,slotData.InterfaceType)">
+                                <a-icon style="color: red" type="question-circle-o" slot="icon">
                                 </a-icon>
                                 <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
                                 </a-icon>
                                 <a style="color: #eb2f96">
-                                  {{ $t("dataModel.delete") }}</a>
+                                  {{ $t('dataModel.delete') }}</a>
                                 </a-popconfirm>
                               </div>
                             </template>
                           </a-table>
                         </a-spin>
-                        <a-drawer :title="isEdit?$t('ISMDataInterface.editData'):$t('ISMDataInterface.addData')" width="800" :visible="addVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
+                        <a-drawer :title="isEdit?$t('ISMDataInterface.editData'):$t('ISMDataInterface.addData')" :width="800" :visible="addVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
                           <a-form :form="PlanForm" layout="vertical">
-                            <a-row gutter="16">
-                              <a-col span="8">
+                            <a-row :gutter="16">
+                              <a-col :span="8">
                                 <a-form-item :label="$t('ISMDataInterface.InterfaceName')">
                                   <a-input autocomplete="autocomplete" v-decorator="['InterfaceName',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceName'),whitespace:true}]}]">
                                   </a-input>
                                 </a-form-item>
                               </a-col>
-                              <a-col span="8">
+                              <a-col :span="8">
                                 <a-form-item :label="$t('ISMDataInterface.InterfaceType')">
                                   <a-select v-decorator="['InterfaceType',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceType')}]}]" @change="changeInterfaceType">
-                                  </a-select>
-                                </a-form-item>
-                              </a-col>
-                              <a-col span="8">
-                                <a-form-item :label="$t('ISMDataInterface.InterfaceDataTemplete')">
-                                  <a-select mode="multiple" v-decorator="['InterfaceDataTemplete',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceDataTemplete')}]}]">
-                                  </a-select>
-                                </a-form-item>
-                              </a-col>
-                            </a-row>
-                            <template v-if="1==InterfaceType">
-                              <a-row gutter="16">
-                                <a-col span="12">
-                                  <a-form-item :label="$t('ISMDataInterface.InterfaceAPIUrl')">
-                                    <a-input autocomplete="autocomplete" v-decorator="['InterfaceAPIUrl',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceAPIUrl'),whitespace:true}]}]">
-                                    </a-input>
-                                  </a-form-item>
-                                </a-col>
-                                <a-col span="12">
-                                  <a-form-item :label="$t('ISMDataInterface.InterfaceDataType')">
-                                    <a-select v-decorator="['InterfaceDataType',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceDataType')}]}]">
+                                    <template v-for="(item, index) in supportTypeList">
+                                      <a-select-option :value="item.type" :key="index">
+                                        {{ $t(item.name) }}</a-select-option>
+                                      </template>
                                     </a-select>
                                   </a-form-item>
                                 </a-col>
-                              </a-row>
-                            </template>
-                            <template v-else>
-                            </template>
-                            <template v-if="2==InterfaceType">
-                              <a-row gutter="16">
-                                <a-col span="8">
-                                  <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushUrl')">
-                                    <a-input autocomplete="autocomplete" v-decorator="['InterfaceAPIPushUrl',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceAPIUrl'),whitespace:true}]}]">
-                                    </a-input>
-                                  </a-form-item>
-                                </a-col>
-                                <a-col span="5">
-                                  <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushMethod')">
-                                    <a-select v-decorator="['InterfaceAPIPushMethod',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceAPIPushMethod')}]}]">
-                                    </a-select>
-                                  </a-form-item>
-                                </a-col>
-                                <a-col span="5">
-                                  <a-form-item :label="$t('ISMDataInterface.InterfaceDataType')">
-                                    <a-select v-decorator="['InterfaceDataType',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceDataType')}]}]">
-                                    </a-select>
-                                  </a-form-item>
-                                </a-col>
-                                <a-col span="5">
-                                  <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushInterval')">
-                                    <a-input v-decorator="['InterfaceAPIPushInterval',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceAPIPushInterval')}]}]">
-                                    </a-input>
-                                  </a-form-item>
-                                </a-col>
-                              </a-row>
-                            </template>
-                            <template v-else>
-                            </template>
-                            <template v-if="2==InterfaceType">
-                              <a-row gutter="16">
-                                <a-card :title="$t('ISMDataInterface.InterfaceAPIPushHeader')">
-                                  <a slot="extra" @click="addHeader">
-                                    {{ $t("ISMDataInterface.InterfaceAPIPushHeaderAdd") }}</a>
-                                    <template v-for="(vforEvent3, vforEvent4) in HeaderList">
-                                      <div :key="vforEvent4">
-                                        <a-col span="7">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderName')">
-                                            <a-input autocomplete="autocomplete" v-model="device.HeaderName">
-                                            </a-input>
+                                <a-col :span="8">
+                                  <a-form-item :label="$t('ISMDataInterface.InterfaceDataTemplete')">
+                                    <a-select mode="multiple" v-decorator="['InterfaceDataTemplete',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceDataTemplete')}]}]">
+                                      <template v-for="(item, index) in DataTempleteList">
+                                        <a-select-option :value="item.TempleteUuid" :key="index">
+                                          {{ $t(item.TempleteName) }}</a-select-option>
+                                        </template>
+                                      </a-select>
+                                    </a-form-item>
+                                  </a-col>
+                                </a-row>
+                                <template v-if="1==InterfaceType">
+                                  <a-row :gutter="16">
+                                    <a-col :span="12">
+                                      <a-form-item :label="$t('ISMDataInterface.InterfaceAPIUrl')">
+                                        <a-input autocomplete="autocomplete" v-decorator="['InterfaceAPIUrl',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceAPIUrl'),whitespace:true}]}]">
+                                        </a-input>
+                                      </a-form-item>
+                                    </a-col>
+                                    <a-col :span="12">
+                                      <a-form-item :label="$t('ISMDataInterface.InterfaceDataType')">
+                                        <a-select v-decorator="['InterfaceDataType',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceDataType')}]}]">
+                                          <template v-for="(item, index) in supportDataTypeList">
+                                            <a-select-option :value="item.type" :key="index">
+                                              {{ $t(item.name) }}</a-select-option>
+                                            </template>
+                                          </a-select>
+                                        </a-form-item>
+                                      </a-col>
+                                    </a-row>
+                                  </template>
+                                  <template v-if="2==InterfaceType">
+                                    <a-row :gutter="16">
+                                      <a-col :span="8">
+                                        <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushUrl')">
+                                          <a-input autocomplete="autocomplete" v-decorator="['InterfaceAPIPushUrl',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceAPIUrl'),whitespace:true}]}]">
+                                          </a-input>
+                                        </a-form-item>
+                                      </a-col>
+                                      <a-col :span="5">
+                                        <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushMethod')">
+                                          <a-select v-decorator="['InterfaceAPIPushMethod',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceAPIPushMethod')}]}]">
+                                            <template v-for="(item, index) in supportMethods">
+                                              <a-select-option :value="item.type" :key="index">
+                                                {{ $t(item.name) }}</a-select-option>
+                                              </template>
+                                            </a-select>
                                           </a-form-item>
                                         </a-col>
-                                        <a-col span="7">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderValue')">
-                                            <a-input autocomplete="autocomplete" v-model="device.HeaderValue">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="7">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderDes')">
-                                            <a-input autocomplete="autocomplete" v-model="device.HeaderDes">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="3">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderOpt')">
-                                            <a-button @click="(clickEvent4) => (DelHeader(vforEvent4))">
-                                              {{ $t("ISMDataInterface.InterfaceAPIPushHeaderDel") }}</a-button>
+                                        <a-col :span="5">
+                                          <a-form-item :label="$t('ISMDataInterface.InterfaceDataType')">
+                                            <a-select v-decorator="['InterfaceDataType',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceDataType')}]}]">
+                                              <template v-for="(item, index) in supportDataTypeList">
+                                                <a-select-option :value="item.type" :key="index">
+                                                  {{ $t(item.name) }}</a-select-option>
+                                                </template>
+                                              </a-select>
                                             </a-form-item>
                                           </a-col>
-                                        </div>
+                                          <a-col :span="5">
+                                            <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushInterval')">
+                                              <a-input v-decorator="['InterfaceAPIPushInterval',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceAPIPushInterval')}]}]">
+                                              </a-input>
+                                            </a-form-item>
+                                          </a-col>
+                                        </a-row>
                                       </template>
-                                    </a-card>
-                                  </a-row>
-                                </template>
-                                <template v-else>
-                                </template>
-                                <template v-if="2==InterfaceType">
-                                  <a-row gutter="16" style="margin-top: 10px">
-                                    <a-card :title="$t('ISMDataInterface.InterfaceAPIPushCookie')">
-                                      <a slot="extra" @click="addCookie">
-                                        {{ $t("ISMDataInterface.InterfaceAPIPushHeaderAdd") }}</a>
-                                        <template v-for="(vforEvent5, vforEvent6) in CookieList">
-                                          <div :key="vforEvent6">
-                                            <a-col span="7">
-                                              <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderName')">
-                                                <a-input autocomplete="autocomplete" v-model="device.CookieName">
-                                                </a-input>
-                                              </a-form-item>
-                                            </a-col>
-                                            <a-col span="7">
-                                              <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderValue')">
-                                                <a-input autocomplete="autocomplete" v-model="device.CookieValue">
-                                                </a-input>
-                                              </a-form-item>
-                                            </a-col>
-                                            <a-col span="7">
-                                              <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderDes')">
-                                                <a-input autocomplete="autocomplete" v-model="device.CookieDes">
-                                                </a-input>
-                                              </a-form-item>
-                                            </a-col>
-                                            <a-col span="3">
-                                              <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderOpt')">
-                                                <a-button @click="(clickEvent5) => (DelCookie(vforEvent6))">
-                                                  {{ $t("ISMDataInterface.InterfaceAPIPushHeaderDel") }}</a-button>
-                                                </a-form-item>
-                                              </a-col>
-                                            </div>
+                                      <template v-if="2==InterfaceType">
+                                        <a-row :gutter="16">
+                                          <a-card :title="$t('ISMDataInterface.InterfaceAPIPushHeader')">
+                                            <a slot="extra" @click="addHeader">
+                                              {{ $t('ISMDataInterface.InterfaceAPIPushHeaderAdd') }}</a>
+                                              <template v-for="(item, index) in HeaderList">
+                                                <div :key="index">
+                                                  <a-col :span="7">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderName')">
+                                                      <a-input autocomplete="autocomplete" v-model="item.HeaderName">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                  <a-col :span="7">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderValue')">
+                                                      <a-input autocomplete="autocomplete" v-model="item.HeaderValue">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                  <a-col :span="7">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderDes')">
+                                                      <a-input autocomplete="autocomplete" v-model="item.HeaderDes">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                  <a-col :span="3">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderOpt')">
+                                                      <a-button @click="DelHeader(index)">
+                                                        {{ $t('ISMDataInterface.InterfaceAPIPushHeaderDel') }}</a-button>
+                                                      </a-form-item>
+                                                    </a-col>
+                                                  </div>
+                                                </template>
+                                              </a-card>
+                                            </a-row>
                                           </template>
-                                        </a-card>
-                                      </a-row>
-                                    </template>
-                                    <template v-else>
-                                    </template>
-                                    <template v-if="3==InterfaceType">
-                                      <a-row gutter="16">
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceMqttUrl')">
-                                            <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttUrl',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceMqttUrl'),whitespace:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceMqttPort')">
-                                            <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttPort',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceMqttPort'),whitespace:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceMqttID')">
-                                            <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttID',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceMqttID'),whitespace:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceMqttUser')">
-                                            <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttUser',{rules:[{required:false,message:$t('ISMDataInterface.InterfaceMqttUser'),whitespace:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceMqttPw')">
-                                            <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttPw',{rules:[{required:false,message:$t('ISMDataInterface.InterfaceMqttPw'),whitespace:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushInterval')">
-                                            <a-input v-decorator="['InterfaceAPIPushInterval',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceAPIPushInterval')}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                      </a-row>
-                                    </template>
-                                    <template v-else>
-                                    </template>
-                                    <template v-if="3==InterfaceType">
-                                      <a-row gutter="16">
-                                        <a-col span="24">
-                                          <a-form-item>
-                                            <span slot="label">
-                                              {{ " "+$t("ISMDataInterface.InterfaceMqttSub")+"\xA0 " }}
-                                              <a-tooltip :title="$t('ISMDataInterface.InterfaceMqttSubTips')">
-                                                <a-icon type="question-circle-o">
-                                                </a-icon>
-                                              </a-tooltip>
-                                            </span>
-                                            <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttSub',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceMqttSub'),whitespace:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                      </a-row>
-                                    </template>
-                                    <template v-else>
-                                    </template>
-                                    <template v-if="4==InterfaceType">
-                                      <a-row gutter="16">
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceIEC104Port')">
-                                            <a-input autocomplete="autocomplete" v-decorator="['InterfaceIEC104Port',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceIEC104Port'),whitespace:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceIEC104Addr')">
-                                            <a-input autocomplete="autocomplete" v-decorator="['InterfaceIEC104Addr',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceIEC104Addr'),whitespace:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                      </a-row>
-                                    </template>
-                                    <template v-else>
-                                    </template>
-                                    <template v-if="5==InterfaceType">
-                                      <a-row gutter="16">
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceModbusTcpPort')">
-                                            <a-input autocomplete="autocomplete" v-decorator="['InterfaceModbusTcpPort',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceModbusTcpPort'),whitespace:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceModbusTcpAddr')">
-                                            <a-input autocomplete="autocomplete" v-decorator="['InterfaceModbusTcpAddr',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceModbusTcpAddr'),whitespace:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                      </a-row>
-                                    </template>
-                                    <template v-else>
-                                    </template>
-                                    <template v-if="6==InterfaceType">
-                                      <a-row gutter="24">
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('ISMDataInterface.InterfaceModbusTcpAddr')">
-                                            <a-input autocomplete="autocomplete" v-decorator="['InterfaceModbusTcpAddr',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceModbusTcpAddr'),whitespace:true}]}]">
-                                            </a-input>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('dataModel.modbusModel.SerialConnection')">
-                                            <a-select v-decorator="['SerialPort',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialConnection'),whitespace:true}]}]">
-                                            </a-select>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('dataModel.modbusModel.SerialBaud')">
-                                            <a-select v-decorator="['SerialPortBaud',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialBaud'),whitespace:true}]}]">
-                                            </a-select>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('dataModel.modbusModel.SerialPortDataBit')">
-                                            <a-select v-decorator="['SerialPortDataBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortDataBit'),whitespace:true}]}]">
-                                            </a-select>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('dataModel.modbusModel.SerialPortVerifyBit')">
-                                            <a-select v-decorator="['SerialPortVerifyBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortVerifyBit'),whitespace:true}]}]">
-                                            </a-select>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('dataModel.modbusModel.SerialPortStopBit')">
-                                            <a-select v-decorator="['SerialPortStopBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortStopBit'),whitespace:true}]}]">
-                                            </a-select>
-                                          </a-form-item>
-                                        </a-col>
-                                        <a-col span="8">
-                                          <a-form-item :label="$t('dataModel.modbusModel.SerialPortFlow')">
-                                            <a-select v-decorator="['SerialPortFlow',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortFlow'),whitespace:true}]}]">
-                                            </a-select>
-                                          </a-form-item>
-                                        </a-col>
-                                      </a-row>
-                                    </template>
-                                    <template v-else>
-                                    </template>
-                                  </a-form>
-                                  <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
-                                    <template v-if="isEdit">
-                                    </template>
-                                    <template v-else>
-                                      <a-button :style="{marginRight:'8px'}" type="primary" @click="(clickEvent6) => (AddScript())">
-                                        {{ " "+$t("TaskPlan.TaskAdd")+" " }}</a-button>
-                                      </template>
-                                      <template v-if="isEdit">
-                                        <a-button :style="{marginRight:'8px'}" type="primary" @click="(clickEvent7) => (EditScript())">
-                                          {{ " "+$t("TaskPlan.TaskEdit")+" " }}</a-button>
-                                        </template>
-                                        <template v-else>
-                                        </template>
-                                        <a-button @click="onClose">
-                                          {{ " "+$t("device.CancelButton")+" " }}</a-button>
-                                        </div>
-                                      </a-drawer>
-                                    </a-card>
+                                          <template v-if="2==InterfaceType">
+                                            <a-row style="margin-top: 10px" :gutter="16">
+                                              <a-card :title="$t('ISMDataInterface.InterfaceAPIPushCookie')">
+                                                <a slot="extra" @click="addCookie">
+                                                  {{ $t('ISMDataInterface.InterfaceAPIPushHeaderAdd') }}</a>
+                                                  <template v-for="(item, index) in CookieList">
+                                                    <div :key="index">
+                                                      <a-col :span="7">
+                                                        <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderName')">
+                                                          <a-input autocomplete="autocomplete" v-model="item.CookieName">
+                                                          </a-input>
+                                                        </a-form-item>
+                                                      </a-col>
+                                                      <a-col :span="7">
+                                                        <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderValue')">
+                                                          <a-input autocomplete="autocomplete" v-model="item.CookieValue">
+                                                          </a-input>
+                                                        </a-form-item>
+                                                      </a-col>
+                                                      <a-col :span="7">
+                                                        <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderDes')">
+                                                          <a-input autocomplete="autocomplete" v-model="item.CookieDes">
+                                                          </a-input>
+                                                        </a-form-item>
+                                                      </a-col>
+                                                      <a-col :span="3">
+                                                        <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushHeaderOpt')">
+                                                          <a-button @click="DelCookie(index)">
+                                                            {{ $t('ISMDataInterface.InterfaceAPIPushHeaderDel') }}</a-button>
+                                                          </a-form-item>
+                                                        </a-col>
+                                                      </div>
+                                                    </template>
+                                                  </a-card>
+                                                </a-row>
+                                              </template>
+                                              <template v-if="3==InterfaceType">
+                                                <a-row :gutter="16">
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceMqttUrl')">
+                                                      <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttUrl',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceMqttUrl'),whitespace:true}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceMqttPort')">
+                                                      <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttPort',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceMqttPort'),whitespace:true}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceMqttID')">
+                                                      <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttID',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceMqttID'),whitespace:true}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceMqttUser')">
+                                                      <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttUser',{rules:[{required:false,message:$t('ISMDataInterface.InterfaceMqttUser'),whitespace:true}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceMqttPw')">
+                                                      <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttPw',{rules:[{required:false,message:$t('ISMDataInterface.InterfaceMqttPw'),whitespace:true}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceAPIPushInterval')">
+                                                      <a-input v-decorator="['InterfaceAPIPushInterval',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceAPIPushInterval')}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                </a-row>
+                                              </template>
+                                              <template v-if="3==InterfaceType">
+                                                <a-row :gutter="16">
+                                                  <a-col :span="24">
+                                                    <a-form-item>
+                                                      <span slot="label">
+                                                        {{ $t('ISMDataInterface.InterfaceMqttSub') }}
+                                                        <a-tooltip :title="$t('ISMDataInterface.InterfaceMqttSubTips')">
+                                                          <a-icon type="question-circle-o">
+                                                          </a-icon>
+                                                        </a-tooltip>
+                                                      </span>
+                                                      <a-input autocomplete="autocomplete" v-decorator="['InterfaceMqttSub',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceMqttSub'),whitespace:true}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                </a-row>
+                                              </template>
+                                              <template v-if="4==InterfaceType">
+                                                <a-row :gutter="16">
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceIEC104Port')">
+                                                      <a-input autocomplete="autocomplete" v-decorator="['InterfaceIEC104Port',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceIEC104Port'),whitespace:true}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceIEC104Addr')">
+                                                      <a-input autocomplete="autocomplete" v-decorator="['InterfaceIEC104Addr',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceIEC104Addr'),whitespace:true}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                </a-row>
+                                              </template>
+                                              <template v-if="5==InterfaceType">
+                                                <a-row :gutter="16">
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceModbusTcpPort')">
+                                                      <a-input autocomplete="autocomplete" v-decorator="['InterfaceModbusTcpPort',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceModbusTcpPort'),whitespace:true}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceModbusTcpAddr')">
+                                                      <a-input autocomplete="autocomplete" v-decorator="['InterfaceModbusTcpAddr',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceModbusTcpAddr'),whitespace:true}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                </a-row>
+                                              </template>
+                                              <template v-if="6==InterfaceType">
+                                                <a-row :gutter="24">
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('ISMDataInterface.InterfaceModbusTcpAddr')">
+                                                      <a-input autocomplete="autocomplete" v-decorator="['InterfaceModbusTcpAddr',{rules:[{required:true,message:$t('ISMDataInterface.InterfaceModbusTcpAddr'),whitespace:true}]}]">
+                                                      </a-input>
+                                                    </a-form-item>
+                                                  </a-col>
+                                                  <a-col :span="8">
+                                                    <a-form-item :label="$t('dataModel.modbusModel.SerialConnection')">
+                                                      <a-select v-decorator="['SerialPort',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialConnection'),whitespace:true}]}]">
+                                                        <template v-for="item in COMList">
+                                                          <a-select-option :value="item" :key="item">
+                                                            {{ item }}</a-select-option>
+                                                          </template>
+                                                        </a-select>
+                                                      </a-form-item>
+                                                    </a-col>
+                                                    <a-col :span="8">
+                                                      <a-form-item :label="$t('dataModel.modbusModel.SerialBaud')">
+                                                        <a-select v-decorator="['SerialPortBaud',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialBaud'),whitespace:true}]}]">
+                                                          <template v-for="item in BaudList">
+                                                            <a-select-option :value="item" :key="item">
+                                                              {{ item }}</a-select-option>
+                                                            </template>
+                                                          </a-select>
+                                                        </a-form-item>
+                                                      </a-col>
+                                                      <a-col :span="8">
+                                                        <a-form-item :label="$t('dataModel.modbusModel.SerialPortDataBit')">
+                                                          <a-select v-decorator="['SerialPortDataBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortDataBit'),whitespace:true}]}]">
+                                                            <template v-for="item in SerialDataBitList">
+                                                              <a-select-option :value="item" :key="item">
+                                                                {{ item }}</a-select-option>
+                                                              </template>
+                                                            </a-select>
+                                                          </a-form-item>
+                                                        </a-col>
+                                                        <a-col :span="8">
+                                                          <a-form-item :label="$t('dataModel.modbusModel.SerialPortVerifyBit')">
+                                                            <a-select v-decorator="['SerialPortVerifyBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortVerifyBit'),whitespace:true}]}]">
+                                                              <template v-for="item in SerialVerifyList">
+                                                                <a-select-option :value="item" :key="item">
+                                                                  {{ item }}</a-select-option>
+                                                                </template>
+                                                              </a-select>
+                                                            </a-form-item>
+                                                          </a-col>
+                                                          <a-col :span="8">
+                                                            <a-form-item :label="$t('dataModel.modbusModel.SerialPortStopBit')">
+                                                              <a-select v-decorator="['SerialPortStopBit',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortStopBit'),whitespace:true}]}]">
+                                                                <template v-for="item in SerialStopBitList">
+                                                                  <a-select-option :value="item" :key="item">
+                                                                    {{ item }}</a-select-option>
+                                                                  </template>
+                                                                </a-select>
+                                                              </a-form-item>
+                                                            </a-col>
+                                                            <a-col :span="8">
+                                                              <a-form-item :label="$t('dataModel.modbusModel.SerialPortFlow')">
+                                                                <a-select v-decorator="['SerialPortFlow',{rules:[{required:true,message:$t('dataModel.modbusModel.SerialPortFlow'),whitespace:true}]}]">
+                                                                  <template v-for="item in SerialFlowList">
+                                                                    <a-select-option :value="item" :key="item">
+                                                                      {{ item }}</a-select-option>
+                                                                    </template>
+                                                                  </a-select>
+                                                                </a-form-item>
+                                                              </a-col>
+                                                            </a-row>
+                                                          </template>
+                                                        </a-form>
+                                                        <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
+                                                          <template v-if="!(isEdit)">
+                                                            <a-button :style="{marginRight:'8px'}" type="primary" @click="AddScript()">
+                                                              {{ $t('TaskPlan.TaskAdd') }}</a-button>
+                                                            </template>
+                                                            <template v-if="isEdit">
+                                                              <a-button :style="{marginRight:'8px'}" type="primary" @click="EditScript()">
+                                                                {{ $t('TaskPlan.TaskEdit') }}</a-button>
+                                                              </template>
+                                                              <a-button @click="onClose">
+                                                                {{ $t('device.CancelButton') }}</a-button>
+                                                              </div>
+                                                            </a-drawer>
+                                                          </a-card>
 </template>
 
 <script>import * as modbusApi from "@/api/services/modbusApi.js";

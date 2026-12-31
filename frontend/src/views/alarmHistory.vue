@@ -4,189 +4,185 @@
     <a-form layout="horizontal">
       <div :class="advanced?null:'fold'">
         <a-row>
-          <a-col md="8" sm="24">
+          <a-col :md="8" :sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DeviceList')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-              <a-tree-select tree-node-filter-prop="title" show-search="" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice" style="width: 100%" @change="SelectTreeDevice">
+              <a-tree-select style="width: 100%" tree-node-filter-prop="title" show-search="" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'400px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="$t('reporting.AlarmHistory.DeviceList')" tree-default-expand-all="" v-model="SelectDevice" @change="SelectTreeDevice">
               </a-tree-select>
             </a-form-item>
           </a-col>
-          <a-col md="8" sm="24">
+          <a-col :md="8" :sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DataList')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-              <a-select allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" v-model="SelectAlarmData" style="width: 100%" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
-                <template #dropdownRender="slotScope">
-                  <div>
-                    <div class="data-query-scheme-bar" @mousedown="(mousedownEvent) => { mousedownEvent.stopPropagation(); }" @click="(clickEvent) => { clickEvent.stopPropagation(); }">
-                      <span class="data-query-scheme-label">
-                        {{ $t("dataHistoryReport.queryScheme") }}</span>
-                        <a-button size="small" type="default" icon="save" class="data-query-scheme-action" @click="(clickEvent2) => { clickEvent2.stopPropagation(); }">
-                        </a-button>
-                        <a-dropdown>
-                          <a-button size="small" type="default" icon="more" class="data-query-scheme-more" @click="(clickEvent3) => { clickEvent3.stopPropagation(); }">
+              <a-select style="width: 100%" allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" v-model="SelectAlarmData" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
+                <template v-for="(item, index) in frontDataZ">
+                  <a-select-option :value="item.uuid" :key="index">
+                    {{ $t(item.name) }}</a-select-option>
+                  </template>
+                  <template #dropdownRender="slotScope">
+                    <div>
+                      <div class="data-query-scheme-bar" @mousedown="(event) => { event.stopPropagation(); }" @click="(event) => { event.stopPropagation(); }">
+                        <span class="data-query-scheme-label">
+                          {{ $t('dataHistoryReport.queryScheme') }}</span>
+                          <a-button class="data-query-scheme-action" size="small" type="default" icon="save" @click="(event) => { event.stopPropagation(); }">
                           </a-button>
-                          <a-menu slot="overlay">
-                            <a-menu-item @click="(clickEvent4) => (openSaveQuerySchemeModal(true))">
-                              {{ $t("dataHistoryReport.saveAs") }}</a-menu-item>
-                              <a-menu-item :disabled="!selectedQuerySchemeUuid" @click="deleteQueryScheme">
-                                {{ $t("dataHistoryReport.deleteScheme") }}</a-menu-item>
-                              </a-menu>
-                            </a-dropdown>
-                          </div>
-                          <template v-if="querySchemes.length>0">
-                            <div class="data-query-scheme-list" @mousedown="(mousedownEvent2) => { mousedownEvent2.stopPropagation(); }" @click="(clickEvent5) => { clickEvent5.stopPropagation(); }">
+                          <a-dropdown>
+                            <a-button class="data-query-scheme-more" size="small" type="default" icon="more" @click="(event) => { event.stopPropagation(); }">
+                            </a-button>
+                            <a-menu slot="overlay">
+                              <a-menu-item @click="openSaveQuerySchemeModal(true)">
+                                {{ $t('dataHistoryReport.saveAs') }}</a-menu-item>
+                                <a-menu-item :disabled="!selectedQuerySchemeUuid" @click="deleteQueryScheme">
+                                  {{ $t('dataHistoryReport.deleteScheme') }}</a-menu-item>
+                                </a-menu>
+                              </a-dropdown>
                             </div>
-                          </template>
-                          <template v-else>
-                            <div class="data-query-scheme-empty" @mousedown="(mousedownEvent3) => { mousedownEvent3.preventDefault(),mousedownEvent3.stopPropagation(); }">
-                              {{ $t("dataHistoryReport.noQueryScheme") }}</div>
-                            </template>
-                            <a-divider class="data-query-scheme-divider">
-                            </a-divider>
-                            <v-nodes :vnodes="slotScope">
-                            </v-nodes>
-                          </div>
-                        </template>
-                      </a-select>
-                    </a-form-item>
-                  </a-col>
-                  <a-col md="8" sm="24">
-                    <a-form-item :label="$t('reporting.AlarmHistory.DateType')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-                      <a-radio-group v-model="SelectDateType" @change="chargeDateType">
-                        <a-radio-button value="Day">
-                          {{ " "+$t("reporting.AlarmHistory.DateDayType")+" " }}</a-radio-button>
-                          <a-radio-button value="Weekly">
-                            {{ " "+$t("reporting.AlarmHistory.DateWeeklyType")+" " }}</a-radio-button>
-                            <a-radio-button value="Month">
-                              {{ " "+$t("reporting.AlarmHistory.DateMonthType")+" " }}</a-radio-button>
-                              <a-radio-button value="Diy">
-                                {{ " "+$t("reporting.AlarmHistory.DateDiyType")+" " }}</a-radio-button>
-                              </a-radio-group>
-                            </a-form-item>
-                          </a-col>
-                        </a-row>
-                        <a-row>
-                          <a-col md="8" sm="24">
-                            <a-form-item :label="$t('reporting.AlarmHistory.SelectDate')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
-                              <template v-if="'Day'==SelectDateType">
-                                <a-date-picker :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateDayType')" style="width: 100%" @change="onDateChange">
-                                </a-date-picker>
-                              </template>
-                              <template v-else>
-                              </template>
-                              <template v-if="'Month'==SelectDateType">
-                                <a-month-picker :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateMonthType')" style="width: 100%" @change="onDateChange">
-                                </a-month-picker>
-                              </template>
-                              <template v-else>
-                              </template>
-                              <template v-if="'Weekly'==SelectDateType">
-                                <a-week-picker :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateWeeklyType')" style="width: 100%" @change="onWeeklyDateChange">
-                                </a-week-picker>
-                              </template>
-                              <template v-else>
-                              </template>
-                              <template v-if="'Diy'==SelectDateType">
-                                <a-range-picker dropdownClassName="report-date-picker-dropdown" :showTime="{defaultValue:[moment('00:00:00','HH:mm:ss'),moment('23:59:59','HH:mm:ss')]}" format="YYYY-MM-DD HH:mm:ss" size="default" v-model="DiyDateValue" @change="onCustomDateChange">
-                                </a-range-picker>
-                              </template>
-                              <template v-else>
-                              </template>
-                            </a-form-item>
-                          </a-col>
-                          <template v-if="'Diy'==SelectDateType">
-                            <a-col md="3" sm="24">
-                              <span style="float: right; margin-top: 3px">
-                                <a-button :disabled="messageShowLoad" type="primary" @click="QueryAlarmList">
-                                  {{ $t("reporting.AlarmHistory.Query") }}</a-button>
-                                </span>
-                              </a-col>
-                            </template>
-                            <template v-else>
-                              <a-col md="2" sm="24">
-                                <span style="float: right; margin-top: 3px">
-                                  <a-button :disabled="messageShowLoad" type="primary" @click="QueryAlarmList">
-                                    {{ $t("reporting.AlarmHistory.Query") }}</a-button>
-                                  </span>
-                                </a-col>
-                              </template>
-                              <a-col md="2" sm="24">
-                                <span style="float: left; margin-top: 3px">
-                                  <a-button :disabled="isLoadExecl" type="default" style="margin-left: 5px" @click="handleExport">
-                                    {{ $t("reporting.AlarmHistory.Export") }}</a-button>
-                                  </span>
-                                </a-col>
-                              </a-row>
-                            </div>
-                          </a-form>
-                        </div>
-                        <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
-                          <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="ID">
-                            <template v-for="(vforEvent, vforEvent2) in columns">
-                              <template>
-                                <span :key="vforEvent2">
-                                  {{ $t(vforEvent.slotName) }}</span>
-                                </template>
-                              </template>
-                              <template #AlarmName="slotScope">
-                                <span>
-                                  {{ " "+$t(slotScope)+" " }}</span>
-                                </template>
-                                <template #HappenTime="slotScope">
-                                  <span>
-                                    {{ " "+formatDate(slotScope)+" " }}</span>
-                                  </template>
-                                  <template #ClearTime="slotScope">
+                            <template v-if="querySchemes.length>0">
+                              <div class="data-query-scheme-list" @mousedown="(event) => { event.stopPropagation(); }" @click="(event) => { event.stopPropagation(); }">
+                                <template v-for="item in querySchemes">
+                                  <div :class="['data-query-scheme-option',selectedQuerySchemeUuid===item.uuid?'active':'']" :key="item.uuid" @mousedown="(event) => { event.preventDefault(),event.stopPropagation(); }" @click.stop="applyQueryScheme(item.uuid)">
+                                    <a-icon type="profile">
+                                    </a-icon>
                                     <span>
-                                      {{ " "+formatDate(slotScope)+" " }}</span>
+                                      {{ item.name }}</span>
+                                    </div>
+                                  </template>
+                                </div>
+                              </template>
+                              <template v-else>
+                                <div class="data-query-scheme-empty" @mousedown="(event) => { event.preventDefault(),event.stopPropagation(); }">
+                                  {{ $t('dataHistoryReport.noQueryScheme') }}</div>
+                                </template>
+                                <a-divider class="data-query-scheme-divider">
+                                </a-divider>
+                                <v-nodes :vnodes="slotScope">
+                                </v-nodes>
+                              </div>
+                            </template>
+                          </a-select>
+                        </a-form-item>
+                      </a-col>
+                      <a-col :md="8" :sm="24">
+                        <a-form-item :label="$t('reporting.AlarmHistory.DateType')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
+                          <a-radio-group v-model="SelectDateType" @change="chargeDateType">
+                            <a-radio-button value="Day">
+                              {{ $t('reporting.AlarmHistory.DateDayType') }}</a-radio-button>
+                              <a-radio-button value="Weekly">
+                                {{ $t('reporting.AlarmHistory.DateWeeklyType') }}</a-radio-button>
+                                <a-radio-button value="Month">
+                                  {{ $t('reporting.AlarmHistory.DateMonthType') }}</a-radio-button>
+                                  <a-radio-button value="Diy">
+                                    {{ $t('reporting.AlarmHistory.DateDiyType') }}</a-radio-button>
+                                  </a-radio-group>
+                                </a-form-item>
+                              </a-col>
+                            </a-row>
+                            <a-row>
+                              <a-col :md="8" :sm="24">
+                                <a-form-item :label="$t('reporting.AlarmHistory.SelectDate')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
+                                  <template v-if="'Day'==SelectDateType">
+                                    <a-date-picker style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateDayType')" @change="onDateChange">
+                                    </a-date-picker>
+                                  </template>
+                                  <template v-if="'Month'==SelectDateType">
+                                    <a-month-picker style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateMonthType')" @change="onDateChange">
+                                    </a-month-picker>
+                                  </template>
+                                  <template v-if="'Weekly'==SelectDateType">
+                                    <a-week-picker style="width: 100%" :defaultValue="moment(formatChartTime(Date.now(),'YYYY-MM-DD'),'YYYY-MM-DD')" size="default" :placeholder="$t('reporting.AlarmHistory.DateWeeklyType')" @change="onWeeklyDateChange">
+                                    </a-week-picker>
+                                  </template>
+                                  <template v-if="'Diy'==SelectDateType">
+                                    <a-range-picker dropdownClassName="report-date-picker-dropdown" :showTime="{defaultValue:[moment('00:00:00','HH:mm:ss'),moment('23:59:59','HH:mm:ss')]}" format="YYYY-MM-DD HH:mm:ss" size="default" v-model="DiyDateValue" @change="onCustomDateChange">
+                                    </a-range-picker>
+                                  </template>
+                                </a-form-item>
+                              </a-col>
+                              <template v-if="'Diy'==SelectDateType">
+                                <a-col :md="3" :sm="24">
+                                  <span style="float: right; margin-top: 3px">
+                                    <a-button :disabled="messageShowLoad" type="primary" @click="QueryAlarmList">
+                                      {{ $t('reporting.AlarmHistory.Query') }}</a-button>
+                                    </span>
+                                  </a-col>
+                                </template>
+                                <template v-else>
+                                  <a-col :md="2" :sm="24">
+                                    <span style="float: right; margin-top: 3px">
+                                      <a-button :disabled="messageShowLoad" type="primary" @click="QueryAlarmList">
+                                        {{ $t('reporting.AlarmHistory.Query') }}</a-button>
+                                      </span>
+                                    </a-col>
+                                  </template>
+                                  <a-col :md="2" :sm="24">
+                                    <span style="float: left; margin-top: 3px">
+                                      <a-button style="margin-left: 5px" :disabled="isLoadExecl" type="default" @click="handleExport">
+                                        {{ $t('reporting.AlarmHistory.Export') }}</a-button>
+                                      </span>
+                                    </a-col>
+                                  </a-row>
+                                </div>
+                              </a-form>
+                            </div>
+                            <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+                              <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="ID">
+                                <template v-for="(item, index) in columns">
+                                  <template :slot="item.slotName">
+                                    <span :key="index">
+                                      {{ $t(item.slotName) }}</span>
                                     </template>
-                                    <template #AlarmMessage="slotScope">
+                                  </template>
+                                  <template #AlarmName="slotScope">
+                                    <span>
+                                      {{ $t(slotScope) }}</span>
+                                    </template>
+                                    <template #HappenTime="slotScope">
                                       <span>
-                                        {{ " "+$t(slotScope)+" " }}</span>
+                                        {{ slotScope | formatDate }}</span>
                                       </template>
-                                      <template #AlarmLevel="slotScope">
+                                      <template #ClearTime="slotScope">
                                         <span>
-                                          <template v-if="0==slotScope.text">
-                                            <a-tag style="background-color: #0099FF">
-                                              {{ " "+$t("dataModel.alarm.Tips")+" " }}</a-tag>
-                                            </template>
-                                            <template v-else>
-                                            </template>
-                                            <template v-if="1==slotScope.text">
-                                              <a-tag style="background-color: #0099FF">
-                                                {{ " "+$t("dataModel.alarm.Minor")+" " }}</a-tag>
-                                              </template>
-                                              <template v-else>
-                                              </template>
-                                              <template v-if="2==slotScope.text">
-                                                <a-tag style="background-color: yellow">
-                                                  {{ " "+$t("dataModel.alarm.Importance")+" " }}</a-tag>
+                                          {{ slotScope | formatDate }}</span>
+                                        </template>
+                                        <template #AlarmMessage="slotScope">
+                                          <span>
+                                            {{ $t(slotScope) }}</span>
+                                          </template>
+                                          <template #AlarmLevel="slotScope">
+                                            <span>
+                                              <template v-if="0==slotScope">
+                                                <a-tag style="background-color: #0099FF">
+                                                  {{ $t('dataModel.alarm.Tips') }}</a-tag>
                                                 </template>
-                                                <template v-else>
-                                                </template>
-                                                <template v-if="3==slotScope.text">
-                                                  <a-tag style="background-color: orange">
-                                                    {{ " "+$t("dataModel.alarm.Urgency")+" " }}</a-tag>
+                                                <template v-if="1==slotScope">
+                                                  <a-tag style="background-color: #0099FF">
+                                                    {{ $t('dataModel.alarm.Minor') }}</a-tag>
                                                   </template>
-                                                  <template v-else>
-                                                    <template v-if="4==slotScope.text">
-                                                      <a-tag style="background-color: red">
-                                                        {{ " "+$t("dataModel.alarm.Deadly")+" " }}</a-tag>
+                                                  <template v-if="2==slotScope">
+                                                    <a-tag style="background-color: yellow">
+                                                      {{ $t('dataModel.alarm.Importance') }}</a-tag>
+                                                    </template>
+                                                    <template v-if="3==slotScope">
+                                                      <a-tag style="background-color: orange">
+                                                        {{ $t('dataModel.alarm.Urgency') }}</a-tag>
                                                       </template>
                                                       <template v-else>
-                                                      </template>
+                                                        <template v-if="4==slotScope">
+                                                          <a-tag style="background-color: red">
+                                                            {{ $t('dataModel.alarm.Deadly') }}</a-tag>
+                                                          </template>
+                                                        </template>
+                                                      </span>
                                                     </template>
-                                                  </span>
-                                                </template>
-                                                <template #WorkOrder="slotScope">
-                                                  <span>
-                                                    {{ " "+(slotData.work_order_title||slotScope||"-")+" " }}</span>
-                                                  </template>
-                                                </a-table>
-                                              </a-spin>
-                                              <a-modal :title="$t('dataHistoryReport.saveQueryScheme')" :confirmLoading="querySchemeSaving" v-model="querySchemeModalVisible" @ok="saveQueryScheme">
-                                                <a-input :placeholder="$t('dataHistoryReport.inputSchemeName')" v-model="querySchemeName">
-                                                </a-input>
-                                              </a-modal>
-                                            </a-card>
+                                                    <template #WorkOrder="slotScope, slotData">
+                                                      <span>
+                                                        {{ slotData.work_order_title||slotScope||'-' }}</span>
+                                                      </template>
+                                                    </a-table>
+                                                  </a-spin>
+                                                  <a-modal :title="$t('dataHistoryReport.saveQueryScheme')" :confirmLoading="querySchemeSaving" v-model="querySchemeModalVisible" @ok="saveQueryScheme">
+                                                    <a-input :placeholder="$t('dataHistoryReport.inputSchemeName')" v-model="querySchemeName">
+                                                    </a-input>
+                                                  </a-modal>
+                                                </a-card>
 </template>
 
 <script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";

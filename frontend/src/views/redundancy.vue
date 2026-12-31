@@ -2,29 +2,29 @@
 <section class="redundancy-page">
   <div class="page-actions">
     <a-button icon="reload" :loading="loading" @click="loadStatus">
-      {{ " "+$t("redundancy.refresh")+" " }}</a-button>
+      {{ $t('redundancy.refresh') }}</a-button>
       <a-button type="primary" icon="save" :loading="saving" @click="saveConfig">
-        {{ " "+$t("redundancy.save")+" " }}</a-button>
+        {{ $t('redundancy.save') }}</a-button>
       </div>
-      <a-form-model>
+      <a-form-model class="settings-form" :model="form" :rules="rules" v-bind="formLayout" ref="form">
         <div class="settings-section">
           <h2>
-            {{ $t("redundancy.modeSection") }}</h2>
+            {{ $t('redundancy.modeSection') }}</h2>
             <div class="section-content">
               <a-form-model-item :label="$t('redundancy.mode')" prop="mode">
                 <a-select v-model="form.mode">
                   <a-select-option value="primary">
-                    {{ $t("redundancy.primaryServer") }}</a-select-option>
+                    {{ $t('redundancy.primaryServer') }}</a-select-option>
                     <a-select-option value="backup">
-                      {{ $t("redundancy.backupServer") }}</a-select-option>
+                      {{ $t('redundancy.backupServer') }}</a-select-option>
                     </a-select>
                   </a-form-model-item>
                   <a-form-model-item :label="$t('redundancy.failoverTimeout')" prop="failover_timeout_ms">
-                    <a-input-number min="1000" step="1000" v-model="form.failover_timeout_ms">
+                    <a-input-number :min="1000" :step="1000" v-model="form.failover_timeout_ms">
                     </a-input-number>
                   </a-form-model-item>
                   <a-form-model-item :label="$t('redundancy.connectionWait')" prop="connection_wait_ms">
-                    <a-input-number min="1000" step="1000" v-model="form.connection_wait_ms">
+                    <a-input-number :min="1000" :step="1000" v-model="form.connection_wait_ms">
                     </a-input-number>
                   </a-form-model-item>
                 </div>
@@ -32,48 +32,48 @@
               <template v-if="'primary'===form.mode">
                 <div class="settings-section">
                   <h2>
-                    {{ $t("redundancy.primaryConfig") }}</h2>
+                    {{ $t('redundancy.primaryConfig') }}</h2>
                     <div class="section-content inline-action">
                       <a-form-model-item :label="$t('redundancy.recoveryMode')" prop="recovery_mode">
                         <a-select v-model="form.recovery_mode">
                           <a-select-option value="auto">
-                            {{ $t("redundancy.automatic") }}</a-select-option>
+                            {{ $t('redundancy.automatic') }}</a-select-option>
                             <a-select-option value="manual">
-                              {{ $t("redundancy.manual") }}</a-select-option>
+                              {{ $t('redundancy.manual') }}</a-select-option>
                             </a-select>
                           </a-form-model-item>
-                          <a-button :disabled="'manual'!==form.recovery_mode" :loading="switching" class="switch-button" @click="switchRole">
-                            {{ " "+$t("redundancy.switchover")+" " }}</a-button>
+                          <a-button class="switch-button" :disabled="'manual'!==form.recovery_mode" :loading="switching" @click="switchRole">
+                            {{ $t('redundancy.switchover') }}</a-button>
                           </div>
                         </div>
                       </template>
                       <template v-else>
                         <div class="settings-section">
                           <h2>
-                            {{ $t("redundancy.backupConfig") }}</h2>
+                            {{ $t('redundancy.backupConfig') }}</h2>
                             <div class="section-content">
                               <a-form-model-item :label="$t('redundancy.primaryAddress')" prop="primary_address">
-                                <a-input :placeholder="$t('redundancy.addressPlaceholder')" v-model="form.primary_address">
+                                <a-input :placeholder="$t('redundancy.addressPlaceholder')" v-model.trim="form.primary_address">
                                 </a-input>
                               </a-form-model-item>
                               <a-form-model-item :label="$t('redundancy.primaryPort')" prop="primary_port">
-                                <a-input-number min="1" max="65535" v-model="form.primary_port">
+                                <a-input-number :min="1" :max="65535" v-model="form.primary_port">
                                 </a-input-number>
                               </a-form-model-item>
                               <a-form-model-item :label="$t('redundancy.heartbeatInterval')" prop="heartbeat_interval_ms">
-                                <a-input-number min="100" step="100" v-model="form.heartbeat_interval_ms">
+                                <a-input-number :min="100" :step="100" v-model="form.heartbeat_interval_ms">
                                 </a-input-number>
                               </a-form-model-item>
                               <a-form-model-item :label="$t('redundancy.heartbeatTimeout')" prop="heartbeat_timeout_ms">
-                                <a-input-number min="100" step="100" v-model="form.heartbeat_timeout_ms">
+                                <a-input-number :min="100" :step="100" v-model="form.heartbeat_timeout_ms">
                                 </a-input-number>
                               </a-form-model-item>
                               <a-form-model-item :label="$t('redundancy.failureLimit')" prop="heartbeat_failure_limit">
-                                <a-input-number min="1" v-model="form.heartbeat_failure_limit">
+                                <a-input-number :min="1" v-model="form.heartbeat_failure_limit">
                                 </a-input-number>
                               </a-form-model-item>
                               <a-form-model-item :label="$t('redundancy.httpTimeout')" prop="http_connection_timeout_ms">
-                                <a-input-number min="100" step="100" v-model="form.http_connection_timeout_ms">
+                                <a-input-number :min="100" :step="100" v-model="form.http_connection_timeout_ms">
                                 </a-input-number>
                               </a-form-model-item>
                             </div>
@@ -82,19 +82,19 @@
                       </a-form-model>
                       <div class="settings-section status-section">
                         <h2>
-                          {{ $t("redundancy.statusSection") }}</h2>
+                          {{ $t('redundancy.statusSection') }}</h2>
                           <div class="status-grid">
                             <div>
                               <span>
-                                {{ $t("redundancy.currentNodeStatus")+":" }}</span>
+                                {{ $t('redundancy.currentNodeStatus') }}:</span>
                                 <strong :class="statusClass(status.current_node_status)">
-                                  {{ status.current_node_status||"-" }}</strong>
+                                  {{ status.current_node_status||'-' }}</strong>
                                 </div>
                                 <div>
                                   <span>
-                                    {{ $t("redundancy.redundantNodeStatus")+":" }}</span>
+                                    {{ $t('redundancy.redundantNodeStatus') }}:</span>
                                     <strong :class="statusClass(status.redundant_node_status)">
-                                      {{ status.redundant_node_status||"-" }}</strong>
+                                      {{ status.redundant_node_status||'-' }}</strong>
                                     </div>
                                   </div>
                                 </div>

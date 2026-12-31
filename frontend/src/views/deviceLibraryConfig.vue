@@ -1,36 +1,34 @@
 <template>
-<div :class="{'gb-talk-panel-compact':compact}" class="gb-talk-panel">
+<div class="gb-talk-panel" :class="{'gb-talk-panel-compact':compact}">
   <div class="gb-talk-toolbar">
     <strong>
-      {{ $t("SystemParams.GB28181Server.TalkControl") }}</strong>
-      <span :title="deviceId" class="gb-talk-target">
+      {{ $t('SystemParams.GB28181Server.TalkControl') }}</strong>
+      <span class="gb-talk-target" :title="deviceId">
         {{ deviceId }}</span>
-        <a-select size="small" :disabled="active||starting" v-model="talkMode" style="width: 120px">
+        <a-select style="width: 120px" size="small" :disabled="active||starting" v-model="talkMode">
           <a-select-option value="talk">
-            {{ $t("SystemParams.GB28181Server.TalkModeTalk") }}</a-select-option>
+            {{ $t('SystemParams.GB28181Server.TalkModeTalk') }}</a-select-option>
             <a-select-option value="broadcast">
-              {{ $t("SystemParams.GB28181Server.TalkModeBroadcast") }}</a-select-option>
+              {{ $t('SystemParams.GB28181Server.TalkModeBroadcast') }}</a-select-option>
             </a-select>
             <template v-if="active">
-              <a-button size="small" type="danger" @click="(clickEvent) => (stopTalk(false))">
-                {{ " "+$t("SystemParams.GB28181Server.TalkStop")+" " }}</a-button>
+              <a-button size="small" type="danger" @click="stopTalk(false)">
+                {{ $t('SystemParams.GB28181Server.TalkStop') }}</a-button>
               </template>
               <template v-else>
                 <a-button size="small" type="primary" :loading="starting" @click="startTalk">
-                  {{ " "+$t("SystemParams.GB28181Server.TalkStart")+" " }}</a-button>
+                  {{ $t('SystemParams.GB28181Server.TalkStart') }}</a-button>
                 </template>
-                <span :class="{'gb-talk-state-active':active}" class="gb-talk-state">
-                  {{ " "+(active?$t("SystemParams.GB28181Server.TalkActive"):$t("SystemParams.GB28181Server.TalkIdle"))+" " }}
+                <span class="gb-talk-state" :class="{'gb-talk-state-active':active}">
+                  {{ active?$t('SystemParams.GB28181Server.TalkActive'):$t('SystemParams.GB28181Server.TalkIdle') }}
                 </span>
               </div>
               <template v-if="error">
                 <div class="gb-talk-error">
                   {{ error }}</div>
                 </template>
-                <template v-else>
-                </template>
                 <div class="gb-talk-tip">
-                  {{ $t("SystemParams.GB28181Server.TalkTip") }}</div>
+                  {{ $t('SystemParams.GB28181Server.TalkTip') }}</div>
                 </div>
 </template>
 

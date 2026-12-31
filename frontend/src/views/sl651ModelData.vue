@@ -1,114 +1,114 @@
 <template>
 <a-card :title="$t('sl651.pointList')">
   <a-space class="operator">
-    <a-button type="primary" icon="plus" v-auth="`add`" @click="(clickEvent) => (open())">
-      {{ $t("sl651.addPoint") }}</a-button>
+    <a-button type="primary" icon="plus" v-auth:role="'add'" @click="open()">
+      {{ $t('sl651.addPoint') }}</a-button>
       <a-button icon="sync" :loading="loading" @click="load">
-        {{ $t("sl651.refresh") }}</a-button>
+        {{ $t('sl651.refresh') }}</a-button>
         <a-button icon="arrow-left" @click="back">
-          {{ $t("sl651.back") }}</a-button>
+          {{ $t('sl651.back') }}</a-button>
         </a-space>
         <a-table rowKey="uuid" :loading="loading" :data-source="rows" :columns="columns" :pagination="{pageSize:15,showSizeChanger:true}">
-          <template #identifier="slotScope">
-            {{ slotData.identifier+" ("+numberText(slotData.dataBytes)+","+numberText(slotData.decimals)+")" }}
+          <template #identifier="slotScope, slotData">
+            {{ slotData.identifier }} ({{ numberText(slotData.dataBytes) }},{{ numberText(slotData.decimals) }})
           </template>
-          <template #action="slotScope">
-            <a v-auth="`edit`" @click="(clickEvent2) => (open(slotData))">
-              {{ $t("sl651.edit") }}</a>
+          <template #action="slotScope, slotData">
+            <a v-auth:role="'edit'" @click="open(slotData)">
+              {{ $t('sl651.edit') }}</a>
               <a-divider type="vertical">
               </a-divider>
-              <a-popconfirm :title="$t('sl651.confirmPointDelete')" v-auth="`delete`" @confirm="(confirmEvent) => (remove(slotData.uuid))">
+              <a-popconfirm :title="$t('sl651.confirmPointDelete')" v-auth:role="'delete'" @confirm="remove(slotData.uuid)">
                 <a>
-                  {{ $t("sl651.delete") }}</a>
+                  {{ $t('sl651.delete') }}</a>
                 </a-popconfirm>
               </template>
             </a-table>
             <a-drawer :visible="visible" :title="editing?$t('sl651.editPoint'):$t('sl651.addPoint')" :width="drawerWidth" :body-style="{paddingBottom:'72px'}" @close="close">
               <a-form layout="vertical">
-                <a-row gutter="16">
-                  <a-col xs="24" sm="12">
+                <a-row :gutter="16">
+                  <a-col :xs="24" :sm="12">
                     <a-form-item :label="$t('sl651.name')">
-                      <a-input maxlength="250" v-model="form.name">
+                      <a-input :maxlength="250" v-model="form.name">
                       </a-input>
                     </a-form-item>
                   </a-col>
-                  <a-col xs="24" sm="12">
+                  <a-col :xs="24" :sm="12">
                     <a-form-item :label="$t('sl651.identifier')">
-                      <a-input maxlength="2" placeholder="39" v-model="form.identifier">
+                      <a-input :maxlength="2" placeholder="39" v-model="form.identifier">
                       </a-input>
                     </a-form-item>
                   </a-col>
                 </a-row>
-                <a-row gutter="16">
-                  <a-col xs="24" sm="12">
+                <a-row :gutter="16">
+                  <a-col :xs="24" :sm="12">
                     <a-form-item :label="$t('sl651.dataBytes')">
-                      <a-input-number min="1" max="16" v-model="form.dataBytes" class="full">
+                      <a-input-number class="full" :min="1" :max="16" v-model="form.dataBytes">
                       </a-input-number>
                     </a-form-item>
                   </a-col>
-                  <a-col xs="24" sm="12">
+                  <a-col :xs="24" :sm="12">
                     <a-form-item :label="$t('sl651.decimals')">
-                      <a-input-number min="0" max="7" v-model="form.decimals" class="full">
+                      <a-input-number class="full" :min="0" :max="7" v-model="form.decimals">
                       </a-input-number>
                     </a-form-item>
                   </a-col>
                 </a-row>
-                <a-row gutter="16">
-                  <a-col xs="24" sm="12">
+                <a-row :gutter="16">
+                  <a-col :xs="24" :sm="12">
                     <a-form-item :label="$t('sl651.unit')">
-                      <a-input maxlength="250" v-model="form.unit">
+                      <a-input :maxlength="250" v-model="form.unit">
                       </a-input>
                     </a-form-item>
                   </a-col>
-                  <a-col xs="24" sm="12">
+                  <a-col :xs="24" :sm="12">
                     <a-form-item :label="$t('sl651.auth')">
                       <a-select v-model="form.auth">
                         <a-select-option value="ReadOnly">
-                          {{ $t("sl651.readOnly") }}</a-select-option>
+                          {{ $t('sl651.readOnly') }}</a-select-option>
                           <a-select-option value="ReadWrite">
-                            {{ $t("sl651.readWrite") }}</a-select-option>
+                            {{ $t('sl651.readWrite') }}</a-select-option>
                             <a-select-option value="WriteOnly">
-                              {{ $t("sl651.writeOnly") }}</a-select-option>
+                              {{ $t('sl651.writeOnly') }}</a-select-option>
                             </a-select>
                           </a-form-item>
                         </a-col>
                       </a-row>
                       <a-form-item :label="$t('sl651.conversion')">
-                        <a-input maxlength="250" placeholder="v*0.001" v-model="form.conversionExpression">
+                        <a-input :maxlength="250" placeholder="v*0.001" v-model="form.conversionExpression">
                         </a-input>
                       </a-form-item>
-                      <a-row gutter="16">
-                        <a-col xs="24" sm="12">
+                      <a-row :gutter="16">
+                        <a-col :xs="24" :sm="12">
                           <a-form-item :label="$t('dataModel.editData.dataAlarm')">
                             <a-select v-model="alarmStatus">
-                              <a-select-option value="1">
-                                {{ $t("dataModel.editData.dataAlarmYes") }}</a-select-option>
-                                <a-select-option value="0">
-                                  {{ $t("dataModel.editData.dataAlarmNo") }}</a-select-option>
+                              <a-select-option :value="1">
+                                {{ $t('dataModel.editData.dataAlarmYes') }}</a-select-option>
+                                <a-select-option :value="0">
+                                  {{ $t('dataModel.editData.dataAlarmNo') }}</a-select-option>
                                 </a-select>
                               </a-form-item>
                             </a-col>
-                            <a-col xs="24" sm="12">
+                            <a-col :xs="24" :sm="12">
                               <a-form-item :label="$t('dataModel.editData.dataRecord')">
                                 <a-select v-model="recordStatus">
-                                  <a-select-option value="1">
-                                    {{ $t("dataModel.editData.dataAlarmYes") }}</a-select-option>
-                                    <a-select-option value="0">
-                                      {{ $t("dataModel.editData.dataAlarmNo") }}</a-select-option>
+                                  <a-select-option :value="1">
+                                    {{ $t('dataModel.editData.dataAlarmYes') }}</a-select-option>
+                                    <a-select-option :value="0">
+                                      {{ $t('dataModel.editData.dataAlarmNo') }}</a-select-option>
                                     </a-select>
                                   </a-form-item>
                                 </a-col>
                               </a-row>
                               <a-form-item :label="$t('sl651.description')">
-                                <a-textarea rows="3" maxlength="250" v-model="form.Description">
+                                <a-textarea :rows="3" :maxlength="250" v-model="form.Description">
                                 </a-textarea>
                               </a-form-item>
                             </a-form>
                             <div class="footer">
-                              <a-button type="primary" icon="save" :loading="submitting" class="save" @click="save">
-                                {{ $t("sl651.save") }}</a-button>
+                              <a-button class="save" type="primary" icon="save" :loading="submitting" @click="save">
+                                {{ $t('sl651.save') }}</a-button>
                                 <a-button @click="close">
-                                  {{ $t("sl651.cancel") }}</a-button>
+                                  {{ $t('sl651.cancel') }}</a-button>
                                 </div>
                               </a-drawer>
                             </a-card>

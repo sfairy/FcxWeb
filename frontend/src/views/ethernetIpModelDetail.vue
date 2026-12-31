@@ -3,25 +3,23 @@
   <template v-if="current">
     <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:14}" @submit="submit">
       <a-form-item :label="$t('ethernetip.name')">
-        <a-input maxlength="250" v-decorator="['name',{rules:[{required:true,whitespace:true,message:$t('ethernetip.required')},{max:250}]}]">
+        <a-input :maxlength="250" v-decorator="['name',{rules:[{required:true,whitespace:true,message:$t('ethernetip.required')},{max:250}]}]">
         </a-input>
       </a-form-item>
       <a-form-item :label="$t('ethernetip.description')">
-        <a-textarea rows="4" maxlength="250" v-decorator="['dec',{rules:[{required:true,whitespace:true,message:$t('ethernetip.required')},{max:250}]}]">
+        <a-textarea :rows="4" :maxlength="250" v-decorator="['dec',{rules:[{required:true,whitespace:true,message:$t('ethernetip.required')},{max:250}]}]">
         </a-textarea>
       </a-form-item>
       <a-form-item :wrapper-col="{span:14,offset:5}">
-        <a-button type="primary" html-type="submit" :loading="submitting" v-auth="`edit`">
-          {{ " "+$t("ethernetip.save")+" " }}</a-button>
-          <a-button :disabled="submitting" class="secondary" @click="back">
-            {{ $t("ethernetip.back") }}</a-button>
+        <a-button type="primary" html-type="submit" :loading="submitting" v-auth:role="'edit'">
+          {{ $t('ethernetip.save') }}</a-button>
+          <a-button class="secondary" :disabled="submitting" @click="back">
+            {{ $t('ethernetip.back') }}</a-button>
           </a-form-item>
         </a-form>
       </template>
       <template v-else>
-        <template v-if="loading">
-        </template>
-        <template v-else>
+        <template v-if="!(loading)">
           <a-empty :description="$t('ethernetip.notFound')">
           </a-empty>
         </template>

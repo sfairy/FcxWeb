@@ -1,11 +1,9 @@
 <template>
 <page-layout :desc="desc" :linkList="linkList">
-  <template v-if="extraImage&&!isMobile">
-    <div slot="extra" class="extraImg">
+  <template v-if="extraImage&amp;&amp;!isMobile">
+    <div class="extraImg" slot="extra">
       <img :src="extraImage"/>
     </div>
-  </template>
-  <template v-else>
   </template>
   <page-toggle-transition :disabled="animate.disabled" :animate="animate.name" :direction="animate.direction">
     <router-view ref="page">

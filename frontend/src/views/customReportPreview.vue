@@ -1,240 +1,281 @@
 <template>
 <div class="report-preview">
   <div class="preview-toolbar">
-    <a-button icon="arrow-left" @click="(clickEvent) => ($router.push('/CustomReport'))">
-      {{ $t("customReport.back") }}</a-button>
+    <a-button icon="arrow-left" @click="$router.push('/CustomReport')">
+      {{ $t('customReport.back') }}</a-button>
       <strong>
-        {{ report.name||$t("customReport.previewTitle") }}</strong>
+        {{ report.name||$t('customReport.previewTitle') }}</strong>
         <a-button icon="filter" @click="openQueryDialog">
-          {{ $t("customReport.menuData") }}</a-button>
+          {{ $t('customReport.menuData') }}</a-button>
           <a-button icon="reload" :loading="loading" :disabled="showQueryModal" @click="loadData">
-            {{ $t("customReport.previewQuery") }}</a-button>
-            <span aria-hidden="true" class="preview-toolbar-divider">
+            {{ $t('customReport.previewQuery') }}</a-button>
+            <span class="preview-toolbar-divider" aria-hidden="true">
             </span>
             <template v-if="isUniverSchema">
               <a-button :icon="runtimeEditing?'lock':'edit'" @click="toggleRuntimeEditing">
-                {{ " "+(runtimeEditing?$t("customReport.previewFinishAdjust"):$t("customReport.previewAdjustLayout"))+" " }}
+                {{ runtimeEditing?$t('customReport.previewFinishAdjust'):$t('customReport.previewAdjustLayout') }}
               </a-button>
             </template>
-            <template v-else>
-            </template>
-            <template v-if="isUniverSchema&&!publishedMode">
+            <template v-if="isUniverSchema&amp;&amp;!publishedMode">
               <a-button icon="save" :loading="savingLayout" :disabled="runtimeEditing||!layoutDirty" @click="saveRuntimeLayout">
-                {{ $t("customReport.previewSaveLayout") }}</a-button>
-              </template>
-              <template v-else>
+                {{ $t('customReport.previewSaveLayout') }}</a-button>
               </template>
               <a-dropdown>
                 <a-button icon="download" :loading="exporting" :disabled="!canOutput">
-                  {{ $t("customReport.previewExportBtn") }}
+                  {{ $t('customReport.previewExportBtn') }}
                   <a-icon type="down">
                   </a-icon>
                 </a-button>
                 <a-menu slot="overlay" @click="handleExportMenu">
                   <a-menu-item key="xlsx">
-                    {{ $t("customReport.previewExportExcel") }}</a-menu-item>
+                    {{ $t('customReport.previewExportExcel') }}</a-menu-item>
                     <a-menu-item key="csv">
-                      {{ $t("customReport.previewExportCSV") }}</a-menu-item>
+                      {{ $t('customReport.previewExportCSV') }}</a-menu-item>
                       <a-menu-item key="json">
-                        {{ $t("customReport.previewExportJSON") }}</a-menu-item>
+                        {{ $t('customReport.previewExportJSON') }}</a-menu-item>
                         <a-menu-item key="pdf">
-                          {{ $t("customReport.previewExportPDF") }}</a-menu-item>
+                          {{ $t('customReport.previewExportPDF') }}</a-menu-item>
                         </a-menu>
                       </a-dropdown>
                       <a-button icon="printer" :disabled="!canOutput" @click="printReport">
-                        {{ $t("customReport.previewPrint") }}</a-button>
+                        {{ $t('customReport.previewPrint') }}</a-button>
                       </div>
-                      <a-modal :title="$t('customReport.menuData')" width="min(980px, calc(100vw - 32px))" footer="" wrap-class-name="custom-report-dialog" v-model="showQueryModal" @cancel="cancelQueryDialog">
+                      <a-modal :title="$t('customReport.menuData')" width="min(980px, calc(100vw - 32px))" :footer="null" wrap-class-name="custom-report-dialog" v-model="showQueryModal" @cancel="cancelQueryDialog">
                         <template v-if="parameterDefinitions.length">
                           <div class="preview-parameters">
                             <div class="preview-parameters-title">
-                              {{ $t("customReport.runtimeRunParams") }}</div>
+                              {{ $t('customReport.runtimeRunParams') }}</div>
                               <div class="preview-parameters-grid">
+                                <template v-for="item in parameterDefinitions">
+                                  <div class="preview-parameter" :key="item.name">
+                                    <span class="preview-parameter-label">
+                                      {{ item.label||item.name }}
+                                      <template v-if="item.required">
+                                        <em>
+                                          *</em>
+                                        </template>
+                                      </span>
+                                      <template v-if="item.options&amp;&amp;item.options.length">
+                                        <a-select class="preview-parameter-control" size="small" allow-clear="" :mode="'multiselect'===String(item.type||'').toLowerCase()?'multiple':void 0" v-model="parameters[item.name]">
+                                          <template v-for="item in item.options">
+                                            <a-select-option :value="void 0!==item.value?item.value:item" :key="String(void 0!==item.value?item.value:item)">
+                                              {{ void 0!==item.label?item.label:item }}</a-select-option>
+                                            </template>
+                                          </a-select>
+                                        </template>
+                                        <template v-else>
+                                          <template v-if="'boolean'===String(item.type||'').toLowerCase()">
+                                            <a-switch size="small" v-model="parameters[item.name]">
+                                            </a-switch>
+                                          </template>
+                                          <template v-else>
+                                            <template v-if="['number','integer','float'].includes(String(item.type||'').toLowerCase())">
+                                              <a-input-number class="preview-parameter-control" size="small" v-model="parameters[item.name]">
+                                              </a-input-number>
+                                            </template>
+                                            <template v-else>
+                                              <template v-if="['date','datetime','date-time'].includes(String(item.type||'').toLowerCase())">
+                                                <a-date-picker class="preview-parameter-control" size="small" :show-time="'date'!==String(item.type||'').toLowerCase()" :value-format="'date'===String(item.type||'').toLowerCase()?'YYYY-MM-DD':'YYYY-MM-DD HH:mm:ss'" v-model="parameters[item.name]">
+                                                </a-date-picker>
+                                              </template>
+                                              <template v-else>
+                                                <a-input class="preview-parameter-control" size="small" v-model="parameters[item.name]">
+                                                </a-input>
+                                              </template>
+                                            </template>
+                                          </template>
+                                        </template>
+                                      </div>
+                                    </template>
+                                  </div>
+                                </div>
+                              </template>
+                              <div class="preview-filters">
+                                <report-query-controls :dataset="dataset" v-model="query">
+                                </report-query-controls>
                               </div>
-                            </div>
-                          </template>
-                          <template v-else>
-                          </template>
-                          <div class="preview-filters">
-                            <report-query-controls :dataset="dataset" v-model="query">
-                            </report-query-controls>
-                          </div>
-                          <template v-if="isExternalDataset">
-                            <custom-report-external-controls :dataset="dataset" v-model="query" @fields="(fieldsEvent) => { fieldCatalog=fieldsEvent; }">
-                            </custom-report-external-controls>
-                          </template>
-                          <template v-else>
-                          </template>
-                          <template v-if="isUniverSchema||isExternalDataset">
-                            <div class="preview-aggregation">
-                              <div class="preview-aggregate-control">
-                                <label>
-                                  {{ $t("customReport.previewGroupBy") }}</label>
-                                  <a-select size="small" :disabled="'none'===query.aggregate" v-model="query.groupBy">
-                                    <a-select-option value="none">
-                                      {{ $t("customReport.groupByNone") }}</a-select-option>
-                                      <a-select-option value="device">
-                                        {{ $t("customReport.previewGroupByDevice") }}</a-select-option>
-                                        <a-select-option value="data">
-                                          {{ $t("customReport.previewGroupByData") }}</a-select-option>
-                                          <a-select-option value="hour">
-                                            {{ $t("customReport.groupByHour") }}</a-select-option>
-                                            <a-select-option value="day">
-                                              {{ $t("customReport.groupByDay") }}</a-select-option>
-                                            </a-select>
-                                          </div>
-                                          <div class="preview-aggregate-control">
-                                            <label>
-                                              {{ $t("customReport.previewAggregate") }}</label>
-                                              <a-select size="small" v-model="query.aggregate">
-                                                <a-select-option value="none">
-                                                  {{ $t("customReport.previewDetail") }}</a-select-option>
-                                                  <a-select-option value="count">
-                                                    {{ $t("customReport.aggregateCount") }}</a-select-option>
-                                                    <a-select-option value="sum">
-                                                      {{ $t("customReport.aggregateSum") }}</a-select-option>
-                                                      <a-select-option value="avg">
-                                                        {{ $t("customReport.aggregateAvg") }}</a-select-option>
-                                                        <a-select-option value="min">
-                                                          {{ $t("customReport.aggregateMin") }}</a-select-option>
-                                                          <a-select-option value="max">
-                                                            {{ $t("customReport.aggregateMax") }}</a-select-option>
-                                                            <a-select-option value="first">
-                                                              {{ $t("customReport.aggregateFirst") }}</a-select-option>
-                                                              <a-select-option value="last">
-                                                                {{ $t("customReport.aggregateLast") }}</a-select-option>
-                                                                <a-select-option value="delta">
-                                                                  {{ $t("customReport.previewAggregateDelta") }}</a-select-option>
-                                                                </a-select>
-                                                              </div>
-                                                              <div class="preview-aggregate-control">
-                                                                <label>
-                                                                  {{ $t("customReport.previewAggregateField") }}</label>
-                                                                  <a-select size="small" :disabled="'none'===query.aggregate||'count'===query.aggregate" v-model="query.aggregateField">
-                                                                  </a-select>
-                                                                </div>
-                                                              </div>
-                                                            </template>
-                                                            <template v-else>
-                                                            </template>
-                                                            <div class="query-modal-footer">
-                                                              <span>
-                                                                {{ queryStatus }}</span>
-                                                                <div class="query-modal-actions">
-                                                                  <a-button @click="cancelQueryDialog">
-                                                                    {{ $t("customReport.cancel") }}</a-button>
-                                                                    <a-button type="primary" icon="reload" :loading="loading" @click="applyQueryDialog">
-                                                                      {{ $t("customReport.previewQueryData") }}</a-button>
-                                                                    </div>
+                              <template v-if="isExternalDataset">
+                                <custom-report-external-controls :dataset="dataset" v-model="query" @fields="(event) => { fieldCatalog=event; }">
+                                </custom-report-external-controls>
+                              </template>
+                              <template v-if="isUniverSchema||isExternalDataset">
+                                <div class="preview-aggregation">
+                                  <div class="preview-aggregate-control">
+                                    <label>
+                                      {{ $t('customReport.previewGroupBy') }}</label>
+                                      <a-select size="small" :disabled="'none'===query.aggregate" v-model="query.groupBy">
+                                        <a-select-option value="none">
+                                          {{ $t('customReport.groupByNone') }}</a-select-option>
+                                          <a-select-option value="device">
+                                            {{ $t('customReport.previewGroupByDevice') }}</a-select-option>
+                                            <a-select-option value="data">
+                                              {{ $t('customReport.previewGroupByData') }}</a-select-option>
+                                              <a-select-option value="hour">
+                                                {{ $t('customReport.groupByHour') }}</a-select-option>
+                                                <a-select-option value="day">
+                                                  {{ $t('customReport.groupByDay') }}</a-select-option>
+                                                </a-select>
+                                              </div>
+                                              <div class="preview-aggregate-control">
+                                                <label>
+                                                  {{ $t('customReport.previewAggregate') }}</label>
+                                                  <a-select size="small" v-model="query.aggregate">
+                                                    <a-select-option value="none">
+                                                      {{ $t('customReport.previewDetail') }}</a-select-option>
+                                                      <a-select-option value="count">
+                                                        {{ $t('customReport.aggregateCount') }}</a-select-option>
+                                                        <a-select-option value="sum">
+                                                          {{ $t('customReport.aggregateSum') }}</a-select-option>
+                                                          <a-select-option value="avg">
+                                                            {{ $t('customReport.aggregateAvg') }}</a-select-option>
+                                                            <a-select-option value="min">
+                                                              {{ $t('customReport.aggregateMin') }}</a-select-option>
+                                                              <a-select-option value="max">
+                                                                {{ $t('customReport.aggregateMax') }}</a-select-option>
+                                                                <a-select-option value="first">
+                                                                  {{ $t('customReport.aggregateFirst') }}</a-select-option>
+                                                                  <a-select-option value="last">
+                                                                    {{ $t('customReport.aggregateLast') }}</a-select-option>
+                                                                    <a-select-option value="delta">
+                                                                      {{ $t('customReport.previewAggregateDelta') }}</a-select-option>
+                                                                    </a-select>
                                                                   </div>
-                                                                </a-modal>
-                                                                <div :aria-live="loading?'off':'polite'" class="preview-query-status">
-                                                                  {{ " "+queryStatus+" " }}</div>
-                                                                  <template v-if="queryError">
-                                                                    <a-alert type="error" show-icon="" :message="queryError" class="preview-result-alert">
-                                                                    </a-alert>
+                                                                  <div class="preview-aggregate-control">
+                                                                    <label>
+                                                                      {{ $t('customReport.previewAggregateField') }}</label>
+                                                                      <a-select size="small" :disabled="'none'===query.aggregate||'count'===query.aggregate" v-model="query.aggregateField">
+                                                                        <template v-for="item in numericFields">
+                                                                          <a-select-option :value="item.name" :key="item.name">
+                                                                            {{ item.label||item.name }}</a-select-option>
+                                                                          </template>
+                                                                        </a-select>
+                                                                      </div>
+                                                                    </div>
                                                                   </template>
-                                                                  <template v-else>
-                                                                    <template v-if="queryTruncated">
-                                                                      <a-alert type="warning" show-icon="" :message="$t('customReport.previewQueryTruncated')" class="preview-result-alert">
-                                                                      </a-alert>
-                                                                    </template>
-                                                                    <template v-else>
-                                                                      <template v-if="queryDirty">
-                                                                        <a-alert type="info" show-icon="" :message="$t('customReport.previewQueryDirty')" class="preview-result-alert">
-                                                                        </a-alert>
-                                                                      </template>
-                                                                      <template v-else>
-                                                                      </template>
-                                                                    </template>
-                                                                  </template>
-                                                                  <div class="preview-page">
-                                                                    <template v-if="isBandSchema">
-                                                                      <section class="preview-band preview-header-band">
-                                                                        <h1>
-                                                                          {{ header.title||report.name }}</h1>
-                                                                          <template v-if="header.subtitle">
-                                                                            <p>
-                                                                              {{ header.subtitle }}</p>
-                                                                            </template>
-                                                                            <template v-else>
-                                                                            </template>
-                                                                          </section>
-                                                                          <section class="preview-band detail-preview-band">
-                                                                            <template v-if="detailColumns.length">
-                                                                              <table class="preview-table">
-                                                                                <thead>
-                                                                                  <tr>
-                                                                                  </tr>
-                                                                                </thead>
-                                                                                <tbody>
-                                                                                  <template v-for="row2 in rows">
-                                                                                    <tr :key="row2._row">
-                                                                                    </tr>
-                                                                                  </template>
-                                                                                  <template v-if="rows.length">
-                                                                                  </template>
-                                                                                  <template v-else>
-                                                                                    <tr>
-                                                                                      <td :colspan="detailColumns.length" class="empty-cell">
-                                                                                        {{ $t("customReport.noData") }}</td>
-                                                                                      </tr>
-                                                                                    </template>
-                                                                                  </tbody>
-                                                                                </table>
-                                                                              </template>
-                                                                              <template v-else>
-                                                                                <a-empty :description="$t('customReport.previewNoDetailFields')">
-                                                                                </a-empty>
-                                                                              </template>
-                                                                            </section>
-                                                                            <template v-if="footer.text">
-                                                                              <section class="preview-band preview-footer-band">
-                                                                                {{ footer.text }}</section>
-                                                                              </template>
-                                                                              <template v-else>
-                                                                              </template>
-                                                                            </template>
-                                                                            <template v-else>
-                                                                              <template v-if="isUniverSchema">
-                                                                                <section class="univer-preview">
-                                                                                  <div class="univer-preview-stage">
-                                                                                    <div ref="univerPreviewContainer" class="univer-preview-container">
-                                                                                    </div>
-                                                                                    <div ref="univerPreviewOverlay" class="univer-preview-overlay">
-                                                                                    </div>
-                                                                                  </div>
-                                                                                  <template v-if="univerReady||loading">
-                                                                                  </template>
-                                                                                  <template v-else>
-                                                                                    <a-empty :description="$t('customReport.previewNoContent')">
-                                                                                    </a-empty>
-                                                                                  </template>
-                                                                                </section>
-                                                                              </template>
-                                                                              <template v-else>
-                                                                                <template v-if="staticCells.length">
-                                                                                  <div :style="sheetStyle" class="report-sheet">
-                                                                                  </div>
-                                                                                </template>
-                                                                                <template v-else>
-                                                                                </template>
-                                                                                <template v-if="legacyColumns.length">
-                                                                                  <a-table bordered="" size="small" :columns="legacyColumns" :data-source="rows" row-key="_row">
-                                                                                  </a-table>
-                                                                                </template>
-                                                                                <template v-else>
-                                                                                  <template v-if="staticCells.length">
-                                                                                  </template>
-                                                                                  <template v-else>
-                                                                                    <a-empty :description="$t('customReport.previewNoContent')">
-                                                                                    </a-empty>
-                                                                                  </template>
-                                                                                </template>
-                                                                              </template>
-                                                                            </template>
+                                                                  <div class="query-modal-footer">
+                                                                    <span>
+                                                                      {{ queryStatus }}</span>
+                                                                      <div class="query-modal-actions">
+                                                                        <a-button @click="cancelQueryDialog">
+                                                                          {{ $t('customReport.cancel') }}</a-button>
+                                                                          <a-button type="primary" icon="reload" :loading="loading" @click="applyQueryDialog">
+                                                                            {{ $t('customReport.previewQueryData') }}</a-button>
                                                                           </div>
                                                                         </div>
+                                                                      </a-modal>
+                                                                      <div class="preview-query-status" :aria-live="loading?'off':'polite'">
+                                                                        {{ queryStatus }}</div>
+                                                                        <template v-if="queryError">
+                                                                          <a-alert class="preview-result-alert" type="error" show-icon="" :message="queryError">
+                                                                          </a-alert>
+                                                                        </template>
+                                                                        <template v-else>
+                                                                          <template v-if="queryTruncated">
+                                                                            <a-alert class="preview-result-alert" type="warning" show-icon="" :message="$t('customReport.previewQueryTruncated')">
+                                                                            </a-alert>
+                                                                          </template>
+                                                                          <template v-else>
+                                                                            <template v-if="queryDirty">
+                                                                              <a-alert class="preview-result-alert" type="info" show-icon="" :message="$t('customReport.previewQueryDirty')">
+                                                                              </a-alert>
+                                                                            </template>
+                                                                          </template>
+                                                                        </template>
+                                                                        <div class="preview-page">
+                                                                          <template v-if="isBandSchema">
+                                                                            <section class="preview-band preview-header-band">
+                                                                              <h1>
+                                                                                {{ header.title||report.name }}</h1>
+                                                                                <template v-if="header.subtitle">
+                                                                                  <p>
+                                                                                    {{ header.subtitle }}</p>
+                                                                                  </template>
+                                                                                </section>
+                                                                                <section class="preview-band detail-preview-band">
+                                                                                  <template v-if="detailColumns.length">
+                                                                                    <table class="preview-table">
+                                                                                      <thead>
+                                                                                        <tr>
+                                                                                          <template v-for="item in detailColumns">
+                                                                                            <th :style="{width:''.concat(item.width,'px'),textAlign:item.align}" :key="item.id">
+                                                                                              {{ item.label||item.field }}</th>
+                                                                                            </template>
+                                                                                          </tr>
+                                                                                        </thead>
+                                                                                        <tbody>
+                                                                                          <template v-for="item in rows">
+                                                                                            <tr :key="item._row">
+                                                                                              <template v-for="item in detailColumns">
+                                                                                                <td :style="{textAlign:item.align}" :key="''.concat(item._row,'-').concat(item.id)">
+                                                                                                  {{ formatValue(item[item.field]) }}</td>
+                                                                                                </template>
+                                                                                              </tr>
+                                                                                            </template>
+                                                                                            <template v-if="!(rows.length)">
+                                                                                              <tr>
+                                                                                                <td class="empty-cell" :colspan="detailColumns.length">
+                                                                                                  {{ $t('customReport.noData') }}</td>
+                                                                                                </tr>
+                                                                                              </template>
+                                                                                            </tbody>
+                                                                                          </table>
+                                                                                        </template>
+                                                                                        <template v-else>
+                                                                                          <a-empty :description="$t('customReport.previewNoDetailFields')">
+                                                                                          </a-empty>
+                                                                                        </template>
+                                                                                      </section>
+                                                                                      <template v-if="footer.text">
+                                                                                        <section class="preview-band preview-footer-band">
+                                                                                          {{ footer.text }}</section>
+                                                                                        </template>
+                                                                                      </template>
+                                                                                      <template v-else>
+                                                                                        <template v-if="isUniverSchema">
+                                                                                          <section class="univer-preview">
+                                                                                            <div class="univer-preview-stage">
+                                                                                              <div class="univer-preview-container" ref="univerPreviewContainer">
+                                                                                              </div>
+                                                                                              <div class="univer-preview-overlay" ref="univerPreviewOverlay">
+                                                                                              </div>
+                                                                                            </div>
+                                                                                            <template v-if="!(univerReady||loading)">
+                                                                                              <a-empty :description="$t('customReport.previewNoContent')">
+                                                                                              </a-empty>
+                                                                                            </template>
+                                                                                          </section>
+                                                                                        </template>
+                                                                                        <template v-else>
+                                                                                          <template v-if="staticCells.length">
+                                                                                            <div class="report-sheet" :style="sheetStyle">
+                                                                                              <template v-for="item in staticCells">
+                                                                                                <div class="report-cell" :style="cellStyle(item)" :key="item.key">
+                                                                                                  <template v-if="'line'===item.type">
+                                                                                                    <span class="cell-line">
+                                                                                                    </span>
+                                                                                                  </template>
+                                                                                                  <template v-else>
+                                                                                                    <span>
+                                                                                                      {{ renderCell(item) }}</span>
+                                                                                                    </template>
+                                                                                                  </div>
+                                                                                                </template>
+                                                                                              </div>
+                                                                                            </template>
+                                                                                            <template v-if="legacyColumns.length">
+                                                                                              <a-table bordered="" size="small" :columns="legacyColumns" :data-source="rows" row-key="_row">
+                                                                                              </a-table>
+                                                                                            </template>
+                                                                                            <template v-else>
+                                                                                              <template v-if="!(staticCells.length)">
+                                                                                                <a-empty :description="$t('customReport.previewNoContent')">
+                                                                                                </a-empty>
+                                                                                              </template>
+                                                                                            </template>
+                                                                                          </template>
+                                                                                        </template>
+                                                                                      </div>
+                                                                                    </div>
 </template>
 
 <script>import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";

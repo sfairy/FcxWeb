@@ -1,18 +1,16 @@
 <template>
 <div class="page-header-index-wide">
   <a-card :style="{height:'100%'}" :bordered="false" :bodyStyle="{padding:'16px 0',height:'100%'}">
-    <div :class="{mobile:isMobile}" class="account-settings-info-main">
+    <div class="account-settings-info-main" :class="{mobile:isMobile}">
       <div class="account-settings-info-left">
         <a-menu :class="['avatar-menu']" :style="{border:'0',width:isMobile?'560px':'auto'}" :mode="isMobile?'horizontal':'inline'" :selectedKeys="selectedKeys" type="inner">
-          <a-menu-item key="/account/settings/basic" :class="'basic'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(clickEvent) => (onOpenChange('basic'))">
-            {{ " "+$t("account.settings.menuMap.basic")+" " }}</a-menu-item>
-            <a-menu-item key="/account/settings/security" :class="'security'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(clickEvent2) => (onOpenChange('security'))">
-              {{ " "+$t("account.settings.menuMap.security")+" " }}</a-menu-item>
+          <a-menu-item :class="'basic'==openKeys?'ant-menu-item ant-menu-item-selected':''" key="/account/settings/basic" @click="onOpenChange('basic')">
+            {{ $t('account.settings.menuMap.basic') }}</a-menu-item>
+            <a-menu-item :class="'security'==openKeys?'ant-menu-item ant-menu-item-selected':''" key="/account/settings/security" @click="onOpenChange('security')">
+              {{ $t('account.settings.menuMap.security') }}</a-menu-item>
               <template v-if="isAdmin">
-                <a-menu-item key="/account/settings/device" :class="'device'==openKeys?'ant-menu-item ant-menu-item-selected':''" @click="(clickEvent3) => (onOpenChange('device'))">
+                <a-menu-item :class="'device'==openKeys?'ant-menu-item ant-menu-item-selected':''" key="/account/settings/device" @click="onOpenChange('device')">
                   设备安全</a-menu-item>
-                </template>
-                <template v-else>
                 </template>
               </a-menu>
             </div>
@@ -21,19 +19,13 @@
                 <basic-setting>
                 </basic-setting>
               </template>
-              <template v-else>
-              </template>
               <template v-if="'security'==openKeys">
                 <security-setting>
                 </security-setting>
               </template>
-              <template v-else>
-              </template>
               <template v-if="'device'==openKeys">
                 <device-security>
                 </device-security>
-              </template>
-              <template v-else>
               </template>
             </div>
           </div>

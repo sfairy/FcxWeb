@@ -4,10 +4,10 @@
     <a-spin :spinning="messageShowLoad">
       <a-tabs default-active-key="1" @change="callback">
         <a-tab-pane key="1">
-          <span slot="tab" style="font-size: 20px">
-            {{ " "+$t("ISMNode.General")+" " }}</span>
+          <span style="font-size: 20px" slot="tab">
+            {{ $t('ISMNode.General') }}</span>
             <template v-if="1==tabKey">
-              <a-form :form="GeneralFrom" layout="vertical" style="margin: 0">
+              <a-form style="margin: 0" :form="GeneralFrom" layout="vertical">
                 <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.NodeName')">
                   <a-input autocomplete="autocomplete" v-decorator="['ISMNodeName',{rules:[{required:true,message:$t('ISMNode.NodeName'),whitespace:true}]}]">
                   </a-input>
@@ -17,7 +17,7 @@
                   </a-input>
                 </a-form-item>
                 <a-divider orientation="left">
-                  {{ $t("ISMNode.NodeInConfig") }}</a-divider>
+                  {{ $t('ISMNode.NodeInConfig') }}</a-divider>
                   <a-form-item :label-col="{span:4}" :wrapper-col="wrapperCol" :label="$t('ISMNode.pingHeart')">
                     <a-input autocomplete="autocomplete" v-decorator="['pingHeart',{rules:[{required:true,message:$t('ISMNode.pingHeart'),whitespace:true}]}]">
                     </a-input>
@@ -30,221 +30,231 @@
                     <a-input autocomplete="autocomplete" v-decorator="['pingOutTimeCount',{rules:[{required:true,message:$t('ISMNode.pingOutTimeCount'),whitespace:true}]}]">
                     </a-input>
                   </a-form-item>
-                  <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" style="margin-left: 100px">
-                    <a-button type="primary" v-auth="`edit`" @click="SetNodeConfig">
-                      {{ " "+$t("AlarmTips.Save")+" " }}</a-button>
+                  <a-form-item style="margin-left: 100px" :label-col="{span:3}" :wrapper-col="{span:7}">
+                    <a-button type="primary" v-auth:role="'edit'" @click="SetNodeConfig">
+                      {{ $t('AlarmTips.Save') }}</a-button>
                     </a-form-item>
                   </a-form>
                 </template>
-                <template v-else>
-                </template>
               </a-tab-pane>
-              <a-tab-pane key="2" force-render="">
-                <span slot="tab" style="font-size: 20px">
-                  {{ " "+$t("ISMNode.OutConnect")+" " }}</span>
+              <a-tab-pane force-render="" key="2">
+                <span style="font-size: 20px" slot="tab">
+                  {{ $t('ISMNode.OutConnect') }}</span>
                   <template v-if="2==tabKey">
                     <div style="padding: 5px">
                       <a-space class="operator">
-                        <a-button type="primary" icon="plus" v-auth="`add`" @click="(clickEvent) => { ModelVisible=true; }">
-                          {{ $t("dataModel.newModel") }}</a-button>
+                        <a-button type="primary" icon="plus" v-auth:role="'add'" @click="(event) => { ModelVisible=true; }">
+                          {{ $t('dataModel.newModel') }}</a-button>
                           <a-button type="default" icon="sync" :loading="messageShowLoad" @click="GetConnectOut">
-                            {{ $t("dataModel.refModel") }}</a-button>
+                            {{ $t('dataModel.refModel') }}</a-button>
                           </a-space>
-                          <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
+                          <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
                             <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="OutConnectName">
-                              <template v-for="(vforEvent, vforEvent2) in columns">
-                                <template>
-                                  <span :key="vforEvent2">
-                                    {{ $t(vforEvent.slotName) }}</span>
+                              <template v-for="(item, index) in columns">
+                                <template :slot="item.slotName">
+                                  <span :key="index">
+                                    {{ $t(item.slotName) }}</span>
                                   </template>
                                 </template>
-                                <template #ConnectStatus="slotScope">
+                                <template #ConnectStatus="slotScope, slotData">
                                   <div>
                                     <template v-if="2==slotData.IsEnable">
                                       <span style="margin-left: 2px">
-                                        {{ $t("NetWork.NodeWork.Disable") }}</span>
+                                        {{ $t('NetWork.NodeWork.Disable') }}</span>
                                       </template>
                                       <template v-else>
                                         <span style="margin-left: 2px">
-                                        </span>
-                                      </template>
-                                    </div>
-                                  </template>
-                                  <template #action="slotScope">
-                                    <div>
-                                      <a type="link" v-auth="`edit`" style="cursor: pointer; color: #13C2C2" @click="(clickEvent2) => (gotoEditConnect(slotData))">
-                                        <a-icon type="edit">
-                                        </a-icon>
-                                        <span style="margin-left: 2px">
-                                          {{ $t("dataModel.modelDetail") }}</span>
-                                        </a>
-                                        |
-                                        <template v-if="1==slotData.IsEnable">
-                                          <a type="link" v-auth="`edit`" style="cursor: pointer; color: #0af4d1" @click="(clickEvent3) => (OptConnectOut(2,slotData))">
-                                            <a-icon type="stop">
-                                            </a-icon>
-                                            <span style="margin-left: 2px">
-                                              {{ $t("monitor.NotUse") }}</span>
-                                            </a>
-                                          </template>
-                                          <template v-else>
-                                            <a type="link" v-auth="`edit`" style="cursor: pointer; color: #f10742" @click="(clickEvent4) => (OptConnectOut(1,slotData))">
-                                              <a-icon type="play-circle">
+                                          <template v-if="2==slotScope">
+                                            {{ $t('NetWork.NodeWork.ConnFailed') }}</template>
+                                            <template v-else>
+                                              <template v-if="3==slotScope">
+                                                {{ $t('NetWork.NodeWork.ConnSuccess') }}</template>
+                                                <template v-else>
+                                                  {{ $t('NetWork.NodeWork.ConnIng') }}</template>
+                                                </template>
+                                              </span>
+                                            </template>
+                                          </div>
+                                        </template>
+                                        <template #action="slotScope, slotData">
+                                          <div>
+                                            <a style="cursor: pointer; color: #13C2C2" type="link" v-auth:role="'edit'" @click="gotoEditConnect(slotData)">
+                                              <a-icon type="edit">
                                               </a-icon>
                                               <span style="margin-left: 2px">
-                                                {{ $t("monitor.HadUse") }}</span>
+                                                {{ $t('dataModel.modelDetail') }}</span>
                                               </a>
-                                            </template>
-                                            |
-                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth="`delete`" @confirm="(confirmEvent) => (DelConnectOut(slotData))">
-                                              <a-icon slot="icon" type="question-circle-o" style="color: red">
-                                              </a-icon>
-                                              <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
-                                              </a-icon>
-                                              <a style="color: #eb2f96">
-                                                {{ $t("dataModel.delete") }}</a>
-                                              </a-popconfirm>
-                                            </div>
-                                          </template>
-                                        </a-table>
-                                      </a-spin>
-                                    </div>
-                                  </template>
-                                  <template v-else>
-                                  </template>
-                                </a-tab-pane>
-                                <a-tab-pane key="3">
-                                  <span slot="tab" style="font-size: 20px">
-                                    {{ " "+$t("ISMNode.inConnect")+" " }}</span>
-                                    <template v-if="3==tabKey">
-                                      <div style="padding: 5px">
-                                        <a-space class="operator">
-                                          <a-button type="default" icon="sync" :loading="messageShowLoad" @click="GetConnectIn">
-                                            {{ $t("dataModel.refModel") }}</a-button>
-                                          </a-space>
-                                          <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
-                                            <a-table :pagination="pagination" :columns="Incolumns" :data-source="ConnectIn" rowKey="OutConnectName">
-                                              <template v-for="(vforEvent3, vforEvent4) in Incolumns">
-                                                <template>
-                                                  <span :key="vforEvent4">
-                                                    {{ $t(vforEvent3.slotName) }}</span>
-                                                  </template>
+                                              |
+                                              <template v-if="1==slotData.IsEnable">
+                                                <a style="cursor: pointer; color: #0af4d1" type="link" v-auth:role="'edit'" @click="OptConnectOut(2,slotData)">
+                                                  <a-icon type="stop">
+                                                  </a-icon>
+                                                  <span style="margin-left: 2px">
+                                                    {{ $t('monitor.NotUse') }}</span>
+                                                  </a>
                                                 </template>
-                                                <template #ConnectStatus="slotScope">
-                                                  <div>
-                                                    <template v-if="2==slotData.IsEnable">
-                                                      <span style="margin-left: 2px">
-                                                        {{ $t("NetWork.NodeWork.Disable") }}</span>
-                                                      </template>
-                                                      <template v-else>
-                                                        <span style="margin-left: 2px">
-                                                        </span>
-                                                      </template>
-                                                    </div>
+                                                <template v-else>
+                                                  <a style="cursor: pointer; color: #f10742" type="link" v-auth:role="'edit'" @click="OptConnectOut(1,slotData)">
+                                                    <a-icon type="play-circle">
+                                                    </a-icon>
+                                                    <span style="margin-left: 2px">
+                                                      {{ $t('monitor.HadUse') }}</span>
+                                                    </a>
                                                   </template>
-                                                  <template #action="slotScope">
-                                                    <div>
-                                                      <a type="link" v-auth="`edit`" style="cursor: pointer; color: #13C2C2" @click="(clickEvent5) => (gotoEditConnect(slotData))">
-                                                        <a-icon type="edit">
-                                                        </a-icon>
-                                                        <span style="margin-left: 2px">
-                                                          {{ $t("dataModel.modelDetail") }}</span>
-                                                        </a>
-                                                        |
-                                                        <template v-if="1==slotData.IsEnable">
-                                                          <a type="link" v-auth="`edit`" style="cursor: pointer; color: #0af4d1" @click="(clickEvent6) => (OptConnectOut(2,slotData))">
-                                                            <a-icon type="stop">
-                                                            </a-icon>
-                                                            <span style="margin-left: 2px">
-                                                              {{ $t("monitor.NotUse") }}</span>
-                                                            </a>
-                                                          </template>
-                                                          <template v-else>
-                                                            <a type="link" v-auth="`edit`" style="cursor: pointer; color: #f10742" @click="(clickEvent7) => (OptConnectOut(1,slotData))">
-                                                              <a-icon type="play-circle">
-                                                              </a-icon>
-                                                              <span style="margin-left: 2px">
-                                                                {{ $t("monitor.HadUse") }}</span>
-                                                              </a>
-                                                            </template>
-                                                            |
-                                                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth="`delete`" @confirm="(confirmEvent2) => (DelConnectOut(slotData))">
-                                                              <a-icon slot="icon" type="question-circle-o" style="color: red">
-                                                              </a-icon>
-                                                              <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
-                                                              </a-icon>
-                                                              <a style="color: #eb2f96">
-                                                                {{ $t("dataModel.delete") }}</a>
-                                                              </a-popconfirm>
-                                                            </div>
-                                                          </template>
-                                                        </a-table>
-                                                      </a-spin>
-                                                    </div>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                </a-tab-pane>
-                                              </a-tabs>
+                                                  |
+                                                  <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth:role="'delete'" @confirm="DelConnectOut(slotData)">
+                                                    <a-icon style="color: red" type="question-circle-o" slot="icon">
+                                                    </a-icon>
+                                                    <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
+                                                    </a-icon>
+                                                    <a style="color: #eb2f96">
+                                                      {{ $t('dataModel.delete') }}</a>
+                                                    </a-popconfirm>
+                                                  </div>
+                                                </template>
+                                              </a-table>
                                             </a-spin>
-                                          </a-card>
-                                          <a-modal :title="$t('ISMNode.OutConnect')" v-model="ModelVisible" @ok="AddConnectOut">
-                                            <a-form :form="form" :label-col="{span:7}" :wrapper-col="{span:15}">
-                                              <a-form-item :label="$t('ISMNode.OutConnectName')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['OutConnectName',{rules:[{required:true,message:$t('ISMNode.OutConnectName'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                              <a-form-item :label="$t('ISMNode.IpAddress')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['IpAddress',{rules:[{required:true,message:$t('ISMNode.IpAddress'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                              <a-form-item :label="$t('ISMNode.ConnectPort')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['ConnectPort',{initialValue:'8066',rules:[{required:true,message:$t('ISMNode.ConnectPort'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                              <a-form-item :label="$t('ISMNode.pingHeart')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['pingHeart',{initialValue:'1000',rules:[{required:true,message:$t('ISMNode.pingHeart'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                              <a-form-item :label="$t('ISMNode.pingOutTime')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['pingOutTime',{initialValue:'3000',rules:[{required:true,message:$t('ISMNode.pingOutTime'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                              <a-form-item :label="$t('ISMNode.pingOutTimeCount')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['pingOutTimeCount',{initialValue:'3',rules:[{required:true,message:$t('ISMNode.pingOutTimeCount'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                            </a-form>
-                                          </a-modal>
-                                          <a-modal :title="$t('ISMNode.OutConnect')" v-model="ModelEditVisible" @ok="EditConnectOut">
-                                            <a-form :form="editform" :label-col="{span:7}" :wrapper-col="{span:15}">
-                                              <a-form-item :label="$t('ISMNode.OutConnectName')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['OutConnectName',{rules:[{required:true,message:$t('ISMNode.OutConnectName'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                              <a-form-item :label="$t('ISMNode.IpAddress')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['IpAddress',{rules:[{required:true,message:$t('ISMNode.IpAddress'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                              <a-form-item :label="$t('ISMNode.ConnectPort')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['ConnectPort',{initialValue:'8066',rules:[{required:true,message:$t('ISMNode.ConnectPort'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                              <a-form-item :label="$t('ISMNode.pingHeart')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['pingHeart',{initialValue:'1000',rules:[{required:true,message:$t('ISMNode.pingHeart'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                              <a-form-item :label="$t('ISMNode.pingOutTime')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['pingOutTime',{initialValue:'3000',rules:[{required:true,message:$t('ISMNode.pingOutTime'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                              <a-form-item :label="$t('ISMNode.pingOutTimeCount')">
-                                                <a-input autocomplete="autocomplete" v-decorator="['pingOutTimeCount',{initialValue:'3',rules:[{required:true,message:$t('ISMNode.pingOutTimeCount'),whitespace:true}]}]">
-                                                </a-input>
-                                              </a-form-item>
-                                            </a-form>
-                                          </a-modal>
-                                        </div>
+                                          </div>
+                                        </template>
+                                      </a-tab-pane>
+                                      <a-tab-pane key="3">
+                                        <span style="font-size: 20px" slot="tab">
+                                          {{ $t('ISMNode.inConnect') }}</span>
+                                          <template v-if="3==tabKey">
+                                            <div style="padding: 5px">
+                                              <a-space class="operator">
+                                                <a-button type="default" icon="sync" :loading="messageShowLoad" @click="GetConnectIn">
+                                                  {{ $t('dataModel.refModel') }}</a-button>
+                                                </a-space>
+                                                <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
+                                                  <a-table :pagination="pagination" :columns="Incolumns" :data-source="ConnectIn" rowKey="OutConnectName">
+                                                    <template v-for="(item, index) in Incolumns">
+                                                      <template :slot="item.slotName">
+                                                        <span :key="index">
+                                                          {{ $t(item.slotName) }}</span>
+                                                        </template>
+                                                      </template>
+                                                      <template #ConnectStatus="slotScope, slotData">
+                                                        <div>
+                                                          <template v-if="2==slotData.IsEnable">
+                                                            <span style="margin-left: 2px">
+                                                              {{ $t('NetWork.NodeWork.Disable') }}</span>
+                                                            </template>
+                                                            <template v-else>
+                                                              <span style="margin-left: 2px">
+                                                                <template v-if="2==slotScope">
+                                                                  {{ $t('NetWork.NodeWork.ConnFailed') }}</template>
+                                                                  <template v-else>
+                                                                    <template v-if="3==slotScope">
+                                                                      {{ $t('NetWork.NodeWork.ConnSuccess') }}</template>
+                                                                      <template v-else>
+                                                                        {{ $t('NetWork.NodeWork.ConnIng') }}</template>
+                                                                      </template>
+                                                                    </span>
+                                                                  </template>
+                                                                </div>
+                                                              </template>
+                                                              <template #action="slotScope, slotData">
+                                                                <div>
+                                                                  <a style="cursor: pointer; color: #13C2C2" type="link" v-auth:role="'edit'" @click="gotoEditConnect(slotData)">
+                                                                    <a-icon type="edit">
+                                                                    </a-icon>
+                                                                    <span style="margin-left: 2px">
+                                                                      {{ $t('dataModel.modelDetail') }}</span>
+                                                                    </a>
+                                                                    |
+                                                                    <template v-if="1==slotData.IsEnable">
+                                                                      <a style="cursor: pointer; color: #0af4d1" type="link" v-auth:role="'edit'" @click="OptConnectOut(2,slotData)">
+                                                                        <a-icon type="stop">
+                                                                        </a-icon>
+                                                                        <span style="margin-left: 2px">
+                                                                          {{ $t('monitor.NotUse') }}</span>
+                                                                        </a>
+                                                                      </template>
+                                                                      <template v-else>
+                                                                        <a style="cursor: pointer; color: #f10742" type="link" v-auth:role="'edit'" @click="OptConnectOut(1,slotData)">
+                                                                          <a-icon type="play-circle">
+                                                                          </a-icon>
+                                                                          <span style="margin-left: 2px">
+                                                                            {{ $t('monitor.HadUse') }}</span>
+                                                                          </a>
+                                                                        </template>
+                                                                        |
+                                                                        <a-popconfirm :title="$t('dataModel.deleteConfirm')" v-auth:role="'delete'" @confirm="DelConnectOut(slotData)">
+                                                                          <a-icon style="color: red" type="question-circle-o" slot="icon">
+                                                                          </a-icon>
+                                                                          <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
+                                                                          </a-icon>
+                                                                          <a style="color: #eb2f96">
+                                                                            {{ $t('dataModel.delete') }}</a>
+                                                                          </a-popconfirm>
+                                                                        </div>
+                                                                      </template>
+                                                                    </a-table>
+                                                                  </a-spin>
+                                                                </div>
+                                                              </template>
+                                                            </a-tab-pane>
+                                                          </a-tabs>
+                                                        </a-spin>
+                                                      </a-card>
+                                                      <a-modal :title="$t('ISMNode.OutConnect')" v-model="ModelVisible" @ok="AddConnectOut">
+                                                        <a-form :form="form" :label-col="{span:7}" :wrapper-col="{span:15}">
+                                                          <a-form-item :label="$t('ISMNode.OutConnectName')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['OutConnectName',{rules:[{required:true,message:$t('ISMNode.OutConnectName'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                          <a-form-item :label="$t('ISMNode.IpAddress')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['IpAddress',{rules:[{required:true,message:$t('ISMNode.IpAddress'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                          <a-form-item :label="$t('ISMNode.ConnectPort')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['ConnectPort',{initialValue:'8066',rules:[{required:true,message:$t('ISMNode.ConnectPort'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                          <a-form-item :label="$t('ISMNode.pingHeart')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['pingHeart',{initialValue:'1000',rules:[{required:true,message:$t('ISMNode.pingHeart'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                          <a-form-item :label="$t('ISMNode.pingOutTime')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['pingOutTime',{initialValue:'3000',rules:[{required:true,message:$t('ISMNode.pingOutTime'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                          <a-form-item :label="$t('ISMNode.pingOutTimeCount')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['pingOutTimeCount',{initialValue:'3',rules:[{required:true,message:$t('ISMNode.pingOutTimeCount'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                        </a-form>
+                                                      </a-modal>
+                                                      <a-modal :title="$t('ISMNode.OutConnect')" v-model="ModelEditVisible" @ok="EditConnectOut">
+                                                        <a-form :form="editform" :label-col="{span:7}" :wrapper-col="{span:15}">
+                                                          <a-form-item :label="$t('ISMNode.OutConnectName')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['OutConnectName',{rules:[{required:true,message:$t('ISMNode.OutConnectName'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                          <a-form-item :label="$t('ISMNode.IpAddress')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['IpAddress',{rules:[{required:true,message:$t('ISMNode.IpAddress'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                          <a-form-item :label="$t('ISMNode.ConnectPort')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['ConnectPort',{initialValue:'8066',rules:[{required:true,message:$t('ISMNode.ConnectPort'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                          <a-form-item :label="$t('ISMNode.pingHeart')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['pingHeart',{initialValue:'1000',rules:[{required:true,message:$t('ISMNode.pingHeart'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                          <a-form-item :label="$t('ISMNode.pingOutTime')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['pingOutTime',{initialValue:'3000',rules:[{required:true,message:$t('ISMNode.pingOutTime'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                          <a-form-item :label="$t('ISMNode.pingOutTimeCount')">
+                                                            <a-input autocomplete="autocomplete" v-decorator="['pingOutTimeCount',{initialValue:'3',rules:[{required:true,message:$t('ISMNode.pingOutTimeCount'),whitespace:true}]}]">
+                                                            </a-input>
+                                                          </a-form-item>
+                                                        </a-form>
+                                                      </a-modal>
+                                                    </div>
 </template>
 
 <script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";

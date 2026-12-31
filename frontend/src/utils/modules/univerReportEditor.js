@@ -5,7 +5,9 @@ import typeofValue from "@babel/runtime/helpers/esm/typeof";
 import * as asyncToGenerator from "@/utils/runtime/asyncToGenerator";
 import extendsHelper from "@babel/runtime/helpers/esm/extends";
 import objectSpread from "@babel/runtime/helpers/esm/objectSpread2";
-import { createUniver, createUniverPreset, univerZhCNLocale } from "@/utils/modules/univerFacade";
+import { createUniver } from "@univerjs/presets";
+import { UniverSheetsCorePreset } from "@univerjs/preset-sheets-core";
+import univerZhCNLocale from "@univerjs/preset-sheets-core/locales/zh-CN";
 import * as formulaParser from "@/utils/modules/formulaParser";
 import * as chartRenderer from "@/utils/modules/chartRenderer";
 import * as spreadsheetFormulaEngine from "@/utils/modules/spreadsheetFormulaEngine";
@@ -553,7 +555,7 @@ function createWorkbookResult(createUniverSheetValue, createWorkbookValue, recor
 function loadLocalesResult(valueAH, valueAJ) {
   var computedValue12 = createUniver({
       locale: "zhCN",
-      presets: [createUniverPreset({
+      presets: [UniverSheetsCorePreset({
         container: valueAH,
         header: !valueAJ,
         toolbar: !valueAJ,

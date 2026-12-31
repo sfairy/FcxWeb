@@ -3,7 +3,7 @@
   <div class="aw-head">
     <div class="aw-head-l">
       <h1 class="aw-title">
-        {{ ui.title+" " }}
+        {{ ui.title }}
         <span class="aw-live">
           <i>
           </i>
@@ -12,283 +12,308 @@
       </div>
       <div class="aw-head-r">
         <span class="aw-updated">
-          {{ ui.updated+" "+updateTime }}</span>
-          <a-button :loading="messageShowLoad" class="aw-btn" @click="QueryAlarmList">
+          {{ ui.updated }} {{ updateTime }}</span>
+          <a-button class="aw-btn" :loading="messageShowLoad" @click="QueryAlarmList">
             <a-icon type="reload">
             </a-icon>
             {{ ui.refresh }}</a-button>
-            <a-button :loading="isLoadExecl" class="aw-btn aw-btn-pri" @click="handleExport">
+            <a-button class="aw-btn aw-btn-pri" :loading="isLoadExecl" @click="handleExport">
               <a-icon type="export">
               </a-icon>
               {{ ui.export }}</a-button>
             </div>
           </div>
           <div class="aw-stats">
-          </div>
-          <div class="aw-filter">
-            <a-tree-select show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'360px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="ui.deviceList" tree-default-expand-all="" v-model="SelectDevice" style="width: 190px" @change="onFilterChange">
-            </a-tree-select>
-            <a-select allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" :placeholder="ui.dataList" v-model="SelectAlarmData" style="width: 190px" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
-            </a-select>
-            <a-select :placeholder="ui.allLevel" allowClear="" v-model="levelFilter" style="width: 120px">
-              <a-select-option value="4">
-                {{ ui.lvUrgency }}</a-select-option>
-                <a-select-option value="3">
-                  {{ ui.lvImportant }}</a-select-option>
-                  <a-select-option value="2">
-                    {{ ui.lvMinor }}</a-select-option>
-                    <a-select-option value="1">
-                      {{ ui.lvTips }}</a-select-option>
-                    </a-select>
-                    <a-select :placeholder="ui.allStatus" allowClear="" v-model="statusFilter" style="width: 120px">
-                      <a-select-option value="1">
-                        {{ ui.stUnconfirmed }}</a-select-option>
+            <template v-for="item in statCards">
+              <div class="aw-st" :class="{on:levelFilter===item.lv}" :key="item.lv" @click="clickStat(item.lv)">
+                <div class="aw-st-h">
+                  <span class="aw-st-l">
+                    <i :style="{background:item.color}">
+                    </i>
+                    {{ item.label }}</span>
+                    <a-icon :style="{color:item.color}" :type="item.icon">
+                    </a-icon>
+                  </div>
+                  <div class="aw-st-v">
+                    {{ item.count }}
+                    <small>
+                      {{ ui.unit }}</small>
+                    </div>
+                    <div class="aw-st-f" v-html="item.foot">
+                    </div>
+                  </div>
+                </template>
+              </div>
+              <div class="aw-filter">
+                <a-tree-select style="width: 190px" show-search="" tree-node-filter-prop="title" tree-checkable="" allow-clear="" :dropdown-style="{maxHeight:'360px',overflow:'auto'}" :tree-data="deviceTreeData" :replace-fields="{value:'key',title:'text'}" :placeholder="ui.deviceList" tree-default-expand-all="" v-model="SelectDevice" @change="onFilterChange">
+                </a-tree-select>
+                <a-select style="width: 190px" allowClear="" show-search="" optionFilterProp="children" mode="multiple" :token-separators="[',']" :placeholder="ui.dataList" v-model="SelectAlarmData" @dropdownVisibleChange="GetDeviceModelDataList" @popupScroll="handlePopupScroll" @search="handleSearch">
+                  <template v-for="(item, index) in frontDataZ">
+                    <a-select-option :value="item.uuid" :key="index">
+                      {{ $t(item.name) }}</a-select-option>
+                    </template>
+                  </a-select>
+                  <a-select style="width: 120px" :placeholder="ui.allLevel" allowClear="" v-model="levelFilter">
+                    <a-select-option value="4">
+                      {{ ui.lvUrgency }}</a-select-option>
+                      <a-select-option value="3">
+                        {{ ui.lvImportant }}</a-select-option>
                         <a-select-option value="2">
-                          {{ ui.stProcessing }}</a-select-option>
-                        </a-select>
-                        <a-input :placeholder="ui.searchPh" allowClear="" v-model="keyword" style="width: 180px" @pressEnter="QueryAlarmList">
-                        </a-input>
-                        <a-button @click="resetFilters">
-                          {{ ui.reset }}</a-button>
-                          <a-button type="primary" :loading="messageShowLoad" @click="QueryAlarmList">
-                            {{ ui.query }}</a-button>
-                          </div>
-                          <div class="aw-main">
-                            <div class="aw-card aw-list">
-                              <div class="aw-ch">
-                                <b>
-                                  {{ ui.alarmList+" " }}
-                                  <span>
-                                    {{ ui.total+" "+filteredAlarms.length }}</span>
-                                  </b>
+                          {{ ui.lvMinor }}</a-select-option>
+                          <a-select-option value="1">
+                            {{ ui.lvTips }}</a-select-option>
+                          </a-select>
+                          <a-select style="width: 120px" :placeholder="ui.allStatus" allowClear="" v-model="statusFilter">
+                            <a-select-option value="1">
+                              {{ ui.stUnconfirmed }}</a-select-option>
+                              <a-select-option value="2">
+                                {{ ui.stProcessing }}</a-select-option>
+                              </a-select>
+                              <a-input style="width: 180px" :placeholder="ui.searchPh" allowClear="" v-model="keyword" @pressEnter="QueryAlarmList">
+                              </a-input>
+                              <a-button @click="resetFilters">
+                                {{ ui.reset }}</a-button>
+                                <a-button type="primary" :loading="messageShowLoad" @click="QueryAlarmList">
+                                  {{ ui.query }}</a-button>
                                 </div>
-                                <a-spin :spinning="messageShowLoad" tip="Loading...">
-                                  <table class="aw-table">
-                                    <thead>
-                                      <tr>
-                                        <th style="width: 58px">
-                                          {{ ui.colLevel }}</th>
-                                          <th>
-                                            {{ ui.colContent }}</th>
-                                            <th style="width: 130px">
-                                              {{ ui.colDevice }}</th>
-                                              <th style="width: 82px">
-                                                {{ ui.colValue }}</th>
-                                                <th style="width: 130px">
-                                                  {{ ui.colTime }}</th>
-                                                  <th style="width: 76px">
-                                                    {{ ui.colDuration }}</th>
+                                <div class="aw-main">
+                                  <div class="aw-card aw-list">
+                                    <div class="aw-ch">
+                                      <b>
+                                        {{ ui.alarmList }}
+                                        <span>
+                                          {{ ui.total }} {{ filteredAlarms.length }}</span>
+                                        </b>
+                                      </div>
+                                      <a-spin :spinning="messageShowLoad" tip="Loading...">
+                                        <table class="aw-table">
+                                          <thead>
+                                            <tr>
+                                              <th style="width: 58px">
+                                                {{ ui.colLevel }}</th>
+                                                <th>
+                                                  {{ ui.colContent }}</th>
+                                                  <th style="width: 130px">
+                                                    {{ ui.colDevice }}</th>
                                                     <th style="width: 82px">
-                                                      {{ ui.colStatus }}</th>
-                                                      <th style="width: 120px">
-                                                        {{ ui.colAction }}</th>
-                                                      </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                      <template v-for="(vforEvent, vforEvent2) in pagedAlarms">
-                                                        <tr :key="rowKey(vforEvent,vforEvent2)" :class="{sel:selectedAlarm&&rowKey(vforEvent,vforEvent2)===selectedKey}" @click="(clickEvent) => (selectAlarm(vforEvent,vforEvent2))">
-                                                          <td>
-                                                            <span :class="levelInfo(vforEvent.AlarmLevel).cls" class="aw-lv">
-                                                              {{ levelInfo(vforEvent.AlarmLevel).text }}</span>
-                                                            </td>
-                                                            <td :title="alarmText(vforEvent)" class="aw-ct">
-                                                              {{ alarmText(vforEvent) }}</td>
-                                                              <td :title="vforEvent.DeviceName">
-                                                                {{ vforEvent.DeviceName||"-" }}</td>
-                                                                <td class="aw-val">
-                                                                  {{ currentValue(vforEvent) }}</td>
-                                                                  <td>
-                                                                    {{ formatTime(vforEvent.HappenTime) }}</td>
-                                                                    <td>
-                                                                      {{ durationOf(vforEvent.HappenTime) }}</td>
-                                                                      <td>
-                                                                        <span :class="{done:'done'===statusOf(vforEvent)}" class="aw-stt">
-                                                                          <i>
-                                                                          </i>
-                                                                          {{ statusText(vforEvent) }}</span>
-                                                                        </td>
+                                                      {{ ui.colValue }}</th>
+                                                      <th style="width: 130px">
+                                                        {{ ui.colTime }}</th>
+                                                        <th style="width: 76px">
+                                                          {{ ui.colDuration }}</th>
+                                                          <th style="width: 82px">
+                                                            {{ ui.colStatus }}</th>
+                                                            <th style="width: 120px">
+                                                              {{ ui.colAction }}</th>
+                                                            </tr>
+                                                          </thead>
+                                                          <tbody>
+                                                            <template v-for="(item, index) in pagedAlarms">
+                                                              <tr :class="{sel:selectedAlarm&amp;&amp;rowKey(item,index)===selectedKey}" :key="rowKey(item,index)" @click="selectAlarm(item,index)">
+                                                                <td>
+                                                                  <span class="aw-lv" :class="levelInfo(item.AlarmLevel).cls">
+                                                                    {{ levelInfo(item.AlarmLevel).text }}</span>
+                                                                  </td>
+                                                                  <td class="aw-ct" :title="alarmText(item)">
+                                                                    {{ alarmText(item) }}</td>
+                                                                    <td :title="item.DeviceName">
+                                                                      {{ item.DeviceName||'-' }}</td>
+                                                                      <td class="aw-val">
+                                                                        {{ currentValue(item) }}</td>
                                                                         <td>
-                                                                          <template v-if="'done'!==statusOf(vforEvent)">
-                                                                            <a @click="(clickEvent2) => (clickEvent2.stopPropagation(),quickClear(vforEvent,clickEvent2))">
-                                                                              {{ ui.ack }}</a>
-                                                                            </template>
-                                                                            <template v-else>
-                                                                              <a @click="(clickEvent3) => (clickEvent3.stopPropagation(),selectAlarm(vforEvent,vforEvent2))">
-                                                                                {{ ui.detail }}</a>
-                                                                              </template>
-                                                                              <a-divider type="vertical">
-                                                                              </a-divider>
-                                                                              <a-popconfirm :title="$t('alarm.current.AlarmMaskTips')" @confirm="(confirmEvent) => (ShieldAlarm(vforEvent,1))">
-                                                                                <a-icon slot="icon" type="question-circle-o" style="color: red">
-                                                                                </a-icon>
-                                                                                <a @click="(clickEvent4) => { clickEvent4.stopPropagation(); }">
-                                                                                  {{ ui.shield }}</a>
-                                                                                </a-popconfirm>
+                                                                          {{ formatTime(item.HappenTime) }}</td>
+                                                                          <td>
+                                                                            {{ durationOf(item.HappenTime) }}</td>
+                                                                            <td>
+                                                                              <span class="aw-stt" :class="{done:'done'===statusOf(item)}">
+                                                                                <i>
+                                                                                </i>
+                                                                                {{ statusText(item) }}</span>
                                                                               </td>
-                                                                            </tr>
-                                                                          </template>
-                                                                          <template v-if="pagedAlarms.length">
-                                                                          </template>
-                                                                          <template v-else>
-                                                                            <tr>
-                                                                              <td colspan="8" class="aw-empty-row">
-                                                                                {{ ui.noData }}</td>
-                                                                              </tr>
-                                                                            </template>
-                                                                          </tbody>
-                                                                        </table>
-                                                                      </a-spin>
-                                                                      <div class="aw-pager">
-                                                                        <span>
-                                                                          {{ ui.showing+" "+rangeText }}</span>
-                                                                          <a-pagination size="small" :current="page" :page-size="pageSize" :total="filteredAlarms.length" :show-size-changer="false" @change="onPageChange">
-                                                                          </a-pagination>
-                                                                        </div>
-                                                                      </div>
-                                                                    </div>
-                                                                    <a-drawer :visible="detailVisible" width="620" placement="right" :bodyStyle="{padding:0}" :closable="false" class="aw-drawer" @close="(closeEvent) => { detailVisible=false; }">
-                                                                      <template v-if="selectedAlarm">
-                                                                        <div class="aw-detail-pop">
-                                                                          <div class="aw-det-h">
-                                                                            <div class="aw-det-t">
-                                                                              <span :class="levelInfo(selectedAlarm.AlarmLevel).cls" class="aw-lv">
-                                                                                {{ levelInfo(selectedAlarm.AlarmLevel).text }}</span>
-                                                                                <h3>
-                                                                                  {{ alarmText(selectedAlarm) }}</h3>
-                                                                                  <span class="aw-tag-s">
-                                                                                    {{ statusText(selectedAlarm) }}</span>
-                                                                                  </div>
-                                                                                  <div class="aw-det-sub">
-                                                                                    <span>
-                                                                                      {{ ui.alarmNo+" "+(selectedAlarm.ID||selectedAlarm.DataUuid||"-") }}
-                                                                                    </span>
-                                                                                    <span>
-                                                                                      {{ ui.rule+" "+ruleText(selectedAlarm) }}</span>
-                                                                                    </div>
-                                                                                    <button :title="ui.close" class="aw-det-close" @click="(clickEvent5) => { detailVisible=false; }">
-                                                                                      <a-icon type="close">
+                                                                              <td>
+                                                                                <template v-if="'done'!==statusOf(item)">
+                                                                                  <a @click.stop="quickClear(item,$event)">
+                                                                                    {{ ui.ack }}</a>
+                                                                                  </template>
+                                                                                  <template v-else>
+                                                                                    <a @click.stop="selectAlarm(item,index)">
+                                                                                      {{ ui.detail }}</a>
+                                                                                    </template>
+                                                                                    <a-divider type="vertical">
+                                                                                    </a-divider>
+                                                                                    <a-popconfirm :title="$t('alarm.current.AlarmMaskTips')" @confirm="ShieldAlarm(item,1)">
+                                                                                      <a-icon style="color: red" type="question-circle-o" slot="icon">
                                                                                       </a-icon>
-                                                                                    </button>
-                                                                                  </div>
-                                                                                  <div class="aw-det-body">
-                                                                                    <div class="aw-sec">
-                                                                                      <div class="aw-sec-t">
-                                                                                        {{ ui.relatedDevice }}</div>
-                                                                                        <div class="aw-dev">
-                                                                                          <div class="aw-dev-ic">
-                                                                                            <a-icon type="hdd">
-                                                                                            </a-icon>
+                                                                                      <a @click="(event) => { event.stopPropagation(); }">
+                                                                                        {{ ui.shield }}</a>
+                                                                                      </a-popconfirm>
+                                                                                    </td>
+                                                                                  </tr>
+                                                                                </template>
+                                                                                <template v-if="!(pagedAlarms.length)">
+                                                                                  <tr>
+                                                                                    <td class="aw-empty-row" colspan="8">
+                                                                                      {{ ui.noData }}</td>
+                                                                                    </tr>
+                                                                                  </template>
+                                                                                </tbody>
+                                                                              </table>
+                                                                            </a-spin>
+                                                                            <div class="aw-pager">
+                                                                              <span>
+                                                                                {{ ui.showing }} {{ rangeText }}</span>
+                                                                                <a-pagination size="small" :current="page" :page-size="pageSize" :total="filteredAlarms.length" :show-size-changer="false" @change="onPageChange">
+                                                                                </a-pagination>
+                                                                              </div>
+                                                                            </div>
+                                                                          </div>
+                                                                          <a-drawer class="aw-drawer" :visible="detailVisible" :width="620" placement="right" :bodyStyle="{padding:0}" :closable="false" @close="(event) => { detailVisible=false; }">
+                                                                            <template v-if="selectedAlarm">
+                                                                              <div class="aw-detail-pop">
+                                                                                <div class="aw-det-h">
+                                                                                  <div class="aw-det-t">
+                                                                                    <span class="aw-lv" :class="levelInfo(selectedAlarm.AlarmLevel).cls">
+                                                                                      {{ levelInfo(selectedAlarm.AlarmLevel).text }}</span>
+                                                                                      <h3>
+                                                                                        {{ alarmText(selectedAlarm) }}</h3>
+                                                                                        <span class="aw-tag-s">
+                                                                                          {{ statusText(selectedAlarm) }}</span>
+                                                                                        </div>
+                                                                                        <div class="aw-det-sub">
+                                                                                          <span>
+                                                                                            {{ ui.alarmNo }} {{ selectedAlarm.ID||selectedAlarm.DataUuid||'-' }}
+                                                                                          </span>
+                                                                                          <span>
+                                                                                            {{ ui.rule }} {{ ruleText(selectedAlarm) }}</span>
                                                                                           </div>
-                                                                                          <div class="aw-dev-txt">
-                                                                                            <div class="aw-dev-n">
-                                                                                              {{ selectedAlarm.DeviceName||"-" }}</div>
-                                                                                              <div class="aw-dev-m">
-                                                                                                {{ ui.deviceUuid+" "+(selectedAlarm.DeviceUuid||"-") }}</div>
-                                                                                              </div>
-                                                                                              <div class="aw-dev-st">
-                                                                                                <b>
-                                                                                                  {{ ui.active }}</b>
-                                                                                                  {{ ui.dataPoint+" "+(selectedAlarm.DataUuid||"-") }}</div>
+                                                                                          <button class="aw-det-close" :title="ui.close" @click="(event) => { detailVisible=false; }">
+                                                                                            <a-icon type="close">
+                                                                                            </a-icon>
+                                                                                          </button>
+                                                                                        </div>
+                                                                                        <div class="aw-det-body">
+                                                                                          <div class="aw-sec">
+                                                                                            <div class="aw-sec-t">
+                                                                                              {{ ui.relatedDevice }}</div>
+                                                                                              <div class="aw-dev">
+                                                                                                <div class="aw-dev-ic">
+                                                                                                  <a-icon type="hdd">
+                                                                                                  </a-icon>
                                                                                                 </div>
-                                                                                              </div>
-                                                                                              <div class="aw-sec">
-                                                                                                <div class="aw-sec-t">
-                                                                                                  {{ ui.trend+" " }}
-                                                                                                  <em>
-                                                                                                    {{ ui.trendTip }}</em>
-                                                                                                  </div>
-                                                                                                  <div class="aw-chart">
-                                                                                                    <svg viewBox="0 0 300 100" preserveAspectRatio="none">
-                                                                                                      <defs>
-                                                                                                        <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
-                                                                                                          <stop offset="0" stop-color="#ef4444" stop-opacity=".25">
-                                                                                                          </stop>
-                                                                                                          <stop offset="1" stop-color="#ef4444" stop-opacity="0">
-                                                                                                          </stop>
-                                                                                                        </linearGradient>
-                                                                                                      </defs>
-                                                                                                      <g stroke-width="1" style="stroke: #e8ecf2">
-                                                                                                        <path d="M0 22h300M0 50h300M0 78h300">
-                                                                                                        </path>
-                                                                                                      </g>
-                                                                                                      <path d="M28 72 L58 68 L88 62 L118 66 L148 52 L178 44 L208 36 L238 26 L268 18 L300 12 L300 100 L28 100Z" fill="url(#ag)">
-                                                                                                      </path>
-                                                                                                      <path d="M28 72 L58 68 L88 62 L118 66 L148 52 L178 44 L208 36 L238 26 L268 18 L300 12" fill="none" stroke="#ef4444" stroke-width="2">
-                                                                                                      </path>
-                                                                                                      <path d="M0 40 H300" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4">
-                                                                                                      </path>
-                                                                                                      <text x="3" y="36" fill="#f59e0b" font-size="9">
-                                                                                                        {{ ui.thresholdLine }}</text>
-                                                                                                        <circle cx="300" cy="12" r="3.5" fill="#ef4444">
-                                                                                                        </circle>
-                                                                                                      </svg>
+                                                                                                <div class="aw-dev-txt">
+                                                                                                  <div class="aw-dev-n">
+                                                                                                    {{ selectedAlarm.DeviceName||'-' }}</div>
+                                                                                                    <div class="aw-dev-m">
+                                                                                                      {{ ui.deviceUuid }} {{ selectedAlarm.DeviceUuid||'-' }}</div>
                                                                                                     </div>
-                                                                                                  </div>
-                                                                                                  <div class="aw-sec">
-                                                                                                    <div class="aw-sec-t">
-                                                                                                      {{ ui.alarmDetail }}</div>
-                                                                                                      <div class="aw-kv">
-                                                                                                        <div>
-                                                                                                          <span>
-                                                                                                            {{ ui.currentValue }}</span>
-                                                                                                            <b class="red">
-                                                                                                              {{ currentValue(selectedAlarm) }}</b>
-                                                                                                            </div>
-                                                                                                            <div>
-                                                                                                              <span>
-                                                                                                                {{ ui.firstTime }}</span>
-                                                                                                                <b>
-                                                                                                                  {{ formatTime(selectedAlarm.HappenTime) }}</b>
-                                                                                                                </div>
-                                                                                                                <div>
-                                                                                                                  <span>
-                                                                                                                    {{ ui.duration }}</span>
-                                                                                                                    <b>
-                                                                                                                      {{ durationOf(selectedAlarm.HappenTime) }}</b>
-                                                                                                                    </div>
-                                                                                                                    <div>
-                                                                                                                      <span>
-                                                                                                                        {{ ui.level }}</span>
-                                                                                                                        <b>
-                                                                                                                          {{ levelInfo(selectedAlarm.AlarmLevel).text }}</b>
-                                                                                                                        </div>
-                                                                                                                      </div>
-                                                                                                                    </div>
-                                                                                                                    <div class="aw-sec">
-                                                                                                                      <div class="aw-sec-t">
-                                                                                                                        {{ ui.progress }}</div>
-                                                                                                                        <div class="aw-tl">
-                                                                                                                        </div>
-                                                                                                                      </div>
-                                                                                                                    </div>
-                                                                                                                    <div class="aw-det-foot">
-                                                                                                                      <a-button :class="{'aw-btn-done':'done'===statusOf(selectedAlarm)}" :disabled="'done'===statusOf(selectedAlarm)" class="aw-btn aw-btn-ok" @click="(clickEvent6) => (ClearAlarm(selectedAlarm))">
-                                                                                                                        <a-icon type="check">
-                                                                                                                        </a-icon>
-                                                                                                                        {{ "done"===statusOf(selectedAlarm)?ui.acked:ui.ackFull }}</a-button>
-                                                                                                                        <template v-if="canCreateMaintenanceOrder">
-                                                                                                                          <a-button :disabled="!!selectedAlarm.work_order_uuid" class="aw-btn aw-btn-pri" @click="(clickEvent7) => (CreateMaintenanceRepair(selectedAlarm))">
-                                                                                                                            <a-icon type="tool">
-                                                                                                                            </a-icon>
-                                                                                                                            {{ ui.createOrder }}</a-button>
-                                                                                                                          </template>
-                                                                                                                          <template v-else>
-                                                                                                                          </template>
-                                                                                                                          <a-popconfirm :title="$t('alarm.current.AlarmMaskTips')" @confirm="(confirmEvent2) => (ShieldAlarm(selectedAlarm,1))">
-                                                                                                                            <a-icon slot="icon" type="question-circle-o" style="color: red">
-                                                                                                                            </a-icon>
-                                                                                                                            <a-button class="aw-btn">
-                                                                                                                              <a-icon type="eye-invisible">
-                                                                                                                              </a-icon>
-                                                                                                                              {{ ui.shield }}</a-button>
-                                                                                                                            </a-popconfirm>
-                                                                                                                          </div>
-                                                                                                                        </div>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                    </a-drawer>
+                                                                                                    <div class="aw-dev-st">
+                                                                                                      <b>
+                                                                                                        {{ ui.active }}</b>
+                                                                                                        {{ ui.dataPoint }} {{ selectedAlarm.DataUuid||'-' }}</div>
+                                                                                                      </div>
+                                                                                                    </div>
+                                                                                                    <div class="aw-sec">
+                                                                                                      <div class="aw-sec-t">
+                                                                                                        {{ ui.trend }}
+                                                                                                        <em>
+                                                                                                          {{ ui.trendTip }}</em>
+                                                                                                        </div>
+                                                                                                        <div class="aw-chart">
+                                                                                                          <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                                                                                                            <defs>
+                                                                                                              <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+                                                                                                                <stop offset="0" stop-color="#ef4444" stop-opacity=".25">
+                                                                                                                </stop>
+                                                                                                                <stop offset="1" stop-color="#ef4444" stop-opacity="0">
+                                                                                                                </stop>
+                                                                                                              </linearGradient>
+                                                                                                            </defs>
+                                                                                                            <g style="stroke: #e8ecf2" stroke-width="1">
+                                                                                                              <path d="M0 22h300M0 50h300M0 78h300">
+                                                                                                              </path>
+                                                                                                            </g>
+                                                                                                            <path d="M28 72 L58 68 L88 62 L118 66 L148 52 L178 44 L208 36 L238 26 L268 18 L300 12 L300 100 L28 100Z" fill="url(#ag)">
+                                                                                                            </path>
+                                                                                                            <path d="M28 72 L58 68 L88 62 L118 66 L148 52 L178 44 L208 36 L238 26 L268 18 L300 12" fill="none" stroke="#ef4444" stroke-width="2">
+                                                                                                            </path>
+                                                                                                            <path d="M0 40 H300" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4">
+                                                                                                            </path>
+                                                                                                            <text x="3" y="36" fill="#f59e0b" font-size="9">
+                                                                                                              {{ ui.thresholdLine }}</text>
+                                                                                                              <circle cx="300" cy="12" r="3.5" fill="#ef4444">
+                                                                                                              </circle>
+                                                                                                            </svg>
+                                                                                                          </div>
+                                                                                                        </div>
+                                                                                                        <div class="aw-sec">
+                                                                                                          <div class="aw-sec-t">
+                                                                                                            {{ ui.alarmDetail }}</div>
+                                                                                                            <div class="aw-kv">
+                                                                                                              <div>
+                                                                                                                <span>
+                                                                                                                  {{ ui.currentValue }}</span>
+                                                                                                                  <b class="red">
+                                                                                                                    {{ currentValue(selectedAlarm) }}</b>
                                                                                                                   </div>
+                                                                                                                  <div>
+                                                                                                                    <span>
+                                                                                                                      {{ ui.firstTime }}</span>
+                                                                                                                      <b>
+                                                                                                                        {{ formatTime(selectedAlarm.HappenTime) }}</b>
+                                                                                                                      </div>
+                                                                                                                      <div>
+                                                                                                                        <span>
+                                                                                                                          {{ ui.duration }}</span>
+                                                                                                                          <b>
+                                                                                                                            {{ durationOf(selectedAlarm.HappenTime) }}</b>
+                                                                                                                          </div>
+                                                                                                                          <div>
+                                                                                                                            <span>
+                                                                                                                              {{ ui.level }}</span>
+                                                                                                                              <b>
+                                                                                                                                {{ levelInfo(selectedAlarm.AlarmLevel).text }}</b>
+                                                                                                                              </div>
+                                                                                                                            </div>
+                                                                                                                          </div>
+                                                                                                                          <div class="aw-sec">
+                                                                                                                            <div class="aw-sec-t">
+                                                                                                                              {{ ui.progress }}</div>
+                                                                                                                              <div class="aw-tl">
+                                                                                                                                <template v-for="(item, index) in timelineOf(selectedAlarm)">
+                                                                                                                                  <div class="aw-ti" :class="item.cls" :key="index">
+                                                                                                                                    <b>
+                                                                                                                                      {{ item.title }}</b>
+                                                                                                                                      <span>
+                                                                                                                                        {{ item.desc }}</span>
+                                                                                                                                      </div>
+                                                                                                                                    </template>
+                                                                                                                                  </div>
+                                                                                                                                </div>
+                                                                                                                              </div>
+                                                                                                                              <div class="aw-det-foot">
+                                                                                                                                <a-button class="aw-btn aw-btn-ok" :class="{'aw-btn-done':'done'===statusOf(selectedAlarm)}" :disabled="'done'===statusOf(selectedAlarm)" @click="ClearAlarm(selectedAlarm)">
+                                                                                                                                  <a-icon type="check">
+                                                                                                                                  </a-icon>
+                                                                                                                                  {{ 'done'===statusOf(selectedAlarm)?ui.acked:ui.ackFull }}</a-button>
+                                                                                                                                  <template v-if="canCreateMaintenanceOrder">
+                                                                                                                                    <a-button class="aw-btn aw-btn-pri" :disabled="!!selectedAlarm.work_order_uuid" @click="CreateMaintenanceRepair(selectedAlarm)">
+                                                                                                                                      <a-icon type="tool">
+                                                                                                                                      </a-icon>
+                                                                                                                                      {{ ui.createOrder }}</a-button>
+                                                                                                                                    </template>
+                                                                                                                                    <a-popconfirm :title="$t('alarm.current.AlarmMaskTips')" @confirm="ShieldAlarm(selectedAlarm,1)">
+                                                                                                                                      <a-icon style="color: red" type="question-circle-o" slot="icon">
+                                                                                                                                      </a-icon>
+                                                                                                                                      <a-button class="aw-btn">
+                                                                                                                                        <a-icon type="eye-invisible">
+                                                                                                                                        </a-icon>
+                                                                                                                                        {{ ui.shield }}</a-button>
+                                                                                                                                      </a-popconfirm>
+                                                                                                                                    </div>
+                                                                                                                                  </div>
+                                                                                                                                </template>
+                                                                                                                              </a-drawer>
+                                                                                                                            </div>
 </template>
 
 <script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";

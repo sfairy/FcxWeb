@@ -4,107 +4,97 @@
     <a-form layout="horizontal">
       <div :class="advanced?null:'fold'">
         <a-row>
-          <a-col md="8" sm="24">
+          <a-col :md="8" :sm="24">
             <a-form-item :label="$t('reporting.AlarmHistory.DateType')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
               <a-radio-group v-model="SelectDateType" @change="chargeDateType">
                 <a-radio-button value="Day">
-                  {{ " "+$t("reporting.AlarmHistory.DateDayType")+" " }}</a-radio-button>
+                  {{ $t('reporting.AlarmHistory.DateDayType') }}</a-radio-button>
                   <a-radio-button value="Weekly">
-                    {{ " "+$t("reporting.AlarmHistory.DateWeeklyType")+" " }}</a-radio-button>
+                    {{ $t('reporting.AlarmHistory.DateWeeklyType') }}</a-radio-button>
                     <a-radio-button value="Month">
-                      {{ " "+$t("reporting.AlarmHistory.DateMonthType")+" " }}</a-radio-button>
+                      {{ $t('reporting.AlarmHistory.DateMonthType') }}</a-radio-button>
                       <a-radio-button value="Diy">
-                        {{ " "+$t("reporting.AlarmHistory.DateDiyType")+" " }}</a-radio-button>
+                        {{ $t('reporting.AlarmHistory.DateDiyType') }}</a-radio-button>
                       </a-radio-group>
                     </a-form-item>
                   </a-col>
-                  <a-col md="8" sm="24">
+                  <a-col :md="8" :sm="24">
                     <a-form-item :label="$t('reporting.AlarmHistory.SelectDate')" :labelCol="{span:5}" :wrapperCol="{span:18,offset:1}">
                       <template v-if="'Day'==SelectDateType">
-                        <a-date-picker :defaultValue="moment()" size="default" :placeholder="$t('reporting.AlarmHistory.DateDayType')" dropdownClassName="operation-log-date-picker" :getCalendarContainer="getCalendarContainer" style="width: 100%" @change="onDateChange">
+                        <a-date-picker style="width: 100%" :defaultValue="moment()" size="default" :placeholder="$t('reporting.AlarmHistory.DateDayType')" dropdownClassName="operation-log-date-picker" :getCalendarContainer="getCalendarContainer" @change="onDateChange">
                         </a-date-picker>
                       </template>
-                      <template v-else>
-                      </template>
                       <template v-if="'Month'==SelectDateType">
-                        <a-month-picker :defaultValue="moment()" size="default" :placeholder="$t('reporting.AlarmHistory.DateMonthType')" dropdownClassName="operation-log-date-picker" :getCalendarContainer="getCalendarContainer" style="width: 100%" @change="onDateChange">
+                        <a-month-picker style="width: 100%" :defaultValue="moment()" size="default" :placeholder="$t('reporting.AlarmHistory.DateMonthType')" dropdownClassName="operation-log-date-picker" :getCalendarContainer="getCalendarContainer" @change="onDateChange">
                         </a-month-picker>
                       </template>
-                      <template v-else>
-                      </template>
                       <template v-if="'Weekly'==SelectDateType">
-                        <a-week-picker :defaultValue="moment()" size="default" :placeholder="$t('reporting.AlarmHistory.DateWeeklyType')" dropdownClassName="operation-log-date-picker" :getCalendarContainer="getCalendarContainer" style="width: 100%" @change="onWeeklyDateChange">
+                        <a-week-picker style="width: 100%" :defaultValue="moment()" size="default" :placeholder="$t('reporting.AlarmHistory.DateWeeklyType')" dropdownClassName="operation-log-date-picker" :getCalendarContainer="getCalendarContainer" @change="onWeeklyDateChange">
                         </a-week-picker>
-                      </template>
-                      <template v-else>
                       </template>
                       <template v-if="'Diy'==SelectDateType">
                         <a-range-picker :showTime="{defaultValue:[moment('00:00:00','HH:mm:ss'),moment('23:59:59','HH:mm:ss')]}" format="YYYY-MM-DD HH:mm:ss" size="default" dropdownClassName="operation-log-date-picker" :getCalendarContainer="getCalendarContainer" v-model="DiyDateValue" @change="onCustomDateChange">
                         </a-range-picker>
                       </template>
-                      <template v-else>
-                      </template>
                     </a-form-item>
                   </a-col>
                   <template v-if="'Diy'==SelectDateType">
-                    <a-col md="4" sm="24">
+                    <a-col :md="4" :sm="24">
                       <span style="float: right; margin-top: 3px">
                         <a-button :disabled="messageShowLoad" type="primary" @click="QueryJournal">
-                          {{ $t("reporting.AlarmHistory.Query") }}</a-button>
+                          {{ $t('reporting.AlarmHistory.Query') }}</a-button>
                         </span>
                       </a-col>
                     </template>
                     <template v-else>
-                      <a-col md="2" sm="24">
+                      <a-col :md="2" :sm="24">
                         <span style="float: right; margin-top: 3px">
                           <a-button :disabled="messageShowLoad" type="primary" @click="QueryJournal">
-                            {{ $t("reporting.AlarmHistory.Query") }}</a-button>
+                            {{ $t('reporting.AlarmHistory.Query') }}</a-button>
                           </span>
                         </a-col>
                       </template>
-                      <a-col md="2" sm="24">
+                      <a-col :md="2" :sm="24">
                         <span style="float: left; margin-top: 3px">
-                          <a-button :disabled="isLoadExecl" type="default" style="margin-left: 5px" @click="handleExport">
-                            {{ $t("reporting.AlarmHistory.Export") }}</a-button>
+                          <a-button style="margin-left: 5px" :disabled="isLoadExecl" type="default" @click="handleExport">
+                            {{ $t('reporting.AlarmHistory.Export') }}</a-button>
                           </span>
                         </a-col>
                       </a-row>
                     </div>
                   </a-form>
                 </div>
-                <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
+                <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
                   <a-table :pagination="pagination" :columns="columns" :data-source="dataSource" rowKey="Time">
-                    <template v-for="(vforEvent, vforEvent2) in columns">
-                      <template>
-                        <span :key="vforEvent2">
-                          {{ $t(vforEvent.slotName) }}</span>
+                    <template v-for="(item, index) in columns">
+                      <template :slot="item.slotName">
+                        <span :key="index">
+                          {{ $t(item.slotName) }}</span>
                         </template>
                       </template>
                       <template #Content="slotScope">
                         <span>
-                          {{ " "+ContentSplit(slotScope,that)+" " }}</span>
+                          {{ slotScope | ContentSplit(that) }}</span>
                         </template>
                         <template #Time="slotScope">
                           <span>
-                            {{ " "+formatDate(slotScope)+" " }}</span>
+                            {{ slotScope | formatDate }}</span>
                           </template>
                           <template #JournalLevel="slotScope">
                             <span>
-                              <template v-if="1001==slotScope.text">
+                              <template v-if="1001==slotScope">
                                 <span style="color: #44aaff">
-                                  {{ " "+$t("journal.JournalLevelInfo")+" " }}</span>
+                                  {{ $t('journal.JournalLevelInfo') }}</span>
                                 </template>
                                 <template v-else>
-                                  <template v-if="1003==slotScope.text">
+                                  <template v-if="1003==slotScope">
                                     <span style="color: #ed1329">
-                                      {{ " "+$t("journal.JournalLevelError")+" " }}</span>
+                                      {{ $t('journal.JournalLevelError') }}</span>
                                     </template>
                                     <template v-else>
-                                      <template v-if="1002==slotScope.text">
+                                      <template v-if="1002==slotScope">
                                         <span style="color: yellow">
-                                          {{ " "+$t("journal.JournalLevelWarning")+" " }}</span>
-                                        </template>
-                                        <template v-else>
+                                          {{ $t('journal.JournalLevelWarning') }}</span>
                                         </template>
                                       </template>
                                     </template>

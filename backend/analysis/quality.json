@@ -1,48 +1,56 @@
 {
- "total_funcs": 6496,
- "real": 6458,
- "comment_only": 38,
+ "total_funcs": 6770,
+ "real": 6739,
+ "comment_only": 31,
  "pure_return": 0,
  "fake_handler": 0,
- "stubs": 38,
- "stub_rate": 0.0058,
+ "stubs": 31,
+ "stub_rate": 0.0046,
  "by_pkg": {
   "models": {
-   "real": 1164,
-   "total": 1164
+   "real": 1190,
+   "total": 1190
   },
   "controllers": {
-   "real": 1066,
-   "total": 1067,
+   "real": 1096,
+   "total": 1097,
    "comment_only": 1
   },
   "protocol/gb28281Server": {
-   "real": 673,
-   "total": 677,
-   "comment_only": 4
+   "real": 707,
+   "total": 707
   },
   "protocol/gb28281Client": {
-   "real": 272,
-   "total": 275,
-   "comment_only": 3
+   "real": 281,
+   "total": 282,
+   "comment_only": 1
   },
   "protocol/cjt188": {
-   "real": 223,
-   "total": 233,
+   "real": 225,
+   "total": 235,
    "comment_only": 10
   },
+  "protocol/DataInterface": {
+   "real": 180,
+   "total": 183,
+   "comment_only": 3
+  },
   "protocol/videoServer": {
-   "real": 163,
-   "total": 166,
+   "real": 179,
+   "total": 182,
    "comment_only": 3
   },
   "protocol/videoanalysis": {
-   "real": 153,
-   "total": 153
+   "real": 155,
+   "total": 155
+  },
+  "reporting/runtime": {
+   "real": 143,
+   "total": 143
   },
   "protocol/common": {
-   "real": 136,
-   "total": 139,
+   "real": 138,
+   "total": 141,
    "comment_only": 3
   },
   "protocol/fins": {
@@ -53,14 +61,6 @@
    "real": 120,
    "total": 120
   },
-  "reporting/runtime": {
-   "real": 117,
-   "total": 117
-  },
-  "protocol/DataInterface": {
-   "real": 110,
-   "total": 110
-  },
   "recipe": {
    "real": 108,
    "total": 108
@@ -70,48 +70,48 @@
    "total": 93
   },
   "task/historydata": {
-   "real": 91,
-   "total": 92,
+   "real": 92,
+   "total": 93,
    "comment_only": 1
   },
   "protocol/iec104": {
-   "real": 85,
-   "total": 85
+   "real": 90,
+   "total": 90
   },
   "native": {
-   "real": 75,
-   "total": 80,
+   "real": 76,
+   "total": 81,
    "comment_only": 5
+  },
+  "protocol/opcuapub": {
+   "real": 79,
+   "total": 79
+  },
+  "protocol/dlt645": {
+   "real": 78,
+   "total": 78
+  },
+  "protocol/HJ212": {
+   "real": 70,
+   "total": 70
   },
   "protocol/S7": {
    "real": 69,
    "total": 69
   },
-  "protocol/HJ212": {
-   "real": 69,
-   "total": 69
-  },
-  "protocol/opcuapub": {
-   "real": 69,
-   "total": 69
-  },
-  "protocol/dlt645": {
-   "real": 68,
-   "total": 68
-  },
   "protocol/websocket": {
    "real": 65,
    "total": 65
   },
-  "protocol/ethernetip": {
-   "real": 63,
-   "total": 63
+  "task/alarm": {
+   "real": 65,
+   "total": 65
   },
   "protocol/plugs": {
-   "real": 63,
-   "total": 63
+   "real": 64,
+   "total": 64
   },
-  "task/alarm": {
+  "protocol/ethernetip": {
    "real": 63,
    "total": 63
   },
@@ -128,6 +128,10 @@
    "real": 58,
    "total": 58
   },
+  "reporting/external": {
+   "real": 56,
+   "total": 56
+  },
   "protocol/MqttBroken": {
    "real": 55,
    "total": 56,
@@ -137,24 +141,23 @@
    "real": 51,
    "total": 51
   },
-  "reporting/external": {
-   "real": 50,
-   "total": 50
-  },
   "protocol/snmp": {
    "real": 47,
    "total": 47
   },
   "task/ISMScript": {
-   "real": 39,
-   "total": 43,
-   "comment_only": 4
+   "real": 46,
+   "total": 46
   },
   "protocol/sl651": {
+   "real": 41,
+   "total": 41
+  },
+  "protocol/mqtt": {
    "real": 40,
    "total": 40
   },
-  "protocol/mqtt": {
+  "reporting": {
    "real": 38,
    "total": 38
   },
@@ -162,21 +165,21 @@
    "real": 37,
    "total": 37
   },
-  "reporting": {
-   "real": 34,
-   "total": 34
+  "task/TaskPlan": {
+   "real": 36,
+   "total": 36
+  },
+  "routers": {
+   "real": 35,
+   "total": 35
   },
   "flow/devicewriter": {
    "real": 34,
    "total": 34
   },
-  "task/TaskPlan": {
+  "redundancy": {
    "real": 32,
    "total": 32
-  },
-  "redundancy": {
-   "real": 31,
-   "total": 31
   },
   "utils/runtimeevent": {
    "real": 30,
@@ -193,10 +196,6 @@
   "task/DealWithCustomData": {
    "real": 27,
    "total": 27
-  },
-  "routers": {
-   "real": 23,
-   "total": 23
   },
   "middleware": {
    "real": 22,
@@ -259,10 +258,6 @@
    "real": 9,
    "total": 9
   },
-  "task": {
-   "real": 9,
-   "total": 9
-  },
   "reporting/application": {
    "real": 8,
    "total": 8
@@ -287,6 +282,10 @@
    "real": 7,
    "total": 7
   },
+  "protocol/dnp3": {
+   "real": 7,
+   "total": 7
+  },
   "reporting/store": {
    "real": 6,
    "total": 6
@@ -296,10 +295,6 @@
    "total": 6
   },
   "utils/ismtime": {
-   "real": 5,
-   "total": 5
-  },
-  "protocol/dnp3": {
    "real": 5,
    "total": 5
   },
@@ -313,6 +308,10 @@
    "total": 4
   },
   "tools/auditscan": {
+   "real": 3,
+   "total": 3
+  },
+  "task": {
    "real": 3,
    "total": 3
   },
@@ -396,17 +395,25 @@
     "line": 9,
     "func": "Signal",
     "kind": "comment_only"
-   },
+   }
+  ],
+  "protocol/DataInterface": [
    {
-    "file": "src/protocol/gb28281Client/internal/manscdp/xml.go",
-    "line": 4,
-    "func": "Decode",
+    "file": "src/protocol/DataInterface/ModbusRTUInterface.go",
+    "line": 395,
+    "func": "SetDeadline",
     "kind": "comment_only"
    },
    {
-    "file": "src/protocol/gb28281Client/internal/alarm/alarm.go",
-    "line": 6,
-    "func": "MakeAlarmNotify",
+    "file": "src/protocol/DataInterface/ModbusRTUInterface.go",
+    "line": 396,
+    "func": "SetReadDeadline",
+    "kind": "comment_only"
+   },
+   {
+    "file": "src/protocol/DataInterface/ModbusRTUInterface.go",
+    "line": 397,
+    "func": "SetWriteDeadline",
     "kind": "comment_only"
    }
   ],
@@ -425,49 +432,49 @@
    },
    {
     "file": "src/protocol/cjt188/cjt188pack/serial.go",
-    "line": 50,
+    "line": 54,
     "func": "LocalAddr",
     "kind": "comment_only"
    },
    {
     "file": "src/protocol/cjt188/cjt188pack/serial.go",
-    "line": 51,
+    "line": 55,
     "func": "RemoteAddr",
     "kind": "comment_only"
    },
    {
     "file": "src/protocol/cjt188/cjt188pack/serial.go",
-    "line": 59,
+    "line": 63,
     "func": "SetWriteDeadline",
     "kind": "comment_only"
    },
    {
     "file": "src/protocol/cjt188/cjt188pack/serial.go",
-    "line": 71,
+    "line": 79,
     "func": "LocalAddr",
     "kind": "comment_only"
    },
    {
     "file": "src/protocol/cjt188/cjt188pack/serial.go",
-    "line": 72,
+    "line": 80,
     "func": "RemoteAddr",
     "kind": "comment_only"
    },
    {
     "file": "src/protocol/cjt188/cjt188pack/serial.go",
-    "line": 73,
+    "line": 81,
     "func": "SetDeadline",
     "kind": "comment_only"
    },
    {
     "file": "src/protocol/cjt188/cjt188pack/serial.go",
-    "line": 74,
+    "line": 82,
     "func": "SetReadDeadline",
     "kind": "comment_only"
    },
    {
     "file": "src/protocol/cjt188/cjt188pack/serial.go",
-    "line": 75,
+    "line": 83,
     "func": "SetWriteDeadline",
     "kind": "comment_only"
    }
@@ -520,32 +527,6 @@
     "kind": "comment_only"
    }
   ],
-  "protocol/gb28281Server": [
-   {
-    "file": "src/protocol/gb28281Server/analysis_bridge.go",
-    "line": 282,
-    "func": "gb28181DeviceRows",
-    "kind": "comment_only"
-   },
-   {
-    "file": "src/protocol/gb28281Server/analysis_bridge.go",
-    "line": 287,
-    "func": "gb28181RowMatches",
-    "kind": "comment_only"
-   },
-   {
-    "file": "src/protocol/gb28281Server/analysis_bridge.go",
-    "line": 290,
-    "func": "gb28181Targets",
-    "kind": "comment_only"
-   },
-   {
-    "file": "src/protocol/gb28281Server/server/cascade.go",
-    "line": 371,
-    "func": "pushDeviceInfoLocked",
-    "kind": "comment_only"
-   }
-  ],
   "protocol/systemData": [
    {
     "file": "src/protocol/systemData/alarm_statistics.go",
@@ -557,34 +538,8 @@
   "task/historydata": [
    {
     "file": "src/task/historydata/dealWithHistoryData.go",
-    "line": 865,
+    "line": 889,
     "func": "clickHouseWritePoolSize",
-    "kind": "comment_only"
-   }
-  ],
-  "task/ISMScript": [
-   {
-    "file": "src/task/ISMScript/func/deviceData.go",
-    "line": 170,
-    "func": "ISMGoAppPage",
-    "kind": "comment_only"
-   },
-   {
-    "file": "src/task/ISMScript/func/deviceData.go",
-    "line": 175,
-    "func": "ISMSpeeker",
-    "kind": "comment_only"
-   },
-   {
-    "file": "src/task/ISMScript/func/deviceData.go",
-    "line": 180,
-    "func": "RecordVideo",
-    "kind": "comment_only"
-   },
-   {
-    "file": "src/task/ISMScript/func/deviceData.go",
-    "line": 185,
-    "func": "SnapImage",
     "kind": "comment_only"
    }
   ],

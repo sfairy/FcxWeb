@@ -10,7 +10,7 @@
         {{ $t(config[type].descKey) }}</div>
         <div class="action">
           <a-button type="primary" @click="backHome">
-            {{ $t("exception.backHome") }}</a-button>
+            {{ $t('exception.backHome') }}</a-button>
           </div>
         </div>
       </div>

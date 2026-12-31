@@ -1,30 +1,28 @@
 <template>
-<div :class="{'standalone-help':standaloneHelp}" class="help-page">
+<div class="help-page" :class="{'standalone-help':standaloneHelp}">
   <header class="help-header">
     <a-button icon="arrow-left" @click="closeHelp">
-      {{ $t("FlowHelp.back") }}</a-button>
+      {{ $t('FlowHelp.back') }}</a-button>
       <strong>
-        {{ $t("FlowHelp.title") }}</strong>
-        <a-input allow-clear="" :placeholder="$t('FlowHelp.search')" v-model="keyword" class="help-search">
-          <a-icon slot="prefix" type="search">
+        {{ $t('FlowHelp.title') }}</strong>
+        <a-input class="help-search" allow-clear="" :placeholder="$t('FlowHelp.search')" v-model="keyword">
+          <a-icon type="search" slot="prefix">
           </a-icon>
         </a-input>
       </header>
       <div class="help-body">
         <nav class="help-nav">
-          <template v-for="group in groups">
-            <div :key="''.concat(group.category,'-title')" class="nav-title">
-              {{ categoryName(group.category) }}</div>
-              <template v-for="component in group.components">
-                <button :key="component.type" :class="{active:selected&&selected.type===component.type}" class="nav-item" @click="(clickEvent) => { selected=component; }">
+          <template v-for="item in groups">
+            <div class="nav-title" :key="''.concat(item.category,'-title')">
+              {{ categoryName(item.category) }}</div>
+              <template v-for="item in item.components">
+                <button class="nav-item" :class="{active:selected&amp;&amp;selected.type===item.type}" :key="item.type" @click="(event) => { selected=item; }">
                   <span>
-                    {{ componentName(component) }}</span>
+                    {{ componentName(item) }}</span>
                   </button>
                 </template>
               </template>
-              <template v-if="groups.length">
-              </template>
-              <template v-else>
+              <template v-if="!(groups.length)">
                 <a-empty :description="$t('FlowHelp.noComponents')">
                 </a-empty>
               </template>
@@ -43,7 +41,7 @@
                       </div>
                       <section>
                         <h2>
-                          {{ $t("FlowHelp.purpose") }}</h2>
+                          {{ $t('FlowHelp.purpose') }}</h2>
                           <p>
                             {{ docFor(selected).purpose }}</p>
                             <p class="muted">
@@ -51,32 +49,30 @@
                             </section>
                             <section>
                               <h2>
-                                {{ $t("FlowHelp.usage") }}</h2>
+                                {{ $t('FlowHelp.usage') }}</h2>
                                 <ol>
                                   <li>
-                                    {{ $t("FlowHelp.drag",{name:componentName(selected)}) }}</li>
+                                    {{ $t('FlowHelp.drag',{name:componentName(selected)}) }}</li>
                                     <li>
                                       {{ docFor(selected).usage }}</li>
                                       <template v-if="(selected.fields||[]).length">
                                         <li>
-                                          {{ $t("FlowHelp.configure") }}</li>
-                                        </template>
-                                        <template v-else>
+                                          {{ $t('FlowHelp.configure') }}</li>
                                         </template>
                                         <li>
-                                          {{ $t("FlowHelp.connect") }}</li>
+                                          {{ $t('FlowHelp.connect') }}</li>
                                         </ol>
                                       </section>
                                       <section>
                                         <h2>
-                                          {{ $t("FlowHelp.parameters") }}</h2>
+                                          {{ $t('FlowHelp.parameters') }}</h2>
                                           <template v-if="(selected.fields||[]).length">
-                                            <a-table :columns="fieldColumns" :data-source="selected.fields" :row-key="function(rowkeyEvent){return rowkeyEvent.name;}" :pagination="false" size="small" bordered="">
-                                              <template #label="slotScope">
-                                                {{ fieldText(slotData,"label") }}</template>
+                                            <a-table :columns="fieldColumns" :data-source="selected.fields" :row-key="function(value){return value.name;}" :pagination="false" size="small" bordered="">
+                                              <template #label="slotScope, slotData">
+                                                {{ fieldText(slotData,'label') }}</template>
                                                 <template #required="slotScope">
                                                   <a-tag :color="slotScope?'red':'default'">
-                                                    {{ slotScope?$t("FlowHelp.required"):$t("FlowHelp.optional") }}
+                                                    {{ slotScope?$t('FlowHelp.required'):$t('FlowHelp.optional') }}
                                                   </a-tag>
                                                 </template>
                                                 <template #defaultValue="slotScope">
@@ -90,68 +86,78 @@
                                             </section>
                                             <section>
                                               <h2>
-                                                {{ $t("FlowHelp.relations") }}</h2>
+                                                {{ $t('FlowHelp.relations') }}</h2>
                                                 <div class="relations">
-                                                </div>
-                                                <p class="muted">
-                                                  {{ $t("FlowHelp.relationHint") }}</p>
-                                                  <template v-if="componentGuide">
-                                                    <dl class="relation-detail">
-                                                    </dl>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                </section>
-                                                <template v-if="componentGuide">
-                                                  <section>
-                                                    <h2>
-                                                      {{ $t("FlowHelp.dataFlow") }}</h2>
-                                                      <pre class="flow-route">
-                                                        {{ componentGuide.flow }}</pre>
-                                                        <p>
-                                                          {{ componentGuide.overview }}</p>
-                                                        </section>
+                                                  <template v-for="item in relations(selected)">
+                                                    <a-tag color="blue" :key="item">
+                                                      {{ relationText(selected,item) }}</a-tag>
+                                                    </template>
+                                                  </div>
+                                                  <p class="muted">
+                                                    {{ $t('FlowHelp.relationHint') }}</p>
+                                                    <template v-if="componentGuide">
+                                                      <dl class="relation-detail">
+                                                        <template v-for="item in componentGuide.relations">
+                                                          <div :key="item.name">
+                                                            <dt>
+                                                              <code>
+                                                                {{ item.name }}</code>
+                                                              </dt>
+                                                              <dd>
+                                                                {{ item.description }}</dd>
+                                                              </div>
+                                                            </template>
+                                                          </dl>
+                                                        </template>
+                                                      </section>
+                                                      <template v-if="componentGuide">
                                                         <section>
                                                           <h2>
-                                                            {{ $t("FlowHelp.outputMessage") }}</h2>
-                                                            <p>
-                                                              {{ componentGuide.outputIntro }}</p>
-                                                              <a-table :columns="outputColumns" :data-source="componentGuide.fields" row-key="name" :pagination="false" size="small" bordered="">
-                                                              </a-table>
-                                                              <h3>
-                                                                {{ $t("FlowHelp.outputExample") }}</h3>
-                                                                <pre>
-                                                                  {{ aggregateOutputExample }}</pre>
-                                                                  <h3>
-                                                                    {{ $t("FlowHelp.conditionExamples") }}</h3>
-                                                                    <pre>
-                                                                      {{ componentGuide.conditions }}</pre>
-                                                                    </section>
-                                                                  </template>
-                                                                  <template v-else>
-                                                                  </template>
-                                                                  <section>
-                                                                    <h2>
-                                                                      {{ $t("FlowHelp.dsl") }}</h2>
+                                                            {{ $t('FlowHelp.dataFlow') }}</h2>
+                                                            <pre class="flow-route">
+                                                              {{ componentGuide.flow }}</pre>
+                                                              <p>
+                                                                {{ componentGuide.overview }}</p>
+                                                              </section>
+                                                              <section>
+                                                                <h2>
+                                                                  {{ $t('FlowHelp.outputMessage') }}</h2>
+                                                                  <p>
+                                                                    {{ componentGuide.outputIntro }}</p>
+                                                                    <a-table :columns="outputColumns" :data-source="componentGuide.fields" row-key="name" :pagination="false" size="small" bordered="">
+                                                                    </a-table>
+                                                                    <h3>
+                                                                      {{ $t('FlowHelp.outputExample') }}</h3>
                                                                       <pre>
-                                                                        {{ exampleFor(selected) }}</pre>
-                                                                      </section>
-                                                                      <section>
-                                                                        <h2>
-                                                                          {{ $t("FlowHelp.notes") }}</h2>
-                                                                          <a-alert :message="docFor(selected).note" :type="selected.unsafe?'warning':'info'" show-icon="">
-                                                                          </a-alert>
-                                                                        </section>
-                                                                      </main>
-                                                                    </template>
-                                                                    <template v-else>
-                                                                      <main class="help-detail">
-                                                                        <a-empty :description="$t('FlowHelp.selectComponent')">
-                                                                        </a-empty>
-                                                                      </main>
-                                                                    </template>
-                                                                  </div>
-                                                                </div>
+                                                                        {{ aggregateOutputExample }}</pre>
+                                                                        <h3>
+                                                                          {{ $t('FlowHelp.conditionExamples') }}</h3>
+                                                                          <pre>
+                                                                            {{ componentGuide.conditions }}</pre>
+                                                                          </section>
+                                                                        </template>
+                                                                        <section>
+                                                                          <h2>
+                                                                            {{ $t('FlowHelp.dsl') }}</h2>
+                                                                            <pre>
+                                                                              {{ exampleFor(selected) }}</pre>
+                                                                            </section>
+                                                                            <section>
+                                                                              <h2>
+                                                                                {{ $t('FlowHelp.notes') }}</h2>
+                                                                                <a-alert :message="docFor(selected).note" :type="selected.unsafe?'warning':'info'" show-icon="">
+                                                                                </a-alert>
+                                                                              </section>
+                                                                            </main>
+                                                                          </template>
+                                                                          <template v-else>
+                                                                            <main class="help-detail">
+                                                                              <a-empty :description="$t('FlowHelp.selectComponent')">
+                                                                              </a-empty>
+                                                                            </main>
+                                                                          </template>
+                                                                        </div>
+                                                                      </div>
 </template>
 
 <script>import typeofValue from "@babel/runtime/helpers/esm/typeof";

@@ -2,18 +2,18 @@
 <a-card :title="$t('fins.addModel')" :loading="loading">
   <a-form :form="form" :label-col="{span:5}" :wrapper-col="{span:14}" @submit="submit">
     <a-form-item :label="$t('fins.modelName')">
-      <a-input maxlength="250" v-decorator="['name',{rules:[{required:true,whitespace:true,message:$t('fins.required')},{max:250,message:$t('fins.invalidPoint')}]}]">
+      <a-input :maxlength="250" v-decorator="['name',{rules:[{required:true,whitespace:true,message:$t('fins.required')},{max:250,message:$t('fins.invalidPoint')}]}]">
       </a-input>
     </a-form-item>
     <a-form-item :label="$t('fins.modelDescription')">
-      <a-textarea rows="4" maxlength="250" v-decorator="['dec',{rules:[{required:true,whitespace:true,message:$t('fins.required')},{max:250,message:$t('fins.invalidPoint')}]}]">
+      <a-textarea :rows="4" :maxlength="250" v-decorator="['dec',{rules:[{required:true,whitespace:true,message:$t('fins.required')},{max:250,message:$t('fins.invalidPoint')}]}]">
       </a-textarea>
     </a-form-item>
     <a-form-item :wrapper-col="{span:14,offset:5}">
-      <a-button type="primary" html-type="submit" :loading="submitting" v-auth="`add`">
-        {{ $t("fins.save") }}</a-button>
-        <a-button :disabled="submitting" class="secondary" @click="back">
-          {{ $t("fins.cancel") }}</a-button>
+      <a-button type="primary" html-type="submit" :loading="submitting" v-auth:role="'add'">
+        {{ $t('fins.save') }}</a-button>
+        <a-button class="secondary" :disabled="submitting" @click="back">
+          {{ $t('fins.cancel') }}</a-button>
         </a-form-item>
       </a-form>
     </a-card>

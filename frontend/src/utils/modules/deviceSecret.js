@@ -1,4 +1,4 @@
-// Device secret resolution helper (semantic replacement for webpack module 6e8c).
+// 设备通信密钥解析（还原 webpack 模块 6e8c）：空值回退到内置默认密钥。
 export const DEFAULT_DEVICE_SECRET = "04BeCXvIjhMuZCmsrqVsBhXW1G8p3DKp";
 export function resolveDeviceSecret(secret) {
   return "string" == typeof secret && secret.trim() ? secret.trim() : DEFAULT_DEVICE_SECRET;

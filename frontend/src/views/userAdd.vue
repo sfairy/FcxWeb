@@ -22,41 +22,35 @@
               </a-modal>
               <a-space class="operator">
                 <a-button type="primary" icon="user-add" @click="UserAdd">
-                  {{ $t("dataModel.newModel") }}</a-button>
-                  <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent) => (refresh())">
-                    {{ $t("dataModel.refModel") }}</a-button>
+                  {{ $t('dataModel.newModel') }}</a-button>
+                  <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
+                    {{ $t('dataModel.refModel') }}</a-button>
                   </a-space>
-                  <a-spin :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')" style="padding: 1px">
+                  <a-spin style="padding: 1px" :spinning="messageShowLoad" :tip="$t('account.settings.basic.loading')">
                     <a-table rowKey="ID" :pagination="pagination" :columns="columns" :data-source="UserList">
-                      <template v-for="(vforEvent, vforEvent2) in columns">
-                        <template>
-                          <span :key="vforEvent2">
-                            {{ $t(vforEvent.slotName) }}</span>
+                      <template v-for="(item, index) in columns">
+                        <template :slot="item.slotName">
+                          <span :key="index">
+                            {{ $t(item.slotName) }}</span>
                           </template>
                         </template>
                         <template #role="slotScope">
                           <div>
                             <template v-if="'Operator'==slotScope">
                               <span>
-                                {{ $t("account.settings.UserList.RoleOperator") }}</span>
-                              </template>
-                              <template v-else>
+                                {{ $t('account.settings.UserList.RoleOperator') }}</span>
                               </template>
                               <template v-if="'User'==slotScope">
                                 <span>
-                                  {{ $t("account.settings.UserList.RoleUser") }}</span>
+                                  {{ $t('account.settings.UserList.RoleUser') }}</span>
                                 </template>
-                                <template v-else>
-                                </template>
-                                <template v-if="'Operator'!=slotScope&&'User'!=slotScope">
+                                <template v-if="'Operator'!=slotScope&amp;&amp;'User'!=slotScope">
                                   <span>
                                     {{ slotScope }}</span>
                                   </template>
-                                  <template v-else>
-                                  </template>
                                 </div>
                               </template>
-                              <template #deviceBinding="slotScope">
+                              <template #deviceBinding="slotScope, slotData">
                                 <div>
                                   <template v-if="slotData.device_bind_enabled">
                                     <a-tag color="green">
@@ -68,32 +62,30 @@
                                       </template>
                                     </div>
                                   </template>
-                                  <template #action="slotScope">
+                                  <template #action="slotScope, slotData">
                                     <div>
                                       <div class="user-actions">
                                         <template v-if="slotData.device_bind_enabled">
-                                          <a-button type="link" size="small" icon="download" @click="(clickEvent2) => (bindDevice(slotData))">
+                                          <a-button type="link" size="small" icon="download" @click="bindDevice(slotData)">
                                             重生成</a-button>
                                           </template>
                                           <template v-else>
-                                            <a-popconfirm title="绑定后该账号只能在导入证书的电脑登录，确定继续吗？" @confirm="(confirmEvent) => (bindDevice(slotData))">
+                                            <a-popconfirm title="绑定后该账号只能在导入证书的电脑登录，确定继续吗？" @confirm="bindDevice(slotData)">
                                               <a-button type="link" size="small" icon="lock">
                                                 绑定</a-button>
                                               </a-popconfirm>
                                             </template>
                                             <template v-if="slotData.device_bind_enabled">
-                                              <a-popconfirm title="解绑后该账号可以在任意电脑登录，确定继续吗？" @confirm="(confirmEvent2) => (unbindDevice(slotData))">
+                                              <a-popconfirm title="解绑后该账号可以在任意电脑登录，确定继续吗？" @confirm="unbindDevice(slotData)">
                                                 <a-button type="link" size="small" icon="unlock">
                                                   解绑</a-button>
                                                 </a-popconfirm>
                                               </template>
-                                              <template v-else>
-                                              </template>
-                                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent3) => (UserDel(slotData))">
-                                                <a-icon slot="icon" type="question-circle-o" style="color: red">
+                                              <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="UserDel(slotData)">
+                                                <a-icon style="color: red" type="question-circle-o" slot="icon">
                                                 </a-icon>
-                                                <a-button type="link" size="small" icon="delete" class="danger-action">
-                                                  {{ $t("dataModel.delete") }}</a-button>
+                                                <a-button class="danger-action" type="link" size="small" icon="delete">
+                                                  {{ $t('dataModel.delete') }}</a-button>
                                                 </a-popconfirm>
                                               </div>
                                             </div>

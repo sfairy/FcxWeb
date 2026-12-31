@@ -1,250 +1,248 @@
 <template>
 <a-card :title="$t('comli.pointList')">
   <a-space class="operator">
-    <a-button type="primary" icon="plus" v-auth="`add`" @click="(clickEvent) => (open())">
-      {{ $t("comli.addPoint") }}</a-button>
+    <a-button type="primary" icon="plus" v-auth:role="'add'" @click="open()">
+      {{ $t('comli.addPoint') }}</a-button>
       <a-button icon="sync" :loading="loading" @click="load">
-        {{ $t("comli.refresh") }}</a-button>
+        {{ $t('comli.refresh') }}</a-button>
         <a-button icon="arrow-left" @click="back">
-          {{ $t("comli.back") }}</a-button>
+          {{ $t('comli.back') }}</a-button>
         </a-space>
         <a-table rowKey="uuid" :loading="loading" :data-source="rows" :columns="columns" :pagination="{pageSize:15,showSizeChanger:true}">
-          <template #address="slotScope">
+          <template #address="slotScope, slotData">
             {{ addressText(slotData) }}</template>
             <template #auth="slotScope">
               {{ authText(slotScope) }}</template>
-              <template #action="slotScope">
-                <a v-auth="`edit`" @click="(clickEvent2) => (open(slotData))">
-                  {{ $t("comli.edit") }}</a>
+              <template #action="slotScope, slotData">
+                <a v-auth:role="'edit'" @click="open(slotData)">
+                  {{ $t('comli.edit') }}</a>
                   <a-divider type="vertical">
                   </a-divider>
-                  <a-popconfirm :title="$t('comli.confirmPointDelete')" v-auth="`delete`" @confirm="(confirmEvent) => (remove(slotData.uuid))">
+                  <a-popconfirm :title="$t('comli.confirmPointDelete')" v-auth:role="'delete'" @confirm="remove(slotData.uuid)">
                     <a>
-                      {{ $t("comli.delete") }}</a>
+                      {{ $t('comli.delete') }}</a>
                     </a-popconfirm>
                   </template>
                 </a-table>
                 <a-drawer :visible="visible" :title="editing?$t('comli.editPoint'):$t('comli.addPoint')" :width="drawerWidth" :body-style="{paddingBottom:'72px'}" @close="close">
                   <a-form layout="vertical">
-                    <a-row gutter="16">
-                      <a-col xs="24" sm="12">
+                    <a-row :gutter="16">
+                      <a-col :xs="24" :sm="12">
                         <a-form-item :label="$t('comli.name')">
-                          <a-input maxlength="250" v-model="form.name">
+                          <a-input :maxlength="250" v-model="form.name">
                           </a-input>
                         </a-form-item>
                       </a-col>
-                      <a-col xs="24" sm="12">
+                      <a-col :xs="24" :sm="12">
                         <a-form-item :label="$t('comli.station')">
-                          <a-input-number min="1" max="247" v-model="form.station" class="full">
+                          <a-input-number class="full" :min="1" :max="247" v-model="form.station">
                           </a-input-number>
                         </a-form-item>
                       </a-col>
                     </a-row>
-                    <a-row gutter="16">
-                      <a-col xs="24" sm="12">
+                    <a-row :gutter="16">
+                      <a-col :xs="24" :sm="12">
                         <a-form-item :label="$t('comli.area')">
                           <a-select v-model="form.area" @change="areaChanged">
-                            <a-select-option value="0">
-                              {{ $t("comli.area0") }}</a-select-option>
-                              <a-select-option value="1">
-                                {{ $t("comli.area1") }}</a-select-option>
+                            <a-select-option :value="0">
+                              {{ $t('comli.area0') }}</a-select-option>
+                              <a-select-option :value="1">
+                                {{ $t('comli.area1') }}</a-select-option>
                               </a-select>
                             </a-form-item>
                           </a-col>
-                          <a-col xs="24" sm="12">
+                          <a-col :xs="24" :sm="12">
                             <a-form-item :label="$t('comli.address')">
-                              <a-input-number min="0" :max="0===form.area?16383:3071" v-model="form.address" class="full">
+                              <a-input-number class="full" :min="0" :max="0===form.area?16383:3071" v-model="form.address">
                               </a-input-number>
                             </a-form-item>
                           </a-col>
                         </a-row>
-                        <a-row gutter="16">
-                          <a-col xs="24" sm="12">
+                        <a-row :gutter="16">
+                          <a-col :xs="24" :sm="12">
                             <a-form-item :label="$t('comli.dataType')">
                               <a-select v-model="form.type" @change="typeChanged">
-                              </a-select>
-                            </a-form-item>
-                          </a-col>
-                          <template v-if="1===form.area&&'BIT'===form.type">
-                            <a-col xs="24" sm="12">
-                              <a-form-item :label="$t('comli.bit')">
-                                <a-input-number min="0" max="15" v-model="form.bit" class="full">
-                                </a-input-number>
+                                <template v-for="item in availableTypes">
+                                  <a-select-option :value="item" :key="item">
+                                    {{ item }}</a-select-option>
+                                  </template>
+                                </a-select>
                               </a-form-item>
                             </a-col>
-                          </template>
-                          <template v-else>
-                            <template v-if="numericType">
-                              <a-col xs="24" sm="12">
-                                <a-form-item :label="$t('comli.endian')">
-                                  <a-select v-model="form.endian">
-                                  </a-select>
+                            <template v-if="1===form.area&amp;&amp;'BIT'===form.type">
+                              <a-col :xs="24" :sm="12">
+                                <a-form-item :label="$t('comli.bit')">
+                                  <a-input-number class="full" :min="0" :max="15" v-model="form.bit">
+                                  </a-input-number>
                                 </a-form-item>
                               </a-col>
                             </template>
                             <template v-else>
-                            </template>
-                          </template>
-                        </a-row>
-                        <template v-if="'STRING'===form.type">
-                          <a-row gutter="16">
-                            <a-col xs="24" sm="12">
-                              <a-form-item :label="$t('comli.stringLength')">
-                                <a-input-number min="1" max="250" v-model="form.stringLength" class="full">
-                                </a-input-number>
-                              </a-form-item>
-                            </a-col>
-                            <a-col xs="24" sm="12">
-                              <a-form-item :label="$t('comli.stringMode')">
-                                <a-select v-model="form.stringMode">
-                                </a-select>
-                              </a-form-item>
-                            </a-col>
-                          </a-row>
-                        </template>
-                        <template v-else>
-                        </template>
-                        <a-row gutter="16">
-                          <a-col xs="24" sm="12">
-                            <a-form-item :label="$t('comli.auth')">
-                              <a-select :disabled="1===form.area&&'BIT'===form.type" v-model="form.auth">
-                                <a-select-option value="ReadOnly">
-                                  {{ $t("comli.readOnly") }}</a-select-option>
-                                  <a-select-option value="ReadWrite">
-                                    {{ $t("comli.readWrite") }}</a-select-option>
-                                    <a-select-option value="WriteOnly">
-                                      {{ $t("comli.writeOnly") }}</a-select-option>
-                                    </a-select>
-                                  </a-form-item>
-                                </a-col>
-                                <a-col xs="24" sm="12">
-                                  <a-form-item :label="$t('comli.unit')">
-                                    <a-input maxlength="250" v-model="form.unit">
-                                    </a-input>
-                                  </a-form-item>
-                                </a-col>
-                              </a-row>
                               <template v-if="numericType">
-                                <a-row gutter="16">
-                                  <a-col span="24">
-                                    <a-form-item :label="$t('fins.conversion')">
-                                      <a-input maxlength="250" :placeholder="$t('fins.conversionPlaceholder')" v-model="form.conversionExpression">
-                                      </a-input>
+                                <a-col :xs="24" :sm="12">
+                                  <a-form-item :label="$t('comli.endian')">
+                                    <a-select v-model="form.endian">
+                                      <template v-for="item in endianOptions">
+                                        <a-select-option :value="item" :key="item">
+                                          #{{ item }}</a-select-option>
+                                        </template>
+                                      </a-select>
+                                    </a-form-item>
+                                  </a-col>
+                                </template>
+                              </template>
+                            </a-row>
+                            <template v-if="'STRING'===form.type">
+                              <a-row :gutter="16">
+                                <a-col :xs="24" :sm="12">
+                                  <a-form-item :label="$t('comli.stringLength')">
+                                    <a-input-number class="full" :min="1" :max="250" v-model="form.stringLength">
+                                    </a-input-number>
+                                  </a-form-item>
+                                </a-col>
+                                <a-col :xs="24" :sm="12">
+                                  <a-form-item :label="$t('comli.stringMode')">
+                                    <a-select v-model="form.stringMode">
+                                      <template v-for="item in ['H','L','D','E']">
+                                        <a-select-option :value="item" :key="item">
+                                          {{ item }}</a-select-option>
+                                        </template>
+                                      </a-select>
                                     </a-form-item>
                                   </a-col>
                                 </a-row>
                               </template>
-                              <template v-else>
-                              </template>
-                              <a-row gutter="16">
-                                <a-col xs="24" sm="12">
-                                  <a-form-item :label="$t('dataModel.editData.dataAlarm')">
-                                    <a-select v-model="alarmStatus">
-                                      <a-select-option value="1">
-                                        {{ $t("dataModel.editData.dataAlarmYes") }}</a-select-option>
-                                        <a-select-option value="0">
-                                          {{ $t("dataModel.editData.dataAlarmNo") }}</a-select-option>
-                                        </a-select>
-                                      </a-form-item>
-                                    </a-col>
-                                    <a-col xs="24" sm="12">
-                                      <a-form-item :label="$t('dataModel.editData.dataRecord')">
-                                        <a-select v-model="recordStatus">
-                                          <a-select-option value="1">
-                                            {{ $t("dataModel.editData.dataAlarmYes") }}</a-select-option>
-                                            <a-select-option value="0">
-                                              {{ $t("dataModel.editData.dataAlarmNo") }}</a-select-option>
-                                            </a-select>
+                              <a-row :gutter="16">
+                                <a-col :xs="24" :sm="12">
+                                  <a-form-item :label="$t('comli.auth')">
+                                    <a-select :disabled="1===form.area&amp;&amp;'BIT'===form.type" v-model="form.auth">
+                                      <a-select-option value="ReadOnly">
+                                        {{ $t('comli.readOnly') }}</a-select-option>
+                                        <a-select-option value="ReadWrite">
+                                          {{ $t('comli.readWrite') }}</a-select-option>
+                                          <a-select-option value="WriteOnly">
+                                            {{ $t('comli.writeOnly') }}</a-select-option>
+                                          </a-select>
+                                        </a-form-item>
+                                      </a-col>
+                                      <a-col :xs="24" :sm="12">
+                                        <a-form-item :label="$t('comli.unit')">
+                                          <a-input :maxlength="250" v-model="form.unit">
+                                          </a-input>
+                                        </a-form-item>
+                                      </a-col>
+                                    </a-row>
+                                    <template v-if="numericType">
+                                      <a-row :gutter="16">
+                                        <a-col :span="24">
+                                          <a-form-item :label="$t('fins.conversion')">
+                                            <a-input :maxlength="250" :placeholder="$t('fins.conversionPlaceholder')" v-model="form.conversionExpression">
+                                            </a-input>
                                           </a-form-item>
                                         </a-col>
                                       </a-row>
-                                      <template v-if="alarmStatus">
-                                        <a-row gutter="16">
-                                          <a-col xs="24" sm="12">
-                                            <a-form-item :label="$t('dataModel.AlarmLevel')">
-                                              <a-select v-model="form.alarmLevel">
-                                                <a-select-option value="0">
-                                                  {{ $t("dataModel.alarm.Tips") }}</a-select-option>
-                                                  <a-select-option value="1">
-                                                    {{ $t("dataModel.alarm.Minor") }}</a-select-option>
-                                                    <a-select-option value="2">
-                                                      {{ $t("dataModel.alarm.Importance") }}</a-select-option>
-                                                      <a-select-option value="3">
-                                                        {{ $t("dataModel.alarm.Urgency") }}</a-select-option>
-                                                        <a-select-option value="4">
-                                                          {{ $t("dataModel.alarm.Deadly") }}</a-select-option>
-                                                        </a-select>
-                                                      </a-form-item>
-                                                    </a-col>
-                                                    <a-col xs="24" sm="12">
-                                                      <a-form-item :label="$t('dataModel.editData.AlarmMessage')">
-                                                        <a-input maxlength="250" v-model="form.AlarmMessage">
-                                                        </a-input>
-                                                      </a-form-item>
-                                                    </a-col>
-                                                    <a-col span="24">
-                                                      <a-form-item :label="$t('dataModel.editData.AlarmClearMessage')">
-                                                        <a-input maxlength="250" v-model="form.AlarmClearMessage">
-                                                        </a-input>
-                                                      </a-form-item>
-                                                    </a-col>
-                                                  </a-row>
-                                                </template>
-                                                <template v-else>
-                                                </template>
-                                                <template v-if="recordStatus">
-                                                  <a-row gutter="16">
-                                                    <a-col xs="24" sm="12">
-                                                      <a-form-item :label="$t('dataModel.dataRecordType')">
-                                                        <a-select v-model="form.RecordType">
-                                                          <a-select-option value="1">
-                                                            {{ $t("dataModel.dataRecordTimely") }}</a-select-option>
-                                                            <a-select-option value="0">
-                                                              {{ $t("dataModel.dataRecordCharge") }}</a-select-option>
-                                                              <a-select-option value="2">
-                                                                {{ $t("dataModel.dataRecordNow") }}</a-select-option>
-                                                                <a-select-option value="3">
-                                                                  {{ $t("dataModel.dataRecordChangeRate") }}</a-select-option>
-                                                                </a-select>
+                                    </template>
+                                    <a-row :gutter="16">
+                                      <a-col :xs="24" :sm="12">
+                                        <a-form-item :label="$t('dataModel.editData.dataAlarm')">
+                                          <a-select v-model="alarmStatus">
+                                            <a-select-option :value="1">
+                                              {{ $t('dataModel.editData.dataAlarmYes') }}</a-select-option>
+                                              <a-select-option :value="0">
+                                                {{ $t('dataModel.editData.dataAlarmNo') }}</a-select-option>
+                                              </a-select>
+                                            </a-form-item>
+                                          </a-col>
+                                          <a-col :xs="24" :sm="12">
+                                            <a-form-item :label="$t('dataModel.editData.dataRecord')">
+                                              <a-select v-model="recordStatus">
+                                                <a-select-option :value="1">
+                                                  {{ $t('dataModel.editData.dataAlarmYes') }}</a-select-option>
+                                                  <a-select-option :value="0">
+                                                    {{ $t('dataModel.editData.dataAlarmNo') }}</a-select-option>
+                                                  </a-select>
+                                                </a-form-item>
+                                              </a-col>
+                                            </a-row>
+                                            <template v-if="alarmStatus">
+                                              <a-row :gutter="16">
+                                                <a-col :xs="24" :sm="12">
+                                                  <a-form-item :label="$t('dataModel.AlarmLevel')">
+                                                    <a-select v-model="form.alarmLevel">
+                                                      <a-select-option :value="0">
+                                                        {{ $t('dataModel.alarm.Tips') }}</a-select-option>
+                                                        <a-select-option :value="1">
+                                                          {{ $t('dataModel.alarm.Minor') }}</a-select-option>
+                                                          <a-select-option :value="2">
+                                                            {{ $t('dataModel.alarm.Importance') }}</a-select-option>
+                                                            <a-select-option :value="3">
+                                                              {{ $t('dataModel.alarm.Urgency') }}</a-select-option>
+                                                              <a-select-option :value="4">
+                                                                {{ $t('dataModel.alarm.Deadly') }}</a-select-option>
+                                                              </a-select>
+                                                            </a-form-item>
+                                                          </a-col>
+                                                          <a-col :xs="24" :sm="12">
+                                                            <a-form-item :label="$t('dataModel.editData.AlarmMessage')">
+                                                              <a-input :maxlength="250" v-model="form.AlarmMessage">
+                                                              </a-input>
+                                                            </a-form-item>
+                                                          </a-col>
+                                                          <a-col :span="24">
+                                                            <a-form-item :label="$t('dataModel.editData.AlarmClearMessage')">
+                                                              <a-input :maxlength="250" v-model="form.AlarmClearMessage">
+                                                              </a-input>
+                                                            </a-form-item>
+                                                          </a-col>
+                                                        </a-row>
+                                                      </template>
+                                                      <template v-if="recordStatus">
+                                                        <a-row :gutter="16">
+                                                          <a-col :xs="24" :sm="12">
+                                                            <a-form-item :label="$t('dataModel.dataRecordType')">
+                                                              <a-select v-model="form.RecordType">
+                                                                <a-select-option :value="1">
+                                                                  {{ $t('dataModel.dataRecordTimely') }}</a-select-option>
+                                                                  <a-select-option :value="0">
+                                                                    {{ $t('dataModel.dataRecordCharge') }}</a-select-option>
+                                                                    <a-select-option :value="2">
+                                                                      {{ $t('dataModel.dataRecordNow') }}</a-select-option>
+                                                                      <a-select-option :value="3">
+                                                                        {{ $t('dataModel.dataRecordChangeRate') }}</a-select-option>
+                                                                      </a-select>
+                                                                    </a-form-item>
+                                                                  </a-col>
+                                                                  <template v-if="0===form.RecordType||3===form.RecordType">
+                                                                    <a-col :xs="24" :sm="12">
+                                                                      <a-form-item :label="0===form.RecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
+                                                                        <a-input :maxlength="250" v-model="form.RecordDataCharge">
+                                                                        </a-input>
+                                                                      </a-form-item>
+                                                                    </a-col>
+                                                                  </template>
+                                                                  <template v-if="1===form.RecordType">
+                                                                    <a-col :xs="24" :sm="12">
+                                                                      <a-form-item :label="$t('dataModel.editData.dataRecordTime')">
+                                                                        <a-input-number class="full" :min="1" v-model="form.recordInterval">
+                                                                        </a-input-number>
+                                                                      </a-form-item>
+                                                                    </a-col>
+                                                                  </template>
+                                                                </a-row>
+                                                              </template>
+                                                              <a-form-item :label="$t('comli.description')">
+                                                                <a-textarea :rows="3" :maxlength="250" v-model="form.Description">
+                                                                </a-textarea>
                                                               </a-form-item>
-                                                            </a-col>
-                                                            <template v-if="0===form.RecordType||3===form.RecordType">
-                                                              <a-col xs="24" sm="12">
-                                                                <a-form-item :label="0===form.RecordType?$t('dataModel.dataRecordChargeValue'):$t('dataModel.dataRecordChangeRateValue')">
-                                                                  <a-input maxlength="250" v-model="form.RecordDataCharge">
-                                                                  </a-input>
-                                                                </a-form-item>
-                                                              </a-col>
-                                                            </template>
-                                                            <template v-else>
-                                                            </template>
-                                                            <template v-if="1===form.RecordType">
-                                                              <a-col xs="24" sm="12">
-                                                                <a-form-item :label="$t('dataModel.editData.dataRecordTime')">
-                                                                  <a-input-number min="1" v-model="form.recordInterval" class="full">
-                                                                  </a-input-number>
-                                                                </a-form-item>
-                                                              </a-col>
-                                                            </template>
-                                                            <template v-else>
-                                                            </template>
-                                                          </a-row>
-                                                        </template>
-                                                        <template v-else>
-                                                        </template>
-                                                        <a-form-item :label="$t('comli.description')">
-                                                          <a-textarea rows="3" maxlength="250" v-model="form.Description">
-                                                          </a-textarea>
-                                                        </a-form-item>
-                                                      </a-form>
-                                                      <div class="footer">
-                                                        <a-button type="primary" icon="save" :loading="submitting" class="save" @click="save">
-                                                          {{ $t("comli.save") }}</a-button>
-                                                          <a-button @click="close">
-                                                            {{ $t("comli.cancel") }}</a-button>
-                                                          </div>
-                                                        </a-drawer>
-                                                      </a-card>
+                                                            </a-form>
+                                                            <div class="footer">
+                                                              <a-button class="save" type="primary" icon="save" :loading="submitting" @click="save">
+                                                                {{ $t('comli.save') }}</a-button>
+                                                                <a-button @click="close">
+                                                                  {{ $t('comli.cancel') }}</a-button>
+                                                                </div>
+                                                              </a-drawer>
+                                                            </a-card>
 </template>
 
 <script>import toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";

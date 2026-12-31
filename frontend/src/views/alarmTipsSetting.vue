@@ -3,79 +3,77 @@
   <a-spin :spinning="messageShowLoad">
     <a-tabs default-active-key="1" @change="callback">
       <a-tab-pane key="1">
-        <span slot="tab" style="font-size: 20px">
+        <span style="font-size: 20px" slot="tab">
           <icon-font type="icon-speech">
           </icon-font>
-          {{ " "+$t("AlarmTips.WEBSpeech.title")+" " }}</span>
+          {{ $t('AlarmTips.WEBSpeech.title') }}</span>
           <template v-if="1==tabKey">
-            <a-form :form="SpeechFrom" layout="vertical" style="padding: 100px">
+            <a-form style="padding: 100px" :form="SpeechFrom" layout="vertical">
               <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('AlarmTips.WEBSpeech.title')">
                 <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-model="WEBSpeechEnable">
                 </a-switch>
               </a-form-item>
               <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                 <span slot="label">
-                  {{ " "+$t("AlarmTips.WEBSpeech.Speed")+"\xA0 " }}
+                  {{ $t('AlarmTips.WEBSpeech.Speed') }}
                   <a-tooltip :title="$t('AlarmTips.WEBSpeech.SpeedTips')">
                     <a-icon type="question-circle-o">
                     </a-icon>
                   </a-tooltip>
                 </span>
-                <a-slider :marks="marks" :tooltip-visible="true" min="0.1" max="2.01" step="0.1" v-model="WEBSpeechSpeed">
+                <a-slider :marks="marks" :tooltip-visible="true" :min="0.1" :max="2.01" :step="0.1" v-model="WEBSpeechSpeed">
                 </a-slider>
               </a-form-item>
-              <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" style="margin-left: 100px">
-                <a-button type="primary" v-auth="`edit`" @click="saveSpeech">
-                  {{ " "+$t("AlarmTips.Save")+" " }}</a-button>
+              <a-form-item style="margin-left: 100px" :label-col="{span:3}" :wrapper-col="{span:7}">
+                <a-button type="primary" v-auth:role="'edit'" @click="saveSpeech">
+                  {{ $t('AlarmTips.Save') }}</a-button>
                 </a-form-item>
               </a-form>
             </template>
-            <template v-else>
-            </template>
           </a-tab-pane>
-          <a-tab-pane key="2" force-render="">
-            <span slot="tab" style="font-size: 20px">
+          <a-tab-pane force-render="" key="2">
+            <span style="font-size: 20px" slot="tab">
               <a-icon type="mail">
               </a-icon>
-              {{ " "+$t("AlarmTips.Email.title")+" " }}</span>
+              {{ $t('AlarmTips.Email.title') }}</span>
               <template v-if="2==tabKey">
                 <div style="padding: 20px">
-                  <a-form :form="EmailForm" layout="vertical" style="padding: 10px">
+                  <a-form style="padding: 10px" :form="EmailForm" layout="vertical">
                     <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Email.EmailNotice')">
                       <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-decorator="['MailEnable',{initialValue:true,valuePropName:'checked',rules:[{required:false,message:$t('AlarmTips.Email.EmailNotice')}]}]">
                       </a-switch>
                     </a-form-item>
                     <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                       <span slot="label">
-                        {{ " "+$t("AlarmTips.Email.MailServer")+"\xA0 " }}</span>
+                        {{ $t('AlarmTips.Email.MailServer') }}</span>
                         <a-input autocomplete="autocomplete" v-decorator="['MailServerIP',{rules:[{required:true,message:$t('AlarmTips.Email.MailServer'),whitespace:true}]}]">
                         </a-input>
                       </a-form-item>
                       <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                         <span slot="label">
-                          {{ " "+$t("AlarmTips.Email.MailServerPort")+"\xA0 " }}</span>
+                          {{ $t('AlarmTips.Email.MailServerPort') }}</span>
                           <a-input autocomplete="autocomplete" v-decorator="['MailServerPort',{rules:[{required:true,message:$t('AlarmTips.Email.MailServerPort'),whitespace:true}]}]">
                           </a-input>
                         </a-form-item>
                         <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                           <span slot="label">
-                            {{ " "+$t("AlarmTips.Email.MailUser")+"\xA0 " }}</span>
+                            {{ $t('AlarmTips.Email.MailUser') }}</span>
                             <a-input autocomplete="autocomplete" v-decorator="['MailSendUser',{rules:[{required:true,message:$t('AlarmTips.Email.MailUser'),whitespace:true}]}]">
                             </a-input>
                           </a-form-item>
                           <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                             <span slot="label">
-                              {{ " "+$t("AlarmTips.Email.MailPassword")+"\xA0 " }}</span>
+                              {{ $t('AlarmTips.Email.MailPassword') }}</span>
                               <a-input-password autocomplete="autocomplete" v-decorator="['MailSendPassword',{rules:[{required:true,message:$t('AlarmTips.Email.MailPassword'),whitespace:true}]}]">
                               </a-input-password>
                             </a-form-item>
-                            <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Email.TLS')" style="display: none">
+                            <a-form-item style="display: none" :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Email.TLS')">
                               <a-switch :checked-children="$t('AlarmTips.Email.TLSEnable')" :un-checked-children="$t('AlarmTips.Email.TLSDisable')" v-decorator="['TLS',{initialValue:true,valuePropName:'checked',rules:[{required:false,message:$t('AlarmTips.Email.TLS')}]}]">
                               </a-switch>
                             </a-form-item>
                             <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                               <span slot="label">
-                                {{ " "+$t("AlarmTips.Email.MailTo")+"\xA0 " }}
+                                {{ $t('AlarmTips.Email.MailTo') }}
                                 <a-tooltip :title="$t('AlarmTips.Email.MailToTips')">
                                   <a-icon type="question-circle-o">
                                   </a-icon>
@@ -86,325 +84,351 @@
                             </a-form-item>
                             <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                               <span slot="label">
-                                {{ " "+$t("AlarmTips.Email.MailSendUserName")+"\xA0 " }}</span>
+                                {{ $t('AlarmTips.Email.MailSendUserName') }}</span>
                                 <a-input autocomplete="autocomplete" v-decorator="['MailSendUserName',{rules:[{required:true,message:$t('AlarmTips.Email.MailSendUserName'),whitespace:true}]}]">
                                 </a-input>
                               </a-form-item>
                               <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                                 <span slot="label">
-                                  {{ " "+$t("AlarmTips.Email.MailSendSubject")+"\xA0 " }}</span>
+                                  {{ $t('AlarmTips.Email.MailSendSubject') }}</span>
                                   <a-input autocomplete="autocomplete" v-decorator="['MailSendSubject',{rules:[{required:true,message:$t('AlarmTips.Email.MailSendSubject'),whitespace:true}]}]">
                                   </a-input>
                                 </a-form-item>
-                                <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" style="margin-left: 100px">
-                                  <a-button type="primary" v-auth="`edit`" @click="(clickEvent) => (UpdateAlarmNotice('Mail'))">
-                                    {{ " "+$t("AlarmTips.Save")+" " }}</a-button>
-                                    <a-button type="primary" style="margin-left: 10px" @click="TestEmail">
-                                      {{ " "+$t("AlarmTips.Test")+" " }}</a-button>
+                                <a-form-item style="margin-left: 100px" :label-col="{span:3}" :wrapper-col="{span:7}">
+                                  <a-button type="primary" v-auth:role="'edit'" @click="UpdateAlarmNotice('Mail')">
+                                    {{ $t('AlarmTips.Save') }}</a-button>
+                                    <a-button style="margin-left: 10px" type="primary" @click="TestEmail">
+                                      {{ $t('AlarmTips.Test') }}</a-button>
                                     </a-form-item>
                                   </a-form>
                                 </div>
                               </template>
-                              <template v-else>
-                              </template>
                             </a-tab-pane>
                             <a-tab-pane key="3">
-                              <span slot="tab" style="font-size: 20px">
+                              <span style="font-size: 20px" slot="tab">
                                 <icon-font type="icon-duanxin">
                                 </icon-font>
-                                {{ " "+$t("AlarmTips.Phone.title")+" " }}</span>
-                                <a-form :form="PhoneForm" layout="vertical" style="padding: 10px">
+                                {{ $t('AlarmTips.Phone.title') }}</span>
+                                <a-form style="padding: 10px" :form="PhoneForm" layout="vertical">
                                   <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Phone.NoticeEnable')">
                                     <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-decorator="['PhoneNoticeEnable',{initialValue:true,valuePropName:'checked',rules:[{required:false,message:$t('AlarmTips.Phone.EmailNotice')}]}]">
                                     </a-switch>
                                   </a-form-item>
                                   <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                                     <span slot="label">
-                                      {{ " "+$t("AlarmTips.Phone.SMSFactory")+"\xA0 " }}</span>
-                                      <a-select v-decorator="['SmsType',{initialValue:'1',rules:[{required:false,message:$t('AlarmTips.Phone.SMSFactory')}]}]" style="width: 100%">
+                                      {{ $t('AlarmTips.Phone.SMSFactory') }}</span>
+                                      <a-select style="width: 100%" v-decorator="['SmsType',{initialValue:'1',rules:[{required:false,message:$t('AlarmTips.Phone.SMSFactory')}]}]">
                                         <a-select-option value="1">
-                                          {{ " "+$t("AlarmTips.Phone.AliYunSms")+" " }}</a-select-option>
+                                          {{ $t('AlarmTips.Phone.AliYunSms') }}</a-select-option>
                                         </a-select>
                                       </a-form-item>
                                       <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                                         <span slot="label">
-                                          {{ " "+$t("AlarmTips.Phone.AccessKeyId")+"\xA0 " }}</span>
+                                          {{ $t('AlarmTips.Phone.AccessKeyId') }}</span>
                                           <a-input autocomplete="autocomplete" v-decorator="['AccessKeyId',{rules:[{required:true,message:$t('AlarmTips.Phone.AccessKeyId'),whitespace:true}]}]">
                                           </a-input>
                                         </a-form-item>
                                         <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                                           <span slot="label">
-                                            {{ " "+$t("AlarmTips.Phone.AccessKeySecret")+"\xA0 " }}</span>
+                                            {{ $t('AlarmTips.Phone.AccessKeySecret') }}</span>
                                             <a-input autocomplete="autocomplete" v-decorator="['AccessKeySecret',{rules:[{required:true,message:$t('AlarmTips.Phone.AccessKeySecret'),whitespace:true}]}]">
                                             </a-input>
                                           </a-form-item>
                                           <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                                             <span slot="label">
-                                              {{ " "+$t("AlarmTips.Phone.SignName")+"\xA0 " }}</span>
+                                              {{ $t('AlarmTips.Phone.SignName') }}</span>
                                               <a-input autocomplete="autocomplete" v-decorator="['SignName',{rules:[{required:true,message:$t('AlarmTips.Phone.SignName'),whitespace:true}]}]">
                                               </a-input>
                                             </a-form-item>
                                             <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                                               <span slot="label">
-                                                {{ " "+$t("AlarmTips.Phone.TemplateCode")+"\xA0 " }}</span>
+                                                {{ $t('AlarmTips.Phone.TemplateCode') }}</span>
                                                 <a-input autocomplete="autocomplete" v-decorator="['TemplateCode',{rules:[{required:true,message:$t('AlarmTips.Phone.TemplateCode'),whitespace:true}]}]">
                                                 </a-input>
                                               </a-form-item>
                                               <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                                                 <span slot="label">
-                                                  {{ " "+$t("AlarmTips.Phone.EveryDayCount")+"\xA0 " }}</span>
-                                                  <a-input autocomplete="autocomplete" v-decorator="['EveryDayCount',{rules:[{required:true,message:$t('AlarmTips.Phone.EveryDayCount'),whitespace:true}]}]" style="width: 100%">
+                                                  {{ $t('AlarmTips.Phone.EveryDayCount') }}</span>
+                                                  <a-input style="width: 100%" autocomplete="autocomplete" v-decorator="['EveryDayCount',{rules:[{required:true,message:$t('AlarmTips.Phone.EveryDayCount'),whitespace:true}]}]">
                                                   </a-input>
                                                 </a-form-item>
                                                 <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                                                   <span slot="label">
-                                                    {{ " "+$t("AlarmTips.Phone.SendAlarmLevel")+"\xA0 " }}</span>
-                                                    <a-select mode="multiple" :allowClear="true" v-model="showAlarmItems" style="width: 100%">
+                                                    {{ $t('AlarmTips.Phone.SendAlarmLevel') }}</span>
+                                                    <a-select style="width: 100%" mode="multiple" :allowClear="true" v-model="showAlarmItems">
                                                       <a-select-option value="0">
-                                                        {{ $t("dataModel.alarm.Tips") }}</a-select-option>
+                                                        {{ $t('dataModel.alarm.Tips') }}</a-select-option>
                                                         <a-select-option value="1">
-                                                          {{ $t("dataModel.alarm.Minor") }}</a-select-option>
+                                                          {{ $t('dataModel.alarm.Minor') }}</a-select-option>
                                                           <a-select-option value="2">
-                                                            {{ $t("dataModel.alarm.Importance") }}</a-select-option>
+                                                            {{ $t('dataModel.alarm.Importance') }}</a-select-option>
                                                             <a-select-option value="3">
-                                                              {{ $t("dataModel.alarm.Urgency") }}</a-select-option>
+                                                              {{ $t('dataModel.alarm.Urgency') }}</a-select-option>
                                                               <a-select-option value="4">
-                                                                {{ $t("dataModel.alarm.Deadly") }}</a-select-option>
+                                                                {{ $t('dataModel.alarm.Deadly') }}</a-select-option>
                                                               </a-select>
                                                             </a-form-item>
                                                             <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                                                               <span slot="label">
-                                                                {{ " "+$t("AlarmTips.Phone.SendPhoneNumbers")+"\xA0 " }}
+                                                                {{ $t('AlarmTips.Phone.SendPhoneNumbers') }}
                                                                 <a-tooltip :title="$t('AlarmTips.Phone.SendPhoneNumbersTips')">
                                                                   <a-icon type="question-circle-o">
                                                                   </a-icon>
                                                                 </a-tooltip>
                                                               </span>
-                                                              <a-input autocomplete="autocomplete" v-decorator="['SendPhoneNumbers',{rules:[{required:true,message:$t('AlarmTips.Phone.SendPhoneNumbers'),whitespace:true}]}]" style="width: 100%">
+                                                              <a-input style="width: 100%" autocomplete="autocomplete" v-decorator="['SendPhoneNumbers',{rules:[{required:true,message:$t('AlarmTips.Phone.SendPhoneNumbers'),whitespace:true}]}]">
                                                               </a-input>
                                                             </a-form-item>
-                                                            <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" style="margin-left: 100px">
-                                                              <a-button type="primary" v-auth="`edit`" @click="(clickEvent2) => (UpdateAlarmNotice('Phone'))">
-                                                                {{ " "+$t("AlarmTips.Save")+" " }}</a-button>
-                                                                <a-button type="primary" style="margin-left: 10px" @click="TestSms">
-                                                                  {{ " "+$t("AlarmTips.Test")+" " }}</a-button>
+                                                            <a-form-item style="margin-left: 100px" :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                              <a-button type="primary" v-auth:role="'edit'" @click="UpdateAlarmNotice('Phone')">
+                                                                {{ $t('AlarmTips.Save') }}</a-button>
+                                                                <a-button style="margin-left: 10px" type="primary" @click="TestSms">
+                                                                  {{ $t('AlarmTips.Test') }}</a-button>
                                                                 </a-form-item>
                                                               </a-form>
                                                             </a-tab-pane>
                                                             <a-tab-pane key="4">
-                                                              <span slot="tab" style="font-size: 20px">
+                                                              <span style="font-size: 20px" slot="tab">
                                                                 <icon-font type="icon-dingtalk">
                                                                 </icon-font>
-                                                                {{ " "+$t("AlarmTips.dingTalk.title")+" " }}</span>
-                                                                <a-button type="primary" icon="save" v-auth="`edit`" @click="(clickEvent3) => (UpdateAlarmNotice('dingTalk'))">
-                                                                  {{ " "+$t("AlarmTips.Save")+" " }}</a-button>
+                                                                {{ $t('AlarmTips.dingTalk.title') }}</span>
+                                                                <a-button type="primary" icon="save" v-auth:role="'edit'" @click="UpdateAlarmNotice('dingTalk')">
+                                                                  {{ $t('AlarmTips.Save') }}</a-button>
                                                                   <a-divider type="vertical">
                                                                   </a-divider>
-                                                                  <a-button icon="plus" v-auth="`add`" @click="AddDingTalk">
-                                                                    {{ " "+$t("AlarmTips.dingTalk.New")+" " }}</a-button>
+                                                                  <a-button icon="plus" v-auth:role="'add'" @click="AddDingTalk">
+                                                                    {{ $t('AlarmTips.dingTalk.New') }}</a-button>
                                                                     <template v-if="4==tabKey">
                                                                       <div style="padding: 20px">
-                                                                      </div>
-                                                                    </template>
-                                                                    <template v-else>
-                                                                    </template>
-                                                                  </a-tab-pane>
-                                                                  <a-tab-pane key="5">
-                                                                    <span slot="tab" style="font-size: 20px">
-                                                                      <a-icon type="wechat">
-                                                                      </a-icon>
-                                                                      {{ " "+$t("AlarmTips.Wechat.title")+" " }}</span>
-                                                                      <a-form :form="weChatForm" layout="vertical" style="padding: 10px">
-                                                                        <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Wechat.Enable')">
-                                                                          <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-decorator="['WeChatEnable',{initialValue:true,valuePropName:'checked',rules:[{required:false,message:$t('AlarmTips.Email.EmailNotice')}]}]">
-                                                                          </a-switch>
-                                                                        </a-form-item>
-                                                                        <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
-                                                                          <span slot="label">
-                                                                            {{ " "+$t("AlarmTips.Wechat.EnterpriseID")+"\xA0 " }}</span>
-                                                                            <a-input autocomplete="autocomplete" v-decorator="['EnterpriseID',{rules:[{required:true,message:$t('AlarmTips.Wechat.EnterpriseID'),whitespace:true}]}]">
-                                                                            </a-input>
-                                                                          </a-form-item>
-                                                                          <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
-                                                                            <span slot="label">
-                                                                              {{ " "+$t("AlarmTips.Wechat.AgentId")+"\xA0 " }}</span>
-                                                                              <a-input autocomplete="autocomplete" v-decorator="['AgentId',{rules:[{required:true,message:$t('AlarmTips.Wechat.AgentId'),whitespace:true}]}]">
-                                                                              </a-input>
+                                                                        <template v-for="(item, index) in DingTalkList">
+                                                                          <a-form layout="inline" :key="index">
+                                                                            <a-form-item :label="$t('AlarmTips.dingTalk.DingTalkEnable')">
+                                                                              <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-model="item.IsEnable">
+                                                                              </a-switch>
                                                                             </a-form-item>
-                                                                            <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                            <a-form-item>
                                                                               <span slot="label">
-                                                                                {{ " "+$t("AlarmTips.Wechat.Secret")+"\xA0 " }}</span>
-                                                                                <a-input autocomplete="autocomplete" v-decorator="['Secret',{rules:[{required:true,message:$t('AlarmTips.Wechat.Secret'),whitespace:true}]}]">
+                                                                                {{ $t('AlarmTips.dingTalk.Webhook') }}</span>
+                                                                                <a-input autocomplete="autocomplete" v-model="item.Webhook">
                                                                                 </a-input>
                                                                               </a-form-item>
-                                                                              <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" style="margin-left: 100px">
-                                                                                <a-button type="primary" v-auth="`edit`" @click="(clickEvent4) => (UpdateAlarmNotice('weChat'))">
-                                                                                  {{ " "+$t("AlarmTips.Save")+" " }}</a-button>
-                                                                                  <a-button type="primary" style="margin-left: 10px" @click="TestWeChat">
-                                                                                    {{ " "+$t("AlarmTips.Test")+" " }}</a-button>
+                                                                              <a-form-item>
+                                                                                <span slot="label">
+                                                                                  {{ $t('AlarmTips.dingTalk.Secret') }}</span>
+                                                                                  <a-input autocomplete="autocomplete" v-model="item.Secret">
+                                                                                  </a-input>
+                                                                                </a-form-item>
+                                                                                <a-form-item>
+                                                                                  <a-button style="margin-left: 10px" type="primary" icon="arrow-right" @click="TestDingTalk(index)">
+                                                                                    {{ $t('AlarmTips.Test') }}</a-button>
+                                                                                    <a-popconfirm :title="$t('AlarmTips.dingTalk.DeleteTips')" v-auth:role="'delete'" @confirm="DelDingTalk(index)">
+                                                                                      <a-button style="margin-left: 10px" type="danger" icon="close">
+                                                                                        {{ $t('AlarmTips.dingTalk.Delete') }}</a-button>
+                                                                                      </a-popconfirm>
+                                                                                    </a-form-item>
+                                                                                  </a-form>
+                                                                                </template>
+                                                                              </div>
+                                                                            </template>
+                                                                          </a-tab-pane>
+                                                                          <a-tab-pane key="5">
+                                                                            <span style="font-size: 20px" slot="tab">
+                                                                              <a-icon type="wechat">
+                                                                              </a-icon>
+                                                                              {{ $t('AlarmTips.Wechat.title') }}</span>
+                                                                              <a-form style="padding: 10px" :form="weChatForm" layout="vertical">
+                                                                                <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Wechat.Enable')">
+                                                                                  <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-decorator="['WeChatEnable',{initialValue:true,valuePropName:'checked',rules:[{required:false,message:$t('AlarmTips.Email.EmailNotice')}]}]">
+                                                                                  </a-switch>
+                                                                                </a-form-item>
+                                                                                <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                  <span slot="label">
+                                                                                    {{ $t('AlarmTips.Wechat.EnterpriseID') }}</span>
+                                                                                    <a-input autocomplete="autocomplete" v-decorator="['EnterpriseID',{rules:[{required:true,message:$t('AlarmTips.Wechat.EnterpriseID'),whitespace:true}]}]">
+                                                                                    </a-input>
                                                                                   </a-form-item>
-                                                                                </a-form>
-                                                                              </a-tab-pane>
-                                                                              <a-tab-pane key="6">
-                                                                                <span slot="tab" style="font-size: 20px">
-                                                                                  <icon-font type="icon-guzhangyuce">
-                                                                                  </icon-font>
-                                                                                  {{ " "+$t("AlarmTips.AlarmWindows.title")+" " }}</span>
-                                                                                  <template v-if="6==tabKey">
-                                                                                    <a-form :form="AlarmWindowsFrom" layout="vertical" style="padding: 100px">
-                                                                                      <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('AlarmTips.AlarmWindows.title')">
-                                                                                        <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-model="AlarmWindowsEnable">
-                                                                                        </a-switch>
+                                                                                  <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                    <span slot="label">
+                                                                                      {{ $t('AlarmTips.Wechat.AgentId') }}</span>
+                                                                                      <a-input autocomplete="autocomplete" v-decorator="['AgentId',{rules:[{required:true,message:$t('AlarmTips.Wechat.AgentId'),whitespace:true}]}]">
+                                                                                      </a-input>
+                                                                                    </a-form-item>
+                                                                                    <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                      <span slot="label">
+                                                                                        {{ $t('AlarmTips.Wechat.Secret') }}</span>
+                                                                                        <a-input autocomplete="autocomplete" v-decorator="['Secret',{rules:[{required:true,message:$t('AlarmTips.Wechat.Secret'),whitespace:true}]}]">
+                                                                                        </a-input>
                                                                                       </a-form-item>
-                                                                                      <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
-                                                                                        <span slot="label">
-                                                                                          {{ " "+$t("AlarmTips.AlarmWindows.OpenLevel")+"\xA0 " }}</span>
-                                                                                          <a-select mode="multiple" :allowClear="true" v-model="showWindowsAlarmItems" style="width: 100%">
-                                                                                            <a-select-option value="0">
-                                                                                              {{ $t("dataModel.alarm.Tips") }}</a-select-option>
-                                                                                              <a-select-option value="1">
-                                                                                                {{ $t("dataModel.alarm.Minor") }}</a-select-option>
-                                                                                                <a-select-option value="2">
-                                                                                                  {{ $t("dataModel.alarm.Importance") }}</a-select-option>
-                                                                                                  <a-select-option value="3">
-                                                                                                    {{ $t("dataModel.alarm.Urgency") }}</a-select-option>
-                                                                                                    <a-select-option value="4">
-                                                                                                      {{ $t("dataModel.alarm.Deadly") }}</a-select-option>
-                                                                                                    </a-select>
-                                                                                                  </a-form-item>
-                                                                                                  <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('AlarmTips.AlarmWindows.AutoClose')">
-                                                                                                    <a-switch :checked-children="$t('AlarmTips.AlarmWindows.AutoCloseOpen')" :un-checked-children="$t('AlarmTips.AlarmWindows.AutoCloseTrue')" v-model="AlarmWindowsAutoClose">
-                                                                                                    </a-switch>
-                                                                                                  </a-form-item>
-                                                                                                  <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" style="margin-left: 100px">
-                                                                                                    <a-button type="primary" @click="saveAlarmWindows">
-                                                                                                      {{ " "+$t("AlarmTips.Save")+" " }}</a-button>
-                                                                                                    </a-form-item>
-                                                                                                  </a-form>
-                                                                                                </template>
-                                                                                                <template v-else>
-                                                                                                </template>
-                                                                                              </a-tab-pane>
-                                                                                              <a-tab-pane key="7">
-                                                                                                <span slot="tab" style="font-size: 20px">
-                                                                                                  <icon-font type="icon-shouji">
-                                                                                                  </icon-font>
-                                                                                                  {{ " "+$t("AlarmTips.Voice.title")+" " }}</span>
-                                                                                                  <a-form :form="VoiceForm" layout="vertical" style="padding: 10px">
-                                                                                                    <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Voice.NoticeEnable')">
-                                                                                                      <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-decorator="['PhoneNoticeEnable',{initialValue:true,valuePropName:'checked',rules:[{required:false,message:$t('AlarmTips.Voice.EmailNotice')}]}]">
-                                                                                                      </a-switch>
-                                                                                                    </a-form-item>
-                                                                                                    <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
-                                                                                                      <span slot="label">
-                                                                                                        {{ " "+$t("AlarmTips.Voice.SMSFactory")+"\xA0 " }}</span>
-                                                                                                        <a-select v-decorator="['SmsType',{initialValue:'1',rules:[{required:false,message:$t('AlarmTips.Voice.SMSFactory')}]}]" style="width: 100%">
-                                                                                                          <a-select-option value="1">
-                                                                                                            {{ " "+$t("AlarmTips.Voice.AliYunSms")+" " }}</a-select-option>
-                                                                                                          </a-select>
-                                                                                                        </a-form-item>
-                                                                                                        <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
-                                                                                                          <span slot="label">
-                                                                                                            {{ " "+$t("AlarmTips.Voice.AccessKeyId")+"\xA0 " }}</span>
-                                                                                                            <a-input autocomplete="autocomplete" v-decorator="['AccessKeyId',{rules:[{required:true,message:$t('AlarmTips.Voice.AccessKeyId'),whitespace:true}]}]">
-                                                                                                            </a-input>
+                                                                                      <a-form-item style="margin-left: 100px" :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                        <a-button type="primary" v-auth:role="'edit'" @click="UpdateAlarmNotice('weChat')">
+                                                                                          {{ $t('AlarmTips.Save') }}</a-button>
+                                                                                          <a-button style="margin-left: 10px" type="primary" @click="TestWeChat">
+                                                                                            {{ $t('AlarmTips.Test') }}</a-button>
+                                                                                          </a-form-item>
+                                                                                        </a-form>
+                                                                                      </a-tab-pane>
+                                                                                      <a-tab-pane key="6">
+                                                                                        <span style="font-size: 20px" slot="tab">
+                                                                                          <icon-font type="icon-guzhangyuce">
+                                                                                          </icon-font>
+                                                                                          {{ $t('AlarmTips.AlarmWindows.title') }}</span>
+                                                                                          <template v-if="6==tabKey">
+                                                                                            <a-form style="padding: 100px" :form="AlarmWindowsFrom" layout="vertical">
+                                                                                              <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('AlarmTips.AlarmWindows.title')">
+                                                                                                <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-model="AlarmWindowsEnable">
+                                                                                                </a-switch>
+                                                                                              </a-form-item>
+                                                                                              <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                                <span slot="label">
+                                                                                                  {{ $t('AlarmTips.AlarmWindows.OpenLevel') }}</span>
+                                                                                                  <a-select style="width: 100%" mode="multiple" :allowClear="true" v-model="showWindowsAlarmItems">
+                                                                                                    <a-select-option value="0">
+                                                                                                      {{ $t('dataModel.alarm.Tips') }}</a-select-option>
+                                                                                                      <a-select-option value="1">
+                                                                                                        {{ $t('dataModel.alarm.Minor') }}</a-select-option>
+                                                                                                        <a-select-option value="2">
+                                                                                                          {{ $t('dataModel.alarm.Importance') }}</a-select-option>
+                                                                                                          <a-select-option value="3">
+                                                                                                            {{ $t('dataModel.alarm.Urgency') }}</a-select-option>
+                                                                                                            <a-select-option value="4">
+                                                                                                              {{ $t('dataModel.alarm.Deadly') }}</a-select-option>
+                                                                                                            </a-select>
                                                                                                           </a-form-item>
-                                                                                                          <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
-                                                                                                            <span slot="label">
-                                                                                                              {{ " "+$t("AlarmTips.Voice.AccessKeySecret")+"\xA0 " }}</span>
-                                                                                                              <a-input autocomplete="autocomplete" v-decorator="['AccessKeySecret',{rules:[{required:true,message:$t('AlarmTips.Voice.AccessKeySecret'),whitespace:true}]}]">
-                                                                                                              </a-input>
+                                                                                                          <a-form-item :label-col="{span:3}" :wrapper-col="wrapperCol" :label="$t('AlarmTips.AlarmWindows.AutoClose')">
+                                                                                                            <a-switch :checked-children="$t('AlarmTips.AlarmWindows.AutoCloseOpen')" :un-checked-children="$t('AlarmTips.AlarmWindows.AutoCloseTrue')" v-model="AlarmWindowsAutoClose">
+                                                                                                            </a-switch>
+                                                                                                          </a-form-item>
+                                                                                                          <a-form-item style="margin-left: 100px" :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                                            <a-button type="primary" @click="saveAlarmWindows">
+                                                                                                              {{ $t('AlarmTips.Save') }}</a-button>
+                                                                                                            </a-form-item>
+                                                                                                          </a-form>
+                                                                                                        </template>
+                                                                                                      </a-tab-pane>
+                                                                                                      <a-tab-pane key="7">
+                                                                                                        <span style="font-size: 20px" slot="tab">
+                                                                                                          <icon-font type="icon-shouji">
+                                                                                                          </icon-font>
+                                                                                                          {{ $t('AlarmTips.Voice.title') }}</span>
+                                                                                                          <a-form style="padding: 10px" :form="VoiceForm" layout="vertical">
+                                                                                                            <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Voice.NoticeEnable')">
+                                                                                                              <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-decorator="['PhoneNoticeEnable',{initialValue:true,valuePropName:'checked',rules:[{required:false,message:$t('AlarmTips.Voice.EmailNotice')}]}]">
+                                                                                                              </a-switch>
                                                                                                             </a-form-item>
                                                                                                             <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                                                                                                               <span slot="label">
-                                                                                                                {{ " "+$t("AlarmTips.Voice.TemplateCode")+"\xA0 " }}</span>
-                                                                                                                <a-input autocomplete="autocomplete" v-decorator="['TemplateCode',{rules:[{required:true,message:$t('AlarmTips.Voice.TemplateCode'),whitespace:true}]}]">
-                                                                                                                </a-input>
-                                                                                                              </a-form-item>
-                                                                                                              <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
-                                                                                                                <span slot="label">
-                                                                                                                  {{ " "+$t("AlarmTips.Voice.EveryDayCount")+"\xA0 " }}</span>
-                                                                                                                  <a-input autocomplete="autocomplete" v-decorator="['EveryDayCount',{rules:[{required:true,message:$t('AlarmTips.Voice.EveryDayCount'),whitespace:true}]}]" style="width: 100%">
-                                                                                                                  </a-input>
+                                                                                                                {{ $t('AlarmTips.Voice.SMSFactory') }}</span>
+                                                                                                                <a-select style="width: 100%" v-decorator="['SmsType',{initialValue:'1',rules:[{required:false,message:$t('AlarmTips.Voice.SMSFactory')}]}]">
+                                                                                                                  <a-select-option value="1">
+                                                                                                                    {{ $t('AlarmTips.Voice.AliYunSms') }}</a-select-option>
+                                                                                                                  </a-select>
                                                                                                                 </a-form-item>
                                                                                                                 <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
                                                                                                                   <span slot="label">
-                                                                                                                    {{ " "+$t("AlarmTips.Voice.SendAlarmLevel")+"\xA0 " }}</span>
-                                                                                                                    <a-select mode="multiple" :allowClear="true" v-model="showAlarmVoiceItems" style="width: 100%">
-                                                                                                                      <a-select-option value="0">
-                                                                                                                        {{ $t("dataModel.alarm.Tips") }}</a-select-option>
-                                                                                                                        <a-select-option value="1">
-                                                                                                                          {{ $t("dataModel.alarm.Minor") }}</a-select-option>
-                                                                                                                          <a-select-option value="2">
-                                                                                                                            {{ $t("dataModel.alarm.Importance") }}</a-select-option>
-                                                                                                                            <a-select-option value="3">
-                                                                                                                              {{ $t("dataModel.alarm.Urgency") }}</a-select-option>
-                                                                                                                              <a-select-option value="4">
-                                                                                                                                {{ $t("dataModel.alarm.Deadly") }}</a-select-option>
-                                                                                                                              </a-select>
-                                                                                                                            </a-form-item>
-                                                                                                                            <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
-                                                                                                                              <span slot="label">
-                                                                                                                                {{ " "+$t("AlarmTips.Voice.SendPhoneNumbers")+"\xA0 " }}
-                                                                                                                                <a-tooltip :title="$t('AlarmTips.Voice.SendPhoneNumbersTips')">
-                                                                                                                                  <a-icon type="question-circle-o">
-                                                                                                                                  </a-icon>
-                                                                                                                                </a-tooltip>
-                                                                                                                              </span>
-                                                                                                                              <a-input autocomplete="autocomplete" v-decorator="['SendPhoneNumbers',{rules:[{required:true,message:$t('AlarmTips.Voice.SendPhoneNumbers'),whitespace:true}]}]" style="width: 100%">
-                                                                                                                              </a-input>
-                                                                                                                            </a-form-item>
-                                                                                                                            <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" style="margin-left: 100px">
-                                                                                                                              <a-button type="primary" v-auth="`edit`" @click="(clickEvent5) => (UpdateAlarmNotice('IhiyiVoice'))">
-                                                                                                                                {{ " "+$t("AlarmTips.Save")+" " }}</a-button>
-                                                                                                                                <a-button type="primary" style="margin-left: 10px" @click="TestVoice">
-                                                                                                                                  {{ " "+$t("AlarmTips.Test")+" " }}</a-button>
-                                                                                                                                </a-form-item>
-                                                                                                                              </a-form>
-                                                                                                                            </a-tab-pane>
-                                                                                                                            <a-tab-pane key="8">
-                                                                                                                              <span slot="tab" style="font-size: 20px">
-                                                                                                                                <icon-font type="icon-gongjulan-zhihang">
-                                                                                                                                </icon-font>
-                                                                                                                                {{ " "+$t("AlarmTips.Script.title")+" " }}</span>
-                                                                                                                                <a-form :form="ScriptForm" layout="vertical" style="padding: 10px">
-                                                                                                                                  <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Script.NoticeEnable')">
-                                                                                                                                    <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-decorator="['ScriptNoticeEnable',{initialValue:true,valuePropName:'checked',rules:[{required:false,message:$t('AlarmTips.Script.NoticeEnable')}]}]">
-                                                                                                                                    </a-switch>
-                                                                                                                                  </a-form-item>
-                                                                                                                                  <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Script.ExecuteWhen')">
-                                                                                                                                    <a-checkbox v-model="ScriptSendOnAlarm">
-                                                                                                                                      {{ $t("AlarmTips.Script.SendOnAlarm") }}</a-checkbox>
-                                                                                                                                      <a-checkbox v-model="ScriptSendOnClear">
-                                                                                                                                        {{ $t("AlarmTips.Script.SendOnClear") }}</a-checkbox>
-                                                                                                                                      </a-form-item>
-                                                                                                                                      <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Script.SendAlarmLevel')">
-                                                                                                                                        <a-select mode="multiple" :allowClear="true" v-model="showScriptAlarmItems" style="width: 100%">
-                                                                                                                                          <a-select-option value="0">
-                                                                                                                                            {{ $t("dataModel.alarm.Tips") }}</a-select-option>
-                                                                                                                                            <a-select-option value="1">
-                                                                                                                                              {{ $t("dataModel.alarm.Minor") }}</a-select-option>
-                                                                                                                                              <a-select-option value="2">
-                                                                                                                                                {{ $t("dataModel.alarm.Importance") }}</a-select-option>
-                                                                                                                                                <a-select-option value="3">
-                                                                                                                                                  {{ $t("dataModel.alarm.Urgency") }}</a-select-option>
-                                                                                                                                                  <a-select-option value="4">
-                                                                                                                                                    {{ $t("dataModel.alarm.Deadly") }}</a-select-option>
-                                                                                                                                                  </a-select>
-                                                                                                                                                </a-form-item>
-                                                                                                                                                <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Script.ScriptList')">
-                                                                                                                                                  <a-select mode="multiple" :allowClear="true" :placeholder="$t('AlarmTips.Script.ScriptPlaceholder')" v-model="ScriptNoticeList" style="width: 100%">
-                                                                                                                                                  </a-select>
-                                                                                                                                                </a-form-item>
-                                                                                                                                                <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" style="margin-left: 100px">
-                                                                                                                                                  <a-button type="primary" v-auth="`edit`" @click="(clickEvent6) => (UpdateAlarmNotice('Script'))">
-                                                                                                                                                    {{ " "+$t("AlarmTips.Save")+" " }}</a-button>
-                                                                                                                                                  </a-form-item>
-                                                                                                                                                </a-form>
-                                                                                                                                              </a-tab-pane>
-                                                                                                                                            </a-tabs>
-                                                                                                                                          </a-spin>
-                                                                                                                                        </a-card>
+                                                                                                                    {{ $t('AlarmTips.Voice.AccessKeyId') }}</span>
+                                                                                                                    <a-input autocomplete="autocomplete" v-decorator="['AccessKeyId',{rules:[{required:true,message:$t('AlarmTips.Voice.AccessKeyId'),whitespace:true}]}]">
+                                                                                                                    </a-input>
+                                                                                                                  </a-form-item>
+                                                                                                                  <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                                                    <span slot="label">
+                                                                                                                      {{ $t('AlarmTips.Voice.AccessKeySecret') }}</span>
+                                                                                                                      <a-input autocomplete="autocomplete" v-decorator="['AccessKeySecret',{rules:[{required:true,message:$t('AlarmTips.Voice.AccessKeySecret'),whitespace:true}]}]">
+                                                                                                                      </a-input>
+                                                                                                                    </a-form-item>
+                                                                                                                    <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                                                      <span slot="label">
+                                                                                                                        {{ $t('AlarmTips.Voice.TemplateCode') }}</span>
+                                                                                                                        <a-input autocomplete="autocomplete" v-decorator="['TemplateCode',{rules:[{required:true,message:$t('AlarmTips.Voice.TemplateCode'),whitespace:true}]}]">
+                                                                                                                        </a-input>
+                                                                                                                      </a-form-item>
+                                                                                                                      <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                                                        <span slot="label">
+                                                                                                                          {{ $t('AlarmTips.Voice.EveryDayCount') }}</span>
+                                                                                                                          <a-input style="width: 100%" autocomplete="autocomplete" v-decorator="['EveryDayCount',{rules:[{required:true,message:$t('AlarmTips.Voice.EveryDayCount'),whitespace:true}]}]">
+                                                                                                                          </a-input>
+                                                                                                                        </a-form-item>
+                                                                                                                        <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                                                          <span slot="label">
+                                                                                                                            {{ $t('AlarmTips.Voice.SendAlarmLevel') }}</span>
+                                                                                                                            <a-select style="width: 100%" mode="multiple" :allowClear="true" v-model="showAlarmVoiceItems">
+                                                                                                                              <a-select-option value="0">
+                                                                                                                                {{ $t('dataModel.alarm.Tips') }}</a-select-option>
+                                                                                                                                <a-select-option value="1">
+                                                                                                                                  {{ $t('dataModel.alarm.Minor') }}</a-select-option>
+                                                                                                                                  <a-select-option value="2">
+                                                                                                                                    {{ $t('dataModel.alarm.Importance') }}</a-select-option>
+                                                                                                                                    <a-select-option value="3">
+                                                                                                                                      {{ $t('dataModel.alarm.Urgency') }}</a-select-option>
+                                                                                                                                      <a-select-option value="4">
+                                                                                                                                        {{ $t('dataModel.alarm.Deadly') }}</a-select-option>
+                                                                                                                                      </a-select>
+                                                                                                                                    </a-form-item>
+                                                                                                                                    <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                                                                      <span slot="label">
+                                                                                                                                        {{ $t('AlarmTips.Voice.SendPhoneNumbers') }}
+                                                                                                                                        <a-tooltip :title="$t('AlarmTips.Voice.SendPhoneNumbersTips')">
+                                                                                                                                          <a-icon type="question-circle-o">
+                                                                                                                                          </a-icon>
+                                                                                                                                        </a-tooltip>
+                                                                                                                                      </span>
+                                                                                                                                      <a-input style="width: 100%" autocomplete="autocomplete" v-decorator="['SendPhoneNumbers',{rules:[{required:true,message:$t('AlarmTips.Voice.SendPhoneNumbers'),whitespace:true}]}]">
+                                                                                                                                      </a-input>
+                                                                                                                                    </a-form-item>
+                                                                                                                                    <a-form-item style="margin-left: 100px" :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                                                                      <a-button type="primary" v-auth:role="'edit'" @click="UpdateAlarmNotice('IhiyiVoice')">
+                                                                                                                                        {{ $t('AlarmTips.Save') }}</a-button>
+                                                                                                                                        <a-button style="margin-left: 10px" type="primary" @click="TestVoice">
+                                                                                                                                          {{ $t('AlarmTips.Test') }}</a-button>
+                                                                                                                                        </a-form-item>
+                                                                                                                                      </a-form>
+                                                                                                                                    </a-tab-pane>
+                                                                                                                                    <a-tab-pane key="8">
+                                                                                                                                      <span style="font-size: 20px" slot="tab">
+                                                                                                                                        <icon-font type="icon-gongjulan-zhihang">
+                                                                                                                                        </icon-font>
+                                                                                                                                        {{ $t('AlarmTips.Script.title') }}</span>
+                                                                                                                                        <a-form style="padding: 10px" :form="ScriptForm" layout="vertical">
+                                                                                                                                          <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Script.NoticeEnable')">
+                                                                                                                                            <a-switch :checked-children="$t('AlarmTips.WEBSpeech.Enable')" :un-checked-children="$t('AlarmTips.WEBSpeech.Disable')" v-decorator="['ScriptNoticeEnable',{initialValue:true,valuePropName:'checked',rules:[{required:false,message:$t('AlarmTips.Script.NoticeEnable')}]}]">
+                                                                                                                                            </a-switch>
+                                                                                                                                          </a-form-item>
+                                                                                                                                          <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Script.ExecuteWhen')">
+                                                                                                                                            <a-checkbox v-model="ScriptSendOnAlarm">
+                                                                                                                                              {{ $t('AlarmTips.Script.SendOnAlarm') }}</a-checkbox>
+                                                                                                                                              <a-checkbox v-model="ScriptSendOnClear">
+                                                                                                                                                {{ $t('AlarmTips.Script.SendOnClear') }}</a-checkbox>
+                                                                                                                                              </a-form-item>
+                                                                                                                                              <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Script.SendAlarmLevel')">
+                                                                                                                                                <a-select style="width: 100%" mode="multiple" :allowClear="true" v-model="showScriptAlarmItems">
+                                                                                                                                                  <a-select-option value="0">
+                                                                                                                                                    {{ $t('dataModel.alarm.Tips') }}</a-select-option>
+                                                                                                                                                    <a-select-option value="1">
+                                                                                                                                                      {{ $t('dataModel.alarm.Minor') }}</a-select-option>
+                                                                                                                                                      <a-select-option value="2">
+                                                                                                                                                        {{ $t('dataModel.alarm.Importance') }}</a-select-option>
+                                                                                                                                                        <a-select-option value="3">
+                                                                                                                                                          {{ $t('dataModel.alarm.Urgency') }}</a-select-option>
+                                                                                                                                                          <a-select-option value="4">
+                                                                                                                                                            {{ $t('dataModel.alarm.Deadly') }}</a-select-option>
+                                                                                                                                                          </a-select>
+                                                                                                                                                        </a-form-item>
+                                                                                                                                                        <a-form-item :label-col="{span:3}" :wrapper-col="{span:7}" :label="$t('AlarmTips.Script.ScriptList')">
+                                                                                                                                                          <a-select style="width: 100%" mode="multiple" :allowClear="true" :placeholder="$t('AlarmTips.Script.ScriptPlaceholder')" v-model="ScriptNoticeList">
+                                                                                                                                                            <template v-for="item in scriptList">
+                                                                                                                                                              <a-select-option :value="item.ScriptUuid" :key="item.ScriptUuid">
+                                                                                                                                                                {{ item.ScriptName }}</a-select-option>
+                                                                                                                                                              </template>
+                                                                                                                                                            </a-select>
+                                                                                                                                                          </a-form-item>
+                                                                                                                                                          <a-form-item style="margin-left: 100px" :label-col="{span:3}" :wrapper-col="{span:7}">
+                                                                                                                                                            <a-button type="primary" v-auth:role="'edit'" @click="UpdateAlarmNotice('Script')">
+                                                                                                                                                              {{ $t('AlarmTips.Save') }}</a-button>
+                                                                                                                                                            </a-form-item>
+                                                                                                                                                          </a-form>
+                                                                                                                                                        </a-tab-pane>
+                                                                                                                                                      </a-tabs>
+                                                                                                                                                    </a-spin>
+                                                                                                                                                  </a-card>
 </template>
 
 <script>import * as regeneratorRuntime from "@/utils/runtime/regeneratorRuntime.js";

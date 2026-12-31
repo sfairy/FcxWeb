@@ -1,17 +1,13 @@
 <template>
 <div class="textarea-wrapper">
-  <a-textarea>
+  <a-textarea class="m-textarea" v-bind="$attrs" v-model="$attrs.value" @change="onChange">
   </a-textarea>
   <template v-if="showWordLimit">
     <span class="m-count">
-      {{ textLength+"/" }}
+      {{ textLength }}/
       <template v-if="$attrs.maxLength">
         {{ $attrs.maxLength }}</template>
-        <template v-else>
-        </template>
       </span>
-    </template>
-    <template v-else>
     </template>
   </div>
 </template>

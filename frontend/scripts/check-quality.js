@@ -149,6 +149,11 @@ stats.modules = moduleStats
 // 5. Router pages and inline styles: every route view is a flat SFC file with decompiled inline <style> source.
 const routerText = read(path.join(SRC, "router/index.js"))
 const routeLines = routerText.split("\n")
+const aliasLedgerPath = path.join(ROOT, "../docs/analysis/parity/route-view-aliases.json")
+const routeAliases = new Map()
+if (fs.existsSync(aliasLedgerPath)) {
+  for (const entry of JSON.parse(read(aliasLedgerPath)).aliases || []) routeAliases.set(entry.view, entry.target)
+}
 let routeCount = 0
 let styledRouteCount = 0
 for (const line of routeLines) {
@@ -162,6 +167,26 @@ for (const line of routeLines) {
     continue
   }
   const text = read(viewFile)
+  const aliasTarget = routeAliases.get(viewRel)
+  if (aliasTarget) {
+    // Route-path alias wrapper must reuse the canonical recovered view instead of cloning it.
+    if (!text.includes(`from "./${aliasTarget}.vue"`)) {
+      fail(`route view alias does not import ${aliasTarget}.vue: ${viewRel}`)
+      continue
+    }
+    const targetFile = path.join(SRC, "views", aliasTarget + ".vue")
+    if (!fs.existsSync(targetFile)) {
+      fail(`route view alias target missing: ${viewRel} -> ${aliasTarget}`)
+      continue
+    }
+    const targetBlocks = [...read(targetFile).matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1].trim()).filter(Boolean)
+    if (!targetBlocks.length) {
+      fail(`route view alias target has no inline source style: ${aliasTarget}`)
+      continue
+    }
+    styledRouteCount++
+    continue
+  }
   const styleBlocks = [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1].trim()).filter(Boolean)
   if (!styleBlocks.length) {
     fail(`route view has no inline source style: ${viewRel}`)
@@ -330,8 +355,8 @@ stats.components = { total: compFiles.length, dead: deadComponents }
 // 9.3 Template-region `&quot;` residue (template = text before first `<script`), split dynamic/static.
 //     Dynamic-bound attrs must be 0; static-attr hits must be in the exact file:line whitelist below.
 const QUOT_ENTITY_WHITELIST = new Set([
-  "views/aiConfig.vue:92", // 4x static placeholder: literal text {&quot;key&quot;:&quot;value&quot;} decoded by compiler
-  "views/customReportPreview.vue:256" // script region: replace(/"/g, "&quot;") HTML-escape helper
+  "views/aiConfig.vue:94", // 4x static placeholder: literal text {&quot;key&quot;:&quot;value&quot;} decoded by compiler
+  "views/customReportPreview.vue:297" // script region: replace(/"/g, "&quot;") HTML-escape helper
 ])
 let refEntityCount = 0
 let slotPropsIfCount = 0

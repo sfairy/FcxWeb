@@ -2,6 +2,17 @@
 <project-layout>
   <div class="card-list">
     <a-row>
+      <template v-for="(item, index) in modelList">
+        <a-col :span="isMobile?24:6" :key="index" @click="GoToRun(item.uuid)">
+          <a-card style="width: 300px; border-radius: 2px 2px 0 0; margin-bottom: 20px" id="displayCard" hoverable="">
+            <a-card-meta :title="item.name" :description="item.description">
+            </a-card-meta>
+            <template #cover>
+              <img style="width: 298px; height: 220px; cursor: pointer" :src="''==item.DisplayImage?'/static/images/pcDefaultCover.jpg':item.DisplayImage"/>
+            </template>
+          </a-card>
+        </a-col>
+      </template>
     </a-row>
   </div>
 </project-layout>

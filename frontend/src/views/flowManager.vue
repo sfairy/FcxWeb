@@ -1,67 +1,67 @@
 <template>
-<div :class="{'standalone-designer':standaloneDesigner}" class="flow-page">
+<div class="flow-page" :class="{'standalone-designer':standaloneDesigner}">
   <template v-if="editorVisible">
     <header class="flow-toolbar">
       <div class="toolbar-leading">
-        <a-button :title="$t('FlowManager.backToList')" shape="circle" icon="arrow-left" class="toolbar-back" @click="closeEditor">
+        <a-button class="toolbar-back" :title="$t('FlowManager.backToList')" shape="circle" icon="arrow-left" @click="closeEditor">
         </a-button>
         <span class="toolbar-divider">
         </span>
-        <a-button :title="$t('FlowManager.toolbox')" icon="appstore" :type="paletteCollapsed?'default':'primary'" class="toolbar-command" @click="togglePalette">
-          {{ " "+$t("FlowManager.toolbox")+" " }}</a-button>
-          <a-button :title="$t('FlowManager.properties')" icon="setting" :type="propertiesVisible?'primary':'default'" class="toolbar-command" @click="toggleProperties">
-            {{ " "+$t("FlowManager.properties")+" " }}</a-button>
+        <a-button class="toolbar-command" :title="$t('FlowManager.toolbox')" icon="appstore" :type="paletteCollapsed?'default':'primary'" @click="togglePalette">
+          {{ $t('FlowManager.toolbox') }}</a-button>
+          <a-button class="toolbar-command" :title="$t('FlowManager.properties')" icon="setting" :type="propertiesVisible?'primary':'default'" @click="toggleProperties">
+            {{ $t('FlowManager.properties') }}</a-button>
             <span class="toolbar-divider">
             </span>
-            <a-button :title="$t('FlowManager.validate')" icon="check-circle" :disabled="!current" class="toolbar-command" @click="validateCurrent">
-              {{ " "+$t("FlowManager.validate")+" " }}</a-button>
-              <a-button :title="$t('FlowManager.publish')" icon="cloud-upload" :disabled="!current||!current.FlowUuid" class="toolbar-command" @click="publishCurrent">
-                {{ " "+$t("FlowManager.publish")+" " }}</a-button>
+            <a-button class="toolbar-command" :title="$t('FlowManager.validate')" icon="check-circle" :disabled="!current" @click="validateCurrent">
+              {{ $t('FlowManager.validate') }}</a-button>
+              <a-button class="toolbar-command" :title="$t('FlowManager.publish')" icon="cloud-upload" :disabled="!current||!current.FlowUuid" @click="publishCurrent">
+                {{ $t('FlowManager.publish') }}</a-button>
                 <span class="toolbar-divider">
                 </span>
-                <a-button :title="$t('FlowManager.undo')" icon="undo" class="toolbar-command" @click="(clickEvent) => { graph&&graph.undo&&graph.undo(); }">
-                  {{ " "+$t("FlowManager.undo")+" " }}</a-button>
-                  <a-button :title="$t('FlowManager.redo')" icon="redo" class="toolbar-command" @click="(clickEvent2) => { graph&&graph.redo&&graph.redo(); }">
-                    {{ " "+$t("FlowManager.redo")+" " }}</a-button>
-                    <a-button :title="$t('FlowManager.zoomToFit')" icon="fullscreen" class="toolbar-command" @click="(clickEvent3) => { graph&&graph.zoomToFit({padding:40}); }">
-                      {{ " "+$t("FlowManager.zoomToFit")+" " }}</a-button>
+                <a-button class="toolbar-command" :title="$t('FlowManager.undo')" icon="undo" @click="(event) => { graph&amp;&amp;graph.undo&amp;&amp;graph.undo(); }">
+                  {{ $t('FlowManager.undo') }}</a-button>
+                  <a-button class="toolbar-command" :title="$t('FlowManager.redo')" icon="redo" @click="(event) => { graph&amp;&amp;graph.redo&amp;&amp;graph.redo(); }">
+                    {{ $t('FlowManager.redo') }}</a-button>
+                    <a-button class="toolbar-command" :title="$t('FlowManager.zoomToFit')" icon="fullscreen" @click="(event) => { graph&amp;&amp;graph.zoomToFit({padding:40}); }">
+                      {{ $t('FlowManager.zoomToFit') }}</a-button>
                       <div class="header-confirm-actions">
-                        <a-button :title="$t('FlowManager.save')" icon="check" :loading="saving" class="header-save toolbar-command" @click="saveCurrent">
-                          {{ " "+$t("FlowManager.save")+" " }}</a-button>
-                          <a-button :title="$t('FlowManager.cancel')" icon="close" class="header-cancel toolbar-command" @click="(clickEvent4) => { current&&loadDSL(current.DraftJSON); }">
-                            {{ " "+$t("FlowManager.cancel")+" " }}</a-button>
+                        <a-button class="header-save toolbar-command" :title="$t('FlowManager.save')" icon="check" :loading="saving" @click="saveCurrent">
+                          {{ $t('FlowManager.save') }}</a-button>
+                          <a-button class="header-cancel toolbar-command" :title="$t('FlowManager.cancel')" icon="close" @click="(event) => { current&amp;&amp;loadDSL(current.DraftJSON); }">
+                            {{ $t('FlowManager.cancel') }}</a-button>
                           </div>
                         </div>
                         <template v-if="current">
                           <div class="flow-title">
                             <div class="flow-title-main">
-                              <span :class="1===current.Status?'online':'offline'" class="run-dot">
+                              <span class="run-dot" :class="1===current.Status?'online':'offline'">
                               </span>
                               <strong>
                                 {{ current.Name }}</strong>
                               </div>
                               <div class="flow-title-meta">
-                                <span :class="1===current.Status?'is-online':'is-draft'" class="flow-status">
-                                  {{ " "+(1===current.Status?$t("FlowManager.running"):$t("FlowManager.unpublished"))+" " }}
+                                <span class="flow-status" :class="1===current.Status?'is-online':'is-draft'">
+                                  {{ 1===current.Status?$t('FlowManager.running'):$t('FlowManager.unpublished') }}
                                 </span>
                                 <span class="flow-meta-divider">
                                 </span>
                                 <small>
-                                  {{ $t("FlowManager.version")+" "+(current.Version||0) }}</small>
+                                  {{ $t('FlowManager.version') }} {{ current.Version||0 }}</small>
                                 </div>
                               </div>
                             </template>
                             <template v-else>
                               <div class="flow-title">
                                 <strong>
-                                  {{ $t("FlowManager.title") }}</strong>
+                                  {{ $t('FlowManager.title') }}</strong>
                                 </div>
                               </template>
                               <div class="toolbar-actions">
-                                <a-button :title="$t('FlowManager.debugHint')" icon="bug" :disabled="!current" class="toolbar-text-button" @click="openDebug">
-                                  {{ $t("FlowManager.debug") }}</a-button>
-                                  <a-button :title="$t('FlowManager.helpHint')" icon="question-circle" class="toolbar-text-button" @click="(clickEvent5) => (openHelp())">
-                                    {{ $t("FlowManager.help") }}</a-button>
+                                <a-button class="toolbar-text-button" :title="$t('FlowManager.debugHint')" icon="bug" :disabled="!current" @click="openDebug">
+                                  {{ $t('FlowManager.debug') }}</a-button>
+                                  <a-button class="toolbar-text-button" :title="$t('FlowManager.helpHint')" icon="question-circle" @click="openHelp()">
+                                    {{ $t('FlowManager.help') }}</a-button>
                                   </div>
                                 </header>
                                 <div class="flow-workspace">
@@ -70,582 +70,672 @@
                                       <a-icon type="double-right">
                                       </a-icon>
                                       <span>
-                                        {{ $t("FlowManager.toolbox") }}</span>
+                                        {{ $t('FlowManager.toolbox') }}</span>
                                       </aside>
                                     </template>
                                     <template v-else>
                                       <aside class="component-palette">
                                         <div class="panel-header">
                                           <strong>
-                                            {{ $t("FlowManager.toolbox") }}</strong>
+                                            {{ $t('FlowManager.toolbox') }}</strong>
                                             <a-button type="link" icon="double-left" :title="$t('displayConfig.collapse')" @click="togglePalette">
                                             </a-button>
                                           </div>
                                           <div class="palette-body">
                                             <nav class="palette-categories">
-                                            </nav>
-                                            <div class="palette-content">
-                                              <a-input allow-clear="" :placeholder="$t('FlowManager.searchComponents')" v-model="paletteSearch" class="palette-search">
-                                                <a-icon slot="prefix" type="search">
-                                                </a-icon>
-                                              </a-input>
-                                              <div class="palette-heading">
-                                                <span>
-                                                  <a-icon :type="categoryIcon(activeCatalogCategory)">
-                                                  </a-icon>
-                                                  {{ activeCatalogTitle }}</span>
-                                                  <small>
-                                                    {{ visibleComponents.length }}</small>
-                                                  </div>
-                                                  <template v-if="visibleComponents.length">
-                                                    <div class="palette-grid">
-                                                    </div>
+                                              <template v-for="item in catalogCategories">
+                                                <a-tooltip placement="right" :key="item.category">
+                                                  <template slot="title">
+                                                    {{ categoryLabel(item.category) }}（{{ item.count }}）</template>
+                                                    <button :class="{active:selectedCategory===item.category}" @click="selectCategory(item.category)">
+                                                      <a-icon :type="categoryIcon(item.category)">
+                                                      </a-icon>
+                                                      <span>
+                                                        {{ item.count }}</span>
+                                                      </button>
+                                                    </a-tooltip>
                                                   </template>
-                                                  <template v-else>
-                                                    <a-empty :description="$t('FlowManager.noComponents')">
-                                                    </a-empty>
-                                                  </template>
-                                                </div>
-                                              </div>
-                                            </aside>
-                                          </template>
-                                          <main ref="designer" class="designer" @dragover="(dragoverEvent) => { dragoverEvent.preventDefault(); }" @drop="(dropEvent) => (dropEvent.preventDefault(),dropComponent.apply(null,arguments))">
-                                            <div ref="graph" class="graph">
-                                            </div>
-                                            <div class="canvas-toolbar" @mousedown="(mousedownEvent) => { mousedownEvent.stopPropagation(); }" @click="(clickEvent6) => { clickEvent6.stopPropagation(); }">
-                                              <span class="canvas-toolbar-label">
-                                                <a-icon type="deployment-unit">
-                                                </a-icon>
-                                                {{ $t("FlowManager.title") }}</span>
-                                                <template v-if="debugPlaybackSteps.length">
-                                                  <span :class="'is-'.concat(debugPlaybackState)" class="debug-playback-status">
-                                                    <span class="debug-playback-dot">
-                                                    </span>
-                                                    <strong>
-                                                      {{ debugPlaybackLabel }}</strong>
+                                                </nav>
+                                                <div class="palette-content">
+                                                  <a-input class="palette-search" allow-clear="" :placeholder="$t('FlowManager.searchComponents')" v-model="paletteSearch">
+                                                    <a-icon type="search" slot="prefix">
+                                                    </a-icon>
+                                                  </a-input>
+                                                  <div class="palette-heading">
+                                                    <span>
+                                                      <a-icon :type="categoryIcon(activeCatalogCategory)">
+                                                      </a-icon>
+                                                      {{ activeCatalogTitle }}</span>
                                                       <small>
-                                                        {{ Math.min(debugPlaybackIndex+1,debugPlaybackSteps.length)+"/"+debugPlaybackSteps.length }}
-                                                      </small>
-                                                    </span>
-                                                    <a-tooltip :title="'playing'===debugPlaybackState?$t('FlowManager.pausePlayback'):$t('FlowManager.resumePlayback')">
-                                                      <a-button shape="circle" :icon="'playing'===debugPlaybackState?'pause':'caret-right'" :disabled="'completed'===debugPlaybackState" @click="toggleDebugPlayback">
-                                                      </a-button>
-                                                    </a-tooltip>
-                                                    <a-tooltip :title="$t('FlowManager.replayPlayback')">
-                                                      <a-button shape="circle" icon="reload" @click="replayDebugPlayback">
-                                                      </a-button>
-                                                    </a-tooltip>
-                                                    <a-tooltip :title="$t('FlowManager.clearPlayback')">
-                                                      <a-button shape="circle" icon="close" @click="clearDebugPlayback">
-                                                      </a-button>
-                                                    </a-tooltip>
-                                                  </template>
-                                                  <template v-else>
-                                                  </template>
-                                                  <span class="canvas-toolbar-divider">
-                                                  </span>
-                                                  <a-button shape="circle" icon="fullscreen" :title="$t('FlowManager.zoomToFit')" @click="(clickEvent7) => { graph&&graph.zoomToFit({padding:40}); }">
-                                                  </a-button>
-                                                </div>
-                                                <template v-if="selectedNode">
-                                                  <div :style="nodeActionStyle" class="node-action-toolbar" @mousedown="(mousedownEvent2) => { mousedownEvent2.stopPropagation(); }" @click="(clickEvent8) => { clickEvent8.stopPropagation(); }">
-                                                    <a-tooltip :title="$t('FlowManager.editNode')">
-                                                      <a-button shape="circle" icon="edit" class="node-action-edit" @click="editSelectedNode">
-                                                      </a-button>
-                                                    </a-tooltip>
-                                                    <a-tooltip :title="$t('FlowManager.deleteNode')">
-                                                      <a-button shape="circle" icon="delete" class="node-action-delete" @click="deleteSelected">
-                                                      </a-button>
-                                                    </a-tooltip>
-                                                    <a-tooltip :title="selectedNodeIsEndpoint?$t('FlowManager.endpointRunUnsupported'):$t('FlowManager.runFromNode')">
-                                                      <a-button shape="circle" icon="play-circle" :disabled="selectedNodeIsEndpoint||nodeExecuting" :loading="nodeExecuting&&'from'===nodeExecutionMode" class="node-action-run" @click="(clickEvent9) => (runSelectedNode(false))">
-                                                      </a-button>
-                                                    </a-tooltip>
-                                                    <a-tooltip :title="selectedNodeIsEndpoint?$t('FlowManager.endpointRunUnsupported'):$t('FlowManager.runOnlyNode')">
-                                                      <a-button shape="circle" icon="caret-right" :disabled="selectedNodeIsEndpoint||nodeExecuting" :loading="nodeExecuting&&'only'===nodeExecutionMode" class="node-action-only" @click="(clickEvent10) => (runSelectedNode(true))">
-                                                      </a-button>
-                                                    </a-tooltip>
-                                                  </div>
-                                                </template>
-                                                <template v-else>
-                                                </template>
-                                                <div class="canvas-status">
-                                                  <span class="canvas-status-dot">
-                                                  </span>
-                                                  {{ current?$t("FlowManager.version")+" "+(current.Version||0):$t("FlowManager.title") }}
-                                                </div>
-                                              </main>
-                                              <template v-if="propertiesVisible">
-                                                <aside class="flow-properties">
-                                                  <div class="panel-header">
-                                                    <strong>
-                                                      {{ $t("FlowManager.properties") }}</strong>
-                                                      <span class="panel-header-actions">
-                                                        <template v-if="selectedNode">
-                                                          <a-button type="link" icon="question-circle" :title="$t('FlowManager.componentHelp')" @click="(clickEvent11) => (openHelp(nodeForm.type))">
-                                                          </a-button>
-                                                        </template>
-                                                        <template v-else>
-                                                        </template>
-                                                        <a-button type="link" icon="double-right" :title="$t('displayConfig.collapse')" @click="toggleProperties">
-                                                        </a-button>
-                                                      </span>
-                                                    </div>
-                                                    <div class="properties-content">
-                                                      <template v-if="selectedNode">
-                                                        <a-form layout="vertical">
-                                                          <a-form-item :label="$t('FlowManager.nodeName')">
-                                                            <a-input v-model="nodeForm.name" @change="applyNodeForm">
-                                                            </a-input>
-                                                          </a-form-item>
-                                                          <template v-if="deviceDataBindingNode">
-                                                            <a-form-item :label="deviceDataPointFieldLabel" required="" :help="deviceDataPointHelp">
-                                                              <a-button block="" class="data-point-selector" @click="openDevicePointSelector">
-                                                                <a-icon type="database">
+                                                        {{ visibleComponents.length }}</small>
+                                                      </div>
+                                                      <template v-if="visibleComponents.length">
+                                                        <div class="palette-grid">
+                                                          <template v-for="item in visibleComponents">
+                                                            <button class="palette-node" :class="categoryClass(componentCategory(item))" :title="item.unsafe?$t('FlowManager.unsafeComponent'):item.desc||item.type" :disabled="item.unsafe" :draggable="!item.unsafe" :key="item.type" @dragstart="(event) => { return startComponentDrag(item,event); }" @dragend="(event) => { draggingComponent=null; }" @click="addCatalogNode(item)">
+                                                              <span class="node-icon">
+                                                                <a-icon :type="componentIcon(item)">
                                                                 </a-icon>
-                                                                <span>
-                                                                  {{ deviceDataPointDisplay||deviceDataPointPlaceholder }}</span>
-                                                                  <a-icon type="right">
-                                                                  </a-icon>
+                                                              </span>
+                                                              <span class="node-copy">
+                                                                <strong>
+                                                                  {{ componentLabel(item) }}</strong>
+                                                                  <small>
+                                                                    {{ componentSourceLabel(item) }}</small>
+                                                                  </span>
+                                                                  <template v-if="item.unsafe">
+                                                                    <a-icon class="node-lock" type="lock">
+                                                                    </a-icon>
+                                                                  </template>
+                                                                </button>
+                                                              </template>
+                                                            </div>
+                                                          </template>
+                                                          <template v-else>
+                                                            <a-empty :description="$t('FlowManager.noComponents')">
+                                                            </a-empty>
+                                                          </template>
+                                                        </div>
+                                                      </div>
+                                                    </aside>
+                                                  </template>
+                                                  <main class="designer" ref="designer" @dragover="(event) => { event.preventDefault(); }" @drop.prevent="dropComponent">
+                                                    <div class="graph" ref="graph">
+                                                    </div>
+                                                    <div class="canvas-toolbar" @mousedown="(event) => { event.stopPropagation(); }" @click="(event) => { event.stopPropagation(); }">
+                                                      <span class="canvas-toolbar-label">
+                                                        <a-icon type="deployment-unit">
+                                                        </a-icon>
+                                                        {{ $t('FlowManager.title') }}</span>
+                                                        <template v-if="debugPlaybackSteps.length">
+                                                          <span class="debug-playback-status" :class="'is-'.concat(debugPlaybackState)">
+                                                            <span class="debug-playback-dot">
+                                                            </span>
+                                                            <strong>
+                                                              {{ debugPlaybackLabel }}</strong>
+                                                              <small>
+                                                                {{ Math.min(debugPlaybackIndex+1,debugPlaybackSteps.length) }}/{{ debugPlaybackSteps.length }}
+                                                              </small>
+                                                            </span>
+                                                            <a-tooltip :title="'playing'===debugPlaybackState?$t('FlowManager.pausePlayback'):$t('FlowManager.resumePlayback')">
+                                                              <a-button shape="circle" :icon="'playing'===debugPlaybackState?'pause':'caret-right'" :disabled="'completed'===debugPlaybackState" @click="toggleDebugPlayback">
+                                                              </a-button>
+                                                            </a-tooltip>
+                                                            <a-tooltip :title="$t('FlowManager.replayPlayback')">
+                                                              <a-button shape="circle" icon="reload" @click="replayDebugPlayback">
+                                                              </a-button>
+                                                            </a-tooltip>
+                                                            <a-tooltip :title="$t('FlowManager.clearPlayback')">
+                                                              <a-button shape="circle" icon="close" @click="clearDebugPlayback">
+                                                              </a-button>
+                                                            </a-tooltip>
+                                                          </template>
+                                                          <span class="canvas-toolbar-divider">
+                                                          </span>
+                                                          <a-button shape="circle" icon="fullscreen" :title="$t('FlowManager.zoomToFit')" @click="(event) => { graph&amp;&amp;graph.zoomToFit({padding:40}); }">
+                                                          </a-button>
+                                                        </div>
+                                                        <template v-if="selectedNode">
+                                                          <div class="node-action-toolbar" :style="nodeActionStyle" @mousedown="(event) => { event.stopPropagation(); }" @click="(event) => { event.stopPropagation(); }">
+                                                            <a-tooltip :title="$t('FlowManager.editNode')">
+                                                              <a-button class="node-action-edit" shape="circle" icon="edit" @click="editSelectedNode">
+                                                              </a-button>
+                                                            </a-tooltip>
+                                                            <a-tooltip :title="$t('FlowManager.deleteNode')">
+                                                              <a-button class="node-action-delete" shape="circle" icon="delete" @click="deleteSelected">
+                                                              </a-button>
+                                                            </a-tooltip>
+                                                            <a-tooltip :title="selectedNodeIsEndpoint?$t('FlowManager.endpointRunUnsupported'):$t('FlowManager.runFromNode')">
+                                                              <a-button class="node-action-run" shape="circle" icon="play-circle" :disabled="selectedNodeIsEndpoint||nodeExecuting" :loading="nodeExecuting&amp;&amp;'from'===nodeExecutionMode" @click="runSelectedNode(false)">
+                                                              </a-button>
+                                                            </a-tooltip>
+                                                            <a-tooltip :title="selectedNodeIsEndpoint?$t('FlowManager.endpointRunUnsupported'):$t('FlowManager.runOnlyNode')">
+                                                              <a-button class="node-action-only" shape="circle" icon="caret-right" :disabled="selectedNodeIsEndpoint||nodeExecuting" :loading="nodeExecuting&amp;&amp;'only'===nodeExecutionMode" @click="runSelectedNode(true)">
+                                                              </a-button>
+                                                            </a-tooltip>
+                                                          </div>
+                                                        </template>
+                                                        <div class="canvas-status">
+                                                          <span class="canvas-status-dot">
+                                                          </span>
+                                                          {{ current?$t('FlowManager.version')+' '+(current.Version||0):$t('FlowManager.title') }}
+                                                        </div>
+                                                      </main>
+                                                      <template v-if="propertiesVisible">
+                                                        <aside class="flow-properties">
+                                                          <div class="panel-header">
+                                                            <strong>
+                                                              {{ $t('FlowManager.properties') }}</strong>
+                                                              <span class="panel-header-actions">
+                                                                <template v-if="selectedNode">
+                                                                  <a-button type="link" icon="question-circle" :title="$t('FlowManager.componentHelp')" @click="openHelp(nodeForm.type)">
+                                                                  </a-button>
+                                                                </template>
+                                                                <a-button type="link" icon="double-right" :title="$t('displayConfig.collapse')" @click="toggleProperties">
                                                                 </a-button>
-                                                              </a-form-item>
-                                                            </template>
-                                                            <template v-else>
-                                                            </template>
-                                                            <template v-if="nodePrimaryRefField">
-                                                              <a-form-item :label="$t('FlowManager.connectionMode')">
-                                                                <a-select :value="nodeRefMode" style="width: 100%" @change="setNodeRefMode">
-                                                                  <a-select-option value="custom">
-                                                                    {{ $t("FlowManager.customConnection") }}</a-select-option>
-                                                                    <a-select-option value="shared">
-                                                                      {{ $t("FlowManager.sharedConnection") }}</a-select-option>
-                                                                    </a-select>
+                                                              </span>
+                                                            </div>
+                                                            <div class="properties-content">
+                                                              <template v-if="selectedNode">
+                                                                <a-form layout="vertical">
+                                                                  <a-form-item :label="$t('FlowManager.nodeName')">
+                                                                    <a-input v-model="nodeForm.name" @change="applyNodeForm">
+                                                                    </a-input>
                                                                   </a-form-item>
-                                                                  <template v-if="'shared'===nodeRefMode">
-                                                                    <a-form-item :label="fieldText(nodePrimaryRefField,'label')">
-                                                                      <a-select :value="sharedRefId" show-search="" allow-clear="" option-filter-prop="children" style="width: 100%" @change="setSharedRef">
-                                                                      </a-select>
-                                                                    </a-form-item>
-                                                                  </template>
-                                                                  <template v-else>
-                                                                  </template>
-                                                                </template>
-                                                                <template v-else>
-                                                                </template>
-                                                                <template v-for="nodeField in visibleNodeFields">
-                                                                  <a-form-item :key="nodeField.name" :label="fieldText(nodeField,'label')" :required="fieldIsRequired(nodeField)" :help="fieldText(nodeField,'desc')">
-                                                                    <flow-field-editor :field="nodeField" :value="nodeForm.configuration[nodeField.name]" :labeler="fieldLabeler" :option-labeler="fieldOptionLabeler" :rule-chain-options="flowRuleChainOptions" :node-options="fieldNodeOptions(nodeField)" :tool-options="nodeForm.toolOptions||[]" @input="(inputEvent) => (setNodeField(nodeField.name,inputEvent))">
-                                                                    </flow-field-editor>
-                                                                  </a-form-item>
-                                                                </template>
-                                                                <template v-if="selectedNodeIsEndpoint&&endpointRouterFields.length">
-                                                                  <a-divider orientation="left">
-                                                                    {{ $t("FlowManager.endpointRoute") }}</a-divider>
-                                                                    <template v-for="endpointRouterField in endpointRouterFields">
-                                                                      <a-form-item :key="'router-'.concat(endpointRouterField.name)" :label="fieldText(endpointRouterField,'label')" :required="fieldIsRequired(endpointRouterField)" :help="fieldText(endpointRouterField,'desc')">
-                                                                        <flow-field-editor :field="endpointRouterField" :value="endpointRouterConfiguration[endpointRouterField.name]" :labeler="fieldLabeler" :option-labeler="fieldOptionLabeler" :rule-chain-options="flowRuleChainOptions" :node-options="flowNodeOptions" @input="(inputEvent2) => (setEndpointRouterField(endpointRouterField.name,inputEvent2))">
-                                                                        </flow-field-editor>
+                                                                  <template v-if="deviceDataBindingNode">
+                                                                    <a-form-item :label="deviceDataPointFieldLabel" required="" :help="deviceDataPointHelp">
+                                                                      <a-button class="data-point-selector" block="" @click="openDevicePointSelector">
+                                                                        <a-icon type="database">
+                                                                        </a-icon>
+                                                                        <span>
+                                                                          {{ deviceDataPointDisplay||deviceDataPointPlaceholder }}</span>
+                                                                          <a-icon type="right">
+                                                                          </a-icon>
+                                                                        </a-button>
                                                                       </a-form-item>
                                                                     </template>
-                                                                  </template>
-                                                                  <template v-else>
-                                                                  </template>
-                                                                  <template v-if="selectedNodeIsEndpoint&&endpointRouteVisible">
-                                                                    <div class="endpoint-router-toolbar">
-                                                                      <strong>
-                                                                        {{ $t("FlowManager.endpointRoutes") }}</strong>
-                                                                        <a-button type="primary" size="small" icon="plus" @click="addEndpointRouter">
-                                                                          {{ $t("FlowManager.addRoute") }}</a-button>
-                                                                        </div>
-                                                                        <template v-if="nodeForm.routers&&nodeForm.routers.length">
-                                                                          <a-list size="small" bordered="" class="endpoint-router-list">
-                                                                          </a-list>
-                                                                        </template>
-                                                                        <template v-else>
-                                                                        </template>
-                                                                        <template v-if="'endpoint/http'===nodeForm.type">
-                                                                          <a-form-item :label="$t('FlowManager.endpointMethod')">
-                                                                            <a-select :value="endpointMethod" style="width: 100%" @change="(changeEvent) => (setEndpointRouteProperty('method',changeEvent))">
+                                                                    <template v-if="nodePrimaryRefField">
+                                                                      <a-form-item :label="$t('FlowManager.connectionMode')">
+                                                                        <a-select style="width: 100%" :value="nodeRefMode" @change="setNodeRefMode">
+                                                                          <a-select-option value="custom">
+                                                                            {{ $t('FlowManager.customConnection') }}</a-select-option>
+                                                                            <a-select-option value="shared">
+                                                                              {{ $t('FlowManager.sharedConnection') }}</a-select-option>
                                                                             </a-select>
                                                                           </a-form-item>
-                                                                        </template>
-                                                                        <template v-else>
-                                                                        </template>
-                                                                        <template v-if="endpointShowFromProcessors">
-                                                                          <a-form-item :label="$t('FlowManager.endpointFromProcessors')">
-                                                                            <a-select :value="endpointFromProcessors" mode="tags" style="width: 100%" @change="(changeEvent2) => (setEndpointRouteProperty('fromProcessors',changeEvent2))">
-                                                                            </a-select>
-                                                                          </a-form-item>
-                                                                        </template>
-                                                                        <template v-else>
-                                                                        </template>
-                                                                        <template v-if="endpointShowToProcessors">
-                                                                          <a-form-item :label="$t('FlowManager.endpointToProcessors')">
-                                                                            <a-select :value="endpointToProcessors" mode="tags" style="width: 100%" @change="(changeEvent3) => (setEndpointRouteProperty('toProcessors',changeEvent3))">
-                                                                            </a-select>
-                                                                          </a-form-item>
-                                                                        </template>
-                                                                        <template v-else>
-                                                                        </template>
-                                                                        <template v-if="'endpoint/http'===nodeForm.type">
-                                                                          <a-form-item :label="$t('FlowManager.endpointWait')">
-                                                                            <a-switch :checked="endpointWait" @change="(changeEvent4) => (setEndpointRouteProperty('wait',changeEvent4))">
-                                                                            </a-switch>
-                                                                          </a-form-item>
-                                                                        </template>
-                                                                        <template v-else>
-                                                                        </template>
-                                                                        <template v-if="'endpoint/schedule'===nodeForm.type">
-                                                                          <a-form-item :label="$t('FlowManager.endpointScheduleMessage')">
-                                                                            <a-textarea :value="endpointScheduleMessage" rows="3" @change="(changeEvent5) => (setEndpointRouteProperty('scheduleMessage',changeEvent5.target.value))">
-                                                                            </a-textarea>
-                                                                          </a-form-item>
-                                                                          <a-form-item :label="$t('FlowManager.endpointScheduleType')">
-                                                                            <a-select :value="endpointScheduleType" style="width: 100%" @change="(changeEvent6) => (setEndpointRouteProperty('scheduleType',changeEvent6))">
-                                                                              <a-select-option value="JSON">
-                                                                                JSON</a-select-option>
-                                                                                <a-select-option value="TEXT">
-                                                                                  TEXT</a-select-option>
+                                                                          <template v-if="'shared'===nodeRefMode">
+                                                                            <a-form-item :label="fieldText(nodePrimaryRefField,'label')">
+                                                                              <a-select style="width: 100%" :value="sharedRefId" show-search="" allow-clear="" option-filter-prop="children" @change="setSharedRef">
+                                                                                <template v-for="item in sharedRefOptions">
+                                                                                  <a-select-option :value="item.value" :key="item.value">
+                                                                                    {{ item.label }}</a-select-option>
+                                                                                  </template>
                                                                                 </a-select>
                                                                               </a-form-item>
                                                                             </template>
-                                                                            <template v-else>
-                                                                            </template>
-                                                                            <template v-if="'endpoint/mcpServer'===nodeForm.type">
-                                                                              <a-form-item :label="$t('FlowManager.endpointMcpDescription')">
-                                                                                <a-textarea :value="endpointMcpDescription" rows="3" @change="(changeEvent7) => (setEndpointRouteProperty('mcpDescription',changeEvent7.target.value))">
-                                                                                </a-textarea>
-                                                                              </a-form-item>
-                                                                            </template>
-                                                                            <template v-else>
-                                                                            </template>
-                                                                            <template v-if="'endpoint/mcpServer'===nodeForm.type">
-                                                                              <a-form-item :label="$t('FlowManager.endpointMcpSchema')">
-                                                                                <a-textarea :value="endpointMcpInputSchema" rows="8" class="code-editor" @change="(changeEvent8) => (setEndpointRouteProperty('mcpInputSchema',changeEvent8.target.value))">
-                                                                                </a-textarea>
-                                                                              </a-form-item>
-                                                                            </template>
-                                                                            <template v-else>
-                                                                            </template>
                                                                           </template>
-                                                                          <template v-else>
+                                                                          <template v-for="item in visibleNodeFields">
+                                                                            <a-form-item :label="fieldText(item,'label')" :required="fieldIsRequired(item)" :help="fieldText(item,'desc')" :key="item.name">
+                                                                              <flow-field-editor :field="item" :value="nodeForm.configuration[item.name]" :labeler="fieldLabeler" :option-labeler="fieldOptionLabeler" :rule-chain-options="flowRuleChainOptions" :node-options="fieldNodeOptions(item)" :tool-options="nodeForm.toolOptions||[]" @input="(event) => { return setNodeField(item.name,event); }">
+                                                                              </flow-field-editor>
+                                                                            </a-form-item>
                                                                           </template>
-                                                                          <a-button type="danger" icon="delete" block="" @click="deleteSelected">
-                                                                            {{ $t("FlowManager.deleteNode") }}</a-button>
-                                                                          </a-form>
-                                                                        </template>
-                                                                        <template v-else>
-                                                                          <template v-if="selectedEdge">
-                                                                            <a-form layout="vertical">
-                                                                              <a-form-item :label="$t('FlowManager.relationship')">
-                                                                                <template v-if="edgeRelationAllowCreate">
-                                                                                  <a-select :value="edgeRelation" mode="combobox" show-search="" style="width: 100%" @change="setEdgeRelation">
-                                                                                  </a-select>
-                                                                                </template>
-                                                                                <template v-else>
-                                                                                  <a-select :value="edgeRelation" style="width: 100%" @change="setEdgeRelation">
-                                                                                  </a-select>
-                                                                                </template>
-                                                                              </a-form-item>
-                                                                              <a-button type="danger" icon="delete" block="" @click="deleteSelectedEdge">
-                                                                                {{ $t("FlowManager.deleteConnection") }}</a-button>
-                                                                              </a-form>
-                                                                            </template>
-                                                                            <template v-else>
-                                                                              <template v-if="current">
-                                                                                <a-form layout="vertical">
-                                                                                  <a-form-item :label="$t('FlowManager.flowName')">
-                                                                                    <a-input v-model="current.Name">
-                                                                                    </a-input>
-                                                                                  </a-form-item>
-                                                                                  <a-form-item :label="$t('FlowManager.description')">
-                                                                                    <a-textarea rows="4" v-model="current.Description">
-                                                                                    </a-textarea>
-                                                                                  </a-form-item>
-                                                                                  <a-form-item :label="$t('FlowManager.status')">
-                                                                                    <a-tag :color="1===current.Status?'green':'default'">
-                                                                                      {{ 1===current.Status?$t("FlowManager.running"):$t("FlowManager.unpublished") }}
-                                                                                    </a-tag>
-                                                                                    <template v-if="1===current.Status">
-                                                                                      <a-button type="link" @click="stopCurrent">
-                                                                                        {{ $t("FlowManager.disable") }}</a-button>
-                                                                                      </template>
-                                                                                      <template v-else>
-                                                                                      </template>
-                                                                                    </a-form-item>
-                                                                                  </a-form>
-                                                                                </template>
-                                                                                <template v-else>
-                                                                                  <a-empty :description="$t('FlowManager.empty')">
-                                                                                  </a-empty>
-                                                                                </template>
+                                                                          <template v-if="selectedNodeIsEndpoint&amp;&amp;endpointRouterFields.length">
+                                                                            <a-divider orientation="left">
+                                                                              {{ $t('FlowManager.endpointRoute') }}</a-divider>
+                                                                              <template v-for="item in endpointRouterFields">
+                                                                                <a-form-item :label="fieldText(item,'label')" :required="fieldIsRequired(item)" :help="fieldText(item,'desc')" :key="'router-'.concat(item.name)">
+                                                                                  <flow-field-editor :field="item" :value="endpointRouterConfiguration[item.name]" :labeler="fieldLabeler" :option-labeler="fieldOptionLabeler" :rule-chain-options="flowRuleChainOptions" :node-options="flowNodeOptions" @input="(event) => { return setEndpointRouterField(item.name,event); }">
+                                                                                  </flow-field-editor>
+                                                                                </a-form-item>
                                                                               </template>
                                                                             </template>
-                                                                          </div>
-                                                                        </aside>
-                                                                      </template>
-                                                                      <template v-else>
-                                                                        <aside class="collapsed-panel collapsed-panel-right" @click="toggleProperties">
-                                                                          <a-icon type="double-left">
-                                                                          </a-icon>
-                                                                          <span>
-                                                                            {{ $t("FlowManager.properties") }}</span>
-                                                                          </aside>
-                                                                        </template>
-                                                                      </div>
-                                                                    </template>
-                                                                    <template v-else>
-                                                                      <div class="flow-list-page">
-                                                                        <div class="flow-list-actions">
-                                                                          <a-button type="primary" icon="plus" @click="newFlow">
-                                                                            {{ $t("FlowManager.newFlow") }}</a-button>
-                                                                            <a-button icon="reload" :loading="loading" @click="refresh">
-                                                                              {{ $t("FlowManager.refresh") }}</a-button>
-                                                                            </div>
-                                                                            <a-table :columns="flowColumns" :data-source="flows" :row-key="function(rowkeyEvent){return rowkeyEvent.FlowUuid;}" :loading="loading" :pagination="false" bordered="">
-                                                                              <template #status="slotScope">
-                                                                                <a-tag :color="1===slotScope?'green':'orange'">
-                                                                                  {{ 1===slotScope?$t("FlowManager.running"):$t("FlowManager.unpublished") }}
-                                                                                </a-tag>
-                                                                              </template>
-                                                                              <template #updatedAt="slotScope">
-                                                                                {{ formatDateTime(slotScope) }}</template>
-                                                                                <template #operation="slotScope">
-                                                                                  <span class="flow-operation-actions">
-                                                                                    <a-button type="link" icon="edit" @click="(clickEvent12) => (openQuickEdit(slotData))">
-                                                                                      {{ $t("FlowManager.edit") }}</a-button>
-                                                                                      <span aria-hidden="true" class="flow-operation-divider">
-                                                                                      </span>
-                                                                                      <a-button type="link" icon="branches" @click="(clickEvent13) => (openFlow(slotData))">
-                                                                                        {{ $t("FlowManager.design") }}</a-button>
-                                                                                        <span aria-hidden="true" class="flow-operation-divider">
-                                                                                        </span>
-                                                                                        <template v-if="1===slotData.Status">
-                                                                                          <a-button type="link" icon="stop" @click="(clickEvent14) => (stopFlow(slotData))">
-                                                                                            {{ $t("FlowManager.disable") }}</a-button>
-                                                                                            <span aria-hidden="true" class="flow-operation-divider">
-                                                                                            </span>
+                                                                            <template v-if="selectedNodeIsEndpoint&amp;&amp;endpointRouteVisible">
+                                                                              <div class="endpoint-router-toolbar">
+                                                                                <strong>
+                                                                                  {{ $t('FlowManager.endpointRoutes') }}</strong>
+                                                                                  <a-button type="primary" size="small" icon="plus" @click="addEndpointRouter">
+                                                                                    {{ $t('FlowManager.addRoute') }}</a-button>
+                                                                                  </div>
+                                                                                  <template v-if="nodeForm.routers&amp;&amp;nodeForm.routers.length">
+                                                                                    <a-list class="endpoint-router-list" size="small" bordered="">
+                                                                                      <template v-for="item in nodeForm.routers">
+                                                                                        <a-list-item :key="item.id">
+                                                                                          <div class="endpoint-router-row">
+                                                                                            <span class="endpoint-router-label">
+                                                                                              {{ endpointRouterLabel(item,nodeForm.type)||item.id }}</span>
+                                                                                              <span>
+                                                                                                <a-button type="link" size="small" icon="edit" @click="editEndpointRouter(item)">
+                                                                                                </a-button>
+                                                                                                <a-button class="danger-link" type="link" size="small" icon="delete" @click="removeEndpointRouter(item)">
+                                                                                                </a-button>
+                                                                                              </span>
+                                                                                            </div>
+                                                                                          </a-list-item>
+                                                                                        </template>
+                                                                                      </a-list>
+                                                                                    </template>
+                                                                                    <template v-if="'endpoint/http'===nodeForm.type">
+                                                                                      <a-form-item :label="$t('FlowManager.endpointMethod')">
+                                                                                        <a-select style="width: 100%" :value="endpointMethod" @change="(event) => { return setEndpointRouteProperty('method',event); }">
+                                                                                          <template v-for="item in endpointHttpMethods">
+                                                                                            <a-select-option :value="item" :key="item">
+                                                                                              {{ item }}</a-select-option>
+                                                                                            </template>
+                                                                                          </a-select>
+                                                                                        </a-form-item>
+                                                                                      </template>
+                                                                                      <template v-if="endpointShowFromProcessors">
+                                                                                        <a-form-item :label="$t('FlowManager.endpointFromProcessors')">
+                                                                                          <a-select style="width: 100%" :value="endpointFromProcessors" mode="tags" @change="(event) => { return setEndpointRouteProperty('fromProcessors',event); }">
+                                                                                            <template v-for="item in endpointProcessorOptions('inProcessors')">
+                                                                                              <a-select-option :value="item" :key="item">
+                                                                                                {{ item }}</a-select-option>
+                                                                                              </template>
+                                                                                            </a-select>
+                                                                                          </a-form-item>
+                                                                                        </template>
+                                                                                        <template v-if="endpointShowToProcessors">
+                                                                                          <a-form-item :label="$t('FlowManager.endpointToProcessors')">
+                                                                                            <a-select style="width: 100%" :value="endpointToProcessors" mode="tags" @change="(event) => { return setEndpointRouteProperty('toProcessors',event); }">
+                                                                                              <template v-for="item in endpointProcessorOptions('outProcessors')">
+                                                                                                <a-select-option :value="item" :key="item">
+                                                                                                  {{ item }}</a-select-option>
+                                                                                                </template>
+                                                                                              </a-select>
+                                                                                            </a-form-item>
+                                                                                          </template>
+                                                                                          <template v-if="'endpoint/http'===nodeForm.type">
+                                                                                            <a-form-item :label="$t('FlowManager.endpointWait')">
+                                                                                              <a-switch :checked="endpointWait" @change="(event) => { return setEndpointRouteProperty('wait',event); }">
+                                                                                              </a-switch>
+                                                                                            </a-form-item>
+                                                                                          </template>
+                                                                                          <template v-if="'endpoint/schedule'===nodeForm.type">
+                                                                                            <a-form-item :label="$t('FlowManager.endpointScheduleMessage')">
+                                                                                              <a-textarea :value="endpointScheduleMessage" :rows="3" @change="(event) => { return setEndpointRouteProperty('scheduleMessage',event.target.value); }">
+                                                                                              </a-textarea>
+                                                                                            </a-form-item>
+                                                                                            <a-form-item :label="$t('FlowManager.endpointScheduleType')">
+                                                                                              <a-select style="width: 100%" :value="endpointScheduleType" @change="(event) => { return setEndpointRouteProperty('scheduleType',event); }">
+                                                                                                <a-select-option value="JSON">
+                                                                                                  JSON</a-select-option>
+                                                                                                  <a-select-option value="TEXT">
+                                                                                                    TEXT</a-select-option>
+                                                                                                  </a-select>
+                                                                                                </a-form-item>
+                                                                                              </template>
+                                                                                              <template v-if="'endpoint/mcpServer'===nodeForm.type">
+                                                                                                <a-form-item :label="$t('FlowManager.endpointMcpDescription')">
+                                                                                                  <a-textarea :value="endpointMcpDescription" :rows="3" @change="(event) => { return setEndpointRouteProperty('mcpDescription',event.target.value); }">
+                                                                                                  </a-textarea>
+                                                                                                </a-form-item>
+                                                                                              </template>
+                                                                                              <template v-if="'endpoint/mcpServer'===nodeForm.type">
+                                                                                                <a-form-item :label="$t('FlowManager.endpointMcpSchema')">
+                                                                                                  <a-textarea class="code-editor" :value="endpointMcpInputSchema" :rows="8" @change="(event) => { return setEndpointRouteProperty('mcpInputSchema',event.target.value); }">
+                                                                                                  </a-textarea>
+                                                                                                </a-form-item>
+                                                                                              </template>
+                                                                                            </template>
+                                                                                            <a-button type="danger" icon="delete" block="" @click="deleteSelected">
+                                                                                              {{ $t('FlowManager.deleteNode') }}</a-button>
+                                                                                            </a-form>
                                                                                           </template>
                                                                                           <template v-else>
-                                                                                          </template>
-                                                                                          <a-popconfirm :title="$t('FlowManager.deleteConfirm')" @confirm="(confirmEvent) => (removeFlow(slotData))">
-                                                                                            <a-button type="link" icon="delete" class="danger-link">
-                                                                                              {{ $t("FlowManager.delete") }}</a-button>
-                                                                                            </a-popconfirm>
-                                                                                          </span>
-                                                                                        </template>
-                                                                                      </a-table>
-                                                                                    </div>
-                                                                                  </template>
-                                                                                  <a-drawer :title="$t('FlowManager.flows')" placement="left" width="300" :visible="flowDrawer" @close="(closeEvent) => { flowDrawer=false; }">
-                                                                                    <a-spin :spinning="loading">
-                                                                                    </a-spin>
-                                                                                  </a-drawer>
-                                                                                  <a-drawer :title="$t('FlowManager.debugTitle')" placement="right" :width="debugDrawerWidth" :visible="debugVisible" :mask-closable="false" class="flow-debug-drawer" @close="closeDebug">
-                                                                                    <div class="debug-drawer-content">
-                                                                                      <div class="debug-drawer-toolbar">
-                                                                                        <a-alert :message="$t('FlowManager.debugDraftHint')" type="info" show-icon="">
-                                                                                        </a-alert>
-                                                                                        <a-button type="primary" icon="play-circle" :loading="debugging||debugInputLoading" :disabled="!current||debugInputLoading" @click="runDebug">
-                                                                                          {{ " "+$t("FlowManager.sendDebug")+" " }}</a-button>
-                                                                                        </div>
-                                                                                        <div class="debug-request-response">
-                                                                                          <section class="debug-panel">
-                                                                                            <div class="debug-panel-heading">
-                                                                                              <h3>
-                                                                                                {{ $t("FlowManager.realtimeInput") }}</h3>
-                                                                                                <a-button size="small" icon="reload" :loading="debugInputLoading" @click="refreshDebugInputs">
-                                                                                                  {{ " "+$t("FlowManager.refreshRealtime")+" " }}</a-button>
+                                                                                            <template v-if="selectedEdge">
+                                                                                              <a-form layout="vertical">
+                                                                                                <a-form-item :label="$t('FlowManager.relationship')">
+                                                                                                  <template v-if="edgeRelationAllowCreate">
+                                                                                                    <a-select style="width: 100%" :value="edgeRelation" mode="combobox" show-search="" @change="setEdgeRelation">
+                                                                                                      <template v-for="item in edgeRelations">
+                                                                                                        <a-select-option :value="item" :key="item">
+                                                                                                          {{ relationText(item) }}</a-select-option>
+                                                                                                        </template>
+                                                                                                      </a-select>
+                                                                                                    </template>
+                                                                                                    <template v-else>
+                                                                                                      <a-select style="width: 100%" :value="edgeRelation" @change="setEdgeRelation">
+                                                                                                        <template v-for="item in edgeRelations">
+                                                                                                          <a-select-option :value="item" :key="item">
+                                                                                                            {{ relationText(item) }}</a-select-option>
+                                                                                                          </template>
+                                                                                                        </a-select>
+                                                                                                      </template>
+                                                                                                    </a-form-item>
+                                                                                                    <a-button type="danger" icon="delete" block="" @click="deleteSelectedEdge">
+                                                                                                      {{ $t('FlowManager.deleteConnection') }}</a-button>
+                                                                                                    </a-form>
+                                                                                                  </template>
+                                                                                                  <template v-else>
+                                                                                                    <template v-if="current">
+                                                                                                      <a-form layout="vertical">
+                                                                                                        <a-form-item :label="$t('FlowManager.flowName')">
+                                                                                                          <a-input v-model="current.Name">
+                                                                                                          </a-input>
+                                                                                                        </a-form-item>
+                                                                                                        <a-form-item :label="$t('FlowManager.description')">
+                                                                                                          <a-textarea :rows="4" v-model="current.Description">
+                                                                                                          </a-textarea>
+                                                                                                        </a-form-item>
+                                                                                                        <a-form-item :label="$t('FlowManager.status')">
+                                                                                                          <a-tag :color="1===current.Status?'green':'default'">
+                                                                                                            {{ 1===current.Status?$t('FlowManager.running'):$t('FlowManager.unpublished') }}
+                                                                                                          </a-tag>
+                                                                                                          <template v-if="1===current.Status">
+                                                                                                            <a-button type="link" @click="stopCurrent">
+                                                                                                              {{ $t('FlowManager.disable') }}</a-button>
+                                                                                                            </template>
+                                                                                                          </a-form-item>
+                                                                                                        </a-form>
+                                                                                                      </template>
+                                                                                                      <template v-else>
+                                                                                                        <a-empty :description="$t('FlowManager.empty')">
+                                                                                                        </a-empty>
+                                                                                                      </template>
+                                                                                                    </template>
+                                                                                                  </template>
                                                                                                 </div>
-                                                                                                <a-spin :spinning="debugInputLoading">
-                                                                                                  <template v-if="debugInputs.length">
-                                                                                                    <a-select v-model="debugInputKey" class="debug-source-select">
-                                                                                                    </a-select>
-                                                                                                    <template v-if="debugSelectedInput">
-                                                                                                      <div class="debug-realtime-card">
-                                                                                                        <div class="debug-realtime-value">
-                                                                                                          <span>
-                                                                                                            {{ debugInputValueLabel(debugSelectedInput) }}</span>
-                                                                                                            <strong>
-                                                                                                              {{ displayRealtimeValue(debugSelectedInput) }}</strong>
-                                                                                                              <em>
-                                                                                                                {{ debugSelectedInput.unit||"" }}</em>
-                                                                                                              </div>
-                                                                                                              <dl>
-                                                                                                                <dt>
-                                                                                                                  {{ $t("FlowManager.device") }}</dt>
-                                                                                                                  <dd>
-                                                                                                                    {{ debugSelectedInput.deviceName||debugSelectedInput.deviceUuid }}
-                                                                                                                  </dd>
-                                                                                                                  <dt>
-                                                                                                                    {{ $t("FlowManager.dataPoint") }}</dt>
-                                                                                                                    <dd>
-                                                                                                                      {{ debugSelectedInput.dataName||debugSelectedInput.dataUuid }}
-                                                                                                                    </dd>
-                                                                                                                    <dt>
-                                                                                                                      {{ $t("FlowManager.updateTime") }}</dt>
-                                                                                                                      <dd>
-                                                                                                                        {{ debugSelectedInput.updatedAt||"-" }}</dd>
-                                                                                                                      </dl>
-                                                                                                                      <strong class="debug-payload-title">
-                                                                                                                        {{ $t("FlowManager.actualPayload") }}</strong>
-                                                                                                                        <pre class="debug-realtime-payload">
-                                                                                                                          {{ formatDebugValue(debugSelectedPreview) }}</pre>
-                                                                                                                        </div>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                    </template>
-                                                                                                                    <template v-else>
-                                                                                                                      <a-alert :message="$t('FlowManager.noConfiguredRealtimeInput')" type="warning" show-icon="">
-                                                                                                                      </a-alert>
-                                                                                                                    </template>
-                                                                                                                  </a-spin>
-                                                                                                                </section>
-                                                                                                                <section class="debug-panel debug-response-panel">
-                                                                                                                  <div class="debug-panel-heading">
-                                                                                                                    <h3>
-                                                                                                                      {{ $t("FlowManager.responseResult") }}</h3>
-                                                                                                                      <template v-if="debugStatus">
-                                                                                                                        <a-tag :color="'success'===debugStatus?'green':'red'">
-                                                                                                                          {{ " "+$t("success"===debugStatus?"FlowManager.debugSuccess":"FlowManager.debugFailed")+" " }}
-                                                                                                                        </a-tag>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                      </template>
-                                                                                                                    </div>
-                                                                                                                    <template v-if="debugResponseText">
-                                                                                                                      <pre class="debug-json-output">
-                                                                                                                        {{ debugResponseText }}</pre>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                        <a-empty :description="$t('FlowManager.noDebugResult')">
-                                                                                                                        </a-empty>
-                                                                                                                      </template>
-                                                                                                                    </section>
-                                                                                                                  </div>
-                                                                                                                  <section class="debug-trace-panel">
+                                                                                              </aside>
+                                                                                            </template>
+                                                                                            <template v-else>
+                                                                                              <aside class="collapsed-panel collapsed-panel-right" @click="toggleProperties">
+                                                                                                <a-icon type="double-left">
+                                                                                                </a-icon>
+                                                                                                <span>
+                                                                                                  {{ $t('FlowManager.properties') }}</span>
+                                                                                                </aside>
+                                                                                              </template>
+                                                                                            </div>
+                                                                                          </template>
+                                                                                          <template v-else>
+                                                                                            <div class="flow-list-page">
+                                                                                              <div class="flow-list-actions">
+                                                                                                <a-button type="primary" icon="plus" @click="newFlow">
+                                                                                                  {{ $t('FlowManager.newFlow') }}</a-button>
+                                                                                                  <a-button icon="reload" :loading="loading" @click="refresh">
+                                                                                                    {{ $t('FlowManager.refresh') }}</a-button>
+                                                                                                  </div>
+                                                                                                  <a-table :columns="flowColumns" :data-source="flows" :row-key="function(value){return value.FlowUuid;}" :loading="loading" :pagination="false" bordered="">
+                                                                                                    <template #status="slotScope">
+                                                                                                      <a-tag :color="1===slotScope?'green':'orange'">
+                                                                                                        {{ 1===slotScope?$t('FlowManager.running'):$t('FlowManager.unpublished') }}
+                                                                                                      </a-tag>
+                                                                                                    </template>
+                                                                                                    <template #updatedAt="slotScope">
+                                                                                                      {{ formatDateTime(slotScope) }}</template>
+                                                                                                      <template #operation="slotScope, slotData">
+                                                                                                        <span class="flow-operation-actions">
+                                                                                                          <a-button type="link" icon="edit" @click="openQuickEdit(slotData)">
+                                                                                                            {{ $t('FlowManager.edit') }}</a-button>
+                                                                                                            <span class="flow-operation-divider" aria-hidden="true">
+                                                                                                            </span>
+                                                                                                            <a-button type="link" icon="branches" @click="openFlow(slotData)">
+                                                                                                              {{ $t('FlowManager.design') }}</a-button>
+                                                                                                              <span class="flow-operation-divider" aria-hidden="true">
+                                                                                                              </span>
+                                                                                                              <template v-if="1===slotData.Status">
+                                                                                                                <a-button type="link" icon="stop" @click="stopFlow(slotData)">
+                                                                                                                  {{ $t('FlowManager.disable') }}</a-button>
+                                                                                                                  <span class="flow-operation-divider" aria-hidden="true">
+                                                                                                                  </span>
+                                                                                                                </template>
+                                                                                                                <a-popconfirm :title="$t('FlowManager.deleteConfirm')" @confirm="removeFlow(slotData)">
+                                                                                                                  <a-button class="danger-link" type="link" icon="delete">
+                                                                                                                    {{ $t('FlowManager.delete') }}</a-button>
+                                                                                                                  </a-popconfirm>
+                                                                                                                </span>
+                                                                                                              </template>
+                                                                                                            </a-table>
+                                                                                                          </div>
+                                                                                                        </template>
+                                                                                                        <a-drawer :title="$t('FlowManager.flows')" placement="left" :width="300" :visible="flowDrawer" @close="(event) => { flowDrawer=false; }">
+                                                                                                          <a-spin :spinning="loading">
+                                                                                                            <template v-for="item in flows">
+                                                                                                              <button class="flow-row" :class="{active:current&amp;&amp;current.FlowUuid===item.FlowUuid}" :key="item.FlowUuid" @click="(event) => { openFlow(item),flowDrawer=false; }">
+                                                                                                                <span class="status" :class="1===item.Status?'online':'offline'">
+                                                                                                                </span>
+                                                                                                                <span class="flow-name">
+                                                                                                                  {{ item.Name }}</span>
+                                                                                                                  <a-icon class="delete" type="delete" @click.stop="removeFlow(item)">
+                                                                                                                  </a-icon>
+                                                                                                                </button>
+                                                                                                              </template>
+                                                                                                            </a-spin>
+                                                                                                          </a-drawer>
+                                                                                                          <a-drawer class="flow-debug-drawer" :title="$t('FlowManager.debugTitle')" placement="right" :width="debugDrawerWidth" :visible="debugVisible" :mask-closable="false" @close="closeDebug">
+                                                                                                            <div class="debug-drawer-content">
+                                                                                                              <div class="debug-drawer-toolbar">
+                                                                                                                <a-alert :message="$t('FlowManager.debugDraftHint')" type="info" show-icon="">
+                                                                                                                </a-alert>
+                                                                                                                <a-button type="primary" icon="play-circle" :loading="debugging||debugInputLoading" :disabled="!current||debugInputLoading" @click="runDebug">
+                                                                                                                  {{ $t('FlowManager.sendDebug') }}</a-button>
+                                                                                                                </div>
+                                                                                                                <div class="debug-request-response">
+                                                                                                                  <section class="debug-panel">
                                                                                                                     <div class="debug-panel-heading">
                                                                                                                       <h3>
-                                                                                                                        {{ $t("FlowManager.nodeTrace") }}</h3>
-                                                                                                                        <template v-if="debugTraceGroups.length">
-                                                                                                                          <a-tag>
-                                                                                                                            {{ $t("FlowManager.traceCount",{count:debugTraceGroups.length}) }}
-                                                                                                                          </a-tag>
-                                                                                                                        </template>
-                                                                                                                        <template v-else>
-                                                                                                                        </template>
-                                                                                                                      </div>
-                                                                                                                      <template v-if="debugTraceGroups.length">
-                                                                                                                        <a-collapse accordion="">
-                                                                                                                        </a-collapse>
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                        <a-empty :description="$t('FlowManager.noNodeTrace')">
-                                                                                                                        </a-empty>
-                                                                                                                      </template>
-                                                                                                                    </section>
-                                                                                                                  </div>
-                                                                                                                </a-drawer>
-                                                                                                                <a-modal :title="$t('FlowManager.edit')" :visible="quickEditVisible" :confirm-loading="quickEditing" @cancel="(cancelEvent) => { quickEditVisible=false; }" @ok="saveQuickEdit">
-                                                                                                                  <a-form layout="vertical">
-                                                                                                                    <a-form-item :label="$t('FlowManager.flowName')">
-                                                                                                                      <a-input v-model="quickEditForm.Name">
-                                                                                                                      </a-input>
-                                                                                                                    </a-form-item>
-                                                                                                                    <a-form-item :label="$t('FlowManager.description')">
-                                                                                                                      <a-textarea rows="3" v-model="quickEditForm.Description">
-                                                                                                                      </a-textarea>
-                                                                                                                    </a-form-item>
-                                                                                                                  </a-form>
-                                                                                                                </a-modal>
-                                                                                                                <a-modal :title="deviceDataPointPlaceholder" :visible="devicePointVisible" :mask-closable="false" @cancel="(cancelEvent2) => { devicePointVisible=false; }" @ok="confirmDevicePoint">
-                                                                                                                  <a-spin :spinning="deviceCatalogLoading">
-                                                                                                                    <a-form layout="vertical">
-                                                                                                                      <a-form-item :label="$t('FlowManager.chooseDevice')" required="">
-                                                                                                                        <a-tree-select :tree-data="outputDeviceTree" :replace-fields="{value:'key',title:'text',children:'children'}" tree-default-expand-all="" show-search="" tree-node-filter-prop="title" :placeholder="$t('FlowManager.chooseDevice')" v-model="devicePointForm.deviceUuid" style="width: 100%" @change="selectOutputDevice">
-                                                                                                                        </a-tree-select>
-                                                                                                                      </a-form-item>
-                                                                                                                      <template v-if="deviceOnlyBindingNode">
-                                                                                                                      </template>
-                                                                                                                      <template v-else>
-                                                                                                                        <a-form-item :label="deviceDataMultiSelect?$t('FlowManager.chooseDataPoints'):$t('FlowManager.chooseDataPoint')" required="">
-                                                                                                                          <a-select :value="deviceDataMultiSelect?devicePointForm.dataUuids:devicePointForm.dataUuid" :mode="deviceDataMultiSelect?'multiple':'default'" show-search="" option-filter-prop="children" :disabled="!devicePointForm.deviceUuid" :placeholder="devicePointForm.deviceUuid?deviceDataMultiSelect?$t('FlowManager.chooseDataPoints'):$t('FlowManager.chooseDataPoint'):$t('FlowManager.selectDeviceFirst')" style="width: 100%" @change="selectOutputPoint">
-                                                                                                                          </a-select>
-                                                                                                                        </a-form-item>
-                                                                                                                      </template>
-                                                                                                                    </a-form>
-                                                                                                                  </a-spin>
-                                                                                                                </a-modal>
-                                                                                                                <a-modal :title="endpointRouterEditing?$t('FlowManager.editRoute'):$t('FlowManager.addRoute')" :visible="endpointRouterVisible" :mask-closable="false" @cancel="(cancelEvent3) => { endpointRouterVisible=false; }" @ok="saveEndpointRouter">
-                                                                                                                  <a-form layout="vertical">
-                                                                                                                    <a-form-item :label="endpointRoutePathLabel" required="">
-                                                                                                                      <a-input v-model="endpointRouterForm.from.path">
-                                                                                                                      </a-input>
-                                                                                                                    </a-form-item>
-                                                                                                                    <template v-if="'endpoint/http'===nodeForm.type">
-                                                                                                                      <a-form-item :label="$t('FlowManager.endpointMethod')">
-                                                                                                                        <a-select v-model="endpointRouterForm.params[0]" style="width: 100%">
-                                                                                                                        </a-select>
-                                                                                                                      </a-form-item>
-                                                                                                                    </template>
-                                                                                                                    <template v-else>
-                                                                                                                    </template>
-                                                                                                                    <template v-if="endpointRouterShowProcessors('from')">
-                                                                                                                      <a-form-item :label="$t('FlowManager.endpointFromProcessors')">
-                                                                                                                        <a-select mode="tags" v-model="endpointRouterForm.from.processors" style="width: 100%">
-                                                                                                                        </a-select>
-                                                                                                                      </a-form-item>
-                                                                                                                    </template>
-                                                                                                                    <template v-else>
-                                                                                                                    </template>
-                                                                                                                    <template v-if="endpointRouterShowProcessors('to')">
-                                                                                                                      <a-form-item :label="$t('FlowManager.endpointToProcessors')">
-                                                                                                                        <a-select mode="tags" v-model="endpointRouterForm.to.processors" style="width: 100%">
-                                                                                                                        </a-select>
-                                                                                                                      </a-form-item>
-                                                                                                                    </template>
-                                                                                                                    <template v-else>
-                                                                                                                    </template>
-                                                                                                                    <template v-if="'endpoint/http'===nodeForm.type">
-                                                                                                                      <a-form-item :label="$t('FlowManager.endpointWait')">
-                                                                                                                        <a-switch v-model="endpointRouterForm.to.wait">
-                                                                                                                        </a-switch>
-                                                                                                                      </a-form-item>
-                                                                                                                    </template>
-                                                                                                                    <template v-else>
-                                                                                                                    </template>
-                                                                                                                    <template v-if="'endpoint/schedule'===nodeForm.type">
-                                                                                                                      <a-form-item :label="$t('FlowManager.endpointScheduleMessage')">
-                                                                                                                        <a-textarea rows="3" v-model="endpointRouterForm.params[0]">
-                                                                                                                        </a-textarea>
-                                                                                                                      </a-form-item>
-                                                                                                                      <a-form-item :label="$t('FlowManager.endpointScheduleType')">
-                                                                                                                        <a-select v-model="endpointRouterForm.params[1]" style="width: 100%">
-                                                                                                                          <a-select-option value="JSON">
-                                                                                                                            JSON</a-select-option>
-                                                                                                                            <a-select-option value="TEXT">
-                                                                                                                              TEXT</a-select-option>
-                                                                                                                            </a-select>
-                                                                                                                          </a-form-item>
-                                                                                                                        </template>
-                                                                                                                        <template v-else>
-                                                                                                                        </template>
-                                                                                                                        <template v-if="'endpoint/mcpServer'===nodeForm.type">
-                                                                                                                          <a-form-item :label="$t('FlowManager.endpointMcpDescription')" required="">
-                                                                                                                            <a-textarea rows="3" v-model="endpointRouterForm.params[0]">
-                                                                                                                            </a-textarea>
-                                                                                                                          </a-form-item>
-                                                                                                                          <a-form-item :label="$t('FlowManager.endpointMcpSchema')">
-                                                                                                                            <a-textarea rows="8" v-model="endpointRouterForm.params[1]" class="code-editor">
-                                                                                                                            </a-textarea>
-                                                                                                                          </a-form-item>
-                                                                                                                        </template>
-                                                                                                                        <template v-else>
-                                                                                                                        </template>
-                                                                                                                      </a-form>
-                                                                                                                    </a-modal>
-                                                                                                                  </div>
+                                                                                                                        {{ $t('FlowManager.realtimeInput') }}</h3>
+                                                                                                                        <a-button size="small" icon="reload" :loading="debugInputLoading" @click="refreshDebugInputs">
+                                                                                                                          {{ $t('FlowManager.refreshRealtime') }}</a-button>
+                                                                                                                        </div>
+                                                                                                                        <a-spin :spinning="debugInputLoading">
+                                                                                                                          <template v-if="debugInputs.length">
+                                                                                                                            <a-select class="debug-source-select" v-model="debugInputKey">
+                                                                                                                              <template v-for="item in debugInputs">
+                                                                                                                                <a-select-option :value="item.key" :disabled="!item.available" :key="item.key">
+                                                                                                                                  {{ debugInputLabel(item) }}</a-select-option>
+                                                                                                                                </template>
+                                                                                                                              </a-select>
+                                                                                                                              <template v-if="debugSelectedInput">
+                                                                                                                                <div class="debug-realtime-card">
+                                                                                                                                  <div class="debug-realtime-value">
+                                                                                                                                    <span>
+                                                                                                                                      {{ debugInputValueLabel(debugSelectedInput) }}</span>
+                                                                                                                                      <strong>
+                                                                                                                                        {{ displayRealtimeValue(debugSelectedInput) }}</strong>
+                                                                                                                                        <em>
+                                                                                                                                          {{ debugSelectedInput.unit||'' }}</em>
+                                                                                                                                        </div>
+                                                                                                                                        <dl>
+                                                                                                                                          <dt>
+                                                                                                                                            {{ $t('FlowManager.device') }}</dt>
+                                                                                                                                            <dd>
+                                                                                                                                              {{ debugSelectedInput.deviceName||debugSelectedInput.deviceUuid }}
+                                                                                                                                            </dd>
+                                                                                                                                            <dt>
+                                                                                                                                              {{ $t('FlowManager.dataPoint') }}</dt>
+                                                                                                                                              <dd>
+                                                                                                                                                {{ debugSelectedInput.dataName||debugSelectedInput.dataUuid }}
+                                                                                                                                              </dd>
+                                                                                                                                              <dt>
+                                                                                                                                                {{ $t('FlowManager.updateTime') }}</dt>
+                                                                                                                                                <dd>
+                                                                                                                                                  {{ debugSelectedInput.updatedAt||'-' }}</dd>
+                                                                                                                                                </dl>
+                                                                                                                                                <strong class="debug-payload-title">
+                                                                                                                                                  {{ $t('FlowManager.actualPayload') }}</strong>
+                                                                                                                                                  <pre class="debug-realtime-payload">
+                                                                                                                                                    {{ formatDebugValue(debugSelectedPreview) }}</pre>
+                                                                                                                                                  </div>
+                                                                                                                                                </template>
+                                                                                                                                              </template>
+                                                                                                                                              <template v-else>
+                                                                                                                                                <a-alert :message="$t('FlowManager.noConfiguredRealtimeInput')" type="warning" show-icon="">
+                                                                                                                                                </a-alert>
+                                                                                                                                              </template>
+                                                                                                                                            </a-spin>
+                                                                                                                                          </section>
+                                                                                                                                          <section class="debug-panel debug-response-panel">
+                                                                                                                                            <div class="debug-panel-heading">
+                                                                                                                                              <h3>
+                                                                                                                                                {{ $t('FlowManager.responseResult') }}</h3>
+                                                                                                                                                <template v-if="debugStatus">
+                                                                                                                                                  <a-tag :color="'success'===debugStatus?'green':'red'">
+                                                                                                                                                    {{ $t('success'===debugStatus?'FlowManager.debugSuccess':'FlowManager.debugFailed') }}
+                                                                                                                                                  </a-tag>
+                                                                                                                                                </template>
+                                                                                                                                              </div>
+                                                                                                                                              <template v-if="debugResponseText">
+                                                                                                                                                <pre class="debug-json-output">
+                                                                                                                                                  {{ debugResponseText }}</pre>
+                                                                                                                                                </template>
+                                                                                                                                                <template v-else>
+                                                                                                                                                  <a-empty :description="$t('FlowManager.noDebugResult')">
+                                                                                                                                                  </a-empty>
+                                                                                                                                                </template>
+                                                                                                                                              </section>
+                                                                                                                                            </div>
+                                                                                                                                            <section class="debug-trace-panel">
+                                                                                                                                              <div class="debug-panel-heading">
+                                                                                                                                                <h3>
+                                                                                                                                                  {{ $t('FlowManager.nodeTrace') }}</h3>
+                                                                                                                                                  <template v-if="debugTraceGroups.length">
+                                                                                                                                                    <a-tag>
+                                                                                                                                                      {{ $t('FlowManager.traceCount',{count:debugTraceGroups.length}) }}
+                                                                                                                                                    </a-tag>
+                                                                                                                                                  </template>
+                                                                                                                                                </div>
+                                                                                                                                                <template v-if="debugTraceGroups.length">
+                                                                                                                                                  <a-collapse accordion="">
+                                                                                                                                                    <template v-for="(item, index) in debugTraceGroups">
+                                                                                                                                                      <a-collapse-panel :key="''.concat(item.nodeId,'-').concat(index)">
+                                                                                                                                                        <template slot="header">
+                                                                                                                                                          <span class="debug-trace-title">
+                                                                                                                                                            <a-icon :class="debugTraceClass(item)" :type="debugTraceIcon(item)">
+                                                                                                                                                            </a-icon>
+                                                                                                                                                            <strong>
+                                                                                                                                                              {{ debugNodeName(item.nodeId) }}</strong>
+                                                                                                                                                              <code>
+                                                                                                                                                                {{ debugNodeType(item.nodeId) }}</code>
+                                                                                                                                                                <template v-if="item.relation">
+                                                                                                                                                                  <a-tag :color="debugRelationColor(item.relation,item.error)">
+                                                                                                                                                                    {{ relationText(item.relation,item.nodeId) }}</a-tag>
+                                                                                                                                                                  </template>
+                                                                                                                                                                  <template v-if="null!==debugDuration(item)">
+                                                                                                                                                                    <small>
+                                                                                                                                                                      {{ debugDuration(item) }} ms</small>
+                                                                                                                                                                    </template>
+                                                                                                                                                                  </span>
+                                                                                                                                                                </template>
+                                                                                                                                                                <div class="debug-event-detail">
+                                                                                                                                                                  <div>
+                                                                                                                                                                    <strong>
+                                                                                                                                                                      {{ $t('FlowManager.nodeInput') }}</strong>
+                                                                                                                                                                      <pre>
+                                                                                                                                                                        {{ formatDebugPayload(item.input&&item.input.messageData) }}</pre>
+                                                                                                                                                                      </div>
+                                                                                                                                                                      <div>
+                                                                                                                                                                        <strong>
+                                                                                                                                                                          {{ $t('FlowManager.nodeOutput') }}</strong>
+                                                                                                                                                                          <pre>
+                                                                                                                                                                            {{ formatDebugPayload(item.output&&item.output.messageData) }}
+                                                                                                                                                                          </pre>
+                                                                                                                                                                        </div>
+                                                                                                                                                                        <div>
+                                                                                                                                                                          <strong>
+                                                                                                                                                                            {{ $t('FlowManager.nodeMetadata') }}</strong>
+                                                                                                                                                                            <pre>
+                                                                                                                                                                              {{ formatDebugValue((item.output||item.input||{}).metadata||{}) }}
+                                                                                                                                                                            </pre>
+                                                                                                                                                                          </div>
+                                                                                                                                                                          <template v-if="item.error">
+                                                                                                                                                                            <a-alert :message="item.error" type="error" show-icon="">
+                                                                                                                                                                            </a-alert>
+                                                                                                                                                                          </template>
+                                                                                                                                                                        </div>
+                                                                                                                                                                      </a-collapse-panel>
+                                                                                                                                                                    </template>
+                                                                                                                                                                  </a-collapse>
+                                                                                                                                                                </template>
+                                                                                                                                                                <template v-else>
+                                                                                                                                                                  <a-empty :description="$t('FlowManager.noNodeTrace')">
+                                                                                                                                                                  </a-empty>
+                                                                                                                                                                </template>
+                                                                                                                                                              </section>
+                                                                                                                                                            </div>
+                                                                                                                                                          </a-drawer>
+                                                                                                                                                          <a-modal :title="$t('FlowManager.edit')" :visible="quickEditVisible" :confirm-loading="quickEditing" @cancel="(event) => { quickEditVisible=false; }" @ok="saveQuickEdit">
+                                                                                                                                                            <a-form layout="vertical">
+                                                                                                                                                              <a-form-item :label="$t('FlowManager.flowName')">
+                                                                                                                                                                <a-input v-model="quickEditForm.Name">
+                                                                                                                                                                </a-input>
+                                                                                                                                                              </a-form-item>
+                                                                                                                                                              <a-form-item :label="$t('FlowManager.description')">
+                                                                                                                                                                <a-textarea :rows="3" v-model="quickEditForm.Description">
+                                                                                                                                                                </a-textarea>
+                                                                                                                                                              </a-form-item>
+                                                                                                                                                            </a-form>
+                                                                                                                                                          </a-modal>
+                                                                                                                                                          <a-modal :title="deviceDataPointPlaceholder" :visible="devicePointVisible" :mask-closable="false" @cancel="(event) => { devicePointVisible=false; }" @ok="confirmDevicePoint">
+                                                                                                                                                            <a-spin :spinning="deviceCatalogLoading">
+                                                                                                                                                              <a-form layout="vertical">
+                                                                                                                                                                <a-form-item :label="$t('FlowManager.chooseDevice')" required="">
+                                                                                                                                                                  <a-tree-select style="width: 100%" :tree-data="outputDeviceTree" :replace-fields="{value:'key',title:'text',children:'children'}" tree-default-expand-all="" show-search="" tree-node-filter-prop="title" :placeholder="$t('FlowManager.chooseDevice')" v-model="devicePointForm.deviceUuid" @change="selectOutputDevice">
+                                                                                                                                                                  </a-tree-select>
+                                                                                                                                                                </a-form-item>
+                                                                                                                                                                <template v-if="!(deviceOnlyBindingNode)">
+                                                                                                                                                                  <a-form-item :label="deviceDataMultiSelect?$t('FlowManager.chooseDataPoints'):$t('FlowManager.chooseDataPoint')" required="">
+                                                                                                                                                                    <a-select style="width: 100%" :value="deviceDataMultiSelect?devicePointForm.dataUuids:devicePointForm.dataUuid" :mode="deviceDataMultiSelect?'multiple':'default'" show-search="" option-filter-prop="children" :disabled="!devicePointForm.deviceUuid" :placeholder="devicePointForm.deviceUuid?deviceDataMultiSelect?$t('FlowManager.chooseDataPoints'):$t('FlowManager.chooseDataPoint'):$t('FlowManager.selectDeviceFirst')" @change="selectOutputPoint">
+                                                                                                                                                                      <template v-for="item in outputDataPoints">
+                                                                                                                                                                        <a-select-option :value="item.dataUuid" :key="item.dataUuid">
+                                                                                                                                                                          {{ dataPointName(item.name) }}</a-select-option>
+                                                                                                                                                                        </template>
+                                                                                                                                                                      </a-select>
+                                                                                                                                                                    </a-form-item>
+                                                                                                                                                                  </template>
+                                                                                                                                                                </a-form>
+                                                                                                                                                              </a-spin>
+                                                                                                                                                            </a-modal>
+                                                                                                                                                            <a-modal :title="endpointRouterEditing?$t('FlowManager.editRoute'):$t('FlowManager.addRoute')" :visible="endpointRouterVisible" :mask-closable="false" @cancel="(event) => { endpointRouterVisible=false; }" @ok="saveEndpointRouter">
+                                                                                                                                                              <a-form layout="vertical">
+                                                                                                                                                                <a-form-item :label="endpointRoutePathLabel" required="">
+                                                                                                                                                                  <a-input v-model="endpointRouterForm.from.path">
+                                                                                                                                                                  </a-input>
+                                                                                                                                                                </a-form-item>
+                                                                                                                                                                <template v-if="'endpoint/http'===nodeForm.type">
+                                                                                                                                                                  <a-form-item :label="$t('FlowManager.endpointMethod')">
+                                                                                                                                                                    <a-select style="width: 100%" v-model="endpointRouterForm.params[0]">
+                                                                                                                                                                      <template v-for="item in endpointHttpMethods">
+                                                                                                                                                                        <a-select-option :value="item" :key="item">
+                                                                                                                                                                          {{ item }}</a-select-option>
+                                                                                                                                                                        </template>
+                                                                                                                                                                      </a-select>
+                                                                                                                                                                    </a-form-item>
+                                                                                                                                                                  </template>
+                                                                                                                                                                  <template v-if="endpointRouterShowProcessors('from')">
+                                                                                                                                                                    <a-form-item :label="$t('FlowManager.endpointFromProcessors')">
+                                                                                                                                                                      <a-select style="width: 100%" mode="tags" v-model="endpointRouterForm.from.processors">
+                                                                                                                                                                        <template v-for="item in endpointProcessorOptions('inProcessors')">
+                                                                                                                                                                          <a-select-option :value="item" :key="item">
+                                                                                                                                                                            {{ item }}</a-select-option>
+                                                                                                                                                                          </template>
+                                                                                                                                                                        </a-select>
+                                                                                                                                                                      </a-form-item>
+                                                                                                                                                                    </template>
+                                                                                                                                                                    <template v-if="endpointRouterShowProcessors('to')">
+                                                                                                                                                                      <a-form-item :label="$t('FlowManager.endpointToProcessors')">
+                                                                                                                                                                        <a-select style="width: 100%" mode="tags" v-model="endpointRouterForm.to.processors">
+                                                                                                                                                                          <template v-for="item in endpointProcessorOptions('outProcessors')">
+                                                                                                                                                                            <a-select-option :value="item" :key="item">
+                                                                                                                                                                              {{ item }}</a-select-option>
+                                                                                                                                                                            </template>
+                                                                                                                                                                          </a-select>
+                                                                                                                                                                        </a-form-item>
+                                                                                                                                                                      </template>
+                                                                                                                                                                      <template v-if="'endpoint/http'===nodeForm.type">
+                                                                                                                                                                        <a-form-item :label="$t('FlowManager.endpointWait')">
+                                                                                                                                                                          <a-switch v-model="endpointRouterForm.to.wait">
+                                                                                                                                                                          </a-switch>
+                                                                                                                                                                        </a-form-item>
+                                                                                                                                                                      </template>
+                                                                                                                                                                      <template v-if="'endpoint/schedule'===nodeForm.type">
+                                                                                                                                                                        <a-form-item :label="$t('FlowManager.endpointScheduleMessage')">
+                                                                                                                                                                          <a-textarea :rows="3" v-model="endpointRouterForm.params[0]">
+                                                                                                                                                                          </a-textarea>
+                                                                                                                                                                        </a-form-item>
+                                                                                                                                                                        <a-form-item :label="$t('FlowManager.endpointScheduleType')">
+                                                                                                                                                                          <a-select style="width: 100%" v-model="endpointRouterForm.params[1]">
+                                                                                                                                                                            <a-select-option value="JSON">
+                                                                                                                                                                              JSON</a-select-option>
+                                                                                                                                                                              <a-select-option value="TEXT">
+                                                                                                                                                                                TEXT</a-select-option>
+                                                                                                                                                                              </a-select>
+                                                                                                                                                                            </a-form-item>
+                                                                                                                                                                          </template>
+                                                                                                                                                                          <template v-if="'endpoint/mcpServer'===nodeForm.type">
+                                                                                                                                                                            <a-form-item :label="$t('FlowManager.endpointMcpDescription')" required="">
+                                                                                                                                                                              <a-textarea :rows="3" v-model="endpointRouterForm.params[0]">
+                                                                                                                                                                              </a-textarea>
+                                                                                                                                                                            </a-form-item>
+                                                                                                                                                                            <a-form-item :label="$t('FlowManager.endpointMcpSchema')">
+                                                                                                                                                                              <a-textarea class="code-editor" :rows="8" v-model="endpointRouterForm.params[1]">
+                                                                                                                                                                              </a-textarea>
+                                                                                                                                                                            </a-form-item>
+                                                                                                                                                                          </template>
+                                                                                                                                                                        </a-form>
+                                                                                                                                                                      </a-modal>
+                                                                                                                                                                    </div>
 </template>
 
 <script>import createForOfIteratorHelper from "@babel/runtime/helpers/esm/createForOfIteratorHelper";

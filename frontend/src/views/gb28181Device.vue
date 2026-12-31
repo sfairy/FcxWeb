@@ -1,204 +1,183 @@
 <template>
 <div>
-  <a-modal footer="" :width="isMobile?'300px':'1000px'" :title="$t('configComponent.video.ModelTitle')" on-ok="handleOk" v-model="visible" v-drag-modal="">
+  <a-modal :footer="null" :width="isMobile?'300px':'1000px'" :title="$t('configComponent.video.ModelTitle')" on-ok="handleOk" v-drag-modal v-model="visible">
     <div style="padding: 10px">
-      <template v-if="isMobile">
-      </template>
-      <template v-else>
+      <template v-if="!(isMobile)">
         <div>
           <a-radio-group v-model="radioValue" @change="onChangeGroup">
-            <a-radio value="1">
-              {{ " "+$t("configComponent.video.CamVideo")+" " }}</a-radio>
-              <a-radio value="3">
-                {{ " "+$t("configComponent.video.NetworkGB28281Video")+" " }}
-              </a-radio>
-              <a-radio value="2">
-                {{ " "+$t("configComponent.video.NetworkVideo")+" " }}</a-radio>
-                <a-radio value="4">
-                  {{ " "+$t("configComponent.video.LocalVideo")+" " }}</a-radio>
-                </a-radio-group>
-                <a-divider dashed="">
-                </a-divider>
-              </div>
-            </template>
-            <template v-if="1==radioValue">
-              <div>
-                <template v-if="isMobile">
-                </template>
-                <template v-else>
-                  <a-button :disabled="messageShowLoad" type="default" @click="(clickEvent) => (getSystemVideoList())">
-                    {{ " "+$t("configComponent.video.VideoRefresh")+" " }}</a-button>
-                  </template>
-                  <div>
-                    <a-table rowKey="Name" :pagination="isMobile?paginationPhone:pagination" :columns="isMobile?columnsPhone:columns" :data-source="videoList">
-                      <template v-for="(vforEvent, vforEvent2) in columns">
-                        <template>
-                          <span :key="vforEvent2">
-                            {{ $t(vforEvent.slotName) }}</span>
+            <a-radio :value="1">
+              {{ $t('configComponent.video.CamVideo') }}</a-radio>
+              <a-radio :value="3">
+                {{ $t('configComponent.video.NetworkGB28281Video') }}</a-radio>
+                <a-radio :value="2">
+                  {{ $t('configComponent.video.NetworkVideo') }}</a-radio>
+                  <a-radio :value="4">
+                    {{ $t('configComponent.video.LocalVideo') }}</a-radio>
+                  </a-radio-group>
+                  <a-divider dashed="">
+                  </a-divider>
+                </div>
+              </template>
+              <template v-if="1==radioValue">
+                <div>
+                  <template v-if="!(isMobile)">
+                    <a-button :disabled="messageShowLoad" type="default" @click="getSystemVideoList()">
+                      {{ $t('configComponent.video.VideoRefresh') }}</a-button>
+                    </template>
+                    <div>
+                      <a-table rowKey="Name" :pagination="isMobile?paginationPhone:pagination" :columns="isMobile?columnsPhone:columns" :data-source="videoList">
+                        <template v-for="(item, index) in columns">
+                          <template :slot="item.slotName">
+                            <span :key="index">
+                              {{ $t(item.slotName) }}</span>
+                            </template>
                           </template>
-                        </template>
-                        <template #Status="slotScope">
-                          <span>
-                            <template v-if="1==slotScope.text">
-                              <div style="color: #74f808">
-                                {{ " "+$t("configComponent.video.VideoOnline")+" " }}</div>
-                              </template>
-                              <template v-else>
-                                <template v-if="0==slotScope.text">
-                                  <div style="color: #ea1111">
-                                    {{ " "+$t("configComponent.video.VideoOffline")+" " }}</div>
-                                  </template>
-                                  <template v-else>
-                                  </template>
+                          <template #Status="slotScope">
+                            <span>
+                              <template v-if="1==slotScope">
+                                <div style="color: #74f808">
+                                  {{ $t('configComponent.video.VideoOnline') }}</div>
                                 </template>
-                              </span>
-                            </template>
-                            <template #Opt="slotScope">
-                              <div>
-                                <a type="link" style="cursor: pointer; color: #13C2C2" @click="(clickEvent2) => (selectVideo(1,slotData.key,slotData.Name))">
-                                  <a-icon type="check">
-                                  </a-icon>
-                                  <span style="margin-left: 2px">
-                                    {{ $t("configComponent.video.SelectVideo") }}</span>
-                                  </a>
-                                </div>
-                              </template>
-                            </a-table>
-                          </div>
-                        </div>
-                      </template>
-                      <template v-else>
-                      </template>
-                      <template v-if="3==radioValue">
-                        <div>
-                          <div class="gb-video-toolbar">
-                            <template v-if="isMobile">
-                            </template>
-                            <template v-else>
-                              <a-input-search :placeholder="$t('SystemParams.GB28181Server.GBVideoSearch')" allow-clear="" v-model="gbKeyword" style="width: 240px; margin-right: 8px" @search="onGBSearch">
-                              </a-input-search>
-                            </template>
-                            <template v-if="isMobile">
-                            </template>
-                            <template v-else>
-                              <a-button :disabled="messageShowLoad" type="default" @click="(clickEvent3) => (getGB28281VideoList())">
-                                {{ $t("configComponent.video.VideoRefresh") }}</a-button>
-                              </template>
-                            </div>
-                            <div>
-                              <a-table rowKey="TableVideoIndex" :pagination="gbPagination" :columns="isMobile?GBColumnsPhone:GBColumns" :data-source="GBVideoList" :loading="messageShowLoad" @change="onGBTableChange">
-                                <template v-if="isMobile">
-                                  <template v-for="(vforEvent3, vforEvent4) in GBColumnsPhone">
-                                    <template>
-                                      <span :key="vforEvent4">
-                                        {{ $t(vforEvent3.slotName) }}</span>
-                                      </template>
+                                <template v-else>
+                                  <template v-if="0==slotScope">
+                                    <div style="color: #ea1111">
+                                      {{ $t('configComponent.video.VideoOffline') }}</div>
                                     </template>
                                   </template>
-                                  <template v-else>
-                                    <template v-for="(vforEvent5, vforEvent6) in GBColumns">
-                                      <template>
-                                        <span :key="vforEvent6">
-                                          {{ $t(vforEvent5.slotName) }}</span>
+                                </span>
+                              </template>
+                              <template #Opt="slotScope, slotData">
+                                <div>
+                                  <a style="cursor: pointer; color: #13C2C2" type="link" @click="selectVideo(1,slotData.key,slotData.Name)">
+                                    <a-icon type="check">
+                                    </a-icon>
+                                    <span style="margin-left: 2px">
+                                      {{ $t('configComponent.video.SelectVideo') }}</span>
+                                    </a>
+                                  </div>
+                                </template>
+                              </a-table>
+                            </div>
+                          </div>
+                        </template>
+                        <template v-if="3==radioValue">
+                          <div>
+                            <div class="gb-video-toolbar">
+                              <template v-if="!(isMobile)">
+                                <a-input-search style="width: 240px; margin-right: 8px" :placeholder="$t('SystemParams.GB28181Server.GBVideoSearch')" allow-clear="" v-model="gbKeyword" @search="onGBSearch">
+                                </a-input-search>
+                              </template>
+                              <template v-if="!(isMobile)">
+                                <a-button :disabled="messageShowLoad" type="default" @click="getGB28281VideoList()">
+                                  {{ $t('configComponent.video.VideoRefresh') }}</a-button>
+                                </template>
+                              </div>
+                              <div>
+                                <a-table rowKey="TableVideoIndex" :pagination="gbPagination" :columns="isMobile?GBColumnsPhone:GBColumns" :data-source="GBVideoList" :loading="messageShowLoad" @change="onGBTableChange">
+                                  <template v-if="isMobile">
+                                    <template v-for="(item, index) in GBColumnsPhone">
+                                      <template :slot="item.slotName">
+                                        <span :key="index">
+                                          {{ $t(item.slotName) }}</span>
                                         </template>
                                       </template>
                                     </template>
-                                    <template #gbIndex="slotScope">
-                                      {{ slotScope }}</template>
-                                      <template #gbName="slotScope">
-                                        {{ slotData.Name||slotData.DeviceID }}</template>
-                                        <template #gbCode="slotScope">
-                                          {{ slotData.DeviceID }}</template>
-                                          <template #gbDevice="slotScope">
-                                            {{ slotData.DeviceName||slotData.ParentID }}</template>
-                                            <template #gbStatus="slotScope">
-                                              <span :style="{color:slotData.Online?'#74f808':'#ea1111'}">
-                                                {{ " "+(slotData.Online?$t("configComponent.video.VideoOnline"):$t("configComponent.video.VideoOffline"))+" " }}
-                                              </span>
-                                            </template>
-                                            <template #Opt="slotScope">
-                                              <div>
-                                                <a type="link" style="cursor: pointer; color: #13C2C2" @click="(clickEvent4) => (selectVideo(3,slotData.LiveSubSP,slotData.Name))">
-                                                  <a-icon type="check">
-                                                  </a-icon>
-                                                  <span style="margin-left: 2px">
-                                                    {{ $t("configComponent.video.SelectVideo") }}</span>
-                                                  </a>
-                                                </div>
+                                    <template v-else>
+                                      <template v-for="(item, index) in GBColumns">
+                                        <template :slot="item.slotName">
+                                          <span :key="index">
+                                            {{ $t(item.slotName) }}</span>
+                                          </template>
+                                        </template>
+                                      </template>
+                                      <template #gbIndex="slotScope">
+                                        {{ slotScope }}</template>
+                                        <template #gbName="slotScope, slotData">
+                                          {{ slotData.Name||slotData.DeviceID }}</template>
+                                          <template #gbCode="slotScope, slotData">
+                                            {{ slotData.DeviceID }}</template>
+                                            <template #gbDevice="slotScope, slotData">
+                                              {{ slotData.DeviceName||slotData.ParentID }}</template>
+                                              <template #gbStatus="slotScope, slotData">
+                                                <span :style="{color:slotData.Online?'#74f808':'#ea1111'}">
+                                                  {{ slotData.Online?$t('configComponent.video.VideoOnline'):$t('configComponent.video.VideoOffline') }}
+                                                </span>
                                               </template>
-                                            </a-table>
-                                          </div>
-                                        </div>
-                                      </template>
-                                      <template v-else>
-                                      </template>
-                                      <template v-if="2!=radioValue||isMobile">
-                                      </template>
-                                      <template v-else>
-                                        <div>
-                                          <a-form :label-col="{span:3}" :wrapper-col="{span:20}">
-                                            <a-form-item :label="$t('configComponent.video.TableVideoName')">
-                                              <a-input :default-value="networkVideo.name" v-model="networkVideo.name">
-                                              </a-input>
-                                            </a-form-item>
-                                            <a-form-item :label="$t('configComponent.video.NetworkVideoUrl')">
-                                              <a-input :default-value="networkVideo.url" v-model="networkVideo.url">
-                                              </a-input>
-                                            </a-form-item>
-                                            <a-form-item>
-                                              <div style="margin-top: 5px; margin-left: 120px">
-                                                <a-button key="submit" type="primary" @click="(clickEvent5) => (selectVideo(0,networkVideo.url,networkVideo.name))">
-                                                  {{ $t("component.systemImageModel.networkImageBtn") }}</a-button>
-                                                </div>
-                                              </a-form-item>
-                                            </a-form>
+                                              <template #Opt="slotScope, slotData">
+                                                <div>
+                                                  <a style="cursor: pointer; color: #13C2C2" type="link" @click="selectVideo(3,slotData.LiveSubSP,slotData.Name)">
+                                                    <a-icon type="check">
+                                                    </a-icon>
+                                                    <span style="margin-left: 2px">
+                                                      {{ $t('configComponent.video.SelectVideo') }}</span>
+                                                    </a>
+                                                  </div>
+                                                </template>
+                                              </a-table>
+                                            </div>
                                           </div>
                                         </template>
-                                        <template v-if="4==radioValue">
+                                        <template v-if="!(2!=radioValue||isMobile)">
                                           <div>
-                                            <div style="padding: 10px; height: auto">
-                                              <div style="margin-bottom: 5px">
-                                                <a-upload name="file" :multiple="true" :action="uploadUrl" :showUploadList="false" @change="afterUpload">
-                                                  <a-button>
-                                                    <a-icon type="upload">
-                                                    </a-icon>
-                                                    {{ " "+$t("displayConfig.Properties.upload")+" " }}</a-button>
-                                                  </a-upload>
-                                                  <template v-if="uploading||uploadPercent>0">
-                                                    <div class="upload-progress">
-                                                      <div class="upload-progress-name">
-                                                        {{ uploadFileName }}</div>
-                                                        <a-progress :percent="uploadPercent" :status="uploadStatus" size="small">
-                                                        </a-progress>
-                                                      </div>
-                                                    </template>
-                                                    <template v-else>
-                                                    </template>
+                                            <a-form :label-col="{span:3}" :wrapper-col="{span:20}">
+                                              <a-form-item :label="$t('configComponent.video.TableVideoName')">
+                                                <a-input :default-value="networkVideo.name" v-model="networkVideo.name">
+                                                </a-input>
+                                              </a-form-item>
+                                              <a-form-item :label="$t('configComponent.video.NetworkVideoUrl')">
+                                                <a-input :default-value="networkVideo.url" v-model="networkVideo.url">
+                                                </a-input>
+                                              </a-form-item>
+                                              <a-form-item>
+                                                <div style="margin-top: 5px; margin-left: 120px">
+                                                  <a-button type="primary" key="submit" @click="selectVideo(0,networkVideo.url,networkVideo.name)">
+                                                    {{ $t('component.systemImageModel.networkImageBtn') }}</a-button>
                                                   </div>
-                                                  <div>
+                                                </a-form-item>
+                                              </a-form>
+                                            </div>
+                                          </template>
+                                          <template v-if="4==radioValue">
+                                            <div>
+                                              <div style="padding: 10px; height: auto">
+                                                <div style="margin-bottom: 5px">
+                                                  <a-upload name="file" :multiple="true" :action="uploadUrl" :showUploadList="false" @change="afterUpload">
+                                                    <a-button>
+                                                      <a-icon type="upload">
+                                                      </a-icon>
+                                                      {{ $t('displayConfig.Properties.upload') }}</a-button>
+                                                    </a-upload>
+                                                    <template v-if="uploading||uploadPercent>0">
+                                                      <div class="upload-progress">
+                                                        <div class="upload-progress-name">
+                                                          {{ uploadFileName }}</div>
+                                                          <a-progress :percent="uploadPercent" :status="uploadStatus" size="small">
+                                                          </a-progress>
+                                                        </div>
+                                                      </template>
+                                                    </div>
                                                     <div>
-                                                      <a-list size="small" :pagination="pagination" :data-source="LocalVideoList">
-                                                        <template #renderItem="slotScope">
-                                                          <a-list-item :key="slotData">
-                                                            <a slot="actions" @click="(clickEvent6) => (selectVideo(4,slotScope.imgurl,slotScope.imgurl))">
-                                                              {{ $t("component.systemImageModel.selectImage") }}</a>
-                                                              <a-list-item-meta>
-                                                                <span slot="title">
-                                                                  {{ slotScope.name }}</span>
-                                                                </a-list-item-meta>
-                                                              </a-list-item>
-                                                            </template>
-                                                          </a-list>
+                                                      <div>
+                                                        <a-list size="small" :pagination="pagination" :data-source="LocalVideoList">
+                                                          <template #renderItem="slotScope, slotData">
+                                                            <a-list-item :key="slotData">
+                                                              <a slot="actions" @click="selectVideo(4,slotScope.imgurl,slotScope.imgurl)">
+                                                                {{ $t('component.systemImageModel.selectImage') }}</a>
+                                                                <a-list-item-meta>
+                                                                  <span slot="title">
+                                                                    {{ slotScope.name }}</span>
+                                                                  </a-list-item-meta>
+                                                                </a-list-item>
+                                                              </template>
+                                                            </a-list>
+                                                          </div>
                                                         </div>
                                                       </div>
                                                     </div>
-                                                  </div>
-                                                </template>
-                                                <template v-else>
-                                                </template>
-                                              </div>
-                                            </a-modal>
-                                          </div>
+                                                  </template>
+                                                </div>
+                                              </a-modal>
+                                            </div>
 </template>
 
 <script>import * as videoApi from "@/api/services/videoApi.js";

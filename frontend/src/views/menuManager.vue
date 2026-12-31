@@ -7,10 +7,8 @@
         {{ ui.desc }}</div>
       </div>
       <template v-if="configured">
-        <a-alert type="warning" show-icon="" :message="ui.limitedTip" :description="ui.limitedDesc" class="mm-alert">
+        <a-alert class="mm-alert" type="warning" show-icon="" :message="ui.limitedTip" :description="ui.limitedDesc">
         </a-alert>
-      </template>
-      <template v-else>
       </template>
       <a-space class="mm-toolbar">
         <span class="mm-current-project">
@@ -37,10 +35,10 @@
                       <a-button type="link" size="small" @click="unselectAll">
                         {{ ui.unselectAll }}</a-button>
                         <span class="mm-count">
-                          {{ ui.selectedCount+": " }}
+                          {{ ui.selectedCount }}:
                           <b>
                             {{ checkedKeys.length }}</b>
-                            {{ " / "+totalNodes }}</span>
+                            / {{ totalNodes }}</span>
                           </div>
                           <div class="mm-tree-wrap">
                             <template v-if="treeData.length">
@@ -54,12 +52,10 @@
                           </div>
                           <div class="mm-footer">
                             <a-button type="primary" icon="save" :loading="saving" :disabled="!projectUuid" @click="save">
-                              {{ " "+ui.save+" " }}</a-button>
+                              {{ ui.save }}</a-button>
                               <template v-if="dirty">
                                 <span class="mm-dirty">
                                   {{ ui.unsaved }}</span>
-                                </template>
-                                <template v-else>
                                 </template>
                               </div>
                             </div>

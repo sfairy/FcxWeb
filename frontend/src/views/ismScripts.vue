@@ -1,115 +1,107 @@
 <template>
 <a-card>
   <a-space class="operator">
-    <a-button type="primary" icon="plus" @click="(clickEvent) => { addVisible=true,isEdit=false; }">
-      {{ $t("dataModel.newModel") }}</a-button>
-      <a-button type="default" icon="sync" :loading="refIconLoading" @click="(clickEvent2) => (refresh())">
-        {{ $t("dataModel.refModel") }}</a-button>
+    <a-button type="primary" icon="plus" @click="(event) => { addVisible=true,isEdit=false; }">
+      {{ $t('dataModel.newModel') }}</a-button>
+      <a-button type="default" icon="sync" :loading="refIconLoading" @click="refresh()">
+        {{ $t('dataModel.refModel') }}</a-button>
       </a-space>
-      <a-spin :spinning="messageShowLoad" tip="Loading..." style="padding: 1px">
+      <a-spin style="padding: 1px" :spinning="messageShowLoad" tip="Loading...">
         <a-table rowKey="ScriptName" :pagination="pagination" :columns="columns" :data-source="dataSource">
-          <template v-for="(vforEvent, vforEvent2) in columns">
-            <template>
-              <span :key="vforEvent2">
-                {{ $t(vforEvent.slotName) }}</span>
+          <template v-for="(item, index) in columns">
+            <template :slot="item.slotName">
+              <span :key="index">
+                {{ $t(item.slotName) }}</span>
               </template>
             </template>
             <template #ScriptType="slotScope">
               <div>
-                <template v-if="0==slotScope.text">
+                <template v-if="0==slotScope">
                   <span>
-                    {{ $t("ISMScripts.ScriptAuto") }}</span>
+                    {{ $t('ISMScripts.ScriptAuto') }}</span>
                   </template>
                   <template v-else>
-                    <template v-if="1==slotScope.text">
+                    <template v-if="1==slotScope">
                       <span>
-                        {{ $t("ISMScripts.ScriptHandle") }}</span>
-                      </template>
-                      <template v-else>
+                        {{ $t('ISMScripts.ScriptHandle') }}</span>
                       </template>
                     </template>
                   </div>
                 </template>
-                <template #action="slotScope">
+                <template #action="slotScope, slotData">
                   <div>
-                    <a style="color: #e89924" @click="(clickEvent3) => (doSysScript(slotData.ScriptUuid))">
+                    <a style="color: #e89924" @click="doSysScript(slotData.ScriptUuid)">
                       <icon-font type="icon-gongjulan-zhihang">
                       </icon-font>
-                      {{ $t("ISMScripts.ExecScript") }}</a>
+                      {{ $t('ISMScripts.ExecScript') }}</a>
                       |
                       <template v-if="0==slotData.IsDisable">
-                        <a style="color: #d81e06" @click="(clickEvent4) => (DoDisableSysScript(slotData.ScriptUuid,slotData.IsDisable))">
+                        <a style="color: #d81e06" @click="DoDisableSysScript(slotData.ScriptUuid,slotData.IsDisable)">
                           <icon-font type="icon-jinzhitishi">
                           </icon-font>
                           <span>
-                            {{ $t("ISMScripts.DisableScript") }}</span>
+                            {{ $t('ISMScripts.DisableScript') }}</span>
                           </a>
                         </template>
-                        <template v-else>
-                        </template>
                         <template v-if="1==slotData.IsDisable">
-                          <a style="color: #1296db" @click="(clickEvent5) => (DoDisableSysScript(slotData.ScriptUuid,slotData.IsDisable))">
+                          <a style="color: #1296db" @click="DoDisableSysScript(slotData.ScriptUuid,slotData.IsDisable)">
                             <icon-font type="icon-cangpeitubiao_qiyong">
                             </icon-font>
                             <span>
-                              {{ $t("ISMScripts.EnableScript") }}</span>
+                              {{ $t('ISMScripts.EnableScript') }}</span>
                             </a>
                           </template>
-                          <template v-else>
-                          </template>
                           |
-                          <a style="color: #13C2C2" @click="(clickEvent6) => (GoToEdit(slotData))">
+                          <a style="color: #13C2C2" @click="GoToEdit(slotData)">
                             <a-icon type="edit">
                             </a-icon>
-                            {{ $t("dataModel.modelDetail") }}</a>
+                            {{ $t('dataModel.modelDetail') }}</a>
                             |
-                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="(confirmEvent) => (deleteRecord(slotData.ScriptUuid))">
-                              <a-icon slot="icon" type="question-circle-o" style="color: red">
+                            <a-popconfirm :title="$t('dataModel.deleteConfirm')" @confirm="deleteRecord(slotData.ScriptUuid)">
+                              <a-icon style="color: red" type="question-circle-o" slot="icon">
                               </a-icon>
                               <a-icon type="delete" theme="twoTone" two-tone-color="#eb2f96">
                               </a-icon>
                               <a style="color: #eb2f96">
-                                {{ $t("dataModel.delete") }}</a>
+                                {{ $t('dataModel.delete') }}</a>
                               </a-popconfirm>
                             </div>
                           </template>
                         </a-table>
                       </a-spin>
-                      <a-drawer :title="isEdit?$t('ISMScripts.editScript'):$t('ISMScripts.addScript')" width="800" :visible="addVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
+                      <a-drawer :title="isEdit?$t('ISMScripts.editScript'):$t('ISMScripts.addScript')" :width="800" :visible="addVisible" :body-style="{paddingBottom:'80px'}" @close="onClose">
                         <a-form :form="PlanForm" layout="vertical">
-                          <a-row gutter="16">
-                            <a-col span="8">
+                          <a-row :gutter="16">
+                            <a-col :span="8">
                               <a-form-item :label="$t('ISMScripts.ScriptName')">
                                 <a-input autocomplete="autocomplete" v-decorator="['ScriptName',{rules:[{required:true,message:$t('ISMScripts.ScriptName'),whitespace:true}]}]">
                                 </a-input>
                               </a-form-item>
                             </a-col>
-                            <a-col span="8">
+                            <a-col :span="8">
                               <a-form-item :label="$t('ISMScripts.ScriptType')">
                                 <a-select autocomplete="autocomplete" v-decorator="['ScriptType',{initialValue:0,rules:[{type:'number',required:true,message:$t('ISMScripts.ScriptType'),whitespace:true}]}]" @change="chargeScriptType">
-                                  <a-select-option key="0" value="0">
-                                    {{ $t("ISMScripts.ScriptAuto") }}</a-select-option>
-                                    <a-select-option key="1" value="1">
-                                      {{ $t("ISMScripts.ScriptHandle") }}</a-select-option>
+                                  <a-select-option :value="0" :key="0">
+                                    {{ $t('ISMScripts.ScriptAuto') }}</a-select-option>
+                                    <a-select-option :value="1" :key="1">
+                                      {{ $t('ISMScripts.ScriptHandle') }}</a-select-option>
                                     </a-select>
                                   </a-form-item>
                                 </a-col>
                                 <template v-if="0==ScriptType">
-                                  <a-col span="8">
+                                  <a-col :span="8">
                                     <a-form-item :label="$t('ISMScripts.ScriptDelay')">
                                       <a-input autocomplete="autocomplete" v-decorator="['ScriptDelay',{rules:[{required:false,message:$t('ISMScripts.ScriptDelay'),whitespace:true}]}]">
                                       </a-input>
                                     </a-form-item>
                                   </a-col>
                                 </template>
-                                <template v-else>
-                                </template>
                               </a-row>
-                              <a-row gutter="16">
-                                <a-col span="24">
+                              <a-row :gutter="16">
+                                <a-col :span="24">
                                   <a-form-item>
                                     <span slot="label">
-                                      {{ " "+$t("ISMScripts.ScriptContent")+"\xA0 " }}
+                                      {{ $t('ISMScripts.ScriptContent') }}
                                       <a-tooltip :title="$t('status.tooltipFullscreen')">
                                         <a-icon type="fullscreen" @click="toggleEditorFullscreen">
                                         </a-icon>
@@ -119,19 +111,15 @@
                                       <code-editor :value="CodeContent" language="javascript" @input="changeTextarea">
                                       </code-editor>
                                     </template>
-                                    <template v-else>
-                                    </template>
                                     <template v-if="isFullscreen">
                                       <a-button class="fullscreen-btn" @click="toggleEditorFullscreen">
                                         退出全屏</a-button>
                                       </template>
-                                      <template v-else>
-                                      </template>
                                     </a-form-item>
                                   </a-col>
                                 </a-row>
-                                <a-row gutter="16">
-                                  <a-col span="24">
+                                <a-row :gutter="16">
+                                  <a-col :span="24">
                                     <a-form-item :label="$t('ISMScripts.ScriptDes')">
                                       <a-textarea autocomplete="autocomplete" v-decorator="['ScriptDes',{rules:[{required:true,message:$t('ISMScripts.ScriptDes'),whitespace:true}]}]">
                                       </a-textarea>
@@ -141,21 +129,17 @@
                               </a-form>
                               <div :style="{position:'absolute',right:0,bottom:0,width:'100%',borderTop:'1px solid #e9e9e9',padding:'10px 16px',background:'#fff',textAlign:'right',zIndex:1}">
                                 <a-button :style="{marginRight:'8px'}" type="danger" @click="CheckScript">
-                                  {{ $t("ISMScripts.ScriptCheck") }}</a-button>
-                                  <template v-if="isEdit">
-                                  </template>
-                                  <template v-else>
-                                    <a-button :style="{marginRight:'8px'}" type="primary" @click="(clickEvent7) => (AddScript())">
-                                      {{ " "+$t("TaskPlan.TaskAdd")+" " }}</a-button>
+                                  {{ $t('ISMScripts.ScriptCheck') }}</a-button>
+                                  <template v-if="!(isEdit)">
+                                    <a-button :style="{marginRight:'8px'}" type="primary" @click="AddScript()">
+                                      {{ $t('TaskPlan.TaskAdd') }}</a-button>
                                     </template>
                                     <template v-if="isEdit">
-                                      <a-button :style="{marginRight:'8px'}" type="primary" @click="(clickEvent8) => (EditScript())">
-                                        {{ " "+$t("TaskPlan.TaskEdit")+" " }}</a-button>
-                                      </template>
-                                      <template v-else>
+                                      <a-button :style="{marginRight:'8px'}" type="primary" @click="EditScript()">
+                                        {{ $t('TaskPlan.TaskEdit') }}</a-button>
                                       </template>
                                       <a-button @click="onClose">
-                                        {{ " "+$t("device.CancelButton")+" " }}</a-button>
+                                        {{ $t('device.CancelButton') }}</a-button>
                                       </div>
                                     </a-drawer>
                                   </a-card>
